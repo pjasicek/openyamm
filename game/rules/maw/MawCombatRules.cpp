@@ -3884,6 +3884,11 @@ bool MawCombatRules::harmsPets() const
     return m_rules.options().preferences.friendlyFire;
 }
 
+bool MawCombatRules::bossAffixActive(uint8_t affix) const
+{
+    return m_rules.mapLevels().bossAffixAllowed(m_rules.currentMap(), MawBossAffix(affix));
+}
+
 float MawCombatRules::mistFormPhysicalShare() const
 {
     return 0.25f;

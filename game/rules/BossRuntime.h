@@ -1,5 +1,6 @@
 #pragma once
 
+#include "game/rules/BossAffixes.h"
 #include "game/rules/DoomfallAffixes.h"
 
 #include <cstdint>
@@ -20,7 +21,9 @@ struct GameplayActorRulesView;
 class BossRuntime
 {
 public:
-    void updateHatching(IGameplayWorldRuntime &world, uint64_t seed);
+    // allowed, when given, holds the rolled affixes the map permits: an Omnipotent boss spawns no offspring of others.
+    void updateHatching(
+        IGameplayWorldRuntime &world, uint64_t seed, const std::vector<MawBossAffix> *allowed = nullptr);
     void updateAuras(IGameplayWorldRuntime &world, float deltaSeconds);
     bool shadowNearby() const { return m_shadowNearby; }
     // The powers of Standard's Doomfall bosses that act between blows (DoomfallBossRuntime.cpp).
@@ -43,7 +46,8 @@ private:
         float z = 0;
     };
 
-    void hatchBoss(IGameplayWorldRuntime &world, uint64_t seed, uint32_t actorId, const HatchingBoss &boss);
+    void hatchBoss(IGameplayWorldRuntime &world, uint64_t seed, uint32_t actorId, const HatchingBoss &boss,
+        const std::vector<MawBossAffix> *allowed);
     void indexBosses(const IGameplayWorldRuntime &world);
     // What a boss does to the map, on the host; and to the party of this game.
     void updateDoomfallBoss(

@@ -905,9 +905,31 @@ bool MawMonsterRules::makeBoss(ActorRulesetFacts &facts, uint64_t seed, uint8_t 
         facts.tier == 1 ? facts.familyLevel : facts.level));
 }
 
+std::vector<MawBossAffix> MawMonsterRules::allowedBossAffixes() const
+{
+    std::vector<MawBossAffix> allowed;
+
+    for (const MawBossAffix candidate : RolledBossAffixes)
+    {
+        if (m_rules.mapLevels().bossAffixAllowed(m_rules.currentMap(), candidate))
+        {
+            allowed.push_back(candidate);
+        }
+    }
+
+    return allowed;
+}
+
 bool MawMonsterRules::makeBoss(ActorRulesetFacts &facts, uint64_t seed, uint8_t forcedAffix, int baseLevel) const
 {
     if (facts.level <= 0)
+    {
+        return false;
+    }
+
+    const std::vector<MawBossAffix> allowed = allowedBossAffixes();
+
+    if (allowed.empty())
     {
         return false;
     }
@@ -917,7 +939,8 @@ bool MawMonsterRules::makeBoss(ActorRulesetFacts &facts, uint64_t seed, uint8_t 
     const double chances = config.insanityMode || config.madnessMode ? 3 : config.doomMode ? 2 : 1;
 
     RandomStream affix(randomStreamKey(seed, RandomDomain::BossAffix));
-    rollBossAffix(facts, seed, forcedAffix, baseLevel, config.austerity, config.madnessMode ? 0 : chances, affix);
+    rollBossAffix(
+        facts, seed, forcedAffix, baseLevel, config.austerity, config.madnessMode ? 0 : chances, affix, &allowed);
     facts.level = bossLevel(facts.level, baseLevel, facts.bossLevelDraw);
 
     if (forcedAffix == 0 && config.madnessMode)
@@ -1975,7 +1998,8 @@ void MawMonsterRules::updateMonsters(IGameplayWorldRuntime &world, float deltaSe
         }
     }
 
-    world.bossRuntime().updateHatching(world, m_rules.randomRootSeed());
+    const std::vector<MawBossAffix> allowed = allowedBossAffixes();
+    world.bossRuntime().updateHatching(world, m_rules.randomRootSeed(), &allowed);
 
     // A dimension map's monsters may call one of their family as they die, however they die (zzAlchemy.lua:1118-1148):
     // not the risen, the party's allies, nor Beyond Madness's arenas and bounty maps.

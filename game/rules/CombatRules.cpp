@@ -541,7 +541,8 @@ void CombatRules::applyMonsterHitEffects(
     // another player's is its own game's to move, and struck there the host's party is not moved in its place.
     const bool ownBodyStruck = pWorld != nullptr && pWorld->party() == &party;
 
-    if (mawHasBossAffix(attacker, MawBossAffix::Swapper) && attackerIndex && ownBodyStruck)
+    if (mawHasBossAffix(attacker, MawBossAffix::Swapper) && attackerIndex && ownBodyStruck
+        && bossAffixActive(uint8_t(MawBossAffix::Swapper)))
     {
         pWorld->swapActorPlaces(*attackerIndex, std::nullopt);
         pWorld->actorRuntimeState(*attackerIndex, attackerState);
@@ -596,7 +597,8 @@ bool CombatRules::deflectsPartyHit(IGameplayWorldRuntime &world, size_t actorInd
 {
     GameplayActorRulesView boss = {};
 
-    if (!world.actorRulesView(actorIndex, boss) || !mawHasBossAffix(boss.rulesetFacts, MawBossAffix::Swapper))
+    if (!bossAffixActive(uint8_t(MawBossAffix::Swapper)) || !world.actorRulesView(actorIndex, boss)
+        || !mawHasBossAffix(boss.rulesetFacts, MawBossAffix::Swapper))
     {
         return false;
     }
@@ -620,6 +622,11 @@ bool CombatRules::deflectsPartyHit(IGameplayWorldRuntime &world, size_t actorInd
     }
 
     return swapped;
+}
+
+bool CombatRules::bossAffixActive(uint8_t) const
+{
+    return true;
 }
 
 float CombatRules::mistFormPhysicalShare() const
