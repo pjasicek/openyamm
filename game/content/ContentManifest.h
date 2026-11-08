@@ -214,6 +214,7 @@ struct WorldManifest
     std::string id = "mm8";
     std::string name = "MM8";
     std::string sourceGame = "mm8";
+    std::string actorProfilesPath;
     WorldStartDefinition start;
     WorldPartyDeathDefinition partyDeath;
     // world.yml deathPoints: [{area, map, position: [x, y, z], yaw}]: a defeat on a map of this world whose death area
