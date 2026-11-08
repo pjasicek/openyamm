@@ -22497,6 +22497,8 @@ void IndoorWorldRuntime::placeRulesetMapMonsters()
                 || !actor.mm9CanReceiveDamage || actor.mm9Guard || actor.mm9Civilian
                 || (actor.attributes & static_cast<uint32_t>(EvtActorAttribute::Invisible)) != 0
                 || (actor.attributes & static_cast<uint32_t>(EvtActorAttribute::QuestTarget)) != 0,
+            .forcedBoss = m_pMonsterTable->isUniqueNameBoss(actor.uniqueNameIndex),
+            .group = actor.group,
         });
     }
 
