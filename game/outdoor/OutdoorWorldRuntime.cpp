@@ -21100,6 +21100,8 @@ void OutdoorWorldRuntime::placeRulesetMapMonsters()
             .protectedActor = actor.isDead || actor.isInvisible || actor.currentHp <= 0 || actor.specialItemId != 0
                 || actor.ally == 999 || actor.questTarget || !actor.canReceiveDamage || actor.mm9Guard
                 || actor.mm9Civilian,
+            .forcedBoss = m_pMonsterTable->isUniqueNameBoss(int32_t(actor.uniqueNameId)),
+            .group = actor.group,
         });
     }
 

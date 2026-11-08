@@ -195,11 +195,26 @@ static int doomfallBossCount(uint8_t setting, size_t eligible)
 std::vector<size_t> doomfallBosses(const GameplayBolsterRuntimeContext &context,
     const std::vector<MapMonsterPlacement> &monsters, uint8_t setting, uint64_t seed, double density)
 {
+    // The group of a monster place_mon makes a boss has that one boss (Amber Island's Julius Cheeser and his wererats).
+    std::vector<uint32_t> forcedGroups;
+
+    for (const MapMonsterPlacement &monster : monsters)
+    {
+        if (monster.forcedBoss && monster.group != 0)
+        {
+            forcedGroups.push_back(monster.group);
+        }
+    }
+
     std::vector<size_t> candidates;
 
     for (size_t index = 0; index < monsters.size(); ++index)
     {
-        if (doomfallBossCandidate(monsters[index], context.pMonsterTable))
+        const MapMonsterPlacement &monster = monsters[index];
+
+        if (doomfallBossCandidate(monster, context.pMonsterTable)
+            && (monster.group == 0
+                || std::find(forcedGroups.begin(), forcedGroups.end(), monster.group) == forcedGroups.end()))
         {
             candidates.push_back(index);
         }
