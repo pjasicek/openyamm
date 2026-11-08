@@ -20474,8 +20474,11 @@ void OutdoorWorldRuntime::queueMonsterKilledEvent(size_t actorIndex, int16_t mon
 {
     if (m_monsterKilledHooksEnabled && monsterId > 0)
     {
-        const uint32_t group = actorIndex < m_mapActors.size() ? m_mapActors[actorIndex].group : 0;
-        m_pendingMonsterKilledEvents.push_back({uint32_t(actorIndex), uint32_t(monsterId), byParty, group});
+        const MapActorState *pActor = actorIndex < m_mapActors.size() ? &m_mapActors[actorIndex] : nullptr;
+        const uint32_t group = pActor != nullptr ? pActor->group : 0;
+        const int16_t npcId = pActor != nullptr ? pActor->npcId : 0;
+        m_pendingMonsterKilledEvents.push_back(
+            {uint32_t(actorIndex), uint32_t(monsterId), byParty, group, uint32_t(std::max<int16_t>(npcId, 0))});
     }
 }
 
