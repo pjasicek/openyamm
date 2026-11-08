@@ -48,7 +48,7 @@ const KeyList AssertKeys = {
     "sprite_shown",
     "chest_view", "decoration_clip", "party_position", "turn_based", "member_points", "member_state", "light",
     "scripted_fog", "land_shade",
-    "recovering_members", "recovery_progress", "sound_played", "summoned_pets", "pet_looks",
+    "recovering_members", "recovery_progress", "sound_played", "summoned_pets", "pet_looks", "sparring", "status_text",
     // recorded:
     "scene_kind", "new_game_starting", "new_game_started", "state_dump_party", "state_dump_party_member",
     "state_dump_party_skill", "follower_hired", "follower_left", "gold_received", "starting_items"};
@@ -115,8 +115,9 @@ const std::vector<NestedKeys> AssertBlockKeys = {
         "max_count", "max_in_window", "within_seconds", "after", "before", "report"}},
     {"mechanism", MechanismKeys},
     {"runtime_event_variable", {"id", "value", "min", "max", "member_index"}},
-    {"combat_log", {"min_entries", "dealt_min", "taken_min", "with_stages_min", "loot_min", "critical_min",
+    {"combat_log", {"entries", "min_entries", "dealt_min", "taken_min", "with_stages_min", "loot_min", "critical_min",
         "heal_min", "cover_min"}},
+    {"sparring", {"active", "party_score", "opponent_score"}},
     {"ruleset", {"id", "scenario", "difficulty", "progression", "challenge_mode", "rolled_items_min", "report_items",
         "crafted_items_min", "potion_effects_min", "potion_effects_max", "member_classes", "dimension_run",
         "dimension_quest", "madness_pending", "madness_deaths", "map_cleared", "map_slain_min",
@@ -196,6 +197,7 @@ const std::vector<StepKeys> &stepKeyTable()
         {ScenarioStepKind::DamageActor, {"actor_index", "amount", "tier", "skip_dead", "all", "spare", "expect",
             "monster_ids", "name", "by", "limit"}},
         {ScenarioStepKind::PartyAttack, {"actor_index", "member_index", "count", "conditions", "record", "ratio_to",
+            "at_party_pose",
             "damage_ratio", "applied_ratio", "recovery_ratio", "min_hit_rate", "max_hit_rate", "min_average",
             "max_average", "report", "attack_spell", "min_weapon_attacks", "max_weapon_attacks", "player", "kill"}},
         {ScenarioStepKind::SetRuleset, {"options"}},
