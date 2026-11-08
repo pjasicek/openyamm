@@ -116,6 +116,7 @@ public:
     bool harmsFriendlyActors() const override;
     // The pets too, under the same preference.
     bool harmsPets() const override;
+    bool bossAffixActive(uint8_t affix) const override;
     // Mist Form cuts physical damage taken by 75 % (DM:1729-1731).
     float mistFormPhysicalShare() const override;
     // The Doom modes and Austerity: 370 units a movement phase (MON:3663-3679).

@@ -155,6 +155,8 @@ private:
     bool mapResetConsidered(const std::string &fileName) const;
     // makeBoss from the boss's base level (MawBossLevel): known where the monster's row and the map's levels are.
     bool makeBoss(ActorRulesetFacts &facts, uint64_t seed, uint8_t affix, int baseLevel) const;
+    // The rolled affixes the current map permits (boss_affix_exclusions in map_levels.yml).
+    std::vector<MawBossAffix> allowedBossAffixes() const;
     // The bosses of placeMapMonsters.
     bool placeMapBosses(const GameplayBolsterRuntimeContext &context, std::vector<MapMonsterPlacement> &monsters) const;
     // The Doom modes: each monster but the map's unique ones has a chance of √level × 2 % of a special attack from a

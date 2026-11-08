@@ -472,6 +472,9 @@ public:
     virtual bool harmsPets() const;
     // Swapper bosses trade places with another monster before the party's hit lands.
     virtual bool deflectsPartyHit(IGameplayWorldRuntime &world, size_t actorIndex) const;
+    // Whether a boss affix (MawBossAffix) acts on the current map: MAW leaves out the ones a map excludes
+    // (boss_affix_exclusions in map_levels.yml). Standard: every one.
+    virtual bool bossAffixActive(uint8_t affix) const;
     // The share of physical damage Mist Form lets through: Standard 0 (immunity).
     virtual float mistFormPhysicalShare() const;
     // How far the party may walk from where a turn-based movement phase began before it ends. Standard: no limit,

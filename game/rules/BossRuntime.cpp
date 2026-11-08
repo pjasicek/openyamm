@@ -22,8 +22,8 @@ bool specialBoss(uint8_t affix)
 }
 }
 
-void BossRuntime::hatchBoss(
-    IGameplayWorldRuntime &world, uint64_t seed, uint32_t actorId, const HatchingBoss &boss)
+void BossRuntime::hatchBoss(IGameplayWorldRuntime &world, uint64_t seed, uint32_t actorId, const HatchingBoss &boss,
+    const std::vector<MawBossAffix> *allowed)
 {
     std::mt19937_64 rng(seed ^ (uint64_t(actorId) * 0x9e3779b97f4a7c15ull));
     GameplayMonsterSpawnRequest request;
@@ -42,7 +42,8 @@ void BossRuntime::hatchBoss(
         for (const MawBossAffix affix : RolledBossAffixes)
         {
             // Not the later four (OmnipotentExcluded, zzMaw-Monsters.lua:4149-4154).
-            if (!omnipotentCovers(affix))
+            if (!omnipotentCovers(affix)
+                || (allowed != nullptr && std::find(allowed->begin(), allowed->end(), affix) == allowed->end()))
             {
                 continue;
             }
@@ -96,7 +97,8 @@ void BossRuntime::indexBosses(const IGameplayWorldRuntime &world)
     }
 }
 
-void BossRuntime::updateHatching(IGameplayWorldRuntime &world, uint64_t seed)
+void BossRuntime::updateHatching(
+    IGameplayWorldRuntime &world, uint64_t seed, const std::vector<MawBossAffix> *allowed)
 {
     if (world.replica())
     {
@@ -129,7 +131,7 @@ void BossRuntime::updateHatching(IGameplayWorldRuntime &world, uint64_t seed)
         {
             const HatchingBoss boss = hatching->second;
             m_hatchingBosses.erase(hatching);
-            hatchBoss(world, seed, state.actorId, boss);
+            hatchBoss(world, seed, state.actorId, boss, allowed);
             // A hatch can append more Broodlings. Observe them alive in this pass too.
             indexBosses(world);
         }
