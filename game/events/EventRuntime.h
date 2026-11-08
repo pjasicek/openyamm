@@ -897,6 +897,8 @@ struct EventRuntimeState
     std::vector<ActorEffectRequest> actorEffectRequests;
     std::vector<WorldModelRequest> worldModelRequests;
     std::optional<PendingDialogueContext> pendingDialogueContext;
+    // A topic's one-shot request to leave its talk. Runtime output only, never serialized.
+    bool pendingDialogueClose = false;
     std::optional<PendingMapMove> pendingMapMove;
     std::optional<PendingMovie> pendingMovie;
     // A content mod's hand-in that recruits (evt._ContentHandIn with `recruit`): the roster adventurer the dialogue
