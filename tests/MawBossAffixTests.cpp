@@ -124,6 +124,51 @@ TEST_CASE("Doomfall chooses eligible Standard bosses by visit seed even without 
     CHECK(facts != first);
 }
 
+TEST_CASE("Standard Doomfall makes a place_mon boss its group's one boss")
+{
+    const MonsterRules &monsters = standardGameRules().monsters;
+    Party party;
+    MapStatsEntry map = {};
+    map.fileName = "7out01.odm";
+    GameplayBolsterRuntimeContext context = {.pMap = &map, .pParty = &party, .visitSeed = 42};
+    MonsterTable::MonsterStatsEntry stats;
+    stats.id = 11000;
+    stats.level = 8;
+    stats.pictureName = "Scorpion A";
+    std::vector<ActorRulesetFacts> facts(400);
+    std::vector<MapMonsterPlacement> placements;
+
+    for (size_t index = 0; index < facts.size(); ++index)
+    {
+        // Index 0 leads the pack of group 33 (indices 0-99): named, its place_mon row marked a boss.
+        placements.push_back({.pStats = &stats, .named = index == 0, .hostile = true, .pFacts = &facts[index],
+            .uniqueNameId = index == 0 ? 166 : 0, .forcedBoss = index == 0, .group = index < 100 ? 33u : 0u});
+    }
+
+    // Without Doomfall's bosses Standard has none, not even the leader.
+    CHECK_FALSE(monsters.placeMapMonsters(context, placements));
+    CHECK_EQ(facts[0].bossAffix, 0);
+
+    party.setDoomfall({.bosses = 4});
+    REQUIRE(monsters.placeMapMonsters(context, placements));
+    CHECK_NE(facts[0].bossAffix, 0);
+    size_t others = 0;
+
+    for (size_t index = 1; index < facts.size(); ++index)
+    {
+        CAPTURE(index);
+
+        if (facts[index].bossAffix != 0)
+        {
+            CHECK_GE(index, 100u);
+            ++others;
+        }
+    }
+
+    // The random picks still happen outside the pack: 1 + (300 - 1) / 30.
+    CHECK_EQ(others, 10u);
+}
+
 TEST_CASE("Standard Doomfall bosses keep their rolls on resolve and reward once, and older MAW ones their powers")
 {
     const GameRules &rules = standardGameRules();

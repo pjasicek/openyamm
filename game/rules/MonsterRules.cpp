@@ -197,6 +197,22 @@ bool MonsterRules::placeMapMonsters(
     }
 
     const uint64_t map = randomNameKey(context.pMap->fileName);
+    bool changed = false;
+
+    // A unique monster place_mon marks a boss always is one; doomfallBosses picks none of its group.
+    for (size_t index = 0; index < monsters.size(); ++index)
+    {
+        MapMonsterPlacement &monster = monsters[index];
+
+        if (monster.forcedBoss && monster.pStats != nullptr && monster.pFacts != nullptr
+            && monster.pFacts->bossAffix == 0)
+        {
+            monster.pFacts->level = std::max(1, monster.pStats->level);
+            changed = makeBoss(*monster.pFacts,
+                randomStreamKey(context.visitSeed, RandomDomain::BossStats, map, 0, index), 0) || changed;
+        }
+    }
+
     const uint64_t selection = randomStreamKey(context.visitSeed, RandomDomain::BossSelect, map);
     const std::vector<size_t> chosen =
         doomfallBosses(context, monsters, context.pParty->doomfall().bosses, selection);
@@ -208,7 +224,7 @@ bool MonsterRules::placeMapMonsters(
         makeBoss(*monster.pFacts, randomStreamKey(context.visitSeed, RandomDomain::BossStats, map, 0, index), 0);
     }
 
-    return !chosen.empty();
+    return changed || !chosen.empty();
 }
 
 void MonsterRules::adjustMapEncounters(MapStatsEntry &) const
