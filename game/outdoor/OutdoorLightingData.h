@@ -153,6 +153,11 @@ struct OutdoorLightingData
     // The states laid over the base now, and a count of their changes (the renderer re-creates the pages on a change).
     std::vector<uint32_t> landShadeSelection;
     uint32_t landShadeRevision = 0;
+    // The sky light an open point receives (brightest channel, linear): the 90th percentile of the terrain sky page,
+    // which is mostly open ground and water. Shaders measure a point's cover against it (bakedFogCoverShade); 0 when
+    // the bake has no sky page.
+    float openSkyIrradiance = 0.0f;
+
 
     bool hasBakedSources() const
     {
@@ -167,6 +172,7 @@ struct OutdoorLightingData
     // direct page stays empty for a bake without direct-sun pages. False for a bake without land-shade states.
     bool composeLandShadePages(std::vector<uint32_t> &sun, std::vector<uint32_t> &sky,
         std::vector<uint32_t> &direct) const;
+    void measureOpenSky();
     std::vector<uint32_t> decodeDirectSunPage(uint32_t sunPageIndex) const;
     // The two layers of a pair's local light page, each empty without one.
     bool decodeLocalLightPage(uint32_t sunPageIndex, std::vector<uint32_t> &light,
