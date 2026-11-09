@@ -87,7 +87,7 @@ def export_cards(profile, output, assets=None):
     dependencies = set()
 
     def use(path):
-        dependencies.add(str(path.relative_to(assets)))
+        dependencies.add(path.relative_to(assets).as_posix())
         return path
 
     scene = yaml.safe_load(use(source.with_suffix('.scene.yml')).read_text())
