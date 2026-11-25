@@ -331,6 +331,10 @@ struct WorldManifest
     // this world's maps load before its own events/common scripts: the Web of Worlds' guide that Hesper and Kore
     // share. Default none.
     std::vector<std::string> sharedScripts;
+    // world.yml lootPool: the item pool this world's own items belong to. "engine" for a world that adds items to the
+    // merged MM6-MM8 base rather than being a game of its own (a mod's items in mm7); empty, the default, gives a
+    // world with items its own pool (MM9, Xeen).
+    std::string lootPool;
     uint32_t contentSchemaVersion = 1;
     std::vector<std::string> dependencies;
     std::vector<ContentIdRangeDefinition> idRanges;
