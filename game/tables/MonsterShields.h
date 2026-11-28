@@ -33,7 +33,8 @@ bool shieldAttackTierIsEnergy(ShieldAttackTier tier);
 struct ShieldGradeDefinition
 {
     std::string name;
-    // Share of an attack's damage that a raised shield takes, per ShieldAttackTier (the rest is not passed on).
+    // Share of an attack's damage that a raised shield takes, per ShieldAttackTier (Hesper's damage grades take every
+    // tier at 1.0; its Ward grade takes nothing).
     std::array<float, ShieldAttackTierCount> rates = {};
     // Linear RGB of the shell drawn over the model, and its strength.
     std::array<float, 3> color = {1.0f, 0.4f, 0.8f};
@@ -124,13 +125,11 @@ struct PartyShieldRules
 
 // What a party weapon's tech skill adds to its hit against a shielded monster (Energy Guns and Energy Blades
 // masteries, the weapon's ShieldDamage<percent> flag): the raised shield takes shieldDamageMultiplier times its rate;
-// an exposed body takes exposedMultiplier times the world's exposed multiplier; cleave lets half the damage left after
-// a shield breaks reach the body. The defaults change nothing.
+// an exposed body takes exposedMultiplier times the world's exposed multiplier. The defaults change nothing.
 struct ShieldHitModifiers
 {
     float shieldDamageMultiplier = 1.0f;
     float exposedMultiplier = 1.0f;
-    bool cleave = false;
     // This share of the hit strikes a raised shield as Kreegan energy, the rest as its own tier (the Arc Coupler on
     // ordinary weapons, the Lattice Resonator on spells).
     float energyShare = 0.0f;
@@ -139,15 +138,15 @@ struct ShieldHitModifiers
 // Outcome of one hit on a monster with a shield profile.
 struct ShieldHitResolution
 {
-    // Damage the raised shield takes (overflow beyond its remaining pool is lost).
+    // Damage the raised shield takes (at most what it holds).
     float shieldDamage = 0.0f;
-    // Damage that reaches the body, after the exposed multiplier.
+    // Damage that reaches the body, after the exposed multiplier: a hit on a body without a raised shield, or what a
+    // hit carries past the shield it breaks.
     int bodyDamage = 0;
-    // A raised shield took the hit: the body takes nothing and does not react.
+    // A raised shield took the whole hit and holds: the body takes nothing and does not react.
     bool absorbed = false;
+    // The hit broke the shield; the rest of it went on to the body (bodyDamage), which reacts as to any hit.
     bool broke = false;
-    // The hit broke the shield and cleaved through (ShieldHitModifiers::cleave): bodyDamage is set, the body reacts.
-    bool cleaved = false;
 };
 
 // Energy shields of monsters, from the worlds' shields.yml (schema openyamm.shields.v1). Only monsters listed there
@@ -223,8 +222,9 @@ private:
 };
 
 // One hit against a monster with a shield profile whose shield holds currentShield (0: down or none). A raised shield
-// takes damage x its grade's rate for the tier and the body nothing; otherwise the body takes the damage, energy
-// tiers x the exposed multiplier (nothing on an energy-immune body).
+// takes damage x its grade's rate for the tier and the body nothing; a hit that breaks it carries the damage the shield
+// did not need on to the body. The body takes what reaches it as an exposed body: energy tiers x the exposed
+// multiplier (nothing on an energy-immune body), the others unchanged. The shield works as an extra health pool.
 ShieldHitResolution resolveMonsterShieldHit(const MonsterShieldTable &table, const MonsterShieldProfile &profile,
     float currentShield, int damage, ShieldAttackTier tier, const ShieldHitModifiers &modifiers = {});
 // The shield after deltaSeconds, given the seconds since the last damage before the step (regeneration starts once

@@ -534,7 +534,7 @@ TEST_CASE("energy guns use Blaster and add Energy Guns' share of their damage; e
         classicSword.combat.meleeDamageText);
 }
 
-TEST_CASE("energy weapon masteries: shields from Expert, exposed bodies and cleave from Master, homing at Grandmaster")
+TEST_CASE("energy weapon masteries: shields from Expert, exposed bodies from Master, homing at Grandmaster")
 {
     const ItemTable &itemTable = itemTableWithHesperItems();
     Character gunner = makeMember("Ada", "Knight");
@@ -561,7 +561,6 @@ TEST_CASE("energy weapon masteries: shields from Expert, exposed bodies and clea
     swordsman.skills["EnergyBlades"] = {"EnergyBlades", 7, SkillMastery::Master};
     const CharacterAttackProfile blade = GameMechanics::buildCharacterAttackProfile(swordsman, &itemTable, nullptr);
     CHECK(blade.meleeShieldModifiers.shieldDamageMultiplier == doctest::Approx(1.25f));
-    CHECK(blade.meleeShieldModifiers.cleave);
     CHECK_FALSE(blade.meleeShieldOverload);
 }
 

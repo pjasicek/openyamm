@@ -657,6 +657,38 @@ void renderPanel(GameplayScreenRuntime &context, const ChartPainter &painter, co
     button(TravelButton, Engine::tr("Travel"), state.beacon.has_value(), TargetType::Travel);
     button(CloseButton, Engine::tr("Close"), true, TargetType::Close);
 }
+
+// The title on a plate in the frame's art at half the panel's border, above the chart and left of the panel's top
+// (page y 12 to 45). The plate grows with the title; a title wider than the page's top shrinks.
+void renderTitlePlate(GameplayScreenRuntime &context, const ChartPainter &painter)
+{
+    constexpr float Top = 12;
+    constexpr float Height = 33;
+    constexpr float BorderScale = 0.5f;
+    // From the text to the plate's ends: the corner ornaments reach about 10 units in at the text's height.
+    constexpr float PadX = 17;
+    constexpr float MaxWidth = 600;
+    const std::string font = "Fondamento";
+    const std::string title = Engine::tr("Web of Worlds");
+    float size = 18;
+    float titleWidth = painter.width(font, size, title);
+    if (titleWidth > MaxWidth - 2 * PadX)
+    {
+        size *= (MaxWidth - 2 * PadX) / titleWidth;
+        titleWidth = painter.width(font, size, title);
+    }
+
+    const float plateWidth = titleWidth + 2 * PadX;
+    const GameplayObsidianRect plate = painter.rect(320 - plateWidth / 2, Top, plateWidth, Height);
+    GameplayUiSkin::renderPanel(context,
+        GameplayResolvedHudLayoutElement{plate.x, plate.y, plate.width, plate.height, painter.scale()}, false,
+        BorderScale);
+
+    // The line box as drawn (the font scale may snap to whole steps), centred on the plate.
+    const float lineHeight = float(context.hudFontHeight(font))
+        * GameplayObsidianPainter::fontScale(context, font, size, painter.scale()) / painter.scale();
+    painter.text(font, size, abgr(0xf0d9a8), title, 320, Top + (Height - lineHeight) / 2, 1);
+}
 }
 
 GameplayUtilitySpellPointerTarget pointerTarget(const Target &target)
@@ -736,7 +768,7 @@ void renderTab(GameplayScreenRuntime &context, int width, int height, float mous
 {
     const GameplayScreenRuntime::HudLayoutElement *pLayout = context.findHudLayoutElement("TownPortalWebButton");
 
-    if (pLayout == nullptr || !pLayout->visible)
+    if (pLayout == nullptr || !pLayout->visible || !unlocked(context))
     {
         return;
     }
@@ -750,31 +782,39 @@ void renderTab(GameplayScreenRuntime &context, int width, int height, float mous
     }
 
     const bool hovered = context.isPointerInsideResolvedElement(*resolved, mouseX, mouseY);
-    const bool open = unlocked(context);
-    const bool selected = pageShown(context);
     const std::string label = Engine::tr("Web of Worlds");
-    GameplayUiSkin::renderButton(context, "TownPortalWebButton", width, height, selected, open, &label);
+    const std::string noLabel;
+    GameplayUiSkin::renderButton(context, "TownPortalWebButton", width, height, false, true, &noLabel);
 
-    // The ember glow of a woken gate web and its glyph, in the tab's own units (its layout size).
+    // The label between the glyph and the art's right rivet (136 of its 150 pixels), at the layout's text scale or
+    // smaller where a language's name is longer.
+    const float textLeft = 17;
+    const float textRight = float(pLayout->width) * 136 / 150 - 2;
+    const float measured = context.measureHudTextWidth(pLayout->fontName, label) * pLayout->textScale;
+    GameplayScreenRuntime::HudLayoutElement labelLayout = *pLayout;
+    labelLayout.textAlignX = UiLayoutManager::TextAlignX::Center;
+    labelLayout.textPadX = (textLeft + textRight - float(pLayout->width)) / 2;
+    if (measured > textRight - textLeft)
+    {
+        labelLayout.textScale *= (textRight - textLeft) / measured;
+    }
+    context.renderLayoutLabel(labelLayout, *resolved, label);
+
+    // The ember glow of the woken gate web and its glyph, in the button's own units (its layout size).
     const GameplayResolvedHudLayoutElement page = {resolved->x, resolved->y, resolved->width, resolved->height,
         resolved->width / float(pLayout->width)};
     const ChartPainter painter(context, page);
-    const float gx = 10;
+    const float gx = 9;
     const float gy = float(pLayout->height) / 2;
-    const uint32_t glyph = !open ? abgr(0x77706a, 110) : hovered || pressed ? abgr(0xffd0a0) : abgr(0xffb06a);
-
-    if (open)
-    {
-        painter.glow(gx, gy, 9, 0xff6428, selected ? 0.55f : 0.35f);
-    }
-
+    const uint32_t glyph = hovered || pressed ? abgr(0xffd0a0) : abgr(0xffb06a);
+    painter.glow(gx, gy, 9, 0xff6428, hovered ? 0.55f : 0.35f);
     painter.ring(gx, gy, 5, glyph, 0.8f);
     painter.lines({{gx, gy - 5, gx, gy + 5}, {gx - 5, gy, gx + 5, gy}, {gx - 3.5f, gy - 3.5f, gx + 3.5f, gy + 3.5f},
                       {gx + 3.5f, gy - 3.5f, gx - 3.5f, gy + 3.5f}},
         glyph, 0.8f);
-    painter.disc(gx, gy, 1.5f, open ? abgr(0xff7a2f) : abgr(0x77706a, 110));
+    painter.disc(gx, gy, 1.5f, abgr(0xff7a2f));
 
-    // The hint: how to wake the gate web, or what it does; above the tab, kept on the screen.
+    // The hint: what the gate web does; below the button, kept on the screen.
     if (!hovered)
     {
         return;
@@ -792,7 +832,7 @@ void renderTab(GameplayScreenRuntime &context, int width, int height, float mous
     const float tipHeight = 26 + 11.5f * float(hintLines.size());
     const float tipX = std::clamp((resolved->x + resolved->width) / unit - tipWidth, 2.0f,
         float(width) / unit - tipWidth - 2);
-    const float tipY = resolved->y / unit - tipHeight - 6;
+    const float tipY = (resolved->y + resolved->height) / unit + 6;
     GameplayUiSkin::renderPanel(context, GameplayResolvedHudLayoutElement{tipX * unit, tipY * unit, tipWidth * unit,
         tipHeight * unit, unit});
     tip.text("Fondamento", 11, abgr(0xffd9a0), label, tipX + 7, tipY + 6);
@@ -825,13 +865,7 @@ void renderChart(GameplayScreenRuntime &context, const GameplayResolvedHudLayout
     renderChartNodes(context, painter, state, hovered);
     renderPanel(context, painter, state, hovered, pressed, leftPressed);
 
-    // The title plate.
-    const std::string title = Engine::tr("Web of Worlds");
-    const float titleWidth = painter.width("Fondamento", 20, title) + 46;
-    GameplayUiSkin::renderPanel(context,
-        GameplayResolvedHudLayoutElement{painter.rect(320 - titleWidth / 2, 13, 0, 0).x,
-            painter.rect(0, 13, 0, 0).y, titleWidth * painter.scale(), 31 * painter.scale(), painter.scale()});
-    painter.text("Fondamento", 20, abgr(0xf0d9a8), title, 320, 18, 1);
+    renderTitlePlate(context, painter);
 
     // The status rail: where Travel goes, or what is hovered.
     std::string rail;

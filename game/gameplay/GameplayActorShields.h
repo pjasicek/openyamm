@@ -33,8 +33,10 @@ struct GameplayActorShieldView
     // The actor's monster has a shield pool.
     bool present = false;
     bool raised = false;
-    // Current over full pool.
+    // Current over full pool, and both in points (the health bars' shield meter).
     float fraction = 0.0f;
+    float points = 0.0f;
+    float pool = 0.0f;
     // Grade colour (linear RGB) and strength.
     std::array<float, 3> color = {};
     float intensity = 1.0f;
@@ -58,8 +60,9 @@ struct GameplayActorShieldHit
     int bodyDamage = 0;
     // Points the raised shield lost to the hit.
     float shieldDamage = 0.0f;
-    // A raised shield took the hit: no hit reaction.
+    // A raised shield took the whole hit and holds: no hit reaction, no knockback, no effects of the blow.
     bool absorbed = false;
+    // The hit broke the shield; what it carried past goes to the body (bodyDamage), which reacts as usual.
     bool broke = false;
 };
 

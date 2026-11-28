@@ -354,26 +354,25 @@ ShieldHitResolution resolveMonsterShieldHit(const MonsterShieldTable &table, con
     {
         return result;
     }
+    float reachingBody = float(damage);
     if (pGrade != nullptr && profile.pool > 0 && currentShield > 0.0f)
     {
-        // Nothing passes a raised shield; what it takes beyond its remaining pool is lost, except that a cleaving hit
-        // carries half of the damage the broken shield did not need through to the body.
         const float share = std::clamp(modifiers.energyShare, 0.0f, 1.0f);
         const float rate = ((1.0f - share) * pGrade->rates[size_t(tier)]
             + share * pGrade->rates[size_t(ShieldAttackTier::KreeganEnergy)])
             * std::max(0.0f, modifiers.shieldDamageMultiplier);
         const float taken = float(damage) * rate;
-        result.absorbed = true;
-        result.shieldDamage = std::min(taken, currentShield);
-        result.broke = taken >= currentShield;
-        if (result.broke && modifiers.cleave && rate > 0.0f && !profile.energyImmune)
+        if (taken < currentShield)
         {
-            const float leftover = float(damage) - currentShield / rate;
-            result.bodyDamage = int(std::lround(std::max(0.0f, leftover) * 0.5f));
-            result.cleaved = result.bodyDamage > 0;
-            result.absorbed = !result.cleaved;
+            // The shield holds: it takes the whole hit.
+            result.absorbed = true;
+            result.shieldDamage = taken;
+            return result;
         }
-        return result;
+        // The hit breaks the shield (rate > 0 here); the damage the shield did not need goes on to the body.
+        result.broke = true;
+        result.shieldDamage = currentShield;
+        reachingBody = std::max(0.0f, float(damage) - currentShield / rate);
     }
     if (profile.energyImmune && shieldAttackTierIsEnergy(tier))
     {
@@ -381,7 +380,7 @@ ShieldHitResolution resolveMonsterShieldHit(const MonsterShieldTable &table, con
     }
     const float multiplier =
         shieldAttackTierIsEnergy(tier) ? table.exposedEnergyMultiplier() * modifiers.exposedMultiplier : 1.0f;
-    result.bodyDamage = int(std::lround(float(damage) * multiplier));
+    result.bodyDamage = int(std::lround(reachingBody * multiplier));
     return result;
 }
 

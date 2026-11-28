@@ -64,6 +64,8 @@ inline HealthBand healthBand(float fraction)
 
 std::optional<GameplayHudTextureHandle> healthMeterTexture(const GameplayScreenRuntime &context, float fraction,
     bool vertical = false);
+// The energy shield meter's fill (horizontal), in the portrait rim's cyan.
+std::optional<GameplayHudTextureHandle> shieldMeterTexture(const GameplayScreenRuntime &context);
 inline GameplayResolvedHudLayoutElement meterSegment(const GameplayResolvedHudLayoutElement &rect,
     float begin, float end, bool vertical)
 {

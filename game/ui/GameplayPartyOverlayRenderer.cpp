@@ -91,6 +91,8 @@ constexpr float ActorInspectMonsterHpFillHeight = 6.0f;
 constexpr float ActorInspectMonsterHpCapWidth = 5.0f;
 constexpr float ActorInspectMonsterHpTopOffsetY = 32.0f;
 constexpr float ActorInspectMonsterHpFillOffsetY = 34.0f;
+// An energy shield's meter takes the health bar's place and pushes it down.
+constexpr float ActorInspectMonsterShieldBarHeight = 6.0f;
 constexpr float Pi = 3.14159265358979323846f;
 
 struct PointerRenderInput
@@ -5352,18 +5354,18 @@ void GameplayPartyOverlayRenderer::renderUtilitySpellOverlay(GameplayScreenRunti
             context.renderLayoutLabel(*pDoorNameLayout, nameResolved, Engine::localize(destination.label));
         }
 
-        // Every continent this installation has towns on; Dimension Door's single map has no buttons. With the Web of
-        // Worlds (always the last page) the row is the compact one and the Web has its own tab.
+        // Every continent this installation has towns on; Dimension Door's single map has no buttons. The Web of
+        // Worlds (always the last page) has its own button on the page's corner, once a planet is unlocked.
         const std::vector<GameplayTownPortalContinent> &continents = context.townPortalContinents();
         const bool webTab = GameplayWebOfWorlds::hasPage(context);
         const size_t continentButtons = continents.size() - (webTab ? 1 : 0);
 
-        for (size_t index = 0; continents.size() > 1 && index < continentButtons; ++index)
+        for (size_t index = 0; (continentButtons > 1 || webTab) && index < continentButtons; ++index)
         {
             const std::string label = Engine::localize(continents[index].label);
             GameplayUiSkin::renderButton(
                 context,
-                townPortalContinentButtonId(index, webTab),
+                townPortalContinentButtonId(index),
                 width,
                 height,
                 index == context.townPortalContinentIndex(),
@@ -12079,7 +12081,10 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
     const size_t extraSpellLines = visualLineCountForLayout("ActorInspectSpellValue", spellRows) - 1;
     // The effects box holds four lines before the panel grows.
     const size_t effectLines = visualLineCountForLayout("ActorInspectEffectsBody", effectRows);
-    const size_t extraRightLines = extraAttackLines + extraDamageLines + extraSpellLines + (showsLevel ? 1 : 0);
+    // An energy shield takes a row under the hit points and a meter above the health bar.
+    const GameplayActorShieldView &shield = runtimeActorState.shield;
+    const size_t extraRightLines = extraAttackLines + extraDamageLines + extraSpellLines + (showsLevel ? 1 : 0)
+        + (shield.present ? 1 : 0);
     const size_t extraLeftLines = effectLines > 4 ? effectLines - 4 : 0;
     const float rootHeight =
         (pRootLayout->height + static_cast<float>(std::max(extraRightLines, extraLeftLines)) * compactStatLineAdvance)
@@ -12267,8 +12272,9 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
         const float fillHeight = std::round(ActorInspectMonsterHpFillHeight * popupScale);
         const float capWidth = std::round(ActorInspectMonsterHpCapWidth * popupScale);
         const float barX = std::round(rootRect.x + (rootRect.width - barWidth) * 0.5f);
-        const float barY = std::round(rootRect.y + ActorInspectMonsterHpTopOffsetY * popupScale);
-        const float fillY = std::round(rootRect.y + ActorInspectMonsterHpFillOffsetY * popupScale);
+        const float shieldDrop = shield.present ? ActorInspectMonsterShieldBarHeight + 1.0f : 0.0f;
+        const float barY = std::round(rootRect.y + (ActorInspectMonsterHpTopOffsetY + shieldDrop) * popupScale);
+        const float fillY = std::round(rootRect.y + (ActorInspectMonsterHpFillOffsetY + shieldDrop) * popupScale);
         const float barU1 = barLength / ActorInspectMonsterHpBarMaxWidth;
         const float fillU1 = filledLength / ActorInspectMonsterHpBarMaxWidth;
         const std::optional<GameplayScreenRuntime::HudTextureHandle> backgroundBarTexture =
@@ -12316,6 +12322,25 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
         if (rightCapTexture)
         {
             context.submitHudTexturedQuad(*rightCapTexture, barX + barWidth, barY, capWidth, barHeight);
+        }
+
+        // The energy shield's meter above the health bar, as long and in the portrait rim's cyan: its points as a
+        // share of the pool.
+        if (shield.present)
+        {
+            const float meterY = std::round(rootRect.y + ActorInspectMonsterHpTopOffsetY * popupScale);
+            const float meterHeight = std::round(ActorInspectMonsterShieldBarHeight * popupScale);
+            const float inset = std::max(1.0f, std::round(popupScale));
+            submitSolidQuad(barX - inset, meterY, barWidth + 2 * inset, meterHeight, makeAbgrColor(107, 90, 62, 255));
+            submitSolidQuad(barX, meterY + inset, barWidth, meterHeight - 2 * inset, makeAbgrColor(16, 26, 34, 240));
+            const std::optional<GameplayScreenRuntime::HudTextureHandle> charge =
+                GameplayUiSkin::shieldMeterTexture(context);
+
+            if (charge && shield.fraction > 0.0f)
+            {
+                context.submitHudTexturedQuad(*charge, barX, meterY + inset,
+                    std::max(1.0f, std::round(barWidth * shield.fraction)), meterHeight - 2 * inset);
+            }
         }
     }
 
@@ -12449,7 +12474,9 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
             return std::max(dynamicStatLineAdvance, lineOffset);
         };
 
-    const float levelOffset = showsLevel ? dynamicStatLineAdvance : 0.0f;
+    // The shield's row takes the line under the hit points; the rows below move down by it.
+    const float shieldOffset = shield.present ? dynamicStatLineAdvance : 0.0f;
+    const float levelOffset = shieldOffset + (showsLevel ? dynamicStatLineAdvance : 0.0f);
 
     for (const char *pLabelId : {
              "ActorInspectHitPointsLabel",
@@ -12482,10 +12509,18 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
 
     renderTextForLayout("ActorInspectHitPointsValue", hitPointsText);
 
+    if (shield.present)
+    {
+        renderTextForLayout("ActorInspectArmorClassLabel", Engine::tr("Shield"));
+        renderTextForLayout("ActorInspectArmorClassValue", reveal.hitPointsAndArmorClass
+                ? std::to_string(int(std::ceil(shield.points))) + " / " + std::to_string(int(std::lround(shield.pool)))
+                : unknownValueText);
+    }
+
     if (showsLevel)
     {
-        renderTextForLayout("ActorInspectArmorClassLabel", Engine::tr("Level"));
-        renderTextForLayout("ActorInspectArmorClassValue", std::to_string(rulesNumbers->level));
+        renderTextForLayout("ActorInspectArmorClassLabel", Engine::tr("Level"), shieldOffset);
+        renderTextForLayout("ActorInspectArmorClassValue", std::to_string(rulesNumbers->level), shieldOffset);
     }
 
     if (const GameplayScreenRuntime::HudLayoutElement *pArmorClassLabel =

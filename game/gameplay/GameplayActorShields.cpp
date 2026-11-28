@@ -339,7 +339,7 @@ GameplayActorShieldHit GameplayActorShields::applyHit(
     {
         entry.secondsSinceDamage = 0.0f;
     }
-    if (!resolution.absorbed && !resolution.cleaved)
+    if (!resolution.absorbed && !resolution.broke)
     {
         return result;
     }
@@ -437,6 +437,8 @@ void GameplayActorShields::view(size_t actorIndex, GameplayActorShieldView &view
     view.present = true;
     view.raised = entry.current > 0.0f;
     view.fraction = std::clamp(entry.current / std::max(entry.pool, 1.0f), 0.0f, 1.0f);
+    view.points = entry.current;
+    view.pool = entry.pool;
     if (const ShieldGradeDefinition *pGrade = m_pTable->grade(profile))
     {
         view.color = pGrade->color;

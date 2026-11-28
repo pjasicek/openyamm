@@ -2956,11 +2956,10 @@ CharacterAttackProfile GameMechanics::buildBaseCharacterAttackProfile(
     }
     if (energyBlade)
     {
-        // Expert: +25 % to shields; Master: shield cleave.
+        // Expert: +25 % to shields.
         const SkillMastery bladesMastery = skillMastery(character, "EnergyBlades");
         profile.meleeShieldModifiers.shieldDamageMultiplier =
             techWeaponShieldDamageMultiplier(*equippedItems.pMainHand, bladesMastery, meleeModPercent);
-        profile.meleeShieldModifiers.cleave = bladesMastery >= SkillMastery::Master;
     }
     CharacterAttackMode rangedRecoveryMode = CharacterAttackMode::Bow;
 

@@ -131,7 +131,7 @@ TEST_CASE("energy shield table loads grades, sounds and monsters within the worl
         "schema: openyamm.shields.v1\nmonsters: {10010: {shield: 5, grade: Heavy}}\n", "hesper", 10000, 10999, error));
 }
 
-TEST_CASE("energy shield hits follow the grade rate table, lose overflow and expose the body to energy")
+TEST_CASE("energy shield hits follow the grade rate table, carry overflow to the body and expose it to energy")
 {
     const MonsterShieldTable table = loadShields();
     const MonsterShieldProfile &trooper = *table.find(10010);
@@ -157,10 +157,19 @@ TEST_CASE("energy shield hits follow the grade rate table, lose overflow and exp
     CHECK(resolveMonsterShieldHit(table, noble, 4000.0f, 300, ShieldAttackTier::KreeganEnergy).shieldDamage
         == doctest::Approx(300.0f));
 
-    // Breaking: what is beyond the remaining pool is lost, the body still takes nothing.
+    // Breaking: the shield takes what it holds and the rest of the hit goes on to the body, as to an exposed one
+    // (energy x1.5 here). A physical hit at half rate needs 80 for a 40-point shield; the other 420 reach the body.
     hit = resolveMonsterShieldHit(table, trooper, 40.0f, 500, ShieldAttackTier::KreeganEnergy);
     CHECK(hit.broke);
+    CHECK_FALSE(hit.absorbed);
     CHECK(hit.shieldDamage == doctest::Approx(40.0f));
+    CHECK(hit.bodyDamage == 690);
+    hit = resolveMonsterShieldHit(table, trooper, 40.0f, 500, ShieldAttackTier::Physical);
+    CHECK(hit.broke);
+    CHECK(hit.bodyDamage == 420);
+    // A hit that only just breaks it leaves nothing for the body.
+    hit = resolveMonsterShieldHit(table, trooper, 40.0f, 40, ShieldAttackTier::ClassicBlaster);
+    CHECK(hit.broke);
     CHECK(hit.bodyDamage == 0);
 
     // Down: energy x1.5 on the exposed body, physical and spells unchanged.
@@ -174,7 +183,46 @@ TEST_CASE("energy shield hits follow the grade rate table, lose overflow and exp
     CHECK(hit.bodyDamage == 41);
 }
 
-TEST_CASE("tech weapon perks: more damage to shields, more on exposed bodies, and a cleave through a breaking shield")
+TEST_CASE("flat energy shields: every tier at 1.0, the exposed body at 1.0, the shield an extra health pool")
+{
+    // Hesper's data since 2026-11-27: one rate for every tier, no exposed bonus; a Ward takes nothing.
+    MonsterShieldTable table;
+    std::string error;
+    REQUIRE_MESSAGE(table.loadWorldYaml(R"(schema: openyamm.shields.v1
+rules: {exposed_energy_multiplier: 1.0}
+grades:
+  Standard: {rates: {physical: 1.0, classic_blaster: 1.0, kreegan_energy: 1.0, spell: 1.0}}
+  Ward: {rates: {physical: 0.0, classic_blaster: 0.0, kreegan_energy: 0.0, spell: 0.0}}
+monsters:
+  10161: {shield: 900, grade: Standard}
+  10049: {shield: 874, grade: Ward}
+)", "hesper", 10000, 10999, error), error);
+    const MonsterShieldProfile &lancer = *table.find(10161);
+    for (const ShieldAttackTier tier : {ShieldAttackTier::Physical, ShieldAttackTier::ClassicBlaster,
+             ShieldAttackTier::KreeganEnergy, ShieldAttackTier::Spell})
+    {
+        CAPTURE(shieldAttackTierName(tier));
+        ShieldHitResolution hit = resolveMonsterShieldHit(table, lancer, 900.0f, 300, tier);
+        CHECK(hit.absorbed);
+        CHECK(hit.shieldDamage == doctest::Approx(300.0f));
+        CHECK(hit.bodyDamage == 0);
+        // 600 left: a 1000 hit takes them and 400 reach the body.
+        hit = resolveMonsterShieldHit(table, lancer, 600.0f, 1000, tier);
+        CHECK(hit.broke);
+        CHECK(hit.shieldDamage == doctest::Approx(600.0f));
+        CHECK(hit.bodyDamage == 400);
+        CHECK(resolveMonsterShieldHit(table, lancer, 0.0f, 250, tier).bodyDamage == 250);
+    }
+
+    // A Ward holds against everything until its mechanic drops it.
+    const ShieldHitResolution ward =
+        resolveMonsterShieldHit(table, *table.find(10049), 874.0f, 100000, ShieldAttackTier::Spell);
+    CHECK(ward.absorbed);
+    CHECK_FALSE(ward.broke);
+    CHECK(ward.bodyDamage == 0);
+}
+
+TEST_CASE("tech weapon perks: more damage to shields and more on exposed bodies")
 {
     const MonsterShieldTable table = loadShields();
     const MonsterShieldProfile &trooper = *table.find(10010);
@@ -186,6 +234,12 @@ TEST_CASE("tech weapon perks: more damage to shields, more on exposed bodies, an
         modifiers);
     CHECK(hit.shieldDamage == doctest::Approx(125.0f));
     CHECK(hit.bodyDamage == 0);
+    // Physical at half rate x2.5 takes 1.25 shield points per point of damage: 80 of a 100 hit break a 100-point
+    // shield and the other 20 reach the body.
+    modifiers.shieldDamageMultiplier = 2.5f;
+    hit = resolveMonsterShieldHit(table, trooper, 100.0f, 100, ShieldAttackTier::Physical, modifiers);
+    CHECK(hit.broke);
+    CHECK(hit.bodyDamage == 20);
 
     // +20 % on an exposed body: x1.5 x1.2.
     modifiers = {};
@@ -193,21 +247,6 @@ TEST_CASE("tech weapon perks: more damage to shields, more on exposed bodies, an
     CHECK(resolveMonsterShieldHit(table, trooper, 0.0f, 100, ShieldAttackTier::KreeganEnergy, modifiers).bodyDamage
         == 180);
     CHECK(resolveMonsterShieldHit(table, trooper, 0.0f, 100, ShieldAttackTier::Physical, modifiers).bodyDamage == 100);
-
-    // Cleave: a 500 Physical hit breaks a 40-point Light shield with 80 of it (half rate); half the other 420 reach the
-    // body, which reacts. Without breaking, or without cleave, nothing reaches it.
-    modifiers = {};
-    modifiers.cleave = true;
-    hit = resolveMonsterShieldHit(table, trooper, 40.0f, 500, ShieldAttackTier::Physical, modifiers);
-    CHECK(hit.broke);
-    CHECK(hit.cleaved);
-    CHECK_FALSE(hit.absorbed);
-    CHECK(hit.shieldDamage == doctest::Approx(40.0f));
-    CHECK(hit.bodyDamage == 210);
-    hit = resolveMonsterShieldHit(table, trooper, 1000.0f, 500, ShieldAttackTier::Physical, modifiers);
-    CHECK_FALSE(hit.cleaved);
-    CHECK(hit.bodyDamage == 0);
-    CHECK(resolveMonsterShieldHit(table, trooper, 40.0f, 500, ShieldAttackTier::Physical).bodyDamage == 0);
 }
 
 TEST_CASE("energy shield regeneration waits for its delay without damage, then fills at its rate")
@@ -257,10 +296,12 @@ TEST_CASE("actor energy shields absorb, break with a sound, stay down for the de
     CHECK(view.hits[0][3] == doctest::Approx(0.0f));
     CHECK(view.hits[0][0] == doctest::Approx(10.0f));
 
+    // 850 left: a 2000 energy hit breaks it and carries 1150 on to the body (x1.5 as exposed).
     hit = shields.applyHit(0, 10010, 2000, ShieldAttackTier::KreeganEnergy, &impact);
-    CHECK(hit.absorbed);
+    CHECK_FALSE(hit.absorbed);
     CHECK(hit.broke);
-    CHECK(hit.bodyDamage == 0);
+    CHECK(hit.shieldDamage == doctest::Approx(850.0f));
+    CHECK(hit.bodyDamage == 1725);
     shields.view(0, view);
     CHECK_FALSE(view.raised);
     CHECK(view.breakSerial == 1);

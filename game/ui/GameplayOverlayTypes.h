@@ -445,11 +445,10 @@ inline constexpr const char *WebOfWorldsTownPortalGroupName = "WebOfWorlds";
 
 // The Town Portal screen's continent buttons, `TownPortalContinentButton1`, `...2` and on in town_portal.yml, one per
 // continent in GameplayUiRuntime's order, as many as the layout has; a continent with no unlocked town shows its map
-// with nothing to choose.
-// The Web of Worlds layout uses TownPortalCompactButton1, TownPortalCompactButton2, etc. beside TownPortalWebButton.
-inline std::string townPortalContinentButtonId(size_t slot, bool compact = false)
+// with nothing to choose. The Web of Worlds has its own button, TownPortalWebButton, on the page's top-right corner.
+inline std::string townPortalContinentButtonId(size_t slot)
 {
-    return (compact ? "TownPortalCompactButton" : "TownPortalContinentButton") + std::to_string(slot + 1);
+    return "TownPortalContinentButton" + std::to_string(slot + 1);
 }
 
 enum class GameplayUtilitySpellPointerTargetType

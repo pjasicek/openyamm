@@ -22013,7 +22013,7 @@ bool IndoorWorldRuntime::applyPartyAttackMeleeDamage(
     }
 
     wakeIndoorActorNeighbours(actorIndex);
-    return actor.hp != previousHp || shieldHit.absorbed;
+    return actor.hp != previousHp || shieldHit.absorbed || shieldHit.broke;
 }
 
 bool IndoorWorldRuntime::applyPartyAttackMeleeDamage(
@@ -22202,10 +22202,13 @@ void IndoorWorldRuntime::applyPartyAttackMeleeEffects(
     const MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
     const MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
 
+    // A raised energy shield took the whole blow: its stun, paralysis and other effects never reach the body (a blow
+    // that broke the shield does).
     if (actor.hp <= 0
         || aiState.motionState == ActorAiMotionState::Dying
         || aiState.motionState == ActorAiMotionState::Dead
-        || !actor.mm9CanReceiveDamage)
+        || !actor.mm9CanReceiveDamage
+        || m_actorShields.shieldPoints(actorIndex) > 0.0f)
     {
         return;
     }

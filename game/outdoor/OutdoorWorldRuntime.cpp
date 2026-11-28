@@ -20910,11 +20910,14 @@ void OutdoorWorldRuntime::applyPartyAttackMeleeEffects(
 
     MapActorState &actor = m_mapActors[actorIndex];
 
+    // A raised energy shield took the whole blow: its stun, paralysis and other effects never reach the body (a blow
+    // that broke the shield does).
     if (actor.currentHp <= 0
         || actor.aiState == ActorAiState::Dying
         || actor.aiState == ActorAiState::Dead
         || actor.isDead
-        || (actor.usesMm9ActorRules && !actor.canReceiveDamage))
+        || (actor.usesMm9ActorRules && !actor.canReceiveDamage)
+        || m_actorShields.shieldPoints(actorIndex) > 0.0f)
     {
         return;
     }

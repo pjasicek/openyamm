@@ -920,7 +920,7 @@ void GameplayPartyOverlayInputController::handleUtilitySpellOverlayInput(
                 const bool webTab = GameplayWebOfWorlds::hasPage(context);
                 const size_t continentCount = context.townPortalContinents().size() - (webTab ? 1 : 0);
 
-                if (webTab)
+                if (webTab && GameplayWebOfWorlds::unlocked(context))
                 {
                     const GameplayScreenRuntime::HudLayoutElement *pWebLayout =
                         context.findHudLayoutElement("TownPortalWebButton");
@@ -937,7 +937,7 @@ void GameplayPartyOverlayInputController::handleUtilitySpellOverlayInput(
 
                 for (size_t index = 0; (continentCount > 1 || webTab) && index < continentCount; ++index)
                 {
-                    const std::string buttonId = townPortalContinentButtonId(index, webTab);
+                    const std::string buttonId = townPortalContinentButtonId(index);
                     const GameplayScreenRuntime::HudLayoutElement *pButtonLayout =
                         context.findHudLayoutElement(buttonId);
 

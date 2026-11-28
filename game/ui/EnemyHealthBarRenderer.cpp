@@ -2,6 +2,7 @@
 
 #include "engine/Utf8Text.h"
 #include "game/gameplay/ActorNameText.h"
+#include "game/gameplay/GameplayActorShields.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/party/Party.h"
 #include "game/rules/GameRules.h"
@@ -271,6 +272,68 @@ void EnemyHealthBarRenderer::render(const GameplayScreenRuntime &context, const 
     {
         quad(fill->textureHandle, innerX, -innerHeight * 0.5f, innerWidth * ratio, innerHeight);
     }
+    // The energy shield (worlds with shields only): a thinner meter just above the bar, its points as a share of the
+    // pool; its drain trail as the bar's, a bright edge while it regenerates, an empty trough while it is down and a
+    // white flash as it breaks.
+    GameplayActorShieldView shield;
+    if (const GameplayActorShields *pShields = context.worldRuntime()->actorShields();
+        pShields != nullptr && pShields->active())
+    {
+        pShields->view(actorIndex, shield);
+    }
+    float shieldLift = 0.0f;
+    if (shield.present)
+    {
+        const float rim = std::max(0.6f * scale, 0.75f);
+        const float meterHeight = 4.5f * scale;
+        const float meterBottom = -barHeight * 0.5f - 0.6f * scale;
+        const float meterTop = meterBottom - meterHeight;
+        const float fillX = innerX + rim;
+        const float fillWidth = innerWidth - 2 * rim;
+        const float fillY = meterTop + rim;
+        const float fillHeight = meterHeight - 2 * rim;
+        shieldLift = meterHeight + 0.6f * scale;
+        const CombatActorHealthBarRuntime::ShieldMeterReading reading =
+            history.observeShield(actorIndex, shield.fraction);
+        const std::optional<GameplayHudTextureHandle> edge =
+            ui.ensureSolidHudTextureLoaded("__enemy_shield_edge__", 0xff3e5a6bu);
+        const std::optional<GameplayHudTextureHandle> trough =
+            ui.ensureSolidHudTextureLoaded("__enemy_shield_trough__", 0xf0221a10u);
+        const std::optional<GameplayHudTextureHandle> trail =
+            ui.ensureSolidHudTextureLoaded("__enemy_shield_trail__", 0xd0fff8d8u);
+        const std::optional<GameplayHudTextureHandle> charge = GameplayUiSkin::shieldMeterTexture(context);
+        const std::optional<GameplayHudTextureHandle> white =
+            ui.ensureSolidHudTextureLoaded("__enemy_shield_white__", 0xffffffffu);
+        if (edge)
+        {
+            quad(edge->textureHandle, innerX, meterTop, innerWidth, meterHeight);
+        }
+        if (trough)
+        {
+            quad(trough->textureHandle, fillX, fillY, fillWidth, fillHeight);
+        }
+        if (trail && reading.trail > shield.fraction)
+        {
+            quad(trail->textureHandle, fillX + fillWidth * shield.fraction, fillY,
+                fillWidth * (reading.trail - shield.fraction), fillHeight);
+        }
+        if (charge && shield.fraction > 0.0f)
+        {
+            quad(charge->textureHandle, fillX, fillY, fillWidth * shield.fraction, fillHeight);
+        }
+        if (white && reading.filling && shield.fraction < 1.0f)
+        {
+            const float tick = std::max(1.2f * scale, 1.0f);
+            quad(white->textureHandle, fillX + std::max(0.0f, fillWidth * shield.fraction - tick), fillY, tick,
+                fillHeight);
+        }
+        if (white && !shield.raised && shield.secondsSinceBreak >= 0.0f && shield.secondsSinceBreak < 0.6f)
+        {
+            const uint32_t alpha = uint32_t(230.0f * (1.0f - shield.secondsSinceBreak / 0.6f));
+            quad(white->textureHandle, innerX, meterTop, innerWidth, meterHeight, 0, 0, 1, 1,
+                (alpha << 24) | 0x00ffffffu);
+        }
+    }
     if (focused)
     {
         const std::optional<GameplayHudTextureHandle> rim =
@@ -284,7 +347,8 @@ void EnemyHealthBarRenderer::render(const GameplayScreenRuntime &context, const 
             ui.ensureHudTextureLoaded("obsidian_hud_selection_diamond");
         if (diamond)
         {
-            quad(diamond->textureHandle, -3.5f * scale, -barHeight * 0.5f - 3.5f * scale, 7 * scale, 7 * scale);
+            quad(diamond->textureHandle, -3.5f * scale, -barHeight * 0.5f - shieldLift - 3.5f * scale, 7 * scale,
+                7 * scale);
         }
     }
     // The badges: the rules' (MAW: a boss's skull left of the bar, its affix right of it), else a boss's skull.
@@ -412,7 +476,8 @@ void EnemyHealthBarRenderer::render(const GameplayScreenRuntime &context, const 
                 flush();
                 filterProfile = pFont->smooth ? TextureFilterProfile::SmoothText : TextureFilterProfile::Text;
                 const float textX = -ui.measureHudTextWidth(*font, label) * fontScale * 0.5f;
-                const float textY = -barHeight * 0.5f - pFont->fontHeight * fontScale - 1.5f * textScale;
+                const float textY =
+                    -barHeight * 0.5f - shieldLift - pFont->fontHeight * fontScale - 1.5f * textScale;
                 const auto addGlyph = [&](bgfx::TextureHandle texture, float x, float y, float w, float h,
                                           float u0, float v0, float u1, float v1, TextureFilterProfile,
                                           uint32_t tintAbgr)

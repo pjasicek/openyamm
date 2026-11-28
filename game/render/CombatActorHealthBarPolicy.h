@@ -209,6 +209,31 @@ public:
         return std::clamp(trailHp(actor) / float(actor.maxHp), currentRatio, 1.0f);
     }
 
+    // The energy shield meter (fraction of the pool): where its drain trail ends, as the HP trail, and whether it is
+    // filling now (regeneration) for its bright edge.
+    struct ShieldMeterReading
+    {
+        float trail = 0.0f;
+        bool filling = false;
+    };
+    ShieldMeterReading observeShield(size_t actorIndex, float fraction)
+    {
+        Actor &actor = m_actors[actorIndex];
+        if (actor.shield >= 0.0f && fraction < actor.shield)
+        {
+            actor.shieldFrom = shieldTrail(actor);
+            actor.shieldDrainTime = m_time;
+        }
+        else if (actor.shield < 0.0f || fraction > actor.shield)
+        {
+            actor.shieldFillTime = actor.shield >= 0.0f ? m_time : actor.shieldFillTime;
+            actor.shieldFrom = fraction;
+        }
+        actor.shield = fraction;
+        actor.observed = m_time;
+        return {std::clamp(shieldTrail(actor), fraction, 1.0f), m_time - actor.shieldFillTime < 0.2};
+    }
+
     // The share of an effect's duration already spent, for its icon's sweep. The actors keep only the time left, so
     // the duration is the most seen since the effect began; a recast that adds time starts it again. Called every
     // frame the bar is drawn for every slot, active or not, so an effect that ends is forgotten.
@@ -245,11 +270,22 @@ private:
         double combatUntil = 0;
         std::array<float, EffectSlotCount> effectDurations = {};
         std::array<float, EffectSlotCount> effectRemaining = {};
+        // The shield meter's last fraction (negative: not seen yet), its trail start and when it last fell or rose.
+        float shield = -1.0f;
+        float shieldFrom = 0.0f;
+        double shieldDrainTime = 0;
+        double shieldFillTime = -100;
     };
     float trailHp(const Actor &actor) const
     {
         const float drain = std::clamp(float(m_time - actor.damageTime - 0.1) / 0.3f, 0.0f, 1.0f);
         return float(actor.hp) + std::max(0.0f, actor.damageFrom - float(actor.hp)) * (1.0f - drain);
+    }
+    // Held a little longer than the HP trail: the shield meter is thinner.
+    float shieldTrail(const Actor &actor) const
+    {
+        const float drain = std::clamp(float(m_time - actor.shieldDrainTime - 0.25) / 0.5f, 0.0f, 1.0f);
+        return actor.shield + std::max(0.0f, actor.shieldFrom - actor.shield) * (1.0f - drain);
     }
 
     std::unordered_map<size_t, Actor> m_actors;

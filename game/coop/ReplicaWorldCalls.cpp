@@ -70,7 +70,6 @@ void writeShieldModifiers(Engine::ByteWriter &writer, const ShieldHitModifiers &
 {
     writer.f32(modifiers.shieldDamageMultiplier);
     writer.f32(modifiers.exposedMultiplier);
-    writer.boolean(modifiers.cleave);
     writer.f32(modifiers.energyShare);
 }
 
@@ -93,7 +92,6 @@ ShieldHitModifiers readShieldModifiers(Engine::ByteReader &reader)
     ShieldHitModifiers modifiers;
     modifiers.shieldDamageMultiplier = readFinite(reader);
     modifiers.exposedMultiplier = readFinite(reader);
-    modifiers.cleave = reader.boolean();
     modifiers.energyShare = readFinite(reader);
     return modifiers;
 }

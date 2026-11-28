@@ -49,7 +49,8 @@ void greetOnFirstOpen(GameplayScreenRuntime &context);
 // English hint for the tooltip or status bar. Each localizes it at its display boundary.
 std::string tabHint(const GameplayScreenRuntime &context);
 
-// The tab beside the continent buttons (`TownPortalWebButton`), and its hint above it while hovered.
+// The button on the Town Portal page's top-right corner (`TownPortalWebButton`), shown once a planet is unlocked, and
+// its hint below it while hovered.
 void renderTab(GameplayScreenRuntime &context, int width, int height, float mouseX, float mouseY, bool pressed);
 // The chart over the Town Portal page.
 void renderChart(GameplayScreenRuntime &context, const GameplayResolvedHudLayoutElement &page, float mouseX,

@@ -17,16 +17,16 @@ constexpr std::array<std::array<uint32_t, 3>, 3> HealthColors = {{
     {{0xead28c, 0xc7a557, 0x766031}},
     {{0xe99682, 0xc9685e, 0x76362d}}
 }};
+// The energy shield's cyan, as the portrait rim (ArcMaterial::Shield) draws it.
+constexpr std::array<uint32_t, 3> ShieldColors = {{0xa8f3ff, 0x4ad2f0, 0x166a8a}};
 }
 
-std::optional<GameplayHudTextureHandle> healthMeterTexture(const GameplayScreenRuntime &context, float fraction, bool vertical)
+namespace
 {
-    // A shaded native gradient stays crisp at any HUD scale and is uploaded only once per colour band.
-    constexpr std::array<const char *, 3> Names = {{
-        "__obsidian_hp_green__", "__obsidian_hp_yellow__", "__obsidian_hp_red__"
-    }};
-    const size_t band = size_t(healthBand(fraction));
-    const std::string name = std::string(Names[band]) + (vertical ? "vertical" : "");
+// A meter's fill: a shaded native gradient across its thickness, crisp at any HUD scale and uploaded once per name.
+std::optional<GameplayHudTextureHandle> meterGradientTexture(const GameplayScreenRuntime &context,
+    const std::string &name, const std::array<uint32_t, 3> &colors, bool vertical)
+{
     const char *pSignature = "shaded-hp-2129";
     GameplayUiRuntime &runtime = context.gameplayUiRuntime();
     const std::optional<GameplayHudTextureHandle> cached = runtime.findCachedDynamicHudTexture(name, pSignature);
@@ -43,8 +43,8 @@ std::optional<GameplayHudTextureHandle> healthMeterTexture(const GameplayScreenR
         const float t = stop == 0 ? phase / 0.3f : (phase - 0.3f) / 0.7f;
         for (int channel = 0; channel < 3; ++channel)
         {
-            const uint8_t from = (HealthColors[band][stop] >> (channel * 8)) & 0xff;
-            const uint8_t to = (HealthColors[band][stop + 1] >> (channel * 8)) & 0xff;
+            const uint8_t from = (colors[stop] >> (channel * 8)) & 0xff;
+            const uint8_t to = (colors[stop + 1] >> (channel * 8)) & 0xff;
             pixels[y * 4 + channel] = static_cast<uint8_t>(from + (to - from) * t);
         }
         pixels[y * 4 + 3] = 255;
@@ -56,6 +56,23 @@ std::optional<GameplayHudTextureHandle> healthMeterTexture(const GameplayScreenR
         runtime.setDynamicHudTextureContentSignature(name, pSignature);
     }
     return texture;
+}
+}
+
+std::optional<GameplayHudTextureHandle> healthMeterTexture(const GameplayScreenRuntime &context, float fraction,
+    bool vertical)
+{
+    constexpr std::array<const char *, 3> Names = {{
+        "__obsidian_hp_green__", "__obsidian_hp_yellow__", "__obsidian_hp_red__"
+    }};
+    const size_t band = size_t(healthBand(fraction));
+    return meterGradientTexture(context, std::string(Names[band]) + (vertical ? "vertical" : ""), HealthColors[band],
+        vertical);
+}
+
+std::optional<GameplayHudTextureHandle> shieldMeterTexture(const GameplayScreenRuntime &context)
+{
+    return meterGradientTexture(context, "__obsidian_shield_meter__", ShieldColors, false);
 }
 
 void renderArc(GameplayScreenRuntime &context, const GameplayResolvedHudLayoutElement &rect,
@@ -69,7 +86,7 @@ void renderArc(GameplayScreenRuntime &context, const GameplayResolvedHudLayoutEl
         {{0xc2ad80, 0x938666, 0x665b44}},
         {{0xffedbc, 0xf0dca3, 0xc6af77}},
         {{0xf2d8ad, 0xe4c793, 0xa88651}},
-        {{0xa8f3ff, 0x4ad2f0, 0x166a8a}},
+        ShieldColors,
         {{0x243a4a, 0x1a2934, 0x101a22}},
         {{0xffffff, 0xd8f8ff, 0x90dcf0}},
         {{0xf07a66, 0xc23a2e, 0x6a1a16}},
