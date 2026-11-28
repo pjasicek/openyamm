@@ -506,6 +506,11 @@ struct LoweredDestructible
     double effectScale = 1.0;
     int destroyedEvent = 0;
     int damagedEvent = 0;
+    // Right-click inspect (`title`, `description`) and `wards` (the actor group whose ward it holds up, its beam).
+    std::string title;
+    std::string description;
+    int wardGroup = 0;
+    std::string wardBeam;
 };
 
 // objects.yml `water` (S6): one of the scene's water volumes, one upright prism.

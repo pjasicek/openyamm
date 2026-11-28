@@ -7000,6 +7000,8 @@ private:
                 placed.height = height;
                 placed.radius = radius;
                 placed.moveSpeed = speed;
+                placed.flies = pRow->size() > 9 && (*pRow)[9].find_first_of("Yy") == (*pRow)[9].find_first_not_of(' ')
+                    && (*pRow)[9].find_first_of("Yy") != std::string::npos;
                 m_things.actors.push_back(placed);
             }
         }

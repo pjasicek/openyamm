@@ -8735,10 +8735,11 @@ std::set<std::string> outdoorTextureNames(const std::filesystem::path &assetRoot
         error.clear();
     }
 
-    // Liquids (engine/liquids/liquids.yml): a face that names one has no picture, the game draws the liquid.
+    // Liquids (engine/liquids/liquids.yml and the world's own): a face that names one has no picture, the game draws
+    // the liquid.
     std::string liquids;
 
-    if (!names.empty() && readTextFile(assetRoot / "engine" / "liquids" / "liquids.yml", liquids))
+    if (!names.empty() && readLiquidTable(assetRoot, world, liquids))
     {
         size_t at = 0;
 

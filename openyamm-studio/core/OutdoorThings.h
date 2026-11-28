@@ -86,6 +86,8 @@ struct OutdoorActorPlan
     int height = 0;
     int radius = 0;
     int moveSpeed = 0;
+    // The monster flies (monster_data.txt Fly): the game collides a flyer at its own radius, a walker at 40.
+    bool flies = false;
 };
 
 struct OutdoorThings

@@ -756,6 +756,7 @@
     "Add",
     "AddFollowerNpc",
     "AddMm9Hireling",
+    "AddMonsterLoot",
     "AdvanceGameMinutes",
     "AimDecoration",
     "ApplyLichTransformation",

@@ -3,6 +3,7 @@
 
 #include "core/CanonicalYaml.h"
 #include "core/Coplanar.h"
+#include "core/CoreMath.h"
 #include "core/Json.h"
 #include "core/MapLoad.h"
 #include "core/MonsterRelations.h"
@@ -273,6 +274,454 @@ std::string modelThroughBody(
     }
 
     return {};
+}
+
+// A model's faces that stop a body, for the test whether a monster stands in a solid (lane SP, 2026-11-27).
+struct SolidFace
+{
+    std::vector<std::array<double, 3>> points;
+    std::array<double, 3> normal = {};
+    double offset = 0.0;
+    std::array<double, 3> low = {};
+    std::array<double, 3> high = {};
+};
+
+struct BodySolid
+{
+    std::string name;
+    // A decoration's collision model (`collision:<id>`): a closed solid, which a body's middle can lie inside. The
+    // drawn structures may be stood under (a porch, a lair's canopy), so only their walls count.
+    bool shell = false;
+    std::vector<SolidFace> faces;
+    std::array<double, 3> low = {};
+    std::array<double, 3> high = {};
+    // A decoration's collision cylinder instead of faces (decoration_data.txt Radius and Height, about its foot):
+    // `low` is its foot, cylinderRadius its radius, high[2] its top.
+    double cylinderRadius = 0.0;
+};
+
+using BodyCylinder = BodySolid;
+
+// The decorations that collide as upright cylinders (decoration_data.txt Radius over 0), those placed by the sketch
+// that start shown and the scatter, from the table's text.
+std::vector<BodyCylinder> decorationCylinders(const std::string &table,
+    const std::vector<OutdoorPlacedDecoration> &placed, const std::vector<bool> &hidden,
+    const std::vector<OutdoorPlacedDecoration> &scatter)
+{
+    std::map<int, std::array<double, 2>> rows;
+    std::istringstream stream(table);
+    std::string line;
+
+    while (std::getline(stream, line))
+    {
+        std::vector<std::string> fields;
+        std::istringstream cells(line);
+        std::string cell;
+
+        while (std::getline(cells, cell, '\t'))
+        {
+            fields.push_back(cell);
+        }
+
+        int number = 0;
+        int radius = 0;
+        int height = 0;
+
+        if (fields.size() > 5 && std::from_chars(fields[0].data(), fields[0].data() + fields[0].size(), number).ec
+                == std::errc() && std::from_chars(fields[4].data(), fields[4].data() + fields[4].size(), radius).ec
+                == std::errc() && std::from_chars(fields[5].data(), fields[5].data() + fields[5].size(), height).ec
+                == std::errc() && radius > 0 && !rows.contains(number - 1))
+        {
+            rows[number - 1] = {double(radius), double(height)};
+        }
+    }
+
+    std::vector<BodyCylinder> cylinders;
+    const auto add = [&](const OutdoorPlacedDecoration &decoration)
+    {
+        const std::map<int, std::array<double, 2>>::const_iterator row = rows.find(decoration.listId);
+
+        if (row == rows.end())
+        {
+            return;
+        }
+
+        BodyCylinder cylinder;
+        cylinder.name = "the cylinder of " + decoration.name;
+        cylinder.cylinderRadius = row->second[0];
+        cylinder.low = {double(decoration.x) - row->second[0], double(decoration.y) - row->second[0],
+            double(decoration.z)};
+        cylinder.high = {double(decoration.x) + row->second[0], double(decoration.y) + row->second[0],
+            double(decoration.z) + row->second[1]};
+        cylinders.push_back(cylinder);
+    };
+
+    for (size_t index = 0; index < placed.size(); ++index)
+    {
+        if (index >= hidden.size() || !hidden[index])
+        {
+            add(placed[index]);
+        }
+    }
+
+    for (const OutdoorPlacedDecoration &decoration : scatter)
+    {
+        add(decoration);
+    }
+
+    return cylinders;
+}
+
+std::vector<BodySolid> bodySolidsOf(const std::vector<Game::OutdoorBModel> &models)
+{
+    const uint32_t passable = Game::faceAttributeBit(Game::FaceAttribute::IsPortal)
+        | Game::faceAttributeBit(Game::FaceAttribute::Untouchable);
+    std::vector<BodySolid> solids;
+
+    for (const Game::OutdoorBModel &model : models)
+    {
+        BodySolid solid;
+        solid.name = model.name;
+        solid.shell = model.name.rfind("collision:", 0) == 0;
+        solid.low = {1.0e18, 1.0e18, 1.0e18};
+        solid.high = {-1.0e18, -1.0e18, -1.0e18};
+
+        for (const Game::OutdoorBModelFace &face : model.faces)
+        {
+            if ((face.attributes & passable) != 0 || face.vertexIndices.size() < 3)
+            {
+                continue;
+            }
+
+            SolidFace solidFace;
+            solidFace.low = {1.0e18, 1.0e18, 1.0e18};
+            solidFace.high = {-1.0e18, -1.0e18, -1.0e18};
+
+            for (const uint16_t index : face.vertexIndices)
+            {
+                const Game::OutdoorBModelVertex &vertex = model.vertices[index];
+                const std::array<double, 3> point = {double(vertex.x), double(vertex.y), double(vertex.z)};
+                solidFace.points.push_back(point);
+
+                for (size_t axis = 0; axis < 3; ++axis)
+                {
+                    solidFace.low[axis] = std::min(solidFace.low[axis], point[axis]);
+                    solidFace.high[axis] = std::max(solidFace.high[axis], point[axis]);
+                }
+            }
+
+            // Newell's normal: the polygon's own, whatever the stored plane's rounding.
+            std::array<double, 3> normal = {};
+
+            for (size_t index = 0; index < solidFace.points.size(); ++index)
+            {
+                const std::array<double, 3> &a = solidFace.points[index];
+                const std::array<double, 3> &b = solidFace.points[(index + 1) % solidFace.points.size()];
+                normal[0] += (a[1] - b[1]) * (a[2] + b[2]);
+                normal[1] += (a[2] - b[2]) * (a[0] + b[0]);
+                normal[2] += (a[0] - b[0]) * (a[1] + b[1]);
+            }
+
+            const double length = std::sqrt(normal[0] * normal[0] + normal[1] * normal[1] + normal[2] * normal[2]);
+
+            if (length <= 1.0e-9)
+            {
+                continue;
+            }
+
+            solidFace.normal = {normal[0] / length, normal[1] / length, normal[2] / length};
+            solidFace.offset = solidFace.normal[0] * solidFace.points[0][0] + solidFace.normal[1]
+                * solidFace.points[0][1] + solidFace.normal[2] * solidFace.points[0][2];
+
+            for (size_t axis = 0; axis < 3; ++axis)
+            {
+                solid.low[axis] = std::min(solid.low[axis], solidFace.low[axis]);
+                solid.high[axis] = std::max(solid.high[axis], solidFace.high[axis]);
+            }
+
+            solid.faces.push_back(std::move(solidFace));
+        }
+
+        if (!solid.faces.empty())
+        {
+            solids.push_back(std::move(solid));
+        }
+    }
+
+    return solids;
+}
+
+double distanceToSegment(const std::array<double, 3> &point, const std::array<double, 3> &a,
+    const std::array<double, 3> &b)
+{
+    const std::array<double, 3> ab = {b[0] - a[0], b[1] - a[1], b[2] - a[2]};
+    const double length = ab[0] * ab[0] + ab[1] * ab[1] + ab[2] * ab[2];
+    const double share = length <= 0.0 ? 0.0 : std::clamp(((point[0] - a[0]) * ab[0] + (point[1] - a[1]) * ab[1]
+        + (point[2] - a[2]) * ab[2]) / length, 0.0, 1.0);
+    const double dx = point[0] - (a[0] + ab[0] * share);
+    const double dy = point[1] - (a[1] + ab[1] * share);
+    const double dz = point[2] - (a[2] + ab[2] * share);
+    return std::sqrt(dx * dx + dy * dy + dz * dz);
+}
+
+double distanceToFace(const SolidFace &face, const std::array<double, 3> &point)
+{
+    const double signedDistance = face.normal[0] * point[0] + face.normal[1] * point[1] + face.normal[2] * point[2]
+        - face.offset;
+    const std::array<double, 3> onPlane = {point[0] - face.normal[0] * signedDistance,
+        point[1] - face.normal[1] * signedDistance, point[2] - face.normal[2] * signedDistance};
+    int sign = 0;
+    bool inside = true;
+
+    for (size_t index = 0; index < face.points.size() && inside; ++index)
+    {
+        const std::array<double, 3> &a = face.points[index];
+        const std::array<double, 3> &b = face.points[(index + 1) % face.points.size()];
+        const std::array<double, 3> edge = {b[0] - a[0], b[1] - a[1], b[2] - a[2]};
+        const std::array<double, 3> toPoint = {onPlane[0] - a[0], onPlane[1] - a[1], onPlane[2] - a[2]};
+        const double side = (edge[1] * toPoint[2] - edge[2] * toPoint[1]) * face.normal[0]
+            + (edge[2] * toPoint[0] - edge[0] * toPoint[2]) * face.normal[1]
+            + (edge[0] * toPoint[1] - edge[1] * toPoint[0]) * face.normal[2];
+
+        if (std::abs(side) < 1.0e-6)
+        {
+            continue;
+        }
+
+        const int edgeSign = side > 0.0 ? 1 : -1;
+        inside = sign == 0 || edgeSign == sign;
+        sign = edgeSign;
+    }
+
+    if (inside)
+    {
+        return std::abs(signedDistance);
+    }
+
+    double nearest = 1.0e18;
+
+    for (size_t index = 0; index < face.points.size(); ++index)
+    {
+        nearest = std::min(nearest, distanceToSegment(point, face.points[index],
+            face.points[(index + 1) % face.points.size()]));
+    }
+
+    return nearest;
+}
+
+// The solid a monster's body stands in (its feet at z, `radius` wide, `height` tall), empty for none: a
+// decoration's collision model whose faces close round the body's middle (a line straight up from it crosses them an
+// odd number of times), an upright face of any model that cuts more than BodyContactSlack into the body, or a
+// decoration's collision cylinder that overlaps it by more than that. Such a
+// monster cannot leave (on Kreegfall a Pyre-Gog in a glass spire's solid pursued the party without moving and shot
+// from inside the spire); tests/actor_prop_overlap.py of the Hesper project checks built maps the same way.
+std::string solidInBody(const std::vector<BodySolid> &solids, double x, double y, double z, double radius,
+    double height)
+{
+    constexpr double BodyContactSlack = 8.0;
+    // An upright face: not one stood on or under (the game's walkable floors look up more than 0.7).
+    constexpr double UprightNormalZ = 0.70;
+    const double top = z + height;
+    const double middle = z + height * 0.5;
+    const double low = z + radius + 1.0;
+    const double high = std::max(low, top - radius - 1.0);
+    const std::array<double, 3> samples = {low, (low + high) * 0.5, high};
+
+    for (const BodySolid &solid : solids)
+    {
+        if (x + radius < solid.low[0] || x - radius > solid.high[0] || y + radius < solid.low[1]
+            || y - radius > solid.high[1] || top < solid.low[2] || z > solid.high[2])
+        {
+            continue;
+        }
+
+        if (solid.cylinderRadius > 0.0)
+        {
+            const double reach = radius + solid.cylinderRadius - BodyContactSlack;
+            const double dx = x - (solid.low[0] + solid.high[0]) * 0.5;
+            const double dy = y - (solid.low[1] + solid.high[1]) * 0.5;
+
+            if (dx * dx + dy * dy < reach * reach)
+            {
+                return solid.name;
+            }
+
+            continue;
+        }
+
+        if (solid.shell)
+        {
+            int crossings = 0;
+
+            for (const SolidFace &face : solid.faces)
+            {
+                if (std::abs(face.normal[2]) < 1.0e-4 || x < face.low[0] || x > face.high[0] || y < face.low[1]
+                    || y > face.high[1] || face.high[2] <= middle)
+                {
+                    continue;
+                }
+
+                bool inside = false;
+
+                for (size_t index = 0, previous = face.points.size() - 1; index < face.points.size();
+                     previous = index++)
+                {
+                    const std::array<double, 3> &a = face.points[index];
+                    const std::array<double, 3> &b = face.points[previous];
+
+                    if ((a[1] > y) != (b[1] > y) && x < a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]))
+                    {
+                        inside = !inside;
+                    }
+                }
+
+                if (inside && (face.offset - face.normal[0] * x - face.normal[1] * y) / face.normal[2] > middle)
+                {
+                    ++crossings;
+                }
+            }
+
+            if (crossings % 2 == 1)
+            {
+                return solid.name;
+            }
+        }
+
+        for (const SolidFace &face : solid.faces)
+        {
+            if (std::abs(face.normal[2]) >= UprightNormalZ || face.high[0] < x - radius || face.low[0] > x + radius
+                || face.high[1] < y - radius || face.low[1] > y + radius || face.high[2] < z || face.low[2] > top)
+            {
+                continue;
+            }
+
+            for (const double sample : samples)
+            {
+                if (radius - distanceToFace(face, {x, y, sample}) > BodyContactSlack)
+                {
+                    return solid.name;
+                }
+            }
+        }
+    }
+
+    return {};
+}
+
+// The game's collision body of a placed monster outdoors: a walker is 40 wide whatever its size (the game's
+// OeNonFlyingActorRadius), a flyer its own radius.
+double outdoorBodyRadius(const OutdoorActorPlan &actor)
+{
+    return actor.flies && actor.radius > 0 ? double(actor.radius) : 40.0;
+}
+
+// The nearest place round (x, y) where such a body stands free: on dry land of the map (no water, lava or void), no
+// higher or lower than `maxRise` from z, clear of every solid. Rings of 48 units out to 1,152, each tried from the
+// east counter-clockwise: the same every build. Empty when none is free.
+std::optional<std::array<int, 3>> freeStandingPlace(const LoweredOutdoorMap &lowered,
+    const std::vector<Game::OutdoorBModel> &drawn, const std::vector<BodySolid> &solids, int x, int y, int z,
+    double radius, double height)
+{
+    constexpr int Rings = 24;
+    constexpr double RingStep = 48.0;
+    constexpr double MaxRise = 64.0;
+    const int side = outdoorNodeCount();
+
+    for (int ring = 1; ring <= Rings; ++ring)
+    {
+        const int slots = 6 * ring;
+
+        for (int slot = 0; slot < slots; ++slot)
+        {
+            const double angle = 6.283185307179586 * slot / slots;
+            const double worldPlaceX = x + ring * RingStep * oy::cos(angle);
+            const double worldPlaceY = y + ring * RingStep * oy::sin(angle);
+            const double cellX = worldPlaceX / OutdoorCellSize + side / 2;
+            const double cellY = side / 2 - worldPlaceY / OutdoorCellSize;
+
+            if (cellX < 1.0 || cellY < 1.0 || cellX > side - 2.0 || cellY > side - 2.0)
+            {
+                continue;
+            }
+
+            const size_t cell = static_cast<size_t>(cellY) * side + static_cast<size_t>(cellX);
+
+            if ((cell < lowered.waterCorners.size() && lowered.waterCorners[cell] != 0)
+                || (!lowered.voidCells.empty() && lowered.voidCells[cell] != 0))
+            {
+                continue;
+            }
+
+            const double ground = lowered.groundHeightAt(cellX, cellY);
+            const double stand = standingPlaceOnModels(drawn, worldPlaceX, worldPlaceY, ground).height;
+
+            if (std::abs(stand - z) > MaxRise
+                || !modelThroughBody(drawn, worldPlaceX, worldPlaceY, stand, height).empty()
+                || !solidInBody(solids, worldPlaceX, worldPlaceY, stand, radius, height).empty())
+            {
+                continue;
+            }
+
+            return std::array<int, 3>{static_cast<int>(std::lround(worldPlaceX)),
+                static_cast<int>(std::lround(worldPlaceY)), static_cast<int>(std::lround(stand))};
+        }
+    }
+
+    return std::nullopt;
+}
+
+// Placed monsters and spawn points that stand in a solid (a decoration's collision model, a structure's wall) step
+// aside to the nearest free place (freeStandingPlace), each with a warning; one with no free place near is an issue.
+// The scatter is chosen first and from the sketch alone, so a monster group's spread can land in a spire or a skull
+// that the sketch never sees (lane SP, 2026-11-27: 23 on Kreegfall, 32 on Vharakesh). A spawn point is a walker 120
+// tall; the game spreads its monsters round it (GameplayEncounterSpawn's free ring).
+void stepAsideFromSolids(const LoweredOutdoorMap &lowered, const std::vector<Game::OutdoorBModel> &models,
+    size_t drawnModelCount, const std::vector<BodyCylinder> &cylinders, std::vector<OutdoorActorPlan> &actors,
+    std::vector<OutdoorPlacedSpawn> &spawns, std::vector<ProjectIssue> &issues, std::vector<std::string> &warnings)
+{
+    constexpr double SpawnRadius = 40.0;
+    constexpr double SpawnHeight = 120.0;
+    std::vector<BodySolid> solids = bodySolidsOf(models);
+    solids.insert(solids.end(), cylinders.begin(), cylinders.end());
+    const std::vector<Game::OutdoorBModel> drawn(models.begin(),
+        models.begin() + static_cast<std::ptrdiff_t>(std::min(drawnModelCount, models.size())));
+    const auto stepAside = [&](const std::string &what, int &x, int &y, int &z, double radius, double height)
+    {
+        const std::string solid = solidInBody(solids, x, y, z, radius, height);
+
+        if (solid.empty())
+        {
+            return;
+        }
+
+        const std::optional<std::array<int, 3>> place =
+            freeStandingPlace(lowered, drawn, solids, x, y, z, radius, height);
+        const std::string at = "[" + std::to_string(x) + ", " + std::to_string(y) + "]";
+
+        if (!place)
+        {
+            issues.push_back({"sketch.yml", "actors", what + " at " + at + " stands in " + solid + " and no free "
+                "place lies within 1,152 units: move it in the sketch", "actors"});
+            return;
+        }
+
+        warnings.push_back("sketch.yml: " + what + " at " + at + " stood in " + solid + " and steps aside to ["
+            + std::to_string((*place)[0]) + ", " + std::to_string((*place)[1]) + "]");
+        x = (*place)[0];
+        y = (*place)[1];
+        z = (*place)[2];
+    };
+
+    for (OutdoorActorPlan &actor : actors)
+    {
+        stepAside("an actor of " + actor.monster + " (" + actor.id + ")", actor.x, actor.y, actor.z,
+            outdoorBodyRadius(actor), double(actor.height));
+    }
+
+    for (OutdoorPlacedSpawn &spawn : spawns)
+    {
+        stepAside("a spawn point of " + spawn.area, spawn.x, spawn.y, spawn.z, SpawnRadius, SpawnHeight);
+    }
 }
 
 // An arrival placed on a structure's top far over the land (a point sketched in the middle of a cave mouth's mound,
@@ -2589,6 +3038,14 @@ bool buildOutdoorProject(const Project &project, const BuildOptions &options, Bu
         lowered.mapStem, things.decorations, things.decorationIds, things.decorationHidden, result.warnings,
         places.decorations);
     models.insert(models.end(), std::make_move_iterator(collision.begin()), std::make_move_iterator(collision.end()));
+    stepAsideFromSolids(lowered, models, drawnModelCount,
+        decorationCylinders(decorationTable, things.decorations, things.decorationHidden, places.decorations),
+        things.actors, places.spawns, result.issues, result.warnings);
+
+    if (hasErrors(result.issues))
+    {
+        return false;
+    }
 
     const std::string stem = lowered.mapStem;
     result.mapFile = stem + ".odm";

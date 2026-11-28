@@ -2785,6 +2785,37 @@
               "event"
             ]
           },
+          "title": {
+            "description": "Its name when the player right-clicks it: the inspect popup shows this, `description` and its hit points as a bar. Without it there is no popup. A ward's source also names its boss's ward with it (\"Warded by <title>\").",
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "description": "The inspect popup's line of text (\"While it beats, the Ossuary Tyrant cannot be harmed.\").",
+            "type": "string",
+            "minLength": 1
+          },
+          "wards": {
+            "description": "While it stands it holds up the ward of the living actors of `group` (their placements' group): a beam runs from it to each, and their inspect panels say what wards them. Breaking it removes the beam; what drops the ward is the boss's own rule (a script, a QBit).",
+            "type": "object",
+            "properties": {
+              "group": {
+                "description": "The actor group it wards.",
+                "type": "integer",
+                "minimum": 1,
+                "x-unit": "count"
+              },
+              "beam": {
+                "description": "The beam effect (an effect library id). Default openyamm:fx/ward_link.",
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "group"
+            ],
+            "additionalProperties": false
+          },
           "notes": {
             "$ref": "common.schema.json#/$defs/notes"
           }
@@ -2808,6 +2839,14 @@
               "material",
               "sound",
               "effect_scale"
+            ]
+          ],
+          [
+            "Inspect",
+            [
+              "title",
+              "description",
+              "wards"
             ]
           ],
           [

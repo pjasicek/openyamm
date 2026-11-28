@@ -120,6 +120,10 @@ bool writeBinaryFileAtomically(
     const std::vector<uint8_t> &bytes,
     std::string &errorMessage);
 bool readTextFile(const std::filesystem::path &path, std::string &text);
+// engine/liquids/liquids.yml with the world's own liquids file (worlds/<world>/liquids/liquids.yml) in front, each of
+// its entries scoped to the world, as the game composes them (LiquidTable::appendWorldLiquids). Without a world file
+// the engine file's text unchanged. False when the engine file is missing.
+bool readLiquidTable(const std::filesystem::path &assetRoot, const std::string &world, std::string &text);
 // The world whose kits, roofs, ground tile sets and default textures the studio builds a map of `world` with: MM6,
 // MM7, MM8 and MM9 their own; a world that has none of its own (Xeen) the base its world.yml names in terrainTileset
 // (mm6, mm7 or mm8), else itself.

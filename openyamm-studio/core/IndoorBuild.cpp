@@ -1148,6 +1148,30 @@ std::string writeSceneText(
             node["damaged_event"] = destructible.damagedEvent;
         }
 
+        if (!destructible.title.empty())
+        {
+            node["title"] = textNode(destructible.title);
+        }
+
+        if (!destructible.description.empty())
+        {
+            node["description"] = textNode(destructible.description);
+        }
+
+        if (destructible.wardGroup > 0)
+        {
+            YAML::Node ward(YAML::NodeType::Map);
+            ward.SetStyle(YAML::EmitterStyle::Flow);
+            ward["group"] = destructible.wardGroup;
+
+            if (!destructible.wardBeam.empty())
+            {
+                ward["beam"] = textNode(destructible.wardBeam);
+            }
+
+            node["ward_link"] = ward;
+        }
+
         scene["destructibles"].push_back(node);
     }
 
@@ -1922,7 +1946,7 @@ LoweringOptions loweringOptionsOf(const BuildOptions &options, const std::string
         lowering.uniqueNameTableText = dataTable(options, "english/place_mon.txt");
         lowering.relationTableText = dataTable(options, "hostile.txt");
         lowering.mapStatsTableText = dataTable(options, "map_stats.txt");
-        readTextFile(options.assetRoot / "engine" / "liquids" / "liquids.yml", lowering.liquidTableText);
+        readLiquidTable(options.assetRoot, world, lowering.liquidTableText);
         // The 3D models dungeons draw decorations with (their heights, where a hanging one's top is).
         readTextFile(
             options.assetRoot / "engine" / "models" / "indoor_decorations.yml", lowering.indoorModelBindingsText);

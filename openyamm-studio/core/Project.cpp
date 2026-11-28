@@ -104,6 +104,53 @@ bool readTextFile(const std::filesystem::path &path, std::string &text)
     return true;
 }
 
+bool readLiquidTable(const std::filesystem::path &assetRoot, const std::string &world, std::string &text)
+{
+    if (assetRoot.empty() || !readTextFile(assetRoot / "engine" / "liquids" / "liquids.yml", text))
+    {
+        return false;
+    }
+
+    std::string worldText;
+
+    if (world.empty() || !readTextFile(assetRoot / "worlds" / world / "liquids" / "liquids.yml", worldText))
+    {
+        return true;
+    }
+
+    try
+    {
+        YAML::Node merged = YAML::Load(text);
+        YAML::Node liquids(YAML::NodeType::Sequence);
+
+        for (const YAML::Node &liquid : YAML::Load(worldText)["liquids"])
+        {
+            YAML::Node scoped = YAML::Clone(liquid);
+            scoped["worlds"] = YAML::Node(YAML::NodeType::Sequence);
+            scoped["worlds"].push_back(world);
+            liquids.push_back(scoped);
+        }
+
+        for (const YAML::Node &liquid : merged["liquids"])
+        {
+            liquids.push_back(liquid);
+        }
+
+        merged["liquids"] = liquids;
+        // Flow sequences: readers that scan `texture_names: [...]` see the same layout as the engine file's.
+        YAML::Emitter emitter;
+        emitter.SetSeqFormat(YAML::Flow);
+        emitter << merged;
+        text = emitter.c_str();
+    }
+    catch (const YAML::Exception &)
+    {
+        // A world file that does not parse adds nothing (the game refuses it).
+    }
+
+    return true;
+}
+
 std::string studioStyleWorld(const std::filesystem::path &assetRoot, const std::string &world)
 {
     const auto shipped = [](const std::string &name)

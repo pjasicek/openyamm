@@ -591,7 +591,7 @@ bool StudioService::makeMesh(Entry &entry, View &view, std::string &errorMessage
 
     if (!m_assetRoot.empty())
     {
-        readTextFile(m_assetRoot / "engine" / "liquids" / "liquids.yml", liquidsText);
+        readLiquidTable(m_assetRoot, worldOf(entry.memory.project), liquidsText);
     }
 
     const LiquidTextures liquids = readLiquidTextures(liquidsText, worldOf(entry.memory.project));

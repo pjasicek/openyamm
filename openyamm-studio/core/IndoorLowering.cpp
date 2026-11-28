@@ -16762,6 +16762,21 @@ private:
                 ? "Events/shatterwood02.wav" : destructible.material == "glass" ? "Events/glass_smash.wav"
                 : destructible.material == "metal" ? "Events/metalbreak03.wav" : "Events/stonecrumble.wav");
             destructible.effectScale = numberOr(node, "effect_scale", 1.0);
+            destructible.title = textOr(node, "title", "");
+            destructible.description = textOr(node, "description", "");
+
+            if (const YAML::Node wards = childOf(node, "wards"); wards.IsDefined())
+            {
+                destructible.wardGroup = static_cast<int>(numberOr(wards, "group", 0.0));
+                destructible.wardBeam = textOr(wards, "beam", "");
+
+                if (destructible.wardGroup <= 0)
+                {
+                    issue("objects.yml", path + ".wards.group", "a ward needs the group of the actors it wards (above 0)",
+                        "schema");
+                    destructible.wardGroup = 0;
+                }
+            }
 
             for (const std::pair<const char *, int *> &event : {std::pair<const char *, int *>{"on_destroyed",
                      &destructible.destroyedEvent}, {"on_damaged", &destructible.damagedEvent}})
