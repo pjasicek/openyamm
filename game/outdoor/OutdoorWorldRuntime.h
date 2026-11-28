@@ -1532,6 +1532,15 @@ private:
     // Monster modifiers (MonsterModifiers): blinks per actor step, a true_aim monster's shots, never_staggers.
     void updateActorModifiers(float deltaSeconds);
     bool blinkMapActor(const GameplayActorModifiers::BlinkRequest &request);
+    // Whether a monster's body (its collision radius and height) can stand at (x, y) on the floor under z: no
+    // decoration's collision model holds it, no wall cuts it and no decoration's cylinder overlaps it.
+    bool outdoorBodySpotFree(float x, float y, float z, float radius, float height) const;
+    // The place round a spawn of its ordinal-th monster (calculateEncounterSpawnPosition), or when its body would stand
+    // in a solid there, the first free of its later ring places (ordinal + count, + 2 count, ...); the first place
+    // when none of them is free.
+    bx::Vec3 freeEncounterSpawnPosition(float x, float y, float z, uint16_t spawnRadius,
+        const MonsterTable::MonsterStatsEntry &stats, const MonsterEntry *pMonsterEntry, uint32_t ordinal,
+        uint32_t count) const;
     // Charges (GameplayActorModifiers) per fixed actor step after the AI, and what a charge does in this world.
     void updateActorCharges(float deltaSeconds);
     GameplayActorModifiers::ChargeWorld chargeWorld();

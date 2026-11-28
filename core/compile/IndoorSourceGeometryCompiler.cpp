@@ -321,18 +321,23 @@ float faceNormalZ(const Game::IndoorMapData &indoorGeometry, const Game::IndoorF
         return 0.0f;
     }
 
-    const Game::IndoorVertex &a = indoorGeometry.vertices[face.vertexIndices[0]];
-    const Game::IndoorVertex &b = indoorGeometry.vertices[face.vertexIndices[1]];
-    const Game::IndoorVertex &c = indoorGeometry.vertices[face.vertexIndices[2]];
-    const float abX = static_cast<float>(b.x - a.x);
-    const float abY = static_cast<float>(b.y - a.y);
-    const float abZ = static_cast<float>(b.z - a.z);
-    const float acX = static_cast<float>(c.x - a.x);
-    const float acY = static_cast<float>(c.y - a.y);
-    const float acZ = static_cast<float>(c.z - a.z);
-    const float normalX = abY * acZ - abZ * acY;
-    const float normalY = abZ * acX - abX * acZ;
-    const float normalZ = abX * acY - abY * acX;
+    // Newell's normal over every corner: the first three alone may lie on one line (a corner repeated, a T-junction's
+    // extra corner on an edge), and then a level tread was classified a wall the party could not walk onto (lane SP,
+    // 2026-11-27: D04's Slime Stair, D07).
+    float normalX = 0.0f;
+    float normalY = 0.0f;
+    float normalZ = 0.0f;
+
+    for (size_t index = 0; index < face.vertexIndices.size(); ++index)
+    {
+        const Game::IndoorVertex &a = indoorGeometry.vertices[face.vertexIndices[index]];
+        const Game::IndoorVertex &b =
+            indoorGeometry.vertices[face.vertexIndices[(index + 1) % face.vertexIndices.size()]];
+        normalX += static_cast<float>(a.y - b.y) * static_cast<float>(a.z + b.z);
+        normalY += static_cast<float>(a.z - b.z) * static_cast<float>(a.x + b.x);
+        normalZ += static_cast<float>(a.x - b.x) * static_cast<float>(a.y + b.y);
+    }
+
     const float normalLength = std::sqrt(normalX * normalX + normalY * normalY + normalZ * normalZ);
 
     if (normalLength <= 0.0001f)

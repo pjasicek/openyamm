@@ -8321,6 +8321,117 @@ std::optional<GameplayChargeCounts> OutdoorWorldRuntime::chargeCounts() const
         m_actorModifiers.detonationBlastCount(), m_actorModifiers.detonationCancelCount()};
 }
 
+bool OutdoorWorldRuntime::outdoorBodySpotFree(float x, float y, float z, float radius, float height) const
+{
+    if (m_pOutdoorMapData == nullptr)
+    {
+        return true;
+    }
+
+    constexpr float StepClearance = 4.0f;
+    const float footZ = std::max(z, sampleOutdoorActorPlacementFloorHeight(*m_pOutdoorMapData, x, y, z));
+    const float middle = footZ + height * 0.5f;
+    std::vector<size_t> faceIndices;
+    collectOutdoorFaceCandidates(x - radius, y - radius, x + radius, y + radius, faceIndices);
+    // A decoration's collision model (`collision:<id>`, a closed solid): the faces over the body's middle crossed
+    // by a line straight up, per model; an odd count holds the body inside it.
+    std::unordered_map<size_t, int> crossings;
+
+    for (const size_t faceIndex : faceIndices)
+    {
+        if (faceIndex >= m_outdoorFaces.size())
+        {
+            continue;
+        }
+
+        const OutdoorFaceGeometryData &face = m_outdoorFaces[faceIndex];
+
+        if (!outdoorFaceBlocksMovement(face))
+        {
+            continue;
+        }
+
+        // A wall, or a slope too steep to stand on whatever its type (a glass spire's facets), tested at the body's
+        // foot, middle and head.
+        if (!face.isWalkable || std::abs(face.normal.z) < 0.7f)
+        {
+            const float lowest = footZ + StepClearance;
+            const float highest = std::max(lowest, footZ + height - 2.0f * radius);
+
+            for (const float bottom : {lowest, (lowest + highest) * 0.5f, highest})
+            {
+                if (isOutdoorCylinderBlockedByFace(face, x, y, bottom, radius, 2.0f * radius))
+                {
+                    return false;
+                }
+            }
+        }
+
+        if (face.hasPlane && std::abs(face.normal.z) > 0.001f && face.maxZ > middle
+            && face.modelName.rfind("collision:", 0) == 0 && isPointInsideOutdoorPolygon(x, y, face.vertices)
+            && calculateOutdoorFaceHeight(face, x, y) > middle)
+        {
+            ++crossings[face.bModelIndex];
+        }
+    }
+
+    for (const std::pair<const size_t, int> &model : crossings)
+    {
+        if (model.second % 2 == 1)
+        {
+            return false;
+        }
+    }
+
+    for (const OutdoorDecorationCollision &decoration : m_blinkDecorationColliders)
+    {
+        if (decoration.radius <= 0 || (decoration.entityIndex < m_hiddenDecorationEntities.size()
+            && m_hiddenDecorationEntities[decoration.entityIndex]))
+        {
+            continue;
+        }
+
+        const float reach = radius + float(decoration.radius);
+        const float deltaX = float(decoration.worldX) - x;
+        const float deltaY = float(decoration.worldY) - y;
+
+        if (deltaX * deltaX + deltaY * deltaY < reach * reach && float(decoration.worldZ) < footZ + height
+            && float(decoration.worldZ) + float(decoration.height) > footZ)
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+bx::Vec3 OutdoorWorldRuntime::freeEncounterSpawnPosition(float x, float y, float z, uint16_t spawnRadius,
+    const MonsterTable::MonsterStatsEntry &stats, const MonsterEntry *pMonsterEntry, uint32_t ordinal,
+    uint32_t count) const
+{
+    // Lane SP (2026-11-27): Kreegfall's spawn rings put Brood and Troopers inside skulls and ribs, where they stayed.
+    constexpr uint32_t LaterPlaces = 16;
+    const uint16_t ringRadius = pMonsterEntry != nullptr ? std::max<uint16_t>(pMonsterEntry->radius, 32) : 32;
+    const float bodyRadius = stats.canFly && pMonsterEntry != nullptr && pMonsterEntry->radius > 0
+        ? float(pMonsterEntry->radius) : OeNonFlyingActorRadius;
+    const float bodyHeight = pMonsterEntry != nullptr && pMonsterEntry->height > 0 ? float(pMonsterEntry->height)
+        : bodyRadius * 2.0f + 2.0f;
+    const bx::Vec3 first = calculateEncounterSpawnPosition(x, y, z, spawnRadius, ringRadius, ordinal);
+
+    for (uint32_t later = 0; later <= LaterPlaces; ++later)
+    {
+        const bx::Vec3 place = later == 0 ? first : calculateEncounterSpawnPosition(
+            x, y, z, spawnRadius, ringRadius, ordinal + later * std::max<uint32_t>(count, 1));
+
+        if (outdoorBodySpotFree(place.x, place.y, place.z, bodyRadius, bodyHeight))
+        {
+            return place;
+        }
+    }
+
+    return first;
+}
+
 bool OutdoorWorldRuntime::blinkMapActorTo(
     size_t actorIndex,
     float x,
@@ -19702,14 +19813,8 @@ bool OutdoorWorldRuntime::spawnEncounterFromResolvedData(
 
         const MonsterEntry *pMonsterEntry =
             resolveMonsterEntry(*m_pMonsterTable, static_cast<int16_t>(pStats->id), pStats);
-        const uint16_t actorRadius = pMonsterEntry != nullptr ? std::max<uint16_t>(pMonsterEntry->radius, 32) : 32;
-        const bx::Vec3 spawnPosition = calculateEncounterSpawnPosition(
-            x,
-            y,
-            z,
-            radius,
-            actorRadius,
-            spawnOrdinal);
+        const bx::Vec3 spawnPosition =
+            freeEncounterSpawnPosition(x, y, z, radius, *pStats, pMonsterEntry, spawnOrdinal, count);
         MapActorState actor = buildSpawnedMapActorState(
             *m_pMonsterTable,
             m_pSpellTable,
@@ -23496,14 +23601,8 @@ bool OutdoorWorldRuntime::summonFriendlyMonsterById(
     for (uint32_t summonIndex = 0; summonIndex < count; ++summonIndex)
     {
         const MonsterEntry *pMonsterEntry = resolveMonsterEntry(*m_pMonsterTable, monsterId, pStats);
-        const uint16_t actorRadius = pMonsterEntry != nullptr ? std::max<uint16_t>(pMonsterEntry->radius, 32) : 32;
-        const bx::Vec3 spawnPosition = calculateEncounterSpawnPosition(
-            x,
-            y,
-            z,
-            128,
-            actorRadius,
-            summonIndex);
+        const bx::Vec3 spawnPosition =
+            freeEncounterSpawnPosition(x, y, z, 128, *pStats, pMonsterEntry, summonIndex, count);
         MapActorState actor = buildSpawnedMapActorState(
             *m_pMonsterTable,
             m_pSpellTable,
@@ -23747,9 +23846,8 @@ bool OutdoorWorldRuntime::summonHostileMonsterById(
     for (uint32_t summonIndex = 0; summonIndex < count; ++summonIndex)
     {
         const MonsterEntry *pMonsterEntry = resolveMonsterEntry(*m_pMonsterTable, monsterId, pStats);
-        const uint16_t actorRadius = pMonsterEntry != nullptr ? std::max<uint16_t>(pMonsterEntry->radius, 32) : 32;
         const bx::Vec3 spawnPosition =
-            calculateEncounterSpawnPosition(x, y, z, 128, actorRadius, summonIndex);
+            freeEncounterSpawnPosition(x, y, z, 128, *pStats, pMonsterEntry, summonIndex, count);
         MapActorState actor = buildSpawnedMapActorState(
             *m_pMonsterTable,
             m_pSpellTable,
