@@ -114,6 +114,7 @@ jobs:
               /assets_dev/worlds/mm8/
               /assets_dev/worlds/mm9/
               /assets_dev/worlds/xeen/
+              /assets_dev/worlds/hesper/
               /assets_dev/languages/
               !/assets_dev/languages/templates/
           # Android packs the ASTC textures of assets_cooked/android; the desktop BC7 cooks in assets_dev stay out of
@@ -129,6 +130,7 @@ jobs:
               /assets_dev/worlds/mm8/
               /assets_dev/worlds/mm9/
               /assets_dev/worlds/xeen/
+              /assets_dev/worlds/hesper/
               /assets_dev/languages/
               !/assets_dev/languages/templates/
               !/assets_dev/languages/*/engine/audio/
@@ -140,6 +142,7 @@ jobs:
               !/assets_dev/**/terrain_materials/*/*.oytex
               !/assets_dev/**/authored/textures/*.oytex
               !/assets_dev/engine/rendering/sky/**/*.oytex
+              !/assets_dev/worlds/*/rendering/sky/**/*.oytex
               !/assets_dev/**/icons_x2/obsidian_*.oytex
               !/assets_dev/**/icons_x2/faces_*.oytex
     steps:
@@ -860,7 +863,7 @@ jobs:
           - **Android** (64-bit ARM): install the `android-arm64.apk`, allowing your browser or file manager to install
             apps when asked.
 
-          The first start downloads the game content (about 10.5 GB, 6.1 GB on Android); choosing a language with dubbed
+          The first start downloads the game content (about 12.4 GB, 7.1 GB on Android); choosing a language with dubbed
           voices downloads them too (70-220 MB). Later updates download only what changed, from inside the game. Saves
           and settings stay in the extracted folder on Windows and Linux, and in
           `~/Library/Application Support/OpenYAMM` on macOS.

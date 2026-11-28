@@ -57,6 +57,7 @@ from scipy import ndimage
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from util.map_export import parse_odm_file  # noqa: E402
+from liquid_files import load_liquids  # noqa: E402
 
 SOURCE_ROOT = ROOT / "assets_source/engine/terrain_materials"
 LIBRARY = ROOT / "assets_dev/engine/terrain_materials/library.yml"
@@ -201,6 +202,11 @@ def cook(profile, ids, force=False, output=None):
     jobs, pending = [], {}
     total = 0
     for material_id in ids or library:
+        # A row over another row's layers (a world's own gloss of a stock layer, Hesper's hh_ash_dry) has no layers of
+        # its own: they cook under the row that owns them.
+        layers = (library[material_id]["albedo_height"], library[material_id]["normal_ao_rough"])
+        if any(Path(layer).parts[0] != material_id for layer in layers):
+            continue
         for name, semantic, linear in (("albedo_height", "srgb", 0), ("normal_ao_rough", "linear", 1)):
             total += 1
             source = SOURCE_ROOT / material_id / f"{name}.png"
@@ -464,7 +470,7 @@ def write_liquid_edge(world, name):
 
 def edges(world):
     directory = ASSETS / "worlds" / world / "terrain_materials"
-    liquids = load_yaml(LIQUIDS)["liquids"]
+    liquids = load_liquids(LIQUIDS.parents[2], world)
     # Outdoor maps only: an open-air BLV's ground (`<map>_blv.yml`, XD-17) has no terrain tiles and no liquid edges.
     maps = sorted(path.stem + ".odm" for path in directory.glob("*.yml")
                   if path.name != "world.yml" and not path.stem.endswith("_blv"))
@@ -691,7 +697,7 @@ def weights(world, map_name, texels, preview):
     directory = ASSETS / "worlds" / world / "terrain_materials"
     config, world_materials = map_config(world, map_name)
     library = load_yaml(LIBRARY)["materials"]
-    liquids = load_yaml(LIQUIDS)["liquids"]
+    liquids = load_liquids(LIQUIDS.parents[2], world)
     for name in sorted(liquid_edge_tiles(world, map_name, liquids)):
         write_liquid_edge(world, name)
     names = map_tiles(world, map_name)

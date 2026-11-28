@@ -1487,11 +1487,75 @@ def spell_auras():
     ]
 
 
+PLASMA_ARC = [key(0, (235, 250, 255), 0), key(0.4, (120, 215, 255), 40), key(1, (90, 70, 240), 255)]
+
+
+def world_effects():
+    """Effects a world binds to its own objects by name (projectiles.yml `objects`): nothing in MM6-MM8 uses them."""
+    plasma_sparks = lambda count, speed, life: burst(  # noqa: E731
+        "spark", count, life, speed, scales(0.07, 0.012), [key(0, (235, 250, 255), 0), key(0.5, (110, 200, 255), 40),
+                                                           key(1, (100, 60, 240), 255)],
+        radius=10, wind=falling(120), velocity_aligned=True, stretch=3)
+    return [
+        effect("plasma_orb", "Plasma orb (projectile)",
+               "Hesper's Blaster Cannon: a big ball of crackling plasma, a blue-white core in two electric shells "
+               "breathing out of step (cyan and violet) and a cyan halo, trailing a glow ribbon, two jittering "
+               "electric arcs and a spray of sparks.",
+               [sprite("glow", 1.6, (80, 160, 255), 165),
+                sprite("electric", 0.62, (190, 235, 255), 0, pulse=(0.1, 0.8, 1.2)),
+                sprite("electric", 0.46, (170, 130, 255), 30, pulse=(0.14, 1.15, 0.8)),
+                sprite("flare_cross", 0.4, (230, 245, 255), 20, pulse=(0.07, 0.8, 1.2)),
+                sprite("glow", 0.36, (245, 252, 255)),
+                ribbon("trail_noise", 34, 380, 0.4, [key(0, (200, 240, 255), 30), key(0.5, (90, 170, 255), 110),
+                                                     key(1, (70, 60, 220), 255)],
+                       width_keys=scales(1.0, 0.35), sample=16, texture_length=140, scroll=2.5, fill=0.6,
+                       erosion=0.35, core=0.8),
+                ribbon("trail_electric", 46, 620, 0.42, PLASMA_ARC, width_keys=scales(1.0, 0.7), sample=20,
+                       texture_length=100, scroll=7, fill=0, erosion=0.35, jitter=13, jitter_rate=26),
+                ribbon("trail_electric", 30, 420, 0.32, [key(0, (255, 255, 255), 0), key(1, (150, 100, 255), 255)],
+                       width_keys=scales(1.0, 0.5), sample=24, texture_length=70, scroll=-5, fill=0, erosion=0.5,
+                       jitter=9, jitter_rate=30),
+                sparks((235, 250, 255), (90, 140, 255), interval=0.03, velocity=170, lifetime=0.3, wind=None,
+                       per_emission=2, radius=14, stretch=3),
+                shed("soft_star", scales(0.12, 0.02), [key(0, (210, 240, 255), 20), key(1, (120, 90, 255), 255)],
+                     0.45, distance=28, radius=16, velocity=40, roll=True, spin=3)]),
+        impact("plasma_blast", "Plasma blast",
+               "Hesper's Blaster Cannon (its burst reaches 512, as Fireball's): a blinding blue-white flash and rays, "
+               "a crackling plasma ball with electric arcs flickering across the blast, a shock ring and a "
+               "shockwave racing over the ground to its edge, sparks flung to the edge, lingering crackles and a "
+               "faint ozone haze.",
+               2.2,
+               [flash("glow", 0, 0.4, scales(2.5, 6.0), fade((205, 235, 255)), lift=30),
+                flash("rays", 0, 0.3, scales(2.0, 5.0), fade((150, 210, 255)), lift=30),
+                flash("flare_wide", 0, 0.3, scales(2.5, 5.5), fade((190, 225, 255)), lift=30),
+                flash("glow", 0, 0.85, scales(2.0, 4.5), fade((60, 150, 255), 60, (110, 60, 240)), lift=40),
+                flash("electric", 0, 0.8, scales(1.8, 3.8), fade((200, 235, 255), 0, (120, 90, 255)), lift=50),
+                burst("electric", 5, 0.14, 40, scales(1.0, 1.8), fade((160, 220, 255), 0, (110, 150, 255)),
+                      radius=170, roll=True, window=0.7, interval=0.05, lift=50),
+                flash("ring", 0, 0.35, scales(0.5, 4.0), fade((220, 240, 255), 20, (120, 160, 255)), lift=50),
+                flash("glow", 0, 0.9, scales(3.0, 5.0), fade((70, 150, 255), 40, (90, 60, 220)), lift=12,
+                      ground=True),
+                flash("ripple", 0, 0.6, scales(1.0, 8.0), fade((190, 232, 255), 0, (110, 90, 255)), lift=24,
+                      ground=True),
+                flash("ring", 0.08, 0.75, scales(0.8, 6.5), fade((140, 205, 255), 60, (120, 70, 255)), lift=24,
+                      ground=True),
+                plasma_sparks(50, 620, 1.0),
+                burst("spark", 20, 0.22, 950, scales(0.12, 0.03), fade((245, 252, 255), 0, (130, 190, 255)),
+                      radius=8, velocity_aligned=True, stretch=6, lift=40),
+                burst("electric", 2, 0.1, 20, scales(0.3, 0.5), fade((200, 230, 255), 30, (130, 100, 255)),
+                      start=0.5, radius=260, roll=True, window=1.1, interval=0.07, lift=40),
+                burst("soft_star", 3, 0.7, 30, scales(0.14, 0.03), fade((200, 235, 255), 20, (120, 90, 255)),
+                      start=0.2, radius=220, wind=rising(60), window=1.2, interval=0.06, lift=40),
+                burst("wisp_smoke", 4, 1.8, 50, scales(0.8, 1.6), fade((70, 90, 140), 170, peak=0.4), start=0.25,
+                      blend="alpha", radius=160, wind=rising(30), roll=True, spin=0.4, lift=60)]),
+    ]
+
+
 def build():
     effects = (fire_effects() + air_effects() + water_effects() + earth_effects() + body_effects() +
                mind_effects() + spirit_effects() + light_effects() + dark_effects() + tech_effects() +
                variant_effects() + spell_flights() + fire_impacts() + energy_impacts() + water_earth_impacts() +
-               spirit_impacts() + spell_impacts() + spell_auras())
+               spirit_impacts() + spell_impacts() + spell_auras() + world_effects())
     return effects
 
 

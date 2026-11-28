@@ -15,7 +15,12 @@
       title: "MM9 Chedian Guide", storeKey: "mm9guide.", homeTitle: "Chedian", worldName: "Chedian",
       homeLead: "Might and Magic IX as rebuilt in OpenYAMM: every map with its teachers, shops, quest givers, chests and mechanisms; {npcs} named NPCs placed. Data comes straight from the game's world package.",
       travelFrom: "sturmfordcity", travelTo: "thronheimcity", tocSections: [1], hideShopColumns: [], itemNotes: {},
+      // A world without some sections (the Hesper guide: no teachers, shops or promotions), its quest tabs' names and
+      // extra home cards ([route, name, text]) for its own pages (G.pages).
+      hideSections: [], questTabs: {}, homeCards: [],
     }, G.site || {});
+    const hidden = (id) => SITE.hideSections.includes(id);
+    const PAGES = G.pages || [];
     const LEADS = Object.assign({
       promotions: "Each MM9 promotion quest promotes the OpenYAMM class lines listed; every eligible party member is promoted at once.",
       maps: "Original MM9 map art with every point of interest from the rebuilt maps. Pick a map; toggle marker types in its legend.",
@@ -474,18 +479,22 @@
     // ---------------------------------------------------------------------------------------------------------------
     // Navigation
 
+    const QUEST_TABS = [["quests-main", SITE.questTabs.main || "Main story"], ["quests-side", SITE.questTabs.side || "Side quests"], ["quests-promotion", "Promotions"]]
+      .filter(([r]) => r !== "quests-promotion" || !hidden("promotions"));
     const SECTIONS = [
-      { id: "quests", name: "Quests", count: G.quests.length, subs: [["quests-main", "Main story"], ["quests-side", "Side quests"], ["quests-promotion", "Promotions"]] },
+      { id: "quests", name: "Quests", count: G.quests.length, subs: QUEST_TABS },
       { id: "maps", name: "Maps", count: G.maps.length },
-      { id: "travel", name: "Travel", count: G.travel.schedules.length },
+      { id: "travel", name: "Travel", count: G.travel.schedules.length || G.travel.links.length },
       { id: "teachers", name: "Teachers", count: G.teachers.length },
       { id: "shops", name: "Shops", count: G.vendors.length + G.services.length },
       { id: "bestiary", name: "Bestiary", count: G.monsters.length },
       { id: "items", name: "Items", count: G.items.length, subs: G.itemCategories.map((c) => ["items-" + c.id, c.name]).concat(G.sets.length ? [["items-setbonus", "Set bonuses"]] : [], [["items-enchants", "Enchantments"]]) },
+      ...PAGES.map((p) => ({ id: "page-" + p.id, name: p.nav || p.title, count: "" })),
       { id: "faq", name: "FAQ", count: G.faq.length },
-    ];
+    ].filter((s) => !hidden(s.id));
     function sectionOf(route) {
       const head = route.split("-")[0];
+      if (head === "page") return route;
       return { quest: "quests", map: "maps", monster: "bestiary", item: "items" }[head] || head;
     }
     function renderNav(route) {
@@ -511,21 +520,24 @@
 
     function pageHome() {
       const npcCount = G.maps.reduce((n, m) => n + m.pois.filter((p) => ["teacher", "vendor", "quest", "promoter", "service", "transport", "hireling"].includes(p.t)).length, 0);
+      const artifactCount = G.items.filter((i) => i.cat === "artifacts").length;
       const cards = [
         ["quests-main", "Quests", `${G.quests.filter((q) => q.cat === "main").length} story, ${G.quests.filter((q) => q.cat === "side").length} side, ${G.promotions.length} promotions`],
         ["maps", "Maps", `${G.maps.length} maps, ${fmt(G.maps.reduce((n, m) => n + m.pois.length, 0))} marked points`],
-        ["travel", "Travel", `${new Set(G.travel.schedules.map((s) => s.vessel)).size} ships and coaches, route planner`],
+        ["travel", "Travel", G.travel.schedules.length ? `${new Set(G.travel.schedules.map((s) => s.vessel)).size} ships and coaches, route planner` : `${(G.travel.extras || []).map((x) => `${x.rows.length} ${x.title.toLowerCase()}`).join(", ")}, route planner`],
         ["teachers", "Teachers", `${G.teachers.length} lessons from Learn to Grandmaster`],
         ["shops", "Shops", `${G.vendors.length} shops, ${G.spellbooks.length} spellbooks, ${G.services.length} temples, taverns and banks`],
         ["bestiary", "Bestiary", `${G.monsters.length} monsters with stats and loot`],
-        ["items-weapons", "Items", `${G.items.length} items, ${G.items.filter((i) => i.cat === "artifacts").length} artifacts and relics${G.sets.length ? `, ${G.sets.length} sets` : ""}`],
+        ["items-weapons", "Items", `${G.items.length} items${artifactCount ? `, ${artifactCount} artifacts and relics` : ""}${G.sets.length ? `, ${G.sets.length} sets` : ""}`],
+        ...SITE.homeCards,
         ["faq", "FAQ", G.faq.map((f) => f.short).join(", ")],
-      ];
+      ].filter(([r]) => !hidden(sectionOf(r)));
+      if (hidden("promotions")) cards[0][2] = cards[0][2].replace(/, \d+ promotions$/, "");
       main.innerHTML = pageHead(SITE.homeTitle, "", esc(SITE.homeLead).replace("{npcs}", npcCount)) +
         `<div class="grid-cards">${cards.map(([r, n, d]) => `<a class="card home-card" href="#${r}"><strong>${esc(n)}</strong><span class="muted">${esc(d)}</span></a>`).join("")}</div>` +
         `<div class="section"><h2>Regions</h2><div class="thumbs">${G.regions.filter((r) => !r.passage).map((r) => {
           const hub = maps[r.hub];
-          return hub ? `<a class="thumb" href="#map-${r.hub}"><img src="${hub.thumb}" alt="" loading="lazy"><span>${esc(r.name)}</span><small>${r.maps.length} maps</small></a>` : "";
+          return hub ? `<a class="thumb" href="#map-${r.hub}"><img src="${r.thumb || hub.thumb}" alt="" loading="lazy"><span>${esc(r.name)}</span><small>${r.maps.length} maps</small></a>` : "";
         }).join("")}</div></div>`;
     }
 
@@ -627,7 +639,7 @@
       });
     }
     function questTabs(active) {
-      return `<div class="tabs">${[["quests-main", "Main story"], ["quests-side", "Side quests"], ["quests-promotion", "Promotions"]].map(([r, n]) => `<a href="#${r}" class="${r === active ? "active" : ""}">${n}</a>`).join("")}</div>`;
+      return `<div class="tabs">${QUEST_TABS.map(([r, n]) => `<a href="#${r}" class="${r === active ? "active" : ""}">${esc(n)}</a>`).join("")}</div>`;
     }
     function storyToc() {
       const written = Object.fromEntries((G.story || []).map((c) => [c.id, c]));
@@ -648,16 +660,17 @@
             }).join("")}
             ${missing.map((q) => questBlock(q, null)).join("")}</section>`;
         }).join("");
-        main.innerHTML = pageHead("Main story", "Quests", "The walkthrough in story order. Maps beside each quest show only what that quest needs; open a map for everything.") + questTabs(route) + walkToggle() + storyToc() + `<div class="story">${chapterHtml || ""}</div>`;
+        main.innerHTML = pageHead(QUEST_TABS[0][1], "Quests", "The walkthrough in story order. Maps beside each quest show only what that quest needs; open a map for everything.") + questTabs(route) + walkToggle() + storyToc() + `<div class="story">${chapterHtml || ""}</div>`;
       } else if (kind === "side") {
         const groups = {};
         G.quests.filter((q) => q.cat === "side").forEach((q) => {
           const g = q.givers[0] || q.handoffs[0];
-          const r = g ? (regionOfMap[g.map] || { name: "Elsewhere" }).name : "Without a placed giver";
+          // A world's own grouping (the Hesper guide: Marked hunts, bosses) before the giver's region.
+          const r = q.group || (g ? (regionOfMap[g.map] || { name: "Elsewhere" }).name : "Without a placed giver");
           (groups[r] = groups[r] || []).push(q);
         });
-        const order = G.regions.map((r) => r.name).concat(["Elsewhere", "Without a placed giver"]);
-        main.innerHTML = pageHead("Side quests", "Quests", "Grouped by where the quest giver stands.") + questTabs(route) + walkToggle() +
+        const order = [...new Set(G.quests.filter((q) => q.group).map((q) => q.group))].concat(G.regions.map((r) => r.name), ["Elsewhere", "Without a placed giver"]);
+        main.innerHTML = pageHead(QUEST_TABS[1][1], "Quests", SITE.questTabs.sideLead || "Grouped by where the quest giver stands.") + questTabs(route) + walkToggle() +
           `<div class="story">${order.filter((r) => groups[r]).map((r) => `<section class="story-chapter"><h2>${esc(r)}</h2>${groups[r].map((q) => questBlock(q, walk[q.id], "h3")).join("")}</section>`).join("")}</div>`;
       } else {
         main.innerHTML = pageHead("Promotions", "Quests", LEADS.promotions) + questTabs(route) + walkToggle() +
@@ -682,7 +695,7 @@
     function pageQuest(id) {
       const q = quests[id];
       if (!q) return pageMissing();
-      const sub = { main: "Main story", side: "Side quests", promotion: "Promotions" }[q.cat];
+      const sub = { main: QUEST_TABS[0][1], side: QUEST_TABS[1][1], promotion: "Promotions" }[q.cat];
       const chapter = q.cat === "main" ? (G.chapters.find((c) => c.id === q.chapter) || {}).name : "";
       main.innerHTML = pageHead(q.title, `<a href="#quests-${q.cat}">${sub}</a>${chapter ? " · " + esc(chapter) : ""}`) +
         `<div class="story">${questBlock(q, walk[q.id], "h2")}</div>`;
@@ -793,8 +806,8 @@
            <div class="toolbar"><label class="muted" for="from">From</label><select class="field" id="from">${options}</select>
            <label class="muted" for="to">To</label><select class="field" id="to">${options}</select></div>
            <div id="route"></div></div>
-         <div class="section"><h2>Ships and coaches</h2><div id="sched"></div></div>
-         <div class="section"><h2>Walking borders</h2><div id="borders"></div></div>${(G.travel.extras || []).map((x, i) => `<div class="section"><h2>${esc(x.title)}</h2>${x.intro ? `<p class="muted">${esc(x.intro)}</p>` : ""}<div id="extra-${i}"></div></div>`).join("")}`;
+         ${G.travel.schedules.length ? `<div class="section"><h2>Ships and coaches</h2><div id="sched"></div></div>` : ""}
+         ${G.travel.links.some((l) => maps[l.from] && maps[l.to] && maps[l.from].kind !== "dungeon" && maps[l.to].kind !== "dungeon") ? `<div class="section"><h2>Walking borders</h2><div id="borders"></div></div>` : ""}${(G.travel.extras || []).map((x, i) => `<div class="section"><h2>${esc(x.title)}</h2>${x.intro ? `<p class="muted">${esc(x.intro)}</p>` : ""}<div id="extra-${i}"></div></div>`).join("")}`;
       const from = document.getElementById("from"), to = document.getElementById("to");
       from.value = store.get("from", SITE.travelFrom); to.value = store.get("to", SITE.travelTo);
       if (!from.value) from.value = SITE.travelFrom;
@@ -868,7 +881,7 @@
           const hub = maps[r.hub];
           const hi = routeRegions.includes(r);
           svg += `<a href="#map-${r.hub}" class="node ${hi ? "hi" : ""}"><rect class="frame" x="${x - 4}" y="${y - 4}" width="${TW + 8}" height="${TH + 30}" rx="8"></rect>` +
-            (hub ? `<image href="${hub.thumb}" x="${x}" y="${y}" width="${TW}" height="${TH}" preserveAspectRatio="xMidYMid slice"></image>` : "") +
+            (hub ? `<image href="${r.thumb || hub.thumb}" x="${x}" y="${y}" width="${TW}" height="${TH}" preserveAspectRatio="xMidYMid slice"></image>` : "") +
             `<text x="${x + 2}" y="${y + TH + 18}">${esc(r.name)}</text></a>`;
         });
         Object.values(pairs).forEach((p) => {
@@ -879,7 +892,7 @@
           svg += `<text class="days" x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2}" text-anchor="middle">${inner}</text>`;
         });
         document.getElementById("world").innerHTML = svg + "</svg>";
-        document.getElementById("vessels").innerHTML = `<span class="muted">Ships and coaches:</span>` + vessels.map((v) => `<button type="button" class="vessel-chip ${activeVessel === v ? "active" : ""}" data-vessel="${esc(v)}" style="--c:${vColor[v]}"><span class="dot"></span>${esc(v)}</button>`).join("") +
+        document.getElementById("vessels").innerHTML = !vessels.length ? "" : `<span class="muted">Ships and coaches:</span>` + vessels.map((v) => `<button type="button" class="vessel-chip ${activeVessel === v ? "active" : ""}" data-vessel="${esc(v)}" style="--c:${vColor[v]}"><span class="dot"></span>${esc(v)}</button>`).join("") +
           `<span class="muted">Solid lines: walking borders (days).</span>`;
       }
       document.getElementById("vessels").addEventListener("click", (e) => {
@@ -912,6 +925,7 @@
 
       function drawSchedule() {
         const el = document.getElementById("sched");
+        if (!el) return;
         const list = G.travel.schedules.filter((s) => !activeVessel || s.vessel === activeVessel);
         const byVessel = {};
         list.forEach((s) => { (byVessel[s.vessel] = byVessel[s.vessel] || []).push(s); });
@@ -928,7 +942,7 @@
         const k = [l.from, l.to].sort().join("|");
         borders[k] = borders[k] && borders[k].days >= l.days ? borders[k] : l;
       });
-      table(document.getElementById("borders"), {
+      if (document.getElementById("borders")) table(document.getElementById("borders"), {
         rows: () => Object.values(borders),
         sort: "from",
         columns: [
@@ -1239,6 +1253,7 @@
         detail: (i) => `<div class="section"><p class="desc">${esc(i.desc) || "No description."}</p><dl class="kv">
           ${i.classes ? `<dt>Not usable by</dt><dd>${esc(i.classes.split(",").join(", "))}</dd>` : ""}
           ${i.set ? `<dt>Set</dt><dd><a href="#items-setbonus">${esc(i.set)}</a></dd>` : ""}
+          ${i.from ? `<dt>From</dt><dd>${esc(i.from)}</dd>` : ""}
           ${i.flags.length ? `<dt>Flags</dt><dd>${esc(i.flags.join(", "))}</dd>` : ""}<dt>Id</dt><dd class="mono">${i.id}</dd></dl></div>`,
       });
       f.addEventListener("input", t.draw);
@@ -1304,6 +1319,24 @@
         </section>`).join("")}</div>`;
     }
 
+    // A world's own pages (G.pages: the Hesper guide's Implants, rules, getting there): sections of paragraphs and
+    // tables, [text](#route) links in both; a section's `html` is a picture its generator drew (the Implants page).
+    function docTable(t) {
+      return `<div class="table-wrap"><table><thead><tr>${t.cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((row) => `<tr>${row.map((c) => `<td>${faqText(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    }
+    function pageDoc(id) {
+      const P = PAGES.find((p) => p.id === id);
+      if (!P) return pageMissing();
+      main.innerHTML = pageHead(P.title, "", P.lead ? esc(P.lead) : "") +
+        (P.sections.length > 2 ? `<nav class="toc" aria-label="Sections">${P.sections.map((s, i) => (s.h ? `<a href="#page-${esc(P.id)}" data-jump="doc-${i}">${esc(s.h)}</a>` : "")).join("")}</nav>` : "") +
+        `<div class="faq">${P.sections.map((s, i) => `<section class="faq-entry" id="doc-${i}">${s.h ? `<h2>${esc(s.h)}</h2>` : ""}${(s.body || []).map((p) => `<p>${faqText(p)}</p>`).join("")}${s.html || ""}${s.table ? docTable(s.table) : ""}${(s.after || []).map((p) => `<p>${faqText(p)}</p>`).join("")}</section>`).join("")}</div>`;
+      main.querySelectorAll("[data-jump]").forEach((a) => a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const el = document.getElementById(a.dataset.jump);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }));
+    }
+
     function pageMissing() {
       main.innerHTML = pageHead("Not found", "", `Nothing here. <a href="#home">Back to the start</a>.`);
     }
@@ -1323,6 +1356,7 @@
     });
     G.monsters.forEach((m) => searchIndex.push({ n: m.name, k: `Monster L${m.level}`, h: `#monster-${m.id}` }));
     G.items.forEach((i) => searchIndex.push({ n: i.name, k: "Item", h: `#item-${i.id}` }));
+    PAGES.forEach((p) => searchIndex.push({ n: p.title, k: "Page", h: `#page-${p.id}` }));
     G.vendors.forEach((v) => searchIndex.push({ n: v.name, k: `${v.type} shop, ${v.region}`, h: v.at[0] ? `#map-${v.at[0].map}-${v.at[0].poi}` : "#shops" }));
     const sInput = document.getElementById("search"), sResults = document.getElementById("search-results");
     let hot = 0;
@@ -1385,6 +1419,7 @@
       else if (head === "teachers") pageTeachers();
       else if (head === "shops") pageShops();
       else if (head === "faq") pageFaq();
+      else if (head === "page") pageDoc(arg);
       else if (head === "bestiary") pageBestiary();
       else if (head === "monster") pageBestiary(Number(arg));
       else if (head === "items") pageItems(arg || "weapons");

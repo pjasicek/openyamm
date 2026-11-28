@@ -1,6 +1,10 @@
 """Native bake texture lookup using the runtime's merged development-package order."""
 from pathlib import Path
 import re
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from liquid_files import liquid_files  # noqa: E402
 
 
 def source_roots(asset_root, extra_sources=()):
@@ -87,12 +91,33 @@ def texture_logical_scale(path):
 
 
 def liquid_face_colours(assets, world):
-    """Texture name -> linear colour of the liquids.yml entries that apply to faces of `world` (a small reader of the
-    file's flow lists: color, applies_to, worlds, texture_names)."""
-    path = assets / 'engine' / 'liquids' / 'liquids.yml'
-    colours, entries = {}, []
-    if not path.is_file():
-        return colours, path
+    """Texture name -> linear colour of the liquids.yml entries that apply to faces of `world`, and texture name -> the
+    file that gave it: the world's own worlds/<world>/liquids/liquids.yml first, then engine/liquids/liquids.yml (a
+    small reader of the files' flow lists: color, applies_to, worlds, texture_names)."""
+    colours, sources = {}, {}
+    for path, file_world in liquid_files(assets):
+        if not path.is_file() or file_world not in (None, world):
+            continue
+        entries = []
+        for line in path.read_text(encoding='utf-8').splitlines():
+            if line.startswith('  - id:'):
+                entries.append({} if file_world is None else {'worlds': [file_world]})
+                continue
+            match = re.match(r'\s+(color|applies_to|worlds|texture_names):\s*\[(.*)\]', line)
+            if match and entries:
+                entries[-1][match.group(1)] = [item.strip() for item in match.group(2).split(',') if item.strip()]
+        for entry in entries:
+            if 'face' not in entry.get('applies_to', []) or len(entry.get('color', [])) != 3:
+                continue
+            if 'worlds' in entry and world not in entry['worlds']:
+                continue
+            srgb = [float(value) / 255 for value in entry['color']]
+            linear = tuple(value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4 for value in srgb)
+            for name in entry.get('texture_names', []):
+                if name.lower() not in colours:
+                    colours[name.lower()] = linear
+                    sources[name.lower()] = path
+    return colours, sources
     for line in path.read_text(encoding='utf-8').splitlines():
         if line.startswith('  - id:'):
             entries.append({})

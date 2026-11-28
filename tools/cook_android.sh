@@ -27,6 +27,10 @@ python3 tools/cook_models.py --profile android --cooker "${cooker}"
 python3 tools/cook_surface_textures.py --profile android --cooker "${cooker}"
 # Xeen's x2 sources are the PNGs xtex.py installs beside its x4 cook in assets_dev (lane P, 2026-11-22).
 python3 tools/cook_surface_textures.py --profile android --world xeen --sources assets_dev --cooker "${cooker}"
+# Hesper's too (hh_tex.py installs its x2 PNGs the same way), and its world sky, whose sources are the project's
+# (lane HR, 2026-11-27).
+python3 tools/cook_surface_textures.py --profile android --world hesper --sources assets_dev --cooker "${cooker}"
+python3 level_generation/projects/hesper_hive/art/tools/hh_sky.py cook --profile android
 python3 tools/terrain_materials.py cook --profile android
 python3 tools/cook_effect_textures.py --profile android --cooker "${cooker}"
 python3 tools/cook_ui_textures.py --profile android --cooker "${cooker}"
@@ -35,6 +39,8 @@ python3 tools/cook_sky_textures.py --profile android --cooker "${cooker}"
 python3 tools/cook_models.py --verify
 python3 tools/cook_surface_textures.py --profile android --verify
 python3 tools/cook_surface_textures.py --profile android --world xeen --sources assets_dev --verify
+python3 tools/cook_surface_textures.py --profile android --world hesper --sources assets_dev --verify
+python3 level_generation/projects/hesper_hive/art/tools/hh_sky.py verify --profile android
 python3 tools/cook_effect_textures.py --profile android --verify
 python3 tools/cook_ui_textures.py --profile android --verify
 python3 tools/cook_sky_textures.py --profile android --verify

@@ -65,6 +65,7 @@ from PIL import Image
 import yaml
 
 import surface_materials
+from liquid_files import load_liquids
 
 ROOT = Path(__file__).resolve().parent.parent
 WORLDS = ("mm6", "mm7", "mm8", "mm9")
@@ -98,7 +99,8 @@ LIQUIDS = ROOT / "assets_dev/engine/liquids/liquids.yml"
 def liquid_face_matcher():
     """Whether a face texture name is a liquid (LiquidTable::findMatch for faces)."""
     names, prefixes = set(), []
-    for liquid in yaml.safe_load(LIQUIDS.read_text())["liquids"]:
+    # Every mounted world's liquids too (tools/liquid_files.py): a world's own entries name only its own textures.
+    for liquid in load_liquids(LIQUIDS.parents[2]):
         if "face" in liquid["applies_to"]:
             names.update(name.lower() for name in liquid["match"].get("texture_names", []))
             prefixes += [prefix.lower() for prefix in liquid["match"].get("texture_prefixes", [])]

@@ -1,0 +1,91 @@
+# The Hesper guide's own pages (tools/hesper_site/build_site.py `build_pages`): hand-written text with tables the
+# generator fills from the built world (`table: <name>`: fonts, casks, bosses, beacons,
+# maw_bands). Links: [text](#route), routes as in the FAQ (#map-<map>, #map-<map>-<point>, #quest-<id>, #item-<id>,
+# #monster-<id>, #page-<id>, #items-<category>). Player words only: the build stops on developer wording.
+pages:
+  - id: getting-there
+    nav: Getting there
+    title: Getting there and home
+    lead: "Hesper is not on the New Game screen. A party reaches it from a finished campaign through the Web of Worlds, and goes home the same way."
+    sections:
+      - h: The Web of Worlds
+        body:
+          - "Finish the main story of Enroth, Antagarich or Jadame. The next Town Portal you cast opens with a new tab, the Web of Worlds: \"Gate network online. An active thread leads to Hesper.\" The tab is a star chart of the worlds the Ancients' gates join: Enroth (Enroth, Antagarich and Jadame), Xeen, Chedian and Hesper."
+          - "Pick Hesper on the chart. Its card lists the planet's state (regions purged, dungeons cleared, Directives done) and its lit gate beacons; the first lit beacon is chosen for you. Travel lands the party at that beacon. Town Portal's usual cost and skill rules apply."
+          - "The first landing is always on the Gate Mesa, the stone ring in the south-west corner of [Kreegfall](#map-hh_kreegfall). Three more beacons light up as you go (table below)."
+      - h: Beacons
+        table: beacons
+      - h: The Lantern
+        body:
+          - "On the first landing an Ancient construct, the Lantern, joins the party as a follower. It says each Directive's line as you complete it, and its topics answer on any Hesper map: Directives (the open ones, each with a hint where to go), Planet status (each region's purge and its pods), Implants (how your grafts grow), The Crown (the wards, Hornholt and the Descent) and Signal (a second, fainter world further out on the web)."
+          - "A Directive completes the moment its condition is met, wherever you are; its experience goes to every member and its items into your packs at once. Nobody else on Hesper gives quests: there are no towns, shops, temples or teachers. Bring potions, scrolls and a healer."
+      - h: What level to arrive at
+        body:
+          - "Kreegfall's packs run from level 30 (the Cinderlings) to about 75 (Overseers and Pit Lords); its dungeon bosses from 90 to 120. Vharakesh starts at about 100 at the Gap and its Crown holds 110 to 125, with bosses of 125 to 145 and the Hive Queen at 160. A party fresh from MM6's ending can land and fight on the lowlands, but expect to need level 60 or more for the bosses of Kreegfall and 100 or more for Vharakesh. Every quest page shows a recommended level from its maps."
+          - "Everything Kreegan is immune to fire, and the meteors that fall on Kreegfall burn the party, not them. Bring other damage: air, water, earth and body magic, physical weapons, and the Blaster the Derelict's armoury holds. Mind magic does nothing to the Kreegan castes, the brood, the machines or the pods."
+      - h: Going home
+        body:
+          - "Cast Town Portal anywhere on Hesper: it opens on the Web tab. Click Enroth (or another known world) on the chart, or one of your home continent's tabs, to go back; Close ends the spell. The Lantern stays behind when you leave and joins again on your next landing."
+          - "A party that dies on Hesper wakes on the Gate Mesa of Kreegfall, or at the Gap mouth when it fell on Vharakesh or in one of its dungeons."
+      - h: After the Queen
+        body:
+          - "When the Hive Queen dies in the Brood Throne (End the Brood), the hive falls silent: the meteors and the storm stop, both outdoor maps get a clear sky, and the star chart marks Hesper cleansed. The Lantern's Signal topic then names the second world: a frozen moon, further out on the web, not yet reachable."
+
+  - id: implants
+    nav: Implants
+    title: Implants
+    lead: "Kreegan and Ancient grafts, worn in six sockets of their own. Implants is the one new skill Hesper adds, open to every class."
+    sections:
+      - h: Learning the skill
+        body:
+          - "Touch the [Implant Lectern](#quest-qarchive) in the Archive of the Eaten, at the end of the [Hall of Sins](#map-hh_d05): every member who lacks Implants learns it, and the first touch also gives four implants. No one else teaches it. It has no masteries: raise it with skill points, and effects stop growing at 50."
+      - h: The six sockets
+        body:
+          - "Skill 1 opens all six. Open the Implants button beside the jewelry view and drag an implant onto its socket. One implant per socket; each fits only its own kind."
+        visual: sockets
+      - h: Evolving
+        body:
+          - "Each fitted implant counts the party's kills and evolves to stage II at the mark."
+        visual: evolution
+      - h: The thirteen implants
+        body:
+          - "Each effect is a share of the wearer's total, after items and spells."
+        visual: implants
+      - h: Adrenaline Gland's trade-off
+        body:
+          - "Very fast, at a price. MAW keeps the speed lower and takes no hit points."
+        visual: adrenaline
+      - h: Random drops
+        body:
+          - "The Kreegan castes sometimes carry an implant. Each kill rolls once; a hit picks a socket, then one of its implants, and it comes identified. Higher castes carry more."
+        visual: drops
+
+  - id: systems
+    nav: Hesper's rules
+    title: Hesper's rules
+    lead: "What works differently on Hesper: boss traits, fonts and casks, refills, the outdoor hazards, and MAW."
+    sections:
+      - h: Bosses and their traits
+        body:
+          - "Hesper's named monsters are bosses: their health bar shows the boss skull, and hard crowd control (stun, paralysis, fear, charm and the like) wears off sooner with each use, as on MAW's bosses. Several have a trait you can play around: a detonating boss glows and charges for about three seconds before it explodes round itself (step out of the radius), a charging one winds up before it dashes, some never flinch. Several bosses' kills or Directives pay an implant at once. A boss you have killed never comes back, even when its map refills."
+        table: bosses
+      - h: Wells, fonts and pools
+        body:
+          - "Kreegan wells and fonts have an upside and a cost. Some give the whole party a daily benefit, others change one character for good, once. A Black Ichor Pool grants Hive Sight (Wizard Eye and Detect Life for two hours) and summons a pack of brood near you."
+        table: fonts
+      - h: Ichor casks
+        body:
+          - "Ichor casks stand near Kreegan camps and in the dungeons. Each gives +4 to one permanent stat of the character who drinks, then stands dry until the map refills."
+        table: casks
+      - h: Refills
+        body:
+          - "Hesper's maps refill on the usual long timer: monsters, caches and casks come back. What the story finished stays gone: bosses you killed, burned pods and brood hearts, the Gate Mesa's and Ashgate's defenders, the Gap fort's garrison and the gun ridges' turrets. The Brood Throne never refills."
+      - h: Hazards outdoors
+        body:
+          - "Meteors fall on Kreegfall until the planet is cleansed (and, more rarely, on Vharakesh): a glowing mark and a roar, three seconds, then 250 to 500 fire damage within about 400 units and a smoking crater. They fall three times as often over the Strike Field in the south-east, never on the Gate Mesa, at dungeon doors or at the wells. One crater in four leaves a Star-iron Shard to pick up."
+          - "On Vharakesh a storm rages until Ground the Storm: lightning strikes every 20 to 45 seconds near the party (150 to 300 air damage), three times as often on the scorched lightning circles. West of the Crown a geyser field bursts in alternating halves every ten seconds. The Demon Gate's yard sends out a surge of demons every few minutes while the party is near, until the gate is shut. Siege turrets and great cannons hold the gun ridges."
+          - "Lava burns. The Ember Skin Font in Kreegfall lets the party walk on lava for half an hour."
+      - h: Playing Hesper under MAW
+        body:
+          - "Under the MAW ruleset Hesper keeps its maps, Directives and rewards; MAW sizes its monsters by the bands below and gives the bosses extra hit points (each boss's bestiary entry gives the factor). Implants evolve at 750 kills instead of 250, and an ichor cask stays dry after a refill. The MAW guide stays the reference for MAW itself."
+        table: maw_bands

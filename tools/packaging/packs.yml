@@ -15,7 +15,7 @@ target_mib: 64
 max_mib: 128
 core_max_mib: 24
 # The worlds a release ships.
-worlds: [mm6, mm7, mm8, mm9, xeen]
+worlds: [mm6, mm7, mm8, mm9, xeen, hesper]
 # A world leaves out each cooked model texture (models/textures/<key>.oytex) that the engine or a world it depends on
 # (world.yml dependencies) ships identically; the game reads that copy (tools/package_runtime_assets.py
 # share_model_textures, GltfModelLoader's fallback for such textures, on from the release after 2.8). Content format
@@ -108,6 +108,26 @@ packages:
         split:
           lighting: {extensions: [.lighting], buckets: 4}
       textures_x4:       {buckets: {desktop: 2, android: 1}}
+      textures_x2:       {buckets: {desktop: 1, android: 1}}
+      surface_materials_x4: {buckets: {desktop: 1, android: 1}}
+  # Hesper, the first planet of the Web of Worlds (lane HR, 2026-11-27; DECISIONS H-104 in the Hesper project):
+  # depends on engine, mm6, mm7 and mm8, so with share_model_textures its models ship only the textures those
+  # packages lack. Its creature and prop GLBs travel with their textures (models about 1.9 GB desktop before sharing;
+  # 48 buckets keep the largest under 100 MiB).
+  hesper:
+    core: [behaviors, data_tables, events, liquids, rendering, terrain_materials]
+    domains:
+      audio:             {buckets: 1}
+      music:             {buckets: 1}
+      icons_x2:          {buckets: 1}
+      world_items:       {buckets: 1, group: model}
+      # The maps' own files are about 90 MB; Vharakesh's bake alone is 98 MB (its own pack in effect).
+      maps:
+        buckets: 2
+        split:
+          lighting: {extensions: [.lighting], buckets: 5}
+      models:            {buckets: 48, group: model}
+      textures_x4:       {buckets: {desktop: 1, android: 1}}
       textures_x2:       {buckets: {desktop: 1, android: 1}}
       surface_materials_x4: {buckets: {desktop: 1, android: 1}}
 # A language pack's fonts, sounds and videos (assets_dev/languages/<id>/engine and worlds/<world>): optional packs

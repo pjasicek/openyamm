@@ -1,0 +1,278 @@
+# The Hesper guide's hand-kept parts (tools/hesper_site/build_site.py, README.md). Everything else comes from the built
+# world in output/hesper_hive/root/worlds/hesper.
+
+site:
+  title: Hesper Guide
+  storeKey: hesperguide.
+  homeTitle: Hesper
+  worldName: Hesper
+  homeLead: "Hesper, the Kreegan hive world, as OpenYAMM plays it under the Standard ruleset: its two outdoor maps and fourteen dungeons with every cache, cask, font, boss and beacon, the Directives in story order, the Implants, the bestiary and the Kreegan items. Reached from a finished campaign through Town Portal's Web of Worlds."
+  travelFrom: hh_kreegfall
+  travelTo: hh_d14
+  tocSections: []
+  hideShopColumns: []
+  # Sections this world does not have (the Lantern gives the Directives; nobody teaches, sells or promotes on Hesper).
+  hideSections: [teachers, shops, promotions]
+  questTabs:
+    main: Directives
+    side: Optional and bosses
+  leads:
+    maps: "Kreegfall and Vharakesh on their journal maps, and floor plans of the fourteen dungeons drawn from the built geometry, with every entrance, cache, ichor cask, font, lectern, boss, Directive target, hazard and Web beacon. Pick a map; toggle marker types in its legend."
+    travel: "Hesper has two outdoor maps joined by the Brimstone Gap, fourteen dungeons entered from them, and four Web of Worlds beacons that Town Portal's Web tab can reach once they are lit. There are no coaches or ships. The world map is a schematic: each tile is a part of an outdoor map."
+    bestiary: "Every monster placed or summoned on Hesper, by family, weakest to strongest; A, B and C are a family's tiers (D is the brood mother of a family). Named bosses are under Unique. Click a row for its portrait, attacks, resistances, traits and drops."
+  itemNotes:
+    sets: "The Kreegan chitin set: three pieces worn give the first bonus, five the second (Set bonuses). Kreegan items drop only from Hesper's monsters and caches."
+    implants: "Implants are worn in the six sockets of the Implants view beside the jewelry view; the Implants skill (learned at the Hall of Sins' Implant Lectern) opens every socket. The Implants page lists their effects and where each is found."
+    potions: "Hesper's draughts and the Crucible Ember: drink by picking the bottle up and right-clicking over a character's portrait."
+  homeCards:
+    - [page-getting-there, Getting there, "The Web of Worlds, the Lantern, the level to arrive at, the way home"]
+    - [page-implants, Implants, "The skill, the six sockets, all thirteen grafts and where each is found"]
+    - [page-systems, Hesper's rules, "Boss traits, fonts and casks, refills, hazards, MAW"]
+
+# Maps of the world's map_stats rows left out: the retired first build of map 1 (DECISIONS H-45).
+skip_maps: [hh_cinder.odm]
+
+story_order: [main.yml, side.yml]
+
+poi_types:
+  exit: {name: Exit / entrance, color: "#f43f5e", glyph: E, shown: true}
+  beacon: {name: Web beacon, color: "#38bdf8", glyph: "*", shown: true}
+  boss: {name: Boss, color: "#dc2626", glyph: B, shown: true}
+  objective: {name: Directive target, color: "#facc15", glyph: "!", shown: true}
+  lectern: {name: Lectern / vault, color: "#a855f7", glyph: I, shown: true}
+  chest: {name: Cache / chest, color: "#f59e0b", glyph: C, shown: true}
+  cask: {name: Ichor cask, color: "#fb923c", glyph: c, shown: true}
+  bonus: {name: Well / font, color: "#ec4899", glyph: W, shown: true}
+  hazard: {name: Hazard, color: "#ef4444", glyph: "^", shown: true}
+  landmark: {name: Landmark, color: "#c4b5a0", glyph: L, shown: true}
+  lever: {name: Button / switch, color: "#84cc16", glyph: "/", shown: true}
+  secret: {name: Secret door, color: "#22d3ee", glyph: s, shown: false}
+  door: {name: Door, color: "#64748b", glyph: d, shown: false}
+  teleporter: {name: Teleporter, color: "#818cf8", glyph: "@", shown: true}
+  sign: {name: Named place, color: "#a8a29e", glyph: i, shown: false}
+  pickup: {name: Item on the ground, color: "#a3a35c", glyph: r, shown: false}
+  monster: {name: Monster, color: "#b91c1c", glyph: m, shown: false}
+
+numbered_types: [door, lever, secret, chest, cask, hazard, objective]
+
+# Regions: parts of the two outdoor maps; a region's tile on the schematic is its crop of the journal map (x1, y1,
+# x2, y2 in map units). Every map belongs to one region; the dungeons to the part their door is in.
+regions:
+  - {id: lowlands, name: "Kreegfall lowlands", hub: hh_kreegfall, pos: [0, 1],
+     crop: [-28928, -28928, 28928, 8192], maps: [hh_kreegfall, hh_d01, hh_d02, hh_d03, hh_d05]}
+  - {id: creepmire, name: "The Creepmire", hub: hh_kreegfall, pos: [1, 0],
+     crop: [-28928, 4096, 28928, 28928], maps: [hh_d04, hh_d06, hh_d07]}
+  - {id: shelf, name: "The Brimstone Shelf", hub: hh_vharakesh, pos: [2, 1],
+     crop: [-28928, -28928, 28928, 4096], maps: [hh_vharakesh, hh_d08, hh_d09, hh_d10]}
+  - {id: crown, name: "The Crown", hub: hh_vharakesh, pos: [3, 0],
+     crop: [-4096, -2048, 26624, 28672], maps: [hh_d11, hh_d12, hh_d13, hh_d14]}
+world_links:
+  - {a: lowlands, b: creepmire, days: 0, label: "on foot"}
+  - {a: creepmire, b: shelf, days: 0, label: "the Brimstone Gap"}
+  - {a: shelf, b: crown, days: 0, label: "the passes, once the shield falls"}
+travel_beacons_intro: "Town Portal's Web tab opens the Web of Worlds star chart; with Hesper picked, each lit beacon is a place to land. The Gate Mesa is lit from the first landing."
+travel_doors_intro: "Every dungeon door on the two outdoor maps. The dungeons lead back out to where you came in."
+
+# The main story's chapters and the Directive (by its key in the world's Directive table) each holds.
+chapters:
+  - {id: 1, name: "I: Landfall"}
+  - {id: 2, name: "II: Ashgate and the lowlands"}
+  - {id: 3, name: "III: The Hall of Sins"}
+  - {id: 4, name: "IV: The Creepmire"}
+  - {id: 5, name: "V: The Brimstone Gap"}
+  - {id: 6, name: "VI: The Brimstone Shelf"}
+  - {id: 7, name: "VII: The Crown"}
+  - {id: 8, name: "VIII: The Hive-Ship and the Queen"}
+chapter_of:
+  beachhead: 1
+  crucible: 2
+  kennels: 2
+  raze: 2
+  derelict: 2
+  pods: 2
+  ward1: 3
+  clutch: 4
+  gullet: 4
+  ward2: 4
+  tyrant: 4
+  gapfort: 5
+  guns: 6
+  shelf_pods: 6
+  ruins: 6
+  forge: 6
+  ward3: 6
+  crown: 7
+  gate: 7
+  court: 7
+  hornholt: 7
+  ship: 8
+  brood: 8
+# Side quests are grouped under these headings (the app groups side quests by `group`).
+quest_groups:
+  ashjaw: Marked hunts
+  vreth: Marked hunts
+  matriarch: Optional Directives
+# Directives a map event completes when a boss dies (not by the kill itself): the boss pays the Directive's items.
+directive_bosses: {brood: 10239}
+giver_text: "The Lantern's Directive: it completes the moment its condition is met, wherever you are, and pays at once."
+
+# Objectives no journal line holds: the bosses whose kill pays a graft or marks a dungeon, and the Archive's grafts. Ids are
+# stable routes (#quest-<id>); a `monster` ties the boss's map points to the objective.
+objectives:
+  - {id: qarchive, title: "The Archive of the Eaten", group: "Bosses and grafts", monster: 10148,
+     giver: "Behind the Sin-Harvester at the end of the Hall of Sins",
+     items: [11405, 11409, 11403, 11404],
+     reward: "The Implants skill for every member; four grafts the first time"}
+  - {id: qvault, title: "The Archive spire's vault", group: "Bosses and grafts",
+     giver: "The Archive spire in the Ruins of the Eaten, Vharakesh; it opens after Purge the Ruins",
+     items: [11411]}
+  - {id: q120033, title: "The Grafted Custodian", group: "Bosses and grafts", monster: 10059,
+     giver: "The Derelict's last guardian"}
+  - {id: q120080, title: "The High Pyre", group: "Bosses and grafts", monster: 10049,
+     giver: "The Hall of Sins' altar keeper"}
+  - {id: q120040, title: "The Conductor", group: "Bosses and grafts", monster: 10185,
+     giver: "The Storm Spire's master"}
+  - {id: q120045, title: "Lady Ssekh", group: "Bosses and grafts", monster: 10186, part_of: q120020,
+     giver: "One of the three lords of the Forsaken Palace"}
+  - {id: q120046, title: "Lord Mraal", group: "Bosses and grafts", monster: 10187, part_of: q120020,
+     giver: "One of the three lords of the Forsaken Palace"}
+  - {id: q120047, title: "Lord Xith", group: "Bosses and grafts", monster: 10188, part_of: q120020,
+     giver: "One of the three lords of the Forsaken Palace"}
+  - {id: q120048, title: "The Hierarch", group: "Bosses and grafts", monster: 10184, part_of: q120027,
+     giver: "Master of the Hive-Ship"}
+
+# Font and well names by the key their map event drinks from (the decoration's own name, else the map's).
+font_names:
+  ember_font: Ember Font
+  fury: Well of Fury
+  brood: Brood Well
+  hive_mind: Font of the Hive Mind
+  furnace: Furnace Well
+  ember_skin: Ember Skin Font
+  queen: Queen's Spring
+  black_pool: Black Ichor Pool
+  hall_fount: Ember Font
+  ship_fount: Feeding Font
+  shelf_font: Shelf Font
+  coolant: Coolant Vat
+  sulphur: Sulphur Spring
+  storm_well: Storm Well
+  wyrm_blood: Wyrm Blood Pool
+  nectar: Hive Nectar
+cask_note: "A drained cask fills again when the map refills (under MAW it stays dry)."
+lectern_text: "Touch it to learn the Implants skill (every member who lacks it). The first time it also gives the Neural Loom, Berserker's Seed, Kreegan Heart and Mana Gland."
+vault_text: "Sealed until Purge the Ruins (its lock wants the Ruin Warden's core). Opened, it gives the Mirror Carapace implant once, and its cache holds five random items of treasure level 6."
+gap_gate_text: "The Gap fort's jaw gate: it opens on Vharakesh once Break the Gap Fort is done."
+armoury_name: The Ancients' armoury
+# Added to a turret of the group a Directive counts (the gun ridges' six for Silence the Guns).
+guns_note: "Silence the Guns needs all six on the gun ridges destroyed."
+pod_text: "A spawning pod: destroy it for Burn the Pods. A burned pod never grows back."
+heart_text: "One of Hornholt's six brood hearts: Annihilate Hornholt needs all six."
+
+# Names a map shows on hover only: hazards (with what they do), landmarks, and dressing left out of the maps.
+hazard_names:
+  Fire geyser: "The geyser field west of the Crown: the vents burst in turn every few seconds (60-120 fire damage within reach); walk the gap between bursts."
+  Scorched circle: "A lightning circle: while the storm lasts (until Ground the Storm) bolts fall here three times as often (150-300 air damage)."
+landmarks: [Gate Mesa, Ashgate, The Ancient Gate, The Fallen Pod, Crucible Chimney, The red beam, The Crown Shield,
+            The Demon Gate, The Hive-Ship, Ruins of the Eaten, The Crown beacon]
+dressing: [Hot scoria, Horn brazier, Horn palisade, Fire, Leviathan vertebra, Leviathan rib, Black glass, Horn lantern,
+           Embers, Fumarole, War banner, Torn banner, Chitin growth, A brood spire, Rubble, Coil stone,
+           Horn spire of the Crown, Fractured basalt, Bone kennel, Egg clutch, Burst eggs, Brood cage, Crown spikes,
+           Hull panel, Weapon rack, Gilt bones, War cart, Horn fire bowl, Ancient pylon, Horn watchtower,
+           A lava fall, The horn palisade, Fallen tower top, Forge fire, Barracks of Hornholt]
+# Door clicks that open a hidden wall section (named for the wall they look like).
+secret_titles: [Wall, Chitin, Basalt, A husk, Bone heap, Scorched bone, Chitin plate, Machine panel]
+lever_words: "lever|seal|pyre|console|switch|panel|board|vortex|valve|crank|button"
+# Clickable map objects by their Studio name (the `-- evt:` tag of the map's Lua), as a type with player text.
+tag_kinds:
+  "thing:brood_tent_\\d+": {type: objective, name: Brood tent, quests: [q120007],
+                            detail: "Click it to put it to the torch: Raze Ashgate needs all four burned and the camp's defenders dead."}
+  "thing:vent_\\d+": {type: hazard, name: Imp vent,
+                      detail: "Cinderlings swarm out of it while the party is near; click it to smash it and it goes cold."}
+
+# A map-2 family whose first tier shares its name with map 1's is named with this.
+map2_family_suffix: Vharakesh
+
+# Monster rows placed on the maps that are a Directive's target or a hazard rather than a fight.
+objective_monsters:
+  10120: "One of the Gullet Maw's four ganglia: while one lives, the Maw's ward holds."
+  10200: "A capacitor column: each living column heals the Forgemaster. Break them to shorten the fight."
+  10201: "A throne conduit: while one lives, the Hierarch's shield holds. The four are spread over the ship's decks."
+  10101: "One of the Queen's egg sacs: in her second phase they hold her shield."
+  10370: "A root heart of the Brood Throne."
+  10371: "A root heart of the Brood Throne."
+hazard_monsters:
+  10190: "A siege turret: it never moves and its shells burst."
+  10191: "A lightning turret: it never moves and shoots far."
+  10193: "A great cannon: it never moves; its shells burst."
+# Destructible objects of the dungeons (scene name without its number), by map or everywhere.
+destructibles:
+  hh_d01:vent: {name: Imp vent, type: hazard, detail: "Spawns imps while it burns; break it (400 hit points)."}
+  hh_d05:cradle: {name: Ancient cradle, type: objective, quests: [qarchive],
+                  detail: "The Sin-Harvester grafts himself from these at two thirds and one third of his health; break them (600 hit points) to stop it."}
+  hh_d05:heart: {name: Ward Heart I, type: objective, quests: [q120005], detail: "Break it for First Ward."}
+  hh_d07:heart: {name: Ward Heart II, type: objective, quests: [q120010], detail: "Break it for Second Ward; the Ossuary Tyrant's ward falls with it."}
+  hh_d10:heart: {name: Ward Heart III, type: objective, quests: [q120016], detail: "Break it for Ground the Storm."}
+  hh_d09:perch: {name: Crumbling perch, type: objective, quests: [q120024], detail: "A loose rock over the lava: break it (400 hit points) and it slides away."}
+  hh_d11:anchor: {name: Anchor horn, type: objective, quests: [q120018], detail: "One of the four horns that anchor the gate's vortex (1,500 hit points)."}
+  hh_d13:reactor: {name: The reactor, type: objective, quests: [q120027], detail: "The Hive-Ship's reactor: its cage opens when the Hierarch dies. Break the core for Kill the Ship."}
+# How each Web beacon is lit, by the quest bit the Web of Worlds table names.
+beacon_lit:
+  0: lit from the first landing
+  120052: "lit at the Creep beacon's pylon once the living creep round it is cleared"
+  120056: lit by the first landing on Vharakesh
+  120054: lit when the Crown's shield falls (Break the Crown)
+
+# Monster traits (modifiers.yml) in player words; {radius}, {multiplier} and {cooldown} from the modifier.
+modifier_words:
+  boss: "Boss: the boss skull on its health bar; stuns, paralysis, fear and charms wear off sooner on it with each use (as MAW's bosses)"
+  never_staggers: "Never flinches from hits"
+  detonate: "Detonates: glows and charges for about 3 seconds, then explodes for {multiplier} times its melee hit within {radius} (again every {cooldown} s): step away while it charges"
+  charge: "Charges: winds up, then dashes at the party, hits once and knocks it back"
+  missile_blast: "Its missiles burst where they strike"
+  anchored: "Never moves from its post"
+  true_aim: "Its missiles home onto their target"
+  frenzy: "Frenzies: roars, then moves and attacks faster for a few seconds"
+  blink: "Blinks: teleports a short way"
+  indoor_meteor_shower: "Casts Meteor Shower indoors too"
+modifier_short:
+  boss: boss
+  detonate: detonates
+  charge: charges
+  missile_blast: bursting missiles
+  never_staggers: never flinches
+  anchored: stationary
+  true_aim: homing missiles
+  frenzy: frenzy
+  blink: blinks
+  indoor_meteor_shower: indoor meteors
+
+# Items.
+item_categories:
+  sets: Kreegan chitin set
+  weapons: Kreegan weapons
+  rings: Rings
+  amulets: Amulets
+  implants: Implants
+  potions: Draughts and potions
+  misc: Other
+item_equip_category: {Implant: implants, Bottle: potions, Gem: misc, Ring: rings, Amulet: amulets}
+set_names: {kreegan_chitin: Kreegan Chitin}
+implant_effects:
+  intellect_personality: Intellect and Personality
+  berserk: "Damage while an enemy is in melee reach (drains 5 % of hit and spell points a second there)"
+  max_health: Hit points
+  max_sp: Spell points
+  siphon: "Damage dealt returned as hit and spell points over 2 s"
+  recovery: Faster recovery
+  all_stats: All stats
+  fire_resistance: Fire resistance
+  armor_class: Armor class
+  reflect: "Chance to throw a physical missile back"
+  projectile_speed: Speed of your missiles and spells
+  accuracy: Accuracy
+  converter: "Share of the other six stats added to your highest"
+# Scripted implant sources the generator cannot see in a Directive or a boss kill.
+implant_sources:
+  qarchive: [11405, 11409, 11403, 11404]
+  qvault: [11411]

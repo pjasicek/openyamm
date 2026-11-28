@@ -432,3 +432,170 @@ details.walkthrough .journal { margin-top: 8px; }
 .chip.path-dark { --c: #7c3aed; }
 .chip.path-tier { --c: #0e7490; }
 .chip.path-racial { --c: #b45309; }
+
+/* Hesper guide: the Implants page's pictures (tools/hesper_site/implants_page.py), all under .imp. */
+.imp {
+  --s-cranial: #7a4bc9; --s-neural: #13799f; --s-cardiac: #c23b2b; --s-dermal: #a35f12; --s-spinal: #3b7f26;
+  --s-optic: #9a7400; --near: #c4531d; --far: #5b4bc4; --cost2: #c2410c;
+  max-width: 1180px; margin-top: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .imp {
+    --s-cranial: #c59cff; --s-neural: #7fd6ff; --s-cardiac: #ff7a6a; --s-dermal: #e8ac63; --s-spinal: #9fe07a;
+    --s-optic: #ffd25a; --near: #f08a4b; --far: #a59bff; --cost2: #fb923c;
+  }
+}
+:root[data-theme="dark"] .imp {
+  --s-cranial: #c59cff; --s-neural: #7fd6ff; --s-cardiac: #ff7a6a; --s-dermal: #e8ac63; --s-spinal: #9fe07a;
+  --s-optic: #ffd25a; --near: #f08a4b; --far: #a59bff; --cost2: #fb923c;
+}
+.imp-s-cranial { --sc: var(--s-cranial); } .imp-s-neural { --sc: var(--s-neural); }
+.imp-s-cardiac { --sc: var(--s-cardiac); } .imp-s-dermal { --sc: var(--s-dermal); }
+.imp-s-spinal { --sc: var(--s-spinal); } .imp-s-optic { --sc: var(--s-optic); }
+.imp figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.imp figcaption { font-size: .8rem; color: var(--muted); }
+.imp-name { font: 600 1.2rem/1.15 var(--font-display); color: var(--fg); }
+.imp-tag { display: inline-grid; place-items: center; min-width: 24px; height: 18px; padding: 0 4px; border-radius: 4px;
+  border: 1px solid var(--line); background: var(--sunk); color: var(--muted); font: 600 .7rem/1 var(--font-mono); }
+.imp-tag.two, .imp-tag.two-key { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.imp-icon { width: 56px; height: 56px; object-fit: contain; flex: none; }
+
+/* The six sockets: the in-game view with numbered rings beside the socket list. */
+.imp-sockets { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 18px 24px; align-items: start; }
+.imp-body-img { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #10140f; }
+.imp-body-img img { display: block; width: 100%; height: auto; }
+.imp-pin, .imp-num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--sc); color: #fff; font: 700 12px/1 var(--font-mono); text-shadow: 0 0 2px rgba(0, 0, 0, .7); flex: none; }
+.imp-pin { position: absolute; margin: -11.5% 0 0 -11.5%; transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, .55), 0 1px 4px rgba(0, 0, 0, .6); }
+.imp-sock-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 560px; }
+.imp-sock { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "n name icons" "n list icons";
+  gap: 0 10px; align-items: center; padding: 9px 12px; background: var(--panel); border: 1px solid var(--line);
+  border-left: 4px solid var(--sc); border-radius: 9px; color: var(--fg); }
+.imp-sock:hover { border-color: var(--sc); text-decoration: none; }
+.imp-sock .imp-num { grid-area: n; }
+.imp-sock-name { grid-area: name; font: 600 1.08rem/1.2 var(--font-display); color: var(--sc); }
+.imp-sock-list { grid-area: list; font-size: .82rem; color: var(--muted); }
+.imp-sock-icons { grid-area: icons; display: flex; gap: 2px; }
+.imp-mini { width: 38px; height: 38px; object-fit: contain; }
+
+/* Evolving: two stages, the kill marks of both rulesets on one scale. */
+.imp-evo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 18px 24px; align-items: start; }
+.imp-evo-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.imp-evo-flow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.imp-evo-stage { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: .82rem;
+  color: var(--muted); max-width: 96px; }
+.imp-evo-stage .imp-icon { width: 52px; height: 52px; }
+.imp-evo-stage.two .imp-icon { filter: drop-shadow(0 0 6px var(--accent)) saturate(1.25); }
+.imp-evo-tracks { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.imp-evo-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; align-items: center; font-size: .82rem; }
+.imp-evo-rule { color: var(--muted); text-align: right; }
+.imp-evo-bar { height: 24px; border-radius: 6px; background: var(--sunk); position: relative; }
+.imp-evo-bar > span { position: absolute; inset: 0 auto 0 0; border-radius: 6px; min-width: 76px;
+  background: linear-gradient(90deg, var(--accent-soft), var(--accent)); display: flex; align-items: center; justify-content: flex-end; }
+.imp-evo-bar b { padding: 0 8px; color: var(--panel); font: 600 .78rem/1 var(--font-mono); white-space: nowrap; }
+.imp-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.imp-facts li { background: var(--sunk); border-radius: 99px; padding: 3px 11px; font-size: .84rem; }
+.imp-facts b { color: var(--accent); font-variant-numeric: tabular-nums; }
+.imp-inspect img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+
+/* Implant cards by socket. */
+.imp-key { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font-size: .82rem; color: var(--muted); --sc: var(--accent); }
+.imp-bar-key .imp-bar { display: block; width: 90px; }
+.imp-group { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 70px; }
+.imp-group h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font: 600 1.25rem/1.2 var(--font-display); color: var(--sc); }
+.imp-group h3 .muted { font: 400 .8rem var(--font-body); }
+.imp-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--sc); align-self: center; }
+.imp-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; }
+.imp-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; background: var(--panel); border: 1px solid var(--line);
+  border-top: 3px solid var(--sc); border-radius: 10px; padding: 12px 14px; }
+.imp-card-head { display: flex; gap: 12px; align-items: center; }
+.imp-flavor { font-size: .82rem; color: var(--muted); font-style: italic; margin-top: 2px; }
+.imp-effect { display: flex; flex-direction: column; gap: 4px; }
+.imp-what { font-weight: 600; font-size: .9rem; }
+.imp-what small { font-weight: 400; color: var(--muted); font-size: .8rem; }
+.imp-bar-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) 112px; gap: 8px; align-items: center; }
+.imp-bar { position: relative; height: 10px; border-radius: 99px; background: var(--sunk); overflow: hidden; }
+.imp-bar .imp-grow, .imp-bar .imp-base, .imp-track .imp-grow, .imp-track .imp-base { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 99px; }
+.imp-bar .imp-grow { background: color-mix(in srgb, var(--sc) 32%, transparent); }
+.imp-bar .imp-base { background: var(--sc); }
+.imp-val { font: .8rem/1.2 var(--font-mono); color: var(--muted); white-space: nowrap; text-align: right; }
+.imp-val b { color: var(--fg); font-weight: 600; }
+.imp-cost { font-size: .84rem; color: var(--danger); }
+.imp-where { display: flex; gap: 8px; align-items: baseline; font-size: .84rem; border-top: 1px solid var(--line); padding-top: 8px; margin-top: auto; }
+.imp-where-l { font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); flex: none; }
+.imp-where ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.imp-map { color: var(--muted); }
+.imp-map::before { content: "· "; color: var(--muted); }
+
+/* Adrenaline Gland: costs to the left of the axis, speed to the right. */
+.imp-adr { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; max-width: 860px;
+  display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 70px; }
+.imp-adr-title { display: flex; gap: 12px; align-items: center; margin-bottom: 4px; }
+.imp-adr-title p { font-size: .84rem; }
+.imp-adr-head, .imp-adr-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1fr); gap: 0 0; align-items: center; }
+.imp-adr-head span { font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.imp-adr-head span:nth-child(2) { text-align: right; padding-right: 10px; }
+.imp-adr-head span:nth-child(3) { padding-left: 10px; }
+.imp-adr-row { padding: 8px 0; border-top: 1px solid var(--line); }
+.imp-adr-rule { font-size: .84rem; display: flex; gap: 6px; align-items: center; }
+.imp-adr-left { display: flex; flex-direction: column; gap: 6px; padding-right: 10px; border-right: 2px solid var(--fg); }
+.imp-adr-right { padding-left: 10px; }
+.imp-adr-bar { display: flex; }
+.imp-adr-bar i { position: absolute; top: 50%; transform: translateY(-50%); font: normal .76rem/1 var(--font-mono);
+  color: var(--muted); white-space: nowrap; }
+.imp-track { position: relative; flex: 1; height: 11px; }
+.imp-adr-left .imp-track .imp-grow, .imp-adr-left .imp-track .imp-base { left: auto; right: 0; }
+.imp-adr-bar.c0 { --bc: var(--danger); } .imp-adr-bar.c1 { --bc: var(--cost2); } .imp-adr-bar.up { --bc: var(--accent); }
+.imp-track .imp-grow { background: color-mix(in srgb, var(--bc) 35%, transparent); }
+.imp-track .imp-base { background: var(--bc); }
+.imp-adr-right .imp-track { height: 16px; }
+.imp-adr-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .8rem; color: var(--muted); padding-top: 6px; border-top: 1px solid var(--line); }
+.imp-adr-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: var(--bc); vertical-align: -1px; }
+.imp-adr-legend .c0 { --bc: var(--danger); } .imp-adr-legend .c1 { --bc: var(--cost2); } .imp-adr-legend .up { --bc: var(--accent); }
+
+/* Random drops: the chance by monster level, a row per caste. */
+.imp-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.imp-tile { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px; display: flex; flex-direction: column; gap: 2px; }
+.imp-tile b { font: 600 1.35rem/1.1 var(--font-mono); color: var(--accent); }
+.imp-tile span { font-size: .8rem; color: var(--muted); }
+.imp-drop-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .8rem; color: var(--muted); margin: 12px 0 4px; }
+.imp-drop-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.imp-drop-legend .near::before { background: var(--near); } .imp-drop-legend .far::before { background: var(--far); }
+.imp-drop-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.imp-drop-chart { min-width: 680px; padding: 8px 52px 6px 0; }
+.imp-drop-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; border-bottom: 1px dashed var(--line); }
+.imp-drop-label { display: flex; align-items: center; gap: 8px; padding: 4px 8px; font-size: .84rem; font-weight: 600; white-space: nowrap;
+  position: sticky; left: 0; z-index: 1; background: var(--panel); align-self: stretch; }
+.imp-drop-label img { width: 34px; height: 50px; object-fit: cover; border-radius: 5px; background: var(--sunk); }
+.imp-drop-track { position: relative; height: 62px; margin-left: 44px; }
+.imp-drop-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); }
+.imp-dot-m { position: absolute; top: 50%; width: 0; height: 0; }
+.imp-dot-m::before { content: ""; position: absolute; width: 12px; height: 12px; left: -6px; top: -6px; border-radius: 50%;
+  background: var(--near); box-shadow: 0 0 0 2px var(--panel); }
+.imp-dot-m.far::before { background: var(--far); }
+.imp-dot-m a { position: absolute; left: 0; top: 9px; transform: translateX(-50%); white-space: nowrap; font-size: .74rem; color: var(--fg); }
+.imp-dot-m.up a { top: auto; bottom: 9px; }
+.imp-dot-m a:hover { color: var(--accent); }
+.imp-drop-axis { position: relative; height: 22px; margin-left: 194px; font: .74rem/22px var(--font-mono); color: var(--muted); }
+.imp-drop-axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.imp-drop-axis .imp-axis-name { left: -186px; transform: none; font-family: var(--font-body); text-transform: uppercase; letter-spacing: .05em; font-size: .64rem; }
+.imp-drop-axis.top { border-bottom: 1px solid var(--line); }
+.imp-drop-axis:not(.top) { border-top: 1px solid var(--line); }
+
+@media (max-width: 760px) {
+  .imp-sockets, .imp-evo { grid-template-columns: minmax(0, 1fr); }
+  .imp-body { max-width: 280px; margin-inline: auto; }
+  .imp-evo-flow { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .imp-evo-flow .imp-evo-tracks { width: 100%; }
+  .imp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .imp-drop-row { grid-template-columns: 100px minmax(0, 1fr); }
+  .imp-drop-label img { display: none; }
+  .imp-drop-axis { margin-left: 144px; }
+  .imp-drop-axis .imp-axis-name { left: -136px; }
+  .imp-adr-head, .imp-adr-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .imp-adr-head > span:first-child { display: none; }
+  .imp-adr-rule { grid-column: 1 / -1; margin-bottom: 4px; }
+  .imp-bar-row { grid-template-columns: 26px minmax(0, 1fr) 104px; }
+}

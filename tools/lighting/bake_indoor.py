@@ -790,7 +790,7 @@ def main():
                            if f['visible'] and not f['attributes'] & INDOOR_SKY}):
         if texture not in texture_paths and texture in liquid_colours:
             LIQUID_ALBEDO[texture] = liquid_colours[texture]
-            dependency(liquids_path)
+            dependency(liquids_path[texture])
             continue
         if texture not in texture_paths:
             raise ValueError('Missing authoritative bake material: ' + texture)

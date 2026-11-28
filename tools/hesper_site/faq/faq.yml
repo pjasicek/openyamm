@@ -1,0 +1,105 @@
+# The Hesper book's FAQ (tools/hesper_site/story/BRIEF.md): `[text](#route)` links. Light on boss solutions; the
+# walkthroughs hold those. Facts from output/hesper_hive/root/worlds/hesper (hesper_common.lua, hesper_crown.lua,
+# hesper_data.lua, web_of_worlds.yml, continent_settings.txt, maps.yml) and level_generation/projects/hesper_hive.
+questions:
+  - id: reach
+    short: Getting there
+    q: How do I get to Hesper?
+    answer:
+      - "Hesper is not on the New Game screen. Finish the main story of Enroth, Antagarich or Jadame with any party, then cast Town Portal: it opens a new tab, the Web of Worlds ('Gate network online. An active thread leads to Hesper.')."
+      - "Pick Hesper on the star chart and travel. The first landing is always the Gate Mesa in the south-west corner of [Kreegfall](#map-hh_kreegfall). Town Portal's usual cost and skill rules apply. More on [Getting there](#page-getting-there)."
+
+  - id: home
+    short: Going home and back
+    q: How do I go home, and how do I come back?
+    answer:
+      - "Cast Town Portal anywhere on Hesper: it opens on the Web tab. Click Enroth (or another world you know) on the star chart, or one of your continent tabs, to go home. Nothing forces you to stay or to leave."
+      - "To come back, cast Town Portal and pick Hesper again: the Web tab lands you at any lit gate beacon. The [Gate Mesa](#map-hh_kreegfall-p383) is lit from the start; the [Creep beacon](#map-hh_kreegfall-p384) lights when you burn away the living creep round its pylon and click it; the [Gap mouth](#map-hh_vharakesh-p442) lights on your first arrival on Vharakesh; [the Crown](#map-hh_vharakesh-p443) lights when the Crown's shield falls."
+
+  - id: level
+    short: What level
+    q: What level should my party be?
+    answer:
+      - "Kreegfall's open-country packs run from level 30 to about 75, its dungeon bosses from 90 to 120. Vharakesh starts near 100 and its Crown holds 110 to 125, with bosses up to 145 and the Hive Queen at 160."
+      - "A party fresh from a finished campaign can land and fight on Kreegfall's lowlands, but expect to want level 60 or more for Kreegfall's bosses and 100 or more for Vharakesh. Every Directive shows a recommended level from its maps."
+
+  - id: lantern
+    short: The Lantern
+    q: Who gives the quests? What is the Lantern?
+    answer:
+      - "Nobody: Hesper has no towns, people, shops, temples or teachers. The Lantern, an Ancient construct, joins the party on landing and hands out the Directives: all of them are in the journal from the first landing."
+      - "A Directive completes the moment its condition is met, wherever you are, and pays at once: experience to every member and items into your packs. The Lantern says a line each time."
+      - "Talk to it (it travels with the party as a follower) for its topics: Directives (each open one with a hint where to go), Planet status (each region's pods and purge), Implants (how your grafts grow), The Crown (the wards, Hornholt, the Demon Gate and the Descent) and Signal. The [walkthroughs](#quests-main) give the Directives in story order."
+
+  - id: order
+    short: Order
+    q: In what order should I do things?
+    answer:
+      - "Kreegfall first: [Beachhead](#quest-q120001), then Ashgate and its two dungeons, the Derelict, the Hall of Sins (where you learn Implants), the Spawning Pits, the Ossuary and the Gullet, and the twelve pods. Most of it can be done in any order."
+      - "The [Gap fort](#quest-q120019) in Kreegfall's north-east corner opens the way to Vharakesh. There, the Hellforge, the Ruins and the Storm Spire lie outside the Crown; the Demon Gate, the Forsaken Palace, Hornholt, the Hive-Ship and the Brood Throne lie inside it."
+      - "The Crown's shield falls only when all three Ward Hearts are broken: Ward I in the Hall of Sins, Ward II in the Ossuary of the Eaten (both on Kreegfall) and Ward III on the Storm Spire ([Break the Crown](#quest-q120017)). The Brood Throne opens only after [Kill the Ship](#quest-q120027)."
+
+  - id: fire
+    short: Fire does nothing
+    q: Why does my fire magic do nothing?
+    answer:
+      - "Every Kreegan, hound, imp, crawler and wyrm on Hesper is immune to fire, and the Kreegan castes and the Brood are immune to mind magic too. The meteors that fall on Kreegfall burn you, not them."
+      - "Bring air, water, earth, spirit, body, light and dark spells, weapons and blasters. The Derelict's armoury gives you a [Blaster](#quest-q120004) early on."
+      - "Fire still works on what is not Kreegan flesh: spawning pods, egg clutches, brood hearts, root hearts, capacitor columns, throne conduits and the Queen's egg sacs, and partly on the bloats, Gloamers and machines."
+
+  - id: shields
+    short: Shields
+    q: Why can't I hurt some monsters?
+    answer:
+      - "Some Hesper monsters wear energy shields. Spells do nothing to a raised shield: weapons and blasters wear it down (Kreegan energy weapons fastest; Ancient blasters are as good against the machines' pale blue shields), and it comes back a few seconds after you stop hitting it."
+      - "The great bosses are warded instead: nothing hurts them until you break what feeds the ward. The High Pyre, the Ossuary Tyrant and the Conductor fall with their Ward Hearts; the Gullet Maw with its four ganglia; the Hierarch with his four throne conduits; the Hive Queen's second-phase ward with her four egg sacs. The [walkthroughs](#quests-main) say which is which."
+
+  - id: implants
+    short: Implants
+    q: What are Implants and where do I get them?
+    answer:
+      - "Implants is the one new skill on Hesper, open to every class. It is learned at the Implant Lectern in the Archive of the Eaten, behind the Sin-Harvester at the end of the [Hall of Sins](#map-hh_d05); touching it teaches every member and, the first time, gives four implants ([The Archive of the Eaten](#quest-qarchive))."
+      - "Implants are worn in six sockets beside the jewelry view. The other nine come from the bosses and Directives (the Brood Mother, the Gullet Maw, the Ossuary Tyrant and Huntmaster Vreth, the Forgemaster, the Conductor, Lord Mraal, Lord Xith, the Hierarch) and from the Archive spire's vault on Vharakesh. The Kreegan castes also carry one now and then."
+      - "Their effect grows with the skill up to level 50, and each evolves after 250 kills while worn. See [Implants](#page-implants)."
+
+  - id: healing
+    short: Healing, resting, dying
+    q: How do I heal and rest with no towns, and what if we die?
+    answer:
+      - "Rest anywhere no monster is near, as everywhere. Fonts help: the Ember Font near the Gate Mesa, the Hall of Sins' Ember Font and the Hive-Ship's Feeding Font heal the party and cure weakness once a day; the Shelf Font by the Gap mouth also restores spell points. Razed Hornholt is a safe camp inside the Crown."
+      - "For a temple, a trainer or a shop, Town Portal home and come back through a lit beacon. Bring potions, scrolls and a healer. Other wells and pools trade a lasting gain for a cost (age, insanity, disease, half your life): read [Hesper's rules](#page-systems) before you drink."
+      - "A party that dies on Hesper wakes on the Gate Mesa of Kreegfall, or at the Gap mouth if it fell on Vharakesh or in one of its dungeons. Bosses you killed and Directives you finished stay done."
+
+  - id: money
+    short: Money and selling
+    q: How do I make money, and where do I sell?
+    answer:
+      - "There are no shops on Hesper. Gold comes from the caches and chests of the two outdoor maps and the dungeons; Ashgate's stores and Hornholt's treasury open when you raze them."
+      - "Sell at home: Town Portal to your continent and back. One meteor crater in four on Kreegfall leaves a [Star-iron Shard](#item-11002), which smiths on any world pay well for. Kreegan weapons, armour and the chitin set drop only on Hesper."
+
+  - id: hazards
+    short: Meteors and lightning
+    q: What are the meteors and the lightning?
+    answer:
+      - "Until the Hive Queen dies, meteors fall on Kreegfall: a glowing mark and a roar, three seconds' warning, then 250 to 500 fire damage near the impact. Step out of the mark. They fall three times as often over the Strike Field in the south-east and never on the Gate Mesa, at dungeon doors or at the wells. Vharakesh gets a rarer few."
+      - "On Vharakesh a storm throws lightning near the party every 20 to 45 seconds (150 to 300 air damage), three times as often on the scorched circles, until Ward Heart III breaks ([Ground the Storm](#quest-q120016)). West of the Crown a geyser field bursts in turn; cross between the bursts."
+
+  - id: refills
+    short: Refills
+    q: Do the maps refill? What stays dead?
+    answer:
+      - "Hesper's maps refill on the usual long timer: their ordinary monsters, caches and ichor casks come back. What the story finished stays finished: bosses you killed, burned pods and brood hearts, the Gate Mesa's, Ashgate's and the Gap fort's defenders, the gun ridges' turrets and razed Hornholt."
+      - "The Brood Throne never refills: take everything on the first visit."
+
+  - id: after
+    short: After the Queen
+    q: What happens after the Hive Queen dies?
+    answer:
+      - "[End the Brood](#quest-q120028) ends the hive: a short finale plays, the Ascent Root carries you up to the crater, and both outdoor maps clear: no more meteors, storm or ash. Hesper's own completion certificate follows, and the star chart marks the planet cleansed."
+      - "Nothing forces you home. The rest of Hesper stays open to walk, and the Lantern's Signal topic names a second world further out on the web, a frozen moon that cannot be reached yet."
+
+  - id: maw
+    short: MAW
+    q: Can I play Hesper under MAW?
+    answer:
+      - "Yes. Under the MAW ruleset Hesper keeps its maps, Directives and rewards; MAW sizes its monsters and gives the bosses extra hit points, implants evolve at 750 kills instead of 250, and ichor casks stay dry after a refill. See [Hesper's rules](#page-systems)."

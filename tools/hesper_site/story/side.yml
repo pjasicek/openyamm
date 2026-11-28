@@ -1,0 +1,204 @@
+# Hesper's optional Directives and boss objectives (tools/hesper_site/story/BRIEF.md). Facts from the built world
+# (output/hesper_hive/root/worlds/hesper: map scripts, hesper_common.lua, hesper_crown.lua, hesper_data.lua,
+# behaviors/*.lua, modifiers.yml, shields.yml, monster_data.txt) and level_generation/projects/hesper_hive.
+quests:
+  - quest: q120023
+    steps:
+      - "Ashjaw, an alpha hound, hunts Glassfall, the black glass forest in Kreegfall's west, only at night: it comes out at 9 in the evening and is gone at 5 in the morning."
+      - "Its den is a glass cave at the forest's north end, beside the Queen's Spring. Rest until evening, then go and find it."
+      - "Kill it: Marked: Ashjaw completes."
+    tips:
+      - "Ashjaw is immune to fire and never flinches. Ashkite flocks fill Glassfall by day and night."
+      - "The Queen's Spring beside the den drives the drinker insane: leave it alone."
+    reward: "50,000 experience to each member."
+    maps:
+      - map: hh_kreegfall
+        focus: "Ashjaw"
+        caption: "Ashjaw's den at the north end of Glassfall, beside the Queen's Spring."
+    points:
+      - {map: hh_kreegfall, name: "Queen's Spring"}
+      - {map: hh_kreegfall, name: "Gate Mesa"}
+
+  - quest: q120024
+    steps:
+      - "The Hellwyrm Roost's mouth is in the Wyrm cliffs in Vharakesh's north-west (Enter the Hellwyrm Roost). It is optional and the hardest of the Shelf's dungeons: Whelps of level 105, Drakes of 115, the Matriarch of 140."
+      - "Harrowers who tame whelps for the Crown hold the front caves. From the Ember Gallery's barred windows you see the Roost: a lava lake, rock perches and bridges, and the Matriarch asleep on her crown ledge."
+      - "Step onto the shore and she wakes. Every 14 seconds she flies to another standing perch, lands, glows for a moment and breathes fire at you."
+      - "After each breath the rock you stand on may crack: 'The rock under you glows and splits. Move!' Two seconds later it falls into the lava. The shore, the first bridge, the central perch and her crown ledge never fall; a party in the lake wades out through the Slag Tunnel."
+      - "At two thirds and one third of her health she screams and every nest on a standing perch hatches two Hellwyrm Whelps."
+      - "Kill her: Slay the Matriarch completes, and the wyrm-rib door of her hoard behind the crown ledge opens."
+    tips:
+      - "The two crumbling perches (400 hit points each) can be broken early: their nests then hatch no whelps, but you have less floor to stand on."
+      - "Fire resistance helps (the Wyrm Blood Pool on Vharakesh, the Furnace Well on Kreegfall). Ranged parties do best from the shore, which never falls."
+      - "She is immune to fire, never flinches, and her missiles burst where they land."
+    reward: "250,000 experience to each member."
+    maps:
+      - map: hh_d09
+        show: [exit, secret]
+        focus: "Cinder Matriarch"
+        caption: "The Roost: the Matriarch's crown ledge, the two crumbling perches over the lava lake and her hoard's door."
+      - map: hh_vharakesh
+        focus: "Hellwyrm Roost"
+        caption: "The Roost's mouth in the Wyrm cliffs, north-west Vharakesh."
+    points:
+      - {map: hh_d09, name: "Wyrm-rib door"}
+      - {map: hh_vharakesh, name: "Enter the Hellwyrm Roost"}
+      - {map: hh_vharakesh, name: "Wyrm Blood Pool"}
+
+  - quest: q120025
+    requires: "Break the Crown: the Blooding Ring is inside the caldera."
+    steps:
+      - "Huntmaster Vreth waits in the Blooding Ring, the duelling arena in Hornholt's west quarter inside the Crown."
+      - "Kill him: Marked: Huntmaster Vreth completes, and a second Hunter's Eye implant lies in his corpse."
+    tips:
+      - "He never flinches, charges (a wind-up, a dash and a knockback) and frenzies below half his health. Level 125 with 4,850 hit points."
+      - "He is not one of Hornholt's defenders: Annihilate Hornholt does not need him."
+    reward: "150,000 experience to each member; Hunter's Eye (implant)."
+    maps:
+      - map: hh_vharakesh
+        focus: "Huntmaster Vreth"
+        caption: "The Blooding Ring in Hornholt's west quarter."
+    points:
+      - {map: hh_vharakesh, name: "Hive Nectar"}
+      - {map: hh_vharakesh, name: "The Crown"}
+
+  - quest: qarchive
+    requires: "First Ward and the High Pyre: the way to the Sanctum runs through the Pyre Reliquary, which opens when the High Pyre dies."
+    steps:
+      - "From the Pyre Reliquary behind the Hall of Sins' altar, the Way of the Eaten leads north through the Harvest Antechamber to the Sanctum."
+      - "In the Sanctum the Sin-Harvester turns on his dais: 'Four cradles, four captives, four new limbs for me.' The four Ancient cradles round the walls glow cold blue."
+      - "Break the cradles (600 hit points each): 'The cradle shatters. Its captive slumps free.' At two thirds and one third of his health he grafts himself, and every cradle still intact then releases Brood."
+      - "Kill him: 'The Archive's iris opens; the side doors unbolt.' The two bolted side doors are now shortcuts to the catacombs and the cloister."
+      - "Touch the Implant Lectern in the Archive of the Eaten: every member learns Implants. The first time it also gives the Neural Loom, Berserker's Seed, Kreegan Heart and Mana Gland."
+    tips:
+      - "His first graft blinks him away across the Sanctum; his second makes him faster for the rest of the fight. He never flinches."
+      - "A character who joins later learns the skill at the same lectern."
+      - "Fit implants in the Implants view beside the jewelry view (see the Implants page)."
+    reward: "The Implants skill for every member; Neural Loom, Berserker's Seed, Kreegan Heart and Mana Gland (implants) the first time."
+    maps:
+      - map: hh_d05
+        show: [exit]
+        focus: "Sin-Harvester"
+        caption: "The Sanctum with the Sin-Harvester and his four cradles, the Archive's iris and the Implant Lectern behind it."
+    points:
+      - {map: hh_d05, name: "Iris"}
+      - {map: hh_d05, name: "Bolted door 1"}
+      - {map: hh_d05, name: "Bolted door 2"}
+
+  - quest: qvault
+    requires: "Purge the Ruins (the Ruin Warden's death)."
+    steps:
+      - "The Archive spire stands in the eastern part of the Ruins of the Eaten, east of the Gap mouth. Its vault is sealed: 'Its lock wants a Warden's core.'"
+      - "Kill the Ruin Warden (Purge the Ruins), then click the vault again."
+      - "The first opening gives the Mirror Carapace implant, identified; the vault's chest holds five random items."
+    reward: "Mirror Carapace (implant); a chest of five items."
+    maps:
+      - map: hh_vharakesh
+        focus: "Archive vault"
+        caption: "The Archive vault and the Ruin Warden in the Ruins of the Eaten."
+    points:
+      - {map: hh_vharakesh, name: "The Archive vault"}
+      - {map: hh_vharakesh, name: "The Ruin Warden"}
+
+  - quest: q120033
+    steps:
+      - "The Grafted Custodian stands on the dais of the Derelict's Command Deck, at the far end of the ship beyond the Junction, with two Corrupted Drones."
+      - "Its Light shield is fed by the drones: kill both and the shield breaks and stays down."
+      - "Then kill the Custodian and loot its corpse for its Blaster Rifle: 'Its rifle still holds a charge.'"
+    tips:
+      - "Against a Light shield, blasters do full damage, weapons half and spells nothing. Take the Blaster from the armoury first (Strip the Derelict)."
+      - "The Custodian and its drones are immune to mind, spirit and body magic. The Custodian never flinches."
+    reward: "Blaster Rifle."
+    maps:
+      - map: hh_d03
+        show: [exit]
+        focus: "Grafted Custodian"
+        caption: "The Command Deck at the far end of the Derelict."
+
+  - quest: q120080
+    requires: "First Ward: the High Pyre is immune while Ward Heart I stands."
+    steps:
+      - "The High Pyre holds the Hall of Sins' altar at the top of the Twelve Steps, behind the Pyre Gate (light the four pyres first: see First Ward)."
+      - "Break Ward Heart I in its rib cage on the altar; until then nothing hurts him."
+      - "Kill him: the seal of the Pyre Reliquary parts."
+    tips:
+      - "His missiles burst where they land, he casts Meteor Shower, and he never flinches: fire resistance helps."
+    maps:
+      - map: hh_d05
+        show: [lever]
+        focus: "High Pyre"
+        caption: "The altar with Ward Heart I, the High Pyre and the Pyre seal of the reliquary."
+    points:
+      - {map: hh_d05, name: "Ward Heart I"}
+      - {map: hh_d05, name: "Pyre seal"}
+
+  - quest: q120040
+    requires: "Ground the Storm: the Conductor is immune while Ward Heart III burns."
+    steps:
+      - "The Conductor stands on his dais at the north end of the Storm Spire's crown. Break Ward Heart III on the coil's tip first (Ground the Storm)."
+      - "Then kill him and his two Crown Lancers. The Converter implant lies in his corpse: 'His halls have gone quiet.'"
+    tips:
+      - "He is immune to fire, air and mind magic and casts Sparks; water, earth and weapons work."
+      - "Until the Heart breaks, lightning strikes the crown's glowing rings: step off them."
+    reward: "Converter (implant)."
+    maps:
+      - map: hh_d10
+        focus: "Conductor"
+        caption: "The Conductor's dais on the crown of the Storm Spire, with Ward Heart III on the coil's tip."
+    points:
+      - {map: hh_d10, name: "Ward Heart III"}
+
+  - quest: q120045
+    steps:
+      - "Lady Ssekh is the first lord of the Forsaken Palace's court: step onto the gilt-bone star in the court (after both bolt buttons are pushed) and she uncoils from the west throne. 'A little blood first, I think.'"
+      - "Kill her: the court's doors grind open; two thrones are left."
+    tips:
+      - "She is fast and frenzies under a third of her health. Her energy shield ignores spells; weapons wear it down, and she blinks away when it breaks."
+    maps:
+      - map: hh_d12
+        focus: "Lady Ssekh"
+        caption: "Lady Ssekh's throne in the court."
+
+  - quest: q120046
+    steps:
+      - "Lord Mraal is the second lord: after Lady Ssekh, step onto the star again and he drops from his throne. 'He does not speak.'"
+      - "Kill him and loot the Adrenaline Gland implant from his corpse; one throne is left."
+    tips:
+      - "He charges: a wind-up, then a dash, a heavy hit and a knockback. Distance does not keep you safe from him. His energy shield ignores spells, and he blinks away when it breaks."
+    reward: "Adrenaline Gland (implant)."
+    maps:
+      - map: hh_d12
+        focus: "Lord Mraal"
+        caption: "Lord Mraal's throne in the court."
+
+  - quest: q120047
+    steps:
+      - "Lord Xith rises last, rifle in hand: 'You have killed my peers. Now entertain me.'"
+      - "Kill him and loot the Kinetic Coil implant from his corpse; his death completes Depose the Court."
+    tips:
+      - "His shots home onto their target, so cover does not help: close in. His energy shield ignores spells, and he blinks away when it breaks."
+    reward: "Kinetic Coil (implant)."
+    maps:
+      - map: hh_d12
+        focus: "Lord Xith"
+        caption: "Lord Xith's throne at the centre of the dais."
+
+  - quest: q120048
+    requires: "All four throne conduits destroyed (see Kill the Ship): until then his shield holds and the throne irises stay shut."
+    steps:
+      - "The Hierarch sits on his throne in the Reactor Heart on the Hive-Ship's Keel Deck. Cut the four throne conduits first; the fourth opens both throne irises."
+      - "The duel: every 20 seconds he calls a Noble Duellist while fewer than four Nobles stand near him. Kill them as they land, or you will soon fight four at once."
+      - "At a third of his health he staggers and tears his cables out of the throne, and fights on."
+      - "Kill him and loot the Siphoner implant from his corpse. The reactor's cage opens (break its core for Kill the Ship) and so does the Regalia Vault."
+    tips:
+      - "He casts Lightning Bolt and never flinches. The causeways to his throne cross burning ichor: do not get pushed in."
+    reward: "Siphoner (implant)."
+    maps:
+      - map: hh_d13
+        show: [exit]
+        focus: "Hierarch"
+        caption: "The Hierarch's throne before the reactor, on the Keel Deck."
+    points:
+      - {map: hh_d13, name: "The reactor"}
+      - {map: hh_d13, name: "Throne iris 1"}
+      - {map: hh_d13, name: "Throne iris 2"}

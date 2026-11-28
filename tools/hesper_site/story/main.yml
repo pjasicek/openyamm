@@ -1,0 +1,662 @@
+# Hesper main story (tools/hesper_site/story/BRIEF.md): the 23 main Directives in the campaign route's order.
+# Facts from output/hesper_hive/root/worlds/hesper (map scripts, hesper_common.lua, hesper_crown.lua, hesper_data.lua,
+# behaviors/*.lua, modifiers.yml, shields.yml, monster_data.txt) and level_generation/projects/hesper_hive (DECISIONS,
+# maps/dNN/PLAN.md and NOTES.md, tests/campaign_route.*).
+chapters:
+- id: 1
+  title: "I: Landfall"
+  intro: "Town Portal's Web of Worlds lands the party on the Gate Mesa, the Ancient ring in Kreegfall's south-west corner. The Lantern joins you there and every Directive appears in the journal at once; the first one is to clear the mesa."
+  sections:
+  - title: "The Gate Mesa"
+    quests:
+    - quest: q120001
+      steps:
+      - "Finish the main story of Enroth, Antagarich or Jadame, then cast Town Portal: it opens on a new Web of Worlds tab. Pick Hesper on the star chart and travel. The party lands on the Gate Mesa, the pale stone ring in the south-west corner of Kreegfall."
+      - "The Lantern, an Ancient construct, joins the party as a follower and speaks. Every Directive is now in the journal; talk to the Lantern any time for its topics (Directives lists each open one with a hint where to go)."
+      - "Kill every Kreegan on the mesa. Beachhead completes the moment the last one dies, wherever it fell."
+      - "Before you leave the mesa: the Ancient relay just north of it gives the active character +5 to their lowest stat, once, while the Lantern is in the party, and the Ember Font north-east of the mesa heals the party once a day."
+      tips:
+      - "Everything Kreegan is immune to fire and to mind magic. Use weapons, blasters and air, water, earth, spirit, body, light or dark spells."
+      - "The Gate Mesa's beacon is lit from the first landing: Town Portal's Web tab can always bring you back here."
+      reward: "50,000 experience to each member."
+      maps:
+      - map: hh_kreegfall
+        focus: "Gate Mesa"
+        caption: "The Gate Mesa in the south-west corner, the Ancient relay north of it and the Ember Font on the way to the Fallen Pod's crater."
+      points:
+      - map: hh_kreegfall
+        name: "Gate Mesa"
+      - map: hh_kreegfall
+        name: "Ancient relay"
+      - map: hh_kreegfall
+        name: "Ember Font"
+      - map: hh_kreegfall
+        name: "The Fallen Pod"
+- id: 2
+  title: "II: Ashgate and the lowlands"
+  intro: "Kreegfall's lowlands: Ashgate, the walled war camp in the middle of the map, with the Imp Crucible and the Kennels inside its palisade; the Derelict on the Rift to the east; and the twelve spawning pods spread over both halves of Kreegfall. Any order works. The campaign route razes Ashgate first, then clears the Imp Crucible, the Kennels, the Hall of Sins (chapter III) and the Derelict."
+  sections:
+  - title: Ashgate
+    intro: "The round horn palisade in the middle of Kreegfall. The road from the Gate Mesa runs east past the Fallen Pod's crater to its west gate."
+    quests:
+    - quest: q120007
+      steps:
+      - "Fight your way into Ashgate and kill every defender of the war camp: Drudges, Troopers, Pyre-Gogs on the walls and Overseers who cast Fireball and Meteor Shower."
+      - "Click each of the four brood tents in the camp to put it to the torch ('It burns down to its ribs')."
+      - "Raze Ashgate completes once all four tents burn and no defender is left alive, whichever comes last."
+      - "The camp's stores then open: seven ichor casks (+4 to one permanent stat each) and the Well of Fury in the square (+40 Might, Speed and Accuracy and -40 Intellect and Personality until you rest, once a day per character). Before the raze they say 'sealed while the camp stands'."
+      tips:
+      - "Burnt tents stay burnt and the camp's defenders stay dead when Kreegfall refills."
+      reward: "150,000 experience to each member."
+      maps:
+      - map: hh_kreegfall
+        focus: "Brood tent"
+        caption: "The four brood tents inside Ashgate, the Well of Fury in its square and the doors of the Imp Crucible and the Kennels."
+      points:
+      - map: hh_kreegfall
+        name: "Well of Fury"
+      - map: hh_kreegfall
+        name: "Enter the Imp Crucible"
+      - map: hh_kreegfall
+        name: "Enter the Kennels"
+    - quest: q120002
+      steps:
+      - "The Imp Crucible's door is the crucible chimney inside Ashgate (Enter the Imp Crucible). Raze the camp first or fight past it."
+      - "Go down the Slag Ramp through the Nest Warren, where Cinderlings nest in the wall niches, and cross the Span, the narrow bridge over the lava, into the Crucible."
+      - "Once you are in the Crucible, each of its three imp vents spits out a Cinderling every 14 seconds while the Crucible Mother lives. Break the vents first (400 hit points each): 'The vent caves in and its fire dies.'"
+      - "Kill the Crucible Mother. Douse the Crucible completes, and four Crucible Embers lie in her corpse: loot them. The chitin seal of her Brood Hoard opens ('The seal on the hoard softens')."
+      tips:
+      - "The Crucible Mother detonates: she glows and charges for about three seconds, then explodes for twice her melee hit over a wide circle round her, every 20 seconds. Step well back while she glows."
+      - "A Crucible Ember adds 15 to all seven permanent stats of one character: pick it up and right-click it over a character's portrait."
+      reward: "100,000 experience to each member; 4 Crucible Embers."
+      maps:
+      - map: hh_d01
+        show:
+        - exit
+        - lever
+        focus: "Crucible Mother"
+        caption: "The Crucible Mother, her three imp vents and the chitin seal of her hoard."
+      points:
+      - map: hh_d01
+        name: "Imp vent 1"
+      - map: hh_d01
+        name: "Imp vent 2"
+      - map: hh_d01
+        name: "Imp vent 3"
+      - map: hh_d01
+        name: "Chitin seal"
+    - quest: q120003
+      steps:
+      - "The Kennels are the kennel hive inside Ashgate's palisade, on its east side (Enter the Kennels)."
+      - "Step into the long Cage Hall and Kennelmaster Vharg slams the cage button: all eight cages swing open and their hounds come out together. Pull back toward the entrance so they come at you through the doorway."
+      - "Kill Vharg and every hound. The jaw gate in the hall's north wall then grinds open and Three-Jaws comes out of the Alpha's Pen."
+      - "Kill Three-Jaws: Empty the Kennels completes. The alpha's chest stands at the foot of his rock in the pen."
+      tips:
+      - "Three-Jaws charges: a short wind-up, then a dash, one hit and a knockback. He and Vharg never flinch."
+      - "If Vharg dies before he pushes it, the glowing button on the east walkway opens the cages."
+      - "Vharg's Stash, a secret behind the plain north wall of his den, holds the Accuracy cask and a chest."
+      reward: "100,000 experience to each member."
+      maps:
+      - map: hh_d02
+        show:
+        - exit
+        - lever
+        - secret
+        focus: Three-Jaws
+        caption: "Vharg and the cage button, the jaw gate in the Cage Hall's north wall, Three-Jaws in his pen and the secret stash."
+      points:
+      - map: hh_d02
+        name: "Kennelmaster Vharg"
+      - map: hh_d02
+        name: "Jaw gate"
+  - title: "The Derelict"
+    intro: "An Ancient starship hanging over the lip of the Rift, east of Ashgate."
+    quests:
+    - quest: q120004
+      steps:
+      - "Take the road east from Ashgate to the Derelict on the Rift's lip (Enter the Derelict)."
+      - "Walk the Spine Corridor north to the Junction. The Burst Armoury is off the Junction to the west."
+      - "Step into the armoury: 'Most racks are empty, but one blaster is still whole.' Strip the Derelict completes and a Blaster goes into your packs."
+      - "The Command Deck beyond the Junction holds the Grafted Custodian, an optional boss (see The Grafted Custodian under Optional and bosses)."
+      tips:
+      - "Give the Blaster to someone with the Blaster skill: it is the best weapon against the Custodian's shield and the Derelict's machines, which are immune to mind, spirit and body magic."
+      - "The armoury's open weapon cabinet (Cabinet) always holds a Blaster Shotgun: seven bolts in a wide arc, for whoever else has the Blaster skill."
+      - "Corrupted Sentinels and Grafted Wardens fire from fixed mounts: rush them or shoot back from cover."
+      reward: "100,000 experience to each member; Blaster."
+      maps:
+      - map: hh_d03
+        show:
+        - exit
+        - lever
+        focus: "Exit to Kreegfall"
+        caption: "The Derelict from its hull breach (south) to the Custodian's Command Deck; the armoury is west of the Junction in the middle of the ship."
+      - map: hh_kreegfall
+        focus: "Enter the Derelict"
+        caption: "The Derelict's door on the Rift, east of Ashgate."
+      points:
+      - map: hh_d03
+        name: "The Grafted Custodian"
+      - map: hh_kreegfall
+        name: "Enter the Derelict"
+      - map: hh_kreegfall
+        name: Ashgate
+  - title: "The spawning pods"
+    quests:
+    - quest: q120006
+      steps:
+      - "Twelve spawning pods grow on Kreegfall, six in each half: the southern lowlands and the Creepmire to the north. The map shows all twelve."
+      - "Kill each pod (1,600 hit points; it never moves). Pods are not Kreegan: fire and air spells hurt them fully."
+      - "The Lantern counts them ('Pod destroyed. 5 of 12.'). The twelfth completes the Directive and purges Kreegfall."
+      tips:
+      - "While you are near a living pod it puts out a fresh pair of monsters about every 40 seconds once its last brood is dead: kill the pod, not the stream."
+      - "Burned pods never grow back, even when Kreegfall refills."
+      - "The pods in the Clutch Fields (north-east) sit among egg clutches that hatch Brood as you pass; burn the clutches too."
+      reward: "100,000 experience to each member."
+      maps:
+      - map: hh_kreegfall
+        focus: "Spawning Pod 6"
+        caption: "The twelve spawning pods across Kreegfall."
+- id: 3
+  title: "III: The Hall of Sins"
+  intro: "The Hall of Sins, the temple under the red beam north of Ashgate, is Kreegfall's great dungeon: four pyre chapels, Ward Heart I at the altar, the Sin-Harvester at its north end and the Archive of the Eaten behind him, where the party learns the Implants skill. Plan for well over an hour."
+  sections:
+  - title: "The Hall of Sins"
+    intro: "Enter by the Ziggurat Gate under the red beam, north of Ashgate (Enter the Hall of Sins)."
+    quests:
+    - quest: q120005
+      steps:
+      - "In the Nave of the First Ward the Twelve Steps to the altar are barred by the Pyre Gate: 'Four pyres stand cold in the chapels of the Hall. Light them and the altar stair will open.'"
+      - "Light the four cold pyres, in any order. Each chapel's keeper and its two guards must die before you can click the pyre: the Keeper of Wrath (a Pyre Zealot) in the Chapel of Wrath, south-west wing; the Keeper of Pride (an Overseer) in the Chapel of Pride, south-east wing up on the galleries; the Keeper of Hunger (a Gloamer Brood-Host) in the Chapel of Hunger, down the Charnel Stair in the catacombs (north-west); the Keeper of Greed in the Chapel of Greed beside the Brood Cloister (north-east)."
+      - "With four pyres burning the Pyre Gate sinks. Climb the Twelve Steps to the altar."
+      - "Break Ward Heart I in its rib cage on the altar; missiles through the cage work. First Ward completes and the High Pyre, immune while the Heart stood, can now be hurt."
+      - "Kill the High Pyre (an optional boss with its own entry): the seal of the Pyre Reliquary behind the apse parts. Its north door leads on to the Sin-Harvester and the Archive of the Eaten."
+      tips:
+      - "Every wing loops back into the gallery ring at the nave, so no wing is walked twice."
+      - "The catacombs hold the Black Ichor Pool (Hive Sight for two hours, but it calls up a pack of brood); the Hall's Ember Font heals the party once a day."
+      - "Bile Bloats burst into a poison cloud when they die: kill them at range."
+      - "The Brood Court in the cloister has a Brood Mother of its own. She guards the court but completes nothing: Crack the Clutch (chapter IV) and its Chitin Graft belong to the Spawning Pits' Brood Mother."
+      reward: "150,000 experience to each member."
+      maps:
+      - map: hh_d05
+        show:
+        - exit
+        - lever
+        focus: "Ward Heart I"
+        caption: "Ward Heart I on the altar with the High Pyre, the Pyre seal and the four cold pyres (one per chapel, on several levels: switch floors above the map)."
+      - map: hh_kreegfall
+        focus: "Enter the Hall of Sins"
+        caption: "The Hall of Sins under the red beam, north of Ashgate."
+      points:
+      - map: hh_d05
+        name: "Ward Heart I"
+      - map: hh_d05
+        name: "The High Pyre"
+      - map: hh_kreegfall
+        name: "Enter the Hall of Sins"
+      - map: hh_kreegfall
+        name: "The red beam"
+      - map: hh_kreegfall
+        name: Ashgate
+- id: 4
+  title: "IV: The Creepmire"
+  intro: "The Creepmire, Kreegfall's northern half beyond the lava channel: the Spawning Pits under the Clutch Fields, the Ossuary in the Leviathan fossil's skull with Ward Heart II, and the Gullet in the Rib Forest. The campaign route takes the Spawning Pits, then the Ossuary, then the Gullet."
+  sections:
+  - title: "The Spawning Pits"
+    intro: "Under the Clutch Fields in Kreegfall's north-east: take the road north-east from Ashgate over the Sinew bridge."
+    quests:
+    - quest: q120008
+      steps:
+      - "Enter the Spawning Pits in the Clutch Fields. The four egg clutches in the Spawning Hall's pits hatch two Brood each the first time you step into the hall, and the three in the Lesser Pit hatch three each when you step onto the bone catwalk over it. Burn them from the doorway first: egg clutches are not Kreegan, and fire hurts them."
+      - "Cross the catwalk and the Bone Bridge (the acid in its channel burns; stay on the bridge) into the Brood Nest: 'The Brood Mother lifts her head from the pool. Six clutches stir round her.'"
+      - "Every 12 seconds each living clutch round the nest hatches two more Brood. Kill the six clutches, then the Brood Mother."
+      - "Her death completes Crack the Clutch, and the Chitin Graft implant lies in her corpse. The chitin seal of her hoard opens."
+      tips:
+      - "The Hall of Sins' Brood Court has a Brood Mother too; killing her first changes nothing here."
+      - "The Brood and the Brood Mother are immune to fire and mind magic; the clutches are not."
+      - "A secret Egg Vault behind the Hatching Cells' west wall holds a cask and the best chest before the boss."
+      reward: "150,000 experience to each member; Chitin Graft (implant)."
+      maps:
+      - map: hh_d04
+        show:
+        - exit
+        - lever
+        focus: "Brood Mother"
+        caption: "The Brood Mother's nest at the far end, the chitin seal of her hoard and the two ichor casks."
+      points:
+      - map: hh_d04
+        name: "Ichor cask (Endurance)"
+      - map: hh_d04
+        name: "Ichor cask (Personality)"
+  - title: "The Ossuary of the Eaten"
+    intro: "In the skull of the Leviathan fossil on the Creep Ridge, north of the Ichor Mere (Enter the Ossuary of the Eaten). Ward Heart II and the Ossuary Tyrant wait in the Pelvis at the end."
+    quests:
+    - quest: q120010
+      steps:
+      - "From the skull go down through the foramen to the neck and east into the Rib Cathedral. Its bridges cross tar: fall in and it burns every two seconds until you wade to a shore, and Gloamers rise as you cross."
+      - "The Sternum Gate onward will not open by hand ('lifted from elsewhere: a button in one of the cathedral's chapels, perhaps'). Push the glowing button on the north wall of the Chapel of the Lever, on the cathedral's north aisle: 'Far off, bone grinds on bone.'"
+      - "Go north up the tail and the Vertebra Run to the Pelvis. On its south ledge: 'Between you, on a bone island, the second Ward Heart beats.'"
+      - "Break Ward Heart II on the island, with missiles from the ledge across the tar or with blows on the island. Second Ward completes and the Ossuary Tyrant's ward falls with it."
+      tips:
+      - "While the Heart stands, Gloamers keep rising from the tar round the island: break it quickly."
+      - "The Swollen, a giant Bile Bloat, drifts over the Rib Cathedral's tar. It detonates (about three seconds of glow, then a blast over a wide circle) and bursts into poison when it dies: kill it from range."
+      reward: "200,000 experience to each member."
+      maps:
+      - map: hh_d07
+        show:
+        - exit
+        - lever
+        focus: "Ward Heart II"
+        caption: "Ward Heart II on its island in the Pelvis, the Tyrant's throne, the Sternum Gate (rib gate) and its button."
+      points:
+      - map: hh_d07
+        name: "The Ossuary Tyrant"
+      - map: hh_d07
+        name: "The Swollen"
+      - map: hh_d07
+        name: "Rib gate"
+    - quest: q120011
+      requires: "Second Ward: the Tyrant is immune until Ward Heart II breaks."
+      steps:
+      - "The Ossuary Tyrant, a Pit Lord, rises from his throne of ribs in the Pelvis when you reach its south ledge."
+      - "Break Ward Heart II first (Second Ward); until then nothing hurts him."
+      - "Then kill him. The Ossuary Tyrant completes, and the Hunter's Eye implant lies in his corpse; the bone jaw of the Tail Vault opens."
+      tips:
+      - "He charges: a wind-up of about a second, then a long dash, a hit and a hard knockback, every 10 seconds. On the narrow bridges that can throw you into the tar: meet him on the wide south ledge, or keep your distance and shoot."
+      - "Pit Lords are immune to fire and mind magic and never flinch."
+      reward: "150,000 experience to each member; Hunter's Eye (implant)."
+      maps:
+      - map: hh_d07
+        show:
+        - exit
+        focus: "Ossuary Tyrant"
+        caption: "The Tyrant's throne in the Pelvis at the end of the Ossuary."
+  - title: "The Gullet"
+    intro: "A living throat in the Rib Forest, Kreegfall's north-west (Enter the Gullet). It breathes."
+    quests:
+    - quest: q120009
+      steps:
+      - "Walk down the throat. Stepping onto the Cardia's rim drops you into the Stomach ('The Gullet wants to swallow'): a one-way fall. The Hepatic and Bile Ducts always lead back out."
+      - "The Gullet Maw gapes in the Stomach's far wall. It is immune while any of its four ganglia lives, and while they live it keeps retching Acid Crawlers onto the north ledge."
+      - "Leave the Stomach by a duct and cut the four ganglia: two in the nerve nodes beside the Stomach (down the long ribbed stairs behind the two lobes), one in the Liver and one in the Gall Bladder. Each death: 'A ganglion bursts... (2 of 4 cut)'. The west and east nerve sphincters into the Stomach open as their ganglia die, as shortcuts back."
+      - "With all four cut ('The Gullet Maw's ward gutters out'), kill the Maw. Cut out the Gullet completes, and the Reflex Mesh implant lies in its corpse; the Pylorus opens to the hoard."
+      tips:
+      - "The Maw never moves, but it detonates: it glows for about three seconds, then blasts everything within a wide circle for twice its melee hit, every 20 seconds. Fight it from range and back off when it glows."
+      - "The Stomach's bile burns. After the kill, the Spit Vent in the hoard throws you back out to the Lips at the entrance."
+      - "The Black Ichor Pool is in the Gall Bladder, off the Stomach."
+      reward: "150,000 experience to each member; Reflex Mesh (implant)."
+      maps:
+      - map: hh_d06
+        show:
+        - exit
+        focus: "Gullet Maw"
+        caption: "The Gullet Maw in the Stomach's far wall and its four ganglia round it (the throat above is the other floor)."
+      points:
+      - map: hh_d06
+        name: "Ganglion 1"
+      - map: hh_d06
+        name: "Ganglion 2"
+      - map: hh_d06
+        name: "Ganglion 3"
+      - map: hh_d06
+        name: "Ganglion 4"
+- id: 5
+  title: "V: The Brimstone Gap"
+  intro: "The Brimstone Gap in Kreegfall's north-east corner is the only way on to Vharakesh, held by a fort with a jaw gate."
+  sections:
+  - title: "The Gap fort"
+    quests:
+    - quest: q120019
+      steps:
+      - "Take the canyon in Kreegfall's north-east corner, between the Creep Ridge and the Rift, up to the Gap fort. Its jaw gate is shut: 'The jaw gate of the Brimstone Gap is shut and fused with brimstone. The fort's garrison holds it.'"
+      - "Kill every Kreegan in the fort and on its walls. Break the Gap Fort completes when none is left alive there: 'The jaw gate opens on the Brimstone Shelf.'"
+      - "Click the jaw gate to cross to Vharakesh. You arrive at the Gap mouth in Vharakesh's south-west corner; that first landing lights the Gap mouth's beacon for Town Portal, and the Gap mouth's exit takes you back to Kreegfall."
+      tips:
+      - "Vharakesh's monsters start around level 100. Finish Kreegfall's Directives first; the Directives there do not need anything from Vharakesh."
+      - "The fort's garrison never comes back when Kreegfall refills."
+      reward: "150,000 experience to each member."
+      maps:
+      - map: hh_kreegfall
+        focus: "jaw gate"
+        caption: "The Gap fort and its jaw gate in the north-east corner, up the canyon past the Spawning Pits."
+      points:
+      - map: hh_kreegfall
+        name: "The jaw gate of the Brimstone Gap"
+      - map: hh_kreegfall
+        name: "Enter the Spawning Pits"
+- id: 6
+  title: "VI: The Brimstone Shelf"
+  intro: "Vharakesh's Brimstone Shelf, from the Gap mouth in the south-west to the Burning Sea in the south-east. A storm rages over it until Ward III breaks, and the red dome of the Crown Shield covers the caldera in the north-east. The campaign route burns the Shelf's pods, clears the Hellforge, purges the Ruins and then climbs the Storm Spire."
+  sections:
+  - title: "The Gap mouth and the Shelf"
+    intro: "'The Brimstone Shelf. The red dome on the horizon is the Crown: three wards hold it.' The relay post by the Gap mouth has the Shelf Font, which heals the party and restores its spell points once a day."
+    quests:
+    - quest: q120013
+      steps:
+      - "Eight spawning pods grow on the Brimstone Shelf, from the Gap mouth to the coast; the map shows all eight."
+      - "Kill each pod (3,900 hit points; it never moves). Fire and air spells hurt pods fully."
+      - "The Lantern counts them ('Pod destroyed. 3 of 8 on the Shelf.'). The eighth completes the Directive and purges the Brimstone Shelf."
+      tips:
+      - "Until Ground the Storm, lightning strikes near the party every 20 to 45 seconds (150 to 300 air damage), three times as often on the scorched circles: keep moving and do not stand on them."
+      - "Burned pods never grow back."
+      reward: "150,000 experience to each member."
+      maps:
+      - map: hh_vharakesh
+        focus: "Spawning Pod 1"
+        caption: "The eight Shelf pods, the Gap mouth beacon and the Shelf Font."
+      points:
+      - map: hh_vharakesh
+        name: "Gap mouth"
+      - map: hh_vharakesh
+        name: "Shelf Font"
+  - title: "The Ruins of the Eaten"
+    intro: "An Ancient facility the hive is digesting, east of the Gap mouth along the Shelf's south side, full of corrupted machines."
+    quests:
+    - quest: q120014
+      steps:
+      - "Take the road east from the Gap mouth over the ruins bridge into the Ruins of the Eaten."
+      - "The Ruin Warden keeps the Archive spire in the ruins' eastern part. Kill it: Purge the Ruins completes ('The Warden's core is cold')."
+      - "Click the Archive vault at the spire: it opens now, gives the Mirror Carapace implant the first time and holds a chest (see The Archive spire's vault under Optional and bosses)."
+      tips:
+      - "The Warden carries a Light shield: blasters hit it at full strength, weapons at half, spells not at all. It and its machines are immune to mind, spirit and body magic."
+      reward: "200,000 experience to each member."
+      maps:
+      - map: hh_vharakesh
+        focus: "Ruin Warden"
+        caption: "The Ruin Warden at the Archive spire and its vault, east of the Gap mouth."
+      points:
+      - map: hh_vharakesh
+        name: "The Archive vault"
+      - map: hh_vharakesh
+        name: "Ruins of the Eaten"
+      - map: hh_vharakesh
+        name: "Gap mouth"
+  - title: "The Hellforge"
+    intro: "The Kreegan war-forge in the west cliff, north of the Gap mouth up the forge road (Enter the Hellforge). Four levels deep."
+    quests:
+    - quest: q120015
+      steps:
+      - "Go down through the Ore Hall and the Slag Ramp to the Smelting Floor, then the Hall Stair to the Arming Yard. A Bulwark leaves its gantry when you reach the foot of the Hall Stair."
+      - "The Forgemaster waits in the Anvil Hall through the jaw door off the Arming Yard. Every 4 seconds each living capacitor column heals him 1 % of his hit points, and while you fight there each column sends a fresh Lancer into the hall every 20 seconds."
+      - "Break the four capacitor columns first. They stand in bays at the four ends of the forge: the north bay beyond the Ore Store (top level), the west bay off the Quench Pools and the east bay off the Armoury (both on the Smelting Floor's level), and the south bay off the Slag Pits (the bottom). 'The last cable goes dark. Nothing mends the Forgemaster now.'"
+      - "Kill the Forgemaster. Bank the Forge completes, and the Ember Lattice implant lies in his corpse. The vault's forge-locked shutter opens; the Forge Lift in it carries you back up to the gate."
+      tips:
+      - "The Forgemaster charges (a wind-up, a dash and a knockback, every 9 seconds) and detonates (about three seconds of glow, then a blast round him, every 25 seconds). Step away when he glows."
+      - "Capacitor columns are not Kreegan: fire and air spells hurt them fully."
+      - "One of the forge's chests (Chest L6 5) always holds a Blaster Cannon."
+      reward: "250,000 experience to each member; Ember Lattice (implant)."
+      maps:
+      - map: hh_d08
+        show:
+        - exit
+        focus: Forgemaster
+        caption: "The Forgemaster in the Anvil Hall and the vault's shutter; the four columns stand on other floors (switch floors above the map)."
+      points:
+      - map: hh_d08
+        name: "Capacitor Column 1"
+      - map: hh_d08
+        name: "Capacitor Column 2"
+      - map: hh_d08
+        name: "Capacitor Column 3"
+      - map: hh_d08
+        name: "Capacitor Column 4"
+      - map: hh_d08
+        name: "Iron shutter"
+      - map: hh_d08
+        name: "Chest L6 5"
+  - title: "The Storm Spire"
+    intro: "An Ancient conductor the hive took over, out in the Burning Sea off the Shelf's south-east coast at the end of the rib causeway (Enter the Storm Spire)."
+    quests:
+    - quest: q120016
+      steps:
+      - "The spire is a square spiral of ramps round the Coil Well. Lightning turrets on the landings fire across the well at you on the far ramps; they never move and all die when Ward III breaks."
+      - "At the top of the first turn the Graft Bulkhead is sealed ('waiting for a signal from below'). Work the Relay console in the Relay Room, off that turn's middle landing: 'Far above, a bulkhead unseals.'"
+      - "Climb the last turns and the Crown Ramp to the Crown Landing. The Conductor stands on his dais, immune while Ward Heart III burns in its cage of ribs on the coil's tip, south of the dais."
+      - "Break the Heart with missiles from the landing or blows at the cage. Ground the Storm completes: the coil goes dark, the turrets die and the storm over Vharakesh ends. With Wards I and II already broken, Break the Crown completes at the same moment."
+      - "Kill the Conductor (see Optional and bosses), then step on the Grounding Rod: the dead coil carries you down to the base landing near the exit."
+      tips:
+      - "On the crown, strike rings flare before lightning hits them: anyone standing on a lit ring takes 60 air damage. Step off the glowing rings."
+      - "The lightning turrets are immune to fire and air; shoot them with anything else, or ignore them and climb."
+      - "The Black Ichor Pool is in the Flesh Breach off the west landings."
+      reward: "300,000 experience to each member."
+      maps:
+      - map: hh_d10
+        show:
+        - exit
+        - lever
+        focus: "Ward Heart III"
+        caption: "Ward Heart III on the coil's tip and the Conductor's dais on the top floor; the Relay console is on a lower floor."
+      - map: hh_vharakesh
+        focus: "Storm Spire"
+        caption: "The Storm Spire at the end of the rib causeway in the Burning Sea."
+      points:
+      - map: hh_d10
+        name: "Ward Heart III"
+      - map: hh_d10
+        name: "The Conductor"
+      - map: hh_vharakesh
+        name: "Enter the Storm Spire"
+      - map: hh_vharakesh
+        name: "Storm Well"
+  - title: "The gun ridges"
+    intro: "The caldera's south rim, above the road from the Shelf to the Crown's south pass."
+    quests:
+    - quest: q120012
+      steps:
+      - "Six siege turrets stand in a row along the gun ridges, either side of the south pass. They never move, and their shells burst where they land."
+      - "Destroy all six (1,300 hit points each). Silence the Guns completes: 'The gun ridges are silent. The road to the Crown is open to walk.'"
+      tips:
+      - "Siege turrets are immune to fire and mind magic."
+      - "Destroyed turrets stay destroyed when Vharakesh refills."
+      - "Four great cannons on the caldera's east rim shell the road inside the Crown; they never move either."
+      reward: "150,000 experience to each member."
+      maps:
+      - map: hh_vharakesh
+        focus: "Siege Turret 1"
+        caption: "The six siege turrets on the caldera's south rim."
+      points:
+      - map: hh_vharakesh
+        name: "Siege Turret 1"
+      - map: hh_vharakesh
+        name: "Siege Turret 2"
+      - map: hh_vharakesh
+        name: "Siege Turret 3"
+      - map: hh_vharakesh
+        name: "Siege Turret 4"
+      - map: hh_vharakesh
+        name: "Siege Turret 5"
+      - map: hh_vharakesh
+        name: "Siege Turret 6"
+      - map: hh_vharakesh
+        name: "The Crown Shield"
+- id: 7
+  title: "VII: The Crown"
+  intro: "The Crown, the caldera in Vharakesh's north-east. Its shield falls with the third Ward Heart; then Hornholt musters round the crater and the Demon Gate starts to surge. The Demon Gate, the Forsaken Palace and Hornholt can be done in any order."
+  sections:
+  - title: "The Crown Shield"
+    quests:
+    - quest: q120017
+      requires: "First Ward, Second Ward and Ground the Storm: all three Ward Hearts broken."
+      steps:
+      - "Break all three Ward Hearts, in any order: Ward I in the Hall of Sins, Ward II in the Ossuary of the Eaten, Ward III on the Storm Spire. The Lantern's 'The Crown' topic counts them."
+      - "The third Heart completes Break the Crown wherever you are: the red dome over the caldera and the curtains across its south and west passes fall, and the Crown's gate beacon, inside the south pass, lights for Town Portal."
+      - "The next time you come onto Vharakesh, Hornholt musters: every defender of the hive city stands to arms."
+      tips:
+      - "From now on the Demon Gate's yard sends out a surge of eight demons every three minutes while you are near it, until Shut the Gate."
+      reward: "300,000 experience to each member."
+      maps:
+      - map: hh_vharakesh
+        focus: "Crown Shield"
+        caption: "The Crown Shield over the caldera and the Crown beacon in its south pass."
+      points:
+      - map: hh_vharakesh
+        name: "The Crown Shield"
+      - map: hh_vharakesh
+        name: "The Crown"
+      - map: hh_vharakesh
+        name: "Enter the Storm Spire"
+  - title: Hornholt
+    intro: "The Kreegan hive city round the crater inside the Crown."
+    quests:
+    - quest: q120026
+      requires: "Break the Crown."
+      steps:
+      - "After the shield falls, Hornholt's 112 defenders muster at their posts the next time you come onto Vharakesh: Nobles and Overseers, Pit Lords, Harrowers, hounds and Zealots across the city."
+      - "Kill every defender and the six brood hearts at the feet of the brood spires. A living heart hatches two Crown Brood Stalkers every 30 seconds while you are near it (up to eight); hatched Brood are not defenders and need not die."
+      - "The Lantern counts as you go ('Hornholt: 37 defenders, 4 spires left.'). With ten or fewer left it marks the rest for you (Wizard Eye and Detect Life)."
+      - "The last one completes Annihilate Hornholt: the city burns, the great iris of its treasury opens (casks and caches inside) and the Hive Nectar in the square unseals. The razed city is a safe place to camp before the Hive-Ship."
+      tips:
+      - "Brood hearts are not Kreegan (4,600 hit points): fire and air spells hurt them fully."
+      - "The Hive Nectar gives +30 to every stat until you rest and ages the drinker two years, once a day per character."
+      - "Huntmaster Vreth in the Blooding Ring is not one of the defenders: he is the optional Marked: Huntmaster Vreth."
+      reward: "400,000 experience to each member."
+      maps:
+      - map: hh_vharakesh
+        focus: "Brood Heart 1"
+        caption: "Hornholt's six brood hearts, the treasury iris, the Hive Nectar and the Crown beacon."
+      points:
+      - map: hh_vharakesh
+        name: "The treasury is sealed by a great iris."
+      - map: hh_vharakesh
+        name: "Hive Nectar"
+      - map: hh_vharakesh
+        name: "The Crown"
+  - title: "The Demon Gate"
+    intro: "The portal yard inside the caldera's west side, north of Hornholt (Enter the Demon Gate)."
+    quests:
+    - quest: q120018
+      requires: "Break the Crown (the yard is inside the caldera)."
+      steps:
+      - "Inside, the portal on its dais at the north end of the yard surges every 30 seconds while you are in the yard, on the ramparts, at the anchors or on the dais: five demons, one fewer for each broken anchor. The gatehouse and the cradle works below the east side are quiet ground to rest in."
+      - "Break the four anchor horns (1,500 hit points each, each guarded): two at ground level off the yard's south-west and south-east corners, two up in the north-west and north-east bastions beside the dais, reached by the tower stairs and the wall-walks. The glowing button inside each north bastion raises its rib gate onto the dais."
+      - "With the fourth horn broken the gate tears wider and the Gatekeeper steps through onto the dais. Kill him: Shut the Gate completes."
+      - "The gate collapses and the arch to the Gatekeeper's hold opens. The brand on the hold's floor folds you back to the gatehouse. The outdoor surges stop for good."
+      tips:
+      - "The Gatekeeper never flinches and casts Fireball and Finger of Death. While he lives the dead gate keeps sending him Blooded Harrowers (two at a time, at most four); at half health he roars into a frenzy and they come faster."
+      - "Opening the yard's jaw gate opens the kennel pens behind you too."
+      - "The Black Ichor Pool is in the Spawning Font."
+      reward: "300,000 experience to each member."
+      maps:
+      - map: hh_d11
+        show:
+        - exit
+        - lever
+        focus: Gatekeeper
+        caption: "The four anchor horns, the buttons of the north bastions and the Gatekeeper's dais (on three floors)."
+      - map: hh_vharakesh
+        focus: "Enter the Demon Gate"
+        caption: "The Demon Gate's yard inside the caldera, north of Hornholt."
+      points:
+      - map: hh_d11
+        name: "The vortex"
+      - map: hh_vharakesh
+        name: "Enter the Demon Gate"
+  - title: "The Forsaken Palace"
+    intro: "The nobles' court on the caldera's north rim (Enter the Forsaken Palace): fewer, harder fights, and three duels at the end."
+    quests:
+    - quest: q120020
+      requires: "Break the Crown."
+      steps:
+      - "At the far end of the Bridge of Fangs a Pit Tyrant lowers his horns. Beyond it the Hall of Petitions leads to the court."
+      - "The Great Doors of the court are bolted: 'Two buttons draw the bolts.' Push both bolt buttons, the west one in the Seneschal's Study and the east one in the Chamberlain's Office, each guarded by a Court Noble ('a bolt of the Great Doors draws back, 2 of 2')."
+      - "In the court, step onto the star of gilt bone in the mirror floor to challenge the court. The doors lock while a lord fights, and the lords come one at a time: Lady Ssekh, then Lord Mraal, then Lord Xith. Between duels the doors open again so you can rest or leave."
+      - "Mraal and Xith each leave an implant in their corpse (loot it). The third death completes Depose the Court: 'The court is empty. Behind the thrones, the treasury opens.'"
+      tips:
+      - "Each lord wears an energy shield: spells do nothing to it, weapons and blasters wear it down, Kreegan energy weapons fastest. When a shield breaks, the lord blinks a short way across the court."
+      - "Ssekh frenzies under a third of her health; Mraal charges and knocks you back; Xith's shots home onto their target, so hiding does not help."
+      - "Lord Mraal's beasts wait in the fighting pit of the undercroft; the Black Ichor Pool is in the Court Cistern."
+      reward: "300,000 experience to each member (Mraal and Xith each carry an implant)."
+      maps:
+      - map: hh_d12
+        show:
+        - exit
+        - lever
+        focus: "Bolt button"
+        caption: "The two bolt buttons, the Great Doors, the three lords' thrones and the treasury's horn screen."
+      points:
+      - map: hh_d12
+        name: "The Great Doors"
+      - map: hh_d12
+        name: "Horn screen"
+- id: 8
+  title: "VIII: The Hive-Ship and the Queen"
+  intro: "The Hive-Ship in the crater and the Brood Throne below it. Killing the ship's reactor opens the Descent; at the bottom waits the Hive Queen, and her death ends the hive."
+  sections:
+  - title: "The Hive-Ship"
+    intro: "The crashed meteor-ship in the crater at Hornholt's heart (Enter the Hive-Ship). Three decks: the Hull Deck at the entrance, the Organ Deck and the Keel Deck with the reactor."
+    quests:
+    - quest: q120027
+      requires: "Break the Crown (the ship lies inside the caldera)."
+      steps:
+      - "From the West Gallery you first see the Hierarch on his throne before the reactor. His shield holds while any of the four throne conduits lives, and the two throne irises into the Reactor Heart stay clenched until all four are dead."
+      - "Hunt the conduits, in any order: Conduit I off the Shell Crack on the Hull Deck (north), Conduit II under the Trophy Hold on the Organ Deck, Conduit III in the Spore Hold (north-west) and Conduit IV in the Incubator Hold (south-east), both on the Keel Deck. Each death: 'A throne conduit tears loose. (3 of 4)'. The fourth opens both throne irises."
+      - "Kill the Hierarch (see The Hierarch under Optional and bosses). His death opens the reactor's horn cage and the Regalia Vault."
+      - "Break the reactor's core. Kill the Ship completes: 'Under the Reactor Root, the ship's keel splits open: the Descent.' The shaft to the Brood Throne in the crater outside unseals too."
+      tips:
+      - "Throne conduits are not Kreegan: fire and air spells hurt them fully."
+      - "The causeways to the throne cross pits of burning ichor; bile and tar elsewhere in the ship burn too."
+      - "The Feeding Font on the Organ Deck heals the party once a day; the Black Ichor Pool is in the Ichor Bladder. The Sinew Lift's button takes you back up toward the entrance."
+      reward: "400,000 experience to each member."
+      maps:
+      - map: hh_d13
+        show:
+        - exit
+        - lever
+        focus: Hierarch
+        caption: "The Hierarch, the reactor and the Descent on the Keel Deck; the conduits stand on all three decks (switch floors above the map)."
+      points:
+      - map: hh_d13
+        name: "Throne Conduit 1"
+      - map: hh_d13
+        name: "Throne Conduit 2"
+      - map: hh_d13
+        name: "Throne Conduit 3"
+      - map: hh_d13
+        name: "Throne Conduit 4"
+      - map: hh_d13
+        name: "Feeding Font"
+  - title: "The Brood Throne"
+    intro: "The Queen's roots under the crater: a descent through the crust, the root caverns and the throne over the planet's molten core."
+    quests:
+    - quest: q120028
+      requires: "Kill the Ship."
+      steps:
+      - "Go down the Descent from the Hive-Ship's Reactor Root, or take the shaft in the crater east of the ship. You arrive in the crust."
+      - "The fast way down is the Sinkhole in the Seam Hall, a one-way drop into the Taproot Basin; the West Stair walks down and back up."
+      - "In the Root Nexus the Root Gate is knotted shut: 'Two hearts pump through them: one in the west, one in the east.' Destroy both Root Hearts, the one on an island in the Tar Fens (west; Gloamers rise from the tar) and the one among the egg beds of the Brood Nurseries (east). 'The roots of the gate blacken and part.'"
+      - "Go down the Taproot Descent and the Root Throat to the Court of Husks and the Queen's Stair. On the causeway: 'The Hive Queen lifts her head from the roots of the world.'"
+      - "Kill the Hive Queen. The finale plays, End the Brood completes, every hive monster left in the throne room dies, and the Heartroot and her Hoard open. The Ascent Root in the Heartroot carries you up to the crater on Vharakesh under a clearing sky."
+      tips:
+      - "Phase one: she never leaves her throne and has no shield. Every 25 seconds she screams two Crown Brood Stalkers out of her roots, and she casts Meteor Shower even down here: bring fire resistance."
+      - "Phase two, at 70 % of her health: a ward closes round her ('burst the sacs!'), fed by her four egg sacs. Break all four (3,100 hit points each; each splits and lets out two Brood Stalkers when hit below half). Her shield breaks with the last."
+      - "Phase three, at 35 %: she tears at her roots in fury and fights faster. Finish her."
+      - "Root hearts and egg sacs are not Kreegan: fire and air spells hurt them fully."
+      - "The Brood Throne never refills: take its chests and casks on the way down."
+      reward: "500,000 experience to each member."
+      maps:
+      - map: hh_d14
+        show:
+        - exit
+        focus: "Root Heart 1"
+        caption: "The two Root Hearts in the Tar Fens and the Brood Nurseries, and the Root Gate in the Nexus between them."
+      - map: hh_d14
+        show:
+        - exit
+        focus: "Hive Queen"
+        caption: "The Hive Queen's throne at the bottom, her four egg sacs and the Ascent Root out."
+      points:
+      - map: hh_d14
+        name: "Root Heart 1"
+      - map: hh_d14
+        name: "Root Heart 2"
+      - map: hh_d14
+        name: "Root Gate"
+      - map: hh_d14
+        name: "The Hive Queen"
+      - map: hh_d14
+        name: "Queen's Egg Sac 1"
+      - map: hh_d14
+        name: "Queen's Egg Sac 2"
+      - map: hh_d14
+        name: "Queen's Egg Sac 3"
+      - map: hh_d14
+        name: "Queen's Egg Sac 4"

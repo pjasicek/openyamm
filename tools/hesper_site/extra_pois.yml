@@ -1,0 +1,19 @@
+# Hand-kept map points of the Hesper guide (tools/hesper_site/build_site.py `hand_points`): what no map event names or
+# places. Per map: `add` (type, name, at [x, y(, z)] in map units, detail, quests) and `rename` (a generated point by
+# its map event: event id, then any of name, detail, type, quests; `skip: true` leaves it out).
+# Positions of the hazards come from the world's Lua tables (events/common/hesper_common.lua Hesper.METEOR_MAPS,
+# hesper_crown.lua Hesper.GATE_SURGE), design cells converted as hesper_crown.lua's cell(): ((cx - 80) * 512,
+# (80 - cy) * 512).
+hh_kreegfall:
+  add:
+    - {type: hazard, name: The Strike Field, at: [15872, -17408],
+       detail: "Meteors fall here three times as often (250-500 fire damage near the impact; the Kreegan are immune). One crater in four leaves a Star-iron Shard."}
+  rename:
+    - {event: 26, type: bonus, name: Ancient relay,
+       detail: "Touch it with the Lantern in the party: +5 to the active character's lowest stat (permanent), once."}
+    - {event: 25, skip: true}   # the Creep beacon's pylon: the beacon point of the Web of Worlds table carries it
+hh_vharakesh:
+  add:
+    - {type: hazard, name: The Demon Gate's surges, at: [3072, 17664],
+       detail: "While the party is within reach of the gate yard, eight demons step out of the gate every three minutes (at most twelve alive), until Shut the Gate.",
+       quests: [q120018]}

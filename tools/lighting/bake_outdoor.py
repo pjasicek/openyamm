@@ -244,7 +244,7 @@ def main():
         bsdf.inputs['Specular IOR Level'].default_value = 0
         path = (terrain_paths if terrain else texture_paths).get(name.lower())
         if path is None and not terrain and name.lower() in liquid_colours:
-            dependency(liquids_path)
+            dependency(liquids_path[name.lower()])
             bsdf.inputs['Base Color'].default_value = (*liquid_colours[name.lower()], 1)
             materials[key] = (mat, (128, 128))
             return materials[key]

@@ -2,7 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from bake_assets import bake_texture_paths, dependency_file
+from bake_assets import bake_texture_paths, dependency_file, liquid_face_colours
 
 
 class BakeAssetTests(unittest.TestCase):
@@ -58,6 +58,28 @@ class BakeAssetTests(unittest.TestCase):
             self.assertEqual(textures['dirt'], engine_terrain)
             self.assertEqual(dependency_file(root / 'assets_dev', 'worlds/mm6/textures/wall.bmp'), source)
             self.assertEqual(dependency_file(root / 'assets_dev', 'worlds/mm6/textures/runtime.bmp'), runtime)
+
+
+    def test_world_liquids_file_colours_its_world_alone(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            engine = root / 'engine/liquids/liquids.yml'
+            engine.parent.mkdir(parents=True)
+            engine.write_text('liquids:\n'
+                              '  - id: lava\n    kind: lava\n    color: [255, 0, 0]\n    applies_to: [face]\n'
+                              '    match:\n      texture_names: [lavatyl]\n')
+            world = root / 'worlds/planet/liquids/liquids.yml'
+            world.parent.mkdir(parents=True)
+            world.write_text('liquids:\n'
+                             '  - id: dark_lava\n    kind: lava\n    color: [0, 0, 255]\n    applies_to: [face]\n'
+                             '    match:\n      texture_names: [lavatyl, pl_ichor]\n')
+            colours, sources = liquid_face_colours(root, 'planet')
+            self.assertEqual(colours['lavatyl'], (0.0, 0.0, 1.0))
+            self.assertEqual(sources['lavatyl'], world)
+            self.assertEqual(sources['pl_ichor'], world)
+            colours, sources = liquid_face_colours(root, 'mm7')
+            self.assertEqual(colours['lavatyl'], (1.0, 0.0, 0.0))
+            self.assertEqual(sources, {'lavatyl': engine})
 
 
 if __name__ == '__main__':
