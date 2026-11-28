@@ -1,0 +1,2 @@
+rib_causeway.glb: {'tiled_rect': 19, 'tiled_free': 16, 'pictures': 0}
+partial tiles / cut pictures: 0

@@ -1,0 +1,2 @@
+hh_vault.glb: {'tiled_rect': 28, 'tiled_free': 12, 'pictures': 0}
+partial tiles / cut pictures: 0

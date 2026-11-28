@@ -1,0 +1,6 @@
+A living implant evolves: a wet organic pulse, a rising shimmering crystalline chime and one deep heartbeat thump. Short, clear, rewarding game feedback. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.6
+loop: false
+variants: 2

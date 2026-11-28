@@ -1,0 +1,23 @@
+{
+  "prompt": "Correct the previously generated atlas using paint_mask_guide.png as the absolute stencil. Preserve the guide's exact 3-column by 4-row positions, sizes, outlines, orientations, openings, gaps, and empty cells. Remove every stray pixel outside the original silhouettes. Keep the upper five views as richly painted unlit Mana Gland albedo strictly clipped to the guide: translucent violet gland with blue-white interior, bone-ivory collar, cyan glass/enamel lights, and dark red-maroon vessel stubs, following design_reference.png and icon_x8.png. Make the lower five views hard-edged flat material masks strictly clipped to the same silhouettes, using only #FFFF00 for matte non-metal solids and opaque organic tissue, #00FF00 for leather/fur if present, #FF0000 for metal/bronze, and #000000 for translucent gland chambers and glass/enamel. No shading, textures, gradients, outlines, antialiased internal blends, debris, external glow, ground, text, or watermark. Genuine alpha transparency outside silhouettes and in all guide openings. Return one portrait 3:4 transparent PNG.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "0f9663f635ff9c2daafaab61602a06a07d41360cd2f540411cea9feef4f751ac"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "7434ceea5387af8c2afbee0d8c7be1ae65f074c647b1007c3b28f2aa46ed53e4"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "d79b299c41cf4dcd854110d60169dd381e112708f97945631d587dbd6b322309"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ecd-f802-7253-9725-1b8d1cb731e0/exec-ba74730a-1913-4da3-83a7-42640e451a9a.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

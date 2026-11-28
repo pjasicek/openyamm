@@ -1,0 +1,32 @@
+# Fixed native camera positions for comparing floor, wall, prop and doorway joins.
+exit: true
+settle_seconds: 0.30
+shots:
+  - {name: crucible-to-hoard, position: [892, 5666, -192], yaw: 0.42964, pitch: 0.0}
+  - {name: hoard-to-crucible, position: [1244, 5712, -192], yaw: -2.71196, pitch: 0.0}
+  - {name: crucible-to-pens, position: [-892, 5717, -192], yaw: -2.60452, pitch: 0.0}
+  - {name: pens-to-crucible, position: [-1244, 5661, -192], yaw: 0.53707, pitch: 0.0}
+  - {name: mouth-to-ramp, position: [23, 299, 0], yaw: 2.00043, pitch: 0.0}
+  - {name: ramp-to-mouth, position: [-23, 651, -32], yaw: -1.14116, pitch: 0.16381}
+  - {name: ramp-to-warren, position: [23, 1331, -160], yaw: 2.00043, pitch: -0.08246}
+  - {name: warren-to-ramp, position: [-23, 1683, -192], yaw: -1.14116, pitch: 0.08246}
+  - {name: span-to-crucible, position: [23, 4477, -192], yaw: 2.00043, pitch: 0.0}
+  - {name: crucible-to-span, position: [-23, 4829, -192], yaw: -1.14116, pitch: 0.0}
+  - {name: warren-to-cooling, position: [-885, 2303, -192], yaw: -2.71196, pitch: 0.0}
+  - {name: cooling-to-warren, position: [-1237, 2257, -192], yaw: 0.42964, pitch: 0.0}
+  - {name: warren-to-niche_ne, position: [558, 2571, -192], yaw: 1.0097, pitch: 0.15907}
+  - {name: niche_ne-to-warren, position: [837, 2793, -160], yaw: -2.13189, pitch: 0.0}
+  - {name: warren-to-niche_nw, position: [-531, 2618, -192], yaw: 3.10893, pitch: 0.15899}
+  - {name: niche_nw-to-warren, position: [-863, 2748, -160], yaw: -0.03266, pitch: 0.0}
+  - {name: warren-to-niche_se, position: [531, 1942, -192], yaw: -0.03266, pitch: 0.15899}
+  - {name: niche_se-to-warren, position: [863, 1812, -160], yaw: 3.10893, pitch: 0.0}
+  - {name: warren-to-span, position: [23, 2909, -192], yaw: 2.00043, pitch: 0.0}
+  - {name: span-to-warren, position: [-23, 3261, -192], yaw: -1.14116, pitch: 0.0}
+  - {name: ramp-both-treads, position: [55, 1230, -96], yaw: 2.24194, pitch: -0.54968}
+  - {name: cooling-walk-join, position: [-1330, 2209, -192], yaw: -3.10827, pitch: -0.36251}
+  - {name: span-bridge-joint, position: [64, 4260, -192], yaw: 1.35288, pitch: -0.78403}
+  - {name: crucible-corner, position: [865, 5900, -192], yaw: 0.75457, pitch: 0.4471}
+  - {name: warren-dome, position: [-425, 1880, -192], yaw: -2.57644, pitch: 0.75189}
+  - {name: return-close, position: [0, -206, 0], yaw: -1.5708, pitch: -0.07221}
+  - {name: return-left, position: [120, -211, 0], yaw: -2.05168, pitch: -0.06544}
+  - {name: return-right, position: [-120, -211, 0], yaw: -1.08991, pitch: -0.06544}

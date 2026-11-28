@@ -1,0 +1,37 @@
+# Lane K10 (DECISIONS H-64): the Gullet Maw's Ward shield holds while any of its four ganglia lives and falls when
+# the last one dies (the rows' all-or-nothing shield link: a dying link drops it, a living one raises it again); each ganglion's death runs Hesper.ganglionCut (the swallow
+# clip, a shake, a line; hh_ganglia_cut counts them); the Maw's kill completes "Cut out the Gullet" (120009, 120036).
+id: hesper.k10_gullet_maw
+title: The Gullet Maw's ward holds until its four ganglia are cut
+world: mm6
+mode: faithful
+tags: [hesper, k10]
+steps:
+  - new_game_flow:
+      start_map: hh_d05.blv
+      party:
+        members:
+          - {name: Cutter, class: Knight, level: 60, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - spawn_actor: {monster_id: 10129, near_party: true}
+  - spawn_actor: {monster_id: 10120, count: 4, near_party: true}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_visible: {actor_index: last-4, monster_id: 10129, shield_raised: true}}
+  - damage_actor: {actor_index: last, amount: 100000}
+  - damage_actor: {actor_index: last-1, amount: 100000}
+  - damage_actor: {actor_index: last-2, amount: 100000}
+  # A ganglion's death drops the ward; the surviving one raises it again (the link's refill).
+  - advance_runtime: {seconds: 10}
+  - assert:
+      actor_visible: {actor_index: last-4, monster_id: 10129, shield_raised: true}
+      state_dump_named_map_var: {name: hh_ganglia_cut, value: 3}
+  - damage_actor: {actor_index: last-3, amount: 100000}
+  - advance_runtime: {seconds: 10}
+  - assert:
+      actor_visible: {actor_index: last-4, monster_id: 10129, shield_raised: false}
+      state_dump_named_map_var: {name: hh_ganglia_cut, value: 4}
+  - damage_actor: {actor_index: last-4, amount: 1000000}
+  - advance_runtime: {seconds: 3}
+  - assert:
+      actor_visible: {actor_index: last-4, dead: true}
+      qbit_set: [120009, 120036]

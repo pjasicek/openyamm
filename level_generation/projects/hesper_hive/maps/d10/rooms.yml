@@ -1,0 +1,2199 @@
+format: 0
+themes:
+  - id: theme:ancient
+    wall: {texture: hh_alloywl, size: [256, 256]}
+    bands:
+      - {height: 128, surface: {texture: hh_basraw, size: [256, 256]}}
+      - {height: 64, surface: {texture: hh_alwin, size: [256, 64]}}
+    floor: {texture: hh_alloyfl, size: [256, 256]}
+    ceiling: {texture: hh_alloywl, size: [256, 256]}
+    reveal: {texture: hh_alloytr, size: [256, 64]}
+    door: {texture: hh_hatch, size: [256, 256], fit: true}
+  - id: theme:ancient_ramp
+    wall: {texture: hh_alloywl, size: [256, 256]}
+    floor: {texture: hh_alloyfl, size: [256, 256]}
+    ceiling: {texture: hh_alloywl, size: [256, 256]}
+    reveal: {texture: hh_alloytr, size: [256, 64]}
+    door: {texture: hh_hatch, size: [256, 256], fit: true}
+  - id: theme:crown
+    wall: {texture: hh_glascl, size: [256, 256], sky: true}
+    bands:
+      - {height: 160, surface: {texture: hh_chitpan, size: [256, 256]}}
+      - {height: 32, surface: {texture: hh_chitgir, size: [256, 64]}}
+    floor: {texture: hh_obsembr, size: [256, 256]}
+    ceiling: {texture: hh_glascl, size: [256, 256], sky: true}
+    reveal: {texture: hh_horn, size: [128, 256]}
+    door: {texture: hh_iris, size: [256, 256], fit: true}
+  - id: theme:gallery
+    wall: {texture: hh_wariron, size: [256, 256]}
+    bands:
+      - {height: 128, surface: {texture: hh_basraw, size: [256, 256]}}
+      - {height: 64, surface: {texture: hh_alwin, size: [256, 64]}}
+    floor: {texture: hh_alloyfl, size: [256, 256]}
+    ceiling: {texture: hh_alloywl, size: [256, 256]}
+    reveal: {texture: hh_alloytr, size: [256, 64]}
+    door: {texture: hh_hatch, size: [256, 256], fit: true}
+  - id: theme:graft
+    wall: {texture: hh_fleshcm, size: [256, 256]}
+    bands:
+      - {height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+      - {height: 256, surface: {texture: hh_alovgwl, size: [256, 256]}}
+    floor: {texture: hh_alovgfl, size: [256, 256]}
+    ceiling: {texture: hh_skin, size: [256, 256]}
+    reveal: {texture: hh_chitgir, size: [256, 64]}
+    door: {texture: hh_hatch, size: [256, 256], fit: true}
+  - id: theme:graft_ramp
+    wall: {texture: hh_alovgwl, size: [256, 256]}
+    floor: {texture: hh_alovgfl, size: [256, 256]}
+    ceiling: {texture: hh_skin, size: [256, 256]}
+    reveal: {texture: hh_chitgir, size: [256, 64]}
+    door: {texture: hh_hatch, size: [256, 256], fit: true}
+  - id: theme:hive
+    wall: {texture: hh_chitpan, size: [256, 256]}
+    bands:
+      - {height: 128, surface: {texture: hh_basblk, size: [256, 256]}}
+      - {height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+    floor: {texture: hh_chitfl, size: [256, 256]}
+    ceiling: {texture: hh_chitpan, size: [256, 256]}
+    reveal: {texture: hh_chitgir, size: [256, 64]}
+    door: {texture: hh_iris, size: [256, 256], fit: true}
+  - id: theme:hive_ramp
+    wall: {texture: hh_chitpan, size: [256, 256]}
+    floor: {texture: hh_chitfl, size: [256, 256]}
+    ceiling: {texture: hh_chitpan, size: [256, 256]}
+    reveal: {texture: hh_chitgir, size: [256, 64]}
+    door: {texture: hh_iris, size: [256, 256], fit: true}
+  - id: theme:well
+    wall: {texture: hh_chitpan, size: [256, 256], offset: [0, 160]}
+    bands:
+      - {height: 160, surface: {texture: hh_wariron, size: [256, 256]}}
+      - {height: 512, surface: {texture: hh_wariron, size: [256, 256]}}
+      - {height: 512, surface: {texture: hh_alovgwl, size: [256, 256]}}
+      - {height: 256, surface: {texture: hh_alovgwl, size: [256, 256]}}
+      - {height: 768, surface: {texture: hh_graft, size: [512, 256]}}
+      - {height: 256, surface: {texture: hh_fleshcm, size: [256, 256]}}
+      - {height: 256, surface: {texture: hh_fleshwl, size: [256, 256]}}
+      - {height: 512, surface: {texture: hh_basblk, size: [256, 256]}}
+    floor: {texture: hh_alloyfl, size: [256, 256]}
+    ceiling: {texture: hh_chitpan, size: [256, 256]}
+    reveal: {texture: hh_alloytr, size: [256, 64]}
+    door: {texture: hh_hatch, size: [256, 256], fit: true}
+defaults: {theme: theme:ancient, ambient: 16}
+rooms:
+  - id: room:balcony
+    name: Storm Balcony
+    outline: [[1344, -448], [2240, -448], [2240, 448], [1344, 448]]
+    floor: 2560
+    ceiling: 3328
+    theme: theme:crown
+    walls: []
+    bands:
+      - {height: 32, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.5, anchor: world}}
+      - {height: 160, surface: {texture: hh_chitpan, size: [256, 256], offset: [0, 32], anchor: world}}
+    platforms:
+      - {at: [2176, -384], size: [64, 64], rise: 230, surface: {texture: hh_ivory, size: [256, 256], anchor: world}, top_surface: {texture: hh_ivory, size: [256, 256], anchor: world}, base: 0, top_size: [38, 38]}
+      - {at: [2176, -384], size: [38, 38], rise: 282, surface: {texture: hh_ivory, size: [256, 256], anchor: world}, top_surface: {texture: hh_ivory, size: [256, 256], anchor: world}, base: 230, top_size: [6, 6]}
+      - {at: [2176, 384], size: [64, 64], rise: 230, surface: {texture: hh_ivory, size: [256, 256], anchor: world}, top_surface: {texture: hh_ivory, size: [256, 256], anchor: world}, base: 0, top_size: [38, 38]}
+      - {at: [2176, 384], size: [38, 38], rise: 282, surface: {texture: hh_ivory, size: [256, 256], anchor: world}, top_surface: {texture: hh_ivory, size: [256, 256], anchor: world}, base: 230, top_size: [6, 6]}
+      - {at: [1408, -384], size: [64, 64], rise: 230, surface: {texture: hh_ivory, size: [256, 256], anchor: world}, top_surface: {texture: hh_ivory, size: [256, 256], anchor: world}, base: 0, top_size: [38, 38]}
+      - {at: [1408, -384], size: [38, 38], rise: 282, surface: {texture: hh_ivory, size: [256, 256], anchor: world}, top_surface: {texture: hh_ivory, size: [256, 256], anchor: world}, base: 230, top_size: [6, 6]}
+      - {at: [1408, 384], size: [64, 64], rise: 230, surface: {texture: hh_ivory, size: [256, 256], anchor: world}, top_surface: {texture: hh_ivory, size: [256, 256], anchor: world}, base: 0, top_size: [38, 38]}
+      - {at: [1408, 384], size: [38, 38], rise: 282, surface: {texture: hh_ivory, size: [256, 256], anchor: world}, top_surface: {texture: hh_ivory, size: [256, 256], anchor: world}, base: 230, top_size: [6, 6]}
+    ambient: 22
+    notes: "Open to the storm; four lightning rods on the rim."
+  - id: room:bank
+    name: Capacitor Bank
+    outline: [[-896, 1344], [896, 1344], [896, 2240], [-896, 2240]]
+    floor: 0
+    ceiling: 896
+    theme: theme:ancient
+    walls:
+      - wall: 0
+        panels:
+          - {offset: 0, length: 1792, bottom: 832, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 0, length: 256, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 0, length: 256, bottom: 216, height: 520, surface: {texture: hh_wariron, size: [256, 256], offset: [128, 128], anchor: world}}
+          - {offset: 0, length: 256, bottom: 736, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 384, length: 256, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 384, length: 256, bottom: 216, height: 520, surface: {texture: hh_alovgwl, size: [256, 256], offset: [128, 128], anchor: world}}
+          - {offset: 384, length: 256, bottom: 736, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 1152, length: 256, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 1152, length: 256, bottom: 216, height: 520, surface: {texture: hh_alovgwl, size: [256, 256], offset: [128, 128], anchor: world}}
+          - {offset: 1152, length: 256, bottom: 736, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 1536, length: 256, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 1536, length: 256, bottom: 216, height: 520, surface: {texture: hh_wariron, size: [256, 256], offset: [128, 128], anchor: world}}
+          - {offset: 1536, length: 256, bottom: 736, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+      - wall: 1
+        panels:
+          - {offset: 0, length: 896, bottom: 832, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 0, length: 336, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 0, length: 336, bottom: 216, height: 520, surface: {texture: hh_wariron, size: [256, 256], scale: 0.875, offset: [0, 146], anchor: world}}
+          - {offset: 0, length: 336, bottom: 736, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 448, length: 448, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 448, length: 448, bottom: 216, height: 520, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.875, offset: [0, 146], anchor: world}}
+          - {offset: 448, length: 448, bottom: 736, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+      - wall: 2
+        panels:
+          - {offset: 0, length: 1792, bottom: 832, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 0, length: 256, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 0, length: 256, bottom: 216, height: 520, surface: {texture: hh_wariron, size: [256, 256], offset: [128, 128], anchor: world}}
+          - {offset: 0, length: 256, bottom: 736, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 384, length: 256, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 384, length: 256, bottom: 216, height: 520, surface: {texture: hh_alovgwl, size: [256, 256], offset: [128, 128], anchor: world}}
+          - {offset: 384, length: 256, bottom: 736, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 768, length: 256, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 768, length: 256, bottom: 216, height: 520, surface: {texture: hh_wariron, size: [256, 256], offset: [128, 128], anchor: world}}
+          - {offset: 768, length: 256, bottom: 736, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 1152, length: 256, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 1152, length: 256, bottom: 216, height: 520, surface: {texture: hh_alovgwl, size: [256, 256], offset: [128, 128], anchor: world}}
+          - {offset: 1152, length: 256, bottom: 736, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 1536, length: 256, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 1536, length: 256, bottom: 216, height: 520, surface: {texture: hh_wariron, size: [256, 256], offset: [128, 128], anchor: world}}
+          - {offset: 1536, length: 256, bottom: 736, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 896, bottom: 832, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 0, length: 336, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 0, length: 336, bottom: 216, height: 520, surface: {texture: hh_wariron, size: [256, 256], scale: 0.875, offset: [0, 146], anchor: world}}
+          - {offset: 0, length: 336, bottom: 736, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 448, length: 448, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 448, length: 448, bottom: 216, height: 520, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.875, offset: [0, 146], anchor: world}}
+          - {offset: 448, length: 448, bottom: 736, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+      - wall: 0
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [128, 128], anchor: world}
+      - wall: 1
+        surface: {texture: hh_alloywl, size: [256, 256], scale: 0.875, offset: [0, 146], anchor: world}
+      - wall: 2
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [128, 128], anchor: world}
+      - wall: 3
+        surface: {texture: hh_alloywl, size: [256, 256], scale: 0.875, offset: [0, 146], anchor: world}
+    bands:
+      - {height: 64, surface: {texture: hh_alwin, size: [256, 64], anchor: world}}
+      - {height: 128, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 64], anchor: world}}
+    platforms:
+      - {rise: 384, surface: {texture: hh_wariron, size: [256, 256], anchor: world}, outline: [[-640, 1480], [-384, 1480], [-384, 1608], [-640, 1608]], end_surface: {texture: hh_alloywl, size: [256, 256]}, top_surface: {texture: hh_alloytr, size: [256, 64]}}
+      - {rise: 384, surface: {texture: hh_wariron, size: [256, 256], anchor: world}, outline: [[-640, 1760], [-384, 1760], [-384, 1888], [-640, 1888]], end_surface: {texture: hh_alloywl, size: [256, 256]}, top_surface: {texture: hh_alloytr, size: [256, 64]}}
+      - {rise: 384, surface: {texture: hh_wariron, size: [256, 256], anchor: world}, outline: [[-128, 1480], [128, 1480], [128, 1608], [-128, 1608]], end_surface: {texture: hh_alloywl, size: [256, 256]}, top_surface: {texture: hh_alloytr, size: [256, 64]}}
+      - {rise: 384, surface: {texture: hh_wariron, size: [256, 256], anchor: world}, outline: [[-128, 1760], [128, 1760], [128, 1888], [-128, 1888]], end_surface: {texture: hh_alloywl, size: [256, 256]}, top_surface: {texture: hh_alloytr, size: [256, 64]}}
+      - {rise: 384, surface: {texture: hh_wariron, size: [256, 256], anchor: world}, outline: [[384, 1480], [640, 1480], [640, 1608], [384, 1608]], end_surface: {texture: hh_alloywl, size: [256, 256]}, top_surface: {texture: hh_alloytr, size: [256, 64]}}
+      - {rise: 384, surface: {texture: hh_wariron, size: [256, 256], anchor: world}, outline: [[384, 1760], [640, 1760], [640, 1888], [384, 1888]], end_surface: {texture: hh_alloywl, size: [256, 256]}, top_surface: {texture: hh_alloytr, size: [256, 64]}}
+      - {at: [-576, 1365], size: [92, 40], rise: 366, facing: 0, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 146]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, top_size: [50, 40]}
+      - {at: [-576, 1365], size: [50, 40], rise: 458, facing: 0, surface: {texture: hh_alloywl, size: [256, 256], scale: 0.71528, offset: [29, 128]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, base: 366, top_size: [92, 40]}
+      - {at: [576, 1365], size: [92, 40], rise: 366, facing: 0, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 146]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, top_size: [50, 40]}
+      - {at: [576, 1365], size: [50, 40], rise: 458, facing: 0, surface: {texture: hh_alloywl, size: [256, 256], scale: 0.71528, offset: [29, 128]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, base: 366, top_size: [92, 40]}
+      - {at: [875, 1736], size: [92, 40], rise: 366, facing: 90, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 146]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, top_size: [50, 40]}
+      - {at: [875, 1736], size: [50, 40], rise: 458, facing: 90, surface: {texture: hh_alloywl, size: [256, 256], scale: 0.71528, offset: [29, 128]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, base: 366, top_size: [92, 40]}
+      - {at: [576, 2219], size: [92, 40], rise: 366, facing: 0, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 146]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, top_size: [50, 40]}
+      - {at: [576, 2219], size: [50, 40], rise: 458, facing: 0, surface: {texture: hh_alloywl, size: [256, 256], scale: 0.71528, offset: [29, 128]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, base: 366, top_size: [92, 40]}
+      - {at: [192, 2219], size: [92, 40], rise: 366, facing: 0, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 146]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, top_size: [50, 40]}
+      - {at: [192, 2219], size: [50, 40], rise: 458, facing: 0, surface: {texture: hh_alloywl, size: [256, 256], scale: 0.71528, offset: [29, 128]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, base: 366, top_size: [92, 40]}
+      - {at: [-192, 2219], size: [92, 40], rise: 366, facing: 0, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 146]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, top_size: [50, 40]}
+      - {at: [-192, 2219], size: [50, 40], rise: 458, facing: 0, surface: {texture: hh_alloywl, size: [256, 256], scale: 0.71528, offset: [29, 128]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, base: 366, top_size: [92, 40]}
+      - {at: [-576, 2219], size: [92, 40], rise: 366, facing: 0, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 146]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, top_size: [50, 40]}
+      - {at: [-576, 2219], size: [50, 40], rise: 458, facing: 0, surface: {texture: hh_alloywl, size: [256, 256], scale: 0.71528, offset: [29, 128]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, base: 366, top_size: [92, 40]}
+      - {at: [-875, 1848], size: [92, 40], rise: 366, facing: 90, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 146]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, top_size: [50, 40]}
+      - {at: [-875, 1848], size: [50, 40], rise: 458, facing: 90, surface: {texture: hh_alloywl, size: [256, 256], scale: 0.71528, offset: [29, 128]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, base: 366, top_size: [92, 40]}
+  - id: room:breach
+    name: The Flesh Breach
+    outline: [[-2496, -640], [-1344, -640], [-1344, 512], [-2496, 512]]
+    floor: 1024
+    ceiling: 1792
+    theme: theme:graft
+    walls:
+      - wall: 0
+        panels:
+          - {offset: 0, length: 1152, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 344, height: 264, surface: {texture: hh_graft, size: [512, 256]}}
+          - {offset: 0, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 432, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 432, length: 288, bottom: 344, height: 264, surface: {texture: hh_fleshvn, size: [256, 256]}}
+          - {offset: 432, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 864, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 864, length: 288, bottom: 344, height: 264, surface: {texture: hh_graft, size: [512, 256]}}
+          - {offset: 864, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+      - wall: 1
+        panels:
+          - {offset: 0, length: 1152, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 344, height: 264, surface: {texture: hh_graft, size: [512, 256]}}
+          - {offset: 0, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 432, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 432, length: 288, bottom: 344, height: 264, surface: {texture: hh_fleshvn, size: [256, 256]}}
+          - {offset: 432, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 864, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 864, length: 288, bottom: 344, height: 264, surface: {texture: hh_graft, size: [512, 256]}}
+          - {offset: 864, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+      - wall: 2
+        panels:
+          - {offset: 0, length: 1152, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 344, height: 264, surface: {texture: hh_graft, size: [512, 256]}}
+          - {offset: 0, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 432, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 432, length: 288, bottom: 344, height: 264, surface: {texture: hh_fleshvn, size: [256, 256]}}
+          - {offset: 432, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 864, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 864, length: 288, bottom: 344, height: 264, surface: {texture: hh_graft, size: [512, 256]}}
+          - {offset: 864, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 1152, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 344, height: 264, surface: {texture: hh_graft, size: [512, 256]}}
+          - {offset: 0, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 432, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 432, length: 288, bottom: 344, height: 264, surface: {texture: hh_fleshvn, size: [256, 256]}}
+          - {offset: 432, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 864, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 864, length: 288, bottom: 344, height: 264, surface: {texture: hh_graft, size: [512, 256]}}
+          - {offset: 864, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+    bands:
+      - {height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+      - {height: 256, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.75, offset: [0, 171], anchor: world}}
+    platforms:
+      - {rise: 48, surface: {texture: hh_wariron, size: [256, 256], anchor: world}, outline: [[-2400, 200], [-2150, 260], [-2180, 420], [-2440, 380]], top_surface: {texture: hh_wariron, size: [256, 256]}}
+      - {rise: 64, surface: {texture: hh_wariron, size: [256, 256], anchor: world}, outline: [[-1700, -560], [-1450, -520], [-1480, -360], [-1720, -400]], top_surface: {texture: hh_wariron, size: [256, 256]}}
+      - {at: [-2136, -619], size: [99, 40], rise: 398, facing: 0, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [-2136, -619], size: [55, 40], rise: 298, facing: 0, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [-1704, -619], size: [99, 40], rise: 398, facing: 0, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [-1704, -619], size: [55, 40], rise: 298, facing: 0, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [-1365, -280], size: [99, 40], rise: 398, facing: 90, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [-1365, -280], size: [55, 40], rise: 298, facing: 90, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [-1704, 491], size: [99, 40], rise: 398, facing: 0, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [-1704, 491], size: [55, 40], rise: 298, facing: 0, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [-2136, 491], size: [99, 40], rise: 398, facing: 0, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [-2136, 491], size: [55, 40], rise: 298, facing: 0, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [-2475, 152], size: [99, 40], rise: 398, facing: 90, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [-2475, 152], size: [55, 40], rise: 298, facing: 90, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [-2475, -280], size: [99, 40], rise: 398, facing: 90, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [-2475, -280], size: [55, 40], rise: 298, facing: 90, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+    levels:
+      - id: level:black_pool
+        outline: [[-2067, 213], [-2210, 130], [-2293, -13], [-2293, -179], [-2210, -322], [-2067, -405], [-1901, -405], [-1758, -322], [-1675, -179], [-1675, -13], [-1758, 130], [-1901, 213]]
+        floor: 992
+        edge: {texture: hh_fleshwl, size: [256, 256]}
+        surface: {texture: hh_tar, size: [128, 128], liquid: liquid}
+    notes: "Where the hive broke through the hull: torn plates, flesh through the west wall, the pool."
+  - id: room:cache
+    name: Lightning Cache
+    outline: [[-2880, -256], [-2400, -256], [-2400, 256], [-2880, 256]]
+    floor: 3072
+    ceiling: 3392
+    theme: theme:hive
+    walls:
+      - wall: 0
+        panels:
+          - {offset: 0, length: 480, bottom: 256, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+      - wall: 1
+        panels:
+          - {offset: 0, length: 512, bottom: 256, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 144, length: 16, bottom: 0, height: 240, surface: {texture: hh_bone, size: [256, 256], offset: [0, 128], anchor: world}}
+          - {offset: 352, length: 16, bottom: 0, height: 240, surface: {texture: hh_bone, size: [256, 256], offset: [0, 128], anchor: world}}
+          - {offset: 160, length: 192, bottom: 224, height: 16, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.25, anchor: world}}
+      - wall: 2
+        panels:
+          - {offset: 0, length: 480, bottom: 256, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 512, bottom: 256, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+      - wall: 0
+        surface: {texture: hh_chitpan, size: [256, 256], scale: 0.9375, offset: [0, 85], anchor: world}
+      - wall: 1
+        surface: {texture: hh_chitpan, size: [256, 256], offset: [0, 128], anchor: world}
+      - wall: 2
+        surface: {texture: hh_chitpan, size: [256, 256], scale: 0.9375, offset: [0, 85], anchor: world}
+      - wall: 3
+        surface: {texture: hh_chitpan, size: [256, 256], offset: [0, 128], anchor: world}
+    bands:
+      - {height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+      - {height: 128, surface: {texture: hh_basblk, size: [256, 256], offset: [0, 64], anchor: world}}
+    platforms: []
+    notes: Secret.
+  - id: room:coolant
+    name: Coolant Tank
+    outline: [[1344, -640], [2496, -640], [2496, 640], [1344, 640]]
+    floor: 1536
+    ceiling: 2304
+    theme: theme:graft
+    walls:
+      - wall: 0
+        panels:
+          - {offset: 0, length: 1152, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 344, height: 264, surface: {texture: hh_graft, size: [512, 256]}}
+          - {offset: 0, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 432, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 432, length: 288, bottom: 344, height: 264, surface: {texture: hh_fleshvn, size: [256, 256]}}
+          - {offset: 432, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 864, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 864, length: 288, bottom: 344, height: 264, surface: {texture: hh_graft, size: [512, 256]}}
+          - {offset: 864, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+      - wall: 1
+        panels:
+          - {offset: 0, length: 1280, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 384, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 384, bottom: 344, height: 264, surface: {texture: hh_graft, size: [512, 256]}}
+          - {offset: 0, length: 384, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 512, length: 256, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 512, length: 256, bottom: 344, height: 264, surface: {texture: hh_fleshvn, size: [256, 256]}}
+          - {offset: 512, length: 256, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 896, length: 384, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 896, length: 384, bottom: 344, height: 264, surface: {texture: hh_graft, size: [512, 256]}}
+          - {offset: 896, length: 384, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+      - wall: 2
+        panels:
+          - {offset: 0, length: 1152, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 344, height: 264, surface: {texture: hh_graft, size: [512, 256]}}
+          - {offset: 0, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 432, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 432, length: 288, bottom: 344, height: 264, surface: {texture: hh_fleshvn, size: [256, 256]}}
+          - {offset: 432, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 864, length: 288, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 864, length: 288, bottom: 344, height: 264, surface: {texture: hh_graft, size: [512, 256]}}
+          - {offset: 864, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 1280, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 48, length: 307, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 48, length: 307, bottom: 344, height: 264, surface: {texture: hh_graft, size: [512, 256]}}
+          - {offset: 48, length: 307, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 499, length: 282, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 499, length: 282, bottom: 344, height: 264, surface: {texture: hh_fleshvn, size: [256, 256]}}
+          - {offset: 499, length: 282, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 925, length: 307, bottom: 320, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 925, length: 307, bottom: 344, height: 264, surface: {texture: hh_graft, size: [512, 256]}}
+          - {offset: 925, length: 307, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64]}}
+    bands:
+      - {height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+      - {height: 256, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.75, offset: [0, 85], anchor: world}}
+    platforms:
+      - {at: [1704, -619], size: [99, 40], rise: 398, facing: 0, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [1704, -619], size: [55, 40], rise: 298, facing: 0, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [2136, -619], size: [99, 40], rise: 398, facing: 0, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [2136, -619], size: [55, 40], rise: 298, facing: 0, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [2475, -192], size: [99, 40], rise: 398, facing: 90, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [2475, -192], size: [55, 40], rise: 298, facing: 90, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [2475, 192], size: [99, 40], rise: 398, facing: 90, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [2475, 192], size: [55, 40], rise: 298, facing: 90, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [2136, 619], size: [99, 40], rise: 398, facing: 0, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [2136, 619], size: [55, 40], rise: 298, facing: 0, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [1704, 619], size: [99, 40], rise: 398, facing: 0, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [1704, 619], size: [55, 40], rise: 298, facing: 0, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+    levels:
+      - id: level:ichor_n
+        outline: [[1600, 96], [2368, 96], [2368, 512], [1600, 512]]
+        floor: 1504
+        edge: {texture: hh_alloywl, size: [256, 256]}
+        surface: {texture: hh_ichor, size: [128, 128], liquid: liquid}
+      - id: level:ichor_s
+        outline: [[1600, -512], [2368, -512], [2368, -96], [1600, -96]]
+        floor: 1504
+        edge: {texture: hh_alloywl, size: [256, 256]}
+        surface: {texture: hh_ichor, size: [128, 128], liquid: liquid}
+    notes: "The Ancient coolant tank the Kreegan filled with ichor; the catwalk is the floor between."
+  - id: room:crawl
+    name: Maintenance Crawl
+    outline: [[1344, -256], [1856, -256], [1856, 256], [1344, 256]]
+    floor: 0
+    ceiling: 320
+    theme: theme:ancient
+    walls:
+      - wall: 0
+        panels:
+          - {offset: 0, length: 512, bottom: 256, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+      - wall: 1
+        panels:
+          - {offset: 0, length: 512, bottom: 256, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+      - wall: 2
+        panels:
+          - {offset: 0, length: 512, bottom: 256, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 512, bottom: 256, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 144, length: 16, bottom: 0, height: 240, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.9375, anchor: world}}
+          - {offset: 352, length: 16, bottom: 0, height: 240, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.9375, anchor: world}}
+          - {offset: 160, length: 192, bottom: 224, height: 16, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.25, anchor: world}}
+      - wall: 0
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [64, 128], anchor: world}
+      - wall: 1
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [0, 128], anchor: world}
+      - wall: 2
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [192, 128], anchor: world}
+      - wall: 3
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [0, 128], anchor: world}
+    bands:
+      - {height: 64, surface: {texture: hh_alwin, size: [256, 64], anchor: world}}
+      - {height: 128, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 64], anchor: world}}
+    platforms: []
+    notes: Secret.
+  - id: room:crown
+    name: The Storm Crown
+    outline: [[-768, -768], [768, -768], [768, 352], [1312, 352], [1312, 1792], [800, 2400], [-800, 2400], [-1312, 1792], [-1312, 352], [-768, 352]]
+    floor: 3584
+    ceiling: 4608
+    theme: theme:crown
+    walls: []
+    bands:
+      - {height: 32, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.5, anchor: world}}
+      - {height: 160, surface: {texture: hh_chitpan, size: [256, 256], offset: [0, 32], anchor: world}}
+    platforms:
+      - {rise: 64, surface: {texture: hh_basblk, size: [256, 256], anchor: world}, outline: [[-196, 473], [-473, 196], [-473, -196], [-196, -473], [196, -473], [473, -196], [473, 196], [196, 473]], top_surface: {texture: hh_basblk, size: [256, 256]}}
+      - {rise: 64, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-196, 473], [-473, 196], [-473, -196], [-196, -473], [196, -473], [473, -196], [473, 196], [196, 473]], top_surface: {texture: hh_basblk, size: [256, 256]}, base: 64}
+      - {id: platform:beam3, rise: 572, surface: {texture: hh_wardray, size: [128, 256], offset: [0, 164], anchor: world}, outline: [[-9, 16], [-18, 0], [-9, -16], [9, -16], [18, 0], [9, 16]], top_surface: {texture: hh_wardray, size: [128, 256]}, solid: false, base: 420}
+      - {rise: 64, surface: {texture: hh_basblk, size: [256, 256], anchor: world}, outline: [[-384, 1664], [384, 1664], [384, 2176], [-384, 2176]], top_surface: {texture: hh_basblk, size: [256, 256]}}
+      - {rise: 64, surface: {texture: hh_chitpan, size: [256, 256], offset: [0, 64], anchor: world}, outline: [[-256, 1792], [256, 1792], [256, 2176], [-256, 2176]], top_surface: {texture: hh_basblk, size: [256, 256]}, base: 64}
+      - {rise: 96, surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, outline: [[-1216, 464], [-1024, 464], [-1024, 656], [-1216, 656]], end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_basblk, size: [256, 256]}}
+      - {rise: 96, surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, outline: [[1024, 464], [1216, 464], [1216, 656], [1024, 656]], end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_basblk, size: [256, 256]}}
+      - {rise: 96, surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, outline: [[-1216, 1504], [-1024, 1504], [-1024, 1696], [-1216, 1696]], end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_basblk, size: [256, 256]}}
+      - {rise: 96, surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, outline: [[1024, 1504], [1216, 1504], [1216, 1696], [1024, 1696]], end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_basblk, size: [256, 256]}}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-308, -480], [-268, -480], [-284, -399], [-321, -414]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-321, -414], [-284, -399], [-330, -330], [-358, -358]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-358, -358], [-330, -330], [-399, -284], [-414, -321]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-414, -321], [-399, -284], [-480, -268], [-480, -308]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-480, -308], [-480, -268], [-561, -284], [-546, -321]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-546, -321], [-561, -284], [-630, -330], [-602, -358]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-602, -358], [-630, -330], [-676, -399], [-639, -414]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-639, -414], [-676, -399], [-692, -480], [-652, -480]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-652, -480], [-692, -480], [-676, -561], [-639, -546]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-639, -546], [-676, -561], [-630, -630], [-602, -602]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-602, -602], [-630, -630], [-561, -676], [-546, -639]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-546, -639], [-561, -676], [-480, -692], [-480, -652]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-480, -652], [-480, -692], [-399, -676], [-414, -639]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-414, -639], [-399, -676], [-330, -630], [-358, -602]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-358, -602], [-330, -630], [-284, -561], [-321, -546]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-321, -546], [-284, -561], [-268, -480], [-308, -480]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[652, -480], [692, -480], [676, -399], [639, -414]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[639, -414], [676, -399], [630, -330], [602, -358]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[602, -358], [630, -330], [561, -284], [546, -321]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[546, -321], [561, -284], [480, -268], [480, -308]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[480, -308], [480, -268], [399, -284], [414, -321]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[414, -321], [399, -284], [330, -330], [358, -358]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[358, -358], [330, -330], [284, -399], [321, -414]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[321, -414], [284, -399], [268, -480], [308, -480]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[308, -480], [268, -480], [284, -561], [321, -546]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[321, -546], [284, -561], [330, -630], [358, -602]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[358, -602], [330, -630], [399, -676], [414, -639]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[414, -639], [399, -676], [480, -692], [480, -652]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[480, -652], [480, -692], [561, -676], [546, -639]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[546, -639], [561, -676], [630, -630], [602, -602]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[602, -602], [630, -630], [676, -561], [639, -546]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[639, -546], [676, -561], [692, -480], [652, -480]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-648, 800], [-608, 800], [-624, 881], [-661, 866]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-661, 866], [-624, 881], [-670, 950], [-698, 922]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-698, 922], [-670, 950], [-739, 996], [-754, 959]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-754, 959], [-739, 996], [-820, 1012], [-820, 972]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-820, 972], [-820, 1012], [-901, 996], [-886, 959]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-886, 959], [-901, 996], [-970, 950], [-942, 922]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-942, 922], [-970, 950], [-1016, 881], [-979, 866]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-979, 866], [-1016, 881], [-1032, 800], [-992, 800]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-992, 800], [-1032, 800], [-1016, 719], [-979, 734]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-979, 734], [-1016, 719], [-970, 650], [-942, 678]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-942, 678], [-970, 650], [-901, 604], [-886, 641]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-886, 641], [-901, 604], [-820, 588], [-820, 628]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-820, 628], [-820, 588], [-739, 604], [-754, 641]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-754, 641], [-739, 604], [-670, 650], [-698, 678]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-698, 678], [-670, 650], [-624, 719], [-661, 734]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-661, 734], [-624, 719], [-608, 800], [-648, 800]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[992, 800], [1032, 800], [1016, 881], [979, 866]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[979, 866], [1016, 881], [970, 950], [942, 922]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[942, 922], [970, 950], [901, 996], [886, 959]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[886, 959], [901, 996], [820, 1012], [820, 972]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[820, 972], [820, 1012], [739, 996], [754, 959]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[754, 959], [739, 996], [670, 950], [698, 922]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[698, 922], [670, 950], [624, 881], [661, 866]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[661, 866], [624, 881], [608, 800], [648, 800]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[648, 800], [608, 800], [624, 719], [661, 734]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[661, 734], [624, 719], [670, 650], [698, 678]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[698, 678], [670, 650], [739, 604], [754, 641]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[754, 641], [739, 604], [820, 588], [820, 628]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[820, 628], [820, 588], [901, 604], [886, 641]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[886, 641], [901, 604], [970, 650], [942, 678]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[942, 678], [970, 650], [1016, 719], [979, 734]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+      - {rise: 2, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[979, 734], [1016, 719], [1032, 800], [992, 800]], top_surface: {texture: hh_coiltr, size: [256, 64]}, notes: A glowing lightning circle.}
+    ambient: 31
+    notes: "Painting d10_d: open to the storm; Ward Heart III on the coil tip, the Conductor's dais."
+  - id: room:e1
+    name: Relay Landing
+    outline: [[800, -320], [1312, -320], [1312, 320], [800, 320]]
+    floor: 512
+    ceiling: 960
+    theme: theme:ancient
+    walls:
+      - wall: 1
+        surface: {texture: hh_alovgwl, size: [256, 256], offset: [64, 128], anchor: world}
+        panels:
+          - {offset: 0, length: 640, bottom: 384, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 96, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 64, length: 64, bottom: 216, height: 88, surface: {texture: hh_wariron, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 48, length: 96, bottom: 304, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 496, length: 96, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 512, length: 64, bottom: 216, height: 88, surface: {texture: hh_wariron, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 496, length: 96, bottom: 304, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 48, length: 16, bottom: 216, height: 88, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.375, offset: [0, 17], anchor: world}}
+          - {offset: 128, length: 16, bottom: 216, height: 88, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.375, offset: [0, 17], anchor: world}}
+          - {offset: 496, length: 16, bottom: 216, height: 88, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.375, offset: [0, 17], anchor: world}}
+          - {offset: 576, length: 16, bottom: 216, height: 88, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.375, offset: [0, 17], anchor: world}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 64, bottom: 384, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 576, length: 64, bottom: 384, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 64, length: 512, bottom: 416, height: 16, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.25, anchor: world}}
+      - wall: 0
+        surface: {texture: hh_wariron, size: [256, 256], offset: [32, 128], anchor: world}
+      - wall: 2
+        surface: {texture: hh_wariron, size: [256, 256], offset: [224, 128], anchor: world}
+      - wall: 3
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [64, 128], anchor: world}
+    bands:
+      - {height: 64, surface: {texture: hh_alwin, size: [256, 64], anchor: world}}
+      - {height: 128, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 64], anchor: world}}
+    platforms: []
+  - id: room:e2
+    name: Seized Landing
+    outline: [[800, -320], [1312, -320], [1312, 320], [800, 320]]
+    floor: 1536
+    ceiling: 1984
+    theme: theme:graft
+    walls:
+      - wall: 1
+        panels:
+          - {offset: 0, length: 640, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 64, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 576, length: 64, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+      - wall: 0
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [32, 0], anchor: world}
+      - wall: 1
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [64, 0], anchor: world}
+      - wall: 2
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [224, 0], anchor: world}
+      - wall: 3
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [64, 0], anchor: world}
+    bands:
+      - {height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+      - {height: 256, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.75, offset: [0, 85], anchor: world}}
+    platforms: []
+  - id: room:e3
+    name: Storm Landing
+    outline: [[800, -320], [1312, -320], [1312, 320], [800, 320]]
+    floor: 2560
+    ceiling: 3008
+    theme: theme:hive
+    walls:
+      - wall: 1
+        surface: {texture: hh_fleshvn, size: [256, 256], offset: [64, 128], anchor: world}
+        panels:
+          - {offset: 0, length: 640, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 96, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 48, length: 96, bottom: 216, height: 88, surface: {texture: hh_fleshcm, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 48, length: 96, bottom: 304, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 496, length: 96, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 496, length: 96, bottom: 216, height: 88, surface: {texture: hh_fleshcm, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 496, length: 96, bottom: 304, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 64, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 576, length: 64, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 64, length: 512, bottom: 416, height: 16, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.25, anchor: world}}
+      - wall: 0
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [32, 128], anchor: world}
+      - wall: 2
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [224, 128], anchor: world}
+      - wall: 3
+        surface: {texture: hh_chitpan, size: [256, 256], offset: [64, 128], anchor: world}
+    bands:
+      - {height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+      - {height: 128, surface: {texture: hh_basblk, size: [256, 256], offset: [0, 64], anchor: world}}
+    platforms: []
+  - id: room:e4
+    name: Crown Landing
+    outline: [[800, -320], [1312, -320], [1312, 320], [800, 320]]
+    floor: 3584
+    ceiling: 4032
+    theme: theme:hive
+    walls:
+      - wall: 1
+        surface: {texture: hh_fleshvn, size: [256, 256], offset: [64, 128], anchor: world}
+        panels:
+          - {offset: 0, length: 640, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 544, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 48, length: 544, bottom: 216, height: 88, surface: {texture: hh_fleshcm, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 48, length: 544, bottom: 304, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 128, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 512, length: 128, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+      - wall: 0
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [32, 128], anchor: world}
+      - wall: 2
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [224, 128], anchor: world}
+      - wall: 3
+        surface: {texture: hh_chitpan, size: [256, 256], offset: [64, 128], anchor: world}
+    bands:
+      - {height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+      - {height: 128, surface: {texture: hh_basblk, size: [256, 256], offset: [0, 64], anchor: world}}
+    platforms: []
+  - id: room:gallery
+    name: Machine Gallery
+    path: [[1056, 352], [1056, 1056], [-1056, 1056], [-1056, 352]]
+    width: 512
+    floor: 0
+    ceiling: 448
+    theme: theme:gallery
+    walls:
+      - wall: 1
+        panels:
+          - {offset: 256, length: 256, bottom: 192, height: 256, surface: {texture: hh_alovgwl, size: [256, 256]}}
+          - {offset: 768, length: 256, bottom: 192, height: 256, surface: {texture: hh_alloywl, size: [256, 256]}}
+          - {offset: 1600, length: 256, bottom: 192, height: 256, surface: {texture: hh_alovgwl, size: [256, 256]}}
+          - {offset: 2112, length: 256, bottom: 192, height: 256, surface: {texture: hh_alloywl, size: [256, 256]}}
+      - wall: 0
+        panels:
+          - {offset: 64, length: 256, bottom: 192, height: 256, surface: {texture: hh_alloywl, size: [256, 256]}}
+          - {offset: 40, length: 24, bottom: 192, height: 256, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 384, length: 256, bottom: 192, height: 256, surface: {texture: hh_alovgwl, size: [256, 256]}}
+          - {offset: 360, length: 24, bottom: 192, height: 256, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 704, length: 232, bottom: 192, height: 256, surface: {texture: hh_alloywl, size: [256, 256], scale: 0.90625}}
+          - {offset: 680, length: 24, bottom: 192, height: 256, surface: {texture: hh_alloytr, size: [256, 64]}}
+      - wall: 2
+        panels:
+          - {offset: 64, length: 256, bottom: 192, height: 256, surface: {texture: hh_alovgwl, size: [256, 256]}}
+          - {offset: 40, length: 24, bottom: 192, height: 256, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 384, length: 256, bottom: 192, height: 256, surface: {texture: hh_alloywl, size: [256, 256]}}
+          - {offset: 360, length: 24, bottom: 192, height: 256, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 704, length: 232, bottom: 192, height: 256, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.90625}}
+          - {offset: 680, length: 24, bottom: 192, height: 256, surface: {texture: hh_alloytr, size: [256, 64]}}
+      - wall: 5
+        panels:
+          - {offset: 0, length: 1600, bottom: 384, height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 64, length: 256, bottom: 192, height: 192, surface: {texture: hh_fleshcm, size: [256, 256]}}
+          - {offset: 40, length: 24, bottom: 192, height: 192, surface: {texture: hh_alloyfl, size: [256, 256], scale: 0.1875}}
+          - {offset: 320, length: 24, bottom: 192, height: 192, surface: {texture: hh_alloyfl, size: [256, 256], scale: 0.1875}}
+          - {offset: 1280, length: 256, bottom: 192, height: 192, surface: {texture: hh_fleshcm, size: [256, 256]}}
+          - {offset: 1256, length: 24, bottom: 192, height: 192, surface: {texture: hh_alloyfl, size: [256, 256], scale: 0.1875}}
+          - {offset: 1536, length: 24, bottom: 192, height: 192, surface: {texture: hh_alloyfl, size: [256, 256], scale: 0.1875}}
+    ambient: 20
+    notes: "Under the first north ramp: machine bays outside, three arches into the well inside."
+  - id: room:grounding
+    name: Grounding Room
+    outline: [[800, -320], [1312, -320], [1312, 320], [800, 320]]
+    floor: 0
+    ceiling: 448
+    theme: theme:ancient
+    walls:
+      - wall: 0
+        panels:
+          - {offset: 0, length: 512, bottom: 384, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 416, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 64, length: 384, bottom: 216, height: 88, surface: {texture: hh_wariron, size: [256, 256], offset: [32, 128], anchor: world}}
+          - {offset: 48, length: 416, bottom: 304, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 48, length: 16, bottom: 216, height: 88, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.375, offset: [0, 29], anchor: world}}
+          - {offset: 448, length: 16, bottom: 216, height: 88, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.375, offset: [0, 29], anchor: world}}
+      - wall: 1
+        panels:
+          - {offset: 0, length: 640, bottom: 384, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 160, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 64, length: 128, bottom: 216, height: 88, surface: {texture: hh_wariron, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 48, length: 160, bottom: 304, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 432, length: 160, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 448, length: 128, bottom: 216, height: 88, surface: {texture: hh_wariron, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 432, length: 160, bottom: 304, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 48, length: 16, bottom: 216, height: 88, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.375, offset: [0, 29], anchor: world}}
+          - {offset: 192, length: 16, bottom: 216, height: 88, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.375, offset: [0, 29], anchor: world}}
+          - {offset: 432, length: 16, bottom: 216, height: 88, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.375, offset: [0, 29], anchor: world}}
+          - {offset: 576, length: 16, bottom: 216, height: 88, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.375, offset: [0, 29], anchor: world}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 128, bottom: 384, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 512, length: 128, bottom: 384, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+      - wall: 0
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [32, 128], anchor: world}
+      - wall: 1
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [64, 128], anchor: world}
+      - wall: 2
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [224, 128], anchor: world}
+      - wall: 3
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [64, 128], anchor: world}
+    bands:
+      - {height: 64, surface: {texture: hh_alwin, size: [256, 64], anchor: world}}
+      - {height: 128, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 64], anchor: world}}
+    platforms: []
+    levels:
+      - id: level:bus
+        outline: [[832, -96], [1280, -96], [1280, 96], [832, 96]]
+        floor: -16
+        edge: {texture: hh_wariron, size: [256, 256], scale: 0.875}
+        surface: {texture: hh_alloytr, size: [256, 64]}
+  - id: room:hatch
+    name: Causeway Hatch
+    outline: [[-2368, -448], [-1344, -448], [-1344, 448], [-1920, 448], [-2368, 0]]
+    floor: 0
+    ceiling: 768
+    theme: theme:ancient
+    walls:
+      - wall: 0
+        panels:
+          - {offset: 0, length: 1024, bottom: 704, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 0, length: 256, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 0, length: 256, bottom: 216, height: 392, surface: {texture: hh_wariron, size: [256, 256], offset: [192, 128], anchor: world}}
+          - {offset: 0, length: 256, bottom: 608, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 384, length: 256, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 384, length: 256, bottom: 216, height: 392, surface: {texture: hh_alovgwl, size: [256, 256], offset: [192, 128], anchor: world}}
+          - {offset: 384, length: 256, bottom: 608, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 768, length: 256, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 768, length: 256, bottom: 216, height: 392, surface: {texture: hh_wariron, size: [256, 256], offset: [192, 128], anchor: world}}
+          - {offset: 768, length: 256, bottom: 608, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+      - wall: 1
+        panels:
+          - {offset: 0, length: 896, bottom: 704, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 179, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 64, length: 147, bottom: 216, height: 392, surface: {texture: hh_wariron, size: [256, 256], scale: 0.875, offset: [0, 146], anchor: world}}
+          - {offset: 48, length: 179, bottom: 608, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 669, length: 179, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 685, length: 147, bottom: 216, height: 392, surface: {texture: hh_wariron, size: [256, 256], scale: 0.875, offset: [0, 146], anchor: world}}
+          - {offset: 669, length: 179, bottom: 608, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 48, length: 16, bottom: 216, height: 392, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.02083, offset: [0, 20], anchor: world}}
+          - {offset: 211, length: 16, bottom: 216, height: 392, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.02083, offset: [0, 20], anchor: world}}
+          - {offset: 669, length: 16, bottom: 216, height: 392, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.02083, offset: [0, 20], anchor: world}}
+          - {offset: 832, length: 16, bottom: 216, height: 392, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.02083, offset: [0, 20], anchor: world}}
+      - wall: 2
+        panels:
+          - {offset: 0, length: 576, bottom: 704, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 0, length: 144, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 0, length: 144, bottom: 216, height: 392, surface: {texture: hh_wariron, size: [256, 256], scale: 1.125, offset: [171, 114], anchor: world}}
+          - {offset: 0, length: 144, bottom: 608, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 288, length: 288, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 288, length: 288, bottom: 216, height: 392, surface: {texture: hh_alovgwl, size: [256, 256], scale: 1.125, offset: [171, 114], anchor: world}}
+          - {offset: 288, length: 288, bottom: 608, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+      - wall: 4
+        panels:
+          - {offset: 0, length: 448, bottom: 704, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 352, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 64, length: 320, bottom: 216, height: 392, surface: {texture: hh_wariron, size: [256, 256], scale: 0.875, offset: [0, 146], anchor: world}}
+          - {offset: 48, length: 352, bottom: 608, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 48, length: 16, bottom: 216, height: 392, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.02083, offset: [0, 20], anchor: world}}
+          - {offset: 384, length: 16, bottom: 216, height: 392, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.02083, offset: [0, 20], anchor: world}}
+      - wall: 0
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [192, 128], anchor: world}
+      - wall: 1
+        surface: {texture: hh_alloywl, size: [256, 256], scale: 0.875, offset: [0, 146], anchor: world}
+      - wall: 2
+        surface: {texture: hh_alloywl, size: [256, 256], scale: 1.125, offset: [171, 114], anchor: world}
+      - wall: 3
+        surface: {texture: hh_alloywl, size: [256, 256], scale: 0.98995, offset: [155, 129], anchor: world}
+      - wall: 4
+        surface: {texture: hh_alloywl, size: [256, 256], scale: 0.875, offset: [0, 146], anchor: world}
+    bands:
+      - {height: 64, surface: {texture: hh_alwin, size: [256, 64], anchor: world}}
+      - {height: 128, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 64], anchor: world}}
+    platforms:
+      - {at: [-2048, -427], size: [99, 40], rise: 398, facing: 0, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 114]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [-2048, -427], size: [55, 40], rise: 298, facing: 0, surface: {texture: hh_alloywl, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [-1664, -427], size: [99, 40], rise: 398, facing: 0, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 114]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [-1664, -427], size: [55, 40], rise: 298, facing: 0, surface: {texture: hh_alloywl, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [-1560, 427], size: [99, 40], rise: 398, facing: 0, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 114]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [-1560, 427], size: [55, 40], rise: 298, facing: 0, surface: {texture: hh_alloywl, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_alloytr, size: [256, 64]}, top_surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+    ambient: 20
+    notes: "Arrival; the exit is the Ancient pressure hatch in the angled west wall."
+  - id: room:loft
+    name: Lancer Barracks
+    outline: [[-2624, -512], [-1344, -512], [-1344, 640], [-2624, 640]]
+    floor: 2048
+    ceiling: 2816
+    theme: theme:hive
+    walls:
+      - wall: 0
+        panels:
+          - {offset: 0, length: 1280, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 0, length: 384, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 0, length: 384, bottom: 216, height: 392, surface: {texture: hh_fleshcm, size: [256, 256], offset: [192, 128], anchor: world}}
+          - {offset: 0, length: 384, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 512, length: 256, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 512, length: 256, bottom: 216, height: 392, surface: {texture: hh_fleshwl, size: [256, 256], offset: [192, 128], anchor: world}}
+          - {offset: 512, length: 256, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 896, length: 384, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 896, length: 384, bottom: 216, height: 392, surface: {texture: hh_fleshcm, size: [256, 256], offset: [192, 128], anchor: world}}
+          - {offset: 896, length: 384, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+      - wall: 1
+        panels:
+          - {offset: 0, length: 1152, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 0, length: 288, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 0, length: 288, bottom: 216, height: 392, surface: {texture: hh_fleshcm, size: [256, 256], offset: [128, 128], anchor: world}}
+          - {offset: 0, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 864, length: 288, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 864, length: 288, bottom: 216, height: 392, surface: {texture: hh_fleshcm, size: [256, 256], offset: [128, 128], anchor: world}}
+          - {offset: 864, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+      - wall: 2
+        panels:
+          - {offset: 0, length: 1280, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 0, length: 384, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 0, length: 384, bottom: 216, height: 392, surface: {texture: hh_fleshcm, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 0, length: 384, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 512, length: 256, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 512, length: 256, bottom: 216, height: 392, surface: {texture: hh_fleshwl, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 512, length: 256, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 896, length: 384, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 896, length: 384, bottom: 216, height: 392, surface: {texture: hh_fleshcm, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 896, length: 384, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 1152, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 0, length: 288, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 0, length: 288, bottom: 216, height: 392, surface: {texture: hh_fleshcm, size: [256, 256], offset: [0, 128], anchor: world}}
+          - {offset: 0, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 432, length: 288, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 432, length: 288, bottom: 216, height: 392, surface: {texture: hh_fleshwl, size: [256, 256], offset: [0, 128], anchor: world}}
+          - {offset: 432, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 864, length: 288, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 864, length: 288, bottom: 216, height: 392, surface: {texture: hh_fleshcm, size: [256, 256], offset: [0, 128], anchor: world}}
+          - {offset: 864, length: 288, bottom: 608, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+      - wall: 0
+        surface: {texture: hh_chitpan, size: [256, 256], offset: [192, 128], anchor: world}
+      - wall: 1
+        surface: {texture: hh_chitpan, size: [256, 256], scale: 1.125, offset: [57, 142], anchor: world}
+      - wall: 2
+        surface: {texture: hh_chitpan, size: [256, 256], offset: [64, 128], anchor: world}
+      - wall: 3
+        surface: {texture: hh_chitpan, size: [256, 256], scale: 1.125, offset: [199, 142], anchor: world}
+    bands:
+      - {height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+      - {height: 128, surface: {texture: hh_basblk, size: [256, 256], offset: [0, 64], anchor: world}}
+    platforms:
+      - {at: [-2176, -491], size: [99, 40], rise: 398, facing: 0, surface: {texture: hh_basblk, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [-2176, -491], size: [55, 40], rise: 298, facing: 0, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [-1792, -491], size: [99, 40], rise: 398, facing: 0, surface: {texture: hh_basblk, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [-1792, -491], size: [55, 40], rise: 298, facing: 0, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [-1365, 280], size: [99, 40], rise: 398, facing: 90, surface: {texture: hh_basblk, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [-1365, 280], size: [55, 40], rise: 298, facing: 90, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [-1792, 619], size: [99, 40], rise: 398, facing: 0, surface: {texture: hh_basblk, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [-1792, 619], size: [55, 40], rise: 298, facing: 0, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [-2176, 619], size: [99, 40], rise: 398, facing: 0, surface: {texture: hh_basblk, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [-2176, 619], size: [55, 40], rise: 298, facing: 0, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [-2603, 280], size: [99, 40], rise: 398, facing: 90, surface: {texture: hh_basblk, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [-2603, 280], size: [55, 40], rise: 298, facing: 90, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+      - {at: [-2603, -152], size: [99, 40], rise: 398, facing: 90, surface: {texture: hh_basblk, size: [256, 256], scale: 0.77679}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [55, 40]}
+      - {at: [-2603, -152], size: [55, 40], rise: 298, facing: 90, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.77679, offset: [28, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 398, top_size: [99, 40]}
+    ceiling_levels:
+      - outline: [[-2496, -384], [-1472, -384], [-1472, 512], [-2496, 512]]
+        ceiling: 3008
+        top_scale: [1, 0.3]
+    beams:
+      - path: [[-2400, -510], [-2400, -384]]
+        width: 56
+        depth: 40
+        bottom: 2720
+        bottom_end: 2766
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-2400, -384], [-2400, -70]]
+        width: 56
+        depth: 40
+        bottom: 2766
+        bottom_end: 2958
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-2400, 638], [-2400, 512]]
+        width: 56
+        depth: 40
+        bottom: 2720
+        bottom_end: 2766
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-2400, 512], [-2400, 198]]
+        width: 56
+        depth: 40
+        bottom: 2766
+        bottom_end: 2958
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-2400, -70], [-2400, 198]]
+        width: 56
+        depth: 40
+        bottom: 2958
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-2000, -510], [-2000, -384]]
+        width: 56
+        depth: 40
+        bottom: 2720
+        bottom_end: 2766
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-2000, -384], [-2000, -70]]
+        width: 56
+        depth: 40
+        bottom: 2766
+        bottom_end: 2958
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-2000, 638], [-2000, 512]]
+        width: 56
+        depth: 40
+        bottom: 2720
+        bottom_end: 2766
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-2000, 512], [-2000, 198]]
+        width: 56
+        depth: 40
+        bottom: 2766
+        bottom_end: 2958
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-2000, -70], [-2000, 198]]
+        width: 56
+        depth: 40
+        bottom: 2958
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-1600, -510], [-1600, -384]]
+        width: 56
+        depth: 40
+        bottom: 2720
+        bottom_end: 2766
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-1600, -384], [-1600, -70]]
+        width: 56
+        depth: 40
+        bottom: 2766
+        bottom_end: 2958
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-1600, 638], [-1600, 512]]
+        width: 56
+        depth: 40
+        bottom: 2720
+        bottom_end: 2766
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-1600, 512], [-1600, 198]]
+        width: 56
+        depth: 40
+        bottom: 2766
+        bottom_end: 2958
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-1600, -70], [-1600, 198]]
+        width: 56
+        depth: 40
+        bottom: 2958
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+  - id: room:r1a
+    name: Alloy Ramp South
+    path: [[-1056, -352, 0], [-1056, -1056, 256], [1056, -1056, 256], [1056, -352, 512]]
+    width: 512
+    floor: 0
+    ceiling: 512
+    theme: theme:ancient_ramp
+    walls:
+      - wall: 1
+        panels:
+          - {offset: 0, length: 2624, bottom: 256, height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 320, height: 64, surface: {texture: hh_alwin, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 384, height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 704, height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 256, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 768, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 1280, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 1792, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 2304, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 0, length: 256, bottom: 448, height: 256, surface: {texture: hh_alloywl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 320, length: 448, bottom: 448, height: 256, surface: {texture: hh_alloywl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 832, length: 448, bottom: 448, height: 256, surface: {texture: hh_alloywl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 1344, length: 448, bottom: 448, height: 256, surface: {texture: hh_alloywl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 1856, length: 448, bottom: 448, height: 256, surface: {texture: hh_alloywl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 2368, length: 256, bottom: 448, height: 256, surface: {texture: hh_alloywl, size: [256, 256], offset: [0, 0]}}
+      - wall: 5
+        panels:
+          - {offset: 0, length: 1600, bottom: 256, height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 320, height: 64, surface: {texture: hh_alwin, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 384, height: 32, surface: {texture: hh_alloytr, size: [256, 64], offset: [0, 32]}}
+          - {offset: 0, length: 1600, bottom: 704, height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 672, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 416, height: 256, surface: {texture: hh_alloywl, size: [256, 256], offset: [32, 0]}}
+          - {offset: 1312, length: 288, bottom: 416, height: 256, surface: {texture: hh_alloywl, size: [256, 256], offset: [0, 0]}}
+      - wall: 0
+        panels:
+          - {offset: 256, length: 256, surface: {texture: hh_wariron, size: [256, 256]}}
+          - {offset: 512, length: 128, surface: {texture: hh_horn, size: [128, 256]}}
+          - {offset: 704, length: 256, surface: {texture: hh_alloyfl, size: [256, 256]}}
+      - wall: 2
+        panels:
+          - {offset: 256, length: 256, surface: {texture: hh_wariron, size: [256, 256]}}
+          - {offset: 512, length: 128, surface: {texture: hh_horn, size: [128, 256]}}
+          - {offset: 704, length: 256, surface: {texture: hh_alloyfl, size: [256, 256]}}
+      - wall: 4
+        panels:
+          - {offset: 128, length: 256, surface: {texture: hh_wariron, size: [256, 256]}}
+      - wall: 6
+        panels:
+          - {offset: 128, length: 256, surface: {texture: hh_wariron, size: [256, 256]}}
+  - id: room:r1b
+    name: Alloy Ramp North
+    path: [[1056, 352, 512], [1056, 1056, 768], [-1056, 1056, 768], [-1056, 352, 1024]]
+    width: 512
+    floor: 512
+    ceiling: 1024
+    theme: theme:ancient_ramp
+    walls:
+      - wall: 1
+        panels:
+          - {offset: 0, length: 2624, bottom: 256, height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 320, height: 64, surface: {texture: hh_alwin, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 384, height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 704, height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 256, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 768, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 1280, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 1792, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 2304, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 0, length: 256, bottom: 448, height: 256, surface: {texture: hh_alloywl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 320, length: 448, bottom: 448, height: 256, surface: {texture: hh_alloywl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 832, length: 448, bottom: 448, height: 256, surface: {texture: hh_alloywl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 1344, length: 448, bottom: 448, height: 256, surface: {texture: hh_alloywl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 1856, length: 448, bottom: 448, height: 256, surface: {texture: hh_alloywl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 2368, length: 256, bottom: 448, height: 256, surface: {texture: hh_alloywl, size: [256, 256], offset: [0, 0]}}
+      - wall: 5
+        panels:
+          - {offset: 0, length: 1600, bottom: 256, height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 320, height: 64, surface: {texture: hh_alwin, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 384, height: 32, surface: {texture: hh_alloytr, size: [256, 64], offset: [0, 32]}}
+          - {offset: 0, length: 1600, bottom: 704, height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 672, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 416, height: 256, surface: {texture: hh_alloywl, size: [256, 256], offset: [32, 0]}}
+          - {offset: 1312, length: 288, bottom: 416, height: 256, surface: {texture: hh_alloywl, size: [256, 256], offset: [0, 0]}}
+      - wall: 0
+        panels:
+          - {offset: 256, length: 256, surface: {texture: hh_wariron, size: [256, 256]}}
+          - {offset: 512, length: 128, surface: {texture: hh_horn, size: [128, 256]}}
+          - {offset: 704, length: 256, surface: {texture: hh_alloyfl, size: [256, 256]}}
+      - wall: 2
+        panels:
+          - {offset: 256, length: 256, surface: {texture: hh_wariron, size: [256, 256]}}
+          - {offset: 512, length: 128, surface: {texture: hh_horn, size: [128, 256]}}
+          - {offset: 704, length: 256, surface: {texture: hh_alloyfl, size: [256, 256]}}
+      - wall: 4
+        panels:
+          - {offset: 128, length: 256, surface: {texture: hh_wariron, size: [256, 256]}}
+      - wall: 6
+        panels:
+          - {offset: 128, length: 256, surface: {texture: hh_wariron, size: [256, 256]}}
+  - id: room:r2a
+    name: Grafted Ramp South
+    path: [[-1056, -352, 1024], [-1056, -1056, 1280], [1056, -1056, 1280], [1056, -352, 1536]]
+    width: 512
+    floor: 1024
+    ceiling: 1536
+    theme: theme:graft_ramp
+    walls:
+      - wall: 1
+        panels:
+          - {offset: 0, length: 2624, bottom: 256, height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 320, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 384, height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 256, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 768, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 1280, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 1792, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 2304, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 0, length: 256, bottom: 448, height: 256, surface: {texture: hh_alovgwl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 320, length: 448, bottom: 448, height: 256, surface: {texture: hh_alovgwl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 832, length: 448, bottom: 448, height: 256, surface: {texture: hh_alovgwl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 1344, length: 448, bottom: 448, height: 256, surface: {texture: hh_alovgwl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 1856, length: 448, bottom: 448, height: 256, surface: {texture: hh_alovgwl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 2368, length: 256, bottom: 448, height: 256, surface: {texture: hh_alovgwl, size: [256, 256], offset: [0, 0]}}
+      - wall: 5
+        panels:
+          - {offset: 0, length: 1600, bottom: 256, height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 320, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 384, height: 32, surface: {texture: hh_alloytr, size: [256, 64], offset: [0, 32]}}
+          - {offset: 0, length: 1600, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 672, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 416, height: 256, surface: {texture: hh_alovgwl, size: [256, 256], offset: [32, 0]}}
+          - {offset: 1312, length: 288, bottom: 416, height: 256, surface: {texture: hh_alovgwl, size: [256, 256], offset: [0, 0]}}
+      - wall: 0
+        panels:
+          - {offset: 256, length: 256, surface: {texture: hh_graft, size: [512, 256], scale: 0.5}}
+          - {offset: 512, length: 128, surface: {texture: hh_bone, size: [256, 256]}}
+          - {offset: 704, length: 256, surface: {texture: hh_fleshcm, size: [256, 256]}}
+      - wall: 2
+        panels:
+          - {offset: 256, length: 256, surface: {texture: hh_graft, size: [512, 256], scale: 0.5}}
+          - {offset: 512, length: 128, surface: {texture: hh_bone, size: [256, 256]}}
+          - {offset: 704, length: 256, surface: {texture: hh_fleshcm, size: [256, 256]}}
+      - wall: 4
+        panels:
+          - {offset: 128, length: 256, surface: {texture: hh_graft, size: [512, 256], scale: 0.5}}
+      - wall: 6
+        panels:
+          - {offset: 128, length: 256, surface: {texture: hh_graft, size: [512, 256], scale: 0.5}}
+  - id: room:r2b
+    name: Grafted Ramp North
+    path: [[1056, 352, 1536], [1056, 1056, 1792], [-1056, 1056, 1792], [-1056, 352, 2048]]
+    width: 512
+    floor: 1536
+    ceiling: 2048
+    theme: theme:graft_ramp
+    walls:
+      - wall: 1
+        panels:
+          - {offset: 0, length: 2624, bottom: 256, height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 320, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 384, height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 256, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 768, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 1280, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 1792, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 2304, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 0, length: 256, bottom: 448, height: 256, surface: {texture: hh_alovgwl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 320, length: 448, bottom: 448, height: 256, surface: {texture: hh_alovgwl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 832, length: 448, bottom: 448, height: 256, surface: {texture: hh_alovgwl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 1344, length: 448, bottom: 448, height: 256, surface: {texture: hh_alovgwl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 1856, length: 448, bottom: 448, height: 256, surface: {texture: hh_alovgwl, size: [256, 256], offset: [64, 0]}}
+          - {offset: 2368, length: 256, bottom: 448, height: 256, surface: {texture: hh_alovgwl, size: [256, 256], offset: [0, 0]}}
+      - wall: 5
+        panels:
+          - {offset: 0, length: 1600, bottom: 256, height: 64, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 320, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 384, height: 32, surface: {texture: hh_alloytr, size: [256, 64], offset: [0, 32]}}
+          - {offset: 0, length: 1600, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 672, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 416, height: 256, surface: {texture: hh_alovgwl, size: [256, 256], offset: [32, 0]}}
+          - {offset: 1312, length: 288, bottom: 416, height: 256, surface: {texture: hh_alovgwl, size: [256, 256], offset: [0, 0]}}
+      - wall: 0
+        panels:
+          - {offset: 256, length: 256, surface: {texture: hh_graft, size: [512, 256], scale: 0.5}}
+          - {offset: 512, length: 128, surface: {texture: hh_bone, size: [256, 256]}}
+          - {offset: 704, length: 256, surface: {texture: hh_fleshcm, size: [256, 256]}}
+      - wall: 2
+        panels:
+          - {offset: 256, length: 256, surface: {texture: hh_graft, size: [512, 256], scale: 0.5}}
+          - {offset: 512, length: 128, surface: {texture: hh_bone, size: [256, 256]}}
+          - {offset: 704, length: 256, surface: {texture: hh_fleshcm, size: [256, 256]}}
+      - wall: 4
+        panels:
+          - {offset: 128, length: 256, surface: {texture: hh_graft, size: [512, 256], scale: 0.5}}
+      - wall: 6
+        panels:
+          - {offset: 128, length: 256, surface: {texture: hh_graft, size: [512, 256], scale: 0.5}}
+  - id: room:r3a
+    name: Chitin Ramp South
+    path: [[-1056, -352, 2048], [-1056, -1056, 2304], [1056, -1056, 2304], [1056, -352, 2560]]
+    width: 512
+    floor: 2048
+    ceiling: 2560
+    theme: theme:hive_ramp
+    walls:
+      - wall: 1
+        panels:
+          - {offset: 0, length: 2624, bottom: 256, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 320, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 256, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 768, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 1280, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 1792, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 2304, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 0, length: 256, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [64, 0]}}
+          - {offset: 320, length: 448, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [64, 0]}}
+          - {offset: 832, length: 448, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [64, 0]}}
+          - {offset: 1344, length: 448, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [64, 0]}}
+          - {offset: 1856, length: 448, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [64, 0]}}
+          - {offset: 2368, length: 256, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [0, 0]}}
+      - wall: 5
+        panels:
+          - {offset: 0, length: 1600, bottom: 256, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 320, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 384, height: 32, surface: {texture: hh_chitgir, size: [256, 64], offset: [0, 32]}}
+          - {offset: 0, length: 1600, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 672, height: 32, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 416, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [32, 0]}}
+          - {offset: 1312, length: 288, bottom: 416, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [0, 0]}}
+      - wall: 0
+        panels:
+          - {offset: 256, length: 256, surface: {texture: hh_fleshcm, size: [256, 256]}}
+          - {offset: 512, length: 128, surface: {texture: hh_bone, size: [256, 256]}}
+          - {offset: 704, length: 256, surface: {texture: hh_fleshwl, size: [256, 256]}}
+      - wall: 2
+        panels:
+          - {offset: 256, length: 256, surface: {texture: hh_fleshcm, size: [256, 256]}}
+          - {offset: 512, length: 128, surface: {texture: hh_bone, size: [256, 256]}}
+          - {offset: 704, length: 256, surface: {texture: hh_fleshwl, size: [256, 256]}}
+      - wall: 4
+        panels:
+          - {offset: 128, length: 256, surface: {texture: hh_fleshcm, size: [256, 256]}}
+      - wall: 6
+        panels:
+          - {offset: 128, length: 256, surface: {texture: hh_fleshcm, size: [256, 256]}}
+  - id: room:r3b
+    name: Chitin Ramp North
+    path: [[1056, 352, 2560], [1056, 1056, 2816], [-1056, 1056, 2816], [-1056, 352, 3072]]
+    width: 512
+    floor: 2560
+    ceiling: 3072
+    theme: theme:hive_ramp
+    walls:
+      - wall: 1
+        panels:
+          - {offset: 0, length: 2624, bottom: 256, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 320, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 256, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 768, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 1280, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 1792, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 2304, length: 64, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 0, length: 256, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [64, 0]}}
+          - {offset: 320, length: 448, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [64, 0]}}
+          - {offset: 832, length: 448, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [64, 0]}}
+          - {offset: 1344, length: 448, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [64, 0]}}
+          - {offset: 1856, length: 448, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [64, 0]}}
+          - {offset: 2368, length: 256, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [0, 0]}}
+      - wall: 5
+        panels:
+          - {offset: 0, length: 1600, bottom: 256, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 320, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 384, height: 32, surface: {texture: hh_chitgir, size: [256, 64], offset: [0, 32]}}
+          - {offset: 0, length: 1600, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 672, height: 32, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 288, bottom: 416, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [32, 0]}}
+          - {offset: 1312, length: 288, bottom: 416, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [0, 0]}}
+      - wall: 0
+        panels:
+          - {offset: 256, length: 256, surface: {texture: hh_fleshcm, size: [256, 256]}}
+          - {offset: 512, length: 128, surface: {texture: hh_bone, size: [256, 256]}}
+          - {offset: 704, length: 256, surface: {texture: hh_fleshwl, size: [256, 256]}}
+      - wall: 2
+        panels:
+          - {offset: 256, length: 256, surface: {texture: hh_fleshcm, size: [256, 256]}}
+          - {offset: 512, length: 128, surface: {texture: hh_bone, size: [256, 256]}}
+          - {offset: 704, length: 256, surface: {texture: hh_fleshwl, size: [256, 256]}}
+      - wall: 4
+        panels:
+          - {offset: 128, length: 256, surface: {texture: hh_fleshcm, size: [256, 256]}}
+      - wall: 6
+        panels:
+          - {offset: 128, length: 256, surface: {texture: hh_fleshcm, size: [256, 256]}}
+  - id: room:r4a
+    name: Crown Ramp
+    path: [[-1056, -352, 3072], [-1056, -1056, 3328], [1056, -1056, 3328], [1056, -352, 3584]]
+    width: 512
+    floor: 3072
+    ceiling: 3584
+    theme: theme:hive_ramp
+    walls:
+      - wall: 1
+        panels:
+          - {offset: 0, length: 2624, bottom: 256, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 320, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 2624, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 224, length: 128, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 736, length: 128, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 1248, length: 128, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 1760, length: 128, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 2272, length: 128, bottom: 448, height: 256, surface: {texture: hh_glascl, size: [256, 256], sky: true}}
+          - {offset: 0, length: 224, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [96, 0]}}
+          - {offset: 352, length: 384, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [96, 0]}}
+          - {offset: 864, length: 384, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [96, 0]}}
+          - {offset: 1376, length: 384, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [96, 0]}}
+          - {offset: 1888, length: 384, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [96, 0]}}
+          - {offset: 2400, length: 224, bottom: 448, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [0, 0]}}
+      - wall: 5
+        panels:
+          - {offset: 0, length: 1600, bottom: 256, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 320, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 384, height: 32, surface: {texture: hh_chitgir, size: [256, 64], offset: [0, 32]}}
+          - {offset: 0, length: 1600, bottom: 704, height: 64, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 672, height: 32, surface: {texture: hh_chitgir, size: [256, 64]}}
+          - {offset: 0, length: 1600, bottom: 416, height: 256, surface: {texture: hh_chitpan, size: [256, 256], offset: [0, 0]}}
+      - wall: 0
+        panels:
+          - {offset: 256, length: 256, surface: {texture: hh_fleshcm, size: [256, 256]}}
+          - {offset: 512, length: 128, surface: {texture: hh_bone, size: [256, 256]}}
+          - {offset: 704, length: 256, surface: {texture: hh_fleshwl, size: [256, 256]}}
+      - wall: 2
+        panels:
+          - {offset: 256, length: 256, surface: {texture: hh_fleshcm, size: [256, 256]}}
+          - {offset: 512, length: 128, surface: {texture: hh_bone, size: [256, 256]}}
+          - {offset: 704, length: 256, surface: {texture: hh_fleshwl, size: [256, 256]}}
+      - wall: 4
+        panels:
+          - {offset: 128, length: 256, surface: {texture: hh_fleshcm, size: [256, 256]}}
+      - wall: 6
+        panels:
+          - {offset: 128, length: 256, surface: {texture: hh_fleshcm, size: [256, 256]}}
+  - id: room:relay
+    name: Relay Room
+    outline: [[1725, 650], [1344, 269], [1344, -269], [1725, -650], [2263, -650], [2644, -269], [2644, 269], [2263, 650]]
+    floor: 512
+    ceiling: 1280
+    theme: theme:ancient
+    walls:
+      - wall: 0
+        surface: {texture: hh_alovgwl, size: [256, 256]}
+        panels:
+          - {offset: 141, length: 256, bottom: 352, height: 256, surface: {texture: hh_alloylt, size: [256, 256]}}
+          - {offset: 117, length: 24, bottom: 352, height: 256, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 397, length: 24, bottom: 352, height: 256, surface: {texture: hh_alloytr, size: [256, 64]}}
+      - wall: 1
+        panels:
+          - {offset: 0, length: 538, bottom: 704, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 93, length: 16, bottom: 0, height: 368, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.95833, offset: [0, 22], anchor: world}}
+          - {offset: 429, length: 16, bottom: 0, height: 368, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.95833, offset: [0, 22], anchor: world}}
+          - {offset: 109, length: 320, bottom: 352, height: 16, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.25, anchor: world}}
+      - wall: 2
+        surface: {texture: hh_alovgwl, size: [256, 256]}
+        panels:
+          - {offset: 141, length: 256, bottom: 352, height: 256, surface: {texture: hh_alloylt, size: [256, 256]}}
+          - {offset: 117, length: 24, bottom: 352, height: 256, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 397, length: 24, bottom: 352, height: 256, surface: {texture: hh_alloytr, size: [256, 64]}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 538, bottom: 704, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 442, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 64, length: 410, bottom: 216, height: 392, surface: {texture: hh_alloyfl, size: [256, 256], scale: 1.05078, offset: [106, 97], anchor: world}}
+          - {offset: 48, length: 442, bottom: 608, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 48, length: 16, bottom: 216, height: 392, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.02083, offset: [0, 9], anchor: world}}
+          - {offset: 474, length: 16, bottom: 216, height: 392, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.02083, offset: [0, 9], anchor: world}}
+      - wall: 4
+        surface: {texture: hh_alovgwl, size: [256, 256]}
+        panels:
+          - {offset: 141, length: 256, bottom: 352, height: 256, surface: {texture: hh_alloylt, size: [256, 256]}}
+          - {offset: 117, length: 24, bottom: 352, height: 256, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 397, length: 24, bottom: 352, height: 256, surface: {texture: hh_alloytr, size: [256, 64]}}
+      - wall: 5
+        panels:
+          - {offset: 0, length: 538, bottom: 704, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 442, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 64, length: 410, bottom: 216, height: 392, surface: {texture: hh_alloyfl, size: [256, 256], scale: 1.05078, offset: [0, 97], anchor: world}}
+          - {offset: 48, length: 442, bottom: 608, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 48, length: 16, bottom: 216, height: 392, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.02083, offset: [0, 9], anchor: world}}
+          - {offset: 474, length: 16, bottom: 216, height: 392, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.02083, offset: [0, 9], anchor: world}}
+      - wall: 6
+        surface: {texture: hh_alovgwl, size: [256, 256]}
+        panels:
+          - {offset: 141, length: 256, bottom: 352, height: 256, surface: {texture: hh_alloylt, size: [256, 256]}}
+          - {offset: 117, length: 24, bottom: 352, height: 256, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 397, length: 24, bottom: 352, height: 256, surface: {texture: hh_alloytr, size: [256, 64]}}
+      - wall: 7
+        panels:
+          - {offset: 0, length: 538, bottom: 704, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 442, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 64, length: 410, bottom: 216, height: 392, surface: {texture: hh_alloyfl, size: [256, 256], scale: 1.05078, offset: [150, 97], anchor: world}}
+          - {offset: 48, length: 442, bottom: 608, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 48, length: 16, bottom: 216, height: 392, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.02083, offset: [0, 9], anchor: world}}
+          - {offset: 474, length: 16, bottom: 216, height: 392, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.02083, offset: [0, 9], anchor: world}}
+      - wall: 1
+        surface: {texture: hh_alloywl, size: [256, 256], scale: 1.05078, offset: [0, 97], anchor: world}
+      - wall: 3
+        surface: {texture: hh_alloywl, size: [256, 256], scale: 1.05078, offset: [106, 97], anchor: world}
+      - wall: 5
+        surface: {texture: hh_alloywl, size: [256, 256], scale: 1.05078, offset: [0, 97], anchor: world}
+      - wall: 7
+        surface: {texture: hh_alloywl, size: [256, 256], scale: 1.05078, offset: [150, 97], anchor: world}
+    bands:
+      - {height: 64, surface: {texture: hh_alwin, size: [256, 64], anchor: world}}
+      - {height: 128, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 64], anchor: world}}
+    platforms:
+      - {rise: 16, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}, outline: [[1896, 237], [1757, 98], [1757, -98], [1896, -237], [2092, -237], [2231, -98], [2231, 98], [2092, 237]], top_surface: {texture: hh_alloyfl, size: [256, 256]}}
+    ceiling_levels:
+      - ceiling: 1600
+        top_scale: 0.45
+        surface: {texture: hh_alloywl, size: [256, 256]}
+    beams:
+      - path: [[1994, 646], [1994, 626]]
+        width: 48
+        depth: 40
+        bottom: 1184
+        bottom_end: 1250
+        surface: {texture: hh_wariron, size: [256, 256], anchor: world, uneven: true}
+      - path: [[1994, 626], [1994, 312]]
+        width: 48
+        depth: 40
+        bottom: 1250
+        bottom_end: 1531
+        surface: {texture: hh_alloyfl, size: [256, 256], anchor: world, uneven: true}
+      - path: [[1537, 457], [1551, 443]]
+        width: 48
+        depth: 40
+        bottom: 1184
+        bottom_end: 1249
+        surface: {texture: hh_wariron, size: [256, 256], anchor: world, uneven: true}
+      - path: [[1551, 443], [1773, 221]]
+        width: 48
+        depth: 40
+        bottom: 1249
+        bottom_end: 1530
+        surface: {texture: hh_alloyfl, size: [256, 256], anchor: world, uneven: true}
+      - path: [[1348, 0], [1368, 0]]
+        width: 48
+        depth: 40
+        bottom: 1184
+        bottom_end: 1250
+        surface: {texture: hh_wariron, size: [256, 256], anchor: world, uneven: true}
+      - path: [[1368, 0], [1682, 0]]
+        width: 48
+        depth: 40
+        bottom: 1250
+        bottom_end: 1531
+        surface: {texture: hh_alloyfl, size: [256, 256], anchor: world, uneven: true}
+      - path: [[1537, -457], [1551, -443]]
+        width: 48
+        depth: 40
+        bottom: 1184
+        bottom_end: 1249
+        surface: {texture: hh_wariron, size: [256, 256], anchor: world, uneven: true}
+      - path: [[1551, -443], [1773, -221]]
+        width: 48
+        depth: 40
+        bottom: 1249
+        bottom_end: 1530
+        surface: {texture: hh_alloyfl, size: [256, 256], anchor: world, uneven: true}
+      - path: [[1994, -646], [1994, -626]]
+        width: 48
+        depth: 40
+        bottom: 1184
+        bottom_end: 1250
+        surface: {texture: hh_wariron, size: [256, 256], anchor: world, uneven: true}
+      - path: [[1994, -626], [1994, -312]]
+        width: 48
+        depth: 40
+        bottom: 1250
+        bottom_end: 1531
+        surface: {texture: hh_alloyfl, size: [256, 256], anchor: world, uneven: true}
+      - path: [[2451, -457], [2437, -443]]
+        width: 48
+        depth: 40
+        bottom: 1184
+        bottom_end: 1249
+        surface: {texture: hh_wariron, size: [256, 256], anchor: world, uneven: true}
+      - path: [[2437, -443], [2215, -221]]
+        width: 48
+        depth: 40
+        bottom: 1249
+        bottom_end: 1530
+        surface: {texture: hh_alloyfl, size: [256, 256], anchor: world, uneven: true}
+      - path: [[2640, 0], [2620, 0]]
+        width: 48
+        depth: 40
+        bottom: 1184
+        bottom_end: 1250
+        surface: {texture: hh_wariron, size: [256, 256], anchor: world, uneven: true}
+      - path: [[2620, 0], [2306, 0]]
+        width: 48
+        depth: 40
+        bottom: 1250
+        bottom_end: 1531
+        surface: {texture: hh_alloyfl, size: [256, 256], anchor: world, uneven: true}
+      - path: [[2451, 457], [2437, 443]]
+        width: 48
+        depth: 40
+        bottom: 1184
+        bottom_end: 1249
+        surface: {texture: hh_wariron, size: [256, 256], anchor: world, uneven: true}
+      - path: [[2437, 443], [2215, 221]]
+        width: 48
+        depth: 40
+        bottom: 1249
+        bottom_end: 1530
+        surface: {texture: hh_alloyfl, size: [256, 256], anchor: world, uneven: true}
+    notes: "Painting d10_b: the purest Ancient room; the console on the east side."
+  - id: room:vestry
+    name: Conductor's Vestry
+    outline: [[-2368, -448], [-1344, -448], [-1344, 448], [-2368, 448]]
+    floor: 3072
+    ceiling: 3712
+    theme: theme:hive
+    walls:
+      - wall: 0
+        panels:
+          - {offset: 0, length: 1024, bottom: 576, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 0, length: 256, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 0, length: 256, bottom: 216, height: 264, surface: {texture: hh_fleshcm, size: [256, 256], offset: [192, 128], anchor: world}}
+          - {offset: 0, length: 256, bottom: 480, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 384, length: 256, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 384, length: 256, bottom: 216, height: 264, surface: {texture: hh_fleshwl, size: [256, 256], offset: [192, 128], anchor: world}}
+          - {offset: 384, length: 256, bottom: 480, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 768, length: 256, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 768, length: 256, bottom: 216, height: 264, surface: {texture: hh_fleshcm, size: [256, 256], offset: [192, 128], anchor: world}}
+          - {offset: 768, length: 256, bottom: 480, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+      - wall: 1
+        panels:
+          - {offset: 0, length: 896, bottom: 576, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 179, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 64, length: 147, bottom: 216, height: 264, surface: {texture: hh_fleshcm, size: [256, 256], offset: [192, 128], anchor: world}}
+          - {offset: 48, length: 179, bottom: 480, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 669, length: 179, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 685, length: 147, bottom: 216, height: 264, surface: {texture: hh_fleshcm, size: [256, 256], offset: [192, 128], anchor: world}}
+          - {offset: 669, length: 179, bottom: 480, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 48, length: 16, bottom: 216, height: 264, surface: {texture: hh_bone, size: [256, 256], offset: [192, 128], anchor: world}}
+          - {offset: 211, length: 16, bottom: 216, height: 264, surface: {texture: hh_bone, size: [256, 256], offset: [192, 128], anchor: world}}
+          - {offset: 669, length: 16, bottom: 216, height: 264, surface: {texture: hh_bone, size: [256, 256], offset: [192, 128], anchor: world}}
+          - {offset: 832, length: 16, bottom: 216, height: 264, surface: {texture: hh_bone, size: [256, 256], offset: [192, 128], anchor: world}}
+      - wall: 2
+        panels:
+          - {offset: 0, length: 1024, bottom: 576, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 0, length: 256, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 0, length: 256, bottom: 216, height: 264, surface: {texture: hh_fleshcm, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 0, length: 256, bottom: 480, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 384, length: 256, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 384, length: 256, bottom: 216, height: 264, surface: {texture: hh_fleshwl, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 384, length: 256, bottom: 480, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 768, length: 256, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 768, length: 256, bottom: 216, height: 264, surface: {texture: hh_fleshcm, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 768, length: 256, bottom: 480, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 896, bottom: 576, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 0, length: 224, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 0, length: 224, bottom: 216, height: 264, surface: {texture: hh_fleshcm, size: [256, 256], offset: [192, 128], anchor: world}}
+          - {offset: 0, length: 224, bottom: 480, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 672, length: 224, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 672, length: 224, bottom: 216, height: 264, surface: {texture: hh_fleshcm, size: [256, 256], offset: [192, 128], anchor: world}}
+          - {offset: 672, length: 224, bottom: 480, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+      - wall: 0
+        surface: {texture: hh_chitpan, size: [256, 256], offset: [192, 128], anchor: world}
+      - wall: 1
+        surface: {texture: hh_chitpan, size: [256, 256], scale: 0.875, offset: [0, 73], anchor: world}
+      - wall: 2
+        surface: {texture: hh_chitpan, size: [256, 256], offset: [64, 128], anchor: world}
+      - wall: 3
+        surface: {texture: hh_chitpan, size: [256, 256], scale: 0.875, offset: [0, 73], anchor: world}
+    bands:
+      - {height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+      - {height: 128, surface: {texture: hh_basblk, size: [256, 256], offset: [0, 64], anchor: world}}
+    platforms:
+      - {at: [-2048, -427], size: [95, 40], rise: 284, facing: 0, surface: {texture: hh_basblk, size: [256, 256], scale: 0.73958, offset: [0, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [53, 40]}
+      - {at: [-2048, -427], size: [53, 40], rise: 284, facing: 0, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.73958, offset: [28, 0]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 284, top_size: [95, 40]}
+      - {at: [-1664, -427], size: [95, 40], rise: 284, facing: 0, surface: {texture: hh_basblk, size: [256, 256], scale: 0.73958, offset: [0, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [53, 40]}
+      - {at: [-1664, -427], size: [53, 40], rise: 284, facing: 0, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.73958, offset: [28, 0]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 284, top_size: [95, 40]}
+      - {at: [-1664, 427], size: [95, 40], rise: 284, facing: 0, surface: {texture: hh_basblk, size: [256, 256], scale: 0.73958, offset: [0, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [53, 40]}
+      - {at: [-1664, 427], size: [53, 40], rise: 284, facing: 0, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.73958, offset: [28, 0]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 284, top_size: [95, 40]}
+      - {at: [-2048, 427], size: [95, 40], rise: 284, facing: 0, surface: {texture: hh_basblk, size: [256, 256], scale: 0.73958, offset: [0, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [53, 40]}
+      - {at: [-2048, 427], size: [53, 40], rise: 284, facing: 0, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.73958, offset: [28, 0]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 284, top_size: [95, 40]}
+      - {at: [-2347, 168], size: [95, 40], rise: 284, facing: 90, surface: {texture: hh_basblk, size: [256, 256], scale: 0.73958, offset: [0, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [53, 40]}
+      - {at: [-2347, 168], size: [53, 40], rise: 284, facing: 90, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.73958, offset: [28, 0]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 284, top_size: [95, 40]}
+      - {at: [-2347, -168], size: [95, 40], rise: 284, facing: 90, surface: {texture: hh_basblk, size: [256, 256], scale: 0.73958, offset: [0, 128]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, top_size: [53, 40]}
+      - {at: [-2347, -168], size: [53, 40], rise: 284, facing: 90, surface: {texture: hh_chitpan, size: [256, 256], scale: 0.73958, offset: [28, 0]}, end_surface: {texture: hh_bone, size: [256, 256]}, top_surface: {texture: hh_chitpan, size: [256, 256], anchor: world}, base: 284, top_size: [95, 40]}
+    ceiling_levels:
+      - outline: [[-2272, -352], [-1440, -352], [-1440, 352], [-2272, 352]]
+        ceiling: 3872
+        top_scale: [1, 0.3]
+    beams:
+      - path: [[-2176, -446], [-2176, -352]]
+        width: 56
+        depth: 40
+        bottom: 3616
+        bottom_end: 3662
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-2176, -352], [-2176, -106]]
+        width: 56
+        depth: 40
+        bottom: 3662
+        bottom_end: 3822
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-2176, 446], [-2176, 352]]
+        width: 56
+        depth: 40
+        bottom: 3616
+        bottom_end: 3662
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-2176, 352], [-2176, 106]]
+        width: 56
+        depth: 40
+        bottom: 3662
+        bottom_end: 3822
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-2176, -106], [-2176, 106]]
+        width: 56
+        depth: 40
+        bottom: 3822
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-1856, -446], [-1856, -352]]
+        width: 56
+        depth: 40
+        bottom: 3616
+        bottom_end: 3662
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-1856, -352], [-1856, -106]]
+        width: 56
+        depth: 40
+        bottom: 3662
+        bottom_end: 3822
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-1856, 446], [-1856, 352]]
+        width: 56
+        depth: 40
+        bottom: 3616
+        bottom_end: 3662
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-1856, 352], [-1856, 106]]
+        width: 56
+        depth: 40
+        bottom: 3662
+        bottom_end: 3822
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-1856, -106], [-1856, 106]]
+        width: 56
+        depth: 40
+        bottom: 3822
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-1536, -446], [-1536, -352]]
+        width: 56
+        depth: 40
+        bottom: 3616
+        bottom_end: 3662
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-1536, -352], [-1536, -106]]
+        width: 56
+        depth: 40
+        bottom: 3662
+        bottom_end: 3822
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-1536, 446], [-1536, 352]]
+        width: 56
+        depth: 40
+        bottom: 3616
+        bottom_end: 3662
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-1536, 352], [-1536, 106]]
+        width: 56
+        depth: 40
+        bottom: 3662
+        bottom_end: 3822
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+      - path: [[-1536, -106], [-1536, 106]]
+        width: 56
+        depth: 40
+        bottom: 3822
+        surface: {texture: hh_ivory, size: [256, 256], anchor: world}
+  - id: room:w0
+    name: Base Landing
+    outline: [[-1312, -320], [-800, -320], [-800, 320], [-1312, 320]]
+    floor: 0
+    ceiling: 640
+    theme: theme:ancient
+    walls:
+      - wall: 1
+        panels:
+          - {offset: 0, length: 640, bottom: 576, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+      - wall: 3
+        surface: {texture: hh_alovgwl, size: [256, 256], offset: [64, 128], anchor: world}
+        panels:
+          - {offset: 0, length: 640, bottom: 576, height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 96, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 64, length: 64, bottom: 216, height: 264, surface: {texture: hh_wariron, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 48, length: 96, bottom: 480, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 496, length: 96, bottom: 192, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 512, length: 64, bottom: 216, height: 264, surface: {texture: hh_wariron, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 496, length: 96, bottom: 480, height: 24, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 48, length: 16, bottom: 216, height: 264, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.03125, offset: [0, 17], anchor: world}}
+          - {offset: 128, length: 16, bottom: 216, height: 264, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.03125, offset: [0, 17], anchor: world}}
+          - {offset: 496, length: 16, bottom: 216, height: 264, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.03125, offset: [0, 17], anchor: world}}
+          - {offset: 576, length: 16, bottom: 216, height: 264, surface: {texture: hh_alloytr, size: [256, 64], scale: 1.03125, offset: [0, 17], anchor: world}}
+      - wall: 0
+        surface: {texture: hh_wariron, size: [256, 256], offset: [224, 128], anchor: world}
+      - wall: 2
+        surface: {texture: hh_wariron, size: [256, 256], offset: [32, 128], anchor: world}
+      - wall: 1
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [64, 128], anchor: world}
+    bands:
+      - {height: 64, surface: {texture: hh_alwin, size: [256, 64], anchor: world}}
+      - {height: 128, surface: {texture: hh_basraw, size: [256, 256], offset: [0, 64], anchor: world}}
+    platforms: []
+  - id: room:w1
+    name: Bulkhead Landing
+    outline: [[-1312, -320], [-800, -320], [-800, 320], [-1312, 320]]
+    floor: 1024
+    ceiling: 1472
+    theme: theme:graft
+    walls:
+      - wall: 1
+        panels:
+          - {offset: 0, length: 64, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 576, length: 64, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 640, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+      - wall: 0
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [224, 0], anchor: world}
+      - wall: 1
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [64, 0], anchor: world}
+      - wall: 2
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [32, 0], anchor: world}
+      - wall: 3
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [64, 0], anchor: world}
+    bands:
+      - {height: 64, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}}
+      - {height: 256, surface: {texture: hh_alovgwl, size: [256, 256], scale: 0.75, offset: [0, 171], anchor: world}}
+    platforms: []
+  - id: room:w2
+    name: Hive Landing
+    outline: [[-1312, -320], [-800, -320], [-800, 320], [-1312, 320]]
+    floor: 2048
+    ceiling: 2496
+    theme: theme:hive
+    walls:
+      - wall: 1
+        panels:
+          - {offset: 0, length: 64, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 576, length: 64, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 64, length: 512, bottom: 416, height: 16, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.25, anchor: world}}
+      - wall: 3
+        surface: {texture: hh_fleshvn, size: [256, 256], offset: [64, 128], anchor: world}
+        panels:
+          - {offset: 0, length: 640, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 96, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 48, length: 96, bottom: 216, height: 88, surface: {texture: hh_fleshcm, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 48, length: 96, bottom: 304, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 496, length: 96, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 21], anchor: world}}
+          - {offset: 496, length: 96, bottom: 216, height: 88, surface: {texture: hh_fleshcm, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 496, length: 96, bottom: 304, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+      - wall: 0
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [224, 128], anchor: world}
+      - wall: 2
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [32, 128], anchor: world}
+      - wall: 1
+        surface: {texture: hh_chitpan, size: [256, 256], offset: [64, 128], anchor: world}
+    bands:
+      - {height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+      - {height: 128, surface: {texture: hh_basblk, size: [256, 256], offset: [0, 64], anchor: world}}
+    platforms: []
+  - id: room:w3
+    name: Horn Landing
+    outline: [[-1312, -320], [-800, -320], [-800, 320], [-1312, 320]]
+    floor: 3072
+    ceiling: 3520
+    theme: theme:hive
+    walls:
+      - wall: 1
+        panels:
+          - {offset: 0, length: 64, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 576, length: 64, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 64, length: 512, bottom: 416, height: 16, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.25, anchor: world}}
+      - wall: 3
+        surface: {texture: hh_fleshvn, size: [256, 256], offset: [64, 128], anchor: world}
+        panels:
+          - {offset: 0, length: 640, bottom: 384, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 96, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 48, length: 96, bottom: 216, height: 88, surface: {texture: hh_fleshcm, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 48, length: 96, bottom: 304, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 496, length: 96, bottom: 192, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 496, length: 96, bottom: 216, height: 88, surface: {texture: hh_fleshcm, size: [256, 256], offset: [64, 128], anchor: world}}
+          - {offset: 496, length: 96, bottom: 304, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+      - wall: 0
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [224, 128], anchor: world}
+      - wall: 2
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [32, 128], anchor: world}
+      - wall: 1
+        surface: {texture: hh_chitpan, size: [256, 256], offset: [64, 128], anchor: world}
+    bands:
+      - {height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+      - {height: 128, surface: {texture: hh_basblk, size: [256, 256], offset: [0, 64], anchor: world}}
+    platforms: []
+  - id: room:well
+    name: The Coil Well
+    outline: [[-768, -768], [768, -768], [768, 768], [-768, 768]]
+    floor: 0
+    ceiling: 3584
+    theme: theme:well
+    walls:
+      - wall: 0
+        panels:
+          - {offset: 0, length: 1536, bottom: 3520, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 264, bottom: 2976, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 64, length: 232, bottom: 3000, height: 424, surface: {texture: hh_fleshcm, size: [256, 256], anchor: world}}
+          - {offset: 48, length: 264, bottom: 3424, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 456, length: 240, bottom: 2976, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 472, length: 208, bottom: 3000, height: 424, surface: {texture: hh_fleshvn, size: [256, 256], anchor: world}}
+          - {offset: 456, length: 240, bottom: 3424, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 840, length: 240, bottom: 2976, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 856, length: 208, bottom: 3000, height: 424, surface: {texture: hh_fleshcm, size: [256, 256], anchor: world}}
+          - {offset: 840, length: 240, bottom: 3424, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 1224, length: 264, bottom: 2976, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 1240, length: 232, bottom: 3000, height: 424, surface: {texture: hh_fleshvn, size: [256, 256], anchor: world}}
+          - {offset: 1224, length: 264, bottom: 3424, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 48, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 296, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 456, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 680, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 840, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 1064, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 1224, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 1472, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+      - wall: 1
+        panels:
+          - {offset: 0, length: 1536, bottom: 3520, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 264, bottom: 2976, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 64, length: 232, bottom: 3000, height: 424, surface: {texture: hh_fleshcm, size: [256, 256], anchor: world}}
+          - {offset: 48, length: 264, bottom: 3424, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 456, length: 240, bottom: 2976, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 472, length: 208, bottom: 3000, height: 424, surface: {texture: hh_fleshvn, size: [256, 256], anchor: world}}
+          - {offset: 456, length: 240, bottom: 3424, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 840, length: 240, bottom: 2976, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 856, length: 208, bottom: 3000, height: 424, surface: {texture: hh_fleshcm, size: [256, 256], anchor: world}}
+          - {offset: 840, length: 240, bottom: 3424, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 1224, length: 264, bottom: 2976, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 1240, length: 232, bottom: 3000, height: 424, surface: {texture: hh_fleshvn, size: [256, 256], anchor: world}}
+          - {offset: 1224, length: 264, bottom: 3424, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 48, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 296, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 456, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 680, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 840, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 1064, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 1224, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 1472, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+      - wall: 2
+        panels:
+          - {offset: 0, length: 1536, bottom: 3520, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 192, bottom: 2976, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 64, length: 160, bottom: 3000, height: 424, surface: {texture: hh_fleshcm, size: [256, 256], anchor: world}}
+          - {offset: 48, length: 192, bottom: 3424, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 1296, length: 192, bottom: 2976, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 1312, length: 160, bottom: 3000, height: 424, surface: {texture: hh_fleshvn, size: [256, 256], anchor: world}}
+          - {offset: 1296, length: 192, bottom: 3424, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 48, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 224, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 1296, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 1472, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 1536, bottom: 3520, height: 64, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}}
+          - {offset: 48, length: 264, bottom: 2976, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 64, length: 232, bottom: 3000, height: 424, surface: {texture: hh_fleshcm, size: [256, 256], anchor: world}}
+          - {offset: 48, length: 264, bottom: 3424, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 1224, length: 264, bottom: 2976, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, anchor: world}}
+          - {offset: 1240, length: 232, bottom: 3000, height: 424, surface: {texture: hh_fleshvn, size: [256, 256], anchor: world}}
+          - {offset: 1224, length: 264, bottom: 3424, height: 24, surface: {texture: hh_chitgir, size: [256, 64], scale: 0.375, offset: [0, 43], anchor: world}}
+          - {offset: 48, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 296, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 1224, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+          - {offset: 1472, length: 16, bottom: 3000, height: 424, surface: {texture: hh_bone, size: [256, 256], anchor: world}}
+    bands:
+      - {height: 160, surface: {texture: hh_wariron, size: [256, 256], scale: 1.25, anchor: world}}
+      - {height: 256, surface: {texture: hh_alovgwl, size: [256, 256], offset: [0, 160], anchor: world}}
+      - {height: 256, surface: {texture: hh_fleshcm, size: [256, 256], anchor: world}}
+      - {height: 256, surface: {texture: hh_fleshwl, size: [256, 256], anchor: world}}
+      - {height: 512, surface: {texture: hh_wariron, size: [256, 256], anchor: world}}
+      - {height: 512, surface: {texture: hh_alovgwl, size: [256, 256], anchor: world}}
+      - {height: 512, surface: {texture: hh_basblk, size: [256, 256], anchor: world}}
+      - {height: 768, surface: {texture: hh_graft, size: [512, 256], anchor: world}}
+    platforms:
+      - {rise: 64, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-100, 502], [-284, 426], [-426, 284], [-502, 100], [-502, -100], [-426, -284], [-284, -426], [-100, -502], [100, -502], [284, -426], [426, -284], [502, -100], [502, 100], [426, 284], [284, 426], [100, 502]], top_surface: {texture: hh_alloyfl, size: [256, 256]}}
+      - {rise: 128, surface: {texture: hh_coiltr, size: [256, 64]}, outline: [[-128, 309], [-309, 128], [-309, -128], [-128, -309], [128, -309], [309, -128], [309, 128], [128, 309]], top_surface: {texture: hh_alloytr, size: [256, 64]}, base: 64}
+      - {rise: 256, surface: {texture: hh_wariron, size: [256, 256]}, outline: [[-128, 309], [-309, 128], [-309, -128], [-128, -309], [128, -309], [309, -128], [309, 128], [128, 309]], top_surface: {texture: hh_wariron, size: [256, 256]}, base: 192}
+      - {rise: 64, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-171, 414], [-414, 171], [-414, -171], [-171, -414], [171, -414], [414, -171], [414, 171], [171, 414]], top_surface: {texture: hh_alloyfl, size: [256, 256]}, bottom_surface: {texture: hh_wariron, size: [256, 256]}, base: 448}
+      - {rise: 128, surface: {texture: hh_coiltr, size: [256, 64]}, outline: [[-128, 309], [-309, 128], [-309, -128], [-128, -309], [128, -309], [309, -128], [309, 128], [128, 309]], top_surface: {texture: hh_alloytr, size: [256, 64]}, base: 512}
+      - {rise: 256, surface: {texture: hh_wariron, size: [256, 256]}, outline: [[-128, 309], [-309, 128], [-309, -128], [-128, -309], [128, -309], [309, -128], [309, 128], [128, 309]], top_surface: {texture: hh_wariron, size: [256, 256]}, base: 640}
+      - {rise: 64, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-317, 317], [-448, 0], [-317, -317], [0, -448], [317, -317], [448, 0], [317, 317], [0, 448]], top_surface: {texture: hh_alloyfl, size: [256, 256]}, bottom_surface: {texture: hh_wariron, size: [256, 256]}, base: 896}
+      - {rise: 128, surface: {texture: hh_coiltr, size: [256, 64]}, outline: [[-128, 309], [-309, 128], [-309, -128], [-128, -309], [128, -309], [309, -128], [309, 128], [128, 309]], top_surface: {texture: hh_alloytr, size: [256, 64]}, base: 960}
+      - {rise: 256, surface: {texture: hh_wariron, size: [256, 256]}, outline: [[-128, 309], [-309, 128], [-309, -128], [-128, -309], [128, -309], [309, -128], [309, 128], [128, 309]], top_surface: {texture: hh_wariron, size: [256, 256]}, base: 1088}
+      - {rise: 64, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-171, 414], [-414, 171], [-414, -171], [-171, -414], [171, -414], [414, -171], [414, 171], [171, 414]], top_surface: {texture: hh_alloyfl, size: [256, 256]}, bottom_surface: {texture: hh_wariron, size: [256, 256]}, base: 1344}
+      - {rise: 128, surface: {texture: hh_coiltr, size: [256, 64]}, outline: [[-128, 309], [-309, 128], [-309, -128], [-128, -309], [128, -309], [309, -128], [309, 128], [128, 309]], top_surface: {texture: hh_alloytr, size: [256, 64]}, base: 1408}
+      - {rise: 256, surface: {texture: hh_wariron, size: [256, 256]}, outline: [[-128, 309], [-309, 128], [-309, -128], [-128, -309], [128, -309], [309, -128], [309, 128], [128, 309]], top_surface: {texture: hh_wariron, size: [256, 256]}, base: 1536}
+      - {rise: 64, surface: {texture: hh_coiltr, size: [256, 64], anchor: world}, outline: [[-317, 317], [-448, 0], [-317, -317], [0, -448], [317, -317], [448, 0], [317, 317], [0, 448]], top_surface: {texture: hh_alloyfl, size: [256, 256]}, bottom_surface: {texture: hh_wariron, size: [256, 256]}, base: 1792}
+      - {rise: 128, surface: {texture: hh_coiltr, size: [256, 64]}, outline: [[-128, 309], [-309, 128], [-309, -128], [-128, -309], [128, -309], [309, -128], [309, 128], [128, 309]], top_surface: {texture: hh_chitpan, size: [256, 256]}, base: 1856}
+      - {rise: 256, surface: {texture: hh_ivory, size: [256, 256]}, outline: [[-128, 309], [-309, 128], [-309, -128], [-128, -309], [128, -309], [309, -128], [309, 128], [128, 309]], top_surface: {texture: hh_chitpan, size: [256, 256]}, base: 1984}
+      - {rise: 128, surface: {texture: hh_coiltr, size: [256, 64]}, outline: [[-128, 309], [-309, 128], [-309, -128], [-128, -309], [128, -309], [309, -128], [309, 128], [128, 309]], top_surface: {texture: hh_chitpan, size: [256, 256]}, base: 2240}
+      - {rise: 256, surface: {texture: hh_alovgwl, size: [256, 256]}, outline: [[-128, 309], [-309, 128], [-309, -128], [-128, -309], [128, -309], [309, -128], [309, 128], [128, 309]], top_surface: {texture: hh_chitpan, size: [256, 256]}, base: 2368}
+      - {rise: 128, surface: {texture: hh_coiltr, size: [256, 64]}, outline: [[-128, 309], [-309, 128], [-309, -128], [-128, -309], [128, -309], [309, -128], [309, 128], [128, 309]], top_surface: {texture: hh_chitpan, size: [256, 256]}, base: 2624}
+      - {rise: 256, surface: {texture: hh_ivory, size: [256, 256]}, outline: [[-128, 309], [-309, 128], [-309, -128], [-128, -309], [128, -309], [309, -128], [309, 128], [128, 309]], top_surface: {texture: hh_chitpan, size: [256, 256]}, base: 2752}
+      - {rise: 128, surface: {texture: hh_coiltr, size: [256, 64]}, outline: [[-128, 309], [-309, 128], [-309, -128], [-128, -309], [128, -309], [309, -128], [309, 128], [128, 309]], top_surface: {texture: hh_chitpan, size: [256, 256]}, base: 3008}
+      - {rise: 256, surface: {texture: hh_alovgwl, size: [256, 256]}, outline: [[-128, 309], [-309, 128], [-309, -128], [-128, -309], [128, -309], [309, -128], [309, 128], [128, 309]], top_surface: {texture: hh_chitpan, size: [256, 256]}, base: 3136}
+      - {rise: 176, surface: {texture: hh_chitgir, size: [256, 64], anchor: world}, outline: [[-128, 309], [-309, 128], [-309, -128], [-128, -309], [128, -309], [309, -128], [309, 128], [128, 309]], top_surface: {texture: hh_chitpan, size: [256, 256]}, base: 3392}
+      - {at: [-384, -756], size: [48, 24], rise: 544, facing: 0, surface: {texture: hh_bone, size: [256, 256], uneven: true}, end_surface: {texture: hh_bone, size: [256, 256], uneven: true}, top_surface: {texture: hh_bone, size: [256, 256], uneven: true}, base: 2976}
+      - {at: [0, -756], size: [48, 24], rise: 544, facing: 0, surface: {texture: hh_bone, size: [256, 256], uneven: true}, end_surface: {texture: hh_bone, size: [256, 256], uneven: true}, top_surface: {texture: hh_bone, size: [256, 256], uneven: true}, base: 2976}
+      - {at: [384, -756], size: [48, 24], rise: 544, facing: 0, surface: {texture: hh_bone, size: [256, 256], uneven: true}, end_surface: {texture: hh_bone, size: [256, 256], uneven: true}, top_surface: {texture: hh_bone, size: [256, 256], uneven: true}, base: 2976}
+      - {at: [756, -384], size: [48, 24], rise: 544, facing: 90, surface: {texture: hh_bone, size: [256, 256], uneven: true}, end_surface: {texture: hh_bone, size: [256, 256], uneven: true}, top_surface: {texture: hh_bone, size: [256, 256], uneven: true}, base: 2976}
+      - {at: [756, 0], size: [48, 24], rise: 544, facing: 90, surface: {texture: hh_bone, size: [256, 256], uneven: true}, end_surface: {texture: hh_bone, size: [256, 256], uneven: true}, top_surface: {texture: hh_bone, size: [256, 256], uneven: true}, base: 2976}
+      - {at: [756, 384], size: [48, 24], rise: 544, facing: 90, surface: {texture: hh_bone, size: [256, 256], uneven: true}, end_surface: {texture: hh_bone, size: [256, 256], uneven: true}, top_surface: {texture: hh_bone, size: [256, 256], uneven: true}, base: 2976}
+      - {at: [-756, 384], size: [48, 24], rise: 544, facing: 90, surface: {texture: hh_bone, size: [256, 256], uneven: true}, end_surface: {texture: hh_bone, size: [256, 256], uneven: true}, top_surface: {texture: hh_bone, size: [256, 256], uneven: true}, base: 2976}
+      - {at: [-756, -384], size: [48, 24], rise: 544, facing: 90, surface: {texture: hh_bone, size: [256, 256], uneven: true}, end_surface: {texture: hh_bone, size: [256, 256], uneven: true}, top_surface: {texture: hh_bone, size: [256, 256], uneven: true}, base: 2976}
+    levels:
+      - id: level:grate_n
+        outline: [[-96, 544], [96, 544], [96, 736], [-96, 736]]
+        floor: -16
+        edge: {texture: hh_alloytr, size: [256, 64]}
+        surface: {texture: hh_grate, size: [128, 128]}
+      - id: level:grate_s
+        outline: [[-96, -736], [96, -736], [96, -544], [-96, -544]]
+        floor: -16
+        edge: {texture: hh_alloytr, size: [256, 64]}
+        surface: {texture: hh_grate, size: [128, 128]}
+      - id: level:grate_e
+        outline: [[544, -96], [736, -96], [736, 96], [544, 96]]
+        floor: -16
+        edge: {texture: hh_alloytr, size: [256, 64]}
+        surface: {texture: hh_grate, size: [128, 128]}
+      - id: level:grate_w
+        outline: [[-736, -96], [-544, -96], [-544, 96], [-736, 96]]
+        floor: -16
+        edge: {texture: hh_alloytr, size: [256, 64]}
+        surface: {texture: hh_grate, size: [128, 128]}
+    beams: []
+    ambient: 31
+    notes: "Painting d10_a: one room from the floor to the crown; the coil at its centre."
+openings:
+  - id: open:e1_r1b
+    from: room:e1
+    to: room:r1b
+    width: 448
+    height: 352
+  - id: open:e1_relay
+    from: room:e1
+    to: room:relay
+    width: 320
+    height: 352
+  - id: open:e1_well
+    from: room:e1
+    to: room:well
+    width: 512
+    height: 256
+    sill: 160
+  - id: open:e2_coolant
+    from: room:e2
+    to: room:coolant
+    width: 320
+    height: 320
+  - id: open:e2_r2b
+    from: room:e2
+    to: room:r2b
+    width: 448
+    height: 352
+  - id: open:e2_well
+    from: room:e2
+    to: room:well
+    width: 512
+    height: 256
+    sill: 160
+  - id: open:e3_balcony
+    from: room:e3
+    to: room:balcony
+    width: 320
+    height: 352
+  - id: open:e3_r3b
+    from: room:e3
+    to: room:r3b
+    width: 448
+    height: 352
+  - id: open:e3_well
+    from: room:e3
+    to: room:well
+    width: 512
+    height: 256
+    sill: 160
+  - id: open:e4_crown
+    from: room:e4
+    to: room:crown
+    from_wall: 3
+    to_wall: 1
+    width: 384
+    height: 352
+    shape: arch
+    apex: 432
+  - id: open:gallery_bank
+    from: room:gallery
+    to: room:bank
+    width: 320
+    height: 288
+  - id: open:gallery_grounding
+    from: room:gallery
+    to: room:grounding
+    width: 448
+    height: 320
+  - id: open:gallery_well_1
+    from: room:gallery
+    to: room:well
+    from_wall: 5
+    to_wall: north
+    along: 0.3
+    width: 256
+    height: 288
+    shape: arch
+    apex: 352
+  - id: open:gallery_well_2
+    from: room:gallery
+    to: room:well
+    from_wall: 5
+    to_wall: north
+    along: 0.5
+    width: 256
+    height: 288
+    shape: arch
+    apex: 352
+  - id: open:gallery_well_3
+    from: room:gallery
+    to: room:well
+    from_wall: 5
+    to_wall: north
+    along: 0.7
+    width: 256
+    height: 288
+    shape: arch
+    apex: 352
+  - id: open:grounding_crawl
+    from: room:grounding
+    to: room:crawl
+    width: 192
+    height: 224
+  - id: open:grounding_well
+    from: room:grounding
+    to: room:well
+    width: 384
+    height: 320
+    shape: arch
+    apex: 384
+  - id: open:hatch_w0
+    from: room:hatch
+    to: room:w0
+    width: 320
+    height: 320
+  - id: open:r1a_e1
+    from: room:r1a
+    to: room:e1
+    width: 448
+    height: 352
+  - id: open:r1a_well
+    from: room:r1a
+    to: room:well
+    from_wall: 5
+    to_wall: south
+    width: 1024
+    height: 256
+    sill: 160
+  - id: open:r1b_w1
+    from: room:r1b
+    to: room:w1
+    width: 448
+    height: 352
+  - id: open:r1b_well
+    from: room:r1b
+    to: room:well
+    from_wall: 5
+    to_wall: north
+    width: 1024
+    height: 256
+    sill: 160
+  - id: open:r2a_e2
+    from: room:r2a
+    to: room:e2
+    width: 448
+    height: 352
+  - id: open:r2a_well
+    from: room:r2a
+    to: room:well
+    from_wall: 5
+    to_wall: south
+    width: 1024
+    height: 256
+    sill: 160
+  - id: open:r2b_w2
+    from: room:r2b
+    to: room:w2
+    width: 448
+    height: 352
+  - id: open:r2b_well
+    from: room:r2b
+    to: room:well
+    from_wall: 5
+    to_wall: north
+    width: 1024
+    height: 256
+    sill: 160
+  - id: open:r3a_e3
+    from: room:r3a
+    to: room:e3
+    width: 448
+    height: 352
+  - id: open:r3a_well
+    from: room:r3a
+    to: room:well
+    from_wall: 5
+    to_wall: south
+    width: 1024
+    height: 256
+    sill: 160
+  - id: open:r3b_w3
+    from: room:r3b
+    to: room:w3
+    width: 448
+    height: 352
+  - id: open:r3b_well
+    from: room:r3b
+    to: room:well
+    from_wall: 5
+    to_wall: north
+    width: 1024
+    height: 256
+    sill: 160
+  - id: open:r4a_e4
+    from: room:r4a
+    to: room:e4
+    width: 448
+    height: 352
+  - id: open:vestry_cache
+    from: room:vestry
+    to: room:cache
+    width: 192
+    height: 224
+  - id: open:w0_gallery
+    from: room:w0
+    to: room:gallery
+    width: 448
+    height: 320
+  - id: open:w0_r1a
+    from: room:w0
+    to: room:r1a
+    width: 448
+    height: 320
+  - id: open:w0_well
+    from: room:w0
+    to: room:well
+    width: 384
+    height: 352
+    shape: arch
+    apex: 416
+  - id: open:w1_breach
+    from: room:w1
+    to: room:breach
+    width: 320
+    height: 320
+  - id: open:w1_r2a
+    from: room:w1
+    to: room:r2a
+    width: 448
+    height: 352
+  - id: open:w1_well
+    from: room:w1
+    to: room:well
+    width: 512
+    height: 256
+    sill: 160
+  - id: open:w2_loft
+    from: room:w2
+    to: room:loft
+    width: 320
+    height: 352
+  - id: open:w2_r3a
+    from: room:w2
+    to: room:r3a
+    width: 448
+    height: 352
+  - id: open:w2_well
+    from: room:w2
+    to: room:well
+    width: 512
+    height: 256
+    sill: 160
+  - id: open:w3_r4a
+    from: room:w3
+    to: room:r4a
+    width: 448
+    height: 352
+  - id: open:w3_vestry
+    from: room:w3
+    to: room:vestry
+    width: 320
+    height: 320
+  - id: open:w3_well
+    from: room:w3
+    to: room:well
+    width: 512
+    height: 256
+    sill: 160

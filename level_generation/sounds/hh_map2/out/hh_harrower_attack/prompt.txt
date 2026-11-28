@@ -1,0 +1,6 @@
+A winged demon hunter shrieks and slashes twice with hooked blades, two fast metallic swishes. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 1

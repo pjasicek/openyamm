@@ -1,0 +1,386 @@
+format: 0
+variables: [in_anvil, col_n, col_w, col_e, col_s]
+events:
+  - id: evt:anvil_door
+    preset: door
+    source: door:anvil
+    title: Jaw door
+  - id: evt:anvil_enter
+    preset: script
+    source: plate:anvil_enter
+    trigger: step
+    condition: {not: {kills: {group: 40}}}
+    effects:
+      - set:
+          var:
+            map_var: in_anvil
+          value: 1
+    notes: "His greeting and the heal (H-74: 1 % per living column every 4 s, green arcs) are lane V-W's: world/behaviors/forgemaster.lua and Hesper.forgeHeal (hesper_crown.lua)."
+  - id: evt:arcs_e
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {not: {kills: {group: 43}}}
+    effects:
+      - lua: |-
+          evt.Beam("d08_arc_e_1", "openyamm:fx/arc_beam", 4057, -4552, 124, 4057, -4774, -66, 1.3)
+          evt.Beam("d08_arc_e_2", "openyamm:fx/arc_beam", 4057, -4472, 124, 4057, -4250, -66, 1.3)
+  - id: evt:arcs_n
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {not: {kills: {group: 41}}}
+    effects:
+      - lua: |-
+          evt.Beam("d08_arc_n_1", "openyamm:fx/arc_beam", 4473, -1288, 508, 4473, -1510, 318, 1.3)
+          evt.Beam("d08_arc_n_2", "openyamm:fx/arc_beam", 4473, -1208, 508, 4473, -986, 318, 1.3)
+  - id: evt:arcs_s
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {not: {kills: {group: 44}}}
+    effects:
+      - lua: |-
+          evt.Beam("d08_arc_s_1", "openyamm:fx/arc_beam", -3912, -9977, -644, -4134, -9977, -834, 1.3)
+          evt.Beam("d08_arc_s_2", "openyamm:fx/arc_beam", -3832, -9977, -644, -3610, -9977, -834, 1.3)
+  - id: evt:arcs_w
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {not: {kills: {group: 42}}}
+    effects:
+      - lua: |-
+          evt.Beam("d08_arc_w_1", "openyamm:fx/arc_beam", -4057, -4472, 124, -4057, -4250, -66, 1.3)
+          evt.Beam("d08_arc_w_2", "openyamm:fx/arc_beam", -4057, -4552, 124, -4057, -4774, -66, 1.3)
+  - id: evt:arm_e
+    preset: script
+    trigger: timer
+    every: 20
+    condition: {all: [{map_var: in_anvil}, {not: {kills: {group: 40}}}, {not: {kills: {group: 43}}}]}
+    effects:
+      - summon:
+          slot: 2
+          at: [0, -8500, -768]
+          count: 1
+          group: 46
+    notes: "The forge answers: each living column sends a Lancer through the jaw door."
+  - id: evt:arm_n
+    preset: script
+    trigger: timer
+    every: 20
+    condition: {all: [{map_var: in_anvil}, {not: {kills: {group: 40}}}, {not: {kills: {group: 41}}}]}
+    effects:
+      - summon:
+          slot: 2
+          at: [0, -8500, -768]
+          count: 1
+          group: 46
+    notes: "The forge answers: each living column sends a Lancer through the jaw door."
+  - id: evt:arm_s
+    preset: script
+    trigger: timer
+    every: 20
+    condition: {all: [{map_var: in_anvil}, {not: {kills: {group: 40}}}, {not: {kills: {group: 44}}}]}
+    effects:
+      - summon:
+          slot: 2
+          at: [0, -8500, -768]
+          count: 1
+          group: 46
+    notes: "The forge answers: each living column sends a Lancer through the jaw door."
+  - id: evt:arm_w
+    preset: script
+    trigger: timer
+    every: 20
+    condition: {all: [{map_var: in_anvil}, {not: {kills: {group: 40}}}, {not: {kills: {group: 42}}}]}
+    effects:
+      - summon:
+          slot: 2
+          at: [0, -8500, -768]
+          count: 1
+          group: 46
+    notes: "The forge answers: each living column sends a Lancer through the jaw door."
+  - id: evt:arrive
+    preset: text
+    trigger: load
+    once: true
+    text: "The Hellforge. The rock itself is hot, and somewhere below, hammers fall."
+  - id: evt:bay_e_door
+    preset: door
+    source: door:bay_e
+    title: Iron door
+  - id: evt:bay_s_door
+    preset: door
+    source: door:bay_s
+    title: Iron door
+  - id: evt:bay_w_door
+    preset: door
+    source: door:bay_w
+    title: Iron door
+  - id: evt:black_pool
+    preset: script
+    source: deco:pool_black
+    effects:
+      - lua: "Hesper.drinkFont('black_pool', 50, 3, 49)"
+    notes: "Hive Sight and a wave from the pool (slot 3, group 49), once a day."
+  - id: evt:bulwark_wake
+    preset: script
+    source: plate:bulwark
+    trigger: step
+    once: true
+    effects:
+      - text: The gantry releases its machine.
+      - lua: evt.WakeGroup(45)
+  - id: evt:cask_armoury
+    preset: script
+    source: deco:cask_armoury
+    effects:
+      - lua: "Hesper.drinkCask('might', 0)"
+  - id: evt:cask_quench
+    preset: script
+    source: deco:cask_quench
+    effects:
+      - lua: "Hesper.drinkCask('endurance', 1)"
+  - id: evt:cask_reject
+    preset: script
+    source: deco:cask_reject
+    effects:
+      - lua: "Hesper.drinkCask('accuracy', 2)"
+  - id: evt:cask_soot
+    preset: script
+    source: deco:cask_soot
+    effects:
+      - lua: "Hesper.drinkCask('speed', 3)"
+  - id: evt:chest_armoury
+    preset: chest
+    source: chest:armoury
+    title: Chest
+  - id: evt:chest_ore_store
+    preset: chest
+    source: chest:ore_store
+    title: Chest
+  - id: evt:chest_reject
+    preset: chest
+    source: chest:reject
+    title: Chest
+  - id: evt:chest_slag
+    preset: chest
+    source: chest:slag
+    title: Chest
+  - id: evt:chest_soot
+    preset: chest
+    source: chest:soot
+    title: Chest
+  - id: evt:chest_vault_cage
+    preset: chest
+    source: chest:vault_cage
+    title: Chest
+  - id: evt:chest_vault_coffer
+    preset: chest
+    source: chest:vault_coffer
+    title: Chest
+  - id: evt:column_e_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 43}}
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: col_e
+          value: 1
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - hide: platform:arcs_e
+      - lua: |-
+          evt.StopBeam("d08_arc_e_1")
+          evt.StopBeam("d08_arc_e_2")
+      - lights_off: [light:column_e, light:plinth_e, light:trench_e, light:cable_ea, light:cable_eb]
+      - lua: |-
+          local n = 0
+          for _, dead in ipairs({IsAtLeast(MapVar("col_n"), 1), IsAtLeast(MapVar("col_w"), 1), IsAtLeast(MapVar("col_e"), 1), IsAtLeast(MapVar("col_s"), 1)}) do
+              if dead then n = n + 1 end
+          end
+          Hesper.say(tr("A capacitor column bursts. Far off, one of the Forgemaster's cables goes dark. ({count} of 4)", {count = n}))
+  - id: evt:column_n_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 41}}
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: col_n
+          value: 1
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - hide: platform:arcs_n
+      - lua: |-
+          evt.StopBeam("d08_arc_n_1")
+          evt.StopBeam("d08_arc_n_2")
+      - lights_off: [light:column_n, light:plinth_n, light:trench_n, light:cable_na, light:cable_nb]
+      - lua: |-
+          local n = 0
+          for _, dead in ipairs({IsAtLeast(MapVar("col_n"), 1), IsAtLeast(MapVar("col_w"), 1), IsAtLeast(MapVar("col_e"), 1), IsAtLeast(MapVar("col_s"), 1)}) do
+              if dead then n = n + 1 end
+          end
+          Hesper.say(tr("A capacitor column bursts. Far off, one of the Forgemaster's cables goes dark. ({count} of 4)", {count = n}))
+  - id: evt:column_s_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 44}}
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: col_s
+          value: 1
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - hide: platform:arcs_s
+      - lua: |-
+          evt.StopBeam("d08_arc_s_1")
+          evt.StopBeam("d08_arc_s_2")
+      - lights_off: [light:column_s, light:plinth_s, light:trench_s, light:cable_sa, light:cable_sb]
+      - lua: |-
+          local n = 0
+          for _, dead in ipairs({IsAtLeast(MapVar("col_n"), 1), IsAtLeast(MapVar("col_w"), 1), IsAtLeast(MapVar("col_e"), 1), IsAtLeast(MapVar("col_s"), 1)}) do
+              if dead then n = n + 1 end
+          end
+          Hesper.say(tr("A capacitor column bursts. Far off, one of the Forgemaster's cables goes dark. ({count} of 4)", {count = n}))
+  - id: evt:column_w_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 42}}
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: col_w
+          value: 1
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - hide: platform:arcs_w
+      - lua: |-
+          evt.StopBeam("d08_arc_w_1")
+          evt.StopBeam("d08_arc_w_2")
+      - lights_off: [light:column_w, light:plinth_w, light:trench_w, light:cable_wa, light:cable_wb]
+      - lua: |-
+          local n = 0
+          for _, dead in ipairs({IsAtLeast(MapVar("col_n"), 1), IsAtLeast(MapVar("col_w"), 1), IsAtLeast(MapVar("col_e"), 1), IsAtLeast(MapVar("col_s"), 1)}) do
+              if dead then n = n + 1 end
+          end
+          Hesper.say(tr("A capacitor column bursts. Far off, one of the Forgemaster's cables goes dark. ({count} of 4)", {count = n}))
+  - id: evt:conduit_door
+    preset: door
+    source: door:conduit_n
+    title: Iron door
+  - id: evt:exit
+    preset: exit
+    source: exit:door
+    title: Vharakesh
+  - id: evt:forge_lift
+    preset: script
+    source: plate:forge_lift
+    trigger: step
+    condition: {kills: {group: 40}}
+    effects:
+      - text: The forge lift carries you up through the rock to the Gate of Horns.
+      - teleport:
+          to: [0, -300, 0]
+          direction: 90
+  - id: evt:forge_starved
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {all: [{kills: {group: 41}}, {kills: {group: 42}}, {kills: {group: 43}}, {kills: {group: 44}}]}
+    once: true
+    effects:
+      - text: The last cable goes dark. Nothing mends the Forgemaster now.
+  - id: evt:forgemaster_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 40}}
+    opens: [door:vault]
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: in_anvil
+          value: 0
+      - shake:
+          strength: 0.9
+          seconds: 1.5
+      - lights_off: light:forge
+      - lights_on: light:forge_embers
+      - text: The Forgemaster falls. The forge-lock on the vault falls open.
+    notes: "Lane V-W's kill hook completes Bank the Forge, sets d08_cleared and pays the Kreegan weapon."
+  - id: evt:hammers
+    preset: switch
+    trigger: timer
+    every: 5
+    opens: [mover:hammer_1, mover:hammer_2, mover:hammer_3, mover:hammer_4, mover:hammer_5, mover:hammer_6]
+  - id: evt:rack_1
+    preset: text
+    source: platform:rack_1
+    title: Rack
+    condition: {kills: {group: 40}}
+    locked_text: The racks are sealed with forge-locks. Only the Forgemaster carries the key.
+    text: "The forge-locks hang open; the best blade is already in your hands."
+    window: false
+  - id: evt:rack_2
+    preset: text
+    source: platform:rack_2
+    title: Rack
+    condition: {kills: {group: 40}}
+    locked_text: The racks are sealed with forge-locks. Only the Forgemaster carries the key.
+    text: "The forge-locks hang open; the best blade is already in your hands."
+    window: false
+  - id: evt:rack_3
+    preset: text
+    source: platform:rack_3
+    title: Rack
+    condition: {kills: {group: 40}}
+    locked_text: The racks are sealed with forge-locks. Only the Forgemaster carries the key.
+    text: "The forge-locks hang open; the best blade is already in your hands."
+    window: false
+  - id: evt:rack_4
+    preset: text
+    source: platform:rack_4
+    title: Rack
+    condition: {kills: {group: 40}}
+    locked_text: The racks are sealed with forge-locks. Only the Forgemaster carries the key.
+    text: "The forge-locks hang open; the best blade is already in your hands."
+    window: false
+  - id: evt:rack_5
+    preset: text
+    source: platform:rack_5
+    title: Rack
+    condition: {kills: {group: 40}}
+    locked_text: The racks are sealed with forge-locks. Only the Forgemaster carries the key.
+    text: "The forge-locks hang open; the best blade is already in your hands."
+    window: false
+  - id: evt:reject_door
+    preset: door
+    source: door:reject
+    title: Target board
+  - id: evt:soot_door
+    preset: door
+    source: door:soot
+    title: Soot-black leaf
+  - id: evt:vault
+    preset: door
+    source: door:vault
+    title: Iron shutter
+    condition: {kills: {group: 40}}
+    locked_text: A forge-locked shutter. The lock glows with the Forgemaster's mark.
+    action: open

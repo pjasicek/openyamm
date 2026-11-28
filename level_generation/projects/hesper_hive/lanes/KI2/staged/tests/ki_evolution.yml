@@ -1,0 +1,144 @@
+# KI2 update (H-91): two stages, II at 250 kills (was 120 / 400); Implants 4 at Normal (no masteries); 11404 is the Mana Gland, its max SP share 4 + 0.4/lvl at I and 8 + 0.8/lvl at II (was the Rage Gland's Might x 1.5).
+# Lane KI: evolving implants (DECISIONS H-83). Party kills count 1 for every implant in an open socket of a living
+# member; a Hesper boss counts 10 (hesper_common.lua adds 9 through evt.CreditImplantKills); at 250 kills a Mana Gland
+# reaches stage II and its share doubles; the count and stage survive a save and load.
+id: hesper.ki_evolution
+title: Hesper implants evolve with the party's kills
+world: mm6
+mode: faithful
+tags: [hesper, ki]
+steps:
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Grafted, class: Cleric, level: 40, personality: 60,
+             skills: [{name: Implants, level: 4, mastery: 1}], equipment: {}}
+          - {name: Plain, class: Knight, level: 40, skills: [], equipment: {}}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        evt.ForPlayer(0); SetValue(CurrentSpellPoints, 1000000)
+        evt.SetGlobalVar("ki_sp", read(CurrentSpellPoints, 0))
+        assert(evt.GetGlobalVar("ki_sp", 0) > 50, "the Cleric has SP")
+  - grant_item: {item_id: 11404, member_index: 0}
+  - fit_implant: {item_id: 11404, member_index: 0, socket: cardiac}
+  - set_pose: {map: hh_cinder.odm, x: 0, y: -8192, z: 416, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000, min: 0}
+  # The cleared monsters' deaths are the party's kills too, counted as the world next runs.
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        local function f32(x) return (string.unpack("f", string.pack("f", x))) end
+        local function pct(base, per, level) return f32(f32(base) + f32(f32(per) * math.min(level, 50))) end
+        local function share(total, percent) return math.floor(total * percent / 100 + 1e-6) end
+        local base = evt.GetGlobalVar("ki_sp", 0)
+        local kills, stage = evt.ImplantKills(0, "cardiac")
+        assert(kills < 247 and stage == 1, "stage I before: " .. kills)
+        evt.ForPlayer(0); SetValue(CurrentSpellPoints, 1000000)
+        assert(read(CurrentSpellPoints, 0) == base + share(base, pct(4, 0.4, 4)), "Mana Gland I at Implants 4")
+        -- Most of the way by script; the last kills are real ones.
+        evt.CreditImplantKills(247 - kills)
+        kills, stage = evt.ImplantKills(0, "cardiac")
+        assert(kills == 247 and stage == 1, "247 kills, still stage I")
+  - lua_event:
+      world_common: true
+      source: |
+        local x, y = evt.GetPartyPosition()
+        local placed = evt.SummonMonstersById{monster = 10060, x = x + 300, y = y, z = evt.FloorHeight(x + 300, y),
+                                              count = 1, group = 91, hostile = true}
+        assert(placed == 1, "summoned 10060")
+  - damage_actor: {actor_index: last, amount: 100000}
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      world_common: true
+      source: |
+        local kills, stage = evt.ImplantKills(0, "cardiac")
+        assert(kills == 248, "a party kill counts 1: " .. kills)
+  - lua_event:
+      world_common: true
+      source: |
+        local x, y = evt.GetPartyPosition()
+        local placed = evt.SummonMonstersById{monster = 10060, x = x + 300, y = y, z = evt.FloorHeight(x + 300, y),
+                                              count = 1, group = 91, hostile = true}
+        assert(placed == 1, "summoned 10060")
+  - damage_actor: {actor_index: last, amount: 100000}
+  - lua_event:
+      world_common: true
+      source: |
+        local x, y = evt.GetPartyPosition()
+        local placed = evt.SummonMonstersById{monster = 10060, x = x + 300, y = y, z = evt.FloorHeight(x + 300, y),
+                                              count = 1, group = 91, hostile = true}
+        assert(placed == 1, "summoned 10060")
+  - damage_actor: {actor_index: last, amount: 100000}
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        local function f32(x) return (string.unpack("f", string.pack("f", x))) end
+        local function pct(base, per, level) return f32(f32(base) + f32(f32(per) * math.min(level, 50))) end
+        local function share(total, percent) return math.floor(total * percent / 100 + 1e-6) end
+        local base = evt.GetGlobalVar("ki_sp", 0)
+        local kills, stage = evt.ImplantKills(0, "cardiac")
+        assert(kills == 250 and stage == 2, "250 kills: stage II, got " .. kills .. " / " .. stage)
+        -- Stage II at Implants 4: 8 + 0.8 x 4 = 11.2 % instead of 5.6 %.
+        evt.ForPlayer(0); SetValue(CurrentSpellPoints, 1000000)
+        local sp = read(CurrentSpellPoints, 0)
+        assert(sp == base + share(base, pct(8, 0.8, 4)), "Mana Gland II: " .. sp .. ", wanted " .. base + share(base, pct(8, 0.8, 4)))
+  # A Hesper boss counts 10.
+  - lua_event:
+      world_common: true
+      source: |
+        local x, y = evt.GetPartyPosition()
+        local placed = evt.SummonMonstersById{monster = 10019, x = x + 300, y = y, z = evt.FloorHeight(x + 300, y),
+                                              count = 1, group = 91, hostile = true}
+        assert(placed == 1, "summoned 10019")
+  - damage_actor: {actor_index: last, amount: 1000000}
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      world_common: true
+      source: |
+        local kills = evt.ImplantKills(0, "cardiac")
+        assert(kills == 260, "a boss counts 10: " .. kills)
+  - save_game: {name: ki_evolution}
+  - load_game: {name: ki_evolution}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        local function f32(x) return (string.unpack("f", string.pack("f", x))) end
+        local function pct(base, per, level) return f32(f32(base) + f32(f32(per) * math.min(level, 50))) end
+        local function share(total, percent) return math.floor(total * percent / 100 + 1e-6) end
+        local base = evt.GetGlobalVar("ki_sp", 0)
+        local kills, stage = evt.ImplantKills(0, "cardiac")
+        assert(kills == 260 and stage == 2, "kills and stage after a load: " .. kills .. " / " .. stage)
+        evt.ForPlayer(0); SetValue(CurrentSpellPoints, 1000000)
+        assert(read(CurrentSpellPoints, 0) == base + share(base, pct(8, 0.8, 4)), "stage II SP after a load")

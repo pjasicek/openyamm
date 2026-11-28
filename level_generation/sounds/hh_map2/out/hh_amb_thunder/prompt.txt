@@ -1,0 +1,6 @@
+Inside a tall stone and metal tower during a violent electrical storm. Wind howls through narrow slits; heavy thunder rolls outside, muffled by thick walls, the floor trembling; a faint electric crackle high above. Continuous seamless environment loop. No music, no voices.
+
+kind: sfx
+duration: 15
+loop: true
+variants: 1

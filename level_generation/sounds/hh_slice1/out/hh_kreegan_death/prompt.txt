@@ -1,0 +1,6 @@
+A low rasping roar collapses into a final hard clatter of chitin plates. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 1

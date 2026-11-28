@@ -1,0 +1,2 @@
+hive_ship_glow.glb: {'tiled_rect': 0, 'tiled_free': 0, 'pictures': 0}
+partial tiles / cut pictures: 0

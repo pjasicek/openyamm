@@ -1,0 +1,69 @@
+# Lane K9 (Kreegfall look round 2): larger copies of lane M's installed kit models for Kreegfall's landmarks, so the
+# props reach the K2 paintings' proportions. Same models and collision; the binding's height scales the model.
+decorations:
+  - name: hh_rib_arch_giant        # the Leviathan fossil's ribs, arching over the Ichor Mere's north shore
+    model: worlds/hesper/models/hh_rib_arch.glb
+    height: 1600
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_rib_arch.gltf
+    row: {hint: Leviathan rib, radius: 0, height: 1600}
+  - name: hh_rib_arch_large        # the Rib Forest's ribs and Ashjaw's den
+    model: worlds/hesper/models/hh_rib_arch.glb
+    height: 1200
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_rib_arch.gltf
+    row: {hint: Rib of an eaten beast, radius: 0, height: 1200}
+  - name: hh_crashed_pod_giant     # the Fallen Pod, filling its crater
+    model: worlds/hesper/models/hh_crashed_pod.glb
+    height: 2700
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_crashed_pod.gltf
+    collision_scatter: true
+    row: {hint: The Fallen Pod, radius: 0, height: 2000, light: {radius: 3200, color: [255, 113, 46]}}
+  - name: hh_glass_spire_tall      # Glassfall's great shards
+    model: worlds/hesper/models/hh_glass_spire.glb
+    height: 1700
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_glass_spire.gltf
+    collision_scatter: true
+    row: {hint: Black glass spire, radius: 0, height: 1700}
+  - name: hh_beast_skull_large     # bones of the eaten beasts round the landmarks
+    model: worlds/hesper/models/hh_beast_skull.glb
+    height: 700
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_beast_skull.gltf
+    collision_scatter: true
+    row: {hint: Giant beast skull, radius: 0, height: 700}
+  - name: hh_fire_bowl_bright      # a brazier that lights a landmark's door or focal point
+    model: worlds/hesper/models/hh_horn_fire_bowl.glb
+    height: 240
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_horn_fire_bowl.gltf
+    row: {hint: Horn brazier, radius: 0, height: 240, light: {radius: 1400, color: [255, 130, 45]}}
+  - name: hh_crucible_chimney_tall # Ashgate's chimney beside K8's furnace (solid about 1,800; the rest is smoke)
+    model: worlds/hesper/models/hh_crucible_chimney.glb
+    height: 2700
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_crucible_chimney.gltf
+    row: {hint: Crucible chimney, radius: 0, height: 1800, light: {radius: 1200, color: [255, 130, 40]}}
+  - name: hh_rib_arch_h900         # the Leviathan's ribs graded along its spine (round 4): tail and neck
+    model: worlds/hesper/models/hh_rib_arch.glb
+    height: 900
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_rib_arch.gltf
+    row: {hint: Leviathan rib, radius: 0, height: 900}
+  - name: hh_rib_arch_h2000        # the Leviathan's ribs graded along its spine: mid-body
+    model: worlds/hesper/models/hh_rib_arch.glb
+    height: 2000
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_rib_arch.gltf
+    row: {hint: Leviathan rib, radius: 0, height: 2000}

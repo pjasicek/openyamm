@@ -1,0 +1,237 @@
+# Seams D10 keeps on purpose (tests/seams_blv.py, lane KT; lane V-D1). Each is a piece whose size is set by what it is
+# (an octagon, a slope, a block of the plan), or an edge a room of the plan's width cannot put on the grid at both ends.
+- room: room:well
+  texture: hh_alloytr
+  check: ends
+  why: the coil's deck platters and foot are octagons and a 16-gon round the column (sides 343 and 200); their trim
+    edges are one course high and run once round, so each side ends where the octagon turns
+- room: room:well
+  texture: hh_horn
+  check: ends
+  why: the Kreegan's horn struts out of the coil, raking beams 48 across (a slope has no whole-tile ends)
+- room: room:well
+  texture: hh_alloywl
+  check: ends
+  why: the well's 1,024 Ancient band is cut by the balcony and turret windows and the three gallery arches; the cuts
+    are the openings' jambs (the courses run on through them), and the coil's octagonal drums turn at their corners
+- room: room:well
+  texture: hh_chitpan
+  check: ends
+  why: the chitin above 2,208 cut by the upper windows' jambs, and the coil's chitin drums turning at their corners
+- room: room:well
+  texture: hh_wariron
+  check: ends
+  why: the 160 iron foot under the base arches (its height is the windows' sill, H-55)
+- room: room:well
+  texture: hh_graft
+  check: ends
+  why: the graft band cut by the turn-2 windows' jambs
+- room: room:well
+  texture: hh_alovgwl
+  check: ends
+  why: the overgrown band cut by the Bulkhead Landing's window jamb
+- room: room:bank
+  texture: hh_alloytr
+  check: ends
+  why: the hive_bays frames of the plan's 1,792 x 896 bank (bays of 341 and 682 between piers)
+- room: room:bank
+  texture: hh_wariron
+  check: ends
+  why: the dead capacitors, blocks 256 x 128 (their 128 ends) and the pier bases
+- room: room:relay
+  texture: hh_alloyfl
+  check: ends
+  why: the relay dome's ribs, raking beams up an octagonal cone
+- room: room:relay
+  texture: hh_alloytr
+  check: ends
+  why: the relay room is an octagon of the plan (sides 539); its trim courses turn at each corner
+- room: room:relay
+  texture: hh_alloywl
+  check: ends
+  why: octagon sides of 539 between the lamp panels and the bays
+- room: room:crown
+  texture: hh_chitpan
+  check: ends
+  why: the crown's parapet and the horn spines' plates; the plan's crown outline has sides of 576, 160, 544 and two
+    raking sides
+- room: room:crown
+  texture: hh_alloytr
+  check: ends
+  why: the coil tip's octagonal pedestal under the Ward cage (sides 392)
+- room: room:balcony
+  texture: hh_chitpan
+  check: ends
+  why: the balcony's parapet (896 square, the plan's) and the lightning rods' horn plates
+- room: room:r1a
+  check: ends
+  why: the climbing legs of the ramp (each wall rakes from one floor to the next; whole-height strips meet the corner
+    mitre), and the slits cutting the course every 512
+- room: room:r1b
+  check: ends
+  why: as room:r1a
+- room: room:r2a
+  check: ends
+  why: as room:r1a
+- room: room:r2b
+  check: ends
+  why: as room:r1a
+- room: room:r3a
+  check: ends
+  why: as room:r1a, and the bone horns on the parapet
+- room: room:r3b
+  check: ends
+  why: as room:r3a
+- room: room:r4a
+  check: ends
+  why: as room:r3a, with the crown ramp's wide slits
+- room: room:hatch
+  check: ends
+  why: the hatch's angled exit wall (632, the plan's) and the hive_bays frames of a 1,024 x 896 room with a chamfer
+- room: room:gallery
+  check: ends
+  why: the machine gallery is a path room round two corners (mitred ends) under the first north ramp
+- room: room:coolant
+  texture: hh_alloywl
+  check: ends
+  why: the ichor tank's alloy rims round the two pools (the plan's 768 x 416), one course deep
+- room: room:breach
+  texture: hh_wariron
+  check: ends
+  why: the torn hull plates lying on the floor (free shapes)
+- room: room:grounding
+  texture: hh_wariron
+  check: ends
+  why: the grounding bus trench's iron edge (448 x 192)
+- room: room:vestry
+  texture: hh_chitpan
+  check: ends
+  why: the rib vault's raking sides over the plan's 1,024 x 896 vestry
+- room: room:w0
+  check: ends
+  why: the landings are 512 x 640 (the plan's spiral, the ramps' ends 512, the well's side 640); the 640 walls are
+    two and a half tiles between two ramp mouths
+- room: room:w1
+  check: ends
+  why: as room:w0
+- room: room:w2
+  check: ends
+  why: as room:w0
+- room: room:w3
+  check: ends
+  why: as room:w0
+- room: room:e2
+  check: ends
+  why: as room:w0
+- room: room:e4
+  check: ends
+  why: as room:w0
+- room: room:bank
+  texture: hh_alloywl
+  check: ends
+  why: the bank's south wall between the gallery's hatch and the corner (the plan's 1,792 wall, a 320 hatch)
+- room: room:breach
+  texture: hh_alovgwl
+  check: ends
+  why: the overgrown band of the plan's 1,152 x 1,152 breach between the landing's opening and the corner
+- room: room:cache
+  texture: hh_chitpan
+  check: ends
+  why: the secret cache is 480 x 512 (the plan's), behind a 192 leaf
+- room: room:well
+  check: joins
+  why: the band lines meet the windows' jambs (the courses are laid on the windows' feet, H-55 sill 160)
+- room: room:r4a
+  check: joins
+  why: the storm slits (sky faces, hh_glascl is never drawn) against the wall course
+- room: room:r3a
+  check: joins
+  why: the climbing legs' calm-flesh strip against the chitin wall at the leg's corner mitre
+- room: room:r3b
+  check: joins
+  why: as room:r3a
+- room: room:r4a
+  texture: hh_chitpan
+  check: joins
+  why: as room:r3a
+- room: room:r1a
+  check: joins
+  why: as room:r3a (iron strip on the alloy leg)
+- room: room:r1b
+  check: joins
+  why: as room:r1a
+- room: room:r2a
+  check: joins
+  why: as room:r3a (graft strip on the overgrown alloy leg)
+- room: room:r2b
+  check: joins
+  why: as room:r2a
+- room: room:breach
+  check: joins
+  why: kit.hive_bays' graft panels in the plan's 1,152 room (bays of the room's width between piers)
+- room: room:coolant
+  check: joins
+  why: as room:breach
+- room: room:bank
+  check: joins
+  why: kit.hive_bays' deck and iron panels in the plan's 1,792 x 896 room
+- room: room:relay
+  check: joins
+  why: kit.hive_bays' deck panels on the octagon's 539 sides round the lamp panels
+- room: room:hatch
+  check: joins
+  why: kit.hive_bays' panels in the plan's chamfered 1,024 x 896 hatch room
+- room: room:gallery
+  check: joins
+  why: the machine gallery is a path room round two corners; its rock foot, window band and iron wall meet the alloy
+    plates and each other at the mitred corners (a mitre has no whole-tile end)
+- room: room:grounding
+  check: ends
+  why: the grounding room is a 512 x 640 landing-sized room (the plan's); its trim courses run wall to wall
+- room: room:grounding
+  check: joins
+  why: as its ends, the window band against the iron bays at the arch's and the hatch's jambs
+- room: room:e1
+  check: ends
+  why: as room:w0 (a 512 x 640 landing), its trim courses wall to wall
+- room: room:e1
+  check: joins
+  why: the iron bay panel against the alloy wall beside the turret window
+- room: room:w0
+  check: joins
+  why: as room:e1
+- room: room:crawl
+  check: ends
+  why: the secret crawl is 512 x 512 x 320 (the plan's); its band and frieze run wall to wall
+- room: room:relay
+  texture: hh_alwin
+  check: ends
+  why: the relay octagon's window band, one course, turns at each 539 side
+- room: room:bank
+  texture: hh_alwin
+  check: ends
+  why: the bank's window band between the plan's 1,792 and 896 walls' openings
+- room: room:bank
+  texture: hh_alovgwl
+  check: ends
+  why: hive_bays' overgrown panels, bays of the room's width between piers
+- room: room:coolant
+  texture: hh_alovgwl
+  check: ends
+  why: the tank's overgrown band and rims (the plan's 1,152 x 1,280 room)
+- room: room:crown
+  texture: hh_coiltr
+  check: ends
+  why: the coil tip's octagonal pedestal (sides 392) under the Ward cage, one course of V-T's coil trim running once
+    round; each side ends where the octagon turns
+- room: room:well
+  texture: hh_coiltr
+  check: ends
+  why: V-T's coil trim round the coil's foot (a 16-gon, sides 200) and the deck platters' rims (octagons, sides 343);
+    each rim runs once round and turns at the corners
+- room: room:relay
+  texture: hh_alovgwl
+  check: ends
+  why: 'the overgrown alloy panels round the lamp panels on the relay octagon''s diagonal sides end half a tile
+    (128) up under the window band''s alloy trim; judged in VD3''s close-ups (VD3/seams/d10/sheet-2-1: E-1_relay_38-42):
+    the trim covers the line, the lamp stays whole, no step'

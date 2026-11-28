@@ -1,0 +1,2 @@
+hh_vault_iris.glb: {'tiled_rect': 0, 'tiled_free': 0, 'pictures': 2}
+partial tiles / cut pictures: 0

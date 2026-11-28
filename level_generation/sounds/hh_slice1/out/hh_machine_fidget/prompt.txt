@@ -1,0 +1,6 @@
+Old hydraulic pump twitches and clicks in a wet organic housing. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.4
+loop: false
+variants: 1

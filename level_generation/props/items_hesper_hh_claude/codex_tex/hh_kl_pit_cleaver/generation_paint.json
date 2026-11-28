@@ -1,0 +1,20 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrective pass on a game-model paint and material-mask orthographic atlas\n\nImage 1 is the first generated atlas and the edit target. Image 2 is the immutable exact silhouette/layout guide. Images 3 and 4 remain the approved material/detail and color references.\n\nCORRECT ONLY THE FAILED SILHOUETTE CONTAINMENT. Preserve image 1's upper painted rows wherever they overlap image 2's exact grey silhouettes, but make the alpha boundary and every internal opening match image 2 exactly. In rows 3-4, remove every red/yellow/green/black speck, fringe, smear, noise pixel, or paint outside the exact five grey silhouettes from image 2. All pixels outside those silhouettes must be fully transparent, including all axe-head holes and the empty cells. Do not enlarge or shift any object.\n\nRebuild the rows 3-4 material masks cleanly within the exact silhouettes from image 2: every silhouette pixel receives exactly one FLAT pure color with hard category boundaries: #FFFF00 for matte non-metal solids including chitin, bone, horn and sinew; #FF0000 for metal including bronze; #000000 for gemstone/crystal/glass/enamel; #00FF00 only for leather/fur if present. No shading, texture, gradients, glow, outline, soft brush, halos, antialias color blends, or stray pixels. Keep the exact original 1536x2048 transparent 3:4 canvas and the exact 3-column by 4-row layout. No text, ground, shadows, borders, or watermark.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "d3855a5f02827559711a6746cba988bd47736b4c1cc7ca418b1a0c2e70e8d626"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "fb9af1fa1e14702ab6cfce3d8d4e7f54166a0d7de82ff9268fd3204ca8f343b3"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "011af1204910f24ee5431723888e87dbd3a7544b21a5ea3bf2f73dcc41020c7c"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed3-1658-7942-a3ee-d9b9f15110da/exec-c2855225-5e82-4516-9fb6-78af78d6b0bc.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [1086, 1448]
+}

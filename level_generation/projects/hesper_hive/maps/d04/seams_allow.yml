@@ -1,0 +1,225 @@
+# Seams this map keeps on purpose (tests/seams_blv.py, lane KT). Entries with a class were written by
+# output/hesper_hive/KTdev/allow.py from the judged spot classes; `at` lists the reported corners.
+- room: room:canal
+  texture: hh_chitpan
+  check: ends
+  class: vault
+  why: 'raised vault sides above the eye: plates cut by the vault''s own slanting sides, no step (judged in the spot close-ups)'
+  at:
+  - [-101, -544, 512]
+  - [101, -96, 512]
+- room: room:cells
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [-1832, 1504, -256]
+  - [-1848, 1504, -32]
+- room: room:den
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [959, 3711, -384]
+- room: room:gallery
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [-697, 1337, -224]
+  - [-551, 1191, -224]
+  - [-345, 1191, -224]
+  - [-272, 1264, -224]
+  - [-537, 1223, -224]
+  - [-665, 1351, -224]
+  - [-665, 1529, -224]
+  - [-601, 1593, -224]
+  - [-199, 1543, -224]
+  - [-345, 1689, -224]
+  - [-551, 1689, -224]
+  - [-359, 1657, -224]
+  - [-231, 1529, -224]
+  - [-231, 1351, -224]
+  - [199, 1543, -224]
+  - [199, 1337, -224]
+  - [345, 1191, -224]
+  - [551, 1191, -224]
+  - [537, 1223, -224]
+  - [359, 1223, -224]
+  - [231, 1351, -224]
+  - [231, 1529, -224]
+  - [697, 1543, -224]
+  - [551, 1689, -224]
+  - [345, 1689, -224]
+  - [537, 1657, -224]
+  - [665, 1529, -224]
+  - [665, 1351, -224]
+  - [-697, 2215, -224]
+  - [-697, 2009, -224]
+  - [-551, 1863, -224]
+  - [-345, 1863, -224]
+  - [-272, 1936, -224]
+  - [-359, 1895, -224]
+  - [-537, 1895, -224]
+  - [-665, 2023, -224]
+  - [-665, 2201, -224]
+  - [-601, 2265, -224]
+  - [-199, 2215, -224]
+  - [-345, 2361, -224]
+  - [-551, 2361, -224]
+  - [-359, 2329, -224]
+  - [-231, 2201, -224]
+  - [-231, 2023, -224]
+  - [199, 2215, -224]
+  - [199, 2009, -224]
+  - [345, 1863, -224]
+  - [551, 1863, -224]
+  - [537, 1895, -224]
+  - [359, 1895, -224]
+  - [231, 2023, -224]
+  - [231, 2201, -224]
+  - [697, 2215, -224]
+  - [551, 2361, -224]
+  - [345, 2361, -224]
+  - [537, 2329, -224]
+  - [665, 2201, -224]
+  - [665, 2023, -224]
+  - [864, 2372, -64]
+  - [-664, 2396, -64]
+- room: room:gallery
+  texture: hh_chitpan
+  check: ends
+  class: vault
+  why: 'raised vault sides above the eye: plates cut by the vault''s own slanting sides, no step (judged in the spot close-ups)'
+  at:
+  - [-221, 1248, 736]
+  - [221, 2464, 736]
+- room: room:lesser_pit
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-927, 3711, -512]
+  - [-128, 2656, -512]
+- room: room:mother_pit
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [488, 7085, -32]
+  - [178, 7262, -32]
+  - [-178, 7262, -32]
+  - [-488, 7085, -32]
+  - [-665, 6775, -32]
+  - [-452, 7049, -32]
+  - [-166, 7214, -32]
+  - [166, 7214, -32]
+  - [452, 7049, -32]
+  - [617, 6763, -32]
+  - [-488, 6109, -32]
+  - [-178, 5932, -32]
+  - [178, 5932, -32]
+  - [488, 6109, -32]
+  - [665, 6419, -32]
+  - [452, 6145, -32]
+  - [166, 5980, -32]
+  - [-166, 5980, -32]
+  - [-452, 6145, -32]
+  - [-617, 6431, -32]
+  - [384, 7790, -48]
+  - [250, 7848, -48]
+  - [-250, 7848, -48]
+  - [-384, 7790, -48]
+  - [-384, 7480, -48]
+  - [320, 7560, 0]
+  - [320, 7818, 0]
+  - [-320, 7560, 0]
+- room: room:mother_pit
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-128, 5342, 32]
+  - [-250, 7850, 0]
+- room: room:ramp
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [1552, 2016, -256]
+  - [1888, 2048, -262]
+  - [1888, 2305, -313]
+  - [1888, 2563, -365]
+  - [1888, 2820, -416]
+  - [1888, 3078, -467]
+  - [1504, 3014, -455]
+  - [1504, 2756, -403]
+  - [1504, 2499, -352]
+  - [1504, 2241, -301]
+  - [1504, 2016, -256]
+- room: room:slime_stair
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-1776, 2016, -288]
+- room: room:stair
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [160, 33, 0]
+  - [176, 33, -16]
+  - [176, 1055, -240]
+  - [160, 33, 16]
+- room: room:stair
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [160, 33, 0]
+  - [-223, 33, 0]
+  - [223, 33, -16]
+- room: room:gallery
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'lane SP (2026-11-27): the egg pits'' rims, opened for their flights: each rim side of the 8-gon starts at its own
+    corner, part plates at the gap, no step'
+  at:
+  - [-697, 1543, -224]
+  - [-204, 1333, -224]
+  - [-359, 1223, -224]
+  - [-537, 1657, -224]
+  - [-226, 1525, -224]
+  - [697, 1337, -224]
+  - [204, 1547, -224]
+  - [359, 1657, -224]
+  - [226, 1355, -224]
+  - [-204, 2005, -224]
+  - [-537, 2329, -224]
+  - [-226, 2197, -224]
+  - [697, 2009, -224]
+  - [204, 2219, -224]
+  - [359, 2329, -224]
+  - [226, 2027, -224]

@@ -1,0 +1,26 @@
+{
+ "hh_vdl_crucible_224": {
+  "height": 224,
+  "model": "hh_vdl_crucible"
+ },
+ "hh_vdl_crucible_tip_296": {
+  "height": 296,
+  "model": "hh_vdl_crucible_tip"
+ },
+ "hh_vdl_horn_800": {
+  "height": 800,
+  "model": "hh_vdl_horn"
+ },
+ "hh_vdl_rib40_608": {
+  "height": 608,
+  "model": "hh_vdl_rib40"
+ },
+ "hh_vdl_rib40_752": {
+  "height": 752,
+  "model": "hh_vdl_rib40"
+ },
+ "hh_vdl_tusk_168": {
+  "height": 168,
+  "model": "hh_vdl_tusk"
+ }
+}

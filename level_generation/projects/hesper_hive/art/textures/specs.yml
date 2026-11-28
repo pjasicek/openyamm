@@ -1,0 +1,504 @@
+# Hesper hive slice 1: Kreegan and Derelict face textures (lane T). Read by art/tools/hh_tex.py (which runs
+# level_generation/textures_xeen/xtex.py on this folder). size = logical texels = world units of one repeat;
+# the masters in finished/ are 4x (the x4 tier). Refs: mm6/<name> = shipped x4 masters
+# (level_generation/textures_x4/masters), pic/<name> = pics/<name>.png (concept crops, the MM6 Hive screenshot).
+# mat: surface-material rules for hh_tex.py mat (classes from tools/cook/surface_materials.yml):
+#   base = class of every texel; rules (in order) = [class, test] where test is hot (warm and bright: lava, embers),
+#   cold (blue and bright: Ancient lights), dark (luma below the given sRGB value), light (luma above it).
+
+dungeons:
+  hive:
+    family_words: >-
+      the Kreegan Hive under Sweet Water in Might and Magic VI (red living flesh veined with dark violet arteries,
+      purple-black chitin-metal plates tessellated in triangles, violet ribbed girders), and painted concept views of
+      the new Kreegan hive world Hesper built from the same materials (black basalt, glassy obsidian, bone ribs and
+      horns, cracked crust with lava seams)
+  derelict:
+    family_words: >-
+      the Derelict, a crashed starship of the Ancients in Might and Magic VI-VIII (pale grey-white alloy panels,
+      recessed seams, cold blue emergency lights, the Ancients' clean geometric sci-fi), and painted concept views of
+      the same ship being overgrown by red Kreegan flesh
+  # Map 2 (lane V-T): Vharakesh's grounds, the Crown's city and the Hellforge, and the Ruins of the Eaten.
+  vharakesh:
+    family_words: >-
+      the Kreegan Hive under Sweet Water in Might and Magic VI (purple-black chitin plates in triangles, red veined
+      flesh, bone and horn), and painted concept views of Vharakesh on the Kreegan hive world Hesper: sulphur-yellow
+      terraces over black volcanic crust, black glass cliffs, a black caldera city of chitin spires and horn with
+      glossy black resin paving split by glowing lava gutters, and the Kreegan war forge with molten channels
+  ruins:
+    family_words: >-
+      the Derelict, a crashed starship of the Ancients in Might and Magic VI-VIII (pale grey-white alloy panels,
+      recessed seams, cold blue emergency lights), and painted concept views of the Ruins of the Eaten on Hesper: an
+      Ancient facility of pale alloy towers and hull plates that the Kreegan hive is digesting, red flesh and dark
+      violet arteries climbing the alloy, chitin plates growing in its cracks, cold blue lamps still burning
+
+textures:
+  # ---------------------------------------------------------------- Kreegan hive (D01, D02, D05, outdoor buildings)
+  hh_flesh_wall:
+    dungeon: hive
+    kind: tile
+    size: [256, 256]
+    refs: [mm6/hvwl3, mm6/hvwl3a, pic/hive]
+    tone: {luma: 64}
+    mat: {base: painted, rules: [[earth, {dark: 26}]]}
+    what: >-
+      Living flesh wall: wet raw-red muscle membrane (oxblood to flesh red, #7a1c18 to #b0453a) covered by a dense
+      branching network of thick dark violet and blue-purple arteries and veins (#2a1a2e to #4a3352) that run in
+      every direction, some as thick as a wrist, many thinner ones between them, slightly raised over the flesh.
+      Moist sheen in the flesh texture. The image covers about 2.5 metres of wall.
+  hh_flesh_calm:
+    dungeon: hive
+    kind: tile
+    size: [256, 256]
+    refs: [hh/hh_flesh_wall, mm6/hvwl3, mm6/hvwl3a, pic/hive]
+    tone: {luma: 50}
+    mat: {base: painted, rules: [[earth, {dark: 26}]]}
+    what: >-
+      Calm living flesh wall for large wall areas, the same flesh as Reference 1 but much quieter: mostly smooth wet
+      dark oxblood and maroon muscle membrane (#4a1014 to #7a2420), low contrast, with soft broad muscle striation and
+      gentle shallow folds. Only three or four broad dark violet veins (#2a1a2e to #3e2c48) cross the whole image,
+      each a few fingers wide, gently curving, softly branching once or twice, sunk low in the flesh with very low
+      relief; large calm areas of plain membrane between them, no dense net of thin veins, no stripes. Matte wet
+      sheen only, no bright highlights, no glints, no light streaks. Evenly dark, no light or dark patches that would
+      show a repeat. The image covers about 2.5 metres of wall.
+  hh_flesh_floor:
+    dungeon: hive
+    kind: tile
+    size: [256, 256]
+    refs: [mm6/hvflorb, mm6/hvwl3, pic/d03_flesh]
+    tone: {luma: 52}
+    mat: {base: painted, rules: [[earth, {dark: 22}]]}
+    what: >-
+      Floor of packed hardened flesh and sinew a party can walk on: dark oxblood and maroon tissue, flattened and
+      trodden, with low ropes of dark violet veins and tendons crossing it, shallow puddles of darker clotted fluid,
+      a few bone splinters. Flatter and darker than a wall, no big holes. The image covers about 2.5 metres of floor.
+  hh_chitin_panel:
+    dungeon: hive
+    kind: tile
+    size: [256, 256]
+    refs: [mm6/hvflore, mm6/hvtrim1, mm6/hvtrim4, pic/hive]
+    tone: {luma: 62}
+    mat: {base: polished_stone, rules: [[mortar, {dark: 18}]]}
+    what: >-
+      Wall panels of purple-black chitin-metal (#2a1a2e, #4a3352, dark plum with violet highlights), exactly a 2 by 2
+      grid of square plates, each square plate split by its two diagonals into four triangles (an X), with deep dark
+      seams along the square edges and the diagonals, the triangles very slightly domed, smooth and hard like insect
+      shell with a faint satin sheen and a few thin dark red veins in the shell. Exactly two plates across and two
+      plates down, the outer seams running along the image edges.
+  hh_chitin_floor:
+    dungeon: hive
+    kind: tile
+    size: [256, 256]
+    refs: [mm6/hvflore, mm6/hvflord, pic/d05_floor, pic/d01_floor]
+    tone: {luma: 48}
+    mat: {base: polished_stone, rules: [[mortar, {dark: 14}]]}
+    what: >-
+      Floor of polished dark violet-black chitin tiles (#120d10 to #4a3352): a 2 by 2 grid of square tiles, each split
+      along both diagonals into four flat triangles, with narrow dark joints; glassy hard surface with soft faint
+      reflections, slight wear and a few fine scratches. Exactly two tiles across and two down, the outer joints
+      running along the image edges.
+  hh_chitin_girder:
+    dungeon: hive
+    kind: tile
+    size: [256, 64]
+    refs: [mm6/hvtrim2, mm6/hvtrim3, pic/hive]
+    tone: {luma: 70}
+    mat: {base: polished_stone, rules: [[mortar, {dark: 16}]]}
+    what: >-
+      A horizontal trim band, four times as wide as it is tall: a ribbed girder of purple-black chitin (#4a3352 with
+      violet highlights), a thick rounded rail along the top and along the bottom, between them a row of segmented
+      ribs and triangular braces like an insect's exoskeleton, dark gaps between ribs. Runs horizontally across the
+      whole width and continues seamlessly on the left and right.
+  hh_basalt_rough:
+    dungeon: hive
+    kind: tile
+    size: [256, 256]
+    refs: [mm6/hvflord, pic/d01_wall, pic/d05]
+    tone: {luma: 46}
+    mat: {base: stone, rules: [[mortar, {dark: 12}]]}
+    what: >-
+      Rough black basalt rock face: dark charcoal-grey volcanic stone (#120d10 to #3a3236) broken into rough
+      columnar facets and fractured blocks with deep cracks, a faint cold violet tint in the shadows and a faint warm
+      brownish tint on the edges, gritty pitted surface, no lava. Natural cave wall, not masonry.
+  hh_basalt_dressed:
+    dungeon: hive
+    kind: tile
+    size: [256, 256]
+    refs: [mm6/hvflord, pic/d05, pic/d01_wall]
+    tone: {luma: 50}
+    mat: {base: stone, rules: [[mortar, {dark: 14}]]}
+    what: >-
+      Dressed black basalt masonry: large smooth-cut rectangular blocks of dark charcoal volcanic stone (#1a1416 to
+      #3d3438) in staggered courses, four courses in the image, two to three blocks per course, thin dark joints,
+      chipped edges, faint violet sheen on the faces, slightly scorched. Kreegan ritual stonework, heavy and plain.
+  hh_obsidian_floor:
+    dungeon: hive
+    kind: tile
+    size: [256, 256]
+    refs: [mm6/hvflord, pic/d05_floor]
+    tone: {luma: 36}
+    mat: {base: polished_stone, rules: [[mortar, {dark: 9}]]}
+    what: >-
+      Floor of glassy black obsidian slabs: four large irregular-cut flat slabs fitted together, black volcanic glass
+      (#08060a to #2a1f2e) with deep violet and faint red reflections inside it, smooth conchoidal fracture ripples,
+      thin dark joints, a few fine scratches. Glossy but flat even light (no mirror reflections of anything).
+  hh_bone:
+    dungeon: hive
+    kind: tile
+    size: [256, 256]
+    refs: [mm6/hvwl4, mm6/hvwl4a, pic/d02]
+    tone: {luma: 118}
+    mat: {base: plaster, rules: [[earth, {dark: 40}]]}
+    what: >-
+      A wall of fused bone: big curved ribs and long bones of huge alien beasts (bone ivory #d9ccb1, yellowed and
+      stained brown and dark red in the cracks), packed tightly side by side and grown together, mostly running
+      diagonally, with dark gaps between them, porous ends, a few bound by dried violet sinew. Grim, dry and old.
+  hh_horn:
+    dungeon: hive
+    kind: tile
+    size: [128, 256]
+    refs: [mm6/hvwl4, pic/d05, pic/d01]
+    tone: {luma: 88}
+    mat: {base: polished_stone}
+    what: >-
+      Horn surface for pillars and spikes, twice as tall as wide: smooth ridged keratin with fine growth rings
+      running horizontally across it, shading from bone ivory (#d9ccb1) at the top to dark brown and charcoal black
+      at the bottom, subtle vertical striations, a faint satin polish. Continues seamlessly top to bottom and left to
+      right.
+  hh_lava_crust:
+    dungeon: hive
+    kind: tile
+    size: [256, 256]
+    refs: [mm6/orfyr64a, pic/d01_floor, pic/d01]
+    tone: {luma: 52}
+    mat: {base: stone, rules: [[glowing, {hot: true}]]}
+    what: >-
+      Cracked volcanic crust: black and charcoal-grey solidified lava plates (#120d10 to #3a3236), split by a network
+      of cracks of different widths in which molten lava glows bright yellow-orange in the middle (#ffb04a) and ember
+      orange at the edges (#ff7a2f), the crust edges along the cracks slightly reddened by heat. About one fifth of
+      the area glows. Flat ground seen from straight above.
+  hh_ember_grate:
+    dungeon: hive
+    kind: tile
+    size: [128, 128]
+    refs: [mm6/swflorb, mm6/orfyr64a, pic/d01]
+    tone: {luma: 44}
+    mat: {base: iron, rules: [[glowing, {hot: true}], [earth, {dark: 8}]]}
+    what: >-
+      A heavy floor grate of blackened scorched iron bars in a square lattice (six bars each way, with a thick frame
+      only at the image edges, half its width on each edge so it repeats), seen from straight above; through the gaps
+      glowing embers and coals deep below, ember orange and lava yellow (#ff7a2f, #ffb04a) with dark ash between them.
+  hh_scorched_iron:
+    dungeon: hive
+    kind: tile
+    size: [256, 256]
+    refs: [mm6/swgirder, mm6/swr1, pic/d01]
+    tone: {luma: 52}
+    mat: {base: iron, rules: [[patina, {light: 120}]]}
+    what: >-
+      Scorched iron armour plate: four large riveted plates of heat-blackened iron (#1e1a1c to #4a4044) with heavy
+      round rivets along their edges, blue-violet and bronze heat tint on the metal, soot streaks, rough hammered
+      surface, a few dents and burn marks. Kreegan war plating bolted onto the hive.
+  hh_membrane:
+    dungeon: hive
+    kind: tile
+    size: [256, 256]
+    refs: [mm6/hvwl3, mm6/hvceilb, pic/d03_flesh]
+    tone: {luma: 82}
+    mat: {base: cloth, rules: [[painted, {dark: 30}]]}
+    what: >-
+      A stretched thin living membrane, like a bat wing or skin drawn tight: translucent dull red and pink-orange skin
+      (#b0453a, #7a1c18) with lighter thin patches and a fine network of thin dark violet capillaries spreading
+      through it, a few wrinkled folds. Even light, no strong shine.
+  hh_door_jaw:
+    dungeon: hive
+    kind: picture
+    size: [256, 256]
+    refs: [mm6/hvdord, mm6/hvwl1spb, pic/d02, pic/hive]
+    tone: {luma: 60}
+    mat: {base: polished_stone, rules: [[plaster, {light: 140}], [painted, {dark: 30}]]}
+    what: >-
+      A closed Kreegan jaw door seen straight on: two heavy door leaves of purple-black chitin (#2a1a2e, #4a3352)
+      meeting in a vertical seam down the middle, the seam lined on both sides with interlocking long ivory bone teeth
+      (#d9ccb1) like a closed beast's jaw, the outer frame of the door a thick ring of veined red flesh and ribbed
+      chitin, two small horns at the top corners. Symmetrical, fills the whole square.
+  hh_door_iris:
+    dungeon: hive
+    kind: picture
+    size: [256, 256]
+    refs: [mm6/hvdorc, mm6/hvflore, pic/hive]
+    tone: {luma: 60}
+    mat: {base: polished_stone, rules: [[painted, {dark: 30}]]}
+    what: >-
+      A closed Kreegan iris door seen straight on: a round iris of eight curved overlapping purple-black chitin blades
+      (#2a1a2e to #4a3352, violet highlights) spiralling to a closed point in the exact centre, set in a thick round
+      rim of red veined flesh and ribbed dark chitin, the square corners outside the rim filled with dark violet chitin
+      plates. Centred, symmetrical, fills the whole square.
+  # ---------------------------------------------------------------- the Derelict (D03): the Ancients' ship
+  hh_alloy_hatch:
+    dungeon: derelict
+    kind: picture
+    size: [256, 256]
+    art: [192, 256]
+    refs: [hh/hh_alloy_wall, hh/hh_alloy_light]
+    tone: {luma: 108}
+    mat: {base: bright_metal, rules: [[iron, {dark: 54}], [glowing, {cold: true}]]}
+    what: >-
+      Battered Ancient pressure hatch in a continuous metal coaming. Dogleg seam, inset latch,
+      small blue pilot light, two grilles and a shallow impact crease. The complete rim fits one opening.
+  hh_alloy_wall:
+    dungeon: derelict
+    kind: tile
+    size: [256, 256]
+    refs: [mm6/swqur3, mm6/swankdk, pic/d03_alloy]
+    tone: {luma: 118}
+    mat: {base: bright_metal, rules: [[iron, {dark: 50}]]}
+    what: >-
+      Ancient starship wall panels: pale grey-white alloy (#b8bcc0 to #dfe2e4) in clean rectangular panels, two
+      columns of tall panels with recessed dark seams and bevelled edges, a few small flush hatches and vent slots,
+      thin grime and soot streaks, faint scratches, small dried red-brown stains low down. Precise, geometric, alien
+      high technology, no rivets, no text, no logos.
+  hh_alloy_floor:
+    dungeon: derelict
+    kind: tile
+    size: [256, 256]
+    refs: [mm6/swqur3, mm6/swfloor2b, pic/d03_alloy]
+    tone: {luma: 96}
+    mat: {base: bright_metal, rules: [[iron, {dark: 40}]]}
+    what: >-
+      Ancient starship deck: a 2 by 2 grid of square pale grey alloy deck plates (#9ea3a8 to #c8ccd0) with narrow
+      recessed seams, one plate a fine slotted vent grille, scuffed by feet, thin grime in the seams, a few dark
+      scorch marks. Seen straight from above, flat even light, no text.
+  hh_alloy_trim:
+    dungeon: derelict
+    kind: tile
+    size: [256, 64]
+    refs: [mm6/swgirder, mm6/swqur3, pic/d03_alloy]
+    tone: {luma: 108}
+    mat: {base: bright_metal, rules: [[glass, {cold: true}], [iron, {dark: 45}]]}
+    what: >-
+      A horizontal trim band four times as wide as tall for the Ancient ship: a pale grey alloy rail with a recessed
+      channel along its middle holding a thin continuous strip of cold blue light (#a9d6ff), small bevelled brackets at
+      regular intervals, clean and geometric. Continues seamlessly left and right.
+  hh_alloy_light:
+    dungeon: derelict
+    kind: picture
+    size: [128, 256]
+    refs: [mm6/swqur3, pic/d03_alloy]
+    tone: {luma: 104}
+    mat: {base: bright_metal, rules: [[glowing, {cold: true}], [iron, {dark: 45}]]}
+    what: >-
+      An Ancient emergency light panel, twice as tall as wide: a pale grey alloy wall panel with bevelled edges and a
+      tall narrow recessed window in its middle third holding a glowing cold blue light strip (#a9d6ff, white-blue in
+      the centre), with thin dark seams around it and a small dark vent slot above and below. Clean, symmetrical, no
+      text.
+  # ---------------------------------------------------------------- map 2, Vharakesh (lane V-T)
+  # Terrain sources: hh_terrain.py derive packs these three into terrain layers (sulphur crust, glass cliff,
+  # buried hull plates); they also install as face textures for BModel terraces, cliffs and the ruin field.
+  hh_sulphur_crust:
+    dungeon: vharakesh
+    kind: tile
+    size: [256, 256]
+    refs: [pic/m2_sulphur, pic/m2_terraces, hh/hh_lava_crust]
+    tone: {luma: 104}
+    mat: {base: stone, rules: [[earth, {dark: 24}]]}
+    what: >-
+      Sulphur crust ground seen from straight above: broad irregular patches of lumpy, crumbly crystalline sulphur
+      (bright sulphur yellow #d8b52a and #b8961e, shadowed ochre #6e5512) covering a little more than half the area,
+      their edges raised and broken, lying on black-violet cracked volcanic crust (#1c1418 to #3a2e30) that shows
+      between them as winding dark plates and thin cracks; fine porous grain on the sulphur, a few tiny ember sparks in
+      the deepest cracks only. Flat ground, even diffuse light, no shine.
+  hh_glass_cliff:
+    dungeon: vharakesh
+    kind: tile
+    size: [256, 256]
+    refs: [pic/m2_glass, hh/hh_obsidian_floor, hh/hh_basalt_rough]
+    tone: {luma: 34}
+    mat: {base: polished_stone, rules: [[earth, {dark: 9}]]}
+    what: >-
+      A glassy black volcanic cliff face: large fractured planes and curved conchoidal shell fractures of black
+      volcanic glass (#0c080e to #2a1a30) with a violet-purple sheen along the facet edges (#5a2d6a) and dim dark red
+      reflections in some facets (#5a1418), sharp curved fracture lines in several directions, faint flow banding.
+      Hard, glassy, dark; no sky reflection, no bright highlights.
+  hh_hull_buried:
+    dungeon: ruins
+    kind: tile
+    size: [256, 256]
+    refs: [pic/m2_hull, hh/hh_alloy_floor, hh/hh_flesh_wall]
+    tone: {luma: 84}
+    mat: {base: bright_metal, rules: [[earth, {dark: 52}]]}
+    what: >-
+      Buried Ancient hull plates seen from straight above, half sunk in black ash ground: large pale grey-white alloy
+      plates (#b0b4b8 to #d2d4d6) with recessed seams and a few round flush bolts, cracked, tilted and broken at their
+      edges; dark ash and grit (#2a2224, #3a3034) fill the gaps between them and cover about a third of the area; thin
+      red flesh veins (#8a1a1c) and a few dark violet arteries (#4a2050) creep across the plates out of the ash. No
+      lights. Flat ground.
+  # The Ruins of the Eaten (H-68): D03's alloy overgrown, and its blue lamps.
+  hh_alloy_overgrown:
+    dungeon: ruins
+    kind: tile
+    size: [256, 256]
+    refs: [hh/hh_alloy_wall, hh/hh_flesh_wall, pic/m2_ruins, pic/m2_archive]
+    tone: {luma: 104}
+    mat: {base: bright_metal, rules: [[painted, {dark: 78}], [earth, {dark: 20}]]}
+    what: >-
+      The same Ancient alloy wall as Reference 1 (pale grey-white alloy #b8bcc0 to #dfe2e4 in two columns of tall
+      panels with recessed dark seams) being overgrown by Kreegan flesh: thick dark violet arteries (#3a1640) and red
+      veins (#8a1a1c) climb up across the panels and branch along the seams, patches of raw red flesh membrane
+      (#7a1418 to #a02a24) spread from the seams and cover about a third of the area, two or three small purple-black
+      chitin plates (#2a1a2e) wedged in cracks of the alloy. About half the alloy stays bare, pale and clean.
+  hh_alloy_floor_overgrown:
+    dungeon: ruins
+    kind: tile
+    size: [256, 256]
+    refs: [hh/hh_alloy_floor, hh/hh_flesh_wall, pic/m2_ruins]
+    tone: {luma: 98}
+    mat: {base: bright_metal, rules: [[painted, {dark: 72}], [earth, {dark: 20}]]}
+    what: >-
+      Ancient paving seen straight from above: a 2 by 2 grid of large square pale grey alloy plates (#a8acb0 to
+      #ccd0d2) with recessed seams, one plate cracked across; red flesh veins (#8a1a1c) and dark violet arteries
+      (#3a1640) run along all the seams and branch across the plates like roots, small flesh patches swell at the
+      cracks; about three quarters of the area is bare scuffed alloy. Flat even light.
+  hh_alloy_window:
+    dungeon: ruins
+    kind: tile
+    size: [256, 64]
+    refs: [hh/hh_alloy_trim, hh/hh_alloy_wall, pic/m2_archive, pic/m2_ruins]
+    tone: {luma: 108}
+    mat: {base: bright_metal, rules: [[glowing, {cold: true}], [iron, {dark: 45}]]}
+    what: >-
+      A horizontal band four times as wide as tall from an Ancient tower: pale grey alloy wall with a row of three
+      evenly spaced recessed rectangular window slots with rounded corners, each glowing cold blue-white (#a9d6ff,
+      white in the middle), thin dark frames, a faint blue spill on the alloy round them, a thin red vein crossing the
+      alloy between two of them. Continues seamlessly left and right.
+  # Lane V-O2 (Vharakesh look pass): the Archive spire's round vault door (l06), shown whole at x2 on the drum.
+  hh_alloy_vault:
+    dungeon: ruins
+    kind: picture
+    size: [256, 256]
+    refs: [hh/hh_alloy_wall, hh/hh_alloy_window, hh/hh_alloy_hatch, pic/m2_archive]
+    tone: {luma: 104}
+    mat: {base: bright_metal, rules: [[glowing, {cold: true}], [iron, {dark: 45}]]}
+    what: >-
+      A round Ancient vault door seen straight on, filling the square: a heavy circular pressure door of pale grey
+      alloy (#b8bcc0 to #dfe2e4) set in a thick round alloy frame, its face divided by a cross of two straight seams
+      into four quarters, a round boss in the middle, every seam and the ring between door and frame glowing cold
+      blue-white (#a9d6ff, white in the middle) with a faint blue spill on the alloy. The square's four corners are
+      plain pale alloy wall panels with recessed dark seams so the picture sits flush in an alloy wall. Thin grime,
+      a few dried red-brown stains low down, faint scratches. Precise, geometric, alien high technology, no rivets,
+      no text, no logos.
+  # The Crown's court (D12, the Forsaken Palace, bosses' halls; H-76).
+  hh_bonegilt:
+    dungeon: vharakesh
+    kind: tile
+    size: [256, 256]
+    refs: [hh/hh_bone, pic/m2_court, pic/m2_palace]
+    tone: {luma: 104}
+    mat: {base: plaster, rules: [[bright_metal, {gold: true}], [earth, {dark: 30}]]}
+    what: >-
+      Gilded bone: the same fused ivory ribs and long bones as Reference 1 (#d9ccb1, #b8a888), their ridges, joints
+      and knuckles capped and banded with beaten gold leaf and gilt bands (#d4a640, #9a6e1e, highlights #f2d27a),
+      dark gaps between the bones (#2a1a1c), the gilt slightly worn so bone shows through. Rich, regal, the court of
+      the Kreegan nobles.
+  hh_obsidian_gilt:
+    dungeon: vharakesh
+    kind: tile
+    size: [256, 256]
+    refs: [hh/hh_obsidian_floor, pic/m2_court]
+    tone: {luma: 42}
+    mat: {base: polished_stone, rules: [[bright_metal, {gold: true}]]}
+    what: >-
+      Polished violet-black obsidian floor slabs (#140c18 to #2e2236) cut in large triangles as in Reference 1, every
+      joint inlaid with a thin bright gold line (#d4a640, highlight #f2d27a) and a small four-pointed gilt star where
+      joints cross; glassy, deep, a faint violet depth. Seen straight from above.
+  # The Demon Gate (D11 portal face, outdoor gate): a fire vortex onto a green-sky world (paintings d11_d, l10).
+  hh_portal:
+    dungeon: vharakesh
+    kind: picture
+    size: [256, 256]
+    refs: [pic/m2_portal, pic/m2_gate]
+    tone: {luma: 118}
+    mat: {base: glowing}
+    what: >-
+      A swirling portal vortex seen exactly straight on: spiral bands of fire and molten flame (ember orange #ff7a2f,
+      yellow-hot #ffb04a, dark red #6a1008 between the bands) whirl inward to a round opening in the exact centre,
+      about a third of the width across, through which a distant alien world shows: a sickly green sky (#7aa040,
+      #3a5a20) over far dark jagged mountains. The flame swirl fills everything outside the opening right to all four
+      edges and corners: no ring, no stone, no frame, no stairs.
+  # Hornholt, the Crown's city (l09, l11, d11 yard): paving and spire walls.
+  hh_resin_floor:
+    dungeon: vharakesh
+    kind: tile
+    size: [256, 256]
+    refs: [pic/m2_crown, pic/m2_gate, hh/hh_obsidian_floor, hh/hh_lava_crust]
+    tone: {luma: 40}
+    mat: {base: polished_stone, rules: [[glowing, {hot: true}]]}
+    what: >-
+      Black resin paving seen straight from above: large irregular polygonal flagstones of glossy hardened black-violet
+      resin (#120a12 to #2a1a26) with a faint purple sheen, separated by narrow gutters in which molten lava glows ember
+      orange (#ff7a2f) with a yellow-hot core (#ffb04a); the glowing lines cover about one tenth of the area and the
+      flagstone edges along them are reddened by the heat.
+  hh_spire_vent:
+    dungeon: vharakesh
+    kind: tile
+    size: [256, 256]
+    refs: [hh/hh_chitin_panel, pic/m2_crown, pic/m2_palace]
+    tone: {luma: 52}
+    mat: {base: polished_stone, rules: [[glowing, {hot: true}], [earth, {dark: 10}]]}
+    what: >-
+      A Kreegan spire wall: purple-black chitin plates tessellated in triangles as in Reference 1 (#2a1a2e to #4a3352,
+      violet highlights, ribbed edges), with two tall narrow pointed window slits cut through the plates, glowing with
+      fire from inside (ember orange #ff7a2f, yellow-hot #ffb04a at the core), a warm glow spilling on the chitin
+      right round each slit. The slits sit evenly so the wall repeats.
+  # The Hellforge (D08, l03): molten channels and forge iron.
+  hh_molten_flow:
+    dungeon: vharakesh
+    kind: tile
+    size: [256, 256]
+    refs: [pic/m2_forge, pic/m2_hellforge, hh/hh_lava_crust]
+    tone: {luma: 150}
+    mat: {base: glowing}
+    what: >-
+      Flowing molten metal seen straight from above: bright yellow-orange liquid metal (#ffd060, #ffa030) streaked
+      with deeper orange-red currents (#e0501a) and thin dark cooling skins of crust (#5a1a0c) drifting in long flow
+      lines, all running in one direction from left to right; glowing, no dark areas larger than a hand.
+  hh_forge_iron:
+    dungeon: vharakesh
+    kind: tile
+    size: [256, 256]
+    refs: [hh/hh_scorched_iron, pic/m2_forge, pic/m2_hellforge]
+    tone: {luma: 50}
+    mat: {base: iron, rules: [[glowing, {hot: true}]]}
+    what: >-
+      Kreegan forge iron: four heavy hammered black iron plates (#1a1416 to #3a3034) joined by thick riveted seams
+      with horn-shaped bolt heads, the seams and the plate edges glowing dull red-hot to orange (#8a2010 to #ff6a20)
+      with heat, soot, hammer marks, violet and bronze heat tint on the metal.
+  # V-L's request (lanes/V-L.md): the big ribs and tusks (rib causeway, the Crown's rim horns, the hive-ship's ribs).
+  hh_ivory:
+    dungeon: vharakesh
+    kind: tile
+    size: [256, 256]
+    refs: [pic/m2_ribs, hh/hh_bone, hh/hh_bonegilt]
+    tone: {luma: 176}
+    mat: {base: plaster, rules: [[earth, {dark: 70}]]}
+    what: >-
+      Smooth polished ivory, the surface of a giant beast's rib or tusk seen close: warm pale bone ivory (#e2d4b6,
+      #cdbb98, faint honey #b89a6c in soft streaks) with very faint, soft growth rings running straight across the
+      image from left to right, long gentle grain running top to bottom, a few fine hairline cracks and tiny pores,
+      a faint satin sheen. Low contrast and even everywhere: no dark root, no bands of dark colour, no joints, no
+      separate bones, no rings stronger than a whisper. Continues seamlessly top to bottom and left to right.
+  # V-D1's request (D10, the Storm Spire's coil): hh_alloy_trim's layout with a green-white energy band.
+  hh_coil_trim:
+    dungeon: ruins
+    kind: tile
+    size: [256, 64]
+    refs: [hh/hh_alloy_trim, pic/m2_coil, pic/m2_stormcrown]
+    tone: {luma: 165}
+    mat: {base: bright_metal, rules: [[glowing, {green: true}], [iron, {dark: 45}]]}
+    what: >-
+      A horizontal trim band four times as wide as tall for an Ancient machine taken over by the Kreegan: a thin pale
+      grey alloy rail along the top edge and another along the bottom edge (each about one sixth of the height, with
+      small bevels), and between them a recessed channel filled with a glowing band of green-white energy: a bright
+      white-green core (#eaffd8) fading to vivid acid green (#a8f040) and deeper green (#4a9a18) at its edges, with
+      fine crackling lightning veins running along it. Continues seamlessly left and right, the rails straight and
+      level at the same height everywhere.

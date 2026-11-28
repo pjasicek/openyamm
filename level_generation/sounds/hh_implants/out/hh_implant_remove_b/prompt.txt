@@ -1,0 +1,9 @@
+A brass latch releasing a living part: a quick pneumatic hiss and a clack, a slick sucking pop as something is pulled out of flesh, a short descending electrical whine fading away. One isolated close game sound, dry, no music, no voices, no reverb tail.
+
+kind: sfx
+duration: 0.9
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40

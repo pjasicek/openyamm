@@ -1,0 +1,27 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected 3:4 paint plus material-mask atlas\nPrimary request: Correct the generated atlas using paint_mask_guide.png as an absolute pixel-layout authority. The previous generated atlas is the paint/style source only. Rebuild the output on the guide's exact 1536x2048 3:4 canvas and exact 3-column by 4-row cell geometry. Preserve every guide silhouette's original position, scale, viewpoint, outline, openings, and gaps without any drift.\nInputs: generated PNG = correction target and upper-half paint style source; paint_mask_guide.png = immutable geometry, silhouettes, transparency, and layout authority; design_reference.png and icon_x8.png = material/color references.\nRequired correction:\n1. Rows 1-2: keep the successful near-black purple chitin, ivory bone, maroon flesh, worn bronze and ember-seam treatment, but conform it strictly inside the original five grey silhouettes. No pixels outside the guide silhouettes. No lighting, cast shadows, AO, hot reflections, halos, ground, outlines, or text.\n2. Rows 3-4: eliminate ALL speckles, overspray, residue, halos, stray pixels, gradients, shading, texture and antialias blends. Outside the exact five guide silhouettes must be fully transparent. Inside each exact silhouette, every nontransparent pixel must be one of four exact flat colors only: #FFFF00 for chitin, bone, horn, flesh/sinew and other matte non-metal solid; #00FF00 for leather/straps/padding/hide/suede/fur; #FF0000 for all metal including bronze fittings and rivets; #000000 for gemstone/crystal/glass/pearl/enamel/liquid through glass. Ember seams are #FFFF00. Hard boundaries only.\n3. Every original model opening and gap stays fully transparent. Column 3 row 2 and column 3 row 4 remain completely empty transparent cells.\n4. Transparent background, exactly 3:4, no added objects or marks. Paint only guide-object pixels.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "f0dedb841040541921c21267c26a08f18aff94d22f6809a4146867664edd2cc5"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "9c504d6a8952981b4f022fc96447fbb121b9c5f1e698e3369249d96da87386dc"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "343549f745aa63dc6ead07853e98be391229148be0fb58bcde71ccdeea726567"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a21ebc-e830-7f01-b857-c83684940717/exec-ac9a0c71-1fbf-47f4-a10c-8183c320c3fb.png",
+      "sha256": "e397d2a50077d29d1de73eb2a3e98dd7032164627edbc8a93f7778838615efd6"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ebc-e830-7f01-b857-c83684940717/exec-b9b5d578-5e09-4340-a23c-6e18ecb8a60b.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

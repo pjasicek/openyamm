@@ -1,0 +1,6 @@
+Calm after a storm on a quiet volcanic plain: a soft gentle breeze, cooling rocks ticking now and then, a far faint wind tone, open still air. Peaceful, empty, clean. Continuous seamless environment loop. No music, no voices.
+
+kind: sfx
+duration: 15
+loop: true
+variants: 1

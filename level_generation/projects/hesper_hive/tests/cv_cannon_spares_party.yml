@@ -1,0 +1,80 @@
+# Lane CV (DECISIONS H-108, the user 2026-11-28: "blaster cannon aoe should not harm the party"): the Blaster Cannon
+# (11202) fired point-blank at a Ganglion (10120: stationary, no attack), 150 in front of the party outdoors (New
+# Sorpigal) and 350 indoors (MM8's d06.blv hall, the capture tours' spot; closer, the big Ganglion is struck in the
+# frame the shot leaves). Its 512 burst reaches the party, which stays at full health (object 23010 SparesParty), while the struck
+# Ganglion and the one beside it (in the burst only) are hurt. Run on the Hesper root:
+#   ./build-hesper/game/openyamm --asset-root output/hesper_hive/root --headless-run-scenario <this file>
+id: hesper_hive.cv_cannon_spares_party
+title: "Lane CV: the Blaster Cannon fired point-blank hurts the monsters in its burst and never the party"
+world: mm6
+mode: faithful
+tags: [hesper, combat, items]
+steps:
+  # Outdoors: New Sorpigal (kl_blaster_cannon's spot).
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ariel
+            class: Archer
+            level: 60
+            skills:
+              - {name: Blaster, level: 10, mastery: 4}
+            equipment: {}
+  - grant_item: {item_id: 11202, equip: main_hand}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  - spawn_actor: {monster_id: 10120, x: -9578, y: -11319, z: 200}
+  - spawn_actor: {monster_id: 10120, x: -9578, y: -11159, z: 200}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {party_health: {full: true}}
+  - assert:
+      actor_visible: {actor_index: last-1, report_state: true}
+  - press_action: {action: attack}
+  - assert:
+      projectiles: {source: party, min_count: 1}
+  - advance_runtime: {seconds: 1.5}
+  - assert:
+      actor_visible: {actor_index: last-1, report_state: true}
+  - assert:
+      actor_visible: {actor_index: last, report_state: true}
+  - assert:
+      actor_count: {name: Ganglion, hurt: true, min: 2}
+  - assert: {party_health: {full: true}}
+  # Indoors: MM8's d06.blv, a straight hall facing west (tests/scenarios/rulesets/maw_solo_chaining_arrows_indoor.yml).
+  - new_game_flow:
+      start_map: d06.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ariel
+            class: Archer
+            level: 60
+            skills:
+              - {name: Blaster, level: 10, mastery: 4}
+            equipment: {}
+  - grant_item: {item_id: 11202, equip: main_hand}
+  - set_pose: {map: d06.blv, x: 296, y: -640, z: 0, yaw_degrees: 180, pitch: 0}
+  - clear_hostiles: {radius: 3000}
+  - spawn_actor: {monster_id: 10120, x: -54, y: -640, z: 0}
+  - spawn_actor: {monster_id: 10120, x: -200, y: -640, z: 0}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {party_health: {full: true}}
+  - assert:
+      actor_visible: {actor_index: last-1, report_state: true}
+  - press_action: {action: attack}
+  - assert:
+      projectiles: {source: party, min_count: 1}
+  - advance_runtime: {seconds: 1.5}
+  - assert:
+      actor_visible: {actor_index: last-1, report_state: true}
+  - assert:
+      actor_visible: {actor_index: last, report_state: true}
+  # The struck Ganglion is hurt. (The one behind it is not, with or without this change: indoors the burst does not
+  # reach it here, lanes/CV.md.) The same shot before H-108 took the party from 213 to 139 HP.
+  - assert:
+      actor_count: {name: Ganglion, hurt: true, min: 1}
+  - assert: {party_health: {full: true}}

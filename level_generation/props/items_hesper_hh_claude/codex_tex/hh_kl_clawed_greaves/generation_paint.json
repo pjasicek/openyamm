@@ -1,0 +1,27 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected game-asset paint and material-mask orthographic atlas\nPrimary request: Correct Image 1 only. Remove every stray red, yellow, green, painted, or opaque pixel that lies outside the exact object silhouettes defined by Image 2. Make all such spill pixels fully transparent. Keep the existing good upper painted views and lower flat material assignments, but conform every view tightly to Image 2's exact silhouette, position, scale, gaps and openings.\n\nInput images:\n- Image 1: EDIT TARGET, the first generated paint/mask atlas.\n- Image 2: MANDATORY GEOMETRY AND ALPHA MASK, the original grey guide. This image alone defines all allowed opaque pixels, exact atlas layout, object positions, sizes, outlines, internal gaps/openings, and empty cells.\n- Image 3: approved material/detail reference.\n- Image 4: original color reference; ignore its magenta background.\n\nHard correction:\n1. Outside Image 2's grey object pixels: alpha must be 0, completely transparent.\n2. Inside rows 1-2 object silhouettes: retain unlit near-black purple chitin, ivory bone claws/spurs, worn dark bronze metal fittings, maroon sinew, restrained ember-orange cracks; no lighting, shadows, AO, reflections, halo, outlines, text or added geometry.\n3. Inside rows 3-4 object silhouettes: every opaque pixel must be exactly one flat RGB value: #FFFF00 for matte non-metal solids including chitin/bone/claw, #FF0000 for bronze/metal bands/fittings/studs/trim, or #00FF00 for leather/padding/hide/flesh/sinew. No shading, texture, gradients, blended internal colors, outlines, or other colors.\n4. Preserve five views per half and the exact 3-column by 4-row layout. Column 3 row 2 and column 3 row 4 must stay fully transparent.\n5. Do not redraw, move, resize, crop, or redesign any object. No extra objects, marks, speckles, dust, text, watermark, ground, or background.\nOutput one PNG with genuine alpha transparency and a 3:4 canvas.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "c8aa5217b144d7ba3239fe9c1c1538dd671093600a53b22e4aad9e57e775fbaf"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "2ce6b0dcbfd843645472fbf958eb3d7b34afa2ca312561da8d486658b226a623"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "14d3531b360ece4a6ba91c2883fc1d272bd38c132164a79079d85e926aafeee4"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a21ed6-025c-7af0-a708-7b486b106f4a/exec-1354b161-3a1f-4a4e-82ec-602f99c1bf77.png",
+      "sha256": "ae1b5ef7a9b3fd7363fd40783bc954cd2cee7856b42bca67b1eb6c74ea2edc5f"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed6-025c-7af0-a708-7b486b106f4a/exec-b7fe5655-ae9d-4589-8d82-5121054ac986.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

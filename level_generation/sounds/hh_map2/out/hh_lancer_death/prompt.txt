@@ -1,0 +1,6 @@
+A heavy armoured demon roars hoarsely, its energy lance sputtering out, armour plates clattering to the ground. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 1

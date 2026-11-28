@@ -1,0 +1,2 @@
+demon_gate_dead.glb: {'tiled_rect': 1, 'tiled_free': 0, 'pictures': 0}
+partial tiles / cut pictures: 0

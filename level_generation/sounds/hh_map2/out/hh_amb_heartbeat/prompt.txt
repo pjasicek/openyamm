@@ -1,0 +1,6 @@
+A colossal heart beating slowly inside a cavern of living flesh: a deep, wet double heartbeat about once every two seconds, a low fleshy rumble between beats, faint dripping. Continuous seamless environment loop. No music, no voices.
+
+kind: sfx
+duration: 15
+loop: true
+variants: 1

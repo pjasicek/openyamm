@@ -1,0 +1,530 @@
+format: 0
+variables: [pyre_wrath, pyre_pride, pyre_hunger, pyre_greed, on_tar, in_court, in_sanctum, cradle_1, cradle_2, cradle_3, cradle_4]
+events:
+  - id: evt:arrive
+    preset: text
+    trigger: load
+    once: true
+    text: Four pyres stand cold in the chapels of the Hall. Light them and the altar stair will open.
+  - id: evt:beam_down
+    preset: script
+    trigger: call
+    effects:
+      - hide: platform:beam
+      - lights_off: light:ward
+      - lua: "evt.SetMapVar(\"AmbientSound1\", 2)"
+  - id: evt:chest_choir
+    preset: chest
+    source: chest:choir
+    title: Chest
+  - id: evt:chest_ossuary
+    preset: chest
+    source: chest:ossuary
+    title: Chest
+  - id: evt:chest_relic
+    preset: chest
+    source: chest:relic
+    title: Chest
+  - id: evt:chest_sacristy
+    preset: chest
+    source: chest:sacristy
+    title: Chest
+  - id: evt:cradle_1
+    preset: script
+    trigger: call
+    effects:
+      - lights_off: light:cradle_1
+      - set:
+          var:
+            map_var: cradle_1
+          value: 1
+      - text: The cradle shatters. Its captive slumps free.
+  - id: evt:cradle_2
+    preset: script
+    trigger: call
+    effects:
+      - lights_off: light:cradle_2
+      - set:
+          var:
+            map_var: cradle_2
+          value: 1
+      - text: The cradle shatters. Its captive slumps free.
+  - id: evt:cradle_3
+    preset: script
+    trigger: call
+    effects:
+      - lights_off: light:cradle_3
+      - set:
+          var:
+            map_var: cradle_3
+          value: 1
+      - text: The cradle shatters. Its captive slumps free.
+  - id: evt:cradle_4
+    preset: script
+    trigger: call
+    effects:
+      - lights_off: light:cradle_4
+      - set:
+          var:
+            map_var: cradle_4
+          value: 1
+      - text: The cradle shatters. Its captive slumps free.
+  - id: evt:exit
+    preset: exit
+    source: exit:door
+    title: Cinder Reach
+  - id: evt:pyre_dead
+    preset: switch
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 50}}
+    opens: [door:relic]
+    once: true
+    text: The reliquary seal parts.
+  - id: evt:seal
+    preset: door
+    source: door:relic
+    title: Pyre seal
+    condition: {kills: {group: 50}}
+    locked_text: The High Pyre holds the seal.
+    action: open
+  - id: evt:w_cask_archive
+    preset: script
+    source: deco:w_cask_archive
+    effects:
+      - lua: "Hesper.drinkCask('accuracy', 38)"
+  - id: evt:w_cask_cell
+    preset: script
+    source: deco:w_cask_cell
+    effects:
+      - lua: "Hesper.drinkCask('might', 39)"
+  - id: evt:w_cask_court
+    preset: script
+    source: deco:w_cask_court
+    effects:
+      - lua: "Hesper.drinkCask('luck', 40)"
+  - id: evt:w_cask_first
+    preset: script
+    source: deco:w_cask_first
+    effects:
+      - lua: "Hesper.drinkCask('intellect', 41)"
+  - id: evt:w_cask_flag
+    preset: script
+    source: deco:w_cask_flag
+    effects:
+      - lua: "Hesper.drinkCask('speed', 42)"
+  - id: evt:w_cask_pit
+    preset: script
+    source: deco:w_cask_pit
+    effects:
+      - lua: "Hesper.drinkCask('endurance', 43)"
+  - id: evt:w_cask_pride
+    preset: script
+    source: deco:w_cask_pride
+    effects:
+      - lua: "Hesper.drinkCask('personality', 44)"
+  - id: evt:w_cask_vault
+    preset: script
+    source: deco:w_cask_vault
+    effects:
+      - lua: "Hesper.drinkCask('accuracy', 45)"
+  - id: evt:w_chest_archive_e
+    preset: chest
+    source: chest:w_archive_e
+    title: Chest
+  - id: evt:w_chest_archive_w
+    preset: chest
+    source: chest:w_archive_w
+    title: Chest
+  - id: evt:w_chest_ash
+    preset: chest
+    source: chest:w_ash
+    title: Chest
+  - id: evt:w_chest_cell
+    preset: chest
+    source: chest:w_cell
+    title: Chest
+  - id: evt:w_chest_first
+    preset: chest
+    source: chest:w_first
+    title: Chest
+  - id: evt:w_chest_flag
+    preset: chest
+    source: chest:w_flag
+    title: Chest
+  - id: evt:w_chest_greed
+    preset: chest
+    source: chest:w_greed
+    title: Chest
+  - id: evt:w_chest_hunger
+    preset: chest
+    source: chest:w_hunger
+    title: Chest
+  - id: evt:w_chest_nursery
+    preset: chest
+    source: chest:w_nursery
+    title: Chest
+  - id: evt:w_chest_pit
+    preset: chest
+    source: chest:w_pit
+    title: Chest
+  - id: evt:w_chest_pride
+    preset: chest
+    source: chest:w_pride
+    title: Chest
+  - id: evt:w_chest_trophy
+    preset: chest
+    source: chest:w_trophy
+    title: Chest
+  - id: evt:w_chest_vault
+    preset: chest
+    source: chest:w_vault
+    title: Chest
+  - id: evt:w_chest_wrath
+    preset: chest
+    source: chest:w_wrath
+    title: Chest
+  - id: evt:w_court
+    preset: script
+    source: plate:court_s
+    trigger: step
+    sources: [plate:court_n, plate:court_w, plate:court_e]
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: in_court
+          value: 1
+      - text: The egg beds split as you step into the court.
+  - id: evt:w_door_archive
+    preset: door
+    source: door:w_archive
+    title: Iris
+    condition: {kills: {group: 80}}
+    locked_text: The iris is sealed while the Sin-Harvester lives.
+    action: open
+  - id: evt:w_door_cell
+    preset: door
+    source: door:w_cell
+    title: Iron door
+  - id: evt:w_door_cell2
+    preset: door
+    source: door:w_cell2
+    title: Iron door
+  - id: evt:w_door_first
+    preset: door
+    source: door:w_first
+    title: Chitin
+  - id: evt:w_door_flag
+    preset: door
+    source: door:w_flag
+    title: Basalt
+  - id: evt:w_door_sanctum_e
+    preset: door
+    source: door:w_sanctum_e
+    title: Bolted door
+    condition: {kills: {group: 80}}
+    locked_text: Bolted from the far side.
+    action: open
+  - id: evt:w_door_sanctum_w
+    preset: door
+    source: door:w_sanctum_w
+    title: Bolted door
+    condition: {kills: {group: 80}}
+    locked_text: Bolted from the far side.
+    action: open
+  - id: evt:w_door_vault
+    preset: door
+    source: door:w_vault
+    title: Chitin
+  - id: evt:w_gate
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: pyre_wrath}, {map_var: pyre_pride}, {map_var: pyre_hunger}, {map_var: pyre_greed}]}
+    opens: [mover:pyre_gate]
+    once: true
+    effects:
+      - shake:
+          strength: 1
+          seconds: 2
+      - text: "The four pyres burn. The Pyre Gate sinks: break the heart in the rib cage to strip the High Pyre of its ward."
+  - id: evt:w_graft_hook
+    preset: script
+    trigger: call
+    title: hook:harvester_graft
+    effects:
+      - lua: |-
+          if not IsAtLeast(MapVar("cradle_1"), 1) then evt.SummonMonsters(2, 2, 1, 364, 8335, 0, 81, 0) end
+          if not IsAtLeast(MapVar("cradle_2"), 1) then evt.SummonMonsters(2, 2, 1, -364, 8335, 0, 81, 0) end
+          if not IsAtLeast(MapVar("cradle_3"), 1) then evt.SummonMonsters(2, 2, 1, -364, 7724, 0, 81, 0) end
+          if not IsAtLeast(MapVar("cradle_4"), 1) then evt.SummonMonsters(2, 2, 1, 364, 7724, 0, 81, 0) end
+          evt.SetMapVar("hh_graft_released", evt.GetMapVar("hh_hook_harvester_graft", 0))
+    notes: Hesper.harvesterGraft (hesper_common.lua) runs it through evt.CallMapHook at each graft.
+  - id: evt:w_harvester_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 80}}
+    opens: [door:w_archive, door:w_sanctum_w, door:w_sanctum_e]
+    once: true
+    effects:
+      - lights_off: light:dais
+      - text: "The Sin-Harvester falls. The Archive's iris opens; the side doors unbolt."
+  - id: evt:w_hatch_1
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: in_court}, {not: {kills: {group: 61}}}]}
+    once: true
+    effects:
+      - summon:
+          slot: 3
+          at: [4608, 4650, 0]
+          count: 2
+          tier: a
+          group: 69
+  - id: evt:w_hatch_2
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: in_court}, {not: {kills: {group: 62}}}]}
+    once: true
+    effects:
+      - summon:
+          slot: 3
+          at: [4608, 4880, 0]
+          count: 2
+          tier: a
+          group: 69
+  - id: evt:w_hatch_3
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: in_court}, {not: {kills: {group: 63}}}]}
+    once: true
+    effects:
+      - summon:
+          slot: 3
+          at: [4608, 4650, 0]
+          count: 2
+          tier: a
+          group: 69
+  - id: evt:w_hatch_4
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: in_court}, {not: {kills: {group: 64}}}]}
+    once: true
+    effects:
+      - summon:
+          slot: 3
+          at: [4608, 4880, 0]
+          count: 2
+          tier: a
+          group: 69
+  - id: evt:w_hatch_5
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: in_court}, {not: {kills: {group: 65}}}]}
+    once: true
+    effects:
+      - summon:
+          slot: 3
+          at: [4608, 5900, 0]
+          count: 2
+          tier: a
+          group: 69
+  - id: evt:w_hatch_6
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: in_court}, {not: {kills: {group: 66}}}]}
+    once: true
+    effects:
+      - summon:
+          slot: 3
+          at: [4608, 5900, 0]
+          count: 2
+          tier: a
+          group: 69
+  - id: evt:w_lectern
+    preset: script
+    source: deco:w_lectern
+    title: Implant Lectern
+    effects:
+      - lua: "if Hesper.archiveTerminal then Hesper.archiveTerminal() else evt.StatusText(\"The lectern hums. Its cradle is lit, but nothing answers yet.\") end"
+    notes: "TODO(K10/K4): Hesper.archiveTerminal() teaches Implants (H-38/H-41/H-51)."
+  - id: evt:w_pyre_greed
+    preset: script
+    source: platform:pyre_greed
+    title: Cold pyre
+    condition: {kills: {group: 54}}
+    locked_text: The Keeper of Greed still holds the pyre cold.
+    effects:
+      - show: deco:w_pyre_greed
+      - lights_on: light:pyre_greed
+      - set:
+          var:
+            map_var: pyre_greed
+          value: 1
+      - lua: |-
+          local n = (IsAtLeast(MapVar("pyre_wrath"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_pride"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_hunger"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_greed"), 1) and 1 or 0)
+          if n < 4 then evt.StatusText(tr("{count} of four pyres burn.", {count = n})) end
+  - id: evt:w_pyre_greed_lit
+    preset: script
+    trigger: load
+    condition: {map_var: pyre_greed}
+    effects:
+      - show: deco:w_pyre_greed
+      - lights_on: light:pyre_greed
+  - id: evt:w_pyre_hunger
+    preset: script
+    source: platform:pyre_hunger
+    title: Cold pyre
+    condition: {kills: {group: 53}}
+    locked_text: The Keeper of Hunger still holds the pyre cold.
+    effects:
+      - show: deco:w_pyre_hunger
+      - lights_on: light:pyre_hunger
+      - set:
+          var:
+            map_var: pyre_hunger
+          value: 1
+      - lua: |-
+          local n = (IsAtLeast(MapVar("pyre_wrath"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_pride"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_hunger"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_greed"), 1) and 1 or 0)
+          if n < 4 then evt.StatusText(tr("{count} of four pyres burn.", {count = n})) end
+  - id: evt:w_pyre_hunger_lit
+    preset: script
+    trigger: load
+    condition: {map_var: pyre_hunger}
+    effects:
+      - show: deco:w_pyre_hunger
+      - lights_on: light:pyre_hunger
+  - id: evt:w_pyre_pride
+    preset: script
+    source: platform:pyre_pride
+    title: Cold pyre
+    condition: {kills: {group: 52}}
+    locked_text: The Keeper of Pride still holds the pyre cold.
+    effects:
+      - show: deco:w_pyre_pride
+      - lights_on: light:pyre_pride
+      - set:
+          var:
+            map_var: pyre_pride
+          value: 1
+      - lua: |-
+          local n = (IsAtLeast(MapVar("pyre_wrath"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_pride"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_hunger"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_greed"), 1) and 1 or 0)
+          if n < 4 then evt.StatusText(tr("{count} of four pyres burn.", {count = n})) end
+  - id: evt:w_pyre_pride_lit
+    preset: script
+    trigger: load
+    condition: {map_var: pyre_pride}
+    effects:
+      - show: deco:w_pyre_pride
+      - lights_on: light:pyre_pride
+  - id: evt:w_pyre_wrath
+    preset: script
+    source: platform:pyre_wrath
+    title: Cold pyre
+    condition: {kills: {group: 51}}
+    locked_text: The Keeper of Wrath still holds the pyre cold.
+    effects:
+      - show: deco:w_pyre_wrath
+      - lights_on: light:pyre_wrath
+      - set:
+          var:
+            map_var: pyre_wrath
+          value: 1
+      - lua: |-
+          local n = (IsAtLeast(MapVar("pyre_wrath"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_pride"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_hunger"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_greed"), 1) and 1 or 0)
+          if n < 4 then evt.StatusText(tr("{count} of four pyres burn.", {count = n})) end
+  - id: evt:w_pyre_wrath_lit
+    preset: script
+    trigger: load
+    condition: {map_var: pyre_wrath}
+    effects:
+      - show: deco:w_pyre_wrath
+      - lights_on: light:pyre_wrath
+  - id: evt:w_sanctum
+    preset: script
+    source: plate:sanctum
+    trigger: step
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: in_sanctum
+          value: 1
+      - message: "The Sin-Harvester turns on his dais. \"Four cradles, four captives, four new limbs for me.\" The cradles round the walls glow cold blue: their glass will break."
+  - id: evt:w_tar
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {map_var: on_tar}
+    effects:
+      - damage:
+          amount: 12
+          kind: body
+  - id: evt:w_tar_off
+    preset: script
+    source: level:ledge
+    trigger: step
+    sources: [platform:mound]
+    effects:
+      - set:
+          var:
+            map_var: on_tar
+          value: 0
+  - id: evt:w_tar_on
+    preset: script
+    source: plate:tar_1
+    trigger: step
+    sources: [plate:tar_2, plate:tar_3, plate:tar_4]
+    effects:
+      - set:
+          var:
+            map_var: on_tar
+          value: 1
+      - show_actors: 55
+  - id: evt:ward_broken
+    preset: script
+    trigger: call
+    condition: {not: {qbit: 120005}}
+    effects:
+      - lua: Hesper.wardBroken(1)
+      - cinematic:
+          id: cinematic:ward_falls
+          then: evt:beam_down
+  - id: evt:ward_spent
+    preset: script
+    trigger: load
+    condition: {qbit: 120005}
+    effects:
+      - destroy: destructible:heart
+      - hide: platform:beam
+      - lights_off: light:ward
+      - lua: "evt.SetMapVar(\"AmbientSound1\", 2)"
+  - id: evt:x_black_pool
+    preset: script
+    source: deco:x_pool_black
+    effects:
+      - lua: "Hesper.drinkFont('black_pool', 131, 3, 58)"
+    notes: "Lane K10 hook: Hive Sight for 2 hours and a Brood wave (slot 3, group 58), once a day."
+  - id: evt:x_fount
+    preset: script
+    source: deco:w_fount
+    effects:
+      - lua: "Hesper.drinkFont('hall_fount', 125)"
+    notes: "The Brood Court fount: an Ember Font (heals the party once a day), its own day counter."
+cinematics:
+  - id: cinematic:ward_falls
+    shots:
+      - {seconds: 0.75, at: [-260, 3900, 415], look_at: [0, 4336, 800], fov: 74}
+      - {seconds: 1.5, at: [330, 3880, 448], look_at: [0, 4336, 495], easing: smooth, keys: [{seconds: 1.5, at: [240, 3970, 425], look_at: [0, 4336, 414]}]}
+      - {seconds: 0.4, party: true}
+    cues:
+      - {at: 0.42, event: evt:beam_down}
+      - {at: 0.44, shake: 0.75, seconds: 0.9}

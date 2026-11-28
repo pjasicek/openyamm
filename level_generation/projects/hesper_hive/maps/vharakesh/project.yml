@@ -1,0 +1,69 @@
+format: 0
+id: hh_vharakesh
+name: Vharakesh
+world: hesper
+kind: outdoor
+profile: odm
+map_code: V1
+units: {plan_grid: 512}
+terrain: {side: 160}
+map_stats:
+  id: 9206
+  continent: 8
+  encounter_chance: 10
+  treasure_level: 6
+  trap_dice: 8
+  perception_difficulty: 15
+  refill_days: 672
+  music: 93012
+  environment: plains
+  lock_difficulty: 15
+  slots:
+    - {monster: HH Lancer, tier: 2, per_marker: [2, 3], weight: 40}
+    - {monster: HH Harrower, tier: 2, per_marker: [2, 3], weight: 35}
+    - {monster: HH Hound II, tier: 2, per_marker: [3, 5], weight: 25}
+neighbours:
+  - id: door:d08
+    to: hh_d08.blv
+    kind: door
+    arrival_hint: "Inside, at the entrance."
+    notes: "D08 (lanes V-D1, V-D2)."
+  - id: door:d09
+    to: hh_d09.blv
+    kind: door
+    arrival_hint: "Inside, at the entrance."
+    notes: "D09 (lanes V-D1, V-D2)."
+  - id: door:d10
+    to: hh_d10.blv
+    kind: door
+    arrival_hint: "Inside, at the entrance."
+    notes: "D10 (lanes V-D1, V-D2)."
+  - id: door:d11
+    to: hh_d11.blv
+    kind: door
+    arrival_hint: "Inside, at the entrance."
+    notes: "D11 (lanes V-D1, V-D2)."
+  - id: door:d12
+    to: hh_d12.blv
+    kind: door
+    arrival_hint: "Inside, at the entrance."
+    notes: "D12 (lanes V-D1, V-D2)."
+  - id: door:d13
+    to: hh_d13.blv
+    kind: door
+    arrival_hint: "Inside, at the entrance."
+    notes: "D13 (lanes V-D1, V-D2)."
+  - id: door:d14
+    to: hh_d14.blv
+    kind: door
+    arrival_hint: "Inside, at the entrance."
+    notes: "D14 (lanes V-D1, V-D2)."
+qbits:
+  arrived: 120056
+  crown: 120054
+  hornholt_done: 120026
+  ship_done: 120027
+rules:
+  respawn: entrance:gap_mouth
+  town_portal_anchor: entrance:gap_mouth
+notes: "Vharakesh, map 2 of Hesper (DECISIONS H-68..H-84): the Brimstone Shelf and the Crown on the 160 grid. Lane V-O. Map settings and spawn slots come from world/source/maps.yml."

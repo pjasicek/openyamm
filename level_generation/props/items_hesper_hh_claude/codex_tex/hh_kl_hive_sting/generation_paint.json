@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected 3D model paint and material-mask orthographic atlas\nPrimary request: Correct Image 1 only. Image 2 is the immutable geometry and layout mask. Keep the good painted Hive Sting materials from Image 1, using Images 3 and 4 as appearance/color reference, but strictly clip every painted pixel and every mask pixel to the exact corresponding grey silhouette in Image 2. Remove the red fringe, stray specks, outlines, and all pixels outside Image 2's silhouettes. Do not change any view's position, size, orientation, outline, openings, or atlas cell.\nUpper half rows 1-2: unlit base-color texture only: near-black purple-cast barbed chitin blade, thin ember-orange seam and tip venom drop, ivory bone hooked guard, maroon sinew grip, dark worn bronze fittings. Preserve transparent gaps exactly. No external outline.\nLower half rows 3-4: exact material mask, same five silhouettes. Fill every silhouette pixel opaquely with one exact flat color only: #FFFF00 matte non-metal including chitin/bone/horn/flesh/sinew; #FF0000 bronze/metal; #000000 venom/liquid and ember seam; #00FF00 only for genuine leather/hide. Absolutely no shading, texture, gradient, highlight, antialiased internal color blend, outline, fringe, or isolated speck. Hard boundaries. Pure black mask regions must remain opaque, not transparent.\nComposition/framing: Preserve the exact three-column by four-row layout from Image 2 on a 3:4 transparent canvas. Five views in rows 1-2 and the same five in rows 3-4. Column 3 row 2 and column 3 row 4 remain completely transparent and empty.\nConstraints: Transparent PNG, nearest supported 3:4 size. Nothing outside exact Image 2 silhouettes. No lighting, shadows, AO, reflection, halo, aura, sparkles, ground, text, labels, or borders.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "a1305fcee03658a1947d5c88d51cb5f4f5d68276c46259c4a914d475963032ce"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "e746b14b5087f8385b4d6b3604d4bb73401d75ed1176efabb8eb53cabf96c60d"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "78fdfef97153790c393ae4bde7640830fd48e26b337d6a6fbf61c9e09675d59c"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed2-e8b4-7993-b737-90042994591e/exec-5171cf3b-e977-444e-ad78-a2524474fa01.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

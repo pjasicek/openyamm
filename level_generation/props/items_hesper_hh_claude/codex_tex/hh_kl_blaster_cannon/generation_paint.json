@@ -1,0 +1,20 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: 3D game-model paint and material-mask orthographic atlas\nPrimary request: Paint Image 1, the exact 1536x2048 transparent guide sheet. Preserve its 3 columns by 4 rows of 512x512 cells and preserve every rendered object's exact pixel position, size, orientation, silhouette, opening, and gap. Do not redraw, reshape, enlarge, move, crop, or redesign any object. Paint only the existing grey pixels/silhouettes.\n\nInput images:\n- Image 1 (paint_mask_guide.png): EDIT TARGET and absolute geometry/layout authority. It contains the same five exact orthographic model views in rows 1-2 and repeated in rows 3-4: FRONT, BACK, LEFT / RIGHT, TOP, then empty. Keep column 3 of row 2 and column 3 of row 4 entirely transparent.\n- Image 2 (design_reference.png): approved HD material, color, detail, facet, engraving, scrollwork, and inner-swirl reference only.\n- Image 3 (icon_x8.png): original game-icon color reference only; its magenta is background and must not appear.\n\nRows 1-2 — PAINT: Apply unlit base color to each of the five guide silhouettes. This is the Blaster Cannon, a long massive upright two-hand Kreegan demon blaster, muzzle up: one wide flared bell muzzle with molten ember-orange core; thick barrel wrapped in near-black chitin bands with faint purple cast and dark worn bronze heat fins; swollen glowing ember power cell in the middle; bone-ivory horn/claw grip and stock; dark red-maroon flesh and sinew. Follow Image 2's facets, engravings, scrollwork, and inner swirls, adjusted faithfully to each orthographic view. It must read heavier than a rifle.\n\nRows 3-4 — MATERIAL MASK: On the five repeated silhouettes, use flat exact solid colors only, one category per pixel: #FFFF00 yellow for every matte non-metal solid including bone and horn; #00FF00 green for leather/hide/fur if any; #FF0000 red for every metal including bronze/copper/brass/steel; #000000 black for gemstone/crystal/glass/enamel/liquid seen through glass and for all remaining chitin/flesh/ember-core material so that every silhouette pixel receives exactly one allowed color. No shading, texture, gradients, lighting, outlines, internal antialias blends, or any other colors in mask rows.\n\nCanvas/background: retain a genuinely transparent 3:4 canvas, preferably exactly 1536x2048. Everything outside silhouettes is transparent. Every original hole/opening/gap remains fully transparent.\n\nConstraints: Unlit base color only. No directional lighting, cast shadows, ambient occlusion, hot highlights, reflections, glow halo, aura, sparkles, ground, text, border, labels, or outlines. Do not paint empty cells. Do not introduce magenta. Exact atlas registration and silhouette fidelity are more important than decorative detail.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "9263f695c40a0dc1dd14b962fb00fe42d387c7a84d48024b64d0ac05bd797a85"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "125fa2b81c3316959aa5cca2b0ee6aaa2eb0e7f87f36e497602c137180ab33a2"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "f4fa8b2d36270154a1750563249712482521e148db5732999ab2fd8a7351e456"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed0-baf4-7791-99bf-342c9ceefe4b/exec-3037e622-0767-4400-9c60-5eb535da8d91.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [1086, 1448]
+}

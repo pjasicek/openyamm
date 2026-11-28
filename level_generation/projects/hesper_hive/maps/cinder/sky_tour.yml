@@ -1,0 +1,17 @@
+# Face the low western sun from the gate. Hold the pose for every sky and time.
+output_dir: ../../../../../output/hesper_hive/review/calibration/r1-sky
+settle_seconds: 1.25
+exit: true
+shots:
+  - {name: cinder-day, position: &gate [8050, -350, 2340], yaw: 2.984513, pitch: 0.16, time: '10:00',
+     commands: ['sky theme hh_cinder', 'sky preset hh_cinder']}
+  - {name: cinder-night, position: *gate, yaw: 2.984513, pitch: 0.16, time: '22:00',
+     commands: ['sky theme hh_cinder', 'sky preset hh_cinder']}
+  - {name: creep, position: *gate, yaw: 2.984513, pitch: 0.16, time: '10:00',
+     commands: ['sky theme none', 'sky preset hh_creep']}
+  - {name: brim, position: *gate, yaw: 2.984513, pitch: 0.16, time: '10:00',
+     commands: ['sky theme none', 'sky preset hh_brim']}
+  - {name: crown-eclipse, position: *gate, yaw: 2.984513, pitch: 0.16, time: '10:00',
+     commands: ['sky theme none', 'sky preset hh_crown']}
+  - {name: cleansed, position: *gate, yaw: 2.984513, pitch: 0.16, time: '10:00',
+     commands: ['sky theme none', 'sky preset hh_cinder_cleansed']}

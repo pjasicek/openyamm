@@ -1,0 +1,80 @@
+id: hesper_hive.d03.walk
+title: Recover the Ancient blaster and end the Custodian's drone support
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow: {start_map: hh_d03.blv}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_visible: {actor_index: 0, shield_raised: true}, qbit_clear: [120004]}
+  # The Cryo Bay's ichor cask (Intellect): one drink, then dry.
+  - walk_to: {x: -780, y: 1240, z: 0, radius: 90, timeout_seconds: 100, clear_hostiles: 520}
+  - play_lua:
+      source: |
+        status()
+        click(8); wait(1)
+        click(8); wait(1)
+        local s = status()
+        if not s:find("dry") then error("the cryo cask did not run dry after one drink: " .. s) end
+  - walk_to: {x: 0, y: 2280, z: 0, radius: 100, timeout_seconds: 100, clear_hostiles: 520}
+  - walk_to: {x: -720, y: 2288, z: 0, radius: 70, timeout_seconds: 50}
+  - assert: {qbit_set: [120004]}
+  - play_lua:
+      source: |
+        stow()
+        assert(has_item(866), "no blaster in the packs")
+  # H-105 (lane BT): the armoury's open weapon cabinet holds one Blaster Shotgun (11201), given once.
+  - play_lua:
+      source: |
+        loot_chest(12)
+        stow()
+        assert(has_item(11201), "no Blaster Shotgun from the armoury's cabinet")
+  - walk_to: {x: 0, y: 2730, z: 0, radius: 180, timeout_seconds: 55}
+  - damage_actor: {actor_index: 1, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 2, amount: 100000, skip_dead: true}
+  - advance_runtime: {seconds: 3}
+  - assert: {actor_visible: {actor_index: 1, dead: true}}
+  - assert: {actor_visible: {actor_index: 2, dead: true}}
+  - assert: {actor_visible: {actor_index: 0, shield_raised: false, shield_fraction: [0, 0.01]}}
+  - advance_runtime: {seconds: 12}
+  - assert: {actor_visible: {actor_index: 0, shield_raised: false, shield_fraction: [0, 0.01]}}
+  - save_game: hh_bridge_drones_down
+  - load_game: hh_bridge_drones_down
+  - advance_runtime: {seconds: 12}
+  - assert: {actor_visible: {actor_index: 0, shield_raised: false, shield_fraction: [0, 0.01]}}
+  - damage_actor: {actor_index: 0, amount: 100000, tier: classic_blaster}
+  - damage_actor: {actor_index: 0, amount: 100000, tier: classic_blaster, skip_dead: true}
+  - advance_runtime: {seconds: 3}
+  - assert: {qbit_set: [120033], actor_visible: {actor_index: 0, dead: true}}
+  - walk_to: {x: 0, y: 3780, z: 0, radius: 112, timeout_seconds: 50, clear_hostiles: 700}
+  - play_lua:
+      source: |
+        local before = gold()
+        loot_chest(3)
+        assert(gold() > before, "the command chest was empty")
+  # The secret Captain's Locker behind the alloy panel of the deck's north-west alcove: its chest and cask (Luck).
+  - walk_to: {x: -500, y: 3860, z: 24, radius: 80, timeout_seconds: 60, clear_hostiles: 700}
+  - play_lua:
+      source: |
+        click(11); wait(2)
+        if door_state(1) ~= "open" then error("the locker's secret panel did not open: " .. door_state(1)) end
+  - walk_to: {x: -700, y: 4020, z: 24, radius: 90, timeout_seconds: 40}
+  - play_lua:
+      source: |
+        local before = gold()
+        loot_chest(10)
+        assert(gold() > before, "the Captain's Locker held no gold")
+        status()
+        click(9); wait(1)
+        click(9); wait(1)
+        local s = status()
+        if not s:find("dry") then error("the locker cask did not run dry after one drink: " .. s) end
+  - walk_to: {x: -58, y: -838, z: 0, radius: 80, timeout_seconds: 180, clear_hostiles: 600}
+  - set_pose: {map: hh_d03.blv, x: -58, y: -838, z: 0, yaw: 4.6396, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: OK}}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1.5, follow_map_move: true}
+  - assert: {map: hh_kreegfall.odm}

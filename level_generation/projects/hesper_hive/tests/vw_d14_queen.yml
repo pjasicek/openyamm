@@ -1,0 +1,45 @@
+# Lane V-W: the Hive Queen's phase chain on the real D14 (hh_d14.blv): her behaviour at 70 % and 35 % runs
+# Hesper.queenPhase -> the map hook "hook:queen_phase", which sets D14's own declared variable queen_phase
+# (MapVar 6, the vent waves' condition) to 2, then 3; the phase also reaches the named hh_hook_queen_phase.
+id: hesper.vw_d14_queen
+title: The Hive Queen's phases reach D14's own Lua
+world: mm6
+mode: faithful
+tags: [hesper, vw]
+steps:
+  - new_game_flow:
+      start_map: hh_d14.blv
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: hh_d14.blv, x: 700, y: 4448, z: -4608, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      world_common: true
+      source: |
+        for i = 0, 400 do
+          if evt.GetMapActorMonsterId(i) == 10239 then
+            local _, full = evt.GetMapActorHp(i)
+            evt.SetMapActorHp(i, full * 68 // 100)
+          end
+        end
+  - damage_actor: {all: true, monster_ids: [10239], amount: 1, tier: spell}
+  - advance_runtime: {seconds: 3}
+  - play_lua:
+      source: |
+        if mapvar("hh_hook_queen_phase") ~= 2 then error("the 70 % call did not run") end
+        if mapvar(6) ~= 2 then error("D14's queen_phase is " .. tostring(mapvar(6)) .. ", not 2") end
+  - damage_actor: {all: true, monster_ids: [10101], amount: 1000000, tier: spell}
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      world_common: true
+      source: |
+        for i = 0, 400 do
+          if evt.GetMapActorMonsterId(i) == 10239 and not evt.IsMapActorDead(i) then
+            local _, full = evt.GetMapActorHp(i)
+            evt.SetMapActorHp(i, full * 33 // 100)
+          end
+        end
+  - damage_actor: {all: true, monster_ids: [10239], amount: 1, tier: spell}
+  - advance_runtime: {seconds: 3}
+  - play_lua:
+      source: |
+        if mapvar(6) ~= 3 then error("D14's queen_phase is " .. tostring(mapvar(6)) .. ", not 3") end

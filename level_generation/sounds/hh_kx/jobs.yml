@@ -1,0 +1,40 @@
+# Lane KX (level_generation/projects/hesper_hive/lanes/KX.md): the detonate modifier's charge and blast for Hesper's
+# detonating bosses (world/source/monsters.yml `sound` / `explode_sound`). Budget under 3,000 credits (the brief).
+schema: openyamm.elevenlabs.jobs.v1
+budget: 3000
+defaults:
+  kind: sfx
+  model: eleven_text_to_sound_v2
+  prompt_influence: 0.45
+  variants: 3
+  formats:
+  - mp3_44100_192
+  - mp3_44100_128
+jobs:
+- id: hh_detonate_charge
+  group: Creature sounds
+  use: a boss charging up to explode round itself (detonate modifier), three seconds
+  prompt: 'A huge creature gathering volatile energy inside its body before it explodes: a deep rising hum that swells
+    steadily louder and higher in pitch over three seconds, crackling and fizzing, a pressurised hiss and a tightening
+    resonant whine at the very end, cut off abruptly. One isolated close game sound, dry, no music, no voices, no
+    explosion.'
+  duration: 3.2
+  channels: 1
+  highpass_hz: 30
+  loudness_db: -8
+  max_boost_db: 8
+  sound_id: 60310
+- id: hh_detonate_blast
+  group: Creature sounds
+  use: the detonate modifier's blast round the boss
+  prompt: 'A massive close explosion of a living body releasing its stored fire: a violent concussive boom with a deep
+    low thump, a roaring burst of flame and wet meaty debris, a short rumbling tail. One isolated close game sound,
+    dry, no music, no voices.'
+  duration: 2.5
+  channels: 1
+  highpass_hz: 30
+  low_shelf: {hz: 120, db: 4}
+  loudness_db: -6
+  max_boost_db: 10
+  score_bias: power
+  sound_id: 60311

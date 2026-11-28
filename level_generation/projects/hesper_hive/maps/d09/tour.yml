@@ -1,0 +1,96 @@
+exit: true
+settle_seconds: 1.5
+shots:
+- name: arrival_mouth
+  commands: [render hud off]
+  position: [-200, 0, 0]
+  yaw: 3.1416
+  pitch: 0.05
+- name: keepers_camp
+  position: [-1450, 0, 0]
+  yaw: 3.1416
+  pitch: 0.05
+- name: ember_gallery
+  position: [-4256, -1350, -512]
+  yaw: 1.5708
+  pitch: 0.0
+- name: painting_roost
+  position: [-4660, -1700, -64]
+  yaw: 2.45
+  pitch: -0.06
+- name: roost_from_shore_n
+  position: [-4800, 1900, -512]
+  yaw: -2.6
+  pitch: -0.12
+- name: roost_from_crown
+  position: [-7300, -1300, -512]
+  yaw: 0.25
+  pitch: -0.1
+- name: roost_falls_n
+  position: [-5600, -600, -512]
+  yaw: 2.1
+  pitch: 0.05
+- name: painting_warrens
+  position: [-4256, 2950, -256]
+  yaw: 1.5708
+  pitch: -0.1
+- name: brood_ledge
+  position: [-5350, 3300, -256]
+  yaw: 3.1416
+  pitch: 0.0
+- name: moulting_grotto
+  position: [-4256, 4250, -256]
+  yaw: 1.5708
+  pitch: 0.0
+- name: keepers_watch
+  position: [-1700, 1300, 0]
+  yaw: 3.1416
+  pitch: 0.05
+- name: taming_pens
+  position: [-2150, 3000, -256]
+  yaw: 2.5
+  pitch: 0.0
+- name: painting_falls
+  position: [-4736, -2900, -1024]
+  yaw: -1.5708
+  pitch: 0.04
+- name: falls_from_west
+  position: [-6300, -3000, -1024]
+  yaw: -0.25
+  pitch: 0.05
+- name: black_ichor_seep
+  position: [-2300, -3100, -1024]
+  yaw: -2.4
+  pitch: -0.1
+- name: hoard
+  position: [-7790, 0, -512]
+  yaw: 3.1416
+  pitch: 0.0
+- name: cinder_vents
+  position: [-1650, -950, 0]
+  yaw: -2.4
+  pitch: 0.0
+- name: ramp_cinder_slope
+  position: [-2780, 60, 0]
+  yaw: 3.1416
+  pitch: -0.1
+- name: ramp_warren_tunnel
+  position: [-4256, 1680, -512]
+  yaw: 1.5708
+  pitch: 0.05
+- name: ramp_falls_descent
+  position: [-4256, -1680, -512]
+  yaw: -1.5708
+  pitch: -0.1
+- name: ramp_pens
+  position: [-2592, 1880, 0]
+  yaw: 1.5708
+  pitch: -0.1
+- name: ramp_crown_pass
+  position: [-7264, 2780, -256]
+  yaw: -1.5708
+  pitch: -0.1
+- name: ramp_slag_tunnel
+  position: [-6144, -2420, -896]
+  yaw: -1.5708
+  pitch: -0.05

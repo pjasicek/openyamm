@@ -1,0 +1,27 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: final 3:4 transparent game-model paint and material-mask atlas\n\nImage 1 is the first generated atlas and EDIT TARGET. Correct only its failed transparency/layout fidelity. Image 2 is the absolute geometry, silhouette, opening, position, scale, and 3-column × 4-row layout lock. Images 3 and 4 remain the approved design/material and color references.\n\nRequired correction:\n- Erase ALL red and yellow speckles, wisps, residue, noise, halos, and stray pixels outside the five lower-half silhouettes. The entire background must be genuinely alpha-transparent, not black, including every cell margin, every ring opening, every gap, column 3 of row 2, and column 3 of row 4.\n- Re-lock every upper and lower object to Image 2: exact same position, size, outline, openings, and gaps. Do not redraw, move, enlarge, rotate, or redesign anything.\n- Preserve the good painted material appearance from Image 1 inside rows 1–2 only: unlit dark worn bronze, near-black purple chitin, maroon sinew, bone-ivory claws, molten ember-orange gemstone; no external glow or lighting effects.\n- Rows 3–4 must contain ONLY perfectly flat #FF0000 metal, #FFFF00 matte solids (including bone/chitin/flesh), and #000000 gemstone within the original Image 2 silhouettes. Use crisp hard region boundaries. No shading, texture, outlines, antialiased internal blends, or any other RGB values inside.\n- Transparent 3:4 canvas, same atlas layout as Image 2. No text, ground, shadows, aura, or added marks.\n\nThis is a cleanup edit, not a new interpretation. The most important invariant is: every pixel outside Image 2's silhouettes is fully transparent.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "27982ed2fe0c83778cc3e165f63753b1db22cbd87c4edae2c34ad3f6b3af58ba"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "b5e44b6dbc692b7feba14a0b0028a142378200b47fff80e294305bf65e1efdbf"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "ddd52aab06acc31fc13aa0d21410decc56a6b6f658a2f12dfe81a9f18f4bc555"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a21ed6-14b6-7111-b63c-aaa6a31dcc47/exec-ecea4a11-26ad-4146-8917-bd7ca96111f3.png",
+      "sha256": "33fabbc0a962c09bed3fe443b9e170f55ebe65439a6849b801587f065cbe4305"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed6-14b6-7111-b63c-aaa6a31dcc47/exec-5e954bff-f4b1-4d0e-8dda-7f65d4942795.png",
+  "output": "level_generation/props/items_hesper_hh_claude/codex_tex/hh_kl_ember_signet/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

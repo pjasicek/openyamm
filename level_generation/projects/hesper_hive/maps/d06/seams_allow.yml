@@ -1,0 +1,224 @@
+# Seams this map keeps on purpose (tests/seams_blv.py, lane KT). Entries with a class were written by
+# output/hesper_hive/KTdev/allow.py from the judged spot classes; `at` lists the reported corners.
+- room: room:bronchus
+  texture: hh_chitpan
+  check: ends
+  class: pool
+  why: 'sides of a sunken pool or channel below the floor: part plates at their own corners under the rim (judged in the spot
+    close-ups)'
+  at:
+  - [-2476, 4308, -416]
+  - [-2476, 4361, -448]
+  - [-2476, 4413, -480]
+  - [-2476, 4465, -512]
+  - [-2476, 4518, -544]
+  - [-2476, 4570, -576]
+  - [-2476, 4622, -608]
+  - [-2476, 4675, -640]
+  - [-2476, 4727, -672]
+  - [-2476, 4779, -704]
+  - [-2476, 4832, -736]
+  - [-2476, 4884, -768]
+  - [-2476, 4936, -800]
+  - [-2476, 4989, -832]
+  - [-2476, 5041, -864]
+  - [-2476, 5093, -896]
+  - [-2476, 5146, -928]
+  - [-2476, 5198, -960]
+  - [-2476, 5250, -992]
+  - [-2476, 5303, -1024]
+  - [-2476, 5355, -1056]
+  - [-2476, 5407, -1088]
+  - [-2476, 5460, -1120]
+- room: room:bronchus
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-2764, 4256, -384]
+  - [-2476, 4570, -544]
+  - [-2476, 4884, -736]
+  - [-2476, 5512, -1120]
+  - [-2796, 5480, -1120]
+  - [-2796, 4884, -768]
+  - [-2796, 4570, -576]
+- room: room:coil
+  texture: hh_chitpan
+  check: ends
+  class: path
+  why: 'a tunnel''s steps and strips following its path: part plates at the steps'' corners (judged in the spot close-ups)'
+  at:
+  - [-1472, 9088, -1376]
+  - [512, 8244, -1152]
+  - [-896, 9352, -1376]
+  - [-896, 9368, -1152]
+- room: room:esophagus
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [224, 3156, -392]
+  - [224, 3423, -459]
+  - [224, 3463, -469]
+  - [224, 3770, -546]
+  - [224, 4038, -613]
+  - [224, 4078, -623]
+  - [224, 4385, -699]
+  - [224, 4660, -768]
+  - [-224, 4628, -760]
+  - [-224, 4361, -693]
+  - [-224, 4321, -683]
+  - [-224, 4014, -607]
+  - [-224, 3746, -540]
+  - [-224, 3706, -530]
+  - [-224, 3399, -453]
+  - [-224, 3124, -384]
+- room: room:gall
+  texture: hh_chitpan
+  check: ends
+  class: pool
+  why: 'sides of a sunken pool or channel below the floor: part plates at their own corners under the rim (judged in the spot
+    close-ups)'
+  at:
+  - [2269, 7245, -1184]
+  - [2739, 6973, -1184]
+  - [3011, 7443, -1184]
+  - [2541, 7715, -1184]
+- room: room:gland
+  texture: hh_chitpan
+  check: ends
+  class: pool
+  why: 'sides of a sunken pool or channel below the floor: part plates at their own corners under the rim (judged in the spot
+    close-ups)'
+  at:
+  - [3136, 2176, -448]
+  - [1888, 3968, -448]
+  - [2656, 2880, -384]
+  - [2656, 3168, -384]
+  - [2368, 3168, -384]
+  - [2368, 2880, -384]
+- room: room:gland_duct
+  texture: hh_chitpan
+  check: ends
+  class: pool
+  why: 'sides of a sunken pool or channel below the floor: part plates at their own corners under the rim (judged in the spot
+    close-ups)'
+  at:
+  - [2796, 4308, -416]
+  - [2796, 4361, -448]
+  - [2796, 4413, -480]
+  - [2796, 4465, -512]
+  - [2796, 4518, -544]
+  - [2796, 4570, -576]
+  - [2796, 4622, -608]
+  - [2796, 4675, -640]
+  - [2796, 4727, -672]
+  - [2796, 4779, -704]
+  - [2796, 4832, -736]
+  - [2796, 4884, -768]
+  - [2796, 4936, -800]
+  - [2796, 4989, -832]
+  - [2796, 5041, -864]
+  - [2796, 5093, -896]
+  - [2796, 5146, -928]
+  - [2796, 5198, -960]
+  - [2796, 5250, -992]
+  - [2796, 5303, -1024]
+  - [2796, 5355, -1056]
+  - [2796, 5407, -1088]
+  - [2796, 5460, -1120]
+- room: room:gland_duct
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [2796, 4570, -544]
+  - [2796, 4884, -736]
+  - [2796, 5512, -1120]
+  - [2748, 5512, -1120]
+  - [2476, 5480, -1120]
+  - [2476, 4884, -768]
+  - [2476, 4570, -576]
+- room: room:lung
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [-3400, 2752, -384]
+  - [-3416, 2752, -160]
+- room: room:node_w
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-2080, 5988, -1056]
+  - [-2524, 6656, -1056]
+- room: room:pharynx
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-650, 2570, -288]
+  - [-128, 1792, -288]
+- room: room:stomach
+  texture: hh_chitpan
+  check: ends
+  class: pool
+  why: 'sides of a sunken pool or channel below the floor: part plates at their own corners under the rim (judged in the spot
+    close-ups)'
+  at:
+  - [-208, 6116, -1184]
+  - [-816, 6984, -1184]
+  - [816, 6116, -1184]
+  - [208, 6984, -1184]
+  - [-944, 5508, -1184]
+  - [1392, 5956, -1184]
+- room: room:stomach
+  texture: hh_chitpan
+  check: ends
+  class: vault
+  why: 'raised vault sides above the eye: plates cut by the vault''s own slanting sides, no step (judged in the spot close-ups)'
+  at:
+  - [-384, 5940, 512]
+  - [384, 7348, 512]
+- room: room:tongue
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [224, 512, -10]
+  - [224, 792, -94]
+  - [224, 832, -106]
+  - [224, 1152, -202]
+  - [224, 1432, -286]
+  - [224, 1472, -298]
+  - [224, 1760, -384]
+  - [-224, 1728, -374]
+  - [-224, 1448, -290]
+  - [-224, 1408, -278]
+  - [-224, 1088, -182]
+  - [-224, 808, -98]
+  - [-224, 768, -86]
+  - [-224, 480, 0]
+- room: room:windpipe
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-682, 2314, -288]

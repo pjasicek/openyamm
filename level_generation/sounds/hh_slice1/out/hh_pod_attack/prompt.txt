@@ -1,0 +1,6 @@
+A tense shudder in the membrane of a planted alien egg pod. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 1

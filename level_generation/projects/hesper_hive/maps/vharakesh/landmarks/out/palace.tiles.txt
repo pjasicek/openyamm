@@ -1,0 +1,2 @@
+palace.glb: {'tiled_rect': 40, 'tiled_free': 60, 'pictures': 1, 'trim_ends': 28}
+partial tiles / cut pictures: 0

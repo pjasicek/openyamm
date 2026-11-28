@@ -1,0 +1,6 @@
+A wounded huge hound whines low, drops heavily, and exhales once. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 1

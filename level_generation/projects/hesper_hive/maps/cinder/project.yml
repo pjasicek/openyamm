@@ -1,0 +1,51 @@
+format: 0
+id: hh_cinder
+name: Cinder Reach
+world: hesper
+kind: outdoor
+profile: odm
+map_code: O1
+units: {plan_grid: 512}
+extent: {terrain_cells: 128}
+map_stats:
+  id: 9201
+  continent: 8
+  encounter_chance: 10
+  treasure_level: 6
+  trap_dice: 8
+  perception_difficulty: 15
+  refill_days: 0
+  music: 93001
+  environment: plains
+  lock_difficulty: 15
+  slots:
+    - {monster: HH Kreegan, tier: 2, per_marker: [2, 4], weight: 40}
+    - {monster: HH Hound, tier: 2, per_marker: [3, 5], weight: 35}
+    - {monster: HH Cinderling, tier: 2, per_marker: [5, 10], weight: 25}
+neighbours:
+  - id: door:d01
+    to: hh_d01.blv
+    kind: door
+    arrival_hint: "Inside the crucible chimney, at the top of the warren."
+    notes: D01 Imp Crucible (lane D).
+  - id: door:d02
+    to: hh_d02.blv
+    kind: door
+    arrival_hint: Inside the kennel hall doors.
+    notes: D02 The Kennels (lane D).
+  - id: door:d03
+    to: hh_d03.blv
+    kind: door
+    arrival_hint: In the breach of the hull's flank.
+    notes: D03 The Derelict (lane D).
+  - id: door:d05
+    to: hh_d05.blv
+    kind: door
+    arrival_hint: "Inside the ziggurat's south door, at the foot of the nave."
+    notes: "D05 Hall of Sins, Ward I (lane D)."
+qbits:
+  ward1_broken: 120005
+rules:
+  respawn: entrance:gate_mesa
+  town_portal_anchor: entrance:gate_mesa
+notes: "Cinder Reach, the landing region of Hesper (concept 2026-11-23, Region I). Lane O of the hive slice 1. Map settings and spawn slots come from world/source/maps.yml."

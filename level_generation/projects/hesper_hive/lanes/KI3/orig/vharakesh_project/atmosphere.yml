@@ -1,0 +1,5 @@
+format: 0
+sky: hh_cinder
+ash: 100
+view_distance: 1.4
+fog_tint: [72, 24, 14]

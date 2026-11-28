@@ -1,0 +1,9 @@
+name: hesper_caste_motion
+world: mm6
+map: hh_cinder.odm
+party: {position: [10400, -1856, 2016], yaw_degrees: 180, invulnerable: true}
+trace_animation: true
+monsters:
+  - {monster_id: 10010, position: [9700, -1856, 2016], yaw_degrees: 0}
+  - {monster_id: 10012, position: [9300, -1536, 2016], yaw_degrees: 0}
+  - {monster_id: 10019, position: [9650, -2156, 2016], yaw_degrees: 0}

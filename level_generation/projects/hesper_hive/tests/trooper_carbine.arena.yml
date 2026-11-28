@@ -1,0 +1,8 @@
+# One Gate Mesa picket, 1,500 units west of an unprotected party with room to orbit on the mesa.
+name: hesper_gate_mesa_trooper
+world: mm6
+map: hh_cinder.odm
+party: {position: [11776, -3072, 2016], yaw_degrees: 180, pitch_degrees: -1, invulnerable: false}
+trace_animation: true
+monsters:
+  - {monster_id: 10011, position: [10276, -3072, 2016], yaw_degrees: 0}

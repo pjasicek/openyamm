@@ -1,0 +1,8 @@
+Instrumental dark game soundtrack for the throne palace of a demonic alien empire built over an ancient machine core, the last dungeon of a long adventure. Regal, dark and ominous: slow wordless choir-like synth pads in a minor key, a solemn low brass and organ line kept restrained, under them cold mechanical pulses and a deep machine hum, a stately processional melody that returns, slow steady tempo around 70 BPM. Grand but not bombastic, no heavy drums, no climax, no sung words. Even level from the first second to the last, no fade-in and no fade-out. Seamless loop: no intro and no ending, it ends as it began.
+
+kind: music
+duration: 130
+loop: true
+variants: 2
+model: music_v2_5
+prompt_influence: 0.45

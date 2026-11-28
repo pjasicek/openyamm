@@ -1,0 +1,24 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected game texture paint/material-mask atlas\nEdit target: the first generated atlas. Geometry authority: paint_mask_guide.png.\nPrimary correction: remove ALL green/red/yellow speckles, haze, fringes, halos, debris, and paint outside the exact grey silhouettes from paint_mask_guide.png. The entire background and every guide opening/gap must be truly transparent. Preserve the good upper painted views, but force every object in all four rows to match the guide's exact original contour, position, scale, and negative spaces.\nFor rows 3-4, rebuild the material masks as hard-edged fills strictly clipped to the guide silhouettes. Use ONLY exact #00FF00 on leather/demon-wing membrane/hide/straps, exact #FFFF00 on bone/horn, and exact #FF0000 on bronze/metal fittings. No other RGB values anywhere inside mask silhouettes; no shading, gradients, texture, outlines, glow, or antialiased blended interior colors. Every silhouette pixel must be assigned one of the three exact colors. Every pixel outside silhouettes must have alpha 0.\nMaintain the exact 1536x2048 three-column/four-row atlas. Keep column 3 row 2 and column 3 row 4 completely empty/transparent. Upper rows remain unlit ash grey-black demon-wing leather with faint purple cast and ember-orange veins, bone ivory clasp/horn, worn dark bronze fittings, and maroon sinew. No shadows or effects outside silhouettes, no text, no watermark.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "4ff8032deb7ae668f73c66df4ee9ab5496fab277e299c0c65b239dc714ee4c1b"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "9c04afc75768186ac56bc68dc1b3c271ebd3f6e14d99d19087cf542cc77dd3f8"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "7e93ebb3166b6d5e424575a0e2f842e3740fc1efd3348ad892d9dfb666932cfb"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a21ed5-80a0-7a51-b16b-f884e8513af5/exec-752414e6-fac2-4be3-b65f-be2b8797c48c.png",
+      "sha256": "c488465a62c74f580930f8ef525779aee5aa875c374b5fc0265c1d22cfb10d38"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed5-80a0-7a51-b16b-f884e8513af5/exec-a91d6ab6-6bb9-413d-8899-1eddb7d80cd8.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [1086, 1448]
+}

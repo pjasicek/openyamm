@@ -1,0 +1,44 @@
+schema: openyamm.itemModels.v1
+items:
+  - {icon: hh_ember, model: worlds/hesper/world_items/models/hh_ember.glb, length: 16.2, bounds: [-8.1, -7.3, 0.0, 8.1, 7.3, 4.3]}
+  - {icon: hh_collar, model: worlds/hesper/models/hh_hound_collar_heavy.glb, length: 54.0, bounds: [-24.7, -26.2, 2.1, 24.7, 27.8, 32.8]}
+  - {icon: hh_crown, model: worlds/hesper/models/hh_pyregog_crown.glb, length: 41.4, bounds: [-20.7, -13.6, -3.8, 20.7, 16.2, 16]}
+  - {icon: hh_fang, model: worlds/hesper/world_items/models/hh_fang.glb, length: 14.9, bounds: [-7, -7.4, 0, 7, 7.4, 12.8]}
+  - {icon: hh_star_iron, model: worlds/hesper/world_items/models/hh_star_iron.glb, length: 36.0, bounds: [-18.0, -6.7, 0.0, 18.0, 6.7, 13.8]}
+  # Lane GI (level_generation/props/items_hesper_hh_claude, scripts/install_hh.py): implants and Kreegan loot.
+  - {icon: hh_implant_adrenaline_gland, model: worlds/hesper/world_items/models/hh_implant_adrenaline_gland.glb, length: 26.1, bounds: [-13, -12.1, 0, 13, 12.1, 12.6]}   # Adrenaline Gland
+  - {icon: hh_implant_berserkers_seed, model: worlds/hesper/world_items/models/hh_implant_berserkers_seed.glb, length: 26.1, bounds: [-12.8, -13, 0, 12.8, 13, 14.2]}   # Berserker's Seed
+  - {icon: hh_implant_blood_siphon, model: worlds/hesper/world_items/models/hh_implant_blood_siphon.glb, length: 26.1, bounds: [-12.5, -13, 0, 12.5, 13, 13.6]}   # Siphoner
+  - {icon: hh_implant_chitin_graft, model: worlds/hesper/world_items/models/hh_implant_chitin_graft.glb, length: 26.1, bounds: [-13, -13, 0, 13, 13, 9.1]}   # Chitin Graft
+  - {icon: hh_implant_converter, model: worlds/hesper/world_items/models/hh_implant_converter.glb, length: 26.1, bounds: [-13, -8.7, 0, 13, 8.7, 14.3]}   # Converter
+  - {icon: hh_implant_ember_lattice, model: worlds/hesper/world_items/models/hh_implant_ember_lattice.glb, length: 26.1, bounds: [-12.9, -13, 0, 12.9, 13, 7.2]}   # Ember Lattice
+  - {icon: hh_implant_hunters_eye, model: worlds/hesper/world_items/models/hh_implant_hunters_eye.glb, length: 26.1, bounds: [-13, -11.7, 0, 13, 11.7, 28]}   # Hunter's Eye
+  - {icon: hh_implant_kinetic_coil, model: worlds/hesper/world_items/models/hh_implant_kinetic_coil.glb, length: 26.1, bounds: [-13, -5.2, 0, 13, 5.2, 10.1]}   # Kinetic Coil
+  - {icon: hh_implant_kreegan_heart, model: worlds/hesper/world_items/models/hh_implant_kreegan_heart.glb, length: 26.1, bounds: [-10.7, -13, 0, 10.7, 13, 15.6]}   # Kreegan Heart
+  - {icon: hh_implant_mana_gland, model: worlds/hesper/world_items/models/hh_implant_mana_gland.glb, length: 26.1, bounds: [-7.8, -13, 0, 7.8, 13, 15.1]}   # Mana Gland
+  - {icon: hh_implant_mirror_carapace, model: worlds/hesper/world_items/models/hh_implant_mirror_carapace.glb, length: 26.1, bounds: [-11.8, -13, 0, 11.8, 13, 3.8]}   # Mirror Carapace
+  - {icon: hh_implant_neural_loom, model: worlds/hesper/world_items/models/hh_implant_neural_loom.glb, length: 26.1, bounds: [-13, -12.5, 0, 13, 12.5, 3.8]}   # Neural Loom
+  - {icon: hh_implant_reflex_mesh, model: worlds/hesper/world_items/models/hh_implant_reflex_mesh.glb, length: 26.1, bounds: [-13, -4.6, 0, 13, 4.6, 6.7]}   # Reflex Mesh
+  - {icon: hh_kl_ashwing_cloak, model: worlds/hesper/world_items/models/hh_kl_ashwing_cloak.glb, length: 88.2, bounds: [-44.1, -34.5, 0, 44.1, 34.5, 53.8]}   # Ashwing Cloak
+  - {icon: hh_kl_blaster_cannon, model: worlds/hesper/world_items/models/hh_kl_blaster_cannon.glb, length: 211.5, bounds: [-28.2, -105.8, 0, 28.2, 105.8, 34.4]}   # Blaster Cannon
+  - {icon: hh_kl_blaster_shotgun, model: worlds/hesper/world_items/models/hh_kl_blaster_shotgun.glb, length: 167.4, bounds: [-31.8, -83.7, 0, 31.8, 83.7, 46]}   # Blaster Shotgun
+  - {icon: hh_kl_carapace_shield, model: worlds/hesper/world_items/models/hh_kl_carapace_shield.glb, length: 144.9, bounds: [-44.6, -72.4, 0, 44.6, 72.4, 32.4]}   # Carapace Shield
+  - {icon: hh_kl_chitin_mail, model: worlds/hesper/world_items/models/hh_kl_chitin_mail.glb, length: 184.9, bounds: [-65.5, -92.4, 0, 65.5, 92.4, 89.4]}   # Chitin Mail
+  - {icon: hh_kl_chitin_plate, model: worlds/hesper/world_items/models/hh_kl_chitin_plate.glb, length: 137.5, bounds: [-63.6, -68.8, 0, 63.6, 68.8, 107.9]}   # Chitin Plate
+  - {icon: hh_kl_clawed_greaves, model: worlds/hesper/world_items/models/hh_kl_clawed_greaves.glb, length: 42.3, bounds: [-20.1, -21.2, 0, 20.1, 21.2, 61.6]}   # Clawed Greaves
+  - {icon: hh_kl_crucible_maul, model: worlds/hesper/world_items/models/hh_kl_crucible_maul.glb, length: 134.1, bounds: [-67, -27.4, 0, 67, 27.4, 51.4]}   # Crucible Maul
+  - {icon: hh_kl_ember_blade, model: worlds/hesper/world_items/models/hh_kl_ember_blade.glb, length: 148.1, bounds: [-16.3, -74, 0, 16.3, 74, 11.8]}   # Ember Blade
+  - {icon: hh_kl_ember_signet, model: worlds/hesper/world_items/models/hh_kl_ember_signet.glb, length: 15.3, bounds: [-7.5, -7.6, 0, 7.5, 7.6, 9.9]}   # Ember Signet
+  - {icon: hh_kl_ganglion_amulet, model: worlds/hesper/world_items/models/hh_kl_ganglion_amulet.glb, length: 35.6, bounds: [-10.6, -17.8, 0, 10.6, 17.8, 6.6]}   # Ganglion Amulet
+  - {icon: hh_kl_harrower_warglaive, model: worlds/hesper/world_items/models/hh_kl_harrower_warglaive.glb, length: 176.4, bounds: [-17.1, -88.2, 0, 17.1, 88.2, 10.1]}   # Harrower Warglaive
+  - {icon: hh_kl_hellhound_hide, model: worlds/hesper/world_items/models/hh_kl_hellhound_hide.glb, length: 120.5, bounds: [-53.8, -60.2, 0, 53.8, 60.2, 78.8]}   # Hellhound Hide
+  - {icon: hh_kl_hive_sting, model: worlds/hesper/world_items/models/hh_kl_hive_sting.glb, length: 121.0, bounds: [-13.5, -60.5, 0, 13.5, 60.5, 13.2]}   # Hive Sting
+  - {icon: hh_kl_horned_helm, model: worlds/hesper/world_items/models/hh_kl_horned_helm.glb, length: 62.6, bounds: [-31.3, -26.5, 0, 31.3, 26.5, 58.1]}   # Horned Helm
+  - {icon: hh_kl_ichor_draught, model: worlds/hesper/world_items/models/hh_kl_ichor_draught.glb, length: 27.4, bounds: [-13.7, -12.5, 0, 13.7, 12.5, 43.5]}   # Ichor Draught
+  - {icon: hh_kl_ion_pike, model: worlds/hesper/world_items/models/hh_kl_ion_pike.glb, length: 257.4, bounds: [-31.8, -128.7, 0, 31.8, 128.7, 10]}   # Ion Pike
+  - {icon: hh_kl_pit_cleaver, model: worlds/hesper/world_items/models/hh_kl_pit_cleaver.glb, length: 243.9, bounds: [-41.1, -122, 0, 41.1, 122, 19.5]}   # Pit Cleaver
+  - {icon: hh_kl_royal_jelly, model: worlds/hesper/world_items/models/hh_kl_royal_jelly.glb, length: 27.0, bounds: [-13.5, -12.2, 0, 13.5, 12.2, 61.7]}   # Royal Jelly
+  - {icon: hh_kl_sinew_girdle, model: worlds/hesper/world_items/models/hh_kl_sinew_girdle.glb, length: 56.7, bounds: [-28.4, -12.3, 0, 28.4, 12.3, 19.1]}   # Sinew Girdle
+  - {icon: hh_kl_spinebow, model: worlds/hesper/world_items/models/hh_kl_spinebow.glb, length: 205.2, bounds: [-22.9, -102.6, 0, 22.9, 102.6, 15.8]}   # Spinebow
+  - {icon: hh_kl_talon_gauntlets, model: worlds/hesper/world_items/models/hh_kl_talon_gauntlets.glb, length: 63.9, bounds: [-15.4, -32, 0, 15.4, 32, 21.9]}   # Talon Gauntlets
+  - {icon: hh_kl_vent_draught, model: worlds/hesper/world_items/models/hh_kl_vent_draught.glb, length: 27.4, bounds: [-12.9, -13.7, 0, 12.9, 13.7, 45.1]}   # Vent Draught

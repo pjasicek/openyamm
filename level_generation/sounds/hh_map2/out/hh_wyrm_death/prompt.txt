@@ -1,0 +1,6 @@
+A wounded young dragon gives a long falling screech, wings flapping weakly, then a heavy body hitting stone. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 2.0
+loop: false
+variants: 1

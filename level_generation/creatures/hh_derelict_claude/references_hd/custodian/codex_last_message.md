@@ -1,0 +1,5 @@
+Created and inspected all five Grafted Custodian texture masters. Each is a 1296 × 1296 transparent PNG with native artwork preserved and at least 7% clear margin on every edge. Both side views retain their distinct grafts and spur placements. No Meshy calls were made.
+
+[Five-view clay comparison](/home/pjasicek/github/OpenYAMM/level_generation/creatures/hh_derelict_claude/references_hd/custodian/selected_views_review.png) · [Master PNGs](/home/pjasicek/github/OpenYAMM/level_generation/creatures/hh_derelict_claude/references_hd/custodian) · [Generation and correction record](/home/pjasicek/github/OpenYAMM/level_generation/creatures/hh_derelict_claude/references_hd/custodian/generation_runs.json)
+
+In the front view, the saw centers sit about 5% farther apart than in the clay at matched height. The small crown spur also appears just left of the sensor mast, where the clay shows it just right.

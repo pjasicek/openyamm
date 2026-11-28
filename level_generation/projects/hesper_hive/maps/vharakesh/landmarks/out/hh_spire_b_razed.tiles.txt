@@ -1,0 +1,2 @@
+hh_spire_b_razed.glb: {'tiled_rect': 21, 'tiled_free': 74, 'pictures': 0}
+partial tiles / cut pictures: 0

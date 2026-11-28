@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implants Overlay Variants</title>
+<style>
+:root {
+  --bg: #f3f1ec; --panel: #ffffff; --ink: #1d1f1e; --muted: #5d625f; --line: #d9d6cf; --accent: #9a6a1f;
+  --chip: #ece8df; --chip-on: #1d1f1e; --chip-on-ink: #f3f1ec; --stage: #0c0e0d;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111312; --panel: #191c1a; --ink: #e9e5dc; --muted: #9aa09c; --line: #2c312e; --accent: #d9a54a;
+    --chip: #242826; --chip-on: #e9e5dc; --chip-on-ink: #111312; --stage: #070808;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111312; --panel: #191c1a; --ink: #e9e5dc; --muted: #9aa09c; --line: #2c312e; --accent: #d9a54a;
+  --chip: #242826; --chip-on: #e9e5dc; --chip-on-ink: #111312; --stage: #070808;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 1280px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 19px; margin: 0 0 4px; }
+h3 { font-size: 14px; margin: 18px 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase;
+  letter-spacing: .04em; }
+p { margin: 0 0 10px; color: var(--muted); max-width: 80ch; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0; }
+.tabs button, .states button { border: 1px solid var(--line); background: var(--chip); color: var(--ink);
+  border-radius: 999px; padding: 6px 14px; font: inherit; cursor: pointer; }
+.tabs button[aria-pressed="true"], .states button[aria-pressed="true"] { background: var(--chip-on);
+  color: var(--chip-on-ink); border-color: var(--chip-on); }
+section.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px;
+  margin-bottom: 18px; }
+.variant-head { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px; }
+@media (max-width: 720px) { .variant-head { grid-template-columns: minmax(0, 1fr); } }
+.stage { background: var(--stage); border-radius: 8px; padding: 12px; display: flex; justify-content: center; }
+.panel { position: absolute; left: 0; top: 0; width: 176px; height: 345px; transform-origin: top left; }
+.panel-wrap { position: relative; overflow: hidden; }
+.panel > * { position: absolute; }
+.panel img { image-rendering: auto; }
+.glow { -webkit-mask: url(variants/glow/obsidian_implant_socket_glow.png) center / 100% 100% no-repeat;
+  mask: url(variants/glow/obsidian_implant_socket_glow.png) center / 100% 100% no-repeat; }
+.label { color: #a6b4bf; font: italic 9px Georgia, serif; text-align: center; display: flex; align-items: center;
+  justify-content: center; text-shadow: 0 0 2px #000, 0 0 2px #000; }
+.btn { width: 33px; height: 33px; }
+.btn img { position: absolute; }
+.states { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 10px 0 0; font-size: 14px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+figure { margin: 0; }
+figure img { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--stage); }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; }
+figcaption a { color: var(--accent); }
+.wide img { width: 100%; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Implants overlay</h1>
+  <p>Lane KU, 2026-11-25. Each variant is a body schematic (Codex paint-over of one layout guide, 176 x 345 logical,
+  x2 art) and a set of round socket rims in three states (locked, open with an ember light, filled and lit in the
+  implant's colour). Socket positions and hit areas are unchanged. All three were built into the game and captured
+  there. The deciders chose A (H-87); the first tab is the final, installed version with their three changes. The live panels below rebuild each variant from its own art files in the browser.</p>
+
+  <section class="card">
+    <h2>The button</h2>
+    <p>Before: a tall gold heart emblem with a blue gem. After: the magnifier's twin. Same rect (33 x 51), same round
+    Obsidian plate, same baseline, a 4-unit gap. The glyph is a brass socket ring with an ember slit core, three chitin
+    claws and two cables, about the size of the magnifier's lens ring. It is shared by all three variants.</p>
+    <figure class="wide"><img src="captures/button_before_after.png" alt="Buttons before and after">
+      <figcaption>In-game crop at 3x, before (left) and after (right). <a href="captures/button_before_after.png">full
+      size</a></figcaption></figure>
+  </section>
+
+  <div class="tabs" role="group" aria-label="Variant">
+    <button data-v="final" aria-pressed="true">Final · A with H-87</button>
+    <button data-v="a" aria-pressed="false">A · Grafted Codex</button>
+    <button data-v="b" aria-pressed="false">B · Ancient Diagnostic</button>
+    <button data-v="c" aria-pressed="false">C · Hive Flesh Chart</button>
+    <button data-v="all" aria-pressed="false">All</button>
+  </div>
+
+  <div id="variants"></div>
+</main>
+
+<script>
+const VARIANTS = {
+  final: { name: 'Final · A with the H-87 changes', installed: true, final: true,
+       blurb: 'The deciders picked A (DECISIONS H-87) with three changes: the rank of a sealed socket in small ivory ' +
+              'text just below its rim, never clipped; an empty open socket shows only a faint thin ember line ' +
+              '(no halo), so colour always means a fitted implant of that kind; a sealed socket shows C\'s closed ' +
+              'chitin iris inside A\'s brass rim. Lane KI tints a fitted rim by its evolution stage (I as painted, ' +
+              'II pale violet, III gold).',
+       rims: 'aged brass, chitin claws; iris when sealed', lines: 'ivory and gold' },
+  a: { name: 'A · Grafted Codex (as first built)', installed: false,
+       blurb: 'Closest to the Obsidian look. Ivory and aged-gold engraved light on dark obsidian that warms to an ' +
+              'oxblood flesh tint around the body. A faint grid, ruler ticks and dimension marks. Brass machined ' +
+              'rims with engraved ticks, gripped by black chitin claws and a bone hook.',
+       rims: 'aged brass, chitin claws', lines: 'ivory and gold' },
+  b: { name: 'B · Ancient Diagnostic', installed: false,
+       blurb: 'Cold Ancient hologram: cyan body line, a fine orthographic grid, measuring arcs and crosshairs on ' +
+              'blue-grey steel. Red Kreegan veins and violet chitin creep in from the corners and root around the ' +
+              'sockets. Pale alloy rims with cyan notches, overgrown with chitin on one side.',
+       rims: 'pale alloy, chitin overgrowth', lines: 'cyan' },
+  c: { name: 'C · Hive Flesh Chart', installed: false,
+       blurb: 'Fully Kreegan: the schematic branded in smouldering ember lines into a dark flesh hide, with ribs and ' +
+              'spine in bone. Rims of fused vertebrae and chitin with inward bone teeth. A locked socket is a closed ' +
+              'chitin iris.',
+       rims: 'bone and chitin, iris when locked', lines: 'ember' },
+};
+// Logical layout of CharacterDollImplantsOverlayPanel (character.yml).
+const SOCKETS = { cranial: [68, 22], optic: [122, 38], dermal: [14, 132], cardiac: [68, 112], neural: [122, 132],
+                  spinal: [68, 196] };
+// Implants Expert: four open sockets; optic (Master) and neural (Grandmaster) are locked.
+const LOCKED = { optic: 'Master', neural: 'Grandmaster' };
+const FITTED = { cranial: ['hh_implant_neural_loom', '176,133,255'], cardiac: ['hh_implant_rage_gland', '255,99,59'],
+                 dermal: ['hh_implant_ember_lattice', '255,144,125'] };
+const FINAL_SHOTS = [['c1_inventory_buttons', 'Inventory, overlays shut (the button pair)'],
+               ['c2_jewelry', 'Jewelry view'], ['c3_implants_empty', 'Implants Expert, empty (4 open, 2 sealed)'],
+               ['c4_implants_mix', 'Mix: 3 fitted, 1 open, 2 sealed'],
+               ['c6_implants_all_open_fitted', 'All four open sockets fitted'],
+               ['c7_grandmaster_two_empty', 'Grandmaster: 4 fitted, 2 open and empty'],
+               ['c5_inspect_fitted', 'Right-click inspect']];
+const SHOTS = [['c1_inventory_buttons', 'Inventory, overlays shut (the button pair)'],
+               ['c2_jewelry', 'Jewelry view'], ['c3_implants_empty', 'Implants, empty (Expert)'],
+               ['c4_implants_fitted', 'Implants, three fitted'], ['c5_inspect_fitted', 'Right-click inspect']];
+
+function panel(v, fitted) {
+  const p = document.createElement('div');
+  p.className = 'panel';
+  const add = (tag, css, attrs = {}) => {
+    const e = document.createElement(tag);
+    Object.assign(e.style, css);
+    Object.assign(e, attrs);
+    p.appendChild(e);
+    return e;
+  };
+  add('img', { left: '0', top: '0', width: '176px', height: '345px', opacity: '0.53' },
+      { src: 'viewer_assets/surface_crop.png', alt: '' });
+  add('img', { left: '0', top: '0', width: '176px', height: '345px' },
+      { src: `variants/${v}/obsidian_implants_body.png`, alt: '' });
+  for (const [name, [x, y]] of Object.entries(SOCKETS)) {
+    const locked = name in LOCKED;
+    const fit = fitted && FITTED[name];
+    if (!locked && (fit || !VARIANTS[v].final)) {
+      const g = 40 * 1.7, o = (g - 40) / 2;
+      add('div', { left: `${x - o}px`, top: `${y - o}px`, width: `${g}px`, height: `${g}px`,
+                   background: fit ? `rgba(${fit[1]},0.75)` : 'rgba(255,120,42,0.38)' }, { className: 'glow' });
+    }
+  }
+  for (const [name, [x, y]] of Object.entries(SOCKETS)) {
+    const locked = name in LOCKED;
+    const fit = fitted && FITTED[name];
+    const state = locked ? 'locked' : fit ? 'filled' : 'open';
+    const r = 60, o = (r - 40) / 2;
+    add('img', { left: `${x - o}px`, top: `${y - o}px`, width: `${r}px`, height: `${r}px` },
+        { src: `variants/${v}/obsidian_implant_socket_${state}.png`, alt: '' });
+    if (fit) {
+      add('img', { left: `${x + 3}px`, top: `${y + 3}px`, width: '34px', height: '34px', objectFit: 'contain' },
+          { src: `viewer_assets/${fit[0]}.png`, alt: fit[0] });
+    }
+    if (locked && VARIANTS[v].final) {
+      const left = Math.min(Math.max(x + 20 - 36, 7), 176 - 7 - 72);
+      add('div', { left: `${left}px`, top: `${y + 48}px`, width: '72px', height: '9px', color: '#e6ddc8',
+                   fontSize: '7px', fontStyle: 'normal' }, { className: 'label', textContent: LOCKED[name] });
+    } else if (locked) {
+      add('div', { left: `${x - 6}px`, top: `${y}px`, width: '52px', height: '40px' },
+          { className: 'label', textContent: LOCKED[name] });
+    }
+  }
+  // The button pair (bottom right of the doll column, panel space).
+  const button = (left, icon) => {
+    add('img', { left: `${left}px`, top: '286px', width: '33px', height: '33px' },
+        { src: 'viewer_assets/obsidian_touch_normal.png', alt: '' });
+    add('img', { left: `${left + 5}px`, top: '291px', width: '23px', height: '23px' }, { src: icon, alt: '' });
+  };
+  button(101, 'variants/button/obsidian_action_implants.png');
+  button(138, 'viewer_assets/obsidian_action_magnifier.png');
+  return p;
+}
+
+function fitPanel(wrap, p) {
+  const stage = wrap.parentElement;
+  const scale = Math.min(1.6, ((stage.clientWidth || 280) - 24) / 176);
+  p.style.transform = `scale(${scale})`;
+  wrap.style.width = `${176 * scale}px`;
+  wrap.style.height = `${345 * scale}px`;
+}
+
+function variantCard(v) {
+  const info = VARIANTS[v];
+  const card = document.createElement('section');
+  card.className = 'card';
+  card.innerHTML = `
+    <h2>${info.name}${info.installed ? ' (installed)' : ''}</h2>
+    <div class="variant-head">
+      <div>
+        <div class="stage"><div class="panel-wrap"></div></div>
+        <div class="states" role="group" aria-label="Socket state">
+          <button data-s="empty" aria-pressed="true">Empty</button>
+          <button data-s="fitted" aria-pressed="false">Three fitted</button>
+        </div>
+      </div>
+      <div>
+        <p>${info.blurb}</p>
+        <dl><dt>Lines</dt><dd>${info.lines}</dd><dt>Rims</dt><dd>${info.rims}</dd>
+          <dt>Art</dt><dd><a href="variants/${v}/">variants/${v}/</a> (body, rims) · raw prompts in state.json</dd></dl>
+        <h3>Jewelry beside implants: empty, mix${info.final ? ', all fitted' : ', fitted'} (game)</h3>
+        <figure><img src="captures/${v}/side_by_side_en.png" alt="side by side, English">
+          <figcaption>English · <a href="captures/${v}/side_by_side_en.png">full size</a></figcaption></figure>
+      </div>
+    </div>
+    <h3>Game captures, English</h3><div class="grid" data-lang="en"></div>
+    <h3>Game captures, qps (pseudo-language)</h3>
+    <figure><img src="captures/${v}/side_by_side_qps.png" alt="side by side, qps">
+      <figcaption>qps · <a href="captures/${v}/side_by_side_qps.png">full size</a></figcaption></figure>
+    <div class="grid" data-lang="qps" style="margin-top:12px"></div>`;
+  const wrap = card.querySelector('.panel-wrap');
+  let p = panel(v, false);
+  wrap.appendChild(p);
+  requestAnimationFrame(() => fitPanel(wrap, p));
+  card.querySelectorAll('.states button').forEach(b => b.addEventListener('click', () => {
+    card.querySelectorAll('.states button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    wrap.replaceChildren();
+    p = panel(v, b.dataset.s === 'fitted');
+    wrap.appendChild(p);
+    fitPanel(wrap, p);
+  }));
+  for (const lang of ['en', 'qps']) {
+    const grid = card.querySelector(`.grid[data-lang="${lang}"]`);
+    for (const [file, caption] of (info.final ? FINAL_SHOTS : SHOTS)) {
+      const src = `captures/${v}/${lang}/${file}.png`;
+      grid.insertAdjacentHTML('beforeend', `<figure><a href="${src}"><img loading="lazy" src="${src}"
+        alt="${caption}"></a><figcaption>${caption}</figcaption></figure>`);
+    }
+  }
+  return card;
+}
+
+const host = document.getElementById('variants');
+function show(which) {
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === which)));
+  host.replaceChildren(...(which === 'all' ? ['final', 'a', 'b', 'c'] : [which]).map(variantCard));
+  try { localStorage.setItem('ku-variant2', which); } catch (e) {}
+}
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => show(b.dataset.v)));
+let initial = 'final';
+try { initial = localStorage.getItem('ku-variant2') || 'final'; } catch (e) {}
+show(initial);
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+A metal coil is struck: a clang and a short spitting spark. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 0.65
+loop: false
+variants: 2

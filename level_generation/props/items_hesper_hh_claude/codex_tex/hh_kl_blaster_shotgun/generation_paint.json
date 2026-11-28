@@ -1,0 +1,14 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: 3D game prop paint and exact material-mask orthographic atlas.\nThis is the one corrective attempt. Use paint_mask_guide.png as an immutable stencil and layout authority. Output a genuine transparent PNG at exactly 3:4 aspect ratio, preferably 1536x2048. Preserve the exact 3 columns by 4 rows and every object at exactly the guide position, size, orientation, outline, gap, opening, and crop. Do not alter even one silhouette. The guide contains five objects in rows 1-2 and exact duplicates in rows 3-4; column 3 of row 2 and column 3 of row 4 must be fully transparent.\nCRITICAL CORRECTION: absolutely zero colored pixels may exist outside the original nontransparent guide silhouettes. No red overspray, red wisps, fragments, edge noise, shadows, halos, outlines, or marks in empty/transparent areas. Treat guide alpha as a hard clipping mask. Every original hole and gap stays transparent.\nRows 1-2 PAINT: Color only the grey stencil pixels with unlit base color matching design_reference.png and icon_x8.png: near-black purple-cast Kreegan chitin, bone-ivory horns/claws, dark worn bronze and dark gunmetal fittings, dark red-maroon flesh/sinew, ember-orange barrel interiors and energy chambers. Preserve the exact seven-barrel orthographic geometry. Facets and ornament may be painted only within existing shapes. No lighting, cast shadow, AO, highlights, reflection, bloom, halo, aura, ground, grid, labels, or text.\nRows 3-4 MATERIAL MASK: Within each exact duplicated stencil silhouette, classify every pixel using only hard-edged flat pure colors: #FFFF00 bone/horn/claw and other matte non-metal solids; #00FF00 leather/hide/fur if present; #FF0000 every metal including gunmetal and bronze; #000000 glass/crystal/enamel/liquid/energy. No shading, texture, gradients, anti-aliased interior blends, decorative linework, or dark outlines. Alpha clipping at the silhouette boundary must be exact. Do not render any backdrop; apparent black outside the object in the source preview means transparency.\nInput roles: paint_mask_guide.png = strict edit target/stencil; design_reference.png = appearance/material reference; icon_x8.png = color reference, ignoring magenta background.\nOutput one atlas PNG only.",
+  "inputs": {
+    "paint_mask_guide.png": "04cd32b553db788b4f5dd8b562bca5246754ebccc3c9b7de567c95904a2e2d01",
+    "design_reference.png": "80aafd2c869d7fb6367980ff0d41beb660e26a163e587d635e96e2fce157abbe",
+    "icon_x8.png": "2752961eacd6dab845b95fd83641d9cd24360d30cf372d56d771cc5415a95546"
+  },
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed0-b5b1-7720-9f45-2a892007ae0e/exec-db9ce917-d588-458d-a609-6ff8463c9d92.png",
+  "output": "level_generation/props/items_hesper_hh_claude/codex_tex/hh_kl_blaster_shotgun/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

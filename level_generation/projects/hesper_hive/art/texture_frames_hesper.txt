@@ -1,0 +1,20 @@
+# Hesper texture frame rows (lane V-T), appended by build.py to the root's private engine
+# data_tables/texture_frame_data.txt (no world contribution exists for this table). Columns as the engine table:
+# TextureName TextureId FrameLengthRaw(1/16 s) AnimationLengthRaw Flags FlagNames.
+# The Demon Gate vortex: 16 frames x 2/16 s = 2 s per quarter turn (its four arms repeat every quarter).
+hh_portal	0	2	32	0x3	HasMore,First
+hh_portl01	0	2	0	0x1	HasMore
+hh_portl02	0	2	0	0x1	HasMore
+hh_portl03	0	2	0	0x1	HasMore
+hh_portl04	0	2	0	0x1	HasMore
+hh_portl05	0	2	0	0x1	HasMore
+hh_portl06	0	2	0	0x1	HasMore
+hh_portl07	0	2	0	0x1	HasMore
+hh_portl08	0	2	0	0x1	HasMore
+hh_portl09	0	2	0	0x1	HasMore
+hh_portl10	0	2	0	0x1	HasMore
+hh_portl11	0	2	0	0x1	HasMore
+hh_portl12	0	2	0	0x1	HasMore
+hh_portl13	0	2	0	0x1	HasMore
+hh_portl14	0	2	0	0x1	HasMore
+hh_portl15	0	2	0	0x0	

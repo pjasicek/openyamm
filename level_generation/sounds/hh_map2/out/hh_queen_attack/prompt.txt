@@ -1,0 +1,6 @@
+A colossal insect queen shrieks and sweeps a huge chitin scythe limb through the air with a heavy whoosh and a wet slam. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.3
+loop: false
+variants: 2

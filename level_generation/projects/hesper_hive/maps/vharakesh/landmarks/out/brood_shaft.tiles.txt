@@ -1,0 +1,2 @@
+brood_shaft.glb: {'tiled_rect': 30, 'tiled_free': 57, 'pictures': 0, 'trim_ends': 173}
+partial tiles / cut pictures: 0

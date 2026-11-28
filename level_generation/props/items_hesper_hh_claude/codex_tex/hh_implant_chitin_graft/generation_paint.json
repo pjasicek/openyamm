@@ -1,0 +1,12 @@
+{
+  "prompt": "Correct the first generated atlas to the immutable 1536x2048 geometry and alpha boundaries of paint_mask_guide.png. Preserve its detailed unlit Chitin Graft paint: near-black plum chitin, dark red-maroon ribs and sinew, bone-ivory hooks, and restrained worn bronze or ember details supported by the design reference. Keep all five orthographic views in their exact cells, positions, sizes, silhouettes, holes, and gaps. Rows 3-4 must repeat the same five silhouettes as a flat material mask using only #FFFF00 for chitin, bone, horn, claw, flesh, sinew, and other matte non-metal solids; #00FF00 for leather, hide, or fur; #FF0000 for metal; and #000000 for gemstone, glass, enamel, or liquid behind glass. No shading, gradients, texture, outlines, speckles, or nontransparent pixels outside the guide silhouettes. Row 2 column 3 and row 4 column 3 remain fully transparent. No lighting, shadows, ambient occlusion, reflections, glow halo, ground, text, watermark, or magenta background.",
+  "inputs": {
+    "paint_mask_guide.png": "0febe359435a22774d502b18eebb5056d33750929bd9d2297929a457445b9248",
+    "design_reference.png": "d8b2d8cb7447f89013fb2bb4f0ea7a9eae2a478934737ef7da48ca2d6b3d5cd7",
+    "icon_x8.png": "edc374335e7162a949bb21aa415379feafe8f3f121c4c9d786b95c4b311f76fb"
+  },
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ecd-fa6c-7b02-a5a4-01bb1d57689f/exec-c664c818-b55c-4680-9453-d15fa1de4226.png",
+  "output": "level_generation/props/items_hesper_hh_claude/codex_tex/hh_implant_chitin_graft/paint_mask_raw_v1.png",
+  "size": [1536, 2048],
+  "postprocess": "Resized the built-in tool's 1086x1448 3:4 output to the requested 1536x2048 canvas, copied the exact guide alpha across the atlas, and replaced rows 3-4 with exact #FFFF00 within that alpha to remove generated mask gradients and stray pixels."
+}

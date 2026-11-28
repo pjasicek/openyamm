@@ -1,0 +1,311 @@
+# Lane MG (DECISIONS H-100 (7)): implants cut from the Kreegan castes, on hh_d05 and Kreegfall. The console's `actor
+# kill` kills through the party's damage path (a party kill, as the drop needs; evt.KillMapActor is not one). The
+# chance is forced to 100 % through the drop's test variable (global hh_implant_drop_test, per cent), so every marked
+# kill drops and the checks are exact:
+#   - one implant per kill, though the kill hook runs in the global and the map scope (the map variable guard);
+#   - lane IL: the implant lies in the monster's corpse with its other loot (evt.AddMonsterLoot), identified, with the
+#     line "Cut from the <monster>: <implant>."; the kill puts nothing on the cursor or in the packs; looting the corpse
+#     (combat_loot, as a click on it) takes it like the rest, also after a save and a load; outdoors too (Kreegfall);
+#   - none from the Brood, nor from a named boss of a caste family (Kennelmaster Vharg; the roll's own check covers
+#     every boss row);
+#   - after 30 random drops in the campaign (global hh_implant_drops) the chance is a quarter.
+id: hesper.mg_implant_drops
+title: Kreegan castes leave one identified implant in the corpse a kill; never the Brood or bosses; a quarter after 30
+world: mm6
+mode: faithful
+tags: [hesper, mg]
+steps:
+  - new_game_flow:
+      start_map: hh_d05.blv
+      party:
+        members:
+          - {name: Cutter, class: Knight, level: 80, skills: [], equipment: {}}
+          - {name: Second, class: Knight, level: 80, skills: [], equipment: {}}
+          - {name: Third, class: Cleric, level: 80, skills: [], equipment: {}}
+          - {name: Fourth, class: Sorcerer, level: 80, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 2}
+  # The data: 27 caste rows (25 placed; Pit Fiend and Pit Tyrant are unplaced map-1 tiers) by the table level; the
+  # six sockets hold the 13 implants; no Brood, beast, machine, pod or heart row, and no boss.
+  - lua_event:
+      world_common: true
+      source: |
+        local drops = HesperData.implant_drops
+        local rows = 0
+        for _ in pairs(drops.monsters) do rows = rows + 1 end
+        assert(rows == 27, "27 caste rows: " .. rows)
+        assert(math.abs(drops.monsters[10010].chance - 0.01) < 1e-9, "Drudge 1 %")
+        assert(math.abs(drops.monsters[10160].chance - 0.0265) < 1e-9, "Lancer 2.65 %")
+        assert(math.abs(drops.monsters[10172].chance - 0.034) < 1e-9, "Crown Harrower 3.4 %")
+        for _, id in ipairs({10080, 10290, 10020, 10050, 10190, 10070, 10350, 10019, 10049, 10149, 10169, 10179,
+                             10184, 10239}) do
+          assert(drops.monsters[id] == nil, "no implant drop for " .. id)
+        end
+        local implants = 0
+        assert(#drops.sockets == 6, "six sockets: " .. #drops.sockets)
+        for _, ids in ipairs(drops.sockets) do implants = implants + #ids end
+        assert(implants == 13, "13 implants: " .. implants)
+        assert(drops.cap == 30 and drops.after_cap == 0.25, "the cap")
+        assert(Hesper.implantDropChance(10010) == 0.01, "the table's chance")
+        evt.SetGlobalVar("hh_implant_drop_test", 100)
+        assert(Hesper.implantDropChance(10010) == 1, "forced")
+        assert(Hesper.implantDropChance(10080) == 0, "the Brood: never")
+  # The roll itself (Hesper.rollImplantDrop, the kill hook's): into the killed actor's loot (evt.AddMonsterLoot),
+  # identified, one per kill however many scopes run it, never for a kill not the party's or a row not marked; the
+  # socket even over the six, the implant within it. Nothing is given (evt.GiveItem) while the actor takes the loot.
+  - lua_event:
+      world_common: true
+      source: |
+        local given = {}
+        local handed = 0
+        local original, originalGive = evt.AddMonsterLoot, evt.GiveItem
+        evt.AddMonsterLoot = function(actor, item, options)
+          table.insert(given, {actor = actor, item = item, identified = options ~= nil and options.identified == true})
+          return true
+        end
+        evt.GiveItem = function() handed = handed + 1 end
+        local ok, problem = pcall(function()
+          Hesper.rollImplantDrop({byParty = true, actorIndex = 9001}, 10010)
+          Hesper.rollImplantDrop({byParty = true, actorIndex = 9001}, 10010)
+          Hesper.rollImplantDrop({byParty = false, actorIndex = 9002}, 10010)
+          Hesper.rollImplantDrop({byParty = true, actorIndex = 9003}, 10080)
+          Hesper.rollImplantDrop({byParty = true, actorIndex = 9004}, 10019)
+          assert(#given == 1, "one implant for one party kill: " .. #given)
+          assert(given[1].identified, "identified")
+          assert(given[1].actor == 9001, "into the killed actor's loot: " .. tostring(given[1].actor))
+          local socketOf = {}
+          for index, ids in ipairs(HesperData.implant_drops.sockets) do
+            for _, id in ipairs(ids) do socketOf[id] = index end
+          end
+          given = {}
+          for actor = 1, 1200 do
+            evt.SetGlobalVar("hh_implant_drops", 0)
+            Hesper.rollImplantDrop({byParty = true, actorIndex = 10000 + actor}, 10010)
+          end
+          assert(#given == 1200, "forced: every roll drops: " .. #given)
+          local sockets, implants = {}, {}
+          for _, gift in ipairs(given) do
+            sockets[socketOf[gift.item]] = (sockets[socketOf[gift.item]] or 0) + 1
+            implants[gift.item] = (implants[gift.item] or 0) + 1
+          end
+          for index = 1, 6 do
+            assert((sockets[index] or 0) > 140 and (sockets[index] or 0) < 260, "socket " .. index .. " about 1/6: "
+              .. tostring(sockets[index]))
+          end
+          -- The optic and neural implants alone in their sockets: about 200 each; a cardiac one about 50.
+          assert(implants[11407] > 140 and implants[11408] > 140 and implants[11403] < 90, "even within a socket")
+        end)
+        evt.AddMonsterLoot, evt.GiveItem = original, originalGive
+        evt.SetGlobalVar("hh_implant_drops", 0)
+        assert(ok, problem)
+        assert(handed == 0, "nothing handed to the party: " .. handed)
+  - play_lua:
+      source: |
+        status()
+        local total = 0
+        for id = 11400, 11413 do total = total + item_count(id) + (held() == id and 1 or 0) end
+        assert(total == 0, "no implant yet: " .. pack_items())
+  # Kills: every living actor within reach of the party falls to the party (`actor kill`); the marked (caste) ones
+  # among them are counted from the actor list before and after.
+  - &before
+    lua_event:
+      world_common: true
+      source: |
+        local marked, others = 0, 0
+        local index = 0
+        while true do
+          local id = evt.GetMapActorMonsterId(index)
+          if id == nil then break end
+          if not evt.IsMapActorDead(index) then
+            if HesperData.implant_drops.monsters[id] ~= nil then marked = marked + 1 else others = others + 1 end
+          end
+          index = index + 1
+        end
+        evt.SetMapVar("mg_alive_marked", marked)
+        evt.SetMapVar("mg_alive_others", others)
+  - &kill
+    console: {line: "actor kill 2500"}
+  - &after
+    lua_event:
+      world_common: true
+      source: |
+        local marked, others = 0, 0
+        local index = 0
+        while true do
+          local id = evt.GetMapActorMonsterId(index)
+          if id == nil then break end
+          if not evt.IsMapActorDead(index) then
+            if HesperData.implant_drops.monsters[id] ~= nil then marked = marked + 1 else others = others + 1 end
+          end
+          index = index + 1
+        end
+        local killedMarked = evt.GetMapVar("mg_alive_marked", 0) - marked
+        local killedOthers = evt.GetMapVar("mg_alive_others", 0) - others
+        evt.SetMapVar("mg_killed", evt.GetMapVar("mg_killed", 0) + killedMarked)
+        evt.SetMapVar("mg_killed_others", evt.GetMapVar("mg_killed_others", 0) + killedOthers)
+  # Lane IL: one caste at a time (two Kreegan Drudges, then a Lancer, a map-2 caste). The kill leaves the implant in
+  # the corpse: nothing on the cursor, nothing new in the packs, one "Cut from the" line a caste kill (the sweep may
+  # kill a placed caste too, whose corpse keeps its implant). Looting the spawned corpse (combat_loot) takes its
+  # implant with its other loot into the packs, nothing onto the cursor.
+  - spawn_actor: {monster_id: 10010, near_party: true}
+  - advance_runtime: {seconds: 1}
+  - *before
+  - *kill
+  - advance_runtime: {seconds: 3}
+  - *after
+  - &in_corpse
+    play_lua:
+      source: |
+        local lines = status()
+        log("MG status: " .. lines)
+        local total = 0
+        for id = 11400, 11413 do total = total + item_count(id) end
+        local killed = mapvar("mg_killed")
+        assert(killed > mapvar("mg_lines_seen"), "a caste killed: " .. killed)
+        assert(held() == 0, "the kill puts nothing on the cursor: " .. held())
+        assert(total == (recall("mg_looted") or 0), "the kill gives nothing; the implant lies in the corpse: " .. total
+          .. " (" .. pack_items() .. ")")
+        local _, cuts = lines:gsub("Cut from the ", "")
+        assert(cuts == killed - mapvar("mg_lines_seen"), "one line a kill: " .. lines)
+        assert(lines:find("Cut from the Kreegan ", 1, true) or mapvar("mg_lines_seen") > 0, "names it: " .. lines)
+  - &seen
+    lua_event: {source: 'evt.SetMapVar("mg_lines_seen", evt.GetMapVar("mg_killed", 0))'}
+  - combat_loot: {actor_index: last}
+  - &looted
+    play_lua:
+      source: |
+        local total = 0
+        for id = 11400, 11413 do total = total + item_count(id) end
+        local looted = (recall("mg_looted") or 0) + 1
+        assert(held() == 0, "looting puts nothing on the cursor: " .. held())
+        assert(total == looted, "the corpse gives its implant with its loot: " .. total .. " for " .. looted .. " ("
+          .. pack_items() .. ")")
+        remember("mg_looted", looted)
+  # The corpse keeps its implant through a save and a load (the map's saved corpse loot).
+  - spawn_actor: {monster_id: 10010, near_party: true}
+  - advance_runtime: {seconds: 1}
+  - *before
+  - *kill
+  - advance_runtime: {seconds: 3}
+  - *after
+  - *in_corpse
+  - *seen
+  - save_game: {name: mg_implant_corpse}
+  - load_game: {name: mg_implant_corpse}
+  - advance_runtime: {seconds: 1}
+  - play_lua:
+      source: |
+        local total = 0
+        for id = 11400, 11413 do total = total + item_count(id) end
+        assert(held() == 0 and total == (recall("mg_looted") or 0), "still in the corpse after the load: " .. total)
+  - combat_loot: {actor_index: last}
+  - *looted
+  - spawn_actor: {monster_id: 10160, near_party: true}
+  - advance_runtime: {seconds: 1}
+  - *before
+  - *kill
+  - advance_runtime: {seconds: 3}
+  - *after
+  - *in_corpse
+  - *seen
+  - combat_loot: {actor_index: last}
+  - *looted
+  - play_lua:
+      source: |
+        assert(mapvar("mg_killed") >= 3, "three castes killed: " .. mapvar("mg_killed"))
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetGlobalVar("hh_implant_drops", 0) == evt.GetMapVar("mg_killed", 0), "the campaign's count")
+        evt.SetMapVar("mg_killed", 0)
+        evt.SetMapVar("mg_killed_others", 0)
+  # The Brood and a named boss of a caste family (Kennelmaster Vharg): no implant.
+  - spawn_actor: {monster_id: 10080, count: 3, near_party: true}
+  - spawn_actor: {monster_id: 10019, count: 2, near_party: true}
+  - advance_runtime: {seconds: 1}
+  - *before
+  - *kill
+  - advance_runtime: {seconds: 3}
+  - *after
+  - lua_event:
+      world_common: true
+      source: |
+        local dead = {}
+        local index = 0
+        while true do
+          local id = evt.GetMapActorMonsterId(index)
+          if id == nil then break end
+          if evt.IsMapActorDead(index) then dead[id] = (dead[id] or 0) + 1 end
+          index = index + 1
+        end
+        for _, id in ipairs({10080, 10019}) do
+          assert((dead[id] or 0) >= 1, "killed: " .. id)
+        end
+  - play_lua:
+      source: |
+        local lines = status()
+        local total = 0
+        for id = 11400, 11413 do total = total + item_count(id) end
+        assert(mapvar("mg_killed_others") >= 4, "the Brood and the bosses killed: " .. mapvar("mg_killed_others"))
+        assert(held() == 0 and total == (recall("mg_looted") or 0), "nothing given by the kills: " .. total
+          .. " (" .. pack_items() .. ")")
+        local _, cuts = lines:gsub("Cut from the ", "")
+        assert(cuts == mapvar("mg_killed"), "no implant line for the Brood or a boss (only placed castes): " .. lines)
+  # The cap: after 30 random drops the chance is a quarter (forced 100 % -> 25 %; the table's 1 % -> 0.25 %).
+  - lua_event:
+      world_common: true
+      source: |
+        evt.SetGlobalVar("hh_implant_drops", 30)
+        assert(math.abs(Hesper.implantDropChance(10010) - 0.25) < 1e-9, "a quarter of the forced chance")
+        assert(math.abs(Hesper.implantDropChance(10160) - 0.25) < 1e-9, "for every caste")
+        evt.SetGlobalVar("hh_implant_drop_test", 0)
+        assert(math.abs(Hesper.implantDropChance(10010) - 0.0025) < 1e-9, "a quarter of the table's 1 %")
+        assert(math.abs(Hesper.implantDropChance(10172) - 0.0085) < 1e-9, "a quarter of 3.4 %")
+        evt.SetGlobalVar("hh_implant_drop_test", 100)
+        evt.SetMapVar("mg_killed", 0)
+  - spawn_actor: {monster_id: 10010, count: 12, near_party: true}
+  - advance_runtime: {seconds: 1}
+  - *before
+  - *kill
+  - advance_runtime: {seconds: 3}
+  - *after
+  - lua_event:
+      world_common: true
+      source: |
+        local dropped = evt.GetGlobalVar("hh_implant_drops", 0) - 30
+        local killed = evt.GetMapVar("mg_killed", 0)
+        assert(killed >= 12, "twelve Drudges: " .. killed)
+        assert(dropped < killed, "capped: " .. dropped .. " of " .. killed)
+        assert(dropped > 0, "still some: " .. dropped)
+        evt.SetGlobalVar("hh_implant_drop_test", 0)
+  # Outdoors (Kreegfall), where the kill hook runs after the world's step: the corpse holds the implant there too, and
+  # a click on it (combat_loot kills by the party's blow, then loots) takes it into the packs, nothing onto the cursor.
+  - lua_event:
+      world_common: true
+      source: |
+        evt.SetGlobalVar("hh_implant_drops", 0)
+        evt.SetGlobalVar("hh_implant_drop_test", 100)
+  - set_pose: {map: hh_kreegfall.odm, x: -5120, y: -6246, z: 1160, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - assert: {map: hh_kreegfall.odm}
+  - play_lua:
+      source: |
+        status()
+        local total = 0
+        for id = 11400, 11413 do total = total + item_count(id) end
+        assert(held() == 0, "nothing held: " .. held())
+        remember("mg_looted", total)
+  - spawn_actor: {monster_id: 10010, near_party: true}
+  - advance_runtime: {seconds: 1}
+  - combat_loot: {actor_index: last}
+  - play_lua:
+      source: |
+        local lines = status()
+        log("MG Kreegfall status: " .. lines)
+        assert(lines:find("Cut from the Kreegan ", 1, true), "the line: " .. lines)
+  - *looted
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetGlobalVar("hh_implant_drops", 0) >= 1, "the drop counted")
+        evt.SetGlobalVar("hh_implant_drop_test", 0)

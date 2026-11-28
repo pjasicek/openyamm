@@ -1,0 +1,788 @@
+# Written by gen_jobs.py (lane V-AU, lanes/V-AU.md); edit there.
+schema: openyamm.elevenlabs.jobs.v1
+budget: 26000
+music: true
+defaults:
+  variants: 1
+  formats:
+  - mp3_44100_192
+  - mp3_44100_128
+jobs:
+- id: hh_amb_storm
+  kind: sfx
+  group: Map ambience
+  prompt: Strong storm wind gusting across bare sulphur terraces on a hostile volcanic coast, sand and grit hissing over rock,
+    a very distant low rolling rumble under it. Wide open air. No sharp thunder cracks, no rain. Continuous seamless environment
+    loop. No music, no voices.
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  sound_id: 60200
+- id: hh_amb_thunder
+  kind: sfx
+  group: Map ambience
+  prompt: Inside a tall stone and metal tower during a violent electrical storm. Wind howls through narrow slits; heavy thunder
+    rolls outside, muffled by thick walls, the floor trembling; a faint electric crackle high above. Continuous seamless environment
+    loop. No music, no voices.
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  sound_id: 60201
+- id: hh_amb_geyser
+  kind: sfx
+  group: Map ambience
+  prompt: 'A field of volcanic vents: steady steam hissing from cracks, thick mud bubbling and popping, a low gurgle building
+    deep underground. Close, hot, sulphurous. Continuous seamless environment loop. No music, no voices.'
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  sound_id: 60202
+- id: hh_amb_lavafall
+  kind: sfx
+  group: Map ambience
+  prompt: 'A wide fall of molten lava pouring over a cliff into a burning pool: a thick heavy roar, slow molten splashes,
+    crackling crust, a deep rumble. Close and powerful. Continuous seamless environment loop. No music, no voices.'
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  sound_id: 60203
+- id: hh_amb_forge
+  kind: sfx
+  group: Map ambience
+  prompt: 'A vast alien forge hall: huge bellows breathing slowly, a crucible of molten metal roaring, distant heavy hammer
+    blows on an anvil at an uneven slow pace, chains creaking, hot metal hissing in a quench trough. Continuous seamless environment
+    loop. No music, no voices.'
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  sound_id: 60204
+- id: hh_amb_hiveship
+  kind: sfx
+  group: Map ambience
+  prompt: 'Deep inside a huge living alien ship: a vast low reactor hum in two close pitches that slowly beat against each
+    other, wet organic membranes flexing in the hull, a far metallic groan, fluid gurgling through tubes. Continuous seamless
+    environment loop. No music, no voices.'
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  sound_id: 60205
+- id: hh_amb_heartbeat
+  kind: sfx
+  group: Map ambience
+  prompt: 'A colossal heart beating slowly inside a cavern of living flesh: a deep, wet double heartbeat about once every
+    two seconds, a low fleshy rumble between beats, faint dripping. Continuous seamless environment loop. No music, no voices.'
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  sound_id: 60206
+- id: hh_amb_cleansed
+  kind: sfx
+  group: Map ambience
+  prompt: 'Calm after a storm on a quiet volcanic plain: a soft gentle breeze, cooling rocks ticking now and then, a far faint
+    wind tone, open still air. Peaceful, empty, clean. Continuous seamless environment loop. No music, no voices.'
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  sound_id: 60207
+- id: hh_amb_capacitor
+  kind: sfx
+  group: Map ambience
+  prompt: 'A tall electrical capacitor column humming: a steady deep electrical hum with a high whine, small sparks crackling
+    now and then, a faint wet organic creak in its housing. Continuous seamless environment loop. No music, no voices.'
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  sound_id: 60208
+- id: hh_queen_attack
+  kind: sfx
+  group: Creature sounds
+  prompt: A colossal insect queen shrieks and sweeps a huge chitin scythe limb through the air with a heavy whoosh and a wet
+    slam. One isolated close game sound, dry, no music or background.
+  duration: 1.3
+  sound_id: 60220
+  variants: 2
+- id: hh_queen_death
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A colossal alien insect queen''s death scream: a huge layered shriek that cracks and collapses into a long gurgling
+    groan, chitin plates grinding as she slumps. One isolated close game sound, dry, no music or background.'
+  duration: 3.5
+  sound_id: 60221
+  variants: 2
+- id: hh_queen_wince
+  kind: sfx
+  group: Creature sounds
+  prompt: A giant insect queen hisses in pain, a short wet chittering screech. One isolated close game sound, dry, no music
+    or background.
+  duration: 0.8
+  sound_id: 60222
+- id: hh_queen_fidget
+  kind: sfx
+  group: Creature sounds
+  prompt: A giant insect queen breathes through wet spiracles, slow clicking mandibles and a creak of heavy chitin. One isolated
+    close game sound, dry, no music or background.
+  duration: 1.6
+  sound_id: 60223
+- id: hh_queen_shriek
+  kind: sfx
+  group: Creature sounds
+  prompt: A colossal insect queen lets out a long summoning shriek that echoes in a huge cavern, rising and trembling, many
+    smaller insects answering with chittering. One isolated close game sound, dry, no music or background.
+  duration: 2.8
+  sound_id: 60224
+  variants: 2
+- id: hh_eggsac_attack
+  kind: sfx
+  group: Creature sounds
+  prompt: A swollen alien egg sac spasms and spurts thick fluid with a wet squelch. One isolated close game sound, dry, no
+    music or background.
+  duration: 0.8
+  sound_id: 60225
+- id: hh_eggsac_death
+  kind: sfx
+  group: Creature sounds
+  prompt: A huge swollen egg sac bursts with a wet tearing pop, fluid gushing and spattering, the membrane collapsing. One
+    isolated close game sound, dry, no music or background.
+  duration: 1.8
+  sound_id: 60226
+- id: hh_eggsac_wince
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A taut fleshy membrane is struck: a short dull wet thud and a squelch. One isolated close game sound, dry, no music
+    or background.'
+  duration: 0.6
+  sound_id: 60227
+- id: hh_eggsac_fidget
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A large fleshy egg sac pulses: one slow deep wet throb, swelling and relaxing, a faint stirring inside. One isolated
+    close game sound, dry, no music or background.'
+  duration: 1.5
+  sound_id: 60228
+- id: hh_wyrm_attack
+  kind: sfx
+  group: Creature sounds
+  prompt: A young demon dragon snarls and spits a short gout of fire with a roaring whoosh. One isolated close game sound,
+    dry, no music or background.
+  duration: 1.2
+  sound_id: 60229
+  variants: 2
+- id: hh_wyrm_death
+  kind: sfx
+  group: Creature sounds
+  prompt: A wounded young dragon gives a long falling screech, wings flapping weakly, then a heavy body hitting stone. One
+    isolated close game sound, dry, no music or background.
+  duration: 2.0
+  sound_id: 60230
+- id: hh_wyrm_wince
+  kind: sfx
+  group: Creature sounds
+  prompt: A young dragon's short sharp hissing yelp of pain. One isolated close game sound, dry, no music or background.
+  duration: 0.65
+  sound_id: 60231
+- id: hh_wyrm_fidget
+  kind: sfx
+  group: Creature sounds
+  prompt: Two heavy leathery wingbeats and a low smoky reptile growl with an ember hiss. One isolated close game sound, dry,
+    no music or background.
+  duration: 1.4
+  sound_id: 60232
+- id: hh_matriarch_attack
+  kind: sfx
+  group: Creature sounds
+  prompt: A huge ancient dragon gives a deep roar and a heavy jaw snap, a blast of hot air. One isolated close game sound,
+    dry, no music or background.
+  duration: 1.5
+  sound_id: 60233
+  variants: 2
+- id: hh_matriarch_death
+  kind: sfx
+  group: Creature sounds
+  prompt: A gigantic dragon's death roar breaking into a long rattling groan, a vast body crashing down onto rock and rubble
+    sliding. One isolated close game sound, dry, no music or background.
+  duration: 3.5
+  sound_id: 60234
+  variants: 2
+- id: hh_matriarch_wince
+  kind: sfx
+  group: Creature sounds
+  prompt: A gigantic dragon grunts in pain, a short deep rumbling snarl. One isolated close game sound, dry, no music or background.
+  duration: 0.8
+  sound_id: 60235
+- id: hh_matriarch_fidget
+  kind: sfx
+  group: Creature sounds
+  prompt: A gigantic dragon breathes out slowly through its nostrils, smoke and embers hissing, a deep rumble in its chest.
+    One isolated close game sound, dry, no music or background.
+  duration: 1.6
+  sound_id: 60236
+- id: hh_matriarch_scream
+  kind: sfx
+  group: Creature sounds
+  prompt: A gigantic dragon mother screams to the sky, a long piercing roar that echoes around a volcanic cavern, small dragons
+    shrieking back in the distance. One isolated close game sound, dry, no music or background.
+  duration: 3.0
+  sound_id: 60237
+  variants: 2
+- id: hh_matriarch_land
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A gigantic dragon lands hard on a rock ledge: two huge wingbeats, a crushing impact, rock cracking and rubble falling
+    away. One isolated close game sound, dry, no music or background.'
+  duration: 2.0
+  sound_id: 60238
+  variants: 2
+- id: hh_matriarch_breath
+  kind: sfx
+  group: Creature sounds
+  prompt: A gigantic dragon draws a deep rumbling breath with a rising glow hum, then unleashes a long roaring torrent of
+    fire. One isolated close game sound, dry, no music or background.
+  duration: 3.0
+  sound_id: 60239
+  variants: 2
+- id: hh_lancer_attack
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A demon soldier grunts and thrusts a crackling energy lance: an electric hum rising into a sharp stab and a hot
+    zap. One isolated close game sound, dry, no music or background.'
+  duration: 1.0
+  sound_id: 60240
+- id: hh_lancer_death
+  kind: sfx
+  group: Creature sounds
+  prompt: A heavy armoured demon roars hoarsely, its energy lance sputtering out, armour plates clattering to the ground.
+    One isolated close game sound, dry, no music or background.
+  duration: 1.8
+  sound_id: 60241
+- id: hh_lancer_wince
+  kind: sfx
+  group: Creature sounds
+  prompt: A short harsh demon grunt and the clank of a brass armour plate. One isolated close game sound, dry, no music or
+    background.
+  duration: 0.65
+  sound_id: 60242
+- id: hh_lancer_fidget
+  kind: sfx
+  group: Creature sounds
+  prompt: A low steady energy lance hum and a slow raspy demon breath, brass plates shifting. One isolated close game sound,
+    dry, no music or background.
+  duration: 1.4
+  sound_id: 60243
+- id: hh_harrower_attack
+  kind: sfx
+  group: Creature sounds
+  prompt: A winged demon hunter shrieks and slashes twice with hooked blades, two fast metallic swishes. One isolated close
+    game sound, dry, no music or background.
+  duration: 1.0
+  sound_id: 60244
+- id: hh_harrower_death
+  kind: sfx
+  group: Creature sounds
+  prompt: A winged demon screeches, wings thrash and crumple, hooked blades clatter on stone. One isolated close game sound,
+    dry, no music or background.
+  duration: 1.8
+  sound_id: 60245
+  variants: 2
+- id: hh_harrower_wince
+  kind: sfx
+  group: Creature sounds
+  prompt: A short shrill demon hiss of pain. One isolated close game sound, dry, no music or background.
+  duration: 0.65
+  sound_id: 60246
+- id: hh_harrower_fidget
+  kind: sfx
+  group: Creature sounds
+  prompt: Leathery wings flex and fold, a quick clicking from the throat, a blade scraping softly. One isolated close game
+    sound, dry, no music or background.
+  duration: 1.4
+  sound_id: 60247
+  variants: 2
+- id: hh_noble_attack
+  kind: sfx
+  group: Creature sounds
+  prompt: A cold hiss and a sharp energy pistol shot, a high bright zap with a short whine. One isolated close game sound,
+    dry, no music or background.
+  duration: 1.0
+  sound_id: 60248
+  variants: 2
+- id: hh_noble_death
+  kind: sfx
+  group: Creature sounds
+  prompt: A tall demon aristocrat gives a long contemptuous hiss that breaks into a choked gasp, a blade ringing as it falls.
+    One isolated close game sound, dry, no music or background.
+  duration: 1.8
+  sound_id: 60249
+- id: hh_noble_wince
+  kind: sfx
+  group: Creature sounds
+  prompt: A short disdainful demon hiss. One isolated close game sound, dry, no music or background.
+  duration: 0.65
+  sound_id: 60250
+- id: hh_noble_fidget
+  kind: sfx
+  group: Creature sounds
+  prompt: A slow cold breath and the soft rustle of folded wings, a faint energy shield hum. One isolated close game sound,
+    dry, no music or background.
+  duration: 1.4
+  sound_id: 60251
+- id: hh_noble_blink
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A short teleport: a sharp inward suck of air, a bright crackling energy pop and a fading shimmer. One isolated
+    close game sound, dry, no music or background.'
+  duration: 0.9
+  sound_id: 60252
+- id: hh_turret_attack
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A heavy alien siege cannon fires: a deep hollow thump, a burst of fire and a metallic recoil clank. One isolated
+    close game sound, dry, no music or background.'
+  duration: 1.2
+  sound_id: 60253
+- id: hh_turret_death
+  kind: sfx
+  group: Creature sounds
+  prompt: 'An alien gun turret explodes: a burst of fire, twisting metal and chitin cracking, debris falling. One isolated
+    close game sound, dry, no music or background.'
+  duration: 1.8
+  sound_id: 60254
+  variants: 2
+- id: hh_turret_wince
+  kind: sfx
+  group: Creature sounds
+  prompt: A hard metallic clang on an armoured turret and a servo whine. One isolated close game sound, dry, no music or background.
+  duration: 0.65
+  sound_id: 60255
+- id: hh_turret_fidget
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A heavy turret turns: a slow grinding servo, a creak of organic chitin and a click of a breech. One isolated close
+    game sound, dry, no music or background.'
+  duration: 1.4
+  sound_id: 60256
+- id: hh_cannon_attack
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A colossal cannon fires: a massive deep boom, a long rolling echo across open country, metal groaning under the
+    recoil. One isolated close game sound, dry, no music or background.'
+  duration: 2.2
+  sound_id: 60257
+  variants: 2
+- id: hh_cannon_death
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A gigantic cannon is destroyed: a huge explosion, a heavy barrel crashing down, fire roaring and metal shrieking.
+    One isolated close game sound, dry, no music or background.'
+  duration: 2.4
+  sound_id: 60258
+- id: hh_lturret_attack
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A lightning coil turret discharges: a rising electric whine and a violent crackling bolt with a sharp snap. One
+    isolated close game sound, dry, no music or background.'
+  duration: 1.2
+  sound_id: 60259
+  variants: 2
+- id: hh_lturret_death
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A lightning coil machine shorts out: sputtering arcs, a loud electrical pop and a falling whine to silence. One
+    isolated close game sound, dry, no music or background.'
+  duration: 1.8
+  sound_id: 60260
+- id: hh_lturret_wince
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A metal coil is struck: a clang and a short spitting spark. One isolated close game sound, dry, no music or background.'
+  duration: 0.65
+  sound_id: 60261
+  variants: 2
+- id: hh_lturret_fidget
+  kind: sfx
+  group: Creature sounds
+  prompt: 'An electric coil charges: a soft rising hum and tiny crackling sparks. One isolated close game sound, dry, no music
+    or background.'
+  duration: 1.4
+  sound_id: 60262
+- id: hh_capacitor_death
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A huge electrical capacitor bursts: a loud crackling discharge, glass cracking, a falling hum dying out. One isolated
+    close game sound, dry, no music or background.'
+  duration: 2.0
+  sound_id: 60263
+- id: hh_capacitor_wince
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A charged metal column is struck: a dull clang and a burst of sparks. One isolated close game sound, dry, no music
+    or background.'
+  duration: 0.65
+  sound_id: 60264
+  variants: 2
+- id: hh_capacitor_fidget
+  kind: sfx
+  group: Creature sounds
+  prompt: A deep electrical hum swells and an arc crackles briefly across metal. One isolated close game sound, dry, no music
+    or background.
+  duration: 1.6
+  sound_id: 60265
+- id: hh_conduit_death
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A thick flesh-sheathed power cable tears apart: wet ripping, a spray of sparks, the electric hum dying with a groan.
+    One isolated close game sound, dry, no music or background.'
+  duration: 2.0
+  sound_id: 60266
+- id: hh_conduit_wince
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A fleshy power cable is struck: a wet thud and a short electric buzz. One isolated close game sound, dry, no music
+    or background.'
+  duration: 0.65
+  sound_id: 60267
+  variants: 2
+- id: hh_conduit_fidget
+  kind: sfx
+  group: Creature sounds
+  prompt: A slow wet pulse through a fleshy cable and a low electric hum. One isolated close game sound, dry, no music or
+    background.
+  duration: 1.6
+  sound_id: 60268
+- id: hh_arc_heal
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A crackling green energy arc leaps across a room: a rising electric zap, a sizzling hum and a soft healing shimmer.
+    One isolated close game sound, dry, no music or background.'
+  duration: 1.4
+  sound_id: 60269
+- id: hh_crown_break
+  kind: sfx
+  group: Event sounds
+  prompt: 'A colossal energy dome shatters: a rising electric whine, a huge glassy crack, a thunderous boom, then shards of
+    energy raining down with a long fading rumble. Epic, wide, no music.'
+  duration: 5.0
+  sound_id: 60300
+  variants: 2
+- id: hh_hornholt_raze
+  kind: sfx
+  group: Event sounds
+  prompt: 'An alien city collapses in flames: tall chitin towers cracking and toppling, roaring fire, a deep rolling rumble
+    and debris raining down. Wide, distant, no music, no voices.'
+  duration: 5.0
+  sound_id: 60301
+  variants: 2
+- id: hh_implant_evolve
+  kind: sfx
+  group: Event sounds
+  prompt: 'A living implant evolves: a wet organic pulse, a rising shimmering crystalline chime and one deep heartbeat thump.
+    Short, clear, rewarding game feedback. One isolated close game sound, dry, no music or background.'
+  duration: 1.6
+  sound_id: 60302
+  variants: 2
+- id: hh_crater_shot
+  kind: sfx
+  group: Event sounds
+  prompt: 'After a long battle, a storm clears over a volcanic crater: wind rising then softening, distant thunder rolling
+    away into silence, a long low breath of calm air. Wide, slow, no music.'
+  duration: 8.0
+  sound_id: 60303
+- id: hh_finale_sting
+  kind: sfx
+  group: Event sounds
+  prompt: 'A short solemn musical sting: a deep resonant tone swells softly and resolves into a warm consonant chord with
+    gentle metallic bell tones fading out. Calm, final, triumphant but quiet.'
+  duration: 6.0
+  sound_id: 60304
+- id: hh_roots_crack
+  kind: sfx
+  group: Event sounds
+  prompt: Enormous living roots crack and split, wet fibrous tearing, wood-like creaking and a hiss as they wither. One isolated
+    close game sound, dry, no music or background.
+  duration: 2.2
+  sound_id: 60305
+  variants: 2
+- id: hh_throne_rumble
+  kind: sfx
+  group: Event sounds
+  prompt: A deep earthquake rumble in a vast cavern that slowly fades away, small rocks falling, settling into silence. No
+    music.
+  duration: 5.0
+  sound_id: 60306
+- id: hh_geyser_burst
+  kind: sfx
+  group: Event sounds
+  prompt: 'A fire geyser erupts: a deep gurgle, then a violent roaring burst of steam and flame shooting upward, falling spatter.
+    One isolated close game sound, dry, no music or background.'
+  duration: 2.5
+  sound_id: 60307
+  variants: 2
+- id: hh_lantern_vharakesh
+  kind: tts
+  group: Lantern voice
+  prompt: 'The Brimstone Shelf. The red dome on the horizon is the Crown: three wards hold it. A gate beacon wakes here.'
+  sound_id: 60120
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: &id001
+    stability: 0.85
+    similarity_boost: 0.8
+  ring: &id002
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_gap
+  kind: tts
+  group: Lantern voice
+  prompt: The Gap fort is broken. The jaw gate opens on the Brimstone Shelf.
+  sound_id: 60121
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_forge
+  kind: tts
+  group: Lantern voice
+  prompt: The Forgemaster is dead and his columns are dark. The Hellforge is cold.
+  sound_id: 60122
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_matriarch
+  kind: tts
+  group: Lantern voice
+  prompt: The Cinder Matriarch is dead. Her whelps will not fly over the Shelf again.
+  sound_id: 60123
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_ward3
+  kind: tts
+  group: Lantern voice
+  prompt: Ward Heart three is broken. The storm is breaking with it.
+  sound_id: 60124
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_crown
+  kind: tts
+  group: Lantern voice
+  prompt: All three wards are down. The Crown's shield is falling, and Hornholt is mustering.
+  sound_id: 60125
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_gate
+  kind: tts
+  group: Lantern voice
+  prompt: The Demon Gate is shut. Nothing more comes through.
+  sound_id: 60126
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_court
+  kind: tts
+  group: Lantern voice
+  prompt: The court is deposed. The Forsaken Palace has no masters left.
+  sound_id: 60127
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_hornholt
+  kind: tts
+  group: Lantern voice
+  prompt: Hornholt burns. Its treasury is open, and the Hive Nectar in its square is yours.
+  sound_id: 60128
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_ship
+  kind: tts
+  group: Lantern voice
+  prompt: The reactor is dead. The Descent is open.
+  sound_id: 60129
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_brood
+  kind: tts
+  group: Lantern voice
+  prompt: Directive complete. The hive is silent. Hesper is yours to walk.
+  sound_id: 60130
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_music_shelf
+  kind: music
+  group: Music
+  prompt: 'A storm-lashed sulphur coast on a hostile alien hive planet, under a dark sky full of dry lightning. Slow, uneasy
+    industrial dark ambient, very wide. A sustained low vibration with dusty, windblown upper harmonics. The hive''s signature
+    returns: two weathered metallic moans a semitone apart, now torn and carried by the wind, one near, one far. Bowed metal
+    friction like a cable singing in a gale, and every so often a deep distant bell-like strike rolls away. Restless but never
+    a beat. Leave the speech range open for wind, combat and a guide''s voice. No orchestra, drum groove, human choir, heroic
+    tune, swell to a climax or jump scare. Original instrumental game score, already in progress at both ends, suitable for
+    a continuous loop. Even dynamics with no intro, finale, speech or vocals. Loop back at full level.'
+  duration: 120
+  loop: true
+  channels: 2
+  crossfade: 5
+  loop_rms_db: -21.9
+  formats:
+  - pcm_48000
+  track: 93004
+- id: hh_music_crown
+  kind: music
+  group: Music
+  prompt: 'Inside the caldera of an alien hive capital under an eclipsed sun, the shield around it just fallen. A slow dark
+    processional: a deep sustained drone, low muted horn calls answering each other, the crooked low reed theme of the hive
+    in a slower, grander form, sparse deep skin drums in a slow five-beat ostinato and bowed glass harmonics shimmering high
+    above. Ominous, majestic, tense, with room for combat. Original instrumental game score, already in progress at both ends,
+    suitable for a continuous loop. Even dynamics with no intro, finale, speech or vocals. Loop back at full level.'
+  duration: 110
+  loop: true
+  channels: 2
+  crossfade: 4
+  loop_rms_db: -18.1
+  formats:
+  - pcm_48000
+  track: 93005
+- id: hh_music_hornholt
+  kind: music
+  group: Music
+  prompt: 'The assault on a fortified alien hive city. Driving war music: heavy deep skin drums in a relentless five-beat
+    ostinato, low growling horns, harsh metallic moans a semitone apart cutting through, bowed bass pulsing, a crooked reed
+    melody straining above. Urgent, brutal, steady intensity for a long battle. Original instrumental game score, already
+    in progress at both ends, suitable for a continuous loop. Even dynamics with no intro, finale, speech or vocals. Loop
+    back at full level.'
+  duration: 90
+  loop: true
+  channels: 2
+  crossfade: 4
+  loop_rms_db: -18.6
+  formats:
+  - pcm_48000
+  track: 93006
+- id: hh_music_forge
+  kind: music
+  group: Music
+  prompt: A vast alien forge deep in a volcano. Heavy anvil and hammer strikes form an uneven slow industrial rhythm, huge
+    bellows breathe as a bass swell, a low bowed drone, molten metallic textures and a dark crooked reed phrase. Oppressive,
+    hot, mechanical, with room for combat. Original instrumental game score, already in progress at both ends, suitable for
+    a continuous loop. Even dynamics with no intro, finale, speech or vocals. Loop back at full level.
+  duration: 100
+  loop: true
+  channels: 2
+  crossfade: 4
+  loop_rms_db: -18.7
+  formats:
+  - pcm_48000
+  track: 93007
+- id: hh_music_hiveship
+  kind: music
+  group: Music
+  prompt: Inside a huge living alien warship, half machine, half flesh. A deep pulsing reactor drone, fragile celesta intervals
+    bent and detuned by organic wet textures, slow suspended low strings, a pulse like a massive slow heartbeat merged with
+    a failing electrical relay. Uneasy, vast, alien, with room for combat. Original instrumental game score, already in progress
+    at both ends, suitable for a continuous loop. Even dynamics with no intro, finale, speech or vocals. Loop back at full
+    level.
+  duration: 100
+  loop: true
+  channels: 2
+  crossfade: 4
+  loop_rms_db: -16.9
+  formats:
+  - pcm_48000
+  track: 93008
+- id: hh_music_throne
+  kind: music
+  group: Music
+  prompt: The descent into the deepest chamber of an alien hive, toward its queen. A slow deep heartbeat drum, a dark organ-like
+    drone of bowed metal and breath, the crooked low reed theme of the hive slowed and lowered, ominous whispers of high glassy
+    harmonics. Dread building but steady, with room for combat. Original instrumental game score, already in progress at both
+    ends, suitable for a continuous loop. Even dynamics with no intro, finale, speech or vocals. Loop back at full level.
+  duration: 100
+  loop: true
+  channels: 2
+  crossfade: 4
+  loop_rms_db: -17.3
+  formats:
+  - pcm_48000
+  track: 93009
+- id: hh_music_queen
+  kind: music
+  group: Music
+  prompt: The final battle against a colossal insect queen. Frantic deep skin drums in an asymmetric five-beat pattern, massive
+    low brass-like roars, shrill dissonant reed lines, metallic moans a semitone apart shrieking, pounding bowed bass ostinato.
+    Huge, desperate, relentless boss battle intensity. Original instrumental game score, already in progress at both ends,
+    suitable for a continuous loop. Even dynamics with no intro, finale, speech or vocals. Loop back at full level.
+  duration: 90
+  loop: true
+  channels: 2
+  crossfade: 4
+  loop_rms_db: -18.7
+  formats:
+  - pcm_48000
+  track: 93010
+- id: hh_music_cleansed
+  kind: music
+  group: Music
+  prompt: 'A volcanic alien world finally at peace after its hive has died. Calm, wide, quietly hopeful ambient: warm soft
+    sustained pads, the two old metallic moans now resolved into a gentle consonant fifth, a slow clean celesta phrase, soft
+    bowed strings, a light breeze of air. Serene, open sky, healing, unhurried. No drums, no heroic fanfare. Original instrumental
+    game score, already in progress at both ends, suitable for a continuous loop. Even dynamics with no intro, finale, speech
+    or vocals. Loop back at full level.'
+  duration: 110
+  loop: true
+  channels: 2
+  crossfade: 5
+  loop_rms_db: -23.8
+  formats:
+  - pcm_48000
+  track: 93011

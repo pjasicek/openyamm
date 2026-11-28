@@ -1,0 +1,2 @@
+hh_gatehouse.glb: {'tiled_rect': 33, 'tiled_free': 142, 'pictures': 0}
+partial tiles / cut pictures: 0

@@ -1,0 +1,51 @@
+exit: true
+settle_seconds: 1.5
+shots:
+- name: arrival_jaws
+  position: [-150, 0, 0]
+  yaw: 3.1416
+  pitch: 0.05
+- name: painting_skull_hall
+  position: [-1380, -40, 0]
+  yaw: 3.1416
+  pitch: 0.1
+- name: palate_gallery
+  position: [-1500, 600, 320]
+  yaw: -2.75
+  pitch: -0.15
+- name: brain_case
+  position: [-3250, 0, 0]
+  yaw: 3.1416
+  pitch: 0.15
+- name: atlas_bridge
+  position: [-4031, -2100, -384]
+  yaw: -1.5708
+  pitch: -0.1
+- name: painting_nave
+  position: [-4560, -4431, -384]
+  yaw: 0.0
+  pitch: 0.05
+- name: painting_cathedral
+  position: [-2200, -4431, -640]
+  yaw: 0.0
+  pitch: 0.12
+- name: chapel_lever
+  position: [705, -3300, -640]
+  yaw: 1.5708
+  pitch: 0.0
+- name: sternum_gate
+  position: [1650, -4431, -640]
+  yaw: 0.0
+  pitch: 0.0
+- name: vertebra_run
+  position: [3585, -4700, -896]
+  yaw: 1.5708
+  pitch: 0.0
+- name: painting_ward
+  position: [3585, -1500, -896]
+  yaw: 1.5708
+  pitch: 0.08
+- name: tail_vault
+  position: [3585, 1280, -896]
+  yaw: 1.5708
+  pitch: 0.0

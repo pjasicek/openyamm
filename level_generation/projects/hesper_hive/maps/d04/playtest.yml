@@ -1,0 +1,150 @@
+id: hesper_hive.d04.walk
+title: Spawning Pits, the canal to the Brood Hoard (hatch waves, catwalk, acid channel, secret vault)
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: hh_d04.blv
+  - assert: {map: hh_d04.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - assert_mechanism: {id: 1, state: closed}
+  - assert_mechanism: {id: 3, state: closed}
+
+  # Down the Descent; the iris opens on a click; stepping into the hall hatches the four pit clusters.
+  - walk_to: {x: 0, y: 900, z: -230, radius: 128, timeout_seconds: 90, clear_hostiles: 1200}
+  - play_lua:
+      source: |
+        click(31); wait(2)
+        if door_state(1) ~= "open" then error("the hall iris did not open: " .. door_state(1)) end
+  - walk_to: {x: 0, y: 1200, z: -256, radius: 96, timeout_seconds: 60}
+  - advance_runtime: {seconds: 3}
+  - play_lua:
+      source: |
+        if mapvar(12) ~= 1 then error("the hall plate did not set in_hall") end
+  - assert: {actor_count: {monster_id: 10080, near: [0, 1780, 1400], min: 6}}
+  - clear_hostiles: {radius: 2600}
+
+  # The secret Egg Vault behind the Hatching Cells.
+  - walk_to: {x: -1650, y: 1600, z: -256, radius: 96, timeout_seconds: 90, clear_hostiles: 1200}
+  - play_lua:
+      source: |
+        click(39); wait(2)
+        if door_state(7) ~= "open" then error("the vault's secret door did not open: " .. door_state(7)) end
+  - walk_to: {x: -2300, y: 1600, z: -256, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(12)
+        if gold() <= g then error("the Egg Vault's gizzard held no gold") end
+
+  # Up the gallery flight, through the horned iris onto the catwalk: the pit beds hatch.
+  - walk_to: {x: -760, y: 2470, z: -96, radius: 96, timeout_seconds: 120, clear_hostiles: 1200}
+  - walk_to: {x: 0, y: 2520, z: -96, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(38); wait(2)
+        if door_state(5) ~= "open" then error("the pit iris did not open: " .. door_state(5)) end
+  - walk_to: {x: 0, y: 2900, z: -96, radius: 96, timeout_seconds: 60}
+  - advance_runtime: {seconds: 3}
+  - play_lua:
+      source: |
+        if mapvar(3) ~= 1 then error("the catwalk did not set on_catwalk") end
+  - assert: {actor_count: {monster_id: 10080, near: [0, 3583, 1300], min: 6}}
+  - clear_hostiles: {radius: 2500}
+
+  # Over the catwalk and the bone bridge into the Brood Nest.
+  - walk_to: {x: 0, y: 4900, z: -96, radius: 96, timeout_seconds: 90}
+  - walk_to: {x: 0, y: 5580, z: -96, radius: 64, timeout_seconds: 60}
+  - advance_runtime: {seconds: 2}
+  - play_lua:
+      source: |
+        if mapvar(10) ~= 1 then error("the nest plate did not set in_pit") end
+        click(32); wait(1)
+        if door_state(3) ~= "closed" then error("the hoard seal opened with the Mother alive") end
+        log("seal: " .. status())
+  - advance_runtime: {seconds: 13}
+  - assert: {actor_count: {monster_id: 10080, near: [0, 6597, 1400], min: 6}}
+  - clear_hostiles: {radius: 4000}
+  - advance_runtime: {seconds: 6}
+  - play_lua:
+      source: |
+        if door_state(3) ~= "open" then error("the hoard did not open after the Mother died: " .. door_state(3)) end
+        if mapvar(10) ~= 0 then error("the waves did not stop") end
+
+  # The hoard.
+  - walk_to: {x: 0, y: 8200, z: 0, radius: 96, timeout_seconds: 90}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(9)
+        if gold() <= g then error("the Brood Hoard held no gold") end
+
+  # The acid channel: in it the ichor burns; the flight leads back to the bridge.
+  - walk_to: {x: 0, y: 7700, z: 0, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: 1100, y: 6600, z: -96, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: 0, y: 5480, z: -96, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: 0, y: 5200, z: -96, radius: 96, timeout_seconds: 60}
+  - set_pose: {map: hh_d04.blv, x: 300, y: 4900, z: -480, yaw_degrees: 90, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - walk_to: {x: 300, y: 4800, z: -480, radius: 64, timeout_seconds: 20}
+  - play_lua:
+      source: |
+        if mapvar(0) ~= 1 then error("the channel did not set on_acid") end
+  - walk_to: {x: -376, y: 4620, z: -480, radius: 48, timeout_seconds: 30}
+  - walk_to: {x: -376, y: 5060, z: -120, radius: 48, timeout_seconds: 30}
+  - walk_to: {x: -300, y: 5220, z: -96, radius: 64, timeout_seconds: 30}
+  - assert: {party_position: {x: -300, y: 5220, radius: 200, z_min: -110, z_max: -60}}
+  - advance_runtime: {seconds: 3}
+  - play_lua:
+      source: |
+        if mapvar(0) ~= 0 then error("climbing out of the channel did not clear on_acid") end
+
+  # Lane SP (2026-11-27): the ways out the user found shut. The Slime Stair's tread at y 2660-2820 (its face had been
+  # classified a wall) is walked down and up with the forward key alone; the Spawning Hall's south-west egg pit is
+  # left by its flight onto the hall floor, the way its hatchlings climb out.
+  - clear_hostiles: {radius: 30000}
+  - movement_segment:
+      input: forward
+      seconds: 3
+      actor_collision: false
+      actor_ai: false
+      start: {map: hh_d04.blv, x: -1720.9, y: 2660.8, z: -384, yaw_degrees: 88.9, pitch: 0}
+      expect_stop: {map: hh_d04.blv, x: -1720, y: 3794, z: -512, yaw_degrees: 88.9, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 200
+      tolerance_z: 24
+  - movement_segment:
+      input: forward
+      seconds: 3
+      actor_collision: false
+      actor_ai: false
+      start: {map: hh_d04.blv, x: -1720, y: 3100, z: -480, yaw_degrees: 270, pitch: 0}
+      expect_stop: {map: hh_d04.blv, x: -1720, y: 1253, z: -256, yaw_degrees: 270, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 200
+      tolerance_z: 24
+  - movement_segment:
+      input: forward
+      seconds: 0.6
+      actor_collision: false
+      actor_ai: false
+      start: {map: hh_d04.blv, x: -500, y: 1440, z: -352, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: hh_d04.blv, x: -43, y: 1440, z: -256, yaw_degrees: 0, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 150
+      tolerance_z: 8
+
+  # Back to the arrival.
+  - walk_to: {x: 0, y: -150, z: 0, radius: 128, timeout_seconds: 240, clear_hostiles: 1500}
+  - assert: {party_position: {x: 0, y: -150, radius: 300, z_min: -16, z_max: 64}}
+
+  # Lane KD2: out through the exit door to Kreegfall, landing at the dungeon's door there (the Clutch, entrance:d04).
+  - walk_to: {x: 0, y: -540, z: 0, radius: 64, timeout_seconds: 120, clear_hostiles: 1200}
+  - set_pose: {map: hh_d04.blv, x: 0, y: -540, z: 0, yaw: 4.7124, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: OK}}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1.5, follow_map_move: true}
+  - assert: {map: hh_kreegfall.odm, party_position: {x: 18432, y: 15872, radius: 400}}

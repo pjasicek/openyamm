@@ -1,0 +1,437 @@
+schema: openyamm.elevenlabs.jobs.v1
+budget: 50000
+music: true
+defaults:
+  variants: 1
+  formats:
+  - mp3_44100_192
+  - mp3_44100_128
+jobs:
+- id: hh_amb_cinder
+  kind: sfx
+  group: Map ambience
+  prompt: Wind carrying coarse grit across a vast dry volcanic ash plain. A distant low rolling volcanic rumble rises and
+    subsides under the breath of the wind. Wide open air, sparse, very far away. Continuous seamless environment loop. No
+    music, no voices.
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  sound_id: 60000
+- id: hh_amb_crucible
+  kind: sfx
+  group: Map ambience
+  prompt: Air drawn down a deep chitin chimney, small bubbles breaking in a molten pit and a furnace breathing slowly. Close
+    warm organic rumble. Continuous seamless environment loop. No music, no voices.
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  sound_id: 60001
+- id: hh_amb_kennel
+  kind: sfx
+  group: Map ambience
+  prompt: Continuous low, close pack breathing fills a large stone kennel. Several hounds sustain a breathy growl, with a
+    distant scrape of claws in the same register. Steady even acoustic bed, no sharp ticks, seamless mono ambience.
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  sound_id: 60002
+- id: hh_amb_derelict
+  kind: sfx
+  group: Map ambience
+  prompt: Inside a derelict alloy spacecraft. A failing electrical bus hums in two pitches; a relay ticks, a cooling fan winds
+    down, a wet membrane shifts against the hull. Continuous seamless environment loop. No music, no voices.
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  sound_id: 60003
+- id: hh_amb_ward
+  kind: sfx
+  group: Map ambience
+  prompt: A huge faceted crystal held in a rib cage pulses with a measured double bass heartbeat. A faint singing overtone
+    resonates far up the hollow nave. Continuous seamless environment loop. No music, no voices.
+  duration: 15
+  loop: true
+  channels: 1
+  crossfade: 1.2
+  loop_rms_db: -23
+  sound_id: 60004
+- id: hh_cinderling_attack
+  kind: sfx
+  group: Creature sounds
+  prompt: The sharp double bark of a small flying furnace imp lunging, dry bat wing flick, a hot hiss at the end. One isolated
+    close game sound, dry, no music or background.
+  duration: 1.0
+  sound_id: 60020
+- id: hh_cinderling_death
+  kind: sfx
+  group: Creature sounds
+  prompt: A tiny imp squeals once and its wings crumple into ash with a fizz. One isolated close game sound, dry, no music
+    or background.
+  duration: 1.8
+  sound_id: 60021
+- id: hh_cinderling_wince
+  kind: sfx
+  group: Creature sounds
+  prompt: Short startled, high guttural yip of a hurt fire imp. One isolated close game sound, dry, no music or background.
+  duration: 0.65
+  sound_id: 60022
+- id: hh_cinderling_fidget
+  kind: sfx
+  group: Creature sounds
+  prompt: Batlike wing rustle, a small ember popping in a raspy imp throat. One isolated close game sound, dry, no music or
+    background.
+  duration: 1.4
+  sound_id: 60023
+- id: hh_pyregog_attack
+  kind: sfx
+  group: Creature sounds
+  prompt: A deep demonic grunt as a fire orb is thrown, brief pressure rush of flame. One isolated close game sound, dry,
+    no music or background.
+  duration: 1.0
+  sound_id: 60024
+- id: hh_pyregog_death
+  kind: sfx
+  group: Creature sounds
+  prompt: A heavy fire demon expels its last breath with a roaring ember crackle. One isolated close game sound, dry, no music
+    or background.
+  duration: 1.8
+  sound_id: 60025
+- id: hh_pyregog_wince
+  kind: sfx
+  group: Creature sounds
+  prompt: Low hoarse bark of pain from a large horned fire demon. One isolated close game sound, dry, no music or background.
+  duration: 0.65
+  sound_id: 60026
+- id: hh_pyregog_fidget
+  kind: sfx
+  group: Creature sounds
+  prompt: A crackling ball of flame forms above the palm, a slow low throaty breath. One isolated close game sound, dry, no
+    music or background.
+  duration: 1.4
+  sound_id: 60027
+- id: hh_kreegan_death
+  kind: sfx
+  group: Creature sounds
+  prompt: A low rasping roar collapses into a final hard clatter of chitin plates. One isolated close game sound, dry, no
+    music or background.
+  duration: 1.8
+  sound_id: 60029
+- id: hh_kreegan_wince
+  kind: sfx
+  group: Creature sounds
+  prompt: Short involuntary grunt and a single shell plate knocking against another. One isolated close game sound, dry, no
+    music or background.
+  duration: 0.65
+  sound_id: 60030
+- id: hh_kreegan_fidget
+  kind: sfx
+  group: Creature sounds
+  prompt: A slow breath through two raspy throats and a shifting ridge of shell. One isolated close game sound, dry, no music
+    or background.
+  duration: 1.4
+  sound_id: 60031
+- id: hh_hound_attack
+  kind: sfx
+  group: Creature sounds
+  prompt: A huge low hound lunges with two guttural snarls and one snapping jaw. One isolated close game sound, dry, no music
+    or background.
+  duration: 1.0
+  sound_id: 60032
+- id: hh_hound_death
+  kind: sfx
+  group: Creature sounds
+  prompt: A wounded huge hound whines low, drops heavily, and exhales once. One isolated close game sound, dry, no music or
+    background.
+  duration: 1.8
+  sound_id: 60033
+- id: hh_hound_wince
+  kind: sfx
+  group: Creature sounds
+  prompt: Very short sharp pain yelp from a large hound. One isolated close game sound, dry, no music or background.
+  duration: 0.65
+  sound_id: 60034
+- id: hh_hound_fidget
+  kind: sfx
+  group: Creature sounds
+  prompt: A hot panting breath and rattle of an iron collar on thick hide. One isolated close game sound, dry, no music or
+    background.
+  duration: 1.4
+  sound_id: 60035
+- id: hh_machine_attack
+  kind: sfx
+  group: Creature sounds
+  prompt: A grafted mechanical guard discharges a tight electrical pulse; a heavy servo snaps shut. One isolated close game
+    sound, dry, no music or background.
+  duration: 1.0
+  sound_id: 60036
+- id: hh_machine_death
+  kind: sfx
+  group: Creature sounds
+  prompt: A failing metallic sentinel slumps with a grinding gear, a brief circuit sputter and a last wet sigh. One isolated
+    close game sound, dry, no music or background.
+  duration: 1.8
+  sound_id: 60037
+- id: hh_machine_wince
+  kind: sfx
+  group: Creature sounds
+  prompt: 'A half-second electrical servo recoil: a rising rasp of gears grinding under load and then a falling motor whine.
+    Clearly audible sustained middle, soft initial transient, isolated game hit response.'
+  duration: 0.65
+  sound_id: 60038
+- id: hh_machine_fidget
+  kind: sfx
+  group: Creature sounds
+  prompt: Old hydraulic pump twitches and clicks in a wet organic housing. One isolated close game sound, dry, no music or
+    background.
+  duration: 1.4
+  sound_id: 60039
+- id: hh_pod_attack
+  kind: sfx
+  group: Creature sounds
+  prompt: A tense shudder in the membrane of a planted alien egg pod. One isolated close game sound, dry, no music or background.
+  duration: 1.0
+  sound_id: 60040
+- id: hh_pod_death
+  kind: sfx
+  group: Creature sounds
+  prompt: A deep wet membrane tears open and releases a sustained audible bubbling rush, then burning embers hiss as the pod
+    collapses. Full-bodied, close and dry, with a soft attack and an audible one-second tail.
+  duration: 1.8
+  sound_id: 60041
+- id: hh_pod_wince
+  kind: sfx
+  group: Creature sounds
+  prompt: One dry chitin wall cracking under a blow. One isolated close game sound, dry, no music or background.
+  duration: 0.65
+  sound_id: 60042
+- id: hh_pod_fidget
+  kind: sfx
+  group: Creature sounds
+  prompt: A leathery sac expands with a low creaking inhale, then slowly contracts with moist rubbing membranes. One second
+    of even, audible movement. Isolated game creature motion, no voices, no sharp clicks.
+  duration: 1.4
+  sound_id: 60043
+- id: hh_lantern_wake
+  kind: tts
+  group: Lantern voice
+  prompt: Gate network online. An active thread leads to Hesper.
+  sound_id: 60100
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_arrival
+  kind: tts
+  group: Lantern voice
+  prompt: Lantern online. This world is a Kreegan hive. Directives follow; each one pays the moment it is done.
+  sound_id: 60101
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_beachhead
+  kind: tts
+  group: Lantern voice
+  prompt: 'Gate secured. Kreegan signatures: four regions, one brood. Nearest target: the crucible under the crater.'
+  sound_id: 60102
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_crucible
+  kind: tts
+  group: Lantern voice
+  prompt: The Crucible Mother is dead and her vents are cold. Four embers survived her. Use them.
+  sound_id: 60103
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_kennels
+  kind: tts
+  group: Lantern voice
+  prompt: Three-Jaws is down. The packs on the roads have lost their alpha.
+  sound_id: 60104
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_derelict
+  kind: tts
+  group: Lantern voice
+  prompt: An Ancient armoury, mostly intact. Take the blaster. Its cell still holds.
+  sound_id: 60105
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_ward1
+  kind: tts
+  group: Lantern voice
+  prompt: Ward Heart One is broken. Two wards still hold the Crown's shield.
+  sound_id: 60106
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_pods
+  kind: tts
+  group: Lantern voice
+  prompt: Last pod burned. Cinder Reach is purged; its beacon is lit and nothing new will hatch here.
+  sound_id: 60107
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_ashjaw
+  kind: tts
+  group: Lantern voice
+  prompt: Ashjaw is dead. The nights in Cinder Reach will be quieter.
+  sound_id: 60108
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_custodian
+  kind: tts
+  group: Lantern voice
+  prompt: The Custodian has stopped. Its rifle still holds a charge.
+  sound_id: 60109
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_high_pyre
+  kind: tts
+  group: Lantern voice
+  prompt: The High Pyre is ash. Take his crown.
+  sound_id: 60110
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.85
+    similarity_boost: 0.8
+  ring:
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_music_cinder
+  kind: music
+  group: Music
+  prompt: >-
+    An open volcanic plain on a hostile alien hive planet. The player can hear something immense breathing beneath
+    the crust. Slow, uneasy industrial dark ambient, very wide and distant. Begin already inside a sustained low
+    vibration, with dusty upper harmonics that will carry on small speakers. The hive's signature is two weathered
+    metallic moans a semitone apart. One bends up out of the earth, the other answers far across the plain. Let them
+    decay into long stretches of thin air. Over the next two minutes vary their distance and timbre. A deep irregular
+    pressure surge and occasional bowed, shell-like friction lend it life. Leave the near field and the speech range
+    open for ash wind, combat and a guide's voice. The pulse never becomes a beat. Diegetic-sounding instrumental
+    game score, already in progress at both ends, suitable for a continuous exploration loop. No orchestra, drum
+    groove, human choir, heroic tune, swell to a climax, alarm, or jump scare.
+  duration: 132
+  loop: true
+  channels: 2
+  crossfade: 5
+  loop_rms_db: -22
+  formats:
+  - pcm_48000
+  track: 93001
+- id: hh_music_hive
+  kind: music
+  group: Music
+  prompt: A procession deep in the organic nave of a chitin hive. Crooked low reed melody against sustained bowed bass, a
+    muted horn response, seed rattles, sparse deep skin drums in a five-beat ostinato. Ominous, tactile, with room for combat.
+    Original instrumental fantasy adventure game score. Steady exploration, recognisable recurring theme. Even dynamics with
+    no intro, finale, speech or vocals. Loop back at full level.
+  duration: 100
+  loop: true
+  channels: 2
+  crossfade: 4
+  loop_rms_db: -18
+  formats:
+  - pcm_48000
+  track: 93002
+- id: hh_music_derelict
+  kind: music
+  group: Music
+  prompt: Solemn exploration of a crashed ancient starship reclaimed by an alien hive. Fragile celesta intervals over low
+    bowed metal harmonics, quiet analog drone and a slow suspended cello phrase. A pulse like a damaged electrical relay.
+    Original instrumental fantasy adventure game score. Steady exploration, recognisable recurring theme. Even dynamics with
+    no intro, finale, speech or vocals. Loop back at full level.
+  duration: 100
+  loop: true
+  channels: 2
+  crossfade: 4
+  loop_rms_db: -18
+  formats:
+  - pcm_48000
+  track: 93003

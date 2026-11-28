@@ -1,0 +1,6 @@
+# Lane SD (lanes/SD.md): written by publish.py from make.py's output.
+sounds:
+- name: hh_drone_attack
+  id: 60274
+  file: out/hh_drone_attack_final/hh_drone_attack.wav
+  comment: Corrupted Drone energy shot (hh_drone_zap v1, cut by make.py)

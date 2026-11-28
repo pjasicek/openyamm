@@ -1,0 +1,126 @@
+# Template: gen.py writes playtest.yml from it with the Forgemaster's hit points from the root's monster_data.txt.
+id: hesper_hive.d08.walk
+title: The Hellforge, the Gate of Horns to the Forge Vault (both secrets, the Smelting Floor, the Arming Yard, the four columns heal the Forgemaster, the vault, the Forge Lift, the exit)
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: hh_d08.blv
+  - assert: {map: hh_d08.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - assert_mechanism: {id: 9, state: closed}
+
+  # The gate guard, the Ore Hall's turrets; west into the Bellows and the secret Soot Cache.
+  - walk_to: {x: 0, y: -900, z: 0, radius: 128, timeout_seconds: 90, clear_hostiles: 1800}
+  - walk_to: {x: -1400, y: -1248, z: 0, radius: 128, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: -2600, y: -1264, z: 0, radius: 96, timeout_seconds: 90, clear_hostiles: 1500}
+  - play_lua:
+      source: |
+        click(44); wait(2)
+        if door_state(8) ~= "open" then error("the Soot Cache's leaf did not open: " .. door_state(8)) end
+  - walk_to: {x: -3100, y: -1264, z: 0, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(21)
+        if gold() <= g then error("the Soot Cache held no gold") end
+
+  # Back through the Ore Hall, down the Slag Ramp onto the Smelting Floor's walkway and down the Hall Stair.
+  - walk_to: {x: -1400, y: -1248, z: 0, radius: 128, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: 0, y: -1500, z: 0, radius: 128, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: 0, y: -3300, z: -352, radius: 128, timeout_seconds: 90, clear_hostiles: 1800}
+  # West through the conveyor and the Quench Pools into the West Capacitor Bay (its iron door starts open).
+  - walk_to: {x: -1744, y: -4512, z: -384, radius: 128, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: -2900, y: -4512, z: -384, radius: 128, timeout_seconds: 90, clear_hostiles: 900}
+  # (no clear_hostiles here: it would kill the bay's column, which the heal check below needs alive)
+  - walk_to: {x: -3800, y: -4380, z: -384, radius: 96, timeout_seconds: 90}
+  - walk_to: {x: -1744, y: -4512, z: -384, radius: 128, timeout_seconds: 120}
+  - walk_to: {x: 0, y: -5700, z: -352, radius: 128, timeout_seconds: 120, clear_hostiles: 1800}
+  - walk_to: {x: 0, y: -7540, z: -768, radius: 48, timeout_seconds: 90, clear_hostiles: 1500}
+  - advance_runtime: {seconds: 1}
+  - play_lua:
+      source: |
+        if mapvar(3) ~= 1 then error("the Hall Stair's foot did not wake the Bulwark (once.bulwark_wake)") end
+  - clear_hostiles: {radius: 2500}
+
+  # The Proving Range and the secret Reject Bin behind the targets (its turret first: stationary, it may not count as
+  # a hostile clear_hostiles reaches).
+  - play_lua:
+      source: |
+        log("range turret: " .. status())
+  - damage_actor: {all: true, monster_ids: [10190], amount: 100000}
+  - walk_to: {x: 2400, y: -7984, z: -768, radius: 128, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: 3250, y: -7984, z: -768, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - play_lua:
+      source: |
+        click(43); wait(2)
+        if door_state(7) ~= "open" then error("the Reject Bin's leaf did not open: " .. door_state(7)) end
+  - walk_to: {x: 3650, y: -7984, z: -768, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(19)
+        if gold() <= g then error("the Reject Bin held no gold") end
+
+  # Through the jaw door into the Anvil Hall: the read, in_anvil.
+  - walk_to: {x: 0, y: -8500, z: -768, radius: 128, timeout_seconds: 90, clear_hostiles: 1500}
+  - play_lua:
+      source: |
+        click(1); wait(2)
+        if door_state(1) ~= "open" then error("the jaw door did not open: " .. door_state(1)) end
+  - walk_to: {x: 0, y: -8880, z: -768, radius: 64, timeout_seconds: 60}
+  - advance_runtime: {seconds: 1}
+  - play_lua:
+      source: |
+        if mapvar(0) ~= 1 then error("the jaw door's plate did not set in_anvil") end
+
+  # H-74 (lane V-W's forgemaster.lua + Hesper.forgeHeal): the living columns heal him 1 % a column every 4 s.
+  - assert: {actor_visible: {actor_index: {FM_INDEX}, monster_id: 10169, hp: {FM_HP}}}
+  - damage_actor: {actor_index: {FM_INDEX}, amount: {FM_HIT}}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {actor_visible: {actor_index: {FM_INDEX}, hp_below: {FM_HP}}}
+  - advance_runtime: {seconds: 30}
+  - assert: {actor_visible: {actor_index: {FM_INDEX}, hp: {FM_HP}}}
+
+  # Cut the four columns: each goes dark (its map variable), the forge is starved and he heals no more.
+  - damage_actor: {all: true, monster_ids: [10200], amount: 100000}
+  - advance_runtime: {seconds: 4}
+  - play_lua:
+      source: |
+        for _, v in ipairs({5, 6, 7, 8}) do
+          if mapvar(v) ~= 1 then error("a column's death did not register (mapvar " .. v .. ")") end
+        end
+        if mapvar(12) ~= 1 then error("forge_starved did not run") end
+  - damage_actor: {actor_index: {FM_INDEX}, amount: {FM_HIT}}
+  - advance_runtime: {seconds: 12}
+  - assert: {actor_visible: {actor_index: {FM_INDEX}, hp_below: {FM_AFTER}}}
+
+  # Kill the Forgemaster: the vault's shutter rises.
+  - damage_actor: {all: true, monster_ids: [10169], amount: 100000}
+  - advance_runtime: {seconds: 5}
+  - assert_mechanism: {id: 9, state: open}
+  - clear_hostiles: {radius: 4000}
+  - walk_to: {x: 800, y: -10800, z: -768, radius: 96, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: 800, y: -11250, z: -768, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(23)
+        loot_chest(22)
+        if gold() <= g then error("the Forge Vault held no gold") end
+
+  # The Forge Lift returns the party to the Gate of Horns.
+  - walk_to: {via: [{x: 960, y: -11740, z: -768}], x: 0, y: -300, z: 0, radius: 200, timeout_seconds: 60}
+  - advance_runtime: {seconds: 1}
+  - assert: {party_position: {x: 0, y: -300, radius: 200}}
+
+  # Out through the horn gate to Vharakesh, landing at its Hellforge gate (entrance:d08).
+  - walk_to: {x: 0, y: -110, z: 0, radius: 64, timeout_seconds: 60, clear_hostiles: 1200}
+  - set_pose: {map: hh_d08.blv, x: 0, y: -110, z: 0, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: OK}}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1.5, follow_map_move: true}
+  - assert: {map: hh_vharakesh.odm, party_position: {x: -19456, y: 6144, radius: 400}}

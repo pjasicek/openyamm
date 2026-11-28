@@ -1,0 +1,6 @@
+A field of volcanic vents: steady steam hissing from cracks, thick mud bubbling and popping, a low gurgle building deep underground. Close, hot, sulphurous. Continuous seamless environment loop. No music, no voices.
+
+kind: sfx
+duration: 15
+loop: true
+variants: 1

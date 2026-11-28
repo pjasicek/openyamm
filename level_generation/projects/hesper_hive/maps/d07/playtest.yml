@@ -1,0 +1,144 @@
+id: hesper_hive.d07.walk
+title: Ossuary of the Eaten, the Jaws to the Tail Vault (jaw doors, Atlas bridge, lever and Sternum Gate, tar, Ward II, the Tyrant)
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: hh_d07.blv
+  - assert: {map: hh_d07.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - assert_mechanism: {id: 1, state: closed}
+  - assert_mechanism: {id: 7, state: closed}
+  - assert_mechanism: {id: 8, state: closed}
+
+  # The Jaws into the Palate Hall, over the rib bridge to the jaw door in the skull's face.
+  - walk_to: {x: -1600, y: 0, z: 0, radius: 128, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: -2900, y: 0, z: 0, radius: 128, timeout_seconds: 90, clear_hostiles: 1500}
+  - play_lua:
+      source: |
+        click(5); wait(2)
+        if door_state(1) ~= "open" then error("the brain jaw door did not open: " .. door_state(1)) end
+  # The secret South Eye Socket's bone leaf opens on a click.
+  - play_lua:
+      source: |
+        click(19); wait(2)
+        if door_state(3) ~= "open" then error("the eye socket's bone leaf did not open") end
+
+  # The Brain Case, down the Foramen onto the Atlas bridge: the tar raises Gloamers.
+  - walk_to: {x: -3700, y: 0, z: 0, radius: 128, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: -4031, y: -800, z: 0, radius: 128, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: -4031, y: -2250, z: -384, radius: 96, timeout_seconds: 90}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_count: {near: [-4031, -2900, 1200], hostile: true, min: 3}}
+  - clear_hostiles: {radius: 2500}
+
+  # The tar burns; the flight out to the west shore clears it.
+  - set_pose: {map: hh_d07.blv, x: -4380, y: -2700, z: -768, yaw_degrees: 90}
+  - advance_runtime: {seconds: 1}
+  - walk_to: {x: -4380, y: -2600, z: -768, radius: 64, timeout_seconds: 20}
+  - play_lua:
+      source: |
+        if mapvar(7) ~= 1 then error("the Atlas tar did not set in_tar") end
+  - walk_to: {x: -4610, y: -2250, z: -704, radius: 24, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        if mapvar(7) ~= 0 then error("the shore plate did not clear in_tar") end
+
+  # Up the flight onto the bridge, south into the Ossuary Nave and through its jaw door.
+  - walk_to: {x: -4600, y: -3600, z: -704, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: -4031, y: -3600, z: -384, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: -3903, y: -3950, z: -384, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: -2950, y: -4431, z: -384, radius: 96, timeout_seconds: 90, clear_hostiles: 1500}
+  - play_lua:
+      source: |
+        click(23); wait(2)
+        if door_state(5) ~= "open" then error("the nave's jaw door did not open") end
+
+  # Down the Spinal Descent onto the spine: Gloamers rise from the channels.
+  - walk_to: {x: -2150, y: -4431, z: -640, radius: 96, timeout_seconds: 60}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_count: {near: [-1000, -4431, 1800], hostile: true, min: 4}}
+  - clear_hostiles: {radius: 3000}
+
+  # The Sternum Gate is shut; the lever in the Chapel of the Lever lifts it.
+  - walk_to: {x: 1350, y: -4431, z: -640, radius: 96, timeout_seconds: 120, clear_hostiles: 1500}
+  - play_lua:
+      source: |
+        click(26); wait(1)
+        if door_state(7) ~= "closed" then error("the Sternum Gate opened without the lever") end
+        log("gate: " .. status())
+  - walk_to: {x: 705, y: -3650, z: -640, radius: 96, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: 705, y: -3150, z: -640, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - play_lua:
+      source: |
+        click(21); wait(6)
+        if mapvar(4) ~= 1 then error("the lever did not set gate_up") end
+        if door_state(7) ~= "open" then error("the lever did not lift the Sternum Gate") end
+
+  # Through the gate past the Pit Lord, down the Tailbone Stair onto the Vertebra Run.
+  - walk_to: {x: 1350, y: -4431, z: -640, radius: 96, timeout_seconds: 120, clear_hostiles: 1500}
+  - walk_to: {x: 2000, y: -4431, z: -640, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - clear_hostiles: {radius: 1500}
+  - walk_to: {x: 3585, y: -4500, z: -896, radius: 96, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: 3585, y: -4040, z: -896, radius: 64, timeout_seconds: 60}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_count: {near: [3585, -2800, 1400], hostile: true, min: 3}}
+  - clear_hostiles: {radius: 2500}
+
+  # The Marrow Cache's bone leaf in the landing's east wall.
+  - walk_to: {x: 3850, y: -4527, z: -896, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(22); wait(2)
+        if door_state(4) ~= "open" then error("the Marrow Cache's leaf did not open") end
+  - walk_to: {x: 4300, y: -4527, z: -896, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(12)
+        if gold() <= g then error("the Marrow Cache held no gold") end
+
+  # Over the bridge onto the Pelvis's south ledge: the read, then the tar raises Gloamers while the Ward stands.
+  - walk_to: {x: 3585, y: -2600, z: -896, radius: 96, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: 3585, y: -1700, z: -896, radius: 24, timeout_seconds: 60}
+  - advance_runtime: {seconds: 2}
+  - play_lua:
+      source: |
+        if mapvar(3) ~= 1 then error("the ledge plate did not set in_pelvis") end
+  - advance_runtime: {seconds: 16}
+  - assert: {actor_count: {near: [3585, -333, 1500], hostile: true, min: 2}}
+
+  # Break the Heart: Ward II falls, the tar stops raising Gloamers.
+  - console: {line: destructible 1 state, expect_contains: standing}
+  - console: {line: destructible 1 destroy}
+  - advance_runtime: {seconds: 5}
+  - console: {line: destructible 1 state, expect_contains: broken}
+  - play_lua:
+      source: |
+        if mapvar(8) ~= 1 then error("the Heart's breaking did not set ward_down") end
+
+  # Kill the Tyrant: the Tail Vault's jaw opens; loot both War Coffers.
+  - clear_hostiles: {radius: 5000}
+  - advance_runtime: {seconds: 5}
+  - assert_mechanism: {id: 8, state: open}
+  - walk_to: {x: 3585, y: 1000, z: -896, radius: 128, timeout_seconds: 120}
+  - walk_to: {x: 3585, y: 1500, z: -896, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(17)
+        loot_chest(16)
+        if gold() <= g then error("the Tail Vault held no gold") end
+
+  # Lane KD2: out through the exit door to Kreegfall, landing at the dungeon's door there (the Mere, entrance:d07).
+  - set_pose: {map: hh_d07.blv, x: -640, y: 0, z: 0, yaw: 0.0, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - walk_to: {x: -110, y: 0, z: 0, radius: 64, timeout_seconds: 120, clear_hostiles: 1200}
+  - set_pose: {map: hh_d07.blv, x: -110, y: 0, z: 0, yaw: 0.0, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: OK}}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1.5, follow_map_move: true}
+  - assert: {map: hh_kreegfall.odm, party_position: {x: 9216, y: 24576, radius: 400}}

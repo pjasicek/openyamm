@@ -1,0 +1,82 @@
+exit: true
+settle_seconds: 1.5
+shots:
+- name: mouth
+  position: [0, -250, 0]
+  yaw: 1.5708
+  pitch: 0.0
+- name: warren_from_ramp
+  position: [0, 1560, -192]
+  yaw: 1.5708
+  pitch: 0.0
+- name: warren_niche_nw
+  position: [0, 2280, -192]
+  yaw: 2.618
+  pitch: 0.0
+- name: cooling
+  position: [-900, 2280, -192]
+  yaw: 3.1416
+  pitch: -0.15
+- name: span
+  position: [0, 3000, -192]
+  yaw: 1.5708
+  pitch: -0.1
+- name: crucible_entry
+  position: [0, 4700, -192]
+  yaw: 1.5708
+  pitch: 0.05
+- name: crucible_vent_sw
+  position: [-556, 5226, -192]
+  yaw: 2.606
+  pitch: -0.32
+- name: crucible_vent_n
+  position: [-175, 6300, -192]
+  yaw: 0.943
+  pitch: -0.34
+- name: hoard_door
+  position: [700, 5689, -192]
+  yaw: 0.0
+  pitch: 0.0
+- name: pens
+  position: [-1000, 5689, -192]
+  yaw: 3.1416
+  pitch: 0.0
+- name: smashed_north_vent
+  position: [-175, 6300, -192]
+  yaw: 0.943
+  pitch: -0.34
+  # Still tours hold simulation time, including the destructible's queued event.
+  commands: [destructible 1 damage 400, event 6]
+  settle_seconds: 4
+- name: crucible_mother
+  position: [400, 5500, -192]
+  yaw: 1.9
+  pitch: 0.05
+- name: painting_crucible
+  position: [64, 3400, -192]
+  yaw: 1.56
+  pitch: -0.055
+- name: x_flue
+  position: [0, -400, 0]
+  yaw: 1.5708
+  pitch: 0.6
+- name: x_egg_shelves
+  position: [0, 2760, -192]
+  yaw: 4.7124
+  pitch: 0.08
+- name: x_cooling_island
+  position: [-1150, 2280, -192]
+  yaw: 2.55
+  pitch: -0.12
+- name: x_reliquary
+  position: [1130, 5689, -192]
+  yaw: 0.0
+  pitch: 0.0
+- name: x_round_pens
+  position: [-1250, 5689, -192]
+  yaw: 3.1416
+  pitch: 0.05
+- name: x_slag_cache
+  position: [-2360, 5689, -192]
+  yaw: 3.1416
+  pitch: -0.05

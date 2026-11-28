@@ -1,0 +1,235 @@
+# The MM6 ending save comes from make_finished_mm6.yml with the stock asset root.
+# Lane K9: Kreegfall (map 1) replaced Cinder Reach (H-45): the arrival on Gate Mesa, its placed population, the four
+# slice-1 doors (D01, D02 in Ashgate, D03 on the Rift, D05 the Hall of Sins), indoor actors, triggers and the Town
+# Portal HUD. The Cinder version is output/hesper_hive/K9/slice_route.cinder.yml.
+# The map lanes' walk tests cover navigation. Here poses shorten the journey between encounters.
+id: hesper_hive.slice_route
+title: "Hesper slice on Kreegfall: the MM6 Hive ending to Ward I and back to Enroth"
+world: mm6
+mode: faithful
+tags: [hesper, slice]
+steps:
+  - load_game: {path: saves/hh_finished_mm6.oysav}
+  - assert:
+      map: oute3.odm
+      qbit_set: [784, 313]
+      qbit_clear: [120000, 120061]
+      member_points: {member_index: 0, spell_points_min: 40}
+      equipped_item:
+        - {member_index: 0, slot: main_hand, item_id: 1665}
+        - {member_index: 1, slot: armor, item_id: 1680}
+        - {member_index: 2, slot: off_hand, item_id: 1689}
+        - {member_index: 3, slot: bow, item_id: 1648}
+  - setup_shortcut: {kind: immortal}
+  - console: {line: townportal cast}
+  - play_lua: {source: "hud_click(581, 19); hud_click(473, 411)"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: hh_kreegfall.odm, qbit_set: [120000, 120061], party_position: {x: -23552, y: -20480, radius: 200}}
+  - press_action: {action: follower_1}
+  - assert: {dialog: {active: true, title: The Lantern, action_label_present: Directives}}
+  - select_topic: {match_label: Directives}
+  - assert: {dialog: {text_contains: The Gate Mesa}}
+  - select_topic: {match_label: Planet status}
+  - assert: {dialog: {text_contains: 0% purged}}
+  - select_topic: {match_label: Signal}
+  - assert: {dialog: {text_contains: too faint to follow}}
+  - press_action: {action: cancel_dialog}
+  - play_lua:
+      source: |
+        assert(journal_quest(120201) and journal_quest(120206), "missing arrival Directives")
+  # Beachhead is two Kreegan Troopers by the gate ring (the user, 2026-11-25: no arrival ambush).
+  - clear_hostiles: {radius: 5000, min: 2}
+  - advance_runtime: {seconds: 1}
+  - assert: {qbit_set: [120001, 120050]}
+  - play_lua: {source: 'assert(not journal_quest(120201), "Beachhead stayed in the journal")'}
+  # Kreegfall's twelve pods (groups 21-32), found by monster row (10070-10079, 10150-10151) whatever their actor
+  # indices, which K9's rebuilds of Kreegfall change.
+  - damage_actor: {all: true, monster_ids: [10070, 10071, 10072, 10073, 10074, 10075, 10076, 10077, 10078, 10079,
+                                           10150, 10151], amount: 100000}
+  - advance_runtime: {seconds: 1}
+  - assert: {qbit_set: [120101, 120102, 120103, 120104, 120105, 120106, 120107, 120108, 120109, 120110, 120111, 120112,
+                       120006, 120051]}
+  - console: {line: time set 21:05}
+
+  # The Imp Crucible
+  - set_pose: {map: hh_kreegfall.odm, x: -5120, y: -6246, z: 1160, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: OK}}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: hh_d01.blv}
+  - console: {line: destructible 1 damage 800}
+  - console: {line: destructible 2 damage 800}
+  - console: {line: destructible 3 damage 800}
+  - advance_runtime: {seconds: 1}
+  - press_action: {action: select_member, member_index: 0}
+  - damage_actor: {actor_index: 0, amount: 100000}
+  - advance_runtime: {seconds: 1}
+  - assert: {qbit_set: [120002, 120031]}
+  # H-106: the four Embers lie in her corpse (nothing on the cursor); loot it.
+  - play_lua: {source: 'assert(held() == 0 and item_count(11001) == 0, "the Embers wait in her corpse")'}
+  - combat_loot: {actor_index: 0, item_id: 11001}
+  - play_lua: {source: 'stow(); assert(item_count(11001) == 4, "the Mother owes four Crucible Embers")'}
+  - use_item: {item_id: 11001, member_index: 0, expect: applied}
+  - play_lua: {source: 'assert(item_count(11001) == 3, "one Ember should be consumed")'}
+  - set_pose: {map: hh_d01.blv, x: 0, y: -265, z: 0, yaw: 4.7124, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: OK}}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: hh_kreegfall.odm}
+
+  # The Kennels
+  - set_pose: {map: hh_kreegfall.odm, x: 1229, y: -9216, z: 1160, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: OK}}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: hh_d02.blv}
+  - walk_to: {x: 0, y: -145, z: 0, radius: 90, timeout_seconds: 45, clear_hostiles: 320}
+  - advance_runtime: {seconds: 2}
+  - damage_actor: {actor_index: 0, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 1, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 2, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 3, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 4, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 5, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 6, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 7, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 9, amount: 100000, skip_dead: true}
+  - advance_runtime: {seconds: 5}
+  - assert_mechanism: {id: 10, state: open}
+  - damage_actor: {actor_index: 8, amount: 100000}
+  - advance_runtime: {seconds: 1}
+  - assert: {qbit_set: [120003, 120032]}
+  - set_pose: {map: hh_d02.blv, x: -144, y: -910, z: 0, yaw: 4.7124, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: OK}}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: hh_kreegfall.odm}
+
+  # The Derelict
+  - set_pose: {map: hh_kreegfall.odm, x: 22093, y: -6144, z: 1064, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: OK}}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: hh_d03.blv}
+  - assert: {actor_visible: {actor_index: 0, shield_raised: true}, qbit_clear: [120004]}
+  - walk_to: {x: 0, y: 2280, z: 0, radius: 100, timeout_seconds: 100, clear_hostiles: 520}
+  - walk_to: {x: -720, y: 2288, z: 0, radius: 70, timeout_seconds: 50}
+  - assert: {qbit_set: [120004]}
+  - damage_actor: {actor_index: 1, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 2, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 0, amount: 100000, tier: classic_blaster}
+  - damage_actor: {actor_index: 0, amount: 100000, tier: classic_blaster, skip_dead: true}
+  - advance_runtime: {seconds: 1}
+  - assert: {qbit_set: [120033]}
+  # H-106: the Custodian carries the Blaster Rifle (his scene item); loot his corpse.
+  - combat_loot: {actor_index: 0, item_id: 867}
+  - set_pose: {map: hh_d03.blv, x: -58, y: -838, z: 0, yaw: 4.639601, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: OK}}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: hh_kreegfall.odm}
+
+  # The Hall of Sins
+  - set_pose: {map: hh_kreegfall.odm, x: 384, y: 7700, z: 1800, yaw: 1.5708, pitch: 0}  # on K8's Hall steps
+  - advance_runtime: {seconds: 0.5}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: OK}}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: hh_d05.blv}
+  - assert: {qbit_clear: [120005, 120035], actor_visible: {actor_index: 0, shield_raised: true}}
+  # The four pyres (lane KD's L, H-55): the Pyre Gate bars the Twelve Steps until each chapel's keeper
+  # and his guards are dead and its pyre is lit.
+  - assert_mechanism: {id: 11, state: closed}
+  - set_pose: {map: hh_d05.blv, x: -3856, y: 1140, z: 0, yaw: 1.570796, pitch: -0.25}
+  - clear_hostiles: {radius: 1500}
+  - advance_runtime: {seconds: 4}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {state_dump_map_var: {index: 9, value: 1}}
+  - set_pose: {map: hh_d05.blv, x: 4736, y: 850, z: 384, yaw: 1.570796, pitch: -0.25}
+  - clear_hostiles: {radius: 1500}
+  - advance_runtime: {seconds: 4}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {state_dump_map_var: {index: 10, value: 1}}
+  - set_pose: {map: hh_d05.blv, x: -4000, y: 4380, z: -768, yaw: 1.570796, pitch: -0.25}
+  - clear_hostiles: {radius: 1500}
+  - advance_runtime: {seconds: 4}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {state_dump_map_var: {index: 11, value: 1}}
+  - set_pose: {map: hh_d05.blv, x: 7070, y: 5216, z: 0, yaw: 0.0, pitch: -0.25}
+  - clear_hostiles: {radius: 1500}
+  - advance_runtime: {seconds: 4}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {state_dump_map_var: {index: 12, value: 1}}
+  - advance_runtime: {seconds: 8}
+  - assert_mechanism: {id: 11, state: open}
+  - damage_actor: {actor_index: 0, amount: 100000, tier: spell, expect: refused}
+  - console: {line: destructible 1 state, expect_contains: standing}
+  - console: {line: destructible 1 damage 800}
+  - advance_runtime: {seconds: 3}
+  - assert: {qbit_set: [120005], actor_visible: {actor_index: 0, shield_raised: false}}
+  - damage_actor: {actor_index: 0, amount: 100000}
+  - advance_runtime: {seconds: 3}
+  # H-57: d05_cleared (120035) is the Sin-Harvester's kill now; the High Pyre pays only the crown.
+  - assert: {qbit_clear: [120035], actor_visible: {actor_index: 0, dead: true}}
+  - set_pose: {map: hh_d05.blv, x: 0, y: -2079, z: 0, yaw: 4.712389, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: OK}}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: hh_kreegfall.odm}
+
+  # Ashjaw hunts when the party returns after dusk.
+  - assert: {actor_visible: {actor_index: 238, hidden: false, dead: false}}  # Ashjaw (group 41)
+  - damage_actor: {actor_index: 238, amount: 100000}
+  - advance_runtime: {seconds: 1}
+  - assert: {qbit_set: [120023]}
+  - play_lua:
+      source: |
+        stow()
+        for _, id in ipairs({11001, 866, 867}) do
+          assert(has_item(id), "missing item " .. id)
+        end
+        for _, id in ipairs({11101, 11102, 11103}) do
+          assert(not has_item(id), "a relic reached the party (H-102): " .. id)
+        end
+        assert(not journal_quest(120205), "First Ward stayed in the journal")
+  - press_action: {action: select_member, member_index: 0}
+  # An Overseer can empty Miranda's spell pool. Camp on the cleared Gate Mesa before the return cast.
+  - set_pose: {map: hh_kreegfall.odm, x: -23552, y: -20480, z: 3592, yaw: 0, pitch: 0}
+  - press_action: {action: rest}
+  - play_lua: {source: "hud_click(190, 175)"} # Rest & Heal 8 Hours
+  - advance_runtime: {seconds: 12}
+  - assert: {member_points: {member_index: 0, spell_points_min: 20}}
+  - console: {line: townportal cast}
+  - play_lua: {source: "hud_click(130, 280); hud_click(520, 365)"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: oute3.odm, follower_left: [{npc_id: 6001}]}
+  - save_game: {name: hh_slice_done, path: saves/hh_slice_done.oysav}
+  - load_game: {path: saves/hh_slice_done.oysav}
+  - assert: {map: oute3.odm, qbit_set: [784, 120061, 120001, 120002, 120003, 120004, 120005, 120006, 120023]}

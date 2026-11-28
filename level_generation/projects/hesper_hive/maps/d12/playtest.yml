@@ -1,0 +1,214 @@
+id: hesper_hive.d12.walk
+title: The Forsaken Palace, the portico to the treasury (bridge, both court levers, undercroft, the three duels, secrets)
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: hh_d12.blv
+  - assert: {map: hh_d12.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - assert_mechanism: {id: 4, state: closed}
+  - assert_mechanism: {id: 13, state: closed}
+
+  # The portico's horn doors, the Bridge of Fangs and its two Pit Lords, the Hall of Petitions.
+  - walk_to: {x: 0, y: 100, z: 0, radius: 96, timeout_seconds: 60, clear_hostiles: 1200}
+  - play_lua:
+      source: |
+        click(47); wait(2)
+        if door_state(11) ~= "open" then error("the portico doors did not open: " .. door_state(11)) end
+  - walk_to: {x: 0, y: 600, z: 0, radius: 96, timeout_seconds: 60}
+  - clear_hostiles: {radius: 2200}
+  - walk_to: {x: 0, y: 2200, z: 0, radius: 96, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: 0, y: 3000, z: 0, radius: 128, timeout_seconds: 60, clear_hostiles: 1800}
+  - clear_hostiles: {radius: 1800}
+  - play_lua:
+      source: |
+        click(39); wait(2)
+        if door_state(4) ~= "closed" then error("the Great Doors opened without the levers") end
+        log("great doors: " .. status())
+
+  # The west wing: Gallery of Ancestors, Banquet Hall, the Seneschal and the west lever.
+  - walk_to: {x: -1900, y: 3072, z: 0, radius: 96, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: -2450, y: 3072, z: 0, radius: 64, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(27); wait(2)
+        if door_state(1) ~= "open" then error("the banquet door did not open") end
+  - walk_to: {x: -3000, y: 3200, z: 0, radius: 128, timeout_seconds: 60, clear_hostiles: 1800}
+  - clear_hostiles: {radius: 2000}
+  - walk_to: {x: -3584, y: 3800, z: 0, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(36); wait(2)
+        if door_state(14) ~= "open" then error("the Seneschal's door did not open") end
+  - walk_to: {x: -3584, y: 4300, z: 0, radius: 128, timeout_seconds: 60, clear_hostiles: 1500}
+  - clear_hostiles: {radius: 1500}
+  - play_lua:
+      source: |
+        click(43); wait(3)
+        if mapvar(4) ~= 1 then error("the west lever did not set lever_w") end
+        if door_state(4) ~= "closed" then error("one lever opened the Great Doors") end
+        local g = gold(); loot_chest(15); log("seneschal chest " .. (gold() - g))
+
+  # Lady Ssekh's Bower up the Bower Stair, and the secret Venom Closet.
+  - walk_to: {x: -2784, y: 3800, z: 0, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: -2784, y: 5200, z: 384, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - clear_hostiles: {radius: 2000}
+  - walk_to: {x: -3480, y: 5632, z: 384, radius: 64, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(38); wait(2)
+        if door_state(16) ~= "open" then error("the venom closet's leaf did not open") end
+  - walk_to: {x: -3850, y: 5632, z: 384, radius: 64, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        local g = gold(); loot_chest(21); loot_chest(9); log("venom+bower " .. (gold() - g))
+
+  # Down the Kitchen Stair into the undercroft: the cistern, Lord Mraal's pit and beasts, the oubliette.
+  - walk_to: {x: -2784, y: 3800, z: 0, radius: 96, timeout_seconds: 90}
+  - walk_to: {x: -2700, y: 3600, z: 0, radius: 64, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(33); wait(2)
+        if door_state(8) ~= "open" then error("the kitchen door did not open") end
+  - walk_to: {x: -2000, y: 3600, z: -384, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: -1000, y: 3550, z: -384, radius: 128, timeout_seconds: 60, clear_hostiles: 1500}
+  - clear_hostiles: {radius: 1600}
+  - walk_to: {x: -80, y: 4096, z: -384, radius: 24, timeout_seconds: 60}
+  - advance_runtime: {seconds: 2}
+  - play_lua:
+      source: |
+        if mapvar(14) ~= 1 then error("the pit's ledge plate did not run") end
+  - assert: {actor_count: {near: [816, 4096, 1400], hostile: true, min: 5}}
+  - clear_hostiles: {radius: 2600}
+  - walk_to: {x: 256, y: 4400, z: -768, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: 1376, y: 3800, z: -768, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: 1376, y: 3480, z: -384, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: 640, y: 3420, z: -384, radius: 64, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(29); wait(2)
+        if door_state(3) ~= "open" then error("the den door did not open") end
+  - walk_to: {x: 900, y: 3000, z: -384, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - play_lua:
+      source: |
+        local g = gold(); loot_chest(11); if gold() <= g then error("Mraal's den held no gold") end
+  - walk_to: {x: 416, y: 4760, z: -384, radius: 64, timeout_seconds: 90}
+  - play_lua:
+      source: |
+        click(34); wait(2)
+        if door_state(9) ~= "open" then error("the oubliette door did not open") end
+  - walk_to: {x: 0, y: 5500, z: -384, radius: 128, timeout_seconds: 60, clear_hostiles: 1500}
+  - clear_hostiles: {radius: 1600}
+  - play_lua:
+      source: |
+        loot_chest(14)
+
+  # Up the Guard Stair into the east wing: the Chamberlain and the east lever open the Great Doors.
+  - walk_to: {x: 416, y: 4760, z: -384, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: 1700, y: 3600, z: -384, radius: 96, timeout_seconds: 90}
+  - walk_to: {x: 2450, y: 3600, z: 0, radius: 64, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(31); wait(2)
+        if door_state(6) ~= "open" then error("the guard stair door did not open") end
+  - walk_to: {x: 3000, y: 3600, z: 0, radius: 128, timeout_seconds: 60, clear_hostiles: 1800}
+  - clear_hostiles: {radius: 2000}
+  - walk_to: {x: 3584, y: 3800, z: 0, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(28); wait(2)
+        if door_state(2) ~= "open" then error("the Chamberlain's door did not open") end
+  - walk_to: {x: 3584, y: 4300, z: 0, radius: 128, timeout_seconds: 60, clear_hostiles: 1500}
+  - clear_hostiles: {radius: 1500}
+  - play_lua:
+      source: |
+        click(42); wait(4)
+        if mapvar(5) ~= 1 then error("the east lever did not set lever_e") end
+        if door_state(4) ~= "open" then error("both levers did not open the Great Doors: " .. door_state(4)) end
+        loot_chest(10)
+
+  # Lord Xith's Observatory under the eclipse and the secret Gunroom.
+  - walk_to: {x: 2784, y: 3800, z: 0, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: 2784, y: 5200, z: 384, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - clear_hostiles: {radius: 2000}
+  - walk_to: {x: 3480, y: 5632, z: 384, radius: 64, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(32); wait(2)
+        if door_state(7) ~= "open" then error("the gunroom's leaf did not open") end
+  - walk_to: {x: 3850, y: 5632, z: 384, radius: 64, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        local g = gold(); loot_chest(13); if gold() <= g then error("the Gunroom held no gold") end
+
+  # The three duels on the star: each step onto it shuts the doors and wakes the next lord; his death reopens them.
+  - walk_to: {x: 2784, y: 3800, z: 0, radius: 96, timeout_seconds: 90}
+  - walk_to: {x: 1296, y: 3072, z: 0, radius: 96, timeout_seconds: 90}
+  - walk_to: {x: 0, y: 3900, z: 0, radius: 96, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: 0, y: 4640, z: 0, radius: 96, timeout_seconds: 60}
+  - advance_runtime: {seconds: 2}
+  - play_lua:
+      source: |
+        if mapvar(2) ~= 1 then error("the star did not start a duel") end
+        if door_state(4) == "open" then error("the Great Doors stayed open in a duel") end
+        click(39); wait(1); log("doors in a duel: " .. status())
+  - assert: {actor_count: {near: [-704, 5740, 900], hostile: true, min: 1}}
+  - clear_hostiles: {radius: 3000}
+  - advance_runtime: {seconds: 5}
+  - play_lua:
+      source: |
+        if mapvar(6) ~= 1 then error("Ssekh's death did not count: stage " .. mapvar(6)) end
+        if mapvar(2) ~= 0 then error("the duel did not end") end
+        if door_state(4) ~= "open" then error("the doors did not reopen after Ssekh") end
+  - walk_to: {x: 0, y: 4000, z: 0, radius: 96, timeout_seconds: 30}
+  - walk_to: {x: 0, y: 4640, z: 0, radius: 96, timeout_seconds: 30}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_count: {near: [704, 5740, 900], hostile: true, min: 1}}
+  - clear_hostiles: {radius: 3000}
+  - advance_runtime: {seconds: 5}
+  - play_lua:
+      source: |
+        if mapvar(6) ~= 2 then error("Mraal's death did not count: stage " .. mapvar(6)) end
+        if door_state(13) ~= "closed" then error("the treasury opened before the last lord") end
+  - walk_to: {x: 0, y: 4000, z: 0, radius: 96, timeout_seconds: 30}
+  - walk_to: {x: 0, y: 4640, z: 0, radius: 96, timeout_seconds: 30}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_count: {near: [0, 5820, 900], hostile: true, min: 1}}
+  - clear_hostiles: {radius: 3000}
+  - advance_runtime: {seconds: 6}
+  - play_lua:
+      source: |
+        if mapvar(3) ~= 1 then error("the court was not deposed") end
+        if door_state(13) ~= "open" then error("the treasury screen did not sink: " .. door_state(13)) end
+        if door_state(4) ~= "open" then error("the Great Doors stayed shut after the last duel") end
+
+  # The treasury behind the dais and the secret Crown Vault.
+  - walk_to: {x: 0, y: 5900, z: 192, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: 0, y: 6700, z: 192, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        local g = gold(); loot_chest(18); loot_chest(17); loot_chest(16)
+        if gold() <= g then error("the treasury held no gold") end
+  - walk_to: {x: 0, y: 7260, z: 192, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(37); wait(2)
+        if door_state(15) ~= "open" then error("the Crown Vault's leaf did not open") end
+  - walk_to: {x: 0, y: 7600, z: 192, radius: 64, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        local g = gold(); loot_chest(19); loot_chest(20)
+        if gold() <= g then error("the Crown Vault held no gold") end
+
+  # Back out to the portico and through the exit: the party lands on the palace ledge in Vharakesh (entrance:d12).
+  - walk_to: {x: 0, y: 3000, z: 0, radius: 128, timeout_seconds: 120}
+  - walk_to: {x: 0, y: -380, z: 0, radius: 64, timeout_seconds: 120, clear_hostiles: 1200}
+  - set_pose: {map: hh_d12.blv, x: 0, y: -380, z: 0, yaw: 4.7124, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: OK}}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1.5, follow_map_move: true}
+  - assert: {map: hh_vharakesh.odm, party_position: {x: 16384, y: 24576, radius: 500}}

@@ -1,0 +1,408 @@
+format: 0
+variables: [in_roost, crack, crack_t]
+events:
+  - id: evt:arrive
+    preset: text
+    trigger: load
+    once: true
+    text: Hellwyrm Roost. The air tastes of sulphur and old blood. Something enormous breathes below.
+  - id: evt:b2_fell
+    preset: script
+    trigger: call
+    effects:
+      - lights_off: light:crack_b2
+      - shake:
+          strength: 0.5
+          seconds: 1
+      - text: The rock gives way and slides into the lava.
+  - id: evt:b3_fell
+    preset: script
+    trigger: call
+    effects:
+      - lights_off: light:crack_b3
+      - shake:
+          strength: 0.5
+          seconds: 1
+      - text: The rock gives way and slides into the lava.
+  - id: evt:b4_fell
+    preset: script
+    trigger: call
+    effects:
+      - lights_off: light:crack_b4
+      - shake:
+          strength: 0.5
+          seconds: 1
+      - text: The rock gives way and slides into the lava.
+  - id: evt:b5_fell
+    preset: script
+    trigger: call
+    effects:
+      - lights_off: light:crack_b5
+      - shake:
+          strength: 0.5
+          seconds: 1
+      - text: The rock gives way and slides into the lava.
+  - id: evt:black_pool
+    preset: script
+    source: deco:pool_black
+    effects:
+      - lua: "Hesper.drinkFont('black_pool', 25, 1, 99)"
+    notes: "Hive Sight and a wave from the seep (slot 1 here: the Roost has no Brood slot)."
+  - id: evt:bone_cache_door
+    preset: door
+    source: door:bone_cache
+    title: Scorched bone
+  - id: evt:breath_hook
+    preset: script
+    trigger: call
+    title: hook:matriarch_breath
+    effects:
+      - lua: |
+          evt.SetMapVar("hh_breath_hooks", evt.GetMapVar("hh_breath_hooks", 0) + 1)
+              if IsAtLeast(MapVar("crack"), 1) or not IsAtLeast(MapVar("in_roost"), 1) then return end
+              local x, y, z = evt.GetPartyPosition()
+              if z < -560 or z > -440 then return end
+              local boxes = {{-6016, 309, -5760, 843}, {-6016, -843, -5760, -309}, {-7040, 1024, -6197, 1280}, {-7040, -1280, -6197, -1024}, {-6197, 843, -5579, 1461}, {-6197, -1461, -5579, -843}}
+              for k, b in ipairs(boxes) do
+                  if x >= b[1] and x <= b[3] and y >= b[2] and y <= b[4] then
+                      SetValue(MapVar("crack"), k)
+                      return
+                  end
+              end
+    notes: "After each breath: marks the crumbling piece under the party (the crack timers break it)."
+  - id: evt:cask_moult
+    preset: script
+    source: deco:cask_moult
+    effects:
+      - lua: "Hesper.drinkCask('intellect', 0)"
+    notes: "Lane K10 owns the cask hook (+4 to the drinker, once)."
+  - id: evt:cask_obsidian
+    preset: script
+    source: deco:cask_obsidian
+    effects:
+      - lua: "Hesper.drinkCask('luck', 1)"
+    notes: "Lane K10 owns the cask hook (+4 to the drinker, once)."
+  - id: evt:cask_seep
+    preset: script
+    source: deco:cask_seep
+    effects:
+      - lua: "Hesper.drinkCask('endurance', 2)"
+    notes: "Lane K10 owns the cask hook (+4 to the drinker, once)."
+  - id: evt:cask_watch
+    preset: script
+    source: deco:cask_watch
+    effects:
+      - lua: "Hesper.drinkCask('might', 3)"
+    notes: "Lane K10 owns the cask hook (+4 to the drinker, once)."
+  - id: evt:chest_bone_cache
+    preset: chest
+    source: chest:bone_cache
+    title: Chest
+  - id: evt:chest_camp
+    preset: chest
+    source: chest:camp
+    title: Chest
+  - id: evt:chest_hoard_cage
+    preset: chest
+    source: chest:hoard_cage
+    title: Chest
+  - id: evt:chest_hoard_e
+    preset: chest
+    source: chest:hoard_e
+    title: Chest
+  - id: evt:chest_hoard_w
+    preset: chest
+    source: chest:hoard_w
+    title: Chest
+  - id: evt:chest_larder
+    preset: chest
+    source: chest:larder
+    title: Chest
+  - id: evt:chest_midden
+    preset: chest
+    source: chest:midden
+    title: Chest
+  - id: evt:chest_moult
+    preset: chest
+    source: chest:moult
+    title: Chest
+  - id: evt:chest_obsidian
+    preset: chest
+    source: chest:obsidian
+    title: Chest
+  - id: evt:chest_warrens
+    preset: chest
+    source: chest:warrens
+    title: Chest
+  - id: evt:crack_b2
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: {name: crack, equals: 1}}, {map_var: {name: crack_t, equals: 0}}]}
+    effects:
+      - shake:
+          strength: 0.3
+          seconds: 1
+      - lights_on: light:crack_b2
+      - text: "The rock under you glows and splits. Move!"
+      - set:
+          var:
+            map_var: crack_t
+          value: 1
+  - id: evt:crack_b3
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: {name: crack, equals: 2}}, {map_var: {name: crack_t, equals: 0}}]}
+    effects:
+      - shake:
+          strength: 0.3
+          seconds: 1
+      - lights_on: light:crack_b3
+      - text: "The rock under you glows and splits. Move!"
+      - set:
+          var:
+            map_var: crack_t
+          value: 1
+  - id: evt:crack_b4
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: {name: crack, equals: 3}}, {map_var: {name: crack_t, equals: 0}}]}
+    effects:
+      - shake:
+          strength: 0.3
+          seconds: 1
+      - lights_on: light:crack_b4
+      - text: "The rock under you glows and splits. Move!"
+      - set:
+          var:
+            map_var: crack_t
+          value: 1
+  - id: evt:crack_b5
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: {name: crack, equals: 4}}, {map_var: {name: crack_t, equals: 0}}]}
+    effects:
+      - shake:
+          strength: 0.3
+          seconds: 1
+      - lights_on: light:crack_b5
+      - text: "The rock under you glows and splits. Move!"
+      - set:
+          var:
+            map_var: crack_t
+          value: 1
+  - id: evt:crack_perch_n
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: {name: crack, equals: 5}}, {map_var: {name: crack_t, equals: 0}}]}
+    effects:
+      - shake:
+          strength: 0.3
+          seconds: 1
+      - lights_on: light:crack_perch_n
+      - text: "The rock under you glows and splits. Move!"
+      - set:
+          var:
+            map_var: crack_t
+          value: 1
+  - id: evt:crack_perch_s
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: {name: crack, equals: 6}}, {map_var: {name: crack_t, equals: 0}}]}
+    effects:
+      - shake:
+          strength: 0.3
+          seconds: 1
+      - lights_on: light:crack_perch_s
+      - text: "The rock under you glows and splits. Move!"
+      - set:
+          var:
+            map_var: crack_t
+          value: 1
+  - id: evt:crack_tick
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {map_var: {name: crack_t, at_least: 1}}
+    effects:
+      - add:
+          var:
+            map_var: crack_t
+          value: 1
+  - id: evt:exit
+    preset: exit
+    source: exit:door
+    title: Vharakesh
+  - id: evt:fall_b2
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: {name: crack, equals: 1}}, {map_var: {name: crack_t, at_least: 3}}]}
+    effects:
+      - destroy: destructible:b2
+      - set:
+          var:
+            map_var: crack
+          value: 0
+      - set:
+          var:
+            map_var: crack_t
+          value: 0
+  - id: evt:fall_b3
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: {name: crack, equals: 2}}, {map_var: {name: crack_t, at_least: 3}}]}
+    effects:
+      - destroy: destructible:b3
+      - set:
+          var:
+            map_var: crack
+          value: 0
+      - set:
+          var:
+            map_var: crack_t
+          value: 0
+  - id: evt:fall_b4
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: {name: crack, equals: 3}}, {map_var: {name: crack_t, at_least: 3}}]}
+    effects:
+      - destroy: destructible:b4
+      - set:
+          var:
+            map_var: crack
+          value: 0
+      - set:
+          var:
+            map_var: crack_t
+          value: 0
+  - id: evt:fall_b5
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: {name: crack, equals: 4}}, {map_var: {name: crack_t, at_least: 3}}]}
+    effects:
+      - destroy: destructible:b5
+      - set:
+          var:
+            map_var: crack
+          value: 0
+      - set:
+          var:
+            map_var: crack_t
+          value: 0
+  - id: evt:fall_perch_n
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: {name: crack, equals: 5}}, {map_var: {name: crack_t, at_least: 3}}]}
+    effects:
+      - destroy: destructible:perch_n
+      - set:
+          var:
+            map_var: crack
+          value: 0
+      - set:
+          var:
+            map_var: crack_t
+          value: 0
+  - id: evt:fall_perch_s
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: {name: crack, equals: 6}}, {map_var: {name: crack_t, at_least: 3}}]}
+    effects:
+      - destroy: destructible:perch_s
+      - set:
+          var:
+            map_var: crack
+          value: 0
+      - set:
+          var:
+            map_var: crack_t
+          value: 0
+  - id: evt:hoard
+    preset: door
+    source: door:hoard
+    title: Wyrm-rib door
+    condition: {kills: {group: 90}}
+    locked_text: A door of fused wyrm ribs. It does not move while she lives.
+    action: open
+  - id: evt:larder_door
+    preset: door
+    source: door:larder
+    title: Hide flap
+  - id: evt:matriarch_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 90}}
+    opens: [door:hoard]
+    once: true
+    effects:
+      - shake:
+          strength: 1
+          seconds: 2
+      - lights_off: [light:lake_1, light:lake_3, light:lake_5]
+      - set:
+          var:
+            map_var: in_roost
+          value: 0
+      - text: "Behind the crown ledge, the Matriarch's hoard lies open."
+    notes: "Lane W's kill hook completes Slay the Matriarch, sets d09_cleared and pays the Heartscale (H-12)."
+  - id: evt:obsidian_door
+    preset: door
+    source: door:obsidian
+    title: Lava fall
+  - id: evt:perch_n_fell
+    preset: script
+    trigger: call
+    effects:
+      - lights_off: light:crack_perch_n
+      - shake:
+          strength: 0.5
+          seconds: 1
+      - text: The rock gives way and slides into the lava.
+      - lights_off: light:eggs_perch_n
+      - hide: deco:eggs_perch_n
+      - lua: "evt.SetMapVar(\"hh_perch_n_fell\", 1)"
+  - id: evt:perch_s_fell
+    preset: script
+    trigger: call
+    effects:
+      - lights_off: light:crack_perch_s
+      - shake:
+          strength: 0.5
+          seconds: 1
+      - text: The rock gives way and slides into the lava.
+      - lights_off: light:eggs_perch_s
+      - hide: deco:eggs_perch_s
+      - lua: "evt.SetMapVar(\"hh_perch_s_fell\", 1)"
+  - id: evt:scream_hook
+    preset: script
+    trigger: call
+    title: hook:matriarch_scream
+    effects:
+      - lua: |-
+          evt.SetMapVar("hh_scream_hooks", evt.GetMapVar("hh_scream_hooks", 0) + 1)
+              if not evt.IsDestructibleDestroyed(5) then evt.SummonMonsters(1, 1, 2, -5888, 1152, -448, 91, 0) end
+              if not evt.IsDestructibleDestroyed(6) then evt.SummonMonsters(1, 1, 2, -5888, -1152, -448, 91, 0) end
+    notes: "At 2/3 and 1/3 of her health: two whelps at each standing nest."
+  - id: evt:shore
+    preset: script
+    source: level:shore
+    trigger: step
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: in_roost
+          value: 1
+      - text: "The Cinder Matriarch lifts her head. The rock round the lake is cracked and black with old fire; yours will crack it as surely as hers."

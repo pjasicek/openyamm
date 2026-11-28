@@ -1,0 +1,67 @@
+# Seams this map keeps on purpose (tests/seams_blv.py, lane KT). Entries with a class were written by
+# output/hesper_hive/KTdev/allow.py from the judged spot classes; `at` lists the reported corners.
+- room: room:feed
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [880, -1056, 64]
+  - [560, -960, 64]
+- room: room:hall
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [-264, 760, 48]
+  - [-360, 600, 48]
+  - [360, 1860, 48]
+  - [264, 1700, 48]
+- room: room:hall
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [384, 1376, 288]
+  - [-384, 1248, 288]
+- room: room:pen
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [-300, 3729, 112]
+  - [-453, 3663, 112]
+  - [-515, 3508, 112]
+  - [-618, 3376, 112]
+  - [-587, 3210, 112]
+  - [-618, 3044, 112]
+  - [-453, 2757, 112]
+  - [-302, 2688, 112]
+  - [-166, 2592, 112]
+  - [305, 2682, 112]
+  - [453, 2757, 112]
+  - [509, 2915, 112]
+  - [618, 3044, 112]
+  - [601, 3210, 112]
+  - [618, 3376, 112]
+  - [509, 3505, 112]
+  - [453, 3663, 112]
+  - [301, 3730, 112]
+  - [166, 3828, 112]
+  - [0, 3812, 112]
+  - [-166, 3828, 112]
+- room: room:pen
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-144, 2592, 112]

@@ -1,0 +1,213 @@
+# Hesper kit bindings. Source model heights use 80 game units per metre.
+# The map lanes place by name. World/source/decoration_ids.yml owns the persistent numbers.
+actors:
+  - descriptor: HH Spawn Pod
+    model: worlds/hesper/models/hh_spawn_pod_actor.glb
+    scale: 80
+    clips: {standing: Standing, walking: Walking, hit: Hit, dying: Death, dead: Dead, fidget: Fidget}
+decorations:
+  - &gate_ring
+    name: hh_gate_ring
+    model: worlds/hesper/models/hh_gate_ring.glb
+    height: 760
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_gate_ring.gltf
+    row: {hint: Ancient gate ring, radius: 0, height: 760, light: {radius: 1370, color: [150, 205, 255]}}
+  - &horn_spire
+    name: hh_horn_spire
+    model: worlds/hesper/models/hh_horn_spire.glb
+    height: 1800
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_horn_spire.gltf
+    collision_scatter: true
+    row: {hint: Horn-crowned spire, radius: 0, height: 1800}
+  - &bone_kennel
+    name: hh_bone_kennel
+    model: worlds/hesper/models/hh_bone_kennel.glb
+    height: 330
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_bone_kennel.gltf
+    row: {hint: Bone-cage kennel, radius: 0, height: 330}
+  - &crucible_chimney
+    name: hh_crucible_chimney
+    model: worlds/hesper/models/hh_crucible_chimney.glb
+    height: 1050  # The solid ends at 700. The remaining height is the smoke.
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_crucible_chimney.gltf
+    row: {hint: Crucible chimney, radius: 0, height: 700, light: {radius: 640, color: [255, 130, 40]}}
+  - &rib_arch
+    name: hh_rib_arch
+    model: worlds/hesper/models/hh_rib_arch.glb
+    height: 650
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_rib_arch.gltf
+    row: {hint: Rib-arch gate, radius: 0, height: 650}
+  - &membrane_banner
+    name: hh_membrane_banner
+    model: worlds/hesper/models/hh_membrane_banner.glb
+    height: 430
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_membrane_banner.gltf
+    collision_scatter: true
+    row: {hint: Membrane banner, radius: 0, height: 430}
+  - &horn_fire_bowl
+    name: hh_horn_fire_bowl
+    model: worlds/hesper/models/hh_horn_fire_bowl.glb
+    height: 170
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_horn_fire_bowl.gltf
+    row: {hint: Horn fire bowl, radius: 0, height: 170, light: {radius: 600, color: [255, 140, 50]}}
+  - &crashed_pod
+    name: hh_crashed_pod
+    model: worlds/hesper/models/hh_crashed_pod.glb
+    height: 1215  # The shell is 900 units high, with smoke rising from its breach.
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_crashed_pod.gltf
+    collision_scatter: true
+    row: {hint: Crashed hive pod, radius: 0, height: 900, light: {radius: 1550, color: [255, 113, 46]}}
+  - &glass_spire
+    name: hh_glass_spire
+    model: worlds/hesper/models/hh_glass_spire.glb
+    height: 900
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_glass_spire.gltf
+    collision_scatter: true
+    row: {hint: Black glass spire, radius: 0, height: 900}
+  - &glass_shards
+    name: hh_glass_shards
+    model: worlds/hesper/models/hh_glass_shards.glb
+    height: 340
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_glass_shards.gltf
+    collision_scatter: true
+    row: {hint: Black glass spire cluster, radius: 0, height: 340}
+  # Broken basalt at a fresh eruption reflects the liquid and radiates genuine local light.
+  - &hot_scoria
+    name: hh_hot_scoria
+    model: worlds/hesper/models/hh_hot_scoria.glb
+    height: 176
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_hot_scoria.gltf
+    row: {hint: Hot scoria, radius: 0, height: 176, flags: EmitFire, light: {radius: 970, color: [255, 90, 24]}}
+  - &glassfall_scoria
+    <<: *hot_scoria
+    name: hh_glassfall_scoria
+    collision: model
+    collision_model: ""
+    row: {hint: Glassfall fissure, radius: 0, height: 176, flags: EmitFire, light: {radius: 2500, color: [255, 90, 24]}}
+  - &basalt_talus
+    name: hh_basalt_talus
+    model: worlds/hesper/models/hh_hot_scoria.glb
+    height: 304
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_basalt_talus.gltf
+    row: {hint: Fractured basalt, radius: 0, height: 304}
+  - &imp_vent
+    name: hh_imp_vent
+    model: worlds/hesper/models/hh_imp_vent.glb
+    height: 120
+    yaw: facing
+    row: {hint: Imp vent, radius: 24, height: 120}
+  - &ward_cage
+    name: hh_ward_cage
+    model: worlds/hesper/models/hh_ward_cage.glb
+    height: 560
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_ward_cage.gltf
+    row: {hint: Ward Heart rib cage, radius: 0, height: 560}
+  - &horn_palisade
+    name: hh_horn_palisade
+    model: worlds/hesper/models/hh_horn_palisade.glb
+    height: 420
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_horn_palisade.gltf
+    row: {hint: Horn palisade segment, radius: 0, height: 420}
+  - &beast_skull
+    name: hh_beast_skull
+    model: worlds/hesper/models/hh_beast_skull.glb
+    height: 300
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_beast_skull.gltf
+    collision_scatter: true
+    row: {hint: Giant beast skull, radius: 0, height: 300}
+  - &spoils_cage
+    name: hh_spoils_cage
+    model: worlds/hesper/models/hh_spoils_cage.glb
+    parts: [worlds/hesper/models/hh_spoils_cage_left.glb, worlds/hesper/models/hh_spoils_cage_right.glb]
+    height: 51
+    yaw: facing
+    row: {hint: Spoils Cage, radius: 50, height: 110, light: {radius: 72, color: [218, 111, 36]}}
+  - &breach_cache
+    name: hh_breach_cache
+    model: worlds/hesper/models/hh_breach_cache.glb
+    parts: [worlds/hesper/models/hh_breach_cache_lid.glb]
+    height: 47.25
+    yaw: facing
+    row: {hint: Breach Cache, radius: 50, height: 96}
+  - &weapon_locker
+    name: hh_weapon_locker
+    model: worlds/hesper/models/hh_weapon_locker.glb
+    height: 280
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_weapon_locker.gltf
+    row: {hint: Ancient weapon locker, radius: 0, height: 280}
+  - &ancient_console
+    name: hh_ancient_console
+    model: worlds/hesper/models/hh_ancient_console.glb
+    height: 150
+    yaw: facing
+    collision: model
+    collision_model: worlds/hesper/models/collision/hh_ancient_console.gltf
+    row: {hint: Ancient control console, radius: 0, height: 150}
+  - &ward_heart
+    name: hh_ward_heart
+    model: worlds/hesper/models/hh_ward_heart.glb
+    height: 128
+    yaw: facing
+    row: {hint: Ward Heart, radius: 36, height: 128}
+  - &imp_vent_dead
+    name: hh_imp_vent_dead
+    model: worlds/hesper/models/hh_imp_vent_dead.glb
+    height: 38
+    yaw: facing
+    row: {hint: Burned-out imp vent, radius: 24, height: 38}
+indoor_decorations:
+  - *gate_ring
+  - *horn_spire
+  - *bone_kennel
+  - *crucible_chimney
+  - *rib_arch
+  - *membrane_banner
+  - *horn_fire_bowl
+  - *crashed_pod
+  - *glass_spire
+  - *glass_shards
+  - *hot_scoria
+  - *glassfall_scoria
+  - *basalt_talus
+  - *imp_vent
+  - *ward_cage
+  - *horn_palisade
+  - *beast_skull
+  - *spoils_cage
+  - *breach_cache
+  - *weapon_locker
+  - *ancient_console
+  - *ward_heart
+  - *imp_vent_dead

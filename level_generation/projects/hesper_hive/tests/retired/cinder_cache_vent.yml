@@ -1,0 +1,82 @@
+# The pod cache on the Brimstone road and the sixth vent on its dry southern bank.
+id: hesper_hive.cinder_cache_vent
+title: "Cinder Reach: open a hive cache and silence a living vent"
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow: {start_map: hh_cinder.odm}
+  - setup_shortcut: {kind: immortal}
+  - set_pose: {map: hh_cinder.odm, x: 18016, y: 7936, z: 848, yaw: 0, pitch: 0}
+  - walk_to: {x: 18736, y: 7936, z: 832, radius: 24, z_tolerance: 100, timeout_seconds: 20, clear_hostiles: 1600}
+  - assert: {party_position: {x: 18736, y: 7936, radius: 26}}
+  - set_pose: {map: hh_cinder.odm, x: 18736, y: 7936, z: 832, yaw: 0, pitch: -0.66}
+  - advance_runtime: {seconds: 0.3}
+  - play_lua: {source: 'remember("cache_packs", pack_items()); remember("cache_gold", tostring(gold()))'}
+  - press_interact: {expect: {kind: event_target, name: Hive cache}}
+  - assert: {chest_view: {open: true, chest_id: 6}, chest_opened: {scene_kind: outdoor, chest_id: 6}, decoration_clip: {key: 301, name: open}}
+  - play_lua:
+      source: |
+        assert(take_chest(), "the open cache could not be looted")
+        local before, gained = {}, {}
+        for id, count in recall("cache_packs"):gmatch("(%d+)x(%d+)") do before[id] = tonumber(count) end
+        for id, count in pack_items():gmatch("(%d+)x(%d+)") do
+          local extra = tonumber(count) - (before[id] or 0)
+          if extra > 0 then gained[#gained + 1] = id .. "x" .. extra end
+        end
+        local coins = gold() - tonumber(recall("cache_gold"))
+        assert(#gained > 0 or coins > 0, "the cache held no treasure")
+        log("Cache delivered items [" .. table.concat(gained, ", ") .. "] and " .. coins .. " gold")
+        close()
+  - assert: {chest_view: {open: false}, decoration_clip: {key: 301, name: close}}
+  - press_interact: {expect: {kind: event_target, name: Hive cache}}
+  - assert: {chest_view: {open: true, chest_id: 6}, chest_opened: {chest_id: 6, item_count: 0, hidden_item_count: 0}}
+  - play_lua: {source: 'assert(close(), "the empty cache did not close")'}
+  - walk_to: {x: 14848, y: 7680, z: 864, radius: 128, z_tolerance: 128, timeout_seconds: 45, clear_hostiles: 1400}
+  - walk_to: {x: 13568, y: 8736, z: 1088, radius: 24, z_tolerance: 100, timeout_seconds: 35}
+  - assert: {party_position: {x: 13568, y: 8736, radius: 26}}
+  - set_pose: {map: hh_cinder.odm, x: 13568, y: 8736, z: 1088, yaw: 1.570796, pitch: -0.47}
+  - advance_runtime: {seconds: 6}
+  - play_lua: {source: 'assert(mapvar(5) == 0, "the vent should be alive")'}
+  - lua_event: {source: 'assert(not evt.CheckMonstersKilled(1, 56, 0, true), "the living vent did not produce its swarm")'}
+  # The swarm can spread along the bank while the party walks in from the cache.
+  - clear_hostiles: {radius: 5000, min: 1}
+  - lua_event:
+      source: |
+        assert(evt.CheckMonstersKilled(1, 56, 0, false), "swarm still lives")
+        assert(evt.CheckMonstersKilled(1, 56, 6, false), "fewer than six of this vent's Cinderlings died")
+  - press_interact: {expect: {kind: event_target, name: Imp vent}}
+  - play_lua:
+      source: |
+        assert(status():find("You smash the vent. It goes cold.", 1, true), status())
+        assert(mapvar(5) == 1, "the vent did not switch to its destroyed state")
+  - save_game: {name: hh_cinder_cold_vent, path: saves/hh_cinder_cold_vent.oysav}
+  - load_game: {path: saves/hh_cinder_cold_vent.oysav}
+  - assert: {map: hh_cinder.odm, party_position: {x: 13568, y: 8736, radius: 64}}
+  - advance_runtime: {seconds: 18}
+  - play_lua: {source: 'assert(mapvar(5) == 1, "the vent revived after reload")'}
+  - lua_event: {source: 'assert(evt.CheckMonstersKilled(1, 56, 0, true), "the broken vent respawned its swarm after reload")'}
+  - set_pose: {map: hh_cinder.odm, x: 1984, y: 15408, z: 1504, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: hh_d05.blv}
+  - set_pose: {map: hh_d05.blv, x: 0, y: -2079, z: 0, yaw: 4.712389, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: hh_cinder.odm}
+  - set_pose: {map: hh_cinder.odm, x: 13568, y: 8736, z: 1088, yaw: 1.570796, pitch: -0.67}
+  - advance_runtime: {seconds: 18}
+  - play_lua: {source: 'assert(mapvar(5) == 1, "the vent revived on returning to Cinder Reach")'}
+  - lua_event: {source: 'assert(evt.CheckMonstersKilled(1, 56, 0, true), "the broken vent respawned its swarm on return")'}
+  - press_interact: {expect: {kind: event_target, name: Imp vent}}
+  - save_game: {name: hh_cinder_vent_reloaded, path: saves/hh_cinder_vent_reloaded.oysav}
+  - set_pose: {map: hh_cinder.odm, x: 18736, y: 7936, z: 832, yaw: 0, pitch: -0.66}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target, name: Hive cache}}
+  - assert: {chest_opened: {chest_id: 6, item_count: 0, hidden_item_count: 0}, decoration_clip: {key: 301, name: open}}
+  - play_lua: {source: 'assert(close())'}

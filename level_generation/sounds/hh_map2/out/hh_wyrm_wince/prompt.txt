@@ -1,0 +1,6 @@
+A young dragon's short sharp hissing yelp of pain. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 0.65
+loop: false
+variants: 1

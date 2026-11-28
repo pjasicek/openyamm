@@ -1,0 +1,65 @@
+format: 0
+events:
+  - id: evt:armoury
+    preset: script
+    source: room:armoury
+    trigger: step
+    lua: Hesper.armouryReached()
+    once: true
+    effects:
+      - text: "The armoury. Most racks are empty, but one blaster is still whole."
+    notes: "Directive \"Strip the Derelict\" (reach the armoury)."
+  - id: evt:arrive
+    preset: text
+    trigger: load
+    once: true
+    text: "The Derelict: an Ancient ship the hive is eating. Its armoury is forward, past the junction."
+  - id: evt:cask_cryo
+    preset: script
+    source: deco:x_cask_cryo
+    effects:
+      - lua: "Hesper.drinkCask('intellect', 1)"
+    notes: "Lane K10's cask hook (+4 to the drinker, once; the drained row hh_ichor_cask after). No title: the decoration row's hover names the cask."
+  - id: evt:cask_locker
+    preset: script
+    source: deco:x_cask_locker
+    effects:
+      - lua: "Hesper.drinkCask('luck', 2)"
+    notes: "Lane K10's cask hook (+4 to the drinker, once; the drained row hh_ichor_cask after). No title: the decoration row's hover names the cask."
+  - id: evt:chest_command
+    preset: chest
+    source: chest:command
+    title: Chest
+  - id: evt:chest_cryo
+    preset: chest
+    source: chest:cryo
+    title: Chest
+  - id: evt:chest_locker
+    preset: chest
+    source: chest:locker
+    title: Chest
+  - id: evt:chest_medbay
+    preset: chest
+    source: chest:medbay
+    title: Chest
+  - id: evt:chest_rack
+    preset: chest
+    source: chest:rack
+    title: Cabinet
+  - id: evt:custodian_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 40}}
+    once: true
+    effects:
+      - text: The Custodian's light goes out.
+      - lights_off: [light:command_blue]
+  - id: evt:exit
+    preset: exit
+    source: exit:door
+    title: Kreegfall
+  - id: evt:locker_door
+    preset: door
+    source: door:locker
+    title: Alloy panel

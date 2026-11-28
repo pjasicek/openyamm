@@ -1,0 +1,52 @@
+# Lane KI: the LavaWalk party buff (DECISIONS H-59): the Ember Skin font gives it for 30 minutes; standing in D01's
+# cooling-pit lava burns the party without it and not with it; it survives a save and load; Water Walk is no help.
+id: hesper.ki_lava_walk
+title: Ember Skin's lava walk keeps the party from burning on lava
+world: mm6
+mode: faithful
+tags: [hesper, ki]
+steps:
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Walker, class: Knight, level: 20, skills: [], equipment: {}}
+  - set_pose: {map: hh_d01.blv, x: -1300, y: 1980, z: -384, yaw_degrees: 0, pitch: 0}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 100}
+  - advance_runtime: {seconds: 4}
+  - assert: {member_points: {member_index: 0, health_max: 99}}
+  # Water Walk does not cover lava.
+  - lua_event:
+      world_common: true
+      source: |
+        evt.ApplyPartyBuff("WaterWalk", 3600)
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 100}
+  - advance_runtime: {seconds: 4}
+  - assert: {member_points: {member_index: 0, health_max: 99}}
+  - lua_event:
+      world_common: true
+      source: |
+        evt.RemovePartyBuff("WaterWalk")
+        assert(Hesper.drinkFont("ember_skin", nil), "Ember Skin pours")
+        assert(evt.HasPartyBuff("LavaWalk"), "Ember Skin gives LavaWalk")
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 100}
+  - advance_runtime: {seconds: 4}
+  - assert: {member_points: {member_index: 0, health_min: 100, health_max: 100}}
+  - save_game: {name: ki_lava}
+  - load_game: {name: ki_lava}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.HasPartyBuff("LavaWalk"), "LavaWalk after a load")
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 100}
+  - advance_runtime: {seconds: 4}
+  - assert: {member_points: {member_index: 0, health_min: 100, health_max: 100}}
+  # It ends: after its 30 game minutes (60 real seconds) the lava burns again.
+  - advance_game_time: {minutes: 31}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(not evt.HasPartyBuff("LavaWalk"), "LavaWalk ends after 30 minutes")
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 100}
+  - advance_runtime: {seconds: 4}
+  - assert: {member_points: {member_index: 0, health_max: 99}}

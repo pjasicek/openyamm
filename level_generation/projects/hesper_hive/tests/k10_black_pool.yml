@@ -1,0 +1,47 @@
+# Lane K10: the Black Ichor Pool (design.py FONTS) in a dungeon: Hive Sight (Wizard Eye and Detect Life) and a brood
+# wave of 6-8 near the party, once a day. Slot 1 of the Hall of Sins stands in for the map's brood slot.
+id: hesper.k10_black_pool
+title: The Black Ichor Pool shows the hive and wakes a brood wave
+world: mm6
+mode: faithful
+tags: [hesper, k10]
+steps:
+  - new_game_flow:
+      start_map: hh_d05.blv
+      party:
+        members:
+          - {name: Drinker, class: Knight, level: 30, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.CheckMonstersKilled(ActorKillCheck.Group, 77, 0, true), "group 77 starts empty")
+        assert(Hesper.drinkFont("black_pool", nil, 1, 77))
+        assert(not evt.CheckMonstersKilled(ActorKillCheck.Group, 77, 0, true), "the brood wave came")
+        assert(not Hesper.drinkFont("black_pool", nil, 1, 77), "once a day")
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.RemovePartyBuff("WizardEye"), "Hive Sight: Wizard Eye")
+        assert(evt.RemovePartyBuff("DetectLife"), "Hive Sight: Detect Life")
+        evt.SetMapVar("k10_pool_done", 1)
+  - assert: {state_dump_named_map_var: {name: k10_pool_done, value: 1}}
+  # The Sin-Harvester's grafts (H-56): his behaviour runs map events 64121/64122 below 2/3 and 1/3 of his health,
+  # and Hesper.harvesterGraft attaches the grafts. A summoned harvester dropped to a sliver of his health takes both.
+  - lua_event:
+      world_common: true
+      source: |
+        local x, y, z = evt.GetPartyPosition()
+        local placed, first = evt.SummonMonstersById{monster = 10148, x = x + 900, y = y, z = z, count = 1,
+                                                    group = 78, hostile = false}
+        assert(placed == 1, "summoned the Sin-Harvester")
+        local index = type(first) == "table" and first[1] or first
+        evt.SetMapVar("k10_harvester", index)
+        assert(evt.GetMapVar("hh_harvester_graft", 0) == 0)
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      source: |
+        evt.SetMapActorHp(evt.GetMapVar("k10_harvester", 0), 500)
+  - advance_runtime: {seconds: 2}
+  - assert: {state_dump_named_map_var: {name: hh_harvester_graft, value: 2}}

@@ -18,6 +18,24 @@
 # silhouette (MM cuts the sleeve away; sleeveless MM armour has identical pairs).
 # Gauntlets have no doll files (MM has none): the jewellery panel draws the icon. Hesper's are pairs, wider than the
 # panel's 40 x 72 slot, so each gets a complex_item_pictures point that centres it on the slot (icon -> item id).
+#
+# Sources: where a piece's icon master, x2 icon and item row live and where `install` delivers its doll files
+# (`source` in a piece; paths from the repo root, {icon} the piece's key). The default is the Kreegan design draft
+# (design/kreegan_world, installed through the old stage's runtime/). `hesper_hive` is the Hesper hive world (lane KP):
+# its doll files go into the hive's art delivery (art/ui/install/icons_x2, which build.py packages) and its
+# complex_item_pictures rows are written by world/tools/build_world.py from the item's `doll` (else `like`) engine
+# row, which must be the piece's `reference`.
+sources:
+  kreegan_design:
+    icon_master: design/kreegan_world/art/item_icons/masters/{icon}.png
+    icon_x2: design/kreegan_world/art/item_icons/x2/{icon}.png
+    items: design/kreegan_world/data/items.txt
+  hesper_hive:
+    icon_master: level_generation/projects/hesper_hive/art/ui/finished/{icon}_master.png
+    icon_x2: level_generation/projects/hesper_hive/art/ui/install/icons_x2/{icon}.png
+    items: level_generation/projects/hesper_hive/world/data_tables/items.txt
+    item_source: level_generation/projects/hesper_hive/world/source/items.yml
+    install: level_generation/projects/hesper_hive/art/ui/install/icons_x2
 gauntlets:
   hes_grip_gauntlets: 11108
   hes_power_gauntlets: 11109
@@ -231,3 +249,92 @@ pieces:
     facts: >-
       A ragged mantle of dark purple and black resin-cloth and hide, its hem torn into long strips; a high collar lined
       with pale bone spikes standing behind the neck; small gold hooks at the collar; a near-black lining.
+# Lane KP (level_generation/projects/hesper_hive/lanes/KP.md): lane KL's Kreegan random loot, Hesper hive world. The
+# references are the items' `like` rows except the helm (`doll: 1694` in items.yml). Sleeves, armholes, hems and boot
+# tops are drawn as the piece's own outer surface lying over the limb, never as an opening with a dark inside.
+  hh_kl_chitin_plate:
+    id: 11300
+    name: Chitin Plate
+    slot: Armor
+    source: hesper_hive
+    reference: 880            # MM7 Noble Plate Armor: layered pauldrons, upper-arm plates and tassets
+    coverage: thigh_length
+    facts: >-
+      A Kreegan noble's cuirass of overlapping dark purple-grey chitin plates with cracked, veined surfaces, edged in
+      worn bronze set with round bronze rivets; thin glowing ember-orange seams between the plates; short curved
+      ivory-bone hooks rising from the chest plates and at the shoulders; heavy layered chitin shoulder plates edged in
+      riveted bronze, closed and lying over the upper arms; dark red ropy sinew between the plates at the waist; below
+      the waist overlapping curved chitin tasset plates edged in bronze, lying flat over the hips and thighs.
+  hh_kl_chitin_mail:
+    id: 11301
+    name: Chitin Mail
+    slot: Armor
+    source: hesper_hive
+    reference: 877            # MM7 Golden Chain Mail: a short-sleeved hauberk to the thighs
+    coverage: thigh_length
+    facts: >-
+      A hauberk of small overlapping dark purple-brown chitin scales laid in rows like a beetle's wing cases, each
+      scale with a faint violet sheen; bronze-edged dark leather bands set with round rivets over both shoulders and
+      around the collar; at the throat a V of dark red sinew with a glowing ember-orange slit and one curved ivory fang
+      hanging at the sternum; short scale sleeves over the upper arms ending in a riveted bronze-edged band that lies
+      on the arm; a riveted bronze-edged belt band at the waist; the scale skirt to mid-thigh, with a bronze-edged hem.
+  hh_kl_hellhound_hide:
+    id: 11302
+    name: Hellhound Hide
+    slot: Armor
+    source: hesper_hive
+    reference: 88             # MM8 Alvarian Leather: big pauldrons and a skirt
+    coverage: thigh_length
+    facts: >-
+      A jerkin of charred dark red hound hide with black cracks and faint glowing orange veins, laced up the front with
+      sinew cords; a thick collar of dark brown fur around the neck; large rounded shoulder plates of red hide edged in
+      bronze with small ivory spikes and curved ivory claws hanging from their rims over the upper arms; a riveted
+      bronze-edged leather belt at the waist with an oval bronze clasp holding a glowing ember; below it a skirt of
+      pointed red hide strips edged in bronze with small ivory studs.
+# Helm: MM6 Defender Helm (6helm4), a closed helm with horns curving up from the sides; its face opening is closed
+# (fill_holes), as the Horned Helm's faceplate is.
+  hh_kl_horned_helm:
+    id: 11304
+    name: Horned Helm
+    slot: Helm
+    source: hesper_hive
+    reference: 1694
+    fill_holes: true
+    facts: >-
+      A closed helmet of dark purple-brown chitin plates with cracked, veined surfaces and a raised ridge down the
+      middle of the faceplate; a narrow eye slit glowing ember orange-red; dark red sinew in the seams with a faint
+      orange glow; two large curved cream-ivory horns with fine cracks rising from riveted bronze bands at the sides of
+      the helm and curving up and outward; a wide worn bronze rim at the neck.
+  hh_kl_sinew_girdle:
+    id: 11305
+    name: Sinew Girdle
+    slot: Belt
+    source: hesper_hive
+    reference: 120            # MM8 Steel Belt: a wide belt with a centre piece
+    shares: {3: 2, 4: 0}      # outlines within a few hundred edge pixels: refitted from those masters
+    facts: >-
+      Thick braided cords of dark red demon sinew set in a dark brown leather belt, held by bronze-studded leather
+      keepers; at the front a pointed dark leather centre plate with a bronze clasp shaped as a curved ivory claw
+      gripping a round glowing orange ember.
+  hh_kl_ashwing_cloak:
+    id: 11306
+    name: Ashwing Cloak
+    slot: Cloak
+    source: hesper_hive
+    reference: 126            # MM8 Vampire Cloak: long, its hem torn into points
+    facts: >-
+      A cloak cut from a hive flier's wing: a thin leathery membrane of dark purple-brown and dark red, with fine
+      glowing ember-orange veins and darker ribs running down it; the inside the same dark red-brown veined membrane;
+      the hem torn into ragged points with small burnt holes, like a bat wing's trailing edge; the top gathered behind
+      the neck.
+  hh_kl_clawed_greaves:
+    id: 11308
+    name: Clawed Greaves
+    slot: Boots
+    source: hesper_hive
+    reference: 136            # MM8 Dragonning Boots: knee guards, greaves and sabatons
+    facts: >-
+      Greaves and foot plates of overlapping dark purple-brown chitin with cracked, veined surfaces and dark red sinew
+      between the plates with a faint orange glow; a curved ivory bone spur rising at each knee; riveted worn bronze
+      bands below the knee and at the ankle; each foot ending in curved ivory claws over the toes; the top of each
+      greave lies closed against the leg.

@@ -1,0 +1,193 @@
+# Reproduce with the Hesper asset root and --headless-run-scenario on this file.
+# Every forward input checks its actual native endpoint. Actor collision is isolated in its own paired control.
+id: hesper_hive.model_collision
+title: Walk through the clear openings, stop at structural solids and shoot through an open arch
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow: {start_map: hh_cinder.odm}
+  - setup_shortcut: {kind: immortal}
+
+  # Gate ring west-to-east through centre
+  - movement_segment:
+      start: {map: hh_cinder.odm, x: 12075, y: -512, z: 2016, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: hh_cinder.odm, x: 14005, y: -509, z: 2017, yaw_degrees: 0, pitch: 0}
+      input: forward
+      seconds: 2.6
+      actor_collision: false
+      actor_ai: false
+  - assert: {party_position: {x: 14005, y: -509, radius: 16}}
+
+  # Gate ring southern upright
+  - movement_segment:
+      start: {map: hh_cinder.odm, x: 12200, y: -762, z: 2016, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: hh_cinder.odm, x: 12712, y: -765, z: 2165, yaw_degrees: 0, pitch: 0}
+      input: forward
+      seconds: 2.2
+      actor_collision: false
+      actor_ai: false
+  - assert: {party_position: {x: 12712, y: -765, radius: 16}}
+
+  # Rib arch middle
+  - movement_segment:
+      start: {map: hh_cinder.odm, x: -9472, y: -650, z: 919, yaw_degrees: 90, pitch: 0}
+      expect_stop: {map: hh_cinder.odm, x: -9472, y: 1192, z: 1185, yaw_degrees: 90, pitch: 0}
+      input: forward
+      seconds: 2.4
+      actor_collision: false
+      actor_ai: false
+  - assert: {party_position: {x: -9472, y: 1192, radius: 16}}
+
+  # Rib arch east post
+  - movement_segment:
+      start: {map: hh_cinder.odm, x: -9072, y: -650, z: 911, yaw_degrees: 90, pitch: 0}
+      expect_stop: {map: hh_cinder.odm, x: -9120, y: -211, z: 960, yaw_degrees: 90, pitch: 0}
+      input: forward
+      seconds: 2.4
+      actor_collision: false
+      actor_ai: false
+  - assert: {party_position: {x: -9120, y: -211, radius: 16}}
+
+  # Kennel west side
+  - movement_segment:
+      start: {map: hh_cinder.odm, x: -15930, y: 1988, z: 1184, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: hh_cinder.odm, x: -15564, y: 1989, z: 1187, yaw_degrees: 0, pitch: 0}
+      input: forward
+      seconds: 1.25
+      actor_collision: false
+      actor_ai: false
+  - assert: {party_position: {x: -15564, y: 1989, radius: 16}}
+
+  # Kennel open front
+  - movement_segment:
+      start: {map: hh_cinder.odm, x: -15360, y: 2648, z: 1184, yaw_degrees: 270, pitch: 0}
+      expect_stop: {map: hh_cinder.odm, x: -15360, y: 1986, z: 1206, yaw_degrees: 270, pitch: 0}
+      input: forward
+      seconds: 0.88
+      actor_collision: false
+      actor_ai: false
+  - assert: {party_position: {x: -15360, y: 1986, radius: 16}}
+
+  # Horn spire outer southeast foot
+  - movement_segment:
+      start: {map: hh_cinder.odm, x: 6520, y: 13720, z: 1459, yaw_degrees: 180, pitch: 0}
+      expect_stop: {map: hh_cinder.odm, x: 5234, y: 13819, z: 1593, yaw_degrees: 180, pitch: 0}
+      input: forward
+      seconds: 2.65
+      actor_collision: false
+      actor_ai: false
+  - assert: {party_position: {x: 5234, y: 13819, radius: 16}}
+
+  # Fallen pod east shell
+  - movement_segment:
+      start: {map: hh_cinder.odm, x: 15324, y: -15776, z: 768, yaw_degrees: 180, pitch: 0}
+      expect_stop: {map: hh_cinder.odm, x: 14112, y: -15525, z: 890, yaw_degrees: 180, pitch: 0}
+      input: forward
+      seconds: 2.4
+      actor_collision: false
+      actor_ai: false
+  - assert: {party_position: {x: 14112, y: -15525, radius: 16}}
+
+  # Chimney left flank
+  - movement_segment:
+      start: {map: hh_cinder.odm, x: -11480, y: 5888, z: 1184, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: hh_cinder.odm, x: -10918, y: 5725, z: 1452, yaw_degrees: 0, pitch: 0}
+      input: forward
+      seconds: 1.65
+      actor_collision: false
+      actor_ai: false
+  - assert: {party_position: {x: -10918, y: 5725, radius: 16}}
+
+  # Hunting palisade panel natively rotated
+  - movement_segment:
+      start: {map: hh_cinder.odm, x: -18040, y: 576, z: 1084, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: hh_cinder.odm, x: -17697, y: 431, z: 1115, yaw_degrees: 0, pitch: 0}
+      input: forward
+      seconds: 2.7
+      actor_collision: false
+      actor_ai: false
+  - assert: {party_position: {x: -17697, y: 431, radius: 16}}
+
+  # Aim two actual Fire Bolts at a stationary target on the far side of the same arch.
+  - set_pose: {map: hh_cinder.odm, x: -10000, y: -360, z: 972, yaw: 1.1, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - console: {line: actor spawn 10020 1 -9472 420 1112}
+  - console: {line: actor immobile last on}
+  - console: {line: actor remaining}
+  - assert: {actor_visible: {actor_index: last, current_hp: 280, report_state: true}}
+  - lua_event: {source: "assert(not evt.LineOfSight(-8650,-530,1190,-9472,420,1190))"}
+  - console: {line: projectile spell 2 -8650 -530 1190 -9472 420 1190 30 4, expect_contains: Spell cast}
+  - advance_runtime: {seconds: 0.6}
+  - assert: {actor_visible: {actor_index: last, current_hp: 280, report_state: true}}
+  - lua_event: {source: "assert(evt.LineOfSight(-9472,-530,1190,-9472,420,1190))"}
+  - console: {line: projectile spell 2 -9472 -530 1190 -9472 420 1190 30 4, expect_contains: Spell cast}
+  - advance_runtime: {seconds: 0.6}
+  - assert: {actor_visible: {actor_index: last, hp_below: 280, report_state: true}}
+
+  - load_map: {map: hh_d02.blv}
+
+  # Indoor kennel cross-section from the eastern aisle
+  - movement_segment:
+      start: {map: hh_d02.blv, x: 160, y: 3198, z: 0, yaw_degrees: 180, pitch: 0}
+      expect_stop: {map: hh_d02.blv, x: -352, y: 3198, z: 23, yaw_degrees: 180, pitch: 0}
+      input: forward
+      seconds: 1.22
+      actor_collision: false
+      actor_ai: false
+  - assert: {party_position: {x: -352, y: 3198, radius: 16}}
+
+  # Activate one ordinary Ash Hound in the aisle. The indoor spawn ring puts its centre at (196,128).
+  - set_pose: {map: hh_d02.blv, x: 100, y: 0, z: 0, yaw_degrees: 90, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: actor spawn 10020 1 100 128 0}
+  - console: {line: actor immobile last on}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, current_hp: 280, report_state: true}}
+
+  # The active Hound stops the party one combined body radius short.
+  - movement_segment:
+      start: {map: hh_d02.blv, x: 196, y: -160, z: 0, yaw_degrees: 90, pitch: 0}
+      expect_stop: {map: hh_d02.blv, x: 196, y: 49, z: 0, yaw_degrees: 90, pitch: 0}
+      input: forward
+      seconds: 0.8
+      actor_collision: true
+      actor_ai: false
+  - assert: {party_position: {x: 196, y: 49, radius: 16}}
+
+  # The identical input with only monster body collision disabled passes that point. On the way the party brushes the
+  # hall's south-east fire bowl (294, 192) and slides west around its round collider (the engine's "round colliders
+  # slide"; lane V-Q re-recorded the stop, 2026-11-26).
+  - movement_segment:
+      start: {map: hh_d02.blv, x: 196, y: -160, z: 0, yaw_degrees: 90, pitch: 0}
+      expect_stop: {map: hh_d02.blv, x: 175, y: 422, z: 0, yaw_degrees: 90, pitch: 0}
+      input: forward
+      seconds: 0.8
+      actor_collision: false
+      actor_ai: false
+  - assert: {party_position: {x: 175, y: 422, radius: 16}}
+
+  - load_map: {map: hh_d03.blv}
+
+  # Armoury locker shoulder
+  - movement_segment:
+      start: {map: hh_d03.blv, x: -680, y: 2362, z: 0, yaw_degrees: 180, pitch: 0}
+      expect_stop: {map: hh_d03.blv, x: -1002, y: 2328, z: 0, yaw_degrees: 180, pitch: 0}
+      input: forward
+      seconds: 0.85
+      actor_collision: false
+      actor_ai: false
+  - assert: {party_position: {x: -1002, y: 2328, radius: 16}}
+
+  - load_map: {map: hh_d05.blv}
+
+  # Ward cage, hung (lane TY, 2026-11-27: maps/d05/gen.py hangs it over the Heart at 400, its bottom above the party's
+  # heads): the party climbs the dais (z 48 to 192) and walks the whole 1.35 s on under the cage, nothing
+  # stopping it, where the cage on the pedestal stopped it at y 3941 before.
+  - movement_segment:
+      start: {map: hh_d05.blv, x: 0, y: 3645, z: 48, yaw_degrees: 90, pitch: 0}
+      expect_stop: {map: hh_d05.blv, x: 0, y: 4670, z: 192, yaw_degrees: 90, pitch: 0}
+      input: forward
+      seconds: 1.35
+      actor_collision: false
+      actor_ai: false
+  - assert: {party_position: {x: 0, y: 4670, radius: 16}}

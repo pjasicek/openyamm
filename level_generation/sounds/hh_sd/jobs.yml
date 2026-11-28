@@ -1,0 +1,53 @@
+# Lane SD (level_generation/projects/hesper_hive/lanes/SD.md): the Corrupted Drone's energy attack (machines A and
+# machines2 A, world/source/monsters.yml `attack_sound: hh_drone_attack`). The attack sound is also the laser bolt's launch sound
+# (missile Ener has no impact sound). The bolt leaves the muzzle 0.29 s into the 0.75 s attack clip, so the
+# discharge should land near 0.3 s. Budget under 500 credits.
+schema: openyamm.elevenlabs.jobs.v1
+budget: 500
+defaults:
+  kind: sfx
+  model: eleven_text_to_sound_v2
+  prompt_influence: 0.45
+  variants: 3
+  formats:
+  - mp3_44100_192
+  - mp3_44100_128
+jobs:
+- id: hh_drone_attack
+  group: Creature sounds
+  use: the Corrupted Drone's attack and its laser bolt's launch
+  prompt: 'A small corrupted hovering machine fires an energy weapon: a very quick rising electric whine with fizzing
+    crackle, then a bright sharp sci-fi zap discharge, a short glitchy stuttering electric crackle trailing off. One
+    isolated close game sound, dry, no music or background.'
+  duration: 1.1
+  channels: 1
+  highpass_hz: 40
+  loudness_db: -8
+  max_boost_db: 8
+  sound_id: 60274
+# Round 2: round 1's takes were a flat steady buzz (no charge, no discharge) and were limited by 8 dB; these ask for
+# the shape outright and keep the transient (a smaller lift).
+- id: hh_drone_zap
+  group: Creature sounds
+  use: round 2, the whole shot in one take
+  prompt: 'Sci-fi energy blaster shot from a small robot drone: a short high-pitched charging whine rising quickly in
+    pitch, then one loud bright electric zap with a hard crack, followed by a brief glitchy digital sputter that dies
+    away. One isolated close game sound, dry, no music or background.'
+  duration: 1.0
+  channels: 1
+  highpass_hz: 40
+  loudness_db: -7
+  max_boost_db: 4
+  sound_id: 60274
+- id: hh_drone_bolt
+  group: Creature sounds
+  use: round 2, the discharge alone (a punchier zap)
+  prompt: 'A single sharp plasma bolt fired from a small malfunctioning machine: a punchy bright electric zap with a
+    crackling snap, a short sizzling electric tail with a glitchy stutter. One isolated close game sound, dry, no music
+    or background.'
+  duration: 0.8
+  channels: 1
+  highpass_hz: 40
+  loudness_db: -7
+  max_boost_db: 4
+  sound_id: 60274

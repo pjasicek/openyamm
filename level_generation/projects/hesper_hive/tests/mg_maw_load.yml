@@ -1,0 +1,34 @@
+# Lane MG (DECISIONS H-100): Kreegfall loads under MAW with Hesper's item_bases.yml carrying the boss artifacts'
+# `artifacts:` block (a file the game cannot read stops the load), the implant drops' data is there, and the
+# Workbench's Emerald of Power follows H-100 (2) with the map's world.
+id: hesper.mg_maw_load
+title: Kreegfall loads under MAW with Hesper's MAW artifact rows; the Emerald stays on Hesper's items
+world: mm6
+mode: faithful
+tags: [hesper, mg, maw]
+steps:
+  - new_game_flow:
+      start_map: hh_kreegfall.odm
+      ruleset: {id: maw, difficulty: maw}
+      party:
+        members:
+          - {name: Grafted, class: Knight, level: 110, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 2}
+  - assert: {map: hh_kreegfall.odm}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.RulesetInfo().id == "maw", "the MAW ruleset")
+        assert(HesperData.implant_drops.monsters[10010] ~= nil, "the implant drops")
+  # The Emerald of Power at the Workbench on Hesper (the bench reads the map's world): the Blaster Shotgun becomes
+  # the Blaster Cannon and the Archangel Broadsword the Ember Blade; nothing is a step up from the Sinew Girdle.
+  - grant_item: {item_id: 11201, rarity: 2, drop_level: 110}
+  - grant_item: {item_id: 15, rarity: 2, drop_level: 110}
+  - grant_item: {item_id: 11305, rarity: 2, drop_level: 110}
+  - grant_item: {item_id: 1065, count: 3}
+  - craft: {target_item_id: 11201, material_item_id: 1065}
+  - craft: {target_item_id: 15, material_item_id: 1065}
+  - craft: {target_item_id: 11305, material_item_id: 1065, expect: refused}
+  - assert:
+      inventory_any_member: [{item_id: 11202, count: 1}, {item_id: 11201, count: 0}, {item_id: 11203, count: 1},
+                             {item_id: 15, count: 0}, {item_id: 11305, count: 1}, {item_id: 1065, count: 1}]

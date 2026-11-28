@@ -1,0 +1,23 @@
+id: hesper.cm_mother_reaches
+title: The Crucible Mother comes from her start to a party at the bridge mouth and attacks it (lane CM)
+# The user's IC_1 save (2026-11-28): "crucible mother is stuck there basically, doesnt move". Her leash was 800 round
+# her start 560 north of the crucible's pool, so a party in the hall's south half stood out of her reach and she
+# stopped at the leash's edge facing it (817 from this party). The leash is 1600 now (maps/d01/gen.py), the whole hall:
+# from her start in the built map she comes round the pool to a party at the bridge's mouth, 1,400 away, and closes to
+# a few hundred, spitting fire and casting Fireball (missile Fire, a shooter as MM's are; detonate when it is close).
+world: mm6
+mode: faithful
+tags: [hesper, d01, boss]
+steps:
+  - new_game_flow: {start_map: hh_d01.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: hh_d01.blv, x: 0, y: 4850, z: -192, yaw_degrees: 90, pitch: 0}
+  - assert: {actor_visible: {actor_index: 0, name: Crucible Mother, near: {x: 0, y: 6249, max_distance: 32}}}
+  - console: {line: arena trace on, expect_contains: ""}
+  - advance_runtime: {seconds: 25}
+  - console: {line: actor remaining, expect_contains: Crucible Mother}
+  - assert:
+      ai_trace: {actor_index: 0, decision: pursue, min_count: 1}
+  - assert:
+      ai_trace: {actor_index: 0, decision: [attack_ranged, attack_spell, attack_melee], min_count: 4}
+  - assert: {actor_visible: {actor_index: 0, near: {x: 0, y: 4850, max_distance: 480}}}

@@ -1,0 +1,28 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrective pass on a transparent game prop paint-and-material-mask atlas\nPrimary request: Correct Image 1 only. Image 2 is the immutable geometry, silhouette, position, scale, outline, opening, and 3-column by 4-row registration guide. Preserve Image 1's good Hunter's Eye painting, but conform every object boundary and transparent gap exactly to Image 2.\nCritical correction: DELETE ALL colored dust, speckles, residue, halos, edge scribbles, and stray pixels outside the five intended silhouettes in both halves. Everything outside the exact guide silhouettes must be alpha 0, including all empty spaces and column 3 of rows 2 and 4. Do not add any pixels beyond Image 2's grey shapes.\nUpper rows 1-2: five unlit base-color orthographic views in the exact guide positions. Hunter's Eye: amber-orange vertical-slit eye, bone-ivory horn/claw plates, near-black purple chitin, dark worn bronze fittings, cyan glass light insets, maroon flesh and sinew. Use Images 3 and 4 only for material/color detail. No lighting, shadow, AO, hot highlight, reflection, emitted halo, aura, outline, or ground.\nLower rows 3-4: five exact duplicate guide silhouettes, flat mask colors only. Every nontransparent interior pixel is exactly one RGB value: #FFFF00 matte non-metal including bone, horn, chitin, flesh/sinew; #00FF00 leather/hide/fur only; #FF0000 metal including bronze/alloy; #000000 eye/glass/crystal/enamel/cyan lenses/liquid through glass. No shading, texture, gradients, interior antialias blends, outlines, or extra colors. Transparent edge coverage may use alpha, but its RGB must still be one of those four exact colors.\nConstraints: genuine transparent PNG, exact 3:4 atlas, same layout and five object registrations as Image 2. Do not move, resize, redraw, crop, rotate, or redesign objects. No background, text, labels, borders, watermark, or additions. Silhouette fidelity and perfectly clean transparency are more important than detail.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "17923d5dcd3fb8ad50b4cf8a4425dfc16e3dc42d04a74a68e572fa76bb6acd5d"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "abbaac7374c7a5fccf26da58b4e10f55374e2b1e941308953cb1a6591a772f79"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "1ef5f2a4d6084376f550a9ba835bb82b680972f7d7f66548f72d29069e069a58"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a21eeb-5af8-7cb3-a0ff-ff30a83f1b37/exec-27539652-90ff-452d-8ff5-a98225624141.png",
+      "sha256": "55157848d83d60ad86ecbc9c7dc8c2f8afe15bb9d00823dec4aa60100479e5d0"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21eeb-5af8-7cb3-a0ff-ff30a83f1b37/exec-e4ff373c-8b91-47dd-b059-a8a58d8e54ae.png",
+  "output": "paint_mask_raw_v1.png",
+  "output_sha256": "0878f192ecfcabbf5e8c3ab9f4c09ba72a7b197c867298aa62653052a83bcf03",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

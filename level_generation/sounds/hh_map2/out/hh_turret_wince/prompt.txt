@@ -1,0 +1,6 @@
+A hard metallic clang on an armoured turret and a servo whine. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 0.65
+loop: false
+variants: 1

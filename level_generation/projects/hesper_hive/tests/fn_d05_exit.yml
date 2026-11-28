@@ -1,0 +1,25 @@
+id: hesper_hive.fn_d05_exit
+title: Out of the Hall of Sins onto Kreegfall's causeway (lane PG's moved return point)
+world: mm6
+mode: faithful
+# Lane FN (2026-11-28): D05 rebuilt against PG's Kreegfall (the return point moved off the Hall stair onto the
+# causeway, 512 5632 1408). The party leaves by the Hall's south door, arrives on the causeway and walks on.
+steps:
+- new_game_flow:
+    start_map: hh_d05.blv
+- setup_shortcut: {kind: immortal}
+- set_pose: {map: hh_d05.blv, x: 0, y: -2080, z: 0, yaw: -1.5708, pitch: 0}
+- advance_runtime: {seconds: 0.3}
+- press_interact:
+    expect: {kind: event_target}
+- advance_runtime: {seconds: 0.3, present_dialogs: true}
+- assert:
+    dialog: {active: true, action_label_present: OK}
+- select_topic: {match_label: OK}
+- advance_runtime: {seconds: 1.5, follow_map_move: true}
+- assert:
+    map: hh_kreegfall.odm
+    party_position: {x: 512, y: 5632, radius: 200, z_min: 1350, z_max: 1500}
+- console: {line: loc, expect_contains: ""}
+- walk_to: {x: 512, y: 5232, z: 1408, radius: 160, timeout_seconds: 30, clear_hostiles: 2000}
+- console: {line: loc, expect_contains: ""}

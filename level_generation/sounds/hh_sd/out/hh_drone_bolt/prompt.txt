@@ -1,0 +1,10 @@
+A single sharp plasma bolt fired from a small malfunctioning machine: a punchy bright electric zap with a crackling snap, a short sizzling electric tail with a glitchy stutter. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 0.8
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40
+loudness_db: -7

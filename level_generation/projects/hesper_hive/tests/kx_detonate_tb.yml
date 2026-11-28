@@ -1,0 +1,37 @@
+# Lane KX (lanes/KX.md): the detonate modifier in turn-based play. The Crucible Mother (10039) charges on one of her
+# turns (the charge is that turn's action) and explodes at the start of her next turn, not after 3 s; then her
+# cooldown counts her own turns, her actions in the turn engine (H-94: ceil(20 s / 5) = 4;
+# devdocs/MONSTER_MODIFIERS.md). The unit tests "turn-based: a detonation charges..." and "...cooldown counts the
+# monster's own turns" check the exact turns; this checks the turn engine drives them (lane V-Q extended it).
+id: hesper.kx_detonate_tb
+title: A detonating boss in turn-based play - it charges on its turn and explodes on its next
+world: mm6
+mode: faithful
+tags: [hesper, kx, turn_based]
+steps:
+  - new_game_flow:
+      start_map: hh_d05.blv
+      party:
+        members:
+          - {name: Hunter, class: Knight, level: 100, skills: [], equipment: {}}
+          - {name: Healer, class: Cleric, level: 100, skills: [], equipment: {}}
+  - clear_hostiles: {radius: 30000, min: 0}
+  - spawn_actor: {monster_id: 10039, near_party: true}
+  - press_action: combat
+  # Room for a monster that rolled initiative 1 to finish its action.
+  - advance_runtime: {seconds: 4}
+  - assert: {turn_based: {active: true, report: true}}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 3000}
+  - setup_shortcut: {kind: set_member_points, member_index: 1, health: 3000}
+  - turn_based_turns: {count: 2}
+  - assert: {charges: {min_detonations: 1}, turn_based: {report: true}}
+  - turn_based_turns: {count: 2}
+  - assert: {charges: {detonations: 1, blasts: 1}, turn_based: {active: true, report: true}}
+  - assert: {member_points: {member_index: 0, health_max: 2990}}
+  # Her cooldown counts her own actions (recovery 70 of a round's 100 ticks: about three in two rounds): the two rounds
+  # above (three actions, no second charge) and two more (her fourth action ends the cooldown, the fifth charges, the
+  # sixth explodes). Seconds of actor time would keep her waiting many rounds (traced in lanes/V-Q.md).
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 3000}
+  - setup_shortcut: {kind: set_member_points, member_index: 1, health: 3000}
+  - turn_based_turns: {count: 2}
+  - assert: {charges: {detonations: 2, blasts: 2}, turn_based: {active: true, report: true}}

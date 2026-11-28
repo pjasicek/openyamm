@@ -1,0 +1,6 @@
+A deep demonic grunt as a fire orb is thrown, brief pressure rush of flame. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 1

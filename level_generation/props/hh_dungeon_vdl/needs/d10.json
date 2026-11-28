@@ -1,0 +1,27 @@
+{
+ "hh_vdl_horn_624": {
+  "height": 624,
+  "model": "hh_vdl_horn"
+ },
+ "hh_vdl_rib20_232": {
+  "height": 232,
+  "model": "hh_vdl_rib20"
+ },
+ "hh_vdl_tusk_160": {
+  "height": 160,
+  "model": "hh_vdl_tusk"
+ },
+ "hh_vdl_tusk_320": {
+  "height": 320,
+  "model": "hh_vdl_tusk"
+ },
+ "hh_vdl_tusk_336": {
+  "height": 336,
+  "model": "hh_vdl_tusk"
+ },
+ "hh_vdl_ward_cage": {
+  "collision_model": "worlds/hesper/models/collision/hh_ward_cage.gltf",
+  "height": 560,
+  "model": "hh_vdl_ward_cage"
+ }
+}

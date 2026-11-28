@@ -1,0 +1,85 @@
+# Lane BL (DECISIONS H-106): what a boss's death pays as an item is loot in its corpse, as MM8's Jerick Whistlebone
+# (out05) carries the Sword of Whistlebone in his scene actor. D04's placed Brood Mother carries the Chitin Graft in the
+# map scene (maps/d04 gen.py `carries`, carried_item_id 11401): her kill completes Crack the Clutch (QBit 120008), its
+# Lantern line names the implant, and nothing reaches the cursor or the packs until the party loots her corpse, which
+# holds the Graft (one, identified). The Imp Crucible's Mother holds the four Crucible Embers of Douse the Crucible
+# (more than a scene actor's one item: the Directive puts them into her corpse with evt.AddMonsterLoot); again nothing
+# on the cursor until her corpse is looted. Then a refill (D04's 672 days) brings the Brood Mother back hidden (H-79,
+# Hesper.keepDead: her Directive is done), so the Graft is had once.
+id: hesper.bl_boss_corpse_loot
+title: A boss's kill item lies in its corpse (scene carried item), nothing on the cursor; had once through a refill
+world: mm6
+mode: faithful
+tags: [hesper, bl]
+steps:
+  - new_game_flow:
+      start_map: hh_d04.blv
+      party:
+        members:
+          - {name: Looter, class: Knight, level: 80, skills: [], equipment: {}}
+          - {name: Second, class: Knight, level: 80, skills: [], equipment: {}}
+          - {name: Third, class: Cleric, level: 80, skills: [], equipment: {}}
+          - {name: Fourth, class: Sorcerer, level: 80, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 2}
+  - assert: {map: hh_d04.blv, qbit_clear: [120008, 120034], actor_visible: {actor_index: 7, dead: false}}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapActorMonsterId(7) == 10089, "actor 7 is D04's Brood Mother: " .. tostring(evt.GetMapActorMonsterId(7)))
+        for _, directive in ipairs(HesperData.directives) do
+          if directive.key == "clutch" then
+            assert(#directive.items == 0 and directive.carried[1] == 11401, "Crack the Clutch pays no item; her scene carries the Graft")
+          end
+        end
+  - play_lua:
+      source: |
+        status()
+        assert(held() == 0 and item_count(11401) == 0, "no Chitin Graft yet")
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.KillMapActor(7), "the Brood Mother killed")
+  - advance_runtime: {seconds: 3}
+  - assert: {qbit_set: [120008, 120034], actor_visible: {actor_index: 7, dead: true}}
+  - play_lua:
+      source: |
+        local lines = status()
+        log("BL D04 status: " .. lines)
+        assert(held() == 0, "the kill puts nothing on the cursor: " .. held())
+        assert(item_count(11401) == 0, "and nothing in the packs: the Graft is in her corpse (" .. pack_items() .. ")")
+        assert(lines:find("(Implant: Chitin Graft.)", 1, true), "the Lantern names the implant she holds: " .. lines)
+  - combat_loot: {actor_index: 7, item_id: 11401}
+  - play_lua:
+      source: |
+        assert(held() == 0, "looting puts nothing on the cursor: " .. held())
+        assert(item_count(11401) == 1, "her corpse gave one Chitin Graft: " .. item_count(11401) .. " (" .. pack_items() .. ")")
+  # The Imp Crucible: four Embers, more than one scene item, go into the Mother's corpse from the Directive.
+  - set_pose: {map: hh_d01.blv, x: 0, y: 200, z: 0, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - assert: {map: hh_d01.blv, qbit_clear: [120002], actor_visible: {actor_index: 0, dead: false}}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapActorMonsterId(0) == 10039, "actor 0 is the Crucible Mother")
+        assert(evt.KillMapActor(0), "the Crucible Mother killed")
+  - advance_runtime: {seconds: 3}
+  - assert: {qbit_set: [120002, 120031], actor_visible: {actor_index: 0, dead: true}}
+  - play_lua:
+      source: |
+        assert(held() == 0, "her kill puts nothing on the cursor: " .. held())
+        assert(item_count(11001) == 0, "the Embers are in her corpse, not the packs (" .. pack_items() .. ")")
+  - combat_loot: {actor_index: 0, item_id: 11001}
+  - play_lua:
+      source: |
+        assert(held() == 0, "looting puts nothing on the cursor: " .. held())
+        assert(item_count(11001) == 4, "her corpse gave four Crucible Embers: " .. item_count(11001))
+  # A refill of the Spawning Pits (672 days): the Brood Mother stands again, hidden (her Directive is done), so the
+  # Graft she carries is never had twice.
+  - advance_game_time: {days: 673}
+  - set_pose: {map: hh_d04.blv, x: 0, y: -150, z: 0, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - assert: {map: hh_d04.blv, actor_visible: {actor_index: 7, dead: false, hidden: true}}
+  - play_lua:
+      source: |
+        assert(item_count(11401) == 1 and held() == 0, "still one Chitin Graft after the refill")

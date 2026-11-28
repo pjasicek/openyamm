@@ -1,0 +1,10 @@
+A heavy hand-held sci-fi plasma cannon fires one shot: a very short rising energy whine, then a deep punchy electric discharge, a bassy thump with a bright crackling zap, and a short sizzling electric tail. One isolated close game sound, dry, no music or background, no gunpowder.
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40
+loudness_db: -7

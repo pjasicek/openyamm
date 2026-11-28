@@ -1,0 +1,6 @@
+A colossal energy dome shatters: a rising electric whine, a huge glassy crack, a thunderous boom, then shards of energy raining down with a long fading rumble. Epic, wide, no music.
+
+kind: sfx
+duration: 5.0
+loop: false
+variants: 2

@@ -1,0 +1,19 @@
+{
+ "hh_vdl_rib28_560": {
+  "height": 560,
+  "model": "hh_vdl_rib28"
+ },
+ "hh_vdl_spawn_cradle": {
+  "collision_model": "worlds/hesper/models/collision/hh_spawn_cradle.gltf",
+  "height": 200,
+  "light": {
+   "color": [
+    160,
+    210,
+    70
+   ],
+   "radius": 300
+  },
+  "model": "hh_vdl_spawn_cradle"
+ }
+}

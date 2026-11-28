@@ -1,0 +1,6 @@
+A huge faceted crystal held in a rib cage pulses with a measured double bass heartbeat. A faint singing overtone resonates far up the hollow nave. Continuous seamless environment loop. No music, no voices.
+
+kind: sfx
+duration: 15
+loop: true
+variants: 1

@@ -1,0 +1,27 @@
+{
+  "prompt": "Correct the first generated atlas only. Retain its Converter painting and mask assignments, but remove every stray colored speck, halo, fringe, outline, or mark outside the exact object silhouettes defined by paint_mask_guide.png. The guide is the absolute geometry, alpha, layout, position, scale, orientation, and silhouette lock. Preserve its 3-column by 4-row layout, five painted views in rows 1-2, five flat material-mask views in rows 3-4, all transparent gaps, and both empty cells. Paint the upper views as unlit base color using the approved design and icon references: bone-ivory alloy casing, cyan inset lights, dark red-maroon flesh and sinew, dark worn bronze, faint-purple near-black chitin, rainbow fluid veins, and a pale-gold tip. Use only #FFFF00 for matte non-metal solids, #00FF00 for leather/hide/fur, #FF0000 for metals, and #000000 for gemstone/crystal/glass/enamel/lights/liquid in the lower views, with flat fills and no shading or blended interior colors. No content outside the guide silhouettes, no lighting, shadows, reflections, bloom, aura, ground, text, or redesign. Output a transparent 3:4 PNG at the nearest supported size to 1536x2048.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "35da087dc5358476b7c458e7f02baf2acc1ca3ea232f750bd11643381b12ac68"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "dfe56aca2401e0b6c67022ba275f7baa4aa2c96e7be1b360d55569082671abc1"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "6a9691d4f03a133e07521663b168e6bf3a7467bdd2004f48492929eff2014448"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a21ed0-a5bf-75a0-b1de-d598c22b9451/exec-255c78a5-0164-4523-85ce-251d025bda31.png",
+      "sha256": "517dd6f1bc586544f93b96800dd8eb57ff192f7b768f1f312c11e83dc8ee8756"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed0-a5bf-75a0-b1de-d598c22b9451/exec-9b2f176e-cc3f-4a57-8e6f-97f909df6057.png",
+  "output": "level_generation/props/items_hesper_hh_claude/codex_tex/hh_implant_converter/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

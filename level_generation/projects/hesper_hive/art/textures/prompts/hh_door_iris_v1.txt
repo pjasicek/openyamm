@@ -1,0 +1,8 @@
+Asset: a flat single-picture surface texture for Might and Magic VI-VIII (a 1990s first-person fantasy RPG), in the remaster's high-resolution art.
+The reference images are finished textures of the same place in the game: the Kreegan Hive under Sweet Water in Might and Magic VI (red living flesh veined with dark violet arteries, purple-black chitin-metal plates tessellated in triangles, violet ribbed girders), and painted concept views of the new Kreegan hive world Hesper built from the same materials (black basalt, glassy obsidian, bone ribs and horns, cracked crust with lava seams).
+Paint the new texture as if by the same artists for the same set: the same palette, saturation and contrast, the same
+scale of detail (one texel is about one centimetre), the same hand-painted, slightly stylised realism (painted, not a
+photograph), the same soft even lighting. Flat orthographic front view, even diffuse light, no perspective, no
+vignette, no baked highlights, glare or cast shadows, no watermark or signature.
+Composition: full bleed, the subject fills the whole 1024x1024 (square) canvas edge to edge. A closed Kreegan iris door seen straight on: a round iris of eight curved overlapping purple-black chitin blades (#2a1a2e to #4a3352, violet highlights) spiralling to a closed point in the exact centre, set in a thick round rim of red veined flesh and ribbed dark chitin, the square corners outside the rim filled with dark violet chitin plates. Centred, symmetrical, fills the whole square.
+Every edge row and column is the material itself: no dark outline, frame line or vignette along the canvas edges.

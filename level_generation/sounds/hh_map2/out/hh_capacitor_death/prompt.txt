@@ -1,0 +1,6 @@
+A huge electrical capacitor bursts: a loud crackling discharge, glass cracking, a falling hum dying out. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 2.0
+loop: false
+variants: 1

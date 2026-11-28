@@ -1,0 +1,24 @@
+version: 1
+flakes:
+  hh_ash: {color: [0.22, 0.17, 0.19], fall_speed: 38, size: [1.8, 3.7], alpha: [0.75, 0.60],
+           sway: 45, sway_rate: 0.4, haze: [3000, 14000], embers: hh_embers}
+  hh_embers: {color: [2.4, 0.58, 0.12], fall_speed: -30, size: [0.9, 1.8], alpha: [1.0, 0.85],
+              sway: 25, sway_rate: 1.6, density: 0.018, haze: none}
+  # Vharakesh's storm (lane V-T): thinner ash than Kreegfall's, the far haze kept open so the Crown reads from the Shelf.
+  # V-O2 round 7: the far haze in dark red-violet (was [0.20, 0.15, 0.19]: a grey-brown veil over the storm).
+  hh_ash_storm: {color: [0.14, 0.06, 0.09], fall_speed: 52, size: [1.6, 3.2], alpha: [0.6, 0.45],
+                 sway: 70, sway_rate: 0.6, haze: [9000, 26000], embers: hh_embers}
+maps:
+  # H-79/H-84 (lane V-T's entries, written by V-W): the cleansing (120060) ends the ash.
+  hh_cinder.odm: {always: ash, peak: 0.6, ash_look: hh_ash, until_qbit: 120060}
+  hh_kreegfall.odm: {always: ash, peak: 0.6, ash_look: hh_ash, until_qbit: 120060}
+  # Map 2 (lane V-T, H-70): the permanent lightning storm without rain: dry lightning every day (flash and thunder),
+  # light ash. Ward III (120071) ends it (H-84's `until_qbit`/`then`): the eclipse's light ash without lightning;
+  # the cleansing (120060) ends the ash.
+  hh_vharakesh.odm:
+    always: ash
+    peak: 0.35
+    ash_look: hh_ash_storm
+    dry_lightning: 100
+    until_qbit: 120071
+    then: {always: ash, peak: 0.2, ash_look: hh_ash_storm, until_qbit: 120060}

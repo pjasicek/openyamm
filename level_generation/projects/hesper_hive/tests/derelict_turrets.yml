@@ -1,0 +1,35 @@
+id: hesper_hive.derelict_turrets
+title: The Derelict turrets track and fire from their mountings
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: hh_d03.blv
+      party:
+        members:
+          - {name: Knight, class: Knight, level: 200, skills: [], equipment: {}}
+  - ai_arena: {path: derelict_turrets.arena.yml}
+  - advance_runtime: {seconds: 3}
+  - assert:
+      actor_visible: {actor_index: last-1, monster_id: 10051, near: &sentinel {x: 400, y: 520, max_distance: 0.01},
+        faces: &south {x: 1150, y: 550, within_degrees: 6}, has_aim_target: true, report_state: true}
+  - assert:
+      actor_visible: {actor_index: last, monster_id: 10052, near: &warden {x: 1150, y: 1250, max_distance: 0.01},
+        faces: *south, has_aim_target: true, report_state: true}
+  - assert: {ai_trace: {arena_monster: 0, event: impact, detail: "attack1 at", min_count: 1}}
+  - assert: {ai_trace: {arena_monster: 1, event: impact, detail: "attack1 at", min_count: 1}}
+  - set_pose: {map: hh_d03.blv, x: 450, y: 1250, z: 0, yaw: -1.570796, pitch: 0}
+  - advance_runtime: {seconds: 4}
+  - assert:
+      actor_visible: {actor_index: last-1, near: *sentinel, faces: &north {x: 450, y: 1250, within_degrees: 6},
+        has_aim_target: true, report_state: true}
+  - assert:
+      actor_visible: {actor_index: last, near: *warden, faces: *north, has_aim_target: true, report_state: true}
+      combat_log: {taken_min: 1}
+  - assert: {ai_trace: {arena_monster: 0, event: impact, detail: "attack1 at", after: 4.0, min_count: 1}}
+  - assert: {ai_trace: {arena_monster: 1, event: impact, detail: "attack1 at", after: 4.0, min_count: 1}}
+  - damage_actor: {actor_index: last-1, amount: 180}
+  - damage_actor: {actor_index: last, amount: 10000}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_visible: {actor_index: last-1, hp_below: 700, dead: false, near: *sentinel, report_state: true}}
+  - assert: {actor_visible: {actor_index: last, dead: true, near: *warden, report_state: true}}

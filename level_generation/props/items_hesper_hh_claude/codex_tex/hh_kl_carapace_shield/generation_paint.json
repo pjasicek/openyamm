@@ -1,0 +1,14 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrective pass on a 3D game model paint/material-mask orthographic atlas\nPrimary request: Correct Image 1, using Image 2 as the absolute immutable geometry and layout guide. Keep the successful painted material appearance from Image 1, but restore every one of the ten object instances to the exact pixel position, scale, outline, openings and silhouette shown in Image 2. Remove every stray colored pixel outside those guide silhouettes, especially the red speckles around the lower mask views. Preserve the transparent 3:4 atlas and its 3-column by 4-row arrangement.\nInput images: Image 1 = first painted atlas to correct; Image 2 = exact paint_mask_guide geometry/layout target; Image 3 = approved design/material reference; Image 4 = icon color reference, with magenta ignored.\nRows 1-2 PAINT: five exact guide silhouettes only, unlit base-color near-black purple chitin, bone-ivory center ridge, worn dark bronze rim/grid/fittings/rivets, dark maroon sinew, and the small ember-orange crack contained entirely inside the surface. No changes outside the grey pixels represented by Image 2.\nRows 3-4 MATERIAL MASK: five exact repeated guide silhouettes only. Use ONLY fully opaque #FFFF00 for all matte non-metal solids including chitin and bone; ONLY fully opaque #FF0000 for bronze and every metal part; ONLY fully opaque #00FF00 for flexible flesh/sinew; #000000 only if glass/gem/crystal exists (none is expected). Hard binary edges aligned to Image 2. No antialias fringes, no blended or near colors, no shading, no texture, no outlines, no colored pixels or semi-transparent pixels outside silhouettes. All holes/grid openings and background must be fully transparent.\nComposition/framing: exact Image 2 layout; empty column 3 cells in rows 2 and 4 remain fully transparent.\nConstraints: do not redraw, reshape, move, enlarge, crop or redesign geometry. No lighting, cast shadows, ambient occlusion, highlights, reflections, glow halo, aura, ground, text, labels, borders or watermark. Output one PNG with true alpha.",
+  "inputs": {
+    "paint_mask_guide.png": "38cc7fb7a0cb4accaca869bbc1b92db755eb6438cf3dbb96cb38ae76e51b2db7",
+    "design_reference.png": "09f048243f554be4232fe7f848dcac4598f8777a05dbbd7ec75bc6ef92229faa",
+    "icon_x8.png": "c83c7d0a53856335802e4e5a0f49f769c65a28e45d6477b67d2a17dc85b9ab4a"
+  },
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed3-ebdb-7131-bf42-deee1acdfc4f/exec-ab6b5b35-45bd-463d-997f-f7b7196c2366.png",
+  "output": "level_generation/props/items_hesper_hh_claude/codex_tex/hh_kl_carapace_shield/paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

@@ -1,0 +1,2 @@
+ruins_core.glb: {'tiled_rect': 26, 'tiled_free': 227, 'pictures': 0, 'trim_ends': 8}
+partial tiles / cut pictures: 0

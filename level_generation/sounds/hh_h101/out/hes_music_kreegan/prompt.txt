@@ -1,0 +1,8 @@
+Instrumental dark ambient game soundtrack for an alien demonic industrial hive. Heavy, menacing and slow: low distorted drones, metallic industrial textures, slow deep drums at a steady 70 BPM, ominous low brass kept restrained, a dissonant repeating motif. Tense and even throughout, not bombastic, no climax, no vocals. Seamless loop: no intro and no ending, it ends as it began.
+
+kind: music
+duration: 150
+loop: true
+variants: 2
+model: music_v2_5
+prompt_influence: 0.45

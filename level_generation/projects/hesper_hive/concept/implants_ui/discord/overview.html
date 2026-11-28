@@ -1,0 +1,131 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: Alegreya; src: url("file:///home/pjasicek/github/OpenYAMM/assets_dev/engine/fonts/truetype/alegreya_variable.ttf"); }
+@font-face { font-family: Fondamento; src: url("file:///home/pjasicek/github/OpenYAMM/assets_dev/engine/fonts/truetype/fondamento_regular.ttf"); }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1600px; background: radial-gradient(ellipse at top, #2a1218 0%, #120a0d 55%, #0b0709 100%);
+  color: #e9dcc6; font-family: Alegreya, serif; font-size: 19px; padding: 40px 44px 34px; }
+h1 { font-family: Fondamento, serif; font-size: 58px; color: #f0c977; letter-spacing: 1px; font-weight: normal; }
+.sub { color: #c9a98a; font-size: 22px; margin-top: 4px; }
+.rules { display: flex; gap: 26px; margin: 22px 0 24px; padding: 14px 20px; border: 1px solid #5a3a2a;
+  background: #1a0f12cc; border-radius: 10px; font-size: 19px; line-height: 1.4; }
+.rules div { flex: 1; }
+.rules b { color: #f0c977; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { background: linear-gradient(180deg, #24161a 0%, #170e11 100%); border: 1px solid #4a3026;
+  border-top: 4px solid var(--sock); border-radius: 10px; padding: 14px 16px 14px; }
+.head { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+.head img { width: 86px; height: 95px; object-fit: contain; filter: drop-shadow(0 0 8px #000); }
+.name { font-family: Fondamento, serif; font-size: 28px; color: #f3d9a4; }
+.sock { color: var(--sock); font-size: 16px; text-transform: uppercase; letter-spacing: 2px; }
+.flav { color: #a8907c; font-style: italic; font-size: 17px; margin-top: 2px; }
+.stage { display: flex; gap: 10px; align-items: baseline; margin-top: 6px; line-height: 1.3; }
+.stage b { color: #f0c977; font-weight: 600; }
+.tag { flex: none; width: 34px; text-align: center; border: 1px solid #8a6a40; border-radius: 5px; color: #e9c98a;
+  font-size: 16px; padding: 1px 0; font-weight: 600; }
+.tag.two { border-color: #b48cff; color: #d6c2ff; }
+.note { color: #c9b39c; font-size: 16.5px; margin-top: 7px; padding-left: 44px; line-height: 1.3; }
+.foot { margin-top: 22px; display: flex; justify-content: space-between; color: #8f7764; font-size: 17px; }
+.leg { margin-left: 16px; color: var(--sock); }
+</style></head><body>
+<h1>Kreegan Implants</h1>
+<div class="sub">Hesper, the Kreegan hive world · a new per-character skill with its own six sockets · work in progress</div>
+<div class="rules">
+  <div><b>One implant per socket.</b> Cranial, Neural, Cardiac, Dermal, Spinal and Optic: the Implants skill opens all six.</div>
+  <div><b>Effects grow with the Implants skill</b>, up to 50 points. Percentages are of your totals.</div>
+  <div><b>Evolution:</b> an implant becomes stage II after 250 kills while fitted (750 in MAW; Hesper bosses count 10).</div>
+</div>
+<div class="grid">
+<div class="card" style="--sock:#c58cff">
+  <div class="head"><img src="file:///home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_neural_loom_master.png">
+    <div><div class="name">Neural Loom</div><div class="sock">Cranial socket</div>
+    <div class="flav">Violet filaments woven round an alloy node.</div></div></div>
+  <div class="stage"><span class="tag">I</span><span>+5 % + 0.5 %/level <b>(30 % at 50)</b> total Intellect and Personality</span></div>
+  <div class="stage"><span class="tag two">II</span><span>+10 % + 1 %/level <b>(60 % at 50)</b></span></div>
+</div>
+<div class="card" style="--sock:#c58cff">
+  <div class="head"><img src="file:///home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_berserkers_seed_master.png">
+    <div><div class="name">Berserker&#x27;s Seed</div><div class="sock">Cranial socket</div>
+    <div class="flav">A chitin pod that wakes the old killing rage.</div></div></div>
+  <div class="stage"><span class="tag">I</span><span>+5 % + 1 %/level <b>(55 % at 50)</b> damage</span></div>
+  <div class="stage"><span class="tag two">II</span><span>+10 % + 2 %/level <b>(110 % at 50)</b></span></div><p class="note">Only while an enemy is in melee reach, and then it drains 5 % of max HP and SP per second (never below 1 HP).</p>
+</div>
+<div class="card" style="--sock:#7fd6ff">
+  <div class="head"><img src="file:///home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_converter_master.png">
+    <div><div class="name">Converter</div><div class="sock">Neural socket</div>
+    <div class="flav">Every colour runs together into one bright channel.</div></div></div>
+  <div class="stage"><span class="tag">I</span><span>3 % + 0.3 %/level <b>(18 % at 50)</b> of each other stat moves into your highest stat</span></div>
+  <div class="stage"><span class="tag two">II</span><span>6 % + 0.6 %/level <b>(36 % at 50)</b></span></div>
+</div>
+<div class="card" style="--sock:#ff6b5a">
+  <div class="head"><img src="file:///home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_kreegan_heart_master.png">
+    <div><div class="name">Kreegan Heart</div><div class="sock">Cardiac socket</div>
+    <div class="flav">A second heart in a chitin shell, still beating.</div></div></div>
+  <div class="stage"><span class="tag">I</span><span>+4 % + 0.4 %/level <b>(24 % at 50)</b> max hit points</span></div>
+  <div class="stage"><span class="tag two">II</span><span>+8 % + 0.8 %/level <b>(48 % at 50)</b></span></div>
+</div>
+<div class="card" style="--sock:#ff6b5a">
+  <div class="head"><img src="file:///home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_mana_gland_master.png">
+    <div><div class="name">Mana Gland</div><div class="sock">Cardiac socket</div>
+    <div class="flav">A translucent gland swollen with cold mana.</div></div></div>
+  <div class="stage"><span class="tag">I</span><span>+4 % + 0.4 %/level <b>(24 % at 50)</b> max spell points</span></div>
+  <div class="stage"><span class="tag two">II</span><span>+8 % + 0.8 %/level <b>(48 % at 50)</b></span></div>
+</div>
+<div class="card" style="--sock:#ff6b5a">
+  <div class="head"><img src="file:///home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_blood_siphon_master.png">
+    <div><div class="name">Siphoner</div><div class="sock">Cardiac socket</div>
+    <div class="flav">Drinks from every wound you deal.</div></div></div>
+  <div class="stage"><span class="tag">I</span><span>1.5 % + 0.15 %/level <b>(9 % at 50)</b> of damage dealt returns as HP and SP</span></div>
+  <div class="stage"><span class="tag two">II</span><span>3 % + 0.3 %/level <b>(18 % at 50)</b></span></div><p class="note">Paid out over 2 seconds, not at once. Spells count.</p>
+</div>
+<div class="card" style="--sock:#ff6b5a">
+  <div class="head"><img src="file:///home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_adrenaline_gland_master.png">
+    <div><div class="name">Adrenaline Gland</div><div class="sock">Cardiac socket</div>
+    <div class="flav">Makes the body very fast, and burns it down to do so.</div></div></div>
+  <div class="stage"><span class="tag">I</span><span>3 % + 0.3 %/level <b>(18 % at 50)</b> shorter recovery</span></div>
+  <div class="stage"><span class="tag two">II</span><span>6 % + 0.6 %/level <b>(36 % at 50)</b></span></div><p class="note">Costs, at 50: stage I −25 % all stats except Speed and −12.5 % max HP; stage II −50 % and −25 %.</p><p class="note">MAW: 33 % / 40 % shorter recovery at 50, stats −16.5 % / −33 %, no HP cost.</p>
+</div>
+<div class="card" style="--sock:#e0a35a">
+  <div class="head"><img src="file:///home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_ember_lattice_master.png">
+    <div><div class="name">Ember Lattice</div><div class="sock">Dermal socket</div>
+    <div class="flav">Chitin plates with ember seams. It drinks heat.</div></div></div>
+  <div class="stage"><span class="tag">I</span><span>+5 % + 0.5 %/level <b>(30 % at 50)</b> total fire resistance</span></div>
+  <div class="stage"><span class="tag two">II</span><span>+10 % + 1 %/level <b>(60 % at 50)</b></span></div>
+</div>
+<div class="card" style="--sock:#e0a35a">
+  <div class="head"><img src="file:///home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_chitin_graft_master.png">
+    <div><div class="name">Chitin Graft</div><div class="sock">Dermal socket</div>
+    <div class="flav">Plum chitin with bone hooks that bite into the flesh.</div></div></div>
+  <div class="stage"><span class="tag">I</span><span>+2 % + 0.2 %/level <b>(12 % at 50)</b> total armour class</span></div>
+  <div class="stage"><span class="tag two">II</span><span>+4 % + 0.4 %/level <b>(24 % at 50)</b></span></div>
+</div>
+<div class="card" style="--sock:#e0a35a">
+  <div class="head"><img src="file:///home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_mirror_carapace_master.png">
+    <div><div class="name">Mirror Carapace</div><div class="sock">Dermal socket</div>
+    <div class="flav">Polished chitin that throws back what strikes it.</div></div></div>
+  <div class="stage"><span class="tag">I</span><span>3 % + 0.3 %/level <b>(18 % at 50)</b> chance to send a missile back at its shooter</span></div>
+  <div class="stage"><span class="tag two">II</span><span>6 % + 0.6 %/level <b>(36 % at 50)</b></span></div>
+</div>
+<div class="card" style="--sock:#9fe07a">
+  <div class="head"><img src="file:///home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_reflex_mesh_master.png">
+    <div><div class="name">Reflex Mesh</div><div class="sock">Spinal socket</div>
+    <div class="flav">Alloy vertebrae that answer before the nerves do.</div></div></div>
+  <div class="stage"><span class="tag">I</span><span>1 % + 0.1 %/level <b>(6 % at 50)</b> shorter recovery</span></div>
+  <div class="stage"><span class="tag two">II</span><span>2 % + 0.2 %/level <b>(12 % at 50)</b></span></div>
+</div>
+<div class="card" style="--sock:#9fe07a">
+  <div class="head"><img src="file:///home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_kinetic_coil_master.png">
+    <div><div class="name">Kinetic Coil</div><div class="sock">Spinal socket</div>
+    <div class="flav">A tight alloy coil crackling with cold sparks.</div></div></div>
+  <div class="stage"><span class="tag">I</span><span>+5 % + 1 %/level <b>(55 % at 50)</b> speed of your missiles and spells</span></div>
+  <div class="stage"><span class="tag two">II</span><span>+10 % + 2 %/level <b>(110 % at 50)</b></span></div>
+</div>
+<div class="card" style="--sock:#ffd25a">
+  <div class="head"><img src="file:///home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_hunters_eye_master.png">
+    <div><div class="name">Hunter&#x27;s Eye</div><div class="sock">Optic socket</div>
+    <div class="flav">An amber slit eye that never blinks.</div></div></div>
+  <div class="stage"><span class="tag">I</span><span>+5 % + 0.5 %/level <b>(30 % at 50)</b> total Accuracy</span></div>
+  <div class="stage"><span class="tag two">II</span><span>+10 % + 1 %/level <b>(60 % at 50)</b></span></div>
+</div>
+</div>
+<div class="foot"><span>Values: Standard rules unless marked MAW. Only found on Hesper.</span><span><span class="leg" style="--sock:#c58cff">Cranial</span><span class="leg" style="--sock:#7fd6ff">Neural</span><span class="leg" style="--sock:#ff6b5a">Cardiac</span><span class="leg" style="--sock:#e0a35a">Dermal</span><span class="leg" style="--sock:#9fe07a">Spinal</span><span class="leg" style="--sock:#ffd25a">Optic</span></span></div>
+</body></html>

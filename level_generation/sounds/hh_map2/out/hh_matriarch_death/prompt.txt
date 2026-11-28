@@ -1,0 +1,6 @@
+A gigantic dragon's death roar breaking into a long rattling groan, a vast body crashing down onto rock and rubble sliding. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 3.5
+loop: false
+variants: 2

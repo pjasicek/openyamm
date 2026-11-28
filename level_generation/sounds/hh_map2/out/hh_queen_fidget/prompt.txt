@@ -1,0 +1,6 @@
+A giant insect queen breathes through wet spiracles, slow clicking mandibles and a creak of heavy chitin. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.6
+loop: false
+variants: 1

@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151316">
+<title>Hesper · The First Ward | OpenYAMM</title>
+<link rel="icon" href="@@PLANET@@">
+<style>
+@font-face{font-family:Fondamento;src:url("@@FONT@@") format("truetype");font-display:swap}
+:root{color-scheme:dark;--field:#151316;--panel:#211d20;--edge:#4a3d40;--line:#3c3236;--ink:#f3e9dc;--soft:#c4b8b0;--gold:#f1bc81;--red:#b84836;--display:Fondamento,Georgia,serif;--body:"Alegreya Sans","Instrument Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.25rem}
+body{margin:0;background:var(--field);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{width:min(1190px,calc(100% - clamp(2rem,8vw,7.5rem)));margin-inline:auto}
+header{background:#100f11;border-bottom:1px solid var(--line)}
+.nav{height:58px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink);font:24px/1 var(--display)}
+.brand img{width:28px;height:28px;border-radius:100%}
+nav{display:flex;align-items:center;gap:clamp(.8rem,3.1vw,2.8rem)}
+nav a,.foot a{color:var(--soft);font-size:.88rem;text-decoration:none}
+a{color:var(--gold);text-underline-offset:.2em}
+a:hover,nav a:hover,.foot a:hover{color:#ffddad;text-decoration:underline}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:.6rem;top:-5rem;z-index:10;background:#231c1b;padding:.6rem 1rem}.skip:focus{top:.5rem}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#171114;border-bottom:1px solid var(--edge)}
+.hero-art{position:absolute;inset:0 0 0 20%;z-index:-2;background-image:url("@@HERO@@");background-size:cover;background-position:50% 49%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#181316 5%,rgba(24,19,22,.98) 22%,rgba(24,19,22,.87) 34%,rgba(24,19,22,.27) 58%,transparent 77%),linear-gradient(0deg,rgba(20,14,17,.66),transparent 30%)}
+.hero-content{padding:44px 0 45px;max-width:550px}
+.kicker,.place,.art-label,.zone-count,.micro{font:600 .7rem/1.45 var(--mono);letter-spacing:.095em;text-transform:uppercase}
+.kicker,.place{color:var(--gold)}
+.kicker{margin:0 0 8px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,.play-title{font-family:var(--display);font-weight:400}
+h1{font-size:clamp(4.2rem,8.2vw,7.2rem);line-height:.99;letter-spacing:-.04em}
+.hero-content .subtitle{font:normal clamp(1.28rem,2.3vw,1.8rem)/1.2 var(--display);color:#ead3b9;margin:.18rem 0 .75rem}
+.hero-content .intro{max-width:440px;font-size:1.02rem;line-height:1.5;color:#e1d7cc}
+.art-label{position:absolute;right:clamp(.9rem,4vw,4rem);bottom:12px;color:#f8e8d8;text-shadow:0 1px 4px black;font-size:.61rem}
+main{padding-bottom:20px}.section{padding:clamp(2.2rem,4.3vw,4.2rem) 0;border-bottom:1px solid var(--line)}
+.heading{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}
+h2{font-size:clamp(2.02rem,3.5vw,3rem);line-height:1.12;letter-spacing:-.025em}
+.heading p,.copy{color:var(--soft);max-width:70ch}.heading p{margin-top:.38rem}
+button,select{color:var(--ink);font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+.toggle{border:1px solid var(--edge);border-radius:5px;padding:3px;display:inline-flex;align-self:end;flex-shrink:0;background:#120f12}
+.toggle button{border:0;background:transparent;color:var(--soft);padding:.38rem .82rem;line-height:1.2;border-radius:3px;font-size:.83rem;white-space:nowrap}
+.toggle button[aria-pressed=true]{background:#47352e;color:#ffdbac}
+.inspect{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,26%);border:1px solid var(--edge);border-radius:6px;overflow:hidden;background:var(--panel)}
+.screen{min-width:0;display:flex;flex-direction:column;background:#0f0e10}
+.stage{isolation:isolate;position:relative;aspect-ratio:1.97;background:#0b0a0c;overflow:hidden;--split:50%}
+.stage figure{position:absolute;inset:0}.stage img{display:block;width:100%;height:100%;object-fit:contain}
+.stage .new{clip-path:inset(0 0 0 var(--split))}
+.tag{position:absolute;top:12px;left:12px;background:#141013dc;border:1px solid #8e7c74;border-radius:3px;color:#fff0e2;font:600 .71rem/1 var(--mono);padding:.36rem .53rem;z-index:3}
+.tag.after{left:auto;right:12px;border-color:#c39b6f}
+.divider{position:absolute;z-index:2;top:0;bottom:0;left:var(--split);border-left:2px solid #fff1d4;pointer-events:none;filter:drop-shadow(0 0 3px #171114)}
+.divider span{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);border:1px solid #e0c49d;border-radius:50%;background:#251f22;color:#ffdfaa;width:36px;height:36px;display:grid;place-items:center;font-size:20px;line-height:1}
+.wipe{appearance:none;position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;background:transparent;cursor:ew-resize;opacity:.01}
+.wipe::-webkit-slider-thumb{appearance:none;width:1px;height:100%}.wipe::-moz-range-thumb{width:1px;height:100%;border:0}
+.stage:has(.wipe:focus-visible){outline:3px solid var(--gold);outline-offset:-4px}
+.stage.side{display:flex;aspect-ratio:2.35;align-items:stretch;gap:2px}
+.stage.side figure{position:relative;inset:auto;width:50%;min-width:0;display:grid;align-content:center}
+.stage.side .new{clip-path:none}
+.stage.side .divider,.stage.side .wipe{display:none}
+.stage.side .tag{top:9px}.stage.side .tag.after{right:9px}
+.stagebar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:9px 14px;border-top:1px solid var(--line);color:var(--soft);font-size:.8rem}
+.text-button{background:transparent;color:var(--gold);border:none;padding:.22rem .16rem;font-size:.83rem}.text-button:hover{text-decoration:underline}
+.inspector{padding:clamp(1rem,2.4vw,1.9rem);min-width:0;display:flex;flex-direction:column;align-items:start;border-left:1px solid var(--line)}
+.place{margin:.15rem 0 .42rem}
+h3{font:400 clamp(1.5rem,2.2vw,2rem)/1.15 var(--display);letter-spacing:-.015em}
+.inspector p{margin:.7rem 0 1.5rem;color:#d7ccc3;font-size:.95rem;line-height:1.55}
+.pick{margin-top:auto;width:100%}
+label.control{display:block;color:var(--soft);font-size:.8rem;margin-bottom:.3rem}
+select{width:100%;min-width:0;background:#181518;color:var(--ink);border:1px solid #705e57;border-radius:4px;padding:.55rem .65rem;line-height:1.3;font-size:.9rem}
+.pair-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.65rem}
+.zone-count{font-weight:400;letter-spacing:.02em;color:#ccbeb5;text-transform:none}
+.gallery-choice{min-width:min(240px,100%)}.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+.tile{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--panel);text-align:left;color:var(--ink)}
+.tile:hover{border-color:#a87c5c}.tile img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.tile span{display:block;padding:.56rem .8rem .65rem;font-size:.89rem}
+.gallery-bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.15rem}
+.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#2e2424;color:#f6d2a8;border:1px solid #816553;border-radius:4px;font-size:.88rem;line-height:1.4;padding:.5rem .9rem}
+.button:hover{background:#46332d;color:white}
+.play-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.5rem,5vw,5rem);align-items:start}
+.play-layout p{margin:.8rem 0;color:var(--soft)}
+.downloads,.log-links{display:flex;flex-wrap:wrap;gap:.55rem 1.1rem}
+.downloads{margin-top:1.25rem}.downloads a{font-size:.9rem}
+.command{border:1px solid var(--edge);background:#100e10;border-radius:5px;min-width:0}
+.command header{background:#282125;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:.48rem .9rem;gap:1rem}
+.micro{color:var(--soft);letter-spacing:.055em}.command pre{white-space:pre-wrap;overflow-wrap:anywhere;font: .82rem/1.6 var(--mono);color:#e9cba4;margin:0;padding:.85rem 1rem 1rem;user-select:all}
+details{margin-top:1.55rem;border-top:1px solid var(--line);padding-top:.9rem}
+summary{color:var(--gold);cursor:pointer;width:fit-content}
+.checks{margin-top:.9rem;max-width:85ch}.checks p{font-size:.93rem;color:var(--soft);margin:.35rem 0 .9rem}
+.log-links a{font-size:.84rem}
+.audio-row{display:grid;grid-template-columns:minmax(12rem,22rem) minmax(0,1fr);gap:.85rem 1.4rem;align-items:end;margin-top:.85rem}
+.audio-row audio{width:100%;height:40px;max-width:42rem}.dialogue{margin-top:.6rem;color:var(--soft);font-size:.9rem}
+.listening{display:grid;grid-template-columns:minmax(13rem,.8fr) minmax(0,1fr) minmax(0,1fr);align-items:end;gap:.85rem 1.3rem}
+.listening figure{min-width:0}.listening figcaption{color:var(--soft);font-size:.85rem;margin-bottom:.35rem}
+.listening audio{display:block;width:100%;height:40px}.listening-note{font-size:.92rem;color:var(--soft);margin:.8rem 0 0;max-width:82ch}
+.changes{padding:1.35rem 0 1.55rem;border-bottom:1px solid var(--line)}
+.changes h2{font-size:1.55rem}.changes ul{margin:.6rem 0 0;padding-left:1.25rem;columns:2;column-gap:2.8rem;color:var(--soft);font-size:.94rem}.changes li{break-inside:avoid;padding:0 0 .4rem .12rem}
+.motion-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(200px,.75fr);align-items:start;gap:1.35rem}
+.motion-layout video{display:block;width:100%;max-height:480px;object-fit:contain;background:#101013;border:1px solid var(--edge);border-radius:4px}
+.motion-layout .listening-note{margin:.7rem 0}.motion-layout .text-button{margin:.3rem 0}
+.motion-layout .text-button[aria-pressed=true]{color:#ffdfaa;text-decoration:underline}
+@media(max-width:680px){.changes ul{columns:1}.motion-layout{grid-template-columns:1fr}.motion-layout>div{grid-row:1}}
+@media(max-width:800px){.listening{grid-template-columns:repeat(2,minmax(0,1fr))}.listening>div{grid-column:1 / -1;max-width:28rem}}
+@media(max-width:540px){.listening{grid-template-columns:1fr}}
+.narrow-label{display:none}
+.foot{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.2rem 0 2rem;color:var(--soft);font-size:.84rem}
+dialog{color:var(--ink);width:min(95vw,1450px);max-height:95dvh;padding:0;border:1px solid #71605c;border-radius:5px;background:#141115}
+dialog::backdrop{background:rgb(0 0 0 / .87)}
+.dialogbar{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.55rem .9rem}
+.dialogbar strong{font-size:.95rem}.dialogbar div{display:flex;gap:.9rem;align-items:center}
+#large-image{display:block;max-height:calc(95dvh - 8rem);width:100%;object-fit:contain;background:#090809}
+.dialog-controls{display:flex;justify-content:center;align-items:center;gap:1.2rem;padding:.5rem 1rem}
+[hidden]{display:none!important}
+@media(max-width:800px){.hero-art{inset-inline-start:8%;background-position:54% 50%}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.inspect{grid-template-columns:1fr}.inspector{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.55fr);gap:0 1.5rem;align-items:start}.inspector .place,.inspector h3,.inspector p{grid-column:1}.inspector p{margin:.45rem 0 0}.pick{grid-column:2;grid-row:1 / span 3;align-self:center}.stage{aspect-ratio:2.08}.stage.side{aspect-ratio:2.85}.play-layout{grid-template-columns:1fr}}
+@media(max-width:540px){.wrap{width:calc(100% - 2rem)}.nav{height:52px}.brand{font-size:20px;gap:.35rem}.brand img{width:22px;height:22px}nav{gap:.78rem}nav a{font-size:.78rem}.hero-art{left:0;background-position:57% 50%}.hero::before{background:linear-gradient(90deg,#151014f0,#161015bd 48%,#19111665),linear-gradient(0deg,#141014a8,transparent 60%)}.hero-content{padding:37px 0 45px}.hero-content .intro{max-width:90%;font-size:.94rem}.art-label{font-size:.54rem}.heading{display:block}.heading .toggle,.heading .gallery-choice{margin-top:.85rem}.heading p{font-size:.91rem}.inspector{display:block}.inspector p{margin:.45rem 0 1rem}.stage{aspect-ratio:1.73}.stage.side .tag.after{top:calc(50% + 8px)}.stagebar{padding:7px 10px;gap:.4rem}.stagebar,.stagebar button{font-size:.73rem}.gallery-grid{gap:.55rem}.tile span{padding:.44rem .5rem;font-size:.78rem}.gallery-choice{width:100%}.dialogbar,.dialog-controls{padding:.4rem .6rem}.dialogbar strong{font-size:.84rem}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(max-width:540px){
+  .stage.side{display:block;aspect-ratio:auto}
+  .stage.side figure,.stage.side img{display:block;width:100%;height:auto;max-height:none}
+  .stage.side .new{border-top:2px solid var(--edge)}
+  .wide-label{display:none}.narrow-label{display:inline}.audio-row{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+  .nav{height:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:.15rem;padding:.55rem 0 .2rem}
+  .nav nav{display:grid;grid-template-columns:repeat(4,max-content);width:100%;justify-content:space-between;gap:0 .3rem}
+  .nav nav a{display:inline-flex;align-items:center;min-height:32px}
+}
+.cal-sheet{display:block;width:100%;padding:0;border:1px solid var(--edge);background:#19151a;cursor:zoom-in}
+.cal-sheet img{width:100%;height:auto;max-height:72vh;object-fit:contain;display:block}
+.cal-choose{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin:.8rem 0}
+.cal-choose select{width:min(100%,30em)}.cal-choose label{flex:1;min-width:0}
+.cal-notes p{margin:.5rem 0;max-width:85ch}.cal-metrics{overflow:auto;max-height:28rem;font-size:.75rem}
+.density{border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+.density caption{text-align:left;color:var(--soft);padding:.85rem 0 .4rem}
+.density th,.density td{text-align:right;border-bottom:1px solid var(--line);padding:.38rem clamp(.25rem,1.4vw,.95rem)}
+.density th:first-child{text-align:left;padding-left:0}.density tbody th{font-weight:500}
+@media(max-width:600px){.cal-choose{flex-wrap:wrap;gap:.5rem}.cal-choose label{flex:0 0 100%}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#models">Skip to model review</a>
+<header><div class="wrap nav">
+  <a href="#top" class="brand"><img src="@@PLANET@@" alt="">OpenYAMM</a>
+  <nav aria-label="Page sections"><a href="#models">Models</a><a href="#calibration">Calibration</a><a href="#materials">Field</a><a href="#sound">Sound</a><a href="#motion">Motion</a><a href="#gallery">Gallery</a><a href="#play">Play</a></nav>
+</div></header>
+<div class="hero">
+  <div class="hero-art" aria-hidden="true"></div>
+  <div class="wrap"><div class="hero-content">
+    <p class="kicker">Might and Magic VI · Web of Worlds</p>
+    <h1>Hesper</h1><p class="subtitle">The First Ward</p>
+    <p class="intro">Follow the Lantern through Cinder Reach and four hive dungeons. Break the First Ward and return to Enroth.</p>
+  </div></div>
+  <span class="art-label">Cinder Reach · loading artwork</span>
+</div>
+<main class="wrap">
+<noscript><p>This offline viewer uses JavaScript for the image comparisons and gallery. The launch command, saves and verification logs are available below.</p></noscript>
+<section id="models" class="section" aria-labelledby="models-title">
+  <div class="heading"><div><h2 id="models-title">Model detail and collision</h2><p>See the paint at walking distance and where the party can pass through each structure.</p></div></div>
+  <p><a class="text-button" href="review/chests/viewer.html">Inspect the Spoils Cage and Breach Cache in 3D</a></p>
+  <div class="cal-choose"><label><span class="control">Model inspection</span><select id="model-choice"></select></label>
+    <a class="text-button" id="model-download" download>Save full-size sheet</a></div>
+  <button class="cal-sheet" id="model-open" aria-haspopup="dialog" aria-label="Enlarge model inspection"><img id="model-image" alt=""></button>
+  <div class="cal-notes" id="model-findings">
+    <p>Eight large props now carry 4,096-pixel paint and normal maps on desktop. The watchtower and crashed pod also use repeating chitin and horn detail that holds up as you approach. The Ward cage and trophy skull use bone grain. The comparison sheets show the old and installed surfaces from the same camera. The desktop texture set grows by 189.4 MiB.</p>
+    <p>The largest rubble gap was 140 map units. We checked 351 placed decorations, both states of the six vents, ten stationary spawning pods and twelve foundations across four model detail levels and all eight terrain subdivisions. The largest remaining gap measures @@GROUND_GAP@@ map units. There are 456 units of clearance beneath the natural bridge on the physical terrain.</p>
+    <p>Map Studio builds collision around the solid parts of Hesper’s structures. Outdoors, a rib-arch post shielded a Hound from a Fire Bolt. A second shot through the centre reached it. In the Ward Hall, one bolt struck a cage rib and the next passed through the opening and broke the heart. All six large creatures in the walking check stop the party at their body cylinders. Wings, horns and reaching limbs extend beyond that boundary.</p>
+  </div>
+  <details><summary>Paint resolution on the large props</summary>
+    <table class="density"><caption>Median paint texels per map unit on the nearest mesh of each upgraded prop. The table measures the base paint separately from repeating surface detail.</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Before</th><th scope="col">Installed</th><th scope="col">Atlas width (px)</th></tr></thead>
+      <tbody>@@DENSITY_ROWS@@</tbody></table>
+  </details>
+</section>
+<section id="calibration" class="section" aria-labelledby="cal-title">
+  <div class="heading"><div><h2 id="cal-title">Calibration</h2><p><strong>@@CALIBRATION_RESULT@@</strong> Cinder Reach at 10:00, with the concept painting on the left and the game on the right.</p></div></div>
+  <div class="cal-choose"><label><span class="control">Comparison sheet</span><select id="cal-choice"></select></label>
+    <a class="text-button" id="cal-frames" href="#gallery">Current full-size game captures</a>
+    <a class="text-button" id="cal-download" download>Save sheet</a></div>
+  <button class="cal-sheet" id="cal-open" aria-haspopup="dialog" aria-label="Enlarge comparison sheet"><img id="cal-image" alt=""></button>
+  <div class="cal-notes">@@CALIBRATION_NOTES@@</div>
+  <details><summary>Measurements for each camera</summary><pre class="cal-metrics">@@CALIBRATION_METRICS@@</pre></details>
+  <details><summary>Round 0 engine and dungeon checks</summary><div class="cal-notes">@@ENGINE_NOTES@@</div></details>
+</section>
+<section id="turrets" class="section" aria-labelledby="turrets-title">
+  <div class="heading"><div><h2 id="turrets-title">Derelict turrets</h2>
+    <p>The circled graft on each pedestal stays on the same deck plate as the barrels turn. Both the Corrupted Sentinel and the larger Grafted Warden fire energy bolts from their mounts. Fresh encounters place one machine at each gun position. Older saves move overlapping live turrets to clear deck space.</p></div></div>
+  <button class="cal-sheet" id="turrets-open" aria-haspopup="dialog" aria-label="Enlarge the Derelict turret photographs"><img id="turrets-image" loading="lazy" alt="The Sentinel’s pedestal stays aligned with the deck as its guns swivel. The Grafted Warden fires from its own mount."></button>
+  <button type="button" class="text-button" id="turret-berths" aria-haspopup="dialog">Compare turret spacing in saved and fresh encounters</button>
+</section>
+<section class="changes" aria-labelledby="changes-title"><h2 id="changes-title">Earlier slice review</h2>
+  <ul><li>The downhill edges of the watchtower, wreck, vents and pods now meet the rock. The field comparisons include the view from underneath.</li>
+    <li>The Trooper keeps his distance and fires an energy carbine. In the eight-second encounter he fired four times and left the knight at 298 of 440 HP. <a id="combat-gallery" href="#gallery">See the shot.</a></li>
+    <li>On the ash plain you hear wind, a low hive drone and distant metallic calls. The four Kreegan soldiers and commanders use three original MM6 and MM7 demon voices.</li>
+    <li>The Drudge uses the MM9 Lesser Demon claw. The Cinderling’s leap and the Pyre-Gog’s orb release line up with the combat events. <a href="#motion">Watch the two films.</a></li></ul>
+</section>
+<section id="materials" class="section" aria-labelledby="materials-title">
+  <div class="heading"><div><h2 id="materials-title">Field comparisons</h2><p>Inspect the ground under the hive structures, the dungeon doorways and their wall fittings from the same camera.</p></div>
+    <div class="toggle" role="group" aria-label="Comparison layout"><button type="button" id="wipe-mode" aria-pressed="true">Wipe</button><button type="button" id="side-mode" aria-pressed="false"><span class="wide-label">Side by side</span><span class="narrow-label">Both views</span></button></div>
+  </div>
+  <div class="inspect"><div class="screen">
+    <div class="stage" id="stage">
+      <figure><img id="before-image" alt=""></figure><figure class="new"><img id="after-image" alt=""></figure>
+      <span class="tag">Before</span><span class="tag after">After</span>
+      <div class="divider" aria-hidden="true"><span>↔</span></div>
+      <input id="wipe" class="wipe" type="range" min="0" max="100" value="50" aria-label="Before and after divider" aria-describedby="compare-hint">
+    </div>
+    <div class="stagebar"><span id="compare-hint">Drag the divider or use the arrow keys.</span><button class="text-button" type="button" id="enlarge">Enlarge images</button></div>
+  </div><div class="inspector">
+    <span class="place" id="pair-place"></span><h3 id="pair-title"></h3><p id="pair-note"></p>
+    <div class="pick"><label class="control" for="pair-choice">Choose a view</label><select id="pair-choice"></select>
+      <div class="pair-nav"><button class="text-button" id="pair-prev" type="button">← Previous</button><span id="pair-count" class="zone-count" aria-live="polite"></span><button class="text-button" id="pair-next" type="button">Next →</button></div>
+    </div>
+  </div></div>
+</section>
+<section id="sound" class="section" aria-labelledby="sound-title">
+  <div class="heading"><div><h2 id="sound-title">The sound of Hesper</h2></div></div>
+  <div class="listening">
+    <div><label class="control" for="listen-choice">Compare recordings</label><select id="listen-choice"></select></div>
+    <figure><figcaption id="old-label">Earlier version</figcaption><audio id="old-sound" aria-labelledby="old-label" controls preload="none"></audio></figure>
+    <figure><figcaption id="new-label">Current version</figcaption><audio id="new-sound" aria-labelledby="new-label" controls preload="none"></audio></figure>
+  </div>
+  <p class="listening-note" id="listen-note"></p>
+  <details><summary>Full music tracks, ambience and voices</summary>
+    <div class="audio-row"><div><label class="control" for="sound-choice">Recording</label><select id="sound-choice"></select></div>
+      <audio id="sound-player" controls preload="none" aria-label="Selected Hesper recording"></audio></div>
+    <p id="spoken-line" class="dialogue" hidden></p>
+  </details>
+</section>
+<section id="motion" class="section" aria-labelledby="motion-title">
+  <div class="heading"><div><h2 id="motion-title">Creature motion</h2><p>Watch the selected Drudge claw and the attack frames for the leap and orb release. Each film starts at normal speed.</p></div></div>
+  <div class="motion-layout">
+    <video id="motion-player" aria-label="Selected creature movement" controls playsinline muted loop preload="none"></video>
+    <div><label class="control" for="motion-choice">Creature and movement</label><select id="motion-choice"></select>
+      <p class="listening-note" id="motion-note"></p><button class="text-button" type="button" aria-pressed="false" id="half-speed">Half-speed playback</button></div>
+  </div>
+</section>
+<section id="gallery" class="section" aria-labelledby="gallery-title">
+  <div class="heading"><div><h2 id="gallery-title">In-game gallery</h2><p>Follow the route through 204 indoor and 40 outdoor material views. The prop collections add 20 views from the banks and directly beside their bases.</p></div>
+    <div class="gallery-choice"><label class="control" for="gallery-choice">Collection</label><select id="gallery-choice"></select></div>
+  </div>
+  <div class="gallery-grid" id="gallery-grid"></div>
+  <div class="gallery-bottom"><span class="zone-count" id="gallery-count" aria-live="polite"></span><button class="button" type="button" id="show-more">Show more captures</button></div>
+</section>
+<section id="play" class="section" aria-labelledby="play-title">
+  <div class="play-layout"><div><h2 id="play-title">Play the slice</h2>
+    <p>The starting save has four equipped level-60 characters at the New Sorpigal fountain. Dismiss the MM6 certificate with <strong>Enter</strong>, cast <strong>Town Portal</strong>, then choose <strong>Web of Worlds → Hesper</strong>. Travel costs 20 SP each way.</p>
+    <p>The completed save returns the same party to Enroth after six Directives, ten spawning pods and Ashjaw’s night hunt.</p>
+    <div class="downloads" aria-label="Download game saves">@@START_SAVE@@ @@END_SAVE@@</div>
+  </div><div class="command"><header><span class="micro">Run from the OpenYAMM repository</span><button type="button" class="text-button" id="copy">Copy command</button></header>
+    <pre id="launch">@@LAUNCH@@</pre><span aria-live="polite" id="copy-result"></span>
+  </div></div>
+  <details><summary>Verification and logs</summary><div class="checks">
+    <p>The 162-step calibration route used scripted movement and boss damage. It includes an eight-hour camp before the return cast. In the earlier combat review the same party fought a 1,620-HP pod on the western flats with the normal Attack key and won five of five trials. At the guarded mesa-road pod the party added offensive spells and Power Cure, and won four of five.</p>
+    <p>The exterior audit measured 138 wall joins with a maximum offset of one logical texel. Across seven overgrown compartments, 48 shared edges align. The installed colour and relief maps match exactly at the graft edges and lamp perimeters.</p>
+    <p>Ground contact was checked under 302 outdoor decorations at four detail levels, through the full turning circle of ten spawning pods and under all twelve solid structures. The largest remaining support gap was 0.38 map units beneath one distant palisade tooth.</p>
+    <p>The calibration OpenGL build passed 3,193 game unit tests. The earlier slice review checked 179 lighting dependencies and passed 525 Map Studio tests.</p>
+    <div class="log-links">@@LOGS@@</div>
+  </div></details>
+</section>
+</main>
+<footer class="wrap foot"><span>OpenYAMM · Hesper slice 1</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="lightbox" aria-labelledby="image-title">
+  <div class="dialogbar"><strong id="image-title"></strong><div><a id="original" class="text-button" target="_blank" rel="noopener" hidden>Original image ↗</a><button type="button" class="text-button" id="close-modal" autofocus>Close ✕</button></div></div>
+  <img id="large-image" alt="">
+  <div class="dialog-controls"><button type="button" class="text-button" id="image-prev">← Previous</button><span id="image-count" class="zone-count" aria-live="polite"></span><button type="button" class="text-button" id="image-next">Next →</button></div>
+</dialog>
+<script type="application/json" id="review-data">@@DATA@@</script>
+<script>
+'use strict';
+const review = JSON.parse(document.getElementById('review-data').textContent);
+const byId = id => document.getElementById(id);
+const pairSelect = byId('pair-choice'), groupSelect = byId('gallery-choice'), stage = byId('stage'), wipe = byId('wipe');
+const lightbox = byId('lightbox'), grid = byId('gallery-grid');
+const besideCaptures = new URL('.', location.href).pathname.endsWith('/output/hesper_hive/');
+let visibleShots = 0, largeGroup = [], largeIndex = 0;
+
+function selectPair(index) {
+  pairSelect.selectedIndex = index;
+  const pair = review.pairs[index];
+  byId('pair-place').textContent = pair.place;
+  byId('pair-title').textContent = pair.title;
+  byId('pair-note').textContent = pair.note;
+  byId('pair-count').textContent = (index + 1) + ' / ' + review.pairs.length;
+  byId('before-image').src = pair.before;
+  byId('after-image').src = pair.after;
+  byId('before-image').alt = pair.title + ' before correction';
+  byId('after-image').alt = pair.title + ' after correction';
+  wipe.value = 50;
+  setDivider();
+}
+function setDivider() {
+  stage.style.setProperty('--split', wipe.value + '%');
+  wipe.setAttribute('aria-valuetext', wipe.value + '% before');
+}
+function setLayout(side) {
+  stage.classList.toggle('side', side);
+  wipe.hidden = side;
+  byId('wipe-mode').setAttribute('aria-pressed', String(!side));
+  byId('side-mode').setAttribute('aria-pressed', String(side));
+  byId('compare-hint').textContent = side ? 'Both images use the same camera.' : 'Drag the divider or use the arrow keys.';
+}
+function addShots() {
+  const group = review.groups[groupSelect.selectedIndex];
+  const end = Math.min(visibleShots + 9, group.shots.length);
+  const fragment = document.createDocumentFragment();
+  for (let index = visibleShots; index < end; index++) {
+    const shot = group.shots[index], button = document.createElement('button');
+    button.type = 'button'; button.className = 'tile'; button.setAttribute('aria-haspopup', 'dialog');
+    const img = document.createElement('img'); img.alt = ''; img.loading = 'lazy'; img.src = shot.image;
+    const title = document.createElement('span'); title.textContent = shot.title;
+    button.append(img, title); button.addEventListener('click', () => openImages(group.shots, index));
+    fragment.append(button);
+  }
+  grid.append(fragment); visibleShots = end;
+  byId('gallery-count').textContent = end + ' of ' + group.shots.length + ' captures';
+  byId('show-more').hidden = end === group.shots.length;
+}
+function selectGroup() { grid.replaceChildren(); visibleShots = 0; addShots(); }
+function showImage(index) {
+  largeIndex = (index + largeGroup.length) % largeGroup.length;
+  const shot = largeGroup[largeIndex];
+  byId('large-image').src = shot.image; byId('large-image').alt = shot.title;
+  const original = byId('original'); original.hidden = !besideCaptures;
+  if (besideCaptures) original.href = shot.original;
+  byId('image-title').textContent = shot.title;
+  byId('image-count').textContent = (largeIndex + 1) + ' / ' + largeGroup.length;
+}
+function openImages(group, index) {
+  largeGroup = group; showImage(index); lightbox.showModal();
+}
+function reviewSheets(prefix, sheets) {
+  const select = byId(prefix + '-choice'), img = byId(prefix + '-image'), download = byId(prefix + '-download');
+  for (const [i, sheet] of sheets.entries()) select.add(new Option(sheet.title, i));
+  function showSheet() {
+    const sheet = sheets[select.selectedIndex];
+    img.src = sheet.image; img.alt = sheet.title;
+    download.href = sheet.image; download.download = sheet.original.split('/').pop();
+  }
+  select.addEventListener('change', showSheet); showSheet();
+  byId(prefix + '-open').addEventListener('click', () => openImages(sheets, select.selectedIndex));
+}
+reviewSheets('cal', review.calibration);
+reviewSheets('model', review.models);
+for (const [i, pair] of review.pairs.entries()) pairSelect.add(new Option(pair.title, i));
+for (const [i, group] of review.groups.entries()) groupSelect.add(new Option(group.title + ' (' + group.shots.length + ')', i));
+const soundSelect = byId('sound-choice');
+const soundGroups = new Map();
+for (const [i, sound] of review.sounds.entries()) {
+  if (!soundGroups.has(sound.group)) {
+    const group = document.createElement('optgroup'); group.label = sound.group;
+    soundGroups.set(sound.group, group); soundSelect.append(group);
+  }
+  soundGroups.get(sound.group).append(new Option(sound.title, i));
+}
+function selectSound() {
+  const sound = review.sounds[Number(soundSelect.value)];
+  byId('sound-player').src = sound.src;
+  byId('spoken-line').textContent = sound.line; byId('spoken-line').hidden = !sound.line;
+}
+soundSelect.addEventListener('change', selectSound); selectSound();
+const listenSelect = byId('listen-choice');
+for (const [i, recording] of review.listens.entries()) listenSelect.add(new Option(recording.title, i));
+function selectComparisonSound() {
+  const recording = review.listens[listenSelect.selectedIndex];
+  byId('old-sound').src = recording.before; byId('new-sound').src = recording.after;
+  byId('listen-note').textContent = recording.note;
+}
+listenSelect.addEventListener('change', selectComparisonSound); selectComparisonSound();
+const motionSelect = byId('motion-choice'), movie = byId('motion-player'), halfSpeed = byId('half-speed');
+for (const [i, clip] of review.motion.entries()) motionSelect.add(new Option(clip.title, i));
+function selectMotion() {
+  const clip = review.motion[motionSelect.selectedIndex];
+  movie.pause(); movie.poster = clip.poster; movie.src = clip.src;
+  movie.playbackRate = 1; halfSpeed.setAttribute('aria-pressed', 'false');
+  movie.setAttribute('aria-label', clip.title); byId('motion-note').textContent = clip.note;
+}
+halfSpeed.addEventListener('click', () => {
+  movie.playbackRate = movie.playbackRate === 1 ? .5 : 1;
+  halfSpeed.setAttribute('aria-pressed', String(movie.playbackRate === .5));
+});
+motionSelect.addEventListener('change', selectMotion); selectMotion();
+const players = document.querySelectorAll('audio');
+for (const player of players) player.addEventListener('play', () => {
+  for (const other of players) if (other !== player) other.pause();
+});
+pairSelect.addEventListener('change', () => selectPair(pairSelect.selectedIndex));
+byId('pair-prev').onclick = () => selectPair((pairSelect.selectedIndex - 1 + review.pairs.length) % review.pairs.length);
+byId('pair-next').onclick = () => selectPair((pairSelect.selectedIndex + 1) % review.pairs.length);
+wipe.addEventListener('input', setDivider);
+byId('wipe-mode').onclick = () => setLayout(false);
+byId('side-mode').onclick = () => setLayout(true);
+byId('enlarge').onclick = () => {
+  const pair = review.pairs[pairSelect.selectedIndex];
+  openImages([{title:pair.title + ' · Before', image:pair.before, original:pair.originals[0]},
+              {title:pair.title + ' · After', image:pair.after, original:pair.originals[1]}], 0);
+};
+groupSelect.addEventListener('change', selectGroup);
+byId('cal-frames').addEventListener('click', () => {
+  groupSelect.selectedIndex = review.groups.findIndex(group => group.title === 'Cinder Reach at 10:00'); selectGroup();
+});
+byId('combat-gallery').addEventListener('click', () => {
+  groupSelect.selectedIndex = review.groups.findIndex(group => group.title === 'Creature combat'); selectGroup();
+});
+const turretShots = review.groups.find(group => group.title === 'Creature combat').shots.filter(shot => shot.original.startsWith('review/derelict-turrets/'));
+byId('turrets-image').src = turretShots[0].image;
+byId('turrets-open').onclick = () => openImages(turretShots, 0);
+byId('turret-berths').onclick = () => openImages(turretShots, 1);
+byId('show-more').onclick = addShots;
+byId('close-modal').onclick = () => lightbox.close();
+byId('image-prev').onclick = () => showImage(largeIndex - 1);
+byId('image-next').onclick = () => showImage(largeIndex + 1);
+lightbox.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault(); showImage(largeIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+  }
+});
+lightbox.addEventListener('click', event => { if (event.target === lightbox) lightbox.close(); });
+byId('copy').onclick = async () => {
+  const command = byId('launch');
+  try { await navigator.clipboard.writeText(command.textContent); }
+  catch {
+    const range = document.createRange(); range.selectNodeContents(command);
+    const selected = window.getSelection(); selected.removeAllRanges(); selected.addRange(range);
+    if (!document.execCommand('copy')) { byId('copy-result').textContent = 'Command selected. Use your browser’s copy shortcut.'; return; }
+  }
+  byId('copy').textContent = 'Copied'; byId('copy-result').textContent = '';
+  setTimeout(() => { byId('copy').textContent = 'Copy command'; }, 1800);
+};
+selectPair(0); selectGroup();
+</script>
+<!-- Fondamento is distributed under the following license.
+@@FONT_LICENSE@@
+-->
+</body>
+</html>

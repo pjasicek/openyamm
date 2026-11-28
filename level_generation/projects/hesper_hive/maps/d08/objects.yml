@@ -1,0 +1,1389 @@
+format: 0
+start:
+  room: room:gate
+  at: [0, -220]
+  facing: s
+doors:
+  - id: door:anvil
+    opening: open:yard_anvil
+    kind: slide_up
+    leaves: 2
+    speed: 192
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+  - id: door:bay_e
+    opening: open:armoury_bay_e
+    kind: slide_up
+    speed: 160
+    surface: {texture: hh_wariron, size: [256, 256], fit: true}
+  - id: door:bay_s
+    opening: open:slag_pits_bay_s
+    kind: slide_up
+    speed: 160
+    surface: {texture: hh_wariron, size: [256, 256], fit: true}
+  - id: door:bay_w
+    opening: open:quench_bay_w
+    kind: slide_up
+    state: open
+    speed: 160
+    surface: {texture: hh_wariron, size: [256, 256], fit: true}
+    notes: "Starts open: the column glows out into the Quench Pools (painting d08_c framing)."
+  - id: door:conduit_n
+    opening: open:ore_store_conduit_n
+    kind: slide_up
+    speed: 160
+    surface: {texture: hh_wariron, size: [256, 256], fit: true}
+  - id: door:reject
+    opening: open:range_reject
+    surface: {texture: hh_wariron, size: [256, 256], scale: 1.04167, offset: [143, 123], anchor: world}
+    secret: true
+    tile: true
+  - id: door:soot
+    opening: open:bellows_soot
+    surface: {texture: hh_chitpan, size: [256, 256], offset: [96, 96], anchor: world}
+    secret: true
+    tile: true
+  - id: door:vault
+    opening: open:anvil_vault
+    kind: slide_up
+    speed: 96
+    surface: {texture: hh_wariron, size: [256, 256], fit: true}
+movers:
+  - id: mover:hammer_1
+    room: room:smelting
+    at: [-832, -3800]
+    size: [176, 176]
+    bottom: 400
+    height: 500
+    travel: [0, 0, -296]
+    speed: 600
+    auto_return_seconds: 1.5
+    stretch: true
+    surface: {texture: hh_wariron, size: [256, 256]}
+    top_surface: {texture: hh_wariron, size: [256, 256]}
+  - id: mover:hammer_2
+    room: room:smelting
+    at: [832, -3800]
+    size: [176, 176]
+    bottom: 400
+    height: 500
+    travel: [0, 0, -296]
+    speed: 600
+    auto_return_seconds: 1.5
+    stretch: true
+    surface: {texture: hh_wariron, size: [256, 256]}
+    top_surface: {texture: hh_wariron, size: [256, 256]}
+  - id: mover:hammer_3
+    room: room:smelting
+    at: [-832, -5200]
+    size: [176, 176]
+    bottom: 400
+    height: 500
+    travel: [0, 0, -296]
+    speed: 600
+    auto_return_seconds: 1.5
+    stretch: true
+    surface: {texture: hh_wariron, size: [256, 256]}
+    top_surface: {texture: hh_wariron, size: [256, 256]}
+  - id: mover:hammer_4
+    room: room:smelting
+    at: [832, -5200]
+    size: [176, 176]
+    bottom: 400
+    height: 500
+    travel: [0, 0, -296]
+    speed: 600
+    auto_return_seconds: 1.5
+    stretch: true
+    surface: {texture: hh_wariron, size: [256, 256]}
+    top_surface: {texture: hh_wariron, size: [256, 256]}
+  - id: mover:hammer_5
+    room: room:anvil
+    at: [-1000, -9400]
+    size: [176, 176]
+    bottom: 400
+    height: 700
+    travel: [0, 0, -296]
+    speed: 600
+    auto_return_seconds: 1.5
+    stretch: true
+    surface: {texture: hh_wariron, size: [256, 256]}
+    top_surface: {texture: hh_wariron, size: [256, 256]}
+  - id: mover:hammer_6
+    room: room:anvil
+    at: [1000, -9400]
+    size: [176, 176]
+    bottom: 400
+    height: 700
+    travel: [0, 0, -296]
+    speed: 600
+    auto_return_seconds: 1.5
+    stretch: true
+    surface: {texture: hh_wariron, size: [256, 256]}
+    top_surface: {texture: hh_wariron, size: [256, 256]}
+plates:
+  - id: plate:anvil_enter
+    room: room:anvil
+    outline: [[-256, -8960], [256, -8960], [256, -8800], [-256, -8800]]
+  - id: plate:bulwark
+    room: room:yard
+    outline: [[-256, -7648], [256, -7648], [256, -7424], [-256, -7424]]
+  - id: plate:forge_lift
+    room: room:vault
+    outline: [[832, -11744], [1088, -11744], [1088, -11488], [832, -11488]]
+    surface: {texture: hh_grate, size: [128, 128]}
+  - id: plate:grate_1
+    room: room:bellows
+    outline: [[-2508, -1528], [-2252, -1528], [-2252, -1272], [-2508, -1272]]
+    surface: {texture: hh_grate, size: [128, 128]}
+  - id: plate:grate_2
+    room: room:bellows
+    outline: [[-1828, -1528], [-1572, -1528], [-1572, -1272], [-1828, -1272]]
+    surface: {texture: hh_grate, size: [128, 128]}
+sounds:
+  - {id: sound:forge, room: room:anvil, at: [0, -10850], height: 200, sound: hesper/hh_amb_forge.wav, radius: 3000, inner_radius: 800, volume: 0.5}
+lights:
+  - id: light:armoury_lantern_1
+    room: room:armoury
+    at: [2560, -4000]
+    height: 280
+    radius: 400
+    color: [140, 255, 120]
+  - id: light:armoury_lantern_2
+    room: room:armoury
+    at: [3330, -4000]
+    height: 280
+    radius: 400
+    color: [140, 255, 120]
+  - id: light:armoury_lantern_3
+    room: room:armoury
+    at: [2560, -5000]
+    height: 280
+    radius: 400
+    color: [140, 255, 120]
+  - id: light:armoury_lantern_4
+    room: room:armoury
+    at: [3330, -5000]
+    height: 280
+    radius: 400
+    color: [140, 255, 120]
+  - id: light:basket_1
+    room: room:smelting
+    at: [-700, -3560]
+    height: 640
+    radius: 650
+    color: [255, 120, 40]
+    pulse: {intensity: [0.75, 1], frequency: 0.4}
+  - id: light:basket_2
+    room: room:smelting
+    at: [700, -3560]
+    height: 640
+    radius: 650
+    color: [255, 120, 40]
+    pulse: {intensity: [0.75, 1], frequency: 0.45}
+  - id: light:basket_3
+    room: room:smelting
+    at: [-700, -5480]
+    height: 640
+    radius: 650
+    color: [255, 120, 40]
+    pulse: {intensity: [0.75, 1], frequency: 0.5}
+  - id: light:basket_4
+    room: room:smelting
+    at: [700, -5480]
+    height: 640
+    radius: 650
+    color: [255, 120, 40]
+    pulse: {intensity: [0.75, 1], frequency: 0.55}
+  - id: light:bellows_grate_1
+    room: room:bellows
+    at: [-2380, -1400]
+    height: 24
+    radius: 450
+    color: [255, 120, 40]
+    pulse: {intensity: [0.6, 1], frequency: 0.5}
+  - id: light:bellows_grate_2
+    room: room:bellows
+    at: [-1700, -1400]
+    height: 24
+    radius: 450
+    color: [255, 120, 40]
+    pulse: {intensity: [0.6, 1], frequency: 0.45}
+  - id: light:bellows_ramp_1
+    room: room:bellows_ramp
+    at: [-2440, -2200]
+    height: 120
+    radius: 300
+    color: [255, 110, 40]
+  - id: light:bellows_ramp_2
+    room: room:bellows_ramp
+    at: [-2440, -3100]
+    height: 120
+    radius: 300
+    color: [255, 110, 40]
+  - id: light:bowl_armoury_1
+    room: room:armoury
+    at: [2450, -3750]
+    height: 96
+    radius: 650
+    color: [255, 70, 25]
+    pulse: {intensity: [0.75, 1], frequency: 0.35}
+  - id: light:bowl_armoury_2
+    room: room:armoury
+    at: [3450, -5280]
+    height: 96
+    radius: 650
+    color: [255, 70, 25]
+    pulse: {intensity: [0.75, 1], frequency: 0.35}
+  - id: light:bowl_armoury_mid
+    room: room:armoury
+    at: [2944, -4512]
+    height: 96
+    radius: 650
+    color: [255, 70, 25]
+    pulse: {intensity: [0.75, 1], frequency: 0.35}
+  - id: light:bowl_armoury_n
+    room: room:armoury
+    at: [2500, -5280]
+    height: 96
+    radius: 650
+    color: [255, 70, 25]
+    pulse: {intensity: [0.75, 1], frequency: 0.35}
+  - id: light:bowl_bellows
+    room: room:bellows
+    at: [-2050, -950]
+    height: 96
+    radius: 650
+    color: [255, 70, 25]
+    pulse: {intensity: [0.75, 1], frequency: 0.35}
+  - id: light:bowl_cistern_1
+    room: room:cistern
+    at: [-5850, -7520]
+    height: 96
+    radius: 650
+    color: [255, 70, 25]
+    pulse: {intensity: [0.75, 1], frequency: 0.35}
+  - id: light:bowl_cistern_2
+    room: room:cistern
+    at: [-5850, -8480]
+    height: 96
+    radius: 650
+    color: [255, 70, 25]
+    pulse: {intensity: [0.75, 1], frequency: 0.35}
+  - id: light:bowl_range
+    room: room:range
+    at: [1680, -8280]
+    height: 96
+    radius: 650
+    color: [255, 70, 25]
+    pulse: {intensity: [0.75, 1], frequency: 0.35}
+  - id: light:bowl_vault
+    room: room:vault
+    at: [1250, -11140]
+    height: 96
+    radius: 650
+    color: [255, 70, 25]
+    pulse: {intensity: [0.75, 1], frequency: 0.35}
+  - id: light:bowl_yard_1
+    room: room:yard
+    at: [-1430, -7500]
+    height: 96
+    radius: 650
+    color: [255, 70, 25]
+    pulse: {intensity: [0.75, 1], frequency: 0.35}
+  - id: light:bowl_yard_2
+    room: room:yard
+    at: [1430, -7500]
+    height: 96
+    radius: 650
+    color: [255, 70, 25]
+    pulse: {intensity: [0.75, 1], frequency: 0.35}
+  - id: light:bowl_yard_3
+    room: room:yard
+    at: [-1430, -8600]
+    height: 96
+    radius: 650
+    color: [255, 70, 25]
+    pulse: {intensity: [0.75, 1], frequency: 0.35}
+  - id: light:bowl_yard_4
+    room: room:yard
+    at: [1430, -8600]
+    height: 96
+    radius: 650
+    color: [255, 70, 25]
+    pulse: {intensity: [0.75, 1], frequency: 0.35}
+  - id: light:bowl_yard_5
+    room: room:yard
+    at: [-1450, -8050]
+    height: 96
+    radius: 650
+    color: [255, 70, 25]
+    pulse: {intensity: [0.75, 1], frequency: 0.35}
+  - id: light:bowl_yard_6
+    room: room:yard
+    at: [1450, -8050]
+    height: 96
+    radius: 650
+    color: [255, 70, 25]
+    pulse: {intensity: [0.75, 1], frequency: 0.35}
+  - id: light:bowl_yard_7
+    room: room:yard
+    at: [-700, -7480]
+    height: 96
+    radius: 650
+    color: [255, 70, 25]
+    pulse: {intensity: [0.75, 1], frequency: 0.35}
+  - id: light:bowl_yard_8
+    room: room:yard
+    at: [700, -7480]
+    height: 96
+    radius: 650
+    color: [255, 70, 25]
+    pulse: {intensity: [0.75, 1], frequency: 0.35}
+  - id: light:cable_ea
+    room: room:anvil
+    at: [909, -10448]
+    height: 12
+    radius: 640
+    color: [90, 255, 70]
+    pulse: {intensity: [0.75, 1], frequency: 1.4}
+  - id: light:cable_eb
+    room: room:anvil
+    at: [1267, -10448]
+    height: 12
+    radius: 640
+    color: [90, 255, 70]
+    pulse: {intensity: [0.75, 1], frequency: 1.4}
+  - id: light:cable_na
+    room: room:anvil
+    at: [909, -10128]
+    height: 12
+    radius: 640
+    color: [90, 255, 70]
+    pulse: {intensity: [0.75, 1], frequency: 1.4}
+  - id: light:cable_nb
+    room: room:anvil
+    at: [1267, -10128]
+    height: 12
+    radius: 640
+    color: [90, 255, 70]
+    pulse: {intensity: [0.75, 1], frequency: 1.4}
+  - id: light:cable_sa
+    room: room:anvil
+    at: [-1267, -10448]
+    height: 12
+    radius: 640
+    color: [90, 255, 70]
+    pulse: {intensity: [0.75, 1], frequency: 1.4}
+  - id: light:cable_sb
+    room: room:anvil
+    at: [-909, -10448]
+    height: 12
+    radius: 640
+    color: [90, 255, 70]
+    pulse: {intensity: [0.75, 1], frequency: 1.4}
+  - id: light:cable_wa
+    room: room:anvil
+    at: [-1267, -10128]
+    height: 12
+    radius: 640
+    color: [90, 255, 70]
+    pulse: {intensity: [0.75, 1], frequency: 1.4}
+  - id: light:cable_wb
+    room: room:anvil
+    at: [-909, -10128]
+    height: 12
+    radius: 640
+    color: [90, 255, 70]
+    pulse: {intensity: [0.75, 1], frequency: 1.4}
+  - id: light:channel_1
+    room: room:smelting
+    at: [-464, -3700]
+    height: 36
+    radius: 800
+    color: [255, 110, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.2}
+  - id: light:channel_2
+    room: room:smelting
+    at: [464, -4300]
+    height: 36
+    radius: 800
+    color: [255, 110, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.23}
+  - id: light:channel_3
+    room: room:smelting
+    at: [-464, -5000]
+    height: 36
+    radius: 800
+    color: [255, 110, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.26}
+  - id: light:channel_4
+    room: room:smelting
+    at: [464, -5500]
+    height: 36
+    radius: 800
+    color: [255, 110, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.29000000000000004}
+  - id: light:column_e
+    room: room:bay_e
+    at: [4057, -4512]
+    height: 360
+    radius: 520
+    color: [90, 255, 70]
+    pulse: {intensity: [0.45, 0.75], frequency: 1.6}
+  - id: light:column_n
+    room: room:bay_n
+    at: [4473, -1248]
+    height: 360
+    radius: 520
+    color: [90, 255, 70]
+    pulse: {intensity: [0.45, 0.75], frequency: 1.6}
+  - id: light:column_s
+    room: room:bay_s
+    at: [-3872, -9977]
+    height: 360
+    radius: 520
+    color: [90, 255, 70]
+    pulse: {intensity: [0.45, 0.75], frequency: 1.6}
+  - id: light:column_w
+    room: room:bay_w
+    at: [-4057, -4512]
+    height: 360
+    radius: 520
+    color: [90, 255, 70]
+    pulse: {intensity: [0.45, 0.75], frequency: 1.6}
+  - id: light:conduit_1
+    room: room:conduit_n
+    at: [3150, -1328]
+    height: 8
+    radius: 300
+    color: [140, 255, 120]
+    pulse: {intensity: [0.6, 1], frequency: 1.6}
+  - id: light:conduit_2
+    room: room:conduit_n
+    at: [3600, -1328]
+    height: 8
+    radius: 300
+    color: [140, 255, 120]
+    pulse: {intensity: [0.6, 1], frequency: 1.5}
+  - id: light:forge
+    room: room:anvil
+    at: [0, -10850]
+    height: 320
+    radius: 1400
+    color: [255, 100, 30]
+    pulse: {intensity: [0.75, 1], frequency: 0.25}
+  - id: light:forge_embers
+    room: room:anvil
+    at: [0, -10850]
+    height: 160
+    radius: 400
+    color: [200, 60, 20]
+    on: false
+  - id: light:gantry
+    room: room:yard
+    at: [0, -7950]
+    height: 600
+    radius: 800
+    color: [255, 100, 40]
+  - id: light:gate_glow
+    room: room:gate
+    at: [0, -600]
+    height: 120
+    radius: 500
+    color: [255, 110, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.3}
+  - id: light:hall_stair_1
+    room: room:hall_stair
+    at: [-220, -6300]
+    height: 24
+    radius: 300
+    color: [255, 100, 30]
+  - id: light:hall_stair_2
+    room: room:hall_stair
+    at: [220, -7000]
+    height: 24
+    radius: 300
+    color: [255, 100, 30]
+  - id: light:lantern_1
+    room: room:smelting
+    at: [-1060, -3260]
+    height: 496
+    radius: 400
+    color: [140, 255, 120]
+    pulse: {intensity: [0.8, 1], frequency: 1.2}
+  - id: light:lantern_2
+    room: room:smelting
+    at: [1060, -3260]
+    height: 496
+    radius: 400
+    color: [140, 255, 120]
+    pulse: {intensity: [0.8, 1], frequency: 1.3}
+  - id: light:lantern_3
+    room: room:smelting
+    at: [-1060, -5800]
+    height: 496
+    radius: 400
+    color: [140, 255, 120]
+    pulse: {intensity: [0.8, 1], frequency: 1.4}
+  - id: light:lantern_4
+    room: room:smelting
+    at: [1060, -5800]
+    height: 496
+    radius: 400
+    color: [140, 255, 120]
+    pulse: {intensity: [0.8, 1], frequency: 1.5}
+  - id: light:ore_glow_e
+    room: room:ore_hall
+    at: [760, -1220]
+    height: 120
+    radius: 400
+    color: [255, 140, 60]
+  - id: light:ore_glow_w
+    room: room:ore_hall
+    at: [-760, -1220]
+    height: 120
+    radius: 400
+    color: [255, 140, 60]
+  - id: light:plinth_e
+    room: room:bay_e
+    at: [4058, -4513]
+    height: 110
+    radius: 240
+    color: [90, 255, 70]
+    pulse: {intensity: [0.7, 1], frequency: 1.3}
+  - id: light:plinth_n
+    room: room:bay_n
+    at: [4474, -1249]
+    height: 110
+    radius: 240
+    color: [90, 255, 70]
+    pulse: {intensity: [0.7, 1], frequency: 1.3}
+  - id: light:plinth_s
+    room: room:bay_s
+    at: [-3871, -9978]
+    height: 110
+    radius: 240
+    color: [90, 255, 70]
+    pulse: {intensity: [0.7, 1], frequency: 1.3}
+  - id: light:plinth_w
+    room: room:bay_w
+    at: [-4056, -4513]
+    height: 110
+    radius: 240
+    color: [90, 255, 70]
+    pulse: {intensity: [0.7, 1], frequency: 1.3}
+  - id: light:pool
+    room: room:cistern
+    at: [-5328, -8000]
+    height: 52
+    radius: 900
+    color: [120, 200, 60]
+    pulse: {intensity: [0.6, 1], frequency: 0.15}
+  - id: light:pour_1
+    room: room:smelting
+    at: [-464, -4500]
+    height: 200
+    radius: 560
+    color: [255, 150, 50]
+    pulse: {intensity: [0.8, 1], frequency: 0.6}
+  - id: light:quench_drain_1
+    room: room:drain
+    at: [-3400, -5800]
+    height: 40
+    radius: 300
+    color: [255, 70, 40]
+  - id: light:quench_drain_2
+    room: room:drain
+    at: [-3400, -6500]
+    height: 40
+    radius: 300
+    color: [255, 70, 40]
+  - id: light:range_1
+    room: room:range
+    at: [1800, -7650]
+    height: 280
+    radius: 400
+    color: [140, 255, 120]
+  - id: light:range_2
+    room: room:range
+    at: [2900, -8320]
+    height: 280
+    radius: 400
+    color: [140, 255, 120]
+  - id: light:reject
+    room: room:reject
+    at: [3700, -7984]
+    height: 200
+    radius: 300
+    color: [140, 255, 120]
+  - id: light:slag_1
+    room: room:slag_pits
+    at: [-4000, -8900]
+    height: 24
+    radius: 1200
+    color: [255, 80, 20]
+    pulse: {intensity: [0.7, 1], frequency: 0.2}
+  - id: light:slag_2
+    room: room:slag_pits
+    at: [-3616, -7488]
+    height: 24
+    radius: 1200
+    color: [255, 80, 20]
+    pulse: {intensity: [0.7, 1], frequency: 0.2}
+  - id: light:slag_ramp
+    room: room:slag_ramp
+    at: [0, -2900]
+    height: 40
+    radius: 400
+    color: [255, 100, 30]
+  - id: light:slag_stair
+    room: room:slag_stair
+    at: [-2300, -8192]
+    height: 24
+    radius: 400
+    color: [255, 100, 30]
+  - id: light:soot
+    room: room:soot
+    at: [-3088, -1264]
+    height: 24
+    radius: 350
+    color: [255, 120, 40]
+  - id: light:trench_e
+    room: room:bay_e
+    at: [3727, -4512]
+    height: 4
+    radius: 380
+    color: [90, 255, 70]
+    pulse: {intensity: [0.7, 1], frequency: 1.6}
+  - id: light:trench_n
+    room: room:bay_n
+    at: [4143, -1248]
+    height: 4
+    radius: 380
+    color: [90, 255, 70]
+    pulse: {intensity: [0.7, 1], frequency: 1.6}
+  - id: light:trench_s
+    room: room:bay_s
+    at: [-3872, -9647]
+    height: 4
+    radius: 380
+    color: [90, 255, 70]
+    pulse: {intensity: [0.7, 1], frequency: 1.6}
+  - id: light:trench_w
+    room: room:bay_w
+    at: [-3727, -4512]
+    height: 4
+    radius: 380
+    color: [90, 255, 70]
+    pulse: {intensity: [0.7, 1], frequency: 1.6}
+  - id: light:trough_1
+    room: room:quench
+    at: [-2960, -4096]
+    height: 24
+    radius: 650
+    color: [255, 70, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.15}
+  - id: light:trough_2
+    room: room:quench
+    at: [-2960, -4640]
+    height: 24
+    radius: 650
+    color: [255, 70, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.16999999999999998}
+  - id: light:trough_3
+    room: room:quench
+    at: [-2960, -5152]
+    height: 24
+    radius: 650
+    color: [255, 70, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.19}
+  - id: light:vault_1
+    room: room:vault
+    at: [700, -11700]
+    height: 250
+    radius: 400
+    color: [140, 255, 120]
+  - id: light:vault_2
+    room: room:vault
+    at: [1220, -11150]
+    height: 250
+    radius: 400
+    color: [140, 255, 120]
+chests:
+  - id: chest:armoury
+    room: room:armoury
+    at: [3000, -5250]
+    decoration: hh_war_coffer
+    facing: 90
+    treasure_level: 6
+    random_items: 4
+    items: [11202]
+  - id: chest:ore_store
+    room: room:ore_store
+    at: [2600, -950]
+    decoration: hh_hoard_gizzard
+    facing: 180
+    treasure_level: 6
+    random_items: 2
+  - id: chest:reject
+    room: room:reject
+    at: [3880, -7800]
+    decoration: hh_hoard_gizzard
+    facing: 180
+    treasure_level: 6
+    random_items: 3
+    gold: 4000
+  - id: chest:slag
+    room: room:slag_pits
+    at: [-3200, -9350]
+    decoration: hh_spoils_cage
+    facing: 90
+    treasure_level: 6
+    random_items: 2
+  - id: chest:soot
+    room: room:soot
+    at: [-3000, -1420]
+    decoration: hh_hoard_gizzard
+    facing: 90
+    treasure_level: 6
+    random_items: 3
+    gold: 3000
+  - id: chest:vault_cage
+    room: room:vault
+    at: [700, -11200]
+    decoration: hh_spoils_cage
+    facing: 0
+    treasure_level: 6
+    random_items: 2
+  - id: chest:vault_coffer
+    room: room:vault
+    at: [960, -11700]
+    decoration: hh_war_coffer
+    facing: 90
+    treasure_level: 6
+    random_items: 4
+    gold: 10000
+spawns:
+  - id: spawn:bay_e
+    room: room:bay_e
+    at: [4300, -4250]
+    slot: 1
+  - id: spawn:bay_s
+    room: room:bay_s
+    at: [-3600, -9800]
+    slot: 1
+  - id: spawn:bay_w
+    room: room:bay_w
+    at: [-3824, -4208]
+    slot: 2
+  - id: spawn:bellows
+    room: room:bellows
+    at: [-2050, -1250]
+    slot: 3
+  - id: spawn:bellows_ramp
+    room: room:bellows_ramp
+    at: [-2560, -2700]
+    slot: 3
+  - id: spawn:channel
+    room: room:smelting
+    at: [464, -4000]
+    slot: 3
+  - id: spawn:cistern
+    room: room:cistern
+    at: [-4900, -7600]
+    slot: 1
+  - id: spawn:conduit
+    room: room:conduit_n
+    at: [3400, -1200]
+    slot: 2
+  - id: spawn:conveyor_e
+    room: room:conveyor_e
+    at: [1744, -4560]
+    slot: 2
+  - id: spawn:conveyor_w
+    room: room:conveyor_w
+    at: [-1744, -4560]
+    slot: 3
+  - id: spawn:ore_chute
+    room: room:ore_chute
+    at: [2560, -2700]
+    slot: 1
+  - id: spawn:ore_hall
+    room: room:ore_hall
+    at: [0, -1300]
+    slot: 1
+  - id: spawn:ore_store
+    room: room:ore_store
+    at: [2030, -1250]
+    slot: 1
+  - id: spawn:quench
+    room: room:quench
+    at: [-2900, -4400]
+    slot: 1
+  - id: spawn:slag
+    room: room:slag_pits
+    at: [-3500, -8300]
+    slot: 3
+  - id: spawn:smelt_mid
+    room: room:smelting
+    at: [-900, -4500]
+    slot: 1
+  - id: spawn:smelt_n
+    room: room:smelting
+    at: [-850, -3500]
+    slot: 2
+  - id: spawn:smelt_s
+    room: room:smelting
+    at: [850, -5600]
+    slot: 2
+  - id: spawn:yard
+    room: room:yard
+    at: [-900, -8100]
+    slot: 2
+monsters:
+  - id: monster:bay_n_guard
+    room: room:bay_n
+    monster: HH Lancer B
+    at: [4248, -1000]
+    facing: w
+    hostile: true
+    group: 58
+  - id: monster:bulwark
+    room: room:yard
+    monster: HH Bulwark C
+    at: [0, -7950]
+    facing: n
+    hostile: true
+    group: 45
+  - id: monster:column_e
+    room: room:bay_e
+    monster: HH Capacitor Column A
+    at: [4057, -4512]
+    floor_height: -288
+    hostile: true
+    group: 43
+    immobile: true
+  - id: monster:column_n
+    room: room:bay_n
+    monster: HH Capacitor Column A
+    at: [4473, -1248]
+    floor_height: 96
+    hostile: true
+    group: 41
+    immobile: true
+  - id: monster:column_s
+    room: room:bay_s
+    monster: HH Capacitor Column A
+    at: [-3872, -9977]
+    floor_height: -1056
+    hostile: true
+    group: 44
+    immobile: true
+  - id: monster:column_w
+    room: room:bay_w
+    monster: HH Capacitor Column A
+    at: [-4057, -4512]
+    floor_height: -288
+    hostile: true
+    group: 42
+    immobile: true
+  - id: monster:crown_lancer_1
+    room: room:range
+    monster: HH Lancer C
+    at: [2600, -7800]
+    facing: w
+    hostile: true
+    group: 55
+  - id: monster:crown_lancer_2
+    room: room:range
+    monster: HH Lancer C
+    at: [2600, -8150]
+    facing: w
+    hostile: true
+    group: 55
+  - id: monster:forgemaster
+    room: room:anvil
+    monster: HH Forgemaster
+    at: [0, -10300]
+    floor_height: -704
+    facing: n
+    hostile: true
+    group: 40
+    name: The Forgemaster
+    leash: 900
+    carries: 11400
+    notes: "Leashed to his dais (the Tyrant lesson); healed by the living capacitor columns (H-74)."
+  - id: monster:gate_1
+    room: room:gate
+    monster: HH Kreegan II B
+    at: [-200, -520]
+    facing: n
+    hostile: true
+    group: 50
+  - id: monster:gate_2
+    room: room:gate
+    monster: HH Kreegan II B
+    at: [200, -520]
+    facing: n
+    hostile: true
+    group: 50
+  - id: monster:heavy_lancer_1
+    room: room:armoury
+    monster: HH Lancer B
+    at: [2600, -4100]
+    facing: w
+    hostile: true
+    group: 53
+  - id: monster:heavy_lancer_2
+    room: room:armoury
+    monster: HH Lancer B
+    at: [2900, -4800]
+    facing: w
+    hostile: true
+    group: 53
+  - id: monster:heavy_lancer_3
+    room: room:armoury
+    monster: HH Lancer B
+    at: [3200, -4300]
+    facing: w
+    hostile: true
+    group: 53
+  - id: monster:hellmaw_1
+    room: room:yard
+    monster: HH Hound II A
+    at: [1350, -7800]
+    facing: w
+    hostile: true
+    group: 54
+  - id: monster:hellmaw_2
+    room: room:yard
+    monster: HH Hound II A
+    at: [1350, -8300]
+    facing: w
+    hostile: true
+    group: 54
+  - id: monster:magog_1
+    room: room:quench
+    monster: HH Pyre-Gog II B
+    at: [-2500, -4380]
+    facing: e
+    hostile: true
+    group: 52
+  - id: monster:magog_2
+    room: room:quench
+    monster: HH Pyre-Gog II B
+    at: [-2500, -4900]
+    facing: e
+    hostile: true
+    group: 52
+  - id: monster:turret_anvil_e
+    room: room:anvil
+    monster: HH Siege Turret A
+    at: [1150, -10620]
+    floor_height: -704
+    facing: n
+    hostile: true
+    group: 57
+  - id: monster:turret_anvil_w
+    room: room:anvil
+    monster: HH Siege Turret A
+    at: [-1150, -10620]
+    floor_height: -704
+    facing: n
+    hostile: true
+    group: 57
+  - id: monster:turret_ore_e
+    room: room:ore_hall
+    monster: HH Siege Turret A
+    at: [1100, -1520]
+    floor_height: 64
+    facing: n
+    hostile: true
+    group: 51
+  - id: monster:turret_ore_w
+    room: room:ore_hall
+    monster: HH Siege Turret A
+    at: [-1100, -1520]
+    floor_height: 64
+    facing: n
+    hostile: true
+    group: 51
+  - id: monster:turret_range
+    room: room:range
+    monster: HH Siege Turret A
+    at: [3150, -8240]
+    floor_height: -704
+    facing: w
+    hostile: true
+    group: 55
+  - id: monster:zealot_1
+    room: room:slag_pits
+    monster: HH Pyre-Gog II C
+    at: [-4550, -7100]
+    floor_height: -960
+    facing: e
+    hostile: true
+    group: 56
+  - id: monster:zealot_2
+    room: room:slag_pits
+    monster: HH Pyre-Gog II C
+    at: [-4350, -7300]
+    floor_height: -960
+    facing: e
+    hostile: true
+    group: 56
+decorations:
+  - id: deco:cask_armoury
+    room: room:armoury
+    decoration: hh_ichor_cask_might
+    at: [3400, -3760]
+  - id: deco:cask_quench
+    room: room:quench
+    decoration: hh_ichor_cask_endurance
+    at: [-3424, -3776]
+    floor_height: -288
+  - id: deco:cask_reject
+    room: room:reject
+    decoration: hh_ichor_cask_accuracy
+    at: [3880, -8160]
+  - id: deco:cask_soot
+    room: room:soot
+    decoration: hh_ichor_cask_speed
+    at: [-3300, -1420]
+  - id: deco:crucible_1
+    room: room:smelting
+    decoration: hh_vdl_crucible_tip_296
+    at: [-464, -4500]
+    floor_height: -416
+    height: 566
+    hangs: true
+    facing: 180
+  - id: deco:crucible_2
+    room: room:smelting
+    decoration: hh_vdl_crucible_224
+    at: [464, -4500]
+    floor_height: -416
+    height: 536
+    hangs: true
+    facing: 0
+  - id: deco:fire_anvil_1
+    room: room:anvil
+    decoration: hh_horn_fire_bowl
+    at: [-1250, -9200]
+  - id: deco:fire_anvil_2
+    room: room:anvil
+    decoration: hh_horn_fire_bowl
+    at: [1250, -9200]
+  - id: deco:fire_armoury_1
+    room: room:armoury
+    decoration: hh_horn_fire_bowl
+    at: [2450, -3750]
+  - id: deco:fire_armoury_2
+    room: room:armoury
+    decoration: hh_horn_fire_bowl
+    at: [3450, -5280]
+  - id: deco:fire_armoury_mid
+    room: room:armoury
+    decoration: hh_horn_fire_bowl
+    at: [2944, -4512]
+  - id: deco:fire_armoury_n
+    room: room:armoury
+    decoration: hh_horn_fire_bowl
+    at: [2500, -5280]
+  - id: deco:fire_bay_e
+    room: room:bay_e
+    decoration: hh_horn_fire_bowl
+    at: [3700, -4290]
+  - id: deco:fire_bay_n
+    room: room:bay_n
+    decoration: hh_horn_fire_bowl
+    at: [4100, -1020]
+  - id: deco:fire_bay_s
+    room: room:bay_s
+    decoration: hh_horn_fire_bowl
+    at: [-4100, -9620]
+  - id: deco:fire_bay_w
+    room: room:bay_w
+    decoration: hh_horn_fire_bowl
+    at: [-3700, -4290]
+  - id: deco:fire_bellows
+    room: room:bellows
+    decoration: hh_horn_fire_bowl
+    at: [-2050, -950]
+  - id: deco:fire_cistern_1
+    room: room:cistern
+    decoration: hh_horn_fire_bowl
+    at: [-5850, -7520]
+  - id: deco:fire_cistern_2
+    room: room:cistern
+    decoration: hh_horn_fire_bowl
+    at: [-5850, -8480]
+  - id: deco:fire_conduit
+    room: room:conduit_n
+    decoration: hh_horn_fire_bowl
+    at: [2880, -1180]
+  - id: deco:fire_gate_e
+    room: room:gate
+    decoration: hh_horn_fire_bowl
+    at: [330, -110]
+  - id: deco:fire_gate_w
+    room: room:gate
+    decoration: hh_horn_fire_bowl
+    at: [-330, -110]
+  - id: deco:fire_ore_1
+    room: room:ore_hall
+    decoration: hh_horn_fire_bowl
+    at: [-1200, -900]
+  - id: deco:fire_ore_2
+    room: room:ore_hall
+    decoration: hh_horn_fire_bowl
+    at: [1200, -900]
+  - id: deco:fire_ore_3
+    room: room:ore_hall
+    decoration: hh_horn_fire_bowl
+    at: [-300, -1560]
+  - id: deco:fire_ore_4
+    room: room:ore_hall
+    decoration: hh_horn_fire_bowl
+    at: [300, -1560]
+  - id: deco:fire_range
+    room: room:range
+    decoration: hh_horn_fire_bowl
+    at: [1680, -8280]
+  - id: deco:fire_slag
+    room: room:slag_pits
+    decoration: hh_horn_fire_bowl
+    at: [-3200, -7000]
+  - id: deco:fire_soot
+    room: room:soot
+    decoration: hh_horn_fire_bowl
+    at: [-3300, -1100]
+  - id: deco:fire_store_1
+    room: room:ore_store
+    decoration: hh_horn_fire_bowl
+    at: [1400, -950]
+  - id: deco:fire_store_2
+    room: room:ore_store
+    decoration: hh_horn_fire_bowl
+    at: [2650, -1550]
+  - id: deco:fire_vault
+    room: room:vault
+    decoration: hh_horn_fire_bowl
+    at: [1250, -11140]
+  - id: deco:fire_yard_1
+    room: room:yard
+    decoration: hh_horn_fire_bowl
+    at: [-1430, -7500]
+  - id: deco:fire_yard_2
+    room: room:yard
+    decoration: hh_horn_fire_bowl
+    at: [1430, -7500]
+  - id: deco:fire_yard_3
+    room: room:yard
+    decoration: hh_horn_fire_bowl
+    at: [-1430, -8600]
+  - id: deco:fire_yard_4
+    room: room:yard
+    decoration: hh_horn_fire_bowl
+    at: [1430, -8600]
+  - id: deco:fire_yard_5
+    room: room:yard
+    decoration: hh_horn_fire_bowl
+    at: [-1450, -8050]
+  - id: deco:fire_yard_6
+    room: room:yard
+    decoration: hh_horn_fire_bowl
+    at: [1450, -8050]
+  - id: deco:fire_yard_7
+    room: room:yard
+    decoration: hh_horn_fire_bowl
+    at: [-700, -7480]
+  - id: deco:fire_yard_8
+    room: room:yard
+    decoration: hh_horn_fire_bowl
+    at: [700, -7480]
+  - id: deco:forge_horn_e
+    room: room:anvil
+    decoration: hh_vdl_horn_800
+    at: [552, -10900]
+    facing: 0
+  - id: deco:forge_horn_w
+    room: room:anvil
+    decoration: hh_vdl_horn_800
+    at: [-552, -10900]
+    facing: 180
+  - id: deco:ore_1
+    room: room:ore_hall
+    decoration: hh_hot_scoria
+    at: [-800, -968]
+    floor_height: 48
+  - id: deco:ore_2
+    room: room:ore_hall
+    decoration: hh_hot_scoria
+    at: [-560, -1512]
+    floor_height: 48
+  - id: deco:ore_3
+    room: room:ore_hall
+    decoration: hh_hot_scoria
+    at: [700, -968]
+    floor_height: 48
+  - id: deco:ore_4
+    room: room:ore_hall
+    decoration: hh_hot_scoria
+    at: [880, -1512]
+    floor_height: 48
+  - id: deco:ore_5
+    room: room:ore_store
+    decoration: hh_hot_scoria
+    at: [1600, -1450]
+  - id: deco:ore_6
+    room: room:ore_store
+    decoration: hh_hot_scoria
+    at: [2300, -1000]
+  - id: deco:ore_7
+    room: room:ore_store
+    decoration: hh_hot_scoria
+    at: [2000, -1450]
+  - id: deco:ore_8
+    room: room:conveyor_e
+    decoration: hh_hot_scoria
+    at: [1700, -4368]
+    floor_height: -336
+  - id: deco:pool_black
+    room: room:cistern
+    decoration: hh_pool_black
+    at: [-5328, -8000]
+  - id: deco:rib_anvil_10100
+    room: room:anvil
+    decoration: hh_vdl_rib40_752
+    at: [0, -10100]
+    height: 1106
+    hangs: true
+    facing: 0
+  - id: deco:rib_anvil_10500
+    room: room:anvil
+    decoration: hh_vdl_rib40_752
+    at: [0, -10500]
+    height: 1106
+    hangs: true
+    facing: 0
+  - id: deco:rib_anvil_9300
+    room: room:anvil
+    decoration: hh_vdl_rib40_752
+    at: [0, -9300]
+    height: 1106
+    hangs: true
+    facing: 0
+  - id: deco:rib_anvil_9700
+    room: room:anvil
+    decoration: hh_vdl_rib40_752
+    at: [0, -9700]
+    height: 1106
+    hangs: true
+    facing: 0
+  - id: deco:rib_smelting_3400
+    room: room:smelting
+    decoration: hh_vdl_rib40_608
+    at: [0, -3400]
+    height: 781
+    hangs: true
+    facing: 0
+  - id: deco:rib_smelting_3848
+    room: room:smelting
+    decoration: hh_vdl_rib40_608
+    at: [0, -3848]
+    height: 781
+    hangs: true
+    facing: 0
+  - id: deco:rib_smelting_4296
+    room: room:smelting
+    decoration: hh_vdl_rib40_608
+    at: [0, -4296]
+    height: 781
+    hangs: true
+    facing: 0
+  - id: deco:rib_smelting_4744
+    room: room:smelting
+    decoration: hh_vdl_rib40_608
+    at: [0, -4744]
+    height: 781
+    hangs: true
+    facing: 0
+  - id: deco:rib_smelting_5192
+    room: room:smelting
+    decoration: hh_vdl_rib40_608
+    at: [0, -5192]
+    height: 781
+    hangs: true
+    facing: 0
+  - id: deco:rib_smelting_5640
+    room: room:smelting
+    decoration: hh_vdl_rib40_608
+    at: [0, -5640]
+    height: 781
+    hangs: true
+    facing: 0
+  - id: deco:scoria_slag
+    room: room:slag_pits
+    decoration: hh_hot_scoria
+    at: [-3300, -9300]
+  - id: deco:vent_bellows
+    room: room:bellows
+    decoration: hh_imp_vent
+    at: [-2050, -1500]
+  - id: deco:walk_tusk_e3948
+    room: room:smelting
+    decoration: hh_vdl_tusk_168
+    at: [232, -3948]
+    height: 32
+    facing: 180
+  - id: deco:walk_tusk_e4396
+    room: room:smelting
+    decoration: hh_vdl_tusk_168
+    at: [232, -4396]
+    height: 32
+    facing: 180
+  - id: deco:walk_tusk_e4844
+    room: room:smelting
+    decoration: hh_vdl_tusk_168
+    at: [232, -4844]
+    height: 32
+    facing: 180
+  - id: deco:walk_tusk_e5292
+    room: room:smelting
+    decoration: hh_vdl_tusk_168
+    at: [232, -5292]
+    height: 32
+    facing: 180
+  - id: deco:walk_tusk_w3948
+    room: room:smelting
+    decoration: hh_vdl_tusk_168
+    at: [-232, -3948]
+    height: 32
+    facing: 0
+  - id: deco:walk_tusk_w4396
+    room: room:smelting
+    decoration: hh_vdl_tusk_168
+    at: [-232, -4396]
+    height: 32
+    facing: 0
+  - id: deco:walk_tusk_w4844
+    room: room:smelting
+    decoration: hh_vdl_tusk_168
+    at: [-232, -4844]
+    height: 32
+    facing: 0
+  - id: deco:walk_tusk_w5292
+    room: room:smelting
+    decoration: hh_vdl_tusk_168
+    at: [-232, -5292]
+    height: 32
+    facing: 0
+exits:
+  - id: exit:door
+    room: room:gate
+    wall: north
+    size: [192, 256]
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+    to: exit:vharakesh
+destructibles: []

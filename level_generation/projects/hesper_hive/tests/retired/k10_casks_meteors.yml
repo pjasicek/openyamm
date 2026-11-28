@@ -1,0 +1,116 @@
+# Lane K10: an ichor cask (+4 to its stat for the active character, drained for good, saved) and the meteor system on
+# the frozen slice-1 map (DECISIONS H-45: off unless the map variable hh_meteors is 1): the party, a Kreegan Drudge
+# (fire-immune: survives) and an Ashkite (burns) under strikes; the star-iron shard row; the shake and crater run.
+id: hesper.k10_casks_meteors
+title: Hesper ichor casks and meteor strikes
+world: mm6
+mode: faithful
+tags: [hesper, k10]
+steps:
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Drinker, class: Knight, level: 80, skills: [], equipment: {}}
+          - {name: Watcher, class: Cleric, level: 80, skills: [], equipment: {}}
+  - lua_event:
+      world_common: true
+      source: |
+        evt.ForPlayer(Players.All); SetValue(BaseMight, 50)
+        assert(not Hesper.caskDrunk(9001))
+        assert(Hesper.drinkCask("might", 9001))
+        evt.ForPlayer(0); assert(IsAtLeast(BaseMight, 54) and not IsAtLeast(BaseMight, 55), "cask +4 Might")
+        evt.ForPlayer(1); assert(not IsAtLeast(BaseMight, 51), "only the drinker")
+        assert(Hesper.caskDrunk(9001) and not Hesper.drinkCask("might", 9001), "a cask is drunk once")
+        assert(Hesper.drinkCask("luck", 9002), "another cask")
+  - save_game: k10_casks
+  - load_game: k10_casks
+  - lua_event:
+      world_common: true
+      source: |
+        assert(Hesper.caskDrunk(9001) and Hesper.caskDrunk(9002), "drained casks are saved")
+        evt.ForPlayer(0); assert(IsAtLeast(BaseMight, 54), "the cask's Might is saved")
+  # Meteors: off by default on Cinder Reach. A due strike with the flag off does nothing.
+  - set_pose: {map: hh_cinder.odm, x: 0, y: -8192, z: 416, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000, min: 0}
+  - lua_event:
+      world_common: true
+      source: |
+        evt.SetMapVar("hh_mt_next", 1)
+        -- Enough life to stand under a strike (up to 500).
+        evt.ForPlayer(Players.All); SetValue(BaseEndurance, 250); AddValue(CurrentHealth, 100000)
+  - advance_runtime: {seconds: 3}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapVar("hh_mt_hit", 0) == 0 and evt.GetMapVar("hh_mt_clock", 0) == 0, "meteors are off")
+        assert(evt.FloorHeight(0, -8192) ~= nil, "the ground under the party")
+  # The party under a strike: hurt (250-500 fire, resistances apply), shaken, a crater.
+  - lua_event:
+      world_common: true
+      source: |
+        local x, y, z = evt.GetPartyPosition()
+        evt.SetMapVar("hh_meteors", 1)
+        evt.SetMapVar("hh_mt_next", 100000)
+        local damage, fired = Hesper.meteorStrike(x, y, z)
+        assert(fired, "the meteor's missiles (HHMeteor, HHMeteorCore) flew")
+        assert(damage >= 250 and damage <= 500, "damage " .. damage)
+        evt.SetMapVar("k10_hp_before", 0)
+        evt.ForPlayer(0)
+        local low, high = 0, 1
+        while IsAtLeast(CurrentHealth, high) do low, high = high, high * 2 end
+        while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(CurrentHealth, m) then low = m else high = m end end
+        evt.SetMapVar("k10_hp_before", low)
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      world_common: true
+      source: |
+        local before = evt.GetMapVar("k10_hp_before", 0)
+        evt.ForPlayer(0)
+        assert(not IsAtLeast(CurrentHealth, before - 50), "the strike hurt the party (hp before " .. before .. ")")
+        assert(evt.GetMapVar("hh_mt_hit", 0) == 0, "the impact ran")
+        assert(evt.GetMapVar("hh_mt_burn", 0) > 0, "the crater burns")
+        evt.ForPlayer(Players.All); AddValue(CurrentHealth, 100000)
+        -- A Drudge (fire-immune) and an Ashkite, 2000 units away, each under its own strike at 100 hit points.
+        local px, py, pz = evt.GetPartyPosition()
+        local spots = {{10010, px + 2000, py}, {10060, px - 2000, py}}
+        for i, spot in ipairs(spots) do
+          local z = evt.FloorHeight(spot[2], spot[3])
+          local placed, first = evt.SummonMonstersById{monster = spot[1], x = spot[2], y = spot[3], z = z, count = 1,
+                                                      group = 80 + i, hostile = true}
+          assert(placed == 1, "summoned " .. spot[1])
+          local index = type(first) == "table" and first[1] or first
+          evt.SetActorImmobile(index, true)
+          evt.SetMapVar("k10_actor" .. i, index)
+        end
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        for i = 1, 2 do
+          local index = evt.GetMapVar("k10_actor" .. i, 0)
+          -- 20 hit points: an Ashkite's fire resistance can halve or quarter a burst, and a flyer may hover above
+          -- the core; the Drudge takes nothing at all.
+          evt.SetMapActorHp(index, 20)
+          local x, y, z = evt.GetMapActorPosition(index)
+          print("K10 actor " .. i .. " monster " .. tostring(evt.GetMapActorMonsterId(index)) .. " at "
+                .. math.floor(x) .. "," .. math.floor(y) .. "," .. math.floor(z))
+          Hesper.meteorStrike(math.floor(x), math.floor(y), math.floor(evt.FloorHeight(x, y) or z))
+        end
+  - advance_runtime: {seconds: 5}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(not evt.IsMapActorDead(evt.GetMapVar("k10_actor1", 0)), "the Kreegan is fire-immune")
+        assert(evt.IsMapActorDead(evt.GetMapVar("k10_actor2", 0)), "the Ashkite burned")
+        -- The scheduled clock: a due strike with the flag on falls near the party.
+        evt.SetMapVar("hh_mt_next", evt.GetMapVar("hh_mt_clock", 0) + 1)
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapVar("hh_mt_hit", 0) > 0 or evt.GetMapVar("hh_mt_burn", 0) > 0, "the timer struck")
+        -- One-second ticks: the next strike 120-240 s away (40-80 in the Strike Field).
+        assert(evt.GetMapVar("hh_mt_next", 0) >= evt.GetMapVar("hh_mt_clock", 0) + 40, "the next is a minute or more away")
+        evt.SetMapVar("k10_meteors_done", 1)
+  - assert: {state_dump_named_map_var: {name: k10_meteors_done, value: 1}}

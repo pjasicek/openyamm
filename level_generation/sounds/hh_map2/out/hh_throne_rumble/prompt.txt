@@ -1,0 +1,6 @@
+A deep earthquake rumble in a vast cavern that slowly fades away, small rocks falling, settling into silence. No music.
+
+kind: sfx
+duration: 5.0
+loop: false
+variants: 1

@@ -1,0 +1,6 @@
+The assault on a fortified alien hive city. Driving war music: heavy deep skin drums in a relentless five-beat ostinato, low growling horns, harsh metallic moans a semitone apart cutting through, bowed bass pulsing, a crooked reed melody straining above. Urgent, brutal, steady intensity for a long battle. Original instrumental game score, already in progress at both ends, suitable for a continuous loop. Even dynamics with no intro, finale, speech or vocals. Loop back at full level.
+
+kind: music
+duration: 90
+loop: true
+variants: 1

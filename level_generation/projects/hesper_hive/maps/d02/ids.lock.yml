@@ -1,0 +1,96 @@
+format: 0
+sectors:
+  room:cage_e1: 1
+  room:cage_e2: 2
+  room:cage_e3: 3
+  room:cage_e4: 4
+  room:cage_w1: 5
+  room:cage_w2: 6
+  room:cage_w3: 7
+  room:cage_w4: 8
+  room:entry: 9
+  room:feed: 10
+  room:hall: 11
+  room:pen: 12
+  room:quarters: 13
+  room:stair: 14
+  room:stash: 17
+  room:walk_e: 15
+  room:walk_w: 16
+events:
+  evt:alpha: 1
+  evt:arrive: 2
+  evt:cask_accuracy: 14
+  evt:cask_endurance: 15
+  evt:chest_cage: 3
+  evt:chest_feed: 4
+  evt:chest_pen: 5
+  evt:chest_quarters: 6
+  evt:chest_stash: 16
+  evt:exit: 7
+  evt:feed_door: 8
+  evt:jaw_gate: 9
+  evt:jaws_dead: 10
+  evt:lever: 11
+  evt:quarters_door: 12
+  evt:release: 13
+  evt:stash_door: 17
+doors:
+  door:cage_e1: 1
+  door:cage_e2: 2
+  door:cage_e3: 3
+  door:cage_e4: 4
+  door:cage_w1: 5
+  door:cage_w2: 6
+  door:cage_w3: 7
+  door:cage_w4: 8
+  door:feed: 9
+  door:jaw: 10
+  door:jaw.leaf2: 11
+  door:quarters: 12
+  door:stash: 14
+  switch:lever: 13
+containers:
+  chest:cage: 0
+  chest:feed: 1
+  chest:pen: 2
+  chest:quarters: 3
+  chest:stash: 4
+map_vars:
+  once.alpha: 0
+  once.arrive: 1
+  once.jaws_dead: 2
+  once.lever: 3
+  once.release: 4
+lights:
+  light:pen: 1
+sounds:
+  sound:kennel: 1
+decorations:
+  chest:cage: 22
+  chest:feed: 23
+  chest:pen: 24
+  chest:quarters: 25
+  chest:stash: 26
+  deco:brazier: 0
+  deco:den: 1
+  deco:fire_entry_e: 2
+  deco:fire_entry_w: 3
+  deco:fire_feed: 4
+  deco:fire_gate_e: 5
+  deco:fire_gate_w: 6
+  deco:fire_hall_e0: 7
+  deco:fire_hall_e1: 8
+  deco:fire_hall_se: 9
+  deco:fire_hall_sw: 10
+  deco:fire_hall_w1: 11
+  deco:fire_hall_w2: 12
+  deco:fire_pen_n: 13
+  deco:fire_pen_s: 14
+  deco:fire_quarters: 15
+  deco:fire_walk_e: 16
+  deco:fire_walk_w: 17
+  deco:skull: 18
+  deco:x_cask_accuracy: 19
+  deco:x_cask_endurance: 20
+  deco:x_fire_stash: 21

@@ -1,0 +1,24 @@
+format: 0
+events:
+  evt:hint:thing:crucible_mouth: 22
+  evt:hint:thing:derelict: 17
+  evt:hint:thing:gullet_throat: 19
+  evt:hint:thing:hall_of_sins: 16
+  evt:hint:thing:kennel_hive: 21
+  evt:hint:thing:ossuary_skull: 18
+  evt:hint:thing:spawning_mound: 20
+  evt:thing:ashgate_gatehouse: 9
+  evt:thing:ashgate_wall_1: 12
+  evt:thing:ashgate_wall_2: 13
+  evt:thing:ashgate_wall_3: 14
+  evt:thing:ashgate_wall_4: 15
+  evt:thing:crucible_mouth: 11
+  evt:thing:derelict: 4
+  evt:thing:gap_fort: 1
+  evt:thing:gullet_throat: 7
+  evt:thing:hall_beam: 3
+  evt:thing:hall_of_sins: 2
+  evt:thing:kennel_hive: 10
+  evt:thing:mesa_platform: 5
+  evt:thing:ossuary_skull: 6
+  evt:thing:spawning_mound: 8

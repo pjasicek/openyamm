@@ -1,0 +1,2 @@
+hh_bridge.glb: {'tiled_rect': 5, 'tiled_free': 0, 'pictures': 0}
+partial tiles / cut pictures: 0

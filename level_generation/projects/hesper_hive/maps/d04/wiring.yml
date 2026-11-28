@@ -1,0 +1,354 @@
+format: 0
+variables: [in_pit, on_acid, in_hall, on_catwalk]
+events:
+  - id: evt:acid
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {map_var: on_acid}
+    effects:
+      - lua: |-
+          local _, _, z = evt.GetPartyPosition()
+          if z > -440 then SetValue(MapVar("on_acid"), 0) return end
+          evt.DamagePlayer(Players.All, const.Damage.Body, 10)
+    notes: "The burn ends once the party is out of the channel (above it); the bridge and the landing also clear it by their step events."
+  - id: evt:acid_off
+    preset: script
+    source: platform:bridge
+    trigger: step
+    effects:
+      - set:
+          var:
+            map_var: on_acid
+          value: 0
+  - id: evt:acid_on
+    preset: script
+    source: plate:acid_w
+    trigger: step
+    sources: [plate:acid_e]
+    effects:
+      - set:
+          var:
+            map_var: on_acid
+          value: 1
+      - text: "The ichor burns!"
+  - id: evt:acid_out
+    preset: script
+    source: platform:landing
+    trigger: step
+    effects:
+      - set:
+          var:
+            map_var: on_acid
+          value: 0
+  - id: evt:arrive
+    preset: text
+    trigger: load
+    once: true
+    text: The Spawning Pits. Something below breathes in time with the eggs.
+  - id: evt:cask_ledge
+    preset: script
+    source: deco:cask_ledge
+    effects:
+      - lua: "Hesper.drinkCask('endurance', 1)"
+    notes: "Lane K10 owns the cask hook (+4 to the drinker, once)."
+  - id: evt:cask_vault
+    preset: script
+    source: deco:cask_vault
+    effects:
+      - lua: "Hesper.drinkCask('personality', 2)"
+    notes: "Lane K10 owns the cask hook (+4 to the drinker, once)."
+  - id: evt:catwalk_enter
+    preset: script
+    source: platform:catwalk
+    trigger: step
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: on_catwalk
+          value: 1
+  - id: evt:chest_den
+    preset: chest
+    source: chest:den
+    title: Chest
+  - id: evt:chest_hoard
+    preset: chest
+    source: chest:hoard
+    title: Chest
+  - id: evt:chest_niche
+    preset: chest
+    source: chest:niche
+    title: Chest
+  - id: evt:chest_pit
+    preset: chest
+    source: chest:pit
+    title: Chest
+  - id: evt:chest_vault
+    preset: chest
+    source: chest:vault
+    title: Chest
+  - id: evt:cluster_1_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 41}}
+    once: true
+    effects:
+      - lights_off: light:cluster_1
+  - id: evt:cluster_2_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 42}}
+    once: true
+    effects:
+      - lights_off: light:cluster_2
+  - id: evt:cluster_3_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 43}}
+    once: true
+    effects:
+      - lights_off: light:cluster_3
+  - id: evt:cluster_4_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 44}}
+    once: true
+    effects:
+      - lights_off: light:cluster_4
+  - id: evt:cluster_5_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 45}}
+    once: true
+    effects:
+      - lights_off: light:cluster_5
+  - id: evt:cluster_6_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 46}}
+    once: true
+    effects:
+      - lights_off: light:cluster_6
+  - id: evt:clutch_1
+    preset: script
+    trigger: timer
+    every: 12
+    condition: {all: [{map_var: in_pit}, {not: {kills: {group: 41}}}, {not: {kills: {group: 40}}}]}
+    effects:
+      - summon:
+          slot: 1
+          at: [845, 6597, -96]
+          count: 2
+          group: 47
+    notes: A living clutch hatches two Brood every 12 s while the Mother lives.
+  - id: evt:clutch_2
+    preset: script
+    trigger: timer
+    every: 12
+    condition: {all: [{map_var: in_pit}, {not: {kills: {group: 42}}}, {not: {kills: {group: 40}}}]}
+    effects:
+      - summon:
+          slot: 1
+          at: [422, 7328, -96]
+          count: 2
+          group: 47
+    notes: A living clutch hatches two Brood every 12 s while the Mother lives.
+  - id: evt:clutch_3
+    preset: script
+    trigger: timer
+    every: 12
+    condition: {all: [{map_var: in_pit}, {not: {kills: {group: 43}}}, {not: {kills: {group: 40}}}]}
+    effects:
+      - summon:
+          slot: 1
+          at: [-422, 7328, -96]
+          count: 2
+          group: 47
+    notes: A living clutch hatches two Brood every 12 s while the Mother lives.
+  - id: evt:clutch_4
+    preset: script
+    trigger: timer
+    every: 12
+    condition: {all: [{map_var: in_pit}, {not: {kills: {group: 44}}}, {not: {kills: {group: 40}}}]}
+    effects:
+      - summon:
+          slot: 1
+          at: [-845, 6597, -96]
+          count: 2
+          group: 47
+    notes: A living clutch hatches two Brood every 12 s while the Mother lives.
+  - id: evt:clutch_5
+    preset: script
+    trigger: timer
+    every: 12
+    condition: {all: [{map_var: in_pit}, {not: {kills: {group: 45}}}, {not: {kills: {group: 40}}}]}
+    effects:
+      - summon:
+          slot: 1
+          at: [-422, 5866, -96]
+          count: 2
+          group: 47
+    notes: A living clutch hatches two Brood every 12 s while the Mother lives.
+  - id: evt:clutch_6
+    preset: script
+    trigger: timer
+    every: 12
+    condition: {all: [{map_var: in_pit}, {not: {kills: {group: 46}}}, {not: {kills: {group: 40}}}]}
+    effects:
+      - summon:
+          slot: 1
+          at: [422, 5866, -96]
+          count: 2
+          group: 47
+    notes: A living clutch hatches two Brood every 12 s while the Mother lives.
+  - id: evt:exit
+    preset: exit
+    source: exit:door
+    title: Kreegfall
+  - id: evt:gallery_hatch_1
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: in_hall}, {not: {kills: {group: 31}}}]}
+    once: true
+    effects:
+      - summon:
+          slot: 1
+          at: [-448, 1740, -256]
+          count: 2
+          group: 47
+  - id: evt:gallery_hatch_2
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: in_hall}, {not: {kills: {group: 32}}}]}
+    once: true
+    effects:
+      - summon:
+          slot: 1
+          at: [448, 1740, -256]
+          count: 2
+          group: 47
+  - id: evt:gallery_hatch_3
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: in_hall}, {not: {kills: {group: 33}}}]}
+    once: true
+    effects:
+      - summon:
+          slot: 1
+          at: [-448, 1812, -256]
+          count: 2
+          group: 47
+  - id: evt:gallery_hatch_4
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: in_hall}, {not: {kills: {group: 34}}}]}
+    once: true
+    effects:
+      - summon:
+          slot: 1
+          at: [448, 1812, -256]
+          count: 2
+          group: 47
+  - id: evt:hall_enter
+    preset: script
+    source: plate:hall
+    trigger: step
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: in_hall
+          value: 1
+  - id: evt:hall_iris
+    preset: door
+    source: door:hall_iris
+    title: Iris
+  - id: evt:hoard_door
+    preset: door
+    source: door:hoard
+    title: Chitin seal
+    condition: {kills: {group: 40}}
+    locked_text: Living chitin. It will not open while the Brood Mother lives.
+    action: open
+  - id: evt:mother_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 40}}
+    opens: [door:hoard]
+    once: true
+    effects:
+      - lights_off: light:pool
+      - lights_on: light:pool_dim
+      - set:
+          var:
+            map_var: in_pit
+          value: 0
+      - text: The Brood Mother is dead. The seal over her hoard sags open.
+    notes: Crack the Clutch completes by itself on her death (lane W/K10 kill hook).
+  - id: evt:nest_enter
+    preset: script
+    source: plate:nest
+    trigger: step
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: in_pit
+          value: 1
+      - text: The Brood Mother lifts her head from the pool. Six clutches stir round her.
+  - id: evt:pit_hatch_1
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: on_catwalk}, {not: {kills: {group: 35}}}]}
+    once: true
+    effects:
+      - summon:
+          slot: 1
+          at: [-280, 3072, -768]
+          count: 3
+          group: 47
+  - id: evt:pit_hatch_2
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: on_catwalk}, {not: {kills: {group: 36}}}]}
+    once: true
+    effects:
+      - summon:
+          slot: 1
+          at: [300, 3092, -768]
+          count: 3
+          group: 47
+  - id: evt:pit_hatch_3
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: on_catwalk}, {not: {kills: {group: 37}}}]}
+    once: true
+    effects:
+      - summon:
+          slot: 1
+          at: [-300, 3712, -768]
+          count: 3
+          group: 47
+  - id: evt:pit_iris
+    preset: door
+    source: door:pit_iris
+    title: Horned iris
+  - id: evt:vault_door
+    preset: door
+    source: door:vault
+    title: Membrane

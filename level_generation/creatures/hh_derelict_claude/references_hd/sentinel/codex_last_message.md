@@ -1,0 +1,5 @@
+Created and inspected all five Sentinel masters as **1536 × 1024 transparent PNGs**. The profiles preserve the asymmetric panels, the forward graft on the left flank, and the bone spur on the right rear graft. No Meshy calls were made.
+
+[Five master PNGs](/home/pjasicek/github/OpenYAMM/level_generation/creatures/hh_derelict_claude/references_hd/sentinel) · [Clay-to-master comparison](/home/pjasicek/github/OpenYAMM/level_generation/creatures/hh_derelict_claude/references_hd/sentinel/selected_views_review.png) · [Generation and correction record](/home/pjasicek/github/OpenYAMM/level_generation/creatures/hh_derelict_claude/references_hd/sentinel/generation_runs.json)
+
+The rear view has the tightest framing, with 32 pixels below the plinth. The side paintings simplify the small braces inside the rear hose loops.

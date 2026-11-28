@@ -1,0 +1,2 @@
+roost_mouth.glb: {'tiled_rect': 27, 'tiled_free': 39, 'pictures': 0}
+partial tiles / cut pictures: 0

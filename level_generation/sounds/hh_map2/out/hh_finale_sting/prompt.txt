@@ -1,0 +1,6 @@
+A short solemn musical sting: a deep resonant tone swells softly and resolves into a warm consonant chord with gentle metallic bell tones fading out. Calm, final, triumphant but quiet.
+
+kind: sfx
+duration: 6.0
+loop: false
+variants: 1

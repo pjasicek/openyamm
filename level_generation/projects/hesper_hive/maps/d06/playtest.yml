@@ -1,0 +1,90 @@
+id: hesper_hive.d06.walk
+title: The Gullet, the Lips to the Swallowed Hoard (swallowed, retching, the four ganglia, the Maw, the spit vent)
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: hh_d06.blv
+  - assert: {map: hh_d06.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - assert_mechanism: {id: 3, state: closed}
+  - assert_mechanism: {id: 9, state: closed}
+
+  # Down the tongue into the Pharynx; the iris to the Esophagus opens on a click.
+  - walk_to: {x: 0, y: 1950, z: -384, radius: 128, timeout_seconds: 120, clear_hostiles: 1500}
+  - clear_hostiles: {radius: 1500}
+  - walk_to: {x: 0, y: 2950, z: -384, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(23); wait(2)
+        if door_state(3) ~= "open" then error("the esophagus iris did not open: " .. door_state(3)) end
+  # The Esophagus falls to the Cardia; its floor swallows the party into the shaft.
+  - walk_to: {x: 0, y: 4650, z: -768, radius: 96, timeout_seconds: 90, clear_hostiles: 1200}
+  - walk_to: {x: 0, y: 5076, z: -1152, radius: 40, timeout_seconds: 30}
+  - advance_runtime: {seconds: 2}
+  - assert: {party_position: {x: 0, y: 5100, radius: 400, z_min: -1170, z_max: -1100}}
+  - walk_to: {x: 0, y: 5650, z: -1152, radius: 96, timeout_seconds: 60}
+  - advance_runtime: {seconds: 2}
+  - play_lua:
+      source: |
+        if mapvar(3) ~= 1 then error("the landing did not set in_stomach") end
+        click(31); wait(1)
+        if door_state(7) ~= "closed" then error("the west sphincter opened with its ganglion alive") end
+        click(32); wait(1)
+        if door_state(9) ~= "closed" then error("the pylorus opened with the Maw alive") end
+  - advance_runtime: {seconds: 16}
+  - assert: {actor_count: {monster_id: 10090, near: [0, 7300, 900], min: 3}}
+
+  # Cut the four nerves.
+  - set_pose: {map: hh_d06.blv, x: -2636, y: 5700, z: -1152, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 900}
+  - set_pose: {map: hh_d06.blv, x: -2640, y: 8150, z: -1152, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 700}
+  - set_pose: {map: hh_d06.blv, x: 2636, y: 5700, z: -1152, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 900}
+  - set_pose: {map: hh_d06.blv, x: 2640, y: 8150, z: -1152, yaw_degrees: 90, pitch: 0}
+  - clear_hostiles: {radius: 700}
+  - advance_runtime: {seconds: 4}
+  - play_lua:
+      source: |
+        if door_state(7) ~= "open" then error("the west sphincter did not open: " .. door_state(7)) end
+        if door_state(5) ~= "open" then error("the east sphincter did not open: " .. door_state(5)) end
+  # The Maw: through the east nerve back into the Stomach, kill it.
+  - walk_to: {x: 1300, y: 6100, z: -1152, radius: 128, timeout_seconds: 90, clear_hostiles: 1200}
+  - walk_to: {x: 0, y: 7000, z: -1152, radius: 128, timeout_seconds: 90}
+  - clear_hostiles: {radius: 3000}
+  - advance_runtime: {seconds: 5}
+  - play_lua:
+      source: |
+        if door_state(9) ~= "open" then error("the pylorus did not open after the Maw died: " .. door_state(9)) end
+  # The coil down to the hoard, the secret pouch on the way.
+  - walk_to: {x: 640, y: 8100, z: -1152, radius: 96, timeout_seconds: 90}
+  - walk_to: {x: 640, y: 9150, z: -1376, radius: 96, timeout_seconds: 90, clear_hostiles: 1200}
+  - walk_to: {x: -800, y: 9216, z: -1376, radius: 96, timeout_seconds: 90}
+  - play_lua:
+      source: |
+        click(21); wait(2)
+        if door_state(2) ~= "open" then error("the diverticulum did not open: " .. door_state(2)) end
+  - walk_to: {x: -1600, y: 8900, z: -1536, radius: 96, timeout_seconds: 90}
+  - walk_to: {x: -1800, y: 8600, z: -1536, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(17)
+        if gold() <= g then error("the Swallowed Hoard held no gold") end
+  # The spit vent throws the party back to the Lips (walking onto it from the coil does it on the way in; run its
+  # event here, as the plate does, so the test does not depend on the walking line).
+  - execute_event: {id: 38}
+  - advance_runtime: {seconds: 2}
+  - assert: {party_position: {x: 0, y: 200, radius: 300, z_min: -16, z_max: 64}}
+
+  # Lane KD2: out through the exit door to Kreegfall, landing at the dungeon's door there (the Gullet, entrance:d06).
+  - walk_to: {x: 0, y: -290, z: 0, radius: 64, timeout_seconds: 120, clear_hostiles: 1200}
+  - set_pose: {map: hh_d06.blv, x: 0, y: -290, z: 0, yaw: 4.7124, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: OK}}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1.5, follow_map_move: true}
+  - assert: {map: hh_kreegfall.odm, party_position: {x: -18432, y: 21504, radius: 400}}

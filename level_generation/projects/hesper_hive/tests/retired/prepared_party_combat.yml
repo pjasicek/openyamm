@@ -1,0 +1,32 @@
+# Use the equipped four-person save from make_finished_mm6.yml.
+id: hesper_hive.prepared_party_combat
+title: A finished MM6 party fights a Cinder Reach spawning pod
+world: mm6
+mode: faithful
+steps:
+  - load_game: {path: saves/hh_finished_mm6.oysav}
+  - assert: {map: oute3.odm, qbit_set: [784], qbit_clear: [120104]}
+  - console: {line: townportal cast}
+  - play_lua: {source: "hud_click(498, 461); hud_click(473, 411)"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: hh_cinder.odm}
+  # Miranda's Haste, followed by Elana's Heroism and Bless at their saved school ranks.
+  - cast_spell: {member_index: 0, spell_id: 5, skill: 12, mastery: 4, expect: applied}
+  - cast_spell: {member_index: 2, spell_id: 51, skill: 10, mastery: 4, expect: applied}
+  - advance_runtime: {seconds: 3}
+  - cast_spell: {member_index: 2, spell_id: 46, skill: 10, mastery: 4, expect: applied}
+  # Approach the western pod from the open side. A stand of black glass screens its eastern flank.
+  - set_pose: {map: hh_cinder.odm, x: -17636, y: -12288, z: 960, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {actor_visible: {actor_index: 11, hostile_to_party: true, hp: 1600, report_state: true}}
+  - play_lua:
+      source: |
+        for press = 1, 180 do
+          action("attack", 0.18)
+          wait(0.12)
+          if qbit(120104) then
+            log("Pod destroyed after " .. press .. " presses of Attack")
+            break
+          end
+        end
+  - assert: {map: hh_cinder.odm, qbit_set: [120104], actor_visible: {actor_index: 11, hp: 0, report_state: true}}

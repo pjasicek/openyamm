@@ -1,0 +1,28 @@
+<h3>How it works</h3>
+<ul>
+  <li><b>Opt-in per map.</b> An ODM file can say "v2" and give its own grid size in its header. Every MM6–MM8, MM9,
+    Xeen and slice-1 map stays a classic 128-cell file, read by the unchanged code path.</li>
+  <li><b>Constants become per-map values.</b> The 128-cell grid is a compile-time constant used about 440 times. It
+    becomes a member of the map data (default 128). The terrain shader gets one size uniform.</li>
+  <li><b>No hard limit was found.</b> A 160-cell grid reaches ±40,960 units from the centre: positions are 32-bit
+    and the terrain's 16-bit index buffers still fit. One thing to check: Map Studio clamps BModel texture coordinates
+    to 16 bits, which may matter for buildings in the far rim.</li>
+  <li><b>Saves.</b> The only per-map grid data in a save is the minimap reveal mask. A wrong-sized mask is already
+    reset rather than misread.</li>
+</ul>
+<h3>Size of the job</h3>
+<div class="tablewrap"><table style="min-width:0">
+  <thead><tr><th>Part</th><th class="num">Agent-days</th></tr></thead>
+  <tbody>
+    <tr><td>Engine: format, collision, AI, renderer, grass, minimap</td><td class="num">5–6</td></tr>
+    <tr><td>Map Studio: grid size per project, rim generator retuned for a 23-cell rim, web editor</td><td class="num">6–7</td></tr>
+    <tr><td>Tools: map export, lighting bake, terrain materials</td><td class="num">2–3</td></tr>
+    <tr><td>Proof that classic maps are unchanged</td><td class="num">2</td></tr>
+  </tbody>
+  <tfoot><tr><td>Total</td><td class="num">15–18</td></tr></tfoot>
+</table></div>
+<p class="callout"><b>The proof that nothing else changes:</b> every shipped map loads and writes back byte for byte,
+  Map Studio's parity builds and the lighting-bake audit stay clean, the release scenarios pass, screenshot tours of
+  MM6, MM7, MM8, MM9 and Xeen maps match pixel for pixel, old saves load, and frame times don't move. Estimate from
+  a read of the code (grep counts); nothing has been built yet. Map Studio belongs to session openyamm-c7, which
+  builds Xeen's 3.3 maps, so its part is scheduled with c7.</p>

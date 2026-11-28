@@ -1,0 +1,8 @@
+output_dir: ../../../../../output/hesper_hive/O/native_views
+exit: true
+steps:
+  - wait: 2
+  - capture: 12-spawn_pod_living
+  - console: actor damage 8 1620
+  - wait: 0.43
+  - capture: 13-spawn_pod_burst

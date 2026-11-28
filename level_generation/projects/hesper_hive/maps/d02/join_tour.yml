@@ -1,0 +1,52 @@
+# Fixed native camera positions for comparing floor, wall, prop and doorway joins.
+exit: true
+settle_seconds: 0.30
+shots:
+  - {name: hall-to-cage_e1, position: [240, 452, 0], yaw: 0.57638, pitch: 0.0}
+  - {name: cage_e1-to-hall, position: [592, 508, 0], yaw: -2.56522, pitch: 0.0}
+  - {name: hall-to-cage_e2, position: [240, 1028, 0], yaw: 0.57638, pitch: 0.0}
+  - {name: cage_e2-to-hall, position: [592, 1084, 0], yaw: -2.56522, pitch: 0.0}
+  - {name: hall-to-cage_e3, position: [240, 1604, 0], yaw: 0.57638, pitch: 0.0}
+  - {name: cage_e3-to-hall, position: [592, 1660, 0], yaw: -2.56522, pitch: 0.0}
+  - {name: hall-to-cage_e4, position: [240, 2180, 0], yaw: 0.57638, pitch: 0.0}
+  - {name: cage_e4-to-hall, position: [592, 2236, 0], yaw: -2.56522, pitch: 0.0}
+  - {name: hall-to-cage_w1, position: [-240, 508, 0], yaw: -2.56522, pitch: 0.0}
+  - {name: cage_w1-to-hall, position: [-592, 452, 0], yaw: 0.57638, pitch: 0.0}
+  - {name: hall-to-cage_w2, position: [-240, 1084, 0], yaw: -2.56522, pitch: 0.0}
+  - {name: cage_w2-to-hall, position: [-592, 1028, 0], yaw: 0.57638, pitch: 0.0}
+  - {name: hall-to-cage_w3, position: [-240, 1660, 0], yaw: -2.56522, pitch: 0.0}
+  - {name: cage_w3-to-hall, position: [-592, 1604, 0], yaw: 0.57638, pitch: 0.0}
+  - {name: hall-to-cage_w4, position: [-240, 2236, 0], yaw: -2.56522, pitch: 0.0}
+  - {name: cage_w4-to-hall, position: [-592, 2180, 0], yaw: 0.57638, pitch: 0.0}
+  - {name: entry-to-feed, position: [240, -887, 0], yaw: 0.42964, pitch: 0.0}
+  - {name: feed-to-entry, position: [592, -841, 0], yaw: -2.71196, pitch: 0.0}
+  - {name: entry-to-hall, position: [28, -784, 0], yaw: 2.10787, pitch: 0.0}
+  - {name: hall-to-entry, position: [-28, -432, 0], yaw: -1.03373, pitch: 0.0}
+  - {name: entry-to-stair, position: [-521, -784, 0], yaw: 2.00043, pitch: 0.0}
+  - {name: stair-to-entry, position: [-567, -432, 64], yaw: -1.14116, pitch: -0.31928}
+  - {name: hall-to-pen, position: [28, 2416, 0], yaw: 2.14717, pitch: 0.0}
+  - {name: pen-to-hall, position: [-28, 2768, 0], yaw: -0.99442, pitch: 0.0}
+  - {name: stair-to-walk_w, position: [-521, -48, 224], yaw: 2.00043, pitch: 0.31928}
+  - {name: walk_w-to-stair, position: [-567, 304, 288], yaw: -1.14116, pitch: 0.0}
+  - {name: walk_e-to-hall, position: [597, 1372, 288], yaw: -2.47376, pitch: 0.0}
+  - {name: hall-to-walk_e, position: [171, 1316, 0], yaw: 0.66783, pitch: 0.81528}
+  - {name: walk_e-to-quarters, position: [528, 365, 288], yaw: 0.36473, pitch: 0.0}
+  - {name: quarters-to-walk_e, position: [880, 403, 288], yaw: -2.77686, pitch: 0.0}
+  - {name: walk_w-to-hall, position: [-597, 1316, 288], yaw: 0.66783, pitch: 0.0}
+  - {name: hall-to-walk_w, position: [-171, 1372, 0], yaw: -2.47376, pitch: 0.81528}
+  - {name: jaw-crossing, position: [70, 2110, 0], yaw: 1.28568, pitch: 0.3922}
+  - {name: gallery-floor, position: [-522, 2190, 288], yaw: 1.03373, pitch: -0.52702}
+  - {name: feed-trough, position: [975, -996, 0], yaw: -3.10682, pitch: -0.62488}
+  - {name: hall-wall-band, position: [150, 1310, 0], yaw: -0.10647, pitch: -0.18753}
+  - {name: mouth-return, position: [-130, -909, 0], yaw: -1.68207, pitch: -0.03884}
+  - {name: return-close, position: [-144, -851, 0], yaw: -1.5708, pitch: -0.07221}
+  - {name: return-left, position: [-24, -856, 0], yaw: -2.05168, pitch: -0.06544}
+  - {name: return-right, position: [-264, -856, 0], yaw: -1.08991, pitch: -0.06544}
+  # Clear random guards from these architectural views; the placed kennel pack stays on the map.
+  - {name: iris-from-entry, position: [160, -862, 0], yaw: -0.00833, pitch: -0.04996, commands: ['lua for i=10,95 do if evt.SetMapActorPosition(i,0,1680,0) then evt.SetActorImmobile(i,true) end end']}
+  - {name: iris-from-store, position: [680, -915, 0], yaw: 2.95822, pitch: -0.04645}
+  - {name: chest-trough-skull, position: [531, -936, 0], yaw: -0.05234, pitch: -0.04613}
+  - {name: skull-and-trough, position: [660, -752, 0], yaw: -0.46923, pitch: -0.02498}
+  - {name: keeper-kennel, position: [230, 2830, 0], yaw: 2.45182, pitch: 0.00466}
+  - {name: kennel-and-boss, position: [248, 3085, 0], yaw: 2.69819, pitch: 0.01181}
+  - {name: gate-to-cages, position: [28, -784, 0], yaw: 1.71269, pitch: -0.01515}

@@ -1,0 +1,128 @@
+# Lane K10: the eight wells and founts of design.py FONTS through Hesper.drinkFont (hesper_common.lua), with their
+# limits, on two characters (the drinker is the active one; the other must stay untouched).
+id: hesper.k10_fonts
+title: Hesper wells and founts give their effects within their limits
+world: mm6
+mode: faithful
+tags: [hesper, k10]
+steps:
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Drinker, class: Knight, level: 30, skills: [], equipment: {}}
+          - {name: Watcher, class: Cleric, level: 30, skills: [], equipment: {}}
+  - lua_event:
+      world_common: true
+      source: |
+        local function value(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do
+            local mid = (low + high) // 2
+            if IsAtLeast(var, mid) then low = mid else high = mid end
+          end
+          return low
+        end
+        local function stats(member)
+          local t = {}
+          for _, name in ipairs({"Might", "Intellect", "Personality", "Endurance", "Accuracy", "Speed", "Luck"}) do
+            t[name] = value(_G["Actual" .. name], member)
+          end
+          return t
+        end
+        local function setActive(member) evt.ForPlayer(member) end
+        -- The drinker is party member 0 (active).
+        assert(evt.GetCurrentPlayerIndex() == 0, "member 0 should be active")
+        for _, stat in ipairs({BaseMight, BaseIntellect, BasePersonality, BaseEndurance, BaseAccuracy, BaseSpeed, BaseLuck}) do
+          evt.ForPlayer(Players.All); SetValue(stat, 60)
+        end
+        local watcher = stats(1)
+
+        -- Ember Font: the whole party healed and cured of Weak, once a day.
+        local full0, full1 = value(CurrentHealth, 0), value(CurrentHealth, 1)
+        evt.ForPlayer(Players.All); SubtractValue(CurrentHealth, 20); SetValue(Weak, 0)
+        assert(Hesper.drinkFont("ember_font", nil))
+        assert(value(CurrentHealth, 0) == full0 and value(CurrentHealth, 1) == full1, "Ember Font heals the party")
+        evt.ForPlayer(0); assert(not IsAtLeast(Weak, 1), "Ember Font cures Weak")
+        evt.ForPlayer(Players.All); SubtractValue(CurrentHealth, 20)
+        assert(not Hesper.drinkFont("ember_font", nil), "Ember Font is once a day")
+        assert(value(CurrentHealth, 0) == full0 - 20, "a refused drink heals nothing")
+
+        -- Well of Fury: +40 Might/Speed/Accuracy, -40 Intellect/Personality until rest; once a day per character.
+        local before = stats(0)
+        assert(Hesper.drinkFont("fury", nil))
+        local after = stats(0)
+        for _, name in ipairs({"Might", "Speed", "Accuracy"}) do
+          assert(after[name] == before[name] + 40, "Fury +40 " .. name .. ": " .. before[name] .. " -> " .. after[name])
+        end
+        for _, name in ipairs({"Intellect", "Personality"}) do
+          assert(after[name] == before[name] - 40, "Fury -40 " .. name .. ": " .. before[name] .. " -> " .. after[name])
+        end
+        assert(not Hesper.drinkFont("fury", nil), "Fury is once a day per character")
+        evt.AdvanceGameMinutes(1440)
+        assert(Hesper.drinkFont("fury", nil), "Fury again the next day")
+        assert(stats(0).Might == before.Might + 80, "a second day's Fury stacks until rest")
+        evt.RestAndHealParty()
+        local rested = stats(0)
+        for _, name in ipairs({"Might", "Speed", "Accuracy", "Intellect", "Personality"}) do
+          assert(rested[name] == before[name], "rest ends Fury's " .. name)
+        end
+
+        -- Brood Well: +5 Endurance permanent and Diseased; once per character.
+        local endurance = value(BaseEndurance, 0)
+        assert(Hesper.drinkFont("brood", nil))
+        assert(value(BaseEndurance, 0) == endurance + 5, "Brood Well +5 Endurance")
+        evt.ForPlayer(0); assert(IsAtLeast(DiseasedGreen, 1), "Brood Well diseases")
+        evt.ForPlayer(0); SubtractValue(DiseasedGreen, 0)
+        evt.AdvanceGameMinutes(1440)
+        assert(not Hesper.drinkFont("brood", nil), "Brood Well is once per character")
+
+        -- Font of the Hive Mind: +40 skill points, ages 5 years; once per character.
+        local points, age = value(SkillPoints, 0), value(Age, 0)
+        assert(Hesper.drinkFont("hive_mind", nil))
+        assert(value(SkillPoints, 0) == points + 40, "Hive Mind +40 skill points")
+        assert(value(Age, 0) == age + 5, "Hive Mind ages 5 years: " .. age .. " -> " .. value(Age, 0))
+        assert(not Hesper.drinkFont("hive_mind", nil), "Hive Mind is once per character")
+
+        -- Furnace Well: +20 fire resistance permanent, half the current hit points; once per character.
+        evt.ForPlayer(Players.All); AddValue(CurrentHealth, 100000)
+        local fire, health = value(FireResistance, 0), value(CurrentHealth, 0)
+        assert(Hesper.drinkFont("furnace", nil))
+        assert(value(FireResistance, 0) == fire + 20, "Furnace +20 fire resistance")
+        assert(value(CurrentHealth, 0) == health - health // 2, "Furnace burns half the hit points")
+        assert(not Hesper.drinkFont("furnace", nil), "Furnace is once per character")
+
+        -- Queen's Spring: +10 to one stat or Insane; once per character.
+        local base = 0
+        for _, stat in ipairs({BaseMight, BaseIntellect, BasePersonality, BaseEndurance, BaseAccuracy, BaseSpeed, BaseLuck}) do
+          base = base + value(stat, 0)
+        end
+        assert(Hesper.drinkFont("queen", nil))
+        local base2 = 0
+        for _, stat in ipairs({BaseMight, BaseIntellect, BasePersonality, BaseEndurance, BaseAccuracy, BaseSpeed, BaseLuck}) do
+          base2 = base2 + value(stat, 0)
+        end
+        evt.ForPlayer(0)
+        assert((base2 == base + 10) ~= IsAtLeast(Insane, 1), "Queen's Spring: +10 to one stat or Insane, not both")
+        assert(not Hesper.drinkFont("queen", nil), "Queen's Spring is once per character")
+
+        -- Ember Skin Font: the LavaWalk party buff for 30 minutes (lane KI, tests/ki_lava_walk.yml); once a day.
+        assert(Hesper.drinkFont("ember_skin", nil))
+        assert(not Hesper.drinkFont("ember_skin", nil), "Ember Skin is once a day")
+
+        -- The watcher (member 1) drank nothing: only the Ember Font's heal and the rest touched it.
+        local now = stats(1)
+        for name, v in pairs(watcher) do assert(now[name] == v, "the watcher's " .. name .. " changed") end
+        evt.ForPlayer(1); assert(not IsAtLeast(DiseasedGreen, 1) and not IsAtLeast(Insane, 1), "the watcher is well")
+  - save_game: k10_fonts
+  - load_game: k10_fonts
+  - lua_event:
+      world_common: true
+      source: |
+        -- The limits survive a save: once-per-character bits and the day marks.
+        assert(not Hesper.drinkFont("brood", nil) and not Hesper.drinkFont("hive_mind", nil), "once bits are saved")
+        assert(not Hesper.drinkFont("ember_skin", nil), "the day mark is saved")
+        evt.SetMapVar("k10_fonts_done", 1)
+  - assert: {state_dump_named_map_var: {name: k10_fonts_done, value: 1}}

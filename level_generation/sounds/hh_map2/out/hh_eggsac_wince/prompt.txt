@@ -1,0 +1,6 @@
+A taut fleshy membrane is struck: a short dull wet thud and a squelch. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 0.6
+loop: false
+variants: 1

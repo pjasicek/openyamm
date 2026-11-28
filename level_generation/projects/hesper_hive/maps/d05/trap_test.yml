@@ -1,0 +1,63 @@
+id: hesper_hive.d05.trap_test
+title: No monster stays trapped in the Hall's sunken features or stranded on its pedestals
+world: mm6
+mode: faithful
+# Lane FN (2026-11-28, the user's HS_2: "the mobs are very often getting stuck in the fountains"): Brood Spawn
+# chasing the party across the Pool Crossing stepped over the Black Ichor Pool's kerb and could not climb out.
+# Monsters are summoned beyond the pool and inside it, lured across it and then away from it; none may be left in
+# it. The same for the Archive's ichor channels. Then the chapels' guards: Greed's and Pride's fight on the floor,
+# Wrath's Pyre-Magogs shoot from their pedestals. tests/floor_traps.py is the static check of every map.
+steps:
+  - new_game_flow: {start_map: hh_d05.blv}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 1}
+
+  # The Black Ichor Pool (centre -4944 4640, kerb radius 328).
+  - set_pose: {map: hh_d05.blv, x: -4420, y: 4640, z: -768, yaw: 3.141593, pitch: 0}
+  - clear_hostiles: {radius: 2500}
+  - console: {line: actor spawn 10080 4 -4944 4640 -784, expect_contains: "spawned"}
+  - console: {line: actor spawn 10082 3 -5440 4640 -768, expect_contains: "spawned"}
+  - console: {line: actor spawn 10081 3 -5440 4400 -768, expect_contains: "spawned"}
+  - advance_runtime: {seconds: 6}
+  # Away east into the Chapel of Hunger: everything follows the party out of the crossing.
+  - set_pose: {map: hh_d05.blv, x: -4200, y: 4250, z: -768, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 18}
+  - console: {line: actor remaining, expect_contains: "slain"}
+  - assert: {actor_count: {near: [-4944, 4640, 330], max: 0}}
+  - assert: {actor_count: {monster_id: 10080, near: [-4200, 4250, 900], min: 3}}
+  - clear_hostiles: {radius: 2500}
+
+  # The Archive's channels (32 deep): monsters summoned in both, the party at the lectern's west end.
+  - set_pose: {map: hh_d05.blv, x: 1000, y: 9170, z: 0, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 3000}
+  - console: {line: actor spawn 10080 3 1200 8956 -32, expect_contains: "spawned"}
+  - console: {line: actor spawn 10080 3 1200 9384 -32, expect_contains: "spawned"}
+  - advance_runtime: {seconds: 3}
+  - set_pose: {map: hh_d05.blv, x: 100, y: 9170, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 12}
+  - console: {line: actor remaining, expect_contains: "slain"}
+  - assert: {actor_count: {near: [1200, 8956, 100], max: 0}}
+  - assert: {actor_count: {near: [1200, 9384, 100], max: 0}}
+  - clear_hostiles: {radius: 3000}
+
+  # The Chapel of Greed, where the user stood: its two Brood Stalkers (actors 12, 13) come for the party.
+  - console: {line: arena trace on, expect_contains: ""}
+  - set_pose: {map: hh_d05.blv, x: 6494, y: 5542, z: 0, yaw: -0.377, pitch: 0}
+  - advance_runtime: {seconds: 10}
+  - console: {line: actor remaining, expect_contains: "slain"}
+  - assert: {ai_trace: {actor_index: 12, decision: attack_melee, target: party, min_count: 1}}
+  - assert: {ai_trace: {actor_index: 13, decision: attack_melee, target: party, min_count: 1}}
+  - clear_hostiles: {radius: 1500}
+
+  # The Chapel of Pride (at 384): its two Drudges (actors 18, 19) come for the party.
+  - set_pose: {map: hh_d05.blv, x: 4736, y: 250, z: 384, yaw: 1.570796, pitch: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {ai_trace: {actor_index: 18, decision: attack_melee, target: party, min_count: 1}}
+  - assert: {ai_trace: {actor_index: 19, decision: attack_melee, target: party, min_count: 1}}
+  - clear_hostiles: {radius: 1500}
+
+  # The Chapel of Wrath: the Pyre-Magogs stay on their pedestals and shoot.
+  - set_pose: {map: hh_d05.blv, x: -3856, y: 500, z: 0, yaw: 1.570796, pitch: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {ai_trace: {actor_index: 20, decision: attack_ranged, target: party, min_count: 1}}
+  - assert: {ai_trace: {actor_index: 21, decision: attack_ranged, target: party, min_count: 1}}

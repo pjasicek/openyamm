@@ -1,0 +1,441 @@
+# Written by maps/kreegfall/tools/gen_playtests.py from gen.py and the installed scene; do not edit.
+id: hesper.kreegfall.encounter
+title: 'Kreegfall: Beachhead, a pod, a vent, an egg cluster, Raze Ashgate, the Creep beacon, Ashjaw'
+world: mm6
+mode: faithful
+steps:
+- new_game_flow:
+    start_map: hh_kreegfall.odm
+- setup_shortcut:
+    kind: immortal
+    value: true
+- advance_runtime:
+    seconds: 1.0
+- assert:
+    map: hh_kreegfall.odm
+    party_position:
+      x: -23552
+      y: -20480
+      radius: 256
+- assert:
+    actor_count:
+      min: 257
+- note: 'Beachhead: two Kreegan Troopers on Gate Mesa (group 1)'
+- assert:
+    actor_visible:
+      actor_index: 0
+      dead: false
+      hidden: false
+- assert:
+    actor_visible:
+      actor_index: 1
+      dead: false
+      hidden: false
+- damage_actor:
+    actor_index: 0
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 1
+    amount: 100000
+    skip_dead: true
+- advance_runtime:
+    seconds: 1
+- assert:
+    qbit_set:
+    - 120001
+    - 120050
+- note: Pod 1 burns (QBit 120101); the Lantern counts 1 of 12
+- damage_actor:
+    actor_index: 226
+    amount: 100000
+- advance_runtime:
+    seconds: 1
+- assert:
+    qbit_set:
+    - 120101
+    qbit_clear:
+    - 120006
+- note: Imp vent 1 spits six Cinderlings when the party comes near
+- set_pose:
+    map: hh_kreegfall.odm
+    x: -10496
+    y: -11264
+    z: 1464
+    yaw: 3.1416
+    pitch: 0
+- advance_runtime:
+    seconds: 6
+- assert:
+    actor_count:
+      min: 266
+- clear_hostiles:
+    radius: 3000
+- note: Egg cluster 1 hatches four Brood as the party passes
+- set_pose:
+    map: hh_kreegfall.odm
+    x: 13312
+    y: 17818
+    z: 1032
+    yaw: 1.5708
+    pitch: 0
+- advance_runtime:
+    seconds: 5
+- assert:
+    actor_count:
+      min: 270
+- clear_hostiles:
+    radius: 3000
+- note: 'Raze Ashgate: every defender (group 43) and the four brood tents'
+- damage_actor:
+    actor_index: 15
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 16
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 17
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 18
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 19
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 20
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 21
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 22
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 23
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 24
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 25
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 26
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 27
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 28
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 29
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 30
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 31
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 32
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 33
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 34
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 35
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 36
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 37
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 38
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 39
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 40
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 41
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 42
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 43
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 44
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 45
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 46
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 47
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 48
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 49
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 50
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 51
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 52
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 53
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 54
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 55
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 56
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 57
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 58
+    amount: 100000
+    skip_dead: true
+- advance_runtime:
+    seconds: 1
+- assert:
+    qbit_clear:
+    - 120007
+- set_pose:
+    map: hh_kreegfall.odm
+    x: -3584
+    y: -4659
+    z: 1160
+    yaw: 1.5708
+    pitch: -0.12
+- advance_runtime:
+    seconds: 0.4
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.5
+- clear_hostiles:
+    radius: 2500
+- set_pose:
+    map: hh_kreegfall.odm
+    x: 0
+    y: -4659
+    z: 1160
+    yaw: 1.5708
+    pitch: -0.12
+- advance_runtime:
+    seconds: 0.4
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.5
+- clear_hostiles:
+    radius: 2500
+- set_pose:
+    map: hh_kreegfall.odm
+    x: -4864
+    y: -9267
+    z: 1160
+    yaw: 1.5708
+    pitch: -0.12
+- advance_runtime:
+    seconds: 0.4
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.5
+- clear_hostiles:
+    radius: 2500
+- set_pose:
+    map: hh_kreegfall.odm
+    x: -768
+    y: -10291
+    z: 1160
+    yaw: 1.5708
+    pitch: -0.12
+- advance_runtime:
+    seconds: 0.4
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.5
+- clear_hostiles:
+    radius: 2500
+- advance_runtime:
+    seconds: 6
+- assert:
+    qbit_set:
+    - 120007
+- note: Ashgate's first cask opens after the raze (+4 Might to the active member)
+- set_pose:
+    map: hh_kreegfall.odm
+    x: -6656
+    y: -10445
+    z: 1160
+    yaw: -1.5708
+    pitch: -0.12
+- advance_runtime:
+    seconds: 0.4
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.5
+- note: The Creep beacon stays dark until its creep (group 44) is gone
+- set_pose:
+    map: hh_kreegfall.odm
+    x: 13312
+    y: 6758
+    z: 936
+    yaw: 1.5708
+    pitch: -0.12
+- advance_runtime:
+    seconds: 0.4
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.5
+- assert:
+    qbit_clear:
+    - 120052
+- damage_actor:
+    actor_index: 219
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 220
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 221
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 222
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 223
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 224
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 225
+    amount: 100000
+    skip_dead: true
+- advance_runtime:
+    seconds: 1
+- set_pose:
+    map: hh_kreegfall.odm
+    x: 13312
+    y: 6758
+    z: 936
+    yaw: 1.5708
+    pitch: -0.12
+- advance_runtime:
+    seconds: 0.4
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.5
+- assert:
+    qbit_set:
+    - 120052
+- note: Ashjaw comes out at night in Glassfall
+- assert:
+    actor_visible:
+      actor_index: 238
+      hidden: true
+- console:
+    line: time set 21:05
+- advance_runtime:
+    seconds: 2
+- assert:
+    actor_visible:
+      actor_index: 238
+      hidden: false
+      dead: false
+- damage_actor:
+    actor_index: 238
+    amount: 100000
+- advance_runtime:
+    seconds: 1
+- assert:
+    qbit_set:
+    - 120023

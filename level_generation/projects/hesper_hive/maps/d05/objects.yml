@@ -1,0 +1,1360 @@
+format: 0
+start:
+  room: room:entry
+  at: [0, -1980]
+  facing: n
+doors:
+  - id: door:relic
+    opening: open:apse_reliquary
+    speed: 100
+  - id: door:w_archive
+    opening: open:sanctum_archive
+    kind: slide_up
+    leaves: 2
+    speed: 128
+    surface: {texture: hh_iris, size: [256, 256], fit: true}
+  - id: door:w_cell
+    opening: open:penitents_cell
+    kind: slide_up
+    speed: 128
+  - id: door:w_cell2
+    opening: open:penitents_cell2
+    kind: slide_up
+    speed: 128
+  - id: door:w_first
+    opening: open:cat_n_first_eaten
+    surface: {texture: hh_chitpan, size: [256, 256], scale: 0.99306, offset: [170, 172], anchor: world}
+    secret: true
+    tile: true
+  - id: door:w_flag
+    opening: open:penitents_flagellants
+    surface: {texture: hh_basblk, size: [256, 256], scale: 0.97222, offset: [249, 132], anchor: world}
+    secret: true
+    tile: true
+  - id: door:w_sanctum_e
+    opening: open:sanctum_harvest_walk
+    kind: slide_up
+    speed: 128
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+  - id: door:w_sanctum_w
+    opening: open:sanctum_west_door
+    kind: slide_up
+    speed: 128
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+  - id: door:w_vault
+    opening: open:trophy_trophy_vault
+    surface: {texture: hh_chitpan, size: [256, 256], offset: [0, 48], anchor: world}
+    secret: true
+    tile: true
+movers:
+  - id: mover:pyre_gate
+    room: room:nave
+    at: [0, 3524]
+    size: [768, 48]
+    height: 1088
+    travel: [0, 0, -1104]
+    speed: 192
+    surface: {texture: hh_chitpan, size: [256, 256]}
+    top_surface: {texture: hh_horn, size: [128, 256]}
+    end_surface: {texture: hh_chitgir, size: [256, 64]}
+    notes: "The Pyre Gate: sinks when the four pyres burn."
+plates:
+  - id: plate:court_e
+    room: room:court
+    outline: [[5424, 4480], [5536, 4480], [5536, 6080], [5424, 6080]]
+  - id: plate:court_n
+    room: room:court
+    outline: [[3680, 6112], [5536, 6112], [5536, 6224], [3680, 6224]]
+  - id: plate:court_s
+    room: room:court
+    outline: [[3808, 4336], [5408, 4336], [5408, 4432], [3808, 4432]]
+  - id: plate:court_w
+    room: room:court
+    outline: [[3680, 4480], [3792, 4480], [3792, 6080], [3680, 6080]]
+  - id: plate:sanctum
+    room: room:sanctum
+    outline: [[-224, 6880], [224, 6880], [224, 7040], [-224, 7040]]
+  - id: plate:tar_1
+    room: room:bone_pit
+    outline: [[-3152, 4136], [-2768, 4136], [-2768, 4880], [-3152, 4880]]
+  - id: plate:tar_2
+    room: room:bone_pit
+    outline: [[-3152, 4880], [-3056, 4880], [-3056, 5328], [-3152, 5328]]
+  - id: plate:tar_3
+    room: room:bone_pit
+    outline: [[-3040, 5232], [-2768, 5232], [-2768, 5328], [-3040, 5328]]
+  - id: plate:tar_4
+    room: room:bone_pit
+    outline: [[-2832, 4880], [-2768, 4880], [-2768, 5216], [-2832, 5216]]
+sounds:
+  - {id: sound:ward, room: room:altar, at: [0, 4336], floor_height: 192, height: 278, sound: hesper/hh_amb_ward.wav, radius: 5200, inner_radius: 700, volume: 0.64}
+lights:
+  - id: light:archive_1
+    room: room:archive
+    at: [240, 9170]
+    height: 60
+    radius: 500
+    color: [110, 170, 255]
+    pulse: {intensity: [0.7, 1], frequency: 0.35}
+  - id: light:archive_2
+    room: room:archive
+    at: [880, 9170]
+    height: 60
+    radius: 500
+    color: [110, 170, 255]
+    pulse: {intensity: [0.7, 1], frequency: 0.39999999999999997}
+  - id: light:archive_3
+    room: room:archive
+    at: [1520, 9170]
+    height: 60
+    radius: 500
+    color: [110, 170, 255]
+    pulse: {intensity: [0.7, 1], frequency: 0.44999999999999996}
+  - id: light:archive_4
+    room: room:archive
+    at: [2048, 9170]
+    height: 120
+    radius: 600
+    color: [110, 170, 255]
+    pulse: {intensity: [0.7, 1], frequency: 0.5}
+  - id: light:cradle_1
+    room: room:sanctum
+    at: [560, 8300]
+    height: 140
+    radius: 500
+    color: [110, 170, 255]
+    pulse: {intensity: [0.7, 1], frequency: 0.5}
+  - id: light:cradle_2
+    room: room:sanctum
+    at: [-560, 8300]
+    height: 140
+    radius: 500
+    color: [110, 170, 255]
+    pulse: {intensity: [0.7, 1], frequency: 0.5}
+  - id: light:cradle_3
+    room: room:sanctum
+    at: [-560, 7360]
+    height: 140
+    radius: 500
+    color: [110, 170, 255]
+    pulse: {intensity: [0.7, 1], frequency: 0.5}
+  - id: light:cradle_4
+    room: room:sanctum
+    at: [560, 7360]
+    height: 140
+    radius: 500
+    color: [110, 170, 255]
+    pulse: {intensity: [0.7, 1], frequency: 0.5}
+  - id: light:dais
+    room: room:sanctum
+    at: [0, 8400]
+    height: 24
+    radius: 900
+    color: [255, 70, 30]
+    pulse: {intensity: [0.6, 1], frequency: 0.3}
+  - id: light:ember_greed
+    room: room:greed
+    at: [7312, 5216]
+    height: 174
+    radius: 700
+    color: [230, 80, 30]
+    pulse: {intensity: [0.6, 0.9], frequency: 0.2}
+  - id: light:ember_hunger
+    room: room:hunger
+    at: [-4000, 4640]
+    height: 174
+    radius: 700
+    color: [230, 80, 30]
+    pulse: {intensity: [0.6, 0.9], frequency: 0.2}
+  - id: light:ember_pride
+    room: room:pride
+    at: [4736, 1136]
+    height: 174
+    radius: 700
+    color: [230, 80, 30]
+    pulse: {intensity: [0.6, 0.9], frequency: 0.2}
+  - id: light:ember_wrath
+    room: room:wrath
+    at: [-3856, 1392]
+    height: 174
+    radius: 700
+    color: [230, 80, 30]
+    pulse: {intensity: [0.6, 0.9], frequency: 0.2}
+  - id: light:nursery_1
+    room: room:nursery
+    at: [4300, 3000]
+    height: 90
+    radius: 500
+    color: [110, 255, 70]
+  - id: light:nursery_2
+    room: room:nursery
+    at: [4920, 3000]
+    height: 90
+    radius: 500
+    color: [110, 255, 70]
+  - id: light:pool
+    room: room:black_pool
+    at: [-4944, 4640]
+    height: 32
+    radius: 700
+    color: [120, 200, 60]
+    pulse: {intensity: [0.6, 1], frequency: 0.15}
+  - id: light:pyre_greed
+    room: room:greed
+    at: [7312, 5216]
+    height: 264
+    radius: 1000
+    color: [255, 120, 40]
+    pulse: {intensity: [0.75, 1], frequency: 0.4}
+    on: false
+  - id: light:pyre_hunger
+    room: room:hunger
+    at: [-4000, 4640]
+    height: 264
+    radius: 1000
+    color: [255, 120, 40]
+    pulse: {intensity: [0.75, 1], frequency: 0.4}
+    on: false
+  - id: light:pyre_pride
+    room: room:pride
+    at: [4736, 1136]
+    height: 264
+    radius: 1000
+    color: [255, 120, 40]
+    pulse: {intensity: [0.75, 1], frequency: 0.4}
+    on: false
+  - id: light:pyre_wrath
+    room: room:wrath
+    at: [-3856, 1392]
+    height: 264
+    radius: 1000
+    color: [255, 120, 40]
+    pulse: {intensity: [0.75, 1], frequency: 0.4}
+    on: false
+  - id: light:runnel_e
+    room: room:altar
+    at: [320, 4688]
+    height: 236
+    radius: 520
+    color: [235, 70, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.2}
+  - id: light:runnel_w
+    room: room:altar
+    at: [-320, 4688]
+    height: 236
+    radius: 520
+    color: [235, 70, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.2}
+  - id: light:seep_east
+    room: room:east_landing
+    at: [1380, 4688]
+    height: 200
+    radius: 1200
+    color: [235, 70, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.15}
+  - id: light:seep_west
+    room: room:west_landing
+    at: [-1380, 4688]
+    height: 200
+    radius: 1200
+    color: [235, 70, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.15}
+  - id: light:ward
+    room: room:altar
+    at: [0, 4336]
+    height: 284
+    radius: 270
+    color: [150, 18, 10]
+    pulse: {intensity: [0.3, 0.7], frequency: 0.68}
+chests:
+  - id: chest:choir
+    room: room:west_north_2
+    at: [-909, 3340]
+    decoration: hh_spoils_cage
+    facing: 180
+    treasure_level: 6
+    random_items: 3
+    gold: 4800
+  - id: chest:ossuary
+    room: room:east_south_0
+    at: [880, 440]
+    decoration: hh_spoils_cage
+    facing: 0
+    treasure_level: 6
+    random_items: 3
+    gold: 800
+  - id: chest:relic
+    room: room:reliquary
+    at: [0, 5776]
+    decoration: hh_spoils_cage
+    facing: 180
+    treasure_level: 6
+    random_items: 3
+    gold: 8000
+  - id: chest:sacristy
+    room: room:west_north_0
+    at: [-880, 3090]
+    decoration: hh_spoils_cage
+    facing: 180
+    treasure_level: 6
+    random_items: 3
+    gold: 2200
+  - id: chest:w_archive_e
+    room: room:archive
+    at: [1700, 9070]
+    decoration: hh_war_coffer
+    facing: 90
+    treasure_level: 6
+    random_items: 3
+  - id: chest:w_archive_w
+    room: room:archive
+    at: [1700, 9270]
+    decoration: hh_war_coffer
+    facing: 270
+    treasure_level: 6
+    random_items: 3
+  - id: chest:w_ash
+    room: room:ash_crypt
+    at: [-4560, 2510]
+    decoration: hh_hoard_gizzard
+    facing: 180
+    treasure_level: 5
+    random_items: 2
+  - id: chest:w_cell
+    room: room:cell
+    at: [-4820, -1100]
+    decoration: hh_hoard_gizzard
+    facing: 0
+    treasure_level: 5
+    random_items: 2
+  - id: chest:w_first
+    room: room:first_eaten
+    at: [-2980, 7180]
+    decoration: hh_hoard_gizzard
+    facing: 0
+    treasure_level: 6
+    random_items: 3
+  - id: chest:w_flag
+    room: room:flagellants
+    at: [-4800, -430]
+    decoration: hh_hoard_gizzard
+    facing: 90
+    treasure_level: 6
+    random_items: 3
+    gold: 3000
+  - id: chest:w_greed
+    room: room:greed
+    at: [7400, 4730]
+    decoration: hh_war_coffer
+    facing: 90
+    treasure_level: 6
+    random_items: 3
+  - id: chest:w_hunger
+    room: room:hunger
+    at: [-4240, 3420]
+    decoration: hh_war_coffer
+    facing: 0
+    treasure_level: 6
+    random_items: 3
+  - id: chest:w_nursery
+    room: room:nursery
+    at: [5020, 3600]
+    decoration: hh_hoard_gizzard
+    facing: 180
+    treasure_level: 5
+    random_items: 2
+  - id: chest:w_pit
+    room: room:bone_pit
+    at: [-2900, 4970]
+    decoration: hh_hoard_gizzard
+    facing: 0
+    treasure_level: 6
+    random_items: 3
+  - id: chest:w_pride
+    room: room:pride
+    at: [4260, 1220]
+    decoration: hh_war_coffer
+    facing: 0
+    treasure_level: 6
+    random_items: 3
+  - id: chest:w_trophy
+    room: room:trophy
+    at: [5280, -1700]
+    decoration: hh_war_coffer
+    facing: 180
+    treasure_level: 6
+    random_items: 3
+  - id: chest:w_vault
+    room: room:trophy_vault
+    at: [5960, -1260]
+    decoration: hh_hoard_gizzard
+    facing: 180
+    treasure_level: 6
+    random_items: 3
+    gold: 4000
+  - id: chest:w_wrath
+    room: room:wrath
+    at: [-4350, 1480]
+    decoration: hh_war_coffer
+    facing: 0
+    treasure_level: 6
+    random_items: 3
+spawns:
+  - id: spawn:apse
+    room: room:apse
+    offset: [300, 0]
+    slot: 1
+  - id: spawn:door_guards
+    room: room:narthex
+    offset: [-610, 64]
+    slot: 2
+  - id: spawn:east_0
+    room: room:east_south_0
+    offset: [0, -300]
+    slot: 2
+  - id: spawn:east_1
+    room: room:east_north_1
+    offset: [0, -300]
+    slot: 1
+  - id: spawn:east_2
+    room: room:east_south_2
+    offset: [0, -300]
+    slot: 1
+  - id: spawn:procession
+    room: room:procession
+    offset: [128, 80]
+    slot: 2
+  - id: spawn:w_ambe
+    room: room:amb_e
+    at: [2100, -1216]
+    slot: 2
+  - id: spawn:w_ambw
+    room: room:amb_w
+    at: [-2100, -1216]
+    slot: 2
+  - id: spawn:w_ante_1
+    room: room:antechamber
+    at: [-400, 6600]
+    slot: 2
+  - id: spawn:w_ante_2
+    room: room:antechamber
+    at: [400, 6600]
+    slot: 2
+  - id: spawn:w_ash
+    room: room:ash_crypt
+    at: [-4800, 2200]
+    slot: 3
+  - id: spawn:w_bridge
+    room: room:altar
+    at: [0, 4688]
+    floor_height: 384
+    slot: 1
+  - id: spawn:w_cate
+    room: room:cat_e
+    at: [-2240, 4700]
+    slot: 3
+  - id: spawn:w_catn_1
+    room: room:cat_n
+    at: [-5000, 6432]
+    slot: 3
+  - id: spawn:w_catn_2
+    room: room:cat_n
+    at: [-2800, 6432]
+    slot: 3
+  - id: spawn:w_cats
+    room: room:cat_s
+    at: [-3800, 2848]
+    slot: 3
+  - id: spawn:w_catw
+    room: room:cat_w
+    at: [-5792, 3800]
+    slot: 3
+  - id: spawn:w_cell2
+    room: room:cell2
+    at: [-4704, -1728]
+    slot: 3
+  - id: spawn:w_court_1
+    room: room:court
+    at: [4100, 5280]
+    slot: 3
+  - id: spawn:w_court_2
+    room: room:court
+    at: [5120, 5280]
+    slot: 3
+  - id: spawn:w_hwalk
+    room: room:harvest_walk
+    at: [2400, 7808]
+    slot: 2
+  - id: spawn:w_loft_e
+    room: room:south_loft
+    at: [560, -260]
+    slot: 1
+  - id: spawn:w_loft_w
+    room: room:south_loft
+    at: [-560, -260]
+    slot: 1
+  - id: spawn:w_nursery
+    room: room:nursery
+    at: [4608, 3300]
+    slot: 3
+  - id: spawn:w_oute_1
+    room: room:outer_e
+    at: [1632, 1600]
+    slot: 1
+  - id: spawn:w_oute_2
+    room: room:outer_e
+    at: [1632, 3700]
+    slot: 1
+  - id: spawn:w_outw_1
+    room: room:outer_w
+    at: [-1632, 1600]
+    slot: 1
+  - id: spawn:w_outw_2
+    room: room:outer_w
+    at: [-1632, 3700]
+    slot: 1
+  - id: spawn:w_pen_1
+    room: room:penitents
+    at: [-3500, -1300]
+    slot: 2
+  - id: spawn:w_pen_2
+    room: room:penitents
+    at: [-4100, -500]
+    slot: 2
+  - id: spawn:w_pen_3
+    room: room:penitents
+    at: [-3760, 0]
+    slot: 1
+  - id: spawn:w_prg
+    room: room:pride_gallery
+    at: [3000, 682]
+    slot: 1
+  - id: spawn:w_trophy_1
+    room: room:trophy
+    at: [4500, -1200]
+    slot: 2
+  - id: spawn:w_trophy_2
+    room: room:trophy
+    at: [5000, -800]
+    slot: 2
+  - id: spawn:w_trophy_3
+    room: room:trophy
+    at: [4736, -300]
+    slot: 1
+  - id: spawn:w_walke
+    room: room:walk_e
+    at: [5920, 5200]
+    slot: 3
+  - id: spawn:w_walkn
+    room: room:walk_n
+    at: [5000, 6592]
+    slot: 3
+  - id: spawn:w_walks
+    room: room:walk_s
+    at: [4200, 3968]
+    slot: 3
+  - id: spawn:w_walkw
+    room: room:walk_w
+    at: [3296, 5200]
+    slot: 3
+  - id: spawn:west_0
+    room: room:west_north_0
+    offset: [0, -300]
+    slot: 2
+  - id: spawn:west_1
+    room: room:west_south_1
+    offset: [0, -300]
+    slot: 1
+  - id: spawn:west_2
+    room: room:west_north_2
+    offset: [0, -300]
+    slot: 1
+monsters:
+  - id: monster:pyre
+    room: room:altar
+    monster: HH High Pyre
+    at: [0, 3926]
+    facing: s
+    hostile: true
+    group: 50
+    name: The High Pyre
+    immobile: true
+  - id: monster:w_egg_1
+    room: room:court
+    monster: HH Egg Cluster A
+    at: [3970, 4650]
+    hostile: true
+    group: 61
+  - id: monster:w_egg_2
+    room: room:court
+    monster: HH Egg Cluster A
+    at: [4220, 4880]
+    hostile: true
+    group: 62
+  - id: monster:w_egg_3
+    room: room:court
+    monster: HH Egg Cluster A
+    at: [5000, 4650]
+    hostile: true
+    group: 63
+  - id: monster:w_egg_4
+    room: room:court
+    monster: HH Egg Cluster A
+    at: [5250, 4880]
+    hostile: true
+    group: 64
+  - id: monster:w_egg_5
+    room: room:court
+    monster: HH Egg Cluster A
+    at: [3970, 5900]
+    hostile: true
+    group: 65
+  - id: monster:w_egg_6
+    room: room:court
+    monster: HH Egg Cluster A
+    at: [5250, 5900]
+    hostile: true
+    group: 66
+  - id: monster:w_gloamer_n1
+    room: room:cat_n
+    monster: HH Gloamer A
+    at: [-4400, 6432]
+    hostile: true
+    group: 56
+  - id: monster:w_gloamer_n2
+    room: room:cat_n
+    monster: HH Gloamer A
+    at: [-2000, 6432]
+    hostile: true
+    group: 56
+  - id: monster:w_gloamer_s1
+    room: room:cat_s
+    monster: HH Gloamer A
+    at: [-4600, 2848]
+    hostile: true
+    group: 57
+  - id: monster:w_gloamer_s2
+    room: room:cat_s
+    monster: HH Gloamer A
+    at: [-4400, 2760]
+    hostile: true
+    group: 57
+  - id: monster:w_gloamer_s3
+    room: room:cat_s
+    monster: HH Gloamer A
+    at: [-4400, 2940]
+    hostile: true
+    group: 57
+  - id: monster:w_guard_greed_1
+    room: room:greed
+    monster: HH Brood C
+    at: [6810, 4896]
+    facing: w
+    hostile: true
+    group: 54
+  - id: monster:w_guard_greed_2
+    room: room:greed
+    monster: HH Brood C
+    at: [6810, 5536]
+    facing: w
+    hostile: true
+    group: 54
+  - id: monster:w_guard_hunger_1
+    room: room:hunger
+    monster: HH Gloamer A
+    at: [-4200, 4200]
+    facing: s
+    hostile: true
+    group: 53
+  - id: monster:w_guard_hunger_2
+    room: room:hunger
+    monster: HH Gloamer A
+    at: [-3800, 4200]
+    facing: s
+    hostile: true
+    group: 53
+  - id: monster:w_guard_hunger_3
+    room: room:hunger
+    monster: HH Gloamer A
+    at: [-4200, 5080]
+    facing: s
+    hostile: true
+    group: 53
+  - id: monster:w_guard_hunger_4
+    room: room:hunger
+    monster: HH Gloamer A
+    at: [-3800, 5080]
+    facing: s
+    hostile: true
+    group: 53
+  - id: monster:w_guard_pride_1
+    room: room:pride
+    monster: HH Kreegan A
+    at: [4416, 634]
+    facing: s
+    hostile: true
+    group: 52
+  - id: monster:w_guard_pride_2
+    room: room:pride
+    monster: HH Kreegan A
+    at: [5056, 634]
+    facing: s
+    hostile: true
+    group: 52
+  - id: monster:w_guard_wrath_1
+    room: room:wrath
+    monster: HH Pyre-Gog B
+    at: [-4176, 1040]
+    facing: s
+    hostile: true
+    group: 51
+    immobile: true
+  - id: monster:w_guard_wrath_2
+    room: room:wrath
+    monster: HH Pyre-Gog B
+    at: [-3536, 1040]
+    facing: s
+    hostile: true
+    group: 51
+    immobile: true
+  - id: monster:w_harvester
+    room: room:sanctum
+    monster: HH Sin-Harvester
+    at: [0, 8400]
+    facing: s
+    hostile: true
+    group: 80
+    name: The Sin-Harvester
+    leash: 900
+  - id: monster:w_keeper_greed
+    room: room:greed
+    monster: HH Brood D
+    at: [6812, 5216]
+    facing: w
+    hostile: true
+    group: 54
+    name: Keeper of Greed
+  - id: monster:w_keeper_hunger
+    room: room:hunger
+    monster: HH Gloamer C
+    at: [-4000, 4310]
+    facing: n
+    hostile: true
+    group: 53
+    name: Keeper of Hunger
+  - id: monster:w_keeper_pride
+    room: room:pride
+    monster: HH Kreegan C
+    at: [4736, 806]
+    facing: s
+    hostile: true
+    group: 52
+    name: Keeper of Pride
+  - id: monster:w_keeper_wrath
+    room: room:wrath
+    monster: HH Pyre-Gog C
+    at: [-3856, 1062]
+    facing: s
+    hostile: true
+    group: 51
+    name: Keeper of Wrath
+  - id: monster:w_mother
+    room: room:court
+    monster: HH Brood Mother
+    at: [4608, 5800]
+    facing: s
+    hostile: true
+    group: 60
+  - id: monster:w_nursery_egg_1
+    room: room:nursery
+    monster: HH Egg Cluster A
+    at: [4300, 3000]
+    hostile: true
+    group: 67
+  - id: monster:w_nursery_egg_2
+    room: room:nursery
+    monster: HH Egg Cluster A
+    at: [4920, 3000]
+    hostile: true
+    group: 68
+  - id: monster:w_pit_1
+    room: room:bone_pit
+    monster: HH Gloamer B
+    at: [-3060, 4400]
+    hostile: true
+    group: 55
+    hidden: true
+  - id: monster:w_pit_2
+    room: room:bone_pit
+    monster: HH Gloamer B
+    at: [-2900, 4700]
+    hostile: true
+    group: 55
+    hidden: true
+  - id: monster:w_pit_3
+    room: room:bone_pit
+    monster: HH Gloamer B
+    at: [-3060, 5300]
+    hostile: true
+    group: 55
+    hidden: true
+decorations:
+  - id: deco:cage
+    room: room:altar
+    decoration: hh_ward_cage
+    at: [0, 4336]
+    height: 400
+    hangs: true
+  - id: deco:fire_e0
+    room: room:nave
+    decoration: hh_horn_fire_bowl
+    at: [428, 274]
+  - id: deco:fire_e1
+    room: room:nave
+    decoration: hh_horn_fire_bowl
+    at: [428, 1138]
+  - id: deco:fire_e2
+    room: room:nave
+    decoration: hh_horn_fire_bowl
+    at: [428, 2002]
+  - id: deco:fire_e3
+    room: room:nave
+    decoration: hh_horn_fire_bowl
+    at: [428, 2866]
+  - id: deco:fire_w0
+    room: room:nave
+    decoration: hh_horn_fire_bowl
+    at: [-428, 274]
+  - id: deco:fire_w1
+    room: room:nave
+    decoration: hh_horn_fire_bowl
+    at: [-428, 1138]
+  - id: deco:fire_w2
+    room: room:nave
+    decoration: hh_horn_fire_bowl
+    at: [-428, 2002]
+  - id: deco:fire_w3
+    room: room:nave
+    decoration: hh_horn_fire_bowl
+    at: [-428, 2866]
+  - id: deco:heart
+    room: room:altar
+    decoration: hh_ward_heart
+    at: [0, 4336]
+    height: 192
+    hangs: true
+  - id: deco:pyre_altar_ne
+    room: room:altar
+    decoration: hh_horn_fire_bowl
+    at: [470, 4440]
+  - id: deco:pyre_altar_nw
+    room: room:altar
+    decoration: hh_horn_fire_bowl
+    at: [-470, 4440]
+  - id: deco:pyre_altar_se
+    room: room:altar
+    decoration: hh_horn_fire_bowl
+    at: [470, 4000]
+  - id: deco:pyre_altar_sw
+    room: room:altar
+    decoration: hh_horn_fire_bowl
+    at: [-470, 4000]
+  - id: deco:pyre_apse_e
+    room: room:apse
+    decoration: hh_horn_fire_bowl
+    at: [470, 5250]
+  - id: deco:pyre_apse_w
+    room: room:apse
+    decoration: hh_horn_fire_bowl
+    at: [-470, 5250]
+  - id: deco:pyre_ash
+    room: room:west_north_0
+    decoration: hh_horn_fire_bowl
+    at: [-920, 2672]
+  - id: deco:pyre_cells
+    room: room:east_north_0
+    decoration: hh_horn_fire_bowl
+    at: [920, 2672]
+  - id: deco:pyre_door_e
+    room: room:narthex
+    decoration: hh_horn_fire_bowl
+    at: [330, -1060]
+  - id: deco:pyre_door_w
+    room: room:narthex
+    decoration: hh_horn_fire_bowl
+    at: [-330, -1060]
+  - id: deco:pyre_embers
+    room: room:west_south_0
+    decoration: hh_horn_fire_bowl
+    at: [-920, 880]
+  - id: deco:pyre_fire_gallery
+    room: room:west_north_1
+    decoration: hh_horn_fire_bowl
+    at: [-910, 2672]
+  - id: deco:pyre_gate_e
+    room: room:entry
+    decoration: hh_horn_fire_bowl
+    at: [170, -1700]
+  - id: deco:pyre_gate_w
+    room: room:entry
+    decoration: hh_horn_fire_bowl
+    at: [-170, -1700]
+  - id: deco:pyre_high_gallery
+    room: room:east_north_2
+    decoration: hh_horn_fire_bowl
+    at: [910, 2672]
+  - id: deco:pyre_lower_choir
+    room: room:west_south_1
+    decoration: hh_horn_fire_bowl
+    at: [-910, 880]
+  - id: deco:pyre_narthex_e
+    room: room:narthex
+    decoration: hh_horn_fire_bowl
+    at: [940, -1380]
+  - id: deco:pyre_narthex_w
+    room: room:narthex
+    decoration: hh_horn_fire_bowl
+    at: [-940, -1380]
+  - id: deco:pyre_offering
+    room: room:east_north_1
+    decoration: hh_horn_fire_bowl
+    at: [910, 2672]
+  - id: deco:pyre_ossuary
+    room: room:east_south_0
+    decoration: hh_horn_fire_bowl
+    at: [920, 880]
+  - id: deco:pyre_procession_e
+    room: room:procession
+    decoration: hh_horn_fire_bowl
+    at: [340, -480]
+  - id: deco:pyre_procession_w
+    room: room:procession
+    decoration: hh_horn_fire_bowl
+    at: [-340, -480]
+  - id: deco:pyre_pyre_gallery
+    room: room:west_north_2
+    decoration: hh_horn_fire_bowl
+    at: [-910, 2672]
+  - id: deco:pyre_relic_e
+    room: room:reliquary
+    decoration: hh_horn_fire_bowl
+    at: [220, 5880]
+  - id: deco:pyre_relic_w
+    room: room:reliquary
+    decoration: hh_horn_fire_bowl
+    at: [-220, 5880]
+  - id: deco:pyre_upper_choir
+    room: room:west_south_2
+    decoration: hh_horn_fire_bowl
+    at: [-910, 880]
+  - id: deco:pyre_upper_watch
+    room: room:east_south_2
+    decoration: hh_horn_fire_bowl
+    at: [910, 880]
+  - id: deco:pyre_watch
+    room: room:east_south_1
+    decoration: hh_horn_fire_bowl
+    at: [910, 880]
+  - id: deco:w_cask_archive
+    room: room:archive
+    decoration: hh_ichor_cask_accuracy
+    at: [2100, 9040]
+  - id: deco:w_cask_cell
+    room: room:cell
+    decoration: hh_ichor_cask_might
+    at: [-4820, -1330]
+  - id: deco:w_cask_court
+    room: room:court
+    decoration: hh_ichor_cask_luck
+    at: [4608, 5500]
+  - id: deco:w_cask_first
+    room: room:first_eaten
+    decoration: hh_ichor_cask_intellect
+    at: [-2520, 7180]
+  - id: deco:w_cask_flag
+    room: room:flagellants
+    decoration: hh_ichor_cask_speed
+    at: [-4820, -140]
+  - id: deco:w_cask_pit
+    room: room:bone_pit
+    decoration: hh_ichor_cask_endurance
+    at: [-2990, 5150]
+  - id: deco:w_cask_pride
+    room: room:pride
+    decoration: hh_ichor_cask_personality
+    at: [5200, 1200]
+  - id: deco:w_cask_vault
+    room: room:trophy_vault
+    decoration: hh_ichor_cask_accuracy
+    at: [5960, -920]
+  - id: deco:w_cradle_1
+    room: room:sanctum
+    decoration: hh_ancient_console
+    at: [560, 8300]
+    facing: 180
+    notes: "TODO(K6): the Ancient implant cradle with its captive husk."
+  - id: deco:w_cradle_2
+    room: room:sanctum
+    decoration: hh_ancient_console
+    at: [-560, 8300]
+    facing: 0
+    notes: "TODO(K6): the Ancient implant cradle with its captive husk."
+  - id: deco:w_cradle_3
+    room: room:sanctum
+    decoration: hh_ancient_console
+    at: [-560, 7360]
+    facing: 0
+    notes: "TODO(K6): the Ancient implant cradle with its captive husk."
+  - id: deco:w_cradle_4
+    room: room:sanctum
+    decoration: hh_ancient_console
+    at: [560, 7360]
+    facing: 180
+    notes: "TODO(K6): the Ancient implant cradle with its captive husk."
+  - id: deco:w_fire_ambe_1
+    room: room:amb_e
+    decoration: hh_horn_fire_bowl
+    at: [1600, -1130]
+  - id: deco:w_fire_ambe_2
+    room: room:amb_e
+    decoration: hh_horn_fire_bowl
+    at: [2600, -1300]
+  - id: deco:w_fire_ambw_1
+    room: room:amb_w
+    decoration: hh_horn_fire_bowl
+    at: [-2600, -1300]
+  - id: deco:w_fire_ambw_2
+    room: room:amb_w
+    decoration: hh_horn_fire_bowl
+    at: [-1600, -1130]
+  - id: deco:w_fire_ante_e
+    room: room:antechamber
+    decoration: hh_horn_fire_bowl
+    at: [660, 6400]
+  - id: deco:w_fire_ante_w
+    room: room:antechamber
+    decoration: hh_horn_fire_bowl
+    at: [-660, 6400]
+  - id: deco:w_fire_ash
+    room: room:ash_crypt
+    decoration: hh_horn_fire_bowl
+    at: [-5020, 2080]
+  - id: deco:w_fire_cate_1
+    room: room:cat_e
+    decoration: hh_horn_fire_bowl
+    at: [-2100, 3700]
+  - id: deco:w_fire_cate_2
+    room: room:cat_e
+    decoration: hh_horn_fire_bowl
+    at: [-2100, 5700]
+  - id: deco:w_fire_catn_1
+    room: room:cat_n
+    decoration: hh_horn_fire_bowl
+    at: [-5500, 6290]
+  - id: deco:w_fire_catn_2
+    room: room:cat_n
+    decoration: hh_horn_fire_bowl
+    at: [-4600, 6580]
+  - id: deco:w_fire_catn_3
+    room: room:cat_n
+    decoration: hh_horn_fire_bowl
+    at: [-3300, 6290]
+  - id: deco:w_fire_catn_4
+    room: room:cat_n
+    decoration: hh_horn_fire_bowl
+    at: [-2200, 6580]
+  - id: deco:w_fire_cats_1
+    room: room:cat_s
+    decoration: hh_horn_fire_bowl
+    at: [-5300, 2700]
+  - id: deco:w_fire_cats_2
+    room: room:cat_s
+    decoration: hh_horn_fire_bowl
+    at: [-2900, 2990]
+  - id: deco:w_fire_catw_1
+    room: room:cat_w
+    decoration: hh_horn_fire_bowl
+    at: [-5930, 3300]
+  - id: deco:w_fire_catw_2
+    room: room:cat_w
+    decoration: hh_horn_fire_bowl
+    at: [-5930, 5600]
+  - id: deco:w_fire_court_1
+    room: room:court
+    decoration: hh_horn_fire_bowl
+    at: [4352, 5280]
+  - id: deco:w_fire_court_2
+    room: room:court
+    decoration: hh_horn_fire_bowl
+    at: [4864, 5280]
+  - id: deco:w_fire_court_3
+    room: room:court
+    decoration: hh_horn_fire_bowl
+    at: [4608, 4600]
+  - id: deco:w_fire_court_4
+    room: room:court
+    decoration: hh_horn_fire_bowl
+    at: [4608, 5960]
+  - id: deco:w_fire_dais_e
+    room: room:sanctum
+    decoration: hh_horn_fire_bowl
+    at: [470, 8640]
+  - id: deco:w_fire_dais_w
+    room: room:sanctum
+    decoration: hh_horn_fire_bowl
+    at: [-470, 8640]
+  - id: deco:w_fire_greed_dn
+    room: room:greed
+    decoration: hh_horn_fire_bowl
+    at: [7160, 5672]
+  - id: deco:w_fire_greed_ds
+    room: room:greed
+    decoration: hh_horn_fire_bowl
+    at: [7160, 4760]
+  - id: deco:w_fire_greed_n
+    room: room:greed
+    decoration: hh_horn_fire_bowl
+    at: [6320, 5670]
+  - id: deco:w_fire_greed_s
+    room: room:greed
+    decoration: hh_horn_fire_bowl
+    at: [6320, 4760]
+  - id: deco:w_fire_hunger_e
+    room: room:hunger
+    decoration: hh_horn_fire_bowl
+    at: [-3780, 6060]
+  - id: deco:w_fire_hunger_w
+    room: room:hunger
+    decoration: hh_horn_fire_bowl
+    at: [-4220, 6060]
+  - id: deco:w_fire_hwalk_1
+    room: room:harvest_walk
+    decoration: hh_horn_fire_bowl
+    at: [1500, 7700]
+  - id: deco:w_fire_hwalk_2
+    room: room:harvest_walk
+    decoration: hh_horn_fire_bowl
+    at: [3000, 7920]
+  - id: deco:w_fire_hwalk_3
+    room: room:harvest_walk
+    decoration: hh_horn_fire_bowl
+    at: [4020, 7200]
+  - id: deco:w_fire_landing_e
+    room: room:east_landing
+    decoration: hh_horn_fire_bowl
+    at: [1300, 4790]
+  - id: deco:w_fire_landing_w
+    room: room:west_landing
+    decoration: hh_horn_fire_bowl
+    at: [-1300, 4790]
+  - id: deco:w_fire_loft_e
+    room: room:south_loft
+    decoration: hh_horn_fire_bowl
+    at: [900, -380]
+  - id: deco:w_fire_loft_w
+    room: room:south_loft
+    decoration: hh_horn_fire_bowl
+    at: [-900, -380]
+  - id: deco:w_fire_oute_1
+    room: room:outer_e
+    decoration: hh_horn_fire_bowl
+    at: [1740, 1000]
+  - id: deco:w_fire_oute_2
+    room: room:outer_e
+    decoration: hh_horn_fire_bowl
+    at: [1740, 2500]
+  - id: deco:w_fire_oute_3
+    room: room:outer_e
+    decoration: hh_horn_fire_bowl
+    at: [1530, 4100]
+  - id: deco:w_fire_outw_1
+    room: room:outer_w
+    decoration: hh_horn_fire_bowl
+    at: [-1530, 1000]
+  - id: deco:w_fire_outw_2
+    room: room:outer_w
+    decoration: hh_horn_fire_bowl
+    at: [-1740, 2500]
+  - id: deco:w_fire_outw_3
+    room: room:outer_w
+    decoration: hh_horn_fire_bowl
+    at: [-1740, 4100]
+  - id: deco:w_fire_pen_1
+    room: room:penitents
+    decoration: hh_horn_fire_bowl
+    at: [-3760, -1700]
+  - id: deco:w_fire_pen_2
+    room: room:penitents
+    decoration: hh_horn_fire_bowl
+    at: [-3760, -1000]
+  - id: deco:w_fire_pen_3
+    room: room:penitents
+    decoration: hh_horn_fire_bowl
+    at: [-3760, -300]
+  - id: deco:w_fire_pen_4
+    room: room:penitents
+    decoration: hh_horn_fire_bowl
+    at: [-4380, 130]
+  - id: deco:w_fire_pit
+    room: room:bone_pit
+    decoration: hh_horn_fire_bowl
+    at: [-2560, 5240]
+  - id: deco:w_fire_pit_2
+    room: room:bone_pit
+    decoration: hh_horn_fire_bowl
+    at: [-2560, 4300]
+  - id: deco:w_fire_pool_1
+    room: room:black_pool
+    decoration: hh_horn_fire_bowl
+    at: [-5440, 4290]
+  - id: deco:w_fire_pool_2
+    room: room:black_pool
+    decoration: hh_horn_fire_bowl
+    at: [-4450, 4990]
+  - id: deco:w_fire_prg_1
+    room: room:pride_gallery
+    decoration: hh_horn_fire_bowl
+    at: [2400, 600]
+  - id: deco:w_fire_prg_2
+    room: room:pride_gallery
+    decoration: hh_horn_fire_bowl
+    at: [3600, 770]
+  - id: deco:w_fire_pride_de
+    room: room:pride
+    decoration: hh_horn_fire_bowl
+    at: [5172, 984]
+  - id: deco:w_fire_pride_dw
+    room: room:pride
+    decoration: hh_horn_fire_bowl
+    at: [4300, 984]
+  - id: deco:w_fire_pride_e
+    room: room:pride
+    decoration: hh_horn_fire_bowl
+    at: [4990, 140]
+  - id: deco:w_fire_pride_w
+    room: room:pride
+    decoration: hh_horn_fire_bowl
+    at: [4480, 140]
+  - id: deco:w_fire_sanctum_se
+    room: room:sanctum
+    decoration: hh_horn_fire_bowl
+    at: [300, 7000]
+  - id: deco:w_fire_sanctum_sw
+    room: room:sanctum
+    decoration: hh_horn_fire_bowl
+    at: [-300, 7000]
+  - id: deco:w_fire_trophy_1
+    room: room:trophy
+    decoration: hh_horn_fire_bowl
+    at: [4300, -1600]
+  - id: deco:w_fire_trophy_2
+    room: room:trophy
+    decoration: hh_horn_fire_bowl
+    at: [5170, -1600]
+  - id: deco:w_fire_trophy_3
+    room: room:trophy
+    decoration: hh_horn_fire_bowl
+    at: [4300, -500]
+  - id: deco:w_fire_trophy_4
+    room: room:trophy
+    decoration: hh_horn_fire_bowl
+    at: [5170, -500]
+  - id: deco:w_fire_walke
+    room: room:walk_e
+    decoration: hh_horn_fire_bowl
+    at: [6100, 6760]
+  - id: deco:w_fire_walke_2
+    room: room:walk_e
+    decoration: hh_horn_fire_bowl
+    at: [6100, 3800]
+  - id: deco:w_fire_walkn
+    room: room:walk_n
+    decoration: hh_horn_fire_bowl
+    at: [5560, 6770]
+  - id: deco:w_fire_walkn_2
+    room: room:walk_n
+    decoration: hh_horn_fire_bowl
+    at: [4300, 6770]
+  - id: deco:w_fire_walks
+    room: room:walk_s
+    decoration: hh_horn_fire_bowl
+    at: [5560, 3790]
+  - id: deco:w_fire_walks_2
+    room: room:walk_s
+    decoration: hh_horn_fire_bowl
+    at: [4300, 3790]
+  - id: deco:w_fire_walkw
+    room: room:walk_w
+    decoration: hh_horn_fire_bowl
+    at: [3120, 3800]
+  - id: deco:w_fire_walkw_2
+    room: room:walk_w
+    decoration: hh_horn_fire_bowl
+    at: [3120, 6760]
+  - id: deco:w_fire_westdoor
+    room: room:west_door
+    decoration: hh_horn_fire_bowl
+    at: [-1500, 7700]
+  - id: deco:w_fire_wrath_de
+    room: room:wrath
+    decoration: hh_horn_fire_bowl
+    at: [-3412, 1240]
+  - id: deco:w_fire_wrath_dw
+    room: room:wrath
+    decoration: hh_horn_fire_bowl
+    at: [-4300, 1240]
+  - id: deco:w_fire_wrath_e
+    room: room:wrath
+    decoration: hh_horn_fire_bowl
+    at: [-3610, 400]
+  - id: deco:w_fire_wrath_w
+    room: room:wrath
+    decoration: hh_horn_fire_bowl
+    at: [-4100, 400]
+  - id: deco:w_fount
+    room: room:court
+    decoration: hh_hive_fount
+    at: [4608, 5280]
+  - id: deco:w_lectern
+    room: room:archive
+    decoration: hh_ancient_console
+    at: [2048, 9170]
+    facing: 180
+    notes: "TODO(K6): the lit cradle. Hesper.archiveTerminal() teaches Implants (K4/K10)."
+  - id: deco:w_pyre_greed
+    room: room:greed
+    decoration: hh_horn_fire_bowl
+    at: [7312, 5216]
+    hidden: true
+  - id: deco:w_pyre_hunger
+    room: room:hunger
+    decoration: hh_horn_fire_bowl
+    at: [-4000, 4640]
+    hidden: true
+  - id: deco:w_pyre_pride
+    room: room:pride
+    decoration: hh_horn_fire_bowl
+    at: [4736, 1136]
+    hidden: true
+  - id: deco:w_pyre_wrath
+    room: room:wrath
+    decoration: hh_horn_fire_bowl
+    at: [-3856, 1392]
+    hidden: true
+  - id: deco:x_pool_black
+    room: room:black_pool
+    decoration: hh_ichor_pool
+    at: [-5390, 4950]
+exits:
+  - id: exit:door
+    room: room:entry
+    wall: south
+    size: [256, 256]
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+    to: exit:cinder
+destructibles:
+  - {id: destructible:cradle_1, of: deco:w_cradle_1, hp: 600, material: metal, on_destroyed: evt:cradle_1}
+  - {id: destructible:cradle_2, of: deco:w_cradle_2, hp: 600, material: metal, on_destroyed: evt:cradle_2}
+  - {id: destructible:cradle_3, of: deco:w_cradle_3, hp: 600, material: metal, on_destroyed: evt:cradle_3}
+  - {id: destructible:cradle_4, of: deco:w_cradle_4, hp: 600, material: metal, on_destroyed: evt:cradle_4}
+  - {id: destructible:heart, of: deco:heart, hp: 800, material: glass, on_destroyed: evt:ward_broken, title: Ward Heart I, description: "While it beats, the High Pyre cannot be harmed.", wards: {group: 50}}

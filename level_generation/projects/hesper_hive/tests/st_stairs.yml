@@ -1,0 +1,96 @@
+# Lane ST (2026-11-27): the party walks up every staircase and entrance ramp of Kreegfall and Vharakesh with the
+# forward key alone (no jump), from the foot to the top. Outdoors the party climbs a riser lower than its collision
+# sphere's radius (37) at best, so these flights carry walking ramps (lanes/ST.md). Hostiles round each foot are
+# cleared first: a monster in a doorway stops the walk like a wall.
+id: hesper.st_stairs
+title: Hesper's outdoor stairs and entrance ramps are walked without jumping
+world: mm6
+mode: faithful
+tags: [hesper, st]
+steps:
+  - new_game_flow:
+      start_map: hh_kreegfall.odm
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1.0}
+  - note: {text: "The Hall of Sins (D05): from the causeway up twelve risers of 32 to the jaw door."}
+  - set_pose: {map: hh_kreegfall.odm, x: 384, y: 5700, z: 1420, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 3000}
+  - movement_segment:
+      input: forward
+      seconds: 6
+      actor_collision: false
+      actor_ai: false
+      start: {map: hh_kreegfall.odm, x: 384, y: 5700, z: 1420, yaw_degrees: 90, pitch: 0}
+      expect_stop: {map: hh_kreegfall.odm, x: 384, y: 7898, z: 1793, yaw_degrees: 90, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 120
+      tolerance_z: 24
+  - assert:
+      map: hh_kreegfall.odm
+      party_position: {x: 384, y: 7898, radius: 120, z_min: 1770}
+  - note: {text: "Gate Mesa: from the arrival up the platform's six tiers of 32 (the ring's open east side)."}
+  - set_pose: {map: hh_kreegfall.odm, x: -23400, y: -20480, z: 3600, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 3000}
+  - movement_segment:
+      input: forward
+      seconds: 2
+      actor_collision: false
+      actor_ai: false
+      start: {map: hh_kreegfall.odm, x: -23400, y: -20480, z: 3600, yaw_degrees: 180, pitch: 0}
+      expect_stop: {map: hh_kreegfall.odm, x: -24200, y: -20480, z: 3776, yaw_degrees: 180, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 600
+      tolerance_z: 200
+  - assert:
+      map: hh_kreegfall.odm
+      party_position: {x: -24832, y: -20480, radius: 720, z_min: 3760}
+  - note: {text: "The Derelict (D03): from the north-west up the rubble ramp into the breach, to the hatch."}
+  - set_pose: {map: hh_kreegfall.odm, x: 21581, y: -5570, z: 1070, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 3000}
+  - movement_segment:
+      input: forward
+      seconds: 3
+      actor_collision: false
+      actor_ai: false
+      start: {map: hh_kreegfall.odm, x: 21581, y: -5570, z: 1070, yaw_degrees: -35, pitch: 0}
+      expect_stop: {map: hh_kreegfall.odm, x: 22370, y: -6123, z: 1153, yaw_degrees: -35, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 160
+      tolerance_z: 24
+  - assert:
+      map: hh_kreegfall.odm
+      party_position: {x: 22400, y: -6144, radius: 160, z_min: 1140}
+  - note: {text: "The Ossuary of the Eaten (D07): up the skull's chin onto the jaw, between the fangs to the jaw door."}
+  - set_pose: {map: hh_kreegfall.odm, x: 9216, y: 23100, z: 1110, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 3000}
+  - movement_segment:
+      input: forward
+      seconds: 5
+      actor_collision: false
+      actor_ai: false
+      start: {map: hh_kreegfall.odm, x: 9216, y: 23100, z: 1110, yaw_degrees: 90, pitch: 0}
+      expect_stop: {map: hh_kreegfall.odm, x: 9216, y: 25050, z: 1137, yaw_degrees: 90, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 160
+      tolerance_z: 24
+  - assert:
+      map: hh_kreegfall.odm
+      party_position: {x: 9216, y: 25040, radius: 160, z_min: 1120}
+  - load_map: {map: hh_vharakesh.odm}
+  - advance_runtime: {seconds: 1.0}
+  - note: {text: "The Demon Gate (D11): up twelve risers of 32 to the dais and the vortex."}
+  - set_pose: {map: hh_vharakesh.odm, x: 3072, y: 18900, z: 1880, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 3000}
+  - movement_segment:
+      input: forward
+      seconds: 6
+      actor_collision: false
+      actor_ai: false
+      start: {map: hh_vharakesh.odm, x: 3072, y: 18900, z: 1880, yaw_degrees: 90, pitch: 0}
+      expect_stop: {map: hh_vharakesh.odm, x: 3072, y: 21500, z: 2200, yaw_degrees: 90, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 400
+      tolerance_z: 120
+  - assert:
+      map: hh_vharakesh.odm
+      party_position: {x: 3072, y: 21500, radius: 400, z_min: 2160}

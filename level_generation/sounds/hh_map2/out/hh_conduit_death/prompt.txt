@@ -1,0 +1,6 @@
+A thick flesh-sheathed power cable tears apart: wet ripping, a spray of sparks, the electric hum dying with a groan. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 2.0
+loop: false
+variants: 1

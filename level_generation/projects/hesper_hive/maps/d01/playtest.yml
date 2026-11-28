@@ -1,0 +1,115 @@
+id: hesper_hive.d01.walk
+title: Imp Crucible, arrival to the Crucible Mother's hoard
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: hh_d01.blv
+  - assert: {map: hh_d01.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - assert_mechanism: {id: 1, state: closed}
+
+  # Down the ramp into the warren, then over the bridge.
+  - walk_to: {x: 0, y: 2280, z: -192, radius: 128, timeout_seconds: 120, clear_hostiles: 1500}
+  - clear_hostiles: {radius: 2000}
+  - walk_to: {x: 0, y: 3200, z: -192, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: 0, y: 4560, z: -192, radius: 96, timeout_seconds: 90, clear_hostiles: 240}
+
+  # The crucible: the seal holds while the Mother lives; the vents pour Cinderlings.
+  - walk_to: {x: 0, y: 4900, z: -192, radius: 128, timeout_seconds: 60}
+  - assert: {actor_visible: {actor_index: 0, dead: false}}
+  - play_lua:
+      source: |
+        wait(1)
+        if mapvar(1) ~= 1 then error("entering the crucible did not set in_crucible") end
+        click(4); wait(1)
+        if door_state(1) ~= "closed" then error("the hoard seal opened with the Mother alive") end
+        log("seal: " .. status())
+  - advance_runtime: {seconds: 16}
+  - assert: {actor_count: {monster_id: 10030, near: [0, 5689, 1500], min: 3}}
+  - console: {line: destructible 1 state, expect_contains: standing}
+  - assert: {sprite_shown: [7, 8, 9], sprite_hidden: [4, 5, 6]}
+  # Leave the north vent at 1 HP, then hit its collision volume with a Fire Bolt.
+  - console: {line: destructible 1 damage 399}
+  - console: {line: projectile spell 2 0 6340 -144 0 6630 -144, expect_contains: Spell cast}
+  - advance_runtime: {seconds: 2}
+  - console: {line: destructible 1 state, expect_contains: broken}
+  - assert: {sprite_hidden: [7, 5, 6], sprite_shown: [4, 8, 9]}
+  - save_game: hh_one_vent_down
+  - load_game: hh_one_vent_down
+  - assert: {sprite_hidden: [7, 5, 6], sprite_shown: [4, 8, 9]}
+  - console: {line: destructible 2 destroy}
+  - console: {line: destructible 3 destroy}
+  - advance_runtime: {seconds: 1}
+  - console: {line: destructible 3 state, expect_contains: broken}
+  - assert: {sprite_hidden: [7, 8, 9], sprite_shown: [4, 5, 6]}
+  - clear_hostiles: {radius: 4000}
+  - advance_runtime: {seconds: 10}
+  - play_lua:
+      source: |
+        if door_state(1) ~= "open" then error("the hoard did not open after the Mother died: " .. door_state(1)) end
+
+  - assert: {qbit_set: [120002, 120031], actor_visible: {actor_index: 0, dead: true}}
+  # H-106: the four Embers lie in her corpse, nothing on the cursor; looting it gives them.
+  - play_lua:
+      source: |
+        assert(held() == 0 and item_count(11001) == 0, "the Embers wait in her corpse, not on the cursor")
+  - combat_loot: {actor_index: 0, item_id: 11001}
+  - play_lua:
+      source: |
+        stow()
+        assert(item_count(11001) == 4, "the Crucible Mother did not award four Embers")
+
+  # The hoard.
+  - walk_to: {x: 1350, y: 5689, z: -192, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(12)
+        if gold() <= g then error("the hoard chest held no gold") end
+        log("hoard looted: gold " .. gold())
+
+  # The secret Slag Cache behind the round pens' west niche (revision): the Speed cask and a gizzard.
+  - walk_to: {x: 0, y: 5000, z: -192, radius: 128, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: -1300, y: 5689, z: -192, radius: 96, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: -2200, y: 5689, z: -192, radius: 64, timeout_seconds: 60, clear_hostiles: 1500}
+  - play_lua:
+      source: |
+        if door_state(2) ~= "closed" then error("the slag cache's secret door is not shut: " .. door_state(2)) end
+        click(20); wait(2)
+        if door_state(2) ~= "open" then error("the slag cache's secret door did not open: " .. door_state(2)) end
+  - walk_to: {x: -2550, y: 5689, z: -192, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(19)
+        if gold() <= g then error("the slag cache's gizzard held no gold") end
+        click(18); wait(1)
+  - lua_event:
+      world_common: true
+      source: |
+        assert(Hesper.caskDrunk(11), "the Speed cask in the slag cache was not drunk")
+
+  # The second island in the cooling pits: over the stepping stone to the Might cask.
+  - walk_to: {x: -1300, y: 5689, z: -192, radius: 128, timeout_seconds: 60}
+  - walk_to: {x: 0, y: 5000, z: -192, radius: 128, timeout_seconds: 90}
+  - walk_to: {x: 0, y: 4560, z: -192, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: 0, y: 3200, z: -192, radius: 96, timeout_seconds: 90}
+  - walk_to: {x: -700, y: 2280, z: -192, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: -1300, y: 2280, z: -192, radius: 64, timeout_seconds: 60}
+  - walk_to: {x: -1436, y: 2504, z: -192, radius: 48, timeout_seconds: 30}
+  - walk_to: {x: -1436, y: 2690, z: -192, radius: 64, timeout_seconds: 30}
+  - play_lua:
+      source: |
+        click(17); wait(1)
+  - lua_event:
+      world_common: true
+      source: |
+        assert(Hesper.caskDrunk(10), "the Might cask on the second island was not drunk")
+  - walk_to: {x: -1436, y: 2504, z: -192, radius: 48, timeout_seconds: 30}
+  - walk_to: {x: -1300, y: 2280, z: -192, radius: 64, timeout_seconds: 30}
+  - walk_to: {x: 0, y: 2280, z: -192, radius: 96, timeout_seconds: 60}
+
+  # Back to the arrival.
+  - walk_to: {x: 0, y: -150, z: 0, radius: 128, timeout_seconds: 180, clear_hostiles: 1500}
+  - assert: {party_position: {x: 0, y: -150, radius: 300, z_min: -16, z_max: 64}}

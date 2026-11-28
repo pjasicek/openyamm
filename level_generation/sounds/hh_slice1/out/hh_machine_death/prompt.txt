@@ -1,0 +1,6 @@
+A failing metallic sentinel slumps with a grinding gear, a brief circuit sputter and a last wet sigh. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 1

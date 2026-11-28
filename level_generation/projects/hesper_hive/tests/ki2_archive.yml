@@ -1,0 +1,120 @@
+# Lane KI2 (DECISIONS H-91, concept/implants_ui/REDESIGN_20261126.md): the Archive of the Eaten's lectern
+# (Hesper.archiveTerminal) teaches every member Implants 1 at Normal, once, and its first use hands out the four Archive
+# implants: Neural Loom 11405, Berserker's Seed 11409, Kreegan Heart 11403, Mana Gland 11404. Implants 1 opens all six
+# sockets (before, a socket is closed). The Lantern (Hesper.lanternImplants) returns its informational line and teaches
+# nothing; the mastery APIs (evt.MasteryRequiredLevel, evt.PartyMemberHasEffectFlag) are gone. All of it survives a
+# save and load.
+id: hesper.ki2_archive
+title: The Archive teaches Implants 1 and gives four implants; the Lantern only talks
+world: mm6
+mode: faithful
+tags: [hesper, ki2]
+steps:
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Grafted, class: Knight, level: 20, skills: [], equipment: {}}
+          - {name: Plain, class: Cleric, level: 20, skills: [], equipment: {}}
+  # Without the skill every socket is closed.
+  - grant_item: {item_id: 11400, member_index: 0}
+  - fit_implant: {item_id: 11400, member_index: 0, socket: dermal, expect: socket_closed}
+  - play_lua:
+      source: |
+        status()
+        for _, id in ipairs({11405, 11409, 11403, 11404}) do
+          assert(item_count(id) == 0, "no Archive implant yet: " .. id)
+        end
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.MasteryRequiredLevel == nil, "no Implants masteries: evt.MasteryRequiredLevel is gone")
+        assert(evt.PartyMemberHasEffectFlag == nil, "evt.PartyMemberHasEffectFlag is gone")
+        for member = 0, 1 do
+          assert(evt.GetPlayerSkill(member, "Implants") == 0, "nobody knows Implants yet: " .. member)
+        end
+        -- The Lantern before the Archive: it points there and teaches nothing.
+        local line = Hesper.lanternImplants()
+        assert(type(line) == "string" and line:find("Archive of the Eaten", 1, true), "the Lantern points at the Archive: " .. tostring(line))
+        for member = 0, 1 do
+          assert(evt.GetPlayerSkill(member, "Implants") == 0, "the Lantern teaches nothing: " .. member)
+        end
+        assert(Hesper.archiveTerminal() == 2, "both members learn Implants")
+        for member = 0, 1 do
+          local level, mastery = evt.GetPlayerSkill(member, "Implants")
+          assert(level == 1 and mastery == 1, "Implants 1 Normal for member " .. member .. ": " .. level .. " / " .. mastery)
+        end
+        assert(Hesper.archiveTerminal() == 0, "the lectern teaches once")
+        assert(evt.GetGlobalVar("hh_archive_open", 0) == 1, "the Archive is open")
+  - play_lua:
+      source: |
+        local lines = status()
+        log("KI2 archive status: " .. lines)
+        assert(lines:find("(Implants learned.)", 1, true), "the lectern's line: " .. lines)
+        assert(lines:find("nothing more to teach", 1, true), "the second use: " .. lines)
+  # A headless lua_event queues evt.GiveItem's items for the UI, which never takes them (KI granted them by hand too):
+  # check the four keys the lectern hands out, then grant them.
+  - lua_event:
+      world_common: true
+      source: |
+        local expected = {11405, 11409, 11403, 11404}
+        assert(#Hesper.ARCHIVE_IMPLANTS == 4, "four Archive implants")
+        for index, key in ipairs(Hesper.ARCHIVE_IMPLANTS) do
+          assert(HesperData.items[key] == expected[index], "Archive implant " .. key .. ": " .. tostring(HesperData.items[key]))
+        end
+  - grant_item: {item_id: 11405, member_index: 0}
+  - grant_item: {item_id: 11409, member_index: 0}
+  - grant_item: {item_id: 11403, member_index: 0}
+  - grant_item: {item_id: 11404, member_index: 0}
+  - lua_event:
+      world_common: true
+      source: |
+        -- The Lantern now names the active member's level and still teaches nothing.
+        local active = evt.GetCurrentPlayerIndex()
+        local line = Hesper.lanternImplants()
+        assert(line:find("No one teaches grafts", 1, true) and line:find("(Implants 1.)", 1, true),
+          "the Lantern's line at Implants 1: " .. line)
+        for member = 0, 1 do
+          local level, mastery = evt.GetPlayerSkill(member, "Implants")
+          assert(level == 1 and mastery == 1, "the Lantern changes no skill: " .. member .. " " .. level .. " / " .. mastery)
+        end
+        for member = 0, 1 do evt.SetPlayerSkill(member, "Implants", 4, 1) end
+        line = Hesper.lanternImplants()
+        assert(line:find("(Implants 4.)", 1, true), "the Lantern's line at Implants 4: " .. line)
+        for member = 0, 1 do
+          local level, mastery = evt.GetPlayerSkill(member, "Implants")
+          assert(level == 4 and mastery == 1, "still Implants 4 Normal: " .. member .. " " .. level .. " / " .. mastery)
+        end
+        assert(active == evt.GetCurrentPlayerIndex(), "the active member did not change")
+        evt.SetPlayerSkill(1, "Implants", 1, 1)
+  # Implants 1 opens every socket: the dermal one that was closed, and one implant of each Archive kind.
+  - fit_implant: {item_id: 11400, member_index: 0, socket: dermal}
+  - fit_implant: {item_id: 11405, member_index: 0, socket: cranial}
+  - fit_implant: {item_id: 11403, member_index: 0, socket: cardiac}
+  - fit_implant: {item_id: 11409, member_index: 1, socket: cranial}
+  - fit_implant: {item_id: 11404, member_index: 1, socket: dermal, expect: wrong_socket}
+  - fit_implant: {item_id: 11404, member_index: 1, socket: cardiac}
+  - grant_item: {item_id: 11408, member_index: 1}
+  - fit_implant: {item_id: 11408, member_index: 1, socket: neural}
+  - grant_item: {item_id: 11406, member_index: 1}
+  - fit_implant: {item_id: 11406, member_index: 1, socket: spinal}
+  - grant_item: {item_id: 11407, member_index: 1}
+  - fit_implant: {item_id: 11407, member_index: 1, socket: optic}
+  - grant_item: {item_id: 11411, member_index: 1}
+  - fit_implant: {item_id: 11411, member_index: 1, socket: dermal}
+  - assert: {implants_shown: {member_index: 1, value: true}}
+  - save_game: {name: ki2_archive}
+  - load_game: {name: ki2_archive}
+  - lua_event:
+      world_common: true
+      source: |
+        local level, mastery = evt.GetPlayerSkill(0, "Implants")
+        assert(level == 4 and mastery == 1, "Implants 4 Normal after a load")
+        assert(evt.GetPlayerSkill(1, "Implants") == 1, "the second member keeps Implants 1")
+        assert(evt.GetGlobalVar("hh_archive_open", 0) == 1, "the Archive stays open")
+        assert(Hesper.archiveTerminal() == 0, "the lectern has nothing more after a load")
+        -- Fitted implants keep their sockets (kills 0, stage I).
+        for _, socket in ipairs({"cranial", "cardiac", "neural", "spinal", "optic", "dermal"}) do
+          local kills, stage = evt.ImplantKills(1, socket)
+          assert(stage == 1, "member 1's " .. socket .. " implant after a load: " .. kills .. " / " .. stage)
+        end

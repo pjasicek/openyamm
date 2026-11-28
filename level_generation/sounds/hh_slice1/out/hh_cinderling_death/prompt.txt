@@ -1,0 +1,6 @@
+A tiny imp squeals once and its wings crumple into ash with a fizz. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 1

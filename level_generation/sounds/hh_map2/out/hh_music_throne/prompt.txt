@@ -1,0 +1,6 @@
+The descent into the deepest chamber of an alien hive, toward its queen. A slow deep heartbeat drum, a dark organ-like drone of bowed metal and breath, the crooked low reed theme of the hive slowed and lowered, ominous whispers of high glassy harmonics. Dread building but steady, with room for combat. Original instrumental game score, already in progress at both ends, suitable for a continuous loop. Even dynamics with no intro, finale, speech or vocals. Loop back at full level.
+
+kind: music
+duration: 100
+loop: true
+variants: 1

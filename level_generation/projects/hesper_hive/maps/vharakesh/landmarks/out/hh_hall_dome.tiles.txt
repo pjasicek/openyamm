@@ -1,0 +1,2 @@
+hh_hall_dome.glb: {'tiled_rect': 25, 'tiled_free': 48, 'pictures': 1, 'trim_ends': 4}
+partial tiles / cut pictures: 0

@@ -1,0 +1,374 @@
+format: 0
+start:
+  room: room:mouth
+  offset: [0, -200]
+  facing: n
+doors:
+  - id: door:hoard
+    opening: open:crucible_hoard
+    speed: 64
+    notes: "Living chitin: opens when the Crucible Mother dies."
+  - id: door:slag
+    opening: open:slag
+    surface: {texture: hh_bone, size: [256, 256], offset: [84, 192], anchor: world}
+    secret: true
+    tile: true
+    notes: "D01's secret: a bone grille in the niche's barred back wall."
+floors:
+  - {id: floor:cool_lava, of: room:cooling, kind: lava}
+  - {id: floor:crucible_pool, of: platform:crucible, kind: lava}
+  - {id: floor:span_lava, of: room:span, kind: lava}
+sounds:
+  - {id: sound:crucible, room: room:crucible, at: [0, 5689], floor_height: -192, height: 48, sound: hesper/hh_amb_crucible.wav, radius: 3200, inner_radius: 700, volume: 0.64}
+lights:
+  - id: light:cooling
+    room: room:cooling
+    offset: [-200, 0]
+    height: 48
+    radius: 800
+    color: [255, 100, 24]
+    pulse: {intensity: [0.6, 1], frequency: 0.3}
+  - id: light:crucible
+    room: room:crucible
+    height: 150
+    radius: 1150
+    color: [255, 110, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.2}
+  - id: light:embers_crucible
+    room: room:crucible
+    at: [930, 5600]
+    height: 24
+    radius: 440
+    color: [255, 100, 34]
+  - id: light:embers_hoard
+    room: room:hoard
+    at: [1243, 5869]
+    height: 24
+    radius: 760
+    color: [255, 100, 34]
+  - id: light:embers_pens
+    room: room:pens
+    at: [-1343, 5729]
+    height: 24
+    radius: 760
+    color: [255, 100, 34]
+  - id: light:embers_pens_w
+    room: room:pens
+    at: [-1793, 5869]
+    height: 24
+    radius: 760
+    color: [255, 100, 34]
+  - id: light:flue
+    room: room:mouth
+    height: 1100
+    radius: 760
+    color: [255, 110, 40]
+    pulse: {intensity: [0.6, 1], frequency: 0.3}
+  - id: light:nest_ne
+    room: room:niche_ne
+    height: 24
+    radius: 480
+    color: [210, 64, 20]
+  - id: light:nest_nw
+    room: room:niche_nw
+    height: 24
+    radius: 480
+    color: [210, 64, 20]
+  - id: light:nest_se
+    room: room:niche_se
+    height: 24
+    radius: 480
+    color: [210, 64, 20]
+  - id: light:nest_xe
+    room: room:niche_e
+    height: 24
+    radius: 480
+    color: [210, 64, 20]
+  - id: light:nest_xsw
+    room: room:niche_sw
+    height: 24
+    radius: 480
+    color: [210, 64, 20]
+  - id: light:shelf_240
+    room: room:shelf_240
+    height: 24
+    radius: 640
+    color: [245, 84, 28]
+    pulse: {intensity: [0.6, 1], frequency: 0.4}
+  - id: light:shelf_300
+    room: room:shelf_300
+    height: 24
+    radius: 640
+    color: [245, 84, 28]
+    pulse: {intensity: [0.6, 1], frequency: 0.4}
+  - id: light:span_n
+    room: room:span
+    offset: [0, 400]
+    height: 48
+    radius: 640
+    color: [255, 100, 24]
+    pulse: {intensity: [0.6, 1], frequency: 0.25, phase: 0.5}
+  - id: light:span_s
+    room: room:span
+    offset: [0, -400]
+    height: 48
+    radius: 640
+    color: [255, 100, 24]
+    pulse: {intensity: [0.6, 1], frequency: 0.25}
+  - id: light:vent_n
+    room: room:crucible
+    at: [0, 6565]
+    height: 96
+    radius: 360
+    color: [255, 90, 20]
+    pulse: {intensity: [0.3, 0.75], frequency: 0.9, phase: 0}
+  - id: light:vent_se
+    room: room:crucible
+    at: [809, 5354]
+    height: 96
+    radius: 360
+    color: [255, 90, 20]
+    pulse: {intensity: [0.3, 0.75], frequency: 0.9, phase: 0.6666666666666666}
+  - id: light:vent_sw
+    room: room:crucible
+    at: [-809, 5354]
+    height: 96
+    radius: 360
+    color: [255, 90, 20]
+    pulse: {intensity: [0.3, 0.75], frequency: 0.9, phase: 0.3333333333333333}
+chests:
+  - id: chest:hoard
+    room: room:hoard
+    at: [1473, 5689]
+    decoration: hh_war_coffer
+    facing: 180
+    treasure_level: 6
+    random_items: 4
+    gold: 5000
+  - id: chest:island
+    room: room:cooling
+    at: [-1964, 2280]
+    decoration: hh_hoard_gizzard
+    facing: 270
+    treasure_level: 5
+    random_items: 2
+    gold: 1500
+  - id: chest:niche
+    room: room:niche_nw
+    offset: [16, 107]
+    decoration: hh_hoard_gizzard
+    facing: 240
+    treasure_level: 5
+    random_items: 2
+    gold: 800
+  - id: chest:pens
+    room: room:pens
+    offset: [-216, -200]
+    decoration: hh_hoard_gizzard
+    facing: 270
+    treasure_level: 5
+    random_items: 3
+  - id: chest:slag
+    room: room:slag
+    at: [-2668, 5791]
+    decoration: hh_hoard_gizzard
+    facing: 0
+    treasure_level: 6
+    random_items: 2
+    gold: 2500
+spawns:
+  - id: spawn:cooling
+    room: room:cooling
+    at: [-1916, 2420]
+    slot: 1
+  - id: spawn:crucible_e
+    room: room:crucible
+    offset: [620, 200]
+    slot: 2
+  - id: spawn:crucible_w
+    room: room:crucible
+    offset: [-620, 200]
+    slot: 2
+  - id: spawn:pens_a
+    room: room:pens
+    offset: [-160, 120]
+    slot: 2
+  - id: spawn:pens_b
+    room: room:pens
+    offset: [120, -160]
+    slot: 1
+  - id: spawn:shelf_240
+    room: room:shelf_240
+    slot: 1
+  - id: spawn:shelf_300
+    room: room:shelf_300
+    slot: 1
+  - id: spawn:warren_a
+    room: room:warren
+    offset: [-300, 200]
+    slot: 1
+  - id: spawn:warren_b
+    room: room:warren
+    offset: [320, 120]
+    slot: 1
+  - id: spawn:warren_c
+    room: room:warren
+    offset: [0, -360]
+    slot: 1
+monsters:
+  - id: monster:mother
+    room: room:crucible
+    monster: HH Crucible Mother
+    offset: [0, 560]
+    facing: s
+    hostile: true
+    group: 20
+    name: Crucible Mother
+    leash: 1600
+decorations:
+  - id: deco:bowl0
+    room: room:crucible
+    decoration: hh_horn_fire_bowl
+    at: [368, 6057]
+  - id: deco:bowl1
+    room: room:crucible
+    decoration: hh_horn_fire_bowl
+    at: [-368, 6057]
+  - id: deco:bowl2
+    room: room:crucible
+    decoration: hh_horn_fire_bowl
+    at: [-368, 5321]
+  - id: deco:bowl3
+    room: room:crucible
+    decoration: hh_horn_fire_bowl
+    at: [368, 5321]
+  - id: deco:spent_n
+    room: room:crucible
+    decoration: hh_imp_vent_dead
+    at: [0, 6541]
+    hidden: true
+    inside: deco:vent_n
+  - id: deco:spent_se
+    room: room:crucible
+    decoration: hh_imp_vent_dead
+    at: [787, 5363]
+    hidden: true
+    inside: deco:vent_se
+  - id: deco:spent_sw
+    room: room:crucible
+    decoration: hh_imp_vent_dead
+    at: [-787, 5363]
+    hidden: true
+    inside: deco:vent_sw
+  - id: deco:vent_n
+    room: room:crucible
+    decoration: hh_imp_vent
+    at: [0, 6541]
+  - id: deco:vent_se
+    room: room:crucible
+    decoration: hh_imp_vent
+    at: [787, 5363]
+  - id: deco:vent_sw
+    room: room:crucible
+    decoration: hh_imp_vent
+    at: [-787, 5363]
+  - id: deco:x_cask_might
+    room: room:cooling
+    decoration: hh_ichor_cask_might
+    at: [-1436, 2760]
+    facing: 300
+  - id: deco:x_cask_speed
+    room: room:slag
+    decoration: hh_ichor_cask_speed
+    at: [-2678, 5567]
+    facing: 0
+  - id: deco:x_fire_hoard
+    room: room:crucible
+    decoration: hh_horn_fire_bowl
+    at: [880, 5469]
+  - id: deco:x_fire_mouth_e
+    room: room:mouth
+    decoration: hh_horn_fire_bowl
+    at: [200, 260]
+  - id: deco:x_fire_mouth_w
+    room: room:mouth
+    decoration: hh_horn_fire_bowl
+    at: [-200, 260]
+  - id: deco:x_fire_pens
+    room: room:crucible
+    decoration: hh_horn_fire_bowl
+    at: [-800, 6060]
+  - id: deco:x_fire_ramp_e
+    room: room:warren
+    decoration: hh_horn_fire_bowl
+    at: [330, 1690]
+  - id: deco:x_fire_ramp_w
+    room: room:warren
+    decoration: hh_horn_fire_bowl
+    at: [-330, 1690]
+  - id: deco:x_fire_reliquary_n
+    room: room:hoard
+    decoration: hh_horn_fire_bowl
+    at: [1533, 5919]
+  - id: deco:x_fire_reliquary_s
+    room: room:hoard
+    decoration: hh_horn_fire_bowl
+    at: [1533, 5459]
+  - id: deco:x_fire_round_n
+    room: room:pens
+    decoration: hh_horn_fire_bowl
+    at: [-1473, 6019]
+  - id: deco:x_fire_round_s
+    room: room:pens
+    decoration: hh_horn_fire_bowl
+    at: [-1473, 5359]
+  - id: deco:x_fire_slag
+    room: room:slag
+    decoration: hh_horn_fire_bowl
+    at: [-2420, 5557]
+  - id: deco:x_fire_vent_n_w
+    room: room:crucible
+    decoration: hh_horn_fire_bowl
+    at: [-344, 6520]
+  - id: deco:x_fire_warren_e
+    room: room:warren
+    decoration: hh_horn_fire_bowl
+    at: [300, 2800]
+  - id: deco:x_fire_warren_se
+    room: room:warren
+    decoration: hh_horn_fire_bowl
+    at: [520, 2480]
+  - id: deco:x_fire_warren_sw
+    room: room:warren
+    decoration: hh_horn_fire_bowl
+    at: [-520, 2480]
+  - id: deco:x_fire_warren_w
+    room: room:warren
+    decoration: hh_horn_fire_bowl
+    at: [-300, 2800]
+  - id: deco:x_scoria_cool
+    room: room:cooling
+    decoration: hh_hot_scoria
+    at: [-1300, 2610]
+    facing: 40
+  - id: deco:x_scoria_span_e
+    room: room:span
+    decoration: hh_hot_scoria
+    at: [270, 4185]
+    facing: 300
+  - id: deco:x_scoria_span_w
+    room: room:span
+    decoration: hh_hot_scoria
+    at: [-260, 3605]
+    facing: 110
+exits:
+  - id: exit:door
+    room: room:mouth
+    wall: south
+    size: [256, 256]
+    surface: {texture: hh_grate, size: [256, 256], fit: true}
+    to: exit:cinder
+destructibles:
+  - {id: destructible:vent_n, of: deco:vent_n, hp: 400, material: stone, effect_scale: 1.2, on_destroyed: evt:vent_n_broken}
+  - {id: destructible:vent_se, of: deco:vent_se, hp: 400, material: stone, effect_scale: 1.2, on_destroyed: evt:vent_se_broken}
+  - {id: destructible:vent_sw, of: deco:vent_sw, hp: 400, material: stone, effect_scale: 1.2, on_destroyed: evt:vent_sw_broken}

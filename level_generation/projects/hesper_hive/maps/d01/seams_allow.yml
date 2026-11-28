@@ -1,0 +1,48 @@
+# Seams this map keeps on purpose (tests/seams_blv.py, lane KT). Entries with a class were written by
+# output/hesper_hive/KTdev/allow.py from the judged spot classes; `at` lists the reported corners.
+- room: room:cooling
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [-1061, 2184, -192]
+  - [-1756, 2376, -192]
+  - [-1756, 2184, -192]
+  - [-1756, 2056, -192]
+  - [-1756, 2504, -192]
+  - [-2076, 2504, -192]
+  - [-2076, 2056, -192]
+  - [-1308, 2632, -192]
+  - [-1308, 2888, -192]
+  - [-1564, 2888, -192]
+  - [-1564, 2632, -192]
+- room: room:cooling
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-1061, 2376, -192]
+- room: room:span
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [96, 4621, -192]
+  - [-96, 3085, -192]
+- room: room:span
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-112, 3085, -352]
+  - [192, 4621, -352]
+  - [96, 3085, -192]
+  - [-96, 4621, -192]

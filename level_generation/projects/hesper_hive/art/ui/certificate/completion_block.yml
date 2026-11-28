@@ -1,0 +1,14 @@
+# The `completion` block for world/world.yml (lane V-W adds it; DECISIONS H-79). Art by lane V-T: raw/hesper_cert_b.png,
+# middle 1365 x 1024 resized to 1280 x 960 = art/ui/install/icons_x2/hhwinbg.png (worlds/hesper/icons_x2 in the root).
+# Layout as MM6's and Xeen's (text zone x 100-540, y 80-410; the OpenYAMM mark at (320, 422)).
+completion:
+  qbit: 120060                # End the Brood: the Hive Queen dead, the planet cleansed
+  continent: Hesper
+  art: hhwinbg
+  headline: Congratulations!
+  text: >-
+    The Hive Queen is dead and the brood is broken. Hesper's fires are cooling, its storms have cleared, and the
+    Kreegan will not rise from this world again.
+  layout:
+    text: [100, 80, 540, 410]
+    mark: [320, 422, 20]

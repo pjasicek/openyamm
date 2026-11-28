@@ -1,0 +1,377 @@
+{
+ "_doc": "Lane K6 registry (Hesper map 1). Fields as in ../hh_kit_claude/props.json: crop [repo path, box|null], concept_extra [path, box], identity, materials, brief_extra (master brief note), height (binding height in game units, 80 per metre, of the Meshy part), tris (LOD0 budget), glow {color, hue, strength, pulse}, uv (uv_atlas overrides), layout_version, has_metal, surface_pixels. Parts built in Blender (membranes, ichor surfaces, streams) are not listed here: see scripts/build_*.py.",
+ "hh_ichor_cask": {
+  "title": "Ichor cask body",
+  "kind": "decoration",
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/two_maps/art2/ichor_casks.png",
+   [
+    1315,
+    320,
+    1500,
+    660
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/hesper_hive/concept/two_maps/art2/ichor_casks.png",
+   [
+    40,
+    320,
+    220,
+    660
+   ]
+  ],
+  "concept_extra_note": "the same cask when full, with its glowing membrane dome: the body must match it exactly",
+  "identity": "A Kreegan ichor cask about one metre thirty tall: an upright barrel of purple-black and oxblood triangle-tessellated chitin, slightly bulging, bound by three ivory bone hoops studded with small curved bone spikes (a ring of upward bone spikes around the top rim), standing on four curved ivory bone claw legs. Its top is an OPEN round mouth: inside, a hand's depth below the rim, a flat, matte, very dark oxblood-black surface (dried ichor dregs) closes the cask. No lid, no membrane.",
+  "materials": "purple-black and oxblood triangle-tessellated chitin plates with fine red veins, ivory bone hoops, spikes and claw legs, matte near-black dried ichor inside the mouth",
+  "brief_extra": "Draw the cask WITHOUT the glowing membrane dome of the full casks and WITHOUT the torn flap of the empty one: the membrane is a separate part made later. The mouth is a clean open ring with the dark flat dregs surface inside. No glow anywhere.",
+  "height": 92,
+  "tris": 4000,
+  "uv": {
+   "partuv_threshold": 1.12
+  },
+  "chitin": {}
+ },
+ "hh_ichor_well": {
+  "title": "Ichor well",
+  "kind": "decoration",
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/two_maps/art2/ichor_well.png",
+   [
+    180,
+    0,
+    1360,
+    1024
+   ]
+  ],
+  "identity": "A Kreegan ichor well about five metres across: a round raised basin whose wall is a ring of large angular purple-black chitin plates pointing down, bound in wet red flesh that spreads over the ground as thick root veins; five long ivory bone ribs rise from the rim and arch inward to meet in a crown of dark chitin above the centre, from which one curved bone fang points down. The basin is filled up to just below its rim with a FLAT, matte, dark oxblood surface.",
+  "materials": "purple-black faceted chitin plates, wet dark-red flesh and root veins, ivory weathered bone ribs and fang",
+  "brief_extra": "The liquid is a separate glowing part made later: show the basin's fill only as a flat, matte, dark oxblood surface with no swirl, no glow and no droplet. The root veins hug the ground and end within a short distance of the wall.",
+  "height": 300,
+  "tris": 9000,
+  "uv": {
+   "partuv_threshold": 1.12,
+   "margin_px": 2,
+   "repack_runs": 4,
+   "repack_seconds": 60
+  },
+  "ichor_level_m": 1.0,
+  "surface_pixels": 4096
+ },
+ "hh_hive_fount": {
+  "title": "Hive fount",
+  "kind": "decoration",
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/two_maps/art2/hive_fount.png",
+   [
+    100,
+    20,
+    1440,
+    1000
+   ]
+  ],
+  "identity": "A Kreegan hive fount about four metres tall: a steep faceted cone of purple-black chitin and red flesh crowned by a spike and four crescent ivory horns, with three ivory horn spouts on its front and sides (each a short curved horn tube with an open mouth); it stands in the middle of a wide round basin whose low rim is a ring of large crescent ivory horns over a bulging wall of red flesh with violet veins, flesh roots spreading over the ground. The basin is filled up to just below its rim with a FLAT, matte, dark oxblood surface.",
+  "materials": "purple-black faceted chitin, wet red flesh with violet veins, ivory horns",
+  "brief_extra": "The ichor is a separate glowing part made later: the three spouts are EMPTY (open dark mouths, nothing pouring out, no drips, no glowing streaks on the cone) and the basin shows only a flat, matte, dark oxblood surface. No smoke, no steam, no glow.",
+  "height": 340,
+  "tris": 9000,
+  "surface_pixels": 4096,
+  "chitin": {
+   "y_min": 1.0,
+   "r_max": 1.6
+  }
+ },
+ "hh_ichor_pool": {
+  "title": "Black ichor pool rim",
+  "kind": "decoration",
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/two_maps/art2/ichor_well.png",
+   [
+    120,
+    430,
+    1420,
+    1000
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/hesper_hive/concept/two_maps/art2/ichor_pool.png",
+   [
+    0,
+    0,
+    1536,
+    1024
+   ]
+  ],
+  "concept_extra_note": "a painting of an ichor lake shore: the flesh-web banks and bone horns of its edge",
+  "identity": "A low ring-shaped rim of a black ichor pool for a Kreegan dungeon floor, about four metres across and only half a metre high: a ring of angular purple-black chitin plates and wet red flesh webbing with pale bone ridges, six short ivory bone claws curving inward over the pool at even intervals. The inside is a FLAT, matte, near-black surface just below the rim top.",
+  "materials": "purple-black faceted chitin, wet dark-red flesh webbing, ivory bone claws",
+  "brief_extra": "No arches, no crown, no tall horns: a LOW rim only. The black ichor is a separate part made later: show the inside only as a flat matte near-black surface without glow or reflections.",
+  "height": 48,
+  "tris": 6000
+ },
+ "hh_hoard_gizzard_shell": {
+  "title": "Hoard Gizzard closed",
+  "kind": "decoration",
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/kreegan-chests-claude/hoard_gizzard.png",
+   [
+    40,
+    270,
+    740,
+    820
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/hesper_hive/concept/kreegan-chests-claude/hoard_gizzard.png",
+   [
+    790,
+    80,
+    1500,
+    820
+   ]
+  ],
+  "concept_extra_note": "the same chest opened: lid and bowl must match it",
+  "identity": "A Kreegan loot chest, the Hoard Gizzard, about one and a half metres wide and one metre tall, CLOSED: a round fleshy gizzard bowl of wet red muscle with violet veins, standing on short flesh root feet, closed by a domed lid of large purple-black triangle chitin facets. Lid and bowl meet at ONE clean, level horizontal seam that leaks a thin orange glow; a row of ivory teeth stands along the bowl's rim just below the seam pointing outward, and a row of ivory teeth along the lid's rim just above it pointing outward.",
+  "materials": "purple-black faceted chitin lid, wet red muscle with violet veins, ivory teeth, thin orange glow in the seam",
+  "brief_extra": "No tooth crosses the seam line: the lid is everything above one flat horizontal cut, the bowl everything below it. The seam glow is a thin line only.",
+  "height": 85,
+  "tris": 6000,
+  "glow": {
+   "color": [
+    255,
+    130,
+    40
+   ],
+   "hue": "orange",
+   "strength": 1.4
+  },
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "max_stretch": 1.45,
+   "merge_below": 24,
+   "retry_stretch": 1.65
+  },
+  "chitin": {
+   "y_min": 0.53
+  }
+ },
+ "hh_hoard_gizzard_liner": {
+  "title": "Hoard Gizzard open bowl",
+  "kind": "decoration",
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/kreegan-chests-claude/hoard_gizzard.png",
+   [
+    790,
+    380,
+    1500,
+    820
+   ]
+  ],
+  "identity": "The open lower bowl of the Hoard Gizzard chest seen from above at three-quarter: a round deep bowl whose whole inner surface is wet red folded muscle with violet veins, glowing warm orange deep in its centre; its rim is a smooth fleshy lip. No lid, no teeth.",
+  "materials": "wet red folded muscle with violet veins, warm orange glow in the depth",
+  "brief_extra": "Show the bowl's INSIDE clearly from above: it is a deep open bowl, the camera raised about 45 degrees. No teeth on the rim, no lid.",
+  "height": 60,
+  "tris": 3000,
+  "glow": {
+   "color": [
+    255,
+    130,
+    40
+   ],
+   "hue": "orange",
+   "strength": 1.4
+  },
+  "uv": {
+   "partuv_threshold": 1.12
+  }
+ },
+ "hh_war_coffer_shell": {
+  "title": "War Coffer closed",
+  "kind": "decoration",
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/kreegan-chests-claude/war_coffer.png",
+   [
+    20,
+    170,
+    770,
+    880
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/hesper_hive/concept/kreegan-chests-claude/war_coffer.png",
+   [
+    790,
+    20,
+    1530,
+    880
+   ]
+  ],
+  "concept_extra_note": "the same chest opened: lid and box must match it",
+  "identity": "A Kreegan loot chest, the War Coffer, about one and a half metres long, CLOSED: a rectangular coffer whose walls are purple-black triangle-tessellated chitin plates over red flesh with violet veins, glowing orange in the plate seams, four ivory bone claw legs at the corners rising up the corners as bone pillars; a slightly pitched chitin lid with two large curved ivory horns rising from its back corners and a bone clasp ridge on its front. Lid and box meet at ONE clean, level horizontal seam.",
+  "materials": "purple-black faceted chitin plates with orange glowing seams, red flesh with violet veins, ivory bone horns, claws and clasp",
+  "brief_extra": "Nothing crosses the seam line: the lid (with its horns and its clasp) is everything above one flat horizontal cut, the box (with its corner bone pillars) everything below it. The front clasp ends at the seam.",
+  "height": 125,
+  "tris": 7000,
+  "glow": {
+   "color": [
+    255,
+    130,
+    40
+   ],
+   "hue": "orange",
+   "strength": 1.4
+  },
+  "chitin": {
+   "end_faces_flesh": true
+  }
+ },
+ "hh_war_coffer_liner": {
+  "title": "War Coffer open box",
+  "kind": "decoration",
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/kreegan-chests-claude/war_coffer.png",
+   [
+    790,
+    370,
+    1530,
+    880
+   ]
+  ],
+  "identity": "The open lower box of the War Coffer chest seen from above at three-quarter: a rectangular deep open box whose whole inner surface (walls and floor) is red veined flesh, glowing warm orange at the bottom; its upper edge is a flat rim. No lid, no horns.",
+  "materials": "red veined flesh lining, warm orange glow at the bottom",
+  "brief_extra": "Show the box's INSIDE clearly from above: the camera raised about 45 degrees. No lid, no horns, plain outer walls.",
+  "height": 60,
+  "tris": 3000,
+  "glow": {
+   "color": [
+    255,
+    130,
+    40
+   ],
+   "hue": "orange",
+   "strength": 1.4
+  },
+  "uv": {
+   "partuv_threshold": 1.4,
+   "cut_closed": true,
+   "margin_px": 2,
+   "max_stretch": 1.45,
+   "merge_below": 40,
+   "retry_stretch": 1.65
+  }
+ },
+ "hh_brood_tent": {
+  "title": "Brood tent",
+  "kind": "decoration",
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/two_maps/art/war_camp.png",
+   [
+    230,
+    250,
+    720,
+    590
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/hesper_hive/concept/two_maps/art/war_camp.png",
+   [
+    690,
+    330,
+    980,
+    470
+   ]
+  ],
+  "concept_extra_note": "a second brood tent of the same camp, further away",
+  "identity": "A Kreegan brood tent about eight metres long and six metres tall: a long rounded vault of stretched red membrane with darker red vein cells, held up by six pairs of curved ivory bone ribs that cross over its back, a ridge crest of angular purple-black chitin plates along the top, a pointed arched opening at its front end glowing faintly orange inside, the membrane's lower edge pinned to the ground.",
+  "materials": "translucent-looking but opaque red membrane with dark vein cells, ivory bone ribs, purple-black chitin crest",
+  "brief_extra": "One tent alone, no fence, no weapons rack, no creatures, no ground.",
+  "height": 480,
+  "tris": 9000,
+  "glow": {
+   "color": [
+    255,
+    120,
+    40
+   ],
+   "hue": "orange",
+   "strength": 1.2
+  },
+  "surface_pixels": 4096
+ },
+ "hh_meteor_rock": {
+  "title": "Meteor rock",
+  "kind": "projectile",
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/two_maps/art/war_camp.png",
+   [
+    0,
+    0,
+    1536,
+    1024
+   ]
+  ],
+  "identity": "A burning meteor rock about one metre long: a rough, slightly elongated egg-shaped chunk of black-violet star-iron and basalt, its leading end blunt and round, its trailing end tapering; the whole surface is a dark glassy fusion crust split by a web of glowing orange-white molten cracks, hottest at the blunt front.",
+  "materials": "black-violet glassy fusion crust, dark basalt, glowing orange-white molten cracks",
+  "brief_extra": "A natural meteor, NOT a Kreegan-made object: no chitin, no bone, no flesh. No flames, no trail, no smoke: only the rock with its glowing cracks. The crop shows the world's palette only.",
+  "height": 70,
+  "tris": 2500,
+  "glow": {
+   "color": [
+    255,
+    150,
+    60
+   ],
+   "hue": "orange",
+   "strength": 2.4
+  }
+ },
+ "hh_star_iron": {
+  "title": "Star-iron shard",
+  "kind": "world_item",
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/two_maps/art/war_camp.png",
+   [
+    0,
+    0,
+    1536,
+    1024
+   ]
+  ],
+  "identity": "A shard of meteoric star-iron about thirty centimetres long, lying flat: a jagged, angular splinter of dark gunmetal metal with a violet-blue sheen, one broken face showing a fine etched crisscross crystal pattern, a thin dull ember glow along one sharp edge.",
+  "materials": "dark gunmetal meteoric iron with violet-blue temper sheen, etched crystal pattern, faint orange ember edge",
+  "brief_extra": "A natural meteorite fragment, NOT a Kreegan-made object: no chitin, no bone. Lying flat on its broad side.",
+  "height": 12,
+  "tris": 1200,
+  "has_metal": true,
+  "glow": {
+   "color": [
+    255,
+    140,
+    60
+   ],
+   "hue": "orange",
+   "strength": 1.2
+  }
+ },
+ "hh_brood_tent_burnt": {
+  "title": "Brood tent, burnt",
+  "kind": "decoration",
+  "identity": "The same brood tent after Ashgate burns: charred black-brown membrane with painted burn holes, soot-blackened ribs, scorched crest, dark doorway.",
+  "materials": "translucent-looking but opaque red membrane with dark vein cells, ivory bone ribs, purple-black chitin crest",
+  "brief_extra": "One tent alone, no fence, no weapons rack, no creatures, no ground.",
+  "height": 480,
+  "tris": 9000,
+  "glow": {
+   "color": [
+    255,
+    110,
+    40
+   ],
+   "hue": "orange",
+   "strength": 0.9
+  },
+  "geometry_of": "hh_brood_tent",
+  "surface_pixels": 4096
+ }
+}

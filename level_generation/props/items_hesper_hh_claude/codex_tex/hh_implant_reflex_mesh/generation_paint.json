@@ -1,0 +1,27 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected game-model paint and material-mask atlas\nPrimary request: Correct Image 1 only. Keep its upper painted Reflex Mesh views, but remove every stray colored edge pixel. Rebuild all ten silhouettes against Image 2, the original grey guide, as an absolute hard clipping mask. The output must be one transparent 3:4 PNG with exactly the guide's layout and objects.\n\nImage roles:\n- Image 1: first generated paint/mask pass to correct.\n- Image 2: absolute geometry, silhouette, openings, position, size, and layout authority.\n- Image 3: approved painted material/detail reference.\n- Image 4: original color reference; magenta is background only and forbidden.\n\nCritical correction:\nAt every location where Image 2 is transparent, output alpha must be exactly zero. No red, yellow, black, colored, faint, or antialiased speckles may exist outside Image 2's grey silhouettes. Do not invent holes: at every location where Image 2 contains grey object coverage, keep object coverage. Preserve only the genuine gaps and openings that Image 2 shows. Never create rectangular slots or black transparent holes through the central core.\n\nRows 1-2 PAINT: unlit base color only. Exactly paint the guide objects as a Kreegan Reflex Mesh: five bone-ivory hooked vertebrae over dark red-maroon sinew, with narrow vivid cyan inserts/core between them, matching Image 3. Keep exact guide silhouettes and orthographic layout. No outline, shading from a scene, cast shadow, ambient occlusion, glow halo, reflections, aura, text, or background.\n\nRows 3-4 MATERIAL MASK: replace the entire lower five guide silhouettes with clean, perfectly flat categorical fills only:\n- #FFFF00 exact yellow: bone, horn, chitin, flesh, sinew, every matte non-metal solid.\n- #FF0000 exact red: bronze or any other metal fittings.\n- #000000 exact black: the cyan luminous insert/crystal/glass/enamel material.\n- #00FF00 exact green only if leather/hide/suede/padding/strap/fur is actually present.\nNo gradients, shading, texture, grey, white, outlines, colored fringe, blended colors, or antialiasing inside the silhouettes. Hard exact-color region boundaries. The dark core openings shown between vertebrae are black filled material, not transparent holes. Every lower silhouette pixel shown by Image 2 receives exactly one listed pure color.\n\nKeep row 2 column 3 and row 4 column 3 empty and exactly transparent. Preserve all other empty atlas space as exact transparency. Do not add or move anything.",
+  "inputs": [
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a21ebc-e981-7731-b806-2b571ef6713a/exec-bbc0409d-e5a4-4e9b-a12c-340e1b16419c.png",
+      "sha256": "b3db12d97d55596d574c96375f55b5604345df9e3324dd8764cea0c353cb28da"
+    },
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "b43674bbd930d71e2ec6039a4181e9e7b085e82cf657eada40e19ad2019f5532"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "9024e70894d62f76654159f0bef25c710bdc5287ba9c85616d8c32e5efb2c768"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "b908f21b626c7a9467d808057ae102dabcd2c4c6ee351a56c5f6c0a241e901cc"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ebc-e981-7731-b806-2b571ef6713a/exec-5e4c7efe-b5ec-40dc-9524-ad8c4e799200.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

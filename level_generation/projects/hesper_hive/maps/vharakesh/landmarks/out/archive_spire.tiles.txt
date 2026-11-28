@@ -1,0 +1,2 @@
+archive_spire.glb: {'tiled_rect': 13, 'tiled_free': 168, 'pictures': 1, 'trim_ends': 16}
+partial tiles / cut pictures: 0

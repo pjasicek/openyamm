@@ -1,0 +1,8 @@
+# Written by make.py (lane MU, H-101); edit there.
+music:
+- track: 93012
+  file: out/hes_music_crown/hes_music_crown.mp3
+- track: 93013
+  file: out/hes_music_kreegan/hes_music_kreegan.mp3
+- track: 93014
+  file: out/hes_music_crownspire/hes_music_crownspire.mp3

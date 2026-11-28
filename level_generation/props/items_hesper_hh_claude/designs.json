@@ -1,0 +1,893 @@
+{
+ "hh_implant_neural_loom": {
+  "title": "Neural Loom",
+  "family": "implant",
+  "route": "meshy",
+  "items": [
+   11405
+  ],
+  "icon": "hh_implant_neural_loom",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_implant_neural_loom.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_neural_loom_master.png",
+  "identity": "Neural Loom, a Kreegan implant: a net of glowing violet filaments hanging from a small bone-ivory alloy node with a cyan light",
+  "materials": "Neural Loom, a Kreegan implant: a net of glowing violet filaments hanging from a small bone-ivory alloy node with a cyan light. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 26.1,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_implant_berserkers_seed": {
+  "title": "Berserker's Seed",
+  "family": "implant",
+  "route": "meshy",
+  "items": [
+   11409
+  ],
+  "icon": "hh_implant_berserkers_seed",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_implant_berserkers_seed.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_berserkers_seed_master.png",
+  "identity": "Berserker's Seed, a Kreegan implant: a swollen seed pod of dark plum chitin petals opening round a molten ember-orange heart, thin thorny red tendrils trailing from one end",
+  "materials": "Berserker's Seed, a Kreegan implant: a swollen seed pod of dark plum chitin petals opening round a molten ember-orange heart, thin thorny red tendrils trailing from one end. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 26.1,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_implant_kreegan_heart": {
+  "title": "Kreegan Heart",
+  "family": "implant",
+  "route": "meshy",
+  "items": [
+   11403
+  ],
+  "icon": "hh_implant_kreegan_heart",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_implant_kreegan_heart.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_kreegan_heart_master.png",
+  "identity": "Kreegan Heart, a Kreegan implant: a dark red demon heart with thick vessels on top, half shelled in plum chitin plates, ember-orange light glowing through its veins",
+  "materials": "Kreegan Heart, a Kreegan implant: a dark red demon heart with thick vessels on top, half shelled in plum chitin plates, ember-orange light glowing through its veins. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 26.1,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_implant_mana_gland": {
+  "title": "Mana Gland",
+  "family": "implant",
+  "route": "meshy",
+  "items": [
+   11404
+  ],
+  "icon": "hh_implant_mana_gland",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_implant_mana_gland.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_mana_gland_master.png",
+  "identity": "Mana Gland, a Kreegan implant: a pear-shaped translucent violet gland glowing blue-white inside, a bone-ivory collar with cyan lights at its neck and two short red vessel stubs",
+  "materials": "Mana Gland, a Kreegan implant: a pear-shaped translucent violet gland glowing blue-white inside, a bone-ivory collar with cyan lights at its neck and two short red vessel stubs. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 26.1,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_implant_blood_siphon": {
+  "title": "Siphoner",
+  "family": "implant",
+  "route": "meshy",
+  "items": [
+   11410
+  ],
+  "icon": "hh_implant_blood_siphon",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_implant_blood_siphon.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_blood_siphon_master.png",
+  "identity": "Siphoner, a Kreegan implant: an oxblood bladder held in a curved bone-and-alloy frame with cyan lights, ending in a long steel needle",
+  "materials": "Siphoner, a Kreegan implant: an oxblood bladder held in a curved bone-and-alloy frame with cyan lights, ending in a long steel needle. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 26.1,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_implant_adrenaline_gland": {
+  "title": "Adrenaline Gland",
+  "family": "implant",
+  "route": "meshy",
+  "items": [
+   11413
+  ],
+  "icon": "hh_implant_adrenaline_gland",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_implant_adrenaline_gland.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_adrenaline_gland_master.png",
+  "identity": "Adrenaline Gland, a Kreegan implant: a round cluster of glowing amber-yellow gland lobes in a dark red chitin cage, three steel spikes and a curled alloy tube with cyan lights",
+  "materials": "Adrenaline Gland, a Kreegan implant: a round cluster of glowing amber-yellow gland lobes in a dark red chitin cage, three steel spikes and a curled alloy tube with cyan lights. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 26.1,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_implant_ember_lattice": {
+  "title": "Ember Lattice",
+  "family": "implant",
+  "route": "meshy",
+  "items": [
+   11400
+  ],
+  "icon": "hh_implant_ember_lattice",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_implant_ember_lattice.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_ember_lattice_master.png",
+  "identity": "Ember Lattice, a Kreegan implant: a slightly curved plate of black chitin hexagonal scales with ember-orange glowing seams between them, ragged edges",
+  "materials": "Ember Lattice, a Kreegan implant: a slightly curved plate of black chitin hexagonal scales with ember-orange glowing seams between them, ragged edges. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 26.1,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_implant_chitin_graft": {
+  "title": "Chitin Graft",
+  "family": "implant",
+  "route": "meshy",
+  "items": [
+   11401
+  ],
+  "icon": "hh_implant_chitin_graft",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_implant_chitin_graft.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_chitin_graft_master.png",
+  "identity": "Chitin Graft, a Kreegan implant: a curved plum chitin plate with dark red ribs like a bat wing, two bone-ivory hooks at its lower corners",
+  "materials": "Chitin Graft, a Kreegan implant: a curved plum chitin plate with dark red ribs like a bat wing, two bone-ivory hooks at its lower corners. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 26.1,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_implant_mirror_carapace": {
+  "title": "Mirror Carapace",
+  "family": "implant",
+  "route": "meshy",
+  "items": [
+   11411
+  ],
+  "icon": "hh_implant_mirror_carapace",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_implant_mirror_carapace.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_mirror_carapace_master.png",
+  "identity": "Mirror Carapace, a Kreegan implant: a curved mirror-polished plum chitin plate with a silver sheen, ribbed dark red edges",
+  "materials": "Mirror Carapace, a Kreegan implant: a curved mirror-polished plum chitin plate with a silver sheen, ribbed dark red edges. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 26.1,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_implant_reflex_mesh": {
+  "title": "Reflex Mesh",
+  "family": "implant",
+  "route": "meshy",
+  "items": [
+   11406
+  ],
+  "icon": "hh_implant_reflex_mesh",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_implant_reflex_mesh.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_reflex_mesh_master.png",
+  "identity": "Reflex Mesh, a Kreegan implant: a short spine of five bone-ivory vertebrae with hooked spurs on a dark red sinew core, cyan light between them",
+  "materials": "Reflex Mesh, a Kreegan implant: a short spine of five bone-ivory vertebrae with hooked spurs on a dark red sinew core, cyan light between them. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 26.1,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_implant_kinetic_coil": {
+  "title": "Kinetic Coil",
+  "family": "implant",
+  "route": "meshy",
+  "items": [
+   11412
+  ],
+  "icon": "hh_implant_kinetic_coil",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_implant_kinetic_coil.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_kinetic_coil_master.png",
+  "identity": "Kinetic Coil, a Kreegan implant: a cylinder of dark red sinew wound with bone-ivory alloy rings with cyan lights at the ends",
+  "materials": "Kinetic Coil, a Kreegan implant: a cylinder of dark red sinew wound with bone-ivory alloy rings with cyan lights at the ends. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 26.1,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_implant_hunters_eye": {
+  "title": "Hunter's Eye",
+  "family": "implant",
+  "route": "meshy",
+  "items": [
+   11407
+  ],
+  "icon": "hh_implant_hunters_eye",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_implant_hunters_eye.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_hunters_eye_master.png",
+  "identity": "Hunter's Eye, a Kreegan implant: a large amber-orange slit-pupil eye set in a bone-ivory alloy ring with cyan lights, red tendrils trailing behind",
+  "materials": "Hunter's Eye, a Kreegan implant: a large amber-orange slit-pupil eye set in a bone-ivory alloy ring with cyan lights, red tendrils trailing behind. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 26.1,
+  "master": "painting",
+  "rest": "front_up"
+ },
+ "hh_implant_converter": {
+  "title": "Converter",
+  "family": "implant",
+  "route": "meshy",
+  "items": [
+   11408
+  ],
+  "icon": "hh_implant_converter",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_implant_converter.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_implant_converter_master.png",
+  "identity": "Converter, a Kreegan implant: a bone-ivory alloy horn-shaped casing with cyan lights, opened down its length to show rainbow coloured fluid veins (red, orange, green, blue, violet) running into a glowing pale-gold tip",
+  "materials": "Converter, a Kreegan implant: a bone-ivory alloy horn-shaped casing with cyan lights, opened down its length to show rainbow coloured fluid veins (red, orange, green, blue, violet) running into a glowing pale-gold tip. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 26.1,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_kl_blaster_shotgun": {
+  "title": "Blaster Shotgun",
+  "family": "weapon",
+  "route": "meshy",
+  "items": [
+   11201
+  ],
+  "icon": "hh_kl_blaster_shotgun",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_blaster_shotgun.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_blaster_shotgun_master.png",
+  "identity": "The Blaster Shotgun: a short heavy Ancient blaster held upright, muzzle up, whose single emitter has been replaced by a bank of seven short emitter barrels in a ring at the top, glowing ember-orange inside; Kreegan chitin plates and bone hooks grown over its dark gunmetal body, a ribbed bronze grip at the bottom",
+  "materials": "The Blaster Shotgun: a short heavy Ancient blaster held upright, muzzle up, whose single emitter has been replaced by a bank of seven short emitter barrels in a ring at the top, glowing ember-orange inside; Kreegan chitin plates and bone hooks grown over its dark gunmetal body, a ribbed bronze grip at the bottom. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 167.4,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_kl_blaster_cannon": {
+  "title": "Blaster Cannon",
+  "family": "weapon",
+  "route": "meshy",
+  "items": [
+   11202
+  ],
+  "icon": "hh_kl_blaster_cannon",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_blaster_cannon.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_blaster_cannon_master.png",
+  "identity": "The Blaster Cannon: a long massive two-hand blaster held upright, muzzle up, a single wide flared bell muzzle with a molten ember-orange core at the top, a thick barrel wrapped in black chitin bands and bronze heat fins, a swollen glowing ember power cell in the middle, a bone-and-bronze grip and stock at the bottom; clearly heavier than a rifle",
+  "materials": "The Blaster Cannon: a long massive two-hand blaster held upright, muzzle up, a single wide flared bell muzzle with a molten ember-orange core at the top, a thick barrel wrapped in black chitin bands and bronze heat fins, a swollen glowing ember power cell in the middle, a bone-and-bronze grip and stock at the bottom; clearly heavier than a rifle. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 211.5,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_kl_ember_blade": {
+  "title": "Ember Blade",
+  "family": "weapon",
+  "route": "meshy",
+  "items": [
+   11203
+  ],
+  "icon": "hh_kl_ember_blade",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_ember_blade.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_ember_blade_master.png",
+  "identity": "The Ember Blade: a one-handed broadsword, point up, its straight blade of black chitin with a molten ember-orange seam running down its centre, bone ivory cross-guard of two short curved horns, a sinew-wrapped grip and a bronze pommel at the bottom",
+  "materials": "The Ember Blade: a one-handed broadsword, point up, its straight blade of black chitin with a molten ember-orange seam running down its centre, bone ivory cross-guard of two short curved horns, a sinew-wrapped grip and a bronze pommel at the bottom. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 148.1,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_kl_harrower_warglaive": {
+  "title": "Harrower Warglaive",
+  "family": "weapon",
+  "route": "meshy",
+  "items": [
+   11204
+  ],
+  "icon": "hh_kl_harrower_warglaive",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_harrower_warglaive.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_harrower_warglaive_master.png",
+  "identity": "Harrower Warglaive: a long two-handed greatsword, point up, its wide blade of serrated dark chitin with hooked bone teeth along one edge, a long sinew-wrapped grip and a horned bronze guard",
+  "materials": "Harrower Warglaive: a long two-handed greatsword, point up, its wide blade of serrated dark chitin with hooked bone teeth along one edge, a long sinew-wrapped grip and a horned bronze guard. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 176.4,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_kl_ion_pike": {
+  "title": "Ion Pike",
+  "family": "weapon",
+  "route": "meshy",
+  "items": [
+   11205
+  ],
+  "icon": "hh_kl_ion_pike",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_ion_pike.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_ion_pike_master.png",
+  "identity": "The Ion Pike: a long polearm held upright, point up, a long thin dark chitin shaft, at the top a barbed bone-ivory spearhead with a crescent chitin blade on one side and a glowing ember-orange core where blade meets shaft, bronze rings along the shaft",
+  "materials": "The Ion Pike: a long polearm held upright, point up, a long thin dark chitin shaft, at the top a barbed bone-ivory spearhead with a crescent chitin blade on one side and a glowing ember-orange core where blade meets shaft, bronze rings along the shaft. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 257.4,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_kl_hive_sting": {
+  "title": "Hive Sting",
+  "family": "weapon",
+  "route": "meshy",
+  "items": [
+   11206
+  ],
+  "icon": "hh_kl_hive_sting",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_hive_sting.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_hive_sting_master.png",
+  "identity": "The Hive Sting: a long dagger, point up, its blade a single barbed black chitin stinger with a thin ember-orange seam and a drop of glowing venom at the tip, a short bone-ivory guard of two hooked spurs, a sinew-wrapped grip and a small bronze pommel at the bottom",
+  "materials": "The Hive Sting: a long dagger, point up, its blade a single barbed black chitin stinger with a thin ember-orange seam and a drop of glowing venom at the tip, a short bone-ivory guard of two hooked spurs, a sinew-wrapped grip and a small bronze pommel at the bottom. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 121.0,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_kl_pit_cleaver": {
+  "title": "Pit Cleaver",
+  "family": "weapon",
+  "route": "meshy",
+  "items": [
+   11207
+  ],
+  "icon": "hh_kl_pit_cleaver",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_pit_cleaver.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_pit_cleaver_master.png",
+  "identity": "The Pit Cleaver: a huge two-handed battle axe held upright, a long dark chitin haft with bronze rings, at the top a broad crescent axe head of black chitin with a jagged bone edge and molten ember-orange cracks through it, a bone spike on top",
+  "materials": "The Pit Cleaver: a huge two-handed battle axe held upright, a long dark chitin haft with bronze rings, at the top a broad crescent axe head of black chitin with a jagged bone edge and molten ember-orange cracks through it, a bone spike on top. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 243.9,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_kl_crucible_maul": {
+  "title": "Crucible Maul",
+  "family": "weapon",
+  "route": "meshy",
+  "items": [
+   11208
+  ],
+  "icon": "hh_kl_crucible_maul",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_crucible_maul.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_crucible_maul_master.png",
+  "identity": "The Crucible Maul: a one-handed war hammer held upright, head up, the head a small black iron crucible bound in bronze, glowing molten ember-orange inside and dripping, chitin spikes around it, a horn haft wrapped in sinew",
+  "materials": "The Crucible Maul: a one-handed war hammer held upright, head up, the head a small black iron crucible bound in bronze, glowing molten ember-orange inside and dripping, chitin spikes around it, a horn haft wrapped in sinew. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 134.1,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_kl_spinebow": {
+  "title": "Spinebow",
+  "family": "weapon",
+  "route": "meshy",
+  "items": [
+   11209
+  ],
+  "icon": "hh_kl_spinebow",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_spinebow.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_spinebow_master.png",
+  "identity": "The Spinebow: a tall recurve longbow standing upright, its limbs made of a curved demon spine of linked dark bone vertebrae and black chitin plates, the string a taut glowing ember-orange sinew, a bronze-wrapped grip in the middle",
+  "materials": "The Spinebow: a tall recurve longbow standing upright, its limbs made of a curved demon spine of linked dark bone vertebrae and black chitin plates, the string a taut glowing ember-orange sinew, a bronze-wrapped grip in the middle. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 205.2,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_kl_chitin_plate": {
+  "title": "Chitin Plate",
+  "family": "armor",
+  "route": "meshy",
+  "items": [
+   11300
+  ],
+  "icon": "hh_kl_chitin_plate",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_chitin_plate.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_chitin_plate_master.png",
+  "identity": "Chitin Plate: a full body plate armour cuirass with pauldrons, seen from the front, built of overlapping glossy near-black chitin plates with a faint purple cast, bone ridges along the shoulders, dark bronze rivets and thin ember-orange seams between the plates",
+  "materials": "Chitin Plate: a full body plate armour cuirass with pauldrons, seen from the front, built of overlapping glossy near-black chitin plates with a faint purple cast, bone ridges along the shoulders, dark bronze rivets and thin ember-orange seams between the plates. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 3000,
+  "normal": 1.0,
+  "length": 137.5,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_kl_chitin_mail": {
+  "title": "Chitin Mail",
+  "family": "armor",
+  "route": "meshy",
+  "items": [
+   11301
+  ],
+  "icon": "hh_kl_chitin_mail",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_chitin_mail.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_chitin_mail_master.png",
+  "identity": "Chitin Mail: a long scale hauberk with short sleeves, seen from the front, made of many small overlapping near-black chitin scales like a beetle's, dark bronze borders, a bone clasp at the chest",
+  "materials": "Chitin Mail: a long scale hauberk with short sleeves, seen from the front, made of many small overlapping near-black chitin scales like a beetle's, dark bronze borders, a bone clasp at the chest. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 3000,
+  "normal": 1.0,
+  "length": 184.9,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_kl_hellhound_hide": {
+  "title": "Hellhound Hide",
+  "family": "armor",
+  "route": "meshy",
+  "items": [
+   11302
+  ],
+  "icon": "hh_kl_hellhound_hide",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_hellhound_hide.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_hellhound_hide_master.png",
+  "identity": "Hellhound Hide: a leather armour jerkin with shoulder guards, seen from the front, made of charred dark red-maroon hound hide with coarse black fur at the collar, stitched with sinew, a few bone studs and faint ember cracks in the leather",
+  "materials": "Hellhound Hide: a leather armour jerkin with shoulder guards, seen from the front, made of charred dark red-maroon hound hide with coarse black fur at the collar, stitched with sinew, a few bone studs and faint ember cracks in the leather. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "leather",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 3000,
+  "normal": 1.0,
+  "length": 120.5,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_kl_carapace_shield": {
+  "title": "Carapace Shield",
+  "family": "shield",
+  "route": "meshy",
+  "items": [
+   11303
+  ],
+  "icon": "hh_kl_carapace_shield",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_carapace_shield.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_carapace_shield_master.png",
+  "identity": "Carapace Shield: a large tall kite shield made from one curved near-black chitin carapace with a faint purple cast, a raised bone ridge down its middle, dark bronze rim, a small ember-orange glowing crack near the top",
+  "materials": "Carapace Shield: a large tall kite shield made from one curved near-black chitin carapace with a faint purple cast, a raised bone ridge down its middle, dark bronze rim, a small ember-orange glowing crack near the top. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "metal",
+   "leather",
+   "gem"
+  ],
+  "unseen_material": "horn",
+  "tris": 2000,
+  "normal": 1.0,
+  "length": 144.9,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_kl_horned_helm": {
+  "title": "Horned Helm",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   11304
+  ],
+  "icon": "hh_kl_horned_helm",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_horned_helm.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_horned_helm_master.png",
+  "identity": "Horned Helm: a closed helmet of near-black chitin plates with two curved bone-ivory horns sweeping back, a narrow eye slit glowing faint ember-orange, dark bronze rim",
+  "materials": "Horned Helm: a closed helmet of near-black chitin plates with two curved bone-ivory horns sweeping back, a narrow eye slit glowing faint ember-orange, dark bronze rim. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "metal",
+   "leather",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 62.6,
+  "master": "codex"
+ },
+ "hh_kl_sinew_girdle": {
+  "title": "Sinew Girdle",
+  "family": "belt",
+  "route": "meshy",
+  "items": [
+   11305
+  ],
+  "icon": "hh_kl_sinew_girdle",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_sinew_girdle.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_sinew_girdle_master.png",
+  "identity": "Sinew Girdle: a wide belt seen from the front, braided dark red-maroon sinew and leather straps, a buckle made of a bone-ivory claw clutching a small ember-orange stone",
+  "materials": "Sinew Girdle: a wide belt seen from the front, braided dark red-maroon sinew and leather straps, a buckle made of a bone-ivory claw clutching a small ember-orange stone. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "leather",
+   "horn",
+   "metal",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "tris": 1600,
+  "normal": 1.0,
+  "length": 56.7,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_kl_ashwing_cloak": {
+  "title": "Ashwing Cloak",
+  "family": "cloak",
+  "route": "meshy",
+  "items": [
+   11306
+  ],
+  "icon": "hh_kl_ashwing_cloak",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_ashwing_cloak.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_ashwing_cloak_master.png",
+  "identity": "Ashwing Cloak: a folded cloak made of a leathery dark demon wing membrane, ash grey-black with faint ember-orange veins, a bone clasp, ragged edges",
+  "materials": "Ashwing Cloak: a folded cloak made of a leathery dark demon wing membrane, ash grey-black with faint ember-orange veins, a bone clasp, ragged edges. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "leather",
+   "horn",
+   "metal"
+  ],
+  "unseen_material": "leather",
+  "tris": 2400,
+  "normal": 1.0,
+  "length": 88.2,
+  "master": "painting",
+  "rest": "pca"
+ },
+ "hh_kl_talon_gauntlets": {
+  "title": "Talon Gauntlets",
+  "family": "gauntlets",
+  "route": "meshy",
+  "items": [
+   11307
+  ],
+  "icon": "hh_kl_talon_gauntlets",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_talon_gauntlets.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_talon_gauntlets_master.png",
+  "identity": "Talon Gauntlets: one armoured gauntlet held upright, fingers up, near-black chitin plates over the hand ending in curved bone-ivory claw tips, a dark bronze cuff at the bottom",
+  "materials": "Talon Gauntlets: one armoured gauntlet held upright, fingers up, near-black chitin plates over the hand ending in curved bone-ivory claw tips, a dark bronze cuff at the bottom. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "metal",
+   "leather"
+  ],
+  "unseen_material": "leather",
+  "tris": 2200,
+  "normal": 1.0,
+  "length": 63.9,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_kl_clawed_greaves": {
+  "title": "Clawed Greaves",
+  "family": "boots",
+  "route": "meshy",
+  "items": [
+   11308
+  ],
+  "icon": "hh_kl_clawed_greaves",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_clawed_greaves.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_clawed_greaves_master.png",
+  "identity": "Clawed Greaves: a pair of tall armoured boots side by side, near-black chitin greaves with a bone spur at each knee and curved claw toes, dark bronze straps",
+  "materials": "Clawed Greaves: a pair of tall armoured boots side by side, near-black chitin greaves with a bone spur at each knee and curved claw toes, dark bronze straps. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "horn",
+   "metal",
+   "leather"
+  ],
+  "unseen_material": "leather",
+  "tris": 3000,
+  "normal": 1.0,
+  "length": 42.3,
+  "master": "codex"
+ },
+ "hh_kl_ember_signet": {
+  "title": "Ember Signet",
+  "family": "ring",
+  "route": "meshy",
+  "items": [
+   11320
+  ],
+  "icon": "hh_kl_ember_signet",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_ember_signet.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_ember_signet_master.png",
+  "identity": "Ember Signet: a heavy finger ring of dark bronze and black chitin, set with a round molten ember-orange stone held by four small bone claws",
+  "materials": "Ember Signet: a heavy finger ring of dark bronze and black chitin, set with a round molten ember-orange stone held by four small bone claws. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "metal",
+   "horn",
+   "gem"
+  ],
+  "unseen_material": "metal",
+  "tris": 1200,
+  "normal": 1.0,
+  "length": 15.3,
+  "master": "painting",
+  "rest": "pca"
+ },
+ "hh_kl_ganglion_amulet": {
+  "title": "Ganglion Amulet",
+  "family": "amulet",
+  "route": "meshy",
+  "items": [
+   11321
+  ],
+  "icon": "hh_kl_ganglion_amulet",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_ganglion_amulet.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_ganglion_amulet_master.png",
+  "identity": "Ganglion Amulet: a pendant on a short sinew cord, a knotted cluster of dark purple nerve ganglia sealed in a bronze cage, small ember-orange sparks crackling between the knots",
+  "materials": "Ganglion Amulet: a pendant on a short sinew cord, a knotted cluster of dark purple nerve ganglia sealed in a bronze cage, small ember-orange sparks crackling between the knots. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "metal",
+   "leather",
+   "horn",
+   "gem"
+  ],
+  "unseen_material": "metal",
+  "tris": 1600,
+  "normal": 1.0,
+  "length": 35.6,
+  "master": "painting",
+  "rest": "pca_front"
+ },
+ "hh_kl_ichor_draught": {
+  "title": "Ichor Draught",
+  "family": "bottle",
+  "route": "meshy",
+  "items": [
+   11010
+  ],
+  "icon": "hh_kl_ichor_draught",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_ichor_draught.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_ichor_draught_master.png",
+  "identity": "Ichor Draught: a small round glass potion flask with a bronze neck and stopper, wrapped in a black chitin cage, full of thick glowing dark-red hive ichor",
+  "materials": "Ichor Draught: a small round glass potion flask with a bronze neck and stopper, wrapped in a black chitin cage, full of thick glowing dark-red hive ichor. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "gem",
+   "metal",
+   "horn",
+   "leather"
+  ],
+  "unseen_material": "gem",
+  "tris": 1600,
+  "normal": 1.0,
+  "length": 27.4,
+  "master": "painting"
+ },
+ "hh_kl_vent_draught": {
+  "title": "Vent Draught",
+  "family": "bottle",
+  "route": "meshy",
+  "items": [
+   11011
+  ],
+  "icon": "hh_kl_vent_draught",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_vent_draught.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_vent_draught_master.png",
+  "identity": "Vent Draught: a small round glass potion flask with a bronze neck and stopper, wrapped in a black chitin cage, full of bright molten ember-orange liquid",
+  "materials": "Vent Draught: a small round glass potion flask with a bronze neck and stopper, wrapped in a black chitin cage, full of bright molten ember-orange liquid. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "gem",
+   "metal",
+   "horn",
+   "leather"
+  ],
+  "unseen_material": "gem",
+  "tris": 1600,
+  "normal": 1.0,
+  "length": 27.4,
+  "master": "painting"
+ },
+ "hh_kl_royal_jelly": {
+  "title": "Royal Jelly",
+  "family": "bottle",
+  "route": "meshy",
+  "items": [
+   11012
+  ],
+  "icon": "hh_kl_royal_jelly",
+  "icon_path": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/install/icons_x2/hh_kl_royal_jelly.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/art/ui/finished/hh_kl_royal_jelly_master.png",
+  "identity": "Royal Jelly: a small potion flask carved from a hollow bone-ivory hive cell, sealed with dark wax and a bronze cap, a thick translucent amber-violet jelly showing through a cracked window in its side",
+  "materials": "Royal Jelly: a small potion flask carved from a hollow bone-ivory hive cell, sealed with dark wax and a bronze cap, a thick translucent amber-violet jelly showing through a cracked window in its side. Kreegan demon materials: near-black chitin with a faint purple cast, bone ivory horn and claw, dark worn bronze fittings, dark red-maroon flesh and sinew, molten ember-orange glow",
+  "material_classes": [
+   "gem",
+   "metal",
+   "horn",
+   "leather"
+  ],
+  "unseen_material": "gem",
+  "tris": 1600,
+  "normal": 1.0,
+  "length": 27.0,
+  "master": "painting"
+ }
+}

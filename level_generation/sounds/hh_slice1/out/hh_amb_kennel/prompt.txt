@@ -1,0 +1,6 @@
+Continuous low, close pack breathing fills a large stone kennel. Several hounds sustain a breathy growl, with a distant scrape of claws in the same register. Steady even acoustic bed, no sharp ticks, seamless mono ambience.
+
+kind: sfx
+duration: 15
+loop: true
+variants: 1

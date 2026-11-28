@@ -1,0 +1,712 @@
+{
+ "_doc": "Hesper hive kit props (lane M). crop: [concept image under concept/art/raw or a repo-relative path, [x0, y0, x1, y1] in its pixels]. height: world units of the binding. tris: LOD0 budget. glow: emission from the paint's hot texels [r, g, b sRGB, strength] (+ pulse [amplitude, period]). kind: decoration | actor | destructible.",
+ "hh_gate_ring": {
+  "surface_pixels": 4096,
+  "title": "Ancient gate ring",
+  "kind": "decoration",
+  "height": 760,
+  "tris": 9000,
+  "crop": [
+   "o00_arrival.png",
+   [
+    0,
+    0,
+    470,
+    760
+   ]
+  ],
+  "identity": "A free-standing ring gate of the Ancients, about nine metres tall, standing upright on a low round basalt dais with three steps. The ring itself is smooth pale ivory-white alloy, slender and precise, its outer edge set with evenly spaced rectangular emitter slots; the inner rim is a continuous strip of cold blue-white light. Kreegan growth has crept onto its lower third: dark red flesh roots and purple-black chitin plates clinging to its feet, and two curved bone horns grafted onto the top. The opening is empty and see-through (no portal surface inside).",
+  "materials": "pale ivory-white machined alloy with fine panel lines and grime; cold blue-white glowing inner rim and emitter slots (the only cool colour); dark red flesh roots with violet veins; purple-black triangle-tessellated chitin; bone horns; black basalt dais",
+  "glow": {
+   "hue": "blue",
+   "color": [
+    150,
+    205,
+    255
+   ],
+   "strength": 2.5
+  },
+  "uv": {
+   "partuv_threshold": 1.12
+  },
+  "has_metal": true
+ },
+ "hh_horn_spire": {
+  "surface_pixels": 4096,
+  "detail_surface": "landmark",
+  "title": "Horn-crowned spire",
+  "kind": "decoration",
+  "height": 1800,
+  "tris": 9000,
+  "crop": [
+   "s02_kit.png",
+   [
+    0,
+    0,
+    500,
+    310
+   ]
+  ],
+  "identity": "A tall Kreegan hive spire, a landmark: a tapering tower of purple-black chitin plates tessellated in triangles, rising from a wide skirt of smaller thorn spires and basalt rubble; four huge curved bone horns sweep up from its shoulders like a crown around the sharp tip. Glowing orange lava seams run between the plates near the base.",
+  "materials": "dark purple-black triangle-tessellated chitin plates, oxblood flesh in the gaps, ivory bone horns, glowing orange seams, black basalt base",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    120,
+    40
+   ],
+   "strength": 1.6
+  }
+ },
+ "hh_bone_kennel": {
+  "surface_pixels": 4096,
+  "title": "Bone-cage kennel",
+  "kind": "decoration",
+  "height": 330,
+  "tris": 7000,
+  "crop": [
+   "s02_kit.png",
+   [
+    510,
+    0,
+    1000,
+    310
+   ]
+  ],
+  "identity": "A long low Kreegan hound kennel: a half-barrel cage of curved ivory bone ribs set in pairs over a chitin plinth, tied together with horizontal dark red sinew bars into a grid, open on the front end. Inside, a floor of hot ember-lit ash glows orange. Bone horns curl up from the front arch. About six metres long and four metres tall.",
+  "materials": "bleached ivory bone ribs, dark red sinew lashings, purple-black chitin plinth plates, orange ember glow on the floor inside",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    120,
+    40
+   ],
+   "strength": 1.2
+  },
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  }
+ },
+ "hh_spawn_pod": {
+  "title": "Spawning pod cluster (intact)",
+  "kind": "actor",
+  "height": 260,
+  "tris": 6000,
+  "crop": [
+   "s02_kit.png",
+   [
+    1020,
+    0,
+    1536,
+    300
+   ]
+  ],
+  "identity": "A cluster of three Kreegan spawning pods rooted in the ground: one large egg-shaped pod with two smaller ones beside it, each a glossy dark red membrane sac covered by a lattice of purple-black chitin scales and thick veins, glowing ember orange from inside through the membrane; short bone thorns at their feet and a mat of red flesh roots spreading over the ground around them.",
+  "materials": "wet dark red flesh membrane with violet veins and a lattice of purple-black chitin scales, inner orange glow, bone thorns, red flesh roots",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    110,
+    40
+   ],
+   "strength": 1.4,
+   "pulse": [
+    0.35,
+    2.6
+   ]
+  },
+  "uv": {
+   "partuv_threshold": 1.12,
+   "cut_closed": true,
+   "margin_px": 2
+  },
+  "layout_version": "v2"
+ },
+ "hh_spawn_pod_burst": {
+  "title": "Spawning pod cluster (burst, dead)",
+  "kind": "actor-part",
+  "height": 200,
+  "tris": 6000,
+  "crop": [
+   "s02_kit.png",
+   [
+    1020,
+    0,
+    1536,
+    300
+   ]
+  ],
+  "identity": "The same cluster of three Kreegan spawning pods after it has been destroyed: every pod burst open from inside, its membrane torn into ragged collapsed petals peeled outward, the chitin lattice cracked and split, the insides empty and charred dark, no glow left, the flesh roots around them shrivelled grey-brown, a little dark ichor pooled at the feet. Clearly dead.",
+  "materials": "torn dark red membrane gone brown and dull at the edges, cracked purple-black chitin scales, charred black insides, shrivelled grey-brown roots, bone thorns",
+  "glow": null,
+  "concept_extra": "level_generation/props/hh_kit_claude/meshy/hh_spawn_pod/references_hd/00_three_quarter.png",
+  "layout_version": "v2"
+ },
+ "hh_crucible_chimney": {
+  "surface_pixels": 4096,
+  "title": "Crucible chimney",
+  "kind": "decoration",
+  "height": 700,
+  "tris": 8000,
+  "crop": [
+   "s02_kit.png",
+   [
+    0,
+    320,
+    470,
+    640
+   ]
+  ],
+  "identity": "A Kreegan crucible chimney: a tall flared stack like a horned tower, built of purple-black chitin plates in triangles on a wide stepped base; tall vertical slits around its lower body glow bright molten orange from the furnace inside, and its open crown is ringed by short bone horns. Bone horns also brace its base. The top is an open hollow mouth (smoke and sparks will be added in engine, do not paint smoke).",
+  "materials": "purple-black triangle-tessellated chitin plates, oxblood flesh between them, ivory bone horns, bright orange molten light in the slits and the crown mouth, black basalt rubble",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    130,
+    40
+   ],
+   "strength": 2.0,
+   "pulse": [
+    0.15,
+    1.7
+   ]
+  },
+  "layout_version": "v2"
+ },
+ "hh_rib_arch": {
+  "surface_pixels": 4096,
+  "title": "Rib-arch gate",
+  "kind": "decoration",
+  "height": 650,
+  "tris": 8000,
+  "crop": [
+   "s02_kit.png",
+   [
+    480,
+    320,
+    1010,
+    640
+   ]
+  ],
+  "identity": "A Kreegan rib-arch gateway: an open walk-through arch made of nested curved ivory bone ribs set on two thick chitin pillars, with a pointed crest of purple-black chitin plates over the keystone and two great outward-curving horns at the shoulders; red flesh membrane stretched between the ribs above the opening, a row of fang-like bone spikes hanging from the inner arch. The opening is empty and walkable.",
+  "materials": "ivory bone ribs and horns, purple-black triangle-tessellated chitin pillars and crest, dark red veined flesh membrane, black basalt footings",
+  "glow": null,
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  }
+ },
+ "hh_membrane_banner": {
+  "title": "Membrane banner",
+  "kind": "decoration",
+  "height": 430,
+  "tris": 3500,
+  "crop": [
+   "s02_kit.png",
+   [
+    60,
+    640,
+    420,
+    1024
+   ]
+  ],
+  "identity": "A Kreegan war banner on its own standing pole: a tall black chitin pole with a bone crossbar ending in curved horns and a small horned skull at its centre; hanging from the crossbar, a ragged sheet of translucent-looking red flesh membrane with a branching violet vein pattern and torn holes, its lower edge in tattered points. Free-standing, the pole planted in a small basalt mound.",
+  "materials": "red flesh membrane with dark violet veins (fairly thick, not see-through), ivory bone crossbar, horns and skull, black chitin pole, basalt mound",
+  "glow": null,
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  }
+ },
+ "hh_horn_fire_bowl": {
+  "title": "Horn fire bowl",
+  "kind": "decoration",
+  "height": 170,
+  "tris": 4000,
+  "crop": [
+   "s02_kit.png",
+   [
+    470,
+    640,
+    990,
+    1024
+   ]
+  ],
+  "identity": "A Kreegan fire bowl: a wide shallow brazier bowl of purple-black chitin plates bound with dark red sinew, held up by three curved ivory bone horns as legs, with one tall crescent horn rising from its rim; the bowl is filled with a bed of glowing embers and coals (no flames, the flame is added in engine). Stands on its own on the ground.",
+  "materials": "purple-black triangle-tessellated chitin, dark red sinew bindings, ivory bone horns, glowing orange-yellow ember bed",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    140,
+    50
+   ],
+   "strength": 2.2,
+   "pulse": [
+    0.12,
+    0.9
+   ]
+  },
+  "flame": true,
+  "layout_version": "v2"
+ },
+ "hh_crashed_pod": {
+  "surface_pixels": 4096,
+  "detail_surface": "landmark",
+  "title": "Crashed hive pod",
+  "kind": "decoration",
+  "height": 900,
+  "tris": 10000,
+  "crop": [
+   "s02_kit.png",
+   [
+    930,
+    640,
+    1536,
+    1024
+   ]
+  ],
+  "identity": "A crashed Kreegan hive pod, a landmark: a huge meteor-like ship hull, long and tapered like a seed with a curved horn at its tail, lying tilted in a crater of black basalt rubble; its shell of purple-black chitin plates in triangles is cracked wide open along one side, and inside glows a honeycomb of molten orange-red flesh cells, as if something hatched. Twenty metres long.",
+  "materials": "purple-black triangle-tessellated chitin shell, scorched edges, ivory bone horns, glowing orange-red flesh honeycomb inside, black basalt crater rubble with lava cracks",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    110,
+    40
+   ],
+   "strength": 1.8,
+   "pulse": [
+    0.2,
+    3.5
+   ]
+  },
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  }
+ },
+ "hh_glass_spire": {
+  "title": "Black glass spire (tall)",
+  "kind": "decoration",
+  "height": 900,
+  "tris": 3000,
+  "crop": [
+   "o00_arrival.png",
+   [
+    480,
+    420,
+    860,
+    720
+   ]
+  ],
+  "identity": "A petrified tree turned to black volcanic glass: one tall jagged faceted spire of glossy obsidian, slightly twisted, splitting near the top into two sharp points, with a few broken branch stumps; sharp conchoidal fracture facets catch faint red reflections; standing in a small heap of black glass shards.",
+  "materials": "glossy black obsidian glass with sharp facets, faint deep red and violet reflections, grey ash dust in the cracks",
+  "glow": null,
+  "grade": {
+   "saturation": 0.35,
+   "gain": 0.55,
+   "roughness": 0.22
+  },
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  }
+ },
+ "hh_glass_shards": {
+  "title": "Black glass spire cluster (small)",
+  "kind": "decoration",
+  "height": 340,
+  "tris": 2500,
+  "crop": [
+   "o00_arrival.png",
+   [
+    480,
+    420,
+    860,
+    720
+   ]
+  ],
+  "identity": "A small cluster of five jagged black volcanic glass spikes of different heights growing out of one base, like a petrified stump broken into shards: glossy obsidian with sharp faceted fractures, the tallest about four metres.",
+  "materials": "glossy black obsidian glass with sharp facets, faint deep red and violet reflections, grey ash dust in the cracks",
+  "glow": null,
+  "grade": {
+   "saturation": 0.35,
+   "gain": 0.55,
+   "roughness": 0.22
+  },
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  }
+ },
+ "hh_imp_vent": {
+  "title": "Imp vent",
+  "kind": "destructible",
+  "height": 120,
+  "tris": 4000,
+  "crop": [
+   "o01_cinder_reach.png",
+   [
+    100,
+    900,
+    700,
+    1024
+   ]
+  ],
+  "identity": "A Kreegan imp vent: a low cracked mound of black basalt and purple-black chitin plates about four metres across, with a ragged glowing fissure in its top from which molten orange light shines up; three short curved bone horns rim the opening, red flesh roots spread from its base over the ground.",
+  "materials": "black basalt crust, purple-black chitin plates, ivory bone horns, red flesh roots, bright molten orange inside the fissure",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    130,
+    40
+   ],
+   "strength": 2.0,
+   "pulse": [
+    0.3,
+    1.3
+   ]
+  },
+  "layout_version": "v2"
+ },
+ "hh_ward_cage": {
+  "surface_pixels": 4096,
+  "detail_surface": "bone",
+  "title": "Ward Heart rib cage (altar)",
+  "kind": "decoration",
+  "height": 560,
+  "tris": 8000,
+  "crop": [
+   "d05_hall_of_sins.png",
+   [
+    560,
+    250,
+    1000,
+    720
+   ]
+  ],
+  "identity": "The Ward altar: a great cage of eight tall curved ivory bone ribs rising from a stepped purple-black chitin plinth and curving inward to meet under a horned chitin crown at the top, like a ribcage turned upward; red flesh and veins bind the ribs at their roots. The space inside the ribs is EMPTY (the glowing heart crystal is a separate model): show the empty cradle of sinew in the middle.",
+  "materials": "ivory bone ribs, purple-black triangle-tessellated chitin plinth and crown, dark red veined flesh at the roots, a faint red reflected glow",
+  "glow": null,
+  "layout_version": "v2"
+ },
+ "hh_horn_palisade": {
+  "title": "Horn palisade segment",
+  "kind": "decoration",
+  "height": 420,
+  "tris": 4500,
+  "crop": [
+   "o01_cinder_reach.png",
+   [
+    880,
+    420,
+    1536,
+    740
+   ]
+  ],
+  "identity": "One straight segment of a Kreegan palisade, about six metres long: three huge curved ivory tusk-horns planted upright in a low ridge of black basalt and chitin, their tips curving outward, linked by drooping dark red sinew cables and lashings wound around each horn. Both ends finish so segments can be placed end to end.",
+  "materials": "ivory bone horns with weathered grain, dark red sinew cables, black basalt and purple-black chitin footing",
+  "glow": null,
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  }
+ },
+ "hh_beast_skull": {
+  "surface_pixels": 4096,
+  "detail_surface": "bone",
+  "title": "Giant beast skull",
+  "kind": "decoration",
+  "height": 300,
+  "tris": 6000,
+  "crop": [
+   "d02_kennels.png",
+   [
+    70,
+    740,
+    570,
+    980
+   ]
+  ],
+  "identity": "The huge bleached skull of an alien beast lying on the ground, about seven metres long: a long low skull with a ridged crest, deep empty eye sockets, a heavy lower jaw lying slightly open with long curved fangs, a few loose vertebrae and two broken ribs beside it, all half sunk in grey ash. Gnawed and dirty.",
+  "materials": "bleached ivory bone with brown stains and dried dark blood in the cracks, grey ash and black grit",
+  "glow": null,
+  "concept_extra": "level_generation/props/hesper_decorations/meshy/hes_skull_ribs/references_hd/00_three_quarter.png",
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  }
+ },
+ "hh_pod_chest": {
+  "title": "Kreegan pod chest",
+  "kind": "decoration",
+  "height": 110,
+  "tris": 4000,
+  "crop": [
+   "level_generation/props/hesper_decorations/meshy/hes_kreegan_pod_chest/references_hd/00_three_quarter.png",
+   null
+  ],
+  "identity": "A Kreegan loot pod chest, about one and a half metres wide: a low wide closed seed-pod husk made of overlapping purple-black chitin petals with spiny edges, a clear horizontal seam around its middle where the upper petals close like a lid over the lower shell, thin glowing orange light leaking from the seams; it rests on three short bone claw feet.",
+  "materials": "purple-black chitin petals with an oily sheen, ivory bone claw feet, glowing orange seams",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    130,
+    40
+   ],
+   "strength": 1.3
+  },
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  }
+ },
+ "hh_weapon_locker": {
+  "title": "Ancient weapon locker",
+  "kind": "decoration",
+  "height": 280,
+  "tris": 7600,
+  "crop": [
+   "d03_derelict.png",
+   [
+    50,
+    200,
+    470,
+    820
+   ]
+  ],
+  "identity": "An Ancient armoury wall locker from a starship: a tall shallow cabinet of pale white-grey alloy panels with bevelled sci-fi edges, its door torn open and hanging at the side, a cold blue-white light strip inside the top; three sleek white blasters with glowing blue-white power cells stand in a rack inside, two small ammo boxes on the bottom shelf; red Kreegan flesh tendrils creep over one corner. Stands on the floor against a wall (flat back).",
+  "materials": "pale white-grey machined alloy with grime and scratches, dark grey inner panels, cold blue-white light strip and power cells, red flesh tendrils with violet veins",
+  "glow": {
+   "hue": "blue",
+   "color": [
+    150,
+    205,
+    255
+   ],
+   "strength": 2.0
+  },
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  },
+  "layout_version": "v4",
+  "has_metal": true
+ },
+ "hh_ancient_console": {
+  "title": "Ancient control console",
+  "kind": "decoration",
+  "height": 150,
+  "tris": 5000,
+  "crop": [
+   "d03_derelict.png",
+   [
+    380,
+    100,
+    860,
+    700
+   ]
+  ],
+  "identity": "An Ancient starship control console: a waist-high angled desk of pale white-grey alloy with bevelled sci-fi panels, a sloped top with two dark glass display screens glowing faint cold blue with simple line diagrams, rows of small square buttons lit blue-white; one side cracked open with cables hanging out and red Kreegan flesh tendrils grown into the crack. Free-standing on a plinth.",
+  "materials": "pale white-grey machined alloy with grime, dark glass screens with cold blue light, blue-white lit buttons, black cables, red flesh tendrils with violet veins",
+  "glow": {
+   "hue": "blue",
+   "color": [
+    150,
+    205,
+    255
+   ],
+   "strength": 1.8
+  },
+  "layout_version": "v2",
+  "has_metal": true
+ },
+ "hh_breach_cache_shell": {
+  "title": "Breach Cache exterior",
+  "kind": "decoration",
+  "height": 100,
+  "tris": 5600,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/kreegan-chests-claude/breach_cache.png",
+   [
+    0,
+    160,
+    768,
+    860
+   ]
+  ],
+  "concept_extra": "level_generation/projects/hesper_hive/concept/art/ref_mm6_hive.png",
+  "identity": "A horizontal Ancient cargo capsule with a pale scuffed alloy hull. Oxblood flesh, violet veins and angular purple-black chitin cover one end. A single segmented cyan emergency strip marks the hatch seam on the long front.",
+  "materials": "Scuffed pale alloy, wet oxblood membrane, violet-black chitin, aged horn and one cold blue emergency strip.",
+  "glow": {
+   "hue": "blue",
+   "color": [
+    65,
+    177,
+    255
+   ],
+   "strength": 1.65
+  },
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  },
+  "has_metal": true
+ },
+ "hh_spoils_cage": {
+  "title": "Spoils Cage bowl",
+  "kind": "decoration",
+  "height": 51,
+  "tris": 2600,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/kreegan-chests-claude/spoils_cage.png",
+   null
+  ],
+  "concept_extra": "level_generation/projects/hesper_hive/concept/art/ref_mm6_hive.png",
+  "identity": "The fixed lower body of a common Kreegan chest. A substantial, empty flesh-lined well rests on four short horn feet under overlapping plates of plum-black triangular chitin. The long sides carry the seats of two ribbed leaves.",
+  "materials": "Aged yellow horn, ribbed bone, violet-black chitin and oxblood membrane with warm ember light.",
+  "grade": {
+   "gain": 0.78
+  },
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  }
+ },
+ "hh_spoils_cage_leaf": {
+  "title": "Spoils Cage rib leaf",
+  "geometry_source": "work/hh_spoils_cage_leaf/fitted_bank.glb",
+  "kind": "decoration",
+  "height": 61,
+  "tris": 2500,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/kreegan-chests-claude/spoils_cage.png",
+   null
+  ],
+  "concept_extra": "level_generation/projects/hesper_hive/concept/art/ref_mm6_hive.png",
+  "identity": "One rigid longitudinal bank of arching bone ribs and thorn tips over a taut oxblood membrane. Pairs interlock across the centre of the closed chest and swing apart at their long lower edges.",
+  "materials": "Aged yellow horn, ribbed bone, violet-black chitin and oxblood membrane with warm ember light.",
+  "grade": {
+   "gain": 0.76
+  },
+  "glow": {
+   "hue": "red_membrane",
+   "color": [
+    255,
+    100,
+    22
+   ],
+   "strength": 1.8
+  },
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  }
+ },
+ "hh_breach_cache_liner": {
+  "title": "Breach Cache cargo lining",
+  "kind": "decoration",
+  "height": 36,
+  "tris": 2000,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/kreegan-chests-claude/breach_cache.png",
+   [
+    930,
+    388,
+    1412,
+    638
+   ]
+  ],
+  "identity": "An empty, recessed Ancient cargo well with rounded ends and two shallow transverse reinforcement ribs. Its scuffed blue-grey interior also lines the underside of the capsule hatch.",
+  "materials": "Dark, cool blue-grey pressed alloy with rubbed steel edges and patches of grime.",
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  },
+  "has_metal": true
+ },
+ "hh_web_gate": {
+  "surface_pixels": 4096,
+  "title": "Ancient gate (the Web of Worlds portal)",
+  "kind": "decoration",
+  "height": 760,
+  "tris": 12000,
+  "crop": [
+   "level_generation/projects/hesper_hive/art/ui/raw/hh_load_cinder_v1.png",
+   [
+    0,
+    0,
+    560,
+    620
+   ]
+  ],
+  "identity": "The portal of the Hesper loading screen (the attached crop), as ONE free-standing object about nine metres tall: a tall upright OVAL ring (about 1.6 times as tall as it is wide) built of pale ivory bone. The frame is a double band: an outer band of overlapping bone segments with an openwork of curved bone ribs (dark red sinew and flesh visible in the gaps between the ribs, dark sinew wrapping each joint between segments), and an inner band set with a row of about fourteen evenly spaced glowing pale-blue OVAL lights in dark sockets all round the opening. Curved ivory horn spikes, long and sharp, sweep outward and upward along the outer edge (about seven on each side, the largest at the top shoulders). Its two feet end in curled bone claws gripping the ground, and dark red flesh roots and sinew cords spread out from the feet over the ground. It stands on a very LOW, round, flat platform of cracked, triangle-tiled dark purple-black chitin plates, barely raised (a thin disc, a gentle bevelled edge, about as wide as the ring is tall). The opening inside the ring is EMPTY and see-through: no portal surface, no lightning, nothing inside it (the energy is added separately). Seen from the front the ring faces the viewer.",
+  "materials": "pale ivory bone with a fine cracked, scaled surface and warm grime in the crevices; dark red sinew bands at the joints; dark red flesh with violet veins in the gaps and roots; glowing pale-blue oval lights in near-black sockets on the inner band (the only cool colour); dark purple-black cracked triangle-tiled chitin platform",
+  "glow": {
+   "hue": "blue",
+   "color": [
+    150,
+    205,
+    255
+   ],
+   "strength": 3.0
+  },
+  "uv": {
+   "partuv_threshold": 1.12
+  },
+  "has_metal": false,
+  "layout_version": "v1",
+  "st_job": "hh_web_gate_st_v2",
+  "geometry_source": "work/hh_web_gate/geometry.glb"
+ }
+}

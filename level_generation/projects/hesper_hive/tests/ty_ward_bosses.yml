@@ -1,0 +1,31 @@
+id: hesper_hive.ty_ward_bosses
+title: "Lane TY: Ward II holds the Ossuary Tyrant until its Heart breaks, then he takes damage and dies"
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: hh_d07.blv
+  - assert: {map: hh_d07.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  # On the Pelvis's south ledge, the Tyrant (actor 5) on his throne: his Ward is up and Ward II stands.
+  - set_pose: {map: hh_d07.blv, x: 3585, y: -1700, z: -896, yaw_degrees: 90}
+  - advance_runtime: {seconds: 2}
+  - console: {line: actor shield 5, expect_contains: "was 100%"}
+  - console: {line: destructible 1 state, expect_contains: standing}
+  # (The Gloamers' stairs are checked by D07's reachability pairs, output/hesper_hive/TY/gloam/tier_*.yml.)
+  - clear_hostiles: {radius: 1600}
+  # Hits break the Heart through the ordinary damage path: Ward II falls and the Ward drops.
+  - console: {line: destructible 1 damage 1000}
+  - advance_runtime: {seconds: 5}
+  - console: {line: destructible 1 state, expect_contains: broken}
+  - console: {line: qbit get 120070, expect_contains: "120070=true"}
+  - play_lua:
+      source: |
+        if mapvar(8) ~= 1 then error("the Heart's breaking did not set ward_down") end
+  - console: {line: actor shield 5, expect_contains: "Shield 0"}
+  # He takes damage now, and dies; his jaw door (mechanism 8) opens.
+  - console: {line: actor damage 5 1000 physical, expect_contains: "Actor damaged."}
+  - console: {line: actor damage 5 1000 spell, expect_contains: "Actor damaged."}
+  - console: {line: actor damage 5 5000000 physical, expect_contains: "Actor damaged."}
+  - advance_runtime: {seconds: 5}
+  - assert_mechanism: {id: 8, state: open}

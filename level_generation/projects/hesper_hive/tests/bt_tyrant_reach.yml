@@ -1,0 +1,36 @@
+# Lane BT (the user at the Pelvis's south ledge, 2026-11-27: "this prop blocks the boss"): with Ward II broken, the
+# party fires at the Ossuary Tyrant (actor 5) from the user's spot and hits him: the Ward cage hangs over the Heart now
+# and no longer stands between the ledge and the throne. Then the party steps inside his leash and he comes for it.
+#   ./build-hesper/game/openyamm --asset-root output/hesper_hive/root --headless-run-scenario <this file>
+id: hesper_hive.bt_tyrant_reach
+title: "Lane BT: from the Pelvis's south ledge the party's shots reach the Ossuary Tyrant, and he reaches the party inside his leash"
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: hh_d07.blv
+  - assert: {map: hh_d07.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - grant_item: {item_id: 867, equip: main_hand}
+  # The user's spot and heading (yaw 121.6 degrees); the Tyrant's throne lies at about 100 degrees from here.
+  - set_pose: {map: hh_d07.blv, x: 3907, y: -950, z: -896, yaw_degrees: 100, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - console: {line: destructible 1 damage 1000}
+  - advance_runtime: {seconds: 3}
+  - console: {line: destructible 1 state, expect_contains: broken}
+  # The tar's Gloamers on the ledge out of the way (the Tyrant, who comes down to the island, stays).
+  - clear_hostiles: {radius: 450}
+  - set_pose: {map: hh_d07.blv, x: 3907, y: -950, z: -896, yaw_degrees: 100, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_visible: {actor_index: 5, dead: false, has_detected_party: true, report_state: true}}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 3}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 3}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 4}
+  - assert: {actor_visible: {actor_index: 5, hp_below: 2950, report_state: true}}
+  # Inside his leash (900 round the throne at y 870): he closes on the party.
+  - set_pose: {map: hh_d07.blv, x: 3585, y: 150, z: -896, yaw_degrees: 90, pitch: 0}
+  - advance_runtime: {seconds: 8}
+  - assert: {actor_count: {near: [3585, 150, 450], hostile: true, min: 1}}

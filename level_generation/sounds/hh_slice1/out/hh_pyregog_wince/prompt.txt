@@ -1,0 +1,6 @@
+Low hoarse bark of pain from a large horned fire demon. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 0.65
+loop: false
+variants: 1

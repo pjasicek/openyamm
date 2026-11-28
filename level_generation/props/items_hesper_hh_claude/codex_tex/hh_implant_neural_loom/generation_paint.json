@@ -1,0 +1,14 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected 3:4 game-model paint and material-mask view atlas.\nPrimary request: Correct Image 1. Image 2 (paint_mask_guide.png) is the absolute pixel-position, silhouette, opening, layout, and alpha authority. Keep the good Neural Loom colors/details from Image 1 only inside Image 2's five silhouettes per atlas half, but eliminate every single colored, black, grey, or opaque pixel outside Image 2's exact silhouettes. Do not change canvas layout, projections, scale, placement, outline, or holes.\nCritical correction: The previous result has blue/red/yellow/magenta/black speckles, fringes, halos, and blotches outside silhouettes and inside transparent web openings. Remove all of them. Every pixel outside the exact guide silhouettes and every original guide opening must be fully transparent RGBA alpha 0. Column 3 row 2 and column 3 row 4 must be wholly empty transparent.\nRows 1-2 PAINT: unlit base color only. Bone-ivory engraved node shell with dark worn bronze fittings, a cyan inset light, and violet/blue Kreegan neural filaments. Preserve orthographic guide geometry exactly. No bright blue outline/fringe and no external glow.\nRows 3-4 MATERIAL MASK: replace all current mask imagery with perfectly flat, crisp category fills confined to the exact guide silhouettes. Only #FFFF00 for matte non-metal solids (including bone, horn, chitin, flesh, and filaments), #FF0000 for metal/bronze fittings, #000000 for cyan gemstone/crystal/glass light, and #00FF00 only for real leather/hide/fur if present. Absolutely no shading, texture, gradients, antialias color blends, thin decorative linework, noisy dots, or stray pixels inside or outside masks. Every silhouette pixel gets one exact category color; holes remain transparent.\nInput roles: Image 1 is the flawed previous paint to correct; Image 2 is the immutable guide and alpha/layout authority; Image 3 is approved design/material reference; Image 4 is color reference, with magenta background excluded.\nConstraints: exact 3:4 atlas. Paint Image 2's grey objects only. No redraw, redesign, resizing, movement, cropping, outlines, shadows, AO, reflections, halos, sparkles, aura, ground, labels, text, border, watermark, or any content outside silhouettes.",
+  "inputs": {
+    "paint_mask_guide.png": "f93dfaf3d8a7e78e00564bab8f950736fc120d0a16f5e6bd2b1466560f2e894f",
+    "design_reference.png": "8a095663fb92345890b9173b94f97485bcc4a61f3c2c8fda6a34d1f1957610f5",
+    "icon_x8.png": "19bc9a8c35f8eea33ae8a0789bd01bab977a7923782d3c79e5ffec1e86a96921"
+  },
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ecd-fa17-7c33-bfa4-25a39af20f05/exec-bad392c5-0927-42a6-b33a-e73a75e9a5ae.png",
+  "output": "level_generation/props/items_hesper_hh_claude/codex_tex/hh_implant_neural_loom/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

@@ -1,0 +1,142 @@
+format: 0
+variables: [in_crucible]
+events:
+  - id: evt:arrive
+    preset: text
+    trigger: load
+    once: true
+    text: Imp Crucible. The Crucible Mother pours Cinderlings from three vents below.
+  - id: evt:cask_might
+    preset: script
+    source: deco:x_cask_might
+    effects:
+      - lua: "Hesper.drinkCask('might', 10)"
+    notes: "Lane K10's cask hook (+4 to the drinker, once); no title: the decoration's hover shows known/drained."
+  - id: evt:cask_speed
+    preset: script
+    source: deco:x_cask_speed
+    effects:
+      - lua: "Hesper.drinkCask('speed', 11)"
+    notes: "Lane K10's cask hook (+4 to the drinker, once); no title: the decoration's hover shows known/drained."
+  - id: evt:chest_hoard
+    preset: chest
+    source: chest:hoard
+    title: Chest
+  - id: evt:chest_island
+    preset: chest
+    source: chest:island
+    title: Chest
+  - id: evt:chest_niche
+    preset: chest
+    source: chest:niche
+    title: Chest
+  - id: evt:chest_pens
+    preset: chest
+    source: chest:pens
+    title: Chest
+  - id: evt:chest_slag
+    preset: chest
+    source: chest:slag
+    title: Chest
+  - id: evt:enter_crucible
+    preset: script
+    source: room:crucible
+    trigger: step
+    effects:
+      - set:
+          var:
+            map_var: in_crucible
+          value: 1
+  - id: evt:exit
+    preset: exit
+    source: exit:door
+    title: Cinder Reach
+  - id: evt:hoard_door
+    preset: door
+    source: door:hoard
+    title: Chitin seal
+    condition: {kills: {group: 20}}
+    locked_text: Living chitin. It will not open while the Crucible Mother lives.
+    action: open
+  - id: evt:leave_crucible
+    preset: script
+    source: platform:bridge
+    trigger: step
+    sources: [room:pens, room:hoard]
+    effects:
+      - set:
+          var:
+            map_var: in_crucible
+          value: 0
+  - id: evt:mother_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 20}}
+    opens: [door:hoard]
+    once: true
+    effects:
+      - lights_off: light:crucible
+      - text: The Crucible Mother is dead. The seal on the hoard softens.
+    notes: "Directive \"Douse the Crucible\" completes by itself on her death (lane W kill hook)."
+  - id: evt:slag_door
+    preset: door
+    source: door:slag
+    title: Membrane
+  - id: evt:vent_n_broken
+    preset: script
+    trigger: call
+    effects:
+      - lights_off: light:vent_n
+      - show: deco:spent_n
+      - text: The vent caves in and its fire dies.
+  - id: evt:vent_n_spawn
+    preset: script
+    trigger: timer
+    every: 14
+    condition: {all: [{map_var: in_crucible}, {not: {destroyed: destructible:vent_n}}, {not: {kills: {group: 20}}}]}
+    effects:
+      - summon:
+          slot: 1
+          at: [0, 6355, -192]
+          count: 1
+          group: 21
+    notes: An intact vent pours one Cinderling every 14 s while the party is in the crucible and the Mother lives.
+  - id: evt:vent_se_broken
+    preset: script
+    trigger: call
+    effects:
+      - lights_off: light:vent_se
+      - show: deco:spent_se
+      - text: The vent caves in and its fire dies.
+  - id: evt:vent_se_spawn
+    preset: script
+    trigger: timer
+    every: 14
+    condition: {all: [{map_var: in_crucible}, {not: {destroyed: destructible:vent_se}}, {not: {kills: {group: 20}}}]}
+    effects:
+      - summon:
+          slot: 1
+          at: [615, 5434, -192]
+          count: 1
+          group: 21
+    notes: An intact vent pours one Cinderling every 14 s while the party is in the crucible and the Mother lives.
+  - id: evt:vent_sw_broken
+    preset: script
+    trigger: call
+    effects:
+      - lights_off: light:vent_sw
+      - show: deco:spent_sw
+      - text: The vent caves in and its fire dies.
+  - id: evt:vent_sw_spawn
+    preset: script
+    trigger: timer
+    every: 14
+    condition: {all: [{map_var: in_crucible}, {not: {destroyed: destructible:vent_sw}}, {not: {kills: {group: 20}}}]}
+    effects:
+      - summon:
+          slot: 1
+          at: [-615, 5434, -192]
+          count: 1
+          group: 21
+    notes: An intact vent pours one Cinderling every 14 s while the party is in the crucible and the Mother lives.

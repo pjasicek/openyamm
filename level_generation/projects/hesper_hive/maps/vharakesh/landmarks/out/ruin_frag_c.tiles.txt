@@ -1,0 +1,2 @@
+ruin_frag_c.glb: {'tiled_rect': 10, 'tiled_free': 16, 'pictures': 0}
+partial tiles / cut pictures: 0

@@ -1,0 +1,27 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: final corrected 3D game item paint and material-mask orthographic atlas\nPrimary request: Correct Image 1 only. Retain its painted Ganglion Amulet appearance in rows 1-2, but lock the complete atlas geometry and placement pixel-for-pixel to Image 2, the immutable grey guide. Remove all colored edge speckles and all content outside the guide silhouettes. Preserve a transparent background.\nInput images: Image 1 is the first painted result to correct; Image 2 is the exact immutable 1536x2048 geometry/layout/alpha guide; Image 3 is the approved design/material reference; Image 4 is the game-icon color reference (magenta is background only).\nLayout: 3 columns by 4 rows. Five occupied orthographic views in rows 1-2: FRONT, BACK, LEFT, RIGHT, TOP, then empty. Repeat those exact five silhouettes in rows 3-4, then empty. Do not move, scale, distort, redraw, expand, shrink, or alter any silhouette, opening, gap, or hole from Image 2.\nRows 1-2 PAINT: unlit base colors only, within the exact guide alpha: dark red-maroon sinew cord and flesh, dark purple ganglia, dark worn bronze cage/fittings, near-black purple chitin, bone-ivory horn/claw, tiny molten ember-orange cracks strictly inside the silhouette. No external sparks or glow.\nRows 3-4 MATERIAL MASK: hard-edged, perfectly flat indexed-color regions. Every nontransparent pixel must be exactly one of these RGB values, with no other RGB values and no semi-transparent pixels: #FF0000 metal/bronze; #00FF00 sinew, flesh, hide, leather-like soft parts; #FFFF00 bone, horn, claw, chitin and matte non-metal solids; #000000 ganglia/gemlike or translucent nodes. Preserve the guide silhouette exactly. Do not add outlines. Do not antialias internal color boundaries. Do not create colored fringe, stray dots, halos, glow, shadows, texture, shading, gradients, highlights, or blended colors. Pixels outside the silhouettes, including holes and the two empty cells, must have alpha 0.\nConstraints: Canvas exactly 1536x2048 if supported, otherwise nearest 3:4 portrait size. Preserve transparency. No lighting, cast shadows, ambient occlusion, reflection, ground, text, watermark, or aura.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "38664557a0cb04be9b0836853fde982408a2769e549a448a719faa7dada25bff"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "9d815728a01a2c94beea4dfc3f3e1fa3d4cbfcb91bc7fdb966289425bd4c6c92"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "59d2b5b32ee5a699cbbea39292fa686085e5b9fa85dcfe14fbd27c3a53ab1957"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a21ed6-4a98-7711-9a9f-ac0c49bb1a51/exec-58f66651-6862-4d88-8537-86acdedf74c3.png",
+      "sha256": "223a6feea21ed13c6407e3f80584257c8e954bb772a477eea4051dd3b1b878b3"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed6-4a98-7711-9a9f-ac0c49bb1a51/exec-f5eaf2ed-253c-4732-92e2-88fb92943c47.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

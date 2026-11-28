@@ -1,0 +1,2 @@
+hh_hall_dome_razed.glb: {'tiled_rect': 5, 'tiled_free': 31, 'pictures': 0}
+partial tiles / cut pictures: 0

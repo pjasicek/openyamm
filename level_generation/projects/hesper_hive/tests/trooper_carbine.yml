@@ -1,0 +1,25 @@
+id: hesper_hive.trooper_carbine
+title: A Gate Mesa Trooper fires its carbine at the party from stand-off range
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Knight, class: Knight, level: 80, skills: [], equipment: {}}
+  - ai_arena: {path: trooper_carbine.arena.yml}
+  - assert: {party_health: {full: true}}
+  - advance_runtime: {seconds: 3}
+  - assert:
+      actor_visible: {actor_index: last, monster_id: 10011, far: {x: 11776, y: -3072, min_distance: 1000}, report_state: true}
+  - advance_runtime: {seconds: 5}
+  - assert:
+      actor_visible: {actor_index: last, monster_id: 10011, far: {x: 11776, y: -3072, min_distance: 1000}, report_state: true}
+      party_health: {full: false}
+      combat_log: {taken_min: 1}
+  - assert: {ai_trace: {arena_monster: 0, decision: attack_ranged, target: party, detail: "ability attack1", min_count: 2}}
+  - assert: {ai_trace: {arena_monster: 0, event: anim, detail: Carbine_Running, min_count: 1}}
+  - assert: {ai_trace: {arena_monster: 0, event: anim, detail: Carbine_Attack, min_count: 1}}
+  - assert: {ai_trace: {arena_monster: 0, event: impact, detail: "attack1 at", min_count: 2}}
+  - assert: {ai_trace: {arena_monster: 0, decision: attack_melee, max_count: 0}}

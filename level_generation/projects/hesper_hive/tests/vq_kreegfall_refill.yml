@@ -1,0 +1,1177 @@
+# Written by tools/gen_campaign.py (lane V-Q) from the installed Kreegfall scene and Lua (actor indices, event ids); do not edit, rerun the generator.
+id: hesper.vq_kreegfall_refill
+title: Kreegfall refills on MM's timer (H-79); Beachhead, Ashgate, the Creep, Ashjaw, the pods and the Gap fort stay gone
+world: mm6
+mode: faithful
+tags:
+- hesper
+- vq
+steps:
+- new_game_flow:
+    start_map: hh_kreegfall.odm
+    party:
+      members:
+      - name: Refiller
+        class: Knight
+        level: 80
+        skills: []
+        equipment: {}
+- setup_shortcut:
+    kind: immortal
+- advance_runtime:
+    seconds: 1
+- note: 'Finish what H-79 keeps gone: Beachhead (group 1), Raze Ashgate (group 43 and the four tents), the Creep beacon (group
+    44), Ashjaw (group 41), the twelve pods, the Gap fort (its box)'
+- damage_actor:
+    actor_index: 0
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 1
+    amount: 100000
+    skip_dead: true
+- advance_runtime:
+    seconds: 1
+- assert:
+    qbit_set:
+    - 120001
+- damage_actor:
+    actor_index: 15
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 16
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 17
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 18
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 19
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 20
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 21
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 22
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 23
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 24
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 25
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 26
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 27
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 28
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 29
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 30
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 31
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 32
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 33
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 34
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 35
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 36
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 37
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 38
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 39
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 40
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 41
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 42
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 43
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 44
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 45
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 46
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 47
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 48
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 49
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 50
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 51
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 52
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 53
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 54
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 55
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 56
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 57
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 58
+    amount: 100000
+    skip_dead: true
+- console:
+    line: event 112
+- console:
+    line: event 113
+- console:
+    line: event 114
+- console:
+    line: event 115
+- advance_runtime:
+    seconds: 6
+- assert:
+    qbit_set:
+    - 120007
+- damage_actor:
+    actor_index: 219
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 220
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 221
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 222
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 223
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 224
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 225
+    amount: 100000
+    skip_dead: true
+- advance_runtime:
+    seconds: 1
+- console:
+    line: event 25
+- advance_runtime:
+    seconds: 0.5
+- assert:
+    qbit_set:
+    - 120052
+- console:
+    line: time set 21:05
+- advance_runtime:
+    seconds: 2
+- damage_actor:
+    actor_index: 238
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    all: true
+    monster_ids:
+    - 10070
+    - 10071
+    - 10072
+    - 10073
+    - 10074
+    - 10075
+    - 10076
+    - 10077
+    - 10078
+    - 10079
+    - 10150
+    - 10151
+    amount: 100000
+- advance_runtime:
+    seconds: 1
+- set_pose:
+    map: hh_kreegfall.odm
+    x: 23552
+    y: 24064
+    z: 1216
+    yaw: 3.1416
+    pitch: 0
+- clear_hostiles:
+    radius: 9000
+    min: 1
+- advance_runtime:
+    seconds: 2
+- assert:
+    qbit_set:
+    - 120001
+    - 120006
+    - 120007
+    - 120019
+    - 120023
+    - 120052
+    - 120055
+- note: 'Controls: three ordinary placements far from all of that'
+- damage_actor:
+    actor_index: 82
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 83
+    amount: 100000
+    skip_dead: true
+- damage_actor:
+    actor_index: 84
+    amount: 100000
+    skip_dead: true
+- advance_runtime:
+    seconds: 1
+- assert:
+    actor_visible:
+      actor_index: 82
+      dead: true
+- assert:
+    actor_visible:
+      actor_index: 83
+      dead: true
+- assert:
+    actor_visible:
+      actor_index: 84
+      dead: true
+- note: Leave for the Imp Crucible, wait a refill period (maps.yml default 672 days) there, come back
+- set_pose:
+    map: hh_kreegfall.odm
+    x: -5120
+    y: -6246
+    z: 1160
+    yaw: 1.5708
+    pitch: -0.12
+- advance_runtime:
+    seconds: 0.4
+- console:
+    line: event 21
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d01.blv
+- advance_game_time:
+    days: 673
+- set_pose:
+    map: hh_d01.blv
+    x: 0
+    y: -265
+    z: 0
+    yaw: 4.7124
+    pitch: 0
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_kreegfall.odm
+- advance_runtime:
+    seconds: 2
+- note: 'Refilled: the controls stand again; everything finished is hidden, its QBits set'
+- assert:
+    map: hh_kreegfall.odm
+    qbit_set:
+    - 120001
+    - 120006
+    - 120007
+    - 120019
+    - 120023
+    - 120052
+    - 120055
+- assert:
+    actor_visible:
+      actor_index: 82
+      dead: false
+      hidden: false
+- assert:
+    actor_visible:
+      actor_index: 83
+      dead: false
+      hidden: false
+- assert:
+    actor_visible:
+      actor_index: 84
+      dead: false
+      hidden: false
+- assert:
+    actor_visible:
+      actor_index: 0
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 1
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 15
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 16
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 17
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 18
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 19
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 20
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 21
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 22
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 23
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 24
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 25
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 26
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 27
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 28
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 29
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 30
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 31
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 32
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 33
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 34
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 35
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 36
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 37
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 38
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 39
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 40
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 41
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 42
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 43
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 44
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 45
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 46
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 47
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 48
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 49
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 50
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 51
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 52
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 53
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 54
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 55
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 56
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 57
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 58
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 219
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 220
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 221
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 222
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 223
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 224
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 225
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 238
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 226
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 227
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 228
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 229
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 230
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 231
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 232
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 233
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 234
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 235
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 236
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 237
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 157
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 158
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 159
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 160
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 161
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 162
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 163
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 164
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 165
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 166
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 167
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 179
+      hidden: true
+- note: 'H-93: the burnt brood tents stay burnt (their state follows 120007 on every load)'
+- play_lua:
+    source: if mapvar("tent1_razed") ~= 1 then error("tent 1 stands again") end if mapvar("tent2_razed") ~= 1 then error("tent
+      2 stands again") end if mapvar("tent3_razed") ~= 1 then error("tent 3 stands again") end if mapvar("tent4_razed") ~=
+      1 then error("tent 4 stands again") end
+- note: 'At night, without a refill: Kreegfall''s night event shows group 41 again; Ashjaw stays gone'
+- console:
+    line: time set 21:05
+- set_pose:
+    map: hh_kreegfall.odm
+    x: -5120
+    y: -6246
+    z: 1160
+    yaw: 1.5708
+    pitch: -0.12
+- advance_runtime:
+    seconds: 0.4
+- console:
+    line: event 21
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d01.blv
+- set_pose:
+    map: hh_d01.blv
+    x: 0
+    y: -265
+    z: 0
+    yaw: 4.7124
+    pitch: 0
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_kreegfall.odm
+- advance_runtime:
+    seconds: 2
+- assert:
+    actor_visible:
+      actor_index: 238
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 15
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 16
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 17
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 18
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 19
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 20
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 21
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 22
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 23
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 24
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 25
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 26
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 27
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 28
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 29
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 30
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 31
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 32
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 33
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 34
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 35
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 36
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 37
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 38
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 39
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 40
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 41
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 42
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 43
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 44
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 45
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 46
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 47
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 48
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 49
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 50
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 51
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 52
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 53
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 54
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 55
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 56
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 57
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 58
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 82
+      dead: false
+      hidden: false
+- note: A save and load keeps it
+- save_game:
+    name: vq_refill
+    path: saves/vq_refill.oysav
+- load_game:
+    path: saves/vq_refill.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    actor_visible:
+      actor_index: 238
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 15
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 16
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 17
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 18
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 19
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 20
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 21
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 22
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 23
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 24
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 25
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 26
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 27
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 28
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 29
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 30
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 31
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 32
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 33
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 34
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 35
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 36
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 37
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 38
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 39
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 40
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 41
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 42
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 43
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 44
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 45
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 46
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 47
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 48
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 49
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 50
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 51
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 52
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 53
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 54
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 55
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 56
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 57
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 58
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 157
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 158
+      hidden: true
+- assert:
+    actor_visible:
+      actor_index: 159
+      hidden: true

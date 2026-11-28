@@ -1,0 +1,5 @@
+Saved **4 of 8 reference images**, covering all four collar-prod views. I verified transparency and preserved the native PNGs. The generator returned **1254 × 1254** even after a size correction, so the masters exceed the requested 1024 × 1024.
+
+The four pulse-pistol views are missing. The built-in tool’s safety filter rejected the side master, which the brief requires as an input for the remaining three views.
+
+[Collar-prod images](/home/pjasicek/github/OpenYAMM/level_generation/creatures/hh_overseer_claude/references_hd/weapons/collar_rod) · [Review sheet](/home/pjasicek/github/OpenYAMM/level_generation/creatures/hh_overseer_claude/references_hd/weapons/selected_views_review.png) · [Run log with prompts and input hashes](/home/pjasicek/github/OpenYAMM/level_generation/creatures/hh_overseer_claude/references_hd/weapons/generation_runs.json)

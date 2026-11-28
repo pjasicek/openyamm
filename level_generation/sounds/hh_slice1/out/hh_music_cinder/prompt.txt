@@ -1,0 +1,6 @@
+An open volcanic plain on a hostile alien hive planet. The player can hear something immense breathing beneath the crust. Slow, uneasy industrial dark ambient, very wide and distant. Begin already inside a sustained low vibration, with dusty upper harmonics that will carry on small speakers. The hive's signature is two weathered metallic moans a semitone apart. One bends up out of the earth, the other answers far across the plain. Let them decay into long stretches of thin air. Over the next two minutes vary their distance and timbre. A deep irregular pressure surge and occasional bowed, shell-like friction lend it life. Leave the near field and the speech range open for ash wind, combat and a guide's voice. The pulse never becomes a beat. Diegetic-sounding instrumental game score, already in progress at both ends, suitable for a continuous exploration loop. No orchestra, drum groove, human choir, heroic tune, swell to a climax, alarm, or jump scare.
+
+kind: music
+duration: 132
+loop: true
+variants: 1

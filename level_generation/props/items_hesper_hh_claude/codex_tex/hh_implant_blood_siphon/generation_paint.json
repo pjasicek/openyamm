@@ -1,0 +1,23 @@
+{
+  "prompt": "CORRECTIVE EDIT — exact stencil registration and mask purity are the highest priority.\nUse case: precise-object-edit\nAsset type: exact 1536x2048 paired base-color/material-ID atlas\nImage 1 is the edit target and immutable stencil. Images 2 and 3 are appearance/color references only.\n\nMANDATORY CANVAS: Return the complete 1536x2048 Image 1 canvas at 3:4 aspect ratio. DO NOT AUTOCROP, trim transparent margins, change aspect ratio, rescale the atlas, or reflow cells. Keep all twelve 512x512 cells. Every one of the five objects in rows 1-2 and its repeated counterpart in rows 3-4 must retain the exact source pixel position, scale, outline, orientation, and transparent internal openings. Column 3 row 2 and column 3 row 4 remain wholly transparent.\n\nPAINT ONLY THE EXISTING GREY PIXELS IN ROWS 1-2: unlit base color for the Siphoner Kreegan implant. Oxblood bladder and maroon sinew; near-black faint-purple chitin; bone-ivory horn/claw/frame; dark worn bronze alloy fittings; steel needle; small cyan glass lights; contained ember-orange bladder color. Use Image 2's facets, engravings, scrollwork, veins, and inner swirls, adapted to each exact orthographic view. No lighting effects, AO, shadows, reflections, specular hotspots, glow halo, outlines, or pixels beyond the source silhouettes.\n\nMATERIAL MASK ONLY IN ROWS 3-4: replace each repeated grey silhouette with hard, flat, exact RGB fills. #FFFF00 matte non-metal solids (bone, horn, chitin); #FF0000 all metals (steel needle, bronze/alloy fittings); #000000 glass, cyan light lenses, enamel, liquid/organic bladder/flesh/sinew; #00FF00 leather/hide/fur only if actually present. Every opaque mask pixel must be exactly one of those four colors. NO shading, texture, gradients, antialias color blends, thin fringe, stray dots, speckles, glow, or colored pixels outside the source silhouettes. Boundaries may be hard pixel edges. Preserve all holes as alpha zero.\n\nGLOBAL INVARIANT: Alpha outside Image 1's original grey geometry must remain exactly zero. Change only pixels already belonging to the grey objects. No background, labels, text, watermark, ground, aura, or new marks.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "6cfe578d47bea504e1cb182e847a0cc6c4b6f56180277bff9a0f7eff1c471645"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "4f22013006432700a3cd3a3a773ced5265f3f9cd91cd70d33d39ea0151abc7e7"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "66882be31c3f7f584947ef1cc29f659066b82b8e88a57a155998b71b1c97a4a0"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ecd-f6a5-7ad2-8f10-d8cb78dd85e9/exec-5d34282a-5014-4c46-abaf-95ecf05d9fa8.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

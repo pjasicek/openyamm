@@ -1,0 +1,31 @@
+{
+  "tool": "built-in image generation",
+  "attempt": 2,
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected game 3D-model paint and material-mask atlas\nPrimary request: Correct Image 2 while matching Image 1's immutable transparent layout and silhouettes more tightly. Output the same 3:4 atlas. Keep every object at exactly Image 1's position, scale, orientation, outline, gaps, and openings; do not add silhouette pixels, redraw, move, enlarge, or redesign anything.\nInput images: Image 1 is the authoritative grey silhouette/layout guide; Image 2 is the previous painted attempt to correct; Image 3 is the approved detail/material reference; Image 4 is the color reference with magenta background excluded.\nRows 1-2 PAINT: Retain the good unlit Ion Pike painting from Image 2, but clip it exactly to Image 1's five upper silhouettes. Near-black purple chitin shaft and crescent blade, bone-ivory barbed spearhead, dark worn bronze rings, dark red-maroon flesh/sinew, ember-orange core. No lighting effects, shadows, reflections, halos, or pixels outside silhouettes.\nRows 3-4 MATERIAL MASK - CRITICAL CORRECTION: Replace the lower five objects with mechanically flat color regions. Use ONLY these exact solid RGB fills: pure yellow RGB(255,255,0) #FFFF00 for chitin, bone, horn, and every matte non-metal solid; pure green RGB(0,255,0) #00FF00 only for leather/hide/straps/padding/suede/fur; pure red RGB(255,0,0) #FF0000 for bronze and every metal fitting; pure black RGB(0,0,0) #000000 for gemstone/crystal/glass/enamel/liquid through glass and the crystalline/enamel ember core. No shading, gradients, texture, lighting, outlines, highlights, glow, noise, soft transitions, near-colors, darkened colors, or blended colors anywhere inside the lower silhouettes. Each opaque interior pixel must be exactly one of those four RGB values. Only the outer silhouette edge may use alpha antialiasing, without changing interior RGB.\nComposition: Preserve all five views and both empty cells from Image 1 exactly. Column 3 row 2 and column 3 row 4 remain fully transparent.\nConstraints: Genuine transparent background; all original holes transparent; no text, labels, grid, watermark, ground, magenta, or content outside guide silhouettes. Output PNG at 1536x2048 or nearest exact 3:4 size.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "42eb404788a5e8178f38765854d87d5b019e0a588336bf2aa86f7bf89eaa920e"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "d574f2d94e6de293eb4ec1248c47121129c822c4cb8756a7b8da0c361a8baa74"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "5a6bb31c58331505b67fd94928ce24f37faaa1fb76898b99529ab8369abfda0c"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a21ed2-b1b1-7f43-b944-cee810e4eb61/exec-da131d51-69e4-43f0-8f39-ca4466ddcb3d.png",
+      "sha256": "8c0b6549133e42928ce7efef45fdd6cc9740d121a2dabd68d3fe2a9da2806467",
+      "role": "first attempt supplied to the one corrective regeneration"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed2-b1b1-7f43-b944-cee810e4eb61/exec-9dad8afd-a9b9-4a2a-a293-7da80d1983fe.png",
+  "output": "paint_mask_raw_v1.png",
+  "output_sha256": "231e930b596d738630b35929c0c18b15cea828d613e1f6a1dfebaa7c4213dbff",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

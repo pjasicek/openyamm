@@ -1,0 +1,6 @@
+A gigantic dragon lands hard on a rock ledge: two huge wingbeats, a crushing impact, rock cracking and rubble falling away. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 2.0
+loop: false
+variants: 2

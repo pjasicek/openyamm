@@ -1,0 +1,42 @@
+schema: openyamm.actorBehaviors.v1
+behaviors:
+  hesper/high_pyre: worlds/hesper/behaviors/high_pyre.lua
+  hesper/sin_harvester: worlds/hesper/behaviors/sin_harvester.lua
+  hesper/egg_cluster: worlds/hesper/behaviors/egg_cluster.lua
+  hesper/bile_bloat: worlds/hesper/behaviors/bile_bloat.lua
+  hesper/ossuary_tyrant: worlds/hesper/behaviors/ossuary_tyrant.lua
+  # Lane V-W (map 2).
+  hesper/forgemaster: worlds/hesper/behaviors/forgemaster.lua
+  hesper/conductor: worlds/hesper/behaviors/conductor.lua
+  hesper/hierarch: worlds/hesper/behaviors/hierarch.lua
+  hesper/hive_queen: worlds/hesper/behaviors/hive_queen.lua
+  hesper/egg_sac: worlds/hesper/behaviors/egg_sac.lua
+  hesper/brood_heart: worlds/hesper/behaviors/brood_heart.lua
+  hesper/cinder_matriarch: worlds/hesper/behaviors/cinder_matriarch.lua
+monsters:
+  10049: hesper/high_pyre
+  10148: hesper/sin_harvester
+  10149: hesper/ossuary_tyrant
+  10100: hesper/egg_cluster
+  10110: hesper/bile_bloat
+  10111: hesper/bile_bloat
+  10112: hesper/bile_bloat
+  10119: hesper/bile_bloat
+  10169: hesper/forgemaster
+  10185: hesper/conductor
+  10184: hesper/hierarch
+  10239: hesper/hive_queen
+  10101: hesper/egg_sac
+  10350: hesper/brood_heart
+  10351: hesper/brood_heart
+  10352: hesper/brood_heart
+  10353: hesper/brood_heart
+  10354: hesper/brood_heart
+  10355: hesper/brood_heart
+  10229: hesper/cinder_matriarch
+  10310: hesper/bile_bloat
+  10311: hesper/bile_bloat
+  10312: hesper/bile_bloat
+tactics:
+  10051: {traverse_degrees_per_second: 90}
+  10052: {traverse_degrees_per_second: 90}

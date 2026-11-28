@@ -1,0 +1,52 @@
+# Lane V-W (H-37): a meteor strike must not hurt the fire-immune Kreegan. A Kreegan Drudge (fire-immune) and a Gloamer
+# (not) each under a strike on the frozen Cinder Reach; the Drudge keeps every hit point, the Gloamer loses some.
+id: hesper.vw_meteor_immunity
+title: Meteors spare the fire-immune Kreegan
+world: mm6
+mode: faithful
+tags: [hesper, vw]
+steps:
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Watcher, class: Knight, level: 80, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - set_pose: {map: hh_cinder.odm, x: 0, y: -8192, z: 416, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000, min: 0}
+  - spawn_actor: {monster_id: 10010, x: 2500, y: -8192, z: 416, group: 81}
+  - spawn_actor: {monster_id: 10130, x: -2500, y: -8192, z: 416, group: 82}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local index = 0
+        while true do
+          local id = evt.GetMapActorMonsterId(index)
+          if id == nil then break end
+          if (id == 10010 or id == 10130) and not evt.IsMapActorDead(index) then
+            evt.SetActorImmobile(index, true)
+            evt.SetMapVar("vw_m_" .. id, index)
+            evt.SetMapVar("vw_m_hp_" .. id, evt.GetMapActorHp(index))
+            local x, y = evt.GetMapActorPosition(index)
+            evt.SetMapVar("hh_meteors", 1)
+            Hesper.meteorStrike(math.floor(x), math.floor(y), math.floor(evt.FloorHeight(x, y) or 416))
+          end
+          index = index + 1
+        end
+  - advance_runtime: {seconds: 5}
+  - lua_event:
+      world_common: true
+      source: |
+        for _, id in ipairs({10010, 10130}) do
+          local i = evt.GetMapVar("vw_m_" .. id, -1)
+          print("VW meteor " .. id .. " hp " .. evt.GetMapVar("vw_m_hp_" .. id, 0) .. " -> "
+                .. tostring(evt.GetMapActorHp(i)) .. " dead " .. tostring(evt.IsMapActorDead(i)))
+        end
+        local drudge = evt.GetMapVar("vw_m_10010", -1)
+        assert(evt.GetMapActorHp(drudge) == evt.GetMapVar("vw_m_hp_10010", 0), "the Drudge is fire-immune")
+        local gloamer = evt.GetMapVar("vw_m_10130", -1)
+        assert(evt.IsMapActorDead(gloamer) or evt.GetMapActorHp(gloamer) < evt.GetMapVar("vw_m_hp_10130", 0),
+          "the Gloamer burns")
+        evt.SetMapVar("vw_meteor_done", 1)
+  - assert: {state_dump_named_map_var: {name: vw_meteor_done, value: 1}}

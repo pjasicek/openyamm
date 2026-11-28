@@ -1,0 +1,93 @@
+output_dir: ../../../../../output/hesper_hive/O/native_views
+settle_seconds: 1.5
+exit: true
+shots:
+- name: gate_mesa
+  position:
+  - 8064
+  - -768
+  - 2048
+  yaw: 3.52
+  pitch: -0.2
+- name: ancient_gate
+  position:
+  - 10752
+  - -512
+  - 2032
+  yaw: 0.0
+  pitch: 0.04
+- name: the_crater
+  position:
+  - -1536
+  - -1024
+  - 1376
+  yaw: 2.3562
+  pitch: -0.13
+- name: kennel_yard
+  position:
+  - -11264
+  - 1024
+  - 1200
+  yaw: 2.2455
+  pitch: 0.02
+- name: crucible_chimney
+  position:
+  - -10752
+  - 4096
+  - 1200
+  yaw: 1.5708
+  pitch: 0.01
+- name: hall_of_sins
+  position:
+  - 1984
+  - 13110
+  - 1543
+  yaw: 1.5708
+  pitch: 0.03321
+- name: derelict_ridge
+  position:
+  - -15104
+  - 13312
+  - 3328
+  yaw: 1.5
+  pitch: -0.2
+- name: rock_arch
+  position:
+  - 4608
+  - -4096
+  - 528
+  yaw: 1.8158
+  pitch: -0.12
+- name: glassfall
+  position:
+  - -13824
+  - -9728
+  - 1040
+  yaw: -1.7682
+  pitch: 0.04
+- name: rib_bridge
+  position:
+  - 8192
+  - 7168
+  - 1008
+  yaw: 1.5708
+  pitch: 0.01
+- name: imp_vent
+  position:
+  - 2416
+  - 3300
+  - 1120
+  yaw: 0.617
+  pitch: -0.22
+- name: painting_arrival
+  position: [13950, 260, 2048]
+  yaw: 3.01
+  pitch: -0.05
+- name: painting_road
+  position: [-10334, -2430, 1162]
+  yaw: 1.73
+  pitch: -0.02
+- name: painting_ridge
+  position: [-16512, 15040, 2058]
+  yaw: 1.37
+  pitch: 0.13

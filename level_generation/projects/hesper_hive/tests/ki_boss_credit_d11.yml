@@ -1,0 +1,48 @@
+# KI2 update (H-91): Implants 4 at Normal in the fixture (no masteries; Expert is no longer a valid Implants rank). 11404 is now the Mana Gland; only its kill count is read.
+# Lane KI: Hesper's monster-killed event (64102, hesper_common.lua) credits a boss kill to fitted implants on an indoor
+# map, where V-D1's 20:45 D11 playtest logged "attempt to call a nil value (field 'CreditImplantKills')" (a binary from
+# before the binding ran newer Hesper Lua). The map's own scope calls the binding, event 64102 runs on its own without
+# a kill context, and a boss kill counts 10 (1 from the engine, 9 from event 64102); a Lua error in the hook would
+# leave the count at 1.
+id: hesper.ki_boss_credit_d11
+title: Event 64102 credits a boss kill to implants on hh_d11
+world: mm6
+mode: faithful
+tags: [hesper, ki]
+steps:
+  - new_game_flow:
+      start_map: hh_d11.blv
+      party:
+        members:
+          - {name: Grafted, class: Knight, level: 40, skills: [{name: Implants, level: 4, mastery: 1}], equipment: {}}
+  - grant_item: {item_id: 11404, member_index: 0}
+  - fit_implant: {item_id: 11404, member_index: 0, socket: cardiac}
+  - clear_hostiles: {radius: 100000, min: 0}
+  - advance_runtime: {seconds: 2}
+  # The map's own scope (not world_common) has the binding.
+  - lua_event:
+      source: |
+        local before = evt.ImplantKills(0, "cardiac")
+        evt.SetGlobalVar("ki_d11_before", before)
+        evt.CreditImplantKills(5)
+        assert(evt.ImplantKills(0, "cardiac") == before + 5, "CreditImplantKills in map scope")
+  # Event 64102 without a kill context returns without crediting and without a Lua error.
+  - execute_event: {id: 64102}
+  - lua_event:
+      source: |
+        local kills = evt.ImplantKills(0, "cardiac")
+        assert(kills == evt.GetGlobalVar("ki_d11_before", 0) + 5, "64102 alone credits nothing: " .. kills)
+  - lua_event:
+      world_common: true
+      source: |
+        local x, y, z = evt.GetPartyPosition()
+        local placed = evt.SummonMonstersById{monster = 10019, x = x + 200, y = y, z = z, count = 1, group = 91,
+                                              hostile = true}
+        assert(placed == 1, "summoned 10019")
+  - damage_actor: {actor_index: last, amount: 1000000}
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      source: |
+        local kills = evt.ImplantKills(0, "cardiac")
+        local expected = evt.GetGlobalVar("ki_d11_before", 0) + 5 + 10
+        assert(kills == expected, "a boss on hh_d11 counts 10 through event 64102: " .. kills .. ", wanted " .. expected)

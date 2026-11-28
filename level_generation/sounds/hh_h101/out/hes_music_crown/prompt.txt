@@ -1,0 +1,8 @@
+Instrumental dark martial game soundtrack for exploring an occupied alien fortress-city on a high plateau, ruled by a demonic empire under the barrels of giant energy cannons. Grim, oppressive and watchful: slow heavy war drums in a steady marching pattern around 64 BPM, deep low brass and dark synth drones, a dissonant wordless choir-like pad in a minor key, cold metallic textures, distant clanking chains and resonant metal hits, a sense of being watched from above. Menacing and steady throughout, a background theme for walking, not a battle track, no build-ups, no climax, no sung words. Even level from the first second to the last, no fade-in and no fade-out. Seamless loop: no intro and no ending, it ends as it began.
+
+kind: music
+duration: 150
+loop: true
+variants: 2
+model: music_v2_5
+prompt_influence: 0.45

@@ -1,0 +1,9 @@
+Metal claws unclamping from a biomechanical implant: a sharp hiss of released pressure and a metallic click, then a wet tearing organic pull, an electric hum powering down and dying out. One isolated close game sound, dry, no music, no voices, no reverb tail.
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40

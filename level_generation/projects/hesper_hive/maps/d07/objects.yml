@@ -1,0 +1,914 @@
+format: 0
+start:
+  room: room:jaws
+  at: [-200, 0]
+  facing: w
+doors:
+  - id: door:brain
+    opening: open:palate_brain
+    kind: slide_up
+    leaves: 2
+    speed: 160
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+  - id: door:eye_s
+    opening: open:palate_eye_s
+    surface: {texture: hh_chitpan, size: [256, 256], scale: 0.98214, offset: [200, 98], anchor: world}
+    secret: true
+    tile: true
+  - id: door:marrow
+    opening: open:run_marrow
+    surface: {texture: hh_basraw, size: [256, 256], offset: [177, 224], anchor: world}
+    secret: true
+    tile: true
+  - id: door:nave_jaw
+    opening: open:nave_descent
+    kind: slide_up
+    leaves: 2
+    speed: 160
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+  - id: door:sternum
+    opening: open:cathedral_sternum
+    kind: slide_up
+    speed: 96
+    surface: {texture: hh_bone, size: [256, 256]}
+  - id: door:vault
+    opening: open:pelvis_tail_vault
+    kind: slide_up
+    leaves: 2
+    speed: 96
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+plates:
+  - id: plate:atlas_e
+    room: room:atlas
+    outline: [[-3515, -2314], [-3402, -2314], [-3402, -2186], [-3515, -2186]]
+  - id: plate:atlas_w
+    room: room:atlas
+    outline: [[-4660, -2314], [-4547, -2314], [-4547, -2186], [-4660, -2186]]
+  - id: plate:cath_n1
+    room: room:cathedral
+    outline: [[-1096, -4139], [-1036, -4139], [-1036, -4019], [-1096, -4019]]
+  - id: plate:cath_n2
+    room: room:cathedral
+    outline: [[-908, -4139], [-848, -4139], [-848, -4019], [-908, -4019]]
+  - id: plate:cath_n3
+    room: room:cathedral
+    outline: [[692, -4139], [752, -4139], [752, -4019], [692, -4019]]
+  - id: plate:cath_s1
+    room: room:cathedral
+    outline: [[-1096, -4843], [-1036, -4843], [-1036, -4723], [-1096, -4723]]
+  - id: plate:cath_s2
+    room: room:cathedral
+    outline: [[-908, -4843], [-848, -4843], [-848, -4723], [-908, -4723]]
+  - id: plate:cath_s3
+    room: room:cathedral
+    outline: [[692, -4843], [752, -4843], [752, -4723], [692, -4723]]
+  - id: plate:ledge
+    room: room:pelvis
+    outline: [[3457, -1780], [3713, -1780], [3713, -1660], [3457, -1660]]
+  - id: plate:pelvis_n1
+    room: room:pelvis
+    outline: [[3236, 504], [3364, 504], [3364, 576], [3236, 576]]
+  - id: plate:pelvis_n2
+    room: room:pelvis
+    outline: [[3806, 504], [3934, 504], [3934, 576], [3806, 576]]
+  - id: plate:pelvis_s1
+    room: room:pelvis
+    outline: [[2836, -1180], [2964, -1180], [2964, -1104], [2836, -1104]]
+  - id: plate:pelvis_s2
+    room: room:pelvis
+    outline: [[4206, -1180], [4334, -1180], [4334, -1104], [4206, -1104]]
+  - id: plate:pelvis_s3
+    room: room:pelvis
+    outline: [[3521, -1180], [3649, -1180], [3649, -1104], [3521, -1104]]
+  - id: plate:run
+    room: room:run
+    outline: [[3457, -4100], [3713, -4100], [3713, -3980], [3457, -3980]]
+  - id: plate:run_e
+    room: room:run
+    outline: [[3785, -4230], [3913, -4230], [3913, -4147], [3785, -4147]]
+  - id: plate:run_w
+    room: room:run
+    outline: [[3257, -4230], [3385, -4230], [3385, -4147], [3257, -4147]]
+  - id: plate:spine
+    room: room:cathedral
+    outline: [[-2240, -4560], [-2080, -4560], [-2080, -4300], [-2240, -4300]]
+ladders:
+  - {id: ladder:eye_s, room: room:palate, at: [-1950, -766], facing: s, height: 320, floor_height: 0, exit: [-1950, -890], surface: {texture: hh_bone, size: [256, 256]}}
+sounds:
+  - {id: sound:ward2, room: room:pelvis, at: [3585, -333], height: 300, sound: hesper/hh_amb_ward.wav, radius: 4200, inner_radius: 700, volume: 0.6}
+lights:
+  - id: light:button_lever
+    room: room:chapel_n2
+    at: [705, -2783]
+    height: 170
+    radius: 260
+    color: [190, 120, 255]
+  - id: light:channel
+    room: room:palate
+    at: [-2240, -300]
+    height: 30
+    radius: 600
+    color: [255, 60, 40]
+    pulse: {intensity: [0.6, 1], frequency: 0.3}
+  - id: light:eye_n
+    room: room:palate
+    at: [-2960, 348]
+    height: 576
+    radius: 760
+    color: [255, 40, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.2}
+  - id: light:eye_s
+    room: room:palate
+    at: [-2960, -348]
+    height: 576
+    radius: 760
+    color: [255, 40, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.22}
+  - id: light:glow_1
+    room: room:cathedral
+    at: [-1536, -4431]
+    height: 420
+    radius: 1100
+    color: [220, 40, 24]
+    pulse: {intensity: [0.7, 1], frequency: 0.2}
+  - id: light:glow_2
+    room: room:cathedral
+    at: [0, -4431]
+    height: 420
+    radius: 1100
+    color: [220, 40, 24]
+    pulse: {intensity: [0.7, 1], frequency: 0.23}
+  - id: light:glow_3
+    room: room:cathedral
+    at: [1280, -4431]
+    height: 420
+    radius: 1100
+    color: [220, 40, 24]
+    pulse: {intensity: [0.7, 1], frequency: 0.26}
+  - id: light:glow_4
+    room: room:atlas
+    at: [-4031, -2900]
+    height: 300
+    radius: 900
+    color: [220, 40, 24]
+    pulse: {intensity: [0.7, 1], frequency: 0.29000000000000004}
+  - id: light:glow_5
+    room: room:jaws
+    at: [-1150, 0]
+    height: 260
+    radius: 480
+    color: [220, 40, 24]
+    pulse: {intensity: [0.7, 1], frequency: 0.32}
+  - id: light:glow_6
+    room: room:run
+    at: [3585, -3300]
+    height: 360
+    radius: 900
+    color: [220, 40, 24]
+    pulse: {intensity: [0.7, 1], frequency: 0.35}
+  - id: light:glow_7
+    room: room:run
+    at: [3585, -2400]
+    height: 360
+    radius: 800
+    color: [220, 40, 24]
+    pulse: {intensity: [0.7, 1], frequency: 0.38}
+  - id: light:nave_niche_1
+    room: room:nave
+    at: [-4499, -4647]
+    height: 136
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_10
+    room: room:nave
+    at: [-3611, -4647]
+    height: 136
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_11
+    room: room:nave
+    at: [-3611, -4647]
+    height: 360
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_12
+    room: room:nave
+    at: [-3611, -4647]
+    height: 584
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_13
+    room: room:nave
+    at: [-3315, -4647]
+    height: 136
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_14
+    room: room:nave
+    at: [-3315, -4647]
+    height: 360
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_15
+    room: room:nave
+    at: [-3315, -4647]
+    height: 584
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_16
+    room: room:nave
+    at: [-3019, -4647]
+    height: 136
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_17
+    room: room:nave
+    at: [-3019, -4647]
+    height: 360
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_18
+    room: room:nave
+    at: [-3019, -4647]
+    height: 584
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_19
+    room: room:nave
+    at: [-3019, -3847]
+    height: 136
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_2
+    room: room:nave
+    at: [-4499, -4647]
+    height: 360
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_20
+    room: room:nave
+    at: [-3019, -3847]
+    height: 360
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_21
+    room: room:nave
+    at: [-3019, -3847]
+    height: 584
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_22
+    room: room:nave
+    at: [-3315, -3847]
+    height: 136
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_23
+    room: room:nave
+    at: [-3315, -3847]
+    height: 360
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_24
+    room: room:nave
+    at: [-3315, -3847]
+    height: 584
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_25
+    room: room:nave
+    at: [-4499, -3847]
+    height: 136
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_26
+    room: room:nave
+    at: [-4499, -3847]
+    height: 360
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_27
+    room: room:nave
+    at: [-4499, -3847]
+    height: 584
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_3
+    room: room:nave
+    at: [-4499, -4647]
+    height: 584
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_4
+    room: room:nave
+    at: [-4203, -4647]
+    height: 136
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_5
+    room: room:nave
+    at: [-4203, -4647]
+    height: 360
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_6
+    room: room:nave
+    at: [-4203, -4647]
+    height: 584
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_7
+    room: room:nave
+    at: [-3907, -4647]
+    height: 136
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_8
+    room: room:nave
+    at: [-3907, -4647]
+    height: 360
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:nave_niche_9
+    room: room:nave
+    at: [-3907, -4647]
+    height: 584
+    radius: 200
+    color: [255, 100, 40]
+  - id: light:pelvis_lamp_1
+    room: room:pelvis
+    at: [3151, 1074]
+    height: 272
+    radius: 240
+    color: [255, 110, 40]
+  - id: light:pelvis_lamp_2
+    room: room:pelvis
+    at: [2897, 969]
+    height: 272
+    radius: 240
+    color: [255, 110, 40]
+  - id: light:pelvis_lamp_3
+    room: room:pelvis
+    at: [2646, 801]
+    height: 272
+    radius: 240
+    color: [255, 110, 40]
+  - id: light:pelvis_lamp_4
+    room: room:pelvis
+    at: [2451, 606]
+    height: 272
+    radius: 240
+    color: [255, 110, 40]
+  - id: light:pelvis_lamp_5
+    room: room:pelvis
+    at: [4019, -1740]
+    height: 272
+    radius: 240
+    color: [255, 110, 40]
+  - id: light:pelvis_lamp_6
+    room: room:pelvis
+    at: [4273, -1635]
+    height: 272
+    radius: 240
+    color: [255, 110, 40]
+  - id: light:pelvis_lamp_7
+    room: room:pelvis
+    at: [4524, -1467]
+    height: 272
+    radius: 240
+    color: [255, 110, 40]
+  - id: light:pelvis_lamp_8
+    room: room:pelvis
+    at: [4719, -1272]
+    height: 272
+    radius: 240
+    color: [255, 110, 40]
+  - id: light:pelvis_niche_1
+    room: room:pelvis
+    at: [3159, -1645]
+    height: 300
+    radius: 500
+    color: [255, 90, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.3}
+  - id: light:pelvis_niche_2
+    room: room:pelvis
+    at: [4011, -1645]
+    height: 300
+    radius: 500
+    color: [255, 90, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.32999999999999996}
+  - id: light:pelvis_niche_3
+    room: room:pelvis
+    at: [4011, 979]
+    height: 300
+    radius: 500
+    color: [255, 90, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.36}
+  - id: light:pelvis_niche_4
+    room: room:pelvis
+    at: [3159, 979]
+    height: 300
+    radius: 500
+    color: [255, 90, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.39}
+  - id: light:pool
+    room: room:grotto
+    at: [-1087, -5900]
+    height: 30
+    radius: 800
+    color: [120, 200, 60]
+    pulse: {intensity: [0.6, 1], frequency: 0.15}
+  - id: light:sky_crack
+    room: room:eye_n
+    at: [-2192, 1200]
+    height: 560
+    radius: 420
+    color: [255, 60, 40]
+  - id: light:tar_1
+    room: room:atlas
+    at: [-4380, -2800]
+    height: 40
+    radius: 700
+    color: [200, 40, 30]
+    pulse: {intensity: [0.6, 1], frequency: 0.12}
+  - id: light:tar_2
+    room: room:atlas
+    at: [-3680, -3200]
+    height: 40
+    radius: 700
+    color: [200, 40, 30]
+    pulse: {intensity: [0.6, 1], frequency: 0.13999999999999999}
+  - id: light:tar_3
+    room: room:run
+    at: [3321, -3300]
+    height: 40
+    radius: 700
+    color: [200, 40, 30]
+    pulse: {intensity: [0.6, 1], frequency: 0.16}
+  - id: light:tar_4
+    room: room:run
+    at: [3849, -2500]
+    height: 40
+    radius: 700
+    color: [200, 40, 30]
+    pulse: {intensity: [0.6, 1], frequency: 0.18}
+  - id: light:tar_5
+    room: room:cathedral
+    at: [-1700, -4079]
+    height: 40
+    radius: 700
+    color: [200, 40, 30]
+    pulse: {intensity: [0.6, 1], frequency: 0.2}
+  - id: light:tar_6
+    room: room:cathedral
+    at: [1100, -4079]
+    height: 40
+    radius: 700
+    color: [200, 40, 30]
+    pulse: {intensity: [0.6, 1], frequency: 0.22}
+  - id: light:tar_7
+    room: room:cathedral
+    at: [-300, -4783]
+    height: 40
+    radius: 700
+    color: [200, 40, 30]
+    pulse: {intensity: [0.6, 1], frequency: 0.24}
+  - id: light:trough_1
+    room: room:nave
+    at: [-4300, -4431]
+    height: 30
+    radius: 600
+    color: [255, 60, 90]
+    pulse: {intensity: [0.6, 1], frequency: 0.25}
+  - id: light:trough_2
+    room: room:nave
+    at: [-3700, -4431]
+    height: 30
+    radius: 600
+    color: [255, 60, 90]
+    pulse: {intensity: [0.6, 1], frequency: 0.29}
+  - id: light:trough_3
+    room: room:nave
+    at: [-3100, -4431]
+    height: 30
+    radius: 600
+    color: [255, 60, 90]
+    pulse: {intensity: [0.6, 1], frequency: 0.33}
+  - id: light:ward2
+    room: room:pelvis
+    at: [3585, -333]
+    height: 364
+    radius: 1600
+    color: [255, 38, 21]
+    pulse: {intensity: [0.5, 0.9], frequency: 0.68}
+  - id: light:ward2_run
+    room: room:run
+    at: [3585, -2000]
+    height: 300
+    radius: 700
+    color: [200, 30, 16]
+    pulse: {intensity: [0.5, 0.9], frequency: 0.68}
+switches:
+  - id: switch:lever
+    room: room:chapel_n2
+    kind: button
+    depth: 16
+    sides: {texture: hh_hvbtns, size: [64, 64]}
+    wall: north
+    along: 0.5
+    height: 170
+    size: [48, 48]
+    off: {texture: hh_hvbtn, size: [32, 32], fit: true}
+chests:
+  - id: chest:drowned
+    room: room:chapel_n1
+    at: [-1380, -2830]
+    decoration: hh_hoard_gizzard
+    facing: 270
+    treasure_level: 6
+    random_items: 2
+  - id: chest:eye_s
+    room: room:eye_s
+    at: [-2450, -1340]
+    decoration: hh_hoard_gizzard
+    facing: 90
+    treasure_level: 6
+    random_items: 3
+    gold: 3000
+  - id: chest:marrow
+    room: room:marrow
+    at: [4540, -4380]
+    decoration: hh_hoard_gizzard
+    facing: 180
+    treasure_level: 6
+    random_items: 3
+    gold: 4000
+  - id: chest:nest
+    room: room:nest
+    at: [-5640, -3240]
+    decoration: hh_hoard_gizzard
+    facing: 45
+    treasure_level: 6
+    random_items: 2
+  - id: chest:stone
+    room: room:chapel_s2
+    at: [990, -6030]
+    decoration: hh_hoard_gizzard
+    facing: 90
+    treasure_level: 6
+    random_items: 2
+  - id: chest:tooth
+    room: room:tooth_store
+    at: [-960, -800]
+    decoration: hh_hoard_gizzard
+    facing: 0
+    treasure_level: 5
+    random_items: 2
+  - id: chest:vault_e
+    room: room:tail_vault
+    at: [3750, 1560]
+    decoration: hh_war_coffer
+    facing: 180
+    treasure_level: 6
+    random_items: 4
+    gold: 6000
+  - id: chest:vault_w
+    room: room:tail_vault
+    at: [3420, 1560]
+    decoration: hh_war_coffer
+    facing: 0
+    treasure_level: 6
+    random_items: 4
+    gold: 6000
+spawns:
+  - id: spawn:aisle_n
+    room: room:cathedral
+    at: [0, -3660]
+    slot: 2
+  - id: spawn:aisle_s
+    room: room:cathedral
+    at: [-1000, -5200]
+    slot: 2
+  - id: spawn:brain
+    room: room:brain
+    at: [-4200, 200]
+    slot: 2
+  - id: spawn:brain_bloat
+    room: room:brain
+    at: [-4300, -300]
+    slot: 3
+  - id: spawn:cath_bloat_e
+    room: room:cathedral
+    at: [1000, -5200]
+    slot: 3
+  - id: spawn:cath_bloat_w
+    room: room:cathedral
+    at: [-1600, -3660]
+    slot: 3
+  - id: spawn:eye_n
+    room: room:eye_n
+    at: [-2192, 1150]
+    slot: 3
+  - id: spawn:gristle
+    room: room:gristle
+    at: [-2300, -3183]
+    slot: 1
+  - id: spawn:grotto
+    room: room:grotto
+    at: [-800, -5650]
+    slot: 1
+  - id: spawn:jaws
+    room: room:jaws
+    at: [-700, 0]
+    slot: 2
+  - id: spawn:landing
+    room: room:run
+    at: [3585, -4600]
+    slot: 1
+  - id: spawn:lever
+    room: room:chapel_n2
+    at: [705, -3000]
+    slot: 2
+  - id: spawn:nave_e
+    room: room:nave
+    at: [-3300, -4150]
+    slot: 2
+  - id: spawn:nave_w
+    room: room:nave
+    at: [-4200, -4150]
+    slot: 2
+  - id: spawn:palate_s
+    room: room:palate
+    at: [-1800, -400]
+    slot: 2
+  - id: spawn:palate_w
+    room: room:palate
+    at: [-2700, -100]
+    slot: 2
+  - id: spawn:stone
+    room: room:chapel_s2
+    at: [705, -5800]
+    slot: 2
+monsters:
+  - id: monster:nest_1
+    room: room:nest
+    monster: HH Gloamer B
+    at: [-5500, -2700]
+    facing: e
+    hostile: true
+    group: 73
+  - id: monster:nest_2
+    room: room:nest
+    monster: HH Gloamer B
+    at: [-5280, -2850]
+    facing: e
+    hostile: true
+    group: 73
+  - id: monster:nest_3
+    room: room:nest
+    monster: HH Gloamer B
+    at: [-5060, -3000]
+    facing: e
+    hostile: true
+    group: 73
+  - id: monster:pit_lord
+    room: room:sternum
+    monster: HH Pit Lord A
+    at: [2100, -4431]
+    facing: w
+    hostile: true
+    group: 70
+  - id: monster:swollen
+    room: room:cathedral
+    monster: HH The Swollen
+    at: [-172, -4079]
+    above_floor: 384
+    facing: s
+    hostile: true
+    group: 75
+    name: The Swollen
+    leash: 1400
+  - id: monster:tyrant
+    room: room:pelvis
+    monster: HH Ossuary Tyrant
+    at: [3585, 870]
+    facing: s
+    hostile: true
+    group: 71
+    name: The Ossuary Tyrant
+    leash: 900
+    carries: 11407
+    notes: "Lane KD2: leashed to his dais; with his Ward up (ossuary_tyrant.lua) he charged out to the bridge and stood in the way, unkillable."
+decorations:
+  - id: deco:cage
+    room: room:pelvis
+    decoration: hh_ward_cage
+    at: [3585, -333]
+    height: 400
+    hangs: true
+  - id: deco:cask_brain
+    room: room:brain
+    decoration: hh_ichor_cask_personality
+    at: [-4031, -500]
+  - id: deco:cask_eye_n
+    room: room:eye_n
+    decoration: hh_ichor_cask_intellect
+    at: [-2450, 1340]
+  - id: deco:cask_marrow
+    room: room:marrow
+    decoration: hh_ichor_cask_luck
+    at: [4540, -4680]
+  - id: deco:cask_stone
+    room: room:chapel_s2
+    decoration: hh_ichor_cask_endurance
+    at: [420, -6030]
+  - id: deco:fire_aisle_n1
+    room: room:cathedral
+    decoration: hh_horn_fire_bowl
+    at: [-1536, -3500]
+  - id: deco:fire_aisle_n2
+    room: room:cathedral
+    decoration: hh_horn_fire_bowl
+    at: [-512, -3500]
+  - id: deco:fire_aisle_n3
+    room: room:cathedral
+    decoration: hh_horn_fire_bowl
+    at: [512, -3500]
+  - id: deco:fire_aisle_s1
+    room: room:cathedral
+    decoration: hh_horn_fire_bowl
+    at: [-1024, -5360]
+  - id: deco:fire_aisle_s2
+    room: room:cathedral
+    decoration: hh_horn_fire_bowl
+    at: [0, -5360]
+  - id: deco:fire_aisle_s3
+    room: room:cathedral
+    decoration: hh_horn_fire_bowl
+    at: [1024, -5360]
+  - id: deco:fire_atlas_n
+    room: room:atlas
+    decoration: hh_horn_fire_bowl
+    at: [-4180, -2090]
+  - id: deco:fire_atlas_s
+    room: room:atlas
+    decoration: hh_horn_fire_bowl
+    at: [-3880, -3700]
+  - id: deco:fire_brain_1
+    room: room:brain
+    decoration: hh_horn_fire_bowl
+    at: [-3700, 330]
+  - id: deco:fire_brain_2
+    room: room:brain
+    decoration: hh_horn_fire_bowl
+    at: [-3700, -330]
+  - id: deco:fire_brain_3
+    room: room:brain
+    decoration: hh_horn_fire_bowl
+    at: [-4400, 0]
+  - id: deco:fire_drowned
+    room: room:chapel_n1
+    decoration: hh_horn_fire_bowl
+    at: [-800, -2830]
+  - id: deco:fire_gallery_e
+    room: room:palate
+    decoration: hh_horn_fire_bowl
+    at: [-2100, 620]
+  - id: deco:fire_gallery_w
+    room: room:palate
+    decoration: hh_horn_fire_bowl
+    at: [-2800, 620]
+  - id: deco:fire_jaw_e
+    room: room:nave
+    decoration: hh_horn_fire_bowl
+    at: [-2950, -4262]
+  - id: deco:fire_jaw_w
+    room: room:nave
+    decoration: hh_horn_fire_bowl
+    at: [-2950, -4600]
+  - id: deco:fire_jaws_e
+    room: room:jaws
+    decoration: hh_horn_fire_bowl
+    at: [-1180, 300]
+  - id: deco:fire_jaws_w
+    room: room:jaws
+    decoration: hh_horn_fire_bowl
+    at: [-1180, -300]
+  - id: deco:fire_landing_e
+    room: room:run
+    decoration: hh_horn_fire_bowl
+    at: [3870, -4800]
+  - id: deco:fire_landing_w
+    room: room:run
+    decoration: hh_horn_fire_bowl
+    at: [3300, -4800]
+  - id: deco:fire_ledge_ne
+    room: room:pelvis
+    decoration: hh_horn_fire_bowl
+    at: [4020, 700]
+  - id: deco:fire_ledge_nw
+    room: room:pelvis
+    decoration: hh_horn_fire_bowl
+    at: [3150, 700]
+  - id: deco:fire_ledge_se
+    room: room:pelvis
+    decoration: hh_horn_fire_bowl
+    at: [3970, -1300]
+  - id: deco:fire_ledge_sw
+    room: room:pelvis
+    decoration: hh_horn_fire_bowl
+    at: [3200, -1300]
+  - id: deco:fire_lever
+    room: room:chapel_n2
+    decoration: hh_horn_fire_bowl
+    at: [990, -2830]
+  - id: deco:fire_pad_1
+    room: room:atlas
+    decoration: hh_horn_fire_bowl
+    at: [-4240, -2400]
+  - id: deco:fire_pad_2
+    room: room:atlas
+    decoration: hh_horn_fire_bowl
+    at: [-3822, -2900]
+  - id: deco:fire_pad_3
+    room: room:atlas
+    decoration: hh_horn_fire_bowl
+    at: [-4240, -3400]
+  - id: deco:fire_spine_e
+    room: room:cathedral
+    decoration: hh_horn_fire_bowl
+    at: [1430, -4280]
+  - id: deco:fire_spine_w
+    room: room:cathedral
+    decoration: hh_horn_fire_bowl
+    at: [-2200, -4280]
+  - id: deco:fire_sternum_n
+    room: room:sternum
+    decoration: hh_horn_fire_bowl
+    at: [1680, -4150]
+  - id: deco:fire_sternum_s
+    room: room:sternum
+    decoration: hh_horn_fire_bowl
+    at: [1680, -4712]
+  - id: deco:fire_stone
+    room: room:chapel_s2
+    decoration: hh_horn_fire_bowl
+    at: [990, -5580]
+  - id: deco:fire_tooth
+    room: room:tooth_store
+    decoration: hh_horn_fire_bowl
+    at: [-700, -1000]
+  - id: deco:fire_vault
+    room: room:tail_vault
+    decoration: hh_horn_fire_bowl
+    at: [3360, 1750]
+  - id: deco:fire_vertebra_1
+    room: room:run
+    decoration: hh_horn_fire_bowl
+    at: [3470, -3900]
+  - id: deco:fire_vertebra_2
+    room: room:run
+    decoration: hh_horn_fire_bowl
+    at: [3700, -3388]
+  - id: deco:fire_vertebra_3
+    room: room:run
+    decoration: hh_horn_fire_bowl
+    at: [3470, -2876]
+  - id: deco:fire_vertebra_4
+    room: room:run
+    decoration: hh_horn_fire_bowl
+    at: [3700, -2364]
+  - id: deco:heart
+    room: room:pelvis
+    decoration: hh_ward_heart
+    at: [3585, -333]
+    height: 256
+    hangs: true
+  - id: deco:pool_black
+    room: room:grotto
+    decoration: hh_ichor_pool
+    at: [-1500, -5900]
+  - id: deco:skull_brain_n
+    room: room:brain
+    decoration: hh_beast_skull
+    at: [-4031, 700]
+    facing: 270
+  - id: deco:skull_brain_sw
+    room: room:brain
+    decoration: hh_beast_skull
+    at: [-4650, -420]
+    facing: 20
+  - id: deco:skull_brain_w
+    room: room:brain
+    decoration: hh_beast_skull
+    at: [-4720, 300]
+    facing: 340
+exits:
+  - id: exit:door
+    room: room:jaws
+    wall: east
+    size: [256, 256]
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+    to: exit:kreegfall
+destructibles:
+  - {id: destructible:heart2, of: deco:heart, hp: 1000, material: glass, on_destroyed: evt:ward2_broken, title: Ward Heart II, description: "While it beats, the Ossuary Tyrant cannot be harmed.", wards: {group: 71}}

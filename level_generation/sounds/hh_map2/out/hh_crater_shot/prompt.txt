@@ -1,0 +1,6 @@
+After a long battle, a storm clears over a volcanic crater: wind rising then softening, distant thunder rolling away into silence, a long low breath of calm air. Wide, slow, no music.
+
+kind: sfx
+duration: 8.0
+loop: false
+variants: 1

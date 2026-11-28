@@ -1,0 +1,150 @@
+output_dir: output/hesper_hive/O/grounding/repeat
+settle_seconds: 1.2
+exit: true
+shots:
+- name: watchtower
+  position:
+  - -8790.8
+  - 8704.0
+  - 517.0
+  yaw: -1.073801
+  pitch: 0.393497
+  commands:
+  - lua for group=0,100 do if group<21 or group>30 then evt.SetMonGroupBit(group,
+    MonsterBits.Invisible, 1) end end
+- name: hall-standard
+  position:
+  - 7878.4
+  - 18132.5
+  - 1292.2
+  yaw: -2.657004
+  pitch: 0.15672
+- name: derelict
+  position:
+  - -14987.8
+  - 20001.4
+  - 1427.5
+  yaw: -2.245014
+  pitch: 0.236245
+- name: hull-aft
+  position:
+  - -11047.1
+  - 19979.4
+  - 1698.2
+  yaw: -2.339616
+  pitch: 0.183819
+- name: crash-pod
+  position:
+  - 10145.5
+  - -13779.9
+  - 909.7
+  yaw: 2.932452
+  pitch: 0.127475
+- name: vent
+  position:
+  - 12408.8
+  - 9126.2
+  - 618.0
+  yaw: 0.099118
+  pitch: 0.344597
+- name: glassfall
+  position:
+  - -11111.9
+  - -5644.3
+  - 912.0
+  yaw: -1.660474
+  pitch: 0.044739
+- name: spawn-pod
+  position:
+  - -18434.6
+  - 11089.5
+  - 1285.5
+  yaw: 2.209203
+  pitch: 0.143934
+- name: skull
+  position:
+  - 5001.4
+  - 1442.9
+  - 517.0
+  yaw: 0.465244
+  pitch: 0.539171
+- name: bowl
+  position:
+  - 19498.5
+  - 9221.2
+  - 517.0
+  yaw: -3.132159
+  pitch: 0.631128
+- name: fence
+  position:
+  - -14120
+  - -1620
+  - 908
+  yaw: 1.229282
+  pitch: 0.002427
+- name: cache
+  position:
+  - -13108.0
+  - 14778.2
+  - 1148.2
+  yaw: 2.525372
+  pitch: 0.231547
+- name: fallen-pod
+  position:
+  - -1552.0
+  - -568.0
+  - 1197.5
+  yaw: 2.523837
+  pitch: -0.193564
+- name: vent-upper-bank
+  position:
+  - 14020
+  - 8830
+  - 1100
+  yaw: 2.744982
+  pitch: -0.194595
+  commands:
+  - lua for group=0,100 do if group<21 or group>30 then evt.SetMonGroupBit(group,
+    MonsterBits.Invisible, 1) end end
+- name: ridge-pod-contact
+  position:
+  - -18315
+  - 11370
+  - 1530
+  yaw: 2.568409
+  pitch: -0.180993
+- name: watchtower-feet
+  position:
+  - -6335
+  - 4515
+  - 1375
+  yaw: 2.240952
+  pitch: -0.060006
+- name: cache-foot
+  position:
+  - -13912
+  - 14560
+  - 1615
+  yaw: 1.183343
+  pitch: -0.472118
+- name: palisade-toes
+  position:
+  - -13260
+  - -820
+  - 1012
+  yaw: 1.959063
+  pitch: -0.154855
+- name: mesa-skull
+  position:
+  - 6540
+  - 2060
+  - 1100
+  yaw: -2.883665
+  pitch: -0.180426
+- name: arch-clearance
+  position:
+  - -9450
+  - -1030
+  - 1130
+  yaw: 1.580505
+  pitch: 0.127455

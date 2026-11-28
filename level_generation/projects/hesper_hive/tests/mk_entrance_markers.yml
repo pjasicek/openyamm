@@ -1,0 +1,37 @@
+# Lane MK: a dungeon door becomes known on the minimap and the journal map once the party has explored its spot
+# (the map's reveal mask), stays known when the party walks away, and is still known after a save and a load
+# (the mask is the map's saved exploration). The console's `entrances` lists this map's doors as <target>=known|hidden.
+id: hesper_hive.mk.entrance_markers
+title: Kreegfall's Hall of Sins door is hidden until the party walks near it, then stays known through a save and load
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow: {start_map: hh_kreegfall.odm}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1.0}
+  - console: {line: entrances, expect_contains: 'hh_d05.blv=hidden ("Hall of Sins"'}
+  - console: {line: entrances, expect_contains: 'hh_d02.blv=hidden'}
+  # Outside Ashgate's north gate, about 9,500 units south of the Hall: still hidden.
+  - set_pose: {map: hh_kreegfall.odm, x: -2048, y: -1280, z: 1152, yaw_degrees: 90}
+  - advance_runtime: {seconds: 1.0}
+  - console: {line: entrances, expect_contains: 'hh_d05.blv=hidden'}
+  # North along the road (maps/kreegfall/walk.yml's route) until the Hall's forecourt is in view.
+  - walk_to: {x: -1280, y: 512, z: 1248, z_tolerance: 900, radius: 320, timeout_seconds: 180, clear_hostiles: 3000}
+  - walk_to: {x: 0, y: 2304, z: 1392, z_tolerance: 900, radius: 320, timeout_seconds: 180, clear_hostiles: 3000}
+  - walk_to: {x: 256, y: 3968, z: 1408, z_tolerance: 900, radius: 320, timeout_seconds: 180, clear_hostiles: 3000}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: entrances, expect_contains: 'hh_d05.blv=known'}
+  # Far away again (the mesa): it stays known.
+  - set_pose: {map: hh_kreegfall.odm, x: -23552, y: -20480, z: 3584, yaw_degrees: 0}
+  - advance_runtime: {seconds: 1.0}
+  - console: {line: entrances, expect_contains: 'hh_d05.blv=known'}
+  - save_game: {name: mk_entrances}
+  # A new game knows nothing; the load brings the door back with the map's exploration.
+  - new_game_flow: {start_map: hh_kreegfall.odm}
+  - advance_runtime: {seconds: 1.0}
+  - console: {line: entrances, expect_contains: 'hh_d05.blv=hidden'}
+  - load_game: {name: mk_entrances}
+  - advance_runtime: {seconds: 1.0}
+  - assert: {map: hh_kreegfall.odm, party_position: {x: -23552, y: -20480, radius: 512}}
+  - console: {line: entrances, expect_contains: 'hh_d05.blv=known'}
+  - console: {line: entrances, expect_contains: 'hh_d02.blv=hidden'}

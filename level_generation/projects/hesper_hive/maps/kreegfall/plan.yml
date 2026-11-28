@@ -1,0 +1,616 @@
+format: 0
+level: L3
+pitch: "Map 1 of Hesper: the Cinder lowlands (ash on broken basalt shelves, lava, Glassfall, Ashgate) and the Creepmire (living creep, the Ichor Mere, the Leviathan fossil, the Clutch Fields). The party steps out of the Ancient gate on Gate Mesa in the south-west corner; the only way on is the Brimstone Gap in the north-east, held by a fort. Seven dungeons, twelve pods, seven wells."
+purpose: "Hesper map 1 (DECISIONS H-32): the outdoor region with D01-D07."
+mood: "Oxblood overcast, charcoal ash, light from the lava below."
+datum: sea_level
+spaces:
+  - id: edge:gap
+    name: Brimstone Gap
+    kind: road
+    part_of: zone:gap_fort
+    purpose: "The canyon on to the second map, closed until it is built."
+  - id: ichor:mere
+    name: The Ichor Mere
+    kind: water
+  - id: junction:ashgate_north
+    name: Ashgate North
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:ashgate_west
+    name: Ashgate West
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:basalt_arch_1
+    name: Basalt Arch 1
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:basalt_arch_2
+    name: Basalt Arch 2
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:beacon_fork
+    name: Beacon Fork
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:clutch_fork
+    name: Clutch Fork
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:crater_fork
+    name: Crater Fork
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:creep_beacon
+    name: Creep Beacon
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:crust_causeway_1
+    name: Crust Causeway 1
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:crust_causeway_2
+    name: Crust Causeway 2
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:den
+    name: Den
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:derelict_fork
+    name: Derelict Fork
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:ember_shore
+    name: Ember Shore
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:gap_gate
+    name: Gap Gate
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:gap_inside
+    name: Gap Inside
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:glassfall
+    name: Glassfall
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:hall_east
+    name: Hall East
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:hall_north
+    name: Hall North
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:hall_nw
+    name: Hall Nw
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:hall_west
+    name: Hall West
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:mere_bridge_1
+    name: Mere Bridge 1
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:mere_bridge_2
+    name: Mere Bridge 2
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:mere_south
+    name: Mere South
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:mesa_edge
+    name: Mesa Edge
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:mesa_foot
+    name: Mesa Foot
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:pylon
+    name: Pylon
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:rib_bridge_1
+    name: Rib Bridge 1
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:rib_bridge_2
+    name: Rib Bridge 2
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:sinew_bridge_1
+    name: Sinew Bridge 1
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:sinew_bridge_2
+    name: Sinew Bridge 2
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:strike_field
+    name: Strike Field
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:strike_fork
+    name: Strike Fork
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l01_gate_mesa
+    name: View L01 Gate Mesa
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l01_gate_mesa_end
+    name: View L01 Gate Mesa End
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l02_fallen_pod
+    name: View L02 Fallen Pod
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l02_fallen_pod_end
+    name: View L02 Fallen Pod End
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l03_ashgate_square
+    name: View L03 Ashgate Square
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l03_ashgate_square_end
+    name: View L03 Ashgate Square End
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l04_strike_field
+    name: View L04 Strike Field
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l04_strike_field_end
+    name: View L04 Strike Field End
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l05_glassfall
+    name: View L05 Glassfall
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l05_glassfall_end
+    name: View L05 Glassfall End
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l06_derelict
+    name: View L06 Derelict
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l06_derelict_end
+    name: View L06 Derelict End
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l07_hall_of_sins
+    name: View L07 Hall Of Sins
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l07_hall_of_sins_end
+    name: View L07 Hall Of Sins End
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l08_ichor_mere
+    name: View L08 Ichor Mere
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l08_ichor_mere_end
+    name: View L08 Ichor Mere End
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l09_clutch_fields
+    name: View L09 Clutch Fields
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l09_clutch_fields_end
+    name: View L09 Clutch Fields End
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l10_gap_fort
+    name: View L10 Gap Fort
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l10_gap_fort_end
+    name: View L10 Gap Fort End
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l11_rift_edge
+    name: View L11 Rift Edge
+    kind: junction
+    part_of: zone:lowlands
+  - id: junction:view_l11_rift_edge_end
+    name: View L11 Rift Edge End
+    kind: junction
+    part_of: zone:lowlands
+  - id: lava:crater
+    name: Crater
+    kind: water
+  - id: lava:derelict_crack
+    name: Derelict Crack
+    kind: water
+  - id: lava:gap_moat_n
+    name: Gap Moat N
+    kind: water
+  - id: lava:gap_moat_s
+    name: Gap Moat S
+    kind: water
+  - id: lava:glass_fissure
+    name: Glass Fissure
+    kind: water
+  - id: lava:hall_moat
+    name: Hall Moat
+    kind: water
+  - id: lava:mesa_east
+    name: Mesa East
+    kind: water
+  - id: lava:mesa_foot
+    name: Mesa Foot
+    kind: water
+  - id: lava:north
+    name: The north lava
+    kind: water
+  - id: lava:rift
+    name: The Rift
+    kind: water
+  - id: lava:sea
+    name: The Ember Sea
+    kind: water
+  - id: lava:south
+    name: The south lava
+    kind: water
+  - id: lava:strike_1
+    name: Strike 1
+    kind: water
+  - id: lava:strike_3
+    name: Strike 3
+    kind: water
+  - id: lava:strike_4
+    name: Strike 4
+    kind: water
+  - id: zone:ashgate
+    name: Ashgate
+    kind: zone
+    part_of: zone:lowlands
+    purpose: "The walled Kreegan war camp: defenders, four brood tents, the ichor stores."
+  - id: zone:clutch
+    name: Clutch Fields
+    kind: zone
+    part_of: zone:lowlands
+    purpose: "Egg clusters in rows; the Spawning Pits below (D04)."
+    population:
+      - {id: pop:clutch_brood, slot: 3, groups: 4, notes: Brood between the egg clusters.}
+  - id: zone:creepmire
+    name: The Creepmire
+    kind: zone
+    part_of: zone:lowlands
+    purpose: Living creep over the land north of the lava.
+  - id: zone:derelict
+    name: The Derelict on the Rift
+    kind: zone
+    part_of: zone:lowlands
+    purpose: An Ancient hull at the lip of the Rift (D03).
+    population:
+      - {id: pop:derelict_squads, slot: 1, groups: 3, notes: Troopers stripping the hull.}
+  - id: zone:fallen_pod
+    name: The Fallen Pod
+    kind: zone
+    part_of: zone:lowlands
+    purpose: A hive pod cracked open in its crater.
+  - id: zone:gap_fort
+    name: The Gap fort
+    kind: zone
+    part_of: zone:lowlands
+    purpose: "The fort that holds the Brimstone Gap, the way to the second map."
+    population:
+      - {id: pop:fort_watch, slot: 1, groups: 3, notes: The watch before the Gap fort.}
+  - id: zone:gate_mesa
+    name: Gate Mesa
+    kind: zone
+    part_of: zone:lowlands
+    floor: 3584
+    purpose: "The arrival: the Ancient gate ring on a basalt table 25 m over the plain."
+  - id: zone:glassfall
+    name: Glassfall
+    kind: zone
+    part_of: zone:lowlands
+    purpose: "The black glass forest under the Glass Wall; Ashkites; Ashjaw at night."
+  - id: zone:gullet
+    name: The Gullet
+    kind: zone
+    part_of: zone:lowlands
+    purpose: A living throat in a mound of flesh.
+    population:
+      - {id: pop:gullet_brood, slot: 3, groups: 2, notes: Brood at the Gullet's mouth.}
+  - id: zone:hall
+    name: Hall of Sins
+    kind: zone
+    part_of: zone:lowlands
+    purpose: "The temple complex in the middle of the map (D05, Ward I)."
+    population:
+      - {id: pop:hall_court, slot: 1, groups: 2, notes: The Hall of Sins' court.}
+  - id: zone:lowlands
+    name: The Cinder lowlands
+    kind: wild
+    purpose: "Charcoal ash on broken basalt shelves, cut by lava."
+    population:
+      - {id: pop:shore_squads, slot: 1, groups: 3, notes: Kreegan on the shore road below the mesa.}
+      - {id: pop:shore_hounds, slot: 2, groups: 2, notes: Ash Hounds on the shore road.}
+      - {id: pop:plain_squads, slot: 1, groups: 4, notes: Kreegan squads on the ash plain round the Fallen Pod.}
+      - {id: pop:road_packs, slot: 2, groups: 5, notes: "Hound packs on the roads; you hear the howl first."}
+  - id: zone:mere
+    name: The Ichor Mere
+    kind: zone
+    part_of: zone:lowlands
+    purpose: A lake of hive ichor under the Leviathan fossil (D07 in its skull).
+    population:
+      - {id: pop:mere_squads, slot: 1, groups: 3, notes: Overseers on the Mere shore.}
+  - id: zone:rib_forest
+    name: Rib Forest
+    kind: zone
+    part_of: zone:lowlands
+    purpose: "Ribs of eaten beasts; the Gullet breathes among them (D06)."
+    population:
+      - {id: pop:rib_brood, slot: 3, groups: 4, notes: Brood among the ribs.}
+  - id: zone:strike_field
+    name: The Strike Field
+    kind: zone
+    part_of: zone:lowlands
+    purpose: "Old drop craters on the shore; meteors fall here three times as often."
+    population:
+      - {id: pop:strike_squads, slot: 1, groups: 3, notes: Squads out of the old drop pods.}
+links:
+  - id: link:basalt_arch
+    from: junction:basalt_arch_1
+    to: junction:basalt_arch_2
+    kind: bridge
+    crosses: [lava:north]
+  - id: link:beacon_path
+    from: junction:beacon_fork
+    to: junction:creep_beacon
+    kind: path
+  - id: link:camp_road
+    from: junction:mesa_foot
+    to: junction:ashgate_west
+    kind: road
+  - id: link:clutch_link
+    from: entrance:d04
+    to: junction:clutch_fork
+    kind: path
+  - id: link:clutch_road
+    from: junction:mere_south
+    to: entrance:d04
+    kind: road
+  - id: link:crust_causeway
+    from: junction:crust_causeway_1
+    to: junction:crust_causeway_2
+    kind: bridge
+    crosses: [lava:south]
+  - id: link:den_path
+    from: junction:glassfall
+    to: junction:den
+    kind: path
+  - id: link:derelict_road
+    from: junction:hall_east
+    to: entrance:d03
+    kind: road
+  - id: link:ember_shore
+    from: junction:strike_fork
+    to: junction:ember_shore
+    kind: path
+  - id: link:gap_beyond
+    from: junction:gap_inside
+    to: edge:gap
+    kind: road
+  - id: link:gap_road
+    from: junction:derelict_fork
+    to: junction:sinew_bridge_1
+    kind: road
+  - id: link:gap_road_on
+    from: junction:sinew_bridge_2
+    to: junction:gap_gate
+    kind: road
+  - id: link:glassfall_road
+    from: junction:hall_west
+    to: junction:glassfall
+    kind: road
+  - id: link:gullet_road
+    from: junction:hall_nw
+    to: junction:basalt_arch_1
+    kind: road
+  - id: link:gullet_road_on
+    from: junction:basalt_arch_2
+    to: entrance:d06
+    kind: road
+  - id: link:hall_road
+    from: junction:ashgate_north
+    to: entrance:d05
+    kind: road
+  - id: link:mere_bridge
+    from: junction:mere_bridge_1
+    to: junction:mere_bridge_2
+    kind: bridge
+    crosses: [ichor:mere]
+  - id: link:mere_road
+    from: junction:mere_south
+    to: junction:mere_bridge_1
+    kind: road
+  - id: link:mere_road_on
+    from: junction:mere_bridge_2
+    to: entrance:d07
+    kind: road
+  - id: link:mesa_ramp
+    from: junction:mesa_edge
+    to: junction:mesa_foot
+    kind: road
+  - id: link:mesa_top
+    from: entrance:gate_mesa
+    to: junction:mesa_edge
+    kind: road
+  - id: link:pylon_path
+    from: junction:crater_fork
+    to: junction:pylon
+    kind: path
+  - id: link:rib_bridge
+    from: junction:rib_bridge_1
+    to: junction:rib_bridge_2
+    kind: bridge
+    crosses: [lava:north]
+  - id: link:rib_bridge_road
+    from: junction:hall_north
+    to: junction:rib_bridge_1
+    kind: road
+  - id: link:rib_bridge_road_on
+    from: junction:rib_bridge_2
+    to: junction:mere_south
+    kind: road
+  - id: link:shore_road
+    from: junction:mesa_foot
+    to: junction:crust_causeway_1
+    kind: road
+  - id: link:shore_road_on
+    from: junction:crust_causeway_2
+    to: junction:strike_field
+    kind: road
+  - id: link:sinew_bridge
+    from: junction:sinew_bridge_1
+    to: junction:sinew_bridge_2
+    kind: bridge
+    crosses: [lava:north]
+  - id: link:view_l01_gate_mesa
+    from: junction:view_l01_gate_mesa
+    to: junction:view_l01_gate_mesa_end
+    kind: path
+  - id: link:view_l02_fallen_pod
+    from: junction:view_l02_fallen_pod
+    to: junction:view_l02_fallen_pod_end
+    kind: path
+  - id: link:view_l03_ashgate_square
+    from: junction:view_l03_ashgate_square
+    to: junction:view_l03_ashgate_square_end
+    kind: path
+  - id: link:view_l04_strike_field
+    from: junction:view_l04_strike_field
+    to: junction:view_l04_strike_field_end
+    kind: path
+  - id: link:view_l05_glassfall
+    from: junction:view_l05_glassfall
+    to: junction:view_l05_glassfall_end
+    kind: path
+  - id: link:view_l06_derelict
+    from: junction:view_l06_derelict
+    to: junction:view_l06_derelict_end
+    kind: path
+  - id: link:view_l07_hall_of_sins
+    from: junction:view_l07_hall_of_sins
+    to: junction:view_l07_hall_of_sins_end
+    kind: path
+  - id: link:view_l08_ichor_mere
+    from: junction:view_l08_ichor_mere
+    to: junction:view_l08_ichor_mere_end
+    kind: path
+  - id: link:view_l09_clutch_fields
+    from: junction:view_l09_clutch_fields
+    to: junction:view_l09_clutch_fields_end
+    kind: path
+  - id: link:view_l10_gap_fort
+    from: junction:view_l10_gap_fort
+    to: junction:view_l10_gap_fort_end
+    kind: path
+  - id: link:view_l11_rift_edge
+    from: junction:view_l11_rift_edge
+    to: junction:view_l11_rift_edge_end
+    kind: path
+entrances:
+  - id: entrance:d01
+    space: zone:ashgate
+    kind: both
+    neighbour: door:d01
+    facing: s
+    how: Enter the Imp Crucible
+  - id: entrance:d02
+    space: zone:ashgate
+    kind: both
+    neighbour: door:d02
+    facing: w
+    how: Enter the Kennels
+  - id: entrance:d03
+    space: zone:derelict
+    kind: both
+    neighbour: door:d03
+    facing: w
+    how: Enter the Derelict
+  - id: entrance:d04
+    space: zone:clutch
+    kind: both
+    neighbour: door:d04
+    facing: s
+    how: Enter the Spawning Pits
+  - id: entrance:d05
+    space: zone:hall
+    kind: both
+    neighbour: door:d05
+    facing: s
+    how: Enter the Hall of Sins
+  - id: entrance:d06
+    space: zone:gullet
+    kind: both
+    neighbour: door:d06
+    facing: s
+    how: Enter the Gullet
+  - id: entrance:d07
+    space: zone:mere
+    kind: both
+    neighbour: door:d07
+    facing: s
+    how: Enter the Ossuary of the Eaten
+  - id: entrance:gate_mesa
+    space: zone:gate_mesa
+    kind: arrival
+    facing: e
+    how: "Out of the Ancient gate ring on Gate Mesa, facing the lowlands."
+goals:
+  - id: goal:ashjaw
+    space: zone:glassfall
+    kind: kill
+    what: "Ashjaw, the night hunter."
+  - id: goal:beachhead
+    space: zone:gate_mesa
+    kind: kill
+    what: Every Kreegan on Gate Mesa.
+  - id: goal:pods
+    space: zone:lowlands
+    kind: kill
+    what: All 12 spawning pods.
+  - id: goal:raze
+    space: zone:ashgate
+    kind: kill
+    what: "Raze Ashgate: every defender and the four brood tents."
+landmarks:
+  - id: landmark:ashgate
+    space: zone:ashgate
+    what: "The tusk palisade, brood domes and crucible."
+  - id: landmark:derelict
+    space: zone:derelict
+    what: The Ancient hull on the Rift's lip.
+  - id: landmark:fallen_pod
+    space: zone:fallen_pod
+    what: The crashed hive pod in its crater.
+  - id: landmark:fossil
+    space: zone:mere
+    what: The Leviathan fossil along the Creep Ridge.
+  - id: landmark:gap_fort
+    space: zone:gap_fort
+    what: Horn towers and the jaw gate of the Gap.
+  - id: landmark:gate_ring
+    space: zone:gate_mesa
+    what: "The Ancient gate ring, cold blue light."
+  - id: landmark:hall
+    space: zone:hall
+    what: The Hall of Sins with Ward I's red beam.

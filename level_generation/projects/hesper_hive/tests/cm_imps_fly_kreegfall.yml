@@ -1,0 +1,22 @@
+id: hesper.cm_imps_fly_kreegfall
+title: Imps fly (H-107) on Kreegfall, from imp vent 1 to the party above the ash (lane CM)
+# Cinderlings shoot fire (missile Fire): as MM's flying shooters they close in, hold off and circle the party in the
+# air, shooting. Vent 1's six rise 300-450 over the party's mesa and attack it.
+world: mm6
+mode: faithful
+tags: [hesper, kreegfall, h107]
+steps:
+  - new_game_flow: {start_map: hh_kreegfall.odm}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 1.0}
+  - assert: {actor_count: {min: 257}}
+  # Vent 1 spits six Cinderlings when the party comes near (maps/kreegfall/encounter.yml).
+  - set_pose: {map: hh_kreegfall.odm, x: -10496, y: -11264, z: 1464, yaw: 3.1416, pitch: 0}
+  - console: {line: arena trace on, expect_contains: ""}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_count: {min: 266}}
+  - console: {line: actor remaining, expect_contains: Cinderling}
+  - assert: {actor_visible: {actor_index: last, name: Cinderling, near: {x: -10496, y: -11264, max_distance: 2500, min_z: 1650}}}
+  - assert: {actor_visible: {actor_index: last-1, name: Cinderling, near: {x: -10496, y: -11264, max_distance: 2500, min_z: 1650}}}
+  - assert:
+      ai_trace: {actor_index: last, decision: attack_ranged, min_count: 2}

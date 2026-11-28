@@ -1,0 +1,4 @@
+format: 0
+sky: hh_cinder
+ash: 100
+fog_tint: [69, 27, 23]

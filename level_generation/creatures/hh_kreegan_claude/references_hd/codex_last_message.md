@@ -1,0 +1,5 @@
+Saved all five Kreegan views as unresized **1024 × 1536 transparent PNGs**. The contact sheet shows them in brief order, and the run log records the prompts, input hashes, selections, and two superseded profile runs.
+
+[Reference images](/home/pjasicek/github/OpenYAMM/level_generation/creatures/hh_kreegan_claude/references_hd/) · [Contact sheet](/home/pjasicek/github/OpenYAMM/level_generation/creatures/hh_kreegan_claude/references_hd/selected_views_review.png) · [Generation log](/home/pjasicek/github/OpenYAMM/level_generation/creatures/hh_kreegan_claude/references_hd/generation_runs.json)
+
+All five figures fit inside the frame. They occupy 75–83% of the canvas height against the brief’s approximate 70% target. The left profile shows four visible shoulder-spike tips, following the supplied side image, while the front and back show three per shoulder.

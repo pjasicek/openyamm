@@ -1,0 +1,2 @@
+hh_shrine.glb: {'tiled_rect': 5, 'tiled_free': 0, 'pictures': 0, 'trim_ends': 12}
+partial tiles / cut pictures: 0

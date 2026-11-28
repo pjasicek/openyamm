@@ -1,0 +1,35 @@
+# Lane V-W: the Cinder Matriarch's screams on the real D09 (hh_d09.blv). One loss of health past both 2/3 and 1/3
+# fires both thresholds of cinder_matriarch.lua in order: two screams (hh_matriarch_screams 2) and D09's own
+# "hook:matriarch_scream" twice (its hh_scream_hooks 2). Her health is set by Lua, then a small hit makes the loss: a
+# killing blow skips the screams (the death comes first), which is why damage_actor `all` with a big amount (ten
+# passes until none lives) never showed one.
+id: hesper.vw_d09_matriarch
+title: The Cinder Matriarch screams twice on one deep blow
+world: mm6
+mode: faithful
+tags: [hesper, vw]
+steps:
+  - new_game_flow:
+      start_map: hh_d09.blv
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: hh_d09.blv, x: -4900, y: 0, z: -512, yaw_degrees: 180}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local found = false
+        for i = 0, 400 do
+          if evt.GetMapActorMonsterId(i) == 10229 and not evt.IsMapActorDead(i) then
+            local _, full = evt.GetMapActorHp(i)
+            evt.SetMapActorHp(i, full * 30 // 100)
+            found = true
+          end
+        end
+        assert(found, "the Matriarch")
+        assert(evt.GetMapVar("hh_matriarch_screams", 0) == 0)
+  - damage_actor: {all: true, monster_ids: [10229], amount: 1, tier: spell}
+  - advance_runtime: {seconds: 3}
+  - play_lua:
+      source: |
+        if mapvar("hh_matriarch_screams") ~= 2 then error("screams " .. tostring(mapvar("hh_matriarch_screams"))) end
+        if mapvar("hh_scream_hooks") ~= 2 then error("D09's hook ran " .. tostring(mapvar("hh_scream_hooks"))) end

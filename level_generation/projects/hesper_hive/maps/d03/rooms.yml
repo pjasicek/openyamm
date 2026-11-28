@@ -1,0 +1,639 @@
+format: 0
+themes:
+  - id: theme:rot
+    wall: {texture: hh_fleshwl, size: [256, 256]}
+    bands:
+      - {height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+      - {height: 112, surface: {texture: hh_wariron, size: [256, 256]}}
+    floor: {texture: hh_fleshfl, size: [256, 256]}
+    ceiling: {texture: hh_skin, size: [256, 256]}
+    reveal: {texture: hh_alloytr, size: [256, 64]}
+    door: {texture: hh_wariron, size: [256, 256]}
+  - id: theme:ship
+    wall: {texture: hh_alloywl, size: [256, 256]}
+    bands:
+      - {height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+      - {height: 112, surface: {texture: hh_alloyfl, size: [256, 256]}}
+    floor: {texture: hh_alloyfl, size: [256, 256]}
+    ceiling: {texture: hh_alloywl, size: [256, 256]}
+    reveal: {texture: hh_alloytr, size: [256, 64]}
+    door: {texture: hh_wariron, size: [256, 256]}
+defaults: {theme: theme:ship, ambient: 16}
+rooms:
+  - id: room:armoury
+    name: Burst Armoury
+    outline: [[-1152, 2144], [-416, 2144], [-416, 2432], [-1152, 2432]]
+    floor: 0
+    ceiling: 288
+    theme: theme:ship
+    walls:
+      - wall: south
+        panels:
+          - {at: centre, length: 96, bottom: 48, height: 192, surface: {texture: hh_alloylt, size: [256, 256], offset: [64, 48]}}
+          - {offset: 0, length: 736, bottom: 256, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 216, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+          - {offset: 472, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+      - wall: north
+        panels:
+          - {at: centre, length: 96, bottom: 48, height: 192, surface: {texture: hh_alloylt, size: [256, 256], offset: [64, 48]}}
+          - {offset: 0, length: 736, bottom: 256, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 216, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+          - {offset: 472, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+      - wall: 1
+        panels:
+          - {offset: 0, length: 288, bottom: 256, height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, anchor: world}}
+          - {offset: 120, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+          - {offset: 32, length: 16, bottom: 0, height: 240, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.9375, anchor: world}}
+          - {offset: 240, length: 16, bottom: 0, height: 240, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.9375, anchor: world}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 288, bottom: 256, height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, anchor: world}}
+          - {offset: 120, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+      - wall: 1
+        surface: {texture: hh_alloywl, size: [256, 256], scale: 1.125, offset: [114, 100], anchor: world}
+      - wall: 3
+        surface: {texture: hh_alloywl, size: [256, 256], scale: 1.125, offset: [142, 100], anchor: world}
+    bands:
+      - {height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, anchor: world}}
+      - {height: 112, surface: {texture: hh_alloyfl, size: [256, 256], scale: 0.625, offset: [0, 51], anchor: world}}
+    platforms:
+      - {rise: 12, surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, outline: [[-560, 2208], [-432, 2192], [-416, 2352], [-544, 2368]], top_surface: {texture: hh_wariron, size: [256, 256]}, notes: The blown-in hatch lying on the deck.}
+    notes: "The racks the party came for: its hatch was blown in from outside."
+  - id: room:breach
+    name: Hull Breach
+    outline: [[-512, -896], [-187, -902], [-176, -920], [48, -936], [60, -920], [384, -960], [512, -512], [256, -160], [-256, -160], [-576, -448]]
+    floor: 0
+    rough: {step: 128, depth: 40}
+    ceiling: 352
+    theme: theme:rot
+    walls:
+      - wall: 7
+        surface: {texture: hh_wariron, size: [256, 256], offset: [0, 0]}
+      - wall: 8
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [81, 0]}
+      - wall: 9
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [140, 0]}
+      - wall: 0
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [71, 0]}
+      - wall: 1
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [50, 0]}
+      - wall: 2
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [81, 0]}
+        panels:
+          - {offset: 0, length: 16, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.625, offset: [0, 51], anchor: world}}
+          - {offset: 208, length: 17, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.625, offset: [0, 51], anchor: world}}
+          - {offset: 0, length: 225, bottom: 256, height: 16, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.25, anchor: world}}
+      - wall: 3
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [61, 0]}
+      - wall: 4
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [247, 0]}
+      - wall: 5
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [37, 0]}
+      - wall: 6
+        surface: {texture: hh_fleshcm, size: [256, 256], offset: [114, 0]}
+    bands:
+      - {height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, anchor: world}}
+      - {height: 112, surface: {texture: hh_wariron, size: [256, 256], scale: 0.625, offset: [0, 51], anchor: world}}
+    platforms:
+      - {rise: 4, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}, outline: [[72, -468], [168, -468], [168, -372], [72, -372]], top_surface: {texture: hh_grate, size: [96, 96], fit: true}, notes: "Hive vent: the red rot light."}
+      - {rise: 4, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}, outline: [[-348, -378], [-252, -378], [-252, -282], [-348, -282]], top_surface: {texture: hh_grate, size: [96, 96], fit: true}, notes: "Hive vent: the red rot light."}
+      - {rise: 208, surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, outline: [[400, -860], [452, -820], [500, -620], [452, -600]], top_surface: {texture: hh_wariron, size: [256, 256]}, notes: A torn hull plate.}
+      - {rise: 176, surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, outline: [[-540, -760], [-500, -800], [-470, -560], [-520, -540]], top_surface: {texture: hh_wariron, size: [256, 256]}, notes: A torn hull plate.}
+      - {rise: 96, surface: {texture: hh_bone, size: [256, 256], anchor: world}, outline: [[-430, -330], [-370, -380], [-330, -340], [-390, -280]], top_surface: {texture: hh_bone, size: [256, 256]}, notes: A rib of the hive breaking through.}
+    beams:
+      - path: [[-520, -700], [420, -760]]
+        width: 48
+        depth: 40
+        bottom: 272
+        bottom_end: 300
+        surface: {texture: hh_bone, size: [256, 256], anchor: world}
+      - path: [[-460, -420], [470, -520]]
+        width: 48
+        depth: 40
+        bottom: 272
+        bottom_end: 300
+        surface: {texture: hh_bone, size: [256, 256], anchor: world}
+      - path: [[-300, -230], [330, -250]]
+        width: 48
+        depth: 40
+        bottom: 272
+        bottom_end: 300
+        surface: {texture: hh_bone, size: [256, 256], anchor: world}
+    notes: "Where the hive broke in: torn hull plates under flesh. Exit south to Cinder Reach."
+  - id: room:command
+    name: Command Deck
+    outline: [[-294, 4044], [-710, 3628], [-710, 3040], [-294, 2624], [294, 2624], [710, 3040], [710, 3628], [294, 4044]]
+    floor: 0
+    floor_plane: [[-710, 3334, 32], [710, 3334, -32], [0, 3590, 0]]
+    ceiling: 448
+    theme: theme:ship
+    walls:
+      - wall: 0
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [132, 0]}
+        panels:
+          - {offset: 0, length: 198, bottom: 32, height: 384, surface: {texture: hh_graft, size: [512, 256], offset: [266, 32]}}
+          - {offset: 198, length: 10, bottom: 208, height: 208, surface: {texture: hh_graft, size: [512, 256], offset: [256, 32]}}
+          - {offset: 0, length: 588, bottom: 416, height: 32, surface: {texture: hh_alloytr, size: [256, 64], offset: [132, -16]}}
+          - {offset: 398, length: 48, bottom: 0, height: 416, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 171]}}
+      - wall: 1
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [56, 0]}
+        panels:
+          - {offset: 0, length: 588, bottom: 416, height: 32, surface: {texture: hh_alloytr, size: [256, 64], offset: [56, -16]}}
+          - {offset: 142, length: 48, bottom: 0, height: 416, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 171]}}
+          - {offset: 398, length: 48, bottom: 0, height: 416, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 171]}}
+      - wall: 2
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [236, 0]}
+        panels:
+          - {offset: 568, length: 20, bottom: 32, height: 384, surface: {texture: hh_graft, size: [512, 256], offset: [236, 32]}}
+          - {offset: 0, length: 588, bottom: 416, height: 32, surface: {texture: hh_alloytr, size: [256, 64], offset: [236, -16]}}
+          - {offset: 142, length: 48, bottom: 0, height: 416, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 171]}}
+          - {offset: 398, length: 48, bottom: 0, height: 416, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 171]}}
+      - wall: 3
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [160, 0]}
+        panels:
+          - {offset: 0, length: 166, bottom: 32, height: 384, surface: {texture: hh_graft, size: [512, 256], offset: [70, 32]}}
+          - {offset: 166, length: 70, bottom: 256, height: 160, surface: {texture: hh_graft, size: [512, 256], offset: [0, 32]}}
+          - {offset: 0, length: 588, bottom: 416, height: 32, surface: {texture: hh_alloytr, size: [256, 64], offset: [160, -16]}}
+          - {offset: 572, length: 16, bottom: 32, height: 384, surface: {texture: hh_wariron, size: [256, 256], offset: [0, 32]}}
+          - {offset: 398, length: 48, bottom: 0, height: 416, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 171]}}
+      - wall: 4
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [180, 0]}
+        panels:
+          - {offset: 0, length: 588, bottom: 416, height: 32, surface: {texture: hh_alloytr, size: [256, 64], offset: [180, -16]}}
+          - {offset: 0, length: 16, bottom: 32, height: 384, surface: {texture: hh_wariron, size: [256, 256], offset: [16, 32]}}
+          - {offset: 142, length: 48, bottom: 0, height: 416, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 171]}}
+          - {offset: 398, length: 48, bottom: 0, height: 416, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 171]}}
+      - wall: 5
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [104, 0]}
+        panels:
+          - {offset: 0, length: 588, bottom: 416, height: 32, surface: {texture: hh_alloytr, size: [256, 64], offset: [104, -16]}}
+          - {offset: 276, length: 96, bottom: 208, height: 192, surface: {texture: hh_alloylt, size: [256, 256], offset: [64, 48]}}
+          - {offset: 142, length: 48, bottom: 0, height: 416, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 171]}}
+          - {offset: 398, length: 48, bottom: 0, height: 416, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 171]}}
+      - wall: 6
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [28, 0]}
+        panels:
+          - {offset: 0, length: 588, bottom: 416, height: 32, surface: {texture: hh_alloytr, size: [256, 64], offset: [28, -16]}}
+          - {offset: 142, length: 48, bottom: 0, height: 416, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 171]}}
+          - {offset: 398, length: 48, bottom: 0, height: 416, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 171]}}
+      - wall: 7
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [208, 0]}
+        panels:
+          - {offset: 540, length: 48, bottom: 32, height: 384, surface: {texture: hh_graft, size: [512, 256], offset: [464, 32]}}
+          - {offset: 0, length: 588, bottom: 416, height: 32, surface: {texture: hh_alloytr, size: [256, 64], offset: [208, -16]}}
+          - {offset: 142, length: 48, bottom: 0, height: 416, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 171]}}
+          - {offset: 398, length: 48, bottom: 0, height: 416, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 171]}}
+    bands:
+      - {height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, anchor: world}}
+      - {height: 112, surface: {texture: hh_alloyfl, size: [256, 256], scale: 0.625, offset: [0, 51], anchor: world}}
+    platforms:
+      - {rise: 24, surface: {texture: hh_alloywl, size: [256, 256]}, outline: [[-61, 3482], [-148, 3395], [-148, 3273], [-61, 3186], [61, 3186], [148, 3273], [148, 3395], [61, 3482]], top_surface: {texture: hh_alloyfl, size: [256, 256]}, notes: The Custodian's dais.}
+      - {rise: 4, surface: {texture: hh_alloytr, size: [256, 64]}, outline: [[-688, 3286], [-592, 3286], [-592, 3382], [-688, 3382]], top_surface: {texture: hh_grate, size: [96, 96], fit: true}, notes: "Hive vent: the red rot light."}
+      - {rise: 4, surface: {texture: hh_alloytr, size: [256, 64]}, outline: [[-608, 3512], [-512, 3512], [-512, 3608], [-608, 3608]], top_surface: {texture: hh_grate, size: [96, 96], fit: true}, notes: "Hive vent: the red rot light."}
+      - {rise: 4, surface: {texture: hh_alloytr, size: [256, 64]}, outline: [[-608, 3060], [-512, 3060], [-512, 3156], [-608, 3156]], top_surface: {texture: hh_grate, size: [96, 96], fit: true}, notes: "Hive vent: the red rot light."}
+    levels:
+      - outline: [[176, 2624], [294, 2624], [710, 3040], [710, 3500], [590, 3120]]
+        floor: 16
+        edge: {texture: hh_graft, size: [512, 256], offset: [256, 0]}
+      - outline: [[136, 2624], [176, 2624], [590, 3120], [710, 3500], [672, 3512], [556, 3144]]
+        floor: 24
+        edge: {texture: hh_fleshwl, size: [256, 256], offset: [216, 248]}
+        surface: {texture: hh_ichor, size: [128, 128], liquid: liquid}
+    ceiling_levels:
+      - ceiling: 576
+        top_scale: 0.5
+    notes: The Grafted Custodian still holds the bridge.
+  - id: room:cryo
+    name: Cryo Bay
+    outline: [[-1024, 928], [-640, 928], [-640, 1408], [-1024, 1408]]
+    floor: 0
+    ceiling: 288
+    theme: theme:ship
+    walls:
+      - wall: 0
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [64, 0]}
+        panels:
+          - {offset: 0, length: 96, bottom: 32, height: 256, surface: {texture: hh_graft, size: [512, 256], offset: [96, 0]}}
+          - {offset: 96, length: 96, bottom: 224, height: 64, surface: {texture: hh_graft, size: [512, 256], offset: [0, 0]}}
+          - {offset: 368, length: 16, bottom: 32, height: 256, surface: {texture: hh_wariron, size: [256, 256], offset: [0, 0]}}
+          - {offset: 192, length: 176, bottom: 256, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+      - wall: 1
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [32, 0]}
+        panels:
+          - {offset: 0, length: 16, bottom: 32, height: 256, surface: {texture: hh_wariron, size: [256, 256], offset: [16, 0]}}
+          - {offset: 96, length: 96, bottom: 48, height: 192, surface: {texture: hh_alloylt, size: [256, 256], offset: [64, 48]}}
+          - {offset: 16, length: 464, bottom: 256, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 216, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+      - wall: 2
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [160, 0]}
+        panels:
+          - {offset: 288, length: 96, bottom: 32, height: 256, surface: {texture: hh_graft, size: [512, 256], offset: [416, 0]}}
+          - {offset: 0, length: 288, bottom: 256, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 168, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+      - wall: 3
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [192, 0]}
+        panels:
+          - {offset: 0, length: 160, bottom: 32, height: 256, surface: {texture: hh_graft, size: [512, 256], offset: [256, 0]}}
+          - {offset: 416, length: 64, bottom: 32, height: 256, surface: {texture: hh_graft, size: [512, 256], offset: [192, 0]}}
+          - {offset: 160, length: 256, bottom: 256, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 216, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+    bands:
+      - {height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, anchor: world}}
+      - {height: 112, surface: {texture: hh_alloyfl, size: [256, 256], scale: 0.625, offset: [0, 51], anchor: world}}
+    platforms:
+      - {rise: 4, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}, outline: [[-1023, 942], [-927, 942], [-927, 1038], [-1023, 1038]], top_surface: {texture: hh_grate, size: [96, 96], fit: true}, notes: "Hive vent: the red rot light."}
+    notes: "Burst sleeper pods; a chest."
+  - id: room:engine
+    name: Engine Bay
+    outline: [[224, 384], [1344, 384], [1344, 1408], [224, 1408]]
+    floor: 0
+    ceiling: 512
+    theme: theme:rot
+    walls:
+      - wall: 0
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [160, 0]}
+        panels:
+          - {offset: 1024, length: 96, bottom: 0, height: 512, surface: {texture: hh_graft, size: [512, 256], offset: [416, 0]}}
+          - {offset: 0, length: 16, bottom: 0, height: 512, surface: {texture: hh_wariron, size: [256, 256], offset: [16, 0]}}
+          - {offset: 336, length: 128, bottom: 64, height: 128, surface: {texture: hh_alloyfl, size: [256, 256], offset: [0, 128]}}
+          - {offset: 496, length: 128, bottom: 64, height: 128, surface: {texture: hh_alloyfl, size: [256, 256], offset: [0, 128]}}
+          - {offset: 656, length: 128, bottom: 64, height: 128, surface: {texture: hh_alloyfl, size: [256, 256], offset: [0, 128]}}
+          - {offset: 16, length: 1008, bottom: 480, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 152, length: 48, bottom: 0, height: 480, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375}}
+          - {offset: 920, length: 48, bottom: 0, height: 480, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375}}
+      - wall: 1
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [160, 0]}
+        panels:
+          - {offset: 0, length: 160, bottom: 0, height: 512, surface: {texture: hh_graft, size: [512, 256], offset: [256, 0]}}
+          - {offset: 160, length: 864, bottom: 480, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 360, length: 48, bottom: 0, height: 480, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375}}
+          - {offset: 616, length: 48, bottom: 0, height: 480, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375}}
+          - {offset: 872, length: 48, bottom: 0, height: 480, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375}}
+      - wall: 2
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [64, 0]}
+        panels:
+          - {offset: 928, length: 192, bottom: 0, height: 512, surface: {texture: hh_graft, size: [512, 256], offset: [64, 0]}}
+          - {offset: 0, length: 928, bottom: 480, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 152, length: 48, bottom: 0, height: 480, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375}}
+          - {offset: 408, length: 48, bottom: 0, height: 480, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375}}
+          - {offset: 664, length: 48, bottom: 0, height: 480, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375}}
+      - wall: 3
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [64, 0]}
+        panels:
+          - {offset: 0, length: 64, bottom: 0, height: 512, surface: {texture: hh_graft, size: [512, 256], offset: [0, 0]}}
+          - {offset: 1008, length: 16, bottom: 0, height: 512, surface: {texture: hh_wariron, size: [256, 256], offset: [0, 0]}}
+          - {offset: 160, length: 96, bottom: 16, height: 192, surface: {texture: hh_alloylt, size: [256, 256], offset: [64, 48]}}
+          - {offset: 64, length: 944, bottom: 480, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 104, length: 48, bottom: 0, height: 480, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375}}
+          - {offset: 360, length: 48, bottom: 0, height: 480, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375}}
+          - {offset: 616, length: 48, bottom: 0, height: 480, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375}}
+          - {offset: 872, length: 48, bottom: 0, height: 480, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375}}
+    bands:
+      - {height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, anchor: world}}
+      - {height: 112, surface: {texture: hh_wariron, size: [256, 256], scale: 0.625, offset: [0, 51], anchor: world}}
+    pillars:
+      - {at: [534, 646], size: [48, 48], surface: {texture: hh_wariron, size: [256, 256], anchor: world}}
+      - {at: [1034, 1146], size: [48, 48], surface: {texture: hh_wariron, size: [256, 256], anchor: world}}
+      - {at: [534, 1146], size: [48, 48], surface: {texture: hh_wariron, size: [256, 256], anchor: world}}
+    platforms:
+      - {rise: 4, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}, outline: [[932, 592], [1028, 592], [1028, 688], [932, 688]], top_surface: {texture: hh_grate, size: [96, 96], fit: true}, notes: "Hive vent: the red rot light."}
+      - {id: platform:reactor, rise: 40, surface: {texture: hh_wariron, size: [256, 256], anchor: world}, outline: [[674, 1162], [518, 1006], [518, 786], [674, 630], [894, 630], [1050, 786], [1050, 1006], [894, 1162]], top_surface: {texture: hh_alloyfl, size: [256, 256]}, notes: The drive core's plinth.}
+      - {rise: 120, surface: {texture: hh_wariron, size: [256, 256], offset: [0, 40], anchor: world}, outline: [[745, 1092], [673, 1062], [618, 1007], [588, 935], [588, 857], [618, 785], [673, 730], [745, 700], [823, 700], [895, 730], [950, 785], [980, 857], [980, 935], [950, 1007], [895, 1062], [823, 1092]], top_surface: {texture: hh_wariron, size: [256, 256]}, base: 40}
+      - {rise: 24, surface: {texture: hh_alloytr, size: [256, 64], offset: [0, 32], anchor: world}, outline: [[743, 1104], [666, 1072], [608, 1014], [576, 937], [576, 855], [608, 778], [666, 720], [743, 688], [825, 688], [902, 720], [960, 778], [992, 855], [992, 937], [960, 1014], [902, 1072], [825, 1104]], top_surface: {texture: hh_wariron, size: [256, 256]}, base: 160}
+      - {rise: 120, surface: {texture: hh_alloywl, size: [256, 256], offset: [0, 184], anchor: world}, outline: [[749, 1073], [684, 1046], [634, 996], [607, 931], [607, 861], [634, 796], [684, 746], [749, 719], [819, 719], [884, 746], [934, 796], [961, 861], [961, 931], [934, 996], [884, 1046], [819, 1073]], top_surface: {texture: hh_wariron, size: [256, 256]}, base: 184}
+      - {rise: 24, surface: {texture: hh_wariron, size: [256, 256], offset: [0, 48], anchor: world}, outline: [[740, 1116], [660, 1082], [598, 1020], [564, 940], [564, 852], [598, 772], [660, 710], [740, 676], [828, 676], [908, 710], [970, 772], [1004, 852], [1004, 940], [970, 1020], [908, 1082], [828, 1116]], top_surface: {texture: hh_wariron, size: [256, 256]}, base: 304}
+      - {rise: 168, surface: {texture: hh_alloywl, size: [256, 256], offset: [0, 72], anchor: world}, outline: [[750, 1069], [686, 1042], [638, 994], [611, 930], [611, 862], [638, 798], [686, 750], [750, 723], [818, 723], [882, 750], [930, 798], [957, 862], [957, 930], [930, 994], [882, 1042], [818, 1069]], top_surface: {texture: hh_wariron, size: [256, 256]}, base: 328}
+      - {rise: 24, surface: {texture: hh_alloytr, size: [256, 64], offset: [0, 48], anchor: world}, outline: [[747, 1080], [680, 1052], [628, 1000], [600, 933], [600, 859], [628, 792], [680, 740], [747, 712], [821, 712], [888, 740], [940, 792], [968, 859], [968, 933], [940, 1000], [888, 1052], [821, 1080]], top_surface: {texture: hh_wariron, size: [256, 256]}, base: 496}
+      - {rise: 72, surface: {texture: hh_wariron, size: [256, 256], offset: [0, 8], anchor: world}, outline: [[745, 1041], [678, 1002], [639, 935], [639, 857], [678, 790], [745, 751], [823, 751], [890, 790], [929, 857], [929, 935], [890, 1002], [823, 1041]], top_surface: {texture: hh_alloyfl, size: [256, 256]}, base: 520}
+      - {rise: 560, surface: {texture: hh_fleshwl, size: [256, 256], anchor: world}, outline: [[880, 776], [980, 824], [996, 936], [952, 1024], [864, 992]], top_surface: {texture: hh_fleshfl, size: [256, 256]}, notes: "The flesh welling out of the core's crack, 40 over its crown ring."}
+      - {rise: 72, surface: {texture: hh_fleshwl, size: [256, 256], offset: [0, 48], anchor: world}, outline: [[824, 832], [894, 806], [904, 956], [834, 966]], top_surface: {texture: hh_fleshfl, size: [256, 256]}, base: 560, notes: The swollen flesh over the crown.}
+    levels:
+      - outline: [[1104, 400], [1328, 400], [1328, 1392], [1104, 1392], [1104, 970], [1064, 940], [1064, 850], [1104, 820]]
+        floor: 16
+        edge: {texture: hh_fleshwl, size: [256, 256]}
+        surface: {texture: hh_fleshfl, size: [256, 256]}
+    ceiling_levels:
+      - outline: [[568, 680], [1000, 680], [1000, 1112], [568, 1112]]
+        ceiling: 768
+        top_scale: 0.6
+    beams:
+      - path: [[964, 896], [1336, 896]]
+        width: 40
+        depth: 40
+        bottom: 372
+        surface: {texture: hh_wariron, size: [256, 256], anchor: world}
+      - path: [[604, 956], [232, 956]]
+        width: 32
+        depth: 32
+        bottom: 392
+        surface: {texture: hh_wariron, size: [256, 256], anchor: world}
+      - path: [[784, 1076], [784, 1400]]
+        width: 40
+        depth: 40
+        bottom: 372
+        surface: {texture: hh_wariron, size: [256, 256], anchor: world}
+    notes: "Half eaten: the east is rot, the west still alloy. A sentinel guards it."
+  - id: room:hold
+    name: Crew Hold
+    outline: [[-1024, 256], [-224, 256], [-224, 896], [-1024, 896]]
+    floor: 0
+    steep_floor: true
+    ceiling: 288
+    theme: theme:ship
+    walls:
+      - wall: 0
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [224, 0]}
+        panels:
+          - {offset: 0, length: 16, bottom: 32, height: 256, surface: {texture: hh_wariron, size: [256, 256], offset: [16, 0]}}
+          - {offset: 608, length: 96, bottom: 48, height: 192, surface: {texture: hh_alloylt, size: [256, 256], offset: [64, 48]}}
+          - {offset: 16, length: 784, bottom: 256, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 120, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+          - {offset: 376, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+      - wall: 1
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [96, 0]}
+        panels:
+          - {offset: 480, length: 160, bottom: 32, height: 256, surface: {texture: hh_graft, size: [512, 256], offset: [352, 0]}}
+          - {offset: 0, length: 480, bottom: 256, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 168, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+          - {offset: 424, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+      - wall: 2
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [64, 0]}
+        panels:
+          - {offset: 0, length: 96, bottom: 32, height: 256, surface: {texture: hh_graft, size: [512, 256], offset: [256, 0]}}
+          - {offset: 608, length: 96, bottom: 224, height: 64, surface: {texture: hh_graft, size: [512, 256], offset: [160, 0]}}
+          - {offset: 704, length: 96, bottom: 32, height: 256, surface: {texture: hh_graft, size: [512, 256], offset: [64, 0]}}
+          - {offset: 96, length: 512, bottom: 256, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 120, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+          - {offset: 376, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+      - wall: 3
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [192, 0]}
+        panels:
+          - {offset: 0, length: 64, bottom: 32, height: 256, surface: {texture: hh_graft, size: [512, 256], offset: [0, 0]}}
+          - {offset: 624, length: 16, bottom: 32, height: 256, surface: {texture: hh_wariron, size: [256, 256], offset: [0, 0]}}
+          - {offset: 64, length: 560, bottom: 256, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 168, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+          - {offset: 424, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+    bands:
+      - {height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, anchor: world}}
+      - {height: 112, surface: {texture: hh_alloyfl, size: [256, 256], scale: 0.625, offset: [0, 51], anchor: world}}
+    platforms:
+      - {rise: 48, surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, outline: [[-992, 288], [-800, 288], [-800, 384], [-992, 384]], top_surface: {texture: hh_alloywl, size: [256, 256]}, notes: A bunk shelf.}
+      - {rise: 48, surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, outline: [[-992, 544], [-800, 544], [-800, 640], [-992, 640]], top_surface: {texture: hh_alloywl, size: [256, 256]}, notes: A bunk shelf.}
+      - {rise: 72, surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, outline: [[-942, 313], [-852, 346], [-918, 527], [-1008, 494]], top_surface: {texture: hh_wariron, size: [256, 256]}, top_slope: {to: 12, toward: e}, notes: "A bunk torn off the wall when the hull broke, lying askew."}
+      - {rise: 64, surface: {texture: hh_alloywl, size: [256, 256], anchor: world}, outline: [[-968, 639], [-884, 593], [-792, 761], [-876, 807]], top_surface: {texture: hh_wariron, size: [256, 256]}, top_slope: {to: 12, toward: n}, notes: "A bunk torn off the wall when the hull broke, lying askew."}
+      - {rise: 4, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}, outline: [[-468, 792], [-372, 792], [-372, 888], [-468, 888]], top_surface: {texture: hh_grate, size: [96, 96], fit: true}, notes: "Hive vent: the red rot light."}
+    notes: "Bunks along the west wall; corrupted drones."
+  - id: room:junction
+    name: Junction
+    outline: [[-384, 2080], [384, 2080], [384, 2464], [256, 2592], [-256, 2592], [-384, 2464]]
+    floor: 0
+    ceiling: 320
+    theme: theme:ship
+    walls:
+      - wall: 0
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [0, 0]}
+        panels:
+          - {offset: 0, length: 16, bottom: 32, height: 288, surface: {texture: hh_wariron, size: [256, 256], offset: [16, 0]}}
+          - {offset: 96, length: 96, bottom: 80, height: 192, surface: {texture: hh_alloylt, size: [256, 256], offset: [64, 48]}}
+          - {offset: 16, length: 752, bottom: 288, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 360, length: 48, bottom: 0, height: 288, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375}}
+          - {offset: 616, length: 48, bottom: 0, height: 288, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375}}
+      - wall: 1
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [128, 0]}
+        panels:
+          - {offset: 0, length: 112, bottom: 32, height: 288, surface: {texture: hh_graft, size: [512, 256], offset: [400, 0]}}
+          - {offset: 112, length: 144, bottom: 224, height: 96, surface: {texture: hh_graft, size: [512, 256], offset: [256, 0]}}
+          - {offset: 256, length: 128, bottom: 288, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+      - wall: 2
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [203, 0]}
+        panels:
+          - {offset: 128, length: 53, bottom: 32, height: 288, surface: {texture: hh_graft, size: [512, 256], offset: [203, 0]}}
+          - {offset: 0, length: 128, bottom: 288, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+      - wall: 3
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [203, 0]}
+        panels:
+          - {offset: 0, length: 128, bottom: 32, height: 288, surface: {texture: hh_graft, size: [512, 256], offset: [75, 0]}}
+          - {offset: 128, length: 75, bottom: 256, height: 64, surface: {texture: hh_graft, size: [512, 256], offset: [0, 0]}}
+          - {offset: 203, length: 309, bottom: 288, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 360, length: 48, bottom: 0, height: 288, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375}}
+      - wall: 4
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [22, 0]}
+        panels:
+          - {offset: 0, length: 181, bottom: 288, height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, anchor: world}}
+      - wall: 5
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [150, 0]}
+        panels:
+          - {offset: 368, length: 16, bottom: 32, height: 288, surface: {texture: hh_wariron, size: [256, 256], offset: [0, 0]}}
+          - {offset: 0, length: 368, bottom: 288, height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, anchor: world}}
+          - {offset: 168, length: 48, bottom: 0, height: 288, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375}}
+          - {offset: 64, length: 16, bottom: 0, height: 240, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.9375, anchor: world}}
+          - {offset: 272, length: 16, bottom: 0, height: 240, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.9375, anchor: world}}
+    bands:
+      - {height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, anchor: world}}
+      - {height: 112, surface: {texture: hh_alloyfl, size: [256, 256], scale: 0.625, offset: [0, 51], anchor: world}}
+    platforms:
+      - {rise: 4, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}, outline: [[252, 2392], [348, 2392], [348, 2488], [252, 2488]], top_surface: {texture: hh_grate, size: [96, 96], fit: true}, notes: "Hive vent: the red rot light."}
+    notes: Chamfered junction before the command deck.
+  - id: room:locker
+    name: Captain's Locker
+    outline: [[-751, 3769], [-435, 4085], [-661, 4311], [-977, 3995]]
+    floor: 24
+    ceiling: 280
+    theme: theme:ship
+    walls:
+      - wall: 1
+        panels:
+          - {offset: 32, length: 256, bottom: 32, height: 224, surface: {texture: hh_fleshwl, size: [256, 256], offset: [188, 136], anchor: world}}
+          - {offset: 0, length: 16, bottom: 224, height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, offset: [0, 48], anchor: world}}
+          - {offset: 304, length: 16, bottom: 224, height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, offset: [0, 48], anchor: world}}
+          - {offset: 16, length: 16, bottom: 32, height: 224, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.875, anchor: world}}
+          - {offset: 288, length: 16, bottom: 32, height: 224, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.875, anchor: world}}
+      - wall: 2
+        panels:
+          - {offset: 287, length: 96, bottom: 16, height: 192, surface: {texture: hh_alloylt, size: [256, 256], offset: [64, 48]}}
+          - {offset: 0, length: 447, bottom: 224, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 199, length: 48, bottom: 0, height: 224, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 171]}}
+      - wall: 0
+        panels:
+          - {offset: 0, length: 447, bottom: 224, height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, offset: [0, 48], anchor: world}}
+          - {offset: 199, length: 48, bottom: 0, height: 224, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 171]}}
+          - {offset: 127, length: 16, bottom: 0, height: 224, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.875, offset: [0, 27], anchor: world}}
+          - {offset: 303, length: 16, bottom: 0, height: 224, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.875, offset: [0, 27], anchor: world}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 320, bottom: 224, height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, offset: [0, 48], anchor: world}}
+          - {offset: 136, length: 48, bottom: 0, height: 224, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 171]}}
+      - wall: 0
+        surface: {texture: hh_alloywl, size: [256, 256], scale: 0.87283, offset: [141, 156], anchor: world}
+      - wall: 1
+        surface: {texture: hh_alloywl, size: [256, 256], scale: 1.24849, offset: [0, 109], anchor: world}
+      - wall: 3
+        surface: {texture: hh_alloywl, size: [256, 256], scale: 1.24849, offset: [0, 109], anchor: world}
+    bands:
+      - {height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, offset: [0, 48], anchor: world}}
+      - {height: 112, surface: {texture: hh_alloyfl, size: [256, 256], scale: 0.625, offset: [0, 90], anchor: world}}
+    platforms:
+      - {rise: 4, surface: {texture: hh_alloytr, size: [256, 64], offset: [0, 24], anchor: world}, outline: [[-648, 3942], [-552, 3942], [-552, 4038], [-648, 4038]], top_surface: {texture: hh_grate, size: [96, 96], fit: true}, notes: "Hive vent: the red rot light."}
+    notes: "Secret: behind the alcove's alloy panel."
+  - id: room:locker_vest
+    name: Captain's Locker
+    outline: [[-616, 3768], [-434, 3950], [-479, 3995], [-661, 3813]]
+    floor: 24
+    ceiling: 256
+    theme: theme:rot
+    walls:
+      - wall: 0
+        panels:
+          - {offset: 0, length: 257, bottom: 200, height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, anchor: world}}
+          - {offset: 105, length: 48, bottom: 0, height: 200, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 235]}}
+      - wall: 1
+        panels:
+          - {offset: 0, length: 64, bottom: 200, height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, anchor: world}}
+      - wall: 2
+        panels:
+          - {offset: 0, length: 257, bottom: 200, height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, anchor: world}}
+          - {offset: 105, length: 48, bottom: 0, height: 200, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 235]}}
+      - wall: 3
+        panels:
+          - {offset: 0, length: 64, bottom: 200, height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, anchor: world}}
+      - wall: 0
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [182, 136], anchor: world}
+      - wall: 1
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [92, 136], anchor: world}
+      - wall: 2
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [75, 136], anchor: world}
+      - wall: 3
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [228, 136], anchor: world}
+    bands:
+      - {height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, offset: [0, 48], anchor: world}}
+      - {height: 112, surface: {texture: hh_wariron, size: [256, 256], scale: 0.625, offset: [0, 90], anchor: world}}
+    notes: "A shallow alcove in the deck's north-west side: its back is the locker's secret alloy panel."
+  - id: room:medbay
+    name: Med Bay
+    outline: [[416, 2144], [1024, 2144], [1024, 2432], [416, 2432]]
+    floor: 0
+    ceiling: 288
+    theme: theme:rot
+    walls:
+      - wall: 0
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [0, 0]}
+        panels:
+          - {offset: 0, length: 96, bottom: 0, height: 288, surface: {texture: hh_graft, size: [512, 256], offset: [256, 0]}}
+          - {offset: 592, length: 16, bottom: 0, height: 288, surface: {texture: hh_wariron, size: [256, 256], offset: [0, 0]}}
+          - {offset: 96, length: 496, bottom: 256, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 152, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+          - {offset: 408, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+      - wall: 1
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [224, 0]}
+        panels:
+          - {offset: 0, length: 16, bottom: 0, height: 288, surface: {texture: hh_wariron, size: [256, 256], offset: [16, 0]}}
+          - {offset: 16, length: 272, bottom: 256, height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, anchor: world}}
+          - {offset: 120, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+      - wall: 2
+        surface: {texture: hh_fleshwl, size: [256, 256], offset: [128, 0]}
+        panels:
+          - {offset: 480, length: 128, bottom: 0, height: 288, surface: {texture: hh_graft, size: [512, 256], offset: [128, 0]}}
+          - {offset: 0, length: 480, bottom: 256, height: 32, surface: {texture: hh_alloytr, size: [256, 64]}}
+          - {offset: 152, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+          - {offset: 408, length: 48, bottom: 0, height: 256, surface: {texture: hh_wariron, size: [256, 256], scale: 0.375, offset: [0, 85]}}
+      - wall: 3
+        surface: {texture: hh_alloywl, size: [256, 256], offset: [96, 0]}
+        panels:
+          - {offset: 0, length: 48, bottom: 0, height: 288, surface: {texture: hh_graft, size: [512, 256], offset: [80, 0]}}
+          - {offset: 48, length: 80, bottom: 224, height: 64, surface: {texture: hh_graft, size: [512, 256], offset: [0, 0]}}
+          - {offset: 128, length: 112, bottom: 224, height: 64, surface: {texture: hh_graft, size: [512, 256], offset: [400, 0]}}
+          - {offset: 240, length: 48, bottom: 0, height: 288, surface: {texture: hh_graft, size: [512, 256], offset: [352, 0]}}
+    bands:
+      - {height: 32, surface: {texture: hh_alloytr, size: [256, 64], scale: 0.5, anchor: world}}
+      - {height: 112, surface: {texture: hh_wariron, size: [256, 256], scale: 0.625, offset: [0, 51], anchor: world}}
+    platforms:
+      - {rise: 4, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}, outline: [[432, 2152], [528, 2152], [528, 2248], [432, 2248]], top_surface: {texture: hh_grate, size: [96, 96], fit: true}, notes: "Hive vent: the red rot light."}
+      - {rise: 4, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}, outline: [[892, 2332], [988, 2332], [988, 2428], [892, 2428]], top_surface: {texture: hh_grate, size: [96, 96], fit: true}, notes: "Hive vent: the red rot light."}
+    levels:
+      - outline: [[744, 2160], [1008, 2160], [1008, 2416], [804, 2416]]
+        floor: -32
+        edge: {texture: hh_fleshwl, size: [256, 256]}
+    notes: "Overgrown; a chest. The deck's crack runs through it: the east part dropped 32, flesh in the gap."
+  - id: room:spine
+    name: Spine Corridor
+    path: [[0, -128], [0, 160], [0, 1600], [0, 2048]]
+    section: {outline: [[-164, 0], [164, 0], [192, 112], [192, 176], [128, 288], [-128, 288], [-192, 176], [-192, 112]], floor: {texture: hh_alloyfl, size: [256, 256]}, lower: {texture: hh_alloyfl, size: [256, 256]}, wall: {texture: hh_alloywl, size: [256, 256]}, upper: {texture: hh_alloytr, size: [256, 80]}, ceiling: {texture: hh_alloywl, size: [256, 256]}, start: {length: 96, width: 256}, end: {length: 96, width: 256}}
+    floor: 0
+    steep_floor: true
+    ceiling: 288
+    theme: theme:ship
+    platforms:
+      - {rise: 200, surface: {texture: hh_alloylt, size: [256, 256], offset: [64, 48]}, outline: [[-160, 236], [-136, 236], [-136, 364], [-160, 364]], top_surface: {texture: hh_wariron, size: [256, 256]}, notes: An emergency lamp column.}
+      - {rise: 200, surface: {texture: hh_alloylt, size: [256, 256], offset: [64, 48]}, outline: [[-160, 1256], [-136, 1256], [-136, 1384], [-160, 1384]], top_surface: {texture: hh_wariron, size: [256, 256]}, notes: An emergency lamp column.}
+      - {rise: 200, surface: {texture: hh_alloylt, size: [256, 256], offset: [64, 48]}, outline: [[-160, 1776], [-136, 1776], [-136, 1904], [-160, 1904]], top_surface: {texture: hh_wariron, size: [256, 256]}, notes: An emergency lamp column.}
+      - {rise: 120, surface: {texture: hh_fleshwl, size: [256, 256], anchor: world}, outline: [[40, 24], [160, -8], [160, 212], [40, 180]], top_surface: {texture: hh_fleshfl, size: [256, 256]}, top_slope: {to: 8, toward: w}, notes: The hive's flesh creeping along the bank.}
+      - {rise: 200, surface: {texture: hh_fleshwl, size: [256, 256], anchor: world}, outline: [[40, 280], [160, 248], [160, 572], [40, 540]], top_surface: {texture: hh_fleshfl, size: [256, 256]}, top_slope: {to: 8, toward: w}, notes: The hive's flesh creeping along the bank.}
+      - {rise: 180, surface: {texture: hh_fleshwl, size: [256, 256], anchor: world}, outline: [[40, 1060], [160, 1028], [160, 1372], [40, 1340]], top_surface: {texture: hh_fleshfl, size: [256, 256]}, top_slope: {to: 8, toward: w}, notes: The hive's flesh creeping along the bank.}
+      - {rise: 200, surface: {texture: hh_fleshwl, size: [256, 256], anchor: world}, outline: [[40, 1640], [160, 1608], [160, 1932], [40, 1900]], top_surface: {texture: hh_fleshfl, size: [256, 256]}, top_slope: {to: 8, toward: w}, notes: The hive's flesh creeping along the bank.}
+      - {rise: 210, surface: {texture: hh_bone, size: [256, 256], anchor: world}, outline: [[124, 546], [152, 546], [152, 574], [124, 574]], top_surface: {texture: hh_bone, size: [256, 256]}, top_size: [8, 8], notes: A bone shard.}
+      - {rise: 210, surface: {texture: hh_bone, size: [256, 256], anchor: world}, outline: [[124, 1346], [152, 1346], [152, 1374], [124, 1374]], top_surface: {texture: hh_bone, size: [256, 256]}, top_size: [8, 8], notes: A bone shard.}
+      - {rise: 210, surface: {texture: hh_bone, size: [256, 256], anchor: world}, outline: [[124, 1906], [152, 1906], [152, 1934], [124, 1934]], top_surface: {texture: hh_bone, size: [256, 256]}, top_size: [8, 8], notes: A bone shard.}
+      - {rise: 4, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}, outline: [[52, 592], [148, 592], [148, 688], [52, 688]], top_surface: {texture: hh_grate, size: [96, 96], fit: true}, notes: "Hive vent: the red rot light."}
+      - {rise: 4, surface: {texture: hh_alloytr, size: [256, 64], anchor: world}, outline: [[52, 1512], [148, 1512], [148, 1608], [52, 1608]], top_surface: {texture: hh_grate, size: [96, 96], fit: true}, notes: "Hive vent: the red rot light."}
+    notes: "The ship's main corridor: lamps on the west bank, the hive's rot heaped on the east."
+openings:
+  - id: open:command_locker
+    from: room:command
+    to: room:locker_vest
+    width: 192
+    height: 208
+    threshold: {texture: hh_wariron, size: [256, 256], anchor: world}
+  - id: open:hold_cryo
+    from: room:hold
+    to: room:cryo
+    width: 192
+    height: 224
+    threshold: {texture: hh_alloyfl, size: [256, 256], anchor: world}
+  - id: open:junction_armoury
+    from: room:junction
+    to: room:armoury
+    width: 192
+    height: 224
+    threshold: {texture: hh_alloyfl, size: [256, 256], anchor: world}
+  - id: open:junction_command
+    from: room:junction
+    to: room:command
+    width: 256
+    height: 256
+    threshold: {texture: hh_alloyfl, size: [256, 256], anchor: world}
+  - id: open:junction_medbay
+    from: room:junction
+    to: room:medbay
+    width: 192
+    height: 224
+    threshold: {texture: hh_wariron, size: [256, 256], anchor: world}
+  - id: open:locker_door
+    from: room:locker_vest
+    to: room:locker
+    width: 160
+    height: 208
+    threshold: {texture: hh_wariron, size: [256, 256], anchor: world}
+  - id: open:spine_breach
+    from: room:breach
+    to: room:spine
+    width: full
+    height: full
+    threshold: {texture: hh_wariron, size: [256, 256], anchor: world}
+  - id: open:spine_engine
+    from: room:spine
+    to: room:engine
+    width: 224
+    height: 256
+    threshold: {texture: hh_wariron, size: [256, 256], anchor: world}
+  - id: open:spine_hold
+    from: room:spine
+    to: room:hold
+    width: 192
+    height: 224
+    threshold: {texture: hh_alloyfl, size: [256, 256], anchor: world}
+  - id: open:spine_junction
+    from: room:spine
+    to: room:junction
+    width: full
+    height: full
+    threshold: {texture: hh_alloyfl, size: [256, 256], anchor: world}

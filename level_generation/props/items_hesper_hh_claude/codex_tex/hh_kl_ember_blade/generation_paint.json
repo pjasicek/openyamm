@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game-asset paint and material-mask orthographic atlas\nPrimary request: Paint the supplied 1536x2048 guide sheet in place. Produce ONE transparent PNG on the same 3:4 canvas, preserving the exact three-column by four-row 512x512 atlas layout and every model silhouette pixel position, size, orientation, gap, opening, and outline from paint_mask_guide.png. Never redraw, enlarge, move, rotate, crop, or redesign any object.\n\nInput roles:\n- paint_mask_guide.png is the mandatory edit target and exact geometry/layout/silhouette lock.\n- design_reference.png is the approved material/detail reference.\n- icon_x8.png is a secondary color reference; its magenta is background and must not appear.\n\nRows 1-2 — PAINT: Replace grey only inside the five existing orthographic sword silhouettes (FRONT, BACK, LEFT, RIGHT, TOP; final cell empty) with unlit base color for the Ember Blade. It is a one-handed broadsword: straight near-black chitin blade with faint purple cast and a molten ember-orange central seam; bone-ivory crossguard made from two short curved horns; dark red-maroon sinew-wrapped grip; dark worn bronze fittings and pommel. Follow the approved reference's facets, engravings, organic inner swirls, and material boundaries, adapted to each exact orthographic view. The thin side and top views must retain the guide silhouettes exactly.\n\nRows 3-4 — MATERIAL MASK: The same five repeated silhouettes, in the same exact positions, must be filled edge-to-edge using only flat exact colors, with no shading, texture, internal antialiasing, outlines, gradients, or any other colors:\n- #FFFF00 pure yellow for every matte non-metal solid, including the black chitin blade, bone/ivory horns, and maroon sinew grip.\n- #FF0000 pure red for every metal part, including all bronze fittings and pommel.\n- #000000 pure black only for gemstone/crystal/glass/enamel/liquid-through-glass if any such distinct material exists.\n- #00FF00 pure green only for leather/hide/fur if any distinct leather exists.\nEvery pixel inside each lower silhouette gets exactly one allowed mask color. Preserve transparent gaps/openings.\n\nTransparency/layout constraints: Background must be genuinely transparent. Paint only the grey object pixels. Everything outside all silhouettes remains fully transparent. Column 3 of row 2 and column 3 of row 4 remain completely empty and transparent. No shadows, ambient occlusion, directional lighting, reflections, hot highlights, glow halo, aura, sparks, ground, outline, text, watermark, or magenta. Preserve the atlas sheet rather than making a presentation render.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "ce6f57ebd60da6af5d4b1f42c315ea55f06dfe80b1410c0f1f55fe46a663a3e8"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "47cbe4420410d3658b8fbca64e05f7f27c0cc8db3be2c0151a1e21a132509a66"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "5dc7a8bdb9cb7c5a545a3a1601a4ae0223d29e243b65e65178c7d15e3f544851"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ebc-ea45-74b1-bcf7-724edbe752b8/exec-38be4466-5951-476d-b777-6760c24a137d.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

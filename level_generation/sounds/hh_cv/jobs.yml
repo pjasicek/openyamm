@@ -1,0 +1,40 @@
+# Lane CV (level_generation/projects/hesper_hive/lanes/CV.md): the Blaster Cannon's (11202) shot and burst as energy
+# (the user, 2026-11-28: "the impact should be energy explosion, projectile should be energy"). Bound in
+# world/monster_projectiles.yml: party 11202 shot_sound_id, HHCannonOrb impact_sound_id. Budget under 400 credits.
+schema: openyamm.elevenlabs.jobs.v1
+budget: 400
+defaults:
+  kind: sfx
+  model: eleven_text_to_sound_v2
+  prompt_influence: 0.45
+  variants: 3
+  formats:
+  - mp3_44100_192
+  - mp3_44100_128
+jobs:
+- id: hh_cannon_shot
+  group: Weapon sounds
+  use: the Blaster Cannon's shot (the party's gun), its plasma orb leaving the muzzle
+  prompt: 'A heavy hand-held sci-fi plasma cannon fires one shot: a very short rising energy whine, then a deep punchy
+    electric discharge, a bassy thump with a bright crackling zap, and a short sizzling electric tail. One isolated
+    close game sound, dry, no music or background, no gunpowder.'
+  duration: 1.0
+  channels: 1
+  highpass_hz: 40
+  loudness_db: -7
+  max_boost_db: 6
+  sound_id: 60312
+- id: hh_cannon_blast
+  group: Weapon sounds
+  use: the Blaster Cannon's plasma orb bursting where it strikes (a 512-wide area blast)
+  prompt: 'A big sci-fi plasma energy explosion: a sharp bright electric crack, a deep concussive energy whump, a burst
+    of crackling high-voltage arcs that snap and fizz outward, then a sizzling electric tail fading out. One isolated
+    close game sound, dry, no music or background, no fire, no debris.'
+  duration: 1.8
+  channels: 1
+  highpass_hz: 30
+  low_shelf: {hz: 120, db: 3}
+  loudness_db: -6
+  max_boost_db: 8
+  score_bias: power
+  sound_id: 60313

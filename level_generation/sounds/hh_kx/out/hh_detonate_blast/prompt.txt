@@ -1,0 +1,14 @@
+A massive close explosion of a living body releasing its stored fire: a violent concussive boom with a deep low thump, a roaring burst of flame and wet meaty debris, a short rumbling tail. One isolated close game sound, dry, no music, no voices.
+
+kind: sfx
+duration: 2.5
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 30
+low_shelf:
+  hz: 120
+  db: 4
+loudness_db: -6
+score_bias: power

@@ -1,0 +1,22 @@
+format: 0
+id: hh_d05
+name: Hall of Sins
+world: hesper
+kind: indoor
+profile: dungeon
+map_code: HH-D05
+units: {plan_grid: 512}
+map_stats:
+  id: 9215
+  encounter_chance: 0
+  treasure_level: 6
+  refill_days: 672
+  music: 93002
+  environment: stonehall
+neighbours:
+  - id: exit:cinder
+    to: hh_kreegfall.odm
+    kind: door
+    arrival: entrance:d05
+    notes: "Kreegfall's D05 door, facing away from it (lane K9: named arrival in hh_kreegfall.studio.yml)."
+notes: Ward I of Cinder Reach. The stairs and side chapels lead to two tiers of firing galleries above the nave.

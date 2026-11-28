@@ -1,0 +1,693 @@
+format: 0
+variables: [conduits, in_heart, seen_hierarch, falter, reactor_dead, in_ichor, in_bile, in_tar, lift_up, hammer]
+events:
+  - id: evt:arrive
+    preset: text
+    trigger: load
+    once: true
+    text: "The Hive-Ship. It crashed alive, and it is still breathing."
+  - id: evt:bile_on
+    preset: script
+    source: level:bile
+    trigger: step
+    effects:
+      - set:
+          var:
+            map_var: in_bile
+          value: 1
+      - text: "The bile eats at you!"
+  - id: evt:black_pool
+    preset: script
+    source: deco:x_pool_black
+    effects:
+      - lua: "Hesper.drinkFont('black_pool', 149, 2, 59)"
+    notes: "K10 hook: Hive Sight for 2 hours and a brood wave of 6-8 (slot 2), once a day."
+  - id: evt:bow_text
+    preset: script
+    source: plate:bow
+    trigger: step
+    once: true
+    effects:
+      - text: The ship is alive. It breathes through its walls.
+  - id: evt:cask_arming
+    preset: script
+    source: deco:cask_arming
+    effects:
+      - lua: "Hesper.drinkCask('accuracy', 0)"
+  - id: evt:cask_ballast_cache
+    preset: script
+    source: deco:cask_ballast_cache
+    effects:
+      - lua: "Hesper.drinkCask('speed', 1)"
+  - id: evt:cask_barracks
+    preset: script
+    source: deco:cask_barracks
+    effects:
+      - lua: "Hesper.drinkCask('might', 2)"
+  - id: evt:cask_cells
+    preset: script
+    source: deco:cask_cells
+    effects:
+      - lua: "Hesper.drinkCask('luck', 3)"
+  - id: evt:cask_nav
+    preset: script
+    source: deco:cask_nav
+    effects:
+      - lua: "Hesper.drinkCask('intellect', 4)"
+  - id: evt:cask_regalia
+    preset: script
+    source: deco:cask_regalia
+    effects:
+      - lua: "Hesper.drinkCask('personality', 5)"
+  - id: evt:cask_shed_store
+    preset: script
+    source: deco:cask_shed_store
+    effects:
+      - lua: "Hesper.drinkCask('endurance', 6)"
+  - id: evt:cask_trophy_vault
+    preset: script
+    source: deco:cask_trophy_vault
+    effects:
+      - lua: "Hesper.drinkCask('accuracy', 7)"
+  - id: evt:chest_arming
+    preset: chest
+    source: chest:arming
+    title: Chest
+  - id: evt:chest_ballast_cache
+    preset: chest
+    source: chest:ballast_cache
+    title: Chest
+  - id: evt:chest_barracks
+    preset: chest
+    source: chest:barracks
+    title: Chest
+  - id: evt:chest_cells
+    preset: chest
+    source: chest:cells
+    title: Chest
+  - id: evt:chest_forge
+    preset: chest
+    source: chest:forge
+    title: Chest
+  - id: evt:chest_hierarch_cache
+    preset: chest
+    source: chest:hierarch_cache
+    title: Chest
+  - id: evt:chest_incubator
+    preset: chest
+    source: chest:incubator
+    title: Chest
+  - id: evt:chest_keel_n
+    preset: chest
+    source: chest:keel_n
+    title: Chest
+  - id: evt:chest_marrow_b
+    preset: chest
+    source: chest:marrow_b
+    title: Chest
+  - id: evt:chest_marrow_g
+    preset: chest
+    source: chest:marrow_g
+    title: Chest
+  - id: evt:chest_nav
+    preset: chest
+    source: chest:nav
+    title: Chest
+  - id: evt:chest_nursery
+    preset: chest
+    source: chest:nursery
+    title: Chest
+  - id: evt:chest_press
+    preset: chest
+    source: chest:press
+    title: Chest
+  - id: evt:chest_regalia_cage
+    preset: chest
+    source: chest:regalia_cage
+    title: Chest
+  - id: evt:chest_regalia_coffer
+    preset: chest
+    source: chest:regalia_coffer
+    title: Chest
+  - id: evt:chest_shed_store
+    preset: chest
+    source: chest:shed_store
+    title: Chest
+  - id: evt:chest_trophy_cage
+    preset: chest
+    source: chest:trophy_cage
+    title: Chest
+  - id: evt:chest_trophy_coffer
+    preset: chest
+    source: chest:trophy_coffer
+    title: Chest
+  - id: evt:chest_trophy_vault
+    preset: chest
+    source: chest:trophy_vault
+    title: Chest
+  - id: evt:chest_vent_n
+    preset: chest
+    source: chest:vent_n
+    title: Chest
+  - id: evt:chest_vent_s
+    preset: chest
+    source: chest:vent_s
+    title: Chest
+  - id: evt:chest_warrens
+    preset: chest
+    source: chest:warrens
+    title: Chest
+  - id: evt:conduit_1_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 91}}
+    once: true
+    effects:
+      - lights_off: [light:conduit_1, light:socket_1]
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - lua: |-
+          local n = 0
+          for g = 91, 94 do if evt.CheckMonstersKilled(1, g, 0) then n = n + 1 end end
+          SetValue(MapVar("conduits"), n)
+          evt.StatusText(tr("A throne conduit tears loose. The Hierarch's cables flicker. ({count} of 4)", {count = n}))
+  - id: evt:conduit_2_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 92}}
+    once: true
+    effects:
+      - lights_off: [light:conduit_2, light:socket_2]
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - lua: |-
+          local n = 0
+          for g = 91, 94 do if evt.CheckMonstersKilled(1, g, 0) then n = n + 1 end end
+          SetValue(MapVar("conduits"), n)
+          evt.StatusText(tr("A throne conduit tears loose. The Hierarch's cables flicker. ({count} of 4)", {count = n}))
+  - id: evt:conduit_3_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 93}}
+    once: true
+    effects:
+      - lights_off: [light:conduit_3, light:socket_3]
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - lua: |-
+          local n = 0
+          for g = 91, 94 do if evt.CheckMonstersKilled(1, g, 0) then n = n + 1 end end
+          SetValue(MapVar("conduits"), n)
+          evt.StatusText(tr("A throne conduit tears loose. The Hierarch's cables flicker. ({count} of 4)", {count = n}))
+  - id: evt:conduit_4_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 94}}
+    once: true
+    effects:
+      - lights_off: [light:conduit_4, light:socket_4]
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - lua: |-
+          local n = 0
+          for g = 91, 94 do if evt.CheckMonstersKilled(1, g, 0) then n = n + 1 end end
+          SetValue(MapVar("conduits"), n)
+          evt.StatusText(tr("A throne conduit tears loose. The Hierarch's cables flicker. ({count} of 4)", {count = n}))
+  - id: evt:door_arming_press
+    preset: door
+    source: door:arming_press
+    title: Iris
+  - id: evt:door_artery_ne_forge
+    preset: door
+    source: door:artery_ne_forge
+    title: Iris
+  - id: evt:door_artery_ne_gland_ne
+    preset: door
+    source: door:artery_ne_gland_ne
+    title: Iris
+  - id: evt:door_artery_se_conduit_s
+    preset: door
+    source: door:artery_se_conduit_s
+    title: Iris
+  - id: evt:door_artery_sw_spawning
+    preset: door
+    source: door:artery_sw_spawning
+    title: Iris
+  - id: evt:door_ballast_brood_pit
+    preset: door
+    source: door:ballast_brood_pit
+    title: Iris
+  - id: evt:door_ballast_cache
+    preset: door
+    source: door:ballast_cache
+    title: Soft leaf
+  - id: evt:door_ballast_spore_hold
+    preset: door
+    source: door:ballast_spore_hold
+    title: Iris
+  - id: evt:door_bladder_nursery
+    preset: door
+    source: door:bladder_nursery
+    title: Iris
+  - id: evt:door_bladder_spawning
+    preset: door
+    source: door:bladder_spawning
+    title: Iris
+  - id: evt:door_bow_spine_w
+    preset: door
+    source: door:bow_spine_w
+    title: Iris
+  - id: evt:door_bow_warrens_n
+    preset: door
+    source: door:bow_warrens_n
+    title: Iris
+  - id: evt:door_brood_pit_keel_w
+    preset: door
+    source: door:brood_pit_keel_w
+    title: Iris
+  - id: evt:door_cells
+    preset: door
+    source: door:cells
+    title: Soft leaf
+  - id: evt:door_conduit_s_artery_sw
+    preset: door
+    source: door:conduit_s_artery_sw
+    title: Iris
+  - id: evt:door_crack_conduit_n
+    preset: door
+    source: door:crack_conduit_n
+    title: Iris
+  - id: evt:door_crack_nav
+    preset: door
+    source: door:crack_nav
+    title: Iris
+  - id: evt:door_forge_pumps_e
+    preset: door
+    source: door:forge_pumps_e
+    title: Iris
+  - id: evt:door_gal_n2_font
+    preset: door
+    source: door:gal_n2_font
+    title: Iris
+  - id: evt:door_gal_s1_trophy
+    preset: door
+    source: door:gal_s1_trophy
+    title: Iris
+  - id: evt:door_gal_s2_conduit_s
+    preset: door
+    source: door:gal_s2_conduit_s
+    title: Iris
+  - id: evt:door_gland_ne_arming
+    preset: door
+    source: door:gland_ne_arming
+    title: Iris
+  - id: evt:door_hierarch_cache
+    preset: door
+    source: door:hierarch_cache
+    title: Soft leaf
+  - id: evt:door_keel_e_incubator
+    preset: door
+    source: door:keel_e_incubator
+    title: Iris
+  - id: evt:door_keel_mid_approach_w
+    preset: door
+    source: door:keel_mid_approach_w
+    title: Iris
+  - id: evt:door_keel_mid_ballast
+    preset: door
+    source: door:keel_mid_ballast
+    title: Iris
+  - id: evt:door_marrow_sac
+    preset: door
+    source: door:marrow_sac
+    title: Soft leaf
+  - id: evt:door_nursery_artery_nw
+    preset: door
+    source: door:nursery_artery_nw
+    title: Iris
+  - id: evt:door_press_artery_se
+    preset: door
+    source: door:press_artery_se
+    title: Iris
+  - id: evt:door_pumps_e_arming
+    preset: door
+    source: door:pumps_e_arming
+    title: Iris
+  - id: evt:door_pumps_e_gal_e2
+    preset: door
+    source: door:pumps_e_gal_e2
+    title: Iris
+  - id: evt:door_pumps_w_bladder
+    preset: door
+    source: door:pumps_w_bladder
+    title: Iris
+  - id: evt:door_pumps_w_gal_w2
+    preset: door
+    source: door:pumps_w_gal_w2
+    title: Iris
+  - id: evt:door_shed_store
+    preset: door
+    source: door:shed_store
+    title: Soft leaf
+  - id: evt:door_spine_e_gal_e1
+    preset: door
+    source: door:spine_e_gal_e1
+    title: Iris
+  - id: evt:door_spine_w_gal_w1
+    preset: door
+    source: door:spine_w_gal_w1
+    title: Iris
+  - id: evt:door_spore_hold_keel_n
+    preset: door
+    source: door:spore_hold_keel_n
+    title: Iris
+  - id: evt:door_stern_spine_e
+    preset: door
+    source: door:stern_spine_e
+    title: Iris
+  - id: evt:door_trophy_vault
+    preset: door
+    source: door:trophy_vault
+    title: Soft leaf
+  - id: evt:door_vent_s_walk_se
+    preset: door
+    source: door:vent_s_walk_se
+    title: Iris
+  - id: evt:door_walk_ne_conduit_n
+    preset: door
+    source: door:walk_ne_conduit_n
+    title: Iris
+  - id: evt:door_walk_ne_vent_n
+    preset: door
+    source: door:walk_ne_vent_n
+    title: Iris
+  - id: evt:door_walk_sw_warrens_s
+    preset: door
+    source: door:walk_sw_warrens_s
+    title: Iris
+  - id: evt:door_warrens_n_walk_nw
+    preset: door
+    source: door:warrens_n_walk_nw
+    title: Iris
+  - id: evt:door_warrens_s_bow
+    preset: door
+    source: door:warrens_s_bow
+    title: Iris
+  - id: evt:exit
+    preset: exit
+    source: exit:door
+    title: Vharakesh
+  - id: evt:first_look
+    preset: script
+    source: plate:first_look
+    trigger: step
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: seen_hierarch
+          value: 1
+      - message: "Far below, the reactor burns in a cage of horn. Before it, on a throne of chitin, the Hierarch. Cables run from his spine down through the walls, into the ship's roots."
+  - id: evt:hammer
+    preset: script
+    trigger: timer
+    every: 5
+    opens: [mover:hammer]
+    effects:
+      - set:
+          var:
+            map_var: hammer
+          value: 1
+    notes: The Bio-forge hammer's idle stroke (it returns by itself).
+  - id: evt:heart_enter
+    preset: script
+    source: plate:heart_w
+    trigger: step
+    sources: [plate:heart_s]
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: in_heart
+          value: 1
+      - message: The Hierarch rises. 'You cut my ship's roots. Now face its crown.'
+  - id: evt:hierarch_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 90}}
+    opens: [door:regalia, mover:cage]
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: in_heart
+          value: 0
+      - breakable: destructible:reactor
+      - shake:
+          strength: 0.8
+          seconds: 1.5
+      - text: "The Hierarch falls. Behind his throne, the reactor's cage unclenches. The ship's heart is bare."
+  - id: evt:hierarch_falter
+    preset: script
+    trigger: call
+    title: hook:hierarch_falter
+    effects:
+      - set:
+          var:
+            map_var: falter
+          value: 1
+      - text: The Hierarch tears his cables free.
+    notes: "V-W map hook (lanes/V-D2.md): haste and melee are the behaviour's; the map shows the line."
+  - id: evt:ichor_on
+    preset: script
+    source: level:pit_1
+    trigger: step
+    sources: [level:pit_2, level:pit_3, level:pit_4, level:vat_n1, level:vat_n2, level:vat_n3, level:vat_n4, level:vat_s1, level:vat_s2, level:vat_s3, level:chan_s, level:chan_n, level:fall_pool, level:ring_n, level:ring_s, level:ring_w, level:ring_e]
+    effects:
+      - set:
+          var:
+            map_var: in_ichor
+          value: 1
+      - text: "The ichor burns!"
+  - id: evt:in_bile
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {map_var: in_bile}
+    effects:
+      - lua: |-
+          local _, _, z = evt.GetPartyPosition()
+          if not (math.abs(z - (-800)) <= 12) then SetValue(MapVar("in_bile"), 0) return end
+          evt.DamagePlayer(Players.All, const.Damage.Body, 10)
+  - id: evt:in_ichor
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {map_var: in_ichor}
+    effects:
+      - lua: |-
+          local _, _, z = evt.GetPartyPosition()
+          if not (math.abs(z - (-1568)) <= 12 or math.abs(z - (-800)) <= 12 or math.abs(z - (-32)) <= 12) then SetValue(MapVar("in_ichor"), 0) return end
+          evt.DamagePlayer(Players.All, const.Damage.Fire, 10)
+  - id: evt:in_tar
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {map_var: in_tar}
+    effects:
+      - lua: |-
+          local _, _, z = evt.GetPartyPosition()
+          if not (math.abs(z - (-1568)) <= 12) then SetValue(MapVar("in_tar"), 0) return end
+          evt.DamagePlayer(Players.All, const.Damage.Body, 12)
+  - id: evt:incubator_hatch
+    preset: script
+    source: plate:incubator
+    trigger: step
+    condition: {not: {kills: {group: 56}}}
+    once: true
+    effects:
+      - summon:
+          slot: 2
+          at: [4080, -1300, -1536]
+          count: 6
+          tier: b
+          group: 60
+      - text: The egg clusters split. Brood spill out of the vats.
+  - id: evt:iris_s
+    preset: door
+    source: door:throne_s
+    title: Throne iris
+    condition: {all: [{kills: {group: 91}}, {kills: {group: 92}}, {kills: {group: 93}}, {kills: {group: 94}}]}
+    locked_text: "The iris is clenched shut. The throne's cables hold it, fed by the four Conduit Roots."
+    action: open
+  - id: evt:iris_w
+    preset: door
+    source: door:throne_w
+    title: Throne iris
+    condition: {all: [{kills: {group: 91}}, {kills: {group: 92}}, {kills: {group: 93}}, {kills: {group: 94}}]}
+    locked_text: "The iris is clenched shut. The throne's cables hold it, fed by the four Conduit Roots."
+    action: open
+  - id: evt:irises_open
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {all: [{kills: {group: 91}}, {kills: {group: 92}}, {kills: {group: 93}}, {kills: {group: 94}}]}
+    opens: [door:throne_w, door:throne_s]
+    once: true
+    effects:
+      - shake:
+          strength: 0.8
+          seconds: 1.5
+      - text: "The last conduit dies. Deep in the keel, the throne irises unclench."
+  - id: evt:lift_lever
+    preset: switch
+    source: switch:lift
+    title: Lift button
+    opens: [door:lift_top]
+    toggles: [lift:sinew]
+    effects:
+      - set:
+          var:
+            map_var: lift_up
+          value: 1
+    text: "Muscle tightens in the shaft; the platform moves."
+  - id: evt:lift_lever_top
+    preset: switch
+    source: switch:lift_top
+    title: Lift button
+    toggles: [lift:sinew]
+    text: "Muscle tightens in the shaft; the platform moves."
+  - id: evt:lift_locked
+    preset: door
+    source: door:lift_top
+    title: Iris
+    condition: {map_var: lift_up}
+    locked_text: "A clenched iris, worked from below: a button by the Sinew Lift in the Brood Pit."
+    action: open
+  - id: evt:nursery_hatch
+    preset: script
+    source: plate:nursery
+    trigger: step
+    condition: {not: {kills: {group: 50}}}
+    once: true
+    effects:
+      - summon:
+          slot: 2
+          at: [-4080, 1650, -768]
+          count: 8
+          tier: b
+          group: 60
+      - text: The egg clusters split. Brood spill out of the vats.
+  - id: evt:reactor_after
+    preset: script
+    trigger: call
+    opens: [door:reactor_root]
+    effects:
+      - text: "The reactor tears itself apart. Under the Reactor Root, the ship's keel splits open: the Descent."
+      - lua: Hesper.shipKilled()
+    notes: "V-W (hesper_crown.lua): Kill the Ship, d13_cleared 120043, the crater shaft opens."
+  - id: evt:reactor_cue
+    preset: script
+    trigger: call
+    effects:
+      - lights_off: [light:reactor, light:pit_1, light:pit_2, light:pit_3, light:pit_4, light:socket_1, light:socket_2, light:socket_3, light:socket_4]
+      - lights_on: [light:pit_dim_1, light:pit_dim_2, light:pit_dim_3, light:pit_dim_4]
+  - id: evt:reactor_dies
+    preset: script
+    trigger: call
+    effects:
+      - set:
+          var:
+            map_var: reactor_dead
+          value: 1
+      - cinematic:
+          id: cinematic:reactor_dies
+          then: evt:reactor_after
+  - id: evt:regalia_locked
+    preset: door
+    source: door:regalia
+    title: Iris
+    condition: {kills: {group: 90}}
+    locked_text: The iris answers only to the Hierarch.
+    action: open
+  - id: evt:root_locked
+    preset: door
+    source: door:reactor_root
+    title: Iris
+    condition: {map_var: reactor_dead}
+    locked_text: The reactor's roots hold the keel shut. They let go only when the reactor itself breaks.
+    action: open
+  - id: evt:ship_font
+    preset: script
+    source: deco:fount
+    effects:
+      - lua: "Hesper.drinkFont('ship_fount', 65)"
+  - id: evt:ship_spent
+    preset: script
+    trigger: load
+    condition: {qbit: 120043}
+    effects:
+      - destroy: destructible:reactor
+      - set:
+          var:
+            map_var: reactor_dead
+          value: 1
+      - lights_off: [light:reactor, light:pit_1, light:pit_2, light:pit_3, light:pit_4]
+      - lights_on: [light:pit_dim_1, light:pit_dim_2, light:pit_dim_3, light:pit_dim_4]
+  - id: evt:spawning_hatch
+    preset: script
+    source: plate:spawning
+    trigger: step
+    sources: [plate:spawning_e]
+    condition: {not: {kills: {group: 54}}}
+    once: true
+    effects:
+      - summon:
+          slot: 2
+          at: [-4080, -1700, -768]
+          count: 6
+          tier: b
+          group: 60
+      - text: The egg clusters split. Brood spill out of the vats.
+  - id: evt:tar_on
+    preset: script
+    source: level:tar
+    trigger: step
+    effects:
+      - set:
+          var:
+            map_var: in_tar
+          value: 1
+      - text: "The tar drags at you and burns!"
+  - id: evt:to_d14
+    preset: exit
+    source: exit:d14
+    title: The Descent
+  - id: evt:vats_rim
+    preset: script
+    source: plate:rim
+    trigger: step
+    closes: [lift:sphincter]
+    once: true
+    effects:
+      - text: The floor ripples.
+cinematics:
+  - id: cinematic:reactor_dies
+    shots:
+      - {seconds: 1.4, at: [-1300, 0, -1366], look_at: [256, 0, -976], fov: 70}
+      - {seconds: 1.3, at: [0, 1320, 180], look_at: [0, 0, -1236], fov: 74}
+      - {seconds: 1.1, at: [-200, -500, -1236], look_at: [420, 420, 1600], fov: 74}
+      - {seconds: 1.6, at: [-620, -520, -1276], look_at: [256, 0, -1136], easing: smooth, keys: [{seconds: 1.6, at: [-560, -420, -1316], look_at: [256, 0, -1376]}]}
+      - {seconds: 0.4, party: true}
+    cues:
+      - {at: 0.02, shake: 1, seconds: 3}
+      - {at: 0.6, event: evt:reactor_cue}

@@ -1,0 +1,6 @@
+# Seam FAILs of tests/outdoor_joins.py judged by eye and allowed (lane V-Q, 2026-11-26): {BModel name: reason}.
+thing:gap_return: >-
+  V-O's door shell in the Brimstone Gap canyon: Map Studio lays each piece of the wall courses (896 | 128 | 1024)
+  with u from 0, so hh_obsflr (an unbanded obsidian surface) steps half a tile at two vertical lines per course.
+  Judged invisible in the canyon's shade (V-O2 g_close10.jpg; V-Q closeups/hafter/hornholt/08-09). A fix needs
+  continuous wall u in the Studio compiler (shared with every map).

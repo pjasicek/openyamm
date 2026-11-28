@@ -1,0 +1,51 @@
+id: hesper_hive.chest_models
+title: Open a Spoils Cage and a Breach Cache and reload their loot
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow: {start_map: hh_d01.blv}
+  - setup_shortcut: {kind: immortal}
+  - movement_segment:
+      input: forward
+      seconds: 1.5
+      actor_collision: false
+      actor_ai: false
+      start: {map: hh_d01.blv, x: 1220, y: 5689, z: -192, yaw_degrees: 0}
+      # The War Coffer stands on the hoard's 32-high dais (D01's reliquary revision): the party steps up and stops
+      # against the chest (lane V-Q re-recorded it, 2026-11-26).
+      expect_stop: {map: hh_d01.blv, x: 1376, y: 5689, z: -160}
+      tolerance_xy: 8
+  - set_pose: {map: hh_d01.blv, x: 1340, y: 5689, z: -160, yaw: 0, pitch: -0.43}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target}}
+  - assert: {chest_view: {open: true, chest_id: 0}, decoration_clip: {key: 31, name: open}}
+  - play_lua: {source: 'assert(take_chest(), "Spoils Cage loot"); assert(close())'}
+  - assert: {chest_view: {open: false}, decoration_clip: {key: 31, name: close}}
+  - load_map: {map: hh_d03.blv}
+  - movement_segment:
+      input: forward
+      seconds: 1.5
+      actor_collision: false
+      actor_ai: false
+      start: {map: hh_d03.blv, x: 600, y: 2312, z: 0, yaw_degrees: 0}
+      # The Breach Cache stands in the medbay's sunk floor (32 down): the party steps down to it (V-Q, 2026-11-26).
+      expect_stop: {map: hh_d03.blv, x: 819, y: 2312, z: -32}
+      tolerance_xy: 8
+  - set_pose: {map: hh_d03.blv, x: 706, y: 2312, z: 0, yaw: 0, pitch: -0.43}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target}}
+  # The medbay's Breach Cache is decoration 6 since D03's armoury locker became a chest (lane BT, H-105).
+  - assert: {chest_view: {open: true, chest_id: 2}, decoration_clip: {key: 6, name: open}}
+  - play_lua: {source: 'assert(take_chest(), "Breach Cache loot"); assert(close())'}
+  - assert: {chest_view: {open: false}, decoration_clip: {key: 6, name: close}}
+  - save_game: {name: looted_hive_chests, path: saves/looted_hive_chests.oysav}
+  - load_game: {name: looted_hive_chests, path: saves/looted_hive_chests.oysav}
+  - press_interact: {expect: {kind: event_target}}
+  - assert: {chest_opened: {chest_id: 2, item_count: 0, hidden_item_count: 0}}
+  - play_lua: {source: 'assert(close())'}
+  - load_map: {map: hh_d01.blv}
+  - set_pose: {map: hh_d01.blv, x: 1340, y: 5689, z: -160, yaw: 0, pitch: -0.43}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target}}
+  - assert: {chest_opened: {chest_id: 0, item_count: 0, hidden_item_count: 0}}
+  - play_lua: {source: 'assert(close())'}

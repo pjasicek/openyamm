@@ -1,0 +1,51 @@
+exit: true
+settle_seconds: 1.5
+shots:
+- name: breach
+  position: [-325, -688, 0]
+  yaw: 1.15
+  pitch: 0.0698
+- name: spine
+  position: [0, 0, 0]
+  yaw: 1.5708
+  pitch: 0.0175
+- name: engine
+  position: [1190, 635, 0]
+  yaw: 2.5738
+  pitch: 0.0524
+- name: armoury
+  position: [-530, 2295, 0]
+  yaw: 3.1416
+  pitch: -0.0698
+- name: command
+  position: [0, 2712, 0]
+  yaw: 1.5708
+  pitch: 0.0524
+- name: return_hatch
+  position: [-45, -647, 0]
+  yaw: 4.6396
+  pitch: 0.0175
+- name: painting_derelict
+  position: [65, -70, 0]
+  yaw: 1.63
+  pitch: 0.04
+- name: engine_core
+  position: [1250, 560, 16]
+  yaw: 2.52
+  pitch: 0.15
+- name: command_crack
+  position: [60, 2690, 0]
+  yaw: 0.8
+  pitch: -0.12
+- name: medbay_crack
+  position: [520, 2288, 0]
+  yaw: 0.0
+  pitch: -0.08
+- name: cryo_cask
+  position: [-900, 1000, 0]
+  yaw: 1.05
+  pitch: -0.08
+- name: locker
+  position: [-621, 3955, 24]
+  yaw: 2.356
+  pitch: -0.1

@@ -1,0 +1,6 @@
+A young demon dragon snarls and spits a short gout of fire with a roaring whoosh. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.2
+loop: false
+variants: 2

@@ -1,0 +1,172 @@
+# Seams D14 keeps on purpose (tests/seams_blv.py, lane KT; lane V-D2 fork vd2-d14, 2026-11-25/26).
+- room: room:descent1
+  check: ends
+  why: a stair or ramp; its full-height wall strips (gen.py stripes) end on the raking floor and ceiling, which cut every
+    course on the slope, and the chitin between strips ends at each strip's frame line
+- room: room:descent1
+  check: joins
+  why: the same strips meet the chitin wall on the slope's raking line (no level course to put the join on)
+- room: room:descent2
+  check: ends
+  why: a stair or ramp; its full-height wall strips (gen.py stripes) end on the raking floor and ceiling, which cut every
+    course on the slope, and the chitin between strips ends at each strip's frame line
+- room: room:descent2
+  check: joins
+  why: the same strips meet the chitin wall on the slope's raking line (no level course to put the join on)
+- room: room:marrow_stair
+  check: ends
+  why: a stair or ramp; its full-height wall strips (gen.py stripes) end on the raking floor and ceiling, which cut every
+    course on the slope, and the chitin between strips ends at each strip's frame line
+- room: room:marrow_stair
+  check: joins
+  why: the same strips meet the chitin wall on the slope's raking line (no level course to put the join on)
+- room: room:qstair
+  check: ends
+  why: a stair or ramp; its full-height wall strips (gen.py stripes) end on the raking floor and ceiling, which cut every
+    course on the slope, and the chitin between strips ends at each strip's frame line
+- room: room:qstair
+  check: joins
+  why: the same strips meet the chitin wall on the slope's raking line (no level course to put the join on)
+- room: room:root_slope
+  check: ends
+  why: a stair or ramp; its full-height wall strips (gen.py stripes) end on the raking floor and ceiling, which cut every
+    course on the slope, and the chitin between strips ends at each strip's frame line
+- room: room:root_slope
+  check: joins
+  why: the same strips meet the chitin wall on the slope's raking line (no level course to put the join on)
+- room: room:throat
+  check: ends
+  why: a stair or ramp; its full-height wall strips (gen.py stripes) end on the raking floor and ceiling, which cut every
+    course on the slope, and the chitin between strips ends at each strip's frame line
+- room: room:throat
+  check: joins
+  why: the same strips meet the chitin wall on the slope's raking line (no level course to put the join on)
+- room: room:slope1
+  check: ends
+  why: a stair or ramp; its full-height wall strips (gen.py stripes) end on the raking floor and ceiling, which cut every
+    course on the slope, and the chitin between strips ends at each strip's frame line
+- room: room:slope1
+  check: joins
+  why: the same strips meet the chitin wall on the slope's raking line (no level course to put the join on)
+- room: room:stair_w
+  check: ends
+  why: a stair or ramp; its full-height wall strips (gen.py stripes) end on the raking floor and ceiling, which cut every
+    course on the slope, and the chitin between strips ends at each strip's frame line
+- room: room:stair_w
+  check: joins
+  why: the same strips meet the chitin wall on the slope's raking line (no level course to put the join on)
+- room: room:drift_e
+  check: ends
+  why: a stair or ramp; its full-height wall strips (gen.py stripes) end on the raking floor and ceiling, which cut every
+    course on the slope, and the chitin between strips ends at each strip's frame line
+- room: room:drift_e
+  check: joins
+  why: the same strips meet the chitin wall on the slope's raking line (no level course to put the join on)
+- room: room:arena
+  texture: hh_horn
+  check: ends
+  why: 'the dome''s raking horn ribs (kit.dome_ribs), the causeway and niche tusks (kit.horn) and the Queen''s root mass:
+    single bone members whose ends meet the wall, the crown or the floor, not a tiled run'
+- room: room:knot
+  texture: hh_horn
+  check: ends
+  why: 'the knot of round root pillars (8-gon trunks): organic roots, each face a part of the trunk'
+- room: room:landing1
+  texture: hh_horn
+  check: ends
+  why: the taproot coiled round the landing (an 8-gon pillar) and the horn rib beams over it
+- room: room:nexus
+  texture: hh_horn
+  check: ends
+  why: the horn rib beams across the Nexus (painting d14_b), single members end to end
+- room: room:nursery
+  texture: hh_horn
+  check: ends
+  why: the root dais of Root Heart II (an 8-gon horn block)
+- room: room:descent1
+  texture: hh_horn
+  check: ends
+  why: horn root strips on the stair (see the stair entry)
+- room: room:bore
+  check: ends
+  why: 'the drill chamber is a 12-gon: its walls, piers (kit.ngon_piers) and the girder dome ribs stand on slanting sides
+    whose length is not a whole number of tiles'
+- room: room:ichor
+  texture: hh_chitpan
+  check: ends
+  why: the Black Ichor Pool's 12-gon rim (a sunken level edge round the pool)
+- room: room:magma
+  texture: hh_chitgir
+  check: ends
+  why: the girder ribs of the Magma Chamber's vault (kit.rib_vault raking members)
+- room: room:dig_camp
+  texture: hh_chitgir
+  check: ends
+  why: the girder ribs of the Dig Camp's shoring vault (kit.rib_vault raking members)
+- room: room:barracks
+  check: joins
+  why: 'the diggers'' rooms (dig theme): dressed-basalt walls with chitin bays whose panels meet the dressed courses off
+    their module; read by eye in the close-ups as a panel edge on a rough wall, not a cut tile; handed to KT (lanes/KT.md
+    Requests) for framed dig bays'
+- room: room:bore
+  check: joins
+  why: 'the diggers'' rooms (dig theme): dressed-basalt walls with chitin bays whose panels meet the dressed courses off
+    their module; read by eye in the close-ups as a panel edge on a rough wall, not a cut tile; handed to KT (lanes/KT.md
+    Requests) for framed dig bays'
+- room: room:dig_camp
+  check: joins
+  why: 'the diggers'' rooms (dig theme): dressed-basalt walls with chitin bays whose panels meet the dressed courses off
+    their module; read by eye in the close-ups as a panel edge on a rough wall, not a cut tile; handed to KT (lanes/KT.md
+    Requests) for framed dig bays'
+- room: room:barracks
+  texture: hh_chitpan
+  check: ends
+  why: a chitin end at a pier, corner or wide mouth that the bay layout leaves off the module; in the close-ups it sits
+    against a pier or jamb (a structural edge) and does not read as a half tile; handed to KT (lanes/KT.md Requests)
+- room: room:court
+  texture: hh_chitpan
+  check: ends
+  why: a chitin end at a pier, corner or wide mouth that the bay layout leaves off the module; in the close-ups it sits
+    against a pier or jamb (a structural edge) and does not read as a half tile; handed to KT (lanes/KT.md Requests)
+- room: room:landing2
+  texture: hh_chitpan
+  check: ends
+  why: a chitin end at a pier, corner or wide mouth that the bay layout leaves off the module; in the close-ups it sits
+    against a pier or jamb (a structural edge) and does not read as a half tile; handed to KT (lanes/KT.md Requests)
+- room: room:marrow
+  texture: hh_chitpan
+  check: ends
+  why: a chitin end at a pier, corner or wide mouth that the bay layout leaves off the module; in the close-ups it sits
+    against a pier or jamb (a structural edge) and does not read as a half tile; handed to KT (lanes/KT.md Requests)
+- room: room:ore_store
+  texture: hh_chitpan
+  check: ends
+  why: a chitin end at a pier, corner or wide mouth that the bay layout leaves off the module; in the close-ups it sits
+    against a pier or jamb (a structural edge) and does not read as a half tile; handed to KT (lanes/KT.md Requests)
+- room: room:shaft_foot
+  texture: hh_chitpan
+  check: ends
+  why: a chitin end at a pier, corner or wide mouth that the bay layout leaves off the module; in the close-ups it sits
+    against a pier or jamb (a structural edge) and does not read as a half tile; handed to KT (lanes/KT.md Requests)
+- room: room:dig_camp
+  texture: hh_chitpan
+  check: ends
+  why: a chitin end at a pier, corner or wide mouth that the bay layout leaves off the module; in the close-ups it sits
+    against a pier or jamb (a structural edge) and does not read as a half tile; handed to KT (lanes/KT.md Requests)
+- room: room:landing1
+  texture: hh_chitpan
+  check: ends
+  why: a chitin end at a pier, corner or wide mouth that the bay layout leaves off the module; in the close-ups it sits
+    against a pier or jamb (a structural edge) and does not read as a half tile; handed to KT (lanes/KT.md Requests)
+- room: room:ore_store
+  check: joins
+  why: 'the diggers'' rooms (dig theme): dressed-basalt walls with chitin bays whose panels meet the dressed courses off
+    their module; read by eye in the close-ups as a panel edge on a rough wall, not a cut tile; handed to KT (lanes/KT.md
+    Requests) for framed dig bays'
+- room: room:hollow
+  check: ends
+  texture: hh_chitpan
+  why: 'the Hollow''s secret basalt leaf: the chitin course over it ends at the leaf''s jambs'
+- room: room:hollow
+  check: joins
+  why: the same chitin course meets the basalt wall beside the secret leaf (the leaf must look like the wall)

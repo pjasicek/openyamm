@@ -1,0 +1,46 @@
+{
+ "hh_vdl_crest_176": {
+  "height": 176,
+  "model": "hh_crown_spikes"
+ },
+ "hh_vdl_crest_224": {
+  "height": 224,
+  "model": "hh_crown_spikes"
+ },
+ "hh_vdl_horn_640": {
+  "height": 640,
+  "model": "hh_vdl_horn"
+ },
+ "hh_vdl_horn_960": {
+  "height": 960,
+  "model": "hh_vdl_horn"
+ },
+ "hh_vdl_rib28_568": {
+  "height": 568,
+  "model": "hh_vdl_rib28"
+ },
+ "hh_vdl_rib40_328": {
+  "height": 328,
+  "model": "hh_vdl_rib40"
+ },
+ "hh_vdl_rib40_392": {
+  "height": 392,
+  "model": "hh_vdl_rib40"
+ },
+ "hh_vdl_rib40_400": {
+  "height": 400,
+  "model": "hh_vdl_rib40"
+ },
+ "hh_vdl_rib40_816": {
+  "height": 816,
+  "model": "hh_vdl_rib40"
+ },
+ "hh_vdl_tusk_176": {
+  "height": 176,
+  "model": "hh_vdl_tusk"
+ },
+ "hh_vdl_tusk_256": {
+  "height": 256,
+  "model": "hh_vdl_tusk"
+ }
+}

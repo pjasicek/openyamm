@@ -1,0 +1,9 @@
+# Hesper implants: the picks of finish.py (PICKS), installed by build.py; the implants table
+# names them per implant (fit_sound, remove_sound, lanes/KI2/sound_patch).
+sounds:
+- name: hh_implant_fit
+  id: 60308
+  file: final/hh_implant_fit.wav
+- name: hh_implant_remove
+  id: 60309
+  file: final/hh_implant_remove.wav

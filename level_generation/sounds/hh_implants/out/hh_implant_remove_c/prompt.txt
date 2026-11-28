@@ -1,0 +1,9 @@
+A living alien implant ripped out of flesh: it opens with one sharp, sticky wet tearing snap, the loudest moment, right at the start; then a few smaller wet snaps of tendrils letting go, thinning out and getting quieter, and a soft crackle of energy that fades away quickly to complete silence. Loud first, then decaying. One isolated close game sound, dry, no music, no voices, no reverb tail.
+
+kind: sfx
+duration: 1.2
+loop: false
+variants: 4
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40

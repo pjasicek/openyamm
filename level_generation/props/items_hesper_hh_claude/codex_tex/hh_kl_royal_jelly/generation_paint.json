@@ -1,0 +1,24 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected game-model paint and material-mask orthographic atlas\n\nInput images:\n1. exec-363f8032-ad89-40d5-a6ab-efb0853988ac.png is the EDIT TARGET. Its painting and mask design should be retained.\n2. paint_mask_guide.png is the absolute immutable authority for canvas layout, object placement, silhouettes, holes, and transparency.\n3. design_reference.png is material/detail reference only.\n4. icon_x8.png is color reference only; ignore its magenta background.\n\nPrimary correction: Remove every stray red, yellow, orange, colored, or opaque speck and fringe outside the exact object silhouettes in image 2. Clip every painted and material-mask object precisely to the corresponding grey silhouette/alpha shape in image 2. Restore full transparency to every pixel outside those guide silhouettes, including all space between objects, every model hole/opening, and the empty cells at row 2 column 3 and row 4 column 3.\n\nPreserve the same complete 3-column by 4-row atlas and exact view positions, scales, outlines, and orientations from image 2. Do not redraw, move, resize, crop, reshape, or redesign any object.\n\nRows 1-2 remain the unlit base-color Royal Jelly painting from image 1: bone ivory hive-cell frame, dark worn bronze fittings, near-black purple chitin, dark maroon wax/flesh/sinew, translucent amber-violet jelly with restrained ember-orange cracks. No lighting, cast shadows, ambient occlusion, reflections, hot highlights, exterior glow, aura, ground, outlines, text, or watermark.\n\nRows 3-4 remain material masks but must be perfectly clean and use ONLY exact flat colors within each silhouette: #000000 for jelly/liquid/window material; #FF0000 for every metal fitting; #FFFF00 for all matte non-metal solids including bone, horn, chitin, wax and flesh; #00FF00 only for leather/fur if any. No shading, texture, gradients, outlines, color noise, antialias blends, or any other RGB colors within these five masks.\n\nCritical invariant: outside the exact guide silhouettes alpha must be exactly zero. Do not allow scattered pixels, halos, residue, edge spray, or color outside them. Transparent background, not black.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "923cf6ddde9070a862174f2f4c192d7c5f35ea5ad775738fcfb13ca6c697941a"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "bf5aef5e5efea0740b51f6bdf45eff636bd04a74f6b928861d110931c60e16eb"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "cb834377ea6e9335d3cb975bd19f982f42704f44dd6915e5a0fa94f4d7692754"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a21ed8-0bc1-7010-a6e1-7b4024d3a463/exec-363f8032-ad89-40d5-a6ab-efb0853988ac.png",
+      "sha256": "d10c9e81e1ce664b4f1b07d9eb0a3f6a20cc4872ad5969e2af3118e6d048b9a3"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed8-0bc1-7010-a6e1-7b4024d3a463/exec-e4fc218b-cb11-44c7-9dab-310c4990da13.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [1086, 1448]
+}

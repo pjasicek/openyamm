@@ -1,0 +1,4 @@
+# Hand corrections per design, applied over designs.py's family defaults.
+hh_implant_hunters_eye:
+  # PCA laid the eye on its side (the tendrils behind it make depth the widest spread): its front faces up.
+  rest: front_up

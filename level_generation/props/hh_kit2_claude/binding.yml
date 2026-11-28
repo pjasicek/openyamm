@@ -1,0 +1,201 @@
+# Lane K6's props for Hesper map 1, merged by lane K10 (level_generation/projects/hesper_hive/lanes/K10.md):
+# world/tools/build_world.py reads this fragment into the world's decorations, indoor decorations and decoration
+# rows (numbers in world/source/decoration_ids.yml). Models use 80 game units per metre, origin at the bottom centre,
+# glTF +Z forward; all are installed in output/hesper_hive/root (worlds/hesper/...). The star-iron ground model is
+# bound in the world's world/world_items/items.yml and the meteor rock in world/models/projectiles.yml (K10).
+#
+# Scripted props change look by evt.SetSprite(cog, 1, name) to another row of this file (saved with the map), as
+# hesper_common.lua does: a cask drunk, a well's hover after its first drink (the map's event for a well or cask has
+# no hint of its own, so the decoration's hint shows), a burnt tent. (decoration_overlays.yml states follow only the
+# engine's built-in interactive families, never a scripted decoration, so the cask membranes are static parts.)
+decorations:
+  # --- Ichor casks (+4 stat casks, hesper_common.lua Hesper.drinkCask): the drunk cask's body with a membrane as a
+  # still part, authored in the body's space. hh_ichor_cask is the drunk cask (torn dry membrane); a map places the
+  # stat's row (hh_ichor_cask_<stat>, the glowing dome of design.py CASK_COLOURS); drinking swaps it to the drunk row.
+  - &ichor_cask
+    name: hh_ichor_cask
+    model: worlds/hesper/models/hh_ichor_cask.glb
+    parts: [worlds/hesper/models/hh_ichor_cask_split.glb]
+    height: 92               # the body; the full dome tops out at 105
+    yaw: random
+    row: {hint: Drained ichor cask, radius: 32, height: 105}
+  - &cask_might
+    <<: *ichor_cask
+    name: hh_ichor_cask_might
+    parts: [worlds/hesper/models/hh_ichor_cask_full_red.glb]
+    row: {hint: Ichor cask, radius: 32, height: 105, light: {radius: 90, color: [255, 40, 28]}}
+  - &cask_intellect
+    <<: *ichor_cask
+    name: hh_ichor_cask_intellect
+    parts: [worlds/hesper/models/hh_ichor_cask_full_orange.glb]
+    row: {hint: Ichor cask, radius: 32, height: 105, light: {radius: 90, color: [255, 110, 20]}}
+  - &cask_personality
+    <<: *ichor_cask
+    name: hh_ichor_cask_personality
+    parts: [worlds/hesper/models/hh_ichor_cask_full_yellow.glb]
+    row: {hint: Ichor cask, radius: 32, height: 105, light: {radius: 90, color: [255, 210, 40]}}
+  - &cask_endurance
+    <<: *ichor_cask
+    name: hh_ichor_cask_endurance
+    parts: [worlds/hesper/models/hh_ichor_cask_full_green.glb]
+    row: {hint: Ichor cask, radius: 32, height: 105, light: {radius: 90, color: [120, 255, 40]}}
+  - &cask_accuracy
+    <<: *ichor_cask
+    name: hh_ichor_cask_accuracy
+    parts: [worlds/hesper/models/hh_ichor_cask_full_blue.glb]
+    row: {hint: Ichor cask, radius: 32, height: 105, light: {radius: 90, color: [60, 140, 255]}}
+  - &cask_speed
+    <<: *ichor_cask
+    name: hh_ichor_cask_speed
+    parts: [worlds/hesper/models/hh_ichor_cask_full_violet.glb]
+    row: {hint: Ichor cask, radius: 32, height: 105, light: {radius: 90, color: [170, 60, 255]}}
+  - &cask_luck
+    <<: *ichor_cask
+    name: hh_ichor_cask_luck
+    parts: [worlds/hesper/models/hh_ichor_cask_full_white.glb]
+    row: {hint: Ichor cask, radius: 32, height: 105, light: {radius: 90, color: [235, 235, 255]}}
+  # --- Ichor wells, hive founts and the Black Ichor Pool (hesper_common.lua Hesper.drinkFont). The ichor is its own
+  # emissive primitive with eight KHR_materials_variants colours; `variant:` picks one. Each design well has an
+  # unknown row (its colour, a plain hint) the map places, and a known row (same look, the hint says what it does)
+  # that the first drink swaps in.
+  - &ichor_well
+    name: hh_ichor_well          # F2 Well of Fury (red, the model's default)
+    model: worlds/hesper/models/hh_ichor_well.glb
+    height: 300
+    yaw: facing
+    row: {hint: Ichor well, radius: 200, height: 300, light: {radius: 520, color: [255, 40, 28]}}
+  - &well_fury
+    <<: *ichor_well
+    name: hh_well_fury
+    row: {hint: "Well of Fury: +40 Might, Speed and Accuracy, -40 Intellect and Personality until rest", radius: 200,
+          height: 300, light: {radius: 520, color: [255, 40, 28]}}
+  - &ichor_well_green
+    <<: *ichor_well
+    name: hh_ichor_well_green    # F3 Brood Well
+    variant: green
+    row: {hint: Ichor well, radius: 200, height: 300, light: {radius: 520, color: [120, 255, 40]}}
+  - &well_brood
+    <<: *ichor_well_green
+    name: hh_well_brood
+    row: {hint: "Brood Well: +5 Endurance, and a disease", radius: 200, height: 300,
+          light: {radius: 520, color: [120, 255, 40]}}
+  - &ichor_well_orange
+    <<: *ichor_well
+    name: hh_ichor_well_orange   # F5 Furnace Well
+    variant: orange
+    row: {hint: Ichor well, radius: 200, height: 300, light: {radius: 520, color: [255, 110, 20]}}
+  - &well_furnace
+    <<: *ichor_well_orange
+    name: hh_well_furnace
+    row: {hint: "Furnace Well: +20 fire resistance; burns away half your hit points", radius: 200, height: 300,
+          light: {radius: 520, color: [255, 110, 20]}}
+  - &ichor_well_violet
+    <<: *ichor_well
+    name: hh_ichor_well_violet   # F7 Queen's Spring
+    variant: violet
+    row: {hint: Ichor well, radius: 200, height: 300, light: {radius: 520, color: [170, 60, 255]}}
+  - &well_queen
+    <<: *ichor_well_violet
+    name: hh_well_queen
+    row: {hint: "Queen's Spring: +10 to a random stat, or madness", radius: 200, height: 300,
+          light: {radius: 520, color: [170, 60, 255]}}
+  - &hive_fount
+    name: hh_hive_fount          # F1 Ember Font (orange, the model's default)
+    model: worlds/hesper/models/hh_hive_fount.glb
+    height: 340
+    yaw: facing                  # the three spouts face front and the two sides
+    row: {hint: Hive fount, radius: 280, height: 340, light: {radius: 640, color: [255, 120, 30]}}
+  - &font_ember
+    <<: *hive_fount
+    name: hh_font_ember
+    row: {hint: "Ember Font: heals the party once a day", radius: 280, height: 340,
+          light: {radius: 640, color: [255, 120, 30]}}
+  - &hive_fount_violet
+    <<: *hive_fount
+    name: hh_hive_fount_violet   # F4 Font of the Hive Mind
+    variant: violet
+    row: {hint: Hive fount, radius: 280, height: 340, light: {radius: 640, color: [170, 60, 255]}}
+  - &font_hive_mind
+    <<: *hive_fount_violet
+    name: hh_font_hive_mind
+    row: {hint: "Font of the Hive Mind: +40 skill points; ages you 5 years", radius: 280, height: 340,
+          light: {radius: 640, color: [170, 60, 255]}}
+  - &hive_fount_yellow
+    <<: *hive_fount
+    name: hh_hive_fount_yellow   # F6 Ember Skin Font
+    variant: yellow
+    row: {hint: Hive fount, radius: 280, height: 340, light: {radius: 640, color: [255, 210, 40]}}
+  - &font_ember_skin
+    <<: *hive_fount_yellow
+    name: hh_font_ember_skin
+    row: {hint: "Ember Skin Font: the party walks on lava", radius: 280, height: 340,
+          light: {radius: 640, color: [255, 210, 40]}}
+  # Black Ichor Pool (one in D05, D06, D07): a low chitin ring with the black ichor (default variant black).
+  - &ichor_pool
+    name: hh_ichor_pool
+    model: worlds/hesper/models/hh_ichor_pool.glb
+    height: 48
+    yaw: random
+    row: {hint: Black ichor pool, radius: 130, height: 48, light: {radius: 300, color: [150, 30, 120]}}
+  - &pool_black
+    <<: *ichor_pool
+    name: hh_pool_black
+    row: {hint: "Black Ichor Pool: Hive Sight for two hours; the hive notices", radius: 130, height: 48,
+          light: {radius: 300, color: [150, 30, 120]}}
+  # --- Loot chests: body plus a lid part with 0.9 s `open` and `close` clips about its rear seam edge, as the Breach
+  # Cache. `height` is the body's (the seam); the closed chest is taller.
+  - &hoard_gizzard
+    name: hh_hoard_gizzard
+    model: worlds/hesper/models/hh_hoard_gizzard.glb
+    parts: [worlds/hesper/models/hh_hoard_gizzard_lid.glb]
+    height: 41.2                 # closed: 85
+    yaw: facing
+    row: {hint: Hoard Gizzard, radius: 55, height: 85, light: {radius: 70, color: [255, 120, 40]}}
+  - &war_coffer
+    name: hh_war_coffer
+    model: worlds/hesper/models/hh_war_coffer.glb
+    parts: [worlds/hesper/models/hh_war_coffer_lid.glb]
+    height: 60.4                 # closed: 125 with the horns
+    yaw: facing
+    row: {hint: War Coffer, radius: 60, height: 100, light: {radius: 70, color: [255, 120, 40]}}
+  # --- Ashgate's brood tents: intact and burnt are two models of one mesh (the burnt one a second paint). The
+  # tent's arched door faces glTF +Z. Razing Ashgate swaps the decoration (K10/K9: a map event or two rows).
+  - &brood_tent
+    name: hh_brood_tent
+    model: worlds/hesper/models/hh_brood_tent.glb
+    height: 480                  # footprint 671 x 912 units
+    yaw: facing
+    row: {hint: Brood tent, radius: 0, height: 480, light: {radius: 260, color: [255, 120, 40]}}
+  - &brood_tent_burnt
+    name: hh_brood_tent_burnt
+    model: worlds/hesper/models/hh_brood_tent_burnt.glb
+    height: 480
+    yaw: facing
+    row: {hint: Burnt brood tent, radius: 0, height: 480}
+indoor_decorations:
+  - *ichor_cask
+  - *cask_might
+  - *cask_intellect
+  - *cask_personality
+  - *cask_endurance
+  - *cask_accuracy
+  - *cask_speed
+  - *cask_luck
+  - *ichor_well
+  - *well_fury
+  - *ichor_well_green
+  - *well_brood
+  - *ichor_well_orange
+  - *well_furnace
+  - *ichor_well_violet
+  - *well_queen
+  - *hive_fount
+  - *font_ember
+  - *hive_fount_violet
+  - *font_hive_mind
+  - *hive_fount_yellow
+  - *font_ember_skin
+  - *ichor_pool
+  - *pool_black
+  - *hoard_gizzard
+  - *war_coffer

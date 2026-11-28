@@ -1,0 +1,349 @@
+# Hesper slice 1 items (lane W). world/tools/build_world.py writes data_tables/items.txt, item_effects.txt,
+# complex_item_pictures.txt and data_tables/potion_effects.yml from this file. Ids never move once used.
+#
+# Ranges: 11000-11099 consumables, 11100-11199 boss relics (artifacts), 11200+ Kreegan arms (later slices).
+# Every row copies an engine item (`like`: slot, skill, sprite, paper-doll art and placement, ground model) and changes
+# name, value, description and effects (item_effects.txt columns by name). Concept LOOT: "One per boss, each with a
+# clear effect"; no new skills. The Ancient blaster rewards are the engine's own Blaster (866) and Blaster Rifle (867),
+# named in directives.yml by number.
+schema: hesper.items.v1
+
+items:
+  # The Crucible Mother pays four Embers, one permanent reward per party member.
+  crucible_ember:
+    id: 11001
+    name: Crucible Ember
+    like: 264
+    icon: hh_ember
+    value: 5000
+    flags: [NoRandom, NoShop, 'World:hesper']
+    tier: 6
+    notes: >-
+      A coal from the Crucible Mother's pool that never cools. Swallowed, it burns into the drinker for good.
+      (Adds 15 to every permanent stat of one character. To use it, pick it up and right-click over a character's
+      portrait.)
+    potion:
+      effects:
+        - permanent_stat: {stats: [might, intellect, personality, endurance, accuracy, speed, luck], amount: 15,
+                           into: bonus}
+
+  # Map 1 (lane K10, design.py meteors): one meteor strike in four leaves a shard in its crater. Loot to sell.
+  star_iron_shard:
+    id: 11002
+    name: Star-iron Shard
+    like: 182
+    icon: hh_star_iron
+    value: 1500
+    flags: [NoRandom, NoShop, 'World:hesper']
+    tier: 5
+    notes: >-
+      A splinter of the rock that fell from Hesper's sky, still warm, veined with violet metal. Smiths on any world
+      pay well for it.
+
+  # D02 The Kennels: Three-Jaws.
+  collar_of_three_jaws:
+    id: 11101
+    name: Collar of Three-Jaws
+    like: 2049
+    icon: hh_collar
+    rarity: Artifact
+    value: 30000
+    notes: >-
+      The alpha's spiked collar, still warm. Whoever wears it hears the pack before it comes. (Effects: +30 Might,
+      +30 Endurance, +40 Fire resistance)
+    effects: {might: 30, endurance: 30, fire_resistance: 40}
+
+  # D05 Hall of Sins: the High Pyre.
+  pyre_crown:
+    id: 11102
+    name: Pyre Crown
+    like: 521
+    icon: hh_crown
+    rarity: Artifact
+    value: 40000
+    notes: >-
+      The High Pyre's horned crown, black iron with an ember at its brow. (Effects: +30 Intellect, +30 Personality,
+      +20 to all resistances)
+    effects: {intellect: 30, personality: 30, all_resistances: 20}
+
+  # --- Map 2 relics (lane V-W; paid by the kill hook, H-12). Engine icons until lane V-T paints their own.
+  # D08: the Forgemaster's guaranteed Kreegan weapon.
+  forge_maul:
+    id: 11104
+    name: Forgemaster's Maul
+    like: 75
+    rarity: Artifact
+    value: 45000
+    notes: >-
+      A two-handed block of star-iron on a horn haft, still ringing from the forge. (Effects: +40 Might, +15 melee
+      damage, +30 Fire resistance)
+    effects: {might: 40, melee_damage: 15, fire_resistance: 30}
+  # D09 (optional): the Cinder Matriarch.
+  matriarch_heartscale:
+    id: 11105
+    name: Matriarch's Heartscale
+    like: 2049
+    rarity: Artifact
+    value: 45000
+    notes: >-
+      A scale from over the Cinder Matriarch's heart, black glass with a molten seam. (Effects: +40 Endurance,
+      +50 Fire resistance, +80 hit points)
+    effects: {endurance: 40, fire_resistance: 50, max_health: 80}
+  # D10: the Conductor.
+  storm_coil:
+    id: 11106
+    name: Storm Coil
+    like: 535
+    rarity: Artifact
+    value: 45000
+    notes: >-
+      A ring wound from the Ancient conductor's last coil; it hums before a storm. (Effects: +30 Speed, +40 Air
+      resistance, +30 spell points)
+    effects: {speed: 30, air_resistance: 40, max_sp: 30}
+  # D11: the Gatekeeper.
+  gatekeeper_gorget:
+    id: 11107
+    name: Gatekeeper's Gorget
+    like: 2049
+    rarity: Artifact
+    value: 45000
+    notes: >-
+      The horn ring the Gatekeeper wore round his throat. (Effects: +30 Personality, +30 Luck, +25 to all
+      resistances)
+    effects: {personality: 30, luck: 30, all_resistances: 25}
+  # D12: the court's arms.
+  ssekh_fang:
+    id: 11108
+    name: Ssekh's Fang
+    like: 25
+    rarity: Relic
+    value: 30000
+    notes: >-
+      One of Lady Ssekh's curved fangs, light as a feather. (Effects: +30 Speed, +20 Accuracy, +10 melee damage)
+    effects: {speed: 30, accuracy: 20, melee_damage: 10}
+  mraal_cleaver:
+    id: 11109
+    name: Mraal's Cleaver
+    like: 38
+    rarity: Relic
+    value: 30000
+    notes: >-
+      Lord Mraal's cleaver, as long as a man's leg. (Effects: +35 Might, +20 melee damage)
+    effects: {might: 35, melee_damage: 20}
+  xith_rifle:
+    id: 11110
+    name: Xith's Storm Rifle
+    like: 867
+    rarity: Relic
+    value: 30000
+    notes: >-
+      Lord Xith's long rifle, its coils still warm. (Effects: +30 Accuracy, +20 ranged damage)
+    effects: {accuracy: 30, ranged_damage: 20}
+  # D13: the Hierarch.
+  hierarch_regalia:
+    id: 11111
+    name: Hierarch's Regalia
+    like: 521
+    rarity: Artifact
+    value: 50000
+    notes: >-
+      The Hierarch's crown of fused horn. (Effects: +40 Intellect, +40 Personality, +30 to all resistances)
+    effects: {intellect: 40, personality: 40, all_resistances: 30}
+  # D14: the Hive Queen (End the Brood, H-79).
+  queens_eye:
+    id: 11112
+    name: The Queen's Eye
+    like: 2049
+    rarity: Artifact
+    value: 60000
+    notes: >-
+      The Hive Queen's last eye, set in bone. Through it the dead hive is quiet. (Effects: +30 to every stat, +30 to
+      all resistances)
+    effects: {might: 30, intellect: 30, personality: 30, endurance: 30, speed: 30, accuracy: 30, luck: 30,
+              all_resistances: 30}
+  # Optional: Huntmaster Vreth (the Blooding Ring).
+  vreth_hookblade:
+    id: 11113
+    name: Vreth's Hookblade
+    like: 25
+    rarity: Relic
+    value: 30000
+    notes: >-
+      The Huntmaster's hookblade, edged white-hot. (Effects: +25 Might, +25 Speed, +10 melee damage)
+    effects: {might: 25, speed: 25, melee_damage: 10}
+
+  # Optional, Marked: Ashjaw (Cinder Reach at night).
+  ashjaw_fang:
+    id: 11103
+    name: Ashjaw's Fang
+    like: 535
+    icon: hh_fang
+    rarity: Relic
+    value: 25000
+    notes: >-
+      A hound's fang the length of a dagger, set in a ring of blackened bone. (Effects: +25 Speed, +25 Accuracy)
+    effects: {speed: 25, accuracy: 25}
+
+  # Lane KI2: the thirteen implants (DECISIONS H-91, concept/implants_ui/REDESIGN_20261126.md; supersedes H-83's
+  # three stages and mastery lines). Ids 11400-11499 are implants; 11402 (Ichor Filter) is retired, never reused;
+  # 11409 was Soul Wick, 11404 Rage Gland, 11408 Hive Whisper, 11410 Blood Siphon (found or placed ones become the new
+  # implants). `implant.effect` names what it does (the implants table's effect column); `stage1` and `stage2` are
+  # [per cent at Implants 0, per cent per level], the level counted up to 50 in every ruleset; an implant with more
+  # than one part lists `parts` instead (each an effect with its stages, `except` stats for all_stats, and `maw` stages
+  # where MAW's values differ: the table's maw_ columns); `evolve` the kills for stage II where not 250 (MAW multiplies
+  # by its evolve_factor). The inspect popup writes the effect lines. Never
+  # random loot: the Archive of the Eaten hands out the first four, the rest come from Kreegan nobles, bosses and
+  # vaults.
+  neural_loom:
+    id: 11405
+    name: Neural Loom
+    like: 182
+    icon: hh_implant_neural_loom
+    value: 5000
+    flags: [NoRandom, NoShop, 'World:hesper']
+    tier: 5
+    notes: >-
+      A lattice of fine violet filaments woven into the brain around an alloy node. (Cranial implant.)
+    implant: {socket: cranial, effect: intellect_personality, stage1: [5, 0.5], stage2: [10, 1]}
+  berserkers_seed:
+    id: 11409
+    name: Berserker's Seed
+    like: 182
+    icon: hh_implant_berserkers_seed
+    value: 5000
+    flags: [NoRandom, NoShop, 'World:hesper']
+    tier: 5
+    notes: >-
+      A split chitin pod with a blood-red core whose barbed tendrils root in the brain and wake the old killing rage.
+      (Cranial implant.)
+    implant: {socket: cranial, effect: berserk, stage1: [5, 1], stage2: [10, 2]}
+  kreegan_heart:
+    id: 11403
+    name: Kreegan Heart
+    like: 182
+    icon: hh_implant_kreegan_heart
+    value: 5000
+    flags: [NoRandom, NoShop, 'World:hesper']
+    tier: 5
+    notes: >-
+      A second heart in a chitin shell, still beating. (Cardiac implant.)
+    implant: {socket: cardiac, effect: max_health, stage1: [4, 0.4], stage2: [8, 0.8]}
+  mana_gland:
+    id: 11404
+    name: Mana Gland
+    like: 182
+    icon: hh_implant_mana_gland
+    value: 5000
+    flags: [NoRandom, NoShop, 'World:hesper']
+    tier: 5
+    notes: >-
+      A translucent gland in an alloy clasp, swollen with cold blue-violet mana. (Cardiac implant.)
+    implant: {socket: cardiac, effect: max_sp, stage1: [4, 0.4], stage2: [8, 0.8]}
+  siphoner:
+    id: 11410
+    name: Siphoner
+    like: 182
+    icon: hh_implant_blood_siphon
+    value: 6000
+    flags: [NoRandom, NoShop, 'World:hesper']
+    tier: 6
+    notes: >-
+      A bone-and-alloy siphon with a translucent bladder that drinks from every wound you deal. (Cardiac implant.)
+    implant: {socket: cardiac, effect: siphon, stage1: [1.5, 0.15], stage2: [3, 0.3]}
+  adrenaline_gland:
+    id: 11413
+    name: Adrenaline Gland
+    like: 182
+    icon: hh_implant_adrenaline_gland
+    value: 6000
+    flags: [NoRandom, NoShop, 'World:hesper']
+    tier: 6
+    notes: >-
+      A taut amber gland in a chitin cage, bristling with alloy needles. It makes the body very fast and burns it down
+      to do so. (Cardiac implant.)
+    # Final tuning (REDESIGN_20261126.md, last section): Standard cuts recovery 18 / 36 % at 50 and costs stats (not
+    # Speed) and maximum HP; MAW cuts recovery 33 / 40 % and costs half the stats, no HP. No SP cut anywhere.
+    implant:
+      socket: cardiac
+      parts:
+        - {effect: recovery, stage1: [3, 0.3], stage2: [6, 0.6], maw: {stage1: [3, 0.6], stage2: [6, 0.68]}}
+        - {effect: all_stats, except: [speed], stage1: [-4.15, -0.415], stage2: [-8.3, -0.83],
+           maw: {stage1: [-1.5, -0.3], stage2: [-3, -0.6]}}
+        - {effect: max_health, stage1: [-2.08, -0.208], stage2: [-4.17, -0.417], maw: {stage1: [0, 0], stage2: [0, 0]}}
+  ember_lattice:
+    id: 11400
+    name: Ember Lattice
+    like: 182
+    icon: hh_implant_ember_lattice
+    value: 4000
+    flags: [NoRandom, NoShop, 'World:hesper']
+    tier: 5
+    notes: >-
+      A mesh of black chitin plates threaded with ember seams, grafted under the skin. It drinks heat. (Dermal implant.)
+    implant: {socket: dermal, effect: fire_resistance, stage1: [5, 0.5], stage2: [10, 1]}
+  chitin_graft:
+    id: 11401
+    name: Chitin Graft
+    like: 182
+    icon: hh_implant_chitin_graft
+    value: 4000
+    flags: [NoRandom, NoShop, 'World:hesper']
+    tier: 5
+    notes: >-
+      A curved plate of plum chitin with bone hooks that bite into the flesh. (Dermal implant.)
+    implant: {socket: dermal, effect: armor_class, stage1: [2, 0.2], stage2: [4, 0.4]}
+  mirror_carapace:
+    id: 11411
+    name: Mirror Carapace
+    like: 182
+    icon: hh_implant_mirror_carapace
+    value: 6000
+    flags: [NoRandom, NoShop, 'World:hesper']
+    tier: 6
+    notes: >-
+      A plate of polished plum chitin that throws back what strikes it. (Dermal implant.)
+    implant: {socket: dermal, effect: reflect, stage1: [3, 0.3], stage2: [6, 0.6]}
+  reflex_mesh:
+    id: 11406
+    name: Reflex Mesh
+    like: 182
+    icon: hh_implant_reflex_mesh
+    value: 6000
+    flags: [NoRandom, NoShop, 'World:hesper']
+    tier: 6
+    notes: >-
+      Segmented alloy vertebrae with a cold blue light that answers before the nerves do. (Spinal implant.)
+    implant: {socket: spinal, effect: recovery, stage1: [1, 0.1], stage2: [2, 0.2]}
+  kinetic_coil:
+    id: 11412
+    name: Kinetic Coil
+    like: 182
+    icon: hh_implant_kinetic_coil
+    value: 6000
+    flags: [NoRandom, NoShop, 'World:hesper']
+    tier: 6
+    notes: >-
+      An alloy coil wound tight round a chitin core, crackling with cold sparks. (Spinal implant.)
+    implant: {socket: spinal, effect: projectile_speed, stage1: [5, 1], stage2: [10, 2]}
+  hunters_eye:
+    id: 11407
+    name: Hunter's Eye
+    like: 182
+    icon: hh_implant_hunters_eye
+    value: 6000
+    flags: [NoRandom, NoShop, 'World:hesper']
+    tier: 6
+    notes: >-
+      An amber slit eye in an alloy ring that never blinks. (Optic implant.)
+    implant: {socket: optic, effect: accuracy, stage1: [5, 0.5], stage2: [10, 1]}
+  converter:
+    id: 11408
+    name: Converter
+    like: 182
+    icon: hh_implant_converter
+    value: 8000
+    flags: [NoRandom, NoShop, 'World:hesper']
+    tier: 6
+    notes: >-
+      An alloy funnel where filaments of every colour run together into one bright channel. (Neural implant.)
+    implant: {socket: neural, effect: converter, stage1: [3, 0.3], stage2: [6, 0.6]}

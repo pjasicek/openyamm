@@ -1,0 +1,6 @@
+A grafted mechanical guard discharges a tight electrical pulse; a heavy servo snaps shut. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 1

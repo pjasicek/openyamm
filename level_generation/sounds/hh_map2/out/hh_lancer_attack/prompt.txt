@@ -1,0 +1,6 @@
+A demon soldier grunts and thrusts a crackling energy lance: an electric hum rising into a sharp stab and a hot zap. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 1

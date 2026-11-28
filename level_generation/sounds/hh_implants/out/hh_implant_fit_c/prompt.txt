@@ -1,0 +1,9 @@
+A living alien organ pushed into a socket: a slick wet slide ending in a suction pop, tiny chitin clicks of tendrils gripping, a low violet energy hum swelling up as it connects, ending on one crisp click. One isolated close game sound, dry, no music, no voices, no reverb tail.
+
+kind: sfx
+duration: 1.4
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40

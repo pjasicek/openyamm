@@ -1,0 +1,6 @@
+A deep guttural attack cry with a sharp chitin scrape from a tall insectoid demon warrior. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 1

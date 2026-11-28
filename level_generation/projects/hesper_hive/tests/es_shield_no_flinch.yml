@@ -1,0 +1,65 @@
+# Lane ES (2026-11-27, the user): an energy-shielded monster does not flinch while its shield stands. A hit the raised
+# shield takes whole plays no hit reaction, no knockback and none of the blow's effects (a Master Mace stuns on every
+# blow at skill 100); the shield's own feedback (ripple, sound, blue number) stays. The blow that breaks the shield
+# carries the rest of its damage on to the body (flat shields: every tier at 1.0, the shield an extra health pool),
+# and that blow and every later one react as usual. Outdoors on Kreegfall and indoors in D01; a Lancer (10161,
+# Standard shield 900). Run against output/hesper_hive/root.
+# Hit rates (2026-11-28): a blow hits the Lancer (AC 98) at 274/388 = 0.71 (attack 130: accuracy 500 +30, Mace 100;
+# 114 of 160 measured). Each attack rolls from a seed of its number and the actor index, and the index follows the
+# map's spawns, so the rate differs run to run: 8 blows and "at least one hit" (no hit in 8: 0.29^8 = 6e-5). Eight
+# hits of 2d4+100 (at most 864) leave a sliver of the 900 standing.
+id: hesper.es_shield_no_flinch
+title: A raised energy shield takes hits without a flinch; the breaking blow and the body react as usual
+world: mm6
+mode: faithful
+tags: [hesper, shields]
+steps:
+  # --- Outdoors ---------------------------------------------------------------------------------------------------
+  - new_game_flow:
+      start_map: hh_kreegfall.odm
+      party:
+        members:
+          - {name: Mauler, class: Knight, level: 60, accuracy: 500, skills: [{name: Mace, level: 100, mastery: 3}],
+             equipment: {}}
+  - grant_item: {item_id: 66, member_index: 0, equip: main_hand}
+  - setup_shortcut: {kind: immortal}
+  - clear_hostiles: {radius: 12000, min: 0}
+  - spawn_actor: {monster_id: 10161, near_party: true}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {actor_visible: {actor_index: last, monster_id: 10161, shield_raised: true, shield_fraction: [1, 1]}}
+  # Mace blows on the raised shield: it drains, the body neither flinches nor is stunned.
+  - party_attack: {actor_index: last, count: 8, min_hit_rate: 0.125}
+  - assert: {actor_visible: {actor_index: last, shield_raised: true, shield_fraction: [0.03, 0.99], got_hit: false}}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {actor_visible: {actor_index: last, shield_raised: true, got_hit: false}}
+  # Spells and blasters hit the shield at the same rate as blows now: 100 of each takes 100 of the 900.
+  - console: {line: "actor shield last 900"}
+  - damage_actor: {actor_index: last, amount: 100, tier: spell}
+  - assert: {actor_visible: {actor_index: last, shield_fraction: [0.888, 0.890], got_hit: false}}
+  - damage_actor: {actor_index: last, amount: 100, tier: classic_blaster}
+  - assert: {actor_visible: {actor_index: last, shield_fraction: [0.777, 0.779], got_hit: false}}
+  # One point left: the next blow breaks it, the rest reaches the body, which reacts (the mace's stun included).
+  - console: {line: "actor shield last 1"}
+  - party_attack: {actor_index: last, count: 8, min_hit_rate: 0.125}
+  - assert: {actor_visible: {actor_index: last, shield_raised: false, got_hit: true, report_state: true}}
+
+  # --- Indoors ----------------------------------------------------------------------------------------------------
+  - new_game_flow:
+      start_map: hh_d01.blv
+      party:
+        members:
+          - {name: Mauler, class: Knight, level: 60, accuracy: 500, skills: [{name: Mace, level: 100, mastery: 3}],
+             equipment: {}}
+  - grant_item: {item_id: 66, member_index: 0, equip: main_hand}
+  - setup_shortcut: {kind: immortal}
+  - clear_hostiles: {radius: 12000, min: 0}
+  - spawn_actor: {monster_id: 10161, near_party: true}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {actor_visible: {actor_index: last, monster_id: 10161, shield_raised: true, shield_fraction: [1, 1]}}
+  - party_attack: {actor_index: last, count: 8, min_hit_rate: 0.125}
+  - assert: {actor_visible: {actor_index: last, shield_raised: true, shield_fraction: [0.03, 0.99], got_hit: false}}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {actor_visible: {actor_index: last, shield_raised: true, got_hit: false}}
+  - console: {line: "actor shield last 1"}
+  - party_attack: {actor_index: last, count: 8, min_hit_rate: 0.125}
+  - assert: {actor_visible: {actor_index: last, shield_raised: false, got_hit: true, report_state: true}}

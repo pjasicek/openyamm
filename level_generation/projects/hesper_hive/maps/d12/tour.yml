@@ -1,0 +1,56 @@
+exit: true
+settle_seconds: 1.5
+shots:
+- name: arrival_portico
+  commands: [render hud off]
+  position: [0, -400, 0]
+  yaw: 1.5708
+  pitch: 0.05
+- name: painting_bridge
+  position: [0, 300, 0]
+  yaw: 1.5708
+  pitch: -0.12
+- name: petitions
+  position: [0, 2450, 0]
+  yaw: 1.5708
+  pitch: 0.08
+- name: painting_court
+  position: [0, 3780, 0]
+  yaw: 1.5708
+  pitch: 0.12
+- name: court_dais
+  position: [-1100, 4200, 0]
+  yaw: 0.9
+  pitch: 0.12
+- name: treasury
+  position: [0, 6350, 192]
+  yaw: 1.5708
+  pitch: -0.05
+- name: banquet
+  position: [-2700, 2500, 0]
+  yaw: 2.4
+  pitch: 0.05
+- name: ssekh_bower
+  position: [-2784, 5150, 384]
+  yaw: 2.0
+  pitch: 0.0
+- name: xith_observatory
+  position: [2784, 5150, 384]
+  yaw: 1.2
+  pitch: 0.35
+- name: guard_hall
+  position: [3344, 2450, 0]
+  yaw: 1.5708
+  pitch: 0.05
+- name: cistern_pool
+  position: [-300, 3500, -384]
+  yaw: 2.6
+  pitch: -0.05
+- name: painting_pit
+  position: [816, 4820, -384]
+  yaw: -1.5708
+  pitch: -0.28
+- name: oubliette
+  position: [0, 5000, -384]
+  yaw: 1.5708
+  pitch: 0.0

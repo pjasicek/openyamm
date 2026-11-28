@@ -1,0 +1,46 @@
+# Lane KL: the Blaster Cannon (11202, EnergyGun|Recovery60|BlastBlaster) needs the staged engine patch
+# lanes/KL/staged/engine_blast_blaster.patch and Hesper's data (the root). Run on the Hesper root:
+#   ./build-hesper/game/openyamm --asset-root output/hesper_hive/root --headless-run-scenario <this file>
+# Its shot flies Hesper's ember orb (monster_projectiles.yml party 11202, HHCannonOrb) in MM6 too, bursts like a Carnage
+# arrow (512 around the impact, every monster takes the shot's damage, no hit roll) and stays irresistible blaster
+# damage; a monster well outside the burst is untouched. Modelled on tests/scenarios/carnage_arrow_blast.yml.
+id: hesper_hive.kl_blaster_cannon
+title: The Blaster Cannon's shot bursts where it strikes and hurts the monster beside its target, not one far off
+world: mm6
+mode: faithful
+tags: [hesper, combat, items]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ariel
+            class: Archer
+            level: 60
+            skills:
+              - {name: Blaster, level: 10, mastery: 4}
+            equipment: {}
+  - grant_item: {item_id: 11202, equip: main_hand}
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  # Two Mercenary Captains side by side 700 east of the party (inside one burst), a third 1,600 north of them.
+  - spawn_actor: {monster_id: 195, x: -9028, y: -11319, z: 200}
+  - spawn_actor: {monster_id: 195, x: -9028, y: -11219, z: 200}
+  - spawn_actor: {monster_id: 195, x: -9028, y: -9619, z: 200}
+  - advance_runtime: {seconds: 0.1}
+  - assert:
+      actor_visible: {actor_index: last-2, report_state: true}
+  - press_action: {action: attack}
+  - assert:
+      projectiles: {source: party, min_count: 1}
+  - advance_runtime: {seconds: 1.5}
+  - assert:
+      actor_visible: {actor_index: last-2, report_state: true}
+  - assert:
+      actor_visible: {actor_index: last-1, report_state: true}
+  - assert:
+      actor_count: {name: Mercenary Captain, hurt: true, min: 2}
+  - assert:
+      actor_visible: {actor_index: last, report_state: true}

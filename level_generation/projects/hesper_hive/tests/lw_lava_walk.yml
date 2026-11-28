@@ -1,0 +1,88 @@
+# Lane LW (the user, 2026-11-28: "lava walk not doing anything"): Hesper's lava hurts without Lava Walk and not with it,
+# outdoors on Kreegfall's and Vharakesh's lava terrain and indoors on D09's and D12's lava floors. Outdoors the lava
+# tiles (lavtyl, tile flags 0x0003) are water as well as burning ground: Lava Walk stopped the burning only, so the
+# party stood in lava drowning. Water Walk does not cover lava (H-59). ki_lava_walk covers D01, the font and saves.
+id: hesper.lw_lava_walk
+title: Lava hurts without Lava Walk and not with it, outdoors and indoors
+world: mm6
+mode: faithful
+tags: [hesper, lw]
+steps:
+  - new_game_flow:
+      start_map: hh_kreegfall.odm
+      party:
+        members:
+          - {name: Walker, class: Knight, level: 20, skills: [], equipment: {}}
+
+  # Kreegfall: the Ember Sea (cell 78,132, lavtyl), far from the monsters.
+  - set_pose: {map: hh_kreegfall.odm, x: -768, y: -26880, z: 416, yaw_degrees: 0, pitch: 0}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 100}
+  - advance_runtime: {seconds: 4}
+  - assert: {member_points: {member_index: 0, health_max: 99}}
+  - lua_event:
+      world_common: true
+      source: |
+        evt.ApplyPartyBuff("LavaWalk", 3600)
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 100}
+  - advance_runtime: {seconds: 4}
+  - assert: {member_points: {member_index: 0, health_min: 100, health_max: 100}}
+  # Water Walk alone: the lava still burns.
+  - lua_event:
+      world_common: true
+      source: |
+        evt.RemovePartyBuff("LavaWalk")
+        evt.ApplyPartyBuff("WaterWalk", 3600)
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 100}
+  - advance_runtime: {seconds: 4}
+  - assert: {member_points: {member_index: 0, health_max: 99}}
+  - lua_event:
+      world_common: true
+      source: |
+        evt.RemovePartyBuff("WaterWalk")
+
+  # Vharakesh: the lava sea east of the crater (cell 123,88, lavtyl).
+  - set_pose: {map: hh_vharakesh.odm, x: 22272, y: -4352, z: 416, yaw_degrees: 0, pitch: 0}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 100}
+  - advance_runtime: {seconds: 4}
+  - assert: {member_points: {member_index: 0, health_max: 99}}
+  - lua_event:
+      world_common: true
+      source: |
+        evt.ApplyPartyBuff("LavaWalk", 3600)
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 100}
+  - advance_runtime: {seconds: 4}
+  - assert: {member_points: {member_index: 0, health_min: 100, health_max: 100}}
+  - lua_event:
+      world_common: true
+      source: |
+        evt.RemovePartyBuff("LavaWalk")
+
+  # D09: the lava floor of room 16 (lavatyl, face flag Lava).
+  - set_pose: {map: hh_d09.blv, x: -6484, y: 1599, z: -896, yaw_degrees: 0, pitch: 0}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 100}
+  - advance_runtime: {seconds: 4}
+  - assert: {member_points: {member_index: 0, health_max: 99}}
+  - lua_event:
+      world_common: true
+      source: |
+        evt.ApplyPartyBuff("LavaWalk", 3600)
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 100}
+  - advance_runtime: {seconds: 4}
+  - assert: {member_points: {member_index: 0, health_min: 100, health_max: 100}}
+  - lua_event:
+      world_common: true
+      source: |
+        evt.RemovePartyBuff("LavaWalk")
+
+  # D12: the lava floor of room 2 (lavatyl, face flag Lava). Not D14's Throne: its hive hits the party there.
+  - set_pose: {map: hh_d12.blv, x: 243, y: 1318, z: -96, yaw_degrees: 0, pitch: 0}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 100}
+  - advance_runtime: {seconds: 4}
+  - assert: {member_points: {member_index: 0, health_max: 99}}
+  - lua_event:
+      world_common: true
+      source: |
+        evt.ApplyPartyBuff("LavaWalk", 3600)
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 100}
+  - advance_runtime: {seconds: 4}
+  - assert: {member_points: {member_index: 0, health_min: 100, health_max: 100}}

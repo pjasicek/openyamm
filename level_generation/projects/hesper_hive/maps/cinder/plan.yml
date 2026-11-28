@@ -1,0 +1,313 @@
+format: 0
+level: L3
+pitch: "The landing zone of Hesper. Charcoal ash and cinders on broken basalt shelves, a petrified forest of black glass and molten rock in branching cracks. A crashed hive pod smoulders in its crater. The Kreegan have built their first outposts round it: kennels, a crucible chimney and a palisade of horn. The party steps out of the Ancient gate on the Gate Mesa, clears it, and burns the reach out: three small dungeons, the Hall of Sins with Ward I, and ten spawn pods."
+purpose: "Hesper slice 1: the outdoor region of the vertical slice (Region I)."
+mood: "Ash grey with ember: oxblood overcast, ash falling, light from the lava below."
+datum: sea_level
+spaces:
+  - id: edge:east_end
+    name: East end
+    kind: road
+    part_of: zone:east_pass
+    purpose: Where the east road meets the lava in the Brimstone Gap.
+  - id: edge:north_end
+    name: North edge
+    kind: road
+    part_of: zone:north_pass
+    purpose: Where the pass road runs on to the Creepmire beyond the creep wall.
+  - id: junction:arch_east
+    name: "Arch, east head"
+    kind: junction
+    part_of: zone:reach
+  - id: junction:arch_west
+    name: "Arch, west head"
+    kind: junction
+    part_of: zone:reach
+  - id: junction:bridge_north
+    name: "Rib bridge, north head"
+    kind: junction
+    part_of: zone:reach
+  - id: junction:bridge_south
+    name: "Rib bridge, south head"
+    kind: junction
+    part_of: zone:reach
+  - id: junction:compound_gate
+    name: Compound gate
+    kind: junction
+    part_of: zone:compound
+  - id: junction:compound_north
+    name: "Compound, north gap"
+    kind: junction
+    part_of: zone:compound
+  - id: junction:crater_south
+    name: Crater fork
+    kind: junction
+    part_of: zone:reach
+  - id: junction:east_fork
+    name: East fork
+    kind: junction
+    part_of: zone:reach
+  - id: junction:glass_fork
+    name: Glassfall fork
+    kind: junction
+    part_of: zone:reach
+  - id: junction:hall_court
+    name: Hall court
+    kind: junction
+    part_of: zone:hall
+  - id: junction:mesa_foot
+    name: Mesa foot
+    kind: junction
+    part_of: zone:reach
+  - id: lava:crater_scar
+    name: Crater Scar
+    kind: water
+  - id: lava:crucible_spur
+    name: Crucible Spur
+    kind: water
+  - id: lava:east
+    name: Lava from the Brimstone Gap
+    kind: water
+  - id: lava:gap
+    name: The lava lake in the Brimstone Gap
+    kind: water
+  - id: lava:glass_flame
+    name: Glass Flame
+    kind: water
+  - id: lava:glassfall_scar
+    name: Glassfall Scar
+    kind: water
+  - id: lava:glassfall_spur
+    name: Glassfall Spur
+    kind: water
+  - id: lava:north_scar
+    name: North Scar
+    kind: water
+  - id: lava:overlook
+    name: Overlook
+    kind: water
+  - id: lava:ramp_spur
+    name: Ramp Spur
+    kind: water
+  - id: lava:south
+    name: The south crack
+    kind: water
+  - id: lava:south_edge
+    name: The lava below the south rim
+    kind: water
+  - id: lava:southern_scar
+    name: Southern Scar
+    kind: water
+  - id: lava:strike_spur
+    name: Strike Spur
+    kind: water
+  - id: lava:west
+    name: The crucible crack
+    kind: water
+  - id: zone:compound
+    name: The Kennel Compound
+    kind: zone
+    part_of: zone:reach
+    purpose: "Kennels and the crucible chimney under one long horn palisade; doors to D01 and D02."
+    population:
+      - {id: pop:compound_guard, slot: 1, groups: 3, notes: The compound garrison in the yard.}
+      - {id: pop:kennel_pack, slot: 2, groups: 2, notes: Hounds loose in the kennel yard.}
+      - {id: pop:crucible_swarm, slot: 3, groups: 2, notes: Cinderlings round the crucible and its lava pool.}
+  - id: zone:derelict_ridge
+    name: The Derelict Ridge
+    kind: zone
+    part_of: zone:reach
+    purpose: "An Ancient ship's hull broken across a ridge; the breach leads into D03."
+    population:
+      - {id: pop:derelict_squad, slot: 1, groups: 3, notes: Kreegan stripping the hull.}
+  - id: zone:east_pass
+    name: Brimstone Gap
+    kind: zone
+    part_of: zone:reach
+    purpose: "The gap east to the Brimstone Shelf, flooded by the lava that pours through it (closed)."
+    population:
+      - {id: pop:gap_watch, slot: 1, groups: 2, notes: A watch where the east road meets the lava.}
+  - id: zone:fallen_pod
+    name: The Fallen Pod
+    kind: zone
+    part_of: zone:reach
+    purpose: "A meteor crater with a hive pod cracked open in it, glowing inside; two spawn pods."
+    population:
+      - {id: pop:crater_squads, slot: 1, groups: 4, notes: "Kreegan squads round the crater rim, guarding the pod."}
+  - id: zone:gate_mesa
+    name: Gate Mesa
+    kind: zone
+    part_of: zone:reach
+    floor: 2016
+    purpose: "The arrival: the Ancient gate ring on a basalt table. A Kreegan picket holds the ramp head (Beachhead: kill them all)."
+  - id: zone:glassfall
+    name: Glassfall
+    kind: zone
+    part_of: zone:reach
+    purpose: "The petrified forest of black glass spires; Ashkites over it."
+    population:
+      - {id: pop:hounds_glass, slot: 2, groups: 2, notes: A pack on the Glassfall path.}
+  - id: zone:hall
+    name: Hall of Sins
+    kind: zone
+    part_of: zone:reach
+    purpose: "A stepped basalt ziggurat with a red beam rising from it (Ward I); its door leads into D05."
+    population:
+      - {id: pop:hall_guard, slot: 1, groups: 4, notes: The Hall of Sins' court and the foot of its stair.}
+  - id: zone:meteor_field
+    name: The Strike Field
+    kind: zone
+    part_of: zone:reach
+    purpose: "South of the mesa: old drop-pod craters in the ash, a spawn pod and its squad."
+    population:
+      - {id: pop:strike_squads, slot: 1, groups: 5, notes: Squads out of the old drop pods.}
+  - id: zone:north_pass
+    name: Creepmire Pass
+    kind: zone
+    part_of: zone:reach
+    purpose: "The canyon north to the Creepmire, sealed by a wall of living creep (closed in slice 1)."
+    population:
+      - {id: pop:pass_watch, slot: 1, groups: 2, notes: A watch below the creep wall.}
+  - id: zone:reach
+    name: Cinder Reach
+    kind: wild
+    purpose: "Charcoal cinders between basalt shelves, cut by lava fissures."
+    population:
+      - {id: pop:hounds_west, slot: 2, groups: 2, notes: A pack working the crater road.}
+      - {id: pop:hounds_north, slot: 2, groups: 2, notes: A pack on the north road below the bridge.}
+      - {id: pop:hounds_east, slot: 2, groups: 2, notes: A pack on the east road.}
+      - {id: pop:hounds_ridge, slot: 2, groups: 2, notes: A pack on the ridge path.}
+      - {id: pop:cracks_south, slot: 3, groups: 2, notes: Cinderlings along the south crack.}
+      - {id: pop:cracks_west, slot: 3, groups: 1, notes: Cinderlings along the crucible crack.}
+links:
+  - id: link:bridge_road
+    from: junction:east_fork
+    to: junction:bridge_south
+    kind: road
+  - id: link:compound_lane
+    from: junction:glass_fork
+    to: junction:compound_gate
+    kind: road
+  - id: link:compound_road
+    from: junction:crater_south
+    to: junction:glass_fork
+    kind: road
+  - id: link:crater_road
+    from: junction:arch_west
+    to: junction:crater_south
+    kind: road
+  - id: link:derelict_path
+    from: junction:compound_north
+    to: zone:derelict_ridge
+    kind: path
+  - id: link:east_road
+    from: junction:east_fork
+    to: edge:east_end
+    kind: road
+  - id: link:glass_path
+    from: junction:glass_fork
+    to: zone:glassfall
+    kind: path
+  - id: link:hall_road
+    from: junction:bridge_north
+    to: junction:hall_court
+    kind: road
+  - id: link:mesa_ramp
+    from: zone:gate_mesa
+    to: junction:mesa_foot
+    kind: ramp
+  - id: link:north_road
+    from: junction:mesa_foot
+    to: junction:east_fork
+    kind: road
+  - id: link:pass_road
+    from: junction:hall_court
+    to: edge:north_end
+    kind: road
+  - id: link:rib_bridge
+    from: junction:bridge_south
+    to: junction:bridge_north
+    kind: bridge
+    crosses: [lava:east]
+    purpose: A Kreegan bridge of ribs over the lava.
+  - id: link:ridge_path
+    from: zone:derelict_ridge
+    to: junction:hall_court
+    kind: path
+  - id: link:rock_arch
+    from: junction:arch_east
+    to: junction:arch_west
+    kind: bridge
+    crosses: [lava:south]
+    purpose: The natural rock arch over the south crack.
+  - id: link:west_road
+    from: junction:mesa_foot
+    to: junction:arch_east
+    kind: road
+  - id: link:yard
+    from: junction:compound_gate
+    to: junction:compound_north
+    kind: open
+    purpose: Across the compound yard to the gap between the palisade and the crack.
+entrances:
+  - id: entrance:d01
+    space: zone:compound
+    kind: both
+    neighbour: door:d01
+    facing: s
+    how: The furnace mouth at the crucible chimney's foot.
+  - id: entrance:d02
+    space: zone:compound
+    kind: both
+    neighbour: door:d02
+    facing: s
+    how: The jaw doors of the kennel hall.
+  - id: entrance:d03
+    space: zone:derelict_ridge
+    kind: both
+    neighbour: door:d03
+    facing: s
+    how: A breach torn in the hull's flank.
+  - id: entrance:d05
+    space: zone:hall
+    kind: both
+    neighbour: door:d05
+    facing: s
+    how: "The ziggurat's south door, at the foot of the stair."
+  - id: entrance:gate_mesa
+    space: zone:gate_mesa
+    kind: arrival
+    facing: w
+    how: "Out of the Ancient gate ring, facing the ramp and the reach below."
+goals:
+  - id: goal:ashjaw
+    space: zone:reach
+    kind: kill
+    what: "Ashjaw, the alpha hound that hunts the reach at night."
+  - id: goal:beachhead
+    space: zone:gate_mesa
+    kind: kill
+    what: Every Kreegan on the Gate Mesa.
+  - id: goal:pods
+    space: zone:reach
+    kind: kill
+    what: "All 10 spawn pods (Burn the Pods: Cinder Reach)."
+landmarks:
+  - id: landmark:crucible
+    space: zone:compound
+    what: "The crucible chimney, smoking over the palisade."
+  - id: landmark:derelict
+    space: zone:derelict_ridge
+    what: The broken Ancient hull on the ridge.
+  - id: landmark:fallen_pod
+    space: zone:fallen_pod
+    what: The crashed hive pod in its crater.
+  - id: landmark:gate_ring
+    space: zone:gate_mesa
+    what: "The Ancient gate ring, cold blue light."
+  - id: landmark:hall_beam
+    space: zone:hall
+    what: "The red beam over the ziggurat, seen from everywhere."
+  - id: landmark:rock_arch
+    space: zone:reach
+    what: The natural rock arch over the south crack.

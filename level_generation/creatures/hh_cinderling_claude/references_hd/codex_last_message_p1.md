@@ -1,0 +1,3 @@
+Saved the [Phase 1 three-quarter reference](level_generation/creatures/hh_cinderling_claude/references_hd/00_three_quarter.png) and [generation_runs.json](level_generation/creatures/hh_cinderling_claude/references_hd/generation_runs.json). The PNG is the unresized 1536 × 1024 transparent return.
+
+The selected corrective run shows four distinct digits on each hand and keeps the full wingspan, tail and talons in frame. The vertical margins remain tight, and the far wing meets the head silhouette.

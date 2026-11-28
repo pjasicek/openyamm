@@ -1,0 +1,8 @@
+Asset: a flat repeating surface albedo texture for Might and Magic VI-VIII (a 1990s first-person fantasy RPG), in the remaster's high-resolution art.
+The reference images are finished textures of the same place in the game: the Kreegan Hive under Sweet Water in Might and Magic VI (red living flesh veined with dark violet arteries, purple-black chitin-metal plates tessellated in triangles, violet ribbed girders), and painted concept views of the new Kreegan hive world Hesper built from the same materials (black basalt, glassy obsidian, bone ribs and horns, cracked crust with lava seams).
+Paint the new texture as if by the same artists for the same set: the same palette, saturation and contrast, the same
+scale of detail (one texel is about one centimetre), the same hand-painted, slightly stylised realism (painted, not a
+photograph), the same soft even lighting. Flat orthographic front view, even diffuse light, no perspective, no
+vignette, no baked highlights, glare or cast shadows, no watermark or signature.
+Composition: a seamless repeating texture that fills the whole 1536x1024 (landscape) canvas edge to edge, features spread
+evenly with nothing centred, no border, no frame, no darker or lighter edges. A horizontal trim band, four times as wide as it is tall: a ribbed girder of purple-black chitin (#4a3352 with violet highlights), a thick rounded rail along the top and along the bottom, between them a row of segmented ribs and triangular braces like an insect's exoskeleton, dark gaps between ribs. Runs horizontally across the whole width and continues seamlessly on the left and right.

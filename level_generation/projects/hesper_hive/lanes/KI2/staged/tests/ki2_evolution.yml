@@ -1,0 +1,162 @@
+# Lane KI2 (DECISIONS H-91, concept/implants_ui/REDESIGN_20261126.md): two stages. A member with Implants 1 (Normal,
+# no masteries) fits a Neural Loom; 249 credited kills leave it at I, the 250th (a real party kill) makes it II with
+# the status line "<name>'s Neural Loom evolves to II". Its share of total Intellect and Personality follows
+# base + per level x min(level, 50), rounded down: I 5 + 0.5 x 1 = 5.5 %, II 10 + 1 x 1 = 11 %. Stage and kills survive
+# a save and load. In MAW the threshold is 750 (evolve_factor 3).
+id: hesper.ki2_evolution
+title: Hesper implants evolve once, at 250 kills (MAW 750), and Neural Loom's share doubles
+world: mm6
+mode: faithful
+tags: [hesper, ki2]
+steps:
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Grafted, class: Cleric, level: 40, intellect: 100, personality: 60,
+             skills: [{name: Implants, level: 1, mastery: 1}], equipment: {}}
+          - {name: Plain, class: Knight, level: 40, skills: [], equipment: {}}
+  # The map's monsters die before the implant is fitted: their kills count for nothing.
+  - set_pose: {map: hh_cinder.odm, x: 0, y: -8192, z: 416, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000, min: 0}
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        evt.SetGlobalVar("ki2_int0", read(ActualIntellect, 0))
+        evt.SetGlobalVar("ki2_per0", read(ActualPersonality, 0))
+        assert(evt.GetGlobalVar("ki2_int0", 0) >= 100 and evt.GetGlobalVar("ki2_per0", 0) >= 60, "fixture stats")
+  - grant_item: {item_id: 11405, member_index: 0}
+  - fit_implant: {item_id: 11405, member_index: 0, socket: cranial}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        -- The engine's per cent (float: base + per level x min(level, 50)) and its share, rounded down (implantShareOf).
+        local function f32(x) return (string.unpack("f", string.pack("f", x))) end
+        local function pct(base, per, level) return f32(f32(base) + f32(f32(per) * math.min(level, 50))) end
+        local function share(total, percent)
+          if total <= 0 or percent == 0 then return 0 end
+          local size = math.floor(total * math.abs(percent) / 100 + 1e-6)
+          return percent < 0 and -size or size
+        end
+        local int0, per0 = evt.GetGlobalVar("ki2_int0", 0), evt.GetGlobalVar("ki2_per0", 0)
+        local kills, stage = evt.ImplantKills(0, "cranial")
+        assert(kills == 0 and stage == 1, "a new implant: 0 kills, stage I, got " .. kills .. " / " .. stage)
+        -- Stage I at Implants 1: 5.5 % of total Intellect and Personality.
+        assert(read(ActualIntellect, 0) == int0 + share(int0, pct(5, 0.5, 1)),
+          "Neural Loom I: Intellect " .. read(ActualIntellect, 0) .. ", wanted " .. int0 + share(int0, pct(5, 0.5, 1)))
+        assert(read(ActualPersonality, 0) == per0 + share(per0, pct(5, 0.5, 1)),
+          "Neural Loom I: Personality " .. read(ActualPersonality, 0) .. ", wanted " .. per0 + share(per0, pct(5, 0.5, 1)))
+        assert(share(int0, pct(5, 0.5, 1)) > 0 and share(per0, pct(5, 0.5, 1)) > 0, "the stage I shares are visible")
+        evt.CreditImplantKills(249)
+        kills, stage = evt.ImplantKills(0, "cranial")
+        assert(kills == 249 and stage == 1, "249 kills: still stage I, got " .. kills .. " / " .. stage)
+        assert(read(ActualIntellect, 0) == int0 + share(int0, pct(5, 0.5, 1)), "249 kills change nothing")
+        assert(evt.ImplantKills(1, "cranial") == 0, "the plain member has no implant")
+  # Empty the status log before the evolving kill.
+  - play_lua:
+      source: |
+        status()
+  - lua_event:
+      world_common: true
+      source: |
+        local x, y = evt.GetPartyPosition()
+        local placed = evt.SummonMonstersById{monster = 10060, x = x + 300, y = y, z = evt.FloorHeight(x + 300, y),
+                                              count = 1, group = 91, hostile = true}
+        assert(placed == 1, "summoned 10060")
+  - damage_actor: {actor_index: last, amount: 100000}
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        -- The engine's per cent (float: base + per level x min(level, 50)) and its share, rounded down (implantShareOf).
+        local function f32(x) return (string.unpack("f", string.pack("f", x))) end
+        local function pct(base, per, level) return f32(f32(base) + f32(f32(per) * math.min(level, 50))) end
+        local function share(total, percent)
+          if total <= 0 or percent == 0 then return 0 end
+          local size = math.floor(total * math.abs(percent) / 100 + 1e-6)
+          return percent < 0 and -size or size
+        end
+        local int0, per0 = evt.GetGlobalVar("ki2_int0", 0), evt.GetGlobalVar("ki2_per0", 0)
+        local kills, stage = evt.ImplantKills(0, "cranial")
+        assert(kills == 250 and stage == 2, "250 kills: stage II, got " .. kills .. " / " .. stage)
+        -- Stage II at Implants 1: 11 %.
+        assert(read(ActualIntellect, 0) == int0 + share(int0, pct(10, 1, 1)),
+          "Neural Loom II: Intellect " .. read(ActualIntellect, 0) .. ", wanted " .. int0 + share(int0, pct(10, 1, 1)))
+        assert(read(ActualPersonality, 0) == per0 + share(per0, pct(10, 1, 1)),
+          "Neural Loom II: Personality " .. read(ActualPersonality, 0) .. ", wanted " .. per0 + share(per0, pct(10, 1, 1)))
+  - play_lua:
+      source: |
+        local lines = status()
+        log("KI2 status lines: " .. lines)
+        assert(lines:find("Grafted's Neural Loom evolves to II", 1, true), "the evolve status line: " .. lines)
+  - save_game: {name: ki2_evolution}
+  - load_game: {name: ki2_evolution}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        -- The engine's per cent (float: base + per level x min(level, 50)) and its share, rounded down (implantShareOf).
+        local function f32(x) return (string.unpack("f", string.pack("f", x))) end
+        local function pct(base, per, level) return f32(f32(base) + f32(f32(per) * math.min(level, 50))) end
+        local function share(total, percent)
+          if total <= 0 or percent == 0 then return 0 end
+          local size = math.floor(total * math.abs(percent) / 100 + 1e-6)
+          return percent < 0 and -size or size
+        end
+        local int0 = evt.GetGlobalVar("ki2_int0", 0)
+        local kills, stage = evt.ImplantKills(0, "cranial")
+        assert(kills == 250 and stage == 2, "kills and stage after a load: " .. kills .. " / " .. stage)
+        assert(read(ActualIntellect, 0) == int0 + share(int0, pct(10, 1, 1)), "stage II Intellect after a load")
+        local level, mastery = evt.GetPlayerSkill(0, "Implants")
+        assert(level == 1 and mastery == 1, "Implants 1 Normal after a load")
+  # MAW: the same implant needs 750 kills (implants.evolve_factor 3 in Hesper's MAW balance file).
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      ruleset: {id: maw}
+      party:
+        members:
+          - {name: Grafted, class: Cleric, level: 40, intellect: 100, personality: 60,
+             skills: [{name: Implants, level: 1, mastery: 1}], equipment: {}}
+  - set_pose: {map: hh_cinder.odm, x: 0, y: -8192, z: 416, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000, min: 0}
+  - advance_runtime: {seconds: 4}
+  - grant_item: {item_id: 11405, member_index: 0}
+  - fit_implant: {item_id: 11405, member_index: 0, socket: cranial}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.RulesetInfo().id == "maw", "a MAW game")
+        evt.CreditImplantKills(749)
+        local kills, stage = evt.ImplantKills(0, "cranial")
+        assert(kills == 749 and stage == 1, "MAW, 749 kills: stage I, got " .. kills .. " / " .. stage)
+        evt.CreditImplantKills(1)
+        kills, stage = evt.ImplantKills(0, "cranial")
+        assert(kills == 750 and stage == 2, "MAW, 750 kills: stage II, got " .. kills .. " / " .. stage)

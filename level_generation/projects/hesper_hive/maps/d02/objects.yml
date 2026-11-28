@@ -1,0 +1,390 @@
+format: 0
+start:
+  room: room:entry
+  offset: [-160, -200]
+  facing: n
+doors:
+  - id: door:cage_e1
+    opening: open:cage_e1
+    kind: hinged
+    hinge: left
+    swing: 100
+    speed: 160
+    surface: {texture: hh_bone, size: [256, 256]}
+  - id: door:cage_e2
+    opening: open:cage_e2
+    kind: hinged
+    hinge: left
+    swing: 100
+    speed: 160
+    surface: {texture: hh_bone, size: [256, 256]}
+  - id: door:cage_e3
+    opening: open:cage_e3
+    kind: hinged
+    hinge: left
+    swing: 100
+    speed: 160
+    surface: {texture: hh_bone, size: [256, 256]}
+  - id: door:cage_e4
+    opening: open:cage_e4
+    kind: hinged
+    hinge: left
+    swing: 100
+    speed: 160
+    surface: {texture: hh_bone, size: [256, 256]}
+  - id: door:cage_w1
+    opening: open:cage_w1
+    kind: hinged
+    hinge: left
+    swing: 100
+    speed: 160
+    surface: {texture: hh_bone, size: [256, 256]}
+  - id: door:cage_w2
+    opening: open:cage_w2
+    kind: hinged
+    hinge: left
+    swing: 100
+    speed: 160
+    surface: {texture: hh_bone, size: [256, 256]}
+  - id: door:cage_w3
+    opening: open:cage_w3
+    kind: hinged
+    hinge: left
+    swing: 100
+    speed: 160
+    surface: {texture: hh_bone, size: [256, 256]}
+  - id: door:cage_w4
+    opening: open:cage_w4
+    kind: hinged
+    hinge: left
+    swing: 100
+    speed: 160
+    surface: {texture: hh_bone, size: [256, 256]}
+  - id: door:feed
+    opening: open:entry_feed
+  - id: door:jaw
+    opening: open:hall_pen
+    kind: slide_up
+    leaves: 2
+    speed: 96
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+    notes: "The jaw gate: the halves part up and down."
+  - id: door:quarters
+    opening: open:walk_e_quarters
+  - id: door:stash
+    opening: open:quarters_stash
+    surface: {texture: hh_fleshcm, size: [256, 256], offset: [64, 128], anchor: world}
+    secret: true
+    tile: true
+    notes: "D02's secret: the den's plain north wall."
+sounds:
+  - {id: sound:kennel, room: room:hall, at: [185, 1450], height: 160, sound: hesper/hh_amb_kennel.wav, radius: 3300, inner_radius: 700, volume: 0.64}
+lights:
+  - id: light:button_lever
+    room: room:walk_e
+    at: [624, 1678]
+    height: 120
+    radius: 260
+    color: [190, 120, 255]
+  - id: light:cage_e1
+    room: room:cage_e1
+    at: [600, 480]
+    height: 24
+    radius: 420
+    color: [255, 84, 26]
+  - id: light:cage_e2
+    room: room:cage_e2
+    at: [792, 1056]
+    height: 24
+    radius: 420
+    color: [255, 84, 26]
+  - id: light:cage_e3
+    room: room:cage_e3
+    at: [600, 1632]
+    height: 24
+    radius: 420
+    color: [255, 84, 26]
+  - id: light:cage_e4
+    room: room:cage_e4
+    at: [600, 2208]
+    height: 24
+    radius: 420
+    color: [255, 84, 26]
+  - id: light:cage_w1
+    room: room:cage_w1
+    at: [-600, 480]
+    height: 24
+    radius: 420
+    color: [255, 84, 26]
+  - id: light:cage_w2
+    room: room:cage_w2
+    at: [-792, 1056]
+    height: 24
+    radius: 420
+    color: [255, 84, 26]
+  - id: light:cage_w3
+    room: room:cage_w3
+    at: [-600, 1632]
+    height: 24
+    radius: 420
+    color: [255, 84, 26]
+  - id: light:cage_w4
+    room: room:cage_w4
+    at: [-600, 2208]
+    height: 24
+    radius: 420
+    color: [255, 84, 26]
+  - id: light:pen
+    room: room:pen
+    offset: [0, -300]
+    height: 40
+    radius: 700
+    color: [255, 80, 30]
+    pulse: {intensity: [0.5, 1], frequency: 0.35}
+    notes: The den's ember pit behind the gate (the pen floor vent).
+  - id: light:pit_feed
+    room: room:feed
+    at: [700, -860]
+    height: 20
+    radius: 560
+    color: [255, 90, 28]
+  - id: light:pit_gate
+    room: room:hall
+    at: [0, 2250]
+    height: 20
+    radius: 560
+    color: [255, 90, 28]
+switches:
+  - id: switch:lever
+    room: room:walk_e
+    kind: button
+    depth: 16
+    sides: {texture: hh_hvbtns, size: [64, 64]}
+    wall: east
+    along: 0.6373
+    height: 120
+    size: [48, 48]
+    off: {texture: hh_hvbtn, size: [32, 32], fit: true}
+chests:
+  - id: chest:cage
+    room: room:cage_e4
+    offset: [90, 118]
+    decoration: hh_spoils_cage
+    facing: 90
+    treasure_level: 5
+    random_items: 2
+  - id: chest:feed
+    room: room:feed
+    at: [858, -744]
+    decoration: hh_spoils_cage
+    facing: 90
+    treasure_level: 5
+    random_items: 2
+    gold: 1200
+  - id: chest:pen
+    room: room:pen
+    at: [300, 3350]
+    decoration: hh_spoils_cage
+    facing: 180
+    treasure_level: 6
+    random_items: 4
+    gold: 5000
+  - id: chest:quarters
+    room: room:quarters
+    offset: [120, 140]
+    decoration: hh_spoils_cage
+    facing: 90
+    treasure_level: 5
+    random_items: 3
+    gold: 2000
+  - id: chest:stash
+    room: room:stash
+    at: [1060, 930]
+    decoration: hh_spoils_cage
+    facing: 270
+    treasure_level: 6
+    random_items: 3
+    gold: 2500
+spawns:
+  - id: spawn:entry
+    room: room:entry
+    offset: [200, 120]
+    slot: 2
+  - id: spawn:feed
+    room: room:feed
+    at: [720, -804]
+    slot: 2
+  - id: spawn:hall_s
+    room: room:hall
+    offset: [0, -500]
+    slot: 1
+  - id: spawn:walk_w
+    room: room:walk_w
+    offset: [0, 400]
+    slot: 2
+monsters:
+  - id: monster:hound_e1
+    room: room:cage_e1
+    monster: HH Hound B
+    facing: w
+    hostile: true
+    group: 30
+  - id: monster:hound_e2
+    room: room:cage_e2
+    monster: HH Hound B
+    facing: w
+    hostile: true
+    group: 30
+  - id: monster:hound_e3
+    room: room:cage_e3
+    monster: HH Hound B
+    facing: w
+    hostile: true
+    group: 30
+  - id: monster:hound_e4
+    room: room:cage_e4
+    monster: HH Hound B
+    facing: w
+    hostile: true
+    group: 30
+  - id: monster:hound_w1
+    room: room:cage_w1
+    monster: HH Hound B
+    facing: e
+    hostile: true
+    group: 30
+  - id: monster:hound_w2
+    room: room:cage_w2
+    monster: HH Hound B
+    facing: e
+    hostile: true
+    group: 30
+  - id: monster:hound_w3
+    room: room:cage_w3
+    monster: HH Hound B
+    facing: e
+    hostile: true
+    group: 30
+  - id: monster:hound_w4
+    room: room:cage_w4
+    monster: HH Hound B
+    facing: e
+    hostile: true
+    group: 30
+  - id: monster:three_jaws
+    room: room:pen
+    monster: HH Three-Jaws
+    at: [0, 3510]
+    facing: s
+    hostile: true
+    group: 32
+    name: Three-Jaws
+  - id: monster:vharg
+    room: room:walk_e
+    monster: HH Kennelmaster Vharg
+    offset: [0, 900]
+    facing: s
+    hostile: true
+    group: 31
+    name: Kennelmaster Vharg
+    leash: 900
+decorations:
+  - id: deco:brazier
+    room: room:hall
+    decoration: hh_horn_fire_bowl
+    at: [-282, -284]
+  - id: deco:den
+    room: room:pen
+    decoration: hh_bone_kennel
+    at: [-292, 3198]
+    facing: 0
+  - id: deco:fire_entry_e
+    room: room:entry
+    decoration: hh_horn_fire_bowl
+    at: [250, -1010]
+  - id: deco:fire_entry_w
+    room: room:entry
+    decoration: hh_horn_fire_bowl
+    at: [-500, -1010]
+  - id: deco:fire_feed
+    room: room:feed
+    decoration: hh_horn_fire_bowl
+    at: [1730, -740]
+  - id: deco:fire_gate_e
+    room: room:hall
+    decoration: hh_horn_fire_bowl
+    at: [262, 2380]
+  - id: deco:fire_gate_w
+    room: room:hall
+    decoration: hh_horn_fire_bowl
+    at: [-262, 2380]
+  - id: deco:fire_hall_e0
+    room: room:hall
+    decoration: hh_horn_fire_bowl
+    at: [294, 768]
+  - id: deco:fire_hall_e1
+    room: room:hall
+    decoration: hh_horn_fire_bowl
+    at: [294, 1536]
+  - id: deco:fire_hall_se
+    room: room:hall
+    decoration: hh_horn_fire_bowl
+    at: [294, 192]
+  - id: deco:fire_hall_sw
+    room: room:hall
+    decoration: hh_horn_fire_bowl
+    at: [-294, 192]
+  - id: deco:fire_hall_w1
+    room: room:hall
+    decoration: hh_horn_fire_bowl
+    at: [-294, 1536]
+  - id: deco:fire_hall_w2
+    room: room:hall
+    decoration: hh_horn_fire_bowl
+    at: [-294, 1920]
+  - id: deco:fire_pen_n
+    room: room:pen
+    decoration: hh_horn_fire_bowl
+    at: [330, 3560]
+  - id: deco:fire_pen_s
+    room: room:pen
+    decoration: hh_horn_fire_bowl
+    at: [330, 2800]
+  - id: deco:fire_quarters
+    room: room:quarters
+    decoration: hh_horn_fire_bowl
+    at: [790, 560]
+  - id: deco:fire_walk_e
+    room: room:walk_e
+    decoration: hh_horn_fire_bowl
+    at: [590, 2480]
+  - id: deco:fire_walk_w
+    room: room:walk_w
+    decoration: hh_horn_fire_bowl
+    at: [-590, 2480]
+  - id: deco:skull
+    room: room:feed
+    decoration: hh_beast_skull
+    at: [1392, -1104]
+    facing: 8
+  - id: deco:x_cask_accuracy
+    room: room:stash
+    decoration: hh_ichor_cask_accuracy
+    at: [850, 940]
+    facing: 270
+  - id: deco:x_cask_endurance
+    room: room:feed
+    decoration: hh_ichor_cask_endurance
+    at: [720, -1140]
+    facing: 90
+  - id: deco:x_fire_stash
+    room: room:stash
+    decoration: hh_horn_fire_bowl
+    at: [1080, 740]
+exits:
+  - id: exit:door
+    room: room:entry
+    wall: south
+    size: [256, 256]
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+    to: exit:cinder

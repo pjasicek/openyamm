@@ -1,0 +1,2 @@
+hh_tower_horn.glb: {'tiled_rect': 5, 'tiled_free': 27, 'pictures': 0, 'trim_ends': 10}
+partial tiles / cut pictures: 0

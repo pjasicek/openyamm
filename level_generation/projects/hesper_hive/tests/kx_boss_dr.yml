@@ -1,0 +1,38 @@
+# Lane KX (lanes/KX.md): under Standard rules a boss (the boss modifier) is held by MAW's crowd-control durations and
+# diminishing returns. Kennelmaster Vharg (10019, light resistance 45): Paralyze at Grandmaster holds him 3 game
+# minutes x 2 / 1.45 / 2 = 2.07 s; recast as it ends, the paralysis he spent in the last 20 s shortens the next
+# (4.14 s counted per cast: 31 % of the window halves it, 45 % quarters it, 60 % makes him immune for a while). An
+# Ember Imp (10031, no boss modifier) keeps Standard's 3 minutes per skill point: 1800 s.
+id: hesper.kx_boss_dr
+title: Standard rules hold a boss by MAW's diminishing returns; other monsters keep Standard's paralysis
+world: mm6
+mode: faithful
+tags: [hesper, kx]
+steps:
+  - new_game_flow:
+      start_map: hh_d05.blv
+      party:
+        members:
+          - {name: Hunter, class: Knight, level: 100, skills: [], equipment: {}}
+          - {name: Healer, class: Cleric, level: 100, skills: [], equipment: {}}
+  - clear_hostiles: {radius: 30000, min: 0}
+  - spawn_actor: {monster_id: 10031, near_party: true}
+  - cast_spell: {member_index: 1, spell_id: 81, skill: 10, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {turn_based: {actor_index: last, actor_effect: paralyze, effect_min: 1799, effect_max: 1800}}
+  - spawn_actor: {monster_id: 10019, near_party: true}
+  - cast_spell: {member_index: 1, spell_id: 81, skill: 10, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {turn_based: {actor_index: last, actor_effect: paralyze, effect_min: 1.9, effect_max: 2.07}}
+  - advance_runtime: {seconds: 2.1}
+  - cast_spell: {member_index: 1, spell_id: 81, skill: 10, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {turn_based: {actor_index: last, actor_effect: paralyze, effect_min: 1.9, effect_max: 2.07}}
+  - advance_runtime: {seconds: 2.1}
+  - cast_spell: {member_index: 1, spell_id: 81, skill: 10, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {turn_based: {actor_index: last, actor_effect: paralyze, effect_min: 0.9, effect_max: 1.04}}
+  - advance_runtime: {seconds: 1.3}
+  - cast_spell: {member_index: 1, spell_id: 81, skill: 10, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {turn_based: {actor_index: last, actor_effect: paralyze, effect_min: 0.4, effect_max: 0.52}}

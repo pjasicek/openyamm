@@ -1,0 +1,31 @@
+# Lane V-W: the Brimstone Gap link from Kreegfall. The jaw gate refuses while the Gap fort's garrison lives; killing
+# every Hesper monster in the fort's box completes Break the Gap Fort (120019) and opens the Gap (120055); the gate
+# then sends the party on (Vharakesh is not built yet: the arrival itself is lane V-O's test).
+id: hesper.vw_gap_link
+title: Hesper's Brimstone Gap opens with the Gap fort
+world: mm6
+mode: faithful
+tags: [hesper, vw]
+steps:
+  - new_game_flow:
+      start_map: hh_kreegfall.odm
+      party:
+        members:
+          - {name: Breaker, class: Knight, level: 80, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - set_pose: {map: hh_kreegfall.odm, x: 23552, y: 24064, z: 1216, yaw: 3.1416, pitch: 0}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(not IsQBitSet(QBit(120055)), "the Gap starts shut")
+        assert(not Hesper.gapGate(), "the jaw gate refuses")
+        assert(not Hesper.areaCleared({19456, 20480, 27648, 27648}), "the fort's garrison lives")
+  - clear_hostiles: {radius: 9000, min: 1}
+  - advance_runtime: {seconds: 2}
+  - assert: {qbit_set: [120019, 120055]}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(Hesper.gapGate(), "the open gate sends the party on (evt.MoveToMap to hh_vharakesh.odm)")
+        evt.SetMapVar("vw_gap_done", 1)
+  - assert: {state_dump_named_map_var: {name: vw_gap_done, value: 1}}

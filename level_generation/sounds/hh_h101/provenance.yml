@@ -1,0 +1,26 @@
+# Written by make.py (lane MU, H-101). Eleven Music (music_v2_5, instrumental) takes made for the old Hesper
+# (design/kreegan_world/AUDIO.md "Music"; its jobs.yml, picks.yml and ledger.json, batches of 2026-10-23/24),
+# under the user's 2026-10-23 decision to make Hesper music with Eleven Music (the terms' "Music Library"
+# clause, tools/audio/README.md). No new spend. Chosen for these maps by the user on 2026-11-27 (H-101).
+tracks:
+- track: 93012
+  name: hes_music_crown
+  use: Kreegfall and Vharakesh (old 108, "The Crown")
+  source: design/kreegan_world/audio/out/hes_music_crown/hes_music_crown.flac
+  pick: v1.flac
+  gain_db: -5.4
+  lufs: -21.4
+- track: 93013
+  name: hes_music_kreegan
+  use: D04 Spawning Pits and D06 The Gullet (old 104, "Kreegan")
+  source: design/kreegan_world/audio/out/hes_music_kreegan/hes_music_kreegan.flac
+  pick: v2.flac
+  gain_db: -0.7
+  lufs: -16.8
+- track: 93014
+  name: hes_music_crownspire
+  use: D12 The Forsaken Palace (old 107, "Crownspire")
+  source: design/kreegan_world/audio/out/hes_music_crownspire/hes_music_crownspire.flac
+  pick: v1.flac
+  gain_db: -1.5
+  lufs: -16.8

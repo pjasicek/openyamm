@@ -1,0 +1,11 @@
+format: 0
+id: hh_k8field
+name: K8 Landmark Field
+world: hesper
+kind: outdoor
+profile: odm
+map_stats:
+  id: 9298
+  continent: 8
+  slots:
+    - {monster: HH Kreegan}

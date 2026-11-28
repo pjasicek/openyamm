@@ -1,0 +1,74 @@
+format: 0
+sectors:
+  room:armoury: 1
+  room:breach: 2
+  room:command: 3
+  room:cryo: 4
+  room:engine: 5
+  room:hold: 6
+  room:junction: 7
+  room:locker: 10
+  room:locker_vest: 11
+  room:medbay: 8
+  room:spine: 9
+events:
+  evt:armoury: 1
+  evt:arrive: 2
+  evt:cask_cryo: 8
+  evt:cask_locker: 9
+  evt:chest_command: 3
+  evt:chest_cryo: 4
+  evt:chest_locker: 10
+  evt:chest_medbay: 5
+  evt:chest_rack: 12
+  evt:custodian_dead: 6
+  evt:exit: 7
+  evt:locker_door: 11
+doors:
+  door:locker: 1
+containers:
+  chest:command: 0
+  chest:cryo: 1
+  chest:locker: 3
+  chest:medbay: 2
+  chest:rack: 4
+map_vars:
+  once.armoury: 0
+  once.arrive: 1
+  once.custodian_dead: 2
+lights:
+  light:armoury_red: 1
+  light:breach_2_red: 14
+  light:breach_red: 2
+  light:command_2_red: 15
+  light:command_3_red: 17
+  light:command_blue: 11
+  light:command_red: 3
+  light:core_crack_red: 19
+  light:core_red: 16
+  light:crack_red: 21
+  light:cryo_red: 4
+  light:engine_red: 5
+  light:hold_red: 6
+  light:junction_red: 7
+  light:locker_red: 18
+  light:medbay_2_red: 20
+  light:medbay_red: 8
+  light:spine_2_red: 12
+  light:spine_n_red: 9
+  light:spine_red: 13
+  light:spine_rot1_red: 22
+  light:spine_rot2_red: 23
+  light:spine_rot3_red: 24
+  light:spine_s_red: 10
+sounds:
+  sound:derelict: 1
+decorations:
+  chest:command: 3
+  chest:cryo: 4
+  chest:locker: 5
+  chest:medbay: 6
+  chest:rack: 7
+  deco:bridge_panel: 0
+  deco:x_cask_cryo: 1
+  deco:x_cask_locker: 2

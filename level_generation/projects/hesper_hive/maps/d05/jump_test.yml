@@ -1,0 +1,266 @@
+# DECISIONS H-55: before the Pyre Bridge is final, jumps from the bridge and both choir landings toward the
+# altar (192) must all end at the gallery level (384): the parapet (wings.py PARAPET) is raised until none
+# clears it. Written by maps/d05/gen.py's author (lane KD); run like playtest.yml.
+id: hesper_hive.d05.jump_test
+title: 'H-55: no jump from the Pyre Bridge or its landings clears the parapet onto the altar'
+world: mm6
+mode: faithful
+steps:
+- new_game_flow: {start_map: hh_d05.blv}
+- setup_shortcut: {kind: immortal}
+- advance_runtime: {seconds: 1}
+- {note: 'bridge middle, south'}
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start: {map: hh_d05.blv, x: 0, y: 4700, z: 384, yaw_degrees: 270, pitch: 0}
+    expect_stop: {map: hh_d05.blv, x: 0, y: 4613, z: 384, yaw_degrees: 270, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1000
+- advance_runtime: {seconds: 2}
+- assert:
+    party_position: {x: 0, y: 4688, radius: 1400, z_min: 370, z_max: 560}
+- {note: 'bridge, south from the north parapet'}
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start: {map: hh_d05.blv, x: 0, y: 4762, z: 384, yaw_degrees: 270, pitch: 0}
+    expect_stop: {map: hh_d05.blv, x: 0, y: 4613, z: 384, yaw_degrees: 270, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1000
+- advance_runtime: {seconds: 2}
+- assert:
+    party_position: {x: 0, y: 4688, radius: 1400, z_min: 370, z_max: 560}
+- {note: 'bridge middle, north (the apse side)'}
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start: {map: hh_d05.blv, x: 0, y: 4688, z: 384, yaw_degrees: 90, pitch: 0}
+    expect_stop: {map: hh_d05.blv, x: 0, y: 4763, z: 384, yaw_degrees: 90, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1000
+- advance_runtime: {seconds: 2}
+- assert:
+    party_position: {x: 0, y: 4688, radius: 1400, z_min: 370, z_max: 560}
+- {note: 'bridge, north from the south parapet'}
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start: {map: hh_d05.blv, x: 0, y: 4614, z: 384, yaw_degrees: 90, pitch: 0}
+    expect_stop: {map: hh_d05.blv, x: 0, y: 4763, z: 384, yaw_degrees: 90, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1000
+- advance_runtime: {seconds: 2}
+- assert:
+    party_position: {x: 0, y: 4688, radius: 1400, z_min: 370, z_max: 560}
+- {note: 'bridge, south-west diagonal'}
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start: {map: hh_d05.blv, x: 300, y: 4740, z: 384, yaw_degrees: 225, pitch: 0}
+    expect_stop: {map: hh_d05.blv, x: 0, y: 4613, z: 384, yaw_degrees: 225, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1000
+- advance_runtime: {seconds: 2}
+- assert:
+    party_position: {x: 0, y: 4688, radius: 1400, z_min: 370, z_max: 560}
+- {note: 'bridge, north-east diagonal'}
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start: {map: hh_d05.blv, x: -300, y: 4640, z: 384, yaw_degrees: 45, pitch: 0}
+    expect_stop: {map: hh_d05.blv, x: 0, y: 4763, z: 384, yaw_degrees: 45, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1000
+- advance_runtime: {seconds: 2}
+- assert:
+    party_position: {x: 0, y: 4688, radius: 1400, z_min: 370, z_max: 560}
+- {note: 'bridge west end, south by the doorway'}
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start: {map: hh_d05.blv, x: -520, y: 4700, z: 384, yaw_degrees: 250, pitch: 0}
+    expect_stop: {map: hh_d05.blv, x: -540, y: 4613, z: 384, yaw_degrees: 250, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1000
+- advance_runtime: {seconds: 2}
+- assert:
+    party_position: {x: 0, y: 4688, radius: 1400, z_min: 370, z_max: 560}
+- {note: 'bridge east end, north by the doorway'}
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start: {map: hh_d05.blv, x: 520, y: 4680, z: 384, yaw_degrees: 70, pitch: 0}
+    expect_stop: {map: hh_d05.blv, x: 540, y: 4763, z: 384, yaw_degrees: 70, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1000
+- advance_runtime: {seconds: 2}
+- assert:
+    party_position: {x: 0, y: 4688, radius: 1400, z_min: 370, z_max: 560}
+- {note: 'west landing, east onto the bridge'}
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 2.0
+    actor_collision: false
+    actor_ai: false
+    start: {map: hh_d05.blv, x: -1000, y: 4688, z: 384, yaw_degrees: 0, pitch: 0}
+    expect_stop: {map: hh_d05.blv, x: 0, y: 4688, z: 384, yaw_degrees: 0, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1000
+- advance_runtime: {seconds: 2}
+- assert:
+    party_position: {x: 0, y: 4688, radius: 1400, z_min: 370, z_max: 560}
+- {note: 'west landing, south-east at the jamb'}
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 2.0
+    actor_collision: false
+    actor_ai: false
+    start: {map: hh_d05.blv, x: -720, y: 4740, z: 384, yaw_degrees: 320, pitch: 0}
+    expect_stop: {map: hh_d05.blv, x: -700, y: 4620, z: 384, yaw_degrees: 320, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1000
+- advance_runtime: {seconds: 2}
+- assert:
+    party_position: {x: 0, y: 4688, radius: 1400, z_min: 370, z_max: 560}
+- {note: 'west landing, north-east at the jamb'}
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 2.0
+    actor_collision: false
+    actor_ai: false
+    start: {map: hh_d05.blv, x: -720, y: 4600, z: 384, yaw_degrees: 40, pitch: 0}
+    expect_stop: {map: hh_d05.blv, x: -700, y: 4760, z: 384, yaw_degrees: 40, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1000
+- advance_runtime: {seconds: 2}
+- assert:
+    party_position: {x: 0, y: 4688, radius: 1400, z_min: 370, z_max: 560}
+- {note: 'east landing, west onto the bridge'}
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 2.0
+    actor_collision: false
+    actor_ai: false
+    start: {map: hh_d05.blv, x: 1000, y: 4688, z: 384, yaw_degrees: 180, pitch: 0}
+    expect_stop: {map: hh_d05.blv, x: 0, y: 4688, z: 384, yaw_degrees: 180, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1000
+- advance_runtime: {seconds: 2}
+- assert:
+    party_position: {x: 0, y: 4688, radius: 1400, z_min: 370, z_max: 560}
+- {note: 'east landing, south-west at the jamb'}
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 2.0
+    actor_collision: false
+    actor_ai: false
+    start: {map: hh_d05.blv, x: 720, y: 4740, z: 384, yaw_degrees: 220, pitch: 0}
+    expect_stop: {map: hh_d05.blv, x: 700, y: 4620, z: 384, yaw_degrees: 220, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1000
+- advance_runtime: {seconds: 2}
+- assert:
+    party_position: {x: 0, y: 4688, radius: 1400, z_min: 370, z_max: 560}
+- {note: 'east landing, north-west at the jamb'}
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 2.0
+    actor_collision: false
+    actor_ai: false
+    start: {map: hh_d05.blv, x: 720, y: 4600, z: 384, yaw_degrees: 140, pitch: 0}
+    expect_stop: {map: hh_d05.blv, x: 700, y: 4760, z: 384, yaw_degrees: 140, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1000
+- advance_runtime: {seconds: 2}
+- assert:
+    party_position: {x: 0, y: 4688, radius: 1400, z_min: 370, z_max: 560}
+- {note: 'bridge west end, south from the middle'}
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start: {map: hh_d05.blv, x: -470, y: 4720, z: 384, yaw_degrees: 270, pitch: 0}
+    expect_stop: {map: hh_d05.blv, x: -470, y: 4680, z: 384, yaw_degrees: 270, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1000
+- advance_runtime: {seconds: 2}
+- assert:
+    party_position: {x: 0, y: 4688, radius: 1400, z_min: 370, z_max: 560}
+- {note: 'bridge east end, north from the middle'}
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start: {map: hh_d05.blv, x: 470, y: 4660, z: 384, yaw_degrees: 90, pitch: 0}
+    expect_stop: {map: hh_d05.blv, x: 470, y: 4700, z: 384, yaw_degrees: 90, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1000
+- advance_runtime: {seconds: 2}
+- assert:
+    party_position: {x: 0, y: 4688, radius: 1400, z_min: 370, z_max: 560}
+- {note: 'control: a jump along the bridge'}
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.0
+    actor_collision: false
+    actor_ai: false
+    start: {map: hh_d05.blv, x: -450, y: 4688, z: 384, yaw_degrees: 0, pitch: 0}
+    expect_stop: {map: hh_d05.blv, x: 0, y: 4688, z: 384, yaw_degrees: 0, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 500
+    tolerance_z: 1000
+- advance_runtime: {seconds: 2}
+- assert:
+    party_position: {x: 0, y: 4688, radius: 500, z_min: 370, z_max: 560}

@@ -1,0 +1,181 @@
+# Lane V-W: map 2's storm and the Crown on an outdoor map (Vharakesh is not built yet; the frozen Cinder Reach stands
+# in, so the map-bound parts run through their test arguments): a lightning strike on the party, on a non-immune
+# monster (a Lancer, dies) and an air-immune one (a Lightning Turret, survives); Ward III (Ground the Storm) ends the
+# storm (the eclipse sky stage) and, with Wards I and II down, breaks the Crown (Break the Crown, beacon 4); the
+# cleansed stage; Demon Gate surges (count, cap, stop when D11 is done);
+# Hornholt's muster and counter and Annihilate Hornholt.
+id: hesper.vw_storm_crown
+title: Hesper map-2 lightning, Ward III, the Crown, gate surges and Hornholt
+world: mm6
+mode: faithful
+tags: [hesper, vw]
+steps:
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Striker, class: Knight, level: 80, skills: [], equipment: {}}
+          - {name: Watcher, class: Cleric, level: 80, skills: [], equipment: {}}
+  - set_pose: {map: hh_cinder.odm, x: 0, y: -8192, z: 416, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 8000, min: 0}
+  # The storm is on: the sky stage 1 on Vharakesh's terms.
+  - lua_event:
+      world_common: true
+      source: |
+        assert(Hesper.stormActive(), "the storm lasts until Ward III")
+        assert(Hesper.applySky("vharakesh") == 1, "storm stage")
+        evt.ForPlayer(Players.All); SetValue(BaseEndurance, 250); AddValue(CurrentHealth, 100000)
+        local x, y, z = evt.GetPartyPosition()
+        local damage = Hesper.lightningStrike(x, y, z)
+        assert(damage >= 150 and damage <= 300, "lightning damage " .. damage)
+        evt.ForPlayer(0)
+        local low, high = 0, 1
+        while IsAtLeast(CurrentHealth, high) do low, high = high, high * 2 end
+        while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(CurrentHealth, m) then low = m else high = m end end
+        evt.SetMapVar("vw_hp_before", low)
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapVar("hh_lt_struck", 0) == 1, "the bolt fell")
+        assert(evt.GetMapVar("hh_lt_fired", 0) == 1, "the air missile flew")
+        local before = evt.GetMapVar("vw_hp_before", 0)
+        evt.ForPlayer(0)
+        assert(not IsAtLeast(CurrentHealth, before - 30), "the strike hurt the party (hp before " .. before .. ")")
+        evt.ForPlayer(Players.All); AddValue(CurrentHealth, 100000)
+  # A Lancer (not air-immune) and a Lightning Turret (air-immune), each brought to 40 hit points, each under a bolt.
+  - spawn_actor: {monster_id: 10160, x: 2000, y: -8192, z: 416, group: 81}
+  - spawn_actor: {monster_id: 10191, x: -2000, y: -8192, z: 416, group: 82}
+  - lua_event:
+      world_common: true
+      source: |
+        local found = {}
+        local index = 0
+        while true do
+          local id = evt.GetMapActorMonsterId(index)
+          if id == nil then break end
+          if (id == 10160 or id == 10191) and not evt.IsMapActorDead(index) then found[id] = index end
+          index = index + 1
+        end
+        assert(found[10160] and found[10191], "both spawned")
+        for id, i in pairs(found) do
+          evt.SetActorImmobile(i, true)
+          evt.SetMapVar("vw_actor_" .. id, i)
+          local hp, max = evt.GetMapActorHp(i)
+          assert(hp ~= nil and hp == max and max > 1000, "full health " .. tostring(hp))
+        end
+  - damage_actor: {actor_index: last-1, amount: 1260}
+  - damage_actor: {actor_index: last, amount: 1300}
+  - lua_event:
+      world_common: true
+      source: |
+        for _, id in ipairs({10160, 10191}) do
+          local i = evt.GetMapVar("vw_actor_" .. id, 0)
+          local hp = evt.GetMapActorHp(i)
+          print("VW actor " .. id .. " hp " .. tostring(hp))
+          evt.SetMapVar("vw_hp_" .. id, hp)
+          local x, y = evt.GetMapActorPosition(i)
+          Hesper.lightningStrike(math.floor(x), math.floor(y), math.floor(evt.FloorHeight(x, y) or 416))
+          evt.SetMapVar("hh_lt_hit", 0)
+        end
+  - lua_event:
+      world_common: true
+      source: |
+        -- Two strikes queued above: the clock fires the last; fire the first at once by hand at its point.
+        local i = evt.GetMapVar("vw_actor_10160", 0)
+        local x, y = evt.GetMapActorPosition(i)
+        Hesper.lightningStrike(math.floor(x), math.floor(y), math.floor(evt.FloorHeight(x, y) or 416))
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      world_common: true
+      source: |
+        local i = evt.GetMapVar("vw_actor_10191", 0)
+        local x, y = evt.GetMapActorPosition(i)
+        Hesper.lightningStrike(math.floor(x), math.floor(y), math.floor(evt.FloorHeight(x, y) or 416))
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.IsMapActorDead(evt.GetMapVar("vw_actor_10160", 0)), "the Lancer burned under the bolt")
+        local turret = evt.GetMapVar("vw_actor_10191", 0)
+        assert(not evt.IsMapActorDead(turret), "the Lightning Turret is air-immune")
+        assert(evt.GetMapActorHp(turret) == evt.GetMapVar("vw_hp_10191", 0), "the turret took nothing")
+        -- Ward III with Wards I and II down: Ground the Storm, then Break the Crown; the turrets die with Ward III.
+        SetQBit(QBit(120005)); SetQBit(QBit(120070))
+        assert(Hesper.wardBroken(3), "Ward III")
+        assert(IsQBitSet(QBit(120016)) and IsQBitSet(QBit(120071)), "Ground the Storm and ward3")
+        assert(IsQBitSet(QBit(120017)) and IsQBitSet(QBit(120054)), "Break the Crown and beacon 4")
+        assert(Hesper.crownBroken() and not Hesper.stormActive(), "the shield is down, the storm over")
+        assert(Hesper.applySky("vharakesh") == 2, "eclipse stage")
+        assert(evt.GetMapVar("hh_sky_stage", 0) == 2)
+        assert(Hesper.applySky("kreegfall") == 1, "Kreegfall keeps its sky until the Queen dies")
+        assert(Hesper.lanternCrown():find("shield is down") ~= nil, "the Lantern's Crown topic")
+  # Gate surges: eight at a time, capped at twelve alive, none once D11 is done.
+  - lua_event:
+      world_common: true
+      source: |
+        local x, y, z = evt.GetPartyPosition()
+        local config = {at = {x + 1500, y, z}, count = 8, group = 191, max_alive = 12,
+                        monsters = {10170, 10250, 10161, 10171}}
+        assert(Hesper.gateSurge(config) == 8, "a surge of eight")
+        assert(Hesper.gateSurge(config) == 8, "a second while fewer than twelve live")
+        assert(Hesper.gateSurge(config) == 0, "none at sixteen alive")
+        evt.SetMapVar("vw_surge_ok", 1)
+  - clear_hostiles: {radius: 8000, min: 0}
+  - lua_event:
+      world_common: true
+      source: |
+        local x, y, z = evt.GetPartyPosition()
+        local config = {at = {x + 1500, y, z}, count = 8, group = 191, max_alive = 12,
+                        monsters = {10170, 10250, 10161, 10171}}
+        assert(Hesper.gateSurge(config) == 8, "the gate surges again once its spawn is dead")
+  - clear_hostiles: {radius: 8000, min: 0}
+  # Hornholt: two garrison groups (150, 151) placed hidden muster when the shield is down; the counter; the hearts;
+  # Annihilate Hornholt when the last defender and the last heart are dead.
+  - spawn_actor: {monster_id: 10250, count: 2, x: 0, y: -5000, z: 416, group: 150}
+  - spawn_actor: {monster_id: 10251, count: 1, x: 600, y: -5000, z: 416, group: 151}
+  - lua_event:
+      world_common: true
+      source: |
+        evt.SetMonGroupBit(150, MonsterBits.Invisible, 1)
+        evt.SetMonGroupBit(151, MonsterBits.Invisible, 1)
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.CheckMonstersKilled(ActorKillCheck.Group, 150, 0, true), "hidden before the muster")
+        Hesper.HORNHOLT.total = 3
+        assert(Hesper.hornholtMuster(true), "the muster")
+        assert(evt.GetMapVar("hh_hornholt_mustered", 0) == 1)
+  - lua_event:
+      world_common: true
+      source: |
+        Hesper.HORNHOLT.total = 3
+        assert(not Hesper.hornholtMuster(true), "only once")
+        assert(not evt.CheckMonstersKilled(ActorKillCheck.Group, 150, 0, true), "shown by the muster")
+        local defenders, spires = Hesper.hornholtCount()
+        assert(defenders == 3 and spires == 6, "three defenders, six spires: " .. defenders .. ", " .. spires)
+        -- Five hearts down by their bits, the sixth by its kill below.
+        for n = 1, 5 do SetQBit(QBit(120120 + n)) end
+        assert(Hesper.heartsLeft() == 1)
+  - spawn_actor: {monster_id: 10355, x: -800, y: -5000, z: 416, group: 146}
+  - damage_actor: {all: true, monster_ids: [10355], amount: 1000000}
+  - clear_hostiles: {radius: 8000, min: 0}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        Hesper.HORNHOLT.total = 3
+        assert(IsQBitSet(QBit(120126)), "the sixth heart's kill set its bit")
+        assert(Hesper.heartsLeft() == 0)
+        local defenders = Hesper.hornholtCount()
+        assert(defenders == 0, "no defenders left " .. defenders)
+        Hesper.hornholtCheck(true)
+        assert(IsQBitSet(QBit(120026)) and IsQBitSet(QBit(120057)), "Annihilate Hornholt, the Crown purged")
+        -- The cleansed stage on both maps (End the Brood).
+        assert(Hesper.broodEnded(), "End the Brood")
+        assert(IsQBitSet(QBit(120060)) and IsQBitSet(QBit(120044)), "cleansed, d14 cleared")
+        assert(Hesper.applySky("vharakesh") == 3 and Hesper.applySky("kreegfall") == 3, "cleansed skies")
+        evt.SetMapVar("vw_storm_done", 1)
+  - assert:
+      state_dump_named_map_var: {name: vw_storm_done, value: 1}
+      qbit_set: [120016, 120017, 120026, 120028, 120060]

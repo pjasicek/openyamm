@@ -1,0 +1,82 @@
+# Run on assets_dev with --user-data output/hesper_hive/W/finished_mm6. The native Hive exit grants the ending.
+id: hesper_hive.make_finished_mm6
+title: "Hesper slice: a finished MM6 party"
+world: mm6
+mode: faithful
+tags: [hesper, mm6]
+steps:
+  - new_game_flow:
+      start_map: hive.blv
+      party:
+        gold: 200000
+        food: 60
+        members:
+          - name: Miranda
+            class: Master Wizard
+            level: 60
+            portrait_id: 38
+            intellect: 40
+            endurance: 25
+            skills: [{name: WaterMagic, level: 12, mastery: 4}, {name: FireMagic, level: 12, mastery: 4},
+                     {name: AirMagic, level: 8, mastery: 3}, {name: Meditation, level: 9, mastery: 3},
+                     {name: Staff, level: 7, mastery: 3}, {name: Leather, level: 5, mastery: 2}]
+            # Haste, Fireball, Meteor Shower, Incinerate, Wizard Eye, Lightning Bolt, Fly, Ice Bolt, Acid Burst, Town Portal and Ice Blast.
+            spells: [5, 6, 9, 11, 12, 18, 21, 26, 29, 31, 32]
+            equipment: {main_hand: 1665, armor: 1672, helm: 1698, cloak: 1709, gauntlets: 1714, boots: 1720}
+          - name: Corak
+            class: Champion
+            level: 60
+            portrait_id: 37
+            might: 40
+            endurance: 35
+            accuracy: 27
+            skills: [{name: Sword, level: 12, mastery: 4}, {name: Shield, level: 10, mastery: 4},
+                     {name: Plate, level: 10, mastery: 4}, {name: Bow, level: 5, mastery: 2},
+                     {name: Armsmaster, level: 10, mastery: 4}, {name: Bodybuilding, level: 8, mastery: 3}]
+            equipment: {main_hand: 1607, off_hand: 1685, bow: 1646, armor: 1680, helm: 1695, cloak: 1711, gauntlets: 1716, boots: 1721}
+          - name: Elana
+            class: High Priest
+            level: 60
+            portrait_id: 40
+            personality: 40
+            endurance: 28
+            skills: [{name: BodyMagic, level: 12, mastery: 4}, {name: SpiritMagic, level: 10, mastery: 4},
+                     {name: Meditation, level: 9, mastery: 3}, {name: Mace, level: 8, mastery: 3},
+                     {name: Shield, level: 7, mastery: 3}, {name: Chain, level: 5, mastery: 2}]
+            # Bless, Heroism, Raise Dead, Shared Life, Resurrection, Heal, Harm, Cure Poison, Cure Disease, Flying Fist and Power Cure.
+            spells: [46, 51, 53, 54, 55, 68, 70, 72, 74, 76, 77]
+            equipment: {main_hand: 1659, off_hand: 1689, armor: 1676, helm: 1700, cloak: 1710, gauntlets: 1714, boots: 1720}
+          - name: Telar
+            class: MasterArcher
+            level: 60
+            portrait_id: 39
+            might: 25
+            accuracy: 40
+            speed: 35
+            skills: [{name: Bow, level: 12, mastery: 4}, {name: Chain, level: 10, mastery: 4},
+                     {name: Sword, level: 6, mastery: 2}, {name: FireMagic, level: 8, mastery: 3},
+                     {name: AirMagic, level: 8, mastery: 3}, {name: DisarmTraps, level: 8, mastery: 3},
+                     {name: Perception, level: 10, mastery: 4}]
+            spells: [5, 6, 9, 12, 18, 21]
+            equipment: {main_hand: 1613, bow: 1648, armor: 1677, helm: 1693, cloak: 1709, gauntlets: 1715, boots: 1719}
+  - grant_item: {item_id: 2164, member_index: 0} # Ritual of the Void
+  - assert:
+      qbit_clear: [784]
+      equipped_item:
+        - {member_index: 0, slot: main_hand, item_id: 1665} # Power Staff
+        - {member_index: 1, slot: main_hand, item_id: 1607} # Lionheart Sword
+        - {member_index: 2, slot: main_hand, item_id: 1659} # Holy Hammer
+        - {member_index: 3, slot: bow, item_id: 1648}       # Stellar Bow
+  - combat_loot: {target: Hive Reactor, actor_index: 0}
+  - combat_loot: {target: Hive Queen, actor_index: 1}
+  - assert: {qbit_set: [1226]}
+  - execute_event: {id: 60}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: oute3.odm, qbit_set: [784], inventory_any_member: [{item_id: 2164, count: 0}]}
+  - save_game: {name: hh_finished_mm6, path: saves/hh_finished_mm6.oysav}
+  - load_game: {path: saves/hh_finished_mm6.oysav}
+  - lua_event:
+      source: |
+        assert(evt.PartyMemberKnowsSpell(0, 31) and evt.PartyMemberKnowsSpell(0, 11), "Miranda needs Town Portal and Incinerate")
+        assert(evt.PartyMemberKnowsSpell(2, 77) and evt.PartyMemberKnowsSpell(2, 55), "Elana needs Power Cure and Resurrection")
+        assert(evt.PartyMemberKnowsSpell(3, 18), "Telar needs Lightning Bolt")

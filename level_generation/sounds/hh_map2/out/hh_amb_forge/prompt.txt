@@ -1,0 +1,6 @@
+A vast alien forge hall: huge bellows breathing slowly, a crucible of molten metal roaring, distant heavy hammer blows on an anvil at an uneven slow pace, chains creaking, hot metal hissing in a quench trough. Continuous seamless environment loop. No music, no voices.
+
+kind: sfx
+duration: 15
+loop: true
+variants: 1

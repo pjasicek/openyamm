@@ -1,0 +1,1421 @@
+format: 0
+start:
+  room: room:portico
+  at: [0, -300]
+  facing: n
+doors:
+  - id: door:banquet
+    opening: open:west_gallery_banquet
+    kind: slide_up
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+  - id: door:chamberlain
+    opening: open:guard_hall_chamberlain
+    kind: slide_up
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+  - id: door:den
+    opening: open:mraal_pit_mraal_den
+    kind: slide_up
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+  - id: door:great
+    opening: open:petitions_court
+    kind: slide_up
+    speed: 160
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+  - id: door:guard
+    opening: open:east_gallery_guard_hall
+    kind: slide_up
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+  - id: door:guard_stair
+    opening: open:e_down_guard_hall
+    kind: slide_up
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+  - id: door:gunroom
+    opening: open:xith_gunroom
+    surface: {texture: hh_chitpan, size: [256, 256], scale: 1.09375, offset: [15, 183], anchor: world}
+    secret: true
+    tile: true
+  - id: door:kitchen
+    opening: open:banquet_w_down
+    kind: slide_up
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+  - id: door:oubliette_e
+    opening: open:mraal_pit_oubliette
+    kind: slide_up
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+  - id: door:oubliette_w
+    opening: open:cistern_oubliette
+    kind: slide_up
+    surface: {texture: hh_iris, size: [256, 256], fit: true}
+  - id: door:portico
+    opening: open:portico_bridge
+    kind: slide_up
+    leaves: 2
+    speed: 160
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+  - id: door:screen
+    opening: open:court_treasury
+    kind: slide_down
+    speed: 96
+    surface: {texture: hh_horn, size: [128, 256], offset: [0, 128], anchor: world}
+    tile: true
+  - id: door:seneschal
+    opening: open:banquet_seneschal
+    kind: slide_up
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+  - id: door:vault
+    opening: open:treasury_crown_vault
+    surface: {texture: hh_ivory, size: [256, 256], offset: [0, 32], anchor: world}
+    secret: true
+    tile: true
+  - id: door:venom
+    opening: open:ssekh_venom
+    surface: {texture: hh_skin, size: [256, 256], offset: [64, 224], anchor: world}
+    secret: true
+    tile: true
+plates:
+  - id: plate:circle
+    room: room:court
+    outline: [[-93, 4988], [-255, 4895], [-348, 4733], [-348, 4547], [-255, 4385], [-93, 4292], [93, 4292], [255, 4385], [348, 4547], [348, 4733], [255, 4895], [93, 4988]]
+    surface: {texture: hh_obsflr, size: [256, 256]}
+  - id: plate:court
+    room: room:court
+    outline: [[-192, 3696], [192, 3696], [192, 3760], [-192, 3760]]
+  - id: plate:ledge
+    room: room:mraal_pit
+    outline: [[-160, 4000], [-32, 4000], [-32, 4192], [-160, 4192]]
+floors:
+  - {id: floor:basin, of: level:basin, kind: lava}
+  - {id: floor:chasm, of: room:bridge, kind: lava}
+lights:
+  - id: light:arch_e1
+    room: room:court
+    at: [1400, 4032]
+    height: 420
+    radius: 520
+    color: [255, 90, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.25}
+  - id: light:arch_e2
+    room: room:court
+    at: [1400, 4608]
+    height: 420
+    radius: 520
+    color: [255, 90, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.27}
+  - id: light:arch_e3
+    room: room:court
+    at: [1400, 5184]
+    height: 420
+    radius: 520
+    color: [255, 90, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.29}
+  - id: light:arch_e4
+    room: room:court
+    at: [1400, 5760]
+    height: 420
+    radius: 520
+    color: [255, 90, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.31}
+  - id: light:arch_w1
+    room: room:court
+    at: [-1400, 5888]
+    height: 420
+    radius: 520
+    color: [255, 90, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.25}
+  - id: light:arch_w2
+    room: room:court
+    at: [-1400, 5312]
+    height: 420
+    radius: 520
+    color: [255, 90, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.27}
+  - id: light:arch_w3
+    room: room:court
+    at: [-1400, 4736]
+    height: 420
+    radius: 520
+    color: [255, 90, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.29}
+  - id: light:arch_w4
+    room: room:court
+    at: [-1400, 4160]
+    height: 420
+    radius: 520
+    color: [255, 90, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.31}
+  - id: light:basin
+    room: room:ssekh
+    at: [-2700, 5800]
+    height: 80
+    radius: 450
+    color: [255, 100, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.3}
+  - id: light:button_court_e
+    room: room:chamberlain
+    at: [4048, 4384]
+    height: 170
+    radius: 260
+    color: [190, 120, 255]
+  - id: light:button_court_w
+    room: room:seneschal
+    at: [-4048, 4384]
+    height: 170
+    radius: 260
+    color: [190, 120, 255]
+  - id: light:cell_1
+    room: room:oubliette
+    at: [-700, 5900]
+    height: 180
+    radius: 500
+    color: [255, 80, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.3}
+  - id: light:cell_2
+    room: room:oubliette
+    at: [0, 5900]
+    height: 180
+    radius: 500
+    color: [255, 80, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.35}
+  - id: light:cell_3
+    room: room:oubliette
+    at: [700, 5900]
+    height: 180
+    radius: 500
+    color: [255, 80, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.4}
+  - id: light:cistern_fire
+    room: room:cistern
+    at: [-400, 3450]
+    height: 200
+    radius: 600
+    color: [255, 110, 40]
+    pulse: {intensity: [0.75, 1], frequency: 0.5}
+  - id: light:coil_1
+    room: room:xith
+    at: [3500, 5400]
+    height: 200
+    radius: 300
+    color: [255, 160, 80]
+    pulse: {intensity: [0.8, 1], frequency: 0.5}
+  - id: light:coil_2
+    room: room:xith
+    at: [3500, 5800]
+    height: 200
+    radius: 300
+    color: [255, 160, 80]
+    pulse: {intensity: [0.8, 1], frequency: 0.55}
+  - id: light:dais_e
+    room: room:court
+    at: [1000, 5900]
+    floor_height: 192
+    height: 300
+    radius: 600
+    color: [255, 130, 50]
+  - id: light:dais_w
+    room: room:court
+    at: [-1000, 5900]
+    floor_height: 192
+    height: 300
+    radius: 600
+    color: [255, 130, 50]
+  - id: light:eclipse
+    room: room:xith
+    at: [2912, 5616]
+    height: 900
+    radius: 1000
+    color: [255, 80, 55]
+  - id: light:flare_1
+    room: room:court
+    at: [-900, 4300]
+    height: 260
+    radius: 900
+    color: [255, 150, 60]
+    pulse: {intensity: [0.75, 1], frequency: 1.1}
+    on: false
+  - id: light:flare_2
+    room: room:court
+    at: [900, 4300]
+    height: 260
+    radius: 900
+    color: [255, 150, 60]
+    pulse: {intensity: [0.75, 1], frequency: 1.1}
+    on: false
+  - id: light:flare_3
+    room: room:court
+    at: [-900, 5300]
+    height: 260
+    radius: 900
+    color: [255, 150, 60]
+    pulse: {intensity: [0.75, 1], frequency: 1.1}
+    on: false
+  - id: light:flare_4
+    room: room:court
+    at: [900, 5300]
+    height: 260
+    radius: 900
+    color: [255, 150, 60]
+    pulse: {intensity: [0.75, 1], frequency: 1.1}
+    on: false
+  - id: light:gun_coil
+    room: room:gunroom
+    at: [3870, 5630]
+    height: 180
+    radius: 350
+    color: [255, 160, 80]
+    pulse: {intensity: [0.8, 1], frequency: 0.5}
+  - id: light:lava_1
+    room: room:bridge
+    at: [-480, 800]
+    height: 32
+    radius: 560
+    color: [255, 100, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.2}
+  - id: light:lava_2
+    room: room:bridge
+    at: [480, 1300]
+    height: 32
+    radius: 560
+    color: [255, 100, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.23}
+  - id: light:lava_3
+    room: room:bridge
+    at: [-480, 1900]
+    height: 32
+    radius: 560
+    color: [255, 100, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.26}
+  - id: light:lava_4
+    room: room:bridge
+    at: [480, 600]
+    height: 32
+    radius: 560
+    color: [255, 100, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.29000000000000004}
+  - id: light:oculus
+    room: room:court
+    at: [0, 4640]
+    height: 1500
+    radius: 900
+    color: [255, 60, 40]
+    pulse: {intensity: [0.6, 1], frequency: 0.15}
+  - id: light:pit_glow
+    room: room:mraal_pit
+    at: [816, 4096]
+    floor_height: -768
+    height: 60
+    radius: 900
+    color: [255, 90, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.2}
+  - id: light:pool
+    room: room:cistern
+    at: [-1024, 4096]
+    floor_height: -416
+    height: 120
+    radius: 800
+    color: [120, 200, 60]
+    pulse: {intensity: [0.6, 1], frequency: 0.15}
+  - id: light:star
+    room: room:court
+    at: [0, 4640]
+    height: 60
+    radius: 900
+    color: [255, 170, 70]
+    pulse: {intensity: [0.8, 1], frequency: 0.3}
+  - id: light:throne_mraal
+    room: room:court
+    at: [704, 5720]
+    floor_height: 192
+    height: 260
+    radius: 420
+    color: [255, 110, 50]
+    pulse: {intensity: [0.75, 1], frequency: 0.4}
+  - id: light:throne_ssekh
+    room: room:court
+    at: [-704, 5720]
+    floor_height: 192
+    height: 260
+    radius: 420
+    color: [255, 110, 50]
+    pulse: {intensity: [0.75, 1], frequency: 0.4}
+  - id: light:throne_top_mraal
+    room: room:court
+    at: [704, 5640]
+    floor_height: 192
+    height: 620
+    radius: 520
+    color: [255, 150, 70]
+  - id: light:throne_top_ssekh
+    room: room:court
+    at: [-704, 5640]
+    floor_height: 192
+    height: 620
+    radius: 520
+    color: [255, 150, 70]
+  - id: light:throne_top_xith
+    room: room:court
+    at: [0, 5680]
+    floor_height: 192
+    height: 620
+    radius: 520
+    color: [255, 150, 70]
+  - id: light:throne_xith
+    room: room:court
+    at: [0, 5760]
+    floor_height: 192
+    height: 260
+    radius: 420
+    color: [255, 110, 50]
+    pulse: {intensity: [0.75, 1], frequency: 0.4}
+  - id: light:treasure
+    room: room:treasury
+    at: [0, 7100]
+    height: 300
+    radius: 600
+    color: [255, 170, 80]
+    pulse: {intensity: [0.8, 1], frequency: 0.4}
+switches:
+  - id: switch:court_e
+    room: room:chamberlain
+    kind: button
+    depth: 16
+    sides: {texture: hh_hvbtns, size: [64, 64]}
+    wall: east
+    along: 0.5
+    height: 170
+    size: [48, 48]
+    off: {texture: hh_hvbtn, size: [32, 32], fit: true}
+  - id: switch:court_w
+    room: room:seneschal
+    kind: button
+    depth: 16
+    sides: {texture: hh_hvbtns, size: [64, 64]}
+    wall: west
+    along: 0.5
+    height: 170
+    size: [48, 48]
+    off: {texture: hh_hvbtn, size: [32, 32], fit: true}
+chests:
+  - id: chest:banquet
+    room: room:banquet
+    at: [-3950, 3750]
+    decoration: hh_hoard_gizzard
+    facing: 0
+    treasure_level: 6
+    random_items: 2
+  - id: chest:bower
+    room: room:ssekh
+    at: [-3450, 6050]
+    decoration: hh_hoard_gizzard
+    facing: 0
+    treasure_level: 6
+    random_items: 3
+  - id: chest:chamberlain
+    room: room:chamberlain
+    at: [3950, 4720]
+    decoration: hh_hoard_gizzard
+    facing: 180
+    treasure_level: 6
+    random_items: 2
+  - id: chest:den
+    room: room:mraal_den
+    at: [1130, 3150]
+    decoration: hh_hoard_gizzard
+    facing: 180
+    treasure_level: 6
+    random_items: 3
+    gold: 4000
+  - id: chest:guard
+    room: room:guard_hall
+    at: [3950, 3200]
+    decoration: hh_war_coffer
+    facing: 180
+    treasure_level: 6
+    random_items: 3
+  - id: chest:gunroom
+    room: room:gunroom
+    at: [3990, 5630]
+    decoration: hh_hoard_gizzard
+    facing: 180
+    treasure_level: 6
+    random_items: 3
+    gold: 4000
+  - id: chest:oubliette
+    room: room:oubliette
+    at: [0, 6050]
+    decoration: hh_spoils_cage
+    facing: 270
+    treasure_level: 6
+    random_items: 3
+  - id: chest:seneschal
+    room: room:seneschal
+    at: [-3950, 4050]
+    decoration: hh_war_coffer
+    facing: 0
+    treasure_level: 6
+    random_items: 3
+  - id: chest:treasury_cage
+    room: room:treasury
+    at: [-400, 6900]
+    decoration: hh_spoils_cage
+    facing: 270
+    treasure_level: 6
+    random_items: 3
+  - id: chest:treasury_e
+    room: room:treasury
+    at: [500, 7000]
+    decoration: hh_war_coffer
+    facing: 180
+    treasure_level: 6
+    random_items: 4
+    gold: 8000
+  - id: chest:treasury_w
+    room: room:treasury
+    at: [-500, 7000]
+    decoration: hh_war_coffer
+    facing: 0
+    treasure_level: 6
+    random_items: 4
+    gold: 8000
+  - id: chest:vault_cache
+    room: room:crown_vault
+    at: [0, 7720]
+    decoration: hh_breach_cache
+    facing: 270
+    treasure_level: 6
+    random_items: 3
+    gold: 6000
+  - id: chest:vault_gizzard
+    room: room:crown_vault
+    at: [380, 7450]
+    decoration: hh_hoard_gizzard
+    facing: 180
+    treasure_level: 6
+    random_items: 2
+  - id: chest:venom
+    room: room:venom
+    at: [-3750, 5500]
+    decoration: hh_breach_cache
+    facing: 0
+    treasure_level: 6
+    random_items: 3
+  - id: chest:xith
+    room: room:xith
+    at: [3450, 6050]
+    decoration: hh_breach_cache
+    facing: 180
+    treasure_level: 6
+    random_items: 3
+spawns:
+  - id: spawn:banquet_1
+    room: room:banquet
+    at: [-3800, 2700]
+    slot: 1
+  - id: spawn:banquet_2
+    room: room:banquet
+    at: [-2900, 3300]
+    slot: 1
+  - id: spawn:bower
+    room: room:ssekh
+    at: [-2600, 5300]
+    slot: 1
+  - id: spawn:cistern
+    room: room:cistern
+    at: [-1000, 3600]
+    slot: 2
+  - id: spawn:den
+    room: room:mraal_den
+    at: [300, 3100]
+    slot: 2
+  - id: spawn:egal
+    room: room:east_gallery
+    at: [1984, 3072]
+    slot: 1
+  - id: spawn:guard
+    room: room:guard_hall
+    at: [3344, 2800]
+    slot: 3
+  - id: spawn:kitchen
+    room: room:banquet
+    at: [-2800, 2600]
+    slot: 2
+  - id: spawn:oubliette
+    room: room:oubliette
+    at: [0, 5900]
+    slot: 2
+  - id: spawn:petitions
+    room: room:petitions
+    at: [0, 2900]
+    slot: 2
+  - id: spawn:portico
+    room: room:portico
+    at: [0, 0]
+    slot: 2
+  - id: spawn:treasury
+    room: room:treasury
+    at: [0, 6800]
+    slot: 3
+  - id: spawn:wgal
+    room: room:west_gallery
+    at: [-1936, 3072]
+    slot: 1
+  - id: spawn:xith
+    room: room:xith
+    at: [3200, 6000]
+    slot: 1
+monsters:
+  - id: monster:beast_1
+    room: room:mraal_pit
+    monster: HH Hound II C
+    at: [524, 3942]
+    floor_height: -768
+    facing: w
+    hostile: true
+    group: 134
+  - id: monster:beast_2
+    room: room:mraal_pit
+    monster: HH Hound II C
+    at: [1100, 4300]
+    floor_height: -768
+    facing: w
+    hostile: true
+    group: 134
+  - id: monster:beast_3
+    room: room:mraal_pit
+    monster: HH Hound II B
+    at: [400, 4300]
+    floor_height: -768
+    facing: w
+    hostile: true
+    group: 134
+  - id: monster:beast_4
+    room: room:mraal_pit
+    monster: HH Hound II B
+    at: [800, 3800]
+    floor_height: -768
+    facing: w
+    hostile: true
+    group: 134
+  - id: monster:beast_5
+    room: room:mraal_pit
+    monster: HH Hound II B
+    at: [1200, 3900]
+    floor_height: -768
+    facing: w
+    hostile: true
+    group: 134
+  - id: monster:beast_6
+    room: room:mraal_pit
+    monster: HH Hound II B
+    at: [900, 4400]
+    floor_height: -768
+    facing: w
+    hostile: true
+    group: 134
+  - id: monster:cham_guard_1
+    room: room:chamberlain
+    monster: HH Lancer C
+    at: [3400, 4150]
+    facing: w
+    hostile: true
+    group: 138
+  - id: monster:cham_guard_2
+    room: room:chamberlain
+    monster: HH Lancer C
+    at: [3400, 4700]
+    facing: w
+    hostile: true
+    group: 138
+  - id: monster:chamberlain
+    room: room:chamberlain
+    monster: HH Noble C
+    at: [3600, 4450]
+    facing: w
+    hostile: true
+    group: 138
+    name: The Chamberlain
+  - id: monster:den_cerberus
+    room: room:mraal_den
+    monster: HH Hound II C
+    at: [640, 2800]
+    facing: n
+    hostile: true
+    group: 134
+  - id: monster:duellist_1
+    room: room:ssekh
+    monster: HH Noble B
+    at: [-3100, 5400]
+    facing: s
+    hostile: true
+    group: 137
+  - id: monster:duellist_2
+    room: room:ssekh
+    monster: HH Noble B
+    at: [-2700, 5500]
+    facing: s
+    hostile: true
+    group: 137
+  - id: monster:duellist_3
+    room: room:ssekh
+    monster: HH Noble B
+    at: [-3000, 5800]
+    facing: s
+    hostile: true
+    group: 137
+  - id: monster:fiend
+    room: room:bridge
+    monster: HH Pit Lord II B
+    at: [0, 900]
+    facing: s
+    hostile: true
+    group: 130
+    leash: 700
+  - id: monster:guard_lord
+    room: room:guard_hall
+    monster: HH Pit Lord II A
+    at: [3344, 3300]
+    facing: s
+    hostile: true
+    group: 141
+  - id: monster:herald_e
+    room: room:petitions
+    monster: HH Noble C
+    at: [500, 3350]
+    facing: s
+    hostile: true
+    group: 135
+  - id: monster:herald_w
+    room: room:petitions
+    monster: HH Noble C
+    at: [-500, 3350]
+    facing: s
+    hostile: true
+    group: 135
+  - id: monster:jailer_1
+    room: room:oubliette
+    monster: HH Harrower A
+    at: [-500, 5500]
+    facing: s
+    hostile: true
+    group: 140
+  - id: monster:jailer_2
+    room: room:oubliette
+    monster: HH Harrower A
+    at: [0, 5500]
+    facing: s
+    hostile: true
+    group: 140
+  - id: monster:jailer_3
+    room: room:oubliette
+    monster: HH Harrower A
+    at: [500, 5500]
+    facing: s
+    hostile: true
+    group: 140
+  - id: monster:mraal
+    room: room:court
+    monster: HH Lord Mraal
+    at: [704, 5640]
+    floor_height: 192
+    facing: s
+    hostile: true
+    group: 132
+    name: Lord Mraal
+    leash: 1400
+    hidden: true
+    carries: 11413
+  - id: monster:overseer
+    room: room:banquet
+    monster: HH Kreegan II C
+    at: [-3700, 3200]
+    facing: e
+    hostile: true
+    group: 141
+  - id: monster:rifle_1
+    room: room:xith
+    monster: HH Noble B
+    at: [2600, 5300]
+    facing: e
+    hostile: true
+    group: 139
+  - id: monster:rifle_2
+    room: room:xith
+    monster: HH Noble B
+    at: [2600, 5700]
+    facing: e
+    hostile: true
+    group: 139
+  - id: monster:rifle_3
+    room: room:xith
+    monster: HH Noble B
+    at: [2600, 6000]
+    facing: e
+    hostile: true
+    group: 139
+  - id: monster:senes_guard_1
+    room: room:seneschal
+    monster: HH Noble A
+    at: [-3400, 4150]
+    facing: e
+    hostile: true
+    group: 136
+  - id: monster:senes_guard_2
+    room: room:seneschal
+    monster: HH Noble A
+    at: [-3400, 4700]
+    facing: e
+    hostile: true
+    group: 136
+  - id: monster:seneschal
+    room: room:seneschal
+    monster: HH Noble C
+    at: [-3600, 4450]
+    facing: e
+    hostile: true
+    group: 136
+    name: The Seneschal
+  - id: monster:ssekh
+    room: room:court
+    monster: HH Lady Ssekh
+    at: [-704, 5640]
+    floor_height: 192
+    facing: s
+    hostile: true
+    group: 131
+    name: Lady Ssekh
+    leash: 1400
+    hidden: true
+  - id: monster:tyrant
+    room: room:bridge
+    monster: HH Pit Lord II C
+    at: [0, 1800]
+    facing: s
+    hostile: true
+    group: 130
+    leash: 700
+  - id: monster:xith
+    room: room:court
+    monster: HH Lord Xith
+    at: [0, 5680]
+    floor_height: 192
+    facing: s
+    hostile: true
+    group: 133
+    name: Lord Xith
+    leash: 1400
+    hidden: true
+    carries: 11412
+decorations:
+  - id: deco:cask_petitions
+    room: room:petitions
+    decoration: hh_ichor_cask_personality
+    at: [-1000, 2480]
+  - id: deco:cask_seneschal
+    room: room:seneschal
+    decoration: hh_ichor_cask_intellect
+    at: [-3950, 4720]
+  - id: deco:cask_vault
+    room: room:crown_vault
+    decoration: hh_ichor_cask_luck
+    at: [-400, 7700]
+  - id: deco:cask_venom
+    room: room:venom
+    decoration: hh_ichor_cask_speed
+    at: [-4000, 5500]
+  - id: deco:den_skull_1
+    room: room:mraal_den
+    decoration: hh_beast_skull_large
+    at: [640, 3200]
+    facing: 270
+  - id: deco:fang_e1
+    room: room:bridge
+    decoration: hh_vdl_tusk_176
+    at: [176, 512]
+    floor_height: 0
+    facing: 0
+  - id: deco:fang_e2
+    room: room:bridge
+    decoration: hh_vdl_tusk_256
+    at: [176, 768]
+    floor_height: 0
+    facing: 0
+  - id: deco:fang_e3
+    room: room:bridge
+    decoration: hh_vdl_tusk_176
+    at: [176, 1024]
+    floor_height: 0
+    facing: 0
+  - id: deco:fang_e4
+    room: room:bridge
+    decoration: hh_vdl_tusk_256
+    at: [176, 1280]
+    floor_height: 0
+    facing: 0
+  - id: deco:fang_e5
+    room: room:bridge
+    decoration: hh_vdl_tusk_176
+    at: [176, 1536]
+    floor_height: 0
+    facing: 0
+  - id: deco:fang_e6
+    room: room:bridge
+    decoration: hh_vdl_tusk_256
+    at: [176, 1792]
+    floor_height: 0
+    facing: 0
+  - id: deco:fang_e7
+    room: room:bridge
+    decoration: hh_vdl_tusk_176
+    at: [176, 2048]
+    floor_height: 0
+    facing: 0
+  - id: deco:fang_w1
+    room: room:bridge
+    decoration: hh_vdl_tusk_176
+    at: [-176, 512]
+    floor_height: 0
+    facing: 180
+  - id: deco:fang_w2
+    room: room:bridge
+    decoration: hh_vdl_tusk_256
+    at: [-176, 768]
+    floor_height: 0
+    facing: 180
+  - id: deco:fang_w3
+    room: room:bridge
+    decoration: hh_vdl_tusk_176
+    at: [-176, 1024]
+    floor_height: 0
+    facing: 180
+  - id: deco:fang_w4
+    room: room:bridge
+    decoration: hh_vdl_tusk_256
+    at: [-176, 1280]
+    floor_height: 0
+    facing: 180
+  - id: deco:fang_w5
+    room: room:bridge
+    decoration: hh_vdl_tusk_176
+    at: [-176, 1536]
+    floor_height: 0
+    facing: 180
+  - id: deco:fang_w6
+    room: room:bridge
+    decoration: hh_vdl_tusk_256
+    at: [-176, 1792]
+    floor_height: 0
+    facing: 180
+  - id: deco:fang_w7
+    room: room:bridge
+    decoration: hh_vdl_tusk_176
+    at: [-176, 2048]
+    floor_height: 0
+    facing: 180
+  - id: deco:fire_banquet_1
+    room: room:banquet
+    decoration: hh_horn_fire_bowl
+    at: [-3900, 2500]
+  - id: deco:fire_banquet_2
+    room: room:banquet
+    decoration: hh_horn_fire_bowl
+    at: [-3060, 3790]
+  - id: deco:fire_bower_1
+    room: room:ssekh
+    decoration: hh_horn_fire_bowl
+    at: [-3450, 5200]
+  - id: deco:fire_bower_2
+    room: room:ssekh
+    decoration: hh_horn_fire_bowl
+    at: [-2400, 6050]
+  - id: deco:fire_bridge_n
+    room: room:petitions
+    decoration: hh_horn_fire_bowl
+    at: [-300, 2450]
+  - id: deco:fire_bridge_n2
+    room: room:petitions
+    decoration: hh_horn_fire_bowl
+    at: [300, 2450]
+  - id: deco:fire_cham_1
+    room: room:chamberlain
+    decoration: hh_horn_fire_bowl
+    at: [3200, 4050]
+  - id: deco:fire_cham_2
+    room: room:chamberlain
+    decoration: hh_horn_fire_bowl
+    at: [3200, 4720]
+  - id: deco:fire_circle_1
+    room: room:court
+    decoration: hh_fire_bowl_bright
+    at: [-900, 4300]
+  - id: deco:fire_circle_2
+    room: room:court
+    decoration: hh_fire_bowl_bright
+    at: [900, 4300]
+  - id: deco:fire_circle_3
+    room: room:court
+    decoration: hh_fire_bowl_bright
+    at: [-900, 5300]
+  - id: deco:fire_circle_4
+    room: room:court
+    decoration: hh_fire_bowl_bright
+    at: [900, 5300]
+  - id: deco:fire_cistern
+    room: room:cistern
+    decoration: hh_horn_fire_bowl
+    at: [-400, 3450]
+  - id: deco:fire_dais_e
+    room: room:court
+    decoration: hh_fire_bowl_bright
+    at: [380, 5950]
+  - id: deco:fire_dais_w
+    room: room:court
+    decoration: hh_fire_bowl_bright
+    at: [-380, 5950]
+  - id: deco:fire_den_1
+    room: room:mraal_den
+    decoration: hh_horn_fire_bowl
+    at: [150, 2700]
+  - id: deco:fire_den_2
+    room: room:mraal_den
+    decoration: hh_horn_fire_bowl
+    at: [1130, 2700]
+  - id: deco:fire_egal_1
+    room: room:east_gallery
+    decoration: hh_horn_fire_bowl
+    at: [2400, 3000]
+  - id: deco:fire_egal_2
+    room: room:east_gallery
+    decoration: hh_horn_fire_bowl
+    at: [1900, 3150]
+  - id: deco:fire_guard_1
+    room: room:guard_hall
+    decoration: hh_horn_fire_bowl
+    at: [2750, 2500]
+  - id: deco:fire_guard_2
+    room: room:guard_hall
+    decoration: hh_horn_fire_bowl
+    at: [3950, 2500]
+  - id: deco:fire_guard_3
+    room: room:guard_hall
+    decoration: hh_horn_fire_bowl
+    at: [3060, 3790]
+  - id: deco:fire_guard_4
+    room: room:guard_hall
+    decoration: hh_horn_fire_bowl
+    at: [3950, 3780]
+  - id: deco:fire_ledge_1
+    room: room:mraal_pit
+    decoration: hh_horn_fire_bowl
+    at: [-100, 3420]
+  - id: deco:fire_ledge_2
+    room: room:mraal_pit
+    decoration: hh_horn_fire_bowl
+    at: [1730, 3420]
+  - id: deco:fire_ledge_3
+    room: room:mraal_pit
+    decoration: hh_horn_fire_bowl
+    at: [-100, 4780]
+  - id: deco:fire_ledge_4
+    room: room:mraal_pit
+    decoration: hh_horn_fire_bowl
+    at: [1730, 4780]
+  - id: deco:fire_oub_1
+    room: room:oubliette
+    decoration: hh_horn_fire_bowl
+    at: [-900, 5000]
+  - id: deco:fire_oub_2
+    room: room:oubliette
+    decoration: hh_horn_fire_bowl
+    at: [900, 5000]
+  - id: deco:fire_pet_1
+    room: room:petitions
+    decoration: hh_horn_fire_bowl
+    at: [-1100, 2600]
+  - id: deco:fire_pet_2
+    room: room:petitions
+    decoration: hh_horn_fire_bowl
+    at: [1100, 2600]
+  - id: deco:fire_pet_3
+    room: room:petitions
+    decoration: hh_horn_fire_bowl
+    at: [-500, 3500]
+  - id: deco:fire_pet_4
+    room: room:petitions
+    decoration: hh_horn_fire_bowl
+    at: [500, 3500]
+  - id: deco:fire_pit_1
+    room: room:mraal_pit
+    decoration: hh_horn_fire_bowl
+    at: [440, 4440]
+    floor_height: -768
+  - id: deco:fire_pit_2
+    room: room:mraal_pit
+    decoration: hh_horn_fire_bowl
+    at: [500, 3780]
+    floor_height: -768
+  - id: deco:fire_pit_3
+    room: room:mraal_pit
+    decoration: hh_horn_fire_bowl
+    at: [720, 4420]
+    floor_height: -768
+  - id: deco:fire_pit_4
+    room: room:mraal_pit
+    decoration: hh_horn_fire_bowl
+    at: [940, 3780]
+    floor_height: -768
+  - id: deco:fire_pit_5
+    room: room:mraal_pit
+    decoration: hh_horn_fire_bowl
+    at: [1160, 4420]
+    floor_height: -768
+  - id: deco:fire_pit_6
+    room: room:mraal_pit
+    decoration: hh_horn_fire_bowl
+    at: [1100, 3740]
+    floor_height: -768
+  - id: deco:fire_portico_n1
+    room: room:portico
+    decoration: hh_horn_fire_bowl
+    at: [-400, 150]
+  - id: deco:fire_portico_n2
+    room: room:portico
+    decoration: hh_horn_fire_bowl
+    at: [400, 150]
+  - id: deco:fire_portico_s1
+    room: room:portico
+    decoration: hh_horn_fire_bowl
+    at: [-400, -380]
+  - id: deco:fire_portico_s2
+    room: room:portico
+    decoration: hh_horn_fire_bowl
+    at: [400, -380]
+  - id: deco:fire_senes_1
+    room: room:seneschal
+    decoration: hh_horn_fire_bowl
+    at: [-3200, 4050]
+  - id: deco:fire_senes_2
+    room: room:seneschal
+    decoration: hh_horn_fire_bowl
+    at: [-3200, 4720]
+  - id: deco:fire_ssekh_stair
+    room: room:ssekh_stair
+    decoration: hh_horn_fire_bowl
+    at: [-2920, 4480]
+  - id: deco:fire_treasury_1
+    room: room:treasury
+    decoration: hh_horn_fire_bowl
+    at: [-600, 6400]
+  - id: deco:fire_treasury_2
+    room: room:treasury
+    decoration: hh_horn_fire_bowl
+    at: [600, 6400]
+  - id: deco:fire_vault
+    room: room:crown_vault
+    decoration: hh_horn_fire_bowl
+    at: [400, 7700]
+  - id: deco:fire_venom
+    room: room:venom
+    decoration: hh_horn_fire_bowl
+    at: [-3720, 5800]
+  - id: deco:fire_wgal_1
+    room: room:west_gallery
+    decoration: hh_horn_fire_bowl
+    at: [-2400, 3000]
+  - id: deco:fire_wgal_2
+    room: room:west_gallery
+    decoration: hh_horn_fire_bowl
+    at: [-1900, 3150]
+  - id: deco:fire_xith_1
+    room: room:xith
+    decoration: hh_horn_fire_bowl
+    at: [2380, 5200]
+  - id: deco:fire_xith_2
+    room: room:xith
+    decoration: hh_horn_fire_bowl
+    at: [2380, 6050]
+  - id: deco:fire_xith_stair
+    room: room:xith_stair
+    decoration: hh_horn_fire_bowl
+    at: [2920, 4480]
+  - id: deco:pool_black
+    room: room:cistern
+    decoration: hh_ichor_pool
+    at: [-1450, 4100]
+  - id: deco:rib_banquet_1
+    room: room:banquet
+    decoration: hh_vdl_rib40_392
+    at: [-3344, 2560]
+    height: 625
+    hangs: true
+    facing: 0
+  - id: deco:rib_banquet_2
+    room: room:banquet
+    decoration: hh_vdl_rib40_392
+    at: [-3344, 2944]
+    height: 625
+    hangs: true
+    facing: 0
+  - id: deco:rib_banquet_3
+    room: room:banquet
+    decoration: hh_vdl_rib40_392
+    at: [-3344, 3328]
+    height: 625
+    hangs: true
+    facing: 0
+  - id: deco:rib_banquet_4
+    room: room:banquet
+    decoration: hh_vdl_rib40_392
+    at: [-3344, 3712]
+    height: 625
+    hangs: true
+    facing: 0
+  - id: deco:rib_bridge_1
+    room: room:bridge
+    decoration: hh_vdl_rib28_568
+    at: [0, 640]
+    height: 268
+    hangs: true
+    facing: 0
+  - id: deco:rib_bridge_2
+    room: room:bridge
+    decoration: hh_vdl_rib28_568
+    at: [0, 1152]
+    height: 268
+    hangs: true
+    facing: 0
+  - id: deco:rib_bridge_3
+    room: room:bridge
+    decoration: hh_vdl_rib28_568
+    at: [0, 1664]
+    height: 268
+    hangs: true
+    facing: 0
+  - id: deco:rib_bridge_4
+    room: room:bridge
+    decoration: hh_vdl_rib28_568
+    at: [0, 2176]
+    height: 268
+    hangs: true
+    facing: 0
+  - id: deco:rib_court_1
+    room: room:court
+    decoration: hh_vdl_rib40_816
+    at: [0, 3936]
+    height: 1019
+    hangs: true
+    facing: 0
+  - id: deco:rib_court_2
+    room: room:court
+    decoration: hh_vdl_rib40_816
+    at: [0, 4320]
+    height: 1019
+    hangs: true
+    facing: 0
+  - id: deco:rib_court_3
+    room: room:court
+    decoration: hh_vdl_rib40_816
+    at: [0, 4704]
+    height: 1019
+    hangs: true
+    facing: 0
+  - id: deco:rib_court_4
+    room: room:court
+    decoration: hh_vdl_rib40_816
+    at: [0, 5088]
+    height: 1019
+    hangs: true
+    facing: 0
+  - id: deco:rib_court_5
+    room: room:court
+    decoration: hh_vdl_rib40_816
+    at: [0, 5472]
+    height: 1019
+    hangs: true
+    facing: 0
+  - id: deco:rib_court_6
+    room: room:court
+    decoration: hh_vdl_rib40_816
+    at: [0, 5856]
+    height: 1019
+    hangs: true
+    facing: 0
+  - id: deco:rib_guard_hall_1
+    room: room:guard_hall
+    decoration: hh_vdl_rib40_392
+    at: [3344, 2560]
+    height: 625
+    hangs: true
+    facing: 0
+  - id: deco:rib_guard_hall_2
+    room: room:guard_hall
+    decoration: hh_vdl_rib40_392
+    at: [3344, 2944]
+    height: 625
+    hangs: true
+    facing: 0
+  - id: deco:rib_guard_hall_3
+    room: room:guard_hall
+    decoration: hh_vdl_rib40_392
+    at: [3344, 3328]
+    height: 625
+    hangs: true
+    facing: 0
+  - id: deco:rib_guard_hall_4
+    room: room:guard_hall
+    decoration: hh_vdl_rib40_392
+    at: [3344, 3712]
+    height: 625
+    hangs: true
+    facing: 0
+  - id: deco:rib_petitions_1
+    room: room:petitions
+    decoration: hh_vdl_rib40_328
+    at: [-1024, 3008]
+    height: 658
+    hangs: true
+    facing: 90
+  - id: deco:rib_petitions_2
+    room: room:petitions
+    decoration: hh_vdl_rib40_328
+    at: [-640, 3008]
+    height: 658
+    hangs: true
+    facing: 90
+  - id: deco:rib_petitions_3
+    room: room:petitions
+    decoration: hh_vdl_rib40_328
+    at: [-256, 3008]
+    height: 658
+    hangs: true
+    facing: 90
+  - id: deco:rib_petitions_4
+    room: room:petitions
+    decoration: hh_vdl_rib40_328
+    at: [256, 3008]
+    height: 658
+    hangs: true
+    facing: 90
+  - id: deco:rib_petitions_5
+    room: room:petitions
+    decoration: hh_vdl_rib40_328
+    at: [640, 3008]
+    height: 658
+    hangs: true
+    facing: 90
+  - id: deco:rib_petitions_6
+    room: room:petitions
+    decoration: hh_vdl_rib40_328
+    at: [1024, 3008]
+    height: 658
+    hangs: true
+    facing: 90
+  - id: deco:rib_portico_1
+    room: room:portico
+    decoration: hh_vdl_rib40_400
+    at: [0, -384]
+    height: 501
+    hangs: true
+    facing: 0
+  - id: deco:rib_portico_2
+    room: room:portico
+    decoration: hh_vdl_rib40_400
+    at: [0, -128]
+    height: 501
+    hangs: true
+    facing: 0
+  - id: deco:rib_portico_3
+    room: room:portico
+    decoration: hh_vdl_rib40_400
+    at: [0, 128]
+    height: 501
+    hangs: true
+    facing: 0
+  - id: deco:throne_mraal_crest
+    room: room:court
+    decoration: hh_vdl_crest_176
+    at: [704, 5952]
+    floor_height: 192
+    height: 672
+    facing: 270
+  - id: deco:throne_mraal_e
+    room: room:court
+    decoration: hh_vdl_horn_640
+    at: [864, 5912]
+    floor_height: 192
+    height: 32
+    facing: 0
+  - id: deco:throne_mraal_w
+    room: room:court
+    decoration: hh_vdl_horn_640
+    at: [544, 5912]
+    floor_height: 192
+    height: 32
+    facing: 180
+  - id: deco:throne_ssekh_crest
+    room: room:court
+    decoration: hh_vdl_crest_176
+    at: [-704, 5952]
+    floor_height: 192
+    height: 672
+    facing: 270
+  - id: deco:throne_ssekh_e
+    room: room:court
+    decoration: hh_vdl_horn_640
+    at: [-544, 5912]
+    floor_height: 192
+    height: 32
+    facing: 0
+  - id: deco:throne_ssekh_w
+    room: room:court
+    decoration: hh_vdl_horn_640
+    at: [-864, 5912]
+    floor_height: 192
+    height: 32
+    facing: 180
+  - id: deco:throne_xith_crest
+    room: room:court
+    decoration: hh_vdl_crest_224
+    at: [0, 5992]
+    floor_height: 192
+    height: 864
+    facing: 270
+  - id: deco:throne_xith_e
+    room: room:court
+    decoration: hh_vdl_horn_960
+    at: [160, 5952]
+    floor_height: 192
+    height: 32
+    facing: 0
+  - id: deco:throne_xith_w
+    room: room:court
+    decoration: hh_vdl_horn_960
+    at: [-160, 5952]
+    floor_height: 192
+    height: 32
+    facing: 180
+  - id: deco:trophy_1
+    room: room:banquet
+    decoration: hh_beast_skull_large
+    at: [-3950, 2900]
+    facing: 0
+  - id: deco:trophy_2
+    room: room:banquet
+    decoration: hh_beast_skull_large
+    at: [-2740, 2900]
+    facing: 180
+  - id: deco:trophy_3
+    room: room:guard_hall
+    decoration: hh_beast_skull_large
+    at: [2740, 2900]
+    facing: 0
+  - id: deco:trophy_4
+    room: room:guard_hall
+    decoration: hh_beast_skull_large
+    at: [3950, 2900]
+    facing: 180
+exits:
+  - id: exit:door
+    room: room:portico
+    wall: south
+    size: [256, 256]
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+    to: exit:vharakesh

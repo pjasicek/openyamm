@@ -1,0 +1,32 @@
+id: hesper_hive.d02.feed_store
+title: Walk through both faces of the feed-store iris and retrieve the store chest
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow: {start_map: hh_d02.blv}
+  - setup_shortcut: {kind: immortal}
+  - assert_mechanism: {id: 9, state: closed}
+  - save_game: {name: shut_feed_iris, path: saves/shut_feed_iris.oysav}
+  - walk_to: {x: 302, y: -864, z: 0, radius: 24, clear_hostiles: 320, timeout_seconds: 30}
+  - set_pose: {map: hh_d02.blv, x: 302, y: -864, z: 0, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target, name: Door}}
+  - advance_runtime: {seconds: 4}
+  - assert_mechanism: {id: 9, state: open}
+  - walk_to: {x: 858, y: -863, z: 0, radius: 32, clear_hostiles: 350, timeout_seconds: 45}
+  - set_pose: {map: hh_d02.blv, x: 858, y: -863, z: 0, yaw: 1.570796, pitch: -0.60}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target, name: Chest}}
+  - assert: {chest_view: {open: true, chest_id: 1}, chest_opened: {scene_kind: indoor, chest_id: 1}}
+  - play_lua: {source: 'assert(take_chest()); assert(close())'}
+  - load_game: {path: saves/shut_feed_iris.oysav}
+  - assert_mechanism: {id: 9, state: closed}
+  - set_pose: {map: hh_d02.blv, x: 710, y: -864, z: 0, yaw: 3.141593, pitch: 0}
+  - walk_to: {x: 498, y: -864, z: 0, radius: 24, clear_hostiles: 320, timeout_seconds: 30}
+  - set_pose: {map: hh_d02.blv, x: 498, y: -864, z: 0, yaw: 3.141593, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target, name: Door}}
+  - advance_runtime: {seconds: 4}
+  - assert_mechanism: {id: 9, state: open}
+  - walk_to: {x: 118, y: -864, z: 0, radius: 28, clear_hostiles: 320, timeout_seconds: 45}
+  - assert: {party_position: {x: 118, y: -864, radius: 34}}

@@ -1,0 +1,6 @@
+A huge low hound lunges with two guttural snarls and one snapping jaw. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 1

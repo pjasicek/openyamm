@@ -1,0 +1,6 @@
+Deep inside a huge living alien ship: a vast low reactor hum in two close pitches that slowly beat against each other, wet organic membranes flexing in the hull, a far metallic groan, fluid gurgling through tubes. Continuous seamless environment loop. No music, no voices.
+
+kind: sfx
+duration: 15
+loop: true
+variants: 1

@@ -1,0 +1,2 @@
+storm_spire.glb: {'tiled_rect': 26, 'tiled_free': 123, 'pictures': 1, 'trim_ends': 4}
+partial tiles / cut pictures: 0

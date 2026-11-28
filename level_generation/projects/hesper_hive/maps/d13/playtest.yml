@@ -1,0 +1,1388 @@
+id: hesper_hive.d13.walk
+title: 'The Hive-Ship: three decks, four conduits, six secrets, the Hierarch, the reactor, down to D14'
+world: mm6
+mode: faithful
+steps:
+- new_game_flow:
+    start_map: hh_d13.blv
+- assert:
+    map: hh_d13.blv
+- setup_shortcut:
+    kind: immortal
+    value: true
+- walk_to:
+    x: -4880
+    y: 0
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: -4520
+    y: 0
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: -3536
+    y: 0
+    z: 0
+    radius: 24
+    timeout_seconds: 120
+    close_dialogs: true
+- advance_runtime:
+    seconds: 1
+- play_lua:
+    source: 'log("bow plate once-var: " .. tostring(mapvar(2)) .. " " .. status())'
+- walk_to:
+    x: -3600
+    y: 0
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(22) ~= "open" then click(50); wait(2) end
+
+      if door_state(22) ~= "open" then error("iris bow-spine_w did not open: " .. door_state(22)) end'
+- walk_to:
+    x: -3240
+    y: 0
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: -1872
+    y: 0
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(74) ~= "open" then click(75); wait(2) end
+
+      if door_state(74) ~= "open" then error("iris spine_w-gal_w1 did not open: " .. door_state(74)) end'
+- walk_to:
+    x: -1512
+    y: 0
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: -1430
+    y: 0
+    z: 0
+    radius: 24
+    timeout_seconds: 120
+    close_dialogs: true
+- advance_runtime:
+    seconds: 1
+- play_lua:
+    source: if mapvar(10) ~= 1 then error("the West Gallery plate did not show the Hierarch") end
+- walk_to:
+    x: -1552
+    y: 0
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(74) ~= "open" then click(75); wait(2) end
+
+      if door_state(74) ~= "open" then error("iris gal_w1-spine_w did not open: " .. door_state(74)) end'
+- walk_to:
+    x: -1912
+    y: 0
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: -3280
+    y: 0
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(22) ~= "open" then click(50); wait(2) end
+
+      if door_state(22) ~= "open" then error("iris spine_w-bow did not open: " .. door_state(22)) end'
+- walk_to:
+    x: -3640
+    y: 0
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: -4080
+    y: 816
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(24) ~= "open" then click(51); wait(2) end
+
+      if door_state(24) ~= "open" then error("iris bow-warrens_n did not open: " .. door_state(24)) end'
+- walk_to:
+    x: -4080
+    y: 1176
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: -4571
+    y: 1618
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(28) ~= "open" then click(53); wait(2) end
+
+      if door_state(28) ~= "open" then error("the secret door of cells did not open") end'
+- walk_to:
+    x: -5088
+    y: 1600
+    z: 0
+    radius: 128
+    timeout_seconds: 120
+    close_dialogs: true
+- play_lua:
+    source: 'local g, n = gold(), 0
+
+      loot_chest(16)
+
+      if gold() <= g and items_in_inventory == nil then log("cells: no gold in its chest") end'
+- walk_to:
+    x: -4571
+    y: 1618
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+- walk_to:
+    x: -3600
+    y: 2208
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(93) ~= "open" then click(83); wait(2) end
+
+      if door_state(93) ~= "open" then error("iris warrens_n-walk_nw did not open: " .. door_state(93)) end'
+- walk_to:
+    x: -3240
+    y: 2208
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: -620
+    y: 2308
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: -340
+    y: 2082
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 0
+    y: 2224
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: 0
+    y: 2584
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: -1136
+    y: 3120
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(33) ~= "open" then click(56); wait(2) end
+
+      if door_state(33) ~= "open" then error("iris crack-nav did not open: " .. door_state(33)) end'
+- walk_to:
+    x: -1496
+    y: 3120
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- play_lua:
+    source: loot_chest(23)
+- walk_to:
+    x: -1456
+    y: 3120
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(33) ~= "open" then click(56); wait(2) end
+
+      if door_state(33) ~= "open" then error("iris nav-crack did not open: " .. door_state(33)) end'
+- walk_to:
+    x: -1096
+    y: 3120
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 1136
+    y: 3120
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(31) ~= "open" then click(55); wait(2) end
+
+      if door_state(31) ~= "open" then error("iris crack-conduit_n did not open: " .. door_state(31)) end'
+- walk_to:
+    x: 1496
+    y: 3120
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- clear_hostiles:
+    radius: 1800
+- advance_runtime:
+    seconds: 4
+- play_lua:
+    source: 'if mapvar(4) ~= 1 then error("conduit I did not count: " .. mapvar(4)) end
+
+      log("conduit I: " .. status())'
+- play_lua:
+    source: 'click(98); wait(1)
+
+      if door_state(82) ~= "closed" then error("the West Throne Iris opened with three conduits alive") end'
+- walk_to:
+    x: 1919
+    y: 2671
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(87) ~= "open" then click(80); wait(2) end
+
+      if door_state(87) ~= "open" then error("iris conduit_n-walk_ne did not open: " .. door_state(87)) end'
+- walk_to:
+    x: 1956
+    y: 2313
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 3316
+    y: 2309
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(89) ~= "open" then click(81); wait(2) end
+
+      if door_state(89) ~= "open" then error("iris walk_ne-vent_n did not open: " .. door_state(89)) end'
+- walk_to:
+    x: 3594
+    y: 2080
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 4080
+    y: 1136
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: 4080
+    y: 776
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 4080
+    y: -816
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: 4080
+    y: -1176
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 3600
+    y: -2208
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(85) ~= "open" then click(79); wait(2) end
+
+      if door_state(85) ~= "open" then error("iris vent_s-walk_se did not open: " .. door_state(85)) end'
+- walk_to:
+    x: 3240
+    y: -2208
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 620
+    y: -2308
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: 340
+    y: -2082
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 0
+    y: -2224
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(39) ~= "open" then click(59); wait(2) end
+
+      if door_state(39) ~= "open" then error("iris gal_s1-trophy did not open: " .. door_state(39)) end'
+- walk_to:
+    x: 0
+    y: -2584
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- play_lua:
+    source: loot_chest(29); loot_chest(30)
+- walk_to:
+    x: 1146
+    y: -2992
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(84) ~= "open" then click(78); wait(2) end
+
+      if door_state(84) ~= "open" then error("the secret door of trophy_vault did not open") end'
+- walk_to:
+    x: 1712
+    y: -2992
+    z: 0
+    radius: 128
+    timeout_seconds: 120
+    close_dialogs: true
+- play_lua:
+    source: 'local g, n = gold(), 0
+
+      loot_chest(31)
+
+      if gold() <= g and items_in_inventory == nil then log("trophy_vault: no gold in its chest") end'
+- walk_to:
+    x: 1146
+    y: -2992
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+- walk_to:
+    x: 0
+    y: -2544
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(39) ~= "open" then click(59); wait(2) end
+
+      if door_state(39) ~= "open" then error("iris trophy-gal_s1 did not open: " .. door_state(39)) end'
+- walk_to:
+    x: 0
+    y: -2184
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 336
+    y: -2208
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: 696
+    y: -2208
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 2784
+    y: -2192
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: 2784
+    y: -1832
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 2849
+    y: -610
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: 2702
+    y: -281
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 2592
+    y: 320
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(35) ~= "open" then click(57); wait(2) end
+
+      if door_state(35) ~= "open" then error("iris pumps_e-forge did not open: " .. door_state(35)) end'
+- walk_to:
+    x: 2592
+    y: 680
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 2745
+    y: 1988
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(5) ~= "open" then click(41); wait(2) end
+
+      if door_state(5) ~= "open" then error("iris forge-artery_ne did not open: " .. door_state(5)) end'
+- walk_to:
+    x: 2399
+    y: 2086
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 620
+    y: 2308
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: 340
+    y: 2082
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 0
+    y: 2224
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(37) ~= "open" then click(58); wait(2) end
+
+      if door_state(37) ~= "open" then error("iris gal_n2-font did not open: " .. door_state(37)) end'
+- walk_to:
+    x: 0
+    y: 2584
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: -1146
+    y: 2992
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(54) ~= "open" then click(66); wait(2) end
+
+      if door_state(54) ~= "open" then error("the secret door of marrow_sac did not open") end'
+- walk_to:
+    x: -1936
+    y: 2992
+    z: -768
+    radius: 128
+    timeout_seconds: 120
+    close_dialogs: true
+- play_lua:
+    source: 'local g, n = gold(), 0
+
+      loot_chest(22)
+
+      if gold() <= g and items_in_inventory == nil then log("marrow_sac: no gold in its chest") end'
+- walk_to:
+    x: -1146
+    y: 2992
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+- walk_to:
+    x: 0
+    y: 2544
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(37) ~= "open" then click(58); wait(2) end
+
+      if door_state(37) ~= "open" then error("iris font-gal_n2 did not open: " .. door_state(37)) end'
+- walk_to:
+    x: 0
+    y: 2184
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 336
+    y: 2208
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: 696
+    y: 2208
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 3316
+    y: 2309
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(7) ~= "open" then click(42); wait(2) end
+
+      if door_state(7) ~= "open" then error("iris artery_ne-gland_ne did not open: " .. door_state(7)) end'
+- walk_to:
+    x: 3594
+    y: 2080
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 4080
+    y: 1136
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(43) ~= "open" then click(61); wait(2) end
+
+      if door_state(43) ~= "open" then error("iris gland_ne-arming did not open: " .. door_state(43)) end'
+- walk_to:
+    x: 4080
+    y: 776
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 4080
+    y: -816
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(3) ~= "open" then click(40); wait(2) end
+
+      if door_state(3) ~= "open" then error("iris arming-press did not open: " .. door_state(3)) end'
+- walk_to:
+    x: 4080
+    y: -1176
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 4571
+    y: -1741
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(15) ~= "open" then click(46); wait(2) end
+
+      if door_state(15) ~= "open" then error("the secret door of ballast_cache did not open") end'
+- walk_to:
+    x: 5088
+    y: -1760
+    z: -768
+    radius: 128
+    timeout_seconds: 120
+    close_dialogs: true
+- play_lua:
+    source: 'local g, n = gold(), 0
+
+      loot_chest(14)
+
+      if gold() <= g and items_in_inventory == nil then log("ballast_cache: no gold in its chest") end'
+- walk_to:
+    x: 4571
+    y: -1741
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+- walk_to:
+    x: 3600
+    y: -2208
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(57) ~= "open" then click(68); wait(2) end
+
+      if door_state(57) ~= "open" then error("iris press-artery_se did not open: " .. door_state(57)) end'
+- walk_to:
+    x: 3240
+    y: -2208
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 1028
+    y: -2294
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(9) ~= "open" then click(43); wait(2) end
+
+      if door_state(9) ~= "open" then error("iris artery_se-conduit_s did not open: " .. door_state(9)) end'
+- walk_to:
+    x: 730
+    y: -2496
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- clear_hostiles:
+    radius: 1800
+- advance_runtime:
+    seconds: 4
+- play_lua:
+    source: if mapvar(4) ~= 2 then error("conduit II did not count") end
+- walk_to:
+    x: -738
+    y: -2409
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(29) ~= "open" then click(54); wait(2) end
+
+      if door_state(29) ~= "open" then error("iris conduit_s-artery_sw did not open: " .. door_state(29)) end'
+- walk_to:
+    x: -1093
+    y: -2351
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: -3316
+    y: -2309
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(11) ~= "open" then click(44); wait(2) end
+
+      if door_state(11) ~= "open" then error("iris artery_sw-spawning did not open: " .. door_state(11)) end'
+- walk_to:
+    x: -3594
+    y: -2080
+    z: -768
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- clear_hostiles:
+    radius: 1500
+- clear_hostiles:
+    radius: 2500
+- walk_to:
+    x: -4080
+    y: -1250
+    z: -768
+    radius: 64
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- set_pose:
+    map: hh_d13.blv
+    x: -4080
+    y: -1450
+    z: -768
+    yaw: 4.7124
+    pitch: 0
+- advance_runtime:
+    seconds: 5
+- play_lua:
+    source: if mapvar(23) ~= 1 then error("the sphincter rim did not fire") end
+- set_pose:
+    map: hh_d13.blv
+    x: -4080
+    y: -1680
+    z: -768
+    yaw: 4.7124
+    pitch: 0
+- advance_runtime:
+    seconds: 4
+- assert:
+    party_position:
+      x: -4080
+      y: -1600
+      radius: 500
+      z_min: -1560
+      z_max: -1400
+- clear_hostiles:
+    radius: 1600
+- walk_to:
+    x: -4560
+    y: -1760
+    z: -1536
+    radius: 64
+    timeout_seconds: 120
+    close_dialogs: true
+- walk_to:
+    x: -5000
+    y: -1760
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+- play_lua:
+    source: 'click(100); wait(9)
+
+      if door_state(52) ~= "open" then error("the lever did not open the barracks iris") end'
+- assert:
+    party_position:
+      x: -5000
+      y: -1760
+      radius: 300
+      z_min: -40
+      z_max: 80
+- walk_to:
+    x: -4400
+    y: -1760
+    z: 0
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- set_pose:
+    map: hh_d13.blv
+    x: -4300
+    y: -1300
+    z: -1536
+    yaw: 1.5708
+    pitch: 0
+- advance_runtime:
+    seconds: 1
+- walk_to:
+    x: -4080
+    y: -1136
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(13) ~= "open" then click(45); wait(2) end
+
+      if door_state(13) ~= "open" then error("iris brood_pit-ballast did not open: " .. door_state(13)) end'
+- walk_to:
+    x: -4080
+    y: -776
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: -4080
+    y: 816
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(16) ~= "open" then click(47); wait(2) end
+
+      if door_state(16) ~= "open" then error("iris ballast-spore_hold did not open: " .. door_state(16)) end'
+- walk_to:
+    x: -4080
+    y: 1176
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- clear_hostiles:
+    radius: 1800
+- advance_runtime:
+    seconds: 4
+- play_lua:
+    source: if mapvar(4) ~= 3 then error("conduit III did not count") end
+- walk_to:
+    x: -4571
+    y: 1618
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(71) ~= "open" then click(73); wait(2) end
+
+      if door_state(71) ~= "open" then error("the secret door of shed_store did not open") end'
+- walk_to:
+    x: -5088
+    y: 1600
+    z: -1536
+    radius: 128
+    timeout_seconds: 120
+    close_dialogs: true
+- play_lua:
+    source: 'local g, n = gold(), 0
+
+      loot_chest(28)
+
+      if gold() <= g and items_in_inventory == nil then log("shed_store: no gold in its chest") end'
+- walk_to:
+    x: -4571
+    y: 1618
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+- walk_to:
+    x: -4080
+    y: 1136
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(16) ~= "open" then click(47); wait(2) end
+
+      if door_state(16) ~= "open" then error("iris spore_hold-ballast did not open: " .. door_state(16)) end'
+- walk_to:
+    x: -4080
+    y: 776
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: -4080
+    y: -816
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(13) ~= "open" then click(45); wait(2) end
+
+      if door_state(13) ~= "open" then error("iris ballast-brood_pit did not open: " .. door_state(13)) end'
+- walk_to:
+    x: -4080
+    y: -1176
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: -3600
+    y: -2208
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(26) ~= "open" then click(52); wait(2) end
+
+      if door_state(26) ~= "open" then error("iris brood_pit-keel_w did not open: " .. door_state(26)) end'
+- walk_to:
+    x: -3240
+    y: -2208
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: -620
+    y: -2308
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: -340
+    y: -2082
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 336
+    y: -2208
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: 696
+    y: -2208
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 3316
+    y: -2309
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(46) ~= "open" then click(63); wait(2) end
+
+      if door_state(46) ~= "open" then error("iris keel_e-incubator did not open: " .. door_state(46)) end'
+- walk_to:
+    x: 3594
+    y: -2080
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- clear_hostiles:
+    radius: 1800
+- advance_runtime:
+    seconds: 6
+- play_lua:
+    source: 'if mapvar(4) ~= 4 then error("conduit IV did not count") end
+
+      if door_state(80) ~= "open" then error("the South Throne Iris did not open") end
+
+      if door_state(82) ~= "open" then error("the West Throne Iris did not open") end'
+- console:
+    line: destructible 1 damage 5000
+    expect_refusal: Nothing changed
+- advance_runtime:
+    seconds: 1
+- console:
+    line: destructible 1 state
+    expect_contains: standing
+- walk_to:
+    x: 3600
+    y: -2208
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(46) ~= "open" then click(63); wait(2) end
+
+      if door_state(46) ~= "open" then error("iris incubator-keel_e did not open: " .. door_state(46)) end'
+- walk_to:
+    x: 3240
+    y: -2208
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 620
+    y: -2308
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: 340
+    y: -2082
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 0
+    y: -1300
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+- walk_to:
+    x: 0
+    y: -1150
+    z: -1536
+    radius: 48
+    timeout_seconds: 120
+    close_dialogs: true
+- advance_runtime:
+    seconds: 2
+- play_lua:
+    source: if mapvar(8) ~= 1 then error("the causeway plate did not start the duel") end
+- advance_runtime:
+    seconds: 45
+- console:
+    line: actor count 10181
+- play_lua:
+    source: 'click(91); wait(1)
+
+      if mapvar(24) ~= 1 then error("the falter hook did not run") end'
+- clear_hostiles:
+    radius: 3000
+- advance_runtime:
+    seconds: 5
+- advance_runtime:
+    seconds: 6
+- play_lua:
+    source: 'if door_state(69) ~= "open" then error("the Regalia Vault did not open") end
+
+      if door_state(97) ~= "open" then error("the reactor cage did not sink: " .. door_state(97)) end'
+- walk_to:
+    x: 0
+    y: 1100
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+- walk_to:
+    x: 0
+    y: 1072
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: 0
+    y: 1432
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- play_lua:
+    source: loot_chest(27); loot_chest(26)
+- walk_to:
+    x: 346
+    y: 1808
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- play_lua:
+    source: 'if door_state(45) ~= "open" then click(62); wait(2) end
+
+      if door_state(45) ~= "open" then error("the secret door of hierarch_cache did not open") end'
+- walk_to:
+    x: 864
+    y: 1808
+    z: -1536
+    radius: 128
+    timeout_seconds: 120
+    close_dialogs: true
+- play_lua:
+    source: 'local g, n = gold(), 0
+
+      loot_chest(18)
+
+      if gold() <= g and items_in_inventory == nil then log("hierarch_cache: no gold in its chest") end'
+- walk_to:
+    x: 346
+    y: 1808
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+- walk_to:
+    x: 0
+    y: 1392
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: 0
+    y: 1032
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- console:
+    line: destructible 1 state
+    expect_contains: standing
+- console:
+    line: destructible 1 destroy
+- advance_runtime:
+    seconds: 12
+- play_lua:
+    source: 'if mapvar(21) ~= 1 then error("the reactor did not die") end
+
+      if door_state(67) ~= "open" then error("the Reactor Root did not open") end'
+- walk_to:
+    x: 1050
+    y: 0
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+- walk_to:
+    x: 1072
+    y: 0
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: 1432
+    y: 0
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 1552
+    y: 0
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: 1912
+    y: 0
+    z: -1536
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- walk_to:
+    x: 3280
+    y: 0
+    z: -2304
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 1400
+- walk_to:
+    x: 3640
+    y: 0
+    z: -2304
+    radius: 96
+    timeout_seconds: 120
+    close_dialogs: true
+    clear_hostiles: 900
+- set_pose:
+    map: hh_d13.blv
+    x: 4300
+    y: 0
+    z: -2304
+    yaw: 0.0
+    pitch: 0
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1.5
+    follow_map_move: true
+- assert:
+    map: hh_d14.blv

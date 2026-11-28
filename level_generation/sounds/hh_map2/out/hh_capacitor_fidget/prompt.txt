@@ -1,0 +1,6 @@
+A deep electrical hum swells and an arc crackles briefly across metal. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.6
+loop: false
+variants: 1

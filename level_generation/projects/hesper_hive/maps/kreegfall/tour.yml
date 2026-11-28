@@ -1,0 +1,89 @@
+# Written by maps/kreegfall/tools/tour.py; do not edit.
+output_dir: /home/pjasicek/github/OpenYAMM/output/hesper_hive/K9/views
+settle_seconds: 2.0
+exit: true
+shots:
+- name: l01_gate_mesa
+  position:
+  - -23808
+  - -20480
+  - 3844
+  yaw: 0.486
+  pitch: -0.1485
+- name: l02_fallen_pod
+  position:
+  - -12288
+  - -11264
+  - 1988
+  yaw: -1.5708
+  pitch: -0.2425
+- name: l03_ashgate_square
+  position:
+  - -2048
+  - -7168
+  - 1352
+  yaw: 1.5708
+  pitch: 0.0244
+- name: l04_strike_field
+  position:
+  - 10240
+  - -18432
+  - 1480
+  yaw: 0.0907
+  pitch: 0.0032
+- name: l05_glassfall
+  position:
+  - -21504
+  - -4096
+  - 1448
+  yaw: 1.5708
+  pitch: 0.0231
+- name: l06_derelict
+  position:
+  - 17408
+  - -5120
+  - 1256
+  yaw: -0.0416
+  pitch: 0.0163
+- name: l07_hall_of_sins
+  position:
+  - 512
+  - 1536
+  - 1544
+  yaw: 1.5708
+  pitch: 0.0214
+- name: l08_ichor_mere
+  position:
+  - -2048
+  - 15360
+  - 740
+  yaw: 1.4289
+  pitch: 0.0629
+- name: l09_clutch_fields
+  position:
+  - 16384
+  - 11264
+  - 1116
+  yaw: 1.2925
+  pitch: 0.0279
+- name: l10_gap_fort
+  position:
+  - 22528
+  - 18432
+  - 1224
+  yaw: 1.1442
+  pitch: 0.0472
+- name: l11_rift_edge
+  position:
+  - 25600
+  - 5120
+  - 1384
+  yaw: -0.1974
+  pitch: -0.1453
+- name: overview_mesa
+  position:
+  - -22528
+  - -18432
+  - 4484
+  yaw: 0.7056
+  pitch: -0.0772

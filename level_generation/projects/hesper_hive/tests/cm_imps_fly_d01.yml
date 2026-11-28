@@ -1,0 +1,23 @@
+id: hesper.cm_imps_fly_d01
+title: Imps fly (H-107) in D01, up from the cooling pits' lava onto the second island to the party (lane CM)
+# The island stands 192 above the lava, too high a step for a walker. The Cinderling rises from the lava floor over
+# the island's top to the party; all three shoot fire at it (a flying shooter with a clear shot may shoot from where it
+# hovers, as MM's do).
+world: mm6
+mode: faithful
+tags: [hesper, d01, h107]
+steps:
+  - new_game_flow: {start_map: hh_d01.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: hh_d01.blv, x: -1436, y: 2760, z: -192, yaw_degrees: 180, pitch: 0}
+  - clear_hostiles: {radius: 30000}
+  - console: {line: actor spawn 10030 1 -2150 2600 -384, expect_contains: spawned}
+  - console: {line: actor spawn 10031 1 -2150 2450 -384, expect_contains: spawned}
+  - console: {line: actor spawn 10032 1 -2200 2300 -384, expect_contains: spawned}
+  - console: {line: arena trace on, expect_contains: ""}
+  - advance_runtime: {seconds: 8}
+  - console: {line: actor remaining, expect_contains: Imp}
+  - assert: {actor_visible: {actor_index: last-2, near: {x: -1436, y: 2760, max_distance: 800, min_z: -176}}}
+  # Every other monster is dead (clear_hostiles): the three imps' shots.
+  - assert:
+      ai_trace: {decision: attack_ranged, min_count: 3}

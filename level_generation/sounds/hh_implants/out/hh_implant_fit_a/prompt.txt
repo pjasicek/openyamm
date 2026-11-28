@@ -1,0 +1,9 @@
+A biomechanical implant being seated into a socket of flesh and alloy: a short wet organic squelch, a heavy metallic clamp locking, a brief rising electric neural hum as it connects, then a crisp satisfying click of claws closing on a brass rim. One isolated close game sound, dry, no music, no voices, no reverb tail.
+
+kind: sfx
+duration: 1.2
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40

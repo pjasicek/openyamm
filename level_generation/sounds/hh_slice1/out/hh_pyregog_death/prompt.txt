@@ -1,0 +1,6 @@
+A heavy fire demon expels its last breath with a roaring ember crackle. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 1

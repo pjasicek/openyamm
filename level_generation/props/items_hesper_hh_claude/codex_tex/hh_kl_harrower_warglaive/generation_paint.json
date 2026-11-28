@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: 3D game-model paint and material-mask orthographic view atlas\nPrimary request: Paint Image 1 exactly in place. Return ONE transparent PNG atlas with a 3:4 canvas, ideally 1536x2048. Image 1 is the immutable geometry, silhouette, scale, position, orientation, cell layout, gaps, and transparency authority. Paint only its grey model pixels; do not redraw, move, resize, thicken, simplify, redesign, crop, or change any silhouette or opening.\n\nInput images:\n- Image 1 paint_mask_guide.png: EDIT TARGET and absolute layout/silhouette authority. It is a three-column by four-row atlas of 512x512 cells. Rows 1-2 contain five grey orthographic views: FRONT, BACK, LEFT, RIGHT, TOP, then one empty cell. Rows 3-4 repeat those exact five views in identical positions, with the final cell empty.\n- Image 2 design_reference.png: approved detail, material, and palette reference for the Harrower Warglaive.\n- Image 3 icon_x8.png: original game-icon colour reference; magenta is only its background and must never appear in the output.\n\nRows 1-2 — PAINT:\nReplace grey only with an unlit base-colour painting of the Harrower Warglaive, a long two-handed greatsword point-up. Preserve each view pixel footprint exactly. Wide serrated blade made of near-black chitin with a faint purple cast; hooked bone-ivory teeth along one edge; long grip wrapped in dark red-maroon flesh and sinew; horned dark worn bronze guard and fittings; inset molten ember-orange details. Carry the approved facets, engravings, scrollwork, and inner organic swirls from Image 2 into each orthographic view at the available scale. Use Image 3 for colour matching.\n\nRows 3-4 — MATERIAL MASK:\nKeep the repeated five silhouettes exactly in place and fill every silhouette pixel with exactly one flat pure category colour, with no shading, texture, highlights, outlines, gradients, or blended interior colours:\n- #FFFF00 pure yellow: all matte non-metal solids, including the near-black chitin blade and all bone/horn/claw.\n- #00FF00 pure green: leather, straps, padding, hide, suede, and fur only.\n- #FF0000 pure red: every metal part, including bronze, copper, brass, steel, iron, gold, and silver.\n- #000000 pure black: gemstones, crystal, glass, pearl, enamel, liquid seen through glass, and the molten ember inset/glass-like gem details.\nAssign every pixel inside every lower silhouette exactly one of those four colours. Keep every pixel outside transparent.\n\nComposition/framing: Exact Image 1 atlas layout and exact object registration. Do not change canvas aspect ratio. Keep column 3 of row 2 and column 3 of row 4 fully empty and transparent.\nStyle/medium: High-quality hand-painted fantasy game base-colour texture atlas, but strictly orthographic and unlit.\nConstraints: Genuine transparent background. Preserve every hole and gap as transparency. Object edges must align exactly to Image 1. No text.\nAvoid: lighting, cast shadows, ambient occlusion, reflections, hot highlights, glow bloom or halo, sparkles, aura, ground, border, outline, labels, extra objects, magenta, grey guide residue, background fill, antialiased mixed colours inside the lower mask silhouettes.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "f2baeaa0c1bb60901b0020dce3656751e4dc07047e62243bc26d51ab79dbe1bc"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "cff2f16d9991aa39fba47a7ea0c9f92074fceabf757a1c7adebd19fc954aff83"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "b0835443cd417c6fc23778f9d469c0fdece1557e88986a812156196a707a3ef3"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed0-e26b-7221-a592-2f3f4e344d9f/exec-a88e13fb-700e-4ccd-abd3-7de96ed4a389.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

@@ -1,0 +1,38 @@
+# Lane V-W: map hooks (evt.CallMapHook). The world's Lua asks for the active map's event titled "hook:<name>"; the
+# engine runs it in the map's own program right after the calling event. On D05 (map 1): the Sin-Harvester's graft
+# event (64121, the world's program or the map's, whichever runs it) and a world call from a scenario's own Lua both
+# reach D05's "hook:harvester_graft", which releases the cradles' captives (group 81) and records the stage.
+id: hesper.vw_map_hooks
+title: World Lua reaches a map's own hooks
+world: mm6
+mode: faithful
+tags: [hesper, vw]
+steps:
+  - new_game_flow:
+      start_map: hh_d05.blv
+      party:
+        members:
+          - {name: Hooker, class: Knight, level: 80, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - spawn_actor: {monster_id: 10148, near_party: true}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.CheckMonstersKilled(ActorKillCheck.Group, 81, 0, false), "no captive released yet")
+        assert(evt.GetMapVar("hh_graft_released", 0) == 0)
+  # The behaviour's map event at two thirds: Hesper.harvesterGraft(1) -> the map's hook.
+  - play_lua:
+      source: |
+        click(64121)
+        wait(1)
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapVar("hh_harvester_graft", 0) == 1, "the first graft")
+        assert(evt.GetMapVar("hh_graft_released", 0) == 1, "D05's hook ran for stage 1")
+        assert(not evt.CheckMonstersKilled(ActorKillCheck.Group, 81, 0, false), "the captives are out")
+        -- A world call from another program (this scenario's own Lua): the second graft, the hook again.
+        assert(Hesper.harvesterGraft(2), "the second graft")
+  - advance_runtime: {seconds: 1}
+  - assert: {state_dump_named_map_var: {name: hh_graft_released, value: 2}}

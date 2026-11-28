@@ -1,0 +1,6 @@
+A gigantic cannon is destroyed: a huge explosion, a heavy barrel crashing down, fire roaring and metal shrieking. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 2.4
+loop: false
+variants: 1

@@ -1,0 +1,8 @@
+Asset: a flat repeating surface albedo texture for Might and Magic VI-VIII (a 1990s first-person fantasy RPG), in the remaster's high-resolution art.
+The reference images are finished textures of the same place in the game: the Kreegan Hive under Sweet Water in Might and Magic VI (purple-black chitin plates in triangles, red veined flesh, bone and horn), and painted concept views of Vharakesh on the Kreegan hive world Hesper: sulphur-yellow terraces over black volcanic crust, black glass cliffs, a black caldera city of chitin spires and horn with glossy black resin paving split by glowing lava gutters, and the Kreegan war forge with molten channels.
+Paint the new texture as if by the same artists for the same set: the same palette, saturation and contrast, the same
+scale of detail (one texel is about one centimetre), the same hand-painted, slightly stylised realism (painted, not a
+photograph), the same soft even lighting. Flat orthographic front view, even diffuse light, no perspective, no
+vignette, no baked highlights, glare or cast shadows, no watermark or signature.
+Composition: a seamless repeating texture that fills the whole 1024x1024 (square) canvas edge to edge, features spread
+evenly with nothing centred, no border, no frame, no darker or lighter edges. A glassy black volcanic cliff face: large fractured planes and curved conchoidal shell fractures of black volcanic glass (#0c080e to #2a1a30) with a violet-purple sheen along the facet edges (#5a2d6a) and dim dark red reflections in some facets (#5a1418), sharp curved fracture lines in several directions, faint flow banding. Hard, glassy, dark; no sky reflection, no bright highlights.

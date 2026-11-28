@@ -1,0 +1,6 @@
+An alien gun turret explodes: a burst of fire, twisting metal and chitin cracking, debris falling. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 2

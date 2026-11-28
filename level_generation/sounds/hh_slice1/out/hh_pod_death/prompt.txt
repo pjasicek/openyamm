@@ -1,0 +1,6 @@
+A deep wet membrane tears open and releases a sustained audible bubbling rush, then burning embers hiss as the pod collapses. Full-bodied, close and dry, with a soft attack and an audible one-second tail.
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 1

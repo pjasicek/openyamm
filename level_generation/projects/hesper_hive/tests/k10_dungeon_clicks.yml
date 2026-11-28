@@ -1,0 +1,37 @@
+# Lane K10 for lane KD: D04's and D06's own map events (their casks and D06's Black Ichor Pool) call hesper_common.lua.
+id: hesper.k10_dungeon_clicks
+title: D04 and D06 casks and the Black Ichor Pool through the maps' events
+world: mm6
+mode: faithful
+tags: [hesper, k10]
+steps:
+  - new_game_flow:
+      start_map: hh_d04.blv
+      party:
+        members:
+          - {name: Drinker, class: Knight, level: 60, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - lua_event:
+      source: |
+        evt.ForPlayer(0); SetValue(BaseEndurance, 50); SetValue(BaseLuck, 50)
+  - execute_event: {id: 5}
+  - execute_event: {id: 5}
+  - lua_event:
+      source: |
+        evt.ForPlayer(0)
+        assert(IsAtLeast(BaseEndurance, 54) and not IsAtLeast(BaseEndurance, 55), "D04's ledge cask: +4 Endurance once")
+  - load_map: {map: hh_d06.blv}
+  - advance_runtime: {seconds: 1}
+  - execute_event: {id: 9}
+  - lua_event:
+      source: |
+        evt.ForPlayer(0)
+        assert(IsAtLeast(BaseLuck, 54) and not IsAtLeast(BaseLuck, 55), "D06's cask: +4 Luck")
+        assert(evt.CheckMonstersKilled(ActorKillCheck.Group, 66, 0, true), "no brood wave yet")
+  - execute_event: {id: 6}
+  - lua_event:
+      source: |
+        assert(not evt.CheckMonstersKilled(ActorKillCheck.Group, 66, 0, true), "the pool's brood wave came")
+        assert(evt.RemovePartyBuff("WizardEye") and evt.RemovePartyBuff("DetectLife"), "Hive Sight")
+        evt.SetMapVar("k10_clicks_done", 1)
+  - assert: {state_dump_named_map_var: {name: k10_clicks_done, value: 1}}

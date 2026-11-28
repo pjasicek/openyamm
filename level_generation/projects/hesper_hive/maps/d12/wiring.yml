@@ -1,0 +1,343 @@
+format: 0
+variables: [lever_w, lever_e, duel, stage, deposed]
+events:
+  - id: evt:arrive
+    preset: text
+    trigger: load
+    once: true
+    text: "The Forsaken Palace. The court still sits, though the kingdom it ruled was eaten long ago."
+  - id: evt:black_pool
+    preset: script
+    source: deco:pool_black
+    effects:
+      - lua: "Hesper.drinkFont('black_pool', 74, 2, 142)"
+    notes: "K10 hook: Hive Sight for 2 hours and a wave of 6-8 Kreegan (slot 2), once a day."
+  - id: evt:bridge
+    preset: script
+    source: level:bridge
+    trigger: step
+    once: true
+    effects:
+      - text: At the far end of the bridge the Pit Tyrant lowers his horns.
+  - id: evt:cask_petitions
+    preset: script
+    source: deco:cask_petitions
+    effects:
+      - lua: "Hesper.drinkCask('personality', 0)"
+    notes: "Lane K10 owns the cask hook (+4 to the drinker, once)."
+  - id: evt:cask_seneschal
+    preset: script
+    source: deco:cask_seneschal
+    effects:
+      - lua: "Hesper.drinkCask('intellect', 1)"
+    notes: "Lane K10 owns the cask hook (+4 to the drinker, once)."
+  - id: evt:cask_vault
+    preset: script
+    source: deco:cask_vault
+    effects:
+      - lua: "Hesper.drinkCask('luck', 2)"
+    notes: "Lane K10 owns the cask hook (+4 to the drinker, once)."
+  - id: evt:cask_venom
+    preset: script
+    source: deco:cask_venom
+    effects:
+      - lua: "Hesper.drinkCask('speed', 3)"
+    notes: "Lane K10 owns the cask hook (+4 to the drinker, once)."
+  - id: evt:chest_banquet
+    preset: chest
+    source: chest:banquet
+    title: Chest
+  - id: evt:chest_bower
+    preset: chest
+    source: chest:bower
+    title: Chest
+  - id: evt:chest_chamberlain
+    preset: chest
+    source: chest:chamberlain
+    title: Chest
+  - id: evt:chest_den
+    preset: chest
+    source: chest:den
+    title: Chest
+  - id: evt:chest_guard
+    preset: chest
+    source: chest:guard
+    title: Chest
+  - id: evt:chest_gunroom
+    preset: chest
+    source: chest:gunroom
+    title: Chest
+  - id: evt:chest_oubliette
+    preset: chest
+    source: chest:oubliette
+    title: Chest
+  - id: evt:chest_seneschal
+    preset: chest
+    source: chest:seneschal
+    title: Chest
+  - id: evt:chest_treasury_cage
+    preset: chest
+    source: chest:treasury_cage
+    title: Chest
+  - id: evt:chest_treasury_e
+    preset: chest
+    source: chest:treasury_e
+    title: Chest
+  - id: evt:chest_treasury_w
+    preset: chest
+    source: chest:treasury_w
+    title: Chest
+  - id: evt:chest_vault_cache
+    preset: chest
+    source: chest:vault_cache
+    title: Chest
+  - id: evt:chest_vault_gizzard
+    preset: chest
+    source: chest:vault_gizzard
+    title: Chest
+  - id: evt:chest_venom
+    preset: chest
+    source: chest:venom
+    title: Chest
+  - id: evt:chest_xith
+    preset: chest
+    source: chest:xith
+    title: Chest
+  - id: evt:circle
+    preset: script
+    source: plate:circle
+    trigger: step
+    condition: {all: [{not: {map_var: duel}}, {not: {map_var: deposed}}, {map_var: lever_w}, {map_var: lever_e}]}
+    closes: [door:great]
+    effects:
+      - set:
+          var:
+            map_var: duel
+          value: 1
+      - lights_on: [light:flare_1, light:flare_2, light:flare_3, light:flare_4]
+      - shake:
+          strength: 0.3
+          seconds: 0.6
+      - lua: |-
+          if IsAtLeast(MapVar("stage"), 2) then
+              evt.SetMonGroupBit(133, MonsterBits.Invisible, 0)
+              evt.StatusText("Lord Xith rises last, rifle in hand. 'You have killed my peers. Now entertain me.'")
+          elseif IsAtLeast(MapVar("stage"), 1) then
+              evt.SetMonGroupBit(132, MonsterBits.Invisible, 0)
+              evt.StatusText("Lord Mraal drops from his throne and the dais cracks. He does not speak.")
+          else
+              evt.SetMonGroupBit(131, MonsterBits.Invisible, 0)
+              evt.StatusText("Lady Ssekh uncoils from her throne. 'A little blood first, I think.'")
+          end
+  - id: evt:court_deposed
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {all: [{kills: {group: 131}}, {kills: {group: 132}}, {kills: {group: 133}}]}
+    opens: [door:great, door:screen]
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: duel
+          value: 0
+      - add:
+          var:
+            map_var: stage
+          value: 1
+      - lights_off: [light:flare_1, light:flare_2, light:flare_3, light:flare_4]
+      - shake:
+          strength: 0.4
+          seconds: 1
+      - set:
+          var:
+            map_var: deposed
+          value: 1
+      - shake:
+          strength: 0.6
+          seconds: 1.2
+      - text: "The court is empty. Behind the thrones, the treasury opens."
+    notes: V-W's kill hooks pay each lord's arms and complete Depose the Court (d12_cleared).
+  - id: evt:court_spent
+    preset: script
+    trigger: load
+    condition: {qbit: 120042}
+    opens: [door:great, door:screen]
+    effects:
+      - set:
+          var:
+            map_var: deposed
+          value: 1
+      - set:
+          var:
+            map_var: stage
+          value: 3
+      - set:
+          var:
+            map_var: lever_w
+          value: 1
+      - set:
+          var:
+            map_var: lever_e
+          value: 1
+  - id: evt:court_text
+    preset: script
+    source: plate:court
+    trigger: step
+    once: true
+    effects:
+      - text: A star of gilt bone is set in the mirror floor. Whoever stands on it challenges the court.
+  - id: evt:door_banquet
+    preset: door
+    source: door:banquet
+    title: Jaw door
+  - id: evt:door_chamberlain
+    preset: door
+    source: door:chamberlain
+    title: Jaw door
+  - id: evt:door_den
+    preset: door
+    source: door:den
+    title: Jaw door
+  - id: evt:door_guard
+    preset: door
+    source: door:guard
+    title: Jaw door
+  - id: evt:door_guard_stair
+    preset: door
+    source: door:guard_stair
+    title: Jaw door
+  - id: evt:door_gunroom
+    preset: door
+    source: door:gunroom
+    title: Chitin leaf
+  - id: evt:door_kitchen
+    preset: door
+    source: door:kitchen
+    title: Jaw door
+  - id: evt:door_oubliette_e
+    preset: door
+    source: door:oubliette_e
+    title: Jaw door
+  - id: evt:door_oubliette_w
+    preset: door
+    source: door:oubliette_w
+    title: Iris
+  - id: evt:door_seneschal
+    preset: door
+    source: door:seneschal
+    title: Jaw door
+  - id: evt:door_vault
+    preset: door
+    source: door:vault
+    title: Gilt-bone leaf
+  - id: evt:door_venom
+    preset: door
+    source: door:venom
+    title: Membrane leaf
+  - id: evt:doors
+    preset: door
+    source: door:great
+    title: The Great Doors
+    condition: {all: [{map_var: lever_w}, {map_var: lever_e}, {not: {map_var: duel}}]}
+    locked_text: "The Great Doors are bolted from within the palace. Two buttons draw the bolts, one in the Seneschal's Study and one in the Chamberlain's Office; and none turns while a lord fights."
+    action: open
+  - id: evt:doors_open
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {all: [{map_var: lever_w}, {map_var: lever_e}]}
+    opens: [door:great]
+    once: true
+    effects:
+      - text: "The Great Doors of the court swing open. Three thrones wait on the dais, and none is empty for long."
+  - id: evt:exit
+    preset: exit
+    source: exit:door
+    title: Vharakesh
+  - id: evt:lever_e
+    preset: switch
+    source: switch:court_e
+    title: Bolt button
+    once: true
+    sets: {map_var: lever_e}
+    effects:
+      - lua: |-
+          if IsAtLeast(MapVar("lever_w"), 1) and IsAtLeast(MapVar("lever_e"), 1) then
+              evt.StatusText("Far off, a bolt of the Great Doors draws back. (2 of 2)")
+          else
+              evt.StatusText("Far off, a bolt of the Great Doors draws back. (1 of 2)")
+          end
+  - id: evt:lever_w
+    preset: switch
+    source: switch:court_w
+    title: Bolt button
+    once: true
+    sets: {map_var: lever_w}
+    effects:
+      - lua: |-
+          if IsAtLeast(MapVar("lever_w"), 1) and IsAtLeast(MapVar("lever_e"), 1) then
+              evt.StatusText("Far off, a bolt of the Great Doors draws back. (2 of 2)")
+          else
+              evt.StatusText("Far off, a bolt of the Great Doors draws back. (1 of 2)")
+          end
+  - id: evt:lord_1_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 131}}
+    opens: [door:great]
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: duel
+          value: 0
+      - add:
+          var:
+            map_var: stage
+          value: 1
+      - lights_off: [light:flare_1, light:flare_2, light:flare_3, light:flare_4]
+      - shake:
+          strength: 0.4
+          seconds: 1
+      - text: "Lady Ssekh falls. The doors of the court grind open; two thrones are left."
+  - id: evt:lord_2_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 132}}
+    opens: [door:great]
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: duel
+          value: 0
+      - add:
+          var:
+            map_var: stage
+          value: 1
+      - lights_off: [light:flare_1, light:flare_2, light:flare_3, light:flare_4]
+      - shake:
+          strength: 0.4
+          seconds: 1
+      - text: "Lord Mraal falls like a felled tower. The doors grind open; one throne is left."
+  - id: evt:pit_wake
+    preset: script
+    source: plate:ledge
+    trigger: step
+    once: true
+    effects:
+      - text: Chains rattle in the pit below. Lord Mraal's beasts lift their heads.
+  - id: evt:portico_door
+    preset: door
+    source: door:portico
+    title: Horn doors
+  - id: evt:treasury
+    preset: door
+    source: door:screen
+    title: Horn screen
+    condition: {map_var: deposed}
+    locked_text: A screen of horn behind the thrones. It does not move while the court sits.
+    action: open

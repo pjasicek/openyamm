@@ -1,0 +1,9 @@
+Asset: a flat repeating surface albedo texture for Might and Magic VI-VIII (a 1990s first-person fantasy RPG), in the remaster's high-resolution art.
+The reference images are finished textures of the same place in the game: the Derelict, a crashed starship of the Ancients in Might and Magic VI-VIII (pale grey-white alloy panels, recessed seams, cold blue emergency lights, the Ancients' clean geometric sci-fi), and painted concept views of the same ship being overgrown by red Kreegan flesh.
+Paint the new texture as if by the same artists for the same set: the same palette, saturation and contrast, the same
+scale of detail (one texel is about one centimetre), the same hand-painted, slightly stylised realism (painted, not a
+photograph), the same soft even lighting. Flat orthographic front view, even diffuse light, no perspective, no
+vignette, no baked highlights, glare or cast shadows, no watermark or signature.
+Composition: a seamless repeating texture that fills the whole 1536x1024 (landscape) canvas edge to edge, features spread
+evenly with nothing centred, no border, no frame, no darker or lighter edges. A horizontal trim band four times as wide as tall for the Ancient ship: a pale grey alloy rail with a recessed channel along its middle holding a thin continuous strip of cold blue light (#a9d6ff), small bevelled brackets at regular intervals, clean and geometric. Continues seamlessly left and right.
+Correction for this attempt: The band fills the whole canvas from the top edge to the bottom edge: the canvas is only the band itself, stretched wide, nothing above or below it, no wall, no empty space.

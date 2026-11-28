@@ -1,0 +1,147 @@
+# Written by maps/cinder/tools/gen_playtests.py from gen.py and heights.json; do not edit.
+id: hesper.cinder.combat
+title: 'Cinder Reach: Beachhead, a pod, a vent, a meteor drop, Ashjaw at night'
+world: mm6
+mode: faithful
+steps:
+- new_game_flow:
+    start_map: hh_cinder.odm
+- setup_shortcut:
+    kind: immortal
+    value: true
+- advance_runtime:
+    seconds: 1.0
+- assert:
+    map: hh_cinder.odm
+- assert:
+    party_position:
+      x: 11776
+      y: -512
+      radius: 256
+- console:
+    line: actor remaining
+    expect_contains: hh_cinder.odm
+- assert:
+    actor_count:
+      min: 100
+- note: 'Beachhead: the picket on the mesa is hostile; killing it completes the Directive (QBit 120001)'
+- play_lua:
+    source: if qbit(120001) then error('Beachhead set before the fight') end
+- damage_actor:
+    actor_index: 0
+    amount: 100000
+- damage_actor:
+    actor_index: 1
+    amount: 100000
+- damage_actor:
+    actor_index: 2
+    amount: 100000
+- damage_actor:
+    actor_index: 3
+    amount: 100000
+- damage_actor:
+    actor_index: 4
+    amount: 100000
+- damage_actor:
+    actor_index: 5
+    amount: 100000
+- damage_actor:
+    actor_index: 6
+    amount: 100000
+- damage_actor:
+    actor_index: 7
+    amount: 100000
+- advance_runtime:
+    seconds: 1.0
+- play_lua:
+    source: if not qbit(120001) then error('Beachhead not complete after the mesa') end
+- note: The crater pod hatches a pair. Killing the pod permanently stops this brood.
+- set_pose:
+    map: hh_cinder.odm
+    x: -5120
+    y: 2304
+    z: 1312
+    yaw: 0.0
+    pitch: 0.0
+- advance_runtime:
+    seconds: 42
+- lua_event:
+    source: assert(not evt.CheckMonstersKilled(1, 61, 0, true), "unexpected living actors in group 61")
+- damage_actor:
+    actor_index: 8
+    amount: 100000
+- advance_runtime:
+    seconds: 1
+- assert:
+    qbit_set:
+    - 120101
+- clear_hostiles:
+    radius: 3000
+    min: 2
+- advance_runtime:
+    seconds: 42
+- lua_event:
+    source: assert(evt.CheckMonstersKilled(1, 61, 0, true), "unexpected living actors in group 61")
+- note: 'Imp vent 3 on the south crack: a swarm when the party comes close'
+- set_pose:
+    map: hh_cinder.odm
+    x: 2304
+    y: 3840
+    z: 992
+    yaw: 0.0
+    pitch: 0.0
+- advance_runtime:
+    seconds: 5
+- lua_event:
+    source: assert(not evt.CheckMonstersKilled(1, 53, 0, true), "unexpected living actors in group 53")
+- clear_hostiles:
+    radius: 3000
+    min: 6
+- lua_event:
+    source: assert(evt.CheckMonstersKilled(1, 53, 0, true), "unexpected living actors in group 53")
+- advance_runtime:
+    seconds: 5
+- lua_event:
+    source: assert(not evt.CheckMonstersKilled(1, 53, 0, true), "unexpected living actors in group 53")
+- note: 'A meteor drop within 150 s: a squad at a site 1400-5000 from the party'
+- set_pose:
+    map: hh_cinder.odm
+    x: 0
+    y: -5120
+    z: 416
+    yaw: 4.7124
+    pitch: 0.0
+- clear_hostiles:
+    radius: 8000
+- advance_runtime:
+    seconds: 155.0
+- lua_event:
+    source: assert(not evt.CheckMonstersKilled(1, 71, 0, true), "unexpected living actors in group 71")
+- clear_hostiles:
+    radius: 6000
+    min: 3
+- note: A night arrival exposes Ashjaw. Its named kill completes the Marked directive.
+- assert:
+    actor_visible:
+      actor_index: 32
+      name: Ashjaw
+      hidden: true
+- console:
+    line: time set 21:05
+- load_map:
+    map: hh_cinder.odm
+- advance_runtime:
+    seconds: 0.5
+- assert:
+    actor_visible:
+      actor_index: 32
+      name: Ashjaw
+      hidden: false
+- damage_actor:
+    actor_index: 32
+    amount: 100000
+- advance_runtime:
+    seconds: 1
+- assert:
+    qbit_set:
+    - 120023

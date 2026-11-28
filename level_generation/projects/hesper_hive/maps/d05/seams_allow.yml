@@ -1,0 +1,325 @@
+# Seams this map keeps on purpose (tests/seams_blv.py, lane KT). Entries with a class were written by
+# output/hesper_hive/KTdev/allow.py from the judged spot classes; `at` lists the reported corners.
+- room: room:altar
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [575, 4560, 608]
+  - [-575, 4816, 608]
+  - [-575, 4576, 608]
+  - [575, 4800, 608]
+  - [559, 4576, 390]
+  - [-559, 4600, 390]
+  - [559, 4776, 390]
+  - [-559, 4800, 390]
+- room: room:amb_w
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-1056, -1344, 128]
+- room: room:archive
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [2176, 9266, 64]
+  - [1920, 9074, 64]
+- room: room:archive
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-224, 8850, 504]
+- room: room:bell
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [3125, -1440, 32]
+  - [3211, -1440, 64]
+  - [3296, -1440, 96]
+  - [3381, -1440, 128]
+  - [3467, -1440, 160]
+  - [3552, -1440, 192]
+  - [3637, -1440, 224]
+  - [3723, -1440, 256]
+  - [3808, -1440, 288]
+  - [3893, -1440, 320]
+  - [3979, -1440, 352]
+- room: room:black_pool
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups; lane FN: the kerb now 24 high)'
+  at:
+  - [-5177, 4873, -744]
+  - [-5261, 4725, -744]
+  - [-5261, 4555, -744]
+  - [-5177, 4407, -744]
+  - [-5029, 4323, -744]
+  - [-4859, 4323, -744]
+  - [-4785, 4365, -744]
+  - [-4867, 4355, -744]
+  - [-5021, 4355, -744]
+  - [-5153, 4431, -744]
+  - [-5229, 4563, -744]
+  - [-5229, 4717, -744]
+  - [-5153, 4849, -744]
+  - [-5087, 4887, -744]
+  - [-4627, 4555, -744]
+  - [-4627, 4725, -744]
+  - [-4711, 4873, -744]
+  - [-4859, 4957, -744]
+  - [-5029, 4957, -744]
+  - [-4867, 4925, -744]
+  - [-4735, 4849, -744]
+  - [-4659, 4717, -744]
+  - [-4659, 4563, -744]
+  - [-4735, 4431, -744]
+- room: room:bone_pit
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [-3104, 4120, -1120]
+  - [-3072, 4120, -1088]
+  - [-3104, 3960, -1088]
+  - [-3040, 4120, -1056]
+  - [-3072, 3960, -1056]
+  - [-3008, 4120, -1024]
+  - [-3040, 3960, -1024]
+  - [-2976, 4120, -992]
+  - [-3008, 3960, -992]
+  - [-2944, 4120, -960]
+  - [-2976, 3960, -960]
+  - [-2912, 4120, -928]
+  - [-2944, 3960, -928]
+  - [-2880, 4120, -896]
+  - [-2912, 3960, -896]
+  - [-2848, 4120, -864]
+  - [-2880, 3960, -864]
+  - [-2816, 4120, -832]
+  - [-2848, 3960, -832]
+  - [-2784, 4120, -800]
+  - [-2816, 3960, -800]
+  - [-2784, 3960, -768]
+- room: room:bone_stair
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-1472, 6720, -736]
+  - [-1472, 6987, -512]
+  - [-1472, 7285, -256]
+  - [-1984, 7285, -224]
+  - [-1984, 6987, -480]
+  - [-1984, 6688, -736]
+- room: room:cat_n
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [-2848, 6664, -768]
+  - [-2848, 6680, -544]
+- room: room:charnel
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-1440, 4824, 204]
+  - [-1440, 5188, -48]
+  - [-1440, 5500, -264]
+  - [-1440, 6176, -732]
+  - [-1824, 6144, -732]
+  - [-1824, 5500, -300]
+  - [-1824, 5188, -84]
+  - [-1824, 4876, 132]
+- room: room:court
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [4445, 5347, 24]
+  - [4445, 5213, 24]
+  - [4541, 5117, 24]
+  - [4675, 5117, 24]
+  - [4771, 5213, 24]
+  - [4771, 5347, 24]
+  - [4675, 5443, 24]
+  - [4541, 5443, 24]
+- room: room:greed
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [7456, 4896, 32]
+  - [7456, 5536, 32]
+  - [7104, 5536, 32]
+  - [7104, 4896, 32]
+  - [7456, 4960, 64]
+  - [7456, 5472, 64]
+  - [7168, 5472, 64]
+  - [7168, 4960, 64]
+- room: room:hunger
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [-4177, 4713, -736]
+  - [-4177, 4567, -736]
+  - [-4073, 4463, -736]
+  - [-3927, 4463, -736]
+  - [-3823, 4567, -736]
+  - [-3823, 4713, -736]
+  - [-3927, 4817, -736]
+  - [-4073, 4817, -736]
+- room: room:hunger
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-4160, 3104, -592]
+- room: room:nave
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [-138, 439, 1132]
+  - [-284, 521, 1016]
+  - [138, 521, 1132]
+  - [284, 439, 1016]
+  - [-138, 1303, 1132]
+  - [-284, 1385, 1016]
+  - [138, 1385, 1132]
+  - [284, 1303, 1016]
+  - [-138, 2167, 1132]
+  - [-284, 2249, 1016]
+  - [138, 2249, 1132]
+  - [284, 2167, 1016]
+  - [-138, 3031, 1132]
+  - [-284, 3113, 1016]
+  - [138, 3113, 1132]
+  - [284, 3031, 1016]
+- room: room:pride
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [5056, 928, 416]
+  - [5056, 1280, 416]
+  - [4416, 1280, 416]
+  - [4416, 928, 416]
+  - [4992, 1280, 448]
+  - [4480, 992, 448]
+- room: room:pride_gallery
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [1856, 810, 512]
+- room: room:sanctum
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [-384, 8559, 8]
+  - [-384, 8241, 8]
+  - [-159, 8016, 8]
+  - [159, 8016, 8]
+  - [384, 8241, 8]
+  - [384, 8559, 8]
+  - [159, 8784, 8]
+  - [-159, 8784, 8]
+  - [-296, 8522, 40]
+  - [-296, 8278, 40]
+  - [-122, 8104, 40]
+  - [122, 8104, 40]
+  - [296, 8278, 40]
+  - [296, 8522, 40]
+  - [122, 8696, 40]
+  - [-122, 8696, 40]
+  - [-237, 8498, 64]
+  - [-237, 8302, 64]
+  - [-98, 8163, 64]
+  - [98, 8163, 64]
+  - [237, 8302, 64]
+  - [237, 8498, 64]
+  - [98, 8637, 64]
+  - [-98, 8637, 64]
+- room: room:scorched
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-3248, 1066, 96]
+- room: room:trophy
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [5384, -992, 384]
+  - [5400, -992, 608]
+- room: room:way
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-112, 6008, 288]
+- room: room:wrath
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [-3536, 1184, 32]
+  - [-3536, 1536, 32]
+  - [-4176, 1536, 32]
+  - [-4176, 1184, 32]
+  - [-3600, 1248, 64]
+  - [-3600, 1536, 64]
+  - [-4112, 1536, 64]
+  - [-4112, 1248, 64]

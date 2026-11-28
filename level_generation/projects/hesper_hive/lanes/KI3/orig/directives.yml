@@ -1,0 +1,483 @@
+# Hesper Directives, the Lantern and the Web of Worlds entry (lane W). world/tools/build_world.py writes
+# data_tables/english/quests.txt (the journal lines), the Lantern's npc tables, data_tables/web_of_worlds.yml and
+# events/common/hesper_data.lua (the table hesper_common.lua reads) from this file. QBit numbers are written once, here.
+#
+# Concept: "A Directive completes the moment its condition is met, wherever you are. The Lantern says one line, the
+# journal entry closes, and the experience and item rewards are paid at once. Each Directive has one sentence of text
+# and one condition." Experience goes to every member (MM6-MM8 quest rewards).
+schema: hesper.directives.v1
+
+# Journal owner: empty is the journal's Shared tab (Hesper has no new-game card, so no tab of its own).
+owner: ''
+
+# QBits of the whole concept, reserved now so the Web of Worlds counters show the planet's totals (0 / 4 regions,
+# 0 / 14 dungeons, 0 / 18 directives). Slice 1 sets the ones its maps reach.
+qbits:
+  arrived: 120000          # the party has landed on Hesper once: the Lantern joined, Directives 1-6 open
+  pods_first: 120101       # Kreegfall pod N destroyed: 120100 + N (N = 1..12; lane K9, map 1 has twelve)
+  gate_beacon: 120050      # Beachhead: the Gate Mesa's ring lit (lane O's map shows it)
+  cinder_purged: 120051    # Burn the Pods: Cinder Reach (its beacon; no respawns)
+  creep_purged: 120052
+  brim_purged: 120053
+  crown_beacon: 120054     # Break the Crown: the shield falls
+  cleansed: 120060         # End the Brood: the planet cleansed
+  ward1: 120005            # Ward Heart I broken (= First Ward done)
+  ward2: 120070            # Ward Heart II broken (D07, the Ossuary; lane KD: no Directive yet, the Tyrant's shield)
+  armoury: 120004          # the Derelict's armoury reached (= Strip the Derelict done)
+  d01_cleared: 120031      # dungeons cleared: 120030 + dungeon number (d01-d14)
+  d02_cleared: 120032
+  d03_cleared: 120033
+  d04_cleared: 120034
+  d05_cleared: 120035
+  d06_cleared: 120036
+  d07_cleared: 120037
+  # Lane V-W (map 2, Vharakesh; lanes/V-W.md "Ids"):
+  d08_cleared: 120038
+  d09_cleared: 120039
+  d10_cleared: 120040
+  d11_cleared: 120041      # also stops the Demon Gate's surges on Vharakesh
+  d12_cleared: 120042
+  d13_cleared: 120043      # the reactor dies: the Descent opens
+  d14_cleared: 120044
+  ward3: 120071            # Ward Heart III broken (D10): Ground the Storm; the storm ends (H-70)
+  gap_open: 120055         # Break the Gap Fort (Kreegfall): the jaw gate of the Brimstone Gap opens
+  vharakesh_arrived: 120056   # the first landing on Vharakesh: Web beacon 3 (the Gap mouth) lit
+  crown_purged: 120057     # Annihilate Hornholt: the Crown purged (Regions purged counter)
+  ssekh_dead: 120045       # the court's three lords (Depose the Court when all three are set)
+  mraal_dead: 120046
+  xith_dead: 120047
+  hierarch_dead: 120048
+  hearts_first: 120121     # Hornholt's brood heart N destroyed: 120120 + N (N = 1..6)
+  shelf_pods_first: 120131 # Vharakesh pod N destroyed: 120130 + N (N = 1..8)
+
+# Lane O gives the Gate Mesa's Kreegan this monster group; the first kill that leaves none of it alive completes
+# Beachhead (hesper_common.lua), so the map needs no wiring of its own (Hesper.mesaCleared() also does it).
+beachhead_group: 1
+pods_first_group: 21
+# The map whose pods Burn the Pods counts and whose Gate Mesa Beachhead clears (maps.yml key; lane K9: Kreegfall
+# replaces Cinder Reach, DECISIONS H-45).
+pods_map: kreegfall
+
+# Event ids of hesper_common.lua's hooks (uint16; clear of the studio's map events and the Lantern topics).
+events:
+  on_load: 64101
+  on_leave: 64103
+  monster_killed: 64102
+  meteor_tick: 64110       # lane K10: the meteor clock (hesper_common.lua)
+  harvester_graft: [64121, 64122]   # lane K10: the Sin-Harvester's grafts (world/behaviors/sin_harvester.lua)
+  bloat_burst: [64131, 64132, 64133, 64134]   # lane K10: Bile Bloat A, B, C, The Swollen (bile_bloat.lua)
+  # Lane V-W: map-2 hooks (hesper_crown.lua). forge_heal: the Forgemaster's behaviour asks for its columns' heal;
+  # hierarch_falter, queen_phase [2, 3]: the bosses' phase cues; the Lantern's fifth topic is 50005.
+  forge_heal: 64141
+  hierarch_falter: 64142
+  queen_phase: [64143, 64144]
+  matriarch_scream: 64145
+  matriarch_hop: 64146
+  matriarch_breath: 64147
+
+directives:
+  - key: beachhead
+    sound: hh_lantern_beachhead
+    name: Beachhead
+    done: 120001
+    journal: 120201
+    text: "Beachhead: kill every Kreegan on the Gate Mesa."
+    when: {group_killed: 1, map: hh_kreegfall.odm}
+    experience: 50000
+    sets: [120050]
+    lantern: "Gate secured. Kreegan signatures: four regions, one brood. Nearest target: the crucible under the crater."
+    hint: The Gate Mesa, where the party landed.
+  - key: crucible
+    sound: hh_lantern_crucible
+    name: Douse the Crucible
+    done: 120002
+    journal: 120202
+    text: "Douse the Crucible: kill the Crucible Mother in the Imp Crucible."
+    when: {killed: [crucible_mother]}
+    experience: 100000
+    items: [crucible_ember, crucible_ember, crucible_ember, crucible_ember]
+    sets: [120031]
+    lantern: "The Crucible Mother is dead and her vents are cold. Four embers survived her. Use them."
+    hint: The Imp Crucible is the chimney in Ashgate, the war camp in the middle of Kreegfall.
+  - key: kennels
+    sound: hh_lantern_kennels
+    name: Empty the Kennels
+    done: 120003
+    journal: 120203
+    text: "Empty the Kennels: kill Three-Jaws, the alpha of the Kennels."
+    when: {killed: [three_jaws]}
+    experience: 100000
+    items: [collar_of_three_jaws]
+    sets: [120032]
+    lantern: "Three-Jaws is down. The packs on the roads have lost their alpha."
+    hint: The Kennels stand inside Ashgate's tusk palisade.
+  - key: derelict
+    sound: hh_lantern_derelict
+    name: Strip the Derelict
+    done: 120004
+    journal: 120204
+    text: "Strip the Derelict: reach the armoury of the Ancient ship on the ridge."
+    when: {called: armoury}
+    experience: 100000
+    items: [866]
+    lantern: "An Ancient armoury, mostly intact. Take the blaster. Its cell still holds."
+    hint: The Derelict hangs over the lip of the Rift, east of Ashgate.
+  - key: ward1
+    sound: hh_lantern_ward1
+    name: First Ward
+    done: 120005
+    journal: 120205
+    text: "First Ward: break the Ward Heart in the Hall of Sins."
+    when: {called: ward 1}
+    experience: 150000
+    lantern: "Ward Heart I is broken. Two wards still hold the Crown's shield."
+    hint: The Hall of Sins is the temple with the red beam, north of Ashgate.
+  - key: pods
+    sound: hh_lantern_pods
+    name: "Burn the Pods: Kreegfall"
+    done: 120006
+    journal: 120206
+    text: "Burn the Pods: destroy all twelve spawning pods in Kreegfall, six in each half."
+    when: {pods: all}
+    experience: 100000
+    sets: [120051]
+    lantern: "Last pod burned. Kreegfall is purged and nothing new will hatch here."
+    hint: The pods grow on the ash plain and in the Creepmire, six in each.
+  # Lane K9 (design.py MAP directives): Ashgate's defenders (Kreegfall monster group 43) and its four brood tents;
+  # the map's Lua calls Hesper.complete("raze") once both are gone; the camp's ichor stores and the Well of Fury open.
+  - key: raze
+    name: Raze Ashgate
+    done: 120007
+    journal: 120207
+    text: "Raze Ashgate: kill every defender of the war camp and burn its four brood tents."
+    when: {called: raze}
+    experience: 150000
+    lantern: "Ashgate burns. Its stores are open, and the Well of Fury in its square is yours."
+    hint: Ashgate is the walled war camp in the middle of the lowlands. Burn the tents by hand.
+  # Lane K10 for lane KD's dungeons (design.py MAP directives): D04, D06 and D07.
+  - key: clutch
+    name: Crack the Clutch
+    done: 120008
+    journal: 120208
+    text: "Crack the Clutch: kill the Brood Mother in the Spawning Pits."
+    when: {killed: [brood_mother]}
+    experience: 150000
+    sets: [120034]
+    lantern: "The Brood Mother is dead. Her clutch will not hatch again."
+    hint: The Spawning Pits lie below the Clutch Fields in the north-east.
+  - key: gullet
+    name: Cut out the Gullet
+    done: 120009
+    journal: 120209
+    text: "Cut out the Gullet: kill the Gullet Maw in the living throat of the Rib Forest."
+    when: {killed: [gullet_maw]}
+    experience: 150000
+    sets: [120036]
+    lantern: "The Gullet Maw is dead. The throat has stopped breathing."
+    hint: Cut its four ganglia first; while one lives, the Maw's ward holds.
+  - key: ward2
+    name: Second Ward
+    done: 120010
+    journal: 120210
+    text: "Second Ward: break the Ward Heart in the Ossuary of the Eaten."
+    when: {called: ward 2}
+    experience: 200000
+    sets: [120070]
+    lantern: "Ward Heart II is broken. One ward still holds the Crown's shield."
+    hint: The Ossuary lies in the Leviathan fossil's skull, on the Creep Ridge.
+  - key: tyrant
+    name: The Ossuary Tyrant
+    done: 120011
+    journal: 120211
+    text: "The Ossuary Tyrant: kill the Pit Lord who keeps the Ossuary."
+    when: {killed: [ossuary_tyrant]}
+    experience: 150000
+    sets: [120037]
+    lantern: "The Ossuary Tyrant has fallen. The bone halls are quiet."
+    hint: His ward falls with the Ward Heart.
+  - key: ashjaw
+    sound: hh_lantern_ashjaw
+    name: "Marked: Ashjaw"
+    optional: true
+    done: 120023
+    journal: 120223
+    text: "Marked: Ashjaw, an alpha hound, hunts Glassfall at night. Kill it."
+    when: {killed: [ashjaw]}
+    experience: 50000
+    items: [ashjaw_fang]
+    lantern: "Ashjaw is dead. The nights in Glassfall will be quieter."
+    hint: Ashjaw hunts the black glass forest after dark.
+  # --- Map 1's way on, and map 2 (lane V-W; concept/map2/design.py DIRECTIVES; lanes/V-W.md "Ids"). Main Directives
+  # 120012-120020 and 120026-120028, optional 120024-120025; journal lines 120200 + the done bit's last two digits.
+  - key: gapfort
+    sound: hh_lantern_gap
+    name: Break the Gap Fort
+    done: 120019
+    journal: 120219
+    text: "Break the Gap Fort: kill the garrison of the fort that holds the Brimstone Gap."
+    # The fort's garrison is the Hesper monsters inside the fort's box (design cells 118-134 x 26-40; no group in
+    # Kreegfall's build, so no map rebuild is needed): none alive there and at least one dead.
+    when: {area_cleared: [19456, 20480, 27648, 27648], map: hh_kreegfall.odm}
+    experience: 150000
+    sets: [120055]
+    lantern: "The Gap fort is broken. The jaw gate opens on the Brimstone Shelf."
+    hint: The Gap fort holds the canyon in Kreegfall's north-east corner.
+  - key: guns
+    name: Silence the Guns
+    done: 120012
+    journal: 120212
+    text: "Silence the Guns: destroy the six siege turrets on the gun ridges."
+    when: {group_killed: 60, map: hh_vharakesh.odm}
+    experience: 150000
+    lantern: "The gun ridges are silent. The road to the Crown is open to walk."
+    hint: The gun ridges are the caldera's south rim, over the road from the Shelf.
+  - key: shelf_pods
+    name: "Burn the Pods: the Shelf"
+    done: 120013
+    journal: 120213
+    text: "Burn the Pods: destroy the eight spawning pods on the Brimstone Shelf."
+    when: {pods: shelf}
+    experience: 150000
+    sets: [120053]
+    lantern: "Last pod on the Shelf burned. The Brimstone Shelf is purged."
+    hint: The pods grow across the Shelf, from the Gap mouth to the coast.
+  - key: ruins
+    name: Purge the Ruins
+    done: 120014
+    journal: 120214
+    text: "Purge the Ruins: destroy the Ruin Warden in the Ruins of the Eaten."
+    when: {killed: [ruin_warden]}
+    experience: 200000
+    lantern: "The Warden's core is cold. The Archive spire's vault answers it, and so do I: Grandmaster grafts are within reach."
+    hint: The Ruins of the Eaten stand east of the arrival; the Warden keeps the Archive spire.
+  - key: forge
+    sound: hh_lantern_forge
+    name: Bank the Forge
+    done: 120015
+    journal: 120215
+    text: "Bank the Forge: kill the Forgemaster in the Hellforge."
+    when: {killed: [forgemaster]}
+    experience: 250000
+    items: [forge_maul]
+    sets: [120038]
+    lantern: "The Forgemaster is dead and his columns are dark. The Hellforge is cold."
+    hint: The Hellforge is on the west cliff. Every living capacitor column heals him.
+  - key: matriarch
+    sound: hh_lantern_matriarch
+    name: Slay the Matriarch
+    optional: true
+    done: 120024
+    journal: 120224
+    text: "Slay the Matriarch: kill the Cinder Matriarch in the Hellwyrm Roost."
+    when: {killed: [cinder_matriarch]}
+    experience: 250000
+    items: [matriarch_heartscale]
+    sets: [120039]
+    lantern: "The Cinder Matriarch is dead. Her whelps will not fly over the Shelf again."
+    hint: The Roost's mouth is in the Wyrm cliffs under the Ashen Heights.
+  - key: ward3
+    sound: hh_lantern_ward3
+    name: Ground the Storm
+    done: 120016
+    journal: 120216
+    text: "Ground the Storm: break the Ward Heart on the Storm Spire."
+    when: {called: ward 3}
+    experience: 300000
+    sets: [120071]
+    lantern: "Ward Heart III is broken. The storm is breaking with it."
+    hint: The Storm Spire stands in the Burning Sea at the end of the rib causeway.
+  - key: crown
+    sound: hh_lantern_crown
+    name: Break the Crown
+    done: 120017
+    journal: 120217
+    text: "Break the Crown: break all three Ward Hearts; the Crown's shield falls."
+    when: {called: crown}
+    experience: 300000
+    sets: [120054]
+    lantern: "All three wards are down. The Crown's shield is falling, and Hornholt is mustering."
+    hint: Ward I in the Hall of Sins, Ward II in the Ossuary, Ward III on the Storm Spire.
+  - key: gate
+    sound: hh_lantern_gate
+    name: Shut the Gate
+    done: 120018
+    journal: 120218
+    text: "Shut the Gate: kill the Gatekeeper of the Demon Gate."
+    when: {killed: [gatekeeper]}
+    experience: 300000
+    items: [gatekeeper_gorget]
+    sets: [120041]
+    lantern: "The Demon Gate is shut. Nothing more comes through."
+    hint: The Demon Gate's yard is inside the caldera, on its west side.
+  - key: court
+    sound: hh_lantern_court
+    name: Depose the Court
+    done: 120020
+    journal: 120220
+    text: "Depose the Court: kill Lady Ssekh, Lord Mraal and Lord Xith in the Forsaken Palace."
+    when: {bits: [120045, 120046, 120047]}
+    experience: 300000
+    sets: [120042]
+    lantern: "The court is deposed. The Forsaken Palace has no masters left."
+    hint: The Forsaken Palace is on the caldera's north rim.
+  - key: hornholt
+    sound: hh_lantern_hornholt
+    name: Annihilate Hornholt
+    done: 120026
+    journal: 120226
+    text: "Annihilate Hornholt: kill every defender of the hive city and its six brood hearts."
+    when: {called: hornholt}
+    experience: 400000
+    sets: [120057]
+    lantern: "Hornholt burns. Its treasury is open, and the Hive Nectar in its square is yours."
+    hint: Hornholt rings the crater inside the Crown.
+  - key: ship
+    sound: hh_lantern_ship
+    name: Kill the Ship
+    done: 120027
+    journal: 120227
+    text: "Kill the Ship: destroy the Hive-Ship's reactor."
+    when: {called: ship}
+    experience: 400000
+    sets: [120043]
+    lantern: "The reactor is dead. The Descent is open."
+    hint: The Hierarch guards the reactor at the ship's heart; his conduits are spread over its decks.
+  - key: brood
+    sound: hh_lantern_brood
+    name: End the Brood
+    done: 120028
+    journal: 120228
+    text: "End the Brood: kill the Hive Queen in the Brood Throne."
+    when: {called: brood}
+    experience: 500000
+    items: [queens_eye]
+    sets: [120060, 120044]
+    lantern: "Directive complete. The hive is silent. Hesper is yours to walk."
+    hint: The Brood Throne lies below the crater, down the Descent.
+  - key: vreth
+    name: "Marked: Huntmaster Vreth"
+    optional: true
+    done: 120025
+    journal: 120225
+    text: "Marked: Huntmaster Vreth waits in the Blooding Ring. Kill him."
+    when: {killed: [vreth]}
+    experience: 150000
+    items: [vreth_hookblade]
+    lantern: "Huntmaster Vreth is dead. The Blooding Ring is empty."
+    hint: The Blooding Ring is in Hornholt's west quarter.
+
+# Kills that are not a Directive's condition but mark a dungeon cleared and pay the boss's relic.
+kills:
+  - monster: custodian
+    sound: hh_lantern_custodian
+    sets: [120033]
+    items: [867]
+    lantern: "The Custodian has stopped. Its rifle still holds a charge."
+  # DECISIONS H-57: d05_cleared (120035) is set by the Sin-Harvester's kill (lane KD, the Hall's L); the High Pyre's
+  # entry keeps only the crown. Nothing reads 120035 as "Ward I is down": that is ward1 (120005), Hesper.wardDown(1)
+  # in hesper_common.lua.
+  - monster: high_pyre
+    sound: hh_lantern_high_pyre
+    items: [pyre_crown]
+    lantern: "The High Pyre is ash. Take his crown."
+  - monster: sin_harvester
+    sets: [120035]
+    lantern: "The Sin-Harvester is dead. His Archive stands open."
+  # Lane V-W (map 2).
+  - monster: conductor
+    sets: [120040]
+    items: [storm_coil]
+    lantern: "The Conductor is dead. His coil is still warm."
+  - monster: ssekh
+    sets: [120045]
+    items: [ssekh_fang]
+    lantern: "Lady Ssekh is dead."
+  - monster: mraal
+    sets: [120046]
+    items: [mraal_cleaver]
+    lantern: "Lord Mraal is dead."
+  - monster: xith
+    sets: [120047]
+    items: [xith_rifle]
+    lantern: "Lord Xith is dead."
+  - monster: hierarch
+    sets: [120048]
+    items: [hierarch_regalia]
+    lantern: "The Hierarch is dead. His reactor's cage is open: break the core."
+
+lantern:
+  npc: 6001
+  name: The Lantern
+  portrait: 6001
+  greeting: "The Lantern hums. \"Directives stand. Ask.\""
+  topics:
+    # The texts below show only where the live text (hesper_common.lua) is not loaded: off Hesper.
+    - {id: 50001, title: Directives, text: "The Lantern dims. \"Directives are issued on Hesper.\""}
+    - {id: 50002, title: Planet status, text: "The Lantern dims. \"Planet status is read on Hesper.\""}
+    - {id: 50003, title: Signal, text: "A second signal answers on the web. It is too faint to follow."}
+    - {id: 50004, title: Implants, text: "The Lantern dims. \"Grafts are read on Hesper.\""}
+    # Lane V-W: the fifth and last topic (the engine shows five): the Crown, its wards, Hornholt and the Descent.
+    - {id: 50005, title: The Crown, text: "The Lantern dims. \"The Crown is read on Hesper.\""}
+  arrival_sound: hh_lantern_arrival
+  lines:
+    arrival: "Lantern online. This world is a Kreegan hive. Directives follow; each one pays the moment it is done."
+    pod: "Pod destroyed. {count} of 12."
+    shelf_pod: "Pod destroyed. {count} of 8 on the Shelf."
+    vharakesh_arrival: "The Brimstone Shelf. The red dome on the horizon is the Crown: three wards hold it. A gate beacon wakes here."
+
+regions:
+  - {key: cinder, name: Kreegfall, purged: 120051, pods: 12}
+  - {key: creep, name: The Creepmire, purged: 120052, pods: 12}
+  - {key: brim, name: The Brimstone Shelf, purged: 120053, pods: 8}
+  - {key: crown, name: The Crown, purged: 120057, pods: 0}
+
+# Lane E's Web of Worlds table (lanes/E.md "Interfaces"), written as data_tables/web_of_worlds.yml.
+web_of_worlds:
+  unlock_qbits: [784, 783, 228]
+  first_open: {qbit: 120061, message: "Gate network online. An active thread leads to Hesper.", sound: hh_lantern_wake}
+  locked_hint: "The gate web is silent. Finish the campaign of Enroth, Antagarich or Jadame to wake it."
+  open_hint: "Travel between worlds through the Ancients' gates."
+  known_worlds:
+    - {name: Enroth, subtitle: "Enroth · Antagarich · Jadame", position: [130, 280], radius: 13,
+       continents: [TPEnroth, Antagrich, townport]}
+    - {name: Xeen, subtitle: "Cloudside · Darkside", position: [75, 195], radius: 9,
+       continents: [TPCloudside, TPDarkside]}
+    - {name: Chedian, position: [90, 365], radius: 9, continents: [TPChedian]}
+  planets:
+    - key: hesper
+      world: hesper
+      name: Hesper
+      epithet: A Kreegan hive world
+      cleared_epithet: A dead hive world
+      status: INFESTED
+      cleared_status: CLEANSED
+      icon: hh_web_planet_hesper
+      cleared_icon: hh_web_planet_hesper_cleansed
+      position: [275, 195]
+      radius: 20
+      thread_from: Enroth
+      threat: 4
+      cleared_qbit: 120060
+      counters:
+        - {label: Regions purged, qbits: [120051, 120052, 120053, 120057]}
+        - {label: Dungeons cleared, qbits: [120031, 120032, 120033, 120034, 120035, 120036, 120037, 120038, 120039,
+                                            120040, 120041, 120042, 120043, 120044]}
+        - {label: Directives, qbits: [120001, 120002, 120003, 120004, 120005, 120006, 120007, 120008, 120009,
+                                      120010, 120011, 120012, 120013, 120014, 120015, 120016, 120017, 120018,
+                                      120019, 120020, 120026, 120027, 120028]}
+      purge_qbits: []
+      beacons:
+        - {name: "Gate Mesa · Kreegfall", travel: "the Gate Mesa, Kreegfall", map: hh_kreegfall.odm, lit_qbit: 0}
+        # Lane K9: the Creep beacon on Kreegfall, lit by clearing the creep round its pylon (map group 44).
+        - {name: "Creep beacon · Kreegfall", travel: "the Creep beacon, Kreegfall", map: hh_kreegfall.odm,
+           position: [13312, 6144, 968], lit_qbit: 120052}
+        # Lane V-W: beacon 3 at the Gap mouth (lit by the first landing on Vharakesh), beacon 4 inside the Crown's
+        # south pass (lit when the shield falls). Positions from the design grid until lane V-O publishes them.
+        - {name: "Gap mouth · Vharakesh", travel: "the Gap mouth, Vharakesh", map: hh_vharakesh.odm,
+           position: [-23552, -21504, 1408], lit_qbit: 120056}
+        - {name: "The Crown · Vharakesh", travel: "the Crown, Vharakesh", map: hh_vharakesh.odm,
+           position: [12032, -1280, 1584], lit_qbit: 120054}
+      signals:
+        - {name: Signal II, cleared_name: "Signal II · a frozen moon", icon: hh_web_planet_locked, position: [335, 325], radius: 8,
+           epithet: "A faint answer on the web",
+           message: "A faint answer from far out on the web, beyond any gate the Ancients built."}

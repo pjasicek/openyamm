@@ -1,0 +1,2 @@
+hh_hall_long.glb: {'tiled_rect': 57, 'tiled_free': 8, 'pictures': 1, 'trim_ends': 4}
+partial tiles / cut pictures: 0

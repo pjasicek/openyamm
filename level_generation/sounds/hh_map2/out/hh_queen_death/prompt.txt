@@ -1,0 +1,6 @@
+A colossal alien insect queen's death scream: a huge layered shriek that cracks and collapses into a long gurgling groan, chitin plates grinding as she slumps. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 3.5
+loop: false
+variants: 2

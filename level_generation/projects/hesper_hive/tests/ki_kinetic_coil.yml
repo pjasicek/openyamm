@@ -1,0 +1,33 @@
+# KI2 update (H-91): Implants 50 at Normal (no masteries), Kinetic Coil I at its 50-level share +55 % (the old +100 % cap is gone; stage II's +110 % is in ki2_effects.yml).
+# Lane KI: the wearer's arrows still hit an actor outdoors and indoors at a Kinetic Coil's speed (the projectiles'
+# collision, DECISIONS H-83/H-91). A tunnelling arrow would never hit; misses by the to-hit roll are allowed, hence the
+# low rate over twenty shots.
+id: hesper.ki_kinetic_coil
+title: Missiles at 1.55x their speed still hit, outdoors and indoors
+world: mm6
+mode: faithful
+tags: [hesper, ki]
+steps:
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Archer, class: Archer, level: 60, accuracy: 200,
+             skills: [{name: Implants, level: 50, mastery: 1}, {name: Bow, level: 10, mastery: 3}],
+             equipment: {}}
+  - grant_item: {item_id: 56, member_index: 0, equip: bow}
+  - grant_item: {item_id: 11412, member_index: 0}
+  - fit_implant: {item_id: 11412, member_index: 0, socket: spinal}
+  - lua_event:
+      world_common: true
+      source: |
+        local kills, stage = evt.ImplantKills(0, "spinal")
+        assert(stage == 1, "Kinetic Coil I: " .. kills .. " / " .. stage)
+  - set_pose: {map: hh_cinder.odm, x: 0, y: -8192, z: 416, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000, min: 0}
+  - spawn_actor: {monster_id: 10060, near_party: true}
+  - party_attack: {actor_index: last, member_index: 0, count: 20, min_hit_rate: 0.2}
+  - set_pose: {map: hh_d01.blv, x: 0, y: -150, z: 0, yaw: 90, pitch: 0}
+  - clear_hostiles: {radius: 6000, min: 0}
+  - spawn_actor: {monster_id: 10060, near_party: true}
+  - party_attack: {actor_index: last, member_index: 0, count: 20, min_hit_rate: 0.2}

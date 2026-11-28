@@ -1,0 +1,10 @@
+# Use --asset-root output/hesper_hive/root with Cinder Reach installed.
+id: hesper.weather_and_sky
+title: "Ash fall from a world's weather.yml"
+world: mm6
+mode: faithful
+tags: [hesper, weather]
+steps:
+  - new_game_flow:
+      start_map: hh_cinder.odm
+  - console: {line: "weather", expect_contains: "ash"}

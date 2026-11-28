@@ -1,0 +1,6 @@
+A heavy turret turns: a slow grinding servo, a creak of organic chitin and a click of a breech. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.4
+loop: false
+variants: 1

@@ -1,0 +1,6 @@
+Inside a derelict alloy spacecraft. A failing electrical bus hums in two pitches; a relay ticks, a cooling fan winds down, a wet membrane shifts against the hull. Continuous seamless environment loop. No music, no voices.
+
+kind: sfx
+duration: 15
+loop: true
+variants: 1

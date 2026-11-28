@@ -1,0 +1,19 @@
+# Vharakesh's music (H-101, lane MU): one looping track over the whole map, the old Hesper's "The Crown" (93012), on
+# the Shelf, at Hornholt before and after its muster is beaten (120057) and round the crater; the cleansed theme
+# (93011) everywhere once Hesper is cleansed (120060). Lane KE's `assert: {music_track}` (2026-11-26).
+id: hesper_hive.ke.vharakesh_music
+title: Vharakesh plays one track everywhere and the cleansed theme after QBit 120060
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow: {start_map: hh_vharakesh.odm}
+  - set_pose: {map: hh_vharakesh.odm, x: 11264, y: -4096, z: 4072, yaw_degrees: 90}
+  - assert: {music_track: 93012}
+  - set_pose: {map: hh_vharakesh.odm, x: 4000, y: 4000, z: 4072, yaw_degrees: 90}
+  - assert: {music_track: 93012}
+  - console: {line: qbit set 120057, expect_contains: 'true'}
+  - assert: {music_track: 93012}
+  - set_pose: {map: hh_vharakesh.odm, x: 11264, y: 22000, z: 4072, yaw_degrees: 90}
+  - assert: {music_track: 93012}
+  - console: {line: qbit set 120060, expect_contains: 'true'}
+  - assert: {music_track: 93011}

@@ -1,0 +1,6 @@
+A swollen alien egg sac spasms and spurts thick fluid with a wet squelch. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 0.8
+loop: false
+variants: 1

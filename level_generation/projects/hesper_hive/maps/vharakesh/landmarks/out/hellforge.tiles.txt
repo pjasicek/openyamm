@@ -1,0 +1,2 @@
+hellforge.glb: {'tiled_rect': 42, 'tiled_free': 328, 'pictures': 0, 'trim_ends': 22}
+partial tiles / cut pictures: 0

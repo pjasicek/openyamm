@@ -1,0 +1,342 @@
+format: 0
+variables: [in_crown, ward_down, bulkhead_open]
+events:
+  - id: evt:arrive
+    preset: text
+    trigger: load
+    once: true
+    text: "The Storm Spire. The whole rock hums, and far above, the storm is being drawn down into it."
+  - id: evt:balcony_strike
+    preset: script
+    trigger: timer
+    every: 8
+    condition: {not: {map_var: ward_down}}
+    lua: |-
+      local set = 3 - evt.GetMapVar("hh_bset", 2)
+      evt.SetMapVar("hh_bset", set)
+      local blights = {1, 2}
+      evt.SetLight(blights[3 - set], false)
+      evt.SetMapVar("hh_barmed", 1)
+    effects:
+      - lights_on: [light:bring_1, light:bring_2]
+  - id: evt:bank_door
+    preset: door
+    source: door:bank
+    title: Ancient hatch
+  - id: evt:beam3_down
+    preset: script
+    trigger: call
+    effects:
+      - hide: platform:beam3
+      - lights_off: [light:ward3, light:coil_tip, light:well_grates, light:coil_5, light:coil_4, light:coil_3, light:coil_2, light:coil_1, light:turret_e1, light:turret_e2, light:turret_w2, light:turret_e3, light:turret_c1, light:turret_c2, light:turret_c3, light:turret_c4]
+  - id: evt:black_pool
+    preset: script
+    source: deco:pool_black
+    effects:
+      - lua: "Hesper.drinkFont('black_pool', 51, 2, 47)"
+    notes: "Hive Sight for 2 hours and a wave from slot 2, once a day."
+  - id: evt:bring_on_1
+    preset: script
+    source: plate:bring_1
+    trigger: step
+    lua: "evt.SetMapVar(\"hh_on_bring\", 1)"
+  - id: evt:bring_on_2
+    preset: script
+    source: plate:bring_2
+    trigger: step
+    lua: "evt.SetMapVar(\"hh_on_bring\", 2)"
+  - id: evt:bulkhead
+    preset: door
+    source: door:bulkhead
+    title: Graft Bulkhead
+    condition: {map_var: bulkhead_open}
+    locked_text: "The bulkhead is sealed. Its lock glows blue, waiting for a signal from below: the console in the Relay Room."
+    action: open
+  - id: evt:cache_door
+    preset: door
+    source: door:cache
+    title: Chitin plate
+  - id: evt:cask_cache
+    preset: script
+    source: deco:cask_cache
+    effects:
+      - lua: "Hesper.drinkCask('speed', 1)"
+  - id: evt:cask_crawl
+    preset: script
+    source: deco:cask_crawl
+    effects:
+      - lua: "Hesper.drinkCask('intellect', 2)"
+  - id: evt:cask_relay
+    preset: script
+    source: deco:cask_relay
+    effects:
+      - lua: "Hesper.drinkCask('accuracy', 3)"
+  - id: evt:cask_vestry
+    preset: script
+    source: deco:cask_vestry
+    effects:
+      - lua: "Hesper.drinkCask('personality', 4)"
+  - id: evt:chest_bank
+    preset: chest
+    source: chest:bank
+    title: Chest
+  - id: evt:chest_breach
+    preset: chest
+    source: chest:breach
+    title: Chest
+  - id: evt:chest_cache
+    preset: chest
+    source: chest:cache
+    title: Chest
+  - id: evt:chest_coolant
+    preset: chest
+    source: chest:coolant
+    title: Chest
+  - id: evt:chest_crawl
+    preset: chest
+    source: chest:crawl
+    title: Chest
+  - id: evt:chest_loft
+    preset: chest
+    source: chest:loft
+    title: Chest
+  - id: evt:chest_vestry
+    preset: chest
+    source: chest:vestry
+    title: Chest
+  - id: evt:conductor_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 90}}
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: in_crown
+          value: 0
+      - text: The Conductor falls. The Grounding Rod hums at the coil's foot.
+    notes: The Conductor's kill hook (lane V-W) pays the Storm Coil and sets d10_cleared 120040.
+  - id: evt:console
+    preset: script
+    source: deco:console
+    title: Relay console
+    condition: {not: {map_var: bulkhead_open}}
+    locked_text: "The console's screen shows the bulkhead above: open."
+    opens: [door:bulkhead]
+    effects:
+      - set:
+          var:
+            map_var: bulkhead_open
+          value: 1
+      - lights_off: light:bulkhead
+    text: "The console wakes. Far above, a bulkhead unseals."
+  - id: evt:crawl_door
+    preset: door
+    source: door:crawl
+    title: Machine panel
+  - id: evt:crown_enter
+    preset: script
+    source: plate:crown_enter
+    trigger: step
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: in_crown
+          value: 1
+      - text: "The Conductor lifts his staff. Lightning comes down the coil to meet it. Behind him, in a cage of ribs on the coil's tip, the third Ward Heart burns. While it burns, nothing can harm him."
+  - id: evt:crown_ramp
+    preset: script
+    source: plate:crown_ramp
+    trigger: step
+    once: true
+    effects:
+      - text: "Above, the storm is being drawn into the spire."
+  - id: evt:discharge
+    preset: script
+    trigger: timer
+    every: 20
+    condition: {not: {map_var: ward_down}}
+    effects:
+      - shake:
+          strength: 0.15
+          seconds: 1
+    notes: A discharge up the coil while the Ward stands (the coil lights pulse on their own).
+  - id: evt:exit
+    preset: exit
+    source: exit:hatch
+    title: Vharakesh
+  - id: evt:grounding_rod
+    preset: script
+    source: plate:rod
+    trigger: step
+    condition: {map_var: ward_down}
+    effects:
+      - text: The dead coil carries you down in one long fall of light.
+      - teleport:
+          to: [-1056, 0, 0]
+          direction: 0
+    else_effects:
+      - text: The rod crackles with the Ward's current. It will not carry you yet.
+  - id: evt:ichor
+    preset: script
+    trigger: timer
+    every: 2
+    lua: |
+      local x, y, z = evt.GetPartyPosition()
+      if x > 1600 and x < 2368 and y > -512 and y < 512 and (y > 96 or y < -96) and z < 1530 then
+          evt.DamagePlayer(Players.All, const.Damage.Fire, 10)
+      end
+  - id: evt:ring_on_1
+    preset: script
+    source: plate:ring_1
+    trigger: step
+    lua: "evt.SetMapVar(\"hh_on_ring\", 1)"
+  - id: evt:ring_on_2
+    preset: script
+    source: plate:ring_2
+    trigger: step
+    lua: "evt.SetMapVar(\"hh_on_ring\", 2)"
+  - id: evt:ring_on_3
+    preset: script
+    source: plate:ring_3
+    trigger: step
+    lua: "evt.SetMapVar(\"hh_on_ring\", 3)"
+  - id: evt:ring_on_4
+    preset: script
+    source: plate:ring_4
+    trigger: step
+    lua: "evt.SetMapVar(\"hh_on_ring\", 4)"
+  - id: evt:ring_on_5
+    preset: script
+    source: plate:ring_5
+    trigger: step
+    lua: "evt.SetMapVar(\"hh_on_ring\", 5)"
+  - id: evt:ring_on_6
+    preset: script
+    source: plate:ring_6
+    trigger: step
+    lua: "evt.SetMapVar(\"hh_on_ring\", 6)"
+  - id: evt:ring_on_7
+    preset: script
+    source: plate:ring_7
+    trigger: step
+    lua: "evt.SetMapVar(\"hh_on_ring\", 7)"
+  - id: evt:ring_on_8
+    preset: script
+    source: plate:ring_8
+    trigger: step
+    lua: "evt.SetMapVar(\"hh_on_ring\", 8)"
+  - id: evt:strike
+    preset: script
+    trigger: timer
+    every: 6
+    condition: {all: [{map_var: in_crown}, {not: {map_var: ward_down}}]}
+    lua: |-
+      local set = 1 - evt.GetMapVar("hh_set", 0)
+      evt.SetMapVar("hh_set", set)
+      local lights = {17, 18, 19, 20, 21, 22, 23, 24}
+      for r = 1, 8 do if r % 2 ~= set then evt.SetLight(lights[r], false) end end
+      evt.SetMapVar("hh_armed", 1)
+    effects:
+      - lights_on: [light:ring_1, light:ring_3, light:ring_5, light:ring_7, light:ring_2, light:ring_4, light:ring_6, light:ring_8]
+    notes: "The flare: every light on, then the other set off again (odd and even rings by turns)."
+  - id: evt:strike_hit
+    preset: script
+    trigger: timer
+    every: 1
+    lua: |
+      local armed = evt.GetMapVar("hh_armed", 0)
+      if armed > 0 then
+          armed = armed + 1
+          if armed >= 3 then
+              local set = evt.GetMapVar("hh_set", 0)
+              local x, y, z = evt.GetPartyPosition()
+              local centres = {{-480, -480}, {480, -480}, {-820, 800}, {820, 800}, {-640, 1280}, {640, 1280}, {-720, 2000}, {720, 2000}}
+              local on = 0
+              for r = 1, 8 do
+                  local c = centres[r]
+                  if (x - c[1]) ^ 2 + (y - c[2]) ^ 2 < 160 * 160 and z < 3700 and z > 3500 then on = r end
+              end
+              local lights = {17, 18, 19, 20, 21, 22, 23, 24}
+              for r = 1, 8 do evt.SetLight(lights[r], false) end
+              if on > 0 and on % 2 == set % 2 then evt.DamagePlayer(Players.All, const.Damage.Air, 60) end
+              armed = 0
+          end
+          evt.SetMapVar("hh_armed", armed)
+      end
+      local barmed = evt.GetMapVar("hh_barmed", 0)
+      if barmed > 0 then
+          barmed = barmed + 1
+          if barmed >= 3 then
+              local bset = evt.GetMapVar("hh_bset", 0)
+              local blights = {1, 2}
+              evt.SetLight(blights[1], false)
+              evt.SetLight(blights[2], false)
+              local x, y, z = evt.GetPartyPosition()
+              local bc = {{1700, -200}, {1900, 250}}
+              local c = bc[bset]
+              if (x - c[1]) ^ 2 + (y - c[2]) ^ 2 < 128 * 128 and z > 2500 and z < 2700 then evt.DamagePlayer(Players.All, const.Damage.Air, 40) end
+              barmed = 0
+          end
+          evt.SetMapVar("hh_barmed", barmed)
+      end
+    notes: Two seconds after a flare the lightning hits the flared rings.
+  - id: evt:vestry_door
+    preset: door
+    source: door:vestry
+    title: Iris
+  - id: evt:ward3_broken
+    preset: script
+    trigger: call
+    condition: {not: {map_var: ward_down}}
+    effects:
+      - lua: Hesper.wardBroken(3)
+      - set:
+          var:
+            map_var: ward_down
+          value: 1
+      - lua: |-
+          evt.KillMapActor(ActorIndex("monster:turret_e1"))
+          evt.KillMapActor(ActorIndex("monster:turret_e2"))
+          evt.KillMapActor(ActorIndex("monster:turret_w2"))
+          evt.KillMapActor(ActorIndex("monster:turret_e3"))
+          evt.KillMapActor(ActorIndex("monster:turret_c1"))
+          evt.KillMapActor(ActorIndex("monster:turret_c2"))
+          evt.KillMapActor(ActorIndex("monster:turret_c3"))
+          evt.KillMapActor(ActorIndex("monster:turret_c4"))
+      - text: "Ward III is broken. The coil goes dark, and outside the storm falters."
+      - cinematic:
+          id: cinematic:ward3_falls
+          then: evt:beam3_down
+  - id: evt:ward3_spent
+    preset: script
+    trigger: load
+    condition: {qbit: 120071}
+    effects:
+      - destroy: destructible:heart3
+      - set:
+          var:
+            map_var: ward_down
+          value: 1
+      - lua: |-
+          evt.KillMapActor(ActorIndex("monster:turret_e1"))
+          evt.KillMapActor(ActorIndex("monster:turret_e2"))
+          evt.KillMapActor(ActorIndex("monster:turret_w2"))
+          evt.KillMapActor(ActorIndex("monster:turret_e3"))
+          evt.KillMapActor(ActorIndex("monster:turret_c1"))
+          evt.KillMapActor(ActorIndex("monster:turret_c2"))
+          evt.KillMapActor(ActorIndex("monster:turret_c3"))
+          evt.KillMapActor(ActorIndex("monster:turret_c4"))
+      - hide: platform:beam3
+      - lights_off: [light:ward3, light:coil_tip, light:well_grates, light:coil_5, light:coil_4, light:coil_3, light:coil_2, light:coil_1, light:turret_e1, light:turret_e2, light:turret_w2, light:turret_e3, light:turret_c1, light:turret_c2, light:turret_c3, light:turret_c4]
+cinematics:
+  - id: cinematic:ward3_falls
+    shots:
+      - {seconds: 0.75, at: [700, -500, 3700], look_at: [0, 0, 4000], fov: 74}
+      - {seconds: 1.5, at: [900, -900, 3660], look_at: [0, 0, 4600], easing: smooth, keys: [{seconds: 1.5, at: [500, -700, 3700], look_at: [0, 0, 4300]}]}
+      - {seconds: 0.4, party: true}
+    cues:
+      - {at: 0.42, event: evt:beam3_down}
+      - {at: 0.44, shake: 0.8, seconds: 1}

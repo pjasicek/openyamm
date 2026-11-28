@@ -1,0 +1,6 @@
+A heavy alien siege cannon fires: a deep hollow thump, a burst of fire and a metallic recoil clank. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.2
+loop: false
+variants: 1

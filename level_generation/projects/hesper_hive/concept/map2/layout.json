@@ -1,0 +1,1123 @@
+{
+ "grid": 160,
+ "walk_cells": [
+  23.5,
+  136.5
+ ],
+ "cell_units": 512,
+ "map": {
+  "id": "vharakesh",
+  "name": "Vharakesh",
+  "stem": "hh_vharakesh.odm",
+  "regions": [
+   {
+    "name": "The Brimstone Shelf",
+    "tint": "brim",
+    "poly": [
+     [
+      23.5,
+      136.5
+     ],
+     [
+      23.5,
+      23.5
+     ],
+     [
+      72,
+      23.5
+     ],
+     [
+      72,
+      86
+     ],
+     [
+      136.5,
+      86
+     ],
+     [
+      136.5,
+      136.5
+     ]
+    ]
+   },
+   {
+    "name": "The Crown",
+    "tint": "crown",
+    "poly": [
+     [
+      72,
+      23.5
+     ],
+     [
+      136.5,
+      23.5
+     ],
+     [
+      136.5,
+      86
+     ],
+     [
+      72,
+      86
+     ]
+    ]
+   }
+  ],
+  "ruins": [
+   [
+    50,
+    96
+   ],
+   [
+    98,
+    94
+   ],
+   [
+    100,
+    128
+   ],
+   [
+    50,
+    130
+   ]
+  ],
+  "edges": [
+   [
+    "cliff",
+    "The Glass Teeth",
+    [
+     [
+      23.5,
+      23.5
+     ],
+     [
+      27.5,
+      23.5
+     ],
+     [
+      28,
+      118
+     ],
+     [
+      23.5,
+      120
+     ]
+    ]
+   ],
+   [
+    "cliff",
+    "The Ashen Heights",
+    [
+     [
+      23.5,
+      23.5
+     ],
+     [
+      136.5,
+      23.5
+     ],
+     [
+      136.5,
+      27.5
+     ],
+     [
+      27.5,
+      27.5
+     ]
+    ]
+   ],
+   [
+    "sea",
+    "The Burning Sea",
+    [
+     [
+      124,
+      86
+     ],
+     [
+      136.5,
+      86
+     ],
+     [
+      136.5,
+      136.5
+     ],
+     [
+      110,
+      136.5
+     ],
+     [
+      114,
+      128
+     ],
+     [
+      120,
+      110
+     ]
+    ]
+   ],
+   [
+    "scarp",
+    "The Sulphur Scarp",
+    [
+     [
+      23.5,
+      132.5
+     ],
+     [
+      110,
+      132.5
+     ],
+     [
+      110,
+      136.5
+     ],
+     [
+      23.5,
+      136.5
+     ]
+    ]
+   ]
+  ],
+  "caldera": [
+   102,
+   52,
+   25
+  ],
+  "passes": [
+   [
+    102,
+    77.5,
+    "South pass"
+   ],
+   [
+    77.5,
+    50,
+    "West pass"
+   ]
+  ],
+  "areas": [
+   [
+    "mouth",
+    "Gap mouth",
+    [
+     [
+      25,
+      112
+     ],
+     [
+      42,
+      110
+     ],
+     [
+      44,
+      130
+     ],
+     [
+      25,
+      131
+     ]
+    ]
+   ],
+   [
+    "geysers",
+    "Geyser field",
+    [
+     [
+      54,
+      64
+     ],
+     [
+      70,
+      62
+     ],
+     [
+      70,
+      82
+     ],
+     [
+      54,
+      84
+     ]
+    ]
+   ],
+   [
+    "forge",
+    "Hellforge cliff",
+    [
+     [
+      30,
+      58
+     ],
+     [
+      46,
+      56
+     ],
+     [
+      46,
+      76
+     ],
+     [
+      30,
+      78
+     ]
+    ]
+   ],
+   [
+    "roost",
+    "Wyrm cliffs",
+    [
+     [
+      32,
+      28
+     ],
+     [
+      58,
+      28
+     ],
+     [
+      56,
+      40
+     ],
+     [
+      34,
+      42
+     ]
+    ]
+   ],
+   [
+    "ridges",
+    "Gun ridges",
+    [
+     [
+      78,
+      80
+     ],
+     [
+      126,
+      80
+     ],
+     [
+      126,
+      86
+     ],
+     [
+      78,
+      86
+     ]
+    ]
+   ],
+   [
+    "city",
+    "Hornholt",
+    [
+     [
+      82,
+      58
+     ],
+     [
+      122,
+      58
+     ],
+     [
+      124,
+      74
+     ],
+     [
+      102,
+      78
+     ],
+     [
+      80,
+      72
+     ]
+    ]
+   ],
+   [
+    "causeway",
+    "Rib causeway",
+    [
+     [
+      108,
+      100
+     ],
+     [
+      128,
+      100
+     ],
+     [
+      128,
+      106
+     ],
+     [
+      108,
+      106
+     ]
+    ]
+   ]
+  ],
+  "circles": [
+   [
+    "crater",
+    "Hive-ship crater",
+    104,
+    46,
+    8
+   ]
+  ],
+  "lava": [
+   [
+    [
+     46,
+     66
+    ],
+    [
+     52,
+     70
+    ],
+    [
+     58,
+     76
+    ],
+    [
+     64,
+     90
+    ],
+    [
+     66,
+     110
+    ],
+    [
+     60,
+     132
+    ]
+   ],
+   [
+    [
+     76,
+     92
+    ],
+    [
+     90,
+     96
+    ],
+    [
+     106,
+     98
+    ],
+    [
+     120,
+     100
+    ]
+   ]
+  ],
+  "roads": [
+   [
+    [
+     34,
+     122
+    ],
+    [
+     48,
+     112
+    ],
+    [
+     62,
+     104
+    ],
+    [
+     76,
+     100
+    ],
+    [
+     96,
+     92
+    ],
+    [
+     102,
+     84
+    ],
+    [
+     102,
+     78
+    ]
+   ],
+   [
+    [
+     48,
+     112
+    ],
+    [
+     40,
+     96
+    ],
+    [
+     38,
+     82
+    ],
+    [
+     40,
+     72
+    ]
+   ],
+   [
+    [
+     40,
+     72
+    ],
+    [
+     44,
+     54
+    ],
+    [
+     46,
+     40
+    ]
+   ],
+   [
+    [
+     62,
+     104
+    ],
+    [
+     76,
+     112
+    ],
+    [
+     92,
+     114
+    ],
+    [
+     108,
+     104
+    ],
+    [
+     128,
+     103
+    ]
+   ],
+   [
+    [
+     40,
+     96
+    ],
+    [
+     58,
+     90
+    ],
+    [
+     66,
+     74
+    ],
+    [
+     74,
+     56
+    ],
+    [
+     77.5,
+     50
+    ]
+   ],
+   [
+    [
+     102,
+     78
+    ],
+    [
+     102,
+     66
+    ],
+    [
+     104,
+     56
+    ]
+   ],
+   [
+    [
+     77.5,
+     50
+    ],
+    [
+     88,
+     44
+    ],
+    [
+     98,
+     36
+    ],
+    [
+     112,
+     32
+    ]
+   ]
+  ],
+  "bridges": [
+   [
+    64,
+    92,
+    "Basalt bridge"
+   ],
+   [
+    106,
+    98,
+    "Crust causeway"
+   ],
+   [
+    55,
+    72,
+    "Geyser span"
+   ]
+  ],
+  "dungeons": [
+   [
+    "D08",
+    "The Hellforge",
+    "M",
+    38,
+    68,
+    "The war-forge on the west cliff, molten runoff falling into the gorge. The Forgemaster and his capacitor columns."
+   ],
+   [
+    "D09",
+    "Hellwyrm Roost",
+    "M",
+    44,
+    32,
+    "Cave mouth in the Wyrm cliffs under the Ashen Heights. Optional, the hardest M: the Cinder Matriarch."
+   ],
+   [
+    "D10",
+    "Storm Spire",
+    "M",
+    130,
+    103,
+    "Offshore in the Burning Sea up the rib causeway; an Ancient conductor taken over by the hive. Ward III; breaking it ends the storm."
+   ],
+   [
+    "D11",
+    "The Demon Gate",
+    "M",
+    86,
+    42,
+    "The portal yard inside the caldera, west. Gate surges until it is shut."
+   ],
+   [
+    "D12",
+    "The Forsaken Palace",
+    "M",
+    114,
+    32,
+    "The nobles' court on the caldera's north rim. Three duels."
+   ],
+   [
+    "D13",
+    "The Hive-Ship",
+    "L",
+    104,
+    46,
+    "The crashed meteor-ship in the crater. The Hierarch at the reactor."
+   ],
+   [
+    "D14",
+    "The Brood Throne",
+    "L",
+    120,
+    44,
+    "The Descent in the north-east, sealed until the reactor dies. The Hive Queen: the finale."
+   ]
+  ],
+  "arrival": [
+   34,
+   122
+  ],
+  "finale": [
+   120,
+   44
+  ],
+  "pois": [
+   [
+    "Gap mouth",
+    34,
+    122,
+    "Arrival from Kreegfall's Brimstone Gap and Web beacon 3: a canyon mouth under the Glass Teeth. Two Lancers watch it; nothing more."
+   ],
+   [
+    "Shelf camp",
+    42,
+    114,
+    "An empty Kreegan relay post: the Shelf Font (heals) and a cache. The base camp."
+   ],
+   [
+    "Ruins of the Eaten",
+    74,
+    114,
+    "An Ancient facility the hive is digesting: pale alloy towers, hull plates and cold blue emergency light under red flesh. Corrupted machines; the Ruin Warden."
+   ],
+   [
+    "Archive spire",
+    88,
+    120,
+    "The tallest Ancient tower, half swallowed. A locked vault opens with the Ruin Warden's core: implants and a Grandmaster-grade relic."
+   ],
+   [
+    "Geyser field",
+    62,
+    72,
+    "Terraces where fire geysers burst on a timer; cross between bursts."
+   ],
+   [
+    "Hellforge runoff",
+    48,
+    70,
+    "Molten metal falling from the forge into a gorge; the basalt bridge crosses it."
+   ],
+   [
+    "Lightning circles",
+    52,
+    46,
+    "Scorched circles on the terraces; during the storm lightning strikes them."
+   ],
+   [
+    "Wyrm cliffs",
+    46,
+    34,
+    "A Hellwyrm circles the heights and lands on a ridge to fight."
+   ],
+   [
+    "Gun ridges",
+    98,
+    83,
+    "Six siege turrets on the caldera's south rim shell the road until destroyed."
+   ],
+   [
+    "Rib causeway",
+    118,
+    103,
+    "A causeway of ribs out to the Storm Spire across the Burning Sea."
+   ],
+   [
+    "Crown Shield",
+    102,
+    27,
+    "A red dome over the caldera; its two passes are shut until the three Wards fall."
+   ],
+   [
+    "Hornholt",
+    102,
+    68,
+    "The Kreegan hive city round the crater: 112 defenders and six brood spires when the shield falls. Annihilate it."
+   ],
+   [
+    "Blooding Ring",
+    90,
+    64,
+    "Huntmaster Vreth's duel arena (optional)."
+   ],
+   [
+    "Crown beacon",
+    102,
+    74,
+    "Web beacon 4 inside the south pass; lit when the shield falls."
+   ],
+   [
+    "Great cannons",
+    124,
+    62,
+    "Four cannons on the caldera rim shell the inner road."
+   ]
+  ],
+  "fonts": [
+   [
+    "F1",
+    42,
+    112
+   ],
+   [
+    "F2",
+    76,
+    120
+   ],
+   [
+    "F3",
+    58,
+    96
+   ],
+   [
+    "F4",
+    112,
+    106
+   ],
+   [
+    "F5",
+    50,
+    36
+   ],
+   [
+    "F6",
+    96,
+    70
+   ]
+  ],
+  "casks": [
+   [
+    98,
+    64
+   ],
+   [
+    100,
+    64
+   ],
+   [
+    102,
+    64
+   ],
+   [
+    104,
+    64
+   ],
+   [
+    106,
+    64
+   ],
+   [
+    98,
+    66
+   ],
+   [
+    100,
+    66
+   ],
+   [
+    70,
+    118
+   ],
+   [
+    72,
+    118
+   ],
+   [
+    36,
+    70
+   ],
+   [
+    42,
+    110
+   ],
+   [
+    124,
+    106
+   ],
+   [
+    54,
+    40
+   ],
+   [
+    110,
+    36
+   ]
+  ],
+  "pods": [
+   [
+    52,
+    120
+   ],
+   [
+    36,
+    100
+   ],
+   [
+    60,
+    54
+   ],
+   [
+    48,
+    84
+   ],
+   [
+    84,
+    104
+   ],
+   [
+    96,
+    110
+   ],
+   [
+    66,
+    40
+   ],
+   [
+    116,
+    90
+   ]
+  ],
+  "spires": [
+   [
+    88,
+    62
+   ],
+   [
+    96,
+    72
+   ],
+   [
+    110,
+    74
+   ],
+   [
+    118,
+    64
+   ],
+   [
+    112,
+    58
+   ],
+   [
+    92,
+    58
+   ]
+  ],
+  "monsters": [
+   [
+    "Brimstone Shelf",
+    "Gap mouth and the camp",
+    "Two Lancers only (an arrival the party can take)",
+    "100",
+    1,
+    2,
+    "Nothing else within reach in the first minute"
+   ],
+   [
+    "Brimstone Shelf",
+    "Sulphur terraces and geyser field",
+    "Lancers, Pyre-Magogs, Harrowers",
+    "100-110",
+    8,
+    32,
+    "Geysers on a timer; lightning circles in the storm"
+   ],
+   [
+    "Brimstone Shelf",
+    "Ruins of the Eaten",
+    "Corrupted Drones, Sentinels, Grafted Wardens, Harrowers",
+    "102-112",
+    8,
+    30,
+    "The Ruin Warden (mini-boss) guards the Archive spire"
+   ],
+   [
+    "Brimstone Shelf",
+    "Hellforge cliff",
+    "Bulwarks, Troopers, Pyre-Magogs",
+    "104-114",
+    7,
+    26,
+    ""
+   ],
+   [
+    "Brimstone Shelf",
+    "Wyrm cliffs",
+    "Hellwyrm whelps; a Hellwyrm lands on a ridge",
+    "108-118",
+    5,
+    9,
+    ""
+   ],
+   [
+    "Brimstone Shelf",
+    "Causeway and coast",
+    "Lancers, Harrowers",
+    "104-115",
+    6,
+    26,
+    "Lightning on the causeway"
+   ],
+   [
+    "Brimstone Shelf",
+    "Gun ridges",
+    "Siege turrets (stationary) and crews",
+    "105-112",
+    6,
+    24,
+    "Turrets shell the road until destroyed"
+   ],
+   [
+    "Brimstone Shelf",
+    "Roads",
+    "Harrower hunting parties, hound packs",
+    "100-112",
+    6,
+    22,
+    ""
+   ],
+   [
+    "The Crown",
+    "Caldera rim",
+    "Great cannons (stationary)",
+    "110",
+    4,
+    4,
+    "Shell the inner road"
+   ],
+   [
+    "The Crown",
+    "Hornholt city",
+    "Troopers, Overseers, Nobles, Harrowers, Pyre Zealots, Hellmaws, Cerberi, Pit Lords at the bridges",
+    "95-125",
+    22,
+    112,
+    "Musters when the shield falls; 6 brood spires hatch while alive"
+   ],
+   [
+    "The Crown",
+    "Demon Gate yard",
+    "Gate guards",
+    "105-120",
+    4,
+    16,
+    "Gate surge of 8 every few minutes until D11"
+   ],
+   [
+    "The Crown",
+    "Palace approach",
+    "Noble patrols with energy shields",
+    "110-125",
+    4,
+    12,
+    ""
+   ],
+   [
+    "The Crown",
+    "Crater",
+    "Overseers, Harrowers, Brood",
+    "100-120",
+    8,
+    28,
+    ""
+   ],
+   [
+    "The Crown",
+    "Blooding Ring",
+    "Huntmaster Vreth and two hunters (optional)",
+    "125",
+    1,
+    3,
+    ""
+   ]
+  ]
+ },
+ "fonts": [
+  [
+   "F1",
+   "Shelf Font",
+   "fountain",
+   "The Shelf camp by the arrival",
+   "Restores the whole party's hit points and spell points.",
+   "None: the base camp.",
+   "Once a day"
+  ],
+  [
+   "F2",
+   "Coolant Vat",
+   "Ancient",
+   "Inside the Ruins of the Eaten",
+   "The drinker grows 5 years younger.",
+   "Frozen: the drinker is Paralysed until cured.",
+   "Once per character"
+  ],
+  [
+   "F3",
+   "Sulphur Spring",
+   "well",
+   "On the terraces above the geyser field",
+   "+5 Might and +5 Endurance, permanently.",
+   "The drinker is Poisoned.",
+   "Once per character"
+  ],
+  [
+   "F4",
+   "Storm Well",
+   "well",
+   "At the foot of the rib causeway",
+   "+20 air resistance, permanently.",
+   "Lightning strikes the drinker for half their current hit points.",
+   "Once per character"
+  ],
+  [
+   "F5",
+   "Wyrm Blood Pool",
+   "pool",
+   "Hidden on a ledge of the Wyrm cliffs",
+   "+15 fire resistance and +3 Might, permanently.",
+   "The drinker is Afraid.",
+   "Once per character"
+  ],
+  [
+   "F6",
+   "Hive Nectar",
+   "fountain",
+   "Hornholt's square, once the city is annihilated",
+   "+30 to every stat until the next rest.",
+   "Ages the drinker 2 years.",
+   "Once a day per character"
+  ],
+  [
+   "-",
+   "Black Ichor Pool",
+   "pool",
+   "One in each M and L dungeon (D08-D14)",
+   "Hive Sight: every monster in the dungeon on the minimap for two hours.",
+   "A brood wave of 6-8 hatches near the party.",
+   "Once a day"
+  ]
+ ],
+ "cask_places": [
+  [
+   "Hornholt's treasury stores (one of each colour)",
+   7
+  ],
+  [
+   "Ruins of the Eaten",
+   2
+  ],
+  [
+   "Hellforge cliff",
+   1
+  ],
+  [
+   "Shelf camp",
+   1
+  ],
+  [
+   "Causeway",
+   1
+  ],
+  [
+   "Wyrm cliffs",
+   1
+  ],
+  [
+   "Palace rim",
+   1
+  ],
+  [
+   "Medium dungeons D08-D12 (4 each)",
+   20
+  ],
+  [
+   "Large dungeons D13, D14 (8 each)",
+   16
+  ]
+ ],
+ "directives": [
+  "Silence the guns: the six siege turrets on the gun ridges.",
+  "Burn the Pods: the eight pods on the Shelf.",
+  "Purge the Ruins: the Ruin Warden and its corrupted machines; the Archive spire opens.",
+  "The Forgemaster (D08). The Cinder Matriarch (D09, optional).",
+  "Third Ward: the Conductor and the Ward Heart on the Storm Spire (D10). The storm ends (H-70).",
+  "Break the Crown: with all three Wards down the shield falls, the passes open and Hornholt musters.",
+  "Shut the Demon Gate (D11). The Forsaken Palace: three nobles (D12).",
+  "Annihilate Hornholt: every defender and the six brood spires; the city burns, its treasury opens.",
+  "The Hierarch (D13): the reactor dies and the Descent opens.",
+  "End the Brood: the Hive Queen in the Brood Throne (D14). The sky clears over all of Hesper."
+ ]
+}

@@ -1,0 +1,217 @@
+<title>Kreegan Hoard Chests</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fondamento&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: one dark gallery wall lit from below; a closed/open switch, four chests in a 2x2 grid, then the record. */
+:root {
+  --ground: #120c0e;
+  --panel: #1c1316;
+  --rule: #3a2629;
+  --ink: #eadbd0;
+  --muted: #b29d93;
+  --ember: #f08a3c;
+  --violet: #9b7bc4;
+  --blue: #7cc4ef;
+  --display: "Fondamento", "Palatino Linotype", Georgia, serif;
+  --body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+html { background: var(--ground); }
+body {
+  background: var(--ground);
+  background-image: radial-gradient(120% 60% at 50% 110%, #3a1410 0%, transparent 60%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font: 17px/1.55 var(--body);
+}
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 40px;
+}
+.crumb { color: var(--muted); font-size: 14px; letter-spacing: .04em; }
+.crumb b { font-family: var(--display); font-weight: 400; color: var(--ink); font-size: 18px; }
+header { display: grid; gap: 14px; }
+h1 {
+  font-family: var(--display); font-weight: 400; margin: 0;
+  font-size: clamp(40px, 7vw, 76px); line-height: 1; text-wrap: balance;
+  text-shadow: 0 6px 30px rgba(240, 138, 60, .25);
+}
+.lede { max-width: 66ch; color: var(--muted); margin: 0; }
+.bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+.switch { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.switch input { position: absolute; opacity: 0; pointer-events: none; }
+.switch label { padding: 8px 20px; cursor: pointer; color: var(--muted); font-weight: 500; }
+.switch input:checked + label { background: var(--ember); color: #1a0d08; }
+.switch input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: -4px; }
+.hint { color: var(--muted); font-size: 14px; }
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+.chest { display: grid; gap: 12px; min-width: 0; align-content: start; }
+.plate {
+  position: relative; aspect-ratio: 3 / 4; max-width: 100%;
+  overflow: hidden; border-radius: 4px; background: #0b0708;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .55);
+}
+.plate img { width: 100%; height: 100%; object-fit: cover; object-position: left center; display: block; }
+main:has(#open:checked) .plate img { object-position: right center; }
+.plate a {
+  position: absolute; right: 10px; bottom: 10px; font-size: 13px; color: var(--ink);
+  background: rgba(18, 12, 14, .8); border: 1px solid var(--rule); border-radius: 4px; padding: 3px 9px;
+  text-decoration: none;
+}
+.plate a:hover, .plate a:focus-visible { border-color: var(--ember); }
+.role { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ember); }
+.role.blue { color: var(--blue); }
+h2 { font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1.1; margin: 0; }
+.chest p { margin: 0; }
+dl { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 6px 14px; margin: 4px 0 0; font-size: 15px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+.verdict { border-top: 1px solid var(--rule); padding-top: 10px; font-size: 15px; color: var(--muted); }
+.verdict strong { color: var(--ink); font-weight: 500; }
+
+section.record { display: grid; gap: 18px; border-top: 1px solid var(--rule); padding-top: 32px; }
+section.record h3 { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+.cols > * { min-width: 0; }
+ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.before { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.before figure { margin: 0; display: grid; gap: 6px; }
+.before img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; opacity: .85; }
+.before figcaption { font-size: 13px; color: var(--muted); }
+ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+code { font-size: 14px; color: var(--violet); overflow-wrap: anywhere; }
+a { color: var(--ember); }
+
+@media (max-width: 760px) {
+  .grid, .cols { grid-template-columns: minmax(0, 1fr); }
+  .before { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plate img { transition: object-position .35s ease; }
+}
+</style>
+
+<main>
+  <div class="crumb"><b>Hesper</b> &nbsp;/&nbsp; Prop studies, round 2</div>
+
+  <header>
+    <h1>Kreegan hoard chests</h1>
+    <p class="lede">The Kreegan don't make furniture. They grow armour and organs out of chitin, flesh, bone and horn,
+      and they hoard what they strip from the worlds they eat. These four chests are grown that way, in the MM6 Hive's
+      own materials. Each shows one glow you can spot across a dark room, and each opens with one rigid part (or two
+      mirrored ones) on a plain hinge, so animating it stays simple.</p>
+    <div class="bar">
+      <div class="switch" role="radiogroup" aria-label="Chest state">
+        <input type="radio" name="state" id="closed" checked><label for="closed">Closed</label>
+        <input type="radio" name="state" id="open"><label for="open">Open</label>
+      </div>
+      <span class="hint">Same camera, same ground in both states. "Full image" shows both side by side.</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <article class="chest">
+      <div class="plate"><img src="hoard_gizzard.webp" alt="Hoard Gizzard: a squat chitin-plated sac with a toothed seam leaking ember light"><a href="hoard_gizzard.webp">Full image</a></div>
+      <span class="role">Common chest · everywhere</span>
+      <h2>Hoard Gizzard</h2>
+      <p>A hoard sac rooted into the basalt. Purple-black chitin plates cover the top and bare veined flesh the base.
+        A ring of bone teeth locks the seam shut.</p>
+      <dl>
+        <dt>Opens</dt><dd>The whole armoured top swings back on a rear hinge, like a clam.</dd>
+        <dt>Glow cue</dt><dd>Ember light leaking between the teeth.</dd>
+        <dt>Inside</dt><dd>A deep wet membrane cradle, glowing from the floor.</dd>
+      </dl>
+      <p class="verdict"><strong>Strongest, and the default pick.</strong> It is the closest to the MM6 Hive and reads
+        as Kreegan at a glance. The one risk: open, it reads a little like a mimic's mouth. Shorter teeth would tone that
+        down if it confuses players.</p>
+    </article>
+
+    <article class="chest">
+      <div class="plate"><img src="war_coffer.webp" alt="War Coffer: a black chitin coffer on clawed bone feet with two curved horns"><a href="war_coffer.webp">Full image</a></div>
+      <span class="role">Reliquary · Hall of Sins, Crucible, boss rooms</span>
+      <h2>War Coffer</h2>
+      <p>A heavy coffer armoured like a Kreegan breastplate, on clawed bone feet, with two great horns curving over the
+        lid. A horn hook on the lid bites into a bone socket on the body to latch it.</p>
+      <dl>
+        <dt>Opens</dt><dd>The lid and both horns tilt back together as one piece.</dd>
+        <dt>Glow cue</dt><dd>Ember light in the cracks between the plates and at the latch.</dd>
+        <dt>Inside</dt><dd>A deep well lined in flesh.</dd>
+      </dl>
+      <p class="verdict"><strong>The clearest chest shape of the four.</strong> It has the Heroes III Inferno spirit, so
+        it suits rewards that matter. The horns came out on the front corners rather than the back. That's fine, but
+        they add height to the model.</p>
+    </article>
+
+    <article class="chest">
+      <div class="plate"><img src="breach_cache.webp" alt="Breach Cache: a pale Ancient alloy capsule overgrown with red flesh, a blue light strip showing through"><a href="breach_cache.webp">Full image</a></div>
+      <span class="role blue">Derelict only</span>
+      <h2>Breach Cache</h2>
+      <p>An Ancient cargo capsule that the hive has grown over. Veined flesh crawls up from the ground with small
+        chitin plates forming in it, and the old emergency strip still shines through.</p>
+      <dl>
+        <dt>Opens</dt><dd>The upper half of the shell swings back and tears the flesh along the seam.</dd>
+        <dt>Glow cue</dt><dd>Cold blue: the only chest that isn't ember.</dd>
+        <dt>Inside</dt><dd>Padded alloy bays, lit blue.</dd>
+      </dl>
+      <p class="verdict"><strong>Tells the Derelict's story in one prop:</strong> hive flesh over Ancient tech, and cold
+        blue against warm red, as the concept asks for each Derelict room. Use it only there.</p>
+    </article>
+
+    <article class="chest">
+      <div class="plate"><img src="spoils_cage.webp" alt="Spoils Cage: interlocking bone ribs over a glowing membrane on a chitin base"><a href="spoils_cage.webp">Full image</a></div>
+      <span class="role">Outdoor cache · kennel compound, camps</span>
+      <h2>Spoils Cage</h2>
+      <p>A low cage of curved bone ribs on a chitin base and horn feet. The ribs interlock over the top, and a taut
+        membrane inside hides the loot while it glows from within.</p>
+      <dl>
+        <dt>Opens</dt><dd>The rib banks fold outward as two mirrored pieces.</dd>
+        <dt>Glow cue</dt><dd>Ember glow through the membrane between the ribs.</dd>
+        <dt>Inside</dt><dd>A shallow chitin tray.</dd>
+      </dl>
+      <p class="verdict"><strong>Weakest of the four.</strong> Closed, it is good and matches the bone-cage kennels.
+        Open, it drifted from the brief: the ribs fold to the short ends, so it looks like an empty boat. If you want
+        it, regenerate the open state with the ribs spreading to the long sides.</p>
+    </article>
+  </div>
+
+  <section class="record">
+    <h3>Why the first studies missed</h3>
+    <div class="before">
+      <figure><img src="r1-brood-coffer.webp" alt="Round 1 Brood Coffer"><figcaption>Brood Coffer: a beetle-shell bowl with velvet lining and an amber rim</figcaption></figure>
+      <figure><img src="r1-cinder-strongbox.webp" alt="Round 1 Cinder Strongbox"><figcaption>Cinder Strongbox: an iron safe with a copper drawer handle</figcaption></figure>
+      <figure><img src="r1-ward-reliquary.webp" alt="Round 1 Ward Reliquary"><figcaption>Ward Reliquary: glass leaves, a wax seal, rope binding</figcaption></figure>
+      <figure><img src="current-pod.webp" alt="Current pod chest model"><figcaption>The current pod chest model: a red spiky ball with no seam or glow</figcaption></figure>
+    </div>
+    <div class="cols">
+      <ul>
+        <li><strong>Human furniture ideas.</strong> Drawers, copper handles, wax seals, velvet and rope belong to a
+          workshop, not a hive. The new brief bans them outright.</li>
+        <li><strong>Product-photo lighting.</strong> Soft studio light on a grey floor shows nothing about how the
+          chest looks on Hesper. The new studies use the game's own light: dark, lava from below, a violet rim.</li>
+        <li><strong>Materials missing.</strong> No triangle-tessellated chitin, no veined flesh. This time the MM6 Hive
+          screenshot and the Hesper kit sheet went in as references.</li>
+        <li><strong>No cue for players.</strong> A chest has to be found in the dark, so each new design has one
+          glow that marks it as loot.</li>
+      </ul>
+      <div>
+        <ol>
+          <li>Pick the designs. My suggestion: the <strong>Hoard Gizzard</strong> as the common chest, the
+            <strong>War Coffer</strong> for boss and Ward rooms, and the <strong>Breach Cache</strong> in the Derelict.</li>
+          <li>Generate a Codex HD master and four views per pick, then Meshy Smart Topology, with the lid as a
+            separate mesh for the opening clip.</li>
+          <li>Check that a dungeon chest can take a world model. The dungeons use stock MM chests today
+            (<code>kind: ch1</code>).</li>
+        </ol>
+        <p class="hint">The brief given to Codex image generation is in <a href="BRIEF.md">BRIEF.md</a>.
+          The files are in <code>level_generation/projects/hesper_hive/concept/kreegan-chests-claude/</code>.</p>
+      </div>
+    </div>
+  </section>
+</main>

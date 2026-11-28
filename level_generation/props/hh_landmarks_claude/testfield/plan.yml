@@ -1,0 +1,14 @@
+format: 0
+pitch: "Lane K8 test field: the Hesper landmark models on a level plain for captures and paint-overs."
+spaces:
+  - id: zone:field
+    kind: zone
+entrances:
+  - id: entrance:start
+    space: zone:field
+    kind: arrival
+    facing: n
+height_bands:
+  - id: band:field
+    range: [576, 704]
+sketch: {file: sketch.yml, grid: 512}

@@ -1,0 +1,6 @@
+An alien city collapses in flames: tall chitin towers cracking and toppling, roaring fire, a deep rolling rumble and debris raining down. Wide, distant, no music, no voices.
+
+kind: sfx
+duration: 5.0
+loop: false
+variants: 2

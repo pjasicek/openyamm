@@ -1,0 +1,6 @@
+A gigantic dragon breathes out slowly through its nostrils, smoke and embers hissing, a deep rumble in its chest. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.6
+loop: false
+variants: 1

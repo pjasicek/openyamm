@@ -1,0 +1,423 @@
+# Lane V-P (level_generation/projects/hesper_hive/lanes/V-P.md): map-2 (Vharakesh) dressing props.
+# Written by scripts/binding.py from props.json and the exports; world/tools/build_world.py merges it into
+# the world's decorations.yml and decoration rows (numbers in world/source/decoration_ids.yml). Models: 80 game
+# units per metre, origin bottom centre, glTF +Z forward, installed in output/hesper_hive/root. Collision
+# proxies: scripts/collision.py -> world/models/collision/. Scaled copies reuse a model and its proxy. The same
+# list is bound indoors too (indoor_decorations; D08-D14 and the D11 set pieces).
+decorations: &id001
+- name: hh_geyser_vent
+  model: worlds/hesper/models/hh_geyser_vent.glb
+  height: 130
+  yaw: random
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_geyser_vent.gltf
+  collision_scatter: true
+  row:
+    hint: Fire geyser
+    radius: 0
+    height: 130
+    light:
+      radius: 520
+      color:
+      - 255
+      - 150
+      - 40
+- name: hh_fumarole
+  model: worlds/hesper/models/hh_fumarole.glb
+  height: 70
+  yaw: random
+  row:
+    hint: Steaming fumarole
+    radius: 0
+    height: 70
+- name: hh_ruin_panel
+  model: worlds/hesper/models/hh_ruin_panel.glb
+  height: 150
+  yaw: random
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_ruin_panel.gltf
+  collision_scatter: true
+  row:
+    hint: Fallen alloy panel
+    radius: 0
+    height: 150
+- name: hh_ruin_pylon
+  model: worlds/hesper/models/hh_ruin_pylon.glb
+  height: 520
+  yaw: random
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_ruin_pylon.gltf
+  collision_scatter: true
+  row:
+    hint: Broken Ancient pylon
+    radius: 0
+    height: 520
+    light:
+      radius: 420
+      color:
+      - 120
+      - 190
+      - 255
+- name: hh_ruin_tower_tip
+  model: worlds/hesper/models/hh_ruin_tower_tip.glb
+  height: 200
+  yaw: random
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_ruin_tower_tip.gltf
+  collision_scatter: true
+  row:
+    hint: Fallen tower tip
+    radius: 0
+    height: 200
+- name: hh_bonegilt_debris
+  model: worlds/hesper/models/hh_bonegilt_debris.glb
+  height: 90
+  yaw: random
+  row:
+    hint: Gilded bone debris
+    radius: 88
+    height: 90
+- name: hh_war_banner
+  model: worlds/hesper/models/hh_war_banner.glb
+  height: 540
+  yaw: facing
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_war_banner.gltf
+  collision_scatter: true
+  row:
+    hint: War banner of Hornholt
+    radius: 0
+    height: 540
+- name: hh_war_banner_torn
+  model: worlds/hesper/models/hh_war_banner_torn.glb
+  height: 540
+  yaw: facing
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_war_banner.gltf
+  collision_scatter: true
+  row:
+    hint: Torn war banner
+    radius: 0
+    height: 540
+- name: hh_weapon_rack
+  model: worlds/hesper/models/hh_weapon_rack.glb
+  height: 210
+  yaw: facing
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_weapon_rack.gltf
+  collision_scatter: true
+  row:
+    hint: Weapon rack
+    radius: 0
+    height: 210
+- name: hh_brood_cage
+  model: worlds/hesper/models/hh_brood_cage.glb
+  height: 280
+  yaw: random
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_brood_cage.gltf
+  collision_scatter: true
+  row:
+    hint: Brood cage
+    radius: 0
+    height: 280
+    light:
+      radius: 300
+      color:
+      - 255
+      - 110
+      - 40
+- name: hh_horn_lantern
+  model: worlds/hesper/models/hh_horn_lantern.glb
+  height: 380
+  yaw: random
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_horn_lantern.gltf
+  collision_scatter: true
+  row:
+    hint: Horn brazier tower
+    radius: 0
+    height: 380
+    light:
+      radius: 900
+      color:
+      - 255
+      - 140
+      - 50
+- name: hh_war_cart
+  model: worlds/hesper/models/hh_war_cart.glb
+  height: 200
+  yaw: facing
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_war_cart.gltf
+  collision_scatter: true
+  row:
+    hint: War cart
+    radius: 0
+    height: 200
+- name: hh_rubble_heap
+  model: worlds/hesper/models/hh_rubble_heap.glb
+  height: 140
+  yaw: random
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_rubble_heap.gltf
+  collision_scatter: true
+  row:
+    hint: Rubble
+    radius: 0
+    height: 140
+    light:
+      radius: 260
+      color:
+      - 255
+      - 110
+      - 30
+- name: hh_coil_stone
+  model: worlds/hesper/models/hh_coil_stone.glb
+  height: 440
+  yaw: facing
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_coil_stone.gltf
+  collision_scatter: true
+  row:
+    hint: Coil stone
+    radius: 0
+    height: 440
+    light:
+      radius: 600
+      color:
+      - 190
+      - 255
+      - 170
+- name: hh_coil_stone_split
+  model: worlds/hesper/models/hh_coil_stone_split.glb
+  height: 230
+  yaw: facing
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_coil_stone_split.gltf
+  collision_scatter: true
+  row:
+    hint: Split coil stone
+    radius: 0
+    height: 230
+    light:
+      radius: 300
+      color:
+      - 190
+      - 255
+      - 170
+- name: hh_crown_spikes
+  model: worlds/hesper/models/hh_crown_spikes.glb
+  height: 420
+  yaw: random
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_crown_spikes.gltf
+  collision_scatter: true
+  row:
+    hint: Horn spikes
+    radius: 0
+    height: 420
+- name: hh_chitin_growth
+  model: worlds/hesper/models/hh_chitin_growth.glb
+  height: 260
+  yaw: random
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_chitin_growth.gltf
+  collision_scatter: true
+  row:
+    hint: Chitin growth
+    radius: 0
+    height: 260
+- name: hh_egg_clutch
+  model: worlds/hesper/models/hh_egg_clutch.glb
+  height: 130
+  yaw: random
+  row:
+    hint: Egg clutch
+    radius: 103
+    height: 130
+    light:
+      radius: 300
+      color:
+      - 255
+      - 100
+      - 40
+- name: hh_egg_husks
+  model: worlds/hesper/models/hh_egg_husks.glb
+  height: 100
+  yaw: random
+  row:
+    hint: Burst egg clutch
+    radius: 88
+    height: 100
+- name: hh_spawn_cradle
+  model: worlds/hesper/models/hh_spawn_cradle.glb
+  height: 200
+  yaw: facing
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_spawn_cradle.gltf
+  collision_scatter: true
+  row:
+    hint: Spawning cradle
+    radius: 0
+    height: 200
+    light:
+      radius: 300
+      color:
+      - 160
+      - 210
+      - 70
+- name: hh_anchor_horn
+  model: worlds/hesper/models/hh_anchor_horn.glb
+  height: 896
+  yaw: facing
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_anchor_horn.gltf
+  collision_scatter: true
+  row:
+    hint: Anchor horn
+    radius: 0
+    height: 896
+- name: hh_anchor_horn_broken
+  model: worlds/hesper/models/hh_anchor_horn_broken.glb
+  height: 380
+  yaw: facing
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_anchor_horn_broken.gltf
+  collision_scatter: true
+  row:
+    hint: Broken anchor horn
+    radius: 0
+    height: 380
+- name: hh_demon_gate
+  model: worlds/hesper/models/hh_demon_gate.glb
+  height: 2048
+  yaw: facing
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_demon_gate.gltf
+  collision_scatter: true
+  row:
+    hint: The Demon Gate
+    radius: 0
+    height: 2048
+- name: hh_demon_gate_dead
+  model: worlds/hesper/models/hh_demon_gate_dead.glb
+  height: 1420
+  yaw: facing
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_demon_gate_dead.gltf
+  collision_scatter: true
+  row:
+    hint: The Demon Gate, shut
+    radius: 0
+    height: 1420
+- name: hh_siege_engine
+  model: worlds/hesper/models/hh_siege_engine.glb
+  height: 300
+  yaw: facing
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_siege_engine.gltf
+  collision_scatter: true
+  row:
+    hint: Kreegan siege engine
+    radius: 0
+    height: 300
+- name: hh_geyser_vent_large
+  model: worlds/hesper/models/hh_geyser_vent.glb
+  height: 200
+  yaw: random
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_geyser_vent.gltf
+  collision_scatter: true
+  row:
+    hint: Fire geyser
+    radius: 0
+    height: 200
+    light:
+      radius: 644
+      color:
+      - 255
+      - 150
+      - 40
+- name: hh_ruin_pylon_tall
+  model: worlds/hesper/models/hh_ruin_pylon.glb
+  height: 900
+  yaw: random
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_ruin_pylon.gltf
+  collision_scatter: true
+  row:
+    hint: Broken Ancient pylon
+    radius: 0
+    height: 900
+    light:
+      radius: 552
+      color:
+      - 120
+      - 190
+      - 255
+- name: hh_coil_stone_tall
+  model: worlds/hesper/models/hh_coil_stone.glb
+  height: 680
+  yaw: facing
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_coil_stone.gltf
+  collision_scatter: true
+  row:
+    hint: Coil stone
+    radius: 0
+    height: 680
+    light:
+      radius: 745
+      color:
+      - 190
+      - 255
+      - 170
+- name: hh_crown_spikes_large
+  model: worlds/hesper/models/hh_crown_spikes.glb
+  height: 800
+  yaw: random
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_crown_spikes.gltf
+  collision_scatter: true
+  row:
+    hint: Horn spikes
+    radius: 0
+    height: 800
+- name: hh_crown_spikes_giant
+  model: worlds/hesper/models/hh_crown_spikes.glb
+  height: 1400
+  yaw: random
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_crown_spikes.gltf
+  collision_scatter: true
+  row:
+    hint: Great horn spikes
+    radius: 0
+    height: 1400
+- name: hh_chitin_growth_large
+  model: worlds/hesper/models/hh_chitin_growth.glb
+  height: 540
+  yaw: random
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_chitin_growth.gltf
+  collision_scatter: true
+  row:
+    hint: Chitin growth
+    radius: 0
+    height: 540
+- name: hh_egg_clutch_large
+  model: worlds/hesper/models/hh_egg_clutch.glb
+  height: 220
+  yaw: random
+  row:
+    hint: Egg clutch
+    radius: 175
+    height: 220
+    light:
+      radius: 390
+      color:
+      - 255
+      - 100
+      - 40
+indoor_decorations: *id001

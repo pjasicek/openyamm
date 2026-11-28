@@ -1,0 +1,509 @@
+# Lane KI2 (DECISIONS H-91, concept/implants_ui/REDESIGN_20261126.md): the redesigned implants' effects in play, on
+# Hesper's maps, one fresh game per implant. Shares are base + per level x min(Implants, 50) per cent of the total,
+# their size rounded down (implantShareOf). Standard rules throughout.
+#   A Kreegan Heart / Mana Gland: max HP / max SP + 4.4 % at Implants 1, + 24 % at 50.
+#   B Adrenaline Gland: at Implants 1 every stat but Speed loses 4.565 % (Might 100 -> 96; stats of 15 lose nothing)
+#     and max HP 2.288 %; at 50: stats -24.9 % (Speed kept), max HP at least -12.48 %, recovery -18 % (a real swing of
+#     the attack key, read back from the party's recovery).
+#   C Berserker's Seed (Implants 20, +25 % damage): with a hostile in melee reach, +25 % damage and a drain of 5 % of
+#     max HP and SP per second; with the hostile moved away, neither.
+#   D Siphoner (Implants 50, 9 %): blows' damage paid back as HP and SP over 2 s, nothing at the moment of the hit.
+#   E Mirror Carapace II (Implants 50, 36 %): a Kreegan Trooper's bolts come back at it; without the implant they never
+#     do.
+#   F Kinetic Coil II (Implants 50, +110 %, 2.1x speed): arrows still hit outdoors and indoors.
+# The target dummy is a Ganglion (10120): stationary, attack 0, 1400 HP, no shield of its own.
+id: hesper.ki2_effects
+title: Hesper implants' redesigned effects in play
+world: mm6
+mode: faithful
+tags: [hesper, ki2]
+steps:
+  # --- A: Kreegan Heart and Mana Gland ---------------------------------------------------------------------------
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Heart, class: Knight, level: 40, skills: [{name: Implants, level: 1, mastery: 1}], equipment: {}}
+          - {name: Gland, class: Cleric, level: 40, personality: 60,
+             skills: [{name: Implants, level: 1, mastery: 1}], equipment: {}}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        evt.ForPlayer(0); SetValue(CurrentHealth, 1000000)
+        evt.ForPlayer(1); SetValue(CurrentSpellPoints, 1000000)
+        evt.SetGlobalVar("ki2_hp0", read(CurrentHealth, 0))
+        evt.SetGlobalVar("ki2_sp1", read(CurrentSpellPoints, 1))
+        assert(evt.GetGlobalVar("ki2_hp0", 0) > 50 and evt.GetGlobalVar("ki2_sp1", 0) > 50, "fixture HP and SP")
+  - grant_item: {item_id: 11403, member_index: 0}
+  - fit_implant: {item_id: 11403, member_index: 0, socket: cardiac}
+  - grant_item: {item_id: 11404, member_index: 1}
+  - fit_implant: {item_id: 11404, member_index: 1, socket: cardiac}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        -- The engine's per cent (float: base + per level x min(level, 50)) and its share, rounded down (implantShareOf).
+        local function f32(x) return (string.unpack("f", string.pack("f", x))) end
+        local function pct(base, per, level) return f32(f32(base) + f32(f32(per) * math.min(level, 50))) end
+        local function share(total, percent)
+          if total <= 0 or percent == 0 then return 0 end
+          local size = math.floor(total * math.abs(percent) / 100 + 1e-6)
+          return percent < 0 and -size or size
+        end
+        local function maxHp(member) evt.ForPlayer(member); SetValue(CurrentHealth, 1000000); return read(CurrentHealth, member) end
+        local function maxSp(member) evt.ForPlayer(member); SetValue(CurrentSpellPoints, 1000000); return read(CurrentSpellPoints, member) end
+        local hp0, sp1 = evt.GetGlobalVar("ki2_hp0", 0), evt.GetGlobalVar("ki2_sp1", 0)
+        assert(maxHp(0) == hp0 + share(hp0, pct(4, 0.4, 1)), "Kreegan Heart I at 1: " .. maxHp(0) .. ", wanted " .. hp0 + share(hp0, pct(4, 0.4, 1)))
+        assert(maxSp(1) == sp1 + share(sp1, pct(4, 0.4, 1)), "Mana Gland I at 1: " .. maxSp(1) .. ", wanted " .. sp1 + share(sp1, pct(4, 0.4, 1)))
+        for member = 0, 1 do evt.SetPlayerSkill(member, "Implants", 50, 1) end
+        assert(maxHp(0) == hp0 + share(hp0, pct(4, 0.4, 50)), "Kreegan Heart I at 50: " .. maxHp(0) .. ", wanted " .. hp0 + share(hp0, pct(4, 0.4, 50)))
+        assert(maxSp(1) == sp1 + share(sp1, pct(4, 0.4, 50)), "Mana Gland I at 50: " .. maxSp(1) .. ", wanted " .. sp1 + share(sp1, pct(4, 0.4, 50)))
+        -- Level 60 counts as 50.
+        for member = 0, 1 do evt.SetPlayerSkill(member, "Implants", 60, 1) end
+        assert(maxHp(0) == hp0 + share(hp0, pct(4, 0.4, 50)), "the per-level share stops at Implants 50")
+
+  # --- B: Adrenaline Gland ---------------------------------------------------------------------------------------
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Rush, class: Knight, level: 40, might: 100, accuracy: 200,
+             skills: [{name: Implants, level: 1, mastery: 1}], equipment: {}}
+  - set_pose: {map: hh_cinder.odm, x: 0, y: -8192, z: 416, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000, min: 0}
+  - spawn_actor: {monster_id: 10120, near_party: true}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        local names = {"Might", "Intellect", "Personality", "Endurance", "Accuracy", "Speed", "Luck"}
+        local vars = {ActualMight, ActualIntellect, ActualPersonality, ActualEndurance, ActualAccuracy, ActualSpeed, ActualLuck}
+        for index, var in ipairs(vars) do evt.SetGlobalVar("ki2_ad_" .. names[index], read(var, 0)) end
+        evt.ForPlayer(0); SetValue(CurrentHealth, 1000000)
+        evt.SetGlobalVar("ki2_ad_hp", read(CurrentHealth, 0))
+  # A swing without the gland: the recovery it leaves.
+  - play_lua:
+      source: |
+        local function recovery() return tonumber(party():match("recovery ([%d%.]+) s")) end
+        action("attack", 0.04)
+        local r0 = recovery()
+        log("KI2 plain recovery " .. r0)
+        if r0 < 0.2 then error("the plain swing left no measurable recovery: " .. party()) end
+        remember("ki2_r0", r0)
+        for _ = 1, 100 do if recovery() == 0 then break end; wait(0.1) end
+  - grant_item: {item_id: 11413, member_index: 0}
+  - fit_implant: {item_id: 11413, member_index: 0, socket: cardiac}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        -- The engine's per cent (float: base + per level x min(level, 50)) and its share, rounded down (implantShareOf).
+        local function f32(x) return (string.unpack("f", string.pack("f", x))) end
+        local function pct(base, per, level) return f32(f32(base) + f32(f32(per) * math.min(level, 50))) end
+        local function share(total, percent)
+          if total <= 0 or percent == 0 then return 0 end
+          local size = math.floor(total * math.abs(percent) / 100 + 1e-6)
+          return percent < 0 and -size or size
+        end
+        local names = {"Might", "Intellect", "Personality", "Endurance", "Accuracy", "Speed", "Luck"}
+        local vars = {ActualMight, ActualIntellect, ActualPersonality, ActualEndurance, ActualAccuracy, ActualSpeed, ActualLuck}
+        -- percent is negative (a cost): the stat keeps before + share (share rounds the size down).
+        local function check(percent)
+          for index, var in ipairs(vars) do
+            local before = evt.GetGlobalVar("ki2_ad_" .. names[index], 0)
+            local wanted = names[index] == "Speed" and before or before + share(before, percent)
+            local now = read(var, 0)
+            assert(now == wanted, "Adrenaline at " .. percent .. " %: " .. names[index] .. " " .. now .. ", wanted " .. wanted)
+          end
+        end
+        local hp = evt.GetGlobalVar("ki2_ad_hp", 0)
+        local function maxHp() evt.ForPlayer(0); SetValue(CurrentHealth, 1000000); return read(CurrentHealth, 0) end
+        -- Implants 1: -4.15 - 0.415 = -4.565 % on every stat but Speed (Might 100 -> 96, Accuracy 200 -> 191, the 15s
+        -- keep theirs, so Endurance and the HP it gives stay); max HP -2.08 - 0.208 = -2.288 %.
+        check(pct(-4.15, -0.415, 1))
+        assert(evt.GetGlobalVar("ki2_ad_Might", 0) - read(ActualMight, 0) > 0, "the stat cut is visible on Might")
+        local wanted = hp + share(hp, pct(-2.08, -0.208, 1))
+        assert(maxHp() == wanted, "Adrenaline I at 1: max HP " .. maxHp() .. ", wanted " .. wanted)
+        -- Implants 50: -24.9 % on every stat but Speed (Might 100 -> 76, the 15s -> 12, Speed stays); max HP -12.48 %
+        -- of a total Endurance's own cut has already lowered, so at most that.
+        evt.SetPlayerSkill(0, "Implants", 50, 1)
+        check(pct(-4.15, -0.415, 50))
+        local most = hp + share(hp, pct(-2.08, -0.208, 50))
+        assert(maxHp() <= most, "Adrenaline I at 50: max HP " .. maxHp() .. ", at most " .. most)
+        -- Standard: no SP cut (a Knight has no SP; not asserted).
+  # A swing with the gland at Implants 50: recovery 18 % shorter (x 0.82; Speed, which sets it, is untouched).
+  - play_lua:
+      source: |
+        local function recovery() return tonumber(party():match("recovery ([%d%.]+) s")) end
+        for _ = 1, 100 do if recovery() == 0 then break end; wait(0.1) end
+        action("attack", 0.04)
+        local r1 = recovery()
+        local r0 = recall("ki2_r0")
+        log("KI2 adrenaline recovery " .. r1 .. " plain " .. r0 .. " ratio " .. r1 / r0)
+        if r1 / r0 < 0.70 or r1 / r0 > 0.86 then
+          error("Adrenaline Gland at 50: recovery " .. r1 .. " against " .. r0 .. " (ratio " .. r1 / r0 .. ", wanted about 0.82)")
+        end
+
+  # --- C: Berserker's Seed ---------------------------------------------------------------------------------------
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Seed, class: Cleric, level: 40, might: 60, accuracy: 200, personality: 40,
+             skills: [{name: Implants, level: 20, mastery: 1}], equipment: {}}
+  - set_pose: {map: hh_cinder.odm, x: 0, y: -8192, z: 416, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000, min: 0}
+  # A hostile one step off (spawn_actor near_party: 200 units; melee reach is 407 beyond its radius).
+  - spawn_actor: {monster_id: 10120, near_party: true}
+  - party_attack: {actor_index: last, member_index: 0, count: 40, min_hit_rate: 0.2, record: ki2_plain, report: true}
+  - grant_item: {item_id: 11409, member_index: 0}
+  - fit_implant: {item_id: 11409, member_index: 0, socket: cranial}
+  # The melee reach test runs every 0.25 s while the seed is worn.
+  - advance_runtime: {seconds: 0.5}
+  - party_attack: {actor_index: last, member_index: 0, count: 40, min_hit_rate: 0.2, ratio_to: ki2_plain,
+                   damage_ratio: [1.18, 1.32], report: true}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        evt.ForPlayer(0); SetValue(CurrentHealth, 1000000); SetValue(CurrentSpellPoints, 1000000)
+        evt.SetGlobalVar("ki2_seed_hp", read(CurrentHealth, 0))
+        evt.SetGlobalVar("ki2_seed_sp", read(CurrentSpellPoints, 0))
+        assert(evt.GetGlobalVar("ki2_seed_sp", 0) >= 40, "the Cleric has SP to drain")
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        -- 5 % of max per second for 4 s: a fifth of each (whole points, the remainder carried; the Ganglion deals 0).
+        local hp, sp = evt.GetGlobalVar("ki2_seed_hp", 0), evt.GetGlobalVar("ki2_seed_sp", 0)
+        local lostHp, lostSp = hp - read(CurrentHealth, 0), sp - read(CurrentSpellPoints, 0)
+        print("KI2 seed drain near: HP " .. lostHp .. " of " .. hp .. ", SP " .. lostSp .. " of " .. sp)
+        -- The game's exact rate (scenario frames tick the party's recovery once since lane V-Q removed the driver's
+        -- second step): a fifth of each, within the whole-point rounding.
+        assert(lostHp >= math.floor(hp * 0.2) - 2 and lostHp <= math.ceil(hp * 0.2) + 2, "HP drain near: " .. lostHp .. " of " .. hp)
+        assert(lostSp >= math.floor(sp * 0.2) - 2 and lostSp <= math.ceil(sp * 0.2) + 2, "SP drain near: " .. lostSp .. " of " .. sp)
+        -- Out of reach: the Ganglion moved 5000 units off.
+        local ganglion
+        for index = 0, 4000 do
+          local id = evt.GetMapActorMonsterId(index)
+          if id == nil then break end
+          if id == 10120 and not evt.IsMapActorDead(index) then ganglion = index end
+        end
+        assert(ganglion ~= nil, "the Ganglion")
+        local x, y = evt.GetPartyPosition()
+        local z = evt.FloorHeight(x + 5000, y) or select(3, evt.GetPartyPosition())
+        assert(evt.SetMapActorPosition(ganglion, x + 5000, y, z), "moved the Ganglion")
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        evt.ForPlayer(0); SetValue(CurrentHealth, 1000000); SetValue(CurrentSpellPoints, 1000000)
+        evt.SetGlobalVar("ki2_seed_hp", read(CurrentHealth, 0))
+        evt.SetGlobalVar("ki2_seed_sp", read(CurrentSpellPoints, 0))
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        local lostHp = evt.GetGlobalVar("ki2_seed_hp", 0) - read(CurrentHealth, 0)
+        local lostSp = evt.GetGlobalVar("ki2_seed_sp", 0) - read(CurrentSpellPoints, 0)
+        assert(lostHp == 0 and lostSp == 0, "no drain out of reach: HP " .. lostHp .. ", SP " .. lostSp)
+  # (No blow out of reach: the Ganglion is 5000 units off. The bonus follows the same state as the drain, so no drain
+  # means no bonus; the unit tests check the bonus off and on.)
+
+  # --- D: Siphoner -----------------------------------------------------------------------------------------------
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Siphon, class: Cleric, level: 40, might: 100, accuracy: 200, personality: 40,
+             skills: [{name: Implants, level: 50, mastery: 1}], equipment: {}}
+  - grant_item: {item_id: 11410, member_index: 0}
+  - fit_implant: {item_id: 11410, member_index: 0, socket: cardiac}
+  - set_pose: {map: hh_cinder.odm, x: 0, y: -8192, z: 416, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000, min: 0}
+  - spawn_actor: {monster_id: 10120, near_party: true}
+  - lua_event:
+      world_common: true
+      source: |
+        evt.ForPlayer(0); SetValue(CurrentHealth, 5); SetValue(CurrentSpellPoints, 0)
+        local ganglion
+        for index = 0, 4000 do
+          local id = evt.GetMapActorMonsterId(index)
+          if id == nil then break end
+          if id == 10120 and not evt.IsMapActorDead(index) then ganglion = index end
+        end
+        assert(ganglion ~= nil, "the Ganglion")
+        local hp, maxHp = evt.GetMapActorHp(ganglion)
+        assert(hp == maxHp, "the Ganglion is whole")
+        evt.SetGlobalVar("ki2_ganglion", ganglion)
+  # Thirty blows the dummy keeps (kill: true leaves the damage on it); the siphon pays nothing until time runs.
+  - party_attack: {actor_index: last, member_index: 0, count: 30, kill: true, min_hit_rate: 0.1, report: true}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        local hp, maxHp = evt.GetMapActorHp(evt.GetGlobalVar("ki2_ganglion", 0))
+        local dealt = maxHp - hp
+        -- Siphoner I at Implants 50: 1.5 + 0.15 x 50 = 9 % of the damage dealt, as HP and as SP.
+        local function f32(x) return (string.unpack("f", string.pack("f", x))) end
+        local due = math.floor(dealt * f32(f32(1.5) + f32(f32(0.15) * 50)) / 100)
+        print("KI2 siphon: dealt " .. dealt .. ", due " .. due)
+        assert(due >= 4, "enough damage dealt to measure the siphon: " .. dealt)
+        evt.SetGlobalVar("ki2_siphon_due", due)
+        assert(read(CurrentHealth, 0) == 5 and read(CurrentSpellPoints, 0) == 0, "not an instant leech")
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        local due = evt.GetGlobalVar("ki2_siphon_due", 0)
+        local hp, sp = read(CurrentHealth, 0) - 5, read(CurrentSpellPoints, 0)
+        print("KI2 siphon after 1 s: HP +" .. hp .. ", SP +" .. sp .. " of " .. due)
+        -- Spread over 2 s: half of it after 1 s, within the whole-point rounding.
+        assert(hp >= math.floor(due / 2) - 1 and hp <= math.ceil(due / 2) + 1, "half the HP after 1 s: " .. hp .. " of " .. due)
+        assert(sp >= math.floor(due / 2) - 1 and sp <= math.ceil(due / 2) + 1, "half the SP after 1 s: " .. sp .. " of " .. due)
+  - advance_runtime: {seconds: 1.5}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        local due = evt.GetGlobalVar("ki2_siphon_due", 0)
+        local hp, sp = read(CurrentHealth, 0) - 5, read(CurrentSpellPoints, 0)
+        print("KI2 siphon after 2.5 s: HP +" .. hp .. ", SP +" .. sp .. " of " .. due)
+        assert(hp >= due - 1 and hp <= due, "all the HP after 2 s: " .. hp .. " of " .. due)
+        assert(sp >= due - 1 and sp <= due, "all the SP after 2 s: " .. sp .. " of " .. due)
+
+  # --- E: Mirror Carapace ----------------------------------------------------------------------------------------
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Mirror, class: Knight, level: 80, skills: [{name: Implants, level: 50, mastery: 1}], equipment: {}}
+  - set_pose: {map: hh_cinder.odm, x: 0, y: -8192, z: 416, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000, min: 0}
+  - spawn_actor: {monster_id: 10011, near_party: true}
+  - lua_event:
+      world_common: true
+      source: |
+        evt.ForPlayer(0); SetValue(BaseEndurance, 250); AddValue(CurrentHealth, 100000)
+        local trooper
+        for index = 0, 4000 do
+          local id = evt.GetMapActorMonsterId(index)
+          if id == nil then break end
+          if id == 10011 and not evt.IsMapActorDead(index) then trooper = index end
+        end
+        assert(trooper ~= nil, "the Kreegan Trooper")
+        evt.SetGlobalVar("ki2_trooper", trooper)
+  # Without the carapace: eight bolts, none comes back.
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - lua_event:
+      world_common: true
+      source: |
+        local hp, maxHp = evt.GetMapActorHp(evt.GetGlobalVar("ki2_trooper", 0))
+        assert(hp == maxHp, "no carapace, no reflection: the Trooper has " .. hp .. " of " .. maxHp)
+  - grant_item: {item_id: 11411, member_index: 0}
+  - fit_implant: {item_id: 11411, member_index: 0, socket: dermal}
+  - lua_event:
+      world_common: true
+      source: |
+        evt.CreditImplantKills(250)
+        local kills, stage = evt.ImplantKills(0, "dermal")
+        assert(stage == 2, "Mirror Carapace II: " .. kills .. " / " .. stage)
+        evt.ForPlayer(0); AddValue(CurrentHealth, 100000)
+  - play_lua:
+      source: |
+        status()
+  # With Mirror Carapace II at Implants 50 (6 + 0.6 x 50 = 36 %): twenty bolts; none coming back has odds of about 1 in
+  # 10^4 even if only half of them hit.
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - fire_actor_projectile: {actor_index: last, damage: 20}
+  - advance_runtime: {seconds: 0.7}
+  - play_lua: {source: 'if status():find("Mirror sends the missile back", 1, true) then remember("ki2_reflect", 1) end'}
+  - lua_event:
+      world_common: true
+      source: |
+        local hp, maxHp = evt.GetMapActorHp(evt.GetGlobalVar("ki2_trooper", 0))
+        print("KI2 mirror: the Trooper has " .. hp .. " of " .. maxHp)
+        assert(hp < maxHp, "Mirror Carapace II sent bolts back: the Trooper has " .. hp .. " of " .. maxHp)
+  - play_lua:
+      source: |
+        -- Reflection is a chance per bolt: the line is checked after every bolt (it expires in a few seconds).
+        assert(recall("ki2_reflect") ~= nil, "a reflect status line after one of the bolts: " .. status())
+
+  # --- F: Kinetic Coil II at Implants 50 (+110 %, 2.1x) ----------------------------------------------------------
+  # A tunnelling arrow would never hit; misses by the to-hit roll are allowed, hence the low rate over twenty shots.
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Archer, class: Archer, level: 60, accuracy: 200,
+             skills: [{name: Implants, level: 50, mastery: 1}, {name: Bow, level: 10, mastery: 3}],
+             equipment: {}}
+  - grant_item: {item_id: 56, member_index: 0, equip: bow}
+  - grant_item: {item_id: 11412, member_index: 0}
+  - fit_implant: {item_id: 11412, member_index: 0, socket: spinal}
+  - lua_event:
+      world_common: true
+      source: |
+        evt.CreditImplantKills(250)
+        local kills, stage = evt.ImplantKills(0, "spinal")
+        assert(stage == 2, "Kinetic Coil II: " .. kills .. " / " .. stage)
+  - set_pose: {map: hh_cinder.odm, x: 0, y: -8192, z: 416, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000, min: 0}
+  - spawn_actor: {monster_id: 10060, near_party: true}
+  # The coil's question is whether arrows still connect at +110 % speed, not the hit rate: 40 shots, a 10 % floor
+  # (20 shots at 20 % fell to 3 of 20 on one run; lane V-Q).
+  - party_attack: {actor_index: last, member_index: 0, count: 40, min_hit_rate: 0.1, report: true}
+  - set_pose: {map: hh_d01.blv, x: 0, y: -150, z: 0, yaw: 90, pitch: 0}
+  - clear_hostiles: {radius: 6000, min: 0}
+  - spawn_actor: {monster_id: 10060, near_party: true}
+  - party_attack: {actor_index: last, member_index: 0, count: 40, min_hit_rate: 0.1, report: true}

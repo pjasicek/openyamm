@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181614">
+  <meta name="description" content="Three ImageGen studies for Hesper’s Kreegan loot chest, shown closed and open alongside the current model.">
+  <title>Kreegan chests · Hesper</title>
+  <style>
+    @font-face { font-family: Fondamento; src: url("fondamento.ttf") format("truetype"); font-display: swap; }
+    :root { color-scheme: dark; --paper: #f4e7d5; --muted: #c8bbab; --accent: #efb777; --line: #4b423b; --display: Fondamento, Georgia, serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #181614; color: var(--paper); font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 96rem; margin: auto; padding: 2.1rem clamp(1.15rem, 4.4vw, 4.6rem) 2.4rem; }
+    a { color: var(--accent); text-underline-offset: .24em; }
+    a:hover { color: #ffe0b9; }
+    button, select { font: inherit; }
+    :focus-visible { outline: 3px solid #ffd29c; outline-offset: 4px; }
+    .masthead, .intro, .inspector-bar, .source-links { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .masthead { border-bottom: 1px solid var(--line); padding-bottom: .85rem; }
+    .trail { color: var(--muted); font-size: .88rem; }
+    .trail b { color: #f3cf9f; font: 1.45rem/1 var(--display); }
+    .trail i { color: #796859; font-style: normal; padding: 0 .65em; }
+    .masthead a, .source-links, .reference a, .inspector-source { font-size: .875rem; }
+    .intro { align-items: flex-end; padding: 2.2rem 0 1.45rem; }
+    h1, h2, p, figure, dl, dd { margin: 0; }
+    h1, h2 { font-family: var(--display); font-weight: normal; }
+    h1 { font-size: clamp(3rem, 5.3vw, 5.35rem); line-height: 1.06; letter-spacing: -.035em; }
+    .intro p { margin-top: .7rem; color: var(--muted); max-width: 44rem; }
+    fieldset { display: inline-flex; flex: none; border: 1px solid #655448; border-radius: .38rem; margin: 0 0 .1rem; padding: .18rem; background: #201c19; }
+    .sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    fieldset label { display: inline-flex; align-items: center; min-height: 2.45rem; padding: .2rem 1.05rem; color: var(--muted); border-radius: .2rem; font-size: .94rem; cursor: pointer; }
+    fieldset input:checked + label { background: #e4bd91; color: #231910; font-weight: 650; }
+    fieldset input:focus-visible + label { outline: 2px solid #fff0ce; outline-offset: 2px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2.15rem); }
+    article { min-width: 0; }
+    .plate { position: relative; display: block; border: 1px solid #544840; background: #302923; color: white; cursor: zoom-in; }
+    .plate img, .views img, .reference img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; object-position: left; }
+    main:has(#opened:checked) .plate img, .views .opened { object-position: right; }
+    .inspect-label { position: absolute; right: .65rem; bottom: .65rem; padding: .28rem .65rem; background: #1c1815ec; color: #f3e7d6; border: 1px solid #786858; border-radius: .2rem; font-size: .8rem; }
+    .plate:hover, .plate:focus-visible { border-color: var(--accent); }
+    .plate:hover .inspect-label { color: var(--accent); }
+    article h2 { font-size: clamp(1.55rem, 2.3vw, 2.2rem); line-height: 1.16; margin: .98rem 0 .45rem; }
+    article p { color: #dfd3c4; }
+    .material { border-top: 1px solid var(--line); margin-top: .95rem; padding-top: .68rem; color: var(--muted); font-size: .94rem; }
+    .material dt { color: var(--accent); font-weight: 650; margin-bottom: .12rem; }
+    .reference { display: flex; align-items: center; gap: 1.4rem; border-block: 1px solid var(--line); margin-top: 2.5rem; padding: 1.35rem 0; }
+    .reference .sample { flex: 0 0 6.8rem; border: 1px solid #75695d; }
+    .reference img { object-position: 25% center; }
+    .reference h2 { font-size: 1.55rem; line-height: 1.2; }
+    .reference p { margin: .22rem 0; color: var(--muted); }
+    .source-links { flex-wrap: wrap; padding-top: .9rem; color: var(--muted); }
+    .captures { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+    .source-links a { color: var(--muted); }
+    dialog { width: min(94vw, 132vh, 78rem); max-width: none; max-height: 94dvh; border: 1px solid #796655; border-radius: .35rem; padding: clamp(.8rem, 2vw, 1.5rem); background: #201c19; color: var(--paper); }
+    dialog::backdrop { background: #100e0cec; }
+    .inspector-bar { padding-bottom: .7rem; }
+    .inspector-bar select, .inspector-bar button { min-height: 2.55rem; border: 1px solid #6e5c4a; border-radius: .2rem; background: #302923; color: var(--paper); padding: .25rem .65rem; cursor: pointer; }
+    .inspector-bar select { max-width: 70%; }
+    .views { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+    .views figure { min-width: 0; }
+    .views figcaption { margin-bottom: .3rem; color: var(--muted); font-size: .9rem; }
+    .inspector-source { display: inline-block; margin-top: .8rem; }
+    @media (max-width: 740px) {
+      main { padding-top: 1.1rem; }
+      .intro { align-items: flex-start; flex-direction: column; padding: 1.55rem 0 1rem; gap: .95rem; }
+      .intro p { margin-top: .45rem; }
+      .gallery { grid-template-columns: 1fr; gap: 2.4rem; }
+      .reference { gap: .85rem; margin-top: 2rem; }
+      .reference .sample { flex-basis: 5rem; }
+      .views { grid-template-columns: 1fr; }
+      dialog { width: 94vw; }
+      .inspector-bar { position: sticky; top: -.9rem; z-index: 1; padding-top: .3rem; background: #201c19; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="trail"><b>Hesper</b><i aria-hidden="true">/</i>Prop studies</div>
+    <a href="#current">Current model</a>
+  </header>
+  <div class="intro">
+    <div>
+      <h1>Kreegan chests</h1>
+      <p>Compare three loot chests for Hesper’s hives, closed and open.</p>
+    </div>
+    <fieldset>
+      <legend class="sr">Chest position for all three designs</legend>
+      <input class="sr" type="radio" id="closed" name="position" checked><label for="closed">Closed</label>
+      <input class="sr" type="radio" id="opened" name="position"><label for="opened">Open</label>
+    </fieldset>
+  </div>
+  <section class="gallery" aria-label="Three chest designs">
+    <article>
+      <a class="plate" href="brood-coffer.png" aria-label="Inspect both states of the Brood Coffer">
+        <img src="brood-coffer.webp" width="887" height="887" alt="Overlapping oxblood shell plates and a pale, two-pronged horn clasp on an oval coffer.">
+        <span class="inspect-label" aria-hidden="true">Inspect</span>
+      </a>
+      <h2>Brood Coffer</h2>
+      <p>The forked horn clasp lifts with the armored shell. The lid tips back in one piece, exposing the bowl.</p>
+      <dl class="material"><dt>Material study</dt><dd>Broad satin highlights follow the chitin ridges. The dry horn clasp stands out against the polished amber rim.</dd></dl>
+    </article>
+    <article>
+      <a class="plate" href="cinder-strongbox.png" aria-label="Inspect both states of the Cinder Strongbox">
+        <img src="cinder-strongbox.webp" width="887" height="887" alt="A stepped iron strongbox with a copper drawer pull and three ember vents on each side.">
+        <span class="inspect-label" aria-hidden="true">Inspect</span>
+      </a>
+      <h2>Cinder Strongbox</h2>
+      <p>A copper handle pulls the deep tray straight out of its housing. The stepped iron roof stays fixed.</p>
+      <dl class="material"><dt>Material study</dt><dd>Confine the ember glow to six recessed vents. The hammered iron stays dark around the worn copper handle.</dd></dl>
+    </article>
+    <article>
+      <a class="plate" href="ward-reliquary.png" aria-label="Inspect both states of the Ward Reliquary">
+        <img src="ward-reliquary.webp" width="887" height="887" alt="Two faceted violet glass lids meet above a red seal on a horn-braced hexagonal coffer.">
+        <span class="inspect-label" aria-hidden="true">Inspect</span>
+      </a>
+      <h2>Ward Reliquary</h2>
+      <p>The roof splits at its wax seal. Two glass leaves swing out on side hinges, exposing a hexagonal well.</p>
+      <dl class="material"><dt>Material study</dt><dd>Layer violet into the glass facets and catch the light on their chipped edges. Keep the basalt foot and horn braces matte.</dd></dl>
+    </article>
+  </section>
+  <aside class="reference" id="current" aria-labelledby="reference-title">
+    <a class="sample" href="current-pod.webp" aria-label="See five angles of the current pod chest"><img src="current-pod.webp" width="420" height="420" alt="The current ribbed plum-colored pod on short horn feet."></a>
+    <div>
+      <h2 id="reference-title">Current pod chest</h2>
+      <p>Hesper’s existing model has a low oval shell with overlapping spines and horn feet.</p>
+      <a href="current-pod.webp">View all five model angles</a>
+    </div>
+  </aside>
+  <footer class="source-links">
+    <div class="captures"><span>Comparison sheets</span><a href="all-closed.jpg">All closed</a><a href="all-open.jpg">All open</a></div>
+    <a href="prompts.txt">ImageGen prompts</a>
+  </footer>
+</main>
+<dialog id="inspector" aria-label="Inspect chest artwork">
+  <div class="inspector-bar">
+    <select id="design" aria-label="Chest design" autofocus></select>
+    <form method="dialog"><button>Close</button></form>
+  </div>
+  <div class="views">
+    <figure><figcaption>Closed</figcaption><img id="detail-closed" alt=""></figure>
+    <figure><figcaption>Open</figcaption><img id="detail-open" class="opened" alt=""></figure>
+  </div>
+  <a class="inspector-source" href="brood-coffer.png">Open full-size PNG · 1774 × 887</a>
+</dialog>
+<script>
+  const inspector = document.getElementById("inspector");
+  const design = document.getElementById("design");
+  const plates = Array.from(document.querySelectorAll(".plate"));
+
+  function showDesign() {
+    const plate = plates[design.selectedIndex];
+    const name = design.selectedOptions[0].textContent;
+    for (const position of ["closed", "open"]) {
+      const image = document.getElementById("detail-" + position);
+      image.alt = name + ", " + position;
+      image.src = plate.href;
+    }
+    inspector.querySelector(".inspector-source").href = plate.href;
+    inspector.scrollTop = 0;
+  }
+
+  plates.forEach((plate, index) => {
+    const name = plate.closest("article").querySelector("h2").textContent;
+    design.add(new Option(name));
+    plate.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !inspector.showModal) return;
+      event.preventDefault();
+      design.selectedIndex = index;
+      showDesign();
+      inspector.showModal();
+    });
+  });
+  design.addEventListener("change", showDesign);
+</script>
+</body>
+</html>

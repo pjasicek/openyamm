@@ -1,0 +1,16 @@
+id: hesper_hive.kreegan_mm9_motion
+title: A Drudge runs in to claw while the winged commanders fly into combat
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow: {start_map: hh_cinder.odm}
+  - ai_arena: {path: kreegan_mm9_motion.arena.yml}
+  - advance_runtime: {seconds: 14}
+  - assert: {ai_trace: {arena_monster: 0, event: anim, detail: Drudge_Running, min_count: 1}}
+  - assert: {ai_trace: {arena_monster: 0, event: anim, detail: Drudge_MM9_Claw, min_count: 1}}
+  - assert: {ai_trace: {arena_monster: 0, decision: attack_melee, target: party, min_count: 1}}
+  - assert: {ai_trace: {arena_monster: 0, event: impact, detail: "attack1 at", min_count: 1}}
+  - assert: {ai_trace: {arena_monster: 1, decision: pursue, target: party, min_count: 1}}
+  - assert: {ai_trace: {arena_monster: 1, event: anim, detail: Overseer_Flight, min_count: 1}}
+  - assert: {ai_trace: {arena_monster: 2, decision: pursue, target: party, min_count: 1}}
+  - assert: {ai_trace: {arena_monster: 2, event: anim, detail: Overseer_Flight, min_count: 1}}

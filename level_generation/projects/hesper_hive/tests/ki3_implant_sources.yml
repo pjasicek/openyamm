@@ -1,0 +1,406 @@
+# Lane KI3 (DECISIONS H-99), lane BL (H-106): the nine boss implant sources and the Pyre Crown guard, then the Archive
+# spire vault on Vharakesh. Since H-106 a boss's implant is its scene item (maps/<key>/gen.py `carries`, the scene's
+# carried_item_id, as MM8's Jerick Whistlebone carries the Sword of Whistlebone): each placed boss below is killed where
+# it stands, its kill gives nothing (no cursor, no packs) while the Lantern's line names the implant once, and looting
+# its corpse (combat_loot) gives it, identified, into the packs: Chitin Graft 11401 (D04's Brood Mother; lane HF: D05's
+# Brood Court Brood Mother and two spawned ones complete nothing), Reflex Mesh 11406 (D06's Gullet Maw), Hunter's Eye
+# 11407 (D07's Ossuary Tyrant, and a second copy from Vharakesh's Huntmaster Vreth), Ember Lattice 11400 (D08's
+# Forgemaster), Converter 11408 (D10's Conductor), Kinetic Coil 11412 and Adrenaline Gland 11413 (D12's Xith and
+# Mraal), Siphoner 11410 (D13's Hierarch). Then one more of each boss row, spawned in D13 and killed: a spawned boss
+# carries nothing and its Directive or kill bit is set, so nothing more and no line (each source pays once; the kill
+# hook runs in the global and the map scope on every kill). The High Pyre's kill pays its other rewards once (QBit
+# 120080 and the Lantern's line). H-102: no boss relic (11101-11113) is given by any of them. The Archive spire vault
+# (map event 140): sealed before Purge the Ruins, then its first opening gives the Mirror Carapace 11411 once (QBit
+# 120081), identified (evt.GiveItem's identified option), with a status line that names the implant.
+id: hesper.ki3_implant_sources
+title: Hesper's boss implants lie in the placed bosses' corpses, once each; the High Pyre's kill once; no relics; the vault once
+world: mm6
+mode: faithful
+tags: [hesper, ki3, bl]
+steps:
+  - new_game_flow:
+      start_map: hh_d05.blv
+      party:
+        members:
+          - {name: Grafted, class: Knight, level: 80, skills: [], equipment: {}}
+          - {name: Second, class: Knight, level: 80, skills: [], equipment: {}}
+          - {name: Third, class: Cleric, level: 80, skills: [], equipment: {}}
+          - {name: Fourth, class: Sorcerer, level: 80, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 2}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(HesperData.qbits.pyre_crown == 120080 and HesperData.qbits.archive_vault == 120081, "H-99 QBits")
+        local implants = 0
+        for _ in pairs(HesperData.implants) do implants = implants + 1 end
+        assert(implants == 13, "13 implant items: " .. implants)
+        -- H-106: no Directive or kill a boss's death completes pays an implant; the scene carries it.
+        local carried = {}
+        for _, entry in ipairs(HesperData.directives) do
+          for _, item in ipairs(entry.items) do
+            assert(HesperData.implants[item] == nil, "Directive " .. entry.key .. " pays implant " .. item)
+          end
+          for _, item in ipairs(entry.carried) do carried[item] = (carried[item] or 0) + 1 end
+        end
+        for _, kill in ipairs(HesperData.kills) do
+          assert(kill.sets[1] ~= nil, "every kill entry has its once-bit: " .. kill.monster)
+          assert(#kill.items == 0, "a kill entry pays no item (H-106): " .. kill.monster)
+          for _, item in ipairs(kill.carried) do carried[item] = (carried[item] or 0) + 1 end
+        end
+        for item, count in pairs({[11401] = 1, [11406] = 1, [11407] = 2, [11400] = 1, [11408] = 1, [11412] = 1,
+                                  [11413] = 1, [11410] = 1, [867] = 1}) do
+          assert(carried[item] == count, "carried " .. item .. " x" .. tostring(carried[item]) .. ", wanted " .. count)
+        end
+        for _, bit in ipairs({120008, 120009, 120011, 120015, 120025, 120040, 120046, 120047, 120048, 120080, 120081}) do
+          assert(not IsQBitSet(QBit(bit)), "not yet: " .. bit)
+        end
+  - play_lua:
+      source: |
+        status()
+        remember("ki3_step", 0)
+        for _, id in ipairs({11400, 11401, 11406, 11407, 11408, 11410, 11411, 11412, 11413, 11102}) do
+          assert(item_count(id) == 0 and held() ~= id, "nothing yet: " .. id)
+        end
+  # Lane HF: D05's Brood Mothers (the placed Brood Court one and two spawned) complete nothing and pay nothing.
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetCurrentMapName() == "Hall of Sins", "on D05: " .. tostring(evt.GetCurrentMapName()))
+  - spawn_actor: {monster_id: 10089, count: 2, near_party: true}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      world_common: true
+      source: |
+        local killed = 0
+        local index = 0
+        while true do
+          local id = evt.GetMapActorMonsterId(index)
+          if id == nil then break end
+          if id == 10089 and not evt.IsMapActorDead(index) then
+            assert(evt.KillMapActor(index), "killed actor " .. index)
+            killed = killed + 1
+          end
+          index = index + 1
+        end
+        assert(killed >= 3, "D05's placed Brood Mother and the two spawned: " .. killed)
+  - advance_runtime: {seconds: 3}
+  - assert: {qbit_clear: [120008, 120034]}
+  - play_lua:
+      source: |
+        local lines = status()
+        log("HF D05 status: " .. lines)
+        assert(item_count(11401) == 0 and held() ~= 11401, "no Chitin Graft from D05's Brood Mothers")
+        assert(not lines:find("Chitin Graft", 1, true), "and no line names it: " .. lines)
+  # D04 (ki3_step 0): the Spawning Pits' placed Brood Mother, actor 7.
+  - set_pose: {map: hh_d04.blv, x: 0, y: -150, z: 0, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - assert: {map: hh_d04.blv}
+  - &clear_status
+    play_lua: {source: 'status()'}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapActorMonsterId(7) == 10089 and not evt.IsMapActorDead(7), "D04's Brood Mother stands")
+        assert(evt.KillMapActor(7), "killed the Brood Mother")
+  - advance_runtime: {seconds: 3}
+  # After a kill: the counts are the previous step's (the kill gives nothing; no cursor), one line names the implant.
+  - &killed
+    play_lua:
+      source: |
+        local lines = status()
+        log("KI3 status: " .. lines)
+        local step = recall("ki3_step")
+        local function have(id) return item_count(id) + (held() == id and 1 or 0) end
+        local after = {
+          {[11401] = 1},
+          {[11406] = 1},
+          {[11407] = 1},
+          {[11400] = 1},
+          {[11408] = 1},
+          {[11412] = 1},
+          {[11413] = 1},
+          {[11410] = 1},
+          {[11407] = 2},
+        }
+        local wanted = {[11401] = 0, [11406] = 0, [11407] = 0, [11400] = 0, [11408] = 0, [11412] = 0, [11413] = 0,
+                        [11410] = 0}
+        for id = 11101, 11113 do wanted[id] = 0 end
+        for index = 1, step do
+          for id, count in pairs(after[index]) do wanted[id] = count end
+        end
+        assert(held() == 0, "the kill puts nothing on the cursor: " .. held())
+        for id, count in pairs(wanted) do
+          assert(have(id) == count, "after kill " .. step .. ": " .. id .. " x" .. have(id) .. ", wanted " .. count
+            .. " (" .. pack_items() .. ")")
+        end
+        local names = {"Chitin Graft", "Reflex Mesh", "Hunter's Eye", "Ember Lattice", "Converter", "Kinetic Coil",
+                       "Adrenaline Gland", "Siphoner", "Hunter's Eye"}
+        local line = "(Implant: " .. names[step + 1] .. ".)"
+        local first = lines:find(line, 1, true)
+        assert(first, "the status line names the implant: " .. lines)
+        assert(not lines:find(line, first + 1, true), "the implant's line once: " .. lines)
+  - combat_loot: {actor_index: 7, item_id: 11401}
+  # After looting the corpse: its implant is in the packs (identified), nothing on the cursor.
+  - &looted
+    play_lua:
+      source: |
+        local step = recall("ki3_step")
+        local after = {{[11401] = 1}, {[11406] = 1}, {[11407] = 1}, {[11400] = 1}, {[11408] = 1}, {[11412] = 1},
+                       {[11413] = 1}, {[11410] = 1}, {[11407] = 2}}
+        assert(held() == 0, "looting puts nothing on the cursor: " .. held())
+        for id, count in pairs(after[step + 1]) do
+          assert(item_count(id) == count, "after looting boss " .. step .. ": " .. id .. " x" .. item_count(id)
+            .. ", wanted " .. count .. " (" .. pack_items() .. ")")
+        end
+        remember("ki3_step", step + 1)
+  - assert: {qbit_set: [120008, 120034]}
+  # D06 (1): the Gullet Maw, actor 6.
+  - set_pose: {map: hh_d06.blv, x: -2636, y: 5700, z: -1152, yaw_degrees: 90, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - assert: {map: hh_d06.blv}
+  - *clear_status
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapActorMonsterId(6) == 10129 and not evt.IsMapActorDead(6), "the Gullet Maw stands")
+        assert(evt.KillMapActor(6), "killed the Gullet Maw")
+  - advance_runtime: {seconds: 3}
+  - *killed
+  - combat_loot: {actor_index: 6, item_id: 11406}
+  - *looted
+  # D07 (2): the Ossuary Tyrant, actor 5.
+  - set_pose: {map: hh_d07.blv, x: 3585, y: -1700, z: -896, yaw_degrees: 90, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - assert: {map: hh_d07.blv}
+  - *clear_status
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapActorMonsterId(5) == 10149 and not evt.IsMapActorDead(5), "the Ossuary Tyrant stands")
+        assert(evt.KillMapActor(5), "killed the Ossuary Tyrant")
+  - advance_runtime: {seconds: 3}
+  - *killed
+  - combat_loot: {actor_index: 5, item_id: 11407}
+  - *looted
+  # D08 (3): the Forgemaster, actor 8.
+  - set_pose: {map: hh_d08.blv, x: 0, y: -110, z: 0, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - assert: {map: hh_d08.blv}
+  - *clear_status
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapActorMonsterId(8) == 10169 and not evt.IsMapActorDead(8), "the Forgemaster stands")
+        assert(evt.KillMapActor(8), "killed the Forgemaster")
+  - advance_runtime: {seconds: 3}
+  - *killed
+  - combat_loot: {actor_index: 8, item_id: 11400}
+  - *looted
+  # D10 (4): the Conductor, actor 2.
+  - set_pose: {map: hh_d10.blv, x: -2040, y: 110, z: 0, yaw_degrees: 135, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - assert: {map: hh_d10.blv}
+  - *clear_status
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapActorMonsterId(2) == 10185 and not evt.IsMapActorDead(2), "the Conductor stands")
+        assert(evt.KillMapActor(2), "killed the Conductor")
+  - advance_runtime: {seconds: 3}
+  - *killed
+  - combat_loot: {actor_index: 2, item_id: 11408}
+  - *looted
+  # D12 (5, 6): Lord Xith (actor 30) and Lord Mraal (actor 20), shown first: the court hides them before its challenge
+  # (a hidden corpse gives no loot).
+  - set_pose: {map: hh_d12.blv, x: 0, y: -380, z: 0, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - assert: {map: hh_d12.blv}
+  - *clear_status
+  - lua_event:
+      world_common: true
+      source: |
+        evt.SetMonGroupBit(132, MonsterBits.Invisible, 0)
+        evt.SetMonGroupBit(133, MonsterBits.Invisible, 0)
+        assert(evt.GetMapActorMonsterId(30) == 10188 and not evt.IsMapActorDead(30), "Lord Xith stands")
+        assert(evt.KillMapActor(30), "killed Lord Xith")
+  - advance_runtime: {seconds: 3}
+  - *killed
+  - combat_loot: {actor_index: 30, item_id: 11412}
+  - *looted
+  - *clear_status
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapActorMonsterId(20) == 10187 and not evt.IsMapActorDead(20), "Lord Mraal stands")
+        assert(evt.KillMapActor(20), "killed Lord Mraal")
+  - advance_runtime: {seconds: 3}
+  - *killed
+  - combat_loot: {actor_index: 20, item_id: 11413}
+  - *looted
+  # D13 (7): the Hierarch, actor 43.
+  - set_pose: {map: hh_d13.blv, x: -4080, y: -1450, z: -768, yaw: 4.7124, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - assert: {map: hh_d13.blv}
+  - *clear_status
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapActorMonsterId(43) == 10184 and not evt.IsMapActorDead(43), "the Hierarch stands")
+        assert(evt.KillMapActor(43), "killed the Hierarch")
+  - advance_runtime: {seconds: 3}
+  - *killed
+  - combat_loot: {actor_index: 43, item_id: 11410}
+  - *looted
+  - assert: {qbit_set: [120009, 120011, 120015, 120040, 120046, 120047, 120048]}
+  # Once each: one more of every indoor boss row, spawned and killed (a spawned boss carries nothing; every Directive
+  # and kill bit is set; Vreth's after his own kill below), then the High Pyre twice (its first kill pays its line and 120080, the second nothing).
+  - *clear_status
+  - lua_event: {source: 'evt.SetMapVar("ki3_target", 0)'}
+  - {spawn_actor: {monster_id: 10089, near_party: true}}
+  - {spawn_actor: {monster_id: 10129, near_party: true}}
+  - {spawn_actor: {monster_id: 10149, near_party: true}}
+  - {spawn_actor: {monster_id: 10169, near_party: true}}
+  - {spawn_actor: {monster_id: 10185, near_party: true}}
+  - {spawn_actor: {monster_id: 10188, near_party: true}}
+  - {spawn_actor: {monster_id: 10187, near_party: true}}
+  - {spawn_actor: {monster_id: 10184, near_party: true}}
+  - advance_runtime: {seconds: 1}
+  - &kill_rows
+    lua_event:
+      world_common: true
+      source: |
+        local rows = {[10089] = true, [10129] = true, [10149] = true, [10169] = true, [10179] = true, [10185] = true,
+                      [10188] = true, [10187] = true, [10184] = true, [10049] = true}
+        local only = evt.GetMapVar("ki3_target", 0)
+        local killed = 0
+        local index = 0
+        while true do
+          local id = evt.GetMapActorMonsterId(index)
+          if id == nil then break end
+          if rows[id] and (only == 0 or id == only) and not evt.IsMapActorDead(index) then
+            assert(evt.KillMapActor(index), "killed actor " .. index .. " (" .. id .. ")")
+            killed = killed + 1
+          end
+          index = index + 1
+        end
+        assert(killed >= 1, "bosses killed: " .. killed)
+  - advance_runtime: {seconds: 3}
+  - play_lua:
+      source: |
+        local lines = status()
+        assert(held() == 0, "nothing on the cursor: " .. held())
+        assert(not lines:find("Implant:", 1, true), "no implant line again: " .. lines)
+        for id, count in pairs({[11401] = 1, [11406] = 1, [11407] = 1, [11400] = 1, [11408] = 1, [11412] = 1,
+                                [11413] = 1, [11410] = 1}) do
+          assert(item_count(id) == count, "still " .. count .. " of " .. id .. ": " .. item_count(id))
+        end
+  - *clear_status
+  - lua_event: {source: 'evt.SetMapVar("ki3_target", 10049)'}
+  - {spawn_actor: {monster_id: 10049, count: 2, near_party: true}}
+  - advance_runtime: {seconds: 1}
+  - *kill_rows
+  - advance_runtime: {seconds: 3}
+  - play_lua:
+      source: |
+        local lines = status()
+        assert(lines:find("The High Pyre is ash.", 1, true), "the High Pyre's line: " .. lines)
+        assert(select(2, lines:gsub("The High Pyre is ash%.", "")) == 1, "the High Pyre's line once: " .. lines)
+  - assert: {qbit_set: [120080]}
+  # A refilled High Pyre (a third one, after the bit): nothing again.
+  - {spawn_actor: {monster_id: 10049, count: 2, near_party: true}}
+  - advance_runtime: {seconds: 1}
+  - *kill_rows
+  - advance_runtime: {seconds: 3}
+  - play_lua:
+      source: |
+        local function have(id) return item_count(id) + (held() == id and 1 or 0) end
+        for id = 11101, 11113 do assert(have(id) == 0, "no relic: " .. id) end
+        local lines = status()
+        assert(not lines:find("The High Pyre is ash.", 1, true), "a refilled High Pyre says nothing: " .. lines)
+  # Vharakesh (8): Huntmaster Vreth, actor 204, killed by the party's damage (outdoors), then his corpse looted. The
+  # Archive spire vault (map event 140): sealed until Purge the Ruins; the first opening gives the Mirror Carapace, the
+  # next none. To Vharakesh's Gap mouth first (Hesper.GAP.vharakesh).
+  - set_pose: {map: hh_vharakesh.odm, x: -23552, y: -21504, z: 1408, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - assert: {map: hh_vharakesh.odm, qbit_clear: [120025]}
+  - *clear_status
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.GetMapActorMonsterId(204) == 10179 and not evt.IsMapActorDead(204), "Huntmaster Vreth stands")
+  - damage_actor: {actor_index: 204, amount: 100000}
+  - advance_runtime: {seconds: 3}
+  - assert: {qbit_set: [120025], actor_visible: {actor_index: 204, dead: true}}
+  - *killed
+  # No item_id: combat_loot stops early when the party already holds the expected item (the Tyrant's copy).
+  - combat_loot: {actor_index: 204}
+  - *looted
+  - *clear_status
+  - spawn_actor: {monster_id: 10179, near_party: true}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {actor_index: last, amount: 100000}
+  - advance_runtime: {seconds: 3}
+  - play_lua:
+      source: |
+        local lines = status()
+        assert(held() == 0 and item_count(11407) == 2, "a second Vreth gives nothing: " .. item_count(11407))
+        assert(not lines:find("Implant:", 1, true), "and no implant line: " .. lines)
+  - play_lua:
+      source: |
+        status()
+        click(140)
+        close()
+        local lines = status()
+        assert(lines:find("The vault is sealed", 1, true), "sealed before the Ruins: " .. lines)
+        assert(item_count(11411) == 0 and held() ~= 11411, "no Carapace from a sealed vault")
+  - lua_event:
+      world_common: true
+      source: |
+        assert(Hesper.complete("ruins"), "Purge the Ruins")
+        assert(evt.GetGlobalVar("hh_archive_vault", 0) == 1, "the vault is open")
+  - play_lua:
+      source: |
+        status()
+        click(140)
+        wait(1)
+        close()
+        local lines = status()
+        log("KI3 vault: " .. lines)
+        assert(lines:find("(Implant: Mirror Carapace.)", 1, true), "the vault names the implant: " .. lines)
+        assert(qbit(120081), "the vault's once-bit")
+        click(140)
+        wait(1)
+        close()
+        wait(1)
+        local function have(id) return item_count(id) + (held() == id and 1 or 0) end
+        assert(have(11411) == 1, "one Mirror Carapace: " .. have(11411) .. " (" .. pack_items() .. ")")
+        local again = status()
+        assert(not again:find("Mirror Carapace", 1, true), "the second opening gives nothing: " .. again)
+  # The paths that still give (evt.GiveItem): the vault, identified; a kill Directive replayed with no actor to hold its
+  # items (the Crucible's four Embers); a boss Directive whose item is carried gives nothing (Bank the Forge).
+  - lua_event:
+      world_common: true
+      source: |
+        local given = {}
+        local looted = 0
+        local original, originalLoot = evt.GiveItem, evt.AddMonsterLoot
+        evt.GiveItem = function(item, options)
+          table.insert(given, {item = item, identified = options ~= nil and options.identified == true})
+        end
+        evt.AddMonsterLoot = function() looted = looted + 1; return true end
+        ClearQBit(QBit(120015))
+        assert(Hesper.complete("forge"), "Bank the Forge again (a test replay)")
+        assert(#given == 0 and looted == 0, "the Forgemaster's Ember Lattice is his scene item: " .. #given)
+        ClearQBit(QBit(120081))
+        assert(Hesper.archiveVault(), "the vault again (a test replay)")
+        ClearQBit(QBit(120002))
+        assert(Hesper.complete("crucible"), "Douse the Crucible again, with no actor")
+        assert(Hesper.complete("crucible") == false, "and only once")
+        ClearQBit(QBit(120002))
+        assert(Hesper.complete("crucible", 3), "Douse the Crucible again, by actor 3's death")
+        evt.GiveItem, evt.AddMonsterLoot = original, originalLoot
+        assert(#given == 5, "the Carapace and four Embers given: " .. #given)
+        assert(given[1].item == 11411 and given[1].identified, "the Mirror Carapace identified")
+        for index = 2, 5 do assert(given[index].item == 11001, "an Ember: " .. given[index].item) end
+        assert(looted == 4, "by a death, the four Embers go into the corpse: " .. looted)

@@ -1,0 +1,6 @@
+A tall demon aristocrat gives a long contemptuous hiss that breaks into a choked gasp, a blade ringing as it falls. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 1

@@ -6,7 +6,8 @@
     python3 scripts/paperdoll.py fit <piece> [t<N>=<raw file> ...]
                                                         key and fit the picked generations, derive the doll files
     python3 scripts/paperdoll.py review <piece>         previews on every doll in both poses, pair checks
-    python3 scripts/paperdoll.py install <piece>        copy the reviewed files to runtime/ and record them
+    python3 scripts/paperdoll.py bench <piece>          every portrait and pose on the fitting bench (headless Chrome)
+    python3 scripts/paperdoll.py install <piece>        copy the reviewed files to their delivery and record them
     python3 scripts/paperdoll.py glove <gauntlets> [prepare | codex | fit <raw file>]
                                                         a pair of gauntlets drawn as one glove for the jewellery slot
 
@@ -34,6 +35,10 @@ PROJECT = D.PROJECT
 WORK = PROJECT / 'work'
 RUNTIME = PROJECT / 'runtime'
 RUNS = PROJECT / 'generation_runs_paperdoll.json'
+# The paperdoll fitting bench (https://oyeditor.jasicek.net/paperdoll/; ssh server /var/www/oyeditor/paperdoll), a local
+# copy: its doll layers (bodies, hands per portrait) and its checks.
+BENCH = D.ROOT / 'output/hesper_hive/KP/bench'
+BENCH_REVIEW = D.ROOT / 'output/hesper_hive/KP/review/bench'
 ICON_MASTERS = D.ROOT / 'design/kreegan_world/art/item_icons/masters'
 ICONS_X2 = D.ROOT / 'design/kreegan_world/art/item_icons/x2'
 DRAFT_ITEMS = D.ROOT / 'design/kreegan_world/data/items.txt'
@@ -51,16 +56,24 @@ SLOT_TYPES = {'Armor': (0, 1, 2, 3, 4), 'Helm': (0, 1, 3, 4), 'Boots': (0, 1, 3,
               'Cloak': (0, 1, 4)}
 # What the prompt calls each slot's piece, and what it may paint.
 SLOT_NOUN = {'Armor': 'armour', 'Helm': 'helm', 'Boots': 'pair of boots', 'Belt': 'belt', 'Cloak': 'cloak'}
+# Where a limb leaves a piece (a sleeve end, an armhole, a boot top), the doll's own arm, hand or leg is drawn under
+# the layer and comes out from under its edge: an opening drawn with a dark inside makes the hand come out of a black
+# hole (the user, 2026-11-27). The edge is the piece's outer surface lying on the limb.
+LIMB_EDGES = ('Every sleeve, shoulder plate, armhole and cuff is the armour\'s outer surface lying over the arm, '
+              'opaque, ending in a closed edge or rim on the arm. Never draw a sleeve or armhole as an open tube: no '
+              'dark, black or shadowed inside, no lining or hollow visible at a sleeve end, elbow, wrist or hem; the '
+              'doll\'s arm and hand are drawn underneath and simply continue from under the edge.')
 SLOT_RULES = {
-    'Armor': 'Body armour pixels only. Construct the neck opening, shoulders, armholes, torso, waist and hem around '
-             'the body. The armour ends at the hips: no legs, trousers, boots or feet. Do not paint skin, arms, '
-             'hands, a weapon, a shield, a belt item or a cloak.',
+    'Armor': 'Body armour pixels only. Construct the neck opening, shoulders, sleeves, torso, waist and hem around '
+             'the body, inside the grey shape. No legs below the grey shape, trousers, boots or feet. Do not paint '
+             'skin, arms, hands, a weapon, a shield, a belt item or a cloak. ' + LIMB_EDGES,
     'Helm': 'Helm pixels only: a closed helmet enclosing the whole head, as Image 1 does; the face is hidden behind '
             'its visor or faceplate. Do not paint skin, a face, hair, horns, the neck below the helm\'s rim, '
             'shoulders or armour.',
     'Boots': 'Boot pixels only: both boots, each from the top of its shaft on the shin down to the sole, in Image 1\'s '
              'stance with the same foot forward and the same toe directions. Do not paint legs, trousers, skin, '
-             'the ground or a shadow.',
+             'the ground or a shadow. The top of each boot lies closed against the leg: no open shaft, no dark '
+             'inside or hollow showing at the top.',
     'Belt': 'Belt pixels only: the belt around the waist as Image 1 draws it, following its curve around the body, '
             'with its buckle or centre piece at the front where Image 1 has it. Do not paint the body, clothes, '
             'skin or anything hanging below the grey shape.',
@@ -74,6 +87,13 @@ SLOT_RULES = {
 
 def pieces():
     return yaml.safe_load((PROJECT / 'pieces.yml').read_text())['pieces']
+
+
+def source(name, key):
+    """A path of a piece's source (pieces.yml `sources`; the piece's `source`, default kreegan_design), or None."""
+    sources = yaml.safe_load((PROJECT / 'pieces.yml').read_text())['sources']
+    value = sources[pieces().get(name, {}).get('source', 'kreegan_design')].get(key)
+    return None if value is None else D.ROOT / value.format(icon=name)
 
 
 def master_of(piece, doll_type):
@@ -156,6 +176,24 @@ def target_alpha(piece, doll_type, weapon=False):
     soft[soft >= 248] = 255          # the restored native icons are 252-253 where they mean opaque
     kept, report['stray_removed'] = clean_components(soft > 0)
     soft[~kept] = 0
+    if piece.get('fill_holes'):
+        # A closed piece over an open reference (a faceplate over the reference's face opening): a chin line joins
+        # the lowest points of the left and right halves (the cheek guards), then the enclosed opening becomes opaque.
+        solid = soft > 0
+        closed = solid.copy()
+        middle = solid.shape[1] // 2
+        ends = []
+        for half in (slice(0, middle), slice(middle, solid.shape[1])):
+            ys, xs = np.nonzero(solid[:, half])
+            lowest = ys.max()
+            ends.append((lowest, int(np.median(xs[ys == lowest])) + half.start))
+        line = Image.new('L', (solid.shape[1], solid.shape[0]))
+        ImageDraw.Draw(line).line([(ends[0][1], ends[0][0]), (ends[1][1], ends[1][0])], fill=255, width=3)
+        closed |= np.asarray(line) > 0
+        filled = ndimage.binary_fill_holes(closed)
+        holes = filled & ~solid
+        report['holes_filled'] = int(holes.sum())
+        soft[holes | (ndimage.binary_dilation(holes, iterations=2) & solid)] = 255   # the opening's soft rim too
     if piece.get('smooth_crown'):
         # A morphological opening over the file's top half takes the reference's crown studs or spikes off the
         # outline (the design is the Hesper icon's, not MM's); the cut edge is feathered like the coverage cut.
@@ -253,12 +291,16 @@ def prepare(name):
         guide.paste(Image.new('RGBA', guide.size, GRAY + (255,)), mask=Image.fromarray(placed.astype(np.uint8) * 255))
         framed(guide, box, canvas, MAGENTA).save(job / 'in_2_mask.png')
         base = np.asarray(reference).copy()
+        added = (soft == 255) & (base[:, :, 3] < 200)      # filled openings: the reference's median colour
+        if added.any():
+            base[added, :3] = np.median(base[base[:, :, 3] >= 200, :3], axis=0).astype(np.uint8)
+            base[added, 3] = 255
         base[:, :, 3] = np.minimum(base[:, :, 3], soft)
         base_layer = Image.new('RGBA', (D.WIDTH, D.HEIGHT))
         base_layer.alpha_composite(Image.fromarray(base), (point[0] * D.SCALE, point[1] * D.SCALE))
         framed(base_layer, box, canvas, MAGENTA).save(job / 'in_1_reference.png')
         framed(D.doll(doll_type), box, canvas, (40, 40, 40)).save(job / 'in_3_doll.png')
-        icon = Image.open(ICON_MASTERS / f'{name}.png').convert('RGBA')
+        icon = Image.open(source(name, 'icon_master')).convert('RGBA')
         sheet = Image.new('RGBA', icon.size, (255, 255, 255, 255))
         sheet.alpha_composite(icon)
         sheet.convert('RGB').save(job / 'in_4_icon.png')
@@ -369,6 +411,91 @@ def derive_pose(master, alternate):
     return Image.fromarray(output), int(missing.sum())
 
 
+RECUT_MIN = 60          # physical pixels: a smaller unpainted patch over the arm is filled, a larger one is recut
+LIMB_REACH = 8         # physical pixels around the doll's forearm and hand layers that count as the arm
+
+
+def limb_zone(doll_type, point, shape, layers):
+    """The doll type's forearm and hand layers (the bench's own, drawn under the armour), widened by LIMB_REACH, in
+    the layer-local coordinates of a file placed at a logical point."""
+    zone = np.zeros((D.HEIGHT, D.WIDTH), dtype=bool)
+    for layer in layers:
+        with Image.open(BENCH / 'layers' / f't{doll_type}_{layer}.png') as image:
+            zone |= np.asarray(image.convert('RGBA'))[:, :, 3] > 0
+    zone = ndimage.binary_dilation(zone, iterations=LIMB_REACH)
+    x, y = point[0] * D.SCALE, point[1] * D.SCALE
+    local = np.zeros(shape, dtype=bool)
+    height, width = min(shape[0], D.HEIGHT - y), min(shape[1], D.WIDTH - x)
+    local[:height, :width] = zone[y:y + height, x:x + width]
+    return local
+
+
+def cut_alpha(image, removed):
+    """Clear removed pixels of an RGBA image, soften the new edge by one pixel and drop the detached islands a cut
+    leaves (smaller than MIN_COMPONENT)."""
+    pixels = np.asarray(image.convert('RGBA')).copy()
+    pixels[removed] = 0
+    edge = ndimage.binary_dilation(removed) & (pixels[:, :, 3] > 0)
+    pixels[edge, 3] = (pixels[edge, 3] * 2 // 3).astype(np.uint8)
+    kept, _ = clean_components(pixels[:, :, 3] > 0)
+    pixels[~kept] = 0
+    return Image.fromarray(pixels)
+
+
+def large_parts(mask, minimum=RECUT_MIN):
+    labels, count = ndimage.label(mask, structure=np.ones((3, 3)))
+    sizes = ndimage.sum(mask, labels, range(1, count + 1))
+    return np.isin(labels, [index + 1 for index, size in enumerate(sizes) if size >= minimum])
+
+
+def recut_limbs(raw, target, fitted, doll_type, point):
+    """Armour whose reference sleeve runs further down the arm than the generation painted: the fitter would fill the
+    unpainted part of the target from neighbours (stretched rows, nearest-pixel blocks), a smear on the arm. Those
+    parts (over the doll's forearm and hand layers, larger than RECUT_MIN) are cut from the alpha instead, so the
+    sleeve ends on the generation's own painted edge and the arm continues from under it (the whole unpainted part
+    that reaches the arm: the gap between arm and torso as well). Returns the image and the cut mask."""
+    foreground, _ = fitter.generated_foreground(Image.open(raw).convert('RGBA'), 242, 'magenta')
+    ys, xs = np.nonzero(foreground)
+    crop = foreground[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    alpha = np.asarray(target.convert('RGBA'))[:, :, 3]
+    left, top, right, bottom = target.getchannel('A').getbbox()
+    painted = np.zeros(alpha.shape, dtype=bool)
+    painted[top:bottom, left:right] = np.asarray(Image.fromarray(crop.astype(np.uint8) * 255).resize(
+        (right - left, bottom - top), Image.Resampling.BILINEAR)) > 96
+    unpainted = ndimage.binary_opening((alpha > 0) & ~painted, iterations=2)
+    zone = limb_zone(doll_type, point, alpha.shape, ('rhand_open', 'lhand'))
+    labels, count = ndimage.label(large_parts(unpainted), structure=np.ones((3, 3)))
+    cut = np.isin(labels, np.unique(labels[zone & (labels > 0)]))      # whole parts that reach the arm
+    cut = ndimage.binary_dilation(cut, iterations=2) & (alpha > 0) & ~painted
+    return cut_alpha(fitted, cut), cut
+
+
+def repaint_raised(weapon_image, raised, reference, master, sample_zone):
+    """The weapon pose's armour on the raised forearm, which the master (empty hand, arm hanging) cannot supply: MM's own
+    weapon-pose pixels there (the reference's vambrace: shape, perspective, shading) recoloured from the master's
+    hanging-forearm armour by luminance quantile (the n-th darkest reference pixel takes the colour of the n-th darkest
+    master pixel, averaged over its neighbours in that order)."""
+    pixels = np.asarray(weapon_image.convert('RGBA')).copy()
+    master_pixels = np.asarray(master.convert('RGBA'))
+    forearm = sample_zone & (master_pixels[:, :, 3] == 255)
+    if forearm.any():                                    # the forearm: the lower half of the arm's span
+        rows = np.nonzero(forearm.any(axis=1))[0]
+        forearm[:(rows.min() + rows.max()) // 2] = False
+    samples = master_pixels[forearm, :3].astype(float)
+    if len(samples) < 200:
+        samples = master_pixels[master_pixels[:, :, 3] == 255, :3].astype(float)
+    weights = np.array([0.299, 0.587, 0.114])
+    ordered = samples[np.argsort(samples @ weights)]
+    window = max(1, len(ordered) // 64)
+    smooth = np.stack([np.convolve(ordered[:, c], np.ones(window) / window, mode='same') for c in range(3)], axis=1)
+    source = np.asarray(reference.convert('RGBA'))[:, :, :3].astype(float)
+    luma = source[raised] @ weights
+    rank = np.argsort(np.argsort(luma)) / max(1, len(luma) - 1)
+    pixels[raised, :3] = smooth[np.clip((rank * (len(smooth) - 1)).round().astype(int), 0, len(smooth) - 1)].astype(
+        np.uint8)
+    return Image.fromarray(pixels)
+
+
 def fit(name, picks):
     piece = pieces()[name]
     out = WORK / name / 'fitted'
@@ -385,19 +512,51 @@ def fit(name, picks):
             fitted, report = fitter.fit_generated_art(Image.open(raw), target, None, 242, 2, 150, 'hybrid',
                                                       'magenta', True)
             report['alpha_exact'] = fitted.getchannel('A').tobytes() == target.getchannel('A').tobytes()
+            cut = np.zeros((target.height, target.width), dtype=bool)
+            if piece['slot'] == 'Armor' and piece.get('recut_limbs', True):
+                fitted, cut = recut_limbs(raw, target, fitted, doll_type, tuple(meta['point']))
+                report['limb_recut_pixels'] = int(cut.sum())
+                report['alpha_exact'] = report['alpha_exact'] or 'recut'
         else:
-            fitted = Image.open(out / f"{name}{suffix(piece['slot'], master_type)}.png")
-            report = {'shared_from': master_type}
+            own = target_alpha(piece, doll_type)[0]
+            master_target = np.asarray(Image.open(job / 'target.png'))[:, :, 3]
+            if own.shape == master_target.shape and np.array_equal(own, master_target):
+                fitted = Image.open(out / f"{name}{suffix(piece['slot'], master_type)}.png")
+                report = {'shared_from': master_type}
+            else:
+                # A master shared by an outline that differs at the edges (`shares`): the same generation fitted
+                # into this type's own target.
+                target = Image.fromarray(np.dstack([np.full(own.shape + (3,), 128, np.uint8), own]))
+                fitted, report = fitter.fit_generated_art(Image.open(raw), target, None, 242, 2, 150, 'hybrid',
+                                                          'magenta', True)
+                report['alpha_exact'] = fitted.getchannel('A').tobytes() == target.getchannel('A').tobytes()
+                report['shared_from'] = master_type
         master_name = f"{name}{suffix(piece['slot'], doll_type)}"
         fitted.save(out / f'{master_name}.png')
         record = {'file': master_name + '.png', 'raw': raw.relative_to(PROJECT).as_posix(), 'raw_sha256': sha256(raw),
                   'fit': report, 'sha256': sha256(out / f'{master_name}.png')}
         if piece['slot'] == 'Armor':
-            weapon = np.asarray(Image.open(job / 'target_weapon.png'))[:, :, 3]
+            weapon = np.asarray(Image.open(job / 'target_weapon.png'))[:, :, 3].copy()
+            # The weapon pose loses what the master's recut lost. Its own pixels outside the master over the raised
+            # forearm (MM's sleeved plate keeps its vambrace there) are repainted from the reference, not smeared.
+            master_alpha = np.asarray(fitted.convert('RGBA'))[:, :, 3] > 0
+            outside = (weapon > 0) & ~master_alpha & ~cut
+            raised = large_parts(outside & limb_zone(doll_type, tuple(meta['point']), weapon.shape,
+                                                     ('rhand_hold',)))
+            removed = cut & (weapon > 0)
+            weapon[removed] = 0
+            edge = ndimage.binary_dilation(removed) & (weapon > 0)
+            weapon[edge] = (weapon[edge] * 2 // 3).astype(np.uint8)
+            weapon[~clean_components(weapon > 0)[0]] = 0
             weapon_image, filled = derive_pose(fitted, weapon)
+            if raised.any():
+                weapon_image = repaint_raised(weapon_image, raised, target_alpha(piece, doll_type, weapon=True)[1],
+                                              fitted, limb_zone(doll_type, tuple(meta['point']), weapon.shape,
+                                                                ('rhand_open',)))
             weapon_name = f"{name}{suffix('Armor', doll_type, weapon=True)}"
             weapon_image.save(out / f'{weapon_name}.png')
             record['weapon_pose'] = {'file': weapon_name + '.png', 'filled_outside_master': filled,
+                                     'recut_pixels': int(removed.sum()), 'repainted_raised': int(raised.sum()),
                                      'identical': weapon_image.tobytes() == fitted.convert('RGBA').tobytes(),
                                      'sha256': sha256(out / f'{weapon_name}.png')}
         records[f't{doll_type}'] = record
@@ -436,7 +595,7 @@ def review(name):
     fitted = WORK / name / 'fitted'
     table = out / 'complex_item_pictures.txt'
     write_rows(table, picture_rows([name]))
-    items = DRAFT_ITEMS          # its Pic File column names each piece's icon
+    items = source(name, 'items')          # its Pic File column names each piece's icon
     script = D.ROOT / 'tools/mm9_import_discovery/render_paperdoll_equipment_preview.py'
     shown = (0, 1, 2, 3, 4) if piece['slot'] == 'Cloak' else SLOT_TYPES[piece['slot']]   # cloaks: v1a on 2 and 3
     types = ','.join(str(t) for t in shown)
@@ -485,7 +644,7 @@ def sheet(name, out):
         for kind in (f'reference_{pose}', pose):
             image = Image.open(out / f'{kind}.png')
             rows.append(image.resize((image.width // 2, image.height // 2), Image.Resampling.LANCZOS))
-    icon = Image.open(ICONS_X2 / f'{name}.png').convert('RGBA')
+    icon = Image.open(source(name, 'icon_x2')).convert('RGBA')
     width = max(row.width for row in rows) + icon.width + 20
     canvas = Image.new('RGBA', (width, sum(row.height for row in rows)), (28, 28, 30, 255))
     y = 0
@@ -500,19 +659,72 @@ def sheet(name, out):
 def install(name):
     piece = pieces()[name]
     fitted = WORK / name / 'fitted'
-    icons = RUNTIME / 'icons_x2'
+    delivery = source(name, 'install')
+    icons = delivery or RUNTIME / 'icons_x2'
     icons.mkdir(parents=True, exist_ok=True)
     files = sorted(fitted.glob(f'{name}v*.png'))
+    if delivery:
+        # The world's build writes the placement row from the item's `doll` (else `like`) engine row: it must be the
+        # reference whose canvases these files share.
+        spec = next(entry for entry in yaml.safe_load(source(name, 'item_source').read_text())['items'].values()
+                    if entry['id'] == piece['id'])
+        if spec.get('doll', spec['like']) != piece['reference']:
+            raise SystemExit(f"{name}: items.yml places it as engine item {spec.get('doll', spec['like'])}, "
+                             f"its files are fitted to {piece['reference']}: set `doll: {piece['reference']}`")
     for file in files:
-        shutil.copy2(file, icons / file.name)
-    installed = [key for key in pieces() if any(icons.glob(f'{key}v*.png'))]
-    write_rows(RUNTIME / 'complex_item_pictures.txt', picture_rows(installed))
+        temporary = icons / (file.name + '.tmp')
+        shutil.copyfile(file, temporary)
+        temporary.chmod(0o644)
+        temporary.replace(icons / file.name)
+    if not delivery:
+        installed = [key for key in pieces() if any(icons.glob(f'{key}v*.png'))]
+        write_rows(RUNTIME / 'complex_item_pictures.txt', picture_rows(installed))
     runs = json.loads(RUNS.read_text()) if RUNS.exists() else {}
     runs[name] = {'id': piece['id'], 'slot': piece['slot'], 'reference': piece['reference'],
                   'coverage': piece.get('coverage'), 'masters': json.loads((fitted / 'fit.json').read_text()),
                   'files': {file.name: sha256(file) for file in files}}
     RUNS.write_text(json.dumps(runs, indent=2) + '\n')
     print('installed', [file.name for file in files])
+
+
+def bench(name):
+    """Every doll file of a piece on the paperdoll fitting bench (scripts/bench.mjs, headless Chrome on a local copy
+    served on 127.0.0.1): each body type at the piece's table point, every portrait of the type, both right-hand poses;
+    the bench's screens and checks go to output/hesper_hive/KP/review/bench/<piece>/."""
+    import socket
+    import time
+    piece = pieces()[name]
+    fitted = WORK / name / 'fitted'
+    types = (0, 1, 2, 3, 4) if piece['slot'] == 'Cloak' else SLOT_TYPES[piece['slot']]
+    points = D.ENGINE_POINTS[piece['reference']]
+    files = sorted(str(path) for path in fitted.glob(f'{name}v*.png'))
+    out = BENCH_REVIEW / name
+    out.mkdir(parents=True, exist_ok=True)
+    job = {'slot': piece['slot'], 'files': files, 'points': {str(t): list(points[t]) for t in types},
+           'profile': piece.get('coverage', 'full_harness') if piece['slot'] == 'Armor' else None,
+           'expected_files': len(types) * (2 if piece['slot'] == 'Armor' else 1), 'item_id': piece['id'],
+           'name': piece['name']}
+    (out / 'job.json').write_text(json.dumps(job, indent=1) + '\n')
+    with socket.socket() as probe:
+        probe.bind(('127.0.0.1', 0))
+        port = probe.getsockname()[1]
+    server = subprocess.Popen([sys.executable, '-m', 'http.server', str(port), '--bind', '127.0.0.1', '--directory',
+                               str(BENCH)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        time.sleep(0.8)
+        result = subprocess.run(['node', str(Path(__file__).with_name('bench.mjs')), f'http://127.0.0.1:{port}/',
+                                 str(out / 'job.json'), str(out)])
+    finally:
+        server.terminate()
+        server.wait()
+    report = json.loads((out / 'bench.json').read_text())
+    expected = '\t'.join(str(value) for t in range(5)
+                          for value in (points[t] if t in types else (0, 0)))
+    report['row_matches_table'] = report['row'].split('\t')[4:14] == expected.split('\t')
+    (out / 'bench.json').write_text(json.dumps(report, indent=1) + '\n')
+    print(name, 'bench', 'PASS' if result.returncode == 0 else 'FIX', 'row matches table:',
+          report['row_matches_table'])
+    return result.returncode
 
 
 def glove_prompt(name):
@@ -610,6 +822,8 @@ def main():
         review(name)
     elif command == 'install':
         install(name)
+    elif command == 'bench':
+        sys.exit(bench(name))
     elif command == 'glove':
         glove(name, rest)
     else:

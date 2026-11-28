@@ -1,0 +1,6 @@
+A tall electrical capacitor column humming: a steady deep electrical hum with a high whine, small sparks crackling now and then, a faint wet organic creak in its housing. Continuous seamless environment loop. No music, no voices.
+
+kind: sfx
+duration: 15
+loop: true
+variants: 1

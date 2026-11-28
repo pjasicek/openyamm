@@ -1,0 +1,6 @@
+Batlike wing rustle, a small ember popping in a raspy imp throat. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.4
+loop: false
+variants: 1

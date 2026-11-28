@@ -1,0 +1,2 @@
+hive_ship.glb: {'tiled_rect': 14, 'tiled_free': 288, 'pictures': 1}
+partial tiles / cut pictures: 0

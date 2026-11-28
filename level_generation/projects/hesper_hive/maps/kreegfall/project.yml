@@ -1,0 +1,69 @@
+format: 0
+id: hh_kreegfall
+name: Kreegfall
+world: hesper
+kind: outdoor
+profile: odm
+map_code: K1
+units: {plan_grid: 512}
+terrain: {side: 160}
+map_stats:
+  id: 9205
+  continent: 8
+  encounter_chance: 10
+  treasure_level: 6
+  trap_dice: 8
+  perception_difficulty: 15
+  refill_days: 672
+  music: 93012
+  environment: plains
+  lock_difficulty: 15
+  slots:
+    - {monster: HH Kreegan, tier: 2, per_marker: [2, 4], weight: 40}
+    - {monster: HH Hound, tier: 2, per_marker: [3, 5], weight: 30}
+    - {monster: HH Brood, tier: 2, per_marker: [3, 5], weight: 30}
+neighbours:
+  - id: door:d01
+    to: hh_d01.blv
+    kind: door
+    arrival_hint: Inside the the Imp Crucible at its entrance.
+    notes: "D01 (lanes D, KD)."
+  - id: door:d02
+    to: hh_d02.blv
+    kind: door
+    arrival_hint: Inside the the Kennels at its entrance.
+    notes: "D02 (lanes D, KD)."
+  - id: door:d03
+    to: hh_d03.blv
+    kind: door
+    arrival_hint: Inside the the Derelict at its entrance.
+    notes: "D03 (lanes D, KD)."
+  - id: door:d04
+    to: hh_d04.blv
+    kind: door
+    arrival_hint: Inside the the Spawning Pits at its entrance.
+    notes: "D04 (lanes D, KD)."
+  - id: door:d05
+    to: hh_d05.blv
+    kind: door
+    arrival_hint: Inside the the Hall of Sins at its entrance.
+    notes: "D05 (lanes D, KD)."
+  - id: door:d06
+    to: hh_d06.blv
+    kind: door
+    arrival_hint: Inside the the Gullet at its entrance.
+    notes: "D06 (lanes D, KD)."
+  - id: door:d07
+    to: hh_d07.blv
+    kind: door
+    arrival_hint: Inside the the Ossuary of the Eaten at its entrance.
+    notes: "D07 (lanes D, KD)."
+qbits:
+  arrived: 120000
+  creep_beacon: 120052
+  raze_done: 120007
+  ward1_broken: 120005
+rules:
+  respawn: entrance:gate_mesa
+  town_portal_anchor: entrance:gate_mesa
+notes: "Kreegfall, map 1 of Hesper (DECISIONS H-32..H-40): the Cinder lowlands and the Creepmire on the 160 grid. Lane K9. Map settings and spawn slots come from world/source/maps.yml."

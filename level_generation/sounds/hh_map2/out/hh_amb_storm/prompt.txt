@@ -1,0 +1,6 @@
+Strong storm wind gusting across bare sulphur terraces on a hostile volcanic coast, sand and grit hissing over rock, a very distant low rolling rumble under it. Wide open air. No sharp thunder cracks, no rain. Continuous seamless environment loop. No music, no voices.
+
+kind: sfx
+duration: 15
+loop: true
+variants: 1

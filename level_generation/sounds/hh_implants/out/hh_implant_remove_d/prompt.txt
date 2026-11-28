@@ -1,0 +1,9 @@
+A dark sci-fi item unequip sound: a quick hydraulic release hiss with a metallic unlock click, a short wet ripping tug, a falling power-down tone. Short. One isolated close game sound, dry, no music, no voices, no reverb tail.
+
+kind: sfx
+duration: 0.8
+loop: false
+variants: 2
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40

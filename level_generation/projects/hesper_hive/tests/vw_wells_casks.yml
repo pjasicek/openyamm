@@ -1,0 +1,89 @@
+# Lane V-W: map 2's six wells (F1-F6, concept/map2/design.py FONTS), the Black Ichor Pool's per-map day, D13's
+# Feeding Font and a map-2 cask, through Hesper.drinkFont / blackIchorPool / drinkCask (hesper_crown.lua), with their
+# limits, on two characters (the drinker is the active one).
+id: hesper.vw_wells_casks
+title: Hesper map-2 wells, pools and casks
+world: mm6
+mode: faithful
+tags: [hesper, vw]
+steps:
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Drinker, class: Knight, level: 60, skills: [], equipment: {}}
+          - {name: Watcher, class: Cleric, level: 60, skills: [], equipment: {}}
+  - lua_event:
+      world_common: true
+      source: |
+        local function value(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do
+            local mid = (low + high) // 2
+            if IsAtLeast(var, mid) then low = mid else high = mid end
+          end
+          return low
+        end
+        assert(evt.GetCurrentPlayerIndex() == 0, "member 0 should be active")
+        evt.ForPlayer(Players.All); SetValue(BaseMight, 60); SetValue(BaseEndurance, 60)
+        -- F1 Shelf Font: heals hit and spell points of the whole party, once a day.
+        local full0, full1 = value(CurrentHealth, 0), value(CurrentHealth, 1)
+        evt.ForPlayer(Players.All); SubtractValue(CurrentHealth, 30)
+        assert(Hesper.drinkFont("shelf_font", nil))
+        assert(value(CurrentHealth, 0) == full0 and value(CurrentHealth, 1) == full1, "F1 heals the party")
+        assert(not Hesper.drinkFont("shelf_font", nil), "F1 once a day")
+        -- F2 Coolant Vat: five years younger and Paralysed; once per character.
+        local age = value(Age, 0)
+        assert(Hesper.drinkFont("coolant", nil))
+        assert(value(Age, 0) == age - 5, "F2 -5 years: " .. age .. " -> " .. value(Age, 0))
+        evt.ForPlayer(0); assert(IsAtLeast(Paralyzed, 1), "F2 paralyses")
+        evt.ForPlayer(0); SubtractValue(Paralyzed, 0)
+        assert(not Hesper.drinkFont("coolant", nil), "F2 once per character")
+        -- F3 Sulphur Spring: +5 Might, +5 Endurance, Poisoned; once per character.
+        local might, endurance = value(BaseMight, 0), value(BaseEndurance, 0)
+        assert(Hesper.drinkFont("sulphur", nil))
+        assert(value(BaseMight, 0) == might + 5 and value(BaseEndurance, 0) == endurance + 5, "F3 +5/+5")
+        evt.ForPlayer(0); assert(IsAtLeast(PoisonedGreen, 1), "F3 poisons")
+        evt.ForPlayer(0); SubtractValue(PoisonedGreen, 0)
+        assert(not Hesper.drinkFont("sulphur", nil), "F3 once per character")
+        -- F4 Storm Well: +20 air resistance, half the hit points; once per character.
+        local air, health = value(AirResistance, 0), value(CurrentHealth, 0)
+        assert(Hesper.drinkFont("storm_well", nil))
+        assert(value(AirResistance, 0) == air + 20, "F4 +20 air resistance")
+        assert(value(CurrentHealth, 0) == health - health // 2, "F4 burns half the hit points")
+        assert(not Hesper.drinkFont("storm_well", nil), "F4 once per character")
+        -- F5 Wyrm Blood Pool: +15 fire resistance, +3 Might, Afraid; once per character.
+        local fire = value(FireResistance, 0); might = value(BaseMight, 0)
+        assert(Hesper.drinkFont("wyrm_blood", nil))
+        assert(value(FireResistance, 0) == fire + 15 and value(BaseMight, 0) == might + 3, "F5 +15 fire, +3 Might")
+        evt.ForPlayer(0); assert(IsAtLeast(Afraid, 1), "F5 frightens")
+        assert(not Hesper.drinkFont("wyrm_blood", nil), "F5 once per character")
+        -- F6 Hive Nectar: sealed while Hornholt stands; then +30 every stat until rest, +2 years; daily per character.
+        assert(not Hesper.drinkFont("nectar", nil), "F6 sealed before the raze")
+        SetQBit(QBit(120026))
+        local before = value(ActualIntellect, 0); age = value(Age, 0)
+        assert(Hesper.drinkFont("nectar", nil), "F6 after the raze")
+        assert(value(ActualIntellect, 0) == before + 30, "F6 +30 Intellect")
+        assert(value(Age, 0) == age + 2, "F6 ages two years")
+        assert(not Hesper.drinkFont("nectar", nil), "F6 once a day per character")
+        evt.AdvanceGameMinutes(1440)
+        assert(Hesper.drinkFont("nectar", nil), "F6 again the next day")
+        evt.RestAndHealParty()
+        assert(value(ActualIntellect, 0) == before, "rest ends F6")
+        -- The watcher drank nothing permanent.
+        assert(value(AirResistance, 1) == air - 20 + 20 and value(BaseMight, 1) == 60, "member 1 untouched")
+        -- D13's Feeding Font keeps its own day apart from the Ember Font.
+        assert(Hesper.drinkFont("ship_fount", nil) and Hesper.drinkFont("ember_font", nil), "two separate days")
+        -- Black Ichor Pools: each map's own day (map 1's pool unaffected by a map-2 pool).
+        assert(Hesper.drinkFont("black_pool", nil, 1, 77), "map 1's pool")
+        assert(not Hesper.drinkFont("black_pool", nil, 1, 77), "map 1's pool once a day")
+        assert(Hesper.drinkFont("black_pool", nil, 1, 78, "black_pool_d08"), "D08's pool on the same day")
+        assert(not Hesper.drinkFont("black_pool", nil, 1, 78, "black_pool_d08"), "D08's pool once a day")
+        -- A map-2 cask: +4 for the drinker, dry for good.
+        might = value(BaseMight, 0)
+        assert(Hesper.drinkCask("might", 9101) and value(BaseMight, 0) == might + 4, "cask +4")
+        assert(not Hesper.drinkCask("might", 9101), "cask dry")
+        evt.SetMapVar("vw_wells_done", 1)
+  - assert: {state_dump_named_map_var: {name: vw_wells_done, value: 1}}

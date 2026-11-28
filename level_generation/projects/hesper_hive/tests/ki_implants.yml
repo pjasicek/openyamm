@@ -1,0 +1,96 @@
+# KI2 update (H-91): no masteries (Implants 1 opens every socket, the Lantern teaches nothing, no evt.MasteryRequiredLevel); 11404 is the Mana Gland (max SP share) instead of the Rage Gland (Might).
+# Lane KI: Implants on Hesper (devdocs/hesper/IMPLANTS_SPEC.md 8): the Archive of the Eaten teaches the skill and hands
+# out the first four implants; a member without the skill has every socket closed, a wrong socket refuses; a fitted
+# implant's per-level share follows the skill; it all survives a save and load.
+id: hesper.ki_implants
+title: Hesper implants learned at the Archive, fitted at Implants 1, kept across a save
+world: mm6
+mode: faithful
+tags: [hesper, ki]
+steps:
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      party:
+        members:
+          - {name: Grafted, class: Cleric, level: 20, personality: 60, skills: [], equipment: {}}
+          - {name: Plain, class: Knight, level: 20, skills: [], equipment: {}}
+  - grant_item: {item_id: 11400, member_index: 0}
+  - fit_implant: {item_id: 11400, member_index: 0, socket: dermal, expect: socket_closed}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        assert(evt.GetPlayerSkill(0, "Implants") == 0, "nobody knows Implants yet")
+        evt.ForPlayer(0); SetValue(CurrentSpellPoints, 1000000)
+        evt.SetGlobalVar("ki_sp", read(CurrentSpellPoints, 0))
+        assert(evt.GetGlobalVar("ki_sp", 0) > 25, "the Cleric has SP")
+        -- The Lantern points at the Archive before it is open, and teaches nothing.
+        assert(Hesper.lanternImplants():find("Archive"), "the Lantern points at the Archive")
+        assert(evt.GetPlayerSkill(0, "Implants") == 0, "the Lantern teaches nothing")
+        assert(Hesper.archiveTerminal() == 2, "both members learn Implants")
+        for member = 0, 1 do
+          local level, mastery = evt.GetPlayerSkill(member, "Implants")
+          assert(level == 1 and mastery == 1, "Implants 1 Normal for member " .. member)
+        end
+        assert(Hesper.archiveTerminal() == 0, "the lectern teaches once")
+  # The Archive's gifts, granted by hand as KI did (a headless lua_event queues evt.GiveItem's items for the UI).
+  - grant_item: {item_id: 11404, member_index: 0}
+  - grant_item: {item_id: 11405, member_index: 0}
+  - fit_implant: {item_id: 11405, member_index: 0, socket: cardiac, expect: wrong_socket}
+  - grant_item: {item_id: 182, member_index: 0}
+  - fit_implant: {item_id: 182, member_index: 0, socket: cardiac, expect: not_implant}
+  - fit_implant: {item_id: 11404, member_index: 0, socket: cardiac}
+  - fit_implant: {item_id: 11400, member_index: 0, socket: dermal}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        local function f32(x) return (string.unpack("f", string.pack("f", x))) end
+        local function pct(base, per, level) return f32(f32(base) + f32(f32(per) * math.min(level, 50))) end
+        local function share(total, percent) return math.floor(total * percent / 100 + 1e-6) end
+        local function maxSp() evt.ForPlayer(0); SetValue(CurrentSpellPoints, 1000000); return read(CurrentSpellPoints, 0) end
+        local base = evt.GetGlobalVar("ki_sp", 0)
+        -- Mana Gland I: 4 + 0.4 per level of max SP.
+        assert(maxSp() == base + share(base, pct(4, 0.4, 1)), "Mana Gland at Implants 1: " .. maxSp() .. " of " .. base)
+        evt.SetPlayerSkill(0, "Implants", 4, 1)
+        assert(maxSp() == base + share(base, pct(4, 0.4, 4)), "Mana Gland at Implants 4: " .. maxSp() .. " of " .. base)
+        -- The Lantern talks and teaches nothing.
+        Hesper.lanternImplants()
+        local level, mastery = evt.GetPlayerSkill(0, "Implants")
+        assert(level == 4 and mastery == 1, "the Lantern changes no skill")
+  - save_game: {name: ki_implants}
+  - load_game: {name: ki_implants}
+  - lua_event:
+      world_common: true
+      source: |
+        local function read(var, member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(var, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(var, m) then low = m else high = m end end
+          return low
+        end
+        local function f32(x) return (string.unpack("f", string.pack("f", x))) end
+        local function pct(base, per, level) return f32(f32(base) + f32(f32(per) * math.min(level, 50))) end
+        local function share(total, percent) return math.floor(total * percent / 100 + 1e-6) end
+        local base = evt.GetGlobalVar("ki_sp", 0)
+        evt.ForPlayer(0); SetValue(CurrentSpellPoints, 1000000)
+        assert(read(CurrentSpellPoints, 0) == base + share(base, pct(4, 0.4, 4)), "the Mana Gland's share after a load")
+        local level, mastery = evt.GetPlayerSkill(0, "Implants")
+        assert(level == 4 and mastery == 1, "Implants 4 Normal after a load")
+        assert(evt.GetPlayerSkill(1, "Implants") == 1, "the second member keeps Implants 1")
+  # The Dermal socket is taken after the load: a Chitin Graft replaces the Ember Lattice, which goes back to the pack.
+  - grant_item: {item_id: 11401, member_index: 0}
+  - fit_implant: {item_id: 11401, member_index: 0, socket: dermal}

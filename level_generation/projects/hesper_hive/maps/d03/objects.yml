@@ -1,0 +1,352 @@
+format: 0
+start:
+  room: room:breach
+  at: [-32, -823]
+  facing: n
+doors:
+  - id: door:locker
+    opening: open:locker_door
+    surface: {texture: hh_alloywl, size: [256, 256], scale: 1.00542, offset: [87, 135], anchor: world}
+    secret: true
+    tile: true
+    notes: "The Captain's Locker: an alloy panel in the deck's overgrown north-west side."
+sounds:
+  - {id: sound:derelict, room: room:engine, at: [900, 1100], height: 240, sound: hesper/hh_amb_derelict.wav, radius: 2650, inner_radius: 700, volume: 0.64}
+lights:
+  - id: light:armoury_2_blue
+    room: room:armoury
+    at: [-784, 2392]
+    height: 150
+    radius: 360
+    color: [40, 80, 200]
+  - id: light:armoury_blue
+    room: room:armoury
+    at: [-784, 2184]
+    height: 150
+    radius: 360
+    color: [40, 80, 200]
+  - id: light:breach_2_red
+    room: room:breach
+    at: [-300, -330]
+    height: 20
+    radius: 760
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.4, phase: 0.2}
+  - id: light:breach_blue
+    room: room:breach
+    at: [-64, -870]
+    height: 210
+    radius: 600
+    color: [40, 80, 255]
+  - id: light:breach_red
+    room: room:breach
+    at: [120, -420]
+    height: 20
+    radius: 760
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.4, phase: 0}
+  - id: light:cask_cryo
+    room: room:cryo
+    at: [-740, 1300]
+    height: 64
+    radius: 320
+    color: [235, 52, 36]
+  - id: light:cask_locker
+    room: room:locker
+    at: [-600, 4090]
+    height: 64
+    radius: 340
+    color: [235, 52, 36]
+  - id: light:command_2_red
+    room: room:command
+    at: [-560, 3560]
+    height: 20
+    radius: 820
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.4, phase: 0.2}
+  - id: light:command_3_red
+    room: room:command
+    at: [-560, 3108]
+    height: 20
+    radius: 820
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.4, phase: 0.4}
+  - id: light:command_blue
+    room: room:command
+    at: [670, 3364]
+    height: 314
+    radius: 260
+    color: [40, 80, 255]
+  - id: light:command_red
+    room: room:command
+    at: [-640, 3334]
+    height: 20
+    radius: 820
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.4, phase: 0}
+  - id: light:core_blue
+    room: room:engine
+    at: [544, 776]
+    height: 172
+    radius: 520
+    color: [40, 80, 255]
+  - id: light:core_crack_red
+    room: room:engine
+    at: [1084, 896]
+    height: 280
+    radius: 560
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.45}
+  - id: light:core_red
+    room: room:engine
+    at: [784, 896]
+    height: 700
+    radius: 1000
+    color: [255, 44, 22]
+    pulse: {intensity: [0.55, 1], frequency: 0.3}
+  - id: light:crack_red
+    room: room:command
+    at: [470, 3020]
+    height: 40
+    radius: 540
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.35}
+  - id: light:cryo_blue
+    room: room:cryo
+    at: [-680, 1072]
+    height: 154
+    radius: 260
+    color: [40, 80, 255]
+  - id: light:cryo_red
+    room: room:cryo
+    at: [-975, 990]
+    height: 20
+    radius: 560
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.4, phase: 0.4}
+  - id: light:engine_blue
+    room: room:engine
+    at: [264, 1200]
+    height: 122
+    radius: 260
+    color: [40, 80, 255]
+  - id: light:engine_red
+    room: room:engine
+    at: [980, 640]
+    height: 20
+    radius: 800
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.4, phase: 0.8}
+  - id: light:hold_blue
+    room: room:hold
+    at: [-368, 296]
+    height: 154
+    radius: 260
+    color: [40, 80, 255]
+  - id: light:hold_red
+    room: room:hold
+    at: [-420, 840]
+    height: 20
+    radius: 560
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.4, phase: 0}
+  - id: light:junction_blue
+    room: room:junction
+    at: [-240, 2120]
+    height: 186
+    radius: 260
+    color: [40, 80, 255]
+  - id: light:junction_red
+    room: room:junction
+    at: [300, 2440]
+    height: 20
+    radius: 560
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.4, phase: 0.2}
+  - id: light:locker_blue
+    room: room:locker
+    at: [-870, 4046]
+    height: 122
+    radius: 260
+    color: [40, 80, 255]
+  - id: light:locker_red
+    room: room:locker
+    at: [-600, 3990]
+    height: 20
+    radius: 400
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.4, phase: 0.8}
+  - id: light:medbay_2_red
+    room: room:medbay
+    at: [940, 2380]
+    height: 20
+    radius: 540
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.4, phase: 0.6}
+  - id: light:medbay_red
+    room: room:medbay
+    at: [480, 2200]
+    height: 20
+    radius: 540
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.4, phase: 0.4}
+  - id: light:spine_2_red
+    room: room:spine
+    at: [100, 1560]
+    height: 20
+    radius: 560
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.4, phase: 0.6}
+  - id: light:spine_lamp1_blue
+    room: room:spine
+    at: [-120, 300]
+    height: 170
+    radius: 300
+    color: [40, 80, 255]
+  - id: light:spine_lamp2_blue
+    room: room:spine
+    at: [-120, 1320]
+    height: 170
+    radius: 300
+    color: [40, 80, 255]
+  - id: light:spine_lamp3_blue
+    room: room:spine
+    at: [-120, 1840]
+    height: 170
+    radius: 300
+    color: [40, 80, 255]
+  - id: light:spine_red
+    room: room:spine
+    at: [100, 640]
+    height: 20
+    radius: 560
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.4, phase: 0.4}
+  - id: light:spine_rot1_red
+    room: room:spine
+    at: [60, 410]
+    height: 150
+    radius: 420
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.4, phase: 0.3333333333333333}
+  - id: light:spine_rot2_red
+    room: room:spine
+    at: [60, 1200]
+    height: 150
+    radius: 420
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.4, phase: 0.6666666666666666}
+  - id: light:spine_rot3_red
+    room: room:spine
+    at: [60, 1770]
+    height: 150
+    radius: 420
+    color: [255, 44, 22]
+    pulse: {intensity: [0.6, 1], frequency: 0.4, phase: 1}
+chests:
+  - id: chest:command
+    room: room:command
+    offset: [0, 560]
+    decoration: hh_breach_cache
+    facing: 180
+    treasure_level: 6
+    random_items: 4
+    gold: 4000
+  - id: chest:cryo
+    room: room:cryo
+    offset: [-68, 122]
+    decoration: hh_breach_cache
+    facing: 180
+    treasure_level: 5
+    random_items: 2
+    gold: 1000
+  - id: chest:locker
+    room: room:locker
+    at: [-760, 4060]
+    decoration: hh_breach_cache
+    facing: 135
+    treasure_level: 6
+    random_items: 2
+    gold: 2500
+  - id: chest:medbay
+    room: room:medbay
+    offset: [186, 24]
+    decoration: hh_breach_cache
+    facing: 90
+    treasure_level: 5
+    random_items: 3
+  - id: chest:rack
+    room: room:armoury
+    at: [-1080, 2288]
+    decoration: hh_weapon_locker
+    facing: s
+    random_items: 0
+    items: [11201]
+spawns:
+  - id: spawn:breach
+    room: room:breach
+    offset: [0, 120]
+    slot: 2
+  - id: spawn:engine_a
+    room: room:engine
+    at: [450, 600]
+    slot: 1
+  - id: spawn:engine_b
+    room: room:engine
+    at: [1150, 1250]
+    slot: 2
+  - id: spawn:hold
+    room: room:hold
+    offset: [0, 0]
+    slot: 1
+  - id: spawn:medbay
+    room: room:medbay
+    offset: [100, 0]
+    slot: 1
+  - id: spawn:spine
+    room: room:spine
+    at: [0, 700]
+    slot: 1
+monsters:
+  - id: monster:custodian
+    room: room:command
+    monster: HH Grafted Custodian
+    offset: [0, 0]
+    facing: s
+    hostile: true
+    group: 40
+    name: The Grafted Custodian
+    leash: 700
+    carries: 867
+  - id: monster:drone_e
+    room: room:command
+    monster: HH Machine A
+    offset: [420, 120]
+    hostile: true
+    group: 41
+  - id: monster:drone_w
+    room: room:command
+    monster: HH Machine A
+    offset: [-420, 120]
+    hostile: true
+    group: 41
+decorations:
+  - id: deco:bridge_panel
+    room: room:command
+    decoration: hh_ancient_console
+    offset: [-375, 340]
+    facing: s
+  - id: deco:x_cask_cryo
+    room: room:cryo
+    decoration: hh_ichor_cask_intellect
+    at: [-704, 1340]
+  - id: deco:x_cask_locker
+    room: room:locker
+    decoration: hh_ichor_cask_luck
+    at: [-560, 4120]
+exits:
+  - id: exit:door
+    room: room:breach
+    at: [-64, -928]
+    surface: {texture: hh_hatch, size: [256, 256], fit: true}
+    to: exit:cinder

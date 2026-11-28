@@ -1,0 +1,6 @@
+Leathery wings flex and fold, a quick clicking from the throat, a blade scraping softly. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.4
+loop: false
+variants: 2

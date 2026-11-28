@@ -1,0 +1,6 @@
+A leathery sac expands with a low creaking inhale, then slowly contracts with moist rubbing membranes. One second of even, audible movement. Isolated game creature motion, no voices, no sharp clicks.
+
+kind: sfx
+duration: 1.4
+loop: false
+variants: 1

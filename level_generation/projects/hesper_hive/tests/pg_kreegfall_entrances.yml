@@ -1,0 +1,366 @@
+# Written by output/hesper_hive/PG/entrances/gen_pg.py (lane PG, from lane EN's generator); walk-and-click entry to every Kreegfall dungeon door.
+id: hesper.pg_kreegfall_entrances
+title: 'hh_kreegfall.odm: walk to every dungeon door, facing its click face, and enter it (lane PG, after EN)'
+world: mm6
+mode: faithful
+tags:
+- hesper
+- pg
+steps:
+- new_game_flow:
+    start_map: hh_kreegfall.odm
+- setup_shortcut:
+    kind: immortal
+    value: true
+- advance_runtime:
+    seconds: 1.0
+- note: 'd01: walk from the arrival to the door and press the interact key (event 21)'
+- set_pose:
+    map: hh_kreegfall.odm
+    x: -5120
+    y: -6656
+    z: 1184
+    yaw: 1.5708
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- save_game:
+    name: en_d01
+    path: saves/en_d01.oysav
+- walk_to:
+    via:
+    - - -5120
+      - -6859
+      - 1152
+    x: -5120
+    y: -6259
+    z: 1152
+    z_tolerance: 900
+    radius: 48
+    timeout_seconds: 60
+    clear_hostiles: 3000
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d01.blv
+- load_game:
+    path: saves/en_d01.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_kreegfall.odm
+- note: 'd02: walk from the arrival to the door and press the interact key (event 197)'
+- set_pose:
+    map: hh_kreegfall.odm
+    x: 512
+    y: -9216
+    z: 1184
+    yaw: 0.0
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- save_game:
+    name: en_d02
+    path: saves/en_d02.oysav
+- walk_to:
+    via:
+    - - 616
+      - -9216
+      - 1152
+    x: 1216
+    y: -9216
+    z: 1152
+    z_tolerance: 900
+    radius: 48
+    timeout_seconds: 60
+    clear_hostiles: 3000
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d02.blv
+- load_game:
+    path: saves/en_d02.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_kreegfall.odm
+- note: 'd03: walk from the arrival to the door and press the interact key (event 198)'
+- set_pose:
+    map: hh_kreegfall.odm
+    x: 21504
+    y: -6144
+    z: 1088
+    yaw: 0.0
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- save_game:
+    name: en_d03
+    path: saves/en_d03.oysav
+- walk_to:
+    via:
+    - - 21644
+      - -5618
+      - 1056
+    x: 22137
+    y: -5961
+    z: 1056
+    z_tolerance: 900
+    radius: 48
+    timeout_seconds: 60
+    clear_hostiles: 3000
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d03.blv
+- load_game:
+    path: saves/en_d03.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_kreegfall.odm
+- note: 'd04: walk from the arrival to the door and press the interact key (event 199)'
+- set_pose:
+    map: hh_kreegfall.odm
+    x: 18432
+    y: 15872
+    z: 1056
+    yaw: 1.5708
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- save_game:
+    name: en_d04
+    path: saves/en_d04.oysav
+- walk_to:
+    via:
+    - - 18432
+      - 15464
+      - 1024
+    x: 18432
+    y: 16064
+    z: 1024
+    z_tolerance: 900
+    radius: 48
+    timeout_seconds: 60
+    clear_hostiles: 3000
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d04.blv
+- load_game:
+    path: saves/en_d04.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_kreegfall.odm
+- note: 'd05: walk from the arrival to the door and press the interact key (event 196)'
+- set_pose:
+    map: hh_kreegfall.odm
+    x: 512
+    y: 5632
+    z: 1440
+    yaw: 1.5708
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- save_game:
+    name: en_d05
+    path: saves/en_d05.oysav
+- walk_to:
+    via:
+    - - 384
+      - 7016
+      - 1408
+    x: 384
+    y: 7616
+    z: 1408
+    z_tolerance: 900
+    radius: 48
+    timeout_seconds: 60
+    clear_hostiles: 3000
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d05.blv
+- load_game:
+    path: saves/en_d05.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_kreegfall.odm
+- note: 'd06: walk from the arrival to the door and press the interact key (event 22)'
+- set_pose:
+    map: hh_kreegfall.odm
+    x: -18432
+    y: 21504
+    z: 1024
+    yaw: 1.5708
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- save_game:
+    name: en_d06
+    path: saves/en_d06.oysav
+- walk_to:
+    via:
+    - - -18432
+      - 21454
+      - 989
+    x: -18432
+    y: 22054
+    z: 1034
+    z_tolerance: 900
+    radius: 48
+    timeout_seconds: 60
+    clear_hostiles: 3000
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d06.blv
+- load_game:
+    path: saves/en_d06.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_kreegfall.odm
+- note: 'd07: walk from the arrival to the door and press the interact key (event 200)'
+- set_pose:
+    map: hh_kreegfall.odm
+    x: 9216
+    y: 24576
+    z: 1024
+    yaw: 1.5708
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- save_game:
+    name: en_d07
+    path: saves/en_d07.oysav
+- walk_to:
+    via:
+    - - 9216
+      - 24168
+      - 966
+    x: 9216
+    y: 24768
+    z: 992
+    z_tolerance: 900
+    radius: 48
+    timeout_seconds: 60
+    clear_hostiles: 3000
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d07.blv
+- load_game:
+    path: saves/en_d07.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_kreegfall.odm

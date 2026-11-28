@@ -1,0 +1,108 @@
+id: hesper_hive.d05.walk
+title: Break Ward I, drop the High Pyre's shield and enter the reliquary
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow: {start_map: hh_d05.blv}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 1}
+  - assert_mechanism: {id: 1, state: closed}
+  - assert:
+      qbit_clear: [120005, 120035]
+      actor_visible: {actor_index: 0, shield_raised: true}
+      sprite_shown: [2, 9]
+  - damage_actor: {actor_index: 0, amount: 100000, tier: spell, expect: refused}
+  - assert: {actor_visible: {actor_index: 0, dead: false}}
+  # The four pyres (lane KD's L, H-55): the Pyre Gate bars the Twelve Steps until each chapel's keeper
+  # and his guards are dead and its pyre is lit.
+  - assert_mechanism: {id: 11, state: closed}
+  - set_pose: {map: hh_d05.blv, x: -3856, y: 1140, z: 0, yaw: 1.570796, pitch: -0.25}
+  - clear_hostiles: {radius: 1500}
+  - advance_runtime: {seconds: 4}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {state_dump_map_var: {index: 9, value: 1}}
+  - set_pose: {map: hh_d05.blv, x: 4736, y: 850, z: 384, yaw: 1.570796, pitch: -0.25}
+  - clear_hostiles: {radius: 1500}
+  - advance_runtime: {seconds: 4}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {state_dump_map_var: {index: 10, value: 1}}
+  - set_pose: {map: hh_d05.blv, x: -4000, y: 4380, z: -768, yaw: 1.570796, pitch: -0.25}
+  - clear_hostiles: {radius: 1500}
+  - advance_runtime: {seconds: 4}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {state_dump_map_var: {index: 11, value: 1}}
+  - set_pose: {map: hh_d05.blv, x: 7070, y: 5216, z: 0, yaw: 0.0, pitch: -0.25}
+  - clear_hostiles: {radius: 1500}
+  - advance_runtime: {seconds: 4}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {state_dump_map_var: {index: 12, value: 1}}
+  - advance_runtime: {seconds: 8}
+  - assert_mechanism: {id: 11, state: open}
+  - set_pose: {map: hh_d05.blv, x: 0, y: -1980, z: 0, yaw: 1.570796, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - walk_to: {x: 0, y: 700, z: 0, radius: 110, timeout_seconds: 100, clear_hostiles: 1000}
+  - walk_to: {x: 0, y: 3430, z: 0, radius: 110, timeout_seconds: 120, clear_hostiles: 384}
+  - walk_to: {x: -311, y: 4025, z: 192, radius: 75, timeout_seconds: 60}
+  - console: {line: destructible 1 state, expect_contains: standing}
+  # Lane TY (2026-11-27): the rib cage hangs over the Heart, so the southwest bolt reaches it (before, a rib caught it).
+  - console: {line: destructible 1 damage 799}
+  - console: {line: destructible 1 state, expect_contains: "hp 1, standing"}
+  - lua_event: {source: "assert(evt.LineOfSight(-311,4025,352,0,4336,446))"}
+  - console: {line: projectile spell 2 -311 4025 352 0 4336 446, expect_contains: Spell cast}
+  - advance_runtime: {seconds: 5}
+  - console: {line: destructible 1 state, expect_contains: broken}
+  - assert:
+      qbit_set: [120005]
+      actor_visible: {actor_index: 0, shield_raised: false}
+      state_dump_named_map_var: {name: AmbientSound1, value: 2}
+      sprite_hidden: [9]
+      sprite_shown: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+  - save_game: hh_ward_down
+  - load_game: hh_ward_down
+  - advance_runtime: {seconds: 1}
+  - console: {line: destructible 1 state, expect_contains: broken}
+  - assert:
+      qbit_set: [120005]
+      qbit_clear: [120035]
+      actor_visible: {actor_index: 0, shield_raised: false}
+      state_dump_named_map_var: {name: AmbientSound1, value: 2}
+      sprite_hidden: [9]
+      sprite_shown: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+  - damage_actor: {actor_index: 0, amount: 100000}
+  - advance_runtime: {seconds: 5}
+  # H-57: d05_cleared (120035) is the Sin-Harvester's kill now, not the High Pyre's.
+  - assert: {qbit_clear: [120035], actor_visible: {actor_index: 0, dead: true}}
+  - assert_mechanism: {id: 1, state: open}
+  # Under the Pyre Bridge (168 of headroom: the party is 160 tall, the route planner wants 192) into the apse.
+  - walk_to: {x: -300, y: 4450, z: 192, radius: 80, timeout_seconds: 30, plan: false, clear_hostiles: 650}
+  - walk_to: {x: -300, y: 4700, z: 192, radius: 60, timeout_seconds: 30, plan: false, clear_hostiles: 650}
+  - walk_to: {x: 0, y: 4790, z: 192, radius: 40, timeout_seconds: 30, plan: false, clear_hostiles: 650}
+  - walk_to: {x: 0, y: 5100, z: 192, radius: 150, timeout_seconds: 30, plan: false, clear_hostiles: 650}
+  - walk_to: {x: 0, y: 5620, z: 192, radius: 100, timeout_seconds: 75, clear_hostiles: 650}
+  - play_lua:
+      source: |
+        stow()
+        assert(qbit(120080) and not has_item(11102), "the High Pyre's kill paid (120080), no Pyre Crown (H-102)")
+        local before = gold()
+        loot_chest(5)
+        assert(gold() > before, "the reliquary was empty")
+  # The Sanctum and the Archive (lane KD's L): a cradle breaks; the Sin-Harvester's death opens the Archive's iris
+  # and unbolts both side doors.
+  - assert_mechanism: {id: 2, state: closed}
+  - walk_to: {x: 0, y: 6560, z: 0, radius: 120, timeout_seconds: 90, clear_hostiles: 700}
+  - console: {line: destructible 2 state, expect_contains: standing}
+  - console: {line: destructible 2 damage 600}
+  - advance_runtime: {seconds: 1}
+  - console: {line: destructible 2 state, expect_contains: broken}
+  - assert: {state_dump_map_var: {index: 2, value: 1}}
+  - damage_actor: {actor_index: 22, amount: 100000}
+  - advance_runtime: {seconds: 6}
+  - assert: {qbit_set: [120035], actor_visible: {actor_index: 22, dead: true}}
+  - assert_mechanism: {id: 2, state: open}
+  - assert_mechanism: {id: 8, state: open}
+  - assert_mechanism: {id: 9, state: open}
+  - walk_to: {x: 1600, y: 9170, z: 0, radius: 120, timeout_seconds: 90, clear_hostiles: 600, close_dialogs: true}

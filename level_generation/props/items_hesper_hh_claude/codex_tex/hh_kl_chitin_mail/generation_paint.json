@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrective pass on a 3D game-model paint and material-mask view atlas\nPrimary request: Correct Image 1 using Image 2 as the exact geometry and layout authority. Keep the 1536x2048 transparent 3-column by 4-row canvas and all five objects per half in exactly the Image 2 positions, sizes, outlines, holes, and viewing angles. This is the one corrective pass.\n\nInput images:\n- Image 1 is the generated atlas to correct.\n- Image 2 is the mandatory exact grey guide and alpha/silhouette authority.\n- Image 3 is the approved HD material/detail reference.\n- Image 4 is the original game color reference; magenta is background only.\n\nRows 1-2 PAINT: retain the good Chitin Mail painting from Image 1, but clip it precisely to Image 2's five upper silhouettes. No pixels outside the guide silhouettes. Preserve near-black purple-cast beetle chitin scales, dark worn bronze borders/rivets/fittings, bone-ivory horn clasp, dark maroon flesh/sinew, and restrained ember orange within existing cracks. Unlit base color only.\n\nRows 3-4 MATERIAL MASK: completely repaint and clean these five lower silhouettes using Image 2's lower silhouettes exactly. Absolutely every pixel inside each guide silhouette gets one and only one flat pure color, and every pixel outside is transparent:\n- #FFFF00 pure yellow: chitin scales and every matte non-metal solid including bone/horn.\n- #00FF00 pure green: leather, padding, hide, suede, fur, flesh, sinew.\n- #FF0000 pure red: all metal including dark bronze borders, straps/bands, rivets and fittings.\n- #000000 pure black: gemstone, crystal, glass, pearl, enamel, liquid through glass, and ember crack/recess material.\nUse large solid contiguous regions corresponding to the visible parts. Hard clean boundaries only. NO drawn black outlines between scales or parts. NO grey, orange, near-black, shading, texture, gradients, highlights, antialias color blends, or intermediate colors. Remove every stray red/yellow/green/black speck, smear, diagonal streak, and fragment outside the lower silhouettes. Transparent holes and openings must match Image 2 exactly.\n\nComposition/framing: exact Image 2 atlas. Column 3 row 2 and column 3 row 4 remain wholly empty and transparent.\nConstraints: preserve geometry and alpha boundary aggressively; do not redraw or alter any object; no content outside silhouettes; actual transparency; no text, border, background, ground, shadows, ambient occlusion, outlines, reflections, glow halo, aura, sparkles, or magenta.\nAvoid: silhouette drift, scattered pixels, internal mask linework, outline strokes, mixed mask colors, extra geometry, changed openings, or any content in empty cells.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "4de844a4ee0603c735171ed1e8b3c93414cdead69d025644e99053ffa42f0cdd"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "9034df9ddd02d5c9fbf97e5be4c04fc83e202488d1f49b41440c761e6d3d5460"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "c5ea74b57fa496edd3dbd0fe4b1eb8ce7c61b2fce67b0d68a0830b9faf6bdf42"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed3-55d4-7232-af20-26c50f312746/exec-e22132a8-2375-4346-82fc-3df52141571e.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

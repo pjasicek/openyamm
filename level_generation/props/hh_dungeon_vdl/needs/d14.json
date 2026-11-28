@@ -1,0 +1,50 @@
+{
+ "hh_vdl_glow_sac": {
+  "height": 120,
+  "model": "hh_brood_eggsac"
+ },
+ "hh_vdl_horn_720": {
+  "height": 720,
+  "model": "hh_vdl_horn"
+ },
+ "hh_vdl_rib40_296": {
+  "height": 296,
+  "model": "hh_vdl_rib40"
+ },
+ "hh_vdl_rib40_328": {
+  "height": 328,
+  "model": "hh_vdl_rib40"
+ },
+ "hh_vdl_rib40_400": {
+  "height": 400,
+  "model": "hh_vdl_rib40"
+ },
+ "hh_vdl_rib40_472": {
+  "height": 472,
+  "model": "hh_vdl_rib40"
+ },
+ "hh_vdl_rib40_536": {
+  "height": 536,
+  "model": "hh_vdl_rib40"
+ },
+ "hh_vdl_rib40_752": {
+  "height": 752,
+  "model": "hh_vdl_rib40"
+ },
+ "hh_vdl_root_1312": {
+  "height": 1312,
+  "model": "hh_vdl_root"
+ },
+ "hh_vdl_tusk_152": {
+  "height": 152,
+  "model": "hh_vdl_tusk"
+ },
+ "hh_vdl_tusk_184": {
+  "height": 184,
+  "model": "hh_vdl_tusk"
+ },
+ "hh_vdl_tusk_360": {
+  "height": 360,
+  "model": "hh_vdl_tusk"
+ }
+}

@@ -1,0 +1,67 @@
+id: hesper_hive.d14.finale
+title: The Brood Throne, the finale only (phases, sacs, death, cinematic, End the Brood, the Hoard, the Ascent Root)
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: hh_d14.blv
+  - assert: {map: hh_d14.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - set_pose: {map: hh_d14.blv, x: -2300, y: 4448, z: -3840, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - advance_runtime: {seconds: 2, present_dialogs: true}
+  - play_lua:
+      source: |
+        for _ = 1, 3 do if not close() then break end end
+  # Down the Queen's Stair onto the causeway: the throne wakes.
+  - walk_to: {x: -2300, y: 4448, z: -3840, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: -500, y: 4448, z: -4608, radius: 96, timeout_seconds: 60}
+  - advance_runtime: {seconds: 1}
+  - play_lua:
+      source: |
+        if mapvar(5) ~= 1 then error("the causeway did not set in_throne") end
+        if mapvar(6) ~= 1 then error("the throne did not set phase 1") end
+  - advance_runtime: {seconds: 21}
+  - assert: {actor_count: {near: [1024, 4448, 1800], hostile: true, min: 3}}
+
+  # The phase checks are in queen_test.yml (open: V-W's behaviour chain); here the sacs and her death.
+  - set_pose: {map: hh_d14.blv, x: 700, y: 4448, z: -4608, yaw_degrees: 0, pitch: 0}
+  - damage_actor: {all: true, monster_ids: [10101], amount: 100000, tier: spell}
+  - advance_runtime: {seconds: 4}
+  - play_lua:
+      source: |
+        if mapvar(23) ~= 4 then error("the sacs did not count four: " .. mapvar(23)) end
+
+  # Her death: the cinematic, then End the Brood (120060 cleansed, 120044), the Heartroot and the Hoard open.
+  - damage_actor: {all: true, monster_ids: [10239], amount: 100000, tier: spell}
+  - advance_runtime: {seconds: 24, present_dialogs: true}
+  - play_lua:
+      source: |
+        log("after her death: " .. status())
+        for _ = 1, 3 do if not close() then break end end
+  - assert: {qbit_set: [120060, 120044, 120028]}
+  - advance_runtime: {seconds: 6}
+  - assert_mechanism: {id: 4, state: open}
+  - assert_mechanism: {id: 6, state: open}
+  - clear_hostiles: {radius: 3000}
+  - walk_to: {x: 1024, y: 3200, z: -4608, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: 1024, y: 2500, z: -4608, radius: 96, timeout_seconds: 30}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(18)
+        loot_chest(19)
+        loot_chest(20)
+        if gold() <= g then error("the Queen's Hoard held no gold") end
+
+  # The Ascent Root: the way home, up to the crater (hh_vharakesh.odm, V-O's entrance:d14).
+  - walk_to: {x: 1024, y: 3400, z: -4608, radius: 96, timeout_seconds: 30}
+  - walk_to: {x: 2400, y: 4448, z: -4608, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: 3000, y: 4448, z: -4608, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: 3940, y: 4448, z: -4608, radius: 64, timeout_seconds: 30, expect: dialog}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: OK}}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1.5, follow_map_move: true}
+  # V-O's entrance:d14 in the crater: (17408, 18432), facing west.
+  - assert: {map: hh_vharakesh.odm, party_position: {x: 17408, y: 18432, radius: 400}}

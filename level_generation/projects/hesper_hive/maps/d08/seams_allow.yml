@@ -1,0 +1,216 @@
+# Seams D08 keeps on purpose (tests/seams_blv.py, lane KT). Every entry is a free-standing block, not a wall: its
+# plates read as one cast or forged piece, and its size is set by what it is (an anvil, a rack, a plinth), not the grid.
+- room: room:smelting
+  texture: hh_wariron
+  check: ends
+  why: the anvils, drop hammers (stretch movers), crucibles, fire baskets and their chains are iron blocks 16-224 wide
+- room: room:anvil
+  texture: hh_wariron
+  check: ends
+  why: the Great Forge's grille (24-wide bars and rails over the lava fall), the anvils and the drop hammers
+- room: room:anvil
+  texture: hh_chitpan
+  check: ends
+  why: the dais steps' 64-high risers (576 and 320 deep sides of a 1536 x 576 dais), one cast chitin step each
+- room: room:anvil
+  texture: hh_horn
+  check: ends
+  why: the two turret plinths' 64-high horn sides (192 square plinths for a turret's footprint)
+- room: room:ore_hall
+  texture: hh_horn
+  check: ends
+  why: the two turret plinths' 64-high horn sides (192 square plinths)
+- room: room:ore_hall
+  texture: hh_wariron
+  check: ends
+  why: the four conveyor belts' 48-high iron sides (544 x 112 belts, static)
+- room: room:range
+  texture: hh_horn
+  check: ends
+  why: the turret plinth's horn sides (192 square)
+- room: room:range
+  texture: hh_wariron
+  check: ends
+  why: the turret plinth's iron and the bone-dummy brackets
+- room: room:armoury
+  texture: hh_wariron
+  check: ends
+  why: the forge racks' iron boards (288 x 320 free-standing boards in front of the wall)
+- room: room:quench
+  texture: hh_wariron
+  check: ends
+  why: the two free-standing blade racks between the troughs, the quench plinth (192 square) and the troughs' iron lips
+- room: room:vault
+  texture: hh_wariron
+  check: ends
+  why: the vault's rack board (288 wide)
+- room: room:reject
+  texture: hh_wariron
+  check: ends
+  why: a single short plated run at the Reject Bin's leaf
+- room: room:conveyor_w
+  texture: hh_wariron
+  check: ends
+  why: the belt's 48-high iron side (800 long)
+- room: room:conveyor_e
+  texture: hh_wariron
+  check: ends
+  why: the belt's 48-high iron side (800 long)
+- room: room:conduit_n
+  texture: hh_wariron
+  check: ends
+  why: the cable trench's iron lip (768 x 80 trench)
+- room: room:bellows
+  texture: hh_chitpan
+  check: ends
+  why: the two bellows' chitin frames and caps (320 x 160 blocks round the membrane bags)
+- room: room:slag_pits
+  texture: hh_basblk
+  check: ends
+  why: rough cave walls (rough 128/48) break every stretch into 128 faces; dressed basalt above the girder band
+- room: room:bay_n
+  texture: hh_wariron
+  check: joins
+  why: the iron dado (scaled to two whole repeats a side) stops at the door's jambs, where the chitin side begins
+- room: room:bay_w
+  texture: hh_wariron
+  check: joins
+  why: the iron dado stops at the door's jambs
+- room: room:bay_e
+  texture: hh_wariron
+  check: joins
+  why: the iron dado stops at the door's jambs
+- room: room:bay_s
+  texture: hh_wariron
+  check: joins
+  why: the iron dado stops at the door's jambs
+- room: room:smelting
+  texture: hh_chitpan
+  check: ends
+  why: the corner lanterns' chitin cages (112 and 128 square blocks)
+- room: room:gate
+  texture: hh_chitpan
+  check: ends
+  why: the horn arch's chitin brackets over the exit frame
+- room: room:bellows_ramp
+  texture: hh_chitpan
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:bellows_ramp
+  texture: hh_wariron
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:bellows_ramp
+  texture: hh_basblk
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:ore_chute
+  texture: hh_chitpan
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:ore_chute
+  texture: hh_wariron
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:ore_chute
+  texture: hh_basblk
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:hall_stair
+  texture: hh_chitpan
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:hall_stair
+  texture: hh_wariron
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:hall_stair
+  texture: hh_basblk
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:slag_ramp
+  texture: hh_chitpan
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:slag_ramp
+  texture: hh_wariron
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:slag_ramp
+  texture: hh_basblk
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:drain
+  texture: hh_chitpan
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:drain
+  texture: hh_wariron
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:drain
+  texture: hh_basblk
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:slag_stair
+  texture: hh_chitpan
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:slag_stair
+  texture: hh_wariron
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:slag_stair
+  texture: hh_basblk
+  check: ends
+  why: a ramp (plan, no steps); its floor and ceiling rake 384-768 over the run, so each strip's top and foot cut the
+    courses on the slope (the u runs are whole fitted tiles)
+- room: room:bay_n
+  texture: hh_chitpan
+  check: ends
+  why: the door side's plates (scaled two repeats a side) meet the girder frieze under the dome on a part course
+- room: room:bay_w
+  texture: hh_chitpan
+  check: ends
+  why: the door side's plates (scaled two repeats a side) meet the girder frieze under the dome on a part course
+- room: room:bay_e
+  texture: hh_chitpan
+  check: ends
+  why: the door side's plates (scaled two repeats a side) meet the girder frieze under the dome on a part course
+- room: room:bay_s
+  texture: hh_chitpan
+  check: ends
+  why: the door side's plates (scaled two repeats a side) meet the girder frieze under the dome on a part course
+- room: room:bay_n
+  texture: hh_coiltr
+  check: ends
+  why: the two arc strands (one raking coil-trim piece a side) end inside the column model and in the horn tip
+- room: room:bay_w
+  texture: hh_coiltr
+  check: ends
+  why: the two arc strands (one raking coil-trim piece a side) end inside the column model and in the horn tip
+- room: room:bay_e
+  texture: hh_coiltr
+  check: ends
+  why: the two arc strands (one raking coil-trim piece a side) end inside the column model and in the horn tip
+- room: room:bay_s
+  texture: hh_coiltr
+  check: ends
+  why: the two arc strands (one raking coil-trim piece a side) end inside the column model and in the horn tip

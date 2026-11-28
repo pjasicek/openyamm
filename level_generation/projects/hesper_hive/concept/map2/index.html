@@ -1,0 +1,390 @@
+<title>Hesper Map 2 Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fondamento&family=Alegreya+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a dark field atlas; one column of sections, the map as a large plate with its lists beside it. */
+:root {
+  --ground: #110b0d; --panel: #1b1316; --rule: #3b282b; --ink: #ecdcd1; --muted: #b19b92;
+  --ember: #f2893d; --lava: #e0482a; --violet: #9c7bc8; --brim: #d6b84a; --good: #8fcf7a; --bad: #e57a6a;
+  --display: "Fondamento", "Palatino Linotype", Georgia, serif;
+  --body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+html { background: var(--ground); }
+body { background: var(--ground); color: var(--ink); font: 16.5px/1.55 var(--body); }
+main { max-width: 1240px; margin: 0 auto; padding-block: 36px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(40px, 6.5vw, 72px); line-height: 1.02; }
+h2 { font-size: clamp(32px, 4.5vw, 48px); }
+h3 { font-size: 24px; margin-top: 8px; }
+p { margin: 0; }
+a { color: var(--ember); }
+code { color: var(--violet); font-size: 14px; overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+.eyebrow { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ember); }
+.lede { color: var(--muted); max-width: 72ch; }
+header.top { display: grid; gap: 16px; }
+.decisions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.decisions div { border-top: 2px solid var(--ember); padding-top: 10px; display: grid; gap: 4px; align-content: start; }
+.decisions b { font-family: var(--display); font-weight: 400; font-size: 21px; }
+.decisions span { color: var(--muted); font-size: 15px; }
+section { display: grid; gap: 18px; }
+.sechead { display: grid; gap: 8px; }
+.twocol { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.twocol > * { min-width: 0; }
+.gridcmp { width: 100%; height: auto; max-width: 100%; }
+.g-rim { fill: #2a1d20; stroke: var(--muted); stroke-width: 1; }
+.g-walk { fill: #3d2a24; stroke: var(--ember); stroke-width: 1.5; }
+.gtitle { fill: var(--ink); font: 400 19px var(--display); text-anchor: middle; }
+.gnum { fill: var(--ink); font: 600 14px var(--body); text-anchor: middle; }
+.gsub { fill: var(--muted); font: 12px var(--body); text-anchor: middle; }
+ul, ol { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.names { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.names li { border: 1px solid var(--rule); border-radius: 4px; padding: 12px 14px; display: grid; gap: 4px; }
+.names li.pick { border-color: var(--ember); }
+.names b { font-family: var(--display); font-weight: 400; font-size: 26px; }
+.names span { color: var(--muted); font-size: 15px; }
+.names em { color: var(--ember); font-style: normal; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.mapgrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.mapgrid > * { min-width: 0; }
+.mapfig { margin: 0; display: grid; gap: 8px; }
+figure figcaption { color: var(--muted); font-size: 14px; }
+.map { width: 100%; height: auto; max-width: 100%; background: #0c0809; border: 1px solid var(--rule); border-radius: 4px; }
+.map .rimfill { fill: #1a1214; } .map .rimhatch { stroke: #2b1d20; stroke-width: 3; }
+.map .walk { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 4; opacity: .5; }
+.map .region.ash { fill: #3a3332; } .map .region.creep { fill: #3b2238; }
+.map .edge.sea { fill: var(--lava); fill-opacity: .6; }
+.map .edge.cliff { fill: #0a0708; stroke: #6c5a5c; stroke-width: 1; }
+.map .edge.rift { fill: #050304; stroke: var(--lava); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.map .area { fill: #ffffff; fill-opacity: .06; stroke: var(--muted); stroke-opacity: .5; stroke-width: 1; }
+.map .area.camp { fill: var(--lava); fill-opacity: .22; stroke: var(--lava); stroke-opacity: .9; stroke-width: 1.5; }
+.map .area.hall { fill: var(--ember); fill-opacity: .16; stroke: var(--ember); stroke-width: 1.5; }
+.map .area.crater { fill: #000; fill-opacity: .45; }
+.map .ichor { fill: #8a2a5a; fill-opacity: .75; stroke: #d06aa0; stroke-width: 1.2; }
+.map .lava { fill: none; stroke: var(--lava); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: .95; }
+.map .fossil { fill: none; stroke: #d9cbb0; stroke-width: 7; stroke-dasharray: 3 5; stroke-linecap: round; opacity: .8; }
+.map .road { fill: none; stroke: #e8d6b8; stroke-width: 2; stroke-dasharray: 7 6; opacity: .75; }
+.map .bridge { fill: #e8d6b8; stroke: #0c0809; stroke-width: 2; }
+.map .pod { fill: var(--ember); stroke: #0c0809; stroke-width: 2; }
+.map .cask { fill: #c07ad8; stroke: #0c0809; stroke-width: 1.2; }
+.map .diag { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 14 8; opacity: .35; }
+.map .arrowhead { fill: var(--ink); opacity: .6; }
+.map .lbl { fill: var(--ink); font: 13px var(--body); text-anchor: middle; paint-order: stroke; stroke: #0c0809; stroke-width: 3px; }
+.map .area-lbl { fill: var(--muted); font-size: 12px; }
+.map .edge-lbl { fill: var(--muted); font: 400 15px var(--display); letter-spacing: .06em; }
+.map .region-lbl { font: 400 16px var(--display); letter-spacing: .08em; fill: var(--ink); opacity: .85; }
+.map .poi circle { fill: #0c0809; stroke: var(--ink); stroke-width: 1.5; }
+.map .poi text { fill: var(--ink); font: 700 11px var(--body); text-anchor: middle; }
+.map .poi.on circle { fill: var(--ember); } .map .poi.on text { fill: #1a0d08; }
+.map .font path { fill: #d06aa0; stroke: #0c0809; stroke-width: 2; }
+.map .font text { fill: #1a0d08; font: 700 10px var(--body); text-anchor: middle; }
+.map .dng rect { fill: var(--ember); stroke: #0c0809; stroke-width: 2; }
+.map .dng.big rect { fill: var(--ink); }
+.map .dng text { fill: #1a0d08; font: 700 11px var(--body); text-anchor: middle; }
+.side { display: grid; gap: 12px; align-content: start; }
+.dlist { list-style: none; padding: 0; gap: 8px; }
+.dlist b { display: inline-block; min-width: 2.8em; color: var(--ember); font-variant-numeric: tabular-nums; }
+.dlist span { color: var(--muted); font-size: 14.5px; }
+.dlist .size { font-size: 12px; border: 1px solid var(--rule); border-radius: 3px; padding: 0 5px; margin-left: 4px; color: var(--muted); }
+.dlist .size.big { border-color: var(--ink); color: var(--ink); }
+.plist { list-style: none; padding: 0; gap: 6px; font-size: 14.5px; }
+.plist li { display: grid; grid-template-columns: 1.8em minmax(0, 1fr); gap: 6px; padding: 2px 4px; border-radius: 3px; }
+.plist li b { color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+.plist li span { color: var(--muted); } .plist li strong { color: var(--ink); font-weight: 500; }
+.plist li.on { background: #2a1a1c; }
+.edges { display: grid; gap: 12px; }
+.edgegrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.edgegrid div { display: grid; gap: 4px; align-content: start; }
+.edgegrid b { color: var(--ink); } .edgegrid span { color: var(--muted); font-size: 15px; }
+.paints { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.paint { margin: 0; display: grid; gap: 6px; }
+.paint img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; }
+.paint.wide img { aspect-ratio: auto; }
+.paints.one { max-width: 760px; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 760px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+thead th { color: var(--muted); font-weight: 500; font-size: 13px; letter-spacing: .04em; }
+th.zone { font-family: var(--display); font-weight: 400; font-size: 17px; color: var(--ember); }
+table.spec th { width: 9em; color: var(--ember); font-weight: 500; }
+td.code { color: #d06aa0; font-weight: 700; font-variant-numeric: tabular-nums; }
+td.up { color: var(--ink); } td.down { color: var(--bad); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.ev { color: var(--muted); }
+tfoot td { color: var(--ink); font-weight: 600; border-bottom: none; }
+.swatches { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+.swatches li { display: flex; gap: 10px; align-items: center; color: var(--muted); }
+.swatches b { color: var(--ink); font-weight: 500; }
+.sw { width: 18px; height: 18px; border-radius: 50%; flex: none; box-shadow: 0 0 10px currentColor; }
+.sw0 { background: #d8302a; color: #d8302a; } .sw1 { background: #f0862e; color: #f0862e; }
+.sw2 { background: #e6cf3c; color: #e6cf3c; } .sw3 { background: #8fcf3a; color: #8fcf3a; }
+.sw4 { background: #4aa6f0; color: #4aa6f0; } .sw5 { background: #9a5ae0; color: #9a5ae0; }
+.sw6 { background: #f2ece2; color: #f2ece2; }
+.bars { display: grid; gap: 6px; }
+.bar-row, .bars-head { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) 3.2em 3.6em; gap: 12px; align-items: center; font-size: 14.5px; }
+.bars-head { color: var(--muted); font-size: 12.5px; }
+.bars-head span:nth-child(n+3) { text-align: right; }
+.bar-name { color: var(--muted); }
+.bar-row.hesper .bar-name { color: var(--ink); font-weight: 600; }
+.bar-track { position: relative; height: 18px; }
+.bar { position: absolute; left: 0; top: 2px; bottom: 2px; background: #6b5a55; border-radius: 0 4px 4px 0; }
+.bar-row.slice .bar { background: #9a6c52; }
+.bar-row.hesper .bar { background: var(--ember); }
+.bar-tip { position: absolute; left: 0; bottom: 120%; background: var(--panel); border: 1px solid var(--rule); color: var(--ink);
+  font-size: 13px; padding: 3px 8px; border-radius: 4px; white-space: nowrap; opacity: 0; pointer-events: none; }
+.bar-row:hover .bar-tip { opacity: 1; }
+.bar-val, .bar-den { text-align: right; font-variant-numeric: tabular-nums; }
+.bar-den { color: var(--muted); }
+.city { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.city figure { margin: 0; display: grid; gap: 6px; }
+.city img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
+.steps { counter-reset: s; list-style: none; padding: 0; gap: 10px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2em minmax(0, 1fr); gap: 8px; }
+.steps li::before { content: counter(s); font-family: var(--display); font-size: 22px; color: var(--ember); line-height: 1.1; }
+.implsvg { width: 100%; height: auto; max-width: 100%; }
+.implsvg .it { fill: var(--ink); font: 400 17px var(--display); text-anchor: middle; }
+.implsvg .ipanel { fill: #1a1214; stroke: var(--rule); stroke-width: 1.5; }
+.implsvg .islot { fill: #2a1d20; stroke: var(--muted); stroke-width: 1; }
+.implsvg .ibody { fill: none; stroke: #5a4648; stroke-width: 2; }
+.implsvg .ispine { stroke: #5a4648; stroke-width: 2; stroke-dasharray: 4 4; }
+.implsvg .isock { fill: #3a2228; stroke: var(--ember); stroke-width: 1.5; }
+.implsvg .isock.locked { fill: #120c0e; stroke: #5a4648; }
+.implsvg .il { fill: var(--ink); font: 600 11px var(--body); text-anchor: middle; }
+.implsvg .im { fill: var(--muted); font: 10px var(--body); text-anchor: middle; }
+.callout { border-left: 3px solid var(--ember); padding: 4px 0 4px 14px; color: var(--muted); }
+.callout b { color: var(--ink); }
+@media (max-width: 860px) {
+  .mapgrid, .twocol, .city { grid-template-columns: minmax(0, 1fr); }
+  .bar-row, .bars-head { grid-template-columns: minmax(0, 9em) minmax(0, 1fr) 2.8em 3.2em; gap: 8px; }
+}
+
+.map .region.brim { fill: #3a3121; } .map .region.crown { fill: #241012; }
+.map .ruins { fill: #9fb4c4; fill-opacity: .14; stroke: #7ec3ee; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.map .ruins-lbl { fill: #7ec3ee; font: 400 14px var(--display); letter-spacing: .08em; }
+.map .edge.scarp { fill: #0a0708; stroke: var(--brim); stroke-width: 1; }
+.map .pass { fill: var(--lava); stroke: #0c0809; stroke-width: 2; }
+.look { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.look div { border-top: 3px solid var(--rule); padding-top: 10px; display: grid; gap: 6px; align-content: start; }
+.look div.brim { border-color: var(--brim); } .look div.ruins { border-color: var(--blue); }
+.look div.crown { border-color: var(--lava); }
+.look b { font-family: var(--display); font-weight: 400; font-size: 22px; } .look span { color: var(--muted); font-size: 15px; }
+.stages { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.stages li { border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; display: grid; gap: 4px; }
+.stages b { color: var(--ink); } .stages span { color: var(--muted); font-size: 14.5px; }
+@media (max-width: 860px) { .stages { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<main>
+<header class="top">
+  <span class="eyebrow">Hesper · map 2 design · for review before work starts · 2026-11-25</span>
+  <h1>Vharakesh</h1>
+  <p class="lede">Hesper's second and last outdoor map: the Brimstone Shelf round the outside and the Crown caldera in the
+    north-east, reached through Kreegfall's Brimstone Gap. Seven dungeons (D08–D14), the city of Hornholt to
+    annihilate, the Third Ward and the finale. Same 160-cell grid as Kreegfall, built the same way.</p>
+  <div class="decisions">
+    <div><b>Its own look</b><span>The sulphur storm coast, one digested Ancient ruin with the Custodian's blue light,
+      and the eclipse-black Crown (H-68).</span></div>
+    <div><b>Corner to corner</b><span>Arrive in the south-west from the Gap; the Brood Throne waits in the far north-east
+      (H-69).</span></div>
+    <div><b>The sky changes</b><span>Storm, then eclipse when Ward III falls, then clear when the Queen dies (H-70).</span></div>
+    <div><b>346 monsters</b><span>2.71 per 100 square cells, plus Hornholt's muster and gate surges. Kreegfall
+      has 2.63.</span></div>
+  </div>
+</header>
+
+<section id="look">
+  <div class="sechead"><span class="eyebrow">Look</span><h2>Three looks on one map</h2>
+    <p class="lede">The concept gives every region its own key colour so a screenshot says where you are. Map 2 holds
+      two regions and one Ancient zone between them.</p></div>
+  <div class="look"><div class="brim"><b>The Brimstone Shelf</b><span>Sulphur-yellow terraces stepping down to black glass cliffs and the Burning Sea. A permanent purple-black storm with green-white lightning lit from below by the lava; the eclipsed sun stands over the Crown in the north-east. Shared Kreegfall grounds (ash, basalt, ember crust) plus two new tiles: sulphur crust and glassy cliff.</span></div><div class="ruins"><b>The Ruins of the Eaten</b><span>The Custodian&#x27;s look as one zone: pale Ancient alloy towers and hull plates, cold blue emergency light in their windows, red flesh and violet arteries climbing them, chitin plates growing in the cracks. D03&#x27;s alloy and hull textures plus overgrown variants and one new tile of buried hull plates. The only place on Hesper where blue light fights red.</span></div><div class="crown"><b>The Crown</b><span>Pure Kreegan. A black caldera floor of resin paving and lava gutters, horn spires, rib bridges, the crashed hive-ship; crimson and ember under the black sun&#x27;s corona. When Ward III falls the storm ends and this eclipse sky takes over the whole map; when the Queen dies the sky clears.</span></div></div>
+  <ol class="stages">
+    <li><b>1 · The storm</b><span>Purple-black clouds and green-white lightning over the whole map; the black sun's
+      corona glows over the Crown. Lightning strikes the scorched circles.</span></li>
+    <li><b>2 · Ward III falls</b><span>The storm and lightning stop; the eclipse sky takes over; the shield falls and the
+      passes open. The map turns from a storm coast into the Crown's black court.</span></li>
+    <li><b>3 · The Queen dies</b><span>The cleansed sky over all of Hesper: the end of the planet.</span></li>
+  </ol>
+</section>
+
+<section class="mapsec" id="map">
+  <div class="sechead"><span class="eyebrow">Map 2 · hh_vharakesh.odm · working name</span><h2>Layout</h2>
+    <p class="lede">The party walks out of the Gap's far mouth in the south-west, sees the Crown's red dome on the
+      north-east horizon, and works across the Shelf: the terraces and the Hellforge to the north, the Ruins and the
+      Storm Spire to the east. With Ward III down the passes open and the Crown is the endgame. 15 points of
+      interest, six wells and fountains, 14 casks outdoors, 346 monsters in 90 groups.</p></div>
+  <div class="mapgrid">
+    <figure class="mapfig"><svg viewBox="0 0 640 640" role="img" aria-label="Layout of Vharakesh: arrival from Kreegfall in the south-west corner, the Crown caldera and the Brood Throne in the north-east, the Ruins of the Eaten between, the Storm Spire offshore in the east" class="map">
+<defs><pattern id="rim2" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" class="rimfill"/><line x1="0" y1="0" x2="0" y2="12" class="rimhatch"/></pattern><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker></defs>
+<rect x="0" y="0" width="640" height="640" fill="url(#rim2)"/>
+<polygon points="94.0,546.0 94.0,94.0 288.0,94.0 288.0,344.0 546.0,344.0 546.0,546.0" class="region brim"/>
+<polygon points="288.0,94.0 546.0,94.0 546.0,344.0 288.0,344.0" class="region crown"/>
+<polygon points="200.0,384.0 392.0,376.0 400.0,512.0 200.0,520.0" class="ruins"/>
+<polygon points="94.0,94.0 110.0,94.0 112.0,472.0 94.0,480.0" class="edge cliff"><title>The Glass Teeth</title></polygon>
+<polygon points="94.0,94.0 546.0,94.0 546.0,110.0 110.0,110.0" class="edge cliff"><title>The Ashen Heights</title></polygon>
+<polygon points="496.0,344.0 546.0,344.0 546.0,546.0 440.0,546.0 456.0,512.0 480.0,440.0" class="edge sea"><title>The Burning Sea</title></polygon>
+<polygon points="94.0,530.0 440.0,530.0 440.0,546.0 94.0,546.0" class="edge scarp"><title>The Sulphur Scarp</title></polygon>
+<circle cx="408" cy="208" r="100" class="caldera"/>
+<circle cx="408" cy="208" r="106.0" class="shield"/>
+<polygon points="100.0,448.0 168.0,440.0 176.0,520.0 100.0,524.0" class="area mouth"/>
+<polygon points="216.0,256.0 280.0,248.0 280.0,328.0 216.0,336.0" class="area geysers"/>
+<polygon points="120.0,232.0 184.0,224.0 184.0,304.0 120.0,312.0" class="area forge"/>
+<polygon points="128.0,112.0 232.0,112.0 224.0,160.0 136.0,168.0" class="area roost"/>
+<polygon points="312.0,320.0 504.0,320.0 504.0,344.0 312.0,344.0" class="area ridges"/>
+<polygon points="328.0,232.0 488.0,232.0 496.0,296.0 408.0,312.0 320.0,288.0" class="area city"/>
+<polygon points="432.0,400.0 512.0,400.0 512.0,424.0 432.0,424.0" class="area causeway"/>
+<circle cx="416" cy="184" r="32" class="area crater"/>
+<polyline points="184.0,264.0 208.0,280.0 232.0,304.0 256.0,360.0 264.0,440.0 240.0,528.0" class="lava"/>
+<polyline points="304.0,368.0 360.0,384.0 424.0,392.0 480.0,400.0" class="lava"/>
+<polyline points="136.0,488.0 192.0,448.0 248.0,416.0 304.0,400.0 384.0,368.0 408.0,336.0 408.0,312.0" class="road"/>
+<polyline points="192.0,448.0 160.0,384.0 152.0,328.0 160.0,288.0" class="road"/>
+<polyline points="160.0,288.0 176.0,216.0 184.0,160.0" class="road"/>
+<polyline points="248.0,416.0 304.0,448.0 368.0,456.0 432.0,416.0 512.0,412.0" class="road"/>
+<polyline points="160.0,384.0 232.0,360.0 264.0,296.0 296.0,224.0 310.0,200.0" class="road"/>
+<polyline points="408.0,312.0 408.0,264.0 416.0,224.0" class="road"/>
+<polyline points="310.0,200.0 352.0,176.0 392.0,144.0 448.0,128.0" class="road"/>
+<rect x="249" y="361" width="14" height="14" class="bridge"><title>Basalt bridge</title></rect>
+<rect x="417" y="385" width="14" height="14" class="bridge"><title>Crust causeway</title></rect>
+<rect x="213" y="281" width="14" height="14" class="bridge"><title>Geyser span</title></rect>
+<rect x="398" y="300.0" width="20" height="20" class="pass"><title>South pass (shut by the shield)</title></rect>
+<rect x="300.0" y="190" width="20" height="20" class="pass"><title>West pass (shut by the shield)</title></rect>
+<circle cx="208" cy="480" r="5" class="pod"><title>Spawning pod</title></circle>
+<circle cx="144" cy="400" r="5" class="pod"><title>Spawning pod</title></circle>
+<circle cx="240" cy="216" r="5" class="pod"><title>Spawning pod</title></circle>
+<circle cx="192" cy="336" r="5" class="pod"><title>Spawning pod</title></circle>
+<circle cx="336" cy="416" r="5" class="pod"><title>Spawning pod</title></circle>
+<circle cx="384" cy="440" r="5" class="pod"><title>Spawning pod</title></circle>
+<circle cx="264" cy="160" r="5" class="pod"><title>Spawning pod</title></circle>
+<circle cx="464" cy="360" r="5" class="pod"><title>Spawning pod</title></circle>
+<rect x="388.5" y="252.5" width="7" height="7" class="cask"><title>Ichor cask</title></rect>
+<rect x="396.5" y="252.5" width="7" height="7" class="cask"><title>Ichor cask</title></rect>
+<rect x="404.5" y="252.5" width="7" height="7" class="cask"><title>Ichor cask</title></rect>
+<rect x="412.5" y="252.5" width="7" height="7" class="cask"><title>Ichor cask</title></rect>
+<rect x="420.5" y="252.5" width="7" height="7" class="cask"><title>Ichor cask</title></rect>
+<rect x="388.5" y="260.5" width="7" height="7" class="cask"><title>Ichor cask</title></rect>
+<rect x="396.5" y="260.5" width="7" height="7" class="cask"><title>Ichor cask</title></rect>
+<rect x="276.5" y="468.5" width="7" height="7" class="cask"><title>Ichor cask</title></rect>
+<rect x="284.5" y="468.5" width="7" height="7" class="cask"><title>Ichor cask</title></rect>
+<rect x="140.5" y="276.5" width="7" height="7" class="cask"><title>Ichor cask</title></rect>
+<rect x="164.5" y="436.5" width="7" height="7" class="cask"><title>Ichor cask</title></rect>
+<rect x="492.5" y="420.5" width="7" height="7" class="cask"><title>Ichor cask</title></rect>
+<rect x="212.5" y="156.5" width="7" height="7" class="cask"><title>Ichor cask</title></rect>
+<rect x="436.5" y="140.5" width="7" height="7" class="cask"><title>Ichor cask</title></rect>
+<polygon points="352,240 358,253 346,253" class="spire"><title>Brood spire</title></polygon>
+<polygon points="384,280 390,293 378,293" class="spire"><title>Brood spire</title></polygon>
+<polygon points="440,288 446,301 434,301" class="spire"><title>Brood spire</title></polygon>
+<polygon points="472,248 478,261 466,261" class="spire"><title>Brood spire</title></polygon>
+<polygon points="448,224 454,237 442,237" class="spire"><title>Brood spire</title></polygon>
+<polygon points="368,224 374,237 362,237" class="spire"><title>Brood spire</title></polygon>
+<line x1="160" y1="464" x2="448" y2="216" class="diag" marker-end="url(#arr2)"/>
+<rect x="94.0" y="94.0" width="452.0" height="452.0" class="walk"/>
+<text x="134.0" y="434.0" class="lbl area-lbl">Gap mouth</text>
+<text x="248" y="348" class="lbl area-lbl">Geyser field</text>
+<text x="152" y="324" class="lbl area-lbl">Hellforge cliff</text>
+<text x="212" y="178.0" class="lbl area-lbl">Wyrm cliffs</text>
+<text x="408" y="360" class="lbl area-lbl">Gun ridges</text>
+<text x="352" y="322.0" class="lbl area-lbl">Hornholt</text>
+<text x="472" y="394.0" class="lbl area-lbl">Rib causeway</text>
+<text x="416" y="228" class="lbl area-lbl">Hive-ship crater</text>
+<text x="304" y="504" class="lbl ruins-lbl">RUINS OF THE EATEN</text>
+<text x="68" y="288" class="lbl edge-lbl" transform="rotate(-90 68 288)">The Glass Teeth</text>
+<text x="320" y="76" class="lbl edge-lbl">The Ashen Heights</text>
+<text x="572" y="440" class="lbl edge-lbl" transform="rotate(90 572 440)">The Burning Sea</text>
+<text x="264" y="568" class="lbl edge-lbl">The Sulphur Scarp</text>
+<text x="160" y="400" class="lbl region-lbl">THE BRIMSTONE SHELF</text>
+<text x="512" y="122.0" class="lbl region-lbl">THE CROWN</text>
+<g class="font"><path d="M168,438 L177,454 L159,454 z"/><text x="168" y="452">1</text><title>Well or fountain F1</title></g>
+<g class="font"><path d="M304,470 L313,486 L295,486 z"/><text x="304" y="484">2</text><title>Well or fountain F2</title></g>
+<g class="font"><path d="M232,374 L241,390 L223,390 z"/><text x="232" y="388">3</text><title>Well or fountain F3</title></g>
+<g class="font"><path d="M448,414 L457,430 L439,430 z"/><text x="448" y="428">4</text><title>Well or fountain F4</title></g>
+<g class="font"><path d="M200,134 L209,150 L191,150 z"/><text x="200" y="148">5</text><title>Well or fountain F5</title></g>
+<g class="font"><path d="M384,270 L393,286 L375,286 z"/><text x="384" y="284">6</text><title>Well or fountain F6</title></g>
+<g class="poi" data-poi="m2-1"><circle cx="136" cy="488" r="9"/><text x="136" y="492">1</text><title>Gap mouth</title></g>
+<g class="poi" data-poi="m2-2"><circle cx="168" cy="456" r="9"/><text x="168" y="460">2</text><title>Shelf camp</title></g>
+<g class="poi" data-poi="m2-3"><circle cx="296" cy="456" r="9"/><text x="296" y="460">3</text><title>Ruins of the Eaten</title></g>
+<g class="poi" data-poi="m2-4"><circle cx="352" cy="480" r="9"/><text x="352" y="484">4</text><title>Archive spire</title></g>
+<g class="poi" data-poi="m2-5"><circle cx="248" cy="288" r="9"/><text x="248" y="292">5</text><title>Geyser field</title></g>
+<g class="poi" data-poi="m2-6"><circle cx="192" cy="280" r="9"/><text x="192" y="284">6</text><title>Hellforge runoff</title></g>
+<g class="poi" data-poi="m2-7"><circle cx="208" cy="184" r="9"/><text x="208" y="188">7</text><title>Lightning circles</title></g>
+<g class="poi" data-poi="m2-8"><circle cx="184" cy="136" r="9"/><text x="184" y="140">8</text><title>Wyrm cliffs</title></g>
+<g class="poi" data-poi="m2-9"><circle cx="392" cy="332" r="9"/><text x="392" y="336">9</text><title>Gun ridges</title></g>
+<g class="poi" data-poi="m2-10"><circle cx="472" cy="412" r="9"/><text x="472" y="416">10</text><title>Rib causeway</title></g>
+<g class="poi" data-poi="m2-11"><circle cx="408" cy="108" r="9"/><text x="408" y="112">11</text><title>Crown Shield</title></g>
+<g class="poi" data-poi="m2-12"><circle cx="408" cy="272" r="9"/><text x="408" y="276">12</text><title>Hornholt</title></g>
+<g class="poi" data-poi="m2-13"><circle cx="360" cy="256" r="9"/><text x="360" y="260">13</text><title>Blooding Ring</title></g>
+<g class="poi" data-poi="m2-14"><circle cx="408" cy="296" r="9"/><text x="408" y="300">14</text><title>Crown beacon</title></g>
+<g class="poi" data-poi="m2-15"><circle cx="496" cy="248" r="9"/><text x="496" y="252">15</text><title>Great cannons</title></g>
+<g class="dng"><rect x="137.0" y="263" width="30" height="18" rx="3"/><text x="152" y="276">D08</text><title>The Hellforge</title></g>
+<g class="dng"><rect x="161.0" y="119" width="30" height="18" rx="3"/><text x="176" y="132">D09</text><title>Hellwyrm Roost</title></g>
+<g class="dng"><rect x="505.0" y="403" width="30" height="18" rx="3"/><text x="520" y="416">D10</text><title>Storm Spire</title></g>
+<g class="dng"><rect x="329.0" y="159" width="30" height="18" rx="3"/><text x="344" y="172">D11</text><title>The Demon Gate</title></g>
+<g class="dng"><rect x="441.0" y="119" width="30" height="18" rx="3"/><text x="456" y="132">D12</text><title>The Forsaken Palace</title></g>
+<g class="dng big"><rect x="394.0" y="175" width="44" height="18" rx="3"/><text x="416" y="188">D13 L</text><title>The Hive-Ship</title></g>
+<g class="dng big"><rect x="458.0" y="167" width="44" height="18" rx="3"/><text x="480" y="180">D14 L</text><title>The Brood Throne</title></g>
+</svg>
+      <figcaption>Cells of 512 units on the 160-cell grid; dotted square walkable, hatched band the rim. The arrow runs
+        from the arrival to the finale. Red: lava and the Burning Sea; dashed: roads; squares on roads: bridges; red
+        squares on the caldera ring: the two passes the shield shuts; the dashed blue zone: the Ancient ruins; dots
+        pods; small squares casks; yellow triangles Hornholt's brood spires; pink triangles wells (F1–F6).</figcaption>
+    </figure>
+    <div class="side"><h3>Dungeons</h3><ul class="dlist"><li><b>D08</b> The Hellforge <span class="size">M</span><br><span>The war-forge on the west cliff, molten runoff falling into the gorge. The Forgemaster and his capacitor columns.</span></li><li><b>D09</b> Hellwyrm Roost <span class="size">M</span><br><span>Cave mouth in the Wyrm cliffs under the Ashen Heights. Optional, the hardest M: the Cinder Matriarch.</span></li><li><b>D10</b> Storm Spire <span class="size">M</span><br><span>Offshore in the Burning Sea up the rib causeway; an Ancient conductor taken over by the hive. Ward III; breaking it ends the storm.</span></li><li><b>D11</b> The Demon Gate <span class="size">M</span><br><span>The portal yard inside the caldera, west. Gate surges until it is shut.</span></li><li><b>D12</b> The Forsaken Palace <span class="size">M</span><br><span>The nobles&#x27; court on the caldera&#x27;s north rim. Three duels.</span></li><li><b>D13</b> The Hive-Ship <span class="size big">L</span><br><span>The crashed meteor-ship in the crater. The Hierarch at the reactor.</span></li><li><b>D14</b> The Brood Throne <span class="size big">L</span><br><span>The Descent in the north-east, sealed until the reactor dies. The Hive Queen: the finale.</span></li></ul>
+      <h3>Points of interest</h3><ol class="plist"><li data-poi="m2-1"><b>1</b><span><strong>Gap mouth</strong> Arrival from Kreegfall&#x27;s Brimstone Gap and Web beacon 3: a canyon mouth under the Glass Teeth. Two Lancers watch it; nothing more.</span></li><li data-poi="m2-2"><b>2</b><span><strong>Shelf camp</strong> An empty Kreegan relay post: the Shelf Font (heals) and a cache. The base camp.</span></li><li data-poi="m2-3"><b>3</b><span><strong>Ruins of the Eaten</strong> An Ancient facility the hive is digesting: pale alloy towers, hull plates and cold blue emergency light under red flesh. Corrupted machines; the Ruin Warden.</span></li><li data-poi="m2-4"><b>4</b><span><strong>Archive spire</strong> The tallest Ancient tower, half swallowed. A locked vault opens with the Ruin Warden&#x27;s core: implants and a Grandmaster-grade relic.</span></li><li data-poi="m2-5"><b>5</b><span><strong>Geyser field</strong> Terraces where fire geysers burst on a timer; cross between bursts.</span></li><li data-poi="m2-6"><b>6</b><span><strong>Hellforge runoff</strong> Molten metal falling from the forge into a gorge; the basalt bridge crosses it.</span></li><li data-poi="m2-7"><b>7</b><span><strong>Lightning circles</strong> Scorched circles on the terraces; during the storm lightning strikes them.</span></li><li data-poi="m2-8"><b>8</b><span><strong>Wyrm cliffs</strong> A Hellwyrm circles the heights and lands on a ridge to fight.</span></li><li data-poi="m2-9"><b>9</b><span><strong>Gun ridges</strong> Six siege turrets on the caldera&#x27;s south rim shell the road until destroyed.</span></li><li data-poi="m2-10"><b>10</b><span><strong>Rib causeway</strong> A causeway of ribs out to the Storm Spire across the Burning Sea.</span></li><li data-poi="m2-11"><b>11</b><span><strong>Crown Shield</strong> A red dome over the caldera; its two passes are shut until the three Wards fall.</span></li><li data-poi="m2-12"><b>12</b><span><strong>Hornholt</strong> The Kreegan hive city round the crater: 112 defenders and six brood spires when the shield falls. Annihilate it.</span></li><li data-poi="m2-13"><b>13</b><span><strong>Blooding Ring</strong> Huntmaster Vreth&#x27;s duel arena (optional).</span></li><li data-poi="m2-14"><b>14</b><span><strong>Crown beacon</strong> Web beacon 4 inside the south pass; lit when the shield falls.</span></li><li data-poi="m2-15"><b>15</b><span><strong>Great cannons</strong> Four cannons on the caldera rim shell the inner road.</span></li></ol></div>
+  </div>
+  <div class="edges"><h3>Edges</h3>
+    <div class="edgegrid">
+      <div><b>West: the Glass Teeth</b><span>Black glass cliffs; the Gap's canyon cuts through them to Kreegfall.</span></div>
+      <div><b>North: the Ashen Heights</b><span>Obsidian highlands; the Wyrm cliffs and the Hellwyrm Roost under them.</span></div>
+      <div><b>East: the Burning Sea</b><span>Lava to the horizon; the Storm Spire stands in it at the end of the rib
+        causeway.</span></div>
+      <div><b>South: the Sulphur Scarp</b><span>Sulphur cliffs dropping to lava falls below the walkable square.</span></div>
+    </div>
+    <p class="callout"><b>Same rules as Kreegfall:</b> each barrier starts four cells inside the walkable square, the rim
+      carries it to the horizon, and 30 minutes of Lava Walk opens no shortcut: the Burning Sea's outer reach stays
+      impassable, and no lava field skips the shield's passes (H-59).</p>
+  </div>
+  <h3>Monsters by zone</h3>
+  <div class="tablewrap"><table class="mon">
+    <thead><tr><th>Zone</th><th>Area</th><th>Families</th><th class="num">Levels</th><th class="num">Groups</th>
+      <th class="num">Monsters</th><th>Events on top</th></tr></thead>
+    <tbody><tr><th scope="rowgroup" class="zone">Brimstone Shelf</th><td>Gap mouth and the camp</td><td>Two Lancers only (an arrival the party can take)</td><td class="num">100</td><td class="num">1</td><td class="num">2</td><td class="ev">Nothing else within reach in the first minute</td></tr><tr><td></td><td>Sulphur terraces and geyser field</td><td>Lancers, Pyre-Magogs, Harrowers</td><td class="num">100-110</td><td class="num">8</td><td class="num">32</td><td class="ev">Geysers on a timer; lightning circles in the storm</td></tr><tr><td></td><td>Ruins of the Eaten</td><td>Corrupted Drones, Sentinels, Grafted Wardens, Harrowers</td><td class="num">102-112</td><td class="num">8</td><td class="num">30</td><td class="ev">The Ruin Warden (mini-boss) guards the Archive spire</td></tr><tr><td></td><td>Hellforge cliff</td><td>Bulwarks, Troopers, Pyre-Magogs</td><td class="num">104-114</td><td class="num">7</td><td class="num">26</td><td class="ev"></td></tr><tr><td></td><td>Wyrm cliffs</td><td>Hellwyrm whelps; a Hellwyrm lands on a ridge</td><td class="num">108-118</td><td class="num">5</td><td class="num">9</td><td class="ev"></td></tr><tr><td></td><td>Causeway and coast</td><td>Lancers, Harrowers</td><td class="num">104-115</td><td class="num">6</td><td class="num">26</td><td class="ev">Lightning on the causeway</td></tr><tr><td></td><td>Gun ridges</td><td>Siege turrets (stationary) and crews</td><td class="num">105-112</td><td class="num">6</td><td class="num">24</td><td class="ev">Turrets shell the road until destroyed</td></tr><tr><td></td><td>Roads</td><td>Harrower hunting parties, hound packs</td><td class="num">100-112</td><td class="num">6</td><td class="num">22</td><td class="ev"></td></tr><tr><th scope="rowgroup" class="zone">The Crown</th><td>Caldera rim</td><td>Great cannons (stationary)</td><td class="num">110</td><td class="num">4</td><td class="num">4</td><td class="ev">Shell the inner road</td></tr><tr><td></td><td>Hornholt city</td><td>Troopers, Overseers, Nobles, Harrowers, Pyre Zealots, Hellmaws, Cerberi, Pit Lords at the bridges</td><td class="num">95-125</td><td class="num">22</td><td class="num">112</td><td class="ev">Musters when the shield falls; 6 brood spires hatch while alive</td></tr><tr><td></td><td>Demon Gate yard</td><td>Gate guards</td><td class="num">105-120</td><td class="num">4</td><td class="num">16</td><td class="ev">Gate surge of 8 every few minutes until D11</td></tr><tr><td></td><td>Palace approach</td><td>Noble patrols with energy shields</td><td class="num">110-125</td><td class="num">4</td><td class="num">12</td><td class="ev"></td></tr><tr><td></td><td>Crater</td><td>Overseers, Harrowers, Brood</td><td class="num">100-120</td><td class="num">8</td><td class="num">28</td><td class="ev"></td></tr><tr><td></td><td>Blooding Ring</td><td>Huntmaster Vreth and two hunters (optional)</td><td class="num">125</td><td class="num">1</td><td class="num">3</td><td class="ev"></td></tr></tbody>
+    <tfoot><tr><td></td><td>Total</td><td></td><td></td><td class="num">90</td><td class="num">346</td>
+      <td>Hornholt's 112 appear only when the shield falls</td></tr></tfoot></table></div>
+  <h3>Directives</h3><ul class="dirs"><li>Silence the guns: the six siege turrets on the gun ridges.</li><li>Burn the Pods: the eight pods on the Shelf.</li><li>Purge the Ruins: the Ruin Warden and its corrupted machines; the Archive spire opens.</li><li>The Forgemaster (D08). The Cinder Matriarch (D09, optional).</li><li>Third Ward: the Conductor and the Ward Heart on the Storm Spire (D10). The storm ends (H-70).</li><li>Break the Crown: with all three Wards down the shield falls, the passes open and Hornholt musters.</li><li>Shut the Demon Gate (D11). The Forsaken Palace: three nobles (D12).</li><li>Annihilate Hornholt: every defender and the six brood spires; the city burns, its treasury opens.</li><li>The Hierarch (D13): the reactor dies and the Descent opens.</li><li>End the Brood: the Hive Queen in the Brood Throne (D14). The sky clears over all of Hesper.</li></ul>
+</section>
+
+<section id="fonts">
+  <div class="sechead"><span class="eyebrow">Wells and casks</span><h2>New wells for the Shelf</h2>
+    <p class="lede">Six new wells and fountains, each a stock event effect with a price, plus the Black Ichor Pool in
+      every M and L dungeon. 50 ichor casks (+4 to one stat), the same colours as on Kreegfall.</p></div>
+  <div class="tablewrap"><table class="fonts">
+    <thead><tr><th></th><th>Well or fountain</th><th>Gives</th><th>Costs</th><th>Limit</th></tr></thead>
+    <tbody><tr><td class="code">F1</td><td><b>Shelf Font</b><br><span class="muted">fountain · The Shelf camp by the arrival</span></td><td class="up">Restores the whole party&#x27;s hit points and spell points.</td><td class="down">None: the base camp.</td><td>Once a day</td></tr><tr><td class="code">F2</td><td><b>Coolant Vat</b><br><span class="muted">Ancient · Inside the Ruins of the Eaten</span></td><td class="up">The drinker grows 5 years younger.</td><td class="down">Frozen: the drinker is Paralysed until cured.</td><td>Once per character</td></tr><tr><td class="code">F3</td><td><b>Sulphur Spring</b><br><span class="muted">well · On the terraces above the geyser field</span></td><td class="up">+5 Might and +5 Endurance, permanently.</td><td class="down">The drinker is Poisoned.</td><td>Once per character</td></tr><tr><td class="code">F4</td><td><b>Storm Well</b><br><span class="muted">well · At the foot of the rib causeway</span></td><td class="up">+20 air resistance, permanently.</td><td class="down">Lightning strikes the drinker for half their current hit points.</td><td>Once per character</td></tr><tr><td class="code">F5</td><td><b>Wyrm Blood Pool</b><br><span class="muted">pool · Hidden on a ledge of the Wyrm cliffs</span></td><td class="up">+15 fire resistance and +3 Might, permanently.</td><td class="down">The drinker is Afraid.</td><td>Once per character</td></tr><tr><td class="code">F6</td><td><b>Hive Nectar</b><br><span class="muted">fountain · Hornholt&#x27;s square, once the city is annihilated</span></td><td class="up">+30 to every stat until the next rest.</td><td class="down">Ages the drinker 2 years.</td><td>Once a day per character</td></tr><tr><td class="code">-</td><td><b>Black Ichor Pool</b><br><span class="muted">pool · One in each M and L dungeon (D08-D14)</span></td><td class="up">Hive Sight: every monster in the dungeon on the minimap for two hours.</td><td class="down">A brood wave of 6-8 hatches near the party.</td><td>Once a day</td></tr></tbody></table></div>
+  <div class="tablewrap"><table style="min-width:0"><tbody><tr><td>Hornholt&#x27;s treasury stores (one of each colour)</td><td class="num">7</td></tr><tr><td>Ruins of the Eaten</td><td class="num">2</td></tr><tr><td>Hellforge cliff</td><td class="num">1</td></tr><tr><td>Shelf camp</td><td class="num">1</td></tr><tr><td>Causeway</td><td class="num">1</td></tr><tr><td>Wyrm cliffs</td><td class="num">1</td></tr><tr><td>Palace rim</td><td class="num">1</td></tr><tr><td>Medium dungeons D08-D12 (4 each)</td><td class="num">20</td></tr><tr><td>Large dungeons D13, D14 (8 each)</td><td class="num">16</td></tr></tbody>
+    <tfoot><tr><td>Total</td><td class="num">50</td></tr></tfoot></table></div>
+</section>
+
+<section id="hazards">
+  <div class="sechead"><span class="eyebrow">Hazards</span><h2>The storm coast</h2></div>
+  <ul>
+    <li><b>Lightning</b> replaces most meteors while the storm lasts: K10's meteor system with an air bolt from the
+      clouds, the same warning ring, strikes on the scorched circles and near the party. Air resistance and the Storm
+      Well help. Meteors return, rarer, once the storm ends.</li>
+    <li><b>Fire geysers</b> burst on a timer across the geyser field; the path between them is the shortcut north.</li>
+    <li><b>Siege turrets and great cannons</b> shell the roads until destroyed (the Directives count them).</li>
+    <li><b>Gate surges</b> pour from the Demon Gate every few minutes until D11 is done.</li>
+  </ul>
+</section>
+
+<section id="art"><div class="sechead"><span class="eyebrow">Visual targets</span><h2>Paintings</h2></div><div class="paints"><figure class="paint"><img src="art/atlas_vharakesh.webp" alt="atlas_vharakesh" loading="lazy"><figcaption>atlas vharakesh</figcaption></figure><figure class="paint"><img src="art/d08_a_smelting_floor.webp" alt="d08_a_smelting_floor" loading="lazy"><figcaption>d08 a smelting floor</figcaption></figure><figure class="paint"><img src="art/d08_b_anvil_hall.webp" alt="d08_b_anvil_hall" loading="lazy"><figcaption>d08 b anvil hall</figcaption></figure><figure class="paint"><img src="art/d08_c_capacitor_bay.webp" alt="d08_c_capacitor_bay" loading="lazy"><figcaption>d08 c capacitor bay</figcaption></figure><figure class="paint"><img src="art/d09_a_roost.webp" alt="d09_a_roost" loading="lazy"><figcaption>d09 a roost</figcaption></figure><figure class="paint"><img src="art/d09_b_whelp_warrens.webp" alt="d09_b_whelp_warrens" loading="lazy"><figcaption>d09 b whelp warrens</figcaption></figure><figure class="paint"><img src="art/d09_c_lava_falls_grotto.webp" alt="d09_c_lava_falls_grotto" loading="lazy"><figcaption>d09 c lava falls grotto</figcaption></figure><figure class="paint"><img src="art/d10_a_coil_well.webp" alt="d10_a_coil_well" loading="lazy"><figcaption>d10 a coil well</figcaption></figure><figure class="paint"><img src="art/d10_b_relay_room.webp" alt="d10_b_relay_room" loading="lazy"><figcaption>d10 b relay room</figcaption></figure><figure class="paint"><img src="art/d10_c_chitin_ramp.webp" alt="d10_c_chitin_ramp" loading="lazy"><figcaption>d10 c chitin ramp</figcaption></figure><figure class="paint"><img src="art/d10_d_storm_crown.webp" alt="d10_d_storm_crown" loading="lazy"><figcaption>d10 d storm crown</figcaption></figure><figure class="paint"><img src="art/d11_a_gate_yard.webp" alt="d11_a_gate_yard" loading="lazy"><figcaption>d11 a gate yard</figcaption></figure><figure class="paint"><img src="art/d11_b_anchor.webp" alt="d11_b_anchor" loading="lazy"><figcaption>d11 b anchor</figcaption></figure><figure class="paint"><img src="art/d11_c_cradle_hall.webp" alt="d11_c_cradle_hall" loading="lazy"><figcaption>d11 c cradle hall</figcaption></figure><figure class="paint"><img src="art/d11_d_portal_dais.webp" alt="d11_d_portal_dais" loading="lazy"><figcaption>d11 d portal dais</figcaption></figure><figure class="paint"><img src="art/d12_a_court_of_horns.webp" alt="d12_a_court_of_horns" loading="lazy"><figcaption>d12 a court of horns</figcaption></figure><figure class="paint"><img src="art/d12_b_bridge_of_fangs.webp" alt="d12_b_bridge_of_fangs" loading="lazy"><figcaption>d12 b bridge of fangs</figcaption></figure><figure class="paint"><img src="art/d12_c_mraals_pit.webp" alt="d12_c_mraals_pit" loading="lazy"><figcaption>d12 c mraals pit</figcaption></figure><figure class="paint"><img src="art/d13_a_reactor_heart.webp" alt="d13_a_reactor_heart" loading="lazy"><figcaption>d13 a reactor heart</figcaption></figure><figure class="paint"><img src="art/d13_c_bio_forge.webp" alt="d13_c_bio_forge" loading="lazy"><figcaption>d13 c bio forge</figcaption></figure><figure class="paint"><img src="art/d13_d_hive_corridor.webp" alt="d13_d_hive_corridor" loading="lazy"><figcaption>d13 d hive corridor</figcaption></figure><figure class="paint"><img src="art/d13_e_shell_crack.webp" alt="d13_e_shell_crack" loading="lazy"><figcaption>d13 e shell crack</figcaption></figure><figure class="paint"><img src="art/d14_a_brood_throne.webp" alt="d14_a_brood_throne" loading="lazy"><figcaption>d14 a brood throne</figcaption></figure><figure class="paint"><img src="art/d14_b_root_nexus.webp" alt="d14_b_root_nexus" loading="lazy"><figcaption>d14 b root nexus</figcaption></figure><figure class="paint"><img src="art/d14_c_tar_fens.webp" alt="d14_c_tar_fens" loading="lazy"><figcaption>d14 c tar fens</figcaption></figure><figure class="paint"><img src="art/d14_d_seam_hall.webp" alt="d14_d_seam_hall" loading="lazy"><figcaption>d14 d seam hall</figcaption></figure><figure class="paint"><img src="art/l01_gap_mouth.webp" alt="l01_gap_mouth" loading="lazy"><figcaption>l01 gap mouth</figcaption></figure><figure class="paint"><img src="art/l02_sulphur_terraces.webp" alt="l02_sulphur_terraces" loading="lazy"><figcaption>l02 sulphur terraces</figcaption></figure><figure class="paint"><img src="art/l03_hellforge.webp" alt="l03_hellforge" loading="lazy"><figcaption>l03 hellforge</figcaption></figure><figure class="paint"><img src="art/l04_wyrm_cliffs.webp" alt="l04_wyrm_cliffs" loading="lazy"><figcaption>l04 wyrm cliffs</figcaption></figure><figure class="paint"><img src="art/l05_ruins_approach.webp" alt="l05_ruins_approach" loading="lazy"><figcaption>l05 ruins approach</figcaption></figure><figure class="paint"><img src="art/l06_archive_spire.webp" alt="l06_archive_spire" loading="lazy"><figcaption>l06 archive spire</figcaption></figure><figure class="paint"><img src="art/l07_rib_causeway.webp" alt="l07_rib_causeway" loading="lazy"><figcaption>l07 rib causeway</figcaption></figure><figure class="paint"><img src="art/l08_gun_ridges.webp" alt="l08_gun_ridges" loading="lazy"><figcaption>l08 gun ridges</figcaption></figure><figure class="paint"><img src="art/l09_crown_from_pass.webp" alt="l09_crown_from_pass" loading="lazy"><figcaption>l09 crown from pass</figcaption></figure><figure class="paint"><img src="art/l10_demon_gate.webp" alt="l10_demon_gate" loading="lazy"><figcaption>l10 demon gate</figcaption></figure><figure class="paint"><img src="art/l11_forsaken_palace.webp" alt="l11_forsaken_palace" loading="lazy"><figcaption>l11 forsaken palace</figcaption></figure><figure class="paint"><img src="art/l12_brood_throne_descent.webp" alt="l12_brood_throne_descent" loading="lazy"><figcaption>l12 brood throne descent</figcaption></figure><figure class="paint"><img src="art/m01_new_ground.webp" alt="m01_new_ground" loading="lazy"><figcaption>m01 new ground</figcaption></figure><figure class="paint"><img src="art/s1_sky_storm.webp" alt="s1_sky_storm" loading="lazy"><figcaption>s1 sky storm</figcaption></figure><figure class="paint"><img src="art/s2_sky_eclipse.webp" alt="s2_sky_eclipse" loading="lazy"><figcaption>s2 sky eclipse</figcaption></figure><figure class="paint"><img src="art/s3_sky_cleansed.webp" alt="s3_sky_cleansed" loading="lazy"><figcaption>s3 sky cleansed</figcaption></figure></div></section>
+
+<section id="plans"><div class="sechead"><span class="eyebrow">Dungeons</span><h2>Floor plans</h2><p class="lede">Each dungeon's full plan (rooms, fights, loot, boss step by step) is in maps/d08..d14/PLAN.md. Bosses: Forgemaster 130, Conductor 135, Cinder Matriarch 140, Gatekeeper 135, the court trio 130/135/140, Hierarch 145, the Hive Queen 160 (H-72). The Forgemaster is healed by his columns rather than shielded, the Hierarch's four conduits are a ship-wide hunt, and only the Queen keeps an in-room shield (H-74).</p></div><div class="paints"><figure class="paint"><a href="plans/d08.png"><img src="plans/d08.png" alt="d08 plan" loading="lazy" style="aspect-ratio:auto"></a><figcaption>D08 floor plan</figcaption></figure><figure class="paint"><a href="plans/d09.png"><img src="plans/d09.png" alt="d09 plan" loading="lazy" style="aspect-ratio:auto"></a><figcaption>D09 floor plan</figcaption></figure><figure class="paint"><a href="plans/d10.png"><img src="plans/d10.png" alt="d10 plan" loading="lazy" style="aspect-ratio:auto"></a><figcaption>D10 floor plan</figcaption></figure><figure class="paint"><a href="plans/d11.png"><img src="plans/d11.png" alt="d11 plan" loading="lazy" style="aspect-ratio:auto"></a><figcaption>D11 floor plan</figcaption></figure><figure class="paint"><a href="plans/d12.png"><img src="plans/d12.png" alt="d12 plan" loading="lazy" style="aspect-ratio:auto"></a><figcaption>D12 floor plan</figcaption></figure><figure class="paint"><a href="plans/d13.png"><img src="plans/d13.png" alt="d13 plan" loading="lazy" style="aspect-ratio:auto"></a><figcaption>D13 floor plan</figcaption></figure><figure class="paint"><a href="plans/d14.png"><img src="plans/d14.png" alt="d14 plan" loading="lazy" style="aspect-ratio:auto"></a><figcaption>D14 floor plan</figcaption></figure></div></section>
+</main>
+<script>
+document.querySelectorAll('[data-poi]').forEach(function (el) {
+  var key = el.getAttribute('data-poi');
+  function set(on) { document.querySelectorAll('[data-poi="' + key + '"]').forEach(function (n) { n.classList.toggle('on', on); }); }
+  el.addEventListener('mouseenter', function () { set(true); });
+  el.addEventListener('mouseleave', function () { set(false); });
+});
+</script>

@@ -1,0 +1,59 @@
+exit: true
+settle_seconds: 1.5
+shots:
+- name: kennel_gate
+  position: [0, -1000, 0]
+  yaw: 1.5708
+  pitch: 0.0698
+- name: cage_hall
+  position: [0, -310, 0]
+  yaw: 1.5708
+  pitch: 0.0873
+- name: cage_doors
+  position: [154, 2208, 0]
+  yaw: 0
+  pitch: 0.0
+- name: overseers_walk
+  position: [-545, 150, 288]
+  yaw: 1.3614
+  pitch: -0.0698
+- name: jaw_gate
+  position: [0, 2010, 0]
+  yaw: 1.5708
+  pitch: 0.0175
+- name: alpha_den
+  position: [180, 2940, 0]
+  yaw: 1.9373
+  pitch: -0.0524
+- name: kennelmaster
+  position: [544, 1730, 288]
+  yaw: 1.5708
+  pitch: 0.0349
+- name: feed_skull
+  position: [977, -1034, 0]
+  yaw: 2.555
+  pitch: -0.14
+- name: painting_kennels
+  position: [-45, 830, 0]
+  yaw: 1.54
+  pitch: 0.065
+- name: x_vault
+  position: [0, -420, 0]
+  yaw: 1.5708
+  pitch: 0.3
+- name: x_crossing
+  position: [-545, 700, 288]
+  yaw: 1.25
+  pitch: -0.08
+- name: x_hellmaw_cage
+  position: [-460, 1056, 0]
+  yaw: 3.1416
+  pitch: -0.05
+- name: x_alpha_rock
+  position: [0, 2760, 0]
+  yaw: 1.5708
+  pitch: 0.05
+- name: x_stash
+  position: [960, 700, 288]
+  yaw: 1.5708
+  pitch: -0.1

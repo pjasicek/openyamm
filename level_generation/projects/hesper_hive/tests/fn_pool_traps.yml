@@ -1,0 +1,102 @@
+id: hesper_hive.fn_pool_traps
+title: Monsters that fall into a sunken pool climb out (one pool on each map that had the trap)
+world: mm6
+mode: faithful
+# Lane FN (2026-11-28): the sunken liquid levels were 64 deep (D09's nests 128), a riser no monster climbs (the
+# planner's step is 40, the movement's rise 50): Brood that fell in stayed there (the user's HS_2, D05's Black Ichor
+# Pool). Each is 32 deep now. On each map three Brood Spawn summoned in the pool see the party at its edge, then the
+# party steps far enough away that its attackers stand clear of the pool; after 15 s none may still stand in it. D05
+# has its own (maps/d05/trap_test.yml); tests/floor_traps.py is the static check of every floor of every dungeon.
+# D09's warren nests are left to that check: Brood summoned in a nest never notice a party beside them.
+steps:
+  - new_game_flow: {start_map: hh_d04.blv}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 1}
+  # hh_d04.blv: the Brood Nest pool.
+  - load_map: {map: hh_d04.blv}
+  - set_pose: {map: hh_d04.blv, x: 632, y: 6597, z: -96, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 2500}
+  - console: {line: actor spawn 10080 3 0 6597 -128, expect_contains: "spawned"}
+  - advance_runtime: {seconds: 3}
+  - set_pose: {map: hh_d04.blv, x: 1150, y: 6597, z: -96, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 15}
+  - console: {line: actor remaining, expect_contains: "slain"}
+  - assert: {actor_count: {monster_id: 10080, near: [0, 6597, 600], max: 0}}
+  - clear_hostiles: {radius: 2500}
+  # hh_d06.blv: the Gall Bladder's black pool.
+  - load_map: {map: hh_d06.blv}
+  - set_pose: {map: hh_d06.blv, x: 2640, y: 7870, z: -1152, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 2500}
+  - console: {line: actor spawn 10080 3 2640 7344 -1184, expect_contains: "spawned"}
+  - advance_runtime: {seconds: 3}
+  - set_pose: {map: hh_d06.blv, x: 2640, y: 8300, z: -1152, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 15}
+  - console: {line: actor remaining, expect_contains: "slain"}
+  - assert: {actor_count: {monster_id: 10080, near: [2640, 7344, 370], max: 0}}
+  - clear_hostiles: {radius: 2500}
+  # hh_d07.blv: the Ossuary Nave's trough.
+  - load_map: {map: hh_d07.blv}
+  - set_pose: {map: hh_d07.blv, x: -3759, y: -4128, z: -384, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 2500}
+  - console: {line: actor spawn 10080 3 -3759 -4431 -416, expect_contains: "spawned"}
+  - advance_runtime: {seconds: 3}
+  - set_pose: {map: hh_d07.blv, x: -3759, y: -3880, z: -384, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 15}
+  - console: {line: actor remaining, expect_contains: "slain"}
+  - assert: {actor_count: {monster_id: 10080, near: [-3759, -4431, 60], max: 0}}
+  - clear_hostiles: {radius: 2500}
+  # hh_d08.blv: the Smelting Floor's west lava channel.
+  - load_map: {map: hh_d08.blv}
+  - set_pose: {map: hh_d08.blv, x: 100, y: -4528, z: -352, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 2500}
+  - console: {line: actor spawn 10080 3 -464 -4528 -416, expect_contains: "spawned"}
+  - advance_runtime: {seconds: 3}
+  - set_pose: {map: hh_d08.blv, x: 900, y: -4528, z: -384, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 15}
+  - console: {line: actor remaining, expect_contains: "slain"}
+  - assert: {actor_count: {monster_id: 10080, near: [-464, -4528, 170], max: 0}}
+  - clear_hostiles: {radius: 2500}
+  # hh_d10.blv: the Coolant Tank's north ichor.
+  - load_map: {map: hh_d10.blv}
+  - set_pose: {map: hh_d10.blv, x: 1984, y: 40, z: 1536, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 2500}
+  - console: {line: actor spawn 10080 3 1984 304 1504, expect_contains: "spawned"}
+  - advance_runtime: {seconds: 3}
+  - set_pose: {map: hh_d10.blv, x: 1984, y: -580, z: 1536, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 15}
+  - console: {line: actor remaining, expect_contains: "slain"}
+  - assert: {actor_count: {monster_id: 10080, near: [1984, 304, 150], max: 0}}
+  - clear_hostiles: {radius: 2500}
+  # hh_d11.blv: the Spawning Font's black pool.
+  - load_map: {map: hh_d11.blv}
+  - set_pose: {map: hh_d11.blv, x: 4576, y: 157, z: -384, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 2500}
+  - console: {line: actor spawn 10080 3 4576 -384 -416, expect_contains: "spawned"}
+  - advance_runtime: {seconds: 3}
+  - set_pose: {map: hh_d11.blv, x: 4576, y: 600, z: -384, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 15}
+  - console: {line: actor remaining, expect_contains: "slain"}
+  - assert: {actor_count: {monster_id: 10080, near: [4576, -384, 310], max: 0}}
+  - clear_hostiles: {radius: 2500}
+  # hh_d12.blv: the Court Cistern's black pool.
+  - load_map: {map: hh_d12.blv}
+  - set_pose: {map: hh_d12.blv, x: -626, y: 4483, z: -384, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 2500}
+  - console: {line: actor spawn 10080 3 -1024 4096 -416, expect_contains: "spawned"}
+  - advance_runtime: {seconds: 3}
+  - set_pose: {map: hh_d12.blv, x: -300, y: 4800, z: -384, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 15}
+  - console: {line: actor remaining, expect_contains: "slain"}
+  - assert: {actor_count: {monster_id: 10080, near: [-1024, 4096, 310], max: 0}}
+  - clear_hostiles: {radius: 2500}
+  # hh_d13.blv: the Nursery's first vat.
+  - load_map: {map: hh_d13.blv}
+  - set_pose: {map: hh_d13.blv, x: -4048, y: 1492, z: -768, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 2500}
+  - console: {line: actor spawn 10080 3 -4400 1300 -800, expect_contains: "spawned"}
+  - advance_runtime: {seconds: 3}
+  - set_pose: {map: hh_d13.blv, x: -3760, y: 1650, z: -768, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 15}
+  - console: {line: actor remaining, expect_contains: "slain"}
+  - assert: {actor_count: {monster_id: 10080, near: [-4400, 1300, 120], max: 0}}
+  - clear_hostiles: {radius: 2500}

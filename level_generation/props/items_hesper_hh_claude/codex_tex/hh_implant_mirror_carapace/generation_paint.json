@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: 3D game-model paint and material-mask orthographic atlas\nPrimary request: Correct Image 1 using Image 2 as the exact geometry, layout, silhouette, and alpha template. Output one transparent 3:4 PNG atlas. Preserve the good painted upper half from Image 1, but register every object exactly to Image 2. Fix only the invalid lower material-mask half.\n\nInput roles:\n- Image 1: previous generated atlas; preserve its painted rows 1-2.\n- Image 2: exact edit guide and authoritative silhouettes/layout. Three columns by four rows; five views per two-row block; last cell in each block empty.\n- Image 3: approved HD material/detail reference for upper painted views.\n- Image 4: original color reference; magenta is background and forbidden.\n\nCRITICAL LOWER-HALF CORRECTION — rows 3-4:\nUse the repeated lower five grey silhouettes from Image 2 as exact alpha stencils. Replace every grey pixel inside those five silhouettes with one perfectly uniform solid fill: RGB #FFFF00 (255,255,0), alpha following the guide silhouette. Every interior pixel must be identical pure yellow. Delete all yellow speckles, overspray, haze, halos, gradients, shadows, highlights, translucent yellow, and yellow outside the five guide silhouettes. Preserve all guide openings and gaps as fully transparent. Column 3 of row 4 must remain fully transparent and empty. No black outlines or colored edge fringes.\n\nUPPER HALF — rows 1-2:\nKeep the five views painted as unlit base color: mirror-polished plum chitin with cool silver sheen and ribbed dark red-maroon edges, following the references. Keep exact Image 2 shape, size, viewpoint, and cell position. Column 3 of row 2 remains fully transparent.\n\nAbsolute invariants: genuine transparent background; same 3x4 cell layout as Image 2; do not redraw, move, scale, enlarge, redesign, or add geometry; nothing outside Image 2 silhouettes; no text or watermark.\nAvoid: lower-mask gradients or texture, yellow spill/speckles, shadows, ambient occlusion, glow, halo, aura, ground, magenta.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "3f05dfc0cfa398d48abbfebace6bcdf826cf3af200333c1a72c0d61ce519ab36"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "ecd34231f3a8a4f02683fc747d966930ae99274fd6ebdd512b10eca7186844e7"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "a883ec5fd482c2313b76ae391975e9e83ca4c718cee1ce4c7316d65657ed6be0"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed0-562b-7542-a1c1-07e7abf21a14/exec-7515e3ec-f5f2-49fa-a258-0a9bd372a4c3.png",
+  "output": "level_generation/props/items_hesper_hh_claude/codex_tex/hh_implant_mirror_carapace/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

@@ -1,0 +1,52 @@
+# Written by maps/vharakesh/gen.py (lane V-O); do not edit.
+format_version: 1
+kind: openyamm_cinematics
+source: maps/vharakesh/gen.py (lane V-O), DECISIONS H-79
+cinematics:
+  crater_shot:
+    skippable: true
+    shots:
+    - duration: 8.0
+      easing: smooth
+      keys:
+      - at: 0
+        position:
+        - 12288
+        - 10240
+        - 1892
+        look_at:
+        - 12288
+        - 17408
+        - 1500
+        fov: 70
+      - at: 4.5
+        position:
+        - 12288
+        - 9640
+        - 2532
+        look_at:
+        - 12288
+        - 17408
+        - 2600
+        fov: 70
+      - at: 8.0
+        position:
+        - 12288
+        - 9340
+        - 3132
+        look_at:
+        - 12288
+        - 27648
+        - 9000
+        fov: 70
+    - duration: 0.4
+      party: true
+    cues:
+    - at: 0
+      fade: in
+      seconds: 0.8
+    - at: 0.2
+      sound: hesper/hh_crater_shot.wav
+    - at: 7.6
+      fade: out
+      seconds: 0.4

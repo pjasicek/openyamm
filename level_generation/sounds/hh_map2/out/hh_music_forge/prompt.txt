@@ -1,0 +1,6 @@
+A vast alien forge deep in a volcano. Heavy anvil and hammer strikes form an uneven slow industrial rhythm, huge bellows breathe as a bass swell, a low bowed drone, molten metallic textures and a dark crooked reed phrase. Oppressive, hot, mechanical, with room for combat. Original instrumental game score, already in progress at both ends, suitable for a continuous loop. Even dynamics with no intro, finale, speech or vocals. Loop back at full level.
+
+kind: music
+duration: 100
+loop: true
+variants: 1

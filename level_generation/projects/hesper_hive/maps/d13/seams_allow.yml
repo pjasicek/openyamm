@@ -1,0 +1,73 @@
+# Seams D13 keeps on purpose (tests/seams_blv.py; lane V-D2 fork vd2-d13). FAIL is 0; these are part-tile ends and
+# joins that come from the plan's geometry or from props, not from wall laying.
+- room: room:atrium
+  texture: hh_chitpan
+  check: ends
+  why: the atrium is the plan's octagon (flat sides 1007 long, not a 256 module); its wall runs and the causeway
+    parapets (410 long between the pits) end where the octagon's corners and the pits put them
+- room: room:atrium
+  texture: hh_horn
+  check: ends
+  why: the horn roof ribs rake from the wall tops to the ring and the ring's segments are the octagon's; a rib is
+    one bar, its picture runs its length
+- {room: room:atrium, check: joins, why: the arcade infill panels sit in girder frames; the remaining joins are where
+    an opening's reveal cuts a frame}
+- {room: room:nursery, texture: hh_chitpan, check: ends, why: the four ichor vats' chitin rims (256 square, 64 deep)}
+- {room: room:spawning, texture: hh_chitpan, check: ends, why: the three ichor vats' chitin rims and the sphincter's hole}
+- {room: room:bladder, texture: hh_chitpan, check: ends, why: the Black Ichor Pool's 12-sided chitin rim}
+- {room: room:font, texture: hh_chitpan, check: ends, why: the font's two octagonal dais steps (294-long sides)}
+- {room: room:stern, texture: hh_wariron, check: ends, why: the two octagonal engine bulbs (iron sides 196 long)}
+- {room: room:forge, texture: hh_wariron, check: ends, why: the anvil-organ's iron top and the ichor channels' rims}
+- {room: room:forge, texture: hh_horn, check: ends, why: the hammer mover's horn block}
+- {room: room:pumps_w, texture: hh_horn, check: ends, why: the horn pipes along the ceiling (one bar each)}
+- {room: room:pumps_e, texture: hh_horn, check: ends, why: the horn pipes along the ceiling (one bar each)}
+- {room: room:gland_ne, texture: hh_chitpan, check: ends, why: the bile pool's chitin rim}
+- {room: room:ballast, texture: hh_chitpan, check: ends, why: the tar pool's rim}
+- {room: room:descent, texture: hh_chitpan, check: ends, why: upright chitin strips on the raking walls of the ramp
+    (their foot and top follow the slope)}
+- {room: room:crack, texture: hh_chitpan, check: ends, why: the hull's layers in section, stopped at the openings'
+    reveals and the ichor fall's frame}
+- {room: room:crack, check: joins, why: the hull's layers (basalt, chitin course) meet at the ichor fall's frame}
+- {room: room:breach, texture: hh_chitpan, check: ends, why: the hull's layers stopped at the exit's frame}
+- {room: room:descent_mouth, texture: hh_chitpan, check: ends, why: the hull's layers stopped at the shaft's frame}
+- {room: room:lift, texture: hh_chitpan, check: ends, why: the lift shaft's courses stopped at its two doorways}
+- {room: room:gut_stair, check: ends, why: the stair's raking side walls; panels and the dressed wall end on the step line}
+- {room: room:sinew_stair, check: ends, why: the stair's raking side walls; panels and the dressed wall end on the step line}
+- {room: room:keel_stair, check: ends, why: the stair's raking side walls; panels and the dressed wall end on the step line}
+- {room: room:gal_w1, texture: hh_chitpan, check: ends, why: the run ends at the balcony's reveal (512 opening on the
+    octagon's 1007 side, centred)}
+- {room: room:gal_w2, texture: hh_chitpan, check: ends, why: the run ends at the balcony's reveal}
+- {room: room:gal_n1, texture: hh_chitpan, check: ends, why: the run ends at the balcony's and the Crack's reveals}
+- {room: room:gal_n2, texture: hh_chitpan, check: ends, why: the run ends at the balcony's and the Font iris's reveals}
+- {room: room:gal_s1, texture: hh_chitpan, check: ends, why: the run ends at the balcony's reveal}
+- {room: room:gal_s2, texture: hh_chitpan, check: ends, why: the run ends at the balcony's reveal}
+- {room: room:approach_w, texture: hh_chitpan, check: ends, why: the run ends at the throne iris's reveal (512)}
+- {room: room:approach_s, texture: hh_chitpan, check: ends, why: the run ends at the throne iris's reveal (512)}
+- {room: room:bow, texture: hh_chitpan, check: ends, why: the hipped vault's leaning upright ends (chitin edge)}
+- {room: room:stern, texture: hh_chitpan, check: ends, why: the hipped vault's leaning upright ends (chitin edge)}
+- {room: room:arming, texture: hh_chitpan, check: ends, why: the hipped vault's leaning upright ends (chitin edge)}
+- {room: room:trophy, texture: hh_chitpan, check: ends, why: the hipped vault's leaning upright ends (chitin edge)}
+- {room: room:arming, texture: hh_wariron, check: ends, why: the forge wall stopped at the Gland iris's reveal}
+- {room: room:brood_pit, texture: hh_chitpan, check: ends, why: the vat rim band (128 chitin) cut by three doorways}
+- {room: room:incubator, texture: hh_chitpan, check: ends, why: the vat rim band (128 chitin) cut by two doorways}
+- {room: room:press, texture: hh_chitpan, check: ends, why: the vat rim band (128 chitin) cut by doorways}
+- {room: room:spore_hold, texture: hh_chitpan, check: ends, why: the vat rim band (128 chitin) cut by doorways}
+- {room: room:marrow_sac, texture: hh_chitpan, check: ends, why: the vat rim band (128 chitin) cut by its leaf}
+- {room: room:regalia, texture: hh_chitpan, check: ends, why: the vault's wall stopped at the two irises' reveals}
+- {room: room:warrens_n, texture: hh_chitpan, check: ends, why: the hull wall stopped at three irises' reveals}
+- {room: room:walk_nw, texture: hh_chitpan, check: ends, why: the corridor's end wall beside the open archway (320 wide)}
+- {room: room:walk_se, texture: hh_chitpan, check: ends, why: the corridor's end wall beside the open archway (320 wide)}
+- {room: room:artery_nw, check: ends, why: the corridor's end wall beside the open archway (320 wide)}
+- {room: room:artery_se, check: ends, why: the corridor's end wall beside the open archway (320 wide)}
+- {room: room:keel_e, texture: hh_chitpan, check: ends, why: the corridor's end wall beside the open archway (320 wide)}
+- {room: room:artery_ne, check: joins, why: corridor flesh panels meeting the jamb of the gallery archway}
+- {room: room:artery_nw, check: joins, why: corridor flesh panels meeting the jamb of the gallery archway}
+- {room: room:artery_se, check: joins, why: corridor flesh panels meeting the jamb of the gallery archway}
+- {room: room:artery_sw, check: joins, why: corridor flesh panels meeting the jamb of the gallery archway}
+- {room: room:gal_n2, check: joins, why: gallery flesh panels meeting the archway jambs to the arteries}
+- {room: room:gal_s2, check: joins, why: gallery flesh panels meeting the archway jambs to the arteries}
+- {room: room:spine_w, check: joins, why: the glow sacs' girder frames against the corridor's panels}
+- {room: room:spine_e, check: joins, why: the glow sacs' girder frames against the corridor's panels}
+- {room: room:breach, check: joins, why: the hull's layers (basalt shell, chitin) meet the exit's frame}
+- {room: room:descent_mouth, check: joins, why: the hull's layers meet the shaft's frame}
+- {room: room:lift, check: joins, why: the shaft's courses meet its two doorways' reveals}

@@ -1,0 +1,80 @@
+# Hesper's own liquids: build.py installs this file as worlds/hesper/liquids/liquids.yml, the world's liquids file
+# (lane HR, 2026-11-27; game/tables/LiquidTable.h appendWorldLiquids). Its entries apply to Hesper's maps only and are
+# matched before engine/liquids/liquids.yml's; `worlds: [hesper]` stays for readers of this file alone. Format: the
+# engine file's (its header comment).
+liquids:
+
+  # The dungeons' lava (lane K5, CALIBRATION.md round 3): a darker red glow than the stock lava, so the self-lit
+  # surface reads as a dark crust skin with bright molten veins instead of one even orange.
+  # Lane V-DL (LOOK_BACKLOG #6): the paintings' lava is crust with molten cracks, not an even swirl: `scale` and
+  # `crust` as the ichor has (0.4 / 0.45 read as a black-and-orange checkerboard on D12's chasm: finer, less crust).
+  - id: lava_hesper_dungeon
+    kind: lava
+    color: [196, 48, 9]
+    applies_to: [face]
+    worlds: [hesper]
+    scale: 0.25
+    crust: 0.3
+    match:
+      texture_names: [lavatyl]
+
+  # Lane V-DL: lava falls and pours (walls and thin columns, `flow: down`) under their own texture name hh_lavafl
+  # (no art, as hh_ichor): the dungeon lava's crust plates read as black cells sliding down a fall; a fall is molten.
+  - id: lava_hesper_fall
+    kind: lava
+    color: [214, 70, 14]
+    applies_to: [face]
+    worlds: [hesper]
+    match:
+      texture_names: [hh_lavafl]
+
+  # Lane KD (map-1 dungeons): the hive ichor of the Spawning Pits, the Hall and the Ossuary's channels, a crimson
+  # self-lit fluid (concept/two_maps/art2/ichor_pool.png) with dark crust plates (`scale` and `crust`, the opt-in lava options of liquids.yml), drawn from
+  # the texture name hh_ichor (no art). Lane K10 owns the outdoor ichor (terrain) and may retune these.
+  - id: ichor_hesper
+    kind: lava
+    color: [235, 52, 36]
+    applies_to: [face]
+    worlds: [hesper]
+    scale: 0.4
+    crust: 0.45
+    match:
+      texture_names: [hh_ichor]
+
+  # The Gullet's bile (D06): a sickly yellow-green glow, finer and with more crust skin (scum plates). Lane KD2:
+  # `tint` draws the lava ramp's cool troughs and hot veins in the bile's own green instead of the stock red.
+  - id: bile_hesper
+    kind: lava
+    color: [125, 145, 24]
+    applies_to: [face]
+    worlds: [hesper]
+    scale: 0.28
+    crust: 0.5
+    tint: true
+    match:
+      texture_names: [hh_bile]
+
+  # The black ichor tar of the Ossuary (D07): dark, glossy, bubbling.
+  - id: tar_hesper
+    kind: tar
+    color: [22, 8, 14]
+    applies_to: [face]
+    worlds: [hesper]
+    match:
+      texture_names: [hh_tar]
+
+  # Lane K10 (map 1, DECISIONS H-36): the outdoor hive ichor of Kreegfall's Ichor Mere, painted with the MM8 tar
+  # tile (tartyl; matched before the stock `tar` on Hesper's maps only). Tar-like: dark, slow, glossy and bubbling,
+  # oxblood with a violet cast as in concept/two_maps/art2 (the liquid shader's tar kind has no glow of its own;
+  # the violet light comes from the map's lights). Shallow: the party and monsters wade through it, no drowning.
+  # Lane K9 round 4 (the orchestrator's review): the Mere must read as a glowing oxblood-violet lake, so it is drawn
+  # self-lit (the lava kind's crust and glow; the kind is the look only, the tile stays shallow and wadeable).
+  - id: ichor_mere_hesper
+    kind: lava
+    color: [170, 30, 100]
+    applies_to: [terrain]
+    worlds: [hesper]
+    depth: shallow
+    match:
+      texture_names: [tartyl]
+    terrain_transition_overlay: true

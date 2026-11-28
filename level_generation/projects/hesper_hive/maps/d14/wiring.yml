@@ -1,0 +1,648 @@
+format: 0
+variables: [in_tar, in_lava, wave, hh_hook_queen_phase, hearts, in_throne, queen_phase, sacs, near_pool, near_nursery, near_den]
+events:
+  - id: evt:arrive
+    preset: text
+    trigger: load
+    once: true
+    text: "The Descent. The rock is warm, and it breathes."
+  - id: evt:ascent
+    preset: script
+    source: plate:ascent
+    trigger: step
+    condition: {kills: {group: 99}}
+    effects:
+      - text: The root contracts around you and hauls you up through the crust.
+      - exit: exit:vharakesh
+  - id: evt:black_pool
+    preset: script
+    source: deco:x_pool_black
+    effects:
+      - lua: "Hesper.blackIchorPool(122, 1, 109)"
+    notes: "Hive Sight and a brood wave of 6-8 (slot 1), once a day (K10 hook)."
+  - id: evt:bore_rim
+    preset: script
+    source: plate:bore_rim
+    trigger: step
+    once: true
+    effects:
+      - text: The drill hole falls into the dark. You hear wet roots below.
+  - id: evt:cask_drowned
+    preset: script
+    source: deco:cask_drowned
+    effects:
+      - lua: "Hesper.drinkCask('luck', 0)"
+  - id: evt:cask_egg_vault
+    preset: script
+    source: deco:cask_egg_vault
+    effects:
+      - lua: "Hesper.drinkCask('personality', 1)"
+  - id: evt:cask_hoard
+    preset: script
+    source: deco:cask_hoard
+    effects:
+      - lua: "Hesper.drinkCask('might', 2)"
+  - id: evt:cask_hollow
+    preset: script
+    source: deco:cask_hollow
+    effects:
+      - lua: "Hesper.drinkCask('intellect', 3)"
+  - id: evt:cask_nest
+    preset: script
+    source: deco:cask_nest
+    effects:
+      - lua: "Hesper.drinkCask('endurance', 4)"
+  - id: evt:cask_ore
+    preset: script
+    source: deco:cask_ore
+    effects:
+      - lua: "Hesper.drinkCask('might', 5)"
+  - id: evt:cask_ossuary
+    preset: script
+    source: deco:cask_ossuary
+    effects:
+      - lua: "Hesper.drinkCask('accuracy', 6)"
+  - id: evt:cask_reliquary
+    preset: script
+    source: deco:cask_reliquary
+    effects:
+      - lua: "Hesper.drinkCask('speed', 7)"
+  - id: evt:chest_barracks
+    preset: chest
+    source: chest:barracks
+    title: Chest
+  - id: evt:chest_camp
+    preset: chest
+    source: chest:camp
+    title: Chest
+  - id: evt:chest_den
+    preset: chest
+    source: chest:den
+    title: Chest
+  - id: evt:chest_drowned
+    preset: chest
+    source: chest:drowned
+    title: Chest
+  - id: evt:chest_egg_vault
+    preset: chest
+    source: chest:egg_vault
+    title: Chest
+  - id: evt:chest_hoard1
+    preset: chest
+    source: chest:hoard1
+    title: Chest
+  - id: evt:chest_hoard2
+    preset: chest
+    source: chest:hoard2
+    title: Chest
+  - id: evt:chest_hoard3
+    preset: chest
+    source: chest:hoard3
+    title: Chest
+  - id: evt:chest_hollow
+    preset: chest
+    source: chest:hollow
+    title: Chest
+  - id: evt:chest_knot
+    preset: chest
+    source: chest:knot
+    title: Chest
+  - id: evt:chest_nest
+    preset: chest
+    source: chest:nest
+    title: Chest
+  - id: evt:chest_ore
+    preset: chest
+    source: chest:ore
+    title: Chest
+  - id: evt:chest_ossuary
+    preset: chest
+    source: chest:ossuary
+    title: Chest
+  - id: evt:chest_pool
+    preset: chest
+    source: chest:pool
+    title: Chest
+  - id: evt:chest_reliquary
+    preset: chest
+    source: chest:reliquary
+    title: Chest
+  - id: evt:chest_sheds
+    preset: chest
+    source: chest:sheds
+    title: Chest
+  - id: evt:chest_slag
+    preset: chest
+    source: chest:slag
+    title: Chest
+  - id: evt:chest_sump
+    preset: chest
+    source: chest:sump
+    title: Chest
+  - id: evt:chest_weeping
+    preset: chest
+    source: chest:weeping
+    title: Chest
+  - id: evt:court_text
+    preset: script
+    source: plate:court
+    trigger: step
+    once: true
+    effects:
+      - text: "The floor beats. Ahead, down the stair, the Queen of the hive is waiting."
+  - id: evt:den_hatch
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {map_var: near_den}
+    once: true
+    effects:
+      - summon:
+          slot: 1
+          at: [4524, 6356, -1536]
+          count: 2
+          tier: b
+          group: 109
+      - summon:
+          slot: 1
+          at: [3924, 6956, -1536]
+          count: 2
+          tier: b
+          group: 109
+      - text: The eggs split. Wet things crawl out.
+  - id: evt:drowned_door
+    preset: door
+    source: door:drowned
+    title: Basalt leaf
+  - id: evt:egg_vault_door
+    preset: door
+    source: door:egg_vault
+    title: Iris
+  - id: evt:enraged_shake
+    preset: script
+    trigger: timer
+    every: 10
+    condition: {all: [{map_var: in_throne}, {not: {kills: {group: 99}}}, {map_var: {name: queen_phase, at_least: 3}}]}
+    effects:
+      - shake:
+          strength: 0.3
+          seconds: 1
+  - id: evt:exit_crater
+    preset: exit
+    source: exit:lift
+    title: The crater
+  - id: evt:exit_d13
+    preset: exit
+    source: exit:funnel
+    title: The Hive-Ship
+  - id: evt:fen_rise_1
+    preset: script
+    source: plate:fen_1
+    trigger: step
+    once: true
+    effects:
+      - summon:
+          slot: 1
+          at: [-3408, 4204, -1664]
+          count: 1
+          tier: c
+          group: 100
+      - lua: "evt.SummonMonsters(1, 3, 1, -3408, 3604, -1664, 100, 0)"
+      - text: The tar heaves. Something rises from it.
+  - id: evt:fen_rise_2
+    preset: script
+    source: plate:fen_2
+    trigger: step
+    once: true
+    effects:
+      - summon:
+          slot: 1
+          at: [-3668, 4464, -1664]
+          count: 1
+          tier: c
+          group: 100
+      - lua: "evt.SummonMonsters(1, 3, 1, -4268, 4464, -1664, 100, 0)"
+      - text: The tar heaves. Something rises from it.
+  - id: evt:fen_rise_3
+    preset: script
+    source: plate:fen_3
+    trigger: step
+    once: true
+    effects:
+      - summon:
+          slot: 1
+          at: [-4528, 4204, -1664]
+          count: 1
+          tier: c
+          group: 100
+      - lua: "evt.SummonMonsters(1, 3, 1, -4528, 3604, -1664, 100, 0)"
+      - text: The tar heaves. Something rises from it.
+  - id: evt:gate_text
+    preset: door
+    source: door:root_gate
+    title: Root Gate
+    condition: {map_var: {name: hearts, at_least: 2}}
+    locked_text: "Roots as thick as towers, knotted shut. Two root hearts pump through them, one in the Tar Fens and one in the Brood Nurseries."
+    action: open
+  - id: evt:gate_withers
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {map_var: {name: hearts, at_least: 2}}
+    opens: [door:root_gate]
+    once: true
+    effects:
+      - shake:
+          strength: 0.8
+          seconds: 2
+      - text: The roots of the gate blacken and part. The way down to the Queen is open.
+  - id: evt:hazards
+    preset: script
+    trigger: timer
+    every: 1
+    effects:
+      - lua: |-
+          local x, y, z = evt.GetPartyPosition()
+          local tar, lava = 0, 0
+          local zones = {{-4736, 3008, -3200, 4800, -1552, 1}, {-4768, 5088, -4576, 6112, -1552, 1}, {-5312, 6144, -4032, 7168, -1552, 1}, {-4992, 2144, -4352, 2720, -1552, 1}, {-1408, -2080, 1408, -1824, -400, 2}, {-2976, -2784, -2592, -1120, -400, 2}, {1504, -5216, 2528, -4576, -16, 2}, {-3840, 7584, -2816, 8608, -3088, 2}, {-704, 2686, 2752, 6210, -4624, 2}, {2784, 3808, 4064, 5088, -4624, 2}}
+          if x ~= nil then
+              for _, p in ipairs(zones) do
+                  if x >= p[1] and x <= p[3] and y >= p[2] and y <= p[4] and z <= p[5] then
+                      if p[6] == 1 then tar = 1 else lava = 1 end
+                  end
+              end
+          end
+          SetValue(MapVar("in_tar"), tar)
+          SetValue(MapVar("in_lava"), lava)
+  - id: evt:heart_1_broken
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 120}}
+    once: true
+    effects:
+      - lights_off: light:heart1
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - add:
+          var:
+            map_var: hearts
+          value: 1
+      - lua: |-
+          local n = IsAtLeast(MapVar("hearts"), 2) and 2 or 1
+          evt.StatusText(string.format("The root heart bursts. Far off, the roots of the gate shudder. (%d of 2)", n))
+  - id: evt:heart_2_broken
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 121}}
+    once: true
+    effects:
+      - lights_off: light:heart2
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - add:
+          var:
+            map_var: hearts
+          value: 1
+      - lua: |-
+          local n = IsAtLeast(MapVar("hearts"), 2) and 2 or 1
+          evt.StatusText(string.format("The root heart bursts. Far off, the roots of the gate shudder. (%d of 2)", n))
+  - id: evt:heartroot_door
+    preset: door
+    source: door:heartroot
+    title: Living flesh
+    condition: {kills: {group: 99}}
+    locked_text: "Living flesh, clenched shut. It answers only to her."
+    action: open
+  - id: evt:hoard_door
+    preset: door
+    source: door:hoard
+    title: Sphincter
+    condition: {kills: {group: 99}}
+    locked_text: "Living flesh, clenched shut. It answers only to her."
+    action: open
+  - id: evt:hollow_door
+    preset: door
+    source: door:hollow
+    title: Basalt leaf
+  - id: evt:lava
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {map_var: in_lava}
+    effects:
+      - damage:
+          amount: 30
+          kind: fire
+      - text: "The lava sears you!"
+  - id: evt:near_den
+    preset: script
+    source: plate:near_den
+    trigger: step
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: near_den
+          value: 1
+  - id: evt:near_nursery
+    preset: script
+    source: plate:near_nursery
+    trigger: step
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: near_nursery
+          value: 1
+  - id: evt:near_pool
+    preset: script
+    source: plate:near_pool
+    trigger: step
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: near_pool
+          value: 1
+  - id: evt:nexus_text
+    preset: script
+    source: plate:nexus
+    trigger: step
+    once: true
+    effects:
+      - text: "The roots knot shut to the north. Two hearts pump through them: one in the west, one in the east."
+  - id: evt:nursery_hatch
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {map_var: near_nursery}
+    once: true
+    effects:
+      - summon:
+          slot: 1
+          at: [4268, 3604, -1536]
+          count: 2
+          tier: b
+          group: 109
+      - summon:
+          slot: 1
+          at: [3668, 4204, -1536]
+          count: 2
+          tier: b
+          group: 109
+      - text: The eggs split. Wet things crawl out.
+  - id: evt:ore_door
+    preset: door
+    source: door:ore
+    title: Iron door
+  - id: evt:ossuary_door
+    preset: door
+    source: door:ossuary
+    title: Bone heap
+  - id: evt:pool_hatch
+    preset: script
+    trigger: timer
+    every: 1
+    condition: {map_var: near_pool}
+    once: true
+    effects:
+      - summon:
+          slot: 1
+          at: [-4372, 6356, -1536]
+          count: 2
+          tier: b
+          group: 109
+      - summon:
+          slot: 1
+          at: [-4972, 6956, -1536]
+          count: 2
+          tier: b
+          group: 109
+      - text: The eggs split. Wet things crawl out.
+  - id: evt:queen_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 99}}
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: in_throne
+          value: 0
+      - cinematic:
+          id: cinematic:queen_dies
+          then: evt:queen_done
+  - id: evt:queen_dims
+    preset: script
+    trigger: call
+    effects:
+      - lights_off: [light:nexus_sac1, light:nexus_sac2, light:nexus_sac3, light:nexus_sac4, light:nexus_seep1, light:nexus_seep2, light:throat1, light:throat2, light:throat3]
+  - id: evt:queen_done
+    preset: script
+    trigger: call
+    opens: [door:heartroot, door:hoard]
+    effects:
+      - lua: |-
+          if Hesper.broodEnded ~= nil then Hesper.broodEnded() end
+          if Hesper.queenDead ~= nil then Hesper.queenDead({-740, 2680, 2790, 6220}) end
+      - qbit: 120060
+      - qbit: 120044
+      - message: "The Hive Queen is dead. Above you, for the first time in an age, Hesper's sky is clearing."
+    notes: "H-79: V-W's Hesper.broodEnded() completes End the Brood (sets 120060 cleansed and 120044) here, so the certificate follows the cinematic; Hesper.queenDead(box) clears the throne room's hive monsters only."
+  - id: evt:queen_phase_hook
+    preset: script
+    trigger: call
+    title: hook:queen_phase
+    effects:
+      - lua: |-
+          local phase = evt.GetMapVar("hh_hook_queen_phase", 0)
+          if not IsAtLeast(MapVar("queen_phase"), phase) then SetValue(MapVar("queen_phase"), phase) end
+    notes: "V-W's map hook: hive_queen.lua at 70 % and 35 % -> Hesper.queenPhase -> Hesper.callMapHook(\"queen_phase\", 2 | 3); the phase is in hh_hook_queen_phase. Sets queen_phase (the vent waves)."
+  - id: evt:reliquary_door
+    preset: door
+    source: door:reliquary
+    title: A husk
+  - id: evt:sac_1_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 110}}
+    once: true
+    effects:
+      - lights_off: light:sac1
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - add:
+          var:
+            map_var: sacs
+          value: 1
+      - lua: |-
+          local n = 0
+          for k = 1, 4 do if IsAtLeast(MapVar("sacs"), k) then n = k end end
+          evt.StatusText(string.format("An egg sac bursts. (%d of 4)", n))
+          if n >= 4 then evt.StatusText("Her shield breaks.") end
+  - id: evt:sac_2_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 111}}
+    once: true
+    effects:
+      - lights_off: light:sac2
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - add:
+          var:
+            map_var: sacs
+          value: 1
+      - lua: |-
+          local n = 0
+          for k = 1, 4 do if IsAtLeast(MapVar("sacs"), k) then n = k end end
+          evt.StatusText(string.format("An egg sac bursts. (%d of 4)", n))
+          if n >= 4 then evt.StatusText("Her shield breaks.") end
+  - id: evt:sac_3_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 112}}
+    once: true
+    effects:
+      - lights_off: light:sac3
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - add:
+          var:
+            map_var: sacs
+          value: 1
+      - lua: |-
+          local n = 0
+          for k = 1, 4 do if IsAtLeast(MapVar("sacs"), k) then n = k end end
+          evt.StatusText(string.format("An egg sac bursts. (%d of 4)", n))
+          if n >= 4 then evt.StatusText("Her shield breaks.") end
+  - id: evt:sac_4_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 113}}
+    once: true
+    effects:
+      - lights_off: light:sac4
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - add:
+          var:
+            map_var: sacs
+          value: 1
+      - lua: |-
+          local n = 0
+          for k = 1, 4 do if IsAtLeast(MapVar("sacs"), k) then n = k end end
+          evt.StatusText(string.format("An egg sac bursts. (%d of 4)", n))
+          if n >= 4 then evt.StatusText("Her shield breaks.") end
+  - id: evt:sinkhole_rim
+    preset: script
+    source: plate:sinkhole_rim
+    trigger: step
+    once: true
+    effects:
+      - text: "The crust is thin as eggshell here. Below, something vast is breathing."
+  - id: evt:tar
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {map_var: in_tar}
+    effects:
+      - damage:
+          amount: 12
+          kind: body
+      - text: "The tar drags at you and burns!"
+  - id: evt:throne_dims
+    preset: script
+    trigger: call
+    effects:
+      - lights_off: [light:lava1, light:lava2, light:lava3, light:lava4, light:lava5, light:lava6, light:lava7, light:lava8, light:belly]
+      - lights_on: [light:dull1, light:dull2, light:dull3, light:dull4]
+  - id: evt:throne_enter
+    preset: script
+    source: level:walk
+    trigger: step
+    condition: {not: {kills: {group: 99}}}
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: in_throne
+          value: 1
+      - set:
+          var:
+            map_var: queen_phase
+          value: 1
+      - text: The Hive Queen lifts her head from the roots of the world.
+  - id: evt:throne_spent
+    preset: script
+    trigger: load
+    condition: {qbit: 120060}
+    opens: [door:heartroot, door:hoard]
+    effects:
+      - lights_off: [light:nexus_sac1, light:nexus_sac2, light:nexus_sac3, light:nexus_sac4, light:nexus_seep1, light:nexus_seep2, light:throat1, light:throat2, light:throat3, light:lava1, light:lava2, light:lava3, light:lava4, light:lava5, light:lava6, light:lava7, light:lava8, light:belly]
+      - lights_on: [light:dull1, light:dull2, light:dull3, light:dull4]
+  - id: evt:wave_a
+    preset: script
+    trigger: timer
+    every: 20
+    condition: {all: [{map_var: in_throne}, {not: {kills: {group: 99}}}, {not: {map_var: {name: queen_phase, at_least: 2}}}]}
+    effects:
+      - lua: |-
+          local w = IsAtLeast(MapVar("wave"), 1) and 1 or 0
+          local vents = {{1024, 5448}, {1024, 3448}, {74, 4778}, {74, 4118}}
+          local pair = (w % 2 == 0) and {1, 3} or {2, 4}
+          for _, i in ipairs(pair) do
+              evt.SummonMonsters(1, 3, 2, vents[i][1], vents[i][2], -4608, 115, 0)
+          end
+          SetValue(MapVar("wave"), 1 - w)
+  - id: evt:wave_b
+    preset: script
+    trigger: timer
+    every: 30
+    condition: {all: [{map_var: in_throne}, {not: {kills: {group: 99}}}, {map_var: {name: queen_phase, at_least: 2}}, {not: {map_var: {name: queen_phase, at_least: 3}}}]}
+    effects:
+      - lua: |-
+          local vents = {{1024, 5448}, {1024, 3448}, {74, 4778}, {74, 4118}}
+          for i = 1, 4 do evt.SummonMonsters(1, 3, 1, vents[i][1], vents[i][2], -4608, 115, 0) end
+  - id: evt:wave_c
+    preset: script
+    trigger: timer
+    every: 15
+    condition: {all: [{map_var: in_throne}, {not: {kills: {group: 99}}}, {map_var: {name: queen_phase, at_least: 3}}]}
+    effects:
+      - lua: |-
+          local vents = {{1024, 5448}, {1024, 3448}, {74, 4778}, {74, 4118}}
+          for i = 1, 4 do evt.SummonMonsters(1, 3, 1, vents[i][1], vents[i][2], -4608, 115, 0) end
+cinematics:
+  - id: cinematic:queen_dies
+    skippable: true
+    shots:
+      - {seconds: 4.5, at: [1030, 3998, -4250], look_at: [2330, 4448, -3850], fov: 70, easing: smooth, keys: [{seconds: 4.5, at: [1330, 4148, -4300], look_at: [2330, 4448, -3700]}]}
+      - {seconds: 2, at: [-3328, 6900, -3000], look_at: [-3328, 5000, -3500], fov: 74}
+      - {seconds: 2.5, at: [0, 2950, -1300], look_at: [0, 4400, -1250], fov: 74, easing: smooth, keys: [{seconds: 2.5, at: [0, 3150, -1250], look_at: [0, 4500, -1200]}]}
+      - {seconds: 4.5, at: [-640, 4448, -4400], look_at: [2330, 4448, -3950], fov: 74}
+      - {seconds: 0.5, party: true}
+    cues:
+      - {at: 0.2, sound: hesper/hh_queen_death.wav}
+      - {at: 0.3, shake: 0.9, seconds: 2.5}
+      - {at: 4.6, sound: hesper/hh_roots_crack.wav}
+      - {at: 5, event: evt:queen_dims}
+      - {at: 7, sound: hesper/hh_roots_crack.wav}
+      - {at: 9.2, event: evt:throne_dims}
+      - {at: 9.3, sound: hesper/hh_throne_rumble.wav}
+      - {at: 9.4, shake: 0.5, seconds: 2}
+      - {at: 12.6, sound: hesper/hh_finale_sting.wav}
+      - {at: 13.4, fade: out, seconds: 0.6}

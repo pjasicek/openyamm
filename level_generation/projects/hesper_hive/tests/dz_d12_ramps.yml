@@ -1,0 +1,37 @@
+id: hesper_hive.dz_d12_ramps
+title: D12's pit beasts climb out of Mraal's pit, a lord comes down the dais, a Noble leaves the bower (lane DZ)
+world: mm6
+mode: faithful
+# Lane DZ (DECISIONS H-109): bodies wider than a 32-deep tread stopped on D12's flights (lane PF, tests/body_fit.py):
+# the pit's Cerberus (radius 79) and Hellmaws (59) never left the pit, the lords (62-72) never came down the dais.
+# Each flight has an invisible walking ramp now, and the fire bowls banquet_2 and guard_3 stand beside the Bower and
+# Observatory Stair doors. The walkers here are spawned melee-only lords, aggressive from the start: a Lord Mraal row
+# (radius 72) in the pit walks up a flight to strike the party at the far corner of the pit's west ledge (out of reach
+# from the lower steps: monsters strike within 307 of a body's edge); another comes down the dais to the party on the court's floor (off the duelling star); a Lady Ssekh row
+# (radius 62) comes down the Bower Stair into the Banquet Hall past the moved bowl (the party in her sight below). Each must land a melee attack (the
+# AI trace). On the map before the fix all three stop on the steps or at the bowl. tests/body_fit.py is the static
+# check of every monster.
+steps:
+  - new_game_flow: {start_map: hh_d12.blv}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 1}
+  - load_map: {map: hh_d12.blv}
+  - console: {line: arena trace on, expect_contains: "trace"}
+  - set_pose: {map: hh_d12.blv, x: -150, y: 4500, z: -384, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 20000}
+  - console: {line: actor spawn 10187 1 800 4100 -768, expect_contains: "spawned"}
+  - advance_runtime: {seconds: 45}
+  - console: {line: actor remaining, expect_contains: "slain"}
+  - assert: {ai_trace: {actor_index: last, decision: attack_melee, min_count: 1}}
+  - set_pose: {map: hh_d12.blv, x: -1200, y: 4000, z: 0, yaw: 90, pitch: 0}
+  - clear_hostiles: {radius: 20000}
+  - console: {line: actor spawn 10187 1 300 5900 192, expect_contains: "spawned"}
+  - advance_runtime: {seconds: 45}
+  - console: {line: actor remaining, expect_contains: "slain"}
+  - assert: {ai_trace: {actor_index: last, decision: attack_melee, min_count: 1}}
+  - set_pose: {map: hh_d12.blv, x: -2784, y: 3350, z: 0, yaw: 90, pitch: 0}
+  - clear_hostiles: {radius: 20000}
+  - console: {line: actor spawn 10186 1 -2784 4900 350, expect_contains: "spawned"}
+  - advance_runtime: {seconds: 45}
+  - console: {line: actor remaining, expect_contains: "slain"}
+  - assert: {ai_trace: {actor_index: last, decision: attack_melee, min_count: 1}}

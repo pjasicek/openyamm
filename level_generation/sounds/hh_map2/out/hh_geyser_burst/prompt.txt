@@ -1,0 +1,6 @@
+A fire geyser erupts: a deep gurgle, then a violent roaring burst of steam and flame shooting upward, falling spatter. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 2.5
+loop: false
+variants: 2

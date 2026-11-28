@@ -1,0 +1,6 @@
+A hot panting breath and rattle of an iron collar on thick hide. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.4
+loop: false
+variants: 1

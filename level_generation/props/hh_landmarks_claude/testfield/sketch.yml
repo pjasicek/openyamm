@@ -1,0 +1,134 @@
+format: 0
+grid: 512
+notes: "Written by testfield/gen.py. Cells [x, y], x east, y south."
+heights:
+  bands:
+    - band: band:field
+      polygon: [[0, 0], [128, 0], [128, 128], [0, 128]]
+points:
+  - {id: entrance:start, at: [64, 64], facing: n}
+structures:
+  - id: thing:hall_of_sins
+    kind: model
+    at: [36, 34]
+    turn: 0
+    raise: -256
+    from: {glb: /home/pjasicek/github/OpenYAMM/level_generation/props/hh_landmarks_claude/out/hall_of_sins.glb, face_budget: 3000}
+    title: Enter the Hall of Sins
+    into: {map: hh_d05.blv}
+    hint: The Hall of Sins
+    click: [door]
+  - id: thing:hall_beam
+    kind: model
+    at: [36, 34]
+    turn: 0
+    from: {glb: /home/pjasicek/github/OpenYAMM/level_generation/props/hh_landmarks_claude/out/hall_beam.glb, face_budget: 3000}
+    title: The red beam
+  - id: thing:gap_fort
+    kind: model
+    at: [92, 26]
+    turn: 0
+    raise: -192
+    from: {glb: /home/pjasicek/github/OpenYAMM/level_generation/props/hh_landmarks_claude/out/gap_fort.glb, face_budget: 3000}
+    title: The Brimstone Gap fort
+  - id: thing:derelict
+    kind: model
+    at: [92, 50]
+    turn: 0
+    raise: -160
+    from: {glb: /home/pjasicek/github/OpenYAMM/level_generation/props/hh_landmarks_claude/out/derelict.glb, face_budget: 3000}
+    title: Enter the Derelict
+    into: {map: hh_d03.blv}
+    hint: The Derelict
+    click: [door]
+  - id: thing:mesa_platform
+    kind: model
+    at: [28, 64]
+    turn: 0
+    raise: -192
+    from: {glb: /home/pjasicek/github/OpenYAMM/level_generation/props/hh_landmarks_claude/out/mesa_platform.glb, face_budget: 3000}
+    title: Gate Mesa
+  - id: thing:ossuary_skull
+    kind: model
+    at: [104, 74]
+    turn: 0
+    raise: -192
+    from: {glb: /home/pjasicek/github/OpenYAMM/level_generation/props/hh_landmarks_claude/out/ossuary_skull.glb, face_budget: 3000}
+    title: Enter the Ossuary of the Eaten
+    into: {map: hh_d07.blv}
+    hint: The Leviathan skull
+    click: [door]
+  - id: thing:gullet_throat
+    kind: model
+    at: [104, 100]
+    turn: 0
+    raise: -192
+    from: {glb: /home/pjasicek/github/OpenYAMM/level_generation/props/hh_landmarks_claude/out/gullet_throat.glb, face_budget: 3000}
+    title: Enter the Gullet
+    into: {map: hh_d06.blv}
+    hint: The Gullet
+    click: [door]
+  - id: thing:spawning_mound
+    kind: model
+    at: [30, 108]
+    turn: 0
+    raise: -192
+    from: {glb: /home/pjasicek/github/OpenYAMM/level_generation/props/hh_landmarks_claude/out/spawning_mound.glb, face_budget: 3000}
+    title: Enter the Spawning Pits
+    into: {map: hh_d04.blv}
+    hint: The spawning mound
+    click: [door]
+  - id: thing:ashgate_gatehouse
+    kind: model
+    at: [49.209, 93.949]
+    turn: 79
+    raise: -256
+    from: {glb: /home/pjasicek/github/OpenYAMM/level_generation/props/hh_landmarks_claude/out/ashgate_gatehouse.glb, face_budget: 3000}
+    title: Ashgate
+  - id: thing:kennel_hive
+    kind: model
+    at: [67, 96]
+    turn: 70
+    from: {glb: /home/pjasicek/github/OpenYAMM/level_generation/props/hh_landmarks_claude/out/ashgate_kennel.glb, face_budget: 3000}
+    title: Enter the Kennels
+    into: {map: hh_d02.blv}
+    hint: The kennel hive
+    click: [door]
+  - id: thing:crucible_mouth
+    kind: model
+    at: [54, 88]
+    turn: 0
+    raise: -64
+    from: {glb: /home/pjasicek/github/OpenYAMM/level_generation/props/hh_landmarks_claude/out/ashgate_furnace.glb, face_budget: 3000}
+    title: Enter the Imp Crucible
+    into: {map: hh_d01.blv}
+    hint: The crucible
+    click: [door]
+  - id: thing:ashgate_wall_1
+    kind: model
+    at: [54.004, 86.416]
+    turn: 0
+    raise: -256
+    from: {glb: /home/pjasicek/github/OpenYAMM/level_generation/props/hh_landmarks_claude/out/ashgate_wall_1.glb, face_budget: 3000}
+    title: The horn palisade
+  - id: thing:ashgate_wall_2
+    kind: model
+    at: [56.224, 99.506]
+    turn: 0
+    raise: -256
+    from: {glb: /home/pjasicek/github/OpenYAMM/level_generation/props/hh_landmarks_claude/out/ashgate_wall_2.glb, face_budget: 3000}
+    title: The horn palisade
+  - id: thing:ashgate_wall_3
+    kind: model
+    at: [66.773, 96.775]
+    turn: 0
+    raise: -256
+    from: {glb: /home/pjasicek/github/OpenYAMM/level_generation/props/hh_landmarks_claude/out/ashgate_wall_3.glb, face_budget: 3000}
+    title: The horn palisade
+  - id: thing:ashgate_wall_4
+    kind: model
+    at: [66.244, 86.632]
+    turn: 0
+    raise: -256
+    from: {glb: /home/pjasicek/github/OpenYAMM/level_generation/props/hh_landmarks_claude/out/ashgate_wall_4.glb, face_budget: 3000}
+    title: The horn palisade

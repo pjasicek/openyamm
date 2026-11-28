@@ -1,0 +1,220 @@
+# Hesper map registry (lane W). world/tools/build_world.py writes map_stats.txt, bolster_maps.txt and
+# continent_settings.txt from this file. Ids never move once used: regions 9201-9204, dungeons 9210 + dungeon number
+# (concept DUNGEONS d01-d14). Map lanes O and D send changes (spawn slots, music, environment) as requests to W.
+#
+# Every map listed here gets its rows whether it is installed or not (the game cannot load a map without its map_stats
+# row, and lanes test from the root before an install). Spawn slots name a family's picture (monsters.yml, without the
+# tier letter); `tier` is map_stats' Dif (0-5), `count` the group size per spawn marker, `weight` the slot's share (%).
+schema: hesper.maps.v1
+
+continent:
+  id: 8
+  name: Hesper
+  # Kreegfall's Gate Mesa landing, facing east (native direction units; lane K9, DECISIONS H-45: replaces Cinder Reach).
+  death: {map: hh_kreegfall.odm, at: [-23552, -20480, 3584], direction: 0}
+  # Lane V-W: death map 2, for every map outside Kreegfall's area (`area` below): Vharakesh's Gap mouth, the
+  # arrival from the Brimstone Gap (design cell 34, 122). Position placeholder until lane V-O publishes the
+  # map's arrival (x, y from the design grid; z a guess).
+  death2: {map: hh_vharakesh.odm, at: [-23552, -21504, 1408], direction: 0}
+  skies: [hh_cinder, hh_cinder, hh_cinder, hh_cinder, hh_cinder, hh_cinder, hh_cinder]
+  loading: []
+
+defaults:
+  encounter_chance: 10
+  refill_days: 672
+  alert_days: 0
+  steal_perm: 0
+  # Top tier everywhere (concept LOOT "Hoards"); locks and traps of MM's last dungeons.
+  treasure_level: 6
+  lock: 15
+  trap: 8
+  perception: 15
+  bolster: {kind: LowerToEqual, spells: true, summons: true, weather: true}
+  environment: {odm: PLAINS, blv: STONEROOM}
+
+maps:
+  - key: cinder
+    id: 9201
+    stem: hh_cinder.odm
+    area: 9205  # lane V-W: the frozen slice map dies to Kreegfall (death map 1)
+    name: Cinder Reach
+    music: 93001
+    refill_days: 0  # Cinder pods and its native population stay dead.
+    weather: true
+    slots:
+      - {family: HH Kreegan, tier: 2, count: [2, 4], weight: 40}
+      - {family: HH Hound, tier: 2, count: [3, 5], weight: 35}
+      - {family: HH Cinderling, tier: 2, count: [5, 10], weight: 25}
+  # Map 1 of the two-map layout (DECISIONS H-32, H-40; lane K9): the Cinder lowlands and the Creepmire on the 160
+  # grid. Slot 3 is the Creepmire's Brood; the other families are placed by the map (maps/kreegfall/gen.py).
+  - key: kreegfall
+    id: 9205
+    stem: hh_kreegfall.odm
+    name: Kreegfall
+    music: 93012  # H-101: the old Hesper's "The Crown" (both outdoor maps)
+    outdoor_bounds: 28928  # the 160 grid's walkable square (K1S: 23143 x 160 / 128); written to map_navigation.txt
+    # H-79 (lane V-Q): MM's normal refill (the default 672 days); what the story finished stays gone through its QBits
+    # (hesper_common.lua Hesper.keepDead: Beachhead, Ashgate, the Creep beacon, the Gap fort, Ashjaw, the pods).
+    weather: true
+    slots:
+      - {family: HH Kreegan, tier: 2, count: [2, 4], weight: 40}
+      - {family: HH Hound, tier: 2, count: [3, 5], weight: 30}
+      - {family: HH Brood, tier: 2, count: [3, 5], weight: 30}
+  - key: d01
+    id: 9211
+    stem: hh_d01.blv
+    area: 9205
+    name: Imp Crucible
+    music: 93002
+    slots:
+      - {family: HH Cinderling, tier: 3, count: [3, 5], weight: 70}
+      - {family: HH Kreegan, tier: 1, count: [1, 3], weight: 30}
+  - key: d02
+    id: 9212
+    stem: hh_d02.blv
+    area: 9205
+    name: The Kennels
+    music: 93002
+    slots:
+      - {family: HH Hound, tier: 3, count: [3, 5], weight: 70}
+      - {family: HH Kreegan, tier: 2, count: [1, 3], weight: 30}
+  - key: d03
+    id: 9213
+    stem: hh_d03.blv
+    area: 9205
+    name: The Derelict
+    music: 93003
+    slots:
+      # A machine marker is one gun position. Native pack offsets are narrower than a turret base.
+      - {family: HH Machine, tier: 3, count: [1, 1], weight: 60}
+      - {family: HH Kreegan, tier: 2, count: [1, 3], weight: 40}
+  - key: d04
+    id: 9214
+    stem: hh_d04.blv
+    area: 9205
+    name: Spawning Pits
+    music: 93013  # H-101: the old "Kreegan"
+    slots:
+      - {family: HH Brood, tier: 3, count: [3, 5], weight: 60}
+      - {family: HH Crawler, tier: 3, count: [2, 4], weight: 40}
+  - key: d05
+    id: 9215
+    stem: hh_d05.blv
+    area: 9205
+    name: Hall of Sins
+    music: 93002
+    slots:
+      # The L (lane K3's plan): slot 3 for the cloister and the catacombs (lane KD).
+      - {family: HH Pyre-Gog, tier: 3, count: [2, 4], weight: 40}
+      - {family: HH Kreegan, tier: 3, count: [2, 3], weight: 35}
+      - {family: HH Brood, tier: 3, count: [3, 5], weight: 25}
+  - key: d06
+    id: 9216
+    stem: hh_d06.blv
+    area: 9205
+    name: The Gullet
+    music: 93013  # H-101: the old "Kreegan"
+    slots:
+      - {family: HH Brood, tier: 3, count: [3, 5], weight: 45}
+      - {family: HH Crawler, tier: 3, count: [2, 4], weight: 40}
+      - {family: HH Bile Bloat, tier: 2, count: [1, 2], weight: 15}
+  - key: d07
+    id: 9217
+    stem: hh_d07.blv
+    area: 9205
+    name: Ossuary of the Eaten
+    music: 93002
+    slots:
+      - {family: HH Gloamer, tier: 3, count: [1, 3], weight: 40}
+      - {family: HH Kreegan, tier: 3, count: [2, 3], weight: 45}
+      - {family: HH Bile Bloat, tier: 2, count: [1, 2], weight: 15}
+
+# --- Map 2 (lane V-W, MAP2_PLAN.md; DECISIONS H-69, H-72, H-78, H-79). Ids: Vharakesh 9206, D08-D14 9218-9224.
+# Slots follow each dungeon's PLAN.md "Map slots", with the map-1 families swapped for their map-2 tiers ("II"
+# families in monsters.yml, H-72: the Shelf 100-110, the Crown 90-125). Refill: MM's normal timers (H-79), except D14,
+# which never refills. Music (lane V-AU, lanes/V-AU.md; H-101, lane MU): one looping track per map. Vharakesh the old
+# Hesper's "The Crown" 93012 (as Kreegfall), the Hellforge 93007, the palace the old "Crownspire" 93014, the Hive-Ship
+# 93008, the Brood Throne 93009; world.yml musicAreas hold only the Queen's arena and the cleansed theme (120060).
+  - key: vharakesh
+    id: 9206
+    stem: hh_vharakesh.odm
+    name: Vharakesh
+    music: 93012
+    outdoor_bounds: 28928  # the 160 grid's walkable square, as Kreegfall
+    weather: true
+    slots:
+      - {family: HH Lancer, tier: 2, count: [2, 3], weight: 40}
+      - {family: HH Harrower, tier: 2, count: [2, 3], weight: 35}
+      - {family: HH Hound II, tier: 2, count: [3, 5], weight: 25}
+  - key: d08
+    id: 9218
+    stem: hh_d08.blv
+    name: The Hellforge
+    area: 9206
+    music: 93007
+    slots:
+      - {family: HH Kreegan II, tier: 3, count: [2, 3], weight: 35}
+      - {family: HH Lancer, tier: 2, count: [2, 3], weight: 40}
+      - {family: HH Cinderling II, tier: 3, count: [4, 6], weight: 25}
+  - key: d09
+    id: 9219
+    stem: hh_d09.blv
+    name: Hellwyrm Roost
+    area: 9206
+    music: 93002
+    slots:
+      - {family: HH Hellwyrm, tier: 1, count: [2, 3], weight: 40}
+      - {family: HH Harrower, tier: 2, count: [2, 3], weight: 35}
+      - {family: HH Cinderling II, tier: 3, count: [4, 6], weight: 25}
+  - key: d10
+    id: 9220
+    stem: hh_d10.blv
+    name: Storm Spire
+    area: 9206
+    music: 93003
+    slots:
+      - {family: HH Lancer, tier: 3, count: [2, 3], weight: 40}
+      - {family: HH Kreegan II, tier: 3, count: [2, 3], weight: 35}
+      # The map-2 machines: Corrupted Drones (tier A) link their shields to group 41, the Capacitor Bank's Wardens.
+      - {family: HH Machine II, tier: 1, count: [1, 3], weight: 25}
+  - key: d11
+    id: 9221
+    stem: hh_d11.blv
+    name: The Demon Gate
+    area: 9206
+    music: 93002
+    slots:
+      - {family: HH Kreegan II, tier: 3, count: [2, 3], weight: 35}
+      - {family: HH Harrower, tier: 2, count: [2, 3], weight: 35}
+      - {family: HH Lancer, tier: 2, count: [2, 3], weight: 30}
+  - key: d12
+    id: 9222
+    stem: hh_d12.blv
+    name: The Forsaken Palace
+    area: 9206
+    music: 93014
+    slots:
+      - {family: HH Noble, tier: 3, count: [1, 2], weight: 40}
+      - {family: HH Kreegan II, tier: 3, count: [2, 3], weight: 35}
+      - {family: HH Lancer, tier: 3, count: [2, 3], weight: 25}
+  - key: d13
+    id: 9223
+    stem: hh_d13.blv
+    name: The Hive-Ship
+    area: 9206
+    music: 93008
+    slots:
+      - {family: HH Lancer, tier: 3, count: [2, 3], weight: 35}
+      - {family: HH Brood II, tier: 3, count: [3, 5], weight: 40}
+      - {family: HH Harrower, tier: 3, count: [1, 2], weight: 25}
+  - key: d14
+    id: 9224
+    stem: hh_d14.blv
+    name: The Brood Throne
+    area: 9206
+    music: 93009
+    refill_days: 0  # H-79: the Brood Throne never refills
+    slots:
+      - {family: HH Brood II, tier: 3, count: [3, 5], weight: 45}
+      - {family: HH Harrower, tier: 3, count: [2, 3], weight: 30}
+      - {family: HH Crawler II, tier: 3, count: [2, 4], weight: 25}

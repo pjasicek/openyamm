@@ -1,0 +1,6 @@
+Air drawn down a deep chitin chimney, small bubbles breaking in a molten pit and a furnace breathing slowly. Close warm organic rumble. Continuous seamless environment loop. No music, no voices.
+
+kind: sfx
+duration: 15
+loop: true
+variants: 1

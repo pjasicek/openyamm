@@ -1,0 +1,37 @@
+# Lane K1: an ODM v2 (160-cell) Cinder Reach built by output/hesper_hive/K1/v2map/make_v2 into the K1 root
+# (output/hesper_hive/K1/root). The party stands and walks past the classic map edge (x 32 768), walks into the test
+# hut at x 35 488-36 512 (beyond any classic map), back west by the path planner, and stands on the far corners.
+id: hesper_hive.k1_odm_v2_edge
+title: "ODM v2: past the classic edge, into a far hut and back"
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow: {start_map: hh_cinder.odm}
+  - setup_shortcut: {kind: immortal}
+  - set_pose: {map: hh_cinder.odm, x: 33000, y: 0, z: 448, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {party_position: {x: 33000, y: 0, radius: 32, z_min: 440, z_max: 470}}
+  - note:
+      text: East into the hut's west wall at x 35 488; the party stops against it, its body radius short of it.
+  - movement_segment:
+      input: forward
+      seconds: 4
+      actor_collision: false
+      actor_ai: false
+      start: {map: hh_cinder.odm, x: 33000, y: 0, z: 448, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: hh_cinder.odm, x: 35450, y: 0, z: 448, yaw_degrees: 0, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 60
+      tolerance_z: 40
+  - note:
+      text: Back west by the path planner over the rim and into the classic part of the map.
+  - walk_to: {x: 30000, y: 0, z: 700, radius: 64, z_tolerance: 200, timeout_seconds: 40}
+  - assert: {party_position: {x: 30000, y: 0, radius: 66}}
+  - note:
+      text: The far corners stand on the rim's terrain (south-east 1 024 high, north-west 2 400).
+  - set_pose: {map: hh_cinder.odm, x: 40000, y: -40000, z: 1200, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - assert: {party_position: {x: 40000, y: -40000, radius: 32, z_min: 1015, z_max: 1040}}
+  - set_pose: {map: hh_cinder.odm, x: -40000, y: 40000, z: 2600, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - assert: {party_position: {x: -40000, y: 40000, radius: 32, z_min: 2390, z_max: 2420}}

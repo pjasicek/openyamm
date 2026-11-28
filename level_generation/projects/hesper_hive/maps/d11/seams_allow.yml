@@ -1,0 +1,58 @@
+# Seams D11 keeps on purpose (tests/seams_blv.py, lane KT). Each is a raking or free-standing piece whose size is set by
+# what it is, or an edge a room of the plan's width cannot put on the grid at both ends.
+- room: room:dais
+  texture: hh_chitgir
+  check: ends
+  why: the four raking chitin cables from the Demon Gate's ring to the side walls (a slope has no whole-tile ends)
+- room: room:bastion_sw
+  texture: hh_chitgir
+  check: ends
+  why: the anchor horn's raking cable from the horn's shoulder up to the slot in the corner
+- room: room:bastion_se
+  texture: hh_chitgir
+  check: ends
+  why: the anchor horn's raking cable from the horn's shoulder up to the slot in the corner
+- room: room:bastion_nw
+  texture: hh_chitgir
+  check: ends
+  why: the anchor horn's raking cable from the horn's shoulder up to the slot in the corner
+- room: room:bastion_ne
+  texture: hh_chitgir
+  check: ends
+  why: the anchor horn's raking cable from the horn's shoulder up to the slot in the corner
+- room: room:bastion_sw
+  texture: hh_chitpan
+  check: ends
+  why: the rib vault's raised ceiling edge (1,248-wide bastion, the plan's width); one end of the 1,024 edge must fall
+    off the world grid; the bone rib beams run along it
+- room: room:bastion_se
+  texture: hh_chitpan
+  check: ends
+  why: the rib vault's raised ceiling edge (1,248-wide bastion, the plan's width), under the bone ribs
+- room: room:bastion_nw
+  texture: hh_chitpan
+  check: ends
+  why: the rib vault's raised ceiling edge (1,504-wide bastion, the plan's width), under the bone ribs; and the 6-unit
+    step of the east wall beside the rib gate's jamb
+- room: room:bastion_ne
+  texture: hh_chitpan
+  check: ends
+  why: the rib vault's raised ceiling edge (1,504-wide bastion, the plan's width), under the bone ribs
+- room: room:portal_stair
+  texture: hh_chitpan
+  check: ends
+  why: the flight's two side blocks (a 12-step flight 608 long between the yard and the dais; its sides end where the
+    steps do)
+- room: room:cradles
+  texture: hh_chitpan
+  check: ends
+  why: 21 units of the west wall beside the Cradle Stair's opening, behind the girder reveal
+- room: room:hatchery
+  texture: hh_chitpan
+  check: ends
+  why: 10 units of the west wall beside the iris from the Cradle Hall, behind the girder reveal
+- room: room:yard
+  texture: hh_chitpan
+  check: ends
+  why: the south curtain wall's west run ends 64 short of the grid at the kennels' jaw gate (the plan's door place),
+    behind the horn reveal

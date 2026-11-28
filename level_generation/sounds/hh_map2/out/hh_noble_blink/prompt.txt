@@ -1,0 +1,6 @@
+A short teleport: a sharp inward suck of air, a bright crackling energy pop and a fading shimmer. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 0.9
+loop: false
+variants: 1

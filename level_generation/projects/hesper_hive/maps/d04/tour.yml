@@ -1,0 +1,51 @@
+exit: true
+settle_seconds: 1.5
+shots:
+- name: birth_canal
+  position: [0, -560, 0]
+  yaw: 1.5708
+  pitch: 0.05
+- name: painting_descent
+  position: [0, 100, -17]
+  yaw: 1.5708
+  pitch: -0.08
+- name: painting_hall
+  position: [0, 1150, -256]
+  yaw: 1.5708
+  pitch: 0.06
+- name: hall_from_gallery
+  position: [300, 2520, -96]
+  yaw: -1.85
+  pitch: -0.12
+- name: hatching_cells
+  position: [-1000, 1300, -256]
+  yaw: 2.6
+  pitch: 0.02
+- name: painting_lesser_pit
+  position: [0, 2760, -96]
+  yaw: 1.5708
+  pitch: -0.32
+- name: pit_floor
+  position: [0, 3020, -768]
+  yaw: 1.5708
+  pitch: 0.22
+- name: crawler_den
+  position: [1050, 3580, -512]
+  yaw: 0.0
+  pitch: 0.0
+- name: bone_bridge
+  position: [0, 4600, -96]
+  yaw: 1.5708
+  pitch: -0.05
+- name: painting_nest
+  position: [0, 5420, -96]
+  yaw: 1.5708
+  pitch: 0.1
+- name: nest_dais
+  position: [-500, 6100, -96]
+  yaw: 1.2
+  pitch: 0.12
+- name: brood_hoard
+  position: [0, 7960, 0]
+  yaw: 1.5708
+  pitch: -0.05

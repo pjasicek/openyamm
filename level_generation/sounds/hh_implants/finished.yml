@@ -1,0 +1,204 @@
+# Written by finish.py: every take before (raw) and after trimming, fading and levelling (finished).
+target_lufs: -17.5
+picks:
+  hh_implant_fit: hh_implant_fit_c/v2.wav
+  hh_implant_remove: hh_implant_remove_a/v1.wav
+takes:
+  hh_implant_fit_a/v1.wav:
+    raw:
+      seconds: 1.2
+      peak_db: -1.0
+      momentary_lufs: -19.7
+      punch_db: -18.6
+    finished:
+      seconds: 1.2
+      peak_db: -1.0
+      momentary_lufs: -17.5
+      punch_db: -17.3
+  hh_implant_fit_a/v2.wav:
+    raw:
+      seconds: 1.2
+      peak_db: -1.0
+      momentary_lufs: -17.5
+      punch_db: -16.5
+    finished:
+      seconds: 1.05
+      peak_db: -1.0
+      momentary_lufs: -17.5
+      punch_db: -16.5
+  hh_implant_fit_b/v1.wav:
+    raw:
+      seconds: 0.728
+      peak_db: -1.0
+      momentary_lufs: -23.5
+      punch_db: -22.8
+    finished:
+      seconds: 0.703
+      peak_db: -1.0
+      momentary_lufs: -17.5
+      punch_db: -18.0
+  hh_implant_fit_b/v2.wav:
+    raw:
+      seconds: 0.933
+      peak_db: -1.0
+      momentary_lufs: -23.5
+      punch_db: -20.7
+    finished:
+      seconds: 0.933
+      peak_db: -1.0
+      momentary_lufs: -18.2
+      punch_db: -15.1
+  hh_implant_fit_c/v1.wav:
+    raw:
+      seconds: 1.09
+      peak_db: -1.0
+      momentary_lufs: -18.2
+      punch_db: -17.4
+    finished:
+      seconds: 1.06
+      peak_db: -1.0
+      momentary_lufs: -17.5
+      punch_db: -16.5
+  hh_implant_fit_c/v2.wav:
+    raw:
+      seconds: 1.031
+      peak_db: -1.0
+      momentary_lufs: -17.4
+      punch_db: -13.9
+    finished:
+      seconds: 0.94
+      peak_db: -1.0
+      momentary_lufs: -17.4
+      punch_db: -13.9
+  hh_implant_fit_d/v1.wav:
+    raw:
+      seconds: 1.0
+      peak_db: -1.0
+      momentary_lufs: -14.5
+      punch_db: -11.5
+    finished:
+      seconds: 0.45
+      peak_db: -4.0
+      momentary_lufs: -17.5
+      punch_db: -14.5
+  hh_implant_fit_d/v2.wav:
+    raw:
+      seconds: 0.64
+      peak_db: -1.0
+      momentary_lufs: -13.4
+      punch_db: -12.2
+    finished:
+      seconds: 0.63
+      peak_db: -5.1
+      momentary_lufs: -17.5
+      punch_db: -16.3
+  hh_implant_remove_a/v1.wav:
+    raw:
+      seconds: 1.0
+      peak_db: -1.0
+      momentary_lufs: -19.0
+      punch_db: -17.5
+    finished:
+      seconds: 0.63
+      peak_db: -1.0
+      momentary_lufs: -17.6
+      punch_db: -16.2
+  hh_implant_remove_a/v2.wav:
+    raw:
+      seconds: 0.623
+      peak_db: -1.0
+      momentary_lufs: -15.8
+      punch_db: -15.6
+    finished:
+      seconds: 0.59
+      peak_db: -2.7
+      momentary_lufs: -17.5
+      punch_db: -17.3
+  hh_implant_remove_b/v1.wav:
+    raw:
+      seconds: 0.564
+      peak_db: -1.0
+      momentary_lufs: -22.5
+      punch_db: -16.8
+    finished:
+      seconds: 0.403
+      peak_db: -1.0
+      momentary_lufs: -17.6
+      punch_db: -12.8
+  hh_implant_remove_b/v2.wav:
+    raw:
+      seconds: 0.88
+      peak_db: -1.0
+      momentary_lufs: -13.2
+      punch_db: -11.9
+    finished:
+      seconds: 0.45
+      peak_db: -5.3
+      momentary_lufs: -17.5
+      punch_db: -16.2
+  hh_implant_remove_c/v1.wav:
+    raw:
+      seconds: 1.2
+      peak_db: -1.0
+      momentary_lufs: -16.0
+      punch_db: -17.1
+    finished:
+      seconds: 1.03
+      peak_db: -2.4
+      momentary_lufs: -17.5
+      punch_db: -18.5
+  hh_implant_remove_c/v2.wav:
+    raw:
+      seconds: 0.906
+      peak_db: -1.0
+      momentary_lufs: -17.2
+      punch_db: -16.8
+    finished:
+      seconds: 0.603
+      peak_db: -1.3
+      momentary_lufs: -17.5
+      punch_db: -17.1
+  hh_implant_remove_c/v3.wav:
+    raw:
+      seconds: 1.2
+      peak_db: -1.0
+      momentary_lufs: -14.6
+      punch_db: -14.6
+    finished:
+      seconds: 0.67
+      peak_db: -3.9
+      momentary_lufs: -17.5
+      punch_db: -17.5
+  hh_implant_remove_c/v4.wav:
+    raw:
+      seconds: 1.2
+      peak_db: -1.0
+      momentary_lufs: -16.4
+      punch_db: -17.1
+    finished:
+      seconds: 0.85
+      peak_db: -2.1
+      momentary_lufs: -17.5
+      punch_db: -18.2
+  hh_implant_remove_d/v1.wav:
+    raw:
+      seconds: 0.8
+      peak_db: -1.0
+      momentary_lufs: -13.3
+      punch_db: -12.2
+    finished:
+      seconds: 0.62
+      peak_db: -5.2
+      momentary_lufs: -17.5
+      punch_db: -16.4
+  hh_implant_remove_d/v2.wav:
+    raw:
+      seconds: 0.8
+      peak_db: -1.0
+      momentary_lufs: -10.4
+      punch_db: -11.6
+    finished:
+      seconds: 0.59
+      peak_db: -8.1
+      momentary_lufs: -17.5
+      punch_db: -18.8

@@ -1,0 +1,41 @@
+# Lane V-O (Vharakesh): the Crown Shield (H-85) as Hesper world decorations: lane V-L's translucent dome and the two
+# pass curtains (maps/vharakesh/landmarks/models/crown_shield_deco.py, installed by tools/install_model.py). No
+# collision: the passes' solid walls are V-O's invisible lm_crown_wall_south/west. gen.py places them; the crown hook
+# hides them. The dome is scaled to the rim crest (base radius 12,800 in the GLB -> 14,080 = 27.5 cells).
+decorations:
+  - name: hh_crown_shield_dome
+    model: worlds/hesper/models/hh_crown_shield.glb
+    height: 7700
+    yaw: facing
+    row: {hint: The Crown Shield, radius: 0, height: 7700}
+  - name: hh_crown_curtain_s
+    model: worlds/hesper/models/hh_crown_curtain_s.glb
+    height: 1600
+    yaw: facing
+    row: {hint: The Crown Shield, radius: 0, height: 1600}
+  - name: hh_crown_curtain_w
+    model: worlds/hesper/models/hh_crown_curtain_w.glb
+    height: 1600
+    yaw: facing
+    row: {hint: The Crown Shield, radius: 0, height: 1600}
+  # Look pass: warm light from the lava (the paintings are lit from below): a small hot scoria with a wide orange
+  # light, set on the lava's banks and at the falls by gen.py (no collision).
+  - name: hh_lava_glow
+    model: worlds/hesper/models/hh_hot_scoria.glb
+    height: 110
+    yaw: facing
+    row: {hint: Hot scoria, radius: 0, height: 110, flags: EmitFire, light: {radius: 1800, color: [255, 92, 22]}}
+  # V-O2 round 7: the Hellforge's chimney fires (l03 paints tall flames out of each chimney; the stock fire01 sprite
+  # read as a spark at that distance): the horn brazier at 3.2x, its bowl sunk into the chimney top so the flame shows.
+  - name: hh_chimney_fire
+    model: worlds/hesper/models/hh_horn_fire_bowl.glb
+    height: 1100
+    yaw: facing
+    row: {hint: Forge fire, radius: 0, height: 1100, light: {radius: 3000, color: [255, 120, 36]}}
+  # V-O2 round 8: the Ruins of the Eaten and the Archive spire face away from the NE sun (l05, l06 read near black
+  # against the paintings' pale lit alloy): a warm light from below at their feet, its stone a pebble of hot scoria.
+  - name: hh_ruin_glow
+    model: worlds/hesper/models/hh_hot_scoria.glb
+    height: 40
+    yaw: facing
+    row: {hint: Embers, radius: 0, height: 40, light: {radius: 2800, color: [255, 150, 120]}}

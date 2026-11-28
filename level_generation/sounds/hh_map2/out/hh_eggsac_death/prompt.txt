@@ -1,0 +1,6 @@
+A huge swollen egg sac bursts with a wet tearing pop, fluid gushing and spattering, the membrane collapsing. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 1

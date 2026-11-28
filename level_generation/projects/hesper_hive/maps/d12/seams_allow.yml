@@ -1,0 +1,54 @@
+# Seams D12 keeps on purpose (tests/seams_blv.py; lane V-D2). Each is a block or a slanted face, not a wall run.
+- room: room:court
+  texture: hh_chitpan
+  check: ends
+  why: the three horn thrones' stepped seats and backs (furniture blocks 192-320 wide), the dais flight's cheeks,
+    the vault's leaning sides (hipped, 2688 long) and the membrane oculus's twelve sides (a 12-gon, sides of 207)
+- room: room:court
+  texture: hh_horn
+  check: ends
+  why: the reveal of the Great Doors' 512-high opening, laid by courses up the jamb
+- room: room:xith
+  texture: hh_horn
+  check: ends
+  why: the eight horn ribs radiating round the oculus (bars 40 wide, cut at their slanted ends)
+- room: room:xith
+  texture: hh_chitpan
+  check: ends
+  why: the oculus's eight sides (an octagon of radius 400) and the scorched target blocks
+- room: room:mraal_pit
+  texture: hh_chitpan
+  check: ends
+  why: the two flights' stepped side faces (each step a course of its own)
+- room: room:banquet
+  texture: hh_chitpan
+  check: ends
+  why: the rib vault's two leaning sides (hipped ceiling, 1184 along the slope)
+- room: room:guard_hall
+  texture: hh_chitpan
+  check: ends
+  why: the rib vault's two leaning sides (hipped ceiling, 1184 along the slope)
+- room: room:petitions
+  texture: hh_chitpan
+  check: ends
+  why: the rib vault's two leaning sides (hipped ceiling)
+- room: room:seneschal
+  texture: hh_chitpan
+  check: ends
+  why: the Seneschal's desk (a block 300 long)
+- room: room:chamberlain
+  texture: hh_chitpan
+  check: ends
+  why: the Chamberlain's desk (a block 300 long)
+- room: room:ssekh_stair
+  texture: hh_chitpan
+  check: ends
+  why: the stair's riser faces at the side walls (each step a course of its own)
+- room: room:xith_stair
+  texture: hh_chitpan
+  check: ends
+  why: the stair's riser faces at the side walls (each step a course of its own)
+- room: room:crown_vault
+  texture: hh_chitpan
+  check: ends
+  why: the wall over the Crown Vault's secret leaf (a 192-wide doorway in a 1024 wall, centred on the treasury's axis)

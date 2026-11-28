@@ -1,0 +1,117 @@
+format: 0
+sectors:
+  room:cooling: 1
+  room:crucible: 2
+  room:hoard: 3
+  room:mouth: 4
+  room:niche_e: 12
+  room:niche_ne: 5
+  room:niche_nw: 6
+  room:niche_se: 7
+  room:niche_sw: 13
+  room:pen_niche_180: 14
+  room:pen_niche_210: 15
+  room:pen_niche_270: 16
+  room:pen_niche_90: 17
+  room:pens: 8
+  room:ramp: 9
+  room:shelf_240: 18
+  room:shelf_300: 19
+  room:slag: 20
+  room:span: 10
+  room:warren: 11
+events:
+  evt:arrive: 1
+  evt:cask_might: 17
+  evt:cask_speed: 18
+  evt:chest_hoard: 12
+  evt:chest_island: 13
+  evt:chest_niche: 14
+  evt:chest_pens: 15
+  evt:chest_slag: 19
+  evt:enter_crucible: 2
+  evt:exit: 3
+  evt:hoard_door: 4
+  evt:leave_crucible: 16
+  evt:mother_dead: 5
+  evt:slag_door: 20
+  evt:vent_n_broken: 6
+  evt:vent_n_spawn: 7
+  evt:vent_se_broken: 8
+  evt:vent_se_spawn: 9
+  evt:vent_sw_broken: 10
+  evt:vent_sw_spawn: 11
+doors:
+  door:hoard: 1
+  door:slag: 2
+containers:
+  chest:hoard: 0
+  chest:island: 1
+  chest:niche: 2
+  chest:pens: 3
+  chest:slag: 4
+cogs:
+  deco:vent_n: 7
+  deco:vent_se: 8
+  deco:vent_sw: 9
+  platform:vent_n: 1
+  platform:vent_se: 2
+  platform:vent_sw: 3
+map_vars:
+  in_crucible: 1
+  once.arrive: 0
+  once.mother_dead: 2
+lights:
+  light:cooling: 1
+  light:crucible: 2
+  light:flue: 8
+  light:shelf_240: 9
+  light:shelf_300: 10
+  light:span_n: 3
+  light:span_s: 4
+  light:vent_n: 5
+  light:vent_se: 6
+  light:vent_sw: 7
+sounds:
+  sound:crucible: 1
+decorations:
+  chest:hoard: 31
+  chest:island: 32
+  chest:niche: 33
+  chest:pens: 34
+  chest:slag: 35
+  deco:bowl0: 0
+  deco:bowl1: 1
+  deco:bowl2: 2
+  deco:bowl3: 3
+  deco:spent_n: 4
+  deco:spent_se: 5
+  deco:spent_sw: 6
+  deco:vent_n: 7
+  deco:vent_se: 8
+  deco:vent_sw: 9
+  deco:x_cask_might: 10
+  deco:x_cask_speed: 11
+  deco:x_fire_hoard: 12
+  deco:x_fire_mouth_e: 13
+  deco:x_fire_mouth_w: 14
+  deco:x_fire_pens: 15
+  deco:x_fire_ramp_e: 16
+  deco:x_fire_ramp_w: 17
+  deco:x_fire_reliquary_n: 18
+  deco:x_fire_reliquary_s: 19
+  deco:x_fire_round_n: 20
+  deco:x_fire_round_s: 21
+  deco:x_fire_slag: 22
+  deco:x_fire_vent_n_w: 23
+  deco:x_fire_warren_e: 24
+  deco:x_fire_warren_se: 25
+  deco:x_fire_warren_sw: 26
+  deco:x_fire_warren_w: 27
+  deco:x_scoria_cool: 28
+  deco:x_scoria_span_e: 29
+  deco:x_scoria_span_w: 30
+destructibles:
+  destructible:vent_n: 1
+  destructible:vent_se: 2
+  destructible:vent_sw: 3

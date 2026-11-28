@@ -1,0 +1,6 @@
+Wind carrying coarse grit across a vast dry volcanic ash plain. A distant low rolling volcanic rumble rises and subsides under the breath of the wind. Wide open air, sparse, very far away. Continuous seamless environment loop. No music, no voices.
+
+kind: sfx
+duration: 15
+loop: true
+variants: 1

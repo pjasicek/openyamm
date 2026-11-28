@@ -1,0 +1,138 @@
+format: 0
+spaces:
+  - id: room:approach_s
+    name: South Throne Iris
+  - id: room:approach_w
+    name: West Throne Iris
+  - id: room:arming
+    name: Arming Bay
+  - id: room:artery_ne
+    name: "North Artery, east"
+  - id: room:artery_nw
+    name: "North Artery, west"
+  - id: room:artery_se
+    name: "South Artery, east"
+  - id: room:artery_sw
+    name: "South Artery, west"
+  - id: room:atrium
+    name: The Reactor Heart
+  - id: room:ballast
+    name: Ballast Gut
+  - id: room:ballast_cache
+    name: Ballast Cache
+  - id: room:bladder
+    name: The Ichor Bladder
+  - id: room:bow
+    name: Bow Hall
+  - id: room:breach
+    name: The Shell Breach
+  - id: room:brood_pit
+    name: Brood Pit
+  - id: room:cells
+    name: Brood-Keeper's Cell
+  - id: room:conduit_n
+    name: Conduit Root I
+  - id: room:conduit_s
+    name: Conduit Root II
+  - id: room:crack
+    name: The Shell Crack
+  - id: room:descent
+    name: The Descent
+  - id: room:descent_mouth
+    name: Descent Mouth
+  - id: room:font
+    name: The Feeding Font
+  - id: room:forge
+    name: The Bio-forge
+  - id: room:gal_e1
+    name: East Gallery
+  - id: room:gal_e2
+    name: East Pump Gallery
+  - id: room:gal_n1
+    name: North Gallery
+  - id: room:gal_n2
+    name: North Pump Gallery
+  - id: room:gal_s1
+    name: South Gallery
+  - id: room:gal_s2
+    name: South Pump Gallery
+  - id: room:gal_w1
+    name: West Gallery
+  - id: room:gal_w2
+    name: West Pump Gallery
+  - id: room:gland_ne
+    name: Digestion Sac
+  - id: room:gut_stair
+    name: Gut Stair
+  - id: room:hierarch_cache
+    name: Hierarch's Cache
+  - id: room:incubator
+    name: Incubator Hold (Conduit Root IV)
+  - id: room:keel_e
+    name: "South Keel, east"
+  - id: room:keel_mid
+    name: West Keel
+  - id: room:keel_n
+    name: Nerve Keel
+  - id: room:keel_stair
+    name: Keel Stair
+  - id: room:keel_w
+    name: "South Keel, west"
+  - id: room:lift
+    name: Sinew Lift
+  - id: room:marrow_sac
+    name: Marrow Sac
+  - id: room:nav
+    name: Navigator's Eye
+  - id: room:nursery
+    name: Nursery Vats
+  - id: room:press
+    name: Bile Press
+  - id: room:pumps_e
+    name: East Ichor Pumps
+  - id: room:pumps_w
+    name: West Ichor Pumps
+  - id: room:reactor_root
+    name: Reactor Root
+  - id: room:regalia
+    name: Regalia Vault
+  - id: room:shed_store
+    name: Shed Skin Store
+  - id: room:sinew_stair
+    name: Sinew Stair
+  - id: room:spawning
+    name: Spawning Vats
+  - id: room:spine_e
+    name: East Spine
+  - id: room:spine_w
+    name: West Spine
+  - id: room:spore_hold
+    name: Spore Hold (Conduit Root III)
+  - id: room:stern
+    name: Stern Engine Hall
+  - id: room:trophy
+    name: Trophy Hold
+  - id: room:trophy_vault
+    name: Trophy Vault
+  - id: room:vent_n
+    name: North Vent Hall
+  - id: room:vent_s
+    name: South Vent Hall
+  - id: room:walk_ne
+    name: "North Hull Walk, east"
+  - id: room:walk_nw
+    name: "North Hull Walk, west"
+  - id: room:walk_se
+    name: "South Hull Walk, east"
+  - id: room:walk_sw
+    name: "South Hull Walk, west"
+  - id: room:warrens_n
+    name: Crew Warrens
+  - id: room:warrens_s
+    name: Lancer Barracks
+entrances:
+  - id: entrance:from_d14
+    space: room:descent_mouth
+    kind: arrival
+    facing: w
+    how: Up the Brood Throne's funnel from D14's Reactor Breach.

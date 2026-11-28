@@ -1,0 +1,500 @@
+format: 0
+start:
+  room: room:lips
+  offset: [0, -150]
+  facing: n
+doors:
+  - id: door:air_sac
+    opening: open:lung_air_sac
+    surface: {texture: hh_chitpan, size: [256, 256], offset: [128, 224], anchor: world}
+    secret: true
+    tile: true
+  - id: door:divert
+    opening: open:coil_divert
+    surface: {texture: hh_chitpan, size: [256, 256]}
+    secret: true
+    tile: true
+  - id: door:esophagus
+    opening: open:pharynx_esophagus
+    kind: slide_up
+    leaves: 2
+    speed: 160
+    surface: {texture: hh_iris, size: [256, 256], fit: true}
+  - id: door:nerve_e
+    opening: open:nerve_e_stomach
+    kind: slide_up
+    leaves: 2
+    surface: {texture: hh_iris, size: [256, 256], fit: true}
+  - id: door:nerve_w
+    opening: open:nerve_w_stomach
+    kind: slide_up
+    leaves: 2
+    surface: {texture: hh_iris, size: [256, 256], fit: true}
+  - id: door:pylorus
+    opening: open:stomach_pylorus
+    kind: slide_up
+    leaves: 2
+    speed: 96
+    surface: {texture: hh_iris, size: [256, 256], fit: true}
+plates:
+  - id: plate:cardia
+    room: room:cardia
+    outline: [[-96, 4730], [96, 4730], [96, 4840], [-96, 4840]]
+  - id: plate:gland_n
+    room: room:gland
+    outline: [[2960, 3986], [3088, 3986], [3088, 4048], [2960, 4048]]
+  - id: plate:gland_s
+    room: room:gland
+    outline: [[1936, 2096], [2064, 2096], [2064, 2158], [1936, 2158]]
+  - id: plate:landing
+    room: room:stomach
+    outline: [[-240, 5520], [240, 5520], [240, 5760], [-240, 5760]]
+  - id: plate:ne_out
+    room: room:stomach
+    outline: [[448, 7002], [576, 7002], [576, 7064], [448, 7064]]
+  - id: plate:nw_out
+    room: room:stomach
+    outline: [[-576, 7002], [-448, 7002], [-448, 7064], [-576, 7064]]
+  - id: plate:se_out
+    room: room:stomach
+    outline: [[448, 6036], [576, 6036], [576, 6098], [448, 6098]]
+  - id: plate:spit_vent
+    room: room:hoard
+    outline: [[-1728, 8256], [-1472, 8256], [-1472, 8448], [-1728, 8448]]
+  - id: plate:sw_out
+    room: room:stomach
+    outline: [[-576, 6036], [-448, 6036], [-448, 6098], [-576, 6098]]
+lights:
+  - id: light:air_sac
+    room: room:air_sac
+    at: [-3728, 2848]
+    height: 200
+    radius: 450
+    color: [255, 150, 150]
+  - id: light:bile_e
+    room: room:stomach
+    at: [512, 6550]
+    height: 30
+    radius: 760
+    color: [255, 235, 60]
+    pulse: {intensity: [0.6, 1], frequency: 0.23}
+  - id: light:bile_se
+    room: room:stomach
+    at: [888, 5732]
+    height: 30
+    radius: 760
+    color: [255, 235, 60]
+    pulse: {intensity: [0.6, 1], frequency: 0.29000000000000004}
+  - id: light:bile_sw
+    room: room:stomach
+    at: [-888, 5732]
+    height: 30
+    radius: 760
+    color: [255, 235, 60]
+    pulse: {intensity: [0.6, 1], frequency: 0.26}
+  - id: light:bile_w
+    room: room:stomach
+    at: [-512, 6550]
+    height: 30
+    radius: 760
+    color: [255, 235, 60]
+    pulse: {intensity: [0.6, 1], frequency: 0.2}
+  - id: light:black_pool
+    room: room:gall
+    at: [2640, 7344]
+    height: 40
+    radius: 1100
+    color: [120, 200, 60]
+    pulse: {intensity: [0.6, 1], frequency: 0.15}
+  - id: light:cardia
+    room: room:cardia
+    at: [0, 5076]
+    height: 250
+    radius: 450
+    color: [255, 120, 110]
+  - id: light:coil_a
+    room: room:coil
+    at: [640, 8900]
+    height: 200
+    radius: 500
+    color: [255, 150, 150]
+  - id: light:coil_b
+    room: room:coil
+    at: [-600, 9216]
+    height: 200
+    radius: 500
+    color: [255, 150, 150]
+  - id: light:divert
+    room: room:divert
+    at: [-800, 9616]
+    height: 200
+    radius: 400
+    color: [255, 150, 150]
+  - id: light:esophagus_n
+    room: room:esophagus
+    at: [0, 4300]
+    height: 40
+    radius: 420
+    color: [200, 230, 60]
+  - id: light:esophagus_s
+    room: room:esophagus
+    at: [0, 3500]
+    height: 40
+    radius: 420
+    color: [200, 230, 60]
+  - id: light:ganglion_e
+    room: room:node_e
+    at: [2636, 6100]
+    height: 300
+    radius: 700
+    color: [190, 80, 255]
+    pulse: {intensity: [0.4, 1], frequency: 1.2}
+  - id: light:ganglion_ne
+    room: room:gall_node
+    at: [2640, 8288]
+    height: 300
+    radius: 700
+    color: [190, 80, 255]
+    pulse: {intensity: [0.4, 1], frequency: 1.2}
+  - id: light:ganglion_nw
+    room: room:liver_node
+    at: [-2640, 8288]
+    height: 300
+    radius: 700
+    color: [190, 80, 255]
+    pulse: {intensity: [0.4, 1], frequency: 1.2}
+  - id: light:ganglion_w
+    room: room:node_w
+    at: [-2636, 6100]
+    height: 300
+    radius: 700
+    color: [190, 80, 255]
+    pulse: {intensity: [0.4, 1], frequency: 1.2}
+  - id: light:gland_n
+    room: room:gland
+    at: [2512, 3600]
+    height: 20
+    radius: 500
+    color: [170, 255, 90]
+    pulse: {intensity: [0.6, 1], frequency: 0.2}
+  - id: light:gland_s
+    room: room:gland
+    at: [2512, 2500]
+    height: 20
+    radius: 500
+    color: [170, 255, 90]
+    pulse: {intensity: [0.6, 1], frequency: 0.23}
+  - id: light:liver_pool
+    room: room:liver
+    at: [-2650, 7350]
+    height: 48
+    radius: 900
+    color: [235, 70, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.18}
+  - id: light:lung_sac
+    room: room:lung
+    at: [-2500, 2100]
+    height: 300
+    radius: 700
+    color: [255, 150, 150]
+  - id: light:lung_sac2
+    room: room:lung
+    at: [-2400, 4000]
+    height: 300
+    radius: 700
+    color: [255, 150, 150]
+  - id: light:maw
+    room: room:stomach
+    at: [0, 7400]
+    height: 200
+    radius: 650
+    color: [210, 36, 26]
+    pulse: {intensity: [0.5, 1], frequency: 0.3}
+  - id: light:sal_duct
+    room: room:sal_duct
+    at: [1140, 2442]
+    height: 200
+    radius: 450
+    color: [200, 230, 60]
+  - id: light:shaft
+    room: room:shaft
+    at: [0, 5300]
+    height: 200
+    radius: 500
+    color: [255, 120, 110]
+  - id: light:windpipe
+    room: room:windpipe
+    at: [-1140, 2442]
+    height: 200
+    radius: 450
+    color: [255, 130, 120]
+chests:
+  - id: chest:air_sac
+    room: room:air_sac
+    at: [-3900, 2700]
+    decoration: hh_hoard_gizzard
+    facing: 0
+    treasure_level: 6
+    random_items: 3
+    gold: 3000
+  - id: chest:divert
+    room: room:divert
+    at: [-600, 9760]
+    decoration: hh_hoard_gizzard
+    facing: 270
+    treasure_level: 6
+    random_items: 3
+  - id: chest:gall
+    room: room:gall
+    at: [3360, 6800]
+    decoration: hh_hoard_gizzard
+    facing: 180
+    treasure_level: 6
+    random_items: 3
+  - id: chest:gland
+    room: room:gland
+    at: [2560, 2960]
+    decoration: hh_hoard_gizzard
+    facing: 180
+    treasure_level: 6
+    random_items: 2
+  - id: chest:hoard
+    room: room:hoard
+    at: [-1900, 8660]
+    decoration: hh_war_coffer
+    facing: 0
+    treasure_level: 6
+    random_items: 4
+    gold: 8000
+  - id: chest:hoard_cage
+    room: room:hoard
+    at: [-1300, 8250]
+    decoration: hh_spoils_cage
+    facing: 90
+    treasure_level: 6
+    random_items: 3
+  - id: chest:liver
+    room: room:liver
+    at: [-3360, 6800]
+    decoration: hh_hoard_gizzard
+    facing: 0
+    treasure_level: 6
+    random_items: 3
+  - id: chest:lung
+    room: room:lung
+    at: [-3200, 2100]
+    decoration: hh_hoard_gizzard
+    facing: 0
+    treasure_level: 5
+    random_items: 2
+spawns:
+  - id: spawn:bronchus
+    room: room:bronchus
+    offset: [0, -300]
+    slot: 1
+  - id: spawn:coil
+    room: room:coil
+    at: [640, 8800]
+    slot: 2
+  - id: spawn:esophagus
+    room: room:esophagus
+    offset: [0, -200]
+    slot: 1
+  - id: spawn:gall_bloat
+    room: room:gall
+    at: [2200, 7100]
+    slot: 3
+  - id: spawn:gland_rim_n
+    room: room:gland
+    at: [2500, 4100]
+    slot: 2
+  - id: spawn:gland_rim_s
+    room: room:gland
+    at: [2500, 2040]
+    slot: 2
+  - id: spawn:liver_bloat
+    room: room:liver
+    at: [-2900, 7300]
+    slot: 3
+  - id: spawn:liver_crawl
+    room: room:liver
+    at: [-2300, 7600]
+    slot: 2
+  - id: spawn:lung_bloat
+    room: room:lung
+    at: [-2500, 2900]
+    slot: 3
+  - id: spawn:lung_bloat2
+    room: room:lung
+    at: [-2300, 3400]
+    slot: 3
+  - id: spawn:lung_brood
+    room: room:lung
+    at: [-1900, 3100]
+    slot: 1
+  - id: spawn:node_e
+    room: room:node_e
+    offset: [0, -300]
+    slot: 2
+  - id: spawn:node_w
+    room: room:node_w
+    offset: [0, -300]
+    slot: 1
+  - id: spawn:pharynx
+    room: room:pharynx
+    offset: [-250, 0]
+    slot: 1
+  - id: spawn:sal_duct
+    room: room:sal_duct
+    offset: [0, 0]
+    slot: 2
+  - id: spawn:windpipe
+    room: room:windpipe
+    offset: [0, 0]
+    slot: 2
+monsters:
+  - id: monster:ganglion_e
+    room: room:node_e
+    monster: HH Ganglion A
+    at: [2636, 6100]
+    hostile: true
+    group: 63
+  - id: monster:ganglion_ne
+    room: room:gall_node
+    monster: HH Ganglion A
+    at: [2640, 8288]
+    hostile: true
+    group: 64
+  - id: monster:ganglion_nw
+    room: room:liver_node
+    monster: HH Ganglion A
+    at: [-2640, 8288]
+    hostile: true
+    group: 62
+  - id: monster:ganglion_w
+    room: room:node_w
+    monster: HH Ganglion A
+    at: [-2636, 6100]
+    hostile: true
+    group: 61
+  - id: monster:lips_e
+    room: room:lips
+    monster: HH Kreegan C
+    at: [300, 80]
+    facing: s
+    hostile: true
+    group: 50
+    leash: 600
+  - id: monster:lips_w
+    room: room:lips
+    monster: HH Kreegan C
+    at: [-300, 80]
+    facing: s
+    hostile: true
+    group: 50
+    leash: 600
+  - id: monster:maw
+    room: room:stomach
+    monster: HH Gullet Maw
+    at: [0, 7560]
+    facing: s
+    hostile: true
+    group: 60
+    name: The Gullet Maw
+    immobile: true
+    carries: 11406
+  - id: monster:pharynx
+    room: room:pharynx
+    monster: HH Kreegan C
+    at: [0, 2700]
+    facing: s
+    hostile: true
+    group: 51
+decorations:
+  - id: deco:black_pool
+    room: room:gall
+    decoration: hh_ichor_pool
+    at: [3180, 7560]
+  - id: deco:cask_air_sac
+    room: room:air_sac
+    decoration: hh_ichor_cask_luck
+    at: [-3900, 3040]
+  - id: deco:cask_divert
+    room: room:divert
+    decoration: hh_ichor_cask_speed
+    at: [-1000, 9760]
+  - id: deco:cask_gland
+    room: room:gland
+    decoration: hh_ichor_cask_accuracy
+    at: [2600, 3100]
+  - id: deco:cask_liver
+    room: room:liver
+    decoration: hh_ichor_cask_might
+    at: [-3360, 7900]
+  - id: deco:fire_exit_e
+    room: room:lips
+    decoration: hh_horn_fire_bowl
+    at: [400, -260]
+  - id: deco:fire_exit_w
+    room: room:lips
+    decoration: hh_horn_fire_bowl
+    at: [-400, -260]
+  - id: deco:fire_gall
+    room: room:gall
+    decoration: hh_horn_fire_bowl
+    at: [3300, 7880]
+  - id: deco:fire_hoard
+    room: room:hoard
+    decoration: hh_horn_fire_bowl
+    at: [-1250, 8660]
+  - id: deco:fire_hoard2
+    room: room:hoard
+    decoration: hh_horn_fire_bowl
+    at: [-1950, 8220]
+  - id: deco:fire_landing_e
+    room: room:stomach
+    decoration: hh_horn_fire_bowl
+    at: [450, 5620]
+  - id: deco:fire_landing_w
+    room: room:stomach
+    decoration: hh_horn_fire_bowl
+    at: [-450, 5620]
+  - id: deco:fire_ledge_e
+    room: room:stomach
+    decoration: hh_horn_fire_bowl
+    at: [700, 7400]
+  - id: deco:fire_ledge_w
+    room: room:stomach
+    decoration: hh_horn_fire_bowl
+    at: [-700, 7400]
+  - id: deco:fire_lips_e
+    room: room:lips
+    decoration: hh_horn_fire_bowl
+    at: [480, 300]
+  - id: deco:fire_lips_w
+    room: room:lips
+    decoration: hh_horn_fire_bowl
+    at: [-480, 300]
+  - id: deco:fire_liver
+    room: room:liver
+    decoration: hh_horn_fire_bowl
+    at: [-2000, 7880]
+  - id: deco:fire_liver2
+    room: room:liver
+    decoration: hh_horn_fire_bowl
+    at: [-3300, 7200]
+  - id: deco:fire_pharynx_e
+    room: room:pharynx
+    decoration: hh_horn_fire_bowl
+    at: [420, 2700]
+  - id: deco:fire_pharynx_w
+    room: room:pharynx
+    decoration: hh_horn_fire_bowl
+    at: [-420, 2700]
+exits:
+  - id: exit:door
+    room: room:lips
+    wall: south
+    size: [256, 256]
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+    to: exit:kreegfall

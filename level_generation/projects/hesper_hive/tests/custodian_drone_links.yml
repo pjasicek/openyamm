@@ -1,0 +1,42 @@
+id: hesper_hive.custodian_drone_links
+title: The Grafted Custodian draws its shield from the two bridge drones
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow: {start_map: hh_d03.blv}
+  - setup_shortcut: {kind: immortal}
+  - set_pose: {map: hh_d03.blv, x: 0, y: 2940, z: 0, yaw: 1.570796, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_visible: {actor_index: 0, shield_fraction: [1, 1]}}
+  - damage_actor: {actor_index: 0, tier: classic_blaster, amount: 1250}
+  - assert: {actor_visible: {actor_index: 0, shield_fraction: [0.49, 0.51]}}
+  - advance_runtime: {seconds: 7}
+  - assert: {actor_visible: {actor_index: 0, shield_fraction: [1, 1]}}
+  # An unrelated drone can neither break the shield on death nor power it while alive.
+  - spawn_actor: {monster_id: 10050, x: 120, y: 3300, z: 24, group: 42, count: 2}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {actor_visible: {actor_index: last, monster_id: 10050, dead: false}}
+  - damage_actor: {actor_index: last, amount: 100000}
+  - advance_runtime: {seconds: 3}
+  - assert: {actor_visible: {actor_index: 0, shield_fraction: [1, 1]}}
+  - damage_actor: {actor_index: 1, amount: 100000}
+  - advance_runtime: {seconds: 3}
+  - assert: {actor_visible: {actor_index: 1, dead: true}}
+  - assert: {actor_visible: {actor_index: 2, dead: false}}
+  - assert: {actor_visible: {actor_index: 0, shield_raised: false, shield_fraction: [0, 0]}}
+  - advance_runtime: {seconds: 7}
+  - assert: {actor_visible: {actor_index: 0, shield_fraction: [1, 1]}}
+  - damage_actor: {actor_index: 2, amount: 100000}
+  - advance_runtime: {seconds: 15}
+  - assert: {actor_visible: {actor_index: 2, dead: true}}
+  - assert:
+      actor_visible: {actor_index: 0, dead: false, shield_raised: false, shield_fraction: [0, 0]}
+      actor_count: {monster_id: 10050, near: [0, 3334, 1400], min: 1}
+  - save_game: {name: hh_custodian_without_drones, path: saves/hh_custodian_without_drones.oysav}
+  - load_game: {path: saves/hh_custodian_without_drones.oysav}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: 0, dead: false, shield_raised: false, shield_fraction: [0, 0]}}
+  - advance_runtime: {seconds: 15}
+  - assert:
+      actor_visible: {actor_index: 0, dead: false, shield_raised: false, shield_fraction: [0, 0]}
+      actor_count: {monster_id: 10050, near: [0, 3334, 1400], min: 1}

@@ -1,0 +1,31 @@
+# Run against output/hesper_hive/root. HUD coordinates are native 640 x 480.
+id: hesper.web_of_worlds
+title: "Town Portal opens the Web after the campaign and takes the party to Hesper and home"
+world: mm6
+mode: faithful
+tags: [hesper, travel]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        members:
+          - {name: Miranda, class: "Master Wizard", level: 60, skills: [{name: WaterMagic, level: 12, mastery: 4}], spells: [31], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, spell_points: 100}
+  - assert: {member_points: {member_index: 0, spell_points_min: 100, spell_points_max: 100}}
+  - console: {line: "townportal", expect_contains: "Web of Worlds locked"}
+  - console: {line: "townportal web", expect_refusal: "locked"}
+  - console: {line: "qbit set 784"}
+  - console: {line: "townportal cast"}
+  - play_lua: {source: "hud_click(581, 19); hud_click(473, 411)"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  # Since the two-map layout (H-32) the Web lands on Kreegfall's Gate Mesa (continent 8's arrival point).
+  - assert: {map: hh_kreegfall.odm, qbit_set: [120061], member_points: {member_index: 0, spell_points_min: 80, spell_points_max: 80}}
+  # Recover with no hostile near (a caster on the mesa could drain the party's spell pool).
+  - clear_hostiles: {radius: 8000, min: 0}
+  - advance_runtime: {seconds: 5}
+  - assert: {member_points: {member_index: 0, spell_points_min: 80, spell_points_max: 80}, recovering_members: 0}
+  - console: {line: "townportal cast"}
+  - play_lua: {source: "hud_click(130, 280); hud_click(520, 365)"}
+  - advance_runtime: {seconds: 1, follow_map_move: true}
+  - assert: {map: oute3.odm, member_points: {member_index: 0, spell_points_min: 60, spell_points_max: 60}}

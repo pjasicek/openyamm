@@ -1,0 +1,6 @@
+A slow wet pulse through a fleshy cable and a low electric hum. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.6
+loop: false
+variants: 1

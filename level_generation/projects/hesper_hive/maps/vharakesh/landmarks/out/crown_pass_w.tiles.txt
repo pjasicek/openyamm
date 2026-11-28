@@ -1,0 +1,2 @@
+crown_pass_w.glb: {'tiled_rect': 26, 'tiled_free': 48, 'pictures': 0}
+partial tiles / cut pictures: 0

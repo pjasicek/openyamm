@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#191516">
+<title>Loot chests · Hesper</title>
+<style>
+@font-face{font-family:Fondamento;src:url("@@FONT@@") format("truetype");font-display:swap}
+:root{color-scheme:dark;--ink:#f4e7d9;--soft:#cbb8ac;--edge:#504248;--accent:#e9ba87;--serif:Fondamento,Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#191516;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:84rem;margin:auto;padding:1.7rem clamp(1.05rem,4vw,4.4rem) 3rem}
+header,.controls,.row,footer,.selector{display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:wrap}
+header,footer{justify-content:space-between}header{border-bottom:1px solid var(--edge);padding-bottom:.8rem;color:var(--soft)}
+header strong{font:1.45rem var(--serif);color:var(--accent)}header a,footer a,a{color:var(--accent);text-underline-offset:.23em}
+h1,h2{font-family:var(--serif);font-weight:normal;line-height:1.08;margin:0}h1{font-size:clamp(2.8rem,5.5vw,4.9rem);margin:1.9rem 0 .45rem;letter-spacing:-.04em}h2{font-size:clamp(1.85rem,3vw,2.65rem)}
+p{margin:0}.intro{color:var(--soft);margin-bottom:1.1rem}
+button,select{font:inherit;min-height:2.55rem;border-radius:.23rem;border:1px solid #6a5660;color:var(--ink);background:#292225;padding:.3rem .78rem;cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}button[aria-pressed="true"]{background:#dfb587;color:#241b17;border-color:#dfb587}
+:focus-visible{outline:3px solid #ffd19c;outline-offset:3px}.selector{gap:.45rem;margin-bottom:1rem}
+.study{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(16rem,1fr);gap:clamp(1rem,2.8vw,2.6rem);align-items:center}
+#stage{position:relative;background:radial-gradient(ellipse at 50% 75%,#36282b,#151216 75%);border:1px solid var(--edge);aspect-ratio:1.65;overflow:hidden}
+#stage img,#stage canvas{width:100%;height:100%;display:block}#stage img{object-fit:cover}#stage canvas{touch-action:none}
+#stage [hidden]{display:none}#status{position:absolute;inset:auto 0 0;padding:.4rem .7rem;color:white;background:#201a1cdd;margin:0}#status:empty{display:none}
+.controls{margin-top:.62rem;gap:.42rem}.controls button:last-child{margin-left:auto}
+.hint,footer{color:var(--soft);font-size:.89rem}.hint{margin-top:.48rem}
+.notes p{margin-top:.65rem}.notes dl{display:grid;gap:.55rem;margin:1.1rem 0 0;border-top:1px solid var(--edge);padding-top:.8rem}
+dt{font-size:.87rem;color:var(--accent);font-weight:600}dd{margin:0;color:var(--soft)}
+#game{margin-top:2rem;border-top:1px solid var(--edge);padding-top:1.3rem}.row{justify-content:space-between;align-items:end;margin-bottom:.75rem}
+.row label{display:grid;gap:.2rem;font-size:.88rem;color:var(--soft)}.row select{max-width:100%;font-size:.96rem}.row .controls{margin:0;gap:.65rem}
+#core-compare{display:flex;align-items:center;gap:.4rem;align-self:end;min-height:2.55rem;cursor:pointer}#core-compare[hidden]{display:none}#core-light{accent-color:var(--accent)}
+details{margin-top:1.15rem}summary{width:fit-content;color:var(--accent);cursor:pointer}details p{max-width:74ch;margin-top:.55rem;color:var(--soft)}#concept{display:block;max-width:100%;height:auto;margin:.6rem auto 0}
+.photo{display:block;border:1px solid var(--edge);background:#211d20}.photo img{width:100%;height:auto;display:block}
+footer{border-top:1px solid var(--edge);margin-top:1.2rem;padding-top:.85rem}
+@media(max-width:760px){.study{grid-template-columns:1fr;gap:1.1rem}.row{align-items:start;flex-direction:column}.notes dl{grid-template-columns:1fr 1fr}.photo img{min-height:1px}#stage{aspect-ratio:1.28}}
+</style>
+</head>
+<body><main>
+<header><span><strong>Hesper</strong> &nbsp;/&nbsp; Model review</span><a href="#game">In-game photographs</a></header>
+<h1>Hive loot chests</h1>
+<p class="intro">Inspect the two finished models, open their lids, and compare them with the chests they replaced.</p>
+<nav class="selector" aria-label="Chest design">
+  <button data-design="spoils" aria-pressed="true">Spoils Cage</button>
+  <button data-design="breach" aria-pressed="false">Breach Cache</button>
+</nav>
+<section class="study" aria-labelledby="title">
+  <div>
+    <div id="stage"><img id="poster" alt="Loading the chest"><canvas id="model" hidden tabindex="0" aria-label="3D chest. Use the arrow keys to orbit and plus or minus to zoom."></canvas><p role="status" id="status">Loading the 3D model…</p></div>
+    <div class="controls" aria-label="Model controls">
+      <button data-pose="0" aria-pressed="true">Closed</button><button data-pose="1" id="opened" aria-pressed="false">Open</button><button id="model-core" aria-pressed="true" hidden>Amber core light</button><button id="reset">Reset view</button>
+    </div>
+    <p class="hint">Drag to rotate. Scroll or pinch to zoom.</p>
+  </div>
+  <div class="notes"><h2 id="title">Spoils Cage</h2><p id="description"></p><p id="material"></p>
+    <dl><div><dt>Locations</dt><dd id="placement"></dd></div><div><dt>Final 2K atlas coverage</dt><dd id="coverage"></dd></div><div><dt>Triangles by level of detail</dt><dd id="triangles"></dd></div></dl>
+  </div>
+</section>
+<details><summary>Placement and loot checks</summary><p id="inspection"></p>
+  <p>The party opened all 23 chests using Interact. Both models retained their emptied inventories after saving and reloading.</p>
+  <p>Saves from the earlier layout keep party inventory, gold and quest progress. Each previously visited Hesper map resets its local state the first time you enter it, including its chest contents.</p>
+  <p>Meshy produced four meshes and four 4K PBR paints on locked PartUV layouts packed with Sparrow. The fitted game parts use 2K colour textures. Total Meshy spend was 60 credits.</p>
+</details>
+<details><summary>Selected concept artwork</summary><img id="concept" width="960" height="640" alt=""></details>
+<section id="game" aria-labelledby="game-title"><div class="row">
+  <h2 id="game-title">In game</h2>
+  <div class="controls"><label>Location<select id="location"></select></label>
+  <label>View<select id="photo-state"><option value="closed">Closed</option><option value="open">Open</option><option value="before">Previous chest</option></select></label>
+  <label id="core-compare" hidden><input id="core-light" type="checkbox" checked aria-controls="photo">Amber core light</label></div>
+</div><a class="photo" id="photo-link" download="hesper-chest.webp" aria-label="Download this game capture"><img id="photo" alt="" width="1600" height="900"></a>
+</section>
+<footer><span>The game photographs use a fixed camera and hold the lid at the end of its clip.</span><a href="licenses.txt">Credits and licenses</a></footer>
+</main>
+<script id="chest-data" type="application/json">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body></html>

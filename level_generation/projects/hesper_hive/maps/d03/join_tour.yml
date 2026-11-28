@@ -1,0 +1,50 @@
+# Fixed native camera positions for comparing floor, wall, prop and doorway joins.
+exit: true
+settle_seconds: 0.30
+shots:
+  - {name: breach-to-spine, position: [28, -304, 0], yaw: 2.10787, pitch: 0.0}
+  - {name: spine-to-breach, position: [-28, 48, 0], yaw: -1.03373, pitch: 0.0}
+  - {name: hold-to-cryo, position: [-809, 752, 48], yaw: 2.00043, pitch: -0.24304}
+  - {name: cryo-to-hold, position: [-855, 1104, 0], yaw: -1.14116, pitch: 0.0}
+  - {name: junction-to-armoury, position: [-240, 2311, 0], yaw: -2.71196, pitch: 0.0}
+  - {name: armoury-to-junction, position: [-592, 2265, 0], yaw: 0.42964, pitch: 0.0}
+  - {name: junction-to-command, position: [28, 2448, 0], yaw: 2.10787, pitch: 0.0}
+  - {name: command-to-junction, position: [-28, 2800, 0], yaw: -1.03373, pitch: 0.0}
+  - {name: junction-to-medbay, position: [240, 2265, 0], yaw: 0.42964, pitch: 0.0}
+  - {name: medbay-to-junction, position: [592, 2311, 0], yaw: -2.71196, pitch: 0.0}
+  - {name: spine-to-engine, position: [48, 869, 0], yaw: 0.4909, pitch: 0.0}
+  - {name: engine-to-spine, position: [400, 923, 0], yaw: -2.65069, pitch: 0.0}
+  - {name: spine-to-hold, position: [-48, 599, 0], yaw: -2.71196, pitch: 0.0}
+  - {name: hold-to-spine, position: [-400, 553, 0], yaw: 0.42964, pitch: 0.0}
+  - {name: spine-to-junction, position: [28, 1904, 0], yaw: 2.10787, pitch: 0.0}
+  - {name: junction-to-spine, position: [-28, 2256, 0], yaw: -1.03373, pitch: 0.0}
+  - {name: command-hull-rot-0, position: [-198, 3813, 22], yaw: 1.96339, pitch: 0.27301}
+  - {name: command-hull-rot-3, position: [-198, 2855, 22], yaw: -1.96339, pitch: 0.27301}
+  - {name: cryo-hull-rot-0, position: [-868, 1123, 22], yaw: -2.24554, pitch: -0.05594}
+  - {name: cryo-hull-rot-3, position: [-868, 1213, 22], yaw: 2.24554, pitch: -0.05594}
+  - {name: engine-hull-rot-1, position: [1159, 553, 22], yaw: -0.74065, pitch: 0.39422}
+  - {name: engine-hull-rot-3, position: [409, 1239, 22], yaw: 2.40094, pitch: 0.39422}
+  - {name: hold-hull-rot-2, position: [-419, 740, 22], yaw: 0.67474, pitch: -0.05594}
+  - {name: hold-hull-rot-3, position: [-829, 740, 22], yaw: 2.46685, pitch: -0.05594}
+  - {name: junction-hull-rot-1, position: [187, 2233, 22], yaw: -0.66104, pitch: 0.012}
+  - {name: junction-hull-rot-3, position: [64, 2432, 22], yaw: 0.69474, pitch: 0.012}
+  - {name: medbay-hull-rot-0, position: [642, 2251, 22], yaw: -2.69922, pitch: -0.05594}
+  - {name: medbay-hull-rot-3, position: [642, 2325, 22], yaw: 2.69922, pitch: -0.05594}
+  - {name: spine-hull-rot-1, position: [149, 118, 22], yaw: -1.39612, pitch: -0.05594}
+  - {name: spine-hull-rot-2, position: [149, 1802, 22], yaw: 1.39612, pitch: -0.05594}
+  - {name: armoury-rack-11, position: [-784, 2236, 0], yaw: 1.5708, pitch: -0.0051}
+  - {name: armoury-rack-19, position: [-956, 2288, 0], yaw: 3.14159, pitch: -0.0051}
+  - {name: breach-return, position: [-57, -719, 0], yaw: -1.5708, pitch: -0.0734}
+  - {name: engine-grille, position: [700, 430, 0], yaw: -0.63275, pitch: -0.05371}
+  - {name: command-head-rail, position: [0, 3700, 0], yaw: 2.2741, pitch: 0.58346}
+  - {name: armoury-gear-floor, position: [-730, 2390, 0], yaw: -0.46365, pitch: -0.5029}
+  - {name: return-close, position: [-47, -692, 0], yaw: -1.64358, pitch: -0.07221}
+  - {name: return-left, position: [72, -705, 0], yaw: -2.12447, pitch: -0.06544}
+  - {name: return-right, position: [-167, -688, 0], yaw: -1.1627, pitch: -0.06544}
+  - {name: vent-bank, position: [784, 632, 0], yaw: -1.5708, pitch: -0.06041}
+  - {name: grille-inset, position: [950, 600, 0], yaw: -2.35154, pitch: -0.04929}
+  - {name: open-locker-and-fittings, position: [-510, 2270, 0], yaw: 3.10764, pitch: 0.0}
+  - {name: locker-and-south-light, position: [-622, 2390, 0], yaw: -2.72385, pitch: 0.01193}
+  - {name: north-light-and-locker, position: [-625, 2190, 0], yaw: 2.62517, pitch: -0.00823}
+  - {name: south-fixture, position: [-936, 2380, 0], yaw: -1.5708, pitch: -0.00424}
+  - {name: south-fixture-centred, position: [-784, 2380, 0], yaw: -1.5708, pitch: -0.00424}

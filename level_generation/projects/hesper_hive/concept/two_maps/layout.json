@@ -1,0 +1,1185 @@
+{
+ "grid": 160,
+ "walk_cells": [
+  23.5,
+  136.5
+ ],
+ "cell_units": 512,
+ "map": {
+  "id": "kreegfall",
+  "name": "Kreegfall",
+  "stem": "hh_kreegfall.odm",
+  "regions": [
+   {
+    "name": "The Cinder lowlands",
+    "tint": "ash",
+    "poly": [
+     [
+      23.5,
+      136.5
+     ],
+     [
+      23.5,
+      58
+     ],
+     [
+      70,
+      62
+     ],
+     [
+      104,
+      80
+     ],
+     [
+      136.5,
+      96
+     ],
+     [
+      136.5,
+      136.5
+     ]
+    ]
+   },
+   {
+    "name": "The Creepmire",
+    "tint": "creep",
+    "poly": [
+     [
+      23.5,
+      23.5
+     ],
+     [
+      136.5,
+      23.5
+     ],
+     [
+      136.5,
+      96
+     ],
+     [
+      104,
+      80
+     ],
+     [
+      70,
+      62
+     ],
+     [
+      23.5,
+      58
+     ]
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "sea",
+    "The Ember Sea",
+    [
+     [
+      40,
+      128
+     ],
+     [
+      136.5,
+      126
+     ],
+     [
+      136.5,
+      136.5
+     ],
+     [
+      23.5,
+      136.5
+     ],
+     [
+      23.5,
+      134
+     ],
+     [
+      40,
+      132
+     ]
+    ]
+   ],
+   [
+    "cliff",
+    "The Glass Wall",
+    [
+     [
+      23.5,
+      23.5
+     ],
+     [
+      27.5,
+      23.5
+     ],
+     [
+      28,
+      108
+     ],
+     [
+      23.5,
+      110
+     ]
+    ]
+   ],
+   [
+    "cliff",
+    "The Creep Ridge",
+    [
+     [
+      23.5,
+      23.5
+     ],
+     [
+      122,
+      23.5
+     ],
+     [
+      120,
+      27.5
+     ],
+     [
+      27.5,
+      27.5
+     ]
+    ]
+   ],
+   [
+    "rift",
+    "The Rift",
+    [
+     [
+      132.5,
+      40
+     ],
+     [
+      136.5,
+      40
+     ],
+     [
+      136.5,
+      126
+     ],
+     [
+      131,
+      124
+     ]
+    ]
+   ]
+  ],
+  "areas": [
+   [
+    "mesa",
+    "Gate Mesa",
+    [
+     [
+      25,
+      112
+     ],
+     [
+      42,
+      112
+     ],
+     [
+      43,
+      127
+     ],
+     [
+      25,
+      129
+     ]
+    ]
+   ],
+   [
+    "camp",
+    "Ashgate",
+    [
+     [
+      64,
+      84
+     ],
+     [
+      86,
+      83
+     ],
+     [
+      88,
+      104
+     ],
+     [
+      66,
+      105
+     ]
+    ]
+   ],
+   [
+    "glass",
+    "Glassfall",
+    [
+     [
+      28,
+      56
+     ],
+     [
+      50,
+      58
+     ],
+     [
+      50,
+      88
+     ],
+     [
+      28,
+      90
+     ]
+    ]
+   ],
+   [
+    "strike",
+    "Strike Field",
+    [
+     [
+      96,
+      106
+     ],
+     [
+      124,
+      104
+     ],
+     [
+      126,
+      122
+     ],
+     [
+      98,
+      124
+     ]
+    ]
+   ],
+   [
+    "ridge",
+    "Derelict on the Rift",
+    [
+     [
+      112,
+      84
+     ],
+     [
+      131,
+      84
+     ],
+     [
+      131,
+      100
+     ],
+     [
+      112,
+      100
+     ]
+    ]
+   ],
+   [
+    "hall",
+    "Hall of Sins",
+    [
+     [
+      71,
+      58
+     ],
+     [
+      91,
+      58
+     ],
+     [
+      91,
+      75
+     ],
+     [
+      71,
+      75
+     ]
+    ]
+   ],
+   [
+    "rib",
+    "Rib Forest",
+    [
+     [
+      28,
+      28
+     ],
+     [
+      58,
+      28
+     ],
+     [
+      58,
+      46
+     ],
+     [
+      28,
+      50
+     ]
+    ]
+   ],
+   [
+    "clutch",
+    "Clutch Fields",
+    [
+     [
+      102,
+      40
+     ],
+     [
+      130,
+      38
+     ],
+     [
+      130,
+      58
+     ],
+     [
+      104,
+      60
+     ]
+    ]
+   ],
+   [
+    "gapfort",
+    "Gap fort",
+    [
+     [
+      118,
+      26
+     ],
+     [
+      134,
+      26
+     ],
+     [
+      134,
+      40
+     ],
+     [
+      118,
+      40
+     ]
+    ]
+   ]
+  ],
+  "circles": [
+   [
+    "crater",
+    "Fallen Pod",
+    56,
+    108,
+    5.5
+   ]
+  ],
+  "ichor": [
+   [
+    [
+     66,
+     38
+    ],
+    [
+     88,
+     36
+    ],
+    [
+     90,
+     46
+    ],
+    [
+     68,
+     48
+    ]
+   ]
+  ],
+  "fossil": [
+   [
+    62,
+    31
+   ],
+   [
+    80,
+    33
+   ],
+   [
+    98,
+    30
+   ]
+  ],
+  "lava": [
+   [
+    [
+     131,
+     104
+    ],
+    [
+     114,
+     108
+    ],
+    [
+     100,
+     104
+    ],
+    [
+     92,
+     112
+    ],
+    [
+     88,
+     128
+    ]
+   ],
+   [
+    [
+     27.5,
+     52
+    ],
+    [
+     46,
+     53
+    ],
+    [
+     60,
+     49
+    ],
+    [
+     76,
+     52
+    ],
+    [
+     96,
+     53
+    ],
+    [
+     110,
+     60
+    ],
+    [
+     132,
+     66
+    ]
+   ]
+  ],
+  "roads": [
+   [
+    [
+     33,
+     120
+    ],
+    [
+     44,
+     104
+    ],
+    [
+     56,
+     100
+    ],
+    [
+     66,
+     96
+    ]
+   ],
+   [
+    [
+     76,
+     84
+    ],
+    [
+     78,
+     76
+    ]
+   ],
+   [
+    [
+     72,
+     66
+    ],
+    [
+     50,
+     70
+    ],
+    [
+     38,
+     74
+    ]
+   ],
+   [
+    [
+     90,
+     68
+    ],
+    [
+     104,
+     78
+    ],
+    [
+     118,
+     90
+    ]
+   ],
+   [
+    [
+     40,
+     122
+    ],
+    [
+     64,
+     124
+    ],
+    [
+     92,
+     117
+    ],
+    [
+     110,
+     114
+    ]
+   ],
+   [
+    [
+     82,
+     58
+    ],
+    [
+     84,
+     52
+    ],
+    [
+     80,
+     46
+    ],
+    [
+     96,
+     34
+    ]
+   ],
+   [
+    [
+     72,
+     60
+    ],
+    [
+     46,
+     53
+    ],
+    [
+     46,
+     36
+    ]
+   ],
+   [
+    [
+     88,
+     46
+    ],
+    [
+     106,
+     46
+    ],
+    [
+     118,
+     54
+    ]
+   ],
+   [
+    [
+     118,
+     90
+    ],
+    [
+     118,
+     62
+    ],
+    [
+     118,
+     54
+    ],
+    [
+     124,
+     44
+    ],
+    [
+     130,
+     30
+    ],
+    [
+     136.5,
+     28
+    ]
+   ]
+  ],
+  "bridges": [
+   [
+    46,
+    53,
+    "Basalt arch"
+   ],
+   [
+    84,
+    52,
+    "Rib bridge"
+   ],
+   [
+    118,
+    62,
+    "Sinew bridge"
+   ],
+   [
+    92,
+    113,
+    "Crust causeway"
+   ]
+  ],
+  "dungeons": [
+   [
+    "D01",
+    "Imp Crucible",
+    "S",
+    70,
+    90,
+    "Inside Ashgate: the crucible chimney. The Crucible Mother."
+   ],
+   [
+    "D02",
+    "The Kennels",
+    "S",
+    83,
+    98,
+    "Inside Ashgate: the kennel hive. Vharg and Three-Jaws."
+   ],
+   [
+    "D03",
+    "The Derelict",
+    "S",
+    123,
+    92,
+    "An Ancient hull hanging over the Rift's lip. The Grafted Custodian."
+   ],
+   [
+    "D05",
+    "Hall of Sins",
+    "L",
+    81,
+    66,
+    "The temple complex in the middle of the map: Ward I, then the Sin-Harvester and the Archive of the Eaten."
+   ],
+   [
+    "D04",
+    "Spawning Pits",
+    "S",
+    116,
+    48,
+    "Below the Clutch Fields. The Brood Mother."
+   ],
+   [
+    "D06",
+    "The Gullet",
+    "M",
+    44,
+    36,
+    "A living throat in the Rib Forest that breathes. The Gullet Maw."
+   ],
+   [
+    "D07",
+    "Ossuary of the Eaten",
+    "M",
+    98,
+    31,
+    "In the Leviathan fossil's skull: Ward II. The Ossuary Tyrant."
+   ]
+  ],
+  "arrival": [
+   33,
+   120
+  ],
+  "exit": [
+   134,
+   28
+  ],
+  "pois": [
+   [
+    "Gate Mesa",
+    33,
+    120,
+    "Arrival and Web beacon 1: the pale Ancient ring on a basalt table above the Ember Sea."
+   ],
+   [
+    "The Fallen Pod",
+    56,
+    108,
+    "The first landmark from the mesa: a hive pod cracked open in its crater."
+   ],
+   [
+    "Ashgate",
+    66,
+    94,
+    "The walled Kreegan war camp: 44 defenders, four brood tents, the camp's ichor stores."
+   ],
+   [
+    "Strike Field",
+    110,
+    114,
+    "Old drop craters on the shore. Meteors fall here three times as often."
+   ],
+   [
+    "Glassfall",
+    38,
+    72,
+    "The black glass forest under the Glass Wall. Ashkite flocks; Ashjaw hunts at night."
+   ],
+   [
+    "Ashjaw's den",
+    30,
+    62,
+    "A glass cave at the forest's north end: the night boss's lair and the Queen's Spring."
+   ],
+   [
+    "Ancient pylon",
+    31,
+    96,
+    "A dead Ancient relay. The Lantern restores it: a permanent +5 to one stat of your choice."
+   ],
+   [
+    "Ichor Mere",
+    78,
+    41,
+    "A lake of glowing hive ichor crossed by sinew bridges. Gloamers rise from it."
+   ],
+   [
+    "Leviathan fossil",
+    80,
+    32,
+    "A skeleton half a kilometre long along the Creep Ridge; the Ossuary in its skull."
+   ],
+   [
+    "Clutch Fields",
+    112,
+    44,
+    "Hundreds of egg pods. Clusters hatch as you pass; brood waves at night."
+   ],
+   [
+    "Creep beacon",
+    106,
+    66,
+    "Web beacon 2: an Ancient pylon under the creep. Clear the creep round it to light it."
+   ],
+   [
+    "Brimstone Gap",
+    134,
+    28,
+    "The only way out: a canyon between the Creep Ridge and the Rift, held by a fort."
+   ],
+   [
+    "Lava-island cache",
+    104,
+    131,
+    "A hoard on a rock in the Ember Sea, reached only with the Ember Skin Font."
+   ]
+  ],
+  "fonts": [
+   [
+    "F1",
+    46,
+    104
+   ],
+   [
+    "F2",
+    77,
+    91
+   ],
+   [
+    "F3",
+    122,
+    56
+   ],
+   [
+    "F4",
+    92,
+    36
+   ],
+   [
+    "F5",
+    116,
+    120
+   ],
+   [
+    "F6",
+    100,
+    122
+   ],
+   [
+    "F7",
+    37,
+    58.5
+   ]
+  ],
+  "casks": [
+   [
+    67,
+    101
+   ],
+   [
+    69,
+    101
+   ],
+   [
+    71,
+    101
+   ],
+   [
+    73,
+    101
+   ],
+   [
+    75,
+    101
+   ],
+   [
+    67,
+    103
+   ],
+   [
+    69,
+    103
+   ],
+   [
+    104,
+    110
+   ],
+   [
+    106,
+    110
+   ],
+   [
+    120,
+    96
+   ],
+   [
+    122,
+    96
+   ],
+   [
+    110,
+    52
+   ],
+   [
+    126,
+    34
+   ],
+   [
+    128,
+    34
+   ]
+  ],
+  "pods": [
+   [
+    52,
+    92
+   ],
+   [
+    94,
+    100
+   ],
+   [
+    60,
+    116
+   ],
+   [
+    108,
+    96
+   ],
+   [
+    40,
+    80
+   ],
+   [
+    64,
+    72
+   ],
+   [
+    36,
+    40
+   ],
+   [
+    54,
+    58
+   ],
+   [
+    100,
+    56
+   ],
+   [
+    124,
+    50
+   ],
+   [
+    70,
+    30
+   ],
+   [
+    112,
+    72
+   ]
+  ],
+  "monsters": [
+   [
+    "Cinder lowlands",
+    "Gate Mesa and the shore road",
+    "Drudges, Troopers, Ash Hounds",
+    "40-60",
+    6,
+    22,
+    "The mesa is cleared first; nothing respawns there"
+   ],
+   [
+    "Cinder lowlands",
+    "Fallen Pod and the ash plain",
+    "Drudges, Cinderling swarms, Pyre-Gogs",
+    "30-65",
+    8,
+    40,
+    "8 imp vents spit 6 Cinderlings each until smashed"
+   ],
+   [
+    "Cinder lowlands",
+    "Ashgate war camp",
+    "Drudges, Troopers, Overseers, Hellhounds, Pyre-Gogs",
+    "45-75",
+    10,
+    44,
+    "4 brood tents (stationary, hatch while alive)"
+   ],
+   [
+    "Cinder lowlands",
+    "Glassfall",
+    "Ashkite flocks",
+    "35-65",
+    5,
+    25,
+    "Ashjaw (boss) at night"
+   ],
+   [
+    "Cinder lowlands",
+    "Strike Field",
+    "Troopers, Pyre-Gogs, meteor squads",
+    "50-70",
+    5,
+    20,
+    "Meteor strikes 3x as often; meteor drops land squads of 3-5"
+   ],
+   [
+    "Cinder lowlands",
+    "Derelict on the Rift",
+    "Corrupted Drones, Sentinels, Troopers",
+    "50-70",
+    6,
+    20,
+    ""
+   ],
+   [
+    "Cinder lowlands",
+    "Hall of Sins court",
+    "Pyre-Gogs, Pyre-Magogs, Overseers",
+    "50-75",
+    6,
+    22,
+    ""
+   ],
+   [
+    "Cinder lowlands",
+    "Roads",
+    "Hound packs (Hellhound and Cerberus lead)",
+    "40-85",
+    5,
+    20,
+    "You hear the howl first"
+   ],
+   [
+    "Creepmire",
+    "Rib Forest",
+    "Acid crawlers, Brood",
+    "50-70",
+    6,
+    30,
+    ""
+   ],
+   [
+    "Creepmire",
+    "Gullet mouth",
+    "Brood, Overseers",
+    "55-75",
+    3,
+    14,
+    ""
+   ],
+   [
+    "Creepmire",
+    "Ichor Mere and the fossil",
+    "Gloamers, Bile Bloats, Overseers, a Pit Lord at the skull",
+    "55-85",
+    12,
+    38,
+    "Bloats burst into poison clouds; the Pit Lord guards D07"
+   ],
+   [
+    "Creepmire",
+    "Clutch Fields",
+    "Brood, Brood Mothers",
+    "55-80",
+    5,
+    25,
+    "8 egg clusters hatch 4 each; 2 brood waves of 10 at night"
+   ],
+   [
+    "Creepmire",
+    "Gap fort",
+    "Overseers, Troopers, a Pit Lord at the gate",
+    "65-90",
+    4,
+    16,
+    "Holds the way to the second map"
+   ]
+  ],
+  "directives": [
+   "Raze Ashgate: every defender and the four brood tents. The camp burns, stays empty, and its ichor stores open.",
+   "Burn the Pods: the twelve spawning pods (six in each half).",
+   "The Crucible Mother (D01), Three-Jaws (D02), the Grafted Custodian (D03).",
+   "First Ward: the High Pyre and the Ward Heart in the Hall of Sins (D05).",
+   "The Archive of the Eaten: the Sin-Harvester, deepest in the Hall of Sins (D05).",
+   "Crack the Clutch: the Brood Mother (D04). Cut out the Gullet: the Gullet Maw (D06).",
+   "Second Ward: the Ossuary Tyrant and the Ward Heart (D07).",
+   "Break the Gap fort: the way to the second map opens.",
+   "Ashjaw, the night hunter of Glassfall."
+  ]
+ },
+ "fonts": [
+  [
+   "F1",
+   "Ember Font",
+   "fountain",
+   "On the road below Gate Mesa",
+   "Restores the whole party's hit points and spell points and cures Weak.",
+   "None. Hesper has no temples or inns; this is the base camp.",
+   "Once a day",
+   "hive_fount",
+   ""
+  ],
+  [
+   "F2",
+   "Well of Fury",
+   "well",
+   "Ashgate's square, once the camp is razed",
+   "+40 Might, +40 Speed and +40 Accuracy for the drinker until the next rest.",
+   "-40 Intellect and -40 Personality until the next rest.",
+   "Once a day per character",
+   "ichor_well",
+   ""
+  ],
+  [
+   "F3",
+   "Brood Well",
+   "well",
+   "The Clutch Fields",
+   "+5 Endurance for the drinker, permanently.",
+   "The drinker falls Diseased.",
+   "Once per character",
+   "ichor_well",
+   ""
+  ],
+  [
+   "F4",
+   "Font of the Hive Mind",
+   "fountain",
+   "The Ichor Mere's north shore, by the fossil",
+   "+40 skill points for the drinker, permanently.",
+   "The drinker ages 5 years.",
+   "Once per character",
+   "hive_fount",
+   ""
+  ],
+  [
+   "F5",
+   "Furnace Well",
+   "well",
+   "The Strike Field shore",
+   "+20 fire resistance for the drinker, permanently.",
+   "Burns away half the drinker's current hit points.",
+   "Once per character",
+   "ichor_well",
+   ""
+  ],
+  [
+   "F6",
+   "Ember Skin Font",
+   "fountain",
+   "The shore of the Ember Sea",
+   "The party walks on lava for 30 minutes: the only way to the lava-island cache and other hoards on the lava.",
+   "None: it is a key.",
+   "Once a day",
+   "hive_fount",
+   "Needs a lava-walking party buff (small engine change)."
+  ],
+  [
+   "F7",
+   "Queen's Spring",
+   "well",
+   "Hidden in Ashjaw's den",
+   "Two in three: +10 to a random stat of the drinker, permanently.",
+   "One in three: the drinker goes Insane.",
+   "Once per character",
+   "ichor_well",
+   ""
+  ],
+  [
+   "\u2014",
+   "Black Ichor Pool",
+   "pool",
+   "One in every M and L dungeon (D05, D06, D07)",
+   "Hive Sight: every monster in the dungeon shows on the minimap for two hours.",
+   "The hive notices: a brood wave of 6\u20138 hatches near the party.",
+   "Once a day",
+   "ichor_pool",
+   ""
+  ]
+ ],
+ "cask_places": [
+  [
+   "Ashgate's stores (one of each colour)",
+   7
+  ],
+  [
+   "Strike Field supply drop",
+   2
+  ],
+  [
+   "Derelict camp",
+   2
+  ],
+  [
+   "Clutch Fields",
+   1
+  ],
+  [
+   "Gap fort",
+   2
+  ],
+  [
+   "Small dungeons D01\u2013D04 (2 each)",
+   8
+  ],
+  [
+   "Medium dungeons D06, D07 (4 each)",
+   8
+  ],
+  [
+   "Hall of Sins (L)",
+   8
+  ]
+ ]
+}

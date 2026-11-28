@@ -1,0 +1,27 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected game-model paint and material-mask orthographic atlas\n\nInput images:\n1. The previous generated atlas is the edit target.\n2. paint_mask_guide.png is the absolute source of truth for positions, sizes, silhouettes, openings, gaps, empty cells, and alpha.\n3. design_reference.png is material/detail reference for the painted half only.\n4. icon_x8.png is secondary color reference only; never reproduce its magenta background.\n\nCorrect only the previous atlas:\n- Preserve rows 1–2 painted views, but align their alpha edges, openings, size, and position exactly to the corresponding grey silhouettes in Image 2.\n- Completely clean and rebuild rows 3–4 as strict flat material masks inside the exact Image 2 silhouettes. Every interior pixel must be one of only: pure #FFFF00 for all non-metal solids (chitin, bone, horn, flesh, sinew); pure #FF0000 for bronze and all other metal; pure #00FF00 only for actual leather/hide/padding/fur. Hard material boundaries. No contour strokes, internal linework, black lines, shading, texture, gradients, partial transparency, or mixed/antialiased color pixels inside.\n- Delete every colored or opaque speck outside the five guide silhouettes. Outside pixels and original holes/openings must be fully transparent.\n- Keep column 3 of row 2 and column 3 of row 4 entirely empty and transparent.\n- Preserve the 3-column by 4-row layout and transparent 3:4 canvas. Do not move, scale, rotate, redraw, crop, duplicate, omit, or redesign any object.\n- No background, shadows, labels, text, glow halo, aura, outlines, or ground.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "9fe069c5ba1c931612b2dd87efae6b78d371f16e277d01d0a5b5bfc74d729e87"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "683f3593efa2cc19d4e32d555764b158067d834b09c5e4b26236028c56796930"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "73d28b32ba540620c1422665e1e5373a95ef08d03e6f7f194b0db6e0724ed457"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a21ed5-da97-74e1-9903-27239e62e85a/exec-dc7f3229-4e60-46e4-ae06-80c51de650e0.png",
+      "sha256": "8e672051f1ee9d31c41600a4eec10191b6f8d56e9f7e39425476e32fd83fa66a"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed5-da97-74e1-9903-27239e62e85a/exec-0308c2ae-5807-4ebb-a6eb-f78a8f661bb5.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

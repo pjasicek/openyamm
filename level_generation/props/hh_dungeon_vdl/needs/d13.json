@@ -1,0 +1,38 @@
+{
+ "hh_vdl_horn_1104": {
+  "height": 1104,
+  "model": "hh_vdl_horn"
+ },
+ "hh_vdl_rib10_256": {
+  "height": 256,
+  "model": "hh_vdl_rib10"
+ },
+ "hh_vdl_rib20_128": {
+  "height": 128,
+  "model": "hh_vdl_rib20"
+ },
+ "hh_vdl_rib20_160": {
+  "height": 160,
+  "model": "hh_vdl_rib20"
+ },
+ "hh_vdl_rib40_304": {
+  "height": 304,
+  "model": "hh_vdl_rib40"
+ },
+ "hh_vdl_rib40_320": {
+  "height": 320,
+  "model": "hh_vdl_rib40"
+ },
+ "hh_vdl_tusk_200": {
+  "height": 200,
+  "model": "hh_vdl_tusk"
+ },
+ "hh_vdl_tusk_280": {
+  "height": 280,
+  "model": "hh_vdl_tusk"
+ },
+ "hh_vdl_tusk_360": {
+  "height": 360,
+  "model": "hh_vdl_tusk"
+ }
+}

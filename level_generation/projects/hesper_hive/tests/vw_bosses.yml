@@ -1,0 +1,189 @@
+# Lane V-W (DECISIONS H-74): the map-2 boss mechanics, indoors (the Hall of Sins stands in for D08-D14, which are not
+# built yet). The Forgemaster: each living Capacitor Column heals him along an arc (forgemaster.lua -> map event
+# 64141 -> Hesper.forgeHeal); with the columns dead he heals no more. The Hive Queen: no shield in phase 1, her
+# egg-sac ward at 70 % (hive_queen.lua), gone when the sacs die. The Hierarch: his Ward shield draws on the Throne
+# Conduits and falls with the last. The Conductor: immune until Ward III breaks; Lightning Turrets die with it.
+id: hesper.vw_bosses
+title: Hesper map-2 boss mechanics
+world: mm6
+mode: faithful
+tags: [hesper, vw]
+steps:
+  - new_game_flow:
+      start_map: hh_d05.blv
+      party:
+        members:
+          - {name: Hunter, class: Knight, level: 80, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  # --- The Forgemaster and two columns.
+  - spawn_actor: {monster_id: 10169, near_party: true}
+  - spawn_actor: {monster_id: 10200, count: 2, near_party: true}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {actor_index: last-2, amount: 10}
+  - lua_event:
+      world_common: true
+      source: |
+        local index = 0
+        while true do
+          local id = evt.GetMapActorMonsterId(index)
+          if id == nil then break end
+          if id == 10169 and not evt.IsMapActorDead(index) then evt.SetMapVar("vw_forge", index) end
+          index = index + 1
+        end
+        local _, full = evt.GetMapActorHp(evt.GetMapVar("vw_forge", -1))
+        evt.SetMapActorHp(evt.GetMapVar("vw_forge", -1), full // 2)
+        local hp, max = evt.GetMapActorHp(evt.GetMapVar("vw_forge", -1))
+        print("VW forgemaster hp " .. tostring(hp) .. " / " .. tostring(max))
+        assert(hp ~= nil and hp < max, "the Forgemaster is wounded")
+        evt.SetMapVar("vw_forge_hp", hp)
+        evt.SetMapVar("vw_forge_max", max)
+  - advance_runtime: {seconds: 9}
+  - lua_event:
+      world_common: true
+      source: |
+        local hp, max = evt.GetMapActorHp(evt.GetMapVar("vw_forge", -1))
+        local before = evt.GetMapVar("vw_forge_hp", 0)
+        print("VW forgemaster healed " .. before .. " -> " .. tostring(hp))
+        -- Two columns at 1 % each, every 4 s: at least one heal of 2 % in nine seconds (the party hits back nothing).
+        assert(hp >= before + max * 2 // 100, "the columns heal him: " .. before .. " -> " .. hp)
+        assert(evt.GetMapVar("hh_forge_told", 0) == 1, "the Lantern's line")
+  - damage_actor: {actor_index: last-1, amount: 1000000}
+  - damage_actor: {actor_index: last, amount: 1000000}
+  - lua_event:
+      world_common: true
+      source: |
+        local _, full = evt.GetMapActorHp(evt.GetMapVar("vw_forge", -1))
+        evt.SetMapActorHp(evt.GetMapVar("vw_forge", -1), full // 3)
+        local hp = evt.GetMapActorHp(evt.GetMapVar("vw_forge", -1))
+        evt.SetMapVar("vw_forge_hp", hp)
+        assert(Hesper.forgeHeal() == 0, "no column, no heal")
+  - advance_runtime: {seconds: 9}
+  - lua_event:
+      world_common: true
+      source: |
+        local hp = evt.GetMapActorHp(evt.GetMapVar("vw_forge", -1))
+        assert(hp <= evt.GetMapVar("vw_forge_hp", 0), "dead columns heal nothing")
+  - damage_actor: {actor_index: last-2, amount: 1000000}
+  - advance_runtime: {seconds: 3}
+  - assert:
+      actor_visible: {actor_index: last-2, dead: true}
+      qbit_set: [120015, 120038]
+  - clear_hostiles: {radius: 8000, min: 0}
+  # --- The Hive Queen and two egg sacs.
+  - spawn_actor: {monster_id: 10239, near_party: true}
+  - spawn_actor: {monster_id: 10101, count: 2, near_party: true}
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_visible: {actor_index: last-2, monster_id: 10239, shield_raised: false}}
+  - lua_event:
+      world_common: true
+      source: |
+        local index = 0
+        while true do
+          local id = evt.GetMapActorMonsterId(index)
+          if id == nil then break end
+          if id == 10239 and not evt.IsMapActorDead(index) then
+            local _, full = evt.GetMapActorHp(index)
+            evt.SetMapActorHp(index, full * 65 // 100)
+          end
+          index = index + 1
+        end
+  - damage_actor: {actor_index: last-2, amount: 10}
+  - advance_runtime: {seconds: 3}
+  - assert:
+      actor_visible: {actor_index: last-2, monster_id: 10239, shield_raised: true}
+      # The 70 % call: Hesper.queenPhase(2) -> the map hook queen_phase with its argument.
+      state_dump_named_map_var: {name: hh_hook_queen_phase, value: 2}
+  - damage_actor: {actor_index: last-1, amount: 1000000}
+  - damage_actor: {actor_index: last, amount: 1000000}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last-2, monster_id: 10239, shield_raised: false}}
+  # The 35 % call: enrage, Hesper.queenPhase(3).
+  - lua_event:
+      world_common: true
+      source: |
+        local index = 0
+        while true do
+          local id = evt.GetMapActorMonsterId(index)
+          if id == nil then break end
+          if id == 10239 and not evt.IsMapActorDead(index) then
+            local _, full = evt.GetMapActorHp(index)
+            evt.SetMapActorHp(index, full * 30 // 100)
+          end
+          index = index + 1
+        end
+  - advance_runtime: {seconds: 3}
+  - assert: {state_dump_named_map_var: {name: hh_hook_queen_phase, value: 3}}
+  - clear_hostiles: {radius: 8000, min: 0}
+  # --- The Hierarch and four Throne Conduits.
+  - spawn_actor: {monster_id: 10184, near_party: true}
+  - spawn_actor: {monster_id: 10201, count: 4, near_party: true}
+  # (Within 20 s, before his first Noble summon appends an actor and moves the indices.)
+  - advance_runtime: {seconds: 2}
+  - assert: {actor_visible: {actor_index: last-4, monster_id: 10184, shield_raised: true}}
+  - damage_actor: {actor_index: last, amount: 1000000}
+  - damage_actor: {actor_index: last-1, amount: 1000000}
+  - damage_actor: {actor_index: last-2, amount: 1000000}
+  - damage_actor: {actor_index: last-3, amount: 1000000}
+  - advance_runtime: {seconds: 4}
+  - assert: {actor_visible: {actor_index: last-4, monster_id: 10184, shield_raised: false}}
+  - damage_actor: {actor_index: last-4, amount: 1000000}
+  - advance_runtime: {seconds: 3}
+  - assert: {qbit_set: [120048]}
+  - clear_hostiles: {radius: 8000, min: 0}
+  # --- The Conductor: immune while Ward III stands; D10's Lightning Turrets die with Ward III.
+  - spawn_actor: {monster_id: 10191, near_party: true}
+  - spawn_actor: {monster_id: 10185, near_party: true}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {actor_index: last, amount: 5000, expect: refused}
+  - lua_event:
+      world_common: true
+      source: |
+        local index = 0
+        while true do
+          local id = evt.GetMapActorMonsterId(index)
+          if id == nil then break end
+          if id == 10185 and not evt.IsMapActorDead(index) then evt.SetMapVar("vw_conductor", index) end
+          index = index + 1
+        end
+        local hp, max = evt.GetMapActorHp(evt.GetMapVar("vw_conductor", -1))
+        assert(hp == max, "warded: no damage " .. tostring(hp) .. "/" .. tostring(max))
+        SetQBit(QBit(120005)); SetQBit(QBit(120070))
+        assert(Hesper.wardBroken(3), "Ground the Storm")
+        assert(IsQBitSet(QBit(120071)) and IsQBitSet(QBit(120054)), "Ward III and the Crown")
+        local turret = 0
+        local index = 0
+        while true do
+          local id = evt.GetMapActorMonsterId(index)
+          if id == nil then break end
+          if id == 10191 then turret = index end
+          index = index + 1
+        end
+        assert(evt.IsMapActorDead(turret), "the Lightning Turret died with Ward III")
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {actor_index: last, amount: 5000}
+  - lua_event:
+      world_common: true
+      source: |
+        local hp, max = evt.GetMapActorHp(evt.GetMapVar("vw_conductor", -1))
+        assert(hp < max, "Ward III down: he bleeds " .. tostring(hp))
+        assert(IsQBitSet(QBit(120016)) and IsQBitSet(QBit(120071)), "wardBroken(3): Ground the Storm and Ward III")
+        assert(not Hesper.stormActive(), "the Lua lightning stops with Ward III")
+  # The Conductor's kill: d10_cleared (120040) and the Converter; H-102: no Storm Coil.
+  - lua_event:
+      world_common: true
+      source: |
+        -- The 5,000 hit above may already have killed him (KB's hit points); else the killing blow now.
+        local conductor = evt.GetMapVar("vw_conductor", -1)
+        assert(evt.IsMapActorDead(conductor) or evt.KillMapActor(conductor), "the Conductor dies")
+  - advance_runtime: {seconds: 3}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(IsQBitSet(QBit(120040)), "d10_cleared")
+        assert(not evt.HasItemAnywhere(11106), "no Storm Coil (H-102)")
+        evt.SetMapVar("vw_bosses_done", 1)
+  # The Gatekeeper (D11): his frenzy at half health is a row modifier (frenzy_actor fails without it).
+  - spawn_actor: {monster_id: 10189, near_party: true}
+  - advance_runtime: {seconds: 1}
+  - frenzy_actor: {actor_index: last}
+  - assert: {state_dump_named_map_var: {name: vw_bosses_done, value: 1}}

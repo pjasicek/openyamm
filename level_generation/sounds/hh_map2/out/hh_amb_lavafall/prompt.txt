@@ -1,0 +1,6 @@
+A wide fall of molten lava pouring over a cliff into a burning pool: a thick heavy roar, slow molten splashes, crackling crust, a deep rumble. Close and powerful. Continuous seamless environment loop. No music, no voices.
+
+kind: sfx
+duration: 15
+loop: true
+variants: 1

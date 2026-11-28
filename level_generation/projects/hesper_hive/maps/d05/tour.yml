@@ -1,0 +1,110 @@
+exit: true
+settle_seconds: 1.5
+shots:
+- name: first_ward
+  position: [0, -1430, 0]
+  yaw: 1.5708
+  pitch: 0.0873
+- name: nave
+  position: [0, 190, 0]
+  yaw: 1.5708
+  pitch: 0.1396
+- name: lower_choir
+  position: [-660, 1370, 384]
+  yaw: 0.7462
+  pitch: -0.192
+- name: upper_choir
+  position: [790, 2550, 768]
+  yaw: 2.3387
+  pitch: -0.2443
+- name: altar_steps
+  position: [0, 3550, 0]
+  yaw: 1.5708
+  pitch: 0.2094
+- name: ward_heart
+  position: [-300, 3700, 96]
+  yaw: 1.13
+  pitch: 0.12
+- name: apse
+  position: [0, 5095, 192]
+  yaw: 4.7124
+  pitch: 0.0698
+- name: ward_spent
+  position: [-300, 3700, 96]
+  yaw: 1.13
+  pitch: 0.12
+  # Native still tours hold the simulation clock. Run the cinematic's 0.42-second cue at the held pose.
+  commands: [destructible 1 damage 800, event 2]
+- name: nave_spent
+  position: [0, 190, 0]
+  yaw: 1.5708
+  pitch: 0.1396
+- name: painting_hall
+  position: [0, 920, 0]
+  yaw: 1.5708
+  pitch: 0.105
+# The wings (lane KD, the L): one view per painting (h01-h06) and the main wing rooms.
+- name: w_loft_balcony
+  position: [0, -300, 768]
+  yaw: 1.5708
+  pitch: -0.12
+- name: w_pyre_bridge
+  position: [-420, 4688, 384]
+  yaw: 0.0
+  pitch: -0.05
+- name: w_wrath
+  position: [-3856, 420, 0]
+  yaw: 1.5708
+  pitch: 0.1
+- name: w_penitents
+  position: [-3760, -1880, 0]
+  yaw: 1.5708
+  pitch: 0.05
+- name: w_outer_gallery
+  position: [-1632, 560, 384]
+  yaw: 1.5708
+  pitch: 0.02
+- name: w_trophy
+  position: [4736, -1700, 384]
+  yaw: 1.5708
+  pitch: 0.1
+- name: w_pride
+  position: [4736, 180, 384]
+  yaw: 1.5708
+  pitch: 0.1
+- name: w_catacomb
+  position: [-5880, 6432, -768]
+  yaw: 0.0
+  pitch: 0.05
+- name: w_pool
+  position: [-5480, 4640, -768]
+  yaw: 0.0
+  pitch: -0.05
+- name: w_hunger
+  position: [-4000, 3220, -768]
+  yaw: 1.5708
+  pitch: 0.1
+- name: w_bone_pit
+  position: [-2560, 4000, -768]
+  yaw: 2.3
+  pitch: -0.25
+- name: w_cloister
+  position: [3296, 3800, 0]
+  yaw: 1.5708
+  pitch: 0.05
+- name: w_court
+  position: [4608, 4330, 0]
+  yaw: 1.5708
+  pitch: 0.15
+- name: w_greed
+  position: [6290, 5216, 0]
+  yaw: 0.0
+  pitch: 0.1
+- name: w_sanctum
+  position: [0, 6930, 0]
+  yaw: 1.5708
+  pitch: 0.12
+- name: w_archive
+  position: [-260, 9170, 0]
+  yaw: 0.0
+  pitch: 0.05

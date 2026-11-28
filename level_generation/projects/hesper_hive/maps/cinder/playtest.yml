@@ -1,0 +1,617 @@
+# Written by maps/cinder/tools/gen_playtests.py from gen.py and heights.json; do not edit.
+id: hesper.cinder.walk
+title: 'Cinder Reach: the arrival, the routes, every dungeon door, the closed passes'
+world: mm6
+mode: faithful
+steps:
+- new_game_flow:
+    start_map: hh_cinder.odm
+- setup_shortcut:
+    kind: immortal
+    value: true
+- advance_runtime:
+    seconds: 1.0
+- assert:
+    map: hh_cinder.odm
+- assert:
+    party_position:
+      x: 11776
+      y: -512
+      radius: 256
+- note: Down the ramp off the Gate Mesa, over the rock arch, past the crater
+- walk_to:
+    x: 9216
+    y: -1024
+    z: 2016
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 7168
+    y: -1024
+    z: 1568
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 5632
+    y: -1280
+    z: 1280
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 5632
+    y: -2048
+    z: 1024
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 2560
+    y: -2048
+    z: 864
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -512
+    y: -3584
+    z: 960
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -4096
+    y: -4096
+    z: 1024
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -7168
+    y: -2816
+    z: 992
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- note: 'D02 The Kennels: walk to its door and use it'
+- walk_to:
+    x: -9216
+    y: -1280
+    z: 896
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -9728
+    y: 512
+    z: 1152
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -14144
+    y: 3376
+    z: 1184
+    z_tolerance: 700
+    radius: 128
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- set_pose:
+    map: hh_cinder.odm
+    x: -14144
+    y: 3376
+    z: 1184
+    yaw: 1.5708
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1.5
+    follow_map_move: true
+- assert:
+    map: hh_d02.blv
+- set_pose:
+    map: hh_d02.blv
+    x: -144
+    y: -910
+    z: 0
+    yaw: 4.7124
+    pitch: 0
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1.5
+    follow_map_move: true
+- assert:
+    map: hh_cinder.odm
+- assert:
+    party_position:
+      x: -14144
+      y: 3376
+      radius: 240
+- advance_runtime:
+    seconds: 0.3
+- note: 'D01 Imp Crucible: walk to its door and use it'
+- walk_to:
+    x: -12288
+    y: 4096
+    z: 1184
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -10752
+    y: 5083
+    z: 1184
+    z_tolerance: 700
+    radius: 128
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- set_pose:
+    map: hh_cinder.odm
+    x: -10752
+    y: 5083
+    z: 1184
+    yaw: 1.5708
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1.5
+    follow_map_move: true
+- assert:
+    map: hh_d01.blv
+- set_pose:
+    map: hh_d01.blv
+    x: 0
+    y: -265
+    z: 0
+    yaw: 4.7124
+    pitch: 0
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1.5
+    follow_map_move: true
+- assert:
+    map: hh_cinder.odm
+- assert:
+    party_position:
+      x: -10752
+      y: 5083
+      radius: 240
+- advance_runtime:
+    seconds: 0.3
+- note: 'D03 The Derelict: walk to its door and use it'
+- walk_to:
+    x: -15360
+    y: 6656
+    z: 1184
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -16384
+    y: 10240
+    z: 960
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -15872
+    y: 13312
+    z: 1152
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -16462
+    y: 16786
+    z: 1926
+    z_tolerance: 700
+    radius: 128
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- set_pose:
+    map: hh_cinder.odm
+    x: -16462
+    y: 16786
+    z: 1926
+    yaw: 2.094
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1.5
+    follow_map_move: true
+- assert:
+    map: hh_d03.blv
+- set_pose:
+    map: hh_d03.blv
+    x: -58
+    y: -838
+    z: 0
+    yaw: 4.639601
+    pitch: 0
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1.5
+    follow_map_move: true
+- assert:
+    map: hh_cinder.odm
+- assert:
+    party_position:
+      x: -16462
+      y: 16786
+      radius: 240
+- advance_runtime:
+    seconds: 0.3
+- note: 'D05 Hall of Sins: walk to its door and use it'
+- walk_to:
+    x: -10240
+    y: 16384
+    z: 1376
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -6144
+    y: 15872
+    z: 1344
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -3072
+    y: 14848
+    z: 1376
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -2304
+    y: 12800
+    z: 1472
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 0
+    y: 12544
+    z: 1408
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 1792
+    y: 13056
+    z: 1472
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 1984
+    y: 15408
+    z: 1504
+    z_tolerance: 700
+    radius: 128
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- set_pose:
+    map: hh_cinder.odm
+    x: 1984
+    y: 15408
+    z: 1504
+    yaw: 1.5708
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1.5
+    follow_map_move: true
+- assert:
+    map: hh_d05.blv
+- set_pose:
+    map: hh_d05.blv
+    x: 0
+    y: -2079
+    z: 0
+    yaw: 4.712389
+    pitch: 0
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1.5
+    follow_map_move: true
+- assert:
+    map: hh_cinder.odm
+- assert:
+    party_position:
+      x: 1984
+      y: 15408
+      radius: 240
+- advance_runtime:
+    seconds: 0.3
+- note: 'The creep wall over the Creepmire pass: its text'
+- walk_to:
+    x: -3072
+    y: 21056
+    z: 1280
+    z_tolerance: 700
+    radius: 160
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- set_pose:
+    map: hh_cinder.odm
+    x: -3072
+    y: 21056
+    z: 1280
+    yaw: 1.5708
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- press_interact:
+    expect:
+      kind: event_target
+- play_lua:
+    source: local line = status(); assert(line:find("Living creep seals the pass to the Creepmire.", 1, true), line)
+- advance_runtime:
+    seconds: 0.3
+- note: Back south over the rib bridge to the east road and the Brimstone Gap
+- walk_to:
+    x: -3072
+    y: 18944
+    z: 1248
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -3584
+    y: 16896
+    z: 1120
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -3072
+    y: 14848
+    z: 1376
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -2304
+    y: 12800
+    z: 1472
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 0
+    y: 12544
+    z: 1408
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 2048
+    y: 12800
+    z: 1440
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 4096
+    y: 12544
+    z: 1344
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 6656
+    y: 13312
+    z: 1408
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 8192
+    y: 11776
+    z: 1024
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 8192
+    y: 9728
+    z: 416
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 8192
+    y: 7680
+    z: 896
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 7680
+    y: 6144
+    z: 864
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 11264
+    y: 6912
+    z: 896
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 14848
+    y: 7680
+    z: 864
+    z_tolerance: 700
+    radius: 192
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- note: 'The Brimstone Gap: its text'
+- walk_to:
+    x: 18624
+    y: 9152
+    z: 820
+    z_tolerance: 700
+    radius: 160
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- set_pose:
+    map: hh_cinder.odm
+    x: 18624
+    y: 9152
+    z: 820
+    yaw: 0.0
+    pitch: -0.35
+- advance_runtime:
+    seconds: 0.5
+- press_interact:
+    expect:
+      kind: event_target
+- play_lua:
+    source: local line = status(); assert(line:find("The lava has taken the road east to the Brimstone Shelf.", 1, true),
+      line)
+- advance_runtime:
+    seconds: 0.3

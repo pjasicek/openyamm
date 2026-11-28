@@ -19,6 +19,11 @@ worn Hesper piece draws its whole inventory icon over the doll. Task: `design/kr
   `runtime/icons_x2/` into `worlds/hesper/icons_x2` (the world's x2 icon package) and its rows of
   `runtime/complex_item_pictures.txt` as `worlds/hesper/data_tables/complex_item_pictures.txt`; and it writes
   [`grips.yml`](grips.yml) into the staged rows' Equip X / Y.
+- The Hesper hive world (`level_generation/projects/hesper_hive`, pieces with `source: hesper_hive`, lane KP):
+  `install` puts the files into the hive's art delivery `art/ui/install/icons_x2` (packaged by its `build.py`), and
+  its `world/tools/build_world.py` writes the rows from the item's `doll` engine row (else its `like`), which
+  `install` checks is the piece's `reference`. `pieces.yml` `sources` names each source's icon, item table and
+  delivery.
 
 ## Making a piece
 
@@ -31,7 +36,10 @@ python3 level_generation/ui/hesper_paperdoll/scripts/paperdoll.py codex <piece> 
 python3 level_generation/ui/hesper_paperdoll/scripts/paperdoll.py candidates <piece> # every generation fitted, to pick
 python3 level_generation/ui/hesper_paperdoll/scripts/paperdoll.py fit <piece> t0=gen_2.png ...
 python3 level_generation/ui/hesper_paperdoll/scripts/paperdoll.py review <piece>    # previews and checks
-python3 level_generation/ui/hesper_paperdoll/scripts/paperdoll.py install <piece>   # runtime/ and the record
+python3 level_generation/ui/hesper_paperdoll/scripts/paperdoll.py bench <piece>     # the fitting bench, every portrait
+python3 level_generation/ui/hesper_paperdoll/scripts/bench_sheets.py <piece>        # its screens per body and pose
+python3 level_generation/ui/hesper_paperdoll/scripts/cuffs.py <piece>               # sleeve ends and boot tops
+python3 level_generation/ui/hesper_paperdoll/scripts/paperdoll.py install <piece>   # delivery and the record
 ```
 
 - **Target:** the reference file's own soft alpha (the restored x2 icons are anti-aliased), cut by the MM9
@@ -51,14 +59,36 @@ python3 level_generation/ui/hesper_paperdoll/scripts/paperdoll.py install <piece
   drawn behind the body.
 - **Shared masters:** outside armour a doll type reuses an earlier type's master when the reference's two files are
   pixel-identical (`master_of`; `shares` in `pieces.yml` overrides it): Full Helm, Sturdy Belt and both cloaks draw
-  the dwarf as the human male, so a helm takes three masters, a Sturdy belt four and a cloak two.
+  the dwarf as the human male, so a helm takes three masters, a Sturdy belt four and a cloak two. A `shares` type
+  whose outline differs at the edges (MM8 Steel Belt's troll and minotaur) gets the shared generation fitted into its
+  own target.
+- **Closed over open:** `fill_holes` closes the reference's face opening (a chin line between the cheek guards, then
+  the enclosed opening) for a helm whose design has a faceplate (Horned Helm on MM6 Defender Helm).
 - **Picking:** `candidates` fits every generation of every master and shows it worn beside the reference with the
   share of the target the fitter filled from neighbours (`work/<piece>/review/candidates.jpg`; a cloak alone, since
   the doll render is opaque). Pick per doll type for the design facts (where the light, node or clasp sits) and a
   clean outline; the picks are recorded in `generation_runs_paperdoll.json`.
 - **Poses:** the empty-hand file `vNa` is the master; the weapon file `vN` is the same pixels inside the reference's
   weapon-pose alpha (MM's sleeved armour cuts the sleeve away; its sleeveless armour has identical pairs, and so do
-  Officer's Leather and Rusty Breastplate, so these pairs are identical).
+  Officer's Leather and Rusty Breastplate, so these pairs are identical). Where the weapon pose keeps armour on the
+  raised forearm outside the master (MM7 Noble Plate's vambrace), those pixels are MM's own there, recoloured from
+  the master's hanging forearm by luminance quantile (`repaint_raised`), never smeared from neighbours.
+- **Sleeves** (the user, 2026-11-27: a sleeve drawn as a tube with a black inside makes the hand come out of a black
+  hole; it must lie over the arm): the doll's forearms and hands are their own layers under the armour, so every
+  sleeve, armhole, cuff and boot top is the piece's outer surface lying over the limb, ending in a closed edge. The
+  prompt and [`CODEX_BRIEF.md`](CODEX_BRIEF.md) say so (an open dark cuff is a retry). `fit` recuts armour where
+  the generation left the reference's sleeve unpainted over the arm (the fitter would fill it with stretched rows and
+  nearest-pixel blocks): the whole unpainted part that reaches the arm leaves the alpha, so the sleeve ends on the
+  generation's painted edge (`recut_limbs`; the weapon pose loses the same pixels). `cuffs.py` stacks every portrait
+  of the bench in both poses, finds each sleeve end (armour edge against a visible forearm or hand pixel; boots:
+  against the legs) and writes close-ups and the near-black blobs inside it (an opening, not a dark design's edge
+  shading); read the close-ups, the numbers only point at them.
+- **Bench:** `bench` drives the paperdoll fitting bench (https://oyeditor.jasicek.net/paperdoll/, copied from
+  `ssh server:/var/www/oyeditor/paperdoll` to `output/hesper_hive/KP/bench`, served on 127.0.0.1) in headless Chrome
+  (`scripts/bench.mjs`): the piece's files in its slot, each body type at the piece's table point, every portrait of
+  the type in both right-hand poses; it saves each screen and the bench's checks and table row
+  (`output/hesper_hive/KP/review/bench/<piece>/`). A piece passes with no "fix" check on any body; the "check" lines
+  compare shape and height with the bench's own sample item (MM9 Full Plate, a plain cap helm), not the reference.
 - **Review:** `review` renders every doll in both poses beside the MM reference with the table-driven previewer
   (`tools/mm9_import_discovery/render_paperdoll_equipment_preview.py`, now reading the declared x2 icon packages and
   drawing cloaks) and checks magenta, feet overlap and pair equality (`work/<piece>/review/`). In the game:
@@ -77,6 +107,14 @@ blasters: long guns (`up`) stand muzzle-up with grip and stock toward the body a
 barrel line, as both games' Blaster Rifles; pistols (`out`) point away from the body, held by the handle, as MM7's
 Blaster. The stage installs the turned or mirrored icon (a turned gun also stands upright in the pack).
 [`scripts/held.py`](scripts/held.py) previews held items with the engine's placement rules.
+
+The Hesper hive world (lane KP) keeps a held item's grip in `world/source/items.yml` `grip: [x, y]` (Equip X / Y on
+its own icon; without it the like-item's grip, measured on the like-item's icon). Lane KL's icons are drawn at their
+like-items' sizes, so most inherited grips hold; the Harrower Warglaive (the like's 171 is its pommel) and Crucible
+Maul (107, the top of its handle) have their own. [`scripts/held_bench.py`](scripts/held_bench.py) checks every held
+item on every bench portrait of every body type in every hand it allows (main; the off hand for one-handed daggers and
+swords, and under MAW axes on the minotaur and dwarf; shields; the bow on the back), stacked in the game's order with
+the engine's anchors (the fist moves at most 2 logical px between portraits of a body: each fingers layer's width).
 
 Gauntlets have no doll files in MM, and the jewellery panel draws the icon in a 40 x 72 slot. Hesper's icons are pairs
 too wide for it, so each gets one glove of the pair, upright as MM's gloves (`paperdoll.py glove <icon>`: one Codex

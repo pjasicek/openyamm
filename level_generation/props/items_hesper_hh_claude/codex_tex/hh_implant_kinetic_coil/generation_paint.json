@@ -1,0 +1,20 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected 3D game-model paint and material-mask orthographic atlas\nPrimary request: Correct Image 1 using Image 2 as the absolute geometry, alpha, silhouette, position, size, and layout authority. Preserve the good painted appearance in rows 1–2, but eliminate every mask-color speck, fringe, smear, halo, and spill outside the exact Image 2 silhouettes in rows 3–4. Images 3 and 4 remain the design and color references.\n\nCRITICAL CORRECTION:\nFor all five material-mask views in rows 3–4, the alpha silhouette must match the corresponding grey silhouette from Image 2 pixel-for-pixel in position, size, outline, gaps, openings, wires, and holes. Outside those guide silhouettes alpha must be exactly zero, fully transparent. Do not place any red, yellow, green, black, edge fringe, loose pixel, or artifact outside them. Keep all guide gaps and holes transparent. Do not add mask outlines.\nInside each lower silhouette, use ONLY these exact flat RGB values with no shading, texture, gradients, or extra colors:\n#FFFF00 = matte non-metal solid, bone, horn\n#00FF00 = leather/hide/fur only if present\n#FF0000 = metal, including all alloy rings and bronze fittings\n#000000 = glass, crystal, gemstone, enamel, liquid behind glass\nEvery nontransparent lower-silhouette pixel must be one of those exact colors. Boundaries between material regions must be hard and clean.\n\nPreserve Image 2’s exact 1536x2048 3-column by 4-row layout. The five upper views and five lower views remain in their exact guide positions. Column 3 of row 2 and column 3 of row 4 must remain fully empty and transparent. Do not move, enlarge, rotate, crop, reshape, redesign, add, or remove geometry.\n\nRows 1–2 remain unlit base color: dark red-maroon sinew, bone-ivory alloy rings and horns, dark worn bronze fittings, near-black purple chitin, small cyan inset glass lights, restrained ember-orange inner accents. No exterior electricity. No lighting effects, cast shadows, ambient occlusion, hot highlights, reflections, glow halo, sparkles, aura, ground, outlines, labels, text, border, or watermark.\nReturn one true transparent-background PNG, exactly 1536x2048 if possible, otherwise nearest exact 3:4 size.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "b99f8433ddf3136b2927b1b40e6e8cb15ae6c9af30fad043a4c793a93869779d"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "a6016964e09929dcbd7c2c23113fbc0f0d991dc83edd3565e7a3a04f715a86e0"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "eec183c5f56bb135f1114da5751b2d47c5c4616fc046c3463a15ef1933952ca9"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed0-878f-76f3-b6b6-4aa332390583/exec-9e1ffb70-2bd5-42b5-bf13-b00a88cb6cfa.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [1086, 1448]
+}

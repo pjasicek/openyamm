@@ -1,0 +1,27 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected 3D game model paint and material-mask orthographic atlas\nPrimary request: Correct Image 4 using Image 1 as the immutable silhouette/layout authority. Preserve Image 4's painted rows 1-2 exactly, except clip every painted pixel to the exact corresponding grey silhouettes from Image 1. Repair rows 3-4 completely: remove every green/red/yellow/black spill, speckle, halo, outline, and stray pixel outside the exact five guide silhouettes. The lower five masks must occupy exactly the same positions, sizes, holes, gaps, and outlines as the repeated five grey views in rows 3-4 of Image 1.\nMaterial mask rules: fill every interior silhouette pixel with one and only one perfectly flat exact color: #00FF00 for leather, hide, suede, padding, straps, fur, sinew and ember-crack substrate; #FFFF00 for bone, horn and claw; #FF0000 for bronze and all other metal; #000000 only for gemstone/crystal/glass/enamel. No shading, texture, black contour lines, darkened edges, anti-aliased color blends, gradients, transparency inside solid model surfaces, or intermediate colors. Exterior and all original guide openings/gaps must be genuine alpha transparency.\nComposition: identical 1536x2048 3:4 atlas structure from Image 1, with exactly five views in the top two rows and five matching masks in the bottom two rows. Keep column 3 of row 2 and column 3 of row 4 completely empty and transparent.\nInputs: Image 1 geometry/layout guide; Image 2 approved design/material detail; Image 3 color reference (ignore its magenta background); Image 4 first generated pass to correct.\nConstraints: do not redesign, move, scale, crop, add, or omit any view. No background, grid, text, labels, shadows, lighting, aura, sparkles, or watermark. The most important correction is absolute transparency outside silhouettes and exact flat pure mask colors inside.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "f8a968e4e037d3854e66acfc300a9e5a4d637948862c3e80774f232387550d1e"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "25ae87b3de0ffb1468a1d047e6985a613e3e53a3f50f8dd97a6c4e04da79e39f"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "14b5b62e31ba3978bdc58a97ed499397743ca2a32c25142266385bb154cabb84"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a21ed3-6ad1-7243-88c8-a60530192359/exec-d069227b-13de-4f94-9ad3-04ba20f89e0f.png",
+      "sha256": "f459398da7abe96d83320892b1c772de94f5708991c3ca55b224a50b2877fa39"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed3-6ad1-7243-88c8-a60530192359/exec-5057ba4e-31d8-4a5a-9348-03767e799b86.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

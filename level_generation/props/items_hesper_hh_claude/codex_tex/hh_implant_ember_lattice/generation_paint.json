@@ -1,0 +1,24 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected 3D-model paint and material-mask orthographic view atlas\nPrimary request: Correct Image 4 using Image 1 as the absolute geometry, silhouette, holes, placement, scale, and 1536x2048 layout authority. Keep the painted top half from Image 4 in the same five guide silhouettes, but eliminate any red edge fringe or pixels beyond Image 1. Replace the entire lower material-mask half cleanly.\n\nInputs: Image 1 exact immutable guide; Image 2 approved painted appearance; Image 3 original color cue (ignore magenta background); Image 4 first attempt to correct.\n\nRows 1-2 PAINT: exactly five objects in the exact Image 1 silhouettes and positions. Near-black faint-purple chitin scales with narrow ember-orange seams, matching Image 2. Unlit base color only. No pixels beyond silhouettes, no outline, halo, shading, reflection, shadow, aura, sparks, text, or background. Preserve every guide hole as transparent. Keep both designated empty cells transparent.\n\nRows 3-4 MATERIAL MASK — CRITICAL BINARY GRAPHIC REQUIREMENT: Start from the five grey silhouettes in the lower half of Image 1, not from Image 4. Perform a literal solid-color replacement: every opaque grey silhouette pixel becomes uniform pure yellow RGB #FFFF00; every pixel that is transparent in Image 1 remains fully transparent. The yellow must be a single perfectly flat exact color with no gradient, lighting, texture, shading, outlines, fringe, noise, specks, splatter, dust, blur, antialias color blends, or marks anywhere. Absolutely zero yellow pixels outside the five guide silhouettes. Holes and openings remain alpha transparent. Row 4 column 3 is entirely transparent. Do not paint black background: output genuine alpha transparency.\n\nThe output must contain only the five painted upper silhouettes and five flat-yellow lower silhouettes, all exactly registered to Image 1. One PNG, 3:4 canvas, no labels or additions.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "30698ab45e28d35514276e0c904281aa4646a7da373970d3b140be0674119fd2"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "68085234f1915c1cedb895c91666dbfa8ea338c83361d36e14e5e628e1dc85cc"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "c54e4ad97a98e6de1f21334ece2ed2758e5681e1822766ce67e843e01d3ea7f2"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ecd-f750-7061-9270-3d2990919471/exec-ea00519d-c9c0-4881-bf9a-37aab673907d.png",
+  "output": "paint_mask_raw_v1.png",
+  "output_sha256": "f094429ee9530b3703da9256d05de3f1ac20b693a2b03d0f7f0c05790905abfa",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

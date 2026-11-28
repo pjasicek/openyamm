@@ -1,0 +1,6 @@
+A gigantic dragon mother screams to the sky, a long piercing roar that echoes around a volcanic cavern, small dragons shrieking back in the distance. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 3.0
+loop: false
+variants: 2

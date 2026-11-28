@@ -1,0 +1,9 @@
+# Lane KX: the detonate modifier's sounds (world/source/monsters.yml detonate `sound`, `explode_sound`).
+# hh_detonate_charge is take v1 with swell.py's 12 dB rise; hh_detonate_blast the auto pick (picks.yml).
+sounds:
+- name: hh_detonate_charge
+  id: 60310
+  file: out/hh_detonate_charge/hh_detonate_charge.wav
+- name: hh_detonate_blast
+  id: 60311
+  file: out/hh_detonate_blast/hh_detonate_blast.wav

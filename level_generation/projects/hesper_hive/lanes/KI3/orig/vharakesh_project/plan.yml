@@ -1,0 +1,486 @@
+format: 0
+level: L3
+pitch: "Map 2 of Hesper: the Brimstone Shelf (sulphur terraces, the Hellforge, the Wyrm cliffs, the Ruins of the Eaten, the storm coast) round the Crown caldera (Hornholt, the hive-ship, the Demon Gate, the Forsaken Palace, the Brood Throne). Arrival from Kreegfall's Brimstone Gap in the south-west."
+purpose: "Hesper map 2 (DECISIONS H-68..H-84): the outdoor region with D08-D14."
+mood: "Purple-black storm with green-white lightning over sulphur and black glass; the Crown eclipse-red."
+datum: sea_level
+spaces:
+  - id: junction:basalt_bridge_1
+    name: Basalt Bridge 1
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:basalt_bridge_2
+    name: Basalt Bridge 2
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:crust_causeway_1
+    name: Crust Causeway 1
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:crust_causeway_2
+    name: Crust Causeway 2
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:geyser_span_1
+    name: Geyser Span 1
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:geyser_span_2
+    name: Geyser Span 2
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_100_5_35_5
+    name: J 100 5 35 5
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_102_0_74_5
+    name: J 102 0 74 5
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_102_0_83_0
+    name: J 102 0 83 0
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_108_0_103_0
+    name: J 108 0 103 0
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_114_5_46_0
+    name: J 114 5 46 0
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_28_0_122_0
+    name: J 28 0 122 0
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_40_0_96_0
+    name: J 40 0 96 0
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_40_5_72_0
+    name: J 40 5 72 0
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_42_0_70_5
+    name: J 42 0 70 5
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_48_0_112_0
+    name: J 48 0 112 0
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_63_0_69_0
+    name: J 63 0 69 0
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_70_0_102_5
+    name: J 70 0 102 5
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_70_5_51_0
+    name: J 70 5 51 0
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_84_0_49_5
+    name: J 84 0 49 5
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_86_0_120_0
+    name: J 86 0 120 0
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_88_0_44_5
+    name: J 88 0 44 5
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_92_0_114_0
+    name: J 92 0 114 0
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_93_5_46_0
+    name: J 93 5 46 0
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:j_96_5_53_5
+    name: J 96 5 53 5
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:ruins_bridge_1
+    name: Ruins Bridge 1
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:ruins_bridge_2
+    name: Ruins Bridge 2
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:south_pass_bridge_1
+    name: South Pass Bridge 1
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:west_pass_bridge_1
+    name: West Pass Bridge 1
+    kind: junction
+    part_of: zone:shelf
+  - id: junction:west_pass_bridge_2
+    name: West Pass Bridge 2
+    kind: junction
+    part_of: zone:shelf
+  - id: lava:forgefall
+    name: The forgefall lava
+    kind: water
+  - id: lava:gutter_1
+    name: Hornholt gutter 1
+    kind: water
+  - id: lava:gutter_2
+    name: Hornholt gutter 2
+    kind: water
+  - id: lava:gutter_3
+    name: Hornholt gutter 3
+    kind: water
+  - id: lava:gutter_4
+    name: Hornholt gutter 4
+    kind: water
+  - id: lava:gutter_5
+    name: Hornholt gutter 5
+    kind: water
+  - id: lava:gutter_6
+    name: Hornholt gutter 6
+    kind: water
+  - id: lava:gutter_7
+    name: Hornholt gutter 7
+    kind: water
+  - id: lava:palacefall_e
+    name: The palacefall_e lava
+    kind: water
+  - id: lava:palacefall_w
+    name: The palacefall_w lava
+    kind: water
+  - id: lava:ring
+    name: The ring lava
+    kind: water
+  - id: lava:runoff_1
+    name: The runoff_1 lava
+    kind: water
+  - id: lava:runoff_2
+    name: The runoff_2 lava
+    kind: water
+  - id: lava:runoff_3
+    name: The runoff_3 lava
+    kind: water
+  - id: lava:runoff_4
+    name: The runoff_4 lava
+    kind: water
+  - id: lava:runoff_5
+    name: The runoff_5 lava
+    kind: water
+  - id: lava:runoff_6
+    name: The runoff_6 lava
+    kind: water
+  - id: lava:sea
+    name: The Burning Sea
+    kind: water
+  - id: lava:shelf_1
+    name: The shelf_1 lava
+    kind: water
+  - id: lava:shelf_2
+    name: The shelf_2 lava
+    kind: water
+  - id: lava:shelf_3
+    name: The shelf_3 lava
+    kind: water
+  - id: lava:wyrmfall_e
+    name: The wyrmfall_e lava
+    kind: water
+  - id: lava:wyrmfall_w
+    name: The wyrmfall_w lava
+    kind: water
+  - id: zone:coast
+    name: The coast
+    kind: zone
+    part_of: zone:shelf
+    purpose: The shore of the Burning Sea and the rib causeway to the Storm Spire (D10).
+    population:
+      - {id: pop:coast, slot: 2, groups: 2, notes: Harrower hunting parties on the coast.}
+  - id: zone:crater
+    name: The hive-ship crater
+    kind: zone
+    part_of: zone:shelf
+    purpose: The crashed hive-ship (D13).
+  - id: zone:crown
+    name: The Crown
+    kind: zone
+    part_of: zone:shelf
+    purpose: "The caldera inside its rim and lava ring, shut by the Crown Shield."
+  - id: zone:demon_gate
+    name: The Demon Gate
+    kind: zone
+    part_of: zone:shelf
+    purpose: The portal yard (D11).
+  - id: zone:forge
+    name: The Hellforge shelf
+    kind: zone
+    part_of: zone:shelf
+    purpose: The war-forge on its cliff (D08).
+  - id: zone:gap_mouth
+    name: The Gap mouth
+    kind: zone
+    part_of: zone:shelf
+    purpose: "The arrival from Kreegfall's Brimstone Gap; the Shelf relay post."
+  - id: zone:gun_ridges
+    name: The gun ridges
+    kind: zone
+    part_of: zone:shelf
+    purpose: Six siege turrets on the caldera's south foot.
+  - id: zone:hornholt
+    name: Hornholt
+    kind: zone
+    part_of: zone:shelf
+    purpose: The hive city round the crater.
+  - id: zone:palace
+    name: The Forsaken Palace
+    kind: zone
+    part_of: zone:shelf
+    purpose: The nobles' court on the north-rim ledge (D12).
+  - id: zone:ruins
+    name: The Ruins of the Eaten
+    kind: zone
+    part_of: zone:shelf
+    purpose: "An Ancient facility the hive is digesting; the Archive spire."
+  - id: zone:shelf
+    name: The Brimstone Shelf
+    kind: wild
+    purpose: Sulphur terraces stepping down to black glass cliffs and the Burning Sea.
+    population:
+      - {id: pop:roads, slot: 3, groups: 2, notes: Hound packs on the Shelf roads.}
+  - id: zone:terraces
+    name: Sulphur terraces
+    kind: zone
+    part_of: zone:shelf
+    purpose: The terraces and the geyser field.
+    population:
+      - {id: pop:terraces, slot: 1, groups: 2, notes: Lancer patrols on the terraces.}
+  - id: zone:wyrm
+    name: The Wyrm cliffs
+    kind: zone
+    part_of: zone:shelf
+    purpose: "Under the Ashen Heights; the Roost (D09)."
+links:
+  - id: link:avenue
+    from: junction:j_102_0_74_5
+    to: junction:j_96_5_53_5
+    kind: road
+  - id: link:basalt_bridge
+    from: junction:basalt_bridge_1
+    to: junction:basalt_bridge_2
+    kind: bridge
+    crosses: [lava:runoff_3]
+  - id: link:crust_causeway
+    from: junction:crust_causeway_1
+    to: junction:crust_causeway_2
+    kind: bridge
+    crosses: [lava:shelf_2]
+  - id: link:forge
+    from: junction:j_48_0_112_0
+    to: junction:j_40_5_72_0
+    kind: road
+  - id: link:forge_path
+    from: junction:j_63_0_69_0
+    to: junction:geyser_span_1
+    kind: path
+  - id: link:forge_path_1
+    from: junction:geyser_span_2
+    to: junction:j_42_0_70_5
+    kind: path
+  - id: link:gap
+    from: junction:j_28_0_122_0
+    to: junction:j_48_0_112_0
+    kind: road
+  - id: link:gate_yard
+    from: junction:j_88_0_44_5
+    to: entrance:d11
+    kind: path
+  - id: link:geyser_span
+    from: junction:geyser_span_1
+    to: junction:geyser_span_2
+    kind: bridge
+    crosses: [lava:runoff_2]
+  - id: link:lm_rib_causeway
+    from: junction:j_108_0_103_0
+    to: entrance:d10
+    kind: bridge
+    crosses: [lava:sea]
+  - id: link:palace
+    from: junction:j_84_0_49_5
+    to: junction:j_100_5_35_5
+    kind: road
+  - id: link:palace_ramp
+    from: junction:j_100_5_35_5
+    to: entrance:d12
+    kind: road
+  - id: link:ring_lane
+    from: junction:j_114_5_46_0
+    to: junction:j_93_5_46_0
+    kind: path
+  - id: link:ruins
+    from: junction:j_70_0_102_5
+    to: junction:j_108_0_103_0
+    kind: road
+  - id: link:ruins_bridge
+    from: junction:ruins_bridge_1
+    to: junction:ruins_bridge_2
+    kind: bridge
+    crosses: [lava:runoff_4]
+  - id: link:shaft_path
+    from: junction:j_114_5_46_0
+    to: entrance:d14
+    kind: path
+  - id: link:shelf
+    from: junction:j_48_0_112_0
+    to: junction:ruins_bridge_1
+    kind: road
+  - id: link:shelf_1
+    from: junction:ruins_bridge_2
+    to: junction:crust_causeway_1
+    kind: road
+  - id: link:shelf_2
+    from: junction:crust_causeway_2
+    to: junction:j_102_0_83_0
+    kind: road
+  - id: link:ship_path
+    from: entrance:d13
+    to: entrance:d13
+    kind: path
+  - id: link:south_pass
+    from: junction:j_102_0_83_0
+    to: junction:south_pass_bridge_1
+    kind: road
+  - id: link:south_pass_bridge
+    from: junction:south_pass_bridge_1
+    to: junction:j_102_0_74_5
+    kind: bridge
+    crosses: [lava:ring]
+  - id: link:spire
+    from: junction:j_92_0_114_0
+    to: junction:j_86_0_120_0
+    kind: path
+  - id: link:terraces
+    from: junction:j_40_0_96_0
+    to: junction:basalt_bridge_1
+    kind: road
+  - id: link:terraces_1
+    from: junction:basalt_bridge_2
+    to: junction:j_70_5_51_0
+    kind: road
+  - id: link:west_pass
+    from: junction:j_70_5_51_0
+    to: junction:west_pass_bridge_1
+    kind: road
+  - id: link:west_pass_1
+    from: junction:west_pass_bridge_2
+    to: junction:j_84_0_49_5
+    kind: road
+  - id: link:west_pass_bridge
+    from: junction:west_pass_bridge_1
+    to: junction:west_pass_bridge_2
+    kind: bridge
+    crosses: [lava:ring]
+  - id: link:wyrm
+    from: junction:j_40_5_72_0
+    to: entrance:d09
+    kind: road
+entrances:
+  - id: entrance:d08
+    space: zone:forge
+    kind: both
+    neighbour: door:d08
+    facing: e
+    how: Enter the Hellforge
+  - id: entrance:d09
+    space: zone:wyrm
+    kind: both
+    neighbour: door:d09
+    facing: s
+    how: Enter the Hellwyrm Roost
+  - id: entrance:d10
+    space: zone:coast
+    kind: both
+    neighbour: door:d10
+    facing: w
+    how: Enter the Storm Spire
+  - id: entrance:d11
+    space: zone:demon_gate
+    kind: both
+    neighbour: door:d11
+    facing: s
+    how: Enter the Demon Gate
+  - id: entrance:d12
+    space: zone:palace
+    kind: both
+    neighbour: door:d12
+    facing: w
+    how: Enter the Forsaken Palace
+  - id: entrance:d13
+    space: zone:crater
+    kind: both
+    neighbour: door:d13
+    facing: s
+    how: Enter the Hive-Ship
+  - id: entrance:d14
+    space: zone:crater
+    kind: both
+    neighbour: door:d14
+    facing: w
+    how: Descend to the Brood Throne
+  - id: entrance:gap_mouth
+    space: zone:gap_mouth
+    kind: arrival
+    facing: e
+    how: "Out of the Brimstone Gap's canyon from Kreegfall, facing the Shelf."
+goals:
+  - id: goal:guns
+    space: zone:gun_ridges
+    kind: kill
+    what: Six siege turrets.
+  - id: goal:hornholt
+    space: zone:hornholt
+    kind: kill
+    what: "Annihilate Hornholt: the garrison and the six brood hearts."
+  - id: goal:pods
+    space: zone:shelf
+    kind: kill
+    what: Eight Shelf pods.
+  - id: goal:ruins
+    space: zone:ruins
+    kind: kill
+    what: The Ruin Warden.
+landmarks:
+  - id: landmark:archive_spire
+    space: zone:ruins
+    what: "The tallest Ancient tower, half swallowed."
+  - id: landmark:crown
+    space: zone:crown
+    what: The caldera rim and the Crown Shield.
+  - id: landmark:demon_gate
+    space: zone:demon_gate
+    what: The Demon Gate's horn ring.
+  - id: landmark:gap_mouth
+    space: zone:gap_mouth
+    what: The Brimstone Gap's canyon back to Kreegfall.
+  - id: landmark:hellforge
+    space: zone:forge
+    what: The war-forge on its cliff.
+  - id: landmark:hive_ship
+    space: zone:crater
+    what: The crashed hive-ship.
+  - id: landmark:hornholt
+    space: zone:hornholt
+    what: The hive city.
+  - id: landmark:palace
+    space: zone:palace
+    what: The Forsaken Palace.
+  - id: landmark:shelf_camp
+    space: zone:gap_mouth
+    what: The empty Kreegan relay post.
+  - id: landmark:storm_spire
+    space: zone:coast
+    what: The Ancient conductor in the Burning Sea.

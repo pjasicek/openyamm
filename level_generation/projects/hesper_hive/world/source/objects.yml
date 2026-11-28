@@ -1,0 +1,22 @@
+# Hesper's own objects (lane K10): data_tables/object_descriptors.txt rows, each a copy of an engine object row
+# (`like`: its ObjectId in engine object_list.txt) under a new ObjectId in idRanges.objects (23000-23999), with the
+# changes given. The missile tokens that fly them are in world/monster_projectiles.yml, the meteor rock's 3D model in
+# world/models/projectiles.yml.
+schema: hesper.objects.v1
+
+objects:
+  # The meteor strike's rock (hesper_common.lua meteors, design.py meteors section). Its name keeps "meteor
+  # shower", so it flies with the Meteor Shower recipe's trail and impact (game/fx/ParticleRecipes.cpp).
+  - {id: 23001, like: 1080, name: HH Meteor Shower rock}
+  # The strike's inner core: an unseen second burst landing with the rock, so the centre takes the full damage and
+  # the edge half (an evt.FireMissile burst does the same damage across its radius). No sprite, no recipe.
+  - {id: 23002, like: 1080, name: HH meteor core, sprite: 'null', sprite_id: 0}
+  # Lane V-W: the storm's lightning bolt (hesper_crown.lua lightning): the engine's Lightning Bolt object, its own id so
+  # the strike's air burst is Hesper's.
+  - {id: 23003, like: 2060, name: HH lightning bolt}
+  # Lane KL: the Blaster Cannon's shot (items.yml blaster_cannon, world/monster_projectiles.yml party 11202): the
+  # engine's Fireball orb row (no sprite, speed 4000, slower than a blaster bolt), bursting as Fireball's explosion
+  # object 1051. Lane CV (the user, 2026-11-28: "the impact should be energy explosion, projectile should be energy"):
+  # its name no longer says "fireball", so no fire recipe draws it; its plasma orb, light and plasma blast are bound
+  # to this name in source/effect_bindings.yml. SparesParty (DECISIONS H-108): its burst never harms a party.
+  - {id: 23010, like: 1050, name: HH cannon plasma orb, add_flags: [SparesParty]}

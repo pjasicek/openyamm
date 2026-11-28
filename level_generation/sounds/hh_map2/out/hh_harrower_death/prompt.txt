@@ -1,0 +1,6 @@
+A winged demon screeches, wings thrash and crumple, hooked blades clatter on stone. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 2

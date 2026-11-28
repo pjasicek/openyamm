@@ -1,0 +1,10 @@
+A small corrupted hovering machine fires an energy weapon: a very quick rising electric whine with fizzing crackle, then a bright sharp sci-fi zap discharge, a short glitchy stuttering electric crackle trailing off. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.1
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 40
+loudness_db: -8

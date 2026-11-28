@@ -1,0 +1,821 @@
+format: 0
+start:
+  room: room:mouth
+  at: [-220, 0]
+  facing: w
+doors:
+  - id: door:bone_cache
+    opening: open:brood_ledge_bone_cache
+    surface: {texture: hh_bone, size: [256, 256], scale: 0.5}
+    secret: true
+    tile: true
+  - id: door:hoard
+    opening: open:roost_hoard
+    kind: slide_up
+    leaves: 2
+    speed: 96
+    surface: {texture: hh_bone, size: [256, 256], scale: 0.5}
+  - id: door:larder
+    opening: open:watch_larder
+    kind: slide_up
+    speed: 160
+    surface: {texture: hh_skin, size: [256, 256]}
+  - id: door:obsidian
+    opening: open:falls_obsidian
+    surface: {texture: lavatyl, size: [128, 128], liquid: lava}
+    secret: true
+    tile: true
+plates: []
+sounds:
+  - {id: sound:falls, room: room:falls, at: [-4864, -3900], height: 100, sound: hesper/hh_amb_lavafall.wav, radius: 2800, inner_radius: 900, volume: 0.55}
+  - {id: sound:lake, room: room:roost, at: [-6144, 0], height: 100, sound: hesper/hh_amb_crucible.wav, radius: 4200, inner_radius: 1200, volume: 0.6}
+lights:
+  - id: light:brood_crack
+    room: room:brood_ledge
+    at: [-6784, 3136]
+    height: 48
+    radius: 900
+    color: [255, 100, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.19}
+  - id: light:cache
+    room: room:bone_cache
+    at: [-6528, 4100]
+    height: 40
+    radius: 420
+    color: [255, 110, 40]
+  - id: light:channel_1
+    room: room:falls
+    at: [-5800, -4030]
+    height: 20
+    radius: 600
+    color: [255, 100, 30]
+  - id: light:channel_2
+    room: room:falls
+    at: [-4900, -4030]
+    height: 20
+    radius: 600
+    color: [255, 100, 30]
+  - id: light:channel_3
+    room: room:falls
+    at: [-3800, -4030]
+    height: 20
+    radius: 600
+    color: [255, 100, 30]
+  - id: light:channel_ledge
+    room: room:brood_ledge
+    at: [-5950, 3568]
+    height: 20
+    radius: 520
+    color: [255, 100, 30]
+  - id: light:crack_b2
+    room: room:roost
+    at: [-5888, 576]
+    height: 448
+    radius: 500
+    color: [255, 70, 20]
+    pulse: {intensity: [0.4, 1], frequency: 3}
+    on: false
+  - id: light:crack_b3
+    room: room:roost
+    at: [-5888, -576]
+    height: 448
+    radius: 500
+    color: [255, 70, 20]
+    pulse: {intensity: [0.4, 1], frequency: 3}
+    on: false
+  - id: light:crack_b4
+    room: room:roost
+    at: [-6619, 1152]
+    height: 448
+    radius: 500
+    color: [255, 70, 20]
+    pulse: {intensity: [0.4, 1], frequency: 3}
+    on: false
+  - id: light:crack_b5
+    room: room:roost
+    at: [-6619, -1152]
+    height: 448
+    radius: 500
+    color: [255, 70, 20]
+    pulse: {intensity: [0.4, 1], frequency: 3}
+    on: false
+  - id: light:crack_perch_n
+    room: room:roost
+    at: [-5888, 1152]
+    height: 448
+    radius: 500
+    color: [255, 70, 20]
+    pulse: {intensity: [0.4, 1], frequency: 3}
+    on: false
+  - id: light:crack_perch_s
+    room: room:roost
+    at: [-5888, -1152]
+    height: 448
+    radius: 500
+    color: [255, 70, 20]
+    pulse: {intensity: [0.4, 1], frequency: 3}
+    on: false
+  - id: light:crown
+    room: room:roost
+    at: [-7360, 600]
+    height: 704
+    radius: 900
+    color: [255, 90, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.25}
+  - id: light:eggs_1
+    room: room:warrens
+    at: [-4700, 3300]
+    height: 60
+    radius: 460
+    color: [255, 140, 50]
+    pulse: {intensity: [0.6, 1], frequency: 0.35}
+  - id: light:eggs_2
+    room: room:warrens
+    at: [-3800, 3300]
+    height: 60
+    radius: 460
+    color: [255, 140, 50]
+    pulse: {intensity: [0.6, 1], frequency: 0.39999999999999997}
+  - id: light:eggs_3
+    room: room:warrens
+    at: [-4250, 3800]
+    height: 60
+    radius: 460
+    color: [255, 140, 50]
+    pulse: {intensity: [0.6, 1], frequency: 0.44999999999999996}
+  - id: light:eggs_perch_n
+    room: room:roost
+    at: [-5888, 1152]
+    height: 504
+    radius: 400
+    color: [255, 150, 60]
+    pulse: {intensity: [0.6, 1], frequency: 0.4}
+  - id: light:eggs_perch_s
+    room: room:roost
+    at: [-5888, -1152]
+    height: 504
+    radius: 400
+    color: [255, 150, 60]
+    pulse: {intensity: [0.6, 1], frequency: 0.4}
+  - id: light:exit
+    room: room:mouth
+    at: [-120, 0]
+    height: 240
+    radius: 600
+    color: [150, 90, 140]
+  - id: light:fall_1
+    room: room:roost
+    at: [-6720, 2200]
+    height: 900
+    radius: 1000
+    color: [255, 120, 40]
+    pulse: {intensity: [0.8, 1], frequency: 0.2}
+  - id: light:fall_2
+    room: room:roost
+    at: [-6720, -2200]
+    height: 900
+    radius: 1000
+    color: [255, 120, 40]
+    pulse: {intensity: [0.8, 1], frequency: 0.2}
+  - id: light:fall_ledge
+    room: room:brood_ledge
+    at: [-6176, 3560]
+    height: 300
+    radius: 900
+    color: [255, 110, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.2}
+  - id: light:falls_1
+    room: room:falls
+    at: [-6016, -4000]
+    height: 500
+    radius: 900
+    color: [255, 110, 30]
+    pulse: {intensity: [0.75, 1], frequency: 0.2}
+  - id: light:falls_2
+    room: room:falls
+    at: [-5248, -4000]
+    height: 500
+    radius: 900
+    color: [255, 110, 30]
+    pulse: {intensity: [0.75, 1], frequency: 0.22}
+  - id: light:falls_3
+    room: room:falls
+    at: [-4480, -4000]
+    height: 500
+    radius: 900
+    color: [255, 110, 30]
+    pulse: {intensity: [0.75, 1], frequency: 0.24000000000000002}
+  - id: light:falls_4
+    room: room:falls
+    at: [-3840, -4000]
+    height: 500
+    radius: 900
+    color: [255, 110, 30]
+    pulse: {intensity: [0.75, 1], frequency: 0.26}
+  - id: light:hoard_1
+    room: room:hoard
+    at: [-8400, -200]
+    height: 48
+    radius: 800
+    color: [255, 140, 40]
+    pulse: {intensity: [0.8, 1], frequency: 0.2}
+  - id: light:hoard_2
+    room: room:hoard
+    at: [-8000, 250]
+    height: 48
+    radius: 800
+    color: [255, 140, 40]
+    pulse: {intensity: [0.8, 1], frequency: 0.23}
+  - id: light:lake_1
+    room: room:roost
+    at: [-6900, -1700]
+    height: 24
+    radius: 900
+    color: [255, 110, 30]
+    pulse: {intensity: [0.75, 1], frequency: 0.15}
+  - id: light:lake_2
+    room: room:roost
+    at: [-6600, 1500]
+    height: 24
+    radius: 900
+    color: [255, 110, 30]
+    pulse: {intensity: [0.75, 1], frequency: 0.16999999999999998}
+  - id: light:lake_3
+    room: room:roost
+    at: [-5450, -1600]
+    height: 24
+    radius: 900
+    color: [255, 110, 30]
+    pulse: {intensity: [0.75, 1], frequency: 0.19}
+  - id: light:lake_4
+    room: room:roost
+    at: [-5450, 1500]
+    height: 24
+    radius: 900
+    color: [255, 110, 30]
+    pulse: {intensity: [0.75, 1], frequency: 0.21}
+  - id: light:lake_5
+    room: room:roost
+    at: [-6500, 0]
+    height: 24
+    radius: 900
+    color: [255, 110, 30]
+    pulse: {intensity: [0.75, 1], frequency: 0.22999999999999998}
+  - id: light:lake_6
+    room: room:roost
+    at: [-5600, 600]
+    height: 24
+    radius: 900
+    color: [255, 110, 30]
+    pulse: {intensity: [0.75, 1], frequency: 0.25}
+  - id: light:lake_7
+    room: room:roost
+    at: [-6400, -800]
+    height: 24
+    radius: 900
+    color: [255, 110, 30]
+    pulse: {intensity: [0.75, 1], frequency: 0.27}
+  - id: light:lake_8
+    room: room:roost
+    at: [-5600, -600]
+    height: 24
+    radius: 900
+    color: [255, 110, 30]
+    pulse: {intensity: [0.75, 1], frequency: 0.29000000000000004}
+  - id: light:lake_9
+    room: room:roost
+    at: [-6900, 900]
+    height: 24
+    radius: 900
+    color: [255, 110, 30]
+    pulse: {intensity: [0.75, 1], frequency: 0.31}
+  - id: light:midden
+    room: room:midden
+    at: [-700, -900]
+    height: 30
+    radius: 420
+    color: [255, 100, 30]
+  - id: light:moult
+    room: room:moult
+    at: [-4256, 4544]
+    height: 64
+    radius: 900
+    color: [255, 100, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.18}
+  - id: light:moult_2
+    room: room:moult
+    at: [-3968, 4928]
+    height: 64
+    radius: 700
+    color: [255, 100, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.21}
+  - id: light:moult_3
+    room: room:moult
+    at: [-4600, 4300]
+    height: 160
+    radius: 700
+    color: [255, 110, 40]
+    pulse: {intensity: [0.7, 1], frequency: 0.24}
+  - id: light:obsidian
+    room: room:obsidian
+    at: [-6600, -3520]
+    height: 120
+    radius: 640
+    color: [255, 90, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.2}
+  - id: light:pool
+    room: room:seep
+    at: [-2720, -3520]
+    height: 40
+    radius: 650
+    color: [100, 220, 40]
+    pulse: {intensity: [0.6, 1], frequency: 0.15}
+  - id: light:runnel_1
+    room: room:hub
+    at: [-4032, -1000]
+    height: 20
+    radius: 800
+    color: [255, 100, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.2}
+  - id: light:runnel_2
+    room: room:hub
+    at: [-4032, 700]
+    height: 20
+    radius: 800
+    color: [255, 100, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.23}
+  - id: light:runnel_3
+    room: room:hub
+    at: [-4032, 1000]
+    height: 20
+    radius: 800
+    color: [255, 100, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.26}
+  - id: light:seam
+    room: room:mouth
+    at: [-832, 0]
+    height: 48
+    radius: 900
+    color: [255, 100, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.2}
+  - id: light:seep_crack
+    room: room:seep
+    at: [-2976, -3904]
+    height: 48
+    radius: 800
+    color: [255, 100, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.2}
+  - id: light:vents_1
+    room: room:vents
+    at: [-2150, -1550]
+    height: 96
+    radius: 700
+    color: [255, 110, 40]
+    pulse: {intensity: [0.6, 1], frequency: 0.3}
+  - id: light:vents_2
+    room: room:vents
+    at: [-1800, -1100]
+    height: 96
+    radius: 700
+    color: [255, 110, 40]
+    pulse: {intensity: [0.6, 1], frequency: 0.27}
+chests:
+  - id: chest:bone_cache
+    room: room:bone_cache
+    at: [-6800, 4240]
+    decoration: hh_hoard_gizzard
+    facing: 0
+    treasure_level: 6
+    random_items: 3
+    gold: 5000
+  - id: chest:camp
+    room: room:camp
+    at: [-2520, 700]
+    decoration: hh_hoard_gizzard
+    facing: 0
+    treasure_level: 6
+    random_items: 2
+  - id: chest:hoard_cage
+    room: room:hoard
+    at: [-8200, 340]
+    decoration: hh_spoils_cage
+    facing: 270
+    treasure_level: 6
+    random_items: 2
+  - id: chest:hoard_e
+    room: room:hoard
+    at: [-8600, 250]
+    decoration: hh_war_coffer
+    facing: 0
+    treasure_level: 6
+    random_items: 5
+    gold: 15000
+  - id: chest:hoard_w
+    room: room:hoard
+    at: [-8600, -250]
+    decoration: hh_war_coffer
+    facing: 0
+    treasure_level: 6
+    random_items: 5
+    gold: 15000
+  - id: chest:larder
+    room: room:larder
+    at: [-760, 960]
+    decoration: hh_spoils_cage
+    facing: 180
+    treasure_level: 6
+    random_items: 2
+  - id: chest:midden
+    room: room:midden
+    at: [-1040, -560]
+    decoration: hh_spoils_cage
+    facing: 0
+    treasure_level: 6
+    random_items: 2
+  - id: chest:moult
+    room: room:moult
+    at: [-4720, 4320]
+    decoration: hh_hoard_gizzard
+    facing: 0
+    treasure_level: 6
+    random_items: 3
+  - id: chest:obsidian
+    room: room:obsidian
+    at: [-7420, -3240]
+    decoration: hh_hoard_gizzard
+    facing: 0
+    treasure_level: 6
+    random_items: 3
+    gold: 4000
+  - id: chest:warrens
+    room: room:warrens
+    at: [-3460, 4040]
+    decoration: hh_hoard_gizzard
+    facing: 180
+    treasure_level: 6
+    random_items: 2
+spawns:
+  - id: spawn:brood_ledge
+    room: room:brood_ledge
+    at: [-5600, 3200]
+    slot: 1
+  - id: spawn:camp_n
+    room: room:camp
+    at: [-1700, 450]
+    slot: 2
+  - id: spawn:camp_s
+    room: room:camp
+    at: [-1700, -450]
+    slot: 2
+  - id: spawn:falls_descent
+    room: room:falls_descent
+    at: [-4256, -2400]
+    slot: 3
+  - id: spawn:falls_e
+    room: room:falls
+    at: [-3550, -3250]
+    slot: 3
+  - id: spawn:falls_m
+    room: room:falls
+    at: [-5300, -3150]
+    slot: 3
+  - id: spawn:falls_w
+    room: room:falls
+    at: [-5850, -3200]
+    slot: 3
+  - id: spawn:hub
+    room: room:hub
+    at: [-4300, 900]
+    slot: 1
+  - id: spawn:larder
+    room: room:larder
+    at: [-1100, 1200]
+    slot: 2
+  - id: spawn:midden
+    room: room:midden
+    at: [-700, -1100]
+    slot: 1
+  - id: spawn:mouth
+    room: room:mouth
+    at: [-1150, 250]
+    slot: 2
+  - id: spawn:pens
+    room: room:pens
+    at: [-2650, 3100]
+    slot: 2
+  - id: spawn:seep
+    room: room:seep
+    at: [-2376, -3758]
+    slot: 2
+  - id: spawn:vents
+    room: room:vents
+    at: [-1950, -1300]
+    slot: 3
+  - id: spawn:vents_2
+    room: room:vents
+    at: [-2200, -1000]
+    slot: 3
+  - id: spawn:warren_tunnel
+    room: room:warren_tunnel
+    at: [-4256, 2300]
+    slot: 1
+monsters:
+  - id: monster:camp_blooded
+    room: room:camp
+    monster: HH Harrower B
+    at: [-2200, 0]
+    facing: e
+    hostile: true
+    group: 92
+  - id: monster:elder
+    room: room:brood_ledge
+    monster: HH Hellwyrm C
+    at: [-6400, 3300]
+    facing: e
+    hostile: true
+    group: 94
+  - id: monster:matriarch
+    room: room:roost
+    monster: HH Cinder Matriarch
+    at: [-7360, 600]
+    facing: e
+    hostile: true
+    group: 90
+    name: The Cinder Matriarch
+    leash: 1800
+    notes: "Asleep on her crown ledge; leashed to the Roost (she never follows into the tunnels)."
+  - id: monster:moult
+    room: room:moult
+    monster: HH Hellwyrm B
+    at: [-4300, 4750]
+    facing: s
+    hostile: true
+    group: 97
+  - id: monster:pen_drake_1
+    room: room:pens
+    monster: HH Hellwyrm B
+    at: [-2900, 3500]
+    facing: s
+    hostile: true
+    group: 96
+  - id: monster:pen_drake_2
+    room: room:pens
+    monster: HH Hellwyrm B
+    at: [-2400, 3500]
+    facing: s
+    hostile: true
+    group: 96
+  - id: monster:ssarn
+    room: room:watch
+    monster: HH Harrower C
+    at: [-2500, 1550]
+    facing: s
+    hostile: true
+    group: 95
+    name: Wyrm Keeper Ssarn
+  - id: monster:warren_drake
+    room: room:warrens
+    monster: HH Hellwyrm B
+    at: [-4250, 3950]
+    facing: s
+    hostile: true
+    group: 93
+  - id: monster:watch_1
+    room: room:watch
+    monster: HH Harrower B
+    at: [-2300, 1250]
+    facing: s
+    hostile: true
+    group: 95
+  - id: monster:watch_2
+    room: room:watch
+    monster: HH Harrower B
+    at: [-2000, 1350]
+    facing: s
+    hostile: true
+    group: 95
+  - id: monster:whelp_1
+    room: room:warrens
+    monster: HH Hellwyrm A
+    at: [-4700, 3300]
+    facing: s
+    hostile: true
+    group: 93
+  - id: monster:whelp_2
+    room: room:warrens
+    monster: HH Hellwyrm A
+    at: [-3800, 3300]
+    facing: s
+    hostile: true
+    group: 93
+  - id: monster:whelp_3
+    room: room:warrens
+    monster: HH Hellwyrm A
+    at: [-4250, 3800]
+    facing: s
+    hostile: true
+    group: 93
+  - id: monster:zealot_1
+    room: room:falls
+    monster: HH Pyre-Gog II C
+    at: [-4900, -3700]
+    facing: n
+    hostile: true
+    group: 98
+  - id: monster:zealot_2
+    room: room:falls
+    monster: HH Pyre-Gog II C
+    at: [-4560, -3700]
+    facing: n
+    hostile: true
+    group: 98
+decorations:
+  - id: deco:cask_moult
+    room: room:moult
+    decoration: hh_ichor_cask_intellect
+    at: [-3780, 4950]
+  - id: deco:cask_obsidian
+    room: room:obsidian
+    decoration: hh_ichor_cask_luck
+    at: [-7420, -3800]
+  - id: deco:cask_seep
+    room: room:seep
+    decoration: hh_ichor_cask_endurance
+    at: [-3130, -3110]
+  - id: deco:cask_watch
+    room: room:watch
+    decoration: hh_ichor_cask_might
+    at: [-2780, 960]
+  - id: deco:egg_cache
+    room: room:bone_cache
+    decoration: hh_hot_scoria
+    at: [-6528, 4150]
+  - id: deco:eggs_1
+    room: room:warrens
+    decoration: hh_hot_scoria
+    at: [-4700, 3300]
+  - id: deco:eggs_2
+    room: room:warrens
+    decoration: hh_hot_scoria
+    at: [-3800, 3300]
+  - id: deco:eggs_3
+    room: room:warrens
+    decoration: hh_hot_scoria
+    at: [-4250, 3800]
+  - id: deco:eggs_perch_n
+    room: room:roost
+    decoration: hh_hot_scoria
+    at: [-5888, 1152]
+  - id: deco:eggs_perch_s
+    room: room:roost
+    decoration: hh_hot_scoria
+    at: [-5888, -1152]
+  - id: deco:fire_camp_1
+    room: room:camp
+    decoration: hh_horn_fire_bowl
+    at: [-1500, 0]
+  - id: deco:fire_camp_2
+    room: room:camp
+    decoration: hh_horn_fire_bowl
+    at: [-2500, 0]
+  - id: deco:fire_camp_3
+    room: room:camp
+    decoration: hh_horn_fire_bowl
+    at: [-1960, 760]
+  - id: deco:fire_larder
+    room: room:larder
+    decoration: hh_horn_fire_bowl
+    at: [-1440, 1420]
+  - id: deco:fire_overlook
+    room: room:roost
+    decoration: hh_horn_fire_bowl
+    at: [-4700, -2220]
+    floor_height: -64
+  - id: deco:fire_pens_1
+    room: room:pens
+    decoration: hh_horn_fire_bowl
+    at: [-3200, 2980]
+  - id: deco:fire_pens_2
+    room: room:pens
+    decoration: hh_horn_fire_bowl
+    at: [-2120, 2980]
+  - id: deco:fire_seep_fire
+    room: room:seep
+    decoration: hh_horn_fire_bowl
+    at: [-2350, -3880]
+  - id: deco:fire_watch_1
+    room: room:watch
+    decoration: hh_horn_fire_bowl
+    at: [-2780, 1650]
+  - id: deco:fire_watch_2
+    room: room:watch
+    decoration: hh_horn_fire_bowl
+    at: [-1680, 1650]
+  - id: deco:fire_watch_3
+    room: room:watch
+    decoration: hh_horn_fire_bowl
+    at: [-2780, 1250]
+  - id: deco:fire_watch_4
+    room: room:watch
+    decoration: hh_horn_fire_bowl
+    at: [-1700, 1000]
+  - id: deco:fire_watch_5
+    room: room:watch
+    decoration: hh_horn_fire_bowl
+    at: [-2200, 1650]
+  - id: deco:palisade_n
+    room: room:camp
+    decoration: hh_horn_palisade
+    at: [-1960, 520]
+    facing: 90
+  - id: deco:palisade_s
+    room: room:camp
+    decoration: hh_horn_palisade
+    at: [-1960, -520]
+    facing: 90
+  - id: deco:pool_black
+    room: room:seep
+    decoration: hh_ichor_pool
+    at: [-2350, -3200]
+  - id: deco:shards_moult_1
+    room: room:moult
+    decoration: hh_glass_shards
+    at: [-4600, 4900]
+  - id: deco:shards_moult_2
+    room: room:moult
+    decoration: hh_glass_shards
+    at: [-3900, 4350]
+    facing: 120
+  - id: deco:shards_mouth
+    room: room:mouth
+    decoration: hh_glass_shards
+    at: [-1100, -320]
+  - id: deco:skull_exit
+    room: room:mouth
+    decoration: hh_beast_skull_large
+    at: [-260, -300]
+    facing: 200
+  - id: deco:skull_larder
+    room: room:larder
+    decoration: hh_beast_skull
+    at: [-880, 1300]
+    facing: 300
+  - id: deco:skull_midden_1
+    room: room:midden
+    decoration: hh_beast_skull
+    at: [-900, -1200]
+    facing: 30
+  - id: deco:skull_midden_2
+    room: room:midden
+    decoration: hh_beast_skull
+    at: [-500, -1250]
+    facing: 250
+  - id: deco:skull_mouth
+    room: room:mouth
+    decoration: hh_beast_skull
+    at: [-420, 330]
+    facing: 140
+  - id: deco:tent_n
+    room: room:camp
+    decoration: hh_brood_tent
+    at: [-2350, 500]
+    facing: 270
+  - id: deco:tent_s
+    room: room:camp
+    decoration: hh_brood_tent
+    at: [-2350, -520]
+    facing: 90
+  - id: deco:vent_1
+    room: room:vents
+    decoration: hh_imp_vent
+    at: [-2150, -1550]
+  - id: deco:vent_2
+    room: room:vents
+    decoration: hh_imp_vent
+    at: [-1800, -1100]
+  - id: deco:vent_falls_1
+    room: room:falls
+    decoration: hh_imp_vent
+    at: [-4650, -3050]
+  - id: deco:vent_falls_2
+    room: room:falls
+    decoration: hh_imp_vent
+    at: [-3550, -3100]
+  - id: deco:vent_falls_3
+    room: room:falls
+    decoration: hh_imp_vent
+    at: [-5850, -3050]
+exits:
+  - id: exit:door
+    room: room:mouth
+    wall: east
+    size: [256, 256]
+    surface: {texture: hh_basblk, size: [256, 256], fit: true}
+    to: exit:vharakesh
+destructibles:
+  - {id: destructible:b2, of: platform:b2, hp: 400, material: stone, on_destroyed: evt:b2_fell}
+  - {id: destructible:b3, of: platform:b3, hp: 400, material: stone, on_destroyed: evt:b3_fell}
+  - {id: destructible:b4, of: platform:b4, hp: 400, material: stone, on_destroyed: evt:b4_fell}
+  - {id: destructible:b5, of: platform:b5, hp: 400, material: stone, on_destroyed: evt:b5_fell}
+  - {id: destructible:perch_n, of: platform:perch_n, hp: 400, material: stone, on_destroyed: evt:perch_n_fell}
+  - {id: destructible:perch_s, of: platform:perch_s, hp: 400, material: stone, on_destroyed: evt:perch_s_fell}

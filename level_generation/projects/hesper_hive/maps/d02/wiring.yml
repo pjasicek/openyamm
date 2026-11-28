@@ -1,0 +1,92 @@
+format: 0
+events:
+  - id: evt:alpha
+    preset: switch
+    trigger: timer
+    every: 2
+    condition: {all: [{kills: {group: 30}}, {kills: {group: 31}}]}
+    opens: [door:jaw]
+    once: true
+    text: The jaw gate grinds open. Three-Jaws comes out.
+  - id: evt:arrive
+    preset: text
+    trigger: load
+    once: true
+    text: "The Kennels. Kennelmaster Vharg keeps the hounds caged; the alpha, Three-Jaws, is penned at the far end."
+  - id: evt:cask_accuracy
+    preset: script
+    source: deco:x_cask_accuracy
+    effects:
+      - lua: "Hesper.drinkCask('accuracy', 19)"
+    notes: "Lane K10's cask hook (+4 to the drinker, once); no title: the decoration's hover shows known/drained."
+  - id: evt:cask_endurance
+    preset: script
+    source: deco:x_cask_endurance
+    effects:
+      - lua: "Hesper.drinkCask('endurance', 20)"
+    notes: "Lane K10's cask hook (+4 to the drinker, once); no title: the decoration's hover shows known/drained."
+  - id: evt:chest_cage
+    preset: chest
+    source: chest:cage
+    title: Chest
+  - id: evt:chest_feed
+    preset: chest
+    source: chest:feed
+    title: Chest
+  - id: evt:chest_pen
+    preset: chest
+    source: chest:pen
+    title: Chest
+  - id: evt:chest_quarters
+    preset: chest
+    source: chest:quarters
+    title: Chest
+  - id: evt:chest_stash
+    preset: chest
+    source: chest:stash
+    title: Chest
+  - id: evt:exit
+    preset: exit
+    source: exit:door
+    title: Cinder Reach
+  - id: evt:feed_door
+    preset: door
+    source: door:feed
+    title: Door
+  - id: evt:jaw_gate
+    preset: text
+    source: door:jaw
+    title: Jaw gate
+    text: Barred from the pen side. Something big breathes behind it.
+  - id: evt:jaws_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {kills: {group: 32}}
+    once: true
+    effects:
+      - text: Three-Jaws is dead. The kennels are empty.
+    notes: Empty the Kennels completes by itself (lane W kill hook).
+  - id: evt:lever
+    preset: switch
+    source: switch:lever
+    title: Cage button
+    opens: [door:cage_w1, door:cage_w2, door:cage_w3, door:cage_w4, door:cage_e1, door:cage_e2, door:cage_e3, door:cage_e4]
+    text: The cages are open.
+  - id: evt:quarters_door
+    preset: door
+    source: door:quarters
+    title: Door
+  - id: evt:release
+    preset: switch
+    source: room:hall
+    trigger: step
+    condition: {not: {kills: {group: 31}}}
+    opens: [door:cage_w1, door:cage_w2, door:cage_w3, door:cage_w4, door:cage_e1, door:cage_e2, door:cage_e3, door:cage_e4]
+    once: true
+    text: "Vharg slams the cage button. Every cage swings open!"
+    notes: Vharg pushes the cage button when the party walks into the cage hall (while he lives).
+  - id: evt:stash_door
+    preset: door
+    source: door:stash
+    title: Wall

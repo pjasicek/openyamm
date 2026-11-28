@@ -1,0 +1,6 @@
+A large fleshy egg sac pulses: one slow deep wet throb, swelling and relaxing, a faint stirring inside. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.5
+loop: false
+variants: 1

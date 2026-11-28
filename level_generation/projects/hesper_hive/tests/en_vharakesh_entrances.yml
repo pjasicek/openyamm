@@ -1,0 +1,380 @@
+# Written by output/hesper_hive/EN/gen_entrance_tests.py (lane EN); walk-and-click entry to every dungeon door.
+id: hesper.en_vharakesh_entrances
+title: 'hh_vharakesh.odm: walk to every dungeon door and enter it by the interact key (lane EN)'
+world: mm6
+mode: faithful
+tags:
+- hesper
+- en
+steps:
+- new_game_flow:
+    start_map: hh_vharakesh.odm
+- setup_shortcut:
+    kind: immortal
+    value: true
+- advance_runtime:
+    seconds: 1.0
+- console:
+    line: qbit set 120005
+- console:
+    line: qbit set 120070
+- console:
+    line: qbit set 120071
+- console:
+    line: qbit set 120016
+- console:
+    line: qbit set 120017
+- console:
+    line: qbit set 120054
+- console:
+    line: qbit set 120027
+- note: 'd08: walk from the arrival to the door and press the interact key (event 148)'
+- set_pose:
+    map: hh_vharakesh.odm
+    x: -19456
+    y: 6144
+    z: 2272
+    yaw: 3.1416
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- save_game:
+    name: en_d08
+    path: saves/en_d08.oysav
+- walk_to:
+    via:
+    - - -21160
+      - 6156
+      - 2240
+    x: -21760
+    y: 6156
+    z: 2240
+    z_tolerance: 900
+    radius: 48
+    timeout_seconds: 60
+    clear_hostiles: 3000
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d08.blv
+- load_game:
+    path: saves/en_d08.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_vharakesh.odm
+- note: 'd09: walk from the arrival to the door and press the interact key (event 149)'
+- set_pose:
+    map: hh_vharakesh.odm
+    x: -18432
+    y: 23552
+    z: 1920
+    yaw: 1.5708
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- save_game:
+    name: en_d09
+    path: saves/en_d09.oysav
+- walk_to:
+    via:
+    - - -18432
+      - 24680
+      - 1792
+    x: -18432
+    y: 25280
+    z: 1792
+    z_tolerance: 900
+    radius: 48
+    timeout_seconds: 60
+    clear_hostiles: 3000
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d09.blv
+- load_game:
+    path: saves/en_d09.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_vharakesh.odm
+- note: 'd10: walk from the arrival to the door and press the interact key (event 150)'
+- set_pose:
+    map: hh_vharakesh.odm
+    x: 23552
+    y: -11776
+    z: 736
+    yaw: 0.0
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- save_game:
+    name: en_d10
+    path: saves/en_d10.oysav
+- walk_to:
+    via:
+    - - 24160
+      - -11776
+      - 672
+    x: 24760
+    y: -11776
+    z: 684
+    z_tolerance: 900
+    radius: 48
+    timeout_seconds: 60
+    clear_hostiles: 3000
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d10.blv
+- load_game:
+    path: saves/en_d10.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_vharakesh.odm
+- note: 'd11: walk from the arrival to the door and press the interact key (event 164)'
+- set_pose:
+    map: hh_vharakesh.odm
+    x: 3072
+    y: 18432
+    z: 1888
+    yaw: 1.5708
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- save_game:
+    name: en_d11
+    path: saves/en_d11.oysav
+- walk_to:
+    via:
+    - - 3072
+      - 20663
+      - 1909
+    x: 3072
+    y: 21263
+    z: 1786
+    z_tolerance: 900
+    radius: 48
+    timeout_seconds: 60
+    clear_hostiles: 3000
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d11.blv
+- load_game:
+    path: saves/en_d11.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_vharakesh.odm
+- note: 'd12: walk from the arrival to the door and press the interact key (event 242)'
+- set_pose:
+    map: hh_vharakesh.odm
+    x: 16384
+    y: 24576
+    z: 2496
+    yaw: 0.0
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- save_game:
+    name: en_d12
+    path: saves/en_d12.oysav
+- walk_to:
+    via:
+    - - 16740
+      - 24576
+      - 2531
+    x: 17340
+    y: 24576
+    z: 2560
+    z_tolerance: 900
+    radius: 48
+    timeout_seconds: 60
+    clear_hostiles: 3000
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d12.blv
+- load_game:
+    path: saves/en_d12.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_vharakesh.odm
+- note: 'd13: walk from the arrival to the door and press the interact key (event 168)'
+- set_pose:
+    map: hh_vharakesh.odm
+    x: 12288
+    y: 11776
+    z: 1408
+    yaw: 1.5708
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- save_game:
+    name: en_d13
+    path: saves/en_d13.oysav
+- walk_to:
+    via:
+    - - 12288
+      - 13028
+      - 985
+    x: 12288
+    y: 13628
+    z: 896
+    z_tolerance: 900
+    radius: 48
+    timeout_seconds: 60
+    clear_hostiles: 3000
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d13.blv
+- load_game:
+    path: saves/en_d13.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_vharakesh.odm
+- note: 'd14: walk from the arrival to the door and press the interact key (event 170)'
+- set_pose:
+    map: hh_vharakesh.odm
+    x: 17408
+    y: 18432
+    z: 1760
+    yaw: 0.0
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- save_game:
+    name: en_d14
+    path: saves/en_d14.oysav
+- walk_to:
+    via:
+    - - 17512
+      - 18432
+      - 1728
+    x: 18112
+    y: 18432
+    z: 1728
+    z_tolerance: 900
+    radius: 48
+    timeout_seconds: 60
+    clear_hostiles: 3000
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d14.blv
+- load_game:
+    path: saves/en_d14.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_vharakesh.odm

@@ -1,0 +1,1001 @@
+# Hesper slice 1 monsters (lane W). world/tools/build_world.py writes data_tables/monster_data.txt,
+# monster_descriptors.txt, bolster_monsters.txt, english/place_mon.txt and the world's relations.yml, modifiers.yml and
+# shields.yml from this file. Ids never move once a map uses them.
+#
+# Ids: a family has a block of ten. Tiers A, B, C at block+0..2 are the ones map_stats spawn slots draw (a slot names
+# the family's `picture`, "HH Hound"); extra tiers (D...) and bosses sit at block+3..9 and are placed only. Each row's
+# descriptor (the name actors.yml binds a 3D model to, the lanes' binding.yml `descriptor:`) is "<picture> <letter>"
+# for a tier and the boss's own `picture` for a boss.
+#
+# `borrow` supplies native movement and legacy sprite references. Height, radius and hit material use the Hesper body
+# and its bound scale; AU supplies the sounds. The creature projects’ binding.yml files supply the runtime model and skin.
+# A row's `attack_sound` (a world sound name) replaces its family's attack sound alone (lane SD).
+#
+# Numbers (post-campaign, benchmarked 2026-11-23 against the merged tables): MM6's Hive Devils are levels 30-70
+# (180-700 HP, AC 25-45), the Demon Queen 100 (1300 HP); MM7's endgame Titans and Droids 50-95; MM8's 65-95. Cinder
+# Reach is Threat I of four, so its tiers run 30-85 and its bosses 90-110, and LowerToEqual bolstering (maps.yml)
+# raises anything below the party. HP = L^2/10 + 3L, XP = L(L+10) (the engine's own rule: Devil Captain L70 700 HP
+# 5600 XP), HP rounded to 10 (to 50 from 1,000), AC and damage per hit on the curves below. A boss has hp_x (2-4)
+# times its elite's HP (the family's top spawn tier, or `elite_level`; lane KB) and xp_x times its own level's XP.
+# Resistances: base by level (curve), then the family's theme; `Imm` immune. Kreegan are fire- and mind-immune (MM6's
+# Devils). Balance pass: concept BUILD step 5.
+schema: hesper.monsters.v1
+
+curves:
+  # Lane KB (2026-11-25, the user: endgame after MM6-MM8, extrapolated from MM's strongest; lanes/KB.md): average
+  # damage per hit at or above MM's top quarter per level band up to L90, 1.5x MM's hardest hitter (Blood/Supreme
+  # Titan 2D20+120, 141) at the Crown's elites (L125) and 2x it at the Hive Queen (L160); AC, elemental and
+  # physical resistance continue MM's late trend (MM L91-100: AC 80-100, resistances 70, physical 70).
+  ac: [[30, 25], [50, 40], [70, 60], [90, 80], [100, 90], [125, 110], [145, 125], [160, 135]]
+  damage: [[30, 26], [50, 42], [70, 58], [90, 85], [100, 115], [110, 145], [125, 210], [145, 250], [160, 280]]
+  resist_base: [[30, 15], [50, 25], [70, 35], [90, 45], [100, 55], [125, 65], [145, 72], [160, 75]]
+  phys_base: [[30, 5], [50, 10], [70, 20], [90, 30], [100, 35], [125, 45], [145, 50], [160, 55]]
+  recovery: [[40, 80], [999, 70]]
+
+# Resistance themes (school: value; `base` keeps the level base, +N adds to it; phys's base is phys_base).
+themes:
+  kreegan: {fire: Imm, mind: Imm, water: '+10', phys: '+10'}
+  hellbeast: {fire: Imm, water: 0, mind: '+10'}
+  ancient: {mind: Imm, spirit: Imm, body: Imm, light: '+20', phys: '+20'}
+  native: {air: '+20', earth: 0}
+
+# Lane MG (DECISIONS H-100 (7)): implants cut from the Kreegan castes. A family with `implant_drop: true` (Drudge to
+# Overseer, the Gogs, Pit Lords, Lancers, Harrowers, Nobles and their map-2 tiers; never the Brood, beasts, machines,
+# pods, hearts or a named boss) drops one on a party kill with chance base + per_level x (table level - from_level):
+# 1 % for the Drudge (45), 2.65 % for a Lancer (100), 3.4 % for a Crown Harrower (125). The table level, so Standard
+# and MAW drop alike. After `cap` random drops in a campaign the chance is x after_cap. hesper_common.lua rolls it.
+implant_drops: {base: 0.01, per_level: 0.0003, from_level: 45, cap: 30, after_cap: 0.25}
+
+families:
+  kreegan:
+    hit_material: Flesh
+    sounds: hh_kreegan
+    # Native monster descriptor supplying the attack voice. The other three sounds use the Hesper family.
+    attack_voice: DemonFly C
+    block: 10010
+    implant_drop: true
+    picture: HH Kreegan
+    borrow: Demon
+    theme: kreegan
+    kind: Demon
+    model: hh_drudge.glb, hh_kreegan_trooper.glb, hh_overseer.glb
+    tiers:
+      A: {name: Kreegan Drudge, size: 0.94, attack_voice: Demon A, height: 198, radius: 55, level: 45, bonus: Disease2, loot: L5, gold: 40D10,
+          spell: [Fire Bolt, M, 19, 20]}
+      B: {name: Kreegan Trooper, attack_voice: Devil B, height: 198, radius: 55, level: 60, bonus: Disease3, loot: L5, gold: 60D10,
+          type: Ener, missile: Ener}
+      C: {name: Kreegan Overseer, fly: Y, height: 234, radius: 60, level: 75, bonus: DrainSP, loot: L6, gold: 80D10,
+          spell: [Fireball, M, 12, 25], spell2: [Meteor Shower, M, 12, 10]}
+    bosses:
+      - {key: vharg, id: 10019, name: Kennelmaster Vharg, fly: Y, height: 281, radius: 72, picture: HH Kennelmaster Vharg, look: C, level: 90,
+         hp_x: 2.5, xp_x: 4, bonus: Afraid, spell: [Fireball, M, 15, 30], spell2: [Meteor Shower, M, 18, 15],
+         modifiers: [never_staggers], placed_name: Kennelmaster Vharg,
+         model: hh_overseer.glb with the Vharg skin and collar prod}
+
+  hounds:
+    hit_material: Flesh
+    sounds: hh_hound
+    block: 10020
+    picture: HH Hound
+    borrow: Dire Wolf
+    theme: hellbeast
+    kind: Demon
+    move: Med
+    model: hh_hound.glb
+    tiers:
+      A: {name: Ash Hound, height: 110, radius: 42, level: 40, type: Phys}
+      B: {name: Hellhound, height: 127, radius: 49, level: 55, type: Fire, bonus: Weak}
+      C: {name: Hellmaw, height: 143, radius: 55, level: 70, type: Fire, bonus: Weak, attack2: [Fire, curve, Fire, 25]}
+      D: {name: Cerberus, height: 175, radius: 79, level: 85, type: Fire, bonus: Afraid, attack2: [Fire, curve, Fire, 30],
+          modifiers: [never_staggers], model: hh_cerberus.glb}
+    bosses:
+      - {key: three_jaws, id: 10028, name: Three-Jaws, height: 235, radius: 106, picture: HH Three-Jaws, look: C, level: 100, hp_x: 3, xp_x: 5,
+         type: Fire, bonus: Afraid, attack2: [Fire, curve, Fire, 35], placed_name: Three-Jaws,
+         modifiers: [never_staggers, {charge: {use_melee: true}}],
+         model: hh_cerberus.glb with the three_jaws skin}
+      - {key: ashjaw, id: 10029, name: Ashjaw, height: 153, radius: 58, picture: HH Ashjaw, look: C, level: 95, hp_x: 2.5, xp_x: 4,
+         type: Fire, bonus: Weak, attack2: [Fire, curve, Fire, 30], placed_name: Ashjaw,
+         modifiers: [never_staggers], note: "Marked: Ashjaw, the optional night hunter of Cinder Reach",
+         model: hh_hound.glb with the ashjaw skin}
+
+  cinderlings:
+    hit_material: Flesh
+    height: 115
+    radius: 19
+    fly: Y               # H-107 (the user, 2026-11-28): imps fly (Fly clip on hh_cinderling.glb)
+    sounds: hh_cinderling
+    block: 10030
+    picture: HH Cinderling
+    borrow: Gargoyle
+    theme: hellbeast
+    kind: Demon
+    move: Med
+    ai: Aggress
+    model: hh_cinderling.glb (lane C1)
+    tiers:
+      A: {name: Cinderling, size: 0.94, level: 30, type: Fire, missile: Fire, gold: 4D10}
+      B: {name: Ember Imp, level: 40, type: Fire, missile: Fire, gold: 6D10}
+      C: {name: Crucible Imp, size: 1.08, level: 50, type: Fire, missile: Fire, gold: 8D10, spell: [Fire Bolt, M, 21, 20]}
+    bosses:
+      # H-107: the Mother stays on the ground (a x3 brood body under a crucible, her detonate a floor blast).
+      - {key: crucible_mother, id: 10039, name: Crucible Mother, height: 345, radius: 57, picture: HH Crucible Mother, look: C, level: 90, fly: N,
+         hp_x: 3, xp_x: 4, type: Fire, missile: Fire, spell: [Fireball, M, 15, 30], placed_name: Crucible Mother,
+         # Detonate per H-94: r768, x2.0, 20 s.
+         modifiers: [never_staggers, {detonate: {radius: 768, melee_multiplier: 2.0, cooldown_seconds: 20,
+                     sound: hh_detonate_charge, explode_sound: hh_detonate_blast}}],
+         model: hh_cinderling.glb x3 with a crucible back (C1)}
+
+  pyregogs:
+    hit_material: Flesh
+    height: 175
+    radius: 36
+    sounds: hh_pyregog
+    block: 10040
+    implant_drop: true
+    picture: HH Pyre-Gog
+    borrow: AGog
+    theme: hellbeast
+    kind: Demon
+    model: hh_pyregog.glb (lane C1)
+    tiers:
+      A: {name: Pyre-Gog, size: 0.94, level: 50, type: Fire, missile: Fire, loot: L5, gold: 40D10,
+          spell: [Fireball, M, 10, 25], modifiers: [{missile_blast: {attack1: 192}}]}
+      B: {name: Pyre-Magog, level: 65, type: Fire, missile: Fire, loot: L5, gold: 60D10,
+          spell: [Fireball, M, 12, 30], modifiers: [{missile_blast: {attack1: 256}}]}
+      C: {name: Pyre Zealot, size: 1.08, level: 80, type: Fire, missile: Fire, loot: L6, gold: 80D10,
+          spell: [Fireball, M, 14, 35], spell2: [Meteor Shower, M, 14, 10],
+          modifiers: [{missile_blast: {attack1: 256}}]}
+    bosses:
+      - {key: high_pyre, id: 10049, name: The High Pyre, height: 219, radius: 45, picture: HH High Pyre, look: C, level: 110, hp_x: 3,
+         xp_x: 5, type: Fire, missile: Fire, spell: [Fireball, G, 25, 40], spell2: [Meteor Shower, G, 36, 15],
+         placed_name: The High Pyre, modifiers: [never_staggers, {missile_blast: {attack1: 384}}],
+         shield: {shield_fraction: 0.33, grade: Ward},
+         model: hh_pyregog.glb elder (C1)}
+
+  machines:
+    hit_material: MetalHollow
+    sounds: hh_machine
+    block: 10050
+    picture: HH Machine
+    borrow: Robot
+    theme: ancient
+    blood: 0
+    model: hh_drone_corrupt.glb, hh_sentinel_corrupt.glb
+    tiers:
+      A: {name: Corrupted Drone, height: 60, radius: 40, level: 50, type: Ener, missile: Ener, loot: L5Misc, gold: 0,
+          attack_sound: hh_drone_attack, shield: {machine: true, link: {source_group: 41, radius: 2560, regen_multiplier: 2, drop_on_death: true}}}
+      B: {name: Corrupted Sentinel, height: 160, radius: 99, level: 70, move: Stationary, type: Ener, missile: Ener,
+          loot: L6Misc, gold: 0, modifiers: [anchored]}
+      C: {name: Grafted Warden, height: 192, radius: 119, level: 85, move: Stationary, type: Ener, missile: Ener,
+          loot: L6, gold: 0, bonus: BrkItem, modifiers: [anchored]}
+    bosses:
+      - {key: custodian, id: 10059, name: The Grafted Custodian, height: 330, radius: 150, picture: HH Grafted Custodian, look: C, level: 100,
+         hp_x: 3, xp_x: 5, type: Ener, missile: Ener, spell: [Light Bolt, G, 46, 30], placed_name: The Grafted Custodian,
+         modifiers: [never_staggers], shield: {shield: 2500, grade: Light, regen_delay_seconds: 5, requires_link: true},
+         model: hh_custodian_grafted.glb}
+
+  ashkites:
+    hit_material: Flesh
+    block: 10060
+    picture: HH Ashkite
+    borrow: Harpy
+    theme: native
+    fly: Y
+    move: Long
+    model: hh_ashkite.glb
+    tiers:
+      A: {name: Ashkite, height: 154, radius: 127, level: 35}
+      B: {name: Carrion Ashkite, height: 200, radius: 165, level: 50, bonus: Disease1}
+      C: {name: Ashkite Matriarch, height: 247, radius: 202, level: 65, bonus: Disease2}
+
+  # The purge targets (DECISIONS H-5): one stationary row per Cinder Reach pod, so that each pod's death sets its own
+  # QBit (hesper_common.lua counts them; a pod a map refill brings back is not counted twice). Lane O places pod N
+  # as row 10069 + N; lane M binds one model to all ten (`descriptor: HH Spawn Pod` in its binding.yml).
+  pods:
+    hit_material: Flesh
+    height: 260
+    radius: 152
+    fly: N
+    sounds: hh_pod
+    block: 10070
+    picture: HH Spawn Pod
+    placed_only: true
+    burnable: true             # the party burns the pods: no fire immunity (build_world.py checks the hive's rows)
+    borrow: Gargoyle
+    move: Stationary
+    ai: Wimp
+    no_attack: true
+    blood: 0
+    kind: [Demon, Immobile]
+    resist: {fire: 0, phys: 0, air: 50, water: 50, earth: 50, mind: Imm, spirit: Imm, body: 50, light: 50, dark: 50}
+    gold: 0
+    model: hh_spawn_pod_actor.glb
+    tiers:
+      A: {name: Spawning Pod, level: 60, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 1}
+      B: {name: Spawning Pod, level: 60, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 2}
+      C: {name: Spawning Pod, level: 60, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 3}
+      D: {name: Spawning Pod, level: 60, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 4}
+      E: {name: Spawning Pod, level: 60, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 5}
+      F: {name: Spawning Pod, level: 60, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 6}
+      G: {name: Spawning Pod, level: 60, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 7}
+      H: {name: Spawning Pod, level: 60, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 8}
+      I: {name: Spawning Pod, level: 60, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 9}
+      J: {name: Spawning Pod, level: 60, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 10}
+
+  # --- Map 1 families (lane KD, from lane K3's plans maps/d04 and maps/d06-d07; DECISIONS H-47). Models are stand-ins
+  # bound in level_generation/creatures/hh_standins_kd/binding.yml until lane K7 delivers (STATUS.md lists them).
+  # Brood: the hatchlings of the Spawning Pits (D04), the Gullet (D06) and the Hall's cloister (D05). Fast and weak
+  # alone. Tier D is the Hall's placed brood-mother keeper; the boss is D04's Brood Mother.
+  brood:
+    hit_material: Flesh
+    sounds: hh_cinderling
+    block: 10080
+    picture: HH Brood
+    borrow: Gargoyle
+    theme: kreegan
+    kind: Demon
+    fly: N
+    move: Fast
+    ai: Aggress
+    height: 140
+    radius: 28
+    model: 'hh_brood.glb (K7b hh_brood_claude; skins hh_brood_a/b/c/d, scale 100/108/115/236)'
+    tiers:
+      A: {name: Brood Spawn, level: 55, gold: 10D10}
+      B: {name: Brood Warrior, height: 151, radius: 30, level: 65, gold: 15D10, bonus: Disease2}
+      C: {name: Brood Stalker, height: 161, radius: 32, level: 75, gold: 20D10, bonus: Disease2}
+      # Lane PF: collision 248/64 under the drawn 330/70 (scale 236), to walk the dungeons' 256-high doorways.
+      D: {name: Brood Mother, height: 248, radius: 64, move: Slow, level: 85, hp_x: 2, xp_x: 3, loot: L6,
+          gold: 60D10, type: Water, missile: Water, modifiers: [never_staggers]}
+    bosses:
+      - {key: brood_mother, id: 10089, name: The Brood Mother, height: 540, radius: 96, picture: HH Brood Mother,
+         look: C, level: 100, hp_x: 3, xp_x: 5, move: Slow, type: Water, missile: Water,
+         attack2: [Water, curve, Water, 30], bonus: Disease3, placed_name: The Brood Mother,
+         modifiers: [never_staggers], model: 'stand-in (H-47): hh_brood.glb x3 + hh_brood_eggsac.glb on Socket_Sac, skin hh_brood_mother'}
+
+  # Acid crawlers: slow, spit acid (Water/Body). D04's den and D06.
+  crawlers:
+    hit_material: Flesh
+    sounds: hh_hound
+    block: 10090
+    picture: HH Crawler
+    borrow: Dire Wolf
+    theme: hellbeast
+    kind: Demon
+    move: Slow
+    model: hh_crawler.glb + hh_crawler_pods.glb (B) / hh_crawler_sacs_f/m/r.glb (C) (K7b, H-47 stand-in, the old hes_crawler re-UVed and repainted)
+    tiers:
+      A: {name: Acid Crawler, height: 45, radius: 40, level: 50, type: Water, missile: Water, gold: 10D10}
+      B: {name: Bile Crawler, height: 60, radius: 50, level: 60, type: Water, missile: Water, gold: 15D10,
+          bonus: Poison2}
+      C: {name: Corroder, height: 65, radius: 60, level: 70, type: Water, missile: Water, gold: 20D10,
+          bonus: Poison3, attack2: [Body, curve, Water, 25]}
+
+  # Egg clusters (DECISIONS H-52): stationary, no attack, burnable (fire resistance 0, the rest high),
+  # their kills drive the hatch waves in D04, the Hall's court and nursery.
+  eggs:
+    hit_material: Flesh
+    sounds: hh_pod
+    block: 10100
+    picture: HH Egg Cluster
+    placed_only: true
+    burnable: true             # the party burns the clusters: no fire immunity (build_world.py checks the hive)
+    borrow: Gargoyle
+    move: Stationary
+    ai: Wimp
+    no_attack: true
+    blood: 0
+    fly: N
+    kind: [Demon, Immobile]
+    height: 150
+    radius: 90
+    resist: {fire: 0, phys: 0, air: 50, water: 50, earth: 50, mind: Imm, spirit: Imm, body: 50, light: 50, dark: 50}
+    gold: 0
+    model: hh_egg_cluster_actor.glb (K7b hh_brood_claude; scale 80; extra clip Hatch)
+    tiers:
+      A: {name: Egg Clutch, level: 55, hp_x: 3, xp_x: 1}
+      # Lane V-W (D14): the Queen's Egg Sac, the Hive Queen's shield link (H-74); hatches 2 Brood when hit below half.
+      B: {name: Queen's Egg Sac, sounds: hh_eggsac, height: 280, radius: 120, level: 110, hp_x: 2, xp_x: 2,
+          shield: {link: {radius: 4096, regen_multiplier: 2, drop_on_death: true, beam: "openyamm:fx/ward_link"}}}
+
+  # Bile Bloats (D06, D07, the Hall): floating flesh sacs that drift at the party and burst into a poison cloud.
+  bloats:
+    hit_material: Flesh
+    sounds: hh_pod
+    block: 10110
+    picture: HH Bile Bloat
+    borrow: Gargoyle
+    theme: hellbeast
+    # Meteors hurt the Bloats (design.py meteors: Ashkites, Gloamers, Bile Bloats, machines; lane K10).
+    burnable: true
+    resist: {fire: base}
+    kind: Demon
+    fly: Y
+    move: Slow
+    ai: Aggress
+    height: 190
+    radius: 70
+    model: hh_bile_bloat.glb (K7b hh_bile_bloat_claude; skins hh_bloat_a/b/c, scale 100/112/125; burst death)
+    tiers:
+      A: {name: Bile Bloat, level: 55, type: Body, gold: 0, attack2: [Body, curve, Body, 40]}
+      B: {name: Gall Bloat, height: 213, radius: 78, level: 65, type: Body, gold: 0, attack2: [Body, curve, Body, 40]}
+      # Detonate per H-94 (the elite): r512, x1.0, 30 s.
+      C: {name: Plague Bloat, height: 238, radius: 88, level: 75, type: Body, gold: 0, bonus: Disease3,
+          attack2: [Body, curve, Body, 40],
+          modifiers: [{detonate: {radius: 512, melee_multiplier: 1.0, cooldown_seconds: 30,
+                       sound: hh_detonate_charge, explode_sound: hh_detonate_blast}}]}
+    bosses:
+      # A marked giant Bloat (K7b's proposal, binding HH The Swollen), over the tar of D07's Rib Cathedral (H-63..66;
+      # lane KD places it).
+      - {key: the_swollen, id: 10119, name: The Swollen, height: 475, radius: 175, picture: HH The Swollen, look: A,
+         level: 80, hp_x: 2.5, xp_x: 4, type: Body, bonus: Disease3, attack2: [Body, curve, Body, 50],
+         placed_name: The Swollen,
+         # Detonate per H-94: r896, x2.0, 20 s.
+         modifiers: [never_staggers, {detonate: {radius: 896, melee_multiplier: 2.0, cooldown_seconds: 20,
+                     sound: hh_detonate_charge, explode_sound: hh_detonate_blast}}]}
+
+  # The Gullet's four ganglia (D06): stationary nerve knots, no attack; each is a shield link for the Gullet Maw
+  # (requires_link), so the Maw is immune while one lives. The boss sits in this block.
+  ganglia:
+    hit_material: Flesh
+    sounds: hh_pod
+    block: 10120
+    picture: HH Ganglion
+    placed_only: true
+    burnable: true             # nerve tissue: the party cuts or burns the ganglia (no fire immunity)
+    borrow: Gargoyle
+    move: Stationary
+    ai: Wimp
+    no_attack: true
+    blood: 0
+    fly: N                     # it stands on the floor, its cords in the ceiling (K7b)
+    kind: [Demon, Immobile]
+    modifiers: [anchored]
+    height: 512
+    radius: 80
+    resist: {fire: 20, phys: 0, air: 40, water: 40, earth: 40, mind: Imm, spirit: Imm, body: 40, light: 40, dark: 40}
+    gold: 0
+    model: 'hh_ganglion.glb (K7b hh_gullet_maw_claude; 5.3-5.9 m, cords into the node ceiling, scale 100)'
+    tiers:
+      A: {name: Ganglion, level: 70, hp_x: 2, xp_x: 2,
+          shield: {link: {radius: 4096, regen_multiplier: 2, drop_on_death: true, beam: "openyamm:fx/ward_link"}}}
+    bosses:
+      - {key: gullet_maw, id: 10129, name: The Gullet Maw, height: 560, radius: 280, picture: HH Gullet Maw, look: A,
+         level: 105, elite_level: 75, hp_x: 3, xp_x: 6, move: Stationary, fly: N, no_attack: false, type: Body,
+         missile: Water,
+         # Detonate per H-94: r768, x2.0, 20 s.
+         attack2: [Water, curve, Water, 35], placed_name: The Gullet Maw,
+         modifiers: [never_staggers, anchored, {detonate: {radius: 768, melee_multiplier: 2.0, cooldown_seconds: 20,
+                     sound: hh_detonate_charge, explode_sound: hh_detonate_blast}}],
+         shield: {shield_fraction: 0.5, grade: Ward, requires_link: true},
+         model: 'hh_gullet_maw.glb (K7b hh_gullet_maw_claude; skins hh_gullet_maw, hh_gullet_maw_b; scale 100)'}
+
+  # Gloamers (D07, the Hall's catacombs): native tar-dwellers, not Kreegan (fire hurts them).
+  gloamers:
+    hit_material: Flesh
+    sounds: hh_hound
+    block: 10130
+    picture: HH Gloamer
+    borrow: Dire Wolf
+    theme: native
+    move: Med
+    model: hh_gloamer.glb + hh_gloamer_sac.glb (C) (K7b, H-47 stand-in, the old hes_gloamer re-UVed and repainted)
+    tiers:
+      A: {name: Gloamer, height: 140, radius: 50, level: 55, type: Dark, gold: 10D10}
+      B: {name: Tar Gloamer, height: 175, radius: 62, level: 65, type: Dark, gold: 15D10, bonus: Weak}
+      C: {name: Gloamer Brood-Host, height: 201, radius: 72, level: 75, type: Dark, gold: 20D10, bonus: Weak,
+          attack2: [Dark, curve, Dark, 25]}
+
+  # Pit Lords (D07, the Hall): horned brutes with bone scythes; slow, never stagger. The boss is the Ossuary Tyrant.
+  pitlords:
+    hit_material: Flesh
+    sounds: hh_kreegan
+    attack_voice: Devil B
+    block: 10140
+    implant_drop: true
+    picture: HH Pit Lord
+    borrow: Demon
+    theme: kreegan
+    kind: Demon
+    fly: N
+    move: Slow
+    ai: Aggress
+    # Heights and radii: lane K7a's bound models (level_generation/creatures/hh_kreegan_lords_claude, merged by K10)
+    # were 305/80, 324/85, 343/90 (the drawn body); since lane PF (2026-11-28) the collision is smaller than the art,
+    # as MM's big monsters have it: the dungeons' doorways are 256-320 high and 256 wide, and a Crown Pit Fiend 324
+    # high stopped under every 320-high lintel of D14 (the user: "too big collision body, can't get through some
+    # doors"). Under 256 and at most 64 wide, every tier walks every doorway and corridor the party does
+    # (tests/body_fit.py). The models keep their size (actors.yml scale 160/170/180).
+    model: hh_pitlord.glb (K7a; skins pl_a/pl_b/pl_c, the Tyrant ty)
+    tiers:
+      A: {name: Pit Lord, height: 232, radius: 60, level: 75, bonus: Afraid, loot: L6, gold: 80D10,
+          modifiers: [never_staggers]}
+      B: {name: Pit Fiend, height: 240, radius: 64, level: 85, bonus: Afraid, loot: L6, gold: 100D10,
+          modifiers: [never_staggers]}
+      C: {name: Pit Tyrant, height: 248, radius: 64, level: 95, bonus: Afraid, loot: L6, gold: 120D10,
+          modifiers: [never_staggers]}
+    bosses:
+      # D07's bridge fight: a readable charge (its strike clip bound as charge_strike, K7a).
+      - {key: ossuary_tyrant, id: 10149, name: The Ossuary Tyrant, height: 381, radius: 100, picture: HH Ossuary Tyrant,
+         look: C, level: 110, hp_x: 2.5, xp_x: 6, bonus: Afraid, placed_name: The Ossuary Tyrant,
+         modifiers: [never_staggers, {charge: {trigger_min_distance: 384, trigger_max_distance: 1280,
+                     windup_seconds: 0.9, speed: 1100, max_distance: 1408, knockback: 320, cooldown_seconds: 10,
+                     stumble_seconds: 1.5, strike_seconds: 1.2, strike_impact_seconds: 0.0}}],
+         shield: {shield_fraction: 0.33, grade: Ward}, model: hh_pitlord.glb skin ty (K7a)}
+      # The Hall of Sins' last boss (D05 L, DECISIONS H-56), a Kreegan noble-priest kept in this block (the last family,
+      # so no placed-monster name id moves): melee and Fire Bolt; four Ancient cradles release adds and graft him at
+      # 2/3 and 1/3 health (hesper_common.lua Hesper.harvesterHealth, lane K10). Model: K7a's hh_harvester.glb.
+      - {key: sin_harvester, id: 10148, name: The Sin-Harvester, height: 262, radius: 70, picture: HH Sin-Harvester,
+         look: C, level: 120, hp_x: 3, xp_x: 8, bonus: DrainSP, spell: [Fire Bolt, M, 94, 35],
+         placed_name: The Sin-Harvester, modifiers: [never_staggers], model: hh_harvester.glb (K7a)}
+
+  # Kreegfall's pods 11 and 12 (lane K9: map 1 has twelve, design.py MAP pods; the `pods` block holds ten). Same body
+  # and numbers; pod 11 is row 10150, pod 12 row 10151; their kills set QBits 120111 and 120112 (hesper_common.lua).
+  pods2:
+    hit_material: Flesh
+    height: 260
+    radius: 152
+    fly: N
+    sounds: hh_pod
+    block: 10150
+    picture: HH Spawn Pod II
+    placed_only: true
+    burnable: true
+    borrow: Gargoyle
+    move: Stationary
+    ai: Wimp
+    no_attack: true
+    blood: 0
+    kind: [Demon, Immobile]
+    resist: {fire: 0, phys: 0, air: 50, water: 50, earth: 50, mind: Imm, spirit: Imm, body: 50, light: 50, dark: 50}
+    gold: 0
+    model: hh_spawn_pod_actor.glb
+    tiers:
+      A: {name: Spawning Pod, level: 60, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 11}
+      B: {name: Spawning Pod, level: 60, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 12}
+
+  # ===================================================================================================================
+  # Map 2 (lane V-W; maps/MAP2_CREATURES.md, DECISIONS H-72 to H-74, H-76). Levels: the Shelf 100-110, the Crown
+  # 90-125, bosses 125-145, the Hive Queen 160; the curves above run to 160. Models: stand-ins bound by
+  # level_generation/creatures/hh_standins_v/binding.yml until lanes V-C1 and V-C2 deliver (STATUS.md lists them).
+  # New families go after `pods2` so no placed-monster name id of map 1 moves.
+
+  # Lancers: a Kreegan caste with a long energy lance (reach melee and an Ener bolt); Standard shield on B and C.
+  # The Forgemaster (D08, H-74): no shield; each living Capacitor Column heals him (world/behaviors/forgemaster.lua).
+  lancers:
+    hit_material: Flesh
+    sounds: hh_lancer           # lane V-AU (its own attack: the lance; no native attack voice)
+    block: 10160
+    implant_drop: true
+    picture: HH Lancer
+    borrow: Devil
+    theme: kreegan
+    kind: Demon
+    fly: N
+    model: hh_lancer.glb (V-C2, H-4 from hes_lancer_codex)
+    tiers:
+      A: {name: Lancer, height: 220, radius: 58, level: 100, type: Phys, missile: Ener, loot: L6, gold: 80D10,
+          attack2: [Ener, curve, Ener, 30]}
+      B: {name: Heavy Lancer, height: 230, radius: 62, level: 110, type: Phys, missile: Ener, loot: L6, gold: 90D10,
+          attack2: [Ener, curve, Ener, 35], shield: {shield: 900, grade: Standard, regen_delay_seconds: 4}}
+      C: {name: Crown Lancer, height: 240, radius: 64, level: 120, type: Phys, missile: Ener, loot: L6, gold: 100D10,
+          attack2: [Ener, curve, Ener, 40], shield: {shield: 1200, grade: Standard, regen_delay_seconds: 4}}
+    bosses:
+      - {key: forgemaster, id: 10169, name: The Forgemaster, height: 330, radius: 90, picture: HH Forgemaster, look: C,
+         level: 130, hp_x: 3, xp_x: 7, move: Slow, bonus: Afraid, placed_name: The Forgemaster,
+         modifiers: [never_staggers, {charge: {use_melee: true, knockback: 384, trigger_min_distance: 256,
+                     trigger_max_distance: 1024, windup_seconds: 0.9, cooldown_seconds: 9}},
+                     # Detonate per H-94: r768, x1.25 (KB's ceiling about 2x a Titan), 25 s.
+                     {detonate: {radius: 768, melee_multiplier: 1.25, cooldown_seconds: 25,
+                     sound: hh_detonate_charge, explode_sound: hh_detonate_blast}}],
+         model: hh_lancer.glb x1.5, forge apron and maul (V-C2)}
+
+  # Harrowers: winged melee caste, a hookblade in each hand; fast; frenzy below a third of their health.
+  harrowers:
+    hit_material: Flesh
+    sounds: hh_harrower         # lane V-AU
+    block: 10170
+    implant_drop: true
+    picture: HH Harrower
+    borrow: DemonFly
+    theme: kreegan
+    kind: Demon
+    fly: N
+    move: Fast
+    ai: Aggress
+    model: hh_harrower.glb (V-C2, H-4 from hes_harrower_codex)
+    tiers:
+      A: {name: Harrower, height: 210, radius: 60, level: 100, loot: L6, gold: 70D10, bonus: Weak,
+          modifiers: [{frenzy: {health_below: 0.34}}]}
+      B: {name: Blooded Harrower, height: 220, radius: 62, level: 112, loot: L6, gold: 90D10, bonus: Weak,
+          modifiers: [{frenzy: {health_below: 0.34}}]}
+      C: {name: Crown Harrower, height: 232, radius: 65, level: 125, loot: L6, gold: 110D10, bonus: Afraid,
+          modifiers: [{frenzy: {health_below: 0.34}}]}
+    bosses:
+      # H-82 (V-C2): the Blooding Ring's optional duel on Vharakesh, with two hunters (Crown Harrowers).
+      - {key: vreth, id: 10179, name: Huntmaster Vreth, height: 250, radius: 68, picture: HH Huntmaster Vreth, look: C,
+         level: 125, hp_x: 2.5, xp_x: 5, move: Fast, bonus: Afraid, placed_name: Huntmaster Vreth,
+         modifiers: [never_staggers, {frenzy: {health_below: 0.5}}, {charge: {use_melee: true}}],
+         model: hh_harrower.glb Vreth (V-C2)}
+
+  # Nobles: winged aristocrats with a blaster sidearm and a blade; Standard shield, blink when it breaks; true-aim on
+  # C. The named court bosses share the block (MAP2_CREATURES.md "New families and rows").
+  nobles:
+    hit_material: Flesh
+    sounds: hh_noble            # lane V-AU; the blink plays hh_noble_blink
+    block: 10180
+    implant_drop: true
+    picture: HH Noble
+    borrow: DemonFly
+    theme: kreegan
+    kind: Demon
+    fly: N
+    model: hh_noble.glb (V-C2, H-4 from hes_nobles_claude)
+    tiers:
+      A: {name: Noble, size: 0.95, height: 230, radius: 60, level: 95, type: Phys, missile: Ener, loot: L6, gold: 120D10,
+          attack2: [Ener, curve, Ener, 40], shield: {shield: 800, grade: Standard, regen_delay_seconds: 4},
+          modifiers: [{blink: {on_shield_break: true, sound: hh_noble_blink}}]}
+      B: {name: Noble Duellist, height: 236, radius: 62, level: 110, type: Phys, missile: Ener, loot: L6,
+          gold: 140D10, attack2: [Ener, curve, Ener, 40], shield: {shield: 1100, grade: Standard,
+          regen_delay_seconds: 4}, modifiers: [{blink: {on_shield_break: true, sound: hh_noble_blink}}]}
+      C: {name: Court Noble, size: 1.03, height: 244, radius: 64, level: 122, type: Phys, missile: Ener, loot: L6, gold: 160D10,
+          attack2: [Ener, curve, Ener, 45], shield: {shield: 1400, grade: Standard, regen_delay_seconds: 4},
+          modifiers: [{blink: {on_shield_break: true, sound: hh_noble_blink}}, true_aim]}
+    bosses:
+      # D13: the Hierarch. Ward-grade shield from the four Throne Conduits anywhere on the ship (requires_link, the
+      # conduits' link radius 6000, H-74); a duel with Noble summons (cap 4) and a falter at a third (hierarch.lua).
+      - {key: hierarch, id: 10184, name: The Hierarch, height: 520, radius: 120, picture: HH Hierarch, look: C,
+         level: 145, hp_x: 3, xp_x: 8, move: Slow, type: Phys, missile: Ener, attack2: [Ener, curve, Ener, 40],
+         spell: [Fireball, G, 43, 30], spell2: [Lightning Bolt, G, 56, 25], bonus: DrainSP,
+         placed_name: The Hierarch, modifiers: [never_staggers],
+         shield: {shield_fraction: 0.5, grade: Ward, requires_link: true}, model: hh_noble.glb x2.2, hierarch_dark (V-C2)}
+      # D10: the Conductor. Ward III shield until Hesper.wardBroken(3) (conductor.lua); Air bolts.
+      - {key: conductor, id: 10185, name: The Conductor, height: 300, radius: 70, picture: HH Conductor, look: C,
+         level: 135, hp_x: 2.5, xp_x: 6, type: Air, missile: Air, spell: [Lightning Bolt, G, 51, 45],
+         spell2: [Sparks, G, 22, 20], placed_name: The Conductor, modifiers: [never_staggers],
+         resist: {air: Imm}, shield: {shield_fraction: 0.5, grade: Ward}, model: hh_noble.glb x1.3 with a staff (V-C2)}
+      - {key: ssekh, id: 10186, name: Lady Ssekh, height: 265, radius: 62, picture: HH Lady Ssekh, look: C, level: 130,
+         hp_x: 2, xp_x: 5, move: Fast, bonus: Weak, placed_name: Lady Ssekh,
+         modifiers: [never_staggers, {blink: {on_shield_break: true, sound: hh_noble_blink}},
+                     {frenzy: {health_below: 0.34}}],
+         shield: {shield: 2000, grade: Standard, regen_delay_seconds: 5}, model: hh_noble.glb x1.15 (V-C2)}
+      - {key: mraal, id: 10187, name: Lord Mraal, height: 276, radius: 72, picture: HH Lord Mraal, look: C, level: 135,
+         hp_x: 2.5, xp_x: 6, move: Slow, bonus: Afraid, placed_name: Lord Mraal,
+         modifiers: [never_staggers, {blink: {on_shield_break: true, sound: hh_noble_blink}},
+                     {charge: {use_melee: true}}],
+         shield: {shield: 2200, grade: Standard, regen_delay_seconds: 5}, model: hh_noble.glb x1.2 (V-C2)}
+      - {key: xith, id: 10188, name: Lord Xith, height: 265, radius: 64, picture: HH Lord Xith, look: C, level: 140,
+         hp_x: 2.5, xp_x: 6, type: Phys, missile: Ener, attack2: [Ener, curve, Ener, 60], placed_name: Lord Xith,
+         modifiers: [never_staggers, {blink: {on_shield_break: true, sound: hh_noble_blink}}, true_aim],
+         shield: {shield: 2000, grade: Standard, regen_delay_seconds: 5}, model: hh_noble.glb x1.15 (V-C2)}
+      # D11: the Gatekeeper steps out of the portal when the four anchors break (the map's Lua).
+      - {key: gatekeeper, id: 10189, name: The Gatekeeper, height: 276, radius: 70, picture: HH Gatekeeper, look: C,
+         level: 135, hp_x: 2.5, xp_x: 6, type: Fire, missile: Fire, spell: [Fireball, G, 39, 35],
+         spell2: [Finger of Death, M, 18, 10], placed_name: The Gatekeeper,
+         modifiers: [never_staggers, {frenzy: {health_below: 0.5}}],   # D11: his haste at half health (V-D1)
+         model: hh_noble.glb x1.2 with a horn halberd (V-C2)}
+
+  # Kreegan war machines (placed only): the siege turret (stationary Fire cannon, blast 256), the lightning turret
+  # (D10: an Air bolt, all die when Ward III breaks) and the Bulwark (walking, Light-grade shield).
+  warmachines:
+    hit_material: MetalHollow
+    sounds: hh_machine
+    block: 10190
+    picture: HH War Machine
+    placed_only: true
+    borrow: Robot
+    theme: kreegan
+    kind: Demon
+    blood: 0
+    gold: 0
+    model: V-C2 (siege turret, lightning turret, bulwark)
+    tiers:
+      A: {name: Siege Turret, descriptor: HH Siege Turret A,
+          sounds: hh_turret, height: 200, radius: 100, level: 100, move: Stationary,
+          type: Fire, missile: Fire, loot: L5Misc, modifiers: [anchored, never_staggers, {missile_blast: {attack1: 256}}]}
+      B: {name: Lightning Turret, descriptor: HH Lightning Turret B,
+          sounds: hh_lturret, height: 180, radius: 90, level: 105,
+          move: Stationary, type: Air, missile: Air, loot: L5Misc, resist: {air: Imm},
+          modifiers: [anchored, never_staggers]}
+      C: {name: Bulwark, descriptor: HH Bulwark C, height: 384, radius: 200, level: 118, move: Slow, type: Phys,
+          loot: L6Misc, attack2: [Fire, curve, Fire, 30], modifiers: [never_staggers, {missile_blast: {attack2: 256}}],
+          shield: {shield: 2000, grade: Light, regen_delay_seconds: 5}}
+      # H-82 (V-C2): the four great cannons on the caldera rim (design.py "Great cannons"): slow, long, heavy.
+      D: {name: Great Cannon, descriptor: HH Great Cannon,
+          sounds: hh_cannon, height: 470, radius: 300, level: 110, move: Stationary,
+          type: Fire, missile: Fire, loot: L6Misc, hp_x: 2, xp_x: 2,
+          modifiers: [anchored, never_staggers, {missile_blast: {attack1: 384}}]}
+
+  # Stationary power pylons (no attack). The Capacitor Column (D08) heals the Forgemaster while it lives (H-74: no
+  # shield link); the Throne Conduit (D13) is the Hierarch's shield link, ship-wide. Air-immune, burnable.
+  conduits:
+    hit_material: MetalHollow
+    sounds: hh_pod
+    block: 10200
+    picture: HH Conduit
+    placed_only: true
+    burnable: true
+    borrow: Gargoyle
+    move: Stationary
+    ai: Wimp
+    no_attack: true
+    blood: 0
+    fly: N
+    kind: [Demon, Immobile]
+    modifiers: [anchored]
+    resist: {fire: 0, phys: 10, air: Imm, water: 40, earth: 40, mind: Imm, spirit: Imm, body: Imm, light: 40, dark: 40}
+    gold: 0
+    model: V-C2 (H-4 from hes_machines_claude)
+    tiers:
+      A: {name: Capacitor Column, descriptor: HH Capacitor Column A,
+          sounds: hh_capacitor, height: 420, radius: 120, level: 105, hp_x: 2,
+          xp_x: 2}
+      B: {name: Throne Conduit, descriptor: HH Throne Conduit B,
+          sounds: hh_conduit, height: 480, radius: 90, level: 110, hp_x: 2, xp_x: 2,
+          shield: {link: {radius: 6000, regen_multiplier: 2, drop_on_death: true, beam: "openyamm:fx/ward_link"}}}
+
+  # The Hellwyrm family (new, V-C1, the MM9 Dragon King rig): fire-breathing Kreegan-side hellbeasts. The Cinder
+  # Matriarch (D09) hops between perches (cinder_matriarch.lua).
+  hellwyrms:
+    hit_material: Flesh
+    sounds: hh_wyrm             # lane V-AU; the Matriarch has her own (hh_matriarch)
+    block: 10220
+    picture: HH Hellwyrm
+    borrow: Dragon
+    theme: hellbeast
+    kind: Dragon
+    fly: Y
+    move: Fast
+    model: hh_hellwyrm.glb (V-C1)
+    tiers:
+      # Lane DZ (H-109): height 240 (was 260) to pass the Roost's 256-high doorways; the model keeps its scale.
+      A: {name: Hellwyrm Whelp, height: 240, radius: 120, level: 105, type: Fire, missile: Fire, gold: 60D10,
+          attack2: [Fire, curve, Fire, 30], modifiers: [{missile_blast: {attack2: 192}}]}
+      B: {name: Hellwyrm Drake, height: 380, radius: 170, level: 115, type: Fire, missile: Fire, loot: L6,
+          gold: 100D10, attack2: [Fire, curve, Fire, 35], modifiers: [{missile_blast: {attack2: 256}}]}
+      C: {name: Elder Hellwyrm, height: 500, radius: 220, level: 125, type: Fire, missile: Fire, loot: L6,
+          gold: 150D10, spell: [Dragon Breath, M, 20, 30], attack2: [Fire, curve, Fire, 35],
+          modifiers: [never_staggers, {missile_blast: {attack2: 320}}]}
+    bosses:
+      - {key: cinder_matriarch, id: 10229, name: The Cinder Matriarch, sounds: hh_matriarch, height: 800, radius: 350,
+         picture: HH Cinder Matriarch, look: C, level: 140, hp_x: 3, xp_x: 8, type: Fire, missile: Fire,
+         spell: [Dragon Breath, G, 24, 40], attack2: [Fire, curve, Fire, 40], placed_name: The Cinder Matriarch,
+         modifiers: [never_staggers, {missile_blast: {attack2: 384}}], model: hh_hellwyrm.glb x1.6 (V-C1)}
+
+  # The Hive Queen (D14, V-C1): rooted, many-limbed; three phases (hive_queen.lua): the egg-sac shield at 70 % (the
+  # four Queen's Egg Sacs, eggs tier B, are its links), enrage at 35 %. Her death is the finale (H-79).
+  queen:
+    hit_material: Flesh
+    sounds: hh_queen            # lane V-AU
+    block: 10230
+    picture: HH Hive Queen
+    placed_only: true
+    borrow: Demon
+    theme: kreegan
+    kind: [Demon, Immobile]
+    move: Stationary
+    fly: N
+    model: hh_hive_queen.glb (V-C1)
+    bosses:
+      - {key: hive_queen, id: 10239, name: The Hive Queen, height: 1500, radius: 350, picture: HH Hive Queen, look: C,
+         level: 160, elite_level: 125, hp_x: 4, xp_x: 10, type: Phys, missile: Water,
+         attack2: [Water, curve, Water, 35], spell: [Acid Burst, G, 54, 30], spell2: [Meteor Shower, G, 76, 15],
+         bonus: Insane,
+         placed_name: The Hive Queen, modifiers: [never_staggers, anchored, indoor_meteor_shower],
+         shield: {shield_fraction: 0.5, grade: Ward, requires_link: true}}
+
+  # --- Map-2 tiers of map-1 families (H-72: new rows, map 1's rows unchanged). Same bodies and bindings as their
+  # map-1 family (build_world.py binds a "II" descriptor to the map-1 tier's model until a lane binds its own).
+  kreegan2:
+    hit_material: Flesh
+    sounds: hh_kreegan
+    attack_voice: DemonFly C
+    block: 10250
+    implant_drop: true
+    picture: HH Kreegan II
+    borrow: Demon
+    theme: kreegan
+    kind: Demon
+    model: as kreegan B, C, C
+    tiers:
+      A: {name: Brimstone Trooper, attack_voice: Devil B, height: 198, radius: 55, level: 100, bonus: Disease3,
+          loot: L6, gold: 80D10, type: Ener, missile: Ener}
+      B: {name: Crown Overseer, fly: Y, height: 234, radius: 60, level: 112, bonus: DrainSP, loot: L6, gold: 100D10,
+          spell: [Fireball, M, 26, 25], spell2: [Meteor Shower, M, 38, 10]}
+      C: {name: Overseer Prime, fly: Y, height: 250, radius: 64, level: 122, bonus: DrainSP, loot: L6, gold: 120D10,
+          spell: [Fireball, G, 34, 30], spell2: [Meteor Shower, G, 51, 12]}
+  hounds2:
+    hit_material: Flesh
+    sounds: hh_hound
+    block: 10260
+    picture: HH Hound II
+    borrow: Dire Wolf
+    theme: hellbeast
+    kind: Demon
+    move: Med
+    model: as hounds C, C, D
+    tiers:
+      A: {name: Brimstone Hellmaw, height: 143, radius: 55, level: 102, type: Fire, bonus: Weak,
+          attack2: [Fire, curve, Fire, 25]}
+      B: {name: Crown Hellmaw, height: 154, radius: 59, level: 112, type: Fire, bonus: Weak,
+          attack2: [Fire, curve, Fire, 30]}
+      C: {name: Crown Cerberus, height: 175, radius: 79, level: 120, type: Fire, bonus: Afraid,
+          attack2: [Fire, curve, Fire, 30], modifiers: [never_staggers]}
+  cinderlings2:
+    hit_material: Flesh
+    height: 115
+    radius: 19
+    fly: Y               # H-107
+    sounds: hh_cinderling
+    block: 10270
+    picture: HH Cinderling II
+    borrow: Gargoyle
+    theme: hellbeast
+    kind: Demon
+    move: Med
+    ai: Aggress
+    model: as cinderlings B, C, C
+    tiers:
+      A: {name: Brimstone Imp, level: 100, type: Fire, missile: Fire, gold: 10D10}
+      B: {name: Forge Imp, size: 1.08, level: 106, type: Fire, missile: Fire, gold: 12D10, spell: [Fire Bolt, M, 66, 20]}
+      C: {name: Slag Imp, size: 1.16, level: 112, type: Fire, missile: Fire, gold: 14D10, spell: [Fire Bolt, M, 77, 25]}
+  pyregogs2:
+    hit_material: Flesh
+    height: 175
+    radius: 36
+    sounds: hh_pyregog
+    block: 10280
+    implant_drop: true
+    picture: HH Pyre-Gog II
+    borrow: AGog
+    theme: hellbeast
+    kind: Demon
+    model: as pyregogs B, C, C
+    tiers:
+      A: {name: Brimstone Magog, level: 102, type: Fire, missile: Fire, loot: L6, gold: 80D10,
+          spell: [Fireball, M, 21, 30], modifiers: [{missile_blast: {attack1: 256}}]}
+      B: {name: Crown Zealot, size: 1.08, level: 110, type: Fire, missile: Fire, loot: L6, gold: 100D10,
+          spell: [Fireball, M, 25, 35], spell2: [Meteor Shower, M, 36, 10], modifiers: [{missile_blast: {attack1: 256}}]}
+      C: {name: Pyre Exarch, size: 1.16, level: 118, type: Fire, missile: Fire, loot: L6, gold: 120D10,
+          spell: [Fireball, G, 31, 35], spell2: [Meteor Shower, G, 46, 12], modifiers: [{missile_blast: {attack1: 320}}]}
+  brood2:
+    hit_material: Flesh
+    sounds: hh_cinderling
+    block: 10290
+    picture: HH Brood II
+    borrow: Gargoyle
+    theme: kreegan
+    kind: Demon
+    fly: N
+    move: Fast
+    ai: Aggress
+    height: 150
+    radius: 30
+    model: as brood B, C, C, D
+    tiers:
+      A: {name: Crown Brood Warrior, level: 100, gold: 20D10, bonus: Disease2}
+      B: {name: Crown Brood Stalker, level: 110, gold: 25D10, bonus: Disease3}
+      C: {name: Brood Reaver, level: 120, gold: 30D10, bonus: Disease3}
+      # Lane PF: collision 248/64 under the drawn 330/70, as brood D.
+      D: {name: Elder Brood Mother, height: 248, radius: 64, move: Slow, level: 125, hp_x: 2, xp_x: 3, loot: L6,
+          gold: 80D10, type: Water, missile: Water, modifiers: [never_staggers]}
+  crawlers2:
+    hit_material: Flesh
+    sounds: hh_hound
+    block: 10300
+    picture: HH Crawler II
+    borrow: Dire Wolf
+    theme: hellbeast
+    kind: Demon
+    move: Slow
+    model: as crawlers B, C, C
+    tiers:
+      A: {name: Deep Bile Crawler, height: 60, radius: 50, level: 100, type: Water, missile: Water, gold: 20D10,
+          bonus: Poison2}
+      B: {name: Deep Corroder, height: 65, radius: 60, level: 108, type: Water, missile: Water, gold: 25D10,
+          bonus: Poison3, attack2: [Body, curve, Water, 25]}
+      C: {name: Root Corroder, height: 70, radius: 64, level: 116, type: Water, missile: Water, gold: 30D10,
+          bonus: Poison3, attack2: [Body, curve, Water, 30]}
+  bloats2:
+    hit_material: Flesh
+    sounds: hh_pod
+    block: 10310
+    picture: HH Bile Bloat II
+    borrow: Gargoyle
+    theme: hellbeast
+    burnable: true
+    resist: {fire: base}
+    kind: Demon
+    fly: Y
+    move: Slow
+    ai: Aggress
+    height: 213
+    radius: 78
+    model: as bloats B, C, C
+    tiers:
+      A: {name: Crown Gall Bloat, level: 100, type: Body, gold: 0, attack2: [Body, curve, Body, 40]}
+      B: {name: Crown Plague Bloat, height: 238, radius: 88, level: 110, type: Body, gold: 0, bonus: Disease3,
+          attack2: [Body, curve, Body, 40]}
+      C: {name: Root Bloat, height: 250, radius: 92, level: 120, type: Body, gold: 0, bonus: Disease3,
+          attack2: [Body, curve, Body, 45]}
+  gloamers2:
+    hit_material: Flesh
+    sounds: hh_hound
+    block: 10320
+    picture: HH Gloamer II
+    borrow: Dire Wolf
+    theme: native
+    move: Med
+    model: as gloamers C
+    tiers:
+      A: {name: Deep Gloamer, height: 175, radius: 62, level: 100, type: Dark, gold: 20D10, bonus: Weak}
+      B: {name: Core Gloamer, height: 201, radius: 72, level: 110, type: Dark, gold: 25D10, bonus: Weak,
+          attack2: [Dark, curve, Dark, 25]}
+      C: {name: Gloamer Tar-Host, height: 215, radius: 76, level: 120, type: Dark, gold: 30D10, bonus: Weak,
+          attack2: [Dark, curve, Dark, 30]}
+  pitlords2:
+    hit_material: Flesh
+    sounds: hh_kreegan
+    attack_voice: Devil B
+    block: 10330
+    implant_drop: true
+    picture: HH Pit Lord II
+    borrow: Demon
+    theme: kreegan
+    kind: Demon
+    fly: N
+    move: Slow
+    ai: Aggress
+    model: as pitlords A, B, C
+    # Collision as pitlords' (lane PF: under the doorways' 256, the models keep their size).
+    tiers:
+      A: {name: Crown Pit Lord, height: 232, radius: 60, level: 110, bonus: Afraid, loot: L6, gold: 120D10,
+          modifiers: [never_staggers]}
+      B: {name: Crown Pit Fiend, height: 240, radius: 64, level: 118, bonus: Afraid, loot: L6, gold: 140D10,
+          modifiers: [never_staggers]}
+      C: {name: Crown Pit Tyrant, height: 248, radius: 64, level: 125, bonus: Afraid, loot: L6, gold: 160D10,
+          modifiers: [never_staggers]}
+  # The Ruins of the Eaten and D10's Ancient floors: the Derelict's machines at map-2 levels; the Drones link their
+  # shields to group 41. The Ruin Warden guards the Archive spire (mini-boss; its core opens the vault).
+  machines2:
+    hit_material: MetalHollow
+    sounds: hh_machine
+    block: 10340
+    picture: HH Machine II
+    borrow: Robot
+    theme: ancient
+    blood: 0
+    model: as machines A, B, C
+    tiers:
+      A: {name: Corrupted Drone, height: 60, radius: 40, level: 100, type: Ener, missile: Ener, loot: L6Misc, gold: 0,
+          attack_sound: hh_drone_attack, shield: {machine: true, link: {source_group: 41, radius: 2560, regen_multiplier: 2, drop_on_death: true}}}
+      B: {name: Corrupted Sentinel, height: 160, radius: 99, level: 105, move: Stationary, type: Ener, missile: Ener,
+          loot: L6Misc, gold: 0, modifiers: [anchored]}
+      C: {name: Grafted Warden, height: 192, radius: 119, level: 110, move: Stationary, type: Ener, missile: Ener,
+          loot: L6, gold: 0, bonus: BrkItem, modifiers: [anchored]}
+    bosses:
+      - {key: ruin_warden, id: 10349, name: The Ruin Warden, height: 330, radius: 150, picture: HH Ruin Warden, look: C,
+         level: 115, hp_x: 2, xp_x: 4, type: Ener, missile: Ener, spell: [Light Bolt, G, 67, 30],
+         placed_name: The Ruin Warden, modifiers: [never_staggers],
+         shield: {shield: 2000, grade: Light, regen_delay_seconds: 5}, model: hh_custodian_grafted.glb (stand-in)}
+
+  # Hornholt's brood hearts (H-80): one stationary heart at each brood spire's foot hatches Crown Brood until killed
+  # (brood_heart.lua); its death snaps the spire (hesper_common.lua Hesper.spireDown). Burnable. Six rows, one per
+  # spire, so each death sets its own QBit (120121-120126), as the pods.
+  hearts:
+    hit_material: Flesh
+    height: 260
+    radius: 140
+    fly: N
+    sounds: hh_pod
+    block: 10350
+    picture: HH Brood Heart
+    placed_only: true
+    burnable: true
+    borrow: Gargoyle
+    move: Stationary
+    ai: Wimp
+    no_attack: true
+    blood: 0
+    kind: [Demon, Immobile]
+    resist: {fire: 0, phys: 0, air: 50, water: 50, earth: 50, mind: Imm, spirit: Imm, body: 50, light: 50, dark: 50}
+    gold: 0
+    model: V-P brood heart (stand-in hh_egg_cluster_actor.glb x2)
+    tiers:
+      A: {name: Brood Heart, level: 110, hp_x: 3, xp_x: 2, descriptor: HH Brood Heart 1}
+      B: {name: Brood Heart, level: 110, hp_x: 3, xp_x: 2, descriptor: HH Brood Heart 2}
+      C: {name: Brood Heart, level: 110, hp_x: 3, xp_x: 2, descriptor: HH Brood Heart 3}
+      D: {name: Brood Heart, level: 110, hp_x: 3, xp_x: 2, descriptor: HH Brood Heart 4}
+      E: {name: Brood Heart, level: 110, hp_x: 3, xp_x: 2, descriptor: HH Brood Heart 5}
+      F: {name: Brood Heart, level: 110, hp_x: 3, xp_x: 2, descriptor: HH Brood Heart 6}
+
+  # Vharakesh's eight Shelf pods (design.py MAP pods; Burn the Pods on map 2): rows 10360-10367, QBits 120131-120138.
+  pods3:
+    hit_material: Flesh
+    height: 260
+    radius: 152
+    fly: N
+    sounds: hh_pod
+    block: 10360
+    picture: HH Spawn Pod III
+    placed_only: true
+    burnable: true
+    borrow: Gargoyle
+    move: Stationary
+    ai: Wimp
+    no_attack: true
+    blood: 0
+    kind: [Demon, Immobile]
+    resist: {fire: 0, phys: 0, air: 50, water: 50, earth: 50, mind: Imm, spirit: Imm, body: 50, light: 50, dark: 50}
+    gold: 0
+    model: hh_spawn_pod_actor.glb
+    tiers:
+      A: {name: Spawning Pod, level: 100, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 13}
+      B: {name: Spawning Pod, level: 100, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 14}
+      C: {name: Spawning Pod, level: 100, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 15}
+      D: {name: Spawning Pod, level: 100, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 16}
+      E: {name: Spawning Pod, level: 100, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 17}
+      F: {name: Spawning Pod, level: 100, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 18}
+      G: {name: Spawning Pod, level: 100, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 19}
+      H: {name: Spawning Pod, level: 100, hp_x: 3, xp_x: 2, descriptor: HH Spawn Pod 20}
+
+  # D14's two Root Hearts (lane V-D2): the Root Gate opens when both die (D14 counts the kills of groups 120 and 121).
+  # Stationary organic hearts on V-P's brood heart body, no attack, burnable (full fire damage), 1.5x a Brood Heart.
+  roothearts:
+    hit_material: Flesh
+    height: 260
+    radius: 140
+    fly: N
+    sounds: hh_pod
+    block: 10370
+    picture: HH Root Heart
+    placed_only: true
+    burnable: true
+    borrow: Gargoyle
+    move: Stationary
+    ai: Wimp
+    no_attack: true
+    blood: 0
+    kind: [Demon, Immobile]
+    resist: {fire: 0, phys: 0, air: 50, water: 50, earth: 50, mind: Imm, spirit: Imm, body: 50, light: 50, dark: 50}
+    gold: 0
+    model: hh_brood_heart_actor.glb (V-P)
+    tiers:
+      A: {name: Root Heart, level: 110, hp_x: 4.5, xp_x: 3, descriptor: HH Root Heart 1}
+      B: {name: Root Heart, level: 110, hp_x: 4.5, xp_x: 3, descriptor: HH Root Heart 2}
+
+# Factions: a party hit on one alerts its kin. Every Kreegan-side family is one host; machines and Ashkites stand
+# apart and leave the Kreegan alone (the Derelict's machines are the hive's grafts, not its enemies).
+factions:
+  hive: [kreegan, hounds, cinderlings, pyregogs, pods, pods2, brood, crawlers, eggs, bloats, ganglia, pitlords,
+         lancers, harrowers, nobles, warmachines, conduits, hellwyrms, queen, kreegan2, hounds2, cinderlings2,
+         pyregogs2, brood2, crawlers2, bloats2, pitlords2, hearts, pods3, roothearts]
+  derelict: [machines, machines2]
+  wild: [ashkites, gloamers, gloamers2]
+party_relation: long
+
+# Energy shield rules and grades the rows use (devdocs/ENERGY_SHIELDS_AND_RELATIONS.md). Flat since 2026-11-27 (the
+# user): every damage tier hits a shield at 1.0, energy hits an exposed body at 1.0, and a hit that breaks a shield
+# carries the rest on to the body, so a shield reads as an extra health pool. The Ward grade stays a mechanic shield
+# that takes nothing until its link or event drops it.
+shield_rules:
+  exposed_energy_multiplier: 1.0
+  # Shield Tech Grandmaster's "hardened" body (1.25 against the old 1.5) would now be worse than none.
+  party: {hardened_exposed_multiplier: 1.0}
+shield_grades:
+  Ward:
+    rates: {physical: 0.0, classic_blaster: 0.0, kreegan_energy: 0.0, spell: 0.0}
+    color: [1.0, 0.22, 0.08]
+    intensity: 0.9
+    regen_seconds: 2.0
+  # H-76: the Standard grade (Lancers, Nobles, the court trio), opt-in in Hesper's shields.yml only.
+  Standard:
+    rates: {physical: 1.0, classic_blaster: 1.0, kreegan_energy: 1.0, spell: 1.0}
+    color: [1.0, 0.12, 0.5]
+    intensity: 0.8
+    regen_seconds: 2.0
+  Light:
+    rates: {physical: 1.0, classic_blaster: 1.0, kreegan_energy: 1.0, spell: 1.0}
+    color: [0.66, 0.84, 1.0]
+    intensity: 0.9
+    regen_seconds: 2.0

@@ -1,0 +1,27 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected game-model paint and material-mask orthographic atlas\n\nImage 1 is the first generated attempt to correct. Image 2, paint_mask_guide.png, is the absolute geometry, silhouette, alpha, and layout authority. Images 3 and 4 remain material/color references.\n\nCorrect ONLY these failures in Image 1 while retaining its good painted material interpretation:\n1. Remove every colored speck, fringe, halo, outline, and stray pixel outside the exact silhouettes defined by Image 2. Outside those silhouettes must be fully transparent alpha 0.\n2. Re-align every object boundary exactly to Image 2. Keep every object at the exact guide position, scale, view, outline, gap, and opening. Never redraw, move, enlarge, rotate, crop, or redesign.\n3. In rows 3–4, replace all blended/antialiased/outlined/noisy mask pixels inside the silhouettes with contiguous hard-edged regions using ONLY exact RGB #FFFF00, #00FF00, #FF0000, or #000000 at full opacity. No orange, dark red, off-yellow, grey, shading, texture, gradients, or partial alpha inside. Metal including iron/bronze/fittings/rivets = #FF0000. Chitin/bone/horn/sinew/exposed molten material = #FFFF00. Leather/hide only = #00FF00. Gem/crystal/glass/enamel/liquid behind glass only = #000000. Every silhouette pixel must be one of these four exact colors.\n4. Column 3 of row 2 and column 3 of row 4 must be fully empty and transparent.\n\nRetain one transparent 3:4 PNG, ideally 1536x2048. Rows 1–2 remain unlit base color: near-black faint-purple chitin/iron crucible, worn dark bronze fittings, ember-orange molten interior/drips, ivory horn/chitin claws, maroon sinew, with no directional lighting, cast shadows, AO, highlights/reflections, external glow, outlines, ground, or text. No background anywhere.",
+  "inputs": [
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a21ed3-24a4-7e51-8703-aacde7daa802/exec-c89532bd-293e-4285-a041-2bc00718d824.png",
+      "sha256": "528c613b9e0ac551fee921d26efd49babcfed09faad2a60dc398627783f5523a"
+    },
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "ddcac81f605a8e795bd9dd031394d4bdc7c246db41bd757d6fbe8c77dbea1cd5"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "23044ee2d6320932a67bafb1d7e67f7edf50bd250c20991065adc78c0b1dd1e8"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "95d1e457f26d345cde96f41507c8286fcd551757ea35a3919ada54aca722c57f"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed3-24a4-7e51-8703-aacde7daa802/exec-a12e9be6-2be0-4a1e-bd2d-5bd18179d073.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

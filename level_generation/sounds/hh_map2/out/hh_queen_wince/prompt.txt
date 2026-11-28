@@ -1,0 +1,6 @@
+A giant insect queen hisses in pain, a short wet chittering screech. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 0.8
+loop: false
+variants: 1

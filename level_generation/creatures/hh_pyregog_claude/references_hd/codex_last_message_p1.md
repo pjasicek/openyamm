@@ -1,0 +1,3 @@
+Saved the [Phase 1 three-quarter reference](./level_generation/creatures/hh_pyregog_claude/references_hd/00_three_quarter.png) and [generation log](./level_generation/creatures/hh_pyregog_claude/references_hd/generation_runs.json).
+
+The built-in generator returned 1254 × 1254. I cropped the nearly transparent border to deliver 1024 × 1024 without rescaling the creature. Both hands are open and empty, and each foot shows three claws. The far-hand fingers overlap, so all four digits cannot be verified independently.

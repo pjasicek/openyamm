@@ -1,0 +1,27 @@
+{
+  "prompt": "Corrective precise-object edit of the previous transparent 3:4 atlas. Preserve its painted upper rows and the exact 3-column by 4-row layout from paint_mask_guide.png. Fix rows 3-4 to follow the five guide silhouettes at exactly the same positions, sizes, outlines, holes and openings. Fill organic heart flesh, sinew, vessels, chitin, bone and horn with flat #FFFF00; actual metal with #FF0000; leather or fur with #00FF00; gemstone, crystal, glass, enamel or liquid behind glass with #000000. Every mask pixel must be exactly one category color, with no shading, gradients, texture, highlights, outlines, edge strokes, blends, halos, antialias-colored fringe, particles, speckles or stray pixels. Everything outside the silhouettes and all gaps must be alpha 0. Keep column 3 of rows 2 and 4 empty. Retain unlit dark red-maroon flesh, near-black plum chitin and ember-orange veins in rows 1-2. No external glow, ground, shadow, text or magenta. Output one transparent 3:4 PNG.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "31d2bf73f681443773114ff14bb66b92da8f08064045f576673371aea5762208"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "0c2aa044f44ac307581986f6d1e4359f2daa7c5fb6f057915c311e712e335803"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "54e7e1bc96a7586142d453649c043ddb7a6870b13e9ff254cf8eb6f06875bd4f"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a21ecd-f652-79e1-b0b2-7144af65a24f/exec-007de83a-f9a4-4a83-8da6-265ba4e4f2c7.png",
+      "sha256": "c737ee2ce3fe63b7cf949059f582dca8420b22a539d92e501834cb07eec0caae"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ecd-f652-79e1-b0b2-7144af65a24f/exec-67edc6e5-ffba-497a-a4f7-5101287b9f9d.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

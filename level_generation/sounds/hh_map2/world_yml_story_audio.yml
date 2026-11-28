@@ -1,0 +1,23 @@
+# Lane V-AU: world.yml blocks to install once build-hesper parses ambience choices and QBit-gated musicAreas.
+# Lane V-AU (lanes/V-AU.md): a map's bed may follow the story, the first choice whose QBits hold when the map loads:
+# Vharakesh's storm until Ward III (120071), then map 1's ash wind; both outdoor maps go calm once cleansed (120060).
+ambience:
+  hh_cinder.odm: hh_amb_cinder
+  hh_kreegfall.odm: [{sound: hh_amb_cleansed, qbit: 120060}, {sound: hh_amb_cinder}]
+  hh_vharakesh.odm: [{sound: hh_amb_cleansed, qbit: 120060}, {sound: hh_amb_storm, until_qbit: 120071},
+                     {sound: hh_amb_cinder}]
+# Lane V-AU: music by place and story (the first rectangle that holds the party and whose QBits hold). The cleansed
+# theme 93011 over both outdoor maps and the Brood Throne once the Queen is dead (120060); on Vharakesh Hornholt's
+# battle 93006 until the city is razed (120057), then the Crown's 93005 over the caldera (reached only once the
+# shield is down); the Queen's fight 93010 in D14's arena. Vharakesh's rectangles are the design's cells
+# (concept/map2/design.py: Hornholt cells 80-124 x 58-78, the caldera 77-127 x 27-77) until lane V-O's build.
+musicAreas:
+  hh_kreegfall.odm:
+    - {track: 93011, rect: [-32768, -32768, 32768, 32768], qbit: 120060}
+  hh_vharakesh.odm:
+    - {track: 93011, rect: [-32768, -32768, 32768, 32768], qbit: 120060}
+    - {track: 93006, rect: [0, 1024, 22528, 11264], until_qbit: 120057}
+    - {track: 93005, rect: [-1536, 1536, 24064, 27136]}
+  hh_d14.blv:
+    - {track: 93011, rect: [-32768, -32768, 32768, 32768], qbit: 120060}
+    - {track: 93010, rect: [-704, 2720, 2786, 6176]}

@@ -1,0 +1,6 @@
+A fleshy power cable is struck: a wet thud and a short electric buzz. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 0.65
+loop: false
+variants: 2

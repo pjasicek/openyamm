@@ -1,0 +1,2 @@
+crown_rim_horn.glb: {'tiled_rect': 0, 'tiled_free': 12, 'pictures': 0}
+partial tiles / cut pictures: 0

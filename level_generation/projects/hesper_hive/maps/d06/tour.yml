@@ -1,0 +1,51 @@
+exit: true
+settle_seconds: 1.5
+shots:
+- name: the_lips
+  position: [0, -250, 0]
+  yaw: 1.5708
+  pitch: 0.02
+- name: tongue_ramp
+  position: [0, 560, 0]
+  yaw: 1.5708
+  pitch: -0.12
+- name: pharynx
+  position: [0, 1880, -384]
+  yaw: 1.5708
+  pitch: 0.12
+- name: painting_lung
+  position: [-1700, 2442, -384]
+  yaw: 3.1416
+  pitch: 0.02
+- name: salivary_gland
+  position: [1700, 2442, -384]
+  yaw: 0.3
+  pitch: -0.12
+- name: painting_throat
+  position: [0, 3200, -400]
+  yaw: 1.5708
+  pitch: -0.1
+- name: painting_stomach
+  position: [0, 5700, -1152]
+  yaw: 1.5708
+  pitch: 0.08
+- name: painting_maw
+  position: [0, 6900, -1152]
+  yaw: 1.5708
+  pitch: 0.12
+- name: west_node
+  position: [-2636, 5650, -1152]
+  yaw: 1.5708
+  pitch: 0.25
+- name: liver_lobe
+  position: [-1950, 7350, -1152]
+  yaw: 3.1416
+  pitch: 0.0
+- name: gall_bladder
+  position: [1950, 7100, -1152]
+  yaw: 0.3
+  pitch: -0.1
+- name: swallowed_hoard
+  position: [-1300, 8650, -1536]
+  yaw: 3.6
+  pitch: 0.0

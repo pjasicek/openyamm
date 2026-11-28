@@ -1,0 +1,15 @@
+# Vharakesh's Crown hook (hook:crown, asked for by Hesper's world Lua on every load once the Crown beacon is lit)
+# hides the shield dome (decoration 30019) and the pass curtains (30017, 30018) as the map loads, before any other
+# event runs (lane KE, 2026-11-26: the hook waited for the next event, so the dome stayed drawn after a reload).
+id: hesper_hive.ke.crown_load_hook
+title: Vharakesh hides the Crown Shield dome during the load once the Crown is broken
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow: {start_map: hh_vharakesh.odm}
+  - assert: {sprite_shown: [30019, 30017, 30018]}
+  - console: {line: qbit set 120071, expect_contains: 'true'}
+  - console: {line: qbit set 120054, expect_contains: 'true'}
+  - console: {line: reload map, expect_contains: Reloaded}
+  - assert: {sprite_hidden: [30019, 30017, 30018]}
+  - play_lua: {source: 'if mapvar("hh_hook_crown_ran") < 1 then error("the crown hook did not run") end'}

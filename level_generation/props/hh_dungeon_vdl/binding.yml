@@ -1,0 +1,350 @@
+# Lane V-DL (level_generation/projects/hesper_hive/lanes/V-DL.md): sized bindings of the dungeon look
+# pass's bone decorations (scripts/make_bones.py) and of other lanes' models it places, written by
+# scripts/binding.py from needs/<map>.json (the gens, maps/vdl.py); do not edit. Indoor only.
+indoor_decorations:
+- name: hh_vdl_crest_176
+  model: worlds/hesper/models/hh_crown_spikes.glb
+  height: 176
+  yaw: facing
+  row:
+    hint: Horn crest
+    radius: 0
+    height: 176
+- name: hh_vdl_crest_224
+  model: worlds/hesper/models/hh_crown_spikes.glb
+  height: 224
+  yaw: facing
+  row:
+    hint: Horn crest
+    radius: 0
+    height: 224
+- name: hh_vdl_crucible_224
+  model: worlds/hesper/models/hh_vdl_crucible.glb
+  height: 224
+  yaw: facing
+  row:
+    hint: Horned crucible
+    radius: 0
+    height: 224
+- name: hh_vdl_crucible_tip_296
+  model: worlds/hesper/models/hh_vdl_crucible_tip.glb
+  height: 296
+  yaw: facing
+  row:
+    hint: Horned crucible
+    radius: 0
+    height: 296
+- name: hh_vdl_glow_sac
+  model: worlds/hesper/models/hh_brood_eggsac.glb
+  height: 120
+  yaw: facing
+  row:
+    hint: Glowing egg sac
+    radius: 0
+    height: 120
+- name: hh_vdl_horn_1104
+  model: worlds/hesper/models/hh_vdl_horn.glb
+  height: 1104
+  yaw: facing
+  row:
+    hint: Bone
+    radius: 0
+    height: 1104
+- name: hh_vdl_horn_624
+  model: worlds/hesper/models/hh_vdl_horn.glb
+  height: 624
+  yaw: facing
+  row:
+    hint: Bone
+    radius: 0
+    height: 624
+- name: hh_vdl_horn_640
+  model: worlds/hesper/models/hh_vdl_horn.glb
+  height: 640
+  yaw: facing
+  row:
+    hint: Bone
+    radius: 0
+    height: 640
+- name: hh_vdl_horn_720
+  model: worlds/hesper/models/hh_vdl_horn.glb
+  height: 720
+  yaw: facing
+  row:
+    hint: Bone
+    radius: 0
+    height: 720
+- name: hh_vdl_horn_800
+  model: worlds/hesper/models/hh_vdl_horn.glb
+  height: 800
+  yaw: facing
+  row:
+    hint: Bone
+    radius: 0
+    height: 800
+- name: hh_vdl_horn_960
+  model: worlds/hesper/models/hh_vdl_horn.glb
+  height: 960
+  yaw: facing
+  row:
+    hint: Bone
+    radius: 0
+    height: 960
+- name: hh_vdl_rib10_256
+  model: worlds/hesper/models/hh_vdl_rib10.glb
+  height: 256
+  yaw: facing
+  row:
+    hint: Bone rib
+    radius: 0
+    height: 256
+- name: hh_vdl_rib20_128
+  model: worlds/hesper/models/hh_vdl_rib20.glb
+  height: 128
+  yaw: facing
+  row:
+    hint: Bone rib
+    radius: 0
+    height: 128
+- name: hh_vdl_rib20_160
+  model: worlds/hesper/models/hh_vdl_rib20.glb
+  height: 160
+  yaw: facing
+  row:
+    hint: Bone rib
+    radius: 0
+    height: 160
+- name: hh_vdl_rib20_232
+  model: worlds/hesper/models/hh_vdl_rib20.glb
+  height: 232
+  yaw: facing
+  row:
+    hint: Bone rib
+    radius: 0
+    height: 232
+- name: hh_vdl_rib28_560
+  model: worlds/hesper/models/hh_vdl_rib28.glb
+  height: 560
+  yaw: facing
+  row:
+    hint: Bone rib
+    radius: 0
+    height: 560
+- name: hh_vdl_rib28_568
+  model: worlds/hesper/models/hh_vdl_rib28.glb
+  height: 568
+  yaw: facing
+  row:
+    hint: Bone rib
+    radius: 0
+    height: 568
+- name: hh_vdl_rib40_296
+  model: worlds/hesper/models/hh_vdl_rib40.glb
+  height: 296
+  yaw: facing
+  row:
+    hint: Bone rib
+    radius: 0
+    height: 296
+- name: hh_vdl_rib40_304
+  model: worlds/hesper/models/hh_vdl_rib40.glb
+  height: 304
+  yaw: facing
+  row:
+    hint: Bone rib
+    radius: 0
+    height: 304
+- name: hh_vdl_rib40_320
+  model: worlds/hesper/models/hh_vdl_rib40.glb
+  height: 320
+  yaw: facing
+  row:
+    hint: Bone rib
+    radius: 0
+    height: 320
+- name: hh_vdl_rib40_328
+  model: worlds/hesper/models/hh_vdl_rib40.glb
+  height: 328
+  yaw: facing
+  row:
+    hint: Bone rib
+    radius: 0
+    height: 328
+- name: hh_vdl_rib40_392
+  model: worlds/hesper/models/hh_vdl_rib40.glb
+  height: 392
+  yaw: facing
+  row:
+    hint: Bone rib
+    radius: 0
+    height: 392
+- name: hh_vdl_rib40_400
+  model: worlds/hesper/models/hh_vdl_rib40.glb
+  height: 400
+  yaw: facing
+  row:
+    hint: Bone rib
+    radius: 0
+    height: 400
+- name: hh_vdl_rib40_472
+  model: worlds/hesper/models/hh_vdl_rib40.glb
+  height: 472
+  yaw: facing
+  row:
+    hint: Bone rib
+    radius: 0
+    height: 472
+- name: hh_vdl_rib40_536
+  model: worlds/hesper/models/hh_vdl_rib40.glb
+  height: 536
+  yaw: facing
+  row:
+    hint: Bone rib
+    radius: 0
+    height: 536
+- name: hh_vdl_rib40_608
+  model: worlds/hesper/models/hh_vdl_rib40.glb
+  height: 608
+  yaw: facing
+  row:
+    hint: Bone rib
+    radius: 0
+    height: 608
+- name: hh_vdl_rib40_752
+  model: worlds/hesper/models/hh_vdl_rib40.glb
+  height: 752
+  yaw: facing
+  row:
+    hint: Bone rib
+    radius: 0
+    height: 752
+- name: hh_vdl_rib40_816
+  model: worlds/hesper/models/hh_vdl_rib40.glb
+  height: 816
+  yaw: facing
+  row:
+    hint: Bone rib
+    radius: 0
+    height: 816
+- name: hh_vdl_root_1312
+  model: worlds/hesper/models/hh_vdl_root.glb
+  height: 1312
+  yaw: facing
+  row:
+    hint: Bone
+    radius: 0
+    height: 1312
+- name: hh_vdl_spawn_cradle
+  model: worlds/hesper/models/hh_vdl_spawn_cradle.glb
+  height: 200
+  yaw: facing
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_spawn_cradle.gltf
+  row:
+    hint: Bone
+    radius: 0
+    height: 200
+    light:
+      color:
+      - 160
+      - 210
+      - 70
+      radius: 300
+- name: hh_vdl_tusk_152
+  model: worlds/hesper/models/hh_vdl_tusk.glb
+  height: 152
+  yaw: facing
+  row:
+    hint: Ivory tusk
+    radius: 0
+    height: 152
+- name: hh_vdl_tusk_160
+  model: worlds/hesper/models/hh_vdl_tusk.glb
+  height: 160
+  yaw: facing
+  row:
+    hint: Ivory tusk
+    radius: 0
+    height: 160
+- name: hh_vdl_tusk_168
+  model: worlds/hesper/models/hh_vdl_tusk.glb
+  height: 168
+  yaw: facing
+  row:
+    hint: Ivory tusk
+    radius: 0
+    height: 168
+- name: hh_vdl_tusk_176
+  model: worlds/hesper/models/hh_vdl_tusk.glb
+  height: 176
+  yaw: facing
+  row:
+    hint: Ivory tusk
+    radius: 0
+    height: 176
+- name: hh_vdl_tusk_184
+  model: worlds/hesper/models/hh_vdl_tusk.glb
+  height: 184
+  yaw: facing
+  row:
+    hint: Ivory tusk
+    radius: 0
+    height: 184
+- name: hh_vdl_tusk_200
+  model: worlds/hesper/models/hh_vdl_tusk.glb
+  height: 200
+  yaw: facing
+  row:
+    hint: Ivory tusk
+    radius: 0
+    height: 200
+- name: hh_vdl_tusk_256
+  model: worlds/hesper/models/hh_vdl_tusk.glb
+  height: 256
+  yaw: facing
+  row:
+    hint: Ivory tusk
+    radius: 0
+    height: 256
+- name: hh_vdl_tusk_280
+  model: worlds/hesper/models/hh_vdl_tusk.glb
+  height: 280
+  yaw: facing
+  row:
+    hint: Ivory tusk
+    radius: 0
+    height: 280
+- name: hh_vdl_tusk_320
+  model: worlds/hesper/models/hh_vdl_tusk.glb
+  height: 320
+  yaw: facing
+  row:
+    hint: Ivory tusk
+    radius: 0
+    height: 320
+- name: hh_vdl_tusk_336
+  model: worlds/hesper/models/hh_vdl_tusk.glb
+  height: 336
+  yaw: facing
+  row:
+    hint: Ivory tusk
+    radius: 0
+    height: 336
+- name: hh_vdl_tusk_360
+  model: worlds/hesper/models/hh_vdl_tusk.glb
+  height: 360
+  yaw: facing
+  row:
+    hint: Ivory tusk
+    radius: 0
+    height: 360
+- name: hh_vdl_ward_cage
+  model: worlds/hesper/models/hh_vdl_ward_cage.glb
+  height: 560
+  yaw: facing
+  collision: model
+  collision_model: worlds/hesper/models/collision/hh_ward_cage.gltf
+  row:
+    hint: Ward Heart rib cage
+    radius: 0
+    height: 560

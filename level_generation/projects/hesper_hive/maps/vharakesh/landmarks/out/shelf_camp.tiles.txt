@@ -1,0 +1,2 @@
+shelf_camp.glb: {'tiled_rect': 5, 'tiled_free': 72, 'pictures': 0}
+partial tiles / cut pictures: 0

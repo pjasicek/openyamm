@@ -1,0 +1,21 @@
+id: hesper_hive.pf_pit_fiend_doors
+title: A Crown Pit Fiend walks through D14's 320-high doorway to the party (its collision fits under the lintel)
+world: mm6
+mode: faithful
+# Lane PF (2026-11-28), the user: "crown pit fiend - too big collision body, can't get through some doors, gets
+# stuck". The game moves an indoor walker as a capsule as tall as its height: at 324 high the Fiend stood under the
+# Slope's 320-high doorway into the Shard (open:shard_slope1, y -4320) for good. Its collision is 240/64 now (the
+# model keeps its size). One spawned in the Slope must reach the party in the Shard hall; a placed one (D14's
+# actor 55, the Seam hall) is in the scene at the new size once the map is rebuilt. tests/body_fit.py is the static
+# check of every dungeon.
+steps:
+  - new_game_flow: {start_map: hh_d14.blv}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 1}
+  - load_map: {map: hh_d14.blv}
+  - set_pose: {map: hh_d14.blv, x: 0, y: -5000, z: 0, yaw: 90, pitch: 0}
+  - clear_hostiles: {radius: 6000}
+  - console: {line: actor spawn 10331 1 0 -3200 -272, expect_contains: "spawned"}
+  - advance_runtime: {seconds: 30}
+  - console: {line: actor remaining, expect_contains: "slain"}
+  - assert: {actor_count: {monster_id: 10331, near: [0, -5000, 700], min: 1}}

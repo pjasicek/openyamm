@@ -1,0 +1,411 @@
+format: 0
+variables: [in_gate, shut, anchors, gk_in, nw_up, ne_up, pens_open, gk_half, slow_flickers, fast_flickers]
+events:
+  - id: evt:anchor_1_broken
+    preset: script
+    trigger: call
+    effects:
+      - add:
+          var:
+            map_var: anchors
+          value: 1
+      - lua: "evt.SetMapVar(\"hh_d11_anchors\", evt.GetMapVar(\"hh_d11_anchors\", 0) + 1)"
+      - lights_off: [light:horn_1, light:vortex_1]
+      - show: deco:anchor_1_broken
+      - hide: platform:cable_1
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - lua: "evt.StatusText(tr(\"The anchor horn shatters. The gate shudders on its chains. ({count} of 4)\", {count = evt.GetMapVar(\"hh_d11_anchors\", 0)}))"
+  - id: evt:anchor_2_broken
+    preset: script
+    trigger: call
+    effects:
+      - add:
+          var:
+            map_var: anchors
+          value: 1
+      - lua: "evt.SetMapVar(\"hh_d11_anchors\", evt.GetMapVar(\"hh_d11_anchors\", 0) + 1)"
+      - lights_off: [light:horn_2, light:vortex_2]
+      - show: deco:anchor_2_broken
+      - hide: platform:cable_2
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - lua: "evt.StatusText(tr(\"The anchor horn shatters. The gate shudders on its chains. ({count} of 4)\", {count = evt.GetMapVar(\"hh_d11_anchors\", 0)}))"
+  - id: evt:anchor_3_broken
+    preset: script
+    trigger: call
+    effects:
+      - add:
+          var:
+            map_var: anchors
+          value: 1
+      - lua: "evt.SetMapVar(\"hh_d11_anchors\", evt.GetMapVar(\"hh_d11_anchors\", 0) + 1)"
+      - lights_off: [light:horn_3, light:vortex_3]
+      - show: deco:anchor_3_broken
+      - hide: platform:cable_3
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - lua: "evt.StatusText(tr(\"The anchor horn shatters. The gate shudders on its chains. ({count} of 4)\", {count = evt.GetMapVar(\"hh_d11_anchors\", 0)}))"
+  - id: evt:anchor_4_broken
+    preset: script
+    trigger: call
+    effects:
+      - add:
+          var:
+            map_var: anchors
+          value: 1
+      - lua: "evt.SetMapVar(\"hh_d11_anchors\", evt.GetMapVar(\"hh_d11_anchors\", 0) + 1)"
+      - lights_off: [light:horn_4, light:vortex_4]
+      - show: deco:anchor_4_broken
+      - hide: platform:cable_4
+      - shake:
+          strength: 0.6
+          seconds: 1
+      - lua: "evt.StatusText(tr(\"The anchor horn shatters. The gate shudders on its chains. ({count} of 4)\", {count = evt.GetMapVar(\"hh_d11_anchors\", 0)}))"
+  - id: evt:anchors_broken
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {all: [{map_var: {name: anchors, at_least: 4}}, {not: {map_var: shut}}]}
+    once: true
+    effects:
+      - show_actors: 120
+      - lights_on: light:vortex_tear
+      - set:
+          var:
+            map_var: gk_in
+          value: 1
+      - shake:
+          strength: 0.8
+          seconds: 2
+      - text: "With its anchors gone the gate tears wider, and something steps through it to hold it open: the Gatekeeper."
+  - id: evt:arrive
+    preset: text
+    trigger: load
+    once: true
+    text: "The Demon Gate. Its fire breathes like a furnace, and the yard shakes with every breath."
+  - id: evt:black_pool
+    preset: script
+    source: deco:pool_black
+    effects:
+      - lua: "Hesper.drinkFont('black_pool', 63, 2, 122)"
+    notes: "Lane K10/V-W hook: Hive Sight for 2 hours and a brood wave, once a day."
+  - id: evt:cache
+    preset: door
+    source: door:cache
+    title: Flesh leaf
+  - id: evt:cask_den
+    preset: script
+    source: deco:cask_den
+    effects:
+      - lua: "Hesper.drinkCask('luck', 8)"
+  - id: evt:cask_hold
+    preset: script
+    source: deco:cask_hold
+    effects:
+      - lua: "Hesper.drinkCask('personality', 9)"
+  - id: evt:cask_kennels
+    preset: script
+    source: deco:cask_kennels
+    effects:
+      - lua: "Hesper.drinkCask('might', 10)"
+  - id: evt:cask_se
+    preset: script
+    source: deco:cask_se
+    effects:
+      - lua: "Hesper.drinkCask('endurance', 11)"
+  - id: evt:chest_armoury
+    preset: chest
+    source: chest:armoury
+    title: Chest
+  - id: evt:chest_cache
+    preset: chest
+    source: chest:cache
+    title: Chest
+  - id: evt:chest_cradles
+    preset: chest
+    source: chest:cradles
+    title: Chest
+  - id: evt:chest_den
+    preset: chest
+    source: chest:den
+    title: Chest
+  - id: evt:chest_guard_w
+    preset: chest
+    source: chest:guard_w
+    title: Chest
+  - id: evt:chest_hatchery
+    preset: chest
+    source: chest:hatchery
+    title: Chest
+  - id: evt:chest_hold_cage
+    preset: chest
+    source: chest:hold_cage
+    title: Chest
+  - id: evt:chest_hold_coffer
+    preset: chest
+    source: chest:hold_coffer
+    title: Chest
+  - id: evt:chest_kennels
+    preset: chest
+    source: chest:kennels
+    title: Chest
+  - id: evt:chest_muster
+    preset: chest
+    source: chest:muster
+    title: Chest
+  - id: evt:den
+    preset: door
+    source: door:den
+    title: Bone leaf
+  - id: evt:door_armoury
+    preset: door
+    source: door:armoury
+    title: Jaw door
+  - id: evt:door_cradle_stair
+    preset: door
+    source: door:cradle_stair
+    title: Iris
+  - id: evt:door_guard_e
+    preset: door
+    source: door:guard_e
+    title: Jaw door
+  - id: evt:door_guard_w
+    preset: door
+    source: door:guard_w
+    title: Jaw door
+  - id: evt:door_hatchery
+    preset: door
+    source: door:hatchery
+    title: Iris
+  - id: evt:door_kennel_w
+    preset: door
+    source: door:kennel_w
+    title: Jaw door
+  - id: evt:door_muster
+    preset: door
+    source: door:muster
+    title: Jaw door
+  - id: evt:door_pool
+    preset: door
+    source: door:pool
+    title: Iris
+  - id: evt:door_se
+    preset: door
+    source: door:se
+    title: Jaw door
+  - id: evt:door_sw
+    preset: door
+    source: door:sw
+    title: Jaw door
+  - id: evt:exit
+    preset: exit
+    source: exit:door
+    title: Vharakesh
+  - id: evt:exit_brand
+    preset: teleport
+    source: plate:brand
+    trigger: step
+    condition: {map_var: shut}
+    to: [0, -400, 0]
+    direction: 270
+    text: "The brand on the floor flares, and the hold folds you back to the gatehouse."
+  - id: evt:gate_down
+    preset: script
+    trigger: call
+    effects:
+      - hide: deco:gate
+      - show: deco:gate_dead
+      - lights_off: [light:vortex_core, light:vortex_tear, light:vortex_yard, light:vortex_1, light:vortex_2, light:vortex_3, light:vortex_4]
+      - set:
+          var:
+            map_var: shut
+          value: 1
+      - set:
+          var:
+            map_var: in_gate
+          value: 0
+  - id: evt:gate_ne
+    preset: door
+    source: door:gate_ne
+    title: Rib gate
+    condition: {map_var: ne_up}
+    locked_text: "A rib gate, barred from the North-East Anchor: a button on the anchor's wall lifts it. The east rampart leads there."
+    action: open
+  - id: evt:gate_nw
+    preset: door
+    source: door:gate_nw
+    title: Rib gate
+    condition: {map_var: nw_up}
+    locked_text: "A rib gate, barred from the North-West Anchor: a button on the anchor's wall lifts it. The west rampart leads there."
+    action: open
+  - id: evt:gate_open
+    preset: script
+    trigger: call
+    opens: [door:hold]
+    effects:
+      - text: The Demon Gate collapses into itself. Beyond the dead ring lies the Gatekeeper's hold.
+  - id: evt:gate_spent
+    preset: script
+    trigger: load
+    condition: {qbit: 120041}
+    opens: [door:hold]
+    effects:
+      - hide: deco:gate
+      - show: deco:gate_dead
+      - lights_off: [light:vortex_core, light:vortex_tear, light:vortex_yard, light:vortex_1, light:vortex_2, light:vortex_3, light:vortex_4]
+      - set:
+          var:
+            map_var: shut
+          value: 1
+      - set:
+          var:
+            map_var: in_gate
+          value: 0
+  - id: evt:gatekeeper_dead
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {all: [{kills: {group: 120}}, {map_var: gk_in}]}
+    once: true
+    effects:
+      - cinematic:
+          id: cinematic:gate_collapse
+          then: evt:gate_open
+    notes: "The Gatekeeper's kill hook (lane V-W) completes Shut the Gate, pays the Gorget, sets d11_cleared."
+  - id: evt:gk_flicker
+    preset: script
+    trigger: timer
+    every: 20
+    condition: {all: [{map_var: gk_in}, {not: {map_var: shut}}, {not: {map_var: gk_half}}]}
+    effects:
+      - add:
+          var:
+            map_var: slow_flickers
+          value: 1
+      - lua: "Hesper.gateSurge{at = {0, 5100, 384}, group = 121, max_alive = 4, count = 2, monsters = {10171}}"
+  - id: evt:gk_flicker_fast
+    preset: script
+    trigger: timer
+    every: 12
+    condition: {all: [{map_var: gk_in}, {not: {map_var: shut}}, {map_var: gk_half}]}
+    effects:
+      - add:
+          var:
+            map_var: fast_flickers
+          value: 1
+      - lua: "Hesper.gateSurge{at = {0, 5100, 384}, group = 121, max_alive = 4, count = 2, monsters = {10171}}"
+  - id: evt:gk_half
+    preset: script
+    trigger: timer
+    every: 2
+    condition: {all: [{map_var: gk_in}, {not: {map_var: shut}}, {lua: "(function() local hp, top = evt.GetMapActorHp(14) return hp ~= nil and hp > 0 and hp * 2 < top end)()"}]}
+    once: true
+    effects:
+      - set:
+          var:
+            map_var: gk_half
+          value: 1
+      - shake:
+          strength: 0.5
+          seconds: 1
+      - text: "The Gatekeeper roars, and the dead gate flickers faster behind him."
+    notes: "TODO(V-W): his row could carry `frenzy: {health_below: 0.5}` (devdocs/MONSTER_MODIFIERS.md) for the haste; monsters.yml is V-W's."
+  - id: evt:hold
+    preset: door
+    source: door:hold
+    title: The vortex
+    condition: {map_var: shut}
+    locked_text: The vortex fills the arch. Nothing passes it but the Host.
+    action: open
+  - id: evt:in_gate_off
+    preset: script
+    source: plate:gate
+    trigger: step
+    sources: [plate:cradle_foot, plate:kennels_out]
+    effects:
+      - set:
+          var:
+            map_var: in_gate
+          value: 0
+  - id: evt:in_gate_on
+    preset: script
+    source: plate:yard_in
+    trigger: step
+    sources: [plate:kennel_yard, plate:hatch_top]
+    condition: {not: {map_var: shut}}
+    effects:
+      - set:
+          var:
+            map_var: in_gate
+          value: 1
+  - id: evt:kennel_gate
+    preset: door
+    source: door:kennel_gate
+    title: Jaw gate
+    opens: [door:pen_1, door:pen_2, door:pen_3]
+    sets: {map_var: pens_open}
+    text: "The jaw gate grinds open, and the pens behind you rattle open with it."
+  - id: evt:lever_ne
+    preset: switch
+    source: switch:gate_ne
+    title: Button
+    opens: [door:gate_ne]
+    sets: {map_var: ne_up}
+    text: A rib gate grinds up onto the dais.
+  - id: evt:lever_nw
+    preset: switch
+    source: switch:gate_nw
+    title: Button
+    opens: [door:gate_nw]
+    sets: {map_var: nw_up}
+    text: A rib gate grinds up onto the dais.
+  - id: evt:pen_1
+    preset: door
+    source: door:pen_1
+    title: Pen gate
+    condition: {map_var: pens_open}
+    locked_text: The pen is barred from the yard's jaw gate.
+    action: open
+  - id: evt:pen_2
+    preset: door
+    source: door:pen_2
+    title: Pen gate
+    condition: {map_var: pens_open}
+    locked_text: The pen is barred from the yard's jaw gate.
+    action: open
+  - id: evt:pen_3
+    preset: door
+    source: door:pen_3
+    title: Pen gate
+    condition: {map_var: pens_open}
+    locked_text: The pen is barred from the yard's jaw gate.
+    action: open
+  - id: evt:surge
+    preset: script
+    trigger: timer
+    every: 30
+    condition: {all: [{map_var: in_gate}, {not: {map_var: shut}}, {map_var: {name: anchors, below: 4}}]}
+    effects:
+      - shake:
+          strength: 0.25
+          seconds: 1
+          at: [0, 5900, 1000]
+          radius: [2500, 7000]
+      - lua: "Hesper.gateSurge{at = {0, 5300, 384}, group = 115, max_alive = 12, count = 5 - evt.GetMapVar(\"hh_d11_anchors\", 0), monsters = {10171, 10252, 10171, 10252, 10171, 10262}}"
+    notes: "The gate surges every 30 s while the party is in its reach: anchors left + 1 monsters, cap 12."
+cinematics:
+  - id: cinematic:gate_collapse
+    shots:
+      - {seconds: 3, at: [0, 2600, 260], look_at: [0, 6100, 1100], fov: 70, easing: smooth, keys: [{seconds: 3, at: [0, 3200, 320], look_at: [0, 6100, 1100]}]}
+      - {seconds: 3, at: [0, 5100, 600], look_at: [0, 6140, 1100], fov: 60, easing: smooth, keys: [{seconds: 3, at: [0, 5400, 700], look_at: [0, 6140, 1100]}]}
+      - {seconds: 2.6, at: [-900, 5000, 900], look_at: [0, 6000, 900], fov: 74}
+      - {seconds: 0.4, party: true}
+    cues:
+      - {at: 1, shake: 0.4, seconds: 1.5}
+      - {at: 4.5, event: evt:gate_down}
+      - {at: 4.6, shake: 1, seconds: 2}
+      - {at: 4.6, subtitle: The vortex folds into a point and is gone., seconds: 3}

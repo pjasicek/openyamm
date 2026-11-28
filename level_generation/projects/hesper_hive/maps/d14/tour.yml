@@ -1,0 +1,92 @@
+exit: true
+settle_seconds: 1.5
+shots:
+- name: arrival_breach
+  commands: [render hud off]
+  position: [0, -6000, 0]
+  yaw: 1.5708
+  pitch: 0.05
+- name: shard_gallery
+  position: [0, -5400, 0]
+  yaw: 1.5708
+  pitch: 0.05
+- name: painting_seam
+  position: [0, -2650, -384]
+  yaw: 1.5708
+  pitch: 0.05
+- name: dig_camp
+  position: [-1300, -4700, 0]
+  yaw: 3.1416
+  pitch: 0.0
+- name: bore
+  position: [2406, -2850, -384]
+  yaw: 1.5708
+  pitch: -0.1
+- name: lava_rift
+  position: [-1550, -1952, -384]
+  yaw: 3.1416
+  pitch: 0.0
+- name: taproot_basin
+  position: [0, 1150, -896]
+  yaw: -1.5708
+  pitch: 0.0
+- name: painting_nexus
+  position: [0, 2950, -1536]
+  yaw: 1.5708
+  pitch: 0.08
+- name: painting_fens
+  position: [-2900, 3904, -1536]
+  yaw: 3.1416
+  pitch: 0.0
+- name: nurseries
+  position: [3000, 3904, -1536]
+  yaw: 0.0
+  pitch: -0.05
+- name: marrow_pits
+  position: [5420, 1950, -2048]
+  yaw: -0.92
+  pitch: -0.1
+- name: taproot_descent
+  position: [0, 5300, -1536]
+  yaw: 1.5708
+  pitch: -0.15
+- name: painting_court
+  position: [-3328, 4900, -3840]
+  yaw: -1.5708
+  pitch: 0.0
+- name: painting_throne
+  position: [-600, 4448, -4608]
+  yaw: 0.0
+  pitch: 0.05
+- name: heartroot
+  position: [2900, 4448, -4608]
+  yaw: 0.0
+  pitch: 0.0
+- name: close_root_gate
+  position: [0, 4300, -1536]
+  yaw: 1.5708
+  pitch: 0.1
+- name: close_egg_vault_iris
+  position: [4600, 4608, -1536]
+  yaw: 0.0
+  pitch: 0.05
+- name: close_ore_door
+  position: [-2800, -4768, 0]
+  yaw: 3.1416
+  pitch: 0.05
+- name: close_heartroot_door
+  position: [2300, 4448, -4608]
+  yaw: 0.0
+  pitch: 0.1
+- name: close_nexus_bays
+  position: [900, 3600, -1536]
+  yaw: 0.0
+  pitch: 0.05
+- name: close_court_bays
+  position: [-3328, 4300, -3840]
+  yaw: 3.1416
+  pitch: 0.05
+- name: queen_from_platform
+  position: [600, 4448, -4608]
+  yaw: 0.0
+  pitch: 0.25

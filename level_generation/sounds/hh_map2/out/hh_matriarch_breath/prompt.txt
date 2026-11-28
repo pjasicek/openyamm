@@ -1,0 +1,6 @@
+A gigantic dragon draws a deep rumbling breath with a rising glow hum, then unleashes a long roaring torrent of fire. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 3.0
+loop: false
+variants: 2

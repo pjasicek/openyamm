@@ -1,0 +1,539 @@
+# Seams this map keeps on purpose (tests/seams_blv.py, lane KT). Entries with a class were written by
+# output/hesper_hive/KTdev/allow.py from the judged spot classes; `at` lists the reported corners.
+- {room: 'room:spine', texture: hh_alloylt, check: special, why: 'the emergency lamp columns (24 x 128, the lamp-mount surface
+    all round); each 24-wide end shows the mount''s frame edge (u 64-88), not the tube, which the 128 sides show whole'}
+- room: room:armoury
+  texture: hh_alloyfl
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-936, 2144, 32]
+  - [-832, 2144, 32]
+  - [-416, 2144, 32]
+  - [-632, 2432, 32]
+  - [-736, 2432, 32]
+  - [-1152, 2432, 32]
+  - [-1152, 2312, 32]
+  - [-1152, 2144, 32]
+- room: room:armoury
+  texture: hh_alloytr
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-936, 2144, 0]
+  - [-832, 2144, 0]
+  - [-416, 2144, 0]
+  - [-632, 2432, 0]
+  - [-736, 2432, 0]
+  - [-1152, 2432, 0]
+- room: room:breach
+  texture: hh_alloytr
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [-349, -868, 0]
+  - [-187, -902, 0]
+  - [225, -912, 0]
+  - [384, -960, 0]
+  - [405, -804, 0]
+  - [512, -512, 0]
+  - [413, -405, 0]
+  - [334, -283, 0]
+  - [-353, -267, 0]
+  - [-576, -448, 0]
+  - [-528, -594, 0]
+  - [-512, -896, 0]
+- room: room:breach
+  texture: hh_alloytr
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [31, -935, 0]
+- room: room:breach
+  texture: hh_alloywl
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [400, -860, 208]
+- room: room:breach
+  texture: hh_fleshwl
+  check: joins
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [31, -935, 256]
+- room: room:breach
+  texture: hh_wariron
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [-349, -868, 32]
+  - [-187, -902, 32]
+  - [225, -912, 32]
+  - [384, -960, 32]
+  - [405, -804, 32]
+  - [512, -512, 32]
+  - [413, -405, 32]
+  - [-576, -448, 32]
+  - [-528, -594, 32]
+  - [-512, -896, 32]
+- room: room:breach
+  texture: hh_wariron
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-160, -921, 0]
+  - [128, -160, 32]
+- room: room:breach
+  texture: hh_wariron
+  check: joins
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-160, -921, 256]
+- room: room:command
+  texture: hh_alloyfl
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-710, 3628, 32]
+  - [-710, 3486, 32]
+  - [-710, 3230, 32]
+  - [-710, 3040, 32]
+  - [-610, 2940, 27]
+  - [-429, 2759, 32]
+  - [-308, 2638, 32]
+  - [278, 2624, 32]
+  - [394, 2724, 32]
+  - [575, 2905, 32]
+  - [710, 3040, 32]
+  - [710, 3182, 32]
+  - [710, 3628, 32]
+  - [610, 3728, 32]
+  - [429, 3909, 32]
+  - [294, 4044, 32]
+  - [152, 4044, 32]
+  - [-104, 4044, 32]
+  - [-246, 4044, 32]
+- room: room:command
+  texture: hh_alloytr
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-434, 3904, 19]
+  - [-710, 3486, 416]
+  - [-429, 2759, 19]
+  - [-308, 2638, 14]
+  - [-128, 2624, 6]
+  - [278, 2624, -12]
+  - [305, 2635, -14]
+  - [575, 2905, -26]
+  - [710, 3040, -32]
+  - [710, 3182, -32]
+  - [710, 3628, -32]
+  - [610, 3728, -27]
+  - [610, 3728, 416]
+  - [429, 3909, -19]
+  - [294, 4044, -13]
+  - [152, 4044, -7]
+  - [-104, 4044, 5]
+- room: room:command
+  texture: hh_alloywl
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [278, 2624, 112]
+  - [394, 2724, 112]
+  - [575, 2905, 112]
+  - [710, 3040, 112]
+  - [710, 3182, 112]
+  - [710, 3316, 112]
+  - [710, 3628, 112]
+  - [610, 3728, 112]
+  - [429, 3909, 112]
+  - [294, 4044, 112]
+  - [152, 4044, 112]
+  - [-104, 4044, 112]
+  - [-246, 4044, 112]
+- room: room:command
+  texture: hh_graft
+  check: ends
+  class: pool
+  why: 'sides of a sunken pool or channel below the floor: part plates at their own corners under the rim (judged in the spot
+    close-ups)'
+  at:
+  - [176, 2624, 16]
+- room: room:command
+  texture: hh_graft
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [710, 3040, 16]
+- room: room:command
+  texture: hh_graft
+  check: joins
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-441, 3897, 416]
+- room: room:command
+  texture: hh_wariron
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-609, 3729, 27]
+  - [-576, 2906, 26]
+  - [-395, 2725, 18]
+  - [128, 2624, -6]
+  - [428, 2758, -19]
+  - [609, 2939, -27]
+  - [576, 3762, -26]
+  - [395, 3943, -18]
+  - [104, 4044, -5]
+  - [-152, 4044, 7]
+- room: room:cryo
+  texture: hh_alloyfl
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-656, 928, 32]
+  - [-640, 1024, 32]
+  - [-640, 1408, 32]
+  - [-808, 1408, 32]
+  - [-1024, 992, 32]
+- room: room:cryo
+  texture: hh_alloytr
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-640, 1408, 0]
+  - [-808, 1408, 0]
+  - [-808, 1408, 256]
+  - [-928, 1408, 0]
+  - [-1024, 1248, 0]
+  - [-1024, 992, 0]
+- room: room:engine
+  texture: hh_alloyfl
+  check: joins
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [560, 384, 192]
+  - [688, 384, 112]
+  - [688, 384, 192]
+  - [720, 384, 192]
+  - [848, 384, 112]
+  - [848, 384, 192]
+  - [880, 384, 192]
+  - [1008, 384, 112]
+  - [1008, 384, 192]
+- room: room:engine
+  texture: hh_alloytr
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [376, 384, 0]
+  - [560, 384, 0]
+  - [1344, 744, 0]
+  - [1344, 1000, 0]
+  - [1344, 1256, 0]
+  - [1192, 1408, 0]
+  - [936, 1408, 0]
+  - [680, 1408, 0]
+  - [416, 1408, 0]
+  - [224, 536, 0]
+- room: room:engine
+  texture: hh_alloywl
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [376, 384, 112]
+  - [560, 384, 112]
+  - [1248, 384, 112]
+  - [224, 1304, 112]
+  - [224, 1248, 112]
+  - [224, 536, 112]
+  - [224, 400, 112]
+- room: room:engine
+  texture: hh_alloywl
+  check: joins
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [376, 384, 480]
+  - [560, 384, 192]
+  - [720, 384, 192]
+  - [880, 384, 192]
+  - [1144, 384, 480]
+  - [224, 792, 480]
+  - [224, 536, 480]
+- room: room:engine
+  texture: hh_fleshwl
+  check: joins
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [416, 1408, 480]
+- room: room:engine
+  texture: hh_graft
+  check: joins
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [1344, 544, 112]
+  - [1344, 544, 480]
+- room: room:engine
+  texture: hh_wariron
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [1336, 876, 412]
+  - [964, 916, 412]
+  - [232, 972, 424]
+  - [604, 940, 424]
+  - [804, 1400, 412]
+  - [764, 1076, 412]
+  - [518, 1006, 40]
+  - [518, 786, 40]
+  - [674, 630, 40]
+  - [894, 630, 40]
+  - [1050, 786, 40]
+  - [1050, 1006, 40]
+  - [894, 1162, 40]
+  - [674, 1162, 40]
+- room: room:engine
+  texture: hh_wariron
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [240, 384, 0]
+  - [1344, 744, 32]
+  - [1192, 1408, 32]
+  - [224, 1304, 32]
+  - [224, 1048, 32]
+  - [224, 784, 256]
+- room: room:engine
+  texture: hh_wariron
+  check: joins
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [240, 384, 480]
+  - [240, 384, 112]
+  - [424, 384, 480]
+  - [424, 384, 112]
+  - [560, 384, 64]
+  - [688, 384, 112]
+  - [720, 384, 64]
+  - [848, 384, 112]
+  - [880, 384, 64]
+  - [1008, 384, 112]
+  - [1192, 384, 112]
+  - [416, 1408, 112]
+  - [224, 1344, 112]
+  - [224, 1256, 112]
+  - [224, 1152, 112]
+  - [224, 744, 480]
+  - [224, 744, 112]
+  - [224, 488, 112]
+- room: room:hold
+  texture: hh_alloyfl
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-904, 256, 32]
+  - [-648, 256, 32]
+  - [-416, 256, 32]
+  - [-224, 424, 32]
+  - [-600, 896, 32]
+  - [-736, 896, 32]
+  - [-1024, 728, 32]
+  - [-1024, 472, 32]
+  - [-1024, 272, 32]
+- room: room:hold
+  texture: hh_alloytr
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-648, 256, 0]
+  - [-416, 256, 0]
+  - [-224, 424, 0]
+  - [-600, 896, 0]
+  - [-1024, 472, 0]
+  - [-1024, 272, 0]
+- room: room:hold
+  texture: hh_alloywl
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-416, 256, 112]
+- room: room:hold
+  texture: hh_fleshwl
+  check: joins
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-832, 896, 256]
+- room: room:junction
+  texture: hh_alloyfl
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-288, 2080, 32]
+  - [232, 2080, 32]
+  - [384, 2080, 32]
+  - [384, 2464, 32]
+  - [293, 2555, 32]
+  - [-256, 2592, 32]
+  - [-384, 2464, 32]
+  - [-384, 2096, 32]
+- room: room:junction
+  texture: hh_alloytr
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [293, 2555, 0]
+  - [-384, 2464, 0]
+  - [-384, 2464, 288]
+- room: room:junction
+  texture: hh_graft
+  check: joins
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [384, 2336, 288]
+- room: room:locker
+  texture: hh_alloyfl
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-661, 3859, 56]
+  - [-435, 4085, 56]
+  - [-802, 4170, 56]
+  - [-881, 3899, 56]
+  - [-751, 3769, 56]
+- room: room:locker
+  texture: hh_alloytr
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-661, 3859, 24]
+  - [-446, 4096, 24]
+  - [-802, 4170, 24]
+  - [-864, 4108, 24]
+  - [-881, 3899, 24]
+  - [-751, 3769, 24]
+- room: room:locker_vest
+  texture: hh_alloytr
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [-593, 3791, 24]
+  - [-593, 3791, 224]
+  - [-514, 3960, 224]
+- room: room:medbay
+  texture: hh_alloytr
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [824, 2144, 0]
+  - [1008, 2144, 0]
+  - [872, 2432, 0]
+  - [616, 2432, 0]
+- room: room:medbay
+  texture: hh_fleshwl
+  check: joins
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [1008, 2144, 256]
+- room: room:medbay
+  texture: hh_wariron
+  check: ends
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [568, 2144, 32]
+  - [1024, 2160, 0]
+  - [872, 2432, 32]
+- room: room:medbay
+  texture: hh_wariron
+  check: joins
+  class: wall
+  why: 'D03''s hull: the wariron and deck-plate bands and trims meet the hull''s 256 panels on the bands'' line, a structural
+    course (judged in the D03 close-ups)'
+  at:
+  - [544, 2432, 112]
+- room: room:spine
+  texture: hh_alloywl
+  check: ends
+  class: path
+  why: 'a tunnel''s steps and strips following its path: part plates at the steps'' corners (judged in the spot close-ups)'
+  at:
+  - [192, -32, 112]

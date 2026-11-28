@@ -1,0 +1,39 @@
+id: hesper_hive.d13.exit
+title: 'The Hive-Ship: out through the bow tear to Vharakesh (V-O''s entrance:d13)'
+world: mm6
+mode: faithful
+steps:
+- new_game_flow:
+    start_map: hh_d13.blv
+- assert:
+    map: hh_d13.blv
+- set_pose:
+    map: hh_d13.blv
+    x: -5560
+    y: 0
+    z: 0
+    yaw: 3.1416
+    pitch: 0
+- advance_runtime:
+    seconds: 0.3
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1.5
+    follow_map_move: true
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: 12288
+      y: 11776
+      radius: 600

@@ -1,0 +1,134 @@
+exit: true
+settle_seconds: 1.5
+shots:
+- name: arrival_breach
+  commands: [render hud off]
+  position:
+  - -5450
+  - 0
+  - 0
+  yaw: 0.0
+  pitch: 0.05
+- name: bow_hall
+  position:
+  - -4600
+  - -800
+  - 0
+  yaw: 1.05
+  pitch: 0.1
+- name: painting_corridor
+  position:
+  - -3300
+  - 2208
+  - 0
+  yaw: 0.0
+  pitch: 0.05
+- name: painting_galleries
+  position:
+  - 0
+  - 1300
+  - 0
+  yaw: -1.5708
+  pitch: -0.2
+- name: painting_crack
+  position:
+  - 0
+  - 2460
+  - 0
+  yaw: 1.5708
+  pitch: 0.6
+- name: conduit_root_1
+  position:
+  - 1450
+  - 2800
+  - 0
+  yaw: 0.6
+  pitch: 0.12
+- name: stern_engines
+  position:
+  - 3600
+  - -850
+  - 0
+  yaw: 1.2
+  pitch: 0.08
+- name: trophy_hold
+  position:
+  - 0
+  - -2450
+  - 0
+  yaw: -1.5708
+  pitch: 0.05
+- name: ichor_pumps
+  position:
+  - -3350
+  - -350
+  - -768
+  yaw: 0.25
+  pitch: 0.05
+- name: black_pool
+  position:
+  - -4080
+  - 900
+  - -768
+  yaw: -1.5708
+  pitch: -0.15
+- name: painting_bioforge
+  position:
+  - 2600
+  - 1960
+  - -768
+  yaw: -1.5708
+  pitch: 0.05
+- name: feeding_font
+  position:
+  - 0
+  - 2470
+  - -768
+  yaw: 1.5708
+  pitch: 0.0
+- name: nursery_vats
+  position:
+  - -4080
+  - 1040
+  - -768
+  yaw: 1.5708
+  pitch: -0.1
+- name: keel
+  position:
+  - -3350
+  - 0
+  - -1536
+  yaw: 0.0
+  pitch: 0.05
+- name: painting_reactor
+  position:
+  - -1150
+  - -230
+  - -1536
+  yaw: 0.2
+  pitch: 0.12
+- name: atrium_from_dais
+  position:
+  - -560
+  - -380
+  - -1472
+  yaw: 0.6
+  pitch: 0.55
+- name: incubator
+  position:
+  - 3500
+  - -2300
+  - -1536
+  yaw: 0.9
+  pitch: 0.05
+- name: descent
+  position:
+  - 1800
+  - 0
+  - -1536
+  yaw: 0.0
+  pitch: -0.15
+- name: painting_reactor_b
+  position: [-1150, 0, -1536]
+  yaw: 0.0
+  pitch: 0.12

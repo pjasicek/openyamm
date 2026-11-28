@@ -1,0 +1,6 @@
+A huge ancient dragon gives a deep roar and a heavy jaw snap, a blast of hot air. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.5
+loop: false
+variants: 2

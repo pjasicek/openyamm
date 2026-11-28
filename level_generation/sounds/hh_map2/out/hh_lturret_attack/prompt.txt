@@ -1,0 +1,6 @@
+A lightning coil turret discharges: a rising electric whine and a violent crackling bolt with a sharp snap. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.2
+loop: false
+variants: 2

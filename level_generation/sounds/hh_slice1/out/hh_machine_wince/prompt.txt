@@ -1,0 +1,6 @@
+A half-second electrical servo recoil: a rising rasp of gears grinding under load and then a falling motor whine. Clearly audible sustained middle, soft initial transient, isolated game hit response.
+
+kind: sfx
+duration: 0.65
+loop: false
+variants: 1

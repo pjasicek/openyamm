@@ -1,0 +1,6 @@
+Inside a huge living alien warship, half machine, half flesh. A deep pulsing reactor drone, fragile celesta intervals bent and detuned by organic wet textures, slow suspended low strings, a pulse like a massive slow heartbeat merged with a failing electrical relay. Uneasy, vast, alien, with room for combat. Original instrumental game score, already in progress at both ends, suitable for a continuous loop. Even dynamics with no intro, finale, speech or vocals. Loop back at full level.
+
+kind: music
+duration: 100
+loop: true
+variants: 1

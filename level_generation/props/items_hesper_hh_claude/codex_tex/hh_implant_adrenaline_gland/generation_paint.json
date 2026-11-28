@@ -1,0 +1,20 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected 3D game prop paint-and-material-mask atlas\nPrimary request: Correct Image 1 only. It is the first generated atlas. Remove every stray red, yellow, black, or other pixel outside the five intended lower material-mask silhouettes, especially the large red/yellow speckles and streaks between and around cells. Make all space outside every object genuinely transparent. Keep the upper five painted views unchanged.\nGeometry and registration invariant: Image 2 is the mandatory exact geometry, silhouette, internal-gap, view-placement, scale, and 3-column by 4-row layout guide. Preserve each object in exactly the corresponding guide silhouette; do not redraw, move, enlarge, rotate, crop, or redesign it. Every opening and gap in Image 2 remains transparent. The empty column 3 cells of row 2 and row 4 remain fully transparent.\nLower rows 3-4 material masks: each of the exact five silhouettes must contain FLAT pure colors only: #FFFF00 for matte non-metal solid including chitin, flesh/gland, bone and horn; #00FF00 for leather/fur only; #FF0000 for steel/alloy/bronze and every other metal; #000000 for cyan glass/enamel lights, crystal, gemstone, or liquid through glass. Every interior pixel must be exactly one of these four RGB values. No shading, gradients, texture, outlines, edge halos, antialias blends, dirt, noise, flecks, or extra colors. Nothing outside silhouettes.\nUpper rows 1-2: preserve the generated unlit base-color Kreegan Adrenaline Gland views, using Images 3 and 4 as material/color references. No lighting effects, cast shadows, ambient occlusion, hot highlights, reflection, glow halo, sparks, aura, ground, outlines, text, or watermark.\nOutput: one transparent PNG on the same 3:4 canvas. The only intended change from Image 1 is strict cleanup of alpha outside the guide silhouettes and strict pure-color cleanup of lower masks.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "15d8b885497623a6be98b86cfb4c3942161911eea73f9250ebb8d1b778ca852a"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "72c8e5a414c79033116f8a5f5308b0f59fc6ee96ac104ab85c73f2eba6343fbf"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "8b437505694b92e152b36cddb38012e7c5d646a28494e2b81a523705a0859c64"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ecd-f6d4-7be1-8aa5-802c935c9d02/exec-74d60d27-1106-4e97-9f4b-5db33b263ddb.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [1086, 1448]
+}

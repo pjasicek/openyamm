@@ -1,0 +1,10 @@
+# Lane CV (lanes/CV.md): written by publish.py from the picked takes.
+sounds:
+- name: hh_cannon_shot
+  id: 60312
+  file: out/hh_cannon_shot/hh_cannon_shot.wav
+  comment: Blaster Cannon plasma shot (auto pick v2)
+- name: hh_cannon_blast
+  id: 60313
+  file: out/hh_cannon_blast/hh_cannon_blast.wav
+  comment: Blaster Cannon plasma blast (auto pick v2)

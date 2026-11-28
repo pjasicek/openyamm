@@ -1,0 +1,111 @@
+# Written by maps/vharakesh/tools/tour.py; do not edit.
+output_dir: /home/pjasicek/github/OpenYAMM/output/hesper_hive/V-O/views_r10
+settle_seconds: 2.0
+exit: true
+shots:
+- name: l01_gap_mouth
+  position:
+  - -23552
+  - -21504
+  - 1628
+  yaw: 0.7999
+  pitch: 0.0003
+  commands:
+  - render hud off
+- name: l02_sulphur_terraces
+  position:
+  - -10240
+  - -5120
+  - 1860
+  yaw: 1.5208
+  pitch: -0.0086
+- name: l03_hellforge
+  position:
+  - -16128
+  - 7168
+  - 2050
+  yaw: -2.9927
+  pitch: 0.2802
+- name: l04_wyrm_cliffs
+  position:
+  - -15872
+  - 19200
+  - 2172
+  yaw: 1.9591
+  pitch: 0.0689
+- name: l05_ruins_approach
+  position:
+  - -7629
+  - -10189
+  - 1256
+  yaw: -0.6989
+  pitch: 0.1586
+- name: l06_archive_spire
+  position:
+  - 2048
+  - -18432
+  - 1480
+  yaw: -0.7854
+  pitch: 0.2476
+- name: l07_rib_causeway
+  position:
+  - 15360
+  - -11776
+  - 860
+  yaw: 0.0
+  pitch: 0.0172
+- name: l08_gun_ridges
+  position:
+  - 8192
+  - -6144
+  - 1788
+  yaw: 1.4056
+  pitch: 0.1404
+- name: overview_shelf
+  position:
+  - -20480
+  - -19456
+  - 2808
+  yaw: 0.765
+  pitch: -0.0265
+- name: l09_crown_from_pass
+  position:
+  - 11264
+  - 2560
+  - 1936
+  yaw: 1.5708
+  pitch: 0.0349
+  commands:
+  - qbit set 120071
+  - qbit set 120054
+  - reload map
+  - render hud off
+  settle_seconds: 5.0
+- name: l10_demon_gate
+  position:
+  - 3072
+  - 17254
+  - 2056
+  yaw: 1.5708
+  pitch: 0.3082
+- name: l11_forsaken_palace
+  position:
+  - 18432
+  - 18944
+  - 1868
+  yaw: 1.743
+  pitch: 0.3217
+- name: l12_brood_throne_descent
+  position:
+  - 16640
+  - 15360
+  - 1836
+  yaw: 0.7484
+  pitch: 0.1035
+- name: overview_crown
+  position:
+  - 11264
+  - -4096
+  - 4072
+  yaw: 1.5182
+  pitch: -0.1369

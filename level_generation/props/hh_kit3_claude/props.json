@@ -1,0 +1,1112 @@
+{
+ "_doc": "Lane V-P registry (Hesper map 2, Vharakesh). Fields as in ../hh_kit2_claude/props.json: crop [repo path, box|null], concept_extra [path, box], identity, materials, brief_extra, height (binding height in game units, 80 per metre), tris (LOD0 budget), glow {color, hue, strength, pulse}, uv (uv_atlas overrides), layout_version, has_metal, surface_pixels, grade; V-P adds flame {texture, base, tip, width} and smoke {width, base, tip} (fractions of the model height) for engine flame/smoke cards, paint_of (a second paint of another prop's locked mesh), group and collision (a collision.py profile [voxel, budget]).",
+ "hh_geyser_vent": {
+  "group": "geysers",
+  "title": "Geyser vent",
+  "kind": "decoration",
+  "height": 130,
+  "tris": 4000,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l02_sulphur_terraces.webp",
+   [
+    130,
+    330,
+    380,
+    475
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l02_sulphur_terraces.webp",
+   [
+    130,
+    190,
+    380,
+    475
+   ]
+  ],
+  "concept_extra_note": "the same vent erupting: the flame and steam are added in the engine, model only the cone",
+  "identity": "A fire-geyser vent mouth on a sulphur terrace, about four metres across and one and a half metres tall: a squat crater cone of layered black basalt crust caked with bright sulphur-yellow mineral crust and orange-brown staining, its broad rim cracked open around a wide dark throat that glows deep molten orange-yellow inside; crusty yellow sulphur ridges run down its flanks, a few cracks in the flanks glow faintly.",
+  "materials": "black basalt crust, bright sulphur-yellow and ochre mineral crust, orange-brown iron staining, molten orange-yellow glow deep in the throat and in thin flank cracks",
+  "brief_extra": "Only the cone: NO flame, no fire, no smoke, no sparks above it (the engine adds the eruption). The glowing throat must be visible from the three-quarter view.",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    150,
+    40
+   ],
+   "strength": 2.4,
+   "pulse": [
+    0.25,
+    1.1
+   ]
+  },
+  "smoke": {
+   "width": 0.9,
+   "base": 0.7,
+   "tip": 3.2
+  },
+  "collision": [
+   10,
+   90
+  ]
+ },
+ "hh_fumarole": {
+  "group": "geysers",
+  "title": "Steaming fumarole",
+  "kind": "decoration",
+  "height": 70,
+  "tris": 3000,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l02_sulphur_terraces.webp",
+   [
+    360,
+    300,
+    500,
+    460
+   ]
+  ],
+  "identity": "A small steaming sulphur fumarole about two metres across: a low lumpy mound of grey-black basalt crusted with bright sulphur-yellow crystals, split by two crossing cracks with a small round steam hole in the middle; pale yellow sulphur crystal crust and white mineral rings around the hole, faint orange heat glow deep in the cracks.",
+  "materials": "grey-black basalt, bright yellow sulphur crystal crust, white mineral rings, faint orange glow deep in the cracks",
+  "brief_extra": "No steam or smoke drawn (the engine adds it). Low and wide.",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    140,
+    40
+   ],
+   "strength": 1.6,
+   "pulse": [
+    0.2,
+    0.7
+   ]
+  },
+  "smoke": {
+   "width": 0.9,
+   "base": 0.6,
+   "tip": 4.5
+  }
+ },
+ "hh_ruin_panel": {
+  "group": "ruins",
+  "title": "Fallen alloy panel",
+  "kind": "decoration",
+  "height": 150,
+  "tris": 4000,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l05_ruins_approach.webp",
+   [
+    860,
+    440,
+    1200,
+    680
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l05_ruins_approach.webp",
+   [
+    150,
+    40,
+    410,
+    600
+   ]
+  ],
+  "concept_extra_note": "a standing Ancient tower of the same ruins: the alloy panel style, the flesh roots and chitin shards",
+  "identity": "A fallen Ancient hull panel, about five metres long: a thick slab of pale weathered white-beige alloy with bevelled sci-fi panel seams and a row of rivets, broken across one end, lying tilted with one edge dug into the ground and the other raised on rubble; one small dark window slot along it still glows cold blue; red flesh roots with violet veins creep over it and a few angular purple-black chitin shards grow out of the crack.",
+  "materials": "pale weathered beige-white alloy with grime and scorch, cold blue window light, red flesh roots with violet veins, purple-black chitin shards",
+  "brief_extra": "One object alone, no ground plane, no scenery, no creatures.",
+  "glow": {
+   "hue": "blue",
+   "color": [
+    120,
+    190,
+    255
+   ],
+   "strength": 2.0
+  },
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  },
+  "collision": [
+   10,
+   80
+  ]
+ },
+ "hh_ruin_pylon": {
+  "group": "ruins",
+  "title": "Broken Ancient pylon",
+  "kind": "decoration",
+  "height": 520,
+  "tris": 6000,
+  "surface_pixels": 4096,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l05_ruins_approach.webp",
+   [
+    150,
+    40,
+    410,
+    600
+   ]
+  ],
+  "identity": "The broken stump of an Ancient alloy pylon, about six and a half metres tall: a square tapering tower of pale beige-white alloy panels with bevelled seams, snapped off with a jagged torn top where the panels peel outward; one band of dark window slots glowing cold blue near the middle; thick red flesh roots with violet veins climb it from the ground and wrap it, and large angular purple-black chitin plates grow out of its base like shards.",
+  "materials": "pale beige-white weathered alloy, cold blue window glow, red flesh roots with violet veins, purple-black chitin shards",
+  "brief_extra": "One object alone, no ground plane, no scenery, no creatures.",
+  "glow": {
+   "hue": "blue",
+   "color": [
+    120,
+    190,
+    255
+   ],
+   "strength": 2.2
+  },
+  "collision": [
+   18,
+   120
+  ]
+ },
+ "hh_ruin_tower_tip": {
+  "group": "ruins",
+  "title": "Fallen tower tip",
+  "kind": "decoration",
+  "height": 200,
+  "tris": 4500,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l05_ruins_approach.webp",
+   [
+    220,
+    40,
+    370,
+    260
+   ]
+  ],
+  "identity": "The fallen pointed tip of an Ancient alloy tower lying on its side on the ground, about six metres long: a long four-sided pyramidal spire of pale beige-white alloy panels with bevelled seams, broken off at its wide end showing torn panel edges and a dark hollow inside, two dark window slots along it glowing faint cold blue; red flesh roots with violet veins grow over it.",
+  "materials": "pale beige-white weathered alloy, dark hollow inside, cold blue window glow, red flesh roots with violet veins",
+  "brief_extra": "The spire LIES horizontally on the ground (its long axis level), it does not stand. One object alone, no ground plane, no scenery, no creatures.",
+  "glow": {
+   "hue": "blue",
+   "color": [
+    120,
+    190,
+    255
+   ],
+   "strength": 1.8
+  },
+  "collision": [
+   12,
+   90
+  ]
+ },
+ "hh_bonegilt_debris": {
+  "group": "ruins",
+  "title": "Bone-gilt debris",
+  "kind": "decoration",
+  "height": 90,
+  "tris": 4000,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l05_ruins_approach.webp",
+   [
+    860,
+    440,
+    1200,
+    680
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/hesper_hive/art/textures/finished/hh_bonegilt.png",
+   null
+  ],
+  "concept_extra_note": "the bone-gilt material: ivory bone inlaid with old gold",
+  "identity": "A low scattered heap of debris about three metres across: broken slabs of ivory bone with old gold gilded inlay bands and engraved edges, snapped curved bone ribs with gilded tips, a few shards of pale Ancient alloy panel, and gold-rimmed fragments, half sunk in grey ash.",
+  "materials": "ivory bone with old gold gilding and engraved bands, pale Ancient alloy shards, grey ash",
+  "brief_extra": "One object alone, no ground plane, no scenery, no creatures.",
+  "has_metal": true,
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  },
+  "glow": null
+ },
+ "hh_war_banner": {
+  "group": "hornholt",
+  "title": "Hornholt war banner",
+  "kind": "decoration",
+  "height": 540,
+  "tris": 4000,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l09_crown_from_pass.webp",
+   [
+    30,
+    250,
+    210,
+    600
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/props/hh_kit_claude/meshy/hh_membrane_banner/references_hd/00_three_quarter.png",
+   null
+  ],
+  "concept_extra_note": "map 1's membrane banner: the new banner must look clearly different (a city war standard, not a field banner)",
+  "identity": "A Kreegan war standard of the city of Hornholt, about seven metres tall: a tall pole of purple-black triangle-tessellated chitin planted in a stepped chitin socket, a broad crossbar of ivory bone ending in two upturned curved horns, and hanging from it a long rectangular banner of thick dark crimson membrane with gilded-bone edging, a large old-gold Kreegan sigil (a horned triangle with an eye) in its middle and three pointed tails at its bottom; a horned bone finial crowns the pole.",
+  "materials": "purple-black chitin pole and socket, ivory bone crossbar and horns, thick dark crimson membrane cloth, old-gold sigil and edging",
+  "brief_extra": "The banner hangs straight down, flat, not windblown. One object alone, no ground plane, no scenery, no creatures.",
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  },
+  "collision": [
+   9,
+   60
+  ],
+  "glow": null
+ },
+ "hh_war_banner_torn": {
+  "group": "hornholt",
+  "title": "Hornholt war banner, torn",
+  "kind": "decoration",
+  "height": 540,
+  "tris": 4000,
+  "paint_of": "hh_war_banner",
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l09_crown_from_pass.webp",
+   [
+    30,
+    250,
+    210,
+    600
+   ]
+  ],
+  "identity": "The same Hornholt war standard after the city is razed: the crimson banner scorched black at the edges, torn with ragged burnt holes and slashes, the gold sigil smeared with soot, the pole and horns blackened with soot.",
+  "materials": "charred crimson membrane, soot-blackened chitin and bone, smeared gold",
+  "glow": null
+ },
+ "hh_weapon_rack": {
+  "group": "hornholt",
+  "title": "Kreegan weapon rack",
+  "kind": "decoration",
+  "height": 210,
+  "tris": 5000,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l09_crown_from_pass.webp",
+   [
+    30,
+    250,
+    210,
+    600
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/hesper_hive/concept/map2/art/d08_b_anvil_hall.webp",
+   [
+    0,
+    300,
+    400,
+    700
+   ]
+  ],
+  "concept_extra_note": "the Hellforge: Kreegan forged weapons and chitin furniture style",
+  "identity": "A free-standing Kreegan weapon rack about three metres long and two and a half metres tall: an A-frame of two curved ivory bone horns at each end joined by a purple-black chitin crossbeam, holding four long Kreegan polearms upright (two scythe-bladed glaives and two barbed spears with dark forged-metal blades), and one round spiked chitin shield leaning at its foot; the base is a low chitin plinth.",
+  "materials": "ivory bone horns, purple-black triangle-tessellated chitin, dark forged blackened metal blades with ember-red edges, red sinew bindings",
+  "brief_extra": "One object alone, no ground plane, no scenery, no creatures.",
+  "has_metal": true,
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  },
+  "collision": [
+   8,
+   80
+  ],
+  "glow": null
+ },
+ "hh_brood_cage": {
+  "group": "hornholt",
+  "title": "Brood cage",
+  "kind": "decoration",
+  "height": 280,
+  "tris": 5000,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l12_brood_throne_descent.webp",
+   [
+    250,
+    340,
+    440,
+    460
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/props/hh_kit_claude/meshy/hh_bone_kennel/references_hd/00_three_quarter.png",
+   null
+  ],
+  "concept_extra_note": "map 1's bone kennel: the same bone-rib cage language",
+  "identity": "A Kreegan brood cage about three metres tall: a tall upright egg-shaped cage of curved ivory bone ribs meeting at a horned crown on top, standing on a round stepped plinth of purple-black chitin; inside the cage, a cluster of three glowing red-orange brood eggs with dark vein cells, on a bed of dark red flesh; red sinew binds the ribs.",
+  "materials": "ivory bone ribs and horn crown, purple-black chitin plinth, red sinew, glowing red-orange eggs with dark vein cells, dark red flesh",
+  "brief_extra": "One object alone, no ground plane, no scenery, no creatures.",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    110,
+    40
+   ],
+   "strength": 1.8,
+   "pulse": [
+    0.15,
+    0.6
+   ]
+  },
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  },
+  "collision": [
+   9,
+   90
+  ],
+  "chitin": {
+   "y_max": 0.45
+  }
+ },
+ "hh_horn_lantern": {
+  "group": "hornholt",
+  "title": "Horn lantern",
+  "kind": "decoration",
+  "height": 380,
+  "tris": 4000,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l09_crown_from_pass.webp",
+   [
+    30,
+    250,
+    210,
+    600
+   ]
+  ],
+  "identity": "A Kreegan horn lantern, a tall brazier pillar about five metres tall: a square stepped plinth of purple-black triangle-tessellated chitin, above it a tall tapering open lantern cage of chitin ribs whose four tall pointed window openings show a bright fire of glowing orange embers and flame inside, crowned by two large curved ivory horns rising from its top.",
+  "materials": "purple-black triangle-tessellated chitin, ivory horns, bright orange-yellow fire glowing inside",
+  "brief_extra": "One object alone, no ground plane, no scenery, no creatures.",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    140,
+    50
+   ],
+   "strength": 2.4,
+   "pulse": [
+    0.12,
+    0.9
+   ]
+  },
+  "collision": [
+   10,
+   70
+  ],
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 48,
+   "max_stretch": 1.3,
+   "retry_stretch": 1.45,
+   "partuv_threshold": 1.15
+  },
+  "speck": 0.002
+ },
+ "hh_war_cart": {
+  "group": "hornholt",
+  "title": "Kreegan war cart",
+  "kind": "decoration",
+  "height": 200,
+  "tris": 6000,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l09_crown_from_pass.webp",
+   [
+    560,
+    220,
+    850,
+    440
+   ]
+  ],
+  "identity": "A Kreegan war cart about four metres long: a heavy open cart bed with walls of purple-black triangle-tessellated chitin plates and curved bone ribs as stakes, on two large solid wheels of black chitin with ivory bone spokes, a long single draw shaft ending in a curved horn hook; the cart is loaded with a heap of black meteoric ore rocks glowing with orange cracks and a few crates of bone.",
+  "materials": "purple-black chitin plates, ivory bone ribs and spokes, black chitin wheels, black-violet ore rocks with glowing orange cracks",
+  "brief_extra": "The cart stands level, unhitched, its shaft resting on the ground. One object alone, no ground plane, no scenery, no creatures.",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    120,
+    40
+   ],
+   "strength": 1.6
+  },
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 48,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  },
+  "collision": [
+   9,
+   110
+  ],
+  "speck": 0.003,
+  "chitin": {
+   "y_min": 0.0
+  }
+ },
+ "hh_rubble_heap": {
+  "group": "hornholt",
+  "title": "Razed rubble",
+  "kind": "decoration",
+  "height": 140,
+  "tris": 5000,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l09_crown_from_pass.webp",
+   [
+    560,
+    220,
+    850,
+    440
+   ]
+  ],
+  "identity": "A heap of rubble from a collapsed Kreegan hall, about five metres across: broken purple-black chitin wall plates scorched black at the edges, snapped ivory bone ribs and a broken horn sticking out, chunks of resin paving, soot and grey ash; a few embers still glow orange in the gaps.",
+  "materials": "soot-blackened purple-black chitin, charred ivory bone, dark resin, grey ash, a few glowing orange embers",
+  "brief_extra": "One object alone, no ground plane, no scenery, no creatures.",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    110,
+    30
+   ],
+   "strength": 1.4,
+   "pulse": [
+    0.2,
+    0.8
+   ]
+  },
+  "collision": [
+   12,
+   90
+  ],
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 48,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  },
+  "speck": 0.004
+ },
+ "hh_brood_heart": {
+  "group": "hornholt",
+  "title": "Brood heart",
+  "kind": "actor",
+  "height": 280,
+  "tris": 6000,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/d14_a_brood_throne.webp",
+   [
+    1000,
+    380,
+    1130,
+    540
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/hesper_hive/concept/map2/art/d10_d_storm_crown.webp",
+   [
+    440,
+    40,
+    660,
+    300
+   ]
+  ],
+  "concept_extra_note": "a Kreegan heart in a horn cradle: the anatomy and glow",
+  "identity": "A Kreegan brood heart that feeds a spire, about three and a half metres tall: a huge swollen glowing heart-sac of dark red flesh with bright orange-red glowing vein cells and bulging egg nodules, gripped by a cradle of six curved ivory bone roots that rise from a cracked base of purple-black chitin plates and dark red flesh roots spreading on the ground; thick violet arteries run up from the base into the heart.",
+  "materials": "dark red flesh with glowing orange-red vein cells and egg nodules, ivory bone roots, purple-black chitin base, violet arteries",
+  "brief_extra": "One object alone, no ground plane, no scenery, no creatures.",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    90,
+    40
+   ],
+   "strength": 2.0,
+   "pulse": [
+    0.35,
+    0.9
+   ]
+  }
+ },
+ "hh_brood_heart_husk": {
+  "group": "hornholt",
+  "title": "Burst brood heart",
+  "kind": "actor",
+  "height": 200,
+  "tris": 5000,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/d14_a_brood_throne.webp",
+   [
+    1000,
+    380,
+    1130,
+    540
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/props/hh_kit_claude/meshy/hh_spawn_pod_burst/references_hd/00_three_quarter.png",
+   null
+  ],
+  "concept_extra_note": "map 1's burst spawn pod: the same burst-open language",
+  "identity": "The same brood heart after it is killed: the heart-sac burst open from inside into torn, dried, blackened flesh petals peeled outward over an empty dark cavity, no glow left; the cradle of six curved ivory bone roots still stands round it, two of them snapped; the cracked purple-black chitin base and dried dark flesh roots on the ground.",
+  "materials": "dried blackened flesh petals, dark empty cavity, ivory bone roots, purple-black chitin base",
+  "brief_extra": "One object alone, no ground plane, no scenery, no creatures.",
+  "glow": null
+ },
+ "hh_coil_stone": {
+  "group": "lightning",
+  "title": "Coil stone",
+  "kind": "decoration",
+  "height": 440,
+  "tris": 4000,
+  "surface_pixels": 4096,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/d10_d_storm_crown.webp",
+   [
+    1050,
+    290,
+    1190,
+    530
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/hesper_hive/concept/map2/art/d10_a_coil_well.webp",
+   [
+    300,
+    0,
+    900,
+    800
+   ]
+  ],
+  "concept_extra_note": "the Storm Spire conductor (an Ancient machine the Kreegan took over): green-white coil glow on grey alloy",
+  "identity": "A standing coil stone of a lightning circle, about five and a half metres tall: a tall tapering four-sided standing stone of scorched dark grey Ancient alloy and black basalt, wrapped by three spiral bands of metal coil that glow green-white, a long glowing green-white slot down its front, its top ending in one large curved ivory horn; purple-black chitin plates grow over its foot; scorch marks and fused glass streaks on its faces.",
+  "materials": "scorched dark grey alloy and black basalt, copper-dark metal coils glowing green-white, ivory horn, purple-black chitin, black scorch",
+  "brief_extra": "One object alone, no ground plane, no scenery, no creatures.",
+  "has_metal": true,
+  "glow": {
+   "hue": "green",
+   "color": [
+    190,
+    255,
+    170
+   ],
+   "strength": 2.6,
+   "pulse": [
+    0.2,
+    2.0
+   ]
+  },
+  "collision": [
+   12,
+   80
+  ]
+ },
+ "hh_coil_stone_split": {
+  "group": "lightning",
+  "title": "Split coil stone",
+  "kind": "decoration",
+  "height": 230,
+  "tris": 3500,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/d10_d_storm_crown.webp",
+   [
+    1050,
+    290,
+    1190,
+    530
+   ]
+  ],
+  "identity": "A coil stone split by lightning, about three metres tall: the lower stump of a tapering four-sided standing stone of scorched dark grey alloy and black basalt, cracked in two down its middle with the halves leaning apart, its top shattered, one band of metal coil still wrapped round it glowing faint green-white in the crack; fused black glass and soot on the stone, chitin plates at its foot.",
+  "materials": "scorched dark grey alloy and black basalt, fused black glass, metal coil with faint green-white glow, purple-black chitin",
+  "brief_extra": "One object alone, no ground plane, no scenery, no creatures.",
+  "has_metal": true,
+  "glow": {
+   "hue": "green",
+   "color": [
+    190,
+    255,
+    170
+   ],
+   "strength": 1.8,
+   "pulse": [
+    0.3,
+    1.5
+   ]
+  },
+  "collision": [
+   10,
+   70
+  ],
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 48,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65,
+   "sparrow_runs": 6,
+   "sparrow_seconds": 90,
+   "repack_runs": 6,
+   "repack_seconds": 90,
+   "partuv_threshold": 1.5
+  }
+ },
+ "hh_crown_spikes": {
+  "group": "crown",
+  "title": "Crown spikes",
+  "kind": "decoration",
+  "height": 420,
+  "tris": 4500,
+  "surface_pixels": 4096,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/d14_a_brood_throne.webp",
+   [
+    840,
+    500,
+    1080,
+    780
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l12_brood_throne_descent.webp",
+   [
+    0,
+    0,
+    500,
+    640
+   ]
+  ],
+  "concept_extra_note": "the Crown style: ivory tusks on faceted chitin bases with ember seams",
+  "identity": "A cluster of Kreegan spikes, about five metres tall: three great curved ivory bone tusk-spikes of different heights (the tallest five metres, curving outward) rising from a faceted base of purple-black triangle-tessellated chitin plates, thin glowing ember-orange seams between the base plates.",
+  "materials": "ivory bone with cracks and age staining, purple-black triangle-tessellated chitin, thin glowing ember-orange seams",
+  "brief_extra": "One object alone, no ground plane, no scenery, no creatures.",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    110,
+    30
+   ],
+   "strength": 1.6
+  },
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  },
+  "collision": [
+   14,
+   90
+  ],
+  "chitin": {
+   "y_max": 1.0
+  }
+ },
+ "hh_chitin_growth": {
+  "group": "crown",
+  "title": "Chitin growth",
+  "kind": "decoration",
+  "height": 260,
+  "tris": 4000,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l12_brood_throne_descent.webp",
+   [
+    880,
+    380,
+    1200,
+    640
+   ]
+  ],
+  "identity": "A chitin growth pushing out of the caldera floor, about four metres across: a cluster of large angular faceted plates of purple-black chitin jutting up at different angles like dark crystals, triangle-tessellated, with glowing ember-orange seams in the cracks between them and dark red flesh at their roots.",
+  "materials": "purple-black triangle-tessellated chitin, glowing ember-orange seams, dark red flesh roots",
+  "brief_extra": "One object alone, no ground plane, no scenery, no creatures.",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    110,
+    30
+   ],
+   "strength": 1.8
+  },
+  "collision": [
+   12,
+   80
+  ],
+  "chitin": {
+   "y_min": 0.3
+  }
+ },
+ "hh_egg_clutch": {
+  "group": "crown",
+  "title": "Egg clutch",
+  "kind": "decoration",
+  "height": 130,
+  "tris": 4500,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l12_brood_throne_descent.webp",
+   [
+    250,
+    340,
+    440,
+    460
+   ]
+  ],
+  "identity": "A Kreegan egg clutch about two and a half metres across: six large leathery eggs of different sizes standing upright in a nest of black resin and dark red flesh roots, the eggs glowing red-orange from inside through a dark vein-cell pattern on their shells.",
+  "materials": "leathery egg shells glowing red-orange through dark vein cells, black resin, dark red flesh roots",
+  "brief_extra": "One object alone, no ground plane, no scenery, no creatures.",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    100,
+    40
+   ],
+   "strength": 2.0,
+   "pulse": [
+    0.25,
+    0.7
+   ]
+  }
+ },
+ "hh_egg_husks": {
+  "group": "crown",
+  "title": "Burst egg clutch",
+  "kind": "decoration",
+  "height": 100,
+  "tris": 4500,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/l12_brood_throne_descent.webp",
+   [
+    250,
+    340,
+    440,
+    460
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/props/hh_kit_claude/meshy/hh_spawn_pod_burst/references_hd/00_three_quarter.png",
+   null
+  ],
+  "concept_extra_note": "map 1's burst spawn pod: the burst-open language",
+  "identity": "The same egg clutch after the city burns: six eggs burst open from inside, their leathery shells torn into dried, blackened petals over empty dark hollows, no glow; the black resin nest cracked and dry, the flesh roots withered and charred.",
+  "materials": "dried, blackened leathery shells, dark empty hollows, cracked black resin, charred roots",
+  "brief_extra": "One object alone, no ground plane, no scenery, no creatures.",
+  "glow": null
+ },
+ "hh_spawn_cradle": {
+  "group": "d11",
+  "title": "Spawning cradle",
+  "kind": "decoration",
+  "height": 200,
+  "tris": 5000,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/d11_c_cradle_hall.webp",
+   [
+    470,
+    270,
+    730,
+    530
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/hesper_hive/concept/map2/art/d11_a_gate_yard.webp",
+   [
+    40,
+    380,
+    420,
+    540
+   ]
+  ],
+  "concept_extra_note": "the same cradles in the Gate Yard's ranks",
+  "identity": "A Kreegan spawning cradle of the Demon Gate, about four and a half metres long and two and a half metres tall: a deep angular bowl of purple-black triangle-tessellated chitin on a short faceted pedestal, gripped by six curved ivory bone claws rising round its rim like a ribcage; the bowl is filled with a clutch of round glossy eggs glowing sickly yellow-green (brood bile) in a film of green bile; a thick red flesh cord rises from its middle a little way (cut off, it continues to the ceiling in the dungeon).",
+  "materials": "purple-black triangle-tessellated chitin, ivory bone claws, glossy eggs glowing sickly yellow-green, green bile, red flesh cord",
+  "brief_extra": "Wider than tall. One object alone, no ground plane, no scenery, no creatures.",
+  "glow": {
+   "hue": "green",
+   "color": [
+    160,
+    210,
+    70
+   ],
+   "strength": 2.0,
+   "pulse": [
+    0.2,
+    0.6
+   ]
+  },
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  },
+  "collision": [
+   9,
+   90
+  ],
+  "chitin": {
+   "y_max": 0.9
+  }
+ },
+ "hh_anchor_horn": {
+  "group": "d11",
+  "title": "Anchor horn",
+  "kind": "decoration",
+  "height": 896,
+  "tris": 6000,
+  "surface_pixels": 4096,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/d11_b_anchor.webp",
+   [
+    600,
+    80,
+    1000,
+    600
+   ]
+  ],
+  "identity": "An anchor horn of the Demon Gate, about eleven metres tall: one enormous curved ivory horn rising from the ground and arcing over to one side like a great tusk, its surface cracked and ridged, laced with glowing molten-orange veins running up its length; its root is set in a low ring of purple-black chitin plates with short bone spikes round it; near the tip a thick ring-shaped socket where a chitin cable attaches.",
+  "materials": "aged ivory horn with cracks, glowing molten-orange veins, purple-black chitin root ring, bone spikes",
+  "brief_extra": "No cable, no creature, no lava pool (the dungeon has them). One object alone, no ground plane, no scenery, no creatures.",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    140,
+    60
+   ],
+   "strength": 2.4,
+   "pulse": [
+    0.3,
+    1.0
+   ]
+  },
+  "collision": [
+   16,
+   110
+  ]
+ },
+ "hh_anchor_horn_broken": {
+  "group": "d11",
+  "title": "Broken anchor horn",
+  "kind": "decoration",
+  "height": 380,
+  "tris": 5000,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/d11_b_anchor.webp",
+   [
+    600,
+    80,
+    1000,
+    600
+   ]
+  ],
+  "identity": "The same anchor horn after the party breaks it: only the lower third stands, about five metres tall, snapped off with a jagged splintered top, its veins dark and cold (no glow, blackened), the upper part lying broken in two big chunks at its foot; its root ring of purple-black chitin plates cracked.",
+  "materials": "aged ivory horn with splintered breaks, dark burnt-out veins, purple-black chitin root ring",
+  "brief_extra": "No glow anywhere. One object alone, no ground plane, no scenery, no creatures.",
+  "collision": [
+   14,
+   110
+  ]
+ },
+ "hh_demon_gate": {
+  "group": "d11",
+  "title": "Demon Gate ring",
+  "kind": "decoration",
+  "height": 2048,
+  "tris": 9000,
+  "surface_pixels": 4096,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/d11_d_portal_dais.webp",
+   [
+    370,
+    60,
+    830,
+    560
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/projects/hesper_hive/concept/map2/art/d11_a_gate_yard.webp",
+   [
+    400,
+    100,
+    820,
+    500
+   ]
+  ],
+  "concept_extra_note": "the same gate from the yard",
+  "identity": "The Demon Gate: a huge upright round portal ring about nineteen metres across, made of segmented ivory bone and purple-black triangle-tessellated chitin plates with glowing ember-orange seams, its inner rim lined with hooked bone teeth, standing on a low stepped chitin base; it is crowned by two enormous curved ivory horns rising from its sides and meeting above a pointed chitin crest, the whole about twenty-five metres tall; the ring is OPEN in the middle (an empty round hole, the portal surface is added in the engine).",
+  "materials": "ivory bone segments and horns, purple-black triangle-tessellated chitin, glowing ember-orange seams, bone hooks",
+  "brief_extra": "The ring stands on a LOW plinth only (a short chitin footing about one metre tall under the ring and the two horn roots): NO stairs, no stepped pyramid, no dais, no walls (the dungeon builds the dais and the stair). The ring and its horn crown are the whole object, about as wide as tall. The centre of the ring is empty and see-through (transparent background visible through it): no vortex, no fire, no picture in it. One object alone, no ground plane, no scenery, no creatures.",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    110,
+    40
+   ],
+   "strength": 2.2,
+   "pulse": [
+    0.4,
+    1.2
+   ]
+  },
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65,
+   "partuv_threshold": 1.5,
+   "sparrow_runs": 5,
+   "sparrow_seconds": 90,
+   "repack_runs": 5,
+   "repack_seconds": 90
+  },
+  "collision": [
+   24,
+   300
+  ],
+  "chitin": {
+   "y_min": 0.0
+  }
+ },
+ "hh_demon_gate_dead": {
+  "group": "d11",
+  "title": "Demon Gate ring, dead",
+  "kind": "decoration",
+  "height": 1420,
+  "tris": 9000,
+  "surface_pixels": 4096,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/d11_d_portal_dais.webp",
+   [
+    370,
+    60,
+    830,
+    560
+   ]
+  ],
+  "identity": "Installed name of hh_demon_gate_fallen (the collapsed gate, orchestrator 2026-11-26); was a repaint of the intact mesh (kept in work/hh_demon_gate_dead/repaint_v0/).",
+  "materials": "cold cracked soot-blackened chitin, scorched grey-brown bone, no glow",
+  "built_as": "hh_demon_gate_fallen",
+  "collision": [
+   24,
+   300
+  ]
+ },
+ "hh_siege_engine": {
+  "group": "d11",
+  "title": "Kreegan siege engine",
+  "kind": "decoration",
+  "height": 300,
+  "tris": 7000,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/d11_a_gate_yard.webp",
+   [
+    820,
+    340,
+    1170,
+    530
+   ]
+  ],
+  "identity": "A Kreegan siege engine, a living catapult about six metres long: a low crab-like body of purple-black triangle-tessellated chitin plates on six short clawed bone legs, its belly glowing molten orange through cracks, and a long curved ivory bone throwing arm rising from its back and curling forward, ending in a deep bone spoon cup; spiked bone horns along its back.",
+  "materials": "purple-black triangle-tessellated chitin, ivory bone arm, spoon and legs, molten orange glow in the belly cracks",
+  "brief_extra": "A siege machine at rest, not a creature in motion. One object alone, no ground plane, no scenery, no creatures.",
+  "glow": {
+   "hue": "orange",
+   "color": [
+    255,
+    120,
+    40
+   ],
+   "strength": 1.8
+  },
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  },
+  "collision": [
+   12,
+   120
+  ],
+  "chitin": {
+   "y_min": 0.0
+  }
+ },
+ "hh_demon_gate_fallen": {
+  "group": "d11",
+  "title": "Demon Gate, collapsed",
+  "kind": "decoration",
+  "height": 1420,
+  "tris": 9000,
+  "surface_pixels": 4096,
+  "crop": [
+   "level_generation/projects/hesper_hive/concept/map2/art/d11_d_portal_dais.webp",
+   [
+    370,
+    60,
+    830,
+    560
+   ]
+  ],
+  "concept_extra": [
+   "level_generation/props/hh_kit3_claude/meshy/hh_demon_gate/references_hd/00_three_quarter.png",
+   null
+  ],
+  "concept_extra_note": "the intact Demon Gate model: the SAME gate, its parts and materials, before it collapses",
+  "identity": "The Demon Gate after it has collapsed, the same gate as the attached intact model: on its same low chitin footing, the round ring is broken - its whole upper arc has fallen away, the left side of the ring still stands as a jagged curved stump about two thirds of the old height, the right side is snapped off low; the two great ivory crown horns have fallen: one lies across the front of the footing broken in two pieces, the other leans against the left stump; broken chunks of ring segments, chitin plates and hooked bone teeth lie piled on and around the footing; everything is cold, cracked and soot-blackened, no glow anywhere.",
+  "materials": "soot-blackened cracked purple-black chitin, scorched grey-brown ivory bone, dark cold seams, grey ash",
+  "brief_extra": "About as wide as the intact gate, lower. The fallen pieces touch the footing or each other (one connected heap, no floating parts). One object alone, no ground plane, no scenery, no creatures.",
+  "glow": null,
+  "uv": {
+   "cut_closed": true,
+   "margin_px": 2,
+   "merge_below": 24,
+   "max_stretch": 1.45,
+   "retry_stretch": 1.65
+  },
+  "collision": [
+   24,
+   300
+  ],
+  "chitin": {
+   "y_min": 0.0
+  }
+ }
+}

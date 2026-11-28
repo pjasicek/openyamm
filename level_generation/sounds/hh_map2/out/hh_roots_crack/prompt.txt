@@ -1,0 +1,6 @@
+Enormous living roots crack and split, wet fibrous tearing, wood-like creaking and a hiss as they wither. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 2.2
+loop: false
+variants: 2

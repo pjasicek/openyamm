@@ -1,0 +1,6 @@
+A colossal insect queen lets out a long summoning shriek that echoes in a huge cavern, rising and trembling, many smaller insects answering with chittering. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 2.8
+loop: false
+variants: 2

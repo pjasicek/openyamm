@@ -1,0 +1,2122 @@
+# Written by maps/vharakesh/tools/gen_playtests.py from gen.py and the installed scene; do not edit.
+id: hesper.vharakesh.route
+title: 'Vharakesh: from Kreegfall through the Gap, the Shelf, the Crown and every door, and back'
+world: mm6
+mode: faithful
+steps:
+- new_game_flow:
+    start_map: hh_kreegfall.odm
+- setup_shortcut:
+    kind: immortal
+    value: true
+- advance_runtime:
+    seconds: 1.0
+- note: 'Kreegfall: Break the Gap Fort done; the jaw gate opens on Vharakesh'
+- console:
+    line: qbit set 120055
+- set_pose:
+    map: hh_kreegfall.odm
+    x: 24678
+    y: 24064
+    z: 1224
+    yaw: 0.0
+    pitch: 0.0
+- advance_runtime:
+    seconds: 0.5
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 2
+    follow_map_move: true
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: -23552
+      y: -21504
+      radius: 600
+- note: The first landing lights Web beacon 3
+- assert:
+    qbit_set:
+    - 120056
+- note: Vharakesh plays its one track, the old Hesper's "The Crown" (H-101; KE's music_track assert)
+- assert:
+    music_track: 93012
+- note: The map's cinematics file loads (H-79's crater shot; its play is tests/vo_crater_shot.yml)
+- console:
+    line: cinematic list
+    expect_contains: crater_shot
+- assert:
+    actor_visible:
+      actor_index: 0
+      dead: false
+      hidden: false
+- assert:
+    actor_visible:
+      actor_index: 1
+      dead: false
+      hidden: false
+- note: Out of the Gap mouth past the relay post to the Shelf fork
+- walk_to:
+    x: -21504
+    y: -21043
+    z: 1440
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -19456
+    y: -20582
+    z: 1408
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -18048
+    y: -19635
+    z: 1291
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -16640
+    y: -18688
+    z: 1224
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -16384
+    y: -16384
+    z: 1312
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- note: North on the forge road and up the ramp to the Hellforge (D08)
+- walk_to:
+    x: -19968
+    y: -10240
+    z: 1472
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -20480
+    y: -8192
+    z: 1472
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -20821
+    y: -6144
+    z: 1504
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -21163
+    y: -4096
+    z: 1664
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -21504
+    y: -2048
+    z: 1920
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -21163
+    y: -341
+    z: 2165
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -20821
+    y: 1365
+    z: 2219
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -20480
+    y: 3072
+    z: 2240
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -20224
+    y: 4096
+    z: 2240
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -19456
+    y: 6144
+    z: 2240
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: -19456
+      y: 6144
+      radius: 900
+- note: 'D08: Enter the Hellforge; in, then back to the door by a save (the console cannot move maps here)'
+- set_pose:
+    map: hh_vharakesh.odm
+    x: -21094
+    y: 6144
+    z: 2248
+    yaw: 3.1416
+    pitch: -0.12
+- save_game:
+    name: vo_before_d08
+    path: saves/vo_before_d08.oysav
+- advance_runtime:
+    seconds: 0.4
+- console:
+    line: event 148
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d08.blv
+- load_game:
+    path: saves/vo_before_d08.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: -21094
+      y: 6144
+      radius: 400
+- note: North down the Wyrm road to the Roost (D09)
+- walk_to:
+    x: -18620
+    y: 11947
+    z: 2197
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -18398
+    y: 13653
+    z: 2091
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -18176
+    y: 15360
+    z: 2016
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -17920
+    y: 17067
+    z: 1952
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -17664
+    y: 18773
+    z: 1952
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -17408
+    y: 20480
+    z: 1952
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -17792
+    y: 21760
+    z: 1964
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -18176
+    y: 23040
+    z: 1888
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -18432
+    y: 23552
+    z: 1888
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: -18432
+      y: 23552
+      radius: 900
+- note: 'D09: Enter the Hellwyrm Roost; in, then back to the door by a save (the console cannot move maps here)'
+- set_pose:
+    map: hh_vharakesh.odm
+    x: -18432
+    y: 24166
+    z: 1851
+    yaw: 1.5708
+    pitch: -0.12
+- save_game:
+    name: vo_before_d09
+    path: saves/vo_before_d09.oysav
+- advance_runtime:
+    seconds: 0.4
+- console:
+    line: event 149
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d09.blv
+- load_game:
+    path: saves/vo_before_d09.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: -18432
+      y: 24166
+      radius: 400
+- note: Back south past the forge and over the Geyser span to the terraces
+- walk_to:
+    x: -17664
+    y: 18773
+    z: 1952
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -17920
+    y: 17067
+    z: 1952
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -18176
+    y: 15360
+    z: 2016
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -18398
+    y: 13653
+    z: 2091
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -18620
+    y: 11947
+    z: 2197
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -18842
+    y: 10240
+    z: 2240
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -19302
+    y: 8192
+    z: 2230
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -19763
+    y: 6144
+    z: 2240
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -20224
+    y: 4096
+    z: 2240
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -18688
+    y: 3686
+    z: 2192
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -17152
+    y: 3277
+    z: 2205
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -15590
+    y: 2765
+    z: 1822
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -14029
+    y: 2253
+    z: 1420
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -12749
+    y: 3533
+    z: 1056
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -11469
+    y: 4813
+    z: 1448
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -10086
+    y: 5222
+    z: 1472
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -8704
+    y: 5632
+    z: 1472
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: -8704
+      y: 5632
+      radius: 900
+- note: Down the terraces road to the Shelf fork
+- walk_to:
+    x: -7936
+    y: 4352
+    z: 1472
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -7168
+    y: 3072
+    z: 1472
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -8192
+    y: 1024
+    z: 1440
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -9216
+    y: -1024
+    z: 1056
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -10240
+    y: -3072
+    z: 1600
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -11264
+    y: -5120
+    z: 1568
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -12544
+    y: -6912
+    z: 1408
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -13824
+    y: -8704
+    z: 1344
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -15104
+    y: -10496
+    z: 1472
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -16384
+    y: -12288
+    z: 1472
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -16384
+    y: -14336
+    z: 1344
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -16384
+    y: -16384
+    z: 1312
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- note: East over the ruins bridge into the Ruins of the Eaten, to the Archive spire
+- walk_to:
+    x: -8533
+    y: -12544
+    z: 1141
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -6827
+    y: -12032
+    z: 789
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -5120
+    y: -11520
+    z: 1296
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -3584
+    y: -11008
+    z: 1232
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -2048
+    y: -10496
+    z: 1200
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -2048
+    y: -12459
+    z: 1152
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -2048
+    y: -14421
+    z: 1115
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -2048
+    y: -16384
+    z: 1024
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 0
+    y: -16640
+    z: 1040
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 2048
+    y: -16896
+    z: 1216
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 4096
+    y: -17152
+    z: 1216
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 6144
+    y: -17408
+    z: 1152
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 4992
+    y: -18304
+    z: 1216
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 3840
+    y: -19200
+    z: 1256
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 2970
+    y: -20480
+    z: 1306
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: 2970
+      y: -20480
+      radius: 900
+- note: Out along the coast and over the rib causeway to the Storm Spire (D10)
+- walk_to:
+    x: 4992
+    y: -18304
+    z: 1216
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 6144
+    y: -17408
+    z: 1152
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 8192
+    y: -16128
+    z: 1136
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 10240
+    y: -14848
+    z: 1184
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 12288
+    y: -13568
+    z: 1136
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 13312
+    y: -12672
+    z: 960
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 14336
+    y: -11776
+    z: 736
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 16640
+    y: -11776
+    z: 256
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 18944
+    y: -11776
+    z: 256
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 21248
+    y: -11776
+    z: 256
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 23552
+    y: -11776
+    z: 704
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: 23552
+      y: -11776
+      radius: 900
+- note: 'D10: Enter the Storm Spire; in, then back to the door by a save (the console cannot move maps here)'
+- set_pose:
+    map: hh_vharakesh.odm
+    x: 24422
+    y: -11776
+    z: 680
+    yaw: 0.0
+    pitch: -0.12
+- save_game:
+    name: vo_before_d10
+    path: saves/vo_before_d10.oysav
+- advance_runtime:
+    seconds: 0.4
+- console:
+    line: event 150
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d10.blv
+- load_game:
+    path: saves/vo_before_d10.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: 24422
+      y: -11776
+      radius: 400
+- note: Back to the shore, north on the Shelf road to the south pass, shut by the Crown Shield
+- walk_to:
+    x: 13312
+    y: -12672
+    z: 960
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 12288
+    y: -13568
+    z: 1136
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 10240
+    y: -14848
+    z: 1184
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 8192
+    y: -16128
+    z: 1136
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 6144
+    y: -17408
+    z: 1152
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 4096
+    y: -17152
+    z: 1216
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 2048
+    y: -16896
+    z: 1216
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 0
+    y: -16640
+    z: 1040
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -2048
+    y: -16384
+    z: 1024
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -3072
+    y: -14763
+    z: 1120
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -4096
+    y: -13141
+    z: 1195
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -5120
+    y: -11520
+    z: 1296
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -3584
+    y: -11008
+    z: 1232
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: -2048
+    y: -10496
+    z: 1200
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 0
+    y: -9626
+    z: 1254
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 2048
+    y: -8755
+    z: 1226
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 4096
+    y: -7885
+    z: 640
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 6144
+    y: -7014
+    z: 1366
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 8192
+    y: -6144
+    z: 1568
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 9728
+    y: -4352
+    z: 1456
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 11264
+    y: -2560
+    z: 1472
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 11264
+    y: -1024
+    z: 1600
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- note: 'The Crown Shield stands: the dome and both pass curtains drawn'
+- assert:
+    sprite_shown: &id001
+    - 30019
+    - 30017
+    - 30018
+- note: 'The shield holds: from the curtain, a step north stays south of it'
+- walk_to:
+    x: 11264
+    y: -205
+    z: 1651
+    z_tolerance: 900
+    radius: 300
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: 11264
+      y: -205
+      radius: 500
+- note: 'Silence the Guns: the six turrets (group 60)'
+- damage_actor:
+    actor_index: 207
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 211
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 215
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 219
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 223
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 227
+    amount: 1000000
+    skip_dead: true
+- advance_runtime:
+    seconds: 1
+- assert:
+    qbit_set:
+    - 120012
+- note: 'Wards I and II (map 1) and III (D10): Break the Crown, the shield falls, Hornholt musters'
+- console:
+    line: qbit set 120005
+- console:
+    line: qbit set 120070
+- console:
+    line: qbit set 120071
+- console:
+    line: qbit set 120016
+- console:
+    line: qbit set 120017
+- console:
+    line: qbit set 120054
+- set_pose:
+    map: hh_vharakesh.odm
+    x: 11264
+    y: -512
+    z: 1640
+    yaw: 1.5708
+    pitch: -0.12
+- save_game:
+    name: vo_crown
+    path: saves/vo_crown.oysav
+- load_game:
+    path: saves/vo_crown.oysav
+- advance_runtime:
+    seconds: 2
+- assert:
+    qbit_set:
+    - 120071
+    - 120054
+- note: The crown hook ran (V-W Hesper.callMapHook -> the map event "hook:crown")
+- console:
+    line: lua if evt.GetMapVar([[hh_hook_crown_ran]], 0) < 1 then error([[hook crown did not run]]) end
+    expect_contains: Lua ran
+- note: 'Break the Crown: the dome and both pass curtains are gone'
+- assert:
+    sprite_hidden: *id001
+- note: Through the south pass over the lava ring into the Crown
+- walk_to:
+    x: 11264
+    y: 1024
+    z: 1728
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 11264
+    y: 2560
+    z: 1696
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 11264
+    y: 4096
+    z: 1952
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 11264
+    y: 4864
+    z: 2016
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: 11264
+      y: 4864
+      radius: 900
+- assert:
+    actor_visible:
+      actor_index: 249
+      hidden: false
+- note: 'Hornholt plays the map''s one track (H-101: no battle area)'
+- assert:
+    music_track: 93012
+- note: 'Annihilate Hornholt: the garrison (groups 150-171) and the six brood hearts'
+- damage_actor:
+    actor_index: 249
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 250
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 251
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 252
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 253
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 254
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 255
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 256
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 257
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 258
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 259
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 260
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 261
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 262
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 263
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 264
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 265
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 266
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 267
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 268
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 269
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 270
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 271
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 272
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 273
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 274
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 275
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 276
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 277
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 278
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 279
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 280
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 281
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 282
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 283
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 284
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 285
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 286
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 287
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 288
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 289
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 290
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 291
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 292
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 293
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 294
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 295
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 296
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 297
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 298
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 299
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 300
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 301
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 302
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 303
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 304
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 305
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 306
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 307
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 308
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 309
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 310
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 311
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 312
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 313
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 314
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 315
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 316
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 317
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 318
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 319
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 320
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 321
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 322
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 323
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 324
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 325
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 326
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 327
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 328
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 329
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 330
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 331
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 332
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 333
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 334
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 335
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 336
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 337
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 338
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 339
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 340
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 341
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 342
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 343
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 344
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 345
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 346
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 347
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 348
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 349
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 350
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 351
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 352
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 353
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 354
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 355
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 356
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 357
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 358
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 359
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 360
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 243
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 244
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 245
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 246
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 247
+    amount: 1000000
+    skip_dead: true
+- damage_actor:
+    actor_index: 248
+    amount: 1000000
+    skip_dead: true
+- advance_runtime:
+    seconds: 2
+- assert:
+    qbit_set:
+    - 120026
+    - 120121
+    - 120126
+    - 120057
+- note: 'Hornholt razed (120057): still the map''s one track (H-101)'
+- assert:
+    music_track: 93012
+- note: Each heart snapped its spire (hook:spire x6) and the raze ran (hook:raze)
+- console:
+    line: lua if evt.GetMapVar([[hh_hook_spire_ran]], 0) < 6 then error([[hook spire did not run]]) end
+    expect_contains: Lua ran
+- console:
+    line: lua if evt.GetMapVar([[hh_hook_raze_ran]], 0) < 1 then error([[hook raze did not run]]) end
+    expect_contains: Lua ran
+- note: Up the avenue through the square to the crater lip and round to the hive-ship (D13)
+- walk_to:
+    x: 9984
+    y: 6912
+    z: 1984
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 8704
+    y: 7168
+    z: 2016
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 8192
+    y: 7680
+    z: 1952
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 8192
+    y: 9728
+    z: 1856
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 8192
+    y: 11776
+    z: 1632
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 8448
+    y: 13568
+    z: 1488
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 9984
+    y: 12288
+    z: 1536
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 12288
+    y: 12032
+    z: 1296
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 12288
+    y: 11776
+    z: 1376
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: 12288
+      y: 11776
+      radius: 900
+- note: 'D13: Enter the Hive-Ship; in, then back to the door by a save (the console cannot move maps here)'
+- set_pose:
+    map: hh_vharakesh.odm
+    x: 12288
+    y: 12902
+    z: 1032
+    yaw: 1.5708
+    pitch: -0.12
+- save_game:
+    name: vo_before_d13
+    path: saves/vo_before_d13.oysav
+- advance_runtime:
+    seconds: 0.4
+- console:
+    line: event 168
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d13.blv
+- load_game:
+    path: saves/vo_before_d13.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: 12288
+      y: 12902
+      radius: 400
+- note: West round the crater to the Demon Gate (D11)
+- walk_to:
+    x: 10368
+    y: 12672
+    z: 1478
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 8448
+    y: 13312
+    z: 1504
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 7680
+    y: 14848
+    z: 1568
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 6912
+    y: 16384
+    z: 1568
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 5120
+    y: 17664
+    z: 1664
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 4096
+    y: 18176
+    z: 1760
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 3072
+    y: 18432
+    z: 1856
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: 3072
+      y: 18432
+      radius: 900
+- note: 'D11: Enter the Demon Gate; in, then back to the door by a save (the console cannot move maps here)'
+- set_pose:
+    map: hh_vharakesh.odm
+    x: 3072
+    y: 19046
+    z: 1864
+    yaw: 1.5708
+    pitch: -0.12
+- save_game:
+    name: vo_before_d11
+    path: saves/vo_before_d11.oysav
+- advance_runtime:
+    seconds: 0.4
+- console:
+    line: event 164
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d11.blv
+- load_game:
+    path: saves/vo_before_d11.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: 3072
+      y: 19046
+      radius: 400
+- note: Up the palace ramp to the Forsaken Palace (D12)
+- walk_to:
+    x: 5803
+    y: 19627
+    z: 1625
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 7509
+    y: 21077
+    z: 1554
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 9216
+    y: 22528
+    z: 1536
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 10496
+    y: 22784
+    z: 1648
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 12544
+    y: 23347
+    z: 2115
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 14592
+    y: 23910
+    z: 2523
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 16384
+    y: 24576
+    z: 2464
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: 16384
+      y: 24576
+      radius: 900
+- note: 'D12: Enter the Forsaken Palace; in, then back to the door by a save (the console cannot move maps here)'
+- set_pose:
+    map: hh_vharakesh.odm
+    x: 16998
+    y: 24576
+    z: 2568
+    yaw: 0.0
+    pitch: -0.12
+- save_game:
+    name: vo_before_d12
+    path: saves/vo_before_d12.oysav
+- advance_runtime:
+    seconds: 0.4
+- console:
+    line: event 242
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d12.blv
+- load_game:
+    path: saves/vo_before_d12.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: 16998
+      y: 24576
+      radius: 400
+- note: Down and round the crater's east lip to the Brood Throne shaft (D14)
+- walk_to:
+    x: 12544
+    y: 23347
+    z: 2115
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 10496
+    y: 22784
+    z: 1648
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 10240
+    y: 22528
+    z: 1568
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 12288
+    y: 22784
+    z: 2032
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 13824
+    y: 22656
+    z: 1840
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 15360
+    y: 22528
+    z: 1504
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 16256
+    y: 21504
+    z: 1456
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 17152
+    y: 20480
+    z: 1536
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 17152
+    y: 19200
+    z: 1576
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- walk_to:
+    x: 17408
+    y: 18432
+    z: 1728
+    z_tolerance: 900
+    radius: 360
+    timeout_seconds: 180
+    clear_hostiles: 3000
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: 17408
+      y: 18432
+      radius: 900
+- note: 'Kill the Ship (D13): the Descent opens'
+- console:
+    line: qbit set 120027
+- advance_runtime:
+    seconds: 1
+- note: 'D14: Descend to the Brood Throne; in, then back to the door by a save (the console cannot move maps here)'
+- set_pose:
+    map: hh_vharakesh.odm
+    x: 18022
+    y: 18432
+    z: 1736
+    yaw: 0.0
+    pitch: -0.12
+- save_game:
+    name: vo_before_d14
+    path: saves/vo_before_d14.oysav
+- advance_runtime:
+    seconds: 0.4
+- console:
+    line: event 170
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- assert:
+    dialog:
+      active: true
+      action_label_present: OK
+- select_topic:
+    match_label: OK
+- advance_runtime:
+    seconds: 1
+    follow_map_move: true
+- assert:
+    map: hh_d14.blv
+- load_game:
+    path: saves/vo_before_d14.oysav
+- advance_runtime:
+    seconds: 1
+- assert:
+    map: hh_vharakesh.odm
+    party_position:
+      x: 18022
+      y: 18432
+      radius: 400
+- note: 'Back to Kreegfall through the Gap: the return gate in the canyon'
+- set_pose:
+    map: hh_vharakesh.odm
+    x: -27034
+    y: -21504
+    z: 1320
+    yaw: 3.1416
+    pitch: -0.12
+- advance_runtime:
+    seconds: 0.5
+- press_interact:
+    expect:
+      kind: event_target
+- advance_runtime:
+    seconds: 2
+    follow_map_move: true
+- assert:
+    map: hh_kreegfall.odm
+    party_position:
+      x: 23552
+      y: 24064
+      radius: 700

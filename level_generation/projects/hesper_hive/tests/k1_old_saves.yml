@@ -1,0 +1,23 @@
+# Lane K1: saves made before ODM v2 load with the v2-capable game, on the classic Hesper root and on the K1 root where
+# Cinder Reach is a 160-cell ODM v2 map (its saved state resets on entry, the party keeps its gold and items).
+id: hesper_hive.k1_old_saves
+title: "ODM v2: saves from before it load, and enter Cinder Reach"
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow: {start_map: oute3.odm}
+  - load_game: {path: /home/pjasicek/github/OpenYAMM/output/hesper_hive/W/final_playthrough/saves/hh_finished_mm6.oysav}
+  - advance_runtime: {seconds: 1}
+  - load_game: {path: /home/pjasicek/github/OpenYAMM/output/hesper_hive/review/chests/saves/hh_slice_done.oysav}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: 'log("gold after load " .. tostring(gold()))'}
+  - setup_shortcut: {kind: immortal}
+  - load_map: {map: hh_cinder.odm}
+  - advance_runtime: {seconds: 2}
+  - set_pose: {map: hh_cinder.odm, x: 11776, y: -512, z: 2016, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 2}
+  - assert: {party_position: {x: 11776, y: -512, radius: 64}}
+  - save_game: k1_after
+  - load_game: k1_after
+  - advance_runtime: {seconds: 1}
+  - assert: {party_position: {x: 11776, y: -512, radius: 64}}

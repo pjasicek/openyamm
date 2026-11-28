@@ -1,0 +1,152 @@
+# Seams this map keeps on purpose (tests/seams_blv.py, lane KT). Entries with a class were written by
+# output/hesper_hive/KTdev/allow.py from the judged spot classes; `at` lists the reported corners.
+- room: room:cathedral
+  texture: hh_chitpan
+  check: ends
+  class: vault
+  why: 'raised vault sides above the eye: plates cut by the vault''s own slanting sides, no step (judged in the spot close-ups)'
+  at:
+  - [1537, -4636, 1216]
+  - [-2303, -4226, 1216]
+- room: room:cathedral
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [1153, -3407, -512]
+- room: room:descent
+  texture: hh_chitpan
+  check: ends
+  class: pool
+  why: 'sides of a sunken pool or channel below the floor: part plates at their own corners under the rim (judged in the spot
+    close-ups)'
+  at:
+  - [-2755, -4615, -416]
+  - [-2695, -4615, -448]
+  - [-2635, -4615, -480]
+  - [-2575, -4615, -512]
+  - [-2515, -4615, -544]
+  - [-2455, -4615, -576]
+  - [-2395, -4615, -608]
+- room: room:foramen
+  texture: hh_chitpan
+  check: ends
+  class: pool
+  why: 'sides of a sunken pool or channel below the floor: part plates at their own corners under the rim (judged in the spot
+    close-ups)'
+  at:
+  - [-3807, -1044, 0]
+  - [-3807, -1130, -32]
+  - [-3807, -1215, -64]
+  - [-3807, -1300, -96]
+  - [-3807, -1386, -128]
+  - [-3807, -1471, -160]
+  - [-3807, -1556, -192]
+  - [-3807, -1642, -224]
+  - [-3807, -1727, -256]
+  - [-3807, -1812, -288]
+  - [-3807, -1898, -320]
+- room: room:jaws
+  texture: hh_chitpan
+  check: ends
+  class: vault
+  why: 'raised vault sides above the eye: plates cut by the vault''s own slanting sides, no step (judged in the spot close-ups)'
+  at:
+  - [-96, -146, 576]
+  - [-1184, 146, 576]
+- room: room:nave
+  texture: hh_chitpan
+  check: ends
+  class: vault
+  why: 'raised vault sides above the eye: plates cut by the vault''s own slanting sides, no step (judged in the spot close-ups)'
+  at:
+  - [-2943, -4350, 704]
+  - [-4575, -4144, 704]
+- room: room:palate
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [-1313, 448, 320]
+  - [-1853, -776, 320]
+  - [-1853, -792, 544]
+- room: room:palate
+  texture: hh_chitpan
+  check: ends
+  class: pool
+  why: 'sides of a sunken pool or channel below the floor: part plates at their own corners under the rim (judged in the spot
+    close-ups)'
+  at:
+  - [-2112, -752, -64]
+  - [-2368, 432, -64]
+- room: room:palate
+  texture: hh_chitpan
+  check: ends
+  class: vault
+  why: 'raised vault sides above the eye: plates cut by the vault''s own slanting sides, no step (judged in the spot close-ups)'
+  at:
+  - [-1472, -182, 1152]
+  - [-2912, 182, 1152]
+- room: room:palate
+  texture: hh_chitpan
+  check: ends
+  class: wall-other
+  why: 'plates cut along a sloping corridor''s floor and ceiling between its full-height strips, or by an arched doorway''s
+    own curve: the cut follows the slope or the arch, no step (judged in the spot close-ups)'
+  at:
+  - [-1313, 767, 320]
+  - [-3071, 767, 320]
+  - [-3071, 448, 320]
+- room: room:pelvis
+  texture: hh_chitpan
+  check: ends
+  class: block
+  why: 'a free block in the room (statue base, pool ring, step, plinth): each side starts at its own corner, part plates at
+    its edges, no step (judged in the spot close-ups)'
+  at:
+  - [3260, -198, -864]
+  - [3260, -468, -864]
+  - [3450, -658, -864]
+  - [3720, -658, -864]
+  - [3910, -468, -864]
+  - [3910, -198, -864]
+  - [3720, -8, -864]
+  - [3450, -8, -864]
+  - [3378, -247, -832]
+  - [3378, -419, -832]
+  - [3499, -540, -832]
+  - [3671, -540, -832]
+  - [3792, -419, -832]
+  - [3792, -247, -832]
+  - [3671, -126, -832]
+  - [3499, -126, -832]
+  - [3841, 940, -864]
+  - [3329, 780, -864]
+  - [3745, 830, -832]
+  - [3425, 940, -832]
+- room: room:pelvis
+  texture: hh_chitpan
+  check: ends
+  class: vault
+  why: 'raised vault sides above the eye: plates cut by the vault''s own slanting sides, no step (judged in the spot close-ups)'
+  at:
+  - [3713, -461, 1536]
+  - [3457, -205, 1536]
+- room: room:tailbone
+  texture: hh_chitpan
+  check: ends
+  class: pool
+  why: 'sides of a sunken pool or channel below the floor: part plates at their own corners under the rim (judged in the spot
+    close-ups)'
+  at:
+  - [2497, -4655, -672]
+  - [2593, -4655, -704]
+  - [2689, -4655, -736]
+  - [2785, -4655, -768]
+  - [2881, -4655, -800]
+  - [2977, -4655, -832]
+  - [3073, -4655, -864]

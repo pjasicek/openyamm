@@ -1,0 +1,286 @@
+output_dir: ../../../../../output/hesper_hive/O/fit_review/final
+settle_seconds: 1.4
+exit: true
+shots:
+- name: 01_crucible_front
+  position:
+  - -10752
+  - 4751
+  - 1196
+  yaw: 1.5708
+  pitch: -0.05181
+  commands:
+  - lua for group=0,100 do evt.SetMonGroupBit(group, MonsterBits.Invisible, 1) end
+- name: 01_crucible_left_jamb
+  position:
+  - -11042
+  - 4941
+  - 1198
+  yaw: 0.87887
+  pitch: -0.06591
+- name: 01_crucible_right_jamb
+  position:
+  - -10462
+  - 4941
+  - 1198
+  yaw: 2.26272
+  pitch: -0.06591
+- name: 02_kennels_front
+  position:
+  - -14144
+  - 3044
+  - 1196
+  yaw: 1.5708
+  pitch: -0.07762
+- name: 02_kennels_left_jamb
+  position:
+  - -14434
+  - 3234
+  - 1196
+  yaw: 0.87887
+  pitch: -0.09214
+- name: 02_kennels_right_jamb
+  position:
+  - -13854
+  - 3234
+  - 1196
+  yaw: 2.26272
+  pitch: -0.09214
+- name: 03_derelict_front
+  position:
+  - -16297
+  - 16499
+  - 2215
+  yaw: 2.0944
+  pitch: -0.49724
+- name: 03_derelict_left_jamb
+  position:
+  - -16643
+  - 16519
+  - 2182
+  yaw: 1.40247
+  pitch: -0.51921
+- name: 03_derelict_right_jamb
+  position:
+  - -16141
+  - 16809
+  - 1952
+  yaw: 2.78632
+  pitch: -0.06591
+- name: 05_hall_front
+  position:
+  - 1984
+  - 15076
+  - 1516
+  yaw: 1.5708
+  pitch: -0.07762
+- name: 05_hall_left_jamb
+  position:
+  - 1694
+  - 15266
+  - 1516
+  yaw: 0.87887
+  pitch: -0.09214
+- name: 05_hall_right_jamb
+  position:
+  - 2274
+  - 15266
+  - 1516
+  yaw: 2.26272
+  pitch: -0.09214
+- name: kennel_corner
+  position:
+  - -16040
+  - 3020
+  - 1190
+  yaw: 0.92165
+  pitch: 0.16721
+- name: ziggurat_stair_joint
+  position:
+  - 4270
+  - 16260
+  - 1584
+  yaw: 2.47255
+  pitch: 0.21899
+- name: hull_and_ridge
+  position:
+  - -15868
+  - 15940
+  - 2316
+  yaw: 2.35746
+  pitch: -0.24789
+- name: palisade_gate_out
+  position:
+  - -9730
+  - -870
+  - 1168
+  yaw: 1.5685
+  pitch: 0.1099
+- name: palisade_gate_in
+  position:
+  - -9440
+  - 820
+  - 1200
+  yaw: -1.90856
+  pitch: 0.04484
+- name: palisade_corner
+  position:
+  - -15200
+  - -1510
+  - 936
+  yaw: 2.39423
+  pitch: 0.0473
+- name: creep_barrier
+  position:
+  - -2800
+  - 20800
+  - 1488
+  yaw: 1.93949
+  pitch: 0.15251
+- name: mesa_gate_foot
+  position:
+  - 11860
+  - -880
+  - 2032
+  yaw: 0.36575
+  pitch: -0.01192
+- name: natural_bridge_east
+  position:
+  - 6140
+  - -1980
+  - 1364
+  yaw: -2.50884
+  pitch: -0.11286
+- name: natural_bridge_west
+  position:
+  - 2340
+  - -2670
+  - 987
+  yaw: 0.71236
+  pitch: -0.06591
+- name: rib_bridge_south
+  position:
+  - 7970
+  - 7080
+  - 1008
+  yaw: 1.08455
+  pitch: -0.21552
+- name: rib_bridge_north
+  position:
+  - 8390
+  - 12640
+  - 1057
+  yaw: -1.95482
+  pitch: -0.16408
+- name: rib_bridge_lava
+  position:
+  - 9170
+  - 11220
+  - 982
+  yaw: -2.70437
+  pitch: -0.44154
+- name: ash_to_mesa_basalt
+  position:
+  - 7649
+  - -1004
+  - 2005
+  yaw: 1.47732
+  pitch: -0.89708
+- name: ash_to_road_rubble
+  position:
+  - 5366
+  - -1035
+  - 1574
+  yaw: 0.12832
+  pitch: -0.88866
+- name: ash_to_lava_crust
+  position:
+  - 2643
+  - 512
+  - 1228
+  yaw: 0.0
+  pitch: -1.15967
+- name: obsidian_to_rubble
+  position:
+  - -7259
+  - -8859
+  - 1218
+  yaw: 0.85197
+  pitch: -0.88866
+- name: mesa_cliff_blend
+  position:
+  - 7440
+  - -2030
+  - 1850
+  yaw: -0.71409
+  pitch: -0.37515
+- name: crater_lip_to_strewn_rubble
+  position:
+  - -1320
+  - -1100
+  - 2066
+  yaw: 2.28182
+  pitch: -0.62753
+- name: glassfall_ash_margin
+  position:
+  - -7150
+  - -7730
+  - 1534
+  yaw: -1.51204
+  pitch: -0.62657
+- name: north_rib_handoff
+  position:
+  - 8260
+  - 12100
+  - 1270
+  yaw: -1.83637
+  pitch: -0.94616
+- name: crucible_stack_flash
+  position:
+  - -10310
+  - 5210
+  - 1272
+  yaw: 2.45808
+  pitch: 0.14287
+- name: derelict_hull_join
+  position:
+  - -14800
+  - 17780
+  - 2253
+  yaw: 0.35622
+  pitch: -0.05145
+- name: brimstone_lava_edge
+  position:
+  - 19200
+  - 8800
+  - 1093
+  yaw: 0.8148
+  pitch: -0.63778
+- name: natural_arch_west_abutment
+  position:
+  - 1940
+  - -1890
+  - 1250
+  yaw: -0.50959
+  pitch: -0.47831
+- name: natural_arch_east_abutment
+  position:
+  - 6230
+  - -2560
+  - 1645
+  yaw: 2.67795
+  pitch: -0.61973
+- name: hall_procession
+  position:
+  - 1984
+  - 13110
+  - 1543
+  yaw: 1.5708
+  pitch: 0.03321
+- name: mesa_road_to_ash
+  position:
+  - 10229
+  - -1416
+  - 2251
+  yaw: 2.456975
+  pitch: -0.881822

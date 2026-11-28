@@ -1,0 +1,241 @@
+# Template: gen.py writes playtest.yml from it.
+id: hesper_hive.d11.walk
+title: The Demon Gate, the gatehouse to the Hold (surges and their cap, four anchors, lever gates, the Gatekeeper, the collapse, the Exit Brand, kennels, cradle works, secrets, the exit)
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: hh_d11.blv
+  - assert: {map: hh_d11.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - assert_mechanism: {id: 10, state: closed}
+  - assert_mechanism: {id: 6, state: closed}
+  - assert_mechanism: {id: 5, state: closed}
+
+  # Through the passage into the yard: its plate puts the party in the gate's reach.
+  - walk_to: {x: 0, y: 600, z: 0, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: 0, y: 910, z: 0, radius: 48, timeout_seconds: 30}
+  - advance_runtime: {seconds: 1}
+  - play_lua:
+      source: |
+        if mapvar(5) ~= 1 then error("the passage plate did not set in_gate") end
+  - set_pose: {map: hh_d11.blv, x: 0, y: 1300, z: 0, yaw_degrees: 90}
+
+  # The first surge (30 s): five step out at the portal mouth (four anchors standing).
+  - advance_runtime: {seconds: 31}
+  - assert: {actor_count: {monster_id: 10171, near: [0, 5000, 3000], min: 1}}
+  - assert: {actor_count: {monster_id: 10252, near: [0, 5000, 3000], min: 1}}
+  # Three more surges: never more than 12 surge monsters alive (Harrowers B: 12 + the Muster Hall's 3).
+  - advance_runtime: {seconds: 91}
+  - assert: {actor_count: {monster_id: 10171, near: [0, 3500, 9000], max: 15}}
+  - assert: {actor_count: {monster_id: 10252, near: [0, 3500, 9000], max: 12}}
+  - clear_hostiles: {radius: 4000}
+
+  # The South-West Anchor: the Pit Lord and horn 1.
+  - walk_to: {x: -1600, y: 1664, z: 0, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - play_lua:
+      source: |
+        click(33); wait(2)
+        if door_state(21) ~= "open" then error("the south-west jaw door did not open") end
+  - walk_to: {x: -1960, y: 1664, z: 0, radius: 128, timeout_seconds: 60, clear_hostiles: 1500}
+  - clear_hostiles: {radius: 1200}
+  - console: {line: destructible 1 state, expect_contains: standing}
+  - console: {line: destructible 1 destroy}
+  - advance_runtime: {seconds: 2}
+  - play_lua:
+      source: |
+        if mapvar(0) ~= 1 then error("anchor 1 did not count: " .. mapvar(0)) end
+
+  # Up the West Tower Stair, along the rampart, into the North-West Anchor; its rib gate is barred from the dais.
+  - walk_to: {x: -2032, y: 2200, z: 0, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: -2032, y: 3400, z: 384, radius: 128, timeout_seconds: 90, clear_hostiles: 1500}
+  - clear_hostiles: {radius: 1200}
+  - walk_to: {x: -2032, y: 4650, z: 384, radius: 96, timeout_seconds: 90, clear_hostiles: 1200}
+  - walk_to: {x: -2000, y: 4980, z: 384, radius: 128, timeout_seconds: 60, clear_hostiles: 1200}
+  - clear_hostiles: {radius: 1200}
+  - walk_to: {x: -1700, y: 5472, z: 384, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(38); wait(1)
+        if door_state(6) ~= "closed" then error("the rib gate opened without its lever") end
+  - walk_to: {x: -1680, y: 5200, z: 384, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(48); wait(5)
+        if mapvar(7) ~= 1 then error("the lever did not set nw_up") end
+        if door_state(6) ~= "open" then error("the lever did not raise the north-west rib gate") end
+  - console: {line: destructible 3 destroy}
+  - advance_runtime: {seconds: 2}
+  - play_lua:
+      source: |
+        if mapvar(0) ~= 2 then error("anchor 3 did not count: " .. mapvar(0)) end
+
+  # Through the rib gate onto the dais, down the stair, the South-East Anchor.
+  - walk_to: {x: -1300, y: 5472, z: 384, radius: 128, timeout_seconds: 60}
+  - walk_to: {x: 0, y: 5000, z: 384, radius: 128, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: 0, y: 3800, z: 0, radius: 128, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: 1600, y: 1664, z: 0, radius: 96, timeout_seconds: 90, clear_hostiles: 1500}
+  - play_lua:
+      source: |
+        click(32); wait(2)
+        if door_state(19) ~= "open" then error("the south-east jaw door did not open") end
+  - walk_to: {x: 1960, y: 1664, z: 0, radius: 128, timeout_seconds: 60, clear_hostiles: 1500}
+  - clear_hostiles: {radius: 1200}
+  - console: {line: destructible 2 destroy}
+  - advance_runtime: {seconds: 2}
+
+  # The East Tower Stair, the rampart, the North-East Anchor: its lever, horn 4.
+  - walk_to: {x: 2032, y: 2200, z: 0, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: 2032, y: 3400, z: 384, radius: 128, timeout_seconds: 90, clear_hostiles: 1500}
+  - clear_hostiles: {radius: 1200}
+  - walk_to: {x: 2032, y: 4650, z: 384, radius: 96, timeout_seconds: 90, clear_hostiles: 1200}
+  - walk_to: {x: 2000, y: 4980, z: 384, radius: 128, timeout_seconds: 60, clear_hostiles: 1200}
+  - clear_hostiles: {radius: 1200}
+  - walk_to: {x: 1680, y: 5744, z: 384, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(47); wait(5)
+        if door_state(5) ~= "open" then error("the lever did not raise the north-east rib gate") end
+  - console: {line: destructible 4 destroy}
+  - advance_runtime: {seconds: 4}
+
+  # All four anchors: the Gatekeeper steps through; no more surges.
+  - play_lua:
+      source: |
+        if mapvar(0) ~= 4 then error("four anchors did not count: " .. mapvar(0)) end
+        if mapvar(3) ~= 1 then error("the Gatekeeper was not revealed") end
+  - assert: {actor_count: {monster_id: {GK_ID}, near: [0, 5300, 600], min: 1}}
+
+  # His half-health phase: above half the dead gate flickers every 20 s; below half every 12 s.
+  - advance_runtime: {seconds: 21}
+  - play_lua:
+      source: |
+        if mapvar({MV_SLOW}) < 1 then error("the 20 s flicker did not run") end
+        if mapvar({MV_HALF}) ~= 0 then error("the half-health phase began at full health") end
+        remember("slow", mapvar({MV_SLOW}))
+  - damage_actor: {actor_index: {GK_INDEX}, amount: {GK_HIT}}
+  - assert: {actor_visible: {actor_index: {GK_INDEX}, monster_id: {GK_ID}, hp_below: {GK_HP}}}
+  - advance_runtime: {seconds: 3}
+  - play_lua:
+      source: |
+        if mapvar({MV_HALF}) ~= 1 then error("the half-health phase did not begin below half") end
+  - advance_runtime: {seconds: 25}
+  - play_lua:
+      source: |
+        if mapvar({MV_FAST}) < 2 then error("the 12 s flicker ran " .. mapvar({MV_FAST}) .. " times in 25 s") end
+        if mapvar({MV_SLOW}) ~= recall("slow") then error("the 20 s flicker went on below half") end
+
+  # Kill him on the dais: the collapse plays, the dead arch opens, the gate is shut.
+  - walk_to: {x: 1300, y: 5472, z: 384, radius: 128, timeout_seconds: 60, clear_hostiles: 1200}
+  - clear_hostiles: {radius: 3000}
+  - advance_runtime: {seconds: 16}
+  - play_lua:
+      source: |
+        if mapvar(2) ~= 1 then error("the collapse did not shut the gate") end
+  - assert_mechanism: {id: 10, state: open}
+
+  # The Hold: the Host's war chest, then the Exit Brand back to the gatehouse.
+  - clear_hostiles: {radius: 3000}
+  - walk_to: {x: 0, y: 6500, z: 528, radius: 128, timeout_seconds: 60, clear_hostiles: 1500}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(20)
+        loot_chest(19)
+        if gold() <= g then error("the Hold held no gold") end
+  - walk_to: {x: 0, y: -400, z: 0, via: [[0, 7050, 528]], radius: 96, timeout_seconds: 30}
+  - advance_runtime: {seconds: 2}
+  - assert: {party_position: {x: 0, y: -400, radius: 200}}
+
+  # The gatehouse floor takes the party out of the gate's reach.
+  - play_lua:
+      source: |
+        if mapvar(5) ~= 0 then error("the gatehouse plate did not clear in_gate") end
+
+  # West: the guardroom, the kennels; the pens open with the yard's jaw gate; the Houndmaster's Den.
+  - walk_to: {x: -600, y: -96, z: 0, radius: 96, timeout_seconds: 60, clear_hostiles: 1200}
+  - play_lua:
+      source: |
+        click(27); wait(2)
+        if door_state(8) ~= "open" then error("the west guardroom door did not open") end
+  - walk_to: {x: -1300, y: -96, z: 0, radius: 96, timeout_seconds: 60, clear_hostiles: 1200}
+  - play_lua:
+      source: |
+        click(29); wait(2)
+        if door_state(13) ~= "open" then error("the kennel door did not open") end
+  - walk_to: {x: -2000, y: 300, z: 0, radius: 96, timeout_seconds: 60, clear_hostiles: 1200}
+  - walk_to: {x: -2550, y: 300, z: 0, radius: 64, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(50); wait(1)
+        if door_state(16) ~= "closed" then error("a pen opened without the jaw gate") end
+  - walk_to: {x: -1616, y: 900, z: 0, radius: 64, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(46); wait(3)
+        if door_state(11) ~= "open" then error("the kennel jaw gate did not open") end
+        if door_state(15) ~= "open" or door_state(16) ~= "open" or door_state(17) ~= "open" then
+          error("the jaw gate did not open the pens")
+        end
+  - advance_runtime: {seconds: 2}
+  - clear_hostiles: {radius: 2500}
+  - walk_to: {x: -2850, y: 300, z: 0, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        open_door(23, 4)
+        if door_state(4) ~= "open" then error("the den's bone leaf did not open: " .. door_state(4)) end
+  - walk_to: {x: -3400, y: 300, z: 0, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(16)
+        if gold() <= g then error("the Houndmaster's Den held no gold") end
+
+  # East: the guardroom, down the Cradle Stair into the cradle works; the live cradles hatch; the Cradle Cache.
+  - set_pose: {map: hh_d11.blv, x: 0, y: -100, z: 0, yaw_degrees: 0}
+  - walk_to: {x: 600, y: -96, z: 0, radius: 96, timeout_seconds: 60, clear_hostiles: 1200}
+  - play_lua:
+      source: |
+        click(26); wait(2)
+        if door_state(7) ~= "open" then error("the east guardroom door did not open") end
+  - walk_to: {x: 1300, y: -192, z: 0, radius: 96, timeout_seconds: 60, clear_hostiles: 1200}
+  - play_lua:
+      source: |
+        click(25); wait(2)
+        if door_state(3) ~= "open" then error("the cradle stair's iris did not open") end
+  - walk_to: {x: 2550, y: -192, z: -384, radius: 96, timeout_seconds: 60, clear_hostiles: 1200}
+  - walk_to: {x: 3260, y: -328, z: -384, radius: 128, timeout_seconds: 60}
+  - advance_runtime: {seconds: 3}
+  - assert: {actor_count: {near: [3264, 0, 1600], hostile: true, min: 3}}
+  - clear_hostiles: {radius: 2500}
+  - walk_to: {x: 3980, y: 296, z: -384, radius: 96, timeout_seconds: 60, clear_hostiles: 1200}
+  - walk_to: {x: 3990, y: 576, z: -384, radius: 96, timeout_seconds: 60, clear_hostiles: 1200}
+  - play_lua:
+      source: |
+        click(28); wait(2)
+        if door_state(9) ~= "open" then error("the hatchery's iris did not open") end
+  - walk_to: {x: 4900, y: 576, z: -384, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - clear_hostiles: {radius: 1500}
+  - play_lua:
+      source: |
+        open_door(8, 2)
+        if door_state(2) ~= "open" then error("the Cradle Cache's flesh leaf did not open: " .. door_state(2)) end
+  - walk_to: {x: 5300, y: 576, z: -384, radius: 96, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(14)
+        if gold() <= g then error("the Cradle Cache held no gold") end
+
+  # Out through the gatehouse's exit: the party lands at the Demon Gate's door in Vharakesh (V-O's entrance:d11).
+  - set_pose: {map: hh_d11.blv, x: 0, y: -300, z: 0, yaw_degrees: 270}
+  - advance_runtime: {seconds: 0.5}
+  - walk_to: {x: 0, y: -530, z: 0, radius: 48, timeout_seconds: 60, clear_hostiles: 1200}
+  - set_pose: {map: hh_d11.blv, x: 0, y: -530, z: 0, yaw_degrees: 270, pitch: 0}
+  - advance_runtime: {seconds: 0.3}
+  - press_interact: {expect: {kind: event_target}}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: OK}}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1.5, follow_map_move: true}
+  - assert: {map: hh_vharakesh.odm, party_position: {x: 3072, y: 18432, radius: 400}}

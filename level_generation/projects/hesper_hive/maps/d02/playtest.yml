@@ -1,0 +1,87 @@
+id: hesper_hive.d02.walk
+title: Release Vharg's cages, open the alpha pen and loot the collar
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow: {start_map: hh_d02.blv}
+  - setup_shortcut: {kind: immortal}
+  - assert_mechanism: {id: 1, state: closed}
+  - assert_mechanism: {id: 10, state: closed}
+  - walk_to: {x: 0, y: -145, z: 0, radius: 90, timeout_seconds: 45, clear_hostiles: 320}
+  - advance_runtime: {seconds: 2}
+  - play_lua:
+      source: |
+        for id = 1, 8 do
+          assert(door_state(id) == "open", "Vharg left cage " .. id .. " closed")
+        end
+        assert(door_state(10) == "closed", "the alpha was released with the pack")
+  - damage_actor: {actor_index: 0, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 1, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 2, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 3, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 4, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 5, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 6, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 7, amount: 100000, skip_dead: true}
+  - damage_actor: {actor_index: 9, amount: 100000, skip_dead: true}
+  - advance_runtime: {seconds: 5}
+  - assert_mechanism: {id: 10, state: open}
+  - assert: {actor_visible: {actor_index: 8, dead: false}, qbit_clear: [120003]}
+  - walk_to: {x: 0, y: 2940, z: 0, radius: 90, timeout_seconds: 100, clear_hostiles: 450}
+  - damage_actor: {actor_index: 8, amount: 100000, skip_dead: true}
+  - advance_runtime: {seconds: 2}
+  - assert: {qbit_set: [120003, 120032]}
+  - walk_to: {x: 200, y: 3200, z: 0, radius: 100, timeout_seconds: 45}
+  - play_lua:
+      source: |
+        stow()
+        assert(not has_item(11101), "the Collar of Three-Jaws is given by nothing (H-102)")
+        local before = gold()
+        loot_chest(5)
+        assert(gold() > before, "alpha's hoard did not pay")
+
+  # The Feed Store's Endurance cask (revision), by the meat trough.
+  - walk_to: {x: 0, y: 2000, z: 0, radius: 128, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: 0, y: -800, z: 0, radius: 128, timeout_seconds: 90, clear_hostiles: 1500}
+  - play_lua:
+      source: |
+        click(8); wait(2)
+        if door_state(9) ~= "open" then error("the feed store door did not open: " .. door_state(9)) end
+  - walk_to: {x: 520, y: -1220, z: 0, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - play_lua:
+      source: |
+        click(15); wait(1)
+  - lua_event:
+      world_common: true
+      source: |
+        assert(Hesper.caskDrunk(20), "the Endurance cask in the feed store was not drunk")
+
+  # Up the overseer stair, over the new mid-hall crossing to the east walkway, the den and Vharg's Stash.
+  - walk_to: {x: -544, y: -800, z: 0, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: -544, y: 200, z: 288, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: -544, y: 1312, z: 288, radius: 64, timeout_seconds: 60}
+  - walk_to: {x: 0, y: 1312, z: 288, radius: 64, timeout_seconds: 60}
+  - walk_to: {x: 544, y: 1312, z: 288, radius: 64, timeout_seconds: 60}
+  - assert: {party_position: {x: 544, y: 1312, radius: 120, z_min: 270, z_max: 320}}
+  - walk_to: {x: 544, y: 384, z: 288, radius: 64, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        click(12); wait(2)
+        if door_state(12) ~= "open" then error("the den door did not open: " .. door_state(12)) end
+  - walk_to: {x: 960, y: 520, z: 288, radius: 64, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        if door_state(14) ~= "closed" then error("the stash's secret door is not shut: " .. door_state(14)) end
+        click(17); wait(2)
+        if door_state(14) ~= "open" then error("the stash's secret door did not open: " .. door_state(14)) end
+  - walk_to: {x: 960, y: 820, z: 288, radius: 64, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(16)
+        if gold() <= g then error("Vharg's stash held no gold") end
+        click(14); wait(1)
+  - lua_event:
+      world_common: true
+      source: |
+        assert(Hesper.caskDrunk(19), "the Accuracy cask in Vharg's stash was not drunk")

@@ -1,0 +1,495 @@
+format: 0
+start:
+  room: room:canal
+  offset: [0, -160]
+  facing: n
+doors:
+  - id: door:hall_iris
+    opening: open:stair_gallery
+    kind: slide_up
+    leaves: 2
+    speed: 160
+    surface: {texture: hh_iris, size: [256, 256], fit: true}
+  - id: door:hoard
+    opening: open:mother_pit_hoard
+    kind: slide_up
+    leaves: 2
+    speed: 96
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+  - id: door:pit_iris
+    opening: open:gallery_lesser_pit
+    kind: slide_up
+    leaves: 2
+    speed: 160
+    surface: {texture: hh_iris, size: [256, 256], fit: true}
+  - id: door:vault
+    opening: open:cells_vault
+    surface: {texture: hh_chitpan, size: [256, 256], offset: [64, 128], anchor: world}
+    secret: true
+    tile: true
+plates:
+  - id: plate:acid_e
+    room: room:bridge
+    outline: [[144, 4558], [432, 4558], [432, 5294], [144, 5294]]
+  - id: plate:acid_w
+    room: room:bridge
+    outline: [[-296, 4558], [-144, 4558], [-144, 5294], [-296, 5294]]
+  - id: plate:hall
+    room: room:gallery
+    outline: [[-224, 1104], [224, 1104], [224, 1260], [-224, 1260]]
+  - id: plate:nest
+    room: room:mother_pit
+    outline: [[-240, 5480], [240, 5480], [240, 5660], [-240, 5660]]
+sounds:
+  - {id: sound:nest, room: room:mother_pit, at: [0, 6597], height: 160, sound: hesper/hh_amb_kennel.wav, radius: 3000, inner_radius: 800, volume: 0.5}
+lights:
+  - id: light:cells_ne
+    room: room:cells
+    at: [-1136, 1260]
+    height: 80
+    radius: 450
+    color: [190, 255, 80]
+  - id: light:cells_nw
+    room: room:cells
+    at: [-1616, 1260]
+    height: 80
+    radius: 450
+    color: [190, 255, 80]
+  - id: light:channel_n
+    room: room:bridge
+    at: [300, 5100]
+    height: 20
+    radius: 700
+    color: [255, 90, 40]
+    pulse: {intensity: [0.6, 1], frequency: 0.31}
+  - id: light:channel_s
+    room: room:bridge
+    at: [-300, 4750]
+    height: 20
+    radius: 700
+    color: [255, 90, 40]
+    pulse: {intensity: [0.6, 1], frequency: 0.35}
+  - id: light:cluster_1
+    room: room:mother_pit
+    at: [960, 6597]
+    height: 90
+    radius: 450
+    color: [190, 255, 80]
+  - id: light:cluster_2
+    room: room:mother_pit
+    at: [480, 7428]
+    height: 90
+    radius: 450
+    color: [190, 255, 80]
+  - id: light:cluster_3
+    room: room:mother_pit
+    at: [-480, 7428]
+    height: 90
+    radius: 450
+    color: [190, 255, 80]
+  - id: light:cluster_4
+    room: room:mother_pit
+    at: [-960, 6597]
+    height: 90
+    radius: 450
+    color: [190, 255, 80]
+  - id: light:cluster_5
+    room: room:mother_pit
+    at: [-480, 5766]
+    height: 90
+    radius: 450
+    color: [190, 255, 80]
+  - id: light:cluster_6
+    room: room:mother_pit
+    at: [480, 5766]
+    height: 90
+    radius: 450
+    color: [190, 255, 80]
+  - id: light:den
+    room: room:den
+    at: [1500, 3600]
+    height: 60
+    radius: 500
+    color: [190, 255, 80]
+  - id: light:egg_e250
+    room: room:egg_e250
+    at: [304, 250]
+    height: 120
+    radius: 320
+    color: [255, 90, 50]
+    pulse: {intensity: [0.7, 1], frequency: 0.4}
+  - id: light:egg_e650
+    room: room:egg_e650
+    at: [304, 650]
+    height: 120
+    radius: 320
+    color: [255, 90, 50]
+    pulse: {intensity: [0.7, 1], frequency: 0.4}
+  - id: light:egg_w250
+    room: room:egg_w250
+    at: [-304, 250]
+    height: 120
+    radius: 320
+    color: [255, 90, 50]
+    pulse: {intensity: [0.7, 1], frequency: 0.4}
+  - id: light:egg_w650
+    room: room:egg_w650
+    at: [-304, 650]
+    height: 120
+    radius: 320
+    color: [255, 90, 50]
+    pulse: {intensity: [0.7, 1], frequency: 0.4}
+  - id: light:hall_pit_1
+    room: room:gallery
+    at: [-448, 1440]
+    height: 30
+    radius: 600
+    color: [255, 110, 50]
+    pulse: {intensity: [0.6, 1], frequency: 0.28}
+  - id: light:hall_pit_2
+    room: room:gallery
+    at: [448, 1440]
+    height: 30
+    radius: 600
+    color: [255, 110, 50]
+    pulse: {intensity: [0.6, 1], frequency: 0.32}
+  - id: light:hall_pit_3
+    room: room:gallery
+    at: [-448, 2112]
+    height: 30
+    radius: 600
+    color: [255, 110, 50]
+    pulse: {intensity: [0.6, 1], frequency: 0.36000000000000004}
+  - id: light:hall_pit_4
+    room: room:gallery
+    at: [448, 2112]
+    height: 30
+    radius: 600
+    color: [255, 110, 50]
+    pulse: {intensity: [0.6, 1], frequency: 0.4}
+  - id: light:pit_bed_1
+    room: room:lesser_pit
+    at: [-280, 3272]
+    height: 20
+    radius: 1000
+    color: [255, 84, 36]
+    pulse: {intensity: [0.6, 1], frequency: 0.3}
+  - id: light:pit_bed_2
+    room: room:lesser_pit
+    at: [300, 3292]
+    height: 20
+    radius: 1000
+    color: [255, 84, 36]
+    pulse: {intensity: [0.6, 1], frequency: 0.35}
+  - id: light:pit_bed_3
+    room: room:lesser_pit
+    at: [-300, 3912]
+    height: 20
+    radius: 1000
+    color: [255, 84, 36]
+    pulse: {intensity: [0.6, 1], frequency: 0.4}
+  - id: light:pool
+    room: room:mother_pit
+    at: [0, 6597]
+    height: 40
+    radius: 1400
+    color: [255, 80, 40]
+    pulse: {intensity: [0.6, 1], frequency: 0.25}
+  - id: light:pool_dim
+    room: room:mother_pit
+    at: [0, 6597]
+    height: 40
+    radius: 900
+    color: [200, 50, 24]
+    on: false
+  - id: light:trough_n
+    room: room:stair
+    at: [200, 800]
+    height: 90
+    radius: 520
+    color: [255, 80, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.29}
+  - id: light:trough_s
+    room: room:stair
+    at: [200, 300]
+    height: 210
+    radius: 520
+    color: [255, 80, 30]
+    pulse: {intensity: [0.7, 1], frequency: 0.33}
+chests:
+  - id: chest:den
+    room: room:den
+    at: [1790, 3740]
+    decoration: hh_hoard_gizzard
+    facing: 180
+    treasure_level: 5
+    random_items: 2
+  - id: chest:hoard
+    room: room:hoard
+    at: [0, 8340]
+    decoration: hh_war_coffer
+    facing: 270
+    treasure_level: 6
+    random_items: 4
+    gold: 6000
+  - id: chest:niche
+    room: room:niche_w
+    at: [-1714, 1012]
+    decoration: hh_hoard_gizzard
+    facing: 270
+    treasure_level: 5
+    random_items: 2
+  - id: chest:pit
+    room: room:lesser_pit
+    at: [300, 3912]
+    decoration: hh_hoard_gizzard
+    facing: 90
+    treasure_level: 5
+    random_items: 2
+  - id: chest:vault
+    room: room:vault
+    at: [-2470, 1600]
+    decoration: hh_hoard_gizzard
+    facing: 0
+    treasure_level: 6
+    random_items: 3
+    gold: 2000
+spawns:
+  - id: spawn:canal
+    room: room:canal
+    offset: [0, 100]
+    slot: 1
+  - id: spawn:cells_brood
+    room: room:cells
+    offset: [-150, 0]
+    slot: 1
+  - id: spawn:cells_crawl
+    room: room:cells
+    offset: [200, 100]
+    slot: 2
+  - id: spawn:hall_e
+    room: room:gallery
+    at: [600, 1780]
+    slot: 1
+  - id: spawn:hall_w
+    room: room:gallery
+    at: [-600, 1780]
+    slot: 1
+  - id: spawn:ledge
+    room: room:ledge_w
+    offset: [0, 0]
+    slot: 2
+  - id: spawn:run_a
+    room: room:run
+    offset: [-200, -150]
+    slot: 2
+  - id: spawn:run_b
+    room: room:run
+    offset: [224, 242]
+    slot: 2
+monsters:
+  - id: monster:den_crawler_1
+    room: room:den
+    monster: HH Crawler B
+    at: [1250, 3560]
+    facing: w
+    hostile: true
+    group: 38
+  - id: monster:den_crawler_2
+    room: room:den
+    monster: HH Crawler B
+    at: [1450, 3560]
+    facing: w
+    hostile: true
+    group: 38
+  - id: monster:den_crawler_3
+    room: room:den
+    monster: HH Crawler B
+    at: [1650, 3560]
+    facing: w
+    hostile: true
+    group: 38
+  - id: monster:hall_cluster_1
+    room: room:gallery
+    monster: HH Egg Cluster A
+    at: [-448, 1440]
+    hostile: true
+    group: 31
+  - id: monster:hall_cluster_2
+    room: room:gallery
+    monster: HH Egg Cluster A
+    at: [448, 1440]
+    hostile: true
+    group: 32
+  - id: monster:hall_cluster_3
+    room: room:gallery
+    monster: HH Egg Cluster A
+    at: [-448, 2112]
+    hostile: true
+    group: 33
+  - id: monster:hall_cluster_4
+    room: room:gallery
+    monster: HH Egg Cluster A
+    at: [448, 2112]
+    hostile: true
+    group: 34
+  - id: monster:mother
+    room: room:mother_pit
+    monster: HH Brood Mother
+    at: [0, 6597]
+    facing: s
+    hostile: true
+    group: 40
+    name: The Brood Mother
+    leash: 900
+    carries: 11401
+  - id: monster:nest_cluster_1
+    room: room:mother_pit
+    monster: HH Egg Cluster A
+    at: [960, 6597]
+    hostile: true
+    group: 41
+  - id: monster:nest_cluster_2
+    room: room:mother_pit
+    monster: HH Egg Cluster A
+    at: [480, 7428]
+    hostile: true
+    group: 42
+  - id: monster:nest_cluster_3
+    room: room:mother_pit
+    monster: HH Egg Cluster A
+    at: [-480, 7428]
+    hostile: true
+    group: 43
+  - id: monster:nest_cluster_4
+    room: room:mother_pit
+    monster: HH Egg Cluster A
+    at: [-960, 6597]
+    hostile: true
+    group: 44
+  - id: monster:nest_cluster_5
+    room: room:mother_pit
+    monster: HH Egg Cluster A
+    at: [-480, 5766]
+    hostile: true
+    group: 45
+  - id: monster:nest_cluster_6
+    room: room:mother_pit
+    monster: HH Egg Cluster A
+    at: [480, 5766]
+    hostile: true
+    group: 46
+  - id: monster:pit_cluster_1
+    room: room:lesser_pit
+    monster: HH Egg Cluster A
+    at: [-280, 3272]
+    floor_height: -800
+    hostile: true
+    group: 35
+  - id: monster:pit_cluster_2
+    room: room:lesser_pit
+    monster: HH Egg Cluster A
+    at: [300, 3292]
+    floor_height: -800
+    hostile: true
+    group: 36
+  - id: monster:pit_cluster_3
+    room: room:lesser_pit
+    monster: HH Egg Cluster A
+    at: [-300, 3912]
+    floor_height: -800
+    hostile: true
+    group: 37
+decorations:
+  - id: deco:carcass
+    room: room:run
+    decoration: hh_beast_skull
+    at: [1520, 1408]
+    facing: 200
+  - id: deco:cask_ledge
+    room: room:ledge_w
+    decoration: hh_ichor_cask_endurance
+    at: [-1800, 3740]
+  - id: deco:cask_vault
+    room: room:vault
+    decoration: hh_ichor_cask_personality
+    at: [-2470, 1430]
+  - id: deco:fire_canal_ne
+    room: room:canal
+    decoration: hh_horn_fire_bowl
+    at: [300, -90]
+  - id: deco:fire_canal_nw
+    room: room:canal
+    decoration: hh_horn_fire_bowl
+    at: [-300, -90]
+  - id: deco:fire_cells
+    room: room:cells
+    decoration: hh_horn_fire_bowl
+    at: [-1000, 1900]
+  - id: deco:fire_dais_e
+    room: room:mother_pit
+    decoration: hh_horn_fire_bowl
+    at: [280, 7600]
+  - id: deco:fire_dais_w
+    room: room:mother_pit
+    decoration: hh_horn_fire_bowl
+    at: [-280, 7600]
+  - id: deco:fire_den
+    room: room:den
+    decoration: hh_horn_fire_bowl
+    at: [1800, 3420]
+  - id: deco:fire_exit_e
+    room: room:canal
+    decoration: hh_horn_fire_bowl
+    at: [200, -560]
+  - id: deco:fire_exit_w
+    room: room:canal
+    decoration: hh_horn_fire_bowl
+    at: [-200, -560]
+  - id: deco:fire_hoard
+    room: room:hoard
+    decoration: hh_horn_fire_bowl
+    at: [-200, 8380]
+  - id: deco:fire_iris_e
+    room: room:gallery
+    decoration: hh_horn_fire_bowl
+    at: [230, 2540]
+  - id: deco:fire_iris_w
+    room: room:gallery
+    decoration: hh_horn_fire_bowl
+    at: [-230, 2540]
+  - id: deco:fire_ledge
+    room: room:ledge_w
+    decoration: hh_horn_fire_bowl
+    at: [-1040, 3420]
+  - id: deco:fire_run
+    room: room:run
+    decoration: hh_horn_fire_bowl
+    at: [1720, 1880]
+  - id: deco:fire_terrace_e
+    room: room:lesser_pit
+    decoration: hh_horn_fire_bowl
+    at: [780, 3300]
+  - id: deco:fire_terrace_e2
+    room: room:lesser_pit
+    decoration: hh_horn_fire_bowl
+    at: [780, 3870]
+  - id: deco:fire_terrace_w
+    room: room:lesser_pit
+    decoration: hh_horn_fire_bowl
+    at: [-780, 3300]
+  - id: deco:fire_terrace_w2
+    room: room:lesser_pit
+    decoration: hh_horn_fire_bowl
+    at: [-780, 3870]
+  - id: deco:fire_vault
+    room: room:vault
+    decoration: hh_horn_fire_bowl
+    at: [-2460, 1760]
+exits:
+  - id: exit:door
+    room: room:canal
+    wall: south
+    size: [256, 256]
+    surface: {texture: hh_jawdoor, size: [256, 256], fit: true}
+    to: exit:kreegfall

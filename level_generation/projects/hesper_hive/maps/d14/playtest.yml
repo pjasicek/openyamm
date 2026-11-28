@@ -1,0 +1,238 @@
+id: hesper_hive.d14.walk
+title: The Brood Throne, the descent to the Queen (Sinkhole, Root Hearts, secrets, the three phases, the finale)
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: hh_d14.blv
+  - assert: {map: hh_d14.blv}
+  - setup_shortcut: {kind: immortal, value: true}
+  - assert_mechanism: {id: 12, state: closed}
+  - assert_mechanism: {id: 4, state: closed}
+  - assert_mechanism: {id: 6, state: closed}
+
+  # The crust: the Shard Gallery, the Long Slope, over the Seam Hall's east bridge to the Sinkhole's rim.
+  - walk_to: {x: 0, y: -4900, z: 0, radius: 128, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: 0, y: -2600, z: -384, radius: 128, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: 704, y: -2250, z: -384, radius: 64, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: 704, y: -1650, z: -384, radius: 64, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: 0, y: -1250, z: -384, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: 0, y: -95, z: -384, radius: 48, timeout_seconds: 60, clear_hostiles: 1500}
+  - advance_runtime: {seconds: 1.5}
+  - play_lua:
+      source: |
+        if mapvar(27) ~= 1 then error("the Sinkhole's rim plate did not fire") end
+
+  # The drop: one way into the Taproot Basin, onto the flesh mound.
+  - set_pose: {map: hh_d14.blv, x: 0, y: -512, z: -384, yaw_degrees: 90, pitch: 0}
+  - advance_runtime: {seconds: 3}
+  - assert: {party_position: {x: 0, y: -512, radius: 300, z_min: -900, z_max: -850}}
+
+  # The Black Ichor Sump off the Basin.
+  - walk_to: {x: 1100, y: -500, z: -896, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - play_lua:
+      source: |
+        click(3); wait(1)
+        log("black pool: " .. status())
+
+  # Down the Root Slope into the Nexus: the gate's text; the Root Gate is shut.
+  - walk_to: {x: 0, y: 1500, z: -896, radius: 128, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: 0, y: 3050, z: -1536, radius: 96, timeout_seconds: 90, clear_hostiles: 1500}
+  - advance_runtime: {seconds: 1}
+  - play_lua:
+      source: |
+        if mapvar(18) ~= 1 then error("the Nexus plate did not fire") end
+        click(42); wait(1)
+        if door_state(12) ~= "closed" then error("the Root Gate opened with both hearts alive") end
+  - clear_hostiles: {radius: 2000}
+
+  # The Tar Fens (west): over the east root bridge (the Gloamers rise) onto the island; burst Root Heart I.
+  - walk_to: {x: -1500, y: 3904, z: -1536, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: -3150, y: 3904, z: -1536, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: -3350, y: 3904, z: -1536, radius: 48, timeout_seconds: 30}
+  - advance_runtime: {seconds: 1}
+  - walk_to: {x: -3740, y: 3904, z: -1536, radius: 64, timeout_seconds: 30}
+  - play_lua:
+      source: |
+        if mapvar(7) ~= 1 then error("the east bridge did not raise the Gloamers") end
+  - clear_hostiles: {radius: 2500}
+  - damage_actor: {all: true, monster_ids: [10370], amount: 100000, tier: spell}
+  - advance_runtime: {seconds: 4}
+  - play_lua:
+      source: |
+        if mapvar(10) ~= 1 then error("Root Heart I did not count: " .. mapvar(10)) end
+        if door_state(12) ~= "closed" then error("the Root Gate opened after one heart") end
+
+  # The Drowned Shrine (secret) off the Fens' south shore.
+  - walk_to: {x: -4528, y: 3904, z: -1536, radius: 64, timeout_seconds: 30}
+  - walk_to: {x: -4860, y: 3904, z: -1536, radius: 64, timeout_seconds: 30}
+  - walk_to: {x: -4860, y: 2900, z: -1536, radius: 64, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: -4672, y: 2860, z: -1536, radius: 48, timeout_seconds: 30}
+  - play_lua:
+      source: |
+        open_door(34, 1)
+  - walk_to: {x: -4500, y: 2620, z: -1536, radius: 64, timeout_seconds: 30}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(16)
+        if gold() <= g then error("the Drowned Shrine's coffer held no gold") end
+
+  # The Brood Nurseries (east): the clutch hatches; burst Root Heart II; the gate withers.
+  - set_pose: {map: hh_d14.blv, x: 0, y: 3904, z: -1536, yaw_degrees: 0, pitch: 0}
+  - walk_to: {x: 2800, y: 3904, z: -1536, radius: 64, timeout_seconds: 90, clear_hostiles: 1500}
+  - advance_runtime: {seconds: 2}
+  - play_lua:
+      source: |
+        if mapvar(15) ~= 1 then error("the Nursery Passage did not arm the hatch") end
+        if mapvar(19) ~= 1 then error("the Nurseries' clutch did not hatch") end
+  - walk_to: {x: 3500, y: 3904, z: -1536, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - clear_hostiles: {radius: 3000}
+  - damage_actor: {all: true, monster_ids: [10371], amount: 100000, tier: spell}
+  - advance_runtime: {seconds: 9}
+  - play_lua:
+      source: |
+        if mapvar(10) ~= 2 then error("Root Heart II did not count: " .. mapvar(10)) end
+  - assert_mechanism: {id: 12, state: open}
+
+  # The Egg Vault (iris) and the Mother's Den.
+  - walk_to: {x: 4850, y: 4608, z: -1536, radius: 64, timeout_seconds: 60, clear_hostiles: 1500}
+  - play_lua:
+      source: |
+        open_door(35, 2)
+  - walk_to: {x: 5400, y: 4700, z: -1536, radius: 64, timeout_seconds: 30}
+  - play_lua:
+      source: |
+        loot_chest(17)
+  - walk_to: {x: 4224, y: 4900, z: -1536, radius: 64, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: 4224, y: 6500, z: -1536, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - clear_hostiles: {radius: 2000}
+  - play_lua:
+      source: |
+        loot_chest(15)
+
+  # Two more secrets: the Last Native's Hollow off the Lava Rift, the Ossuary of the Last Natives off the Marrow Pits.
+  - set_pose: {map: hh_d14.blv, x: -3500, y: -2400, z: -384, yaw_degrees: 180, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - walk_to: {x: -3700, y: -2048, z: -384, radius: 48, timeout_seconds: 30, clear_hostiles: 1500}
+  - play_lua:
+      source: |
+        open_door(49, 8)
+  - walk_to: {x: -4100, y: -2048, z: -384, radius: 64, timeout_seconds: 30}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(21)
+        if gold() <= g then error("the Hollow's gizzard held no gold") end
+  - set_pose: {map: hh_d14.blv, x: 6112, y: 1000, z: -2048, yaw_degrees: 270, pitch: 0}
+  - clear_hostiles: {radius: 2500}
+  - walk_to: {x: 6112, y: 160, z: -2048, radius: 48, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        open_door(57, 10)
+  - walk_to: {x: 6150, y: -250, z: -2048, radius: 64, timeout_seconds: 30}
+  - play_lua:
+      source: |
+        loot_chest(25)
+
+  # The Root Gate, the Taproot Descent and the Lower Descent, the Throat, the Court of Husks.
+  - set_pose: {map: hh_d14.blv, x: 0, y: 4400, z: -1536, yaw_degrees: 90, pitch: 0}
+  - walk_to: {x: 0, y: 4960, z: -1536, radius: 96, timeout_seconds: 60, clear_hostiles: 1500}
+  - walk_to: {x: 0, y: 7900, z: -2304, radius: 128, timeout_seconds: 120, clear_hostiles: 1500}
+  - walk_to: {x: -2000, y: 8096, z: -2600, radius: 128, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: -3328, y: 8096, z: -3072, radius: 128, timeout_seconds: 90, clear_hostiles: 1500}
+  - walk_to: {x: -3328, y: 5300, z: -3800, radius: 128, timeout_seconds: 120, clear_hostiles: 1500}
+  - walk_to: {x: -3328, y: 4780, z: -3840, radius: 48, timeout_seconds: 60, clear_hostiles: 1500}
+  - advance_runtime: {seconds: 1}
+  - play_lua:
+      source: |
+        if mapvar(2) ~= 1 then error("the Court of Husks' plate did not fire") end
+  - clear_hostiles: {radius: 2500}
+  # The Husk Reliquary (secret): a husk on the west wall.
+  - walk_to: {x: -4050, y: 4448, z: -3840, radius: 48, timeout_seconds: 60}
+  - play_lua:
+      source: |
+        open_door(63, 11)
+  - walk_to: {x: -4500, y: 4700, z: -3840, radius: 64, timeout_seconds: 30}
+  - play_lua:
+      source: |
+        loot_chest(27)
+
+  # Down the Queen's Stair onto the causeway: the throne wakes.
+  - walk_to: {x: -2300, y: 4448, z: -3840, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: -500, y: 4448, z: -4608, radius: 96, timeout_seconds: 60}
+  - advance_runtime: {seconds: 1}
+  - play_lua:
+      source: |
+        if mapvar(5) ~= 1 then error("the causeway did not set in_throne") end
+        if mapvar(6) ~= 1 then error("the throne did not set phase 1") end
+  - advance_runtime: {seconds: 21}
+  - assert: {actor_count: {near: [1024, 4448, 1800], hostile: true, min: 3}}
+
+  # Onto the platform, in her reach (her behaviour thinks while the party is near).
+  # (No clear_hostiles here: it would kill the Queen herself.)
+  - set_pose: {map: hh_d14.blv, x: 700, y: 4448, z: -4608, yaw_degrees: 0, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - console: {line: actor remaining}
+  # Phase 2 at 70 %: the egg sacs' shield (V-W's hive_queen.lua runs Hesper.queenPhase(2) -> the map's
+  # Hesper.onQueenPhase). Her health is set by Lua (bolstering changes her hit points with the party's level).
+  - console: {line: 'lua for i = 0, 400 do if evt.GetMapActorMonsterId(i) == 10239 then local hp, mx = evt.GetMapActorHp(i) evt.SetMapActorHp(i, math.floor(mx * 0.68)) end end'}
+  # A hit of 1: the behaviour's health thresholds fire on a loss of health it sees (not on a set).
+  - damage_actor: {all: true, monster_ids: [10239], amount: 1, tier: spell}
+  - advance_runtime: {seconds: 3}
+  - play_lua:
+      source: |
+        log("after 68 %: " .. status())
+        if mapvar(6) ~= 2 then error("the Queen did not reach phase 2: " .. mapvar(6)) end
+  # Shielded while a sac lives: a killing blow does nothing.
+  - damage_actor: {all: true, monster_ids: [10239], amount: 100000, tier: spell}
+  - assert: {actor_count: {monster_id: 10239, min: 1}}
+  # Burst the four sacs: her shield falls.
+  - damage_actor: {all: true, monster_ids: [10101], amount: 100000, tier: spell}
+  - advance_runtime: {seconds: 4}
+  - play_lua:
+      source: |
+        if mapvar(23) ~= 4 then error("the sacs did not count four: " .. mapvar(23)) end
+  # Phase 3 at 35 %: enraged.
+  - console: {line: 'lua for i = 0, 400 do if evt.GetMapActorMonsterId(i) == 10239 then local hp, mx = evt.GetMapActorHp(i) evt.SetMapActorHp(i, math.floor(mx * 0.33)) end end'}
+  # A hit of 1: the behaviour's health thresholds fire on a loss of health it sees (not on a set).
+  - damage_actor: {all: true, monster_ids: [10239], amount: 1, tier: spell}
+  - advance_runtime: {seconds: 2}
+  - play_lua:
+      source: |
+        if mapvar(6) ~= 3 then error("the Queen did not enrage: " .. mapvar(6)) end
+  - advance_runtime: {seconds: 16}
+
+  # Her death: the cinematic, then End the Brood (120060 cleansed, 120044), the Heartroot and the Hoard open.
+  - damage_actor: {all: true, monster_ids: [10239], amount: 100000, tier: spell}
+  - advance_runtime: {seconds: 24, present_dialogs: true}
+  - play_lua:
+      source: |
+        log("after her death: " .. status())
+        for _ = 1, 3 do if not close() then break end end
+  - assert: {qbit_set: [120060, 120044, 120028]}
+  - advance_runtime: {seconds: 6}
+  - assert_mechanism: {id: 4, state: open}
+  - assert_mechanism: {id: 6, state: open}
+  - clear_hostiles: {radius: 3000}
+  - walk_to: {x: 1024, y: 3200, z: -4608, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: 1024, y: 2500, z: -4608, radius: 96, timeout_seconds: 30}
+  - play_lua:
+      source: |
+        local g = gold()
+        loot_chest(18)
+        loot_chest(19)
+        loot_chest(20)
+        if gold() <= g then error("the Queen's Hoard held no gold") end
+
+  # The Ascent Root: the way home, up to the crater (hh_vharakesh.odm, V-O's entrance:d14).
+  - walk_to: {x: 1024, y: 3400, z: -4608, radius: 96, timeout_seconds: 30}
+  - walk_to: {x: 2400, y: 4448, z: -4608, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: 3000, y: 4448, z: -4608, radius: 96, timeout_seconds: 60}
+  - walk_to: {x: 3940, y: 4448, z: -4608, radius: 64, timeout_seconds: 30, expect: dialog}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - assert: {dialog: {active: true, action_label_present: OK}}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 1.5, follow_map_move: true}
+  # V-O's entrance:d14 in the crater: (17408, 18432), facing west.
+  - assert: {map: hh_vharakesh.odm, party_position: {x: 17408, y: 18432, radius: 400}}

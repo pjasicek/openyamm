@@ -1,0 +1,6 @@
+The sharp double bark of a small flying furnace imp lunging, dry bat wing flick, a hot hiss at the end. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 1

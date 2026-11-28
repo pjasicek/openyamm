@@ -1,0 +1,54 @@
+# Lane KX (lanes/KX.md): the detonate modifier on the Crucible Mother (row 10039; monsters.yml), Standard rules. With
+# the party in its melee reach it charges for 3 s (it holds, a growing effect and glow, hh_detonate_charge), then its
+# blast strikes everyone within 768 of its body. The party that stays takes it on every member; then 20 s of cooldown
+# from the end of the blast's hold, after which it charges again by itself; a party that steps out in the charge
+# takes nothing; a paralysis in a charge cancels it.
+id: hesper.kx_detonate
+title: A detonating boss - the charge, the blast, the cooldown, stepping out, a paralysis cancels it
+world: mm6
+mode: faithful
+tags: [hesper, kx]
+steps:
+  - new_game_flow:
+      start_map: hh_d05.blv
+      party:
+        members:
+          - {name: Hunter, class: Knight, level: 100, skills: [], equipment: {}}
+          - {name: Healer, class: Cleric, level: 100, skills: [], equipment: {}}
+  - clear_hostiles: {radius: 30000, min: 0}
+  - spawn_actor: {monster_id: 10039, near_party: true}
+  - assert: {charges: {detonations: 0, blasts: 0}}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 2000}
+  - setup_shortcut: {kind: set_member_points, member_index: 1, health: 2000}
+  # By itself: it notices the party beside it, charges at once, explodes 3 s later; both members are struck.
+  - advance_runtime: {seconds: 5}
+  - assert: {charges: {detonations: 1, blasts: 1, cancels: 0}}
+  - assert: {member_points: {member_index: 0, health_max: 1990}}
+  - assert: {member_points: {member_index: 1, health_max: 1990}}
+  # The cooldown: 20 s from the end of the blast's 0.5 s hold, with the party still beside it (kept alive).
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 2000}
+  - setup_shortcut: {kind: set_member_points, member_index: 1, health: 2000}
+  - advance_runtime: {seconds: 15}
+  - assert: {charges: {detonations: 1, blasts: 1}}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 2000}
+  - setup_shortcut: {kind: set_member_points, member_index: 1, health: 2000}
+  - advance_runtime: {seconds: 8}
+  - assert: {charges: {detonations: 2}}
+  - advance_runtime: {seconds: 4}
+  - assert: {charges: {detonations: 2, blasts: 2}}
+  # Stepping out in the charge: the pod floor of the Hall of Sins, 5000 away (its pods cleared above), out of reach.
+  - detonate_actor: {actor_index: last}
+  - set_pose: {map: hh_d05.blv, x: 4600, y: 3000, z: 0, yaw: 1.5708, pitch: 0}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 300}
+  - setup_shortcut: {kind: set_member_points, member_index: 1, health: 300}
+  - advance_runtime: {seconds: 3.2}
+  - assert: {charges: {detonations: 3, blasts: 3, cancels: 0}}
+  - assert: {member_points: {member_index: 0, health_min: 300}}
+  - assert: {member_points: {member_index: 1, health_min: 300}}
+  # A paralysis in a charge cancels it: no blast (back where it stands, after the last blast's 0.5 s hold).
+  - set_pose: {map: hh_d05.blv, x: 0, y: -1980, z: 0, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - detonate_actor: {actor_index: last}
+  - cast_spell: {member_index: 1, spell_id: 81, skill: 10, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 4}
+  - assert: {charges: {detonations: 4, blasts: 3, cancels: 1}}

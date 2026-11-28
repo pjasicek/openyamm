@@ -1,0 +1,22 @@
+# Lane V-O2 (2026-11-26): H-79 crater shot, maps/vharakesh/gen.py cinematics(); the loader once rejected the file
+# ("crater_shot shot 1: 'fov' belongs in each of its keys").
+id: hesper.vharakesh.crater_shot
+title: "Vharakesh: the cinematics file loads; H-79's crater shot plays once on the first load after the cleansing"
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow: {start_map: hh_vharakesh.odm}
+  - advance_runtime: {seconds: 1.0}
+  - console: {line: cinematic list, expect_contains: crater_shot}
+  - console: {line: qbit set 120060, expect_contains: 'true'}
+  - console: {line: reload map, expect_contains: Reloaded}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: cinematic list, expect_contains: playing crater_shot}
+  - save_game: {name: mid_crater_shot, path: saves/mid_crater_shot.oysav, expect_failure: true}
+  - advance_runtime: {seconds: 9.5}
+  - save_game: {name: after_crater_shot, path: saves/after_crater_shot.oysav}
+  # The once-flag is a saved global (H-93), so a refill never replays the shot.
+  - lua_event: {source: 'if evt.GetGlobalVar("hh_crater_shot", 0) ~= 1 then error("the crater shot did not mark its global") end'}
+  - console: {line: reload map, expect_contains: Reloaded}
+  - advance_runtime: {seconds: 0.5}
+  - save_game: {name: again_crater_shot, path: saves/again_crater_shot.oysav}

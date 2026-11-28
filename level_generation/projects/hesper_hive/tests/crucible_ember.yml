@@ -1,0 +1,31 @@
+# The Warden's reward is a potion from Hesper's own item range. Its bonuses survive saving with a native party.
+id: hesper.crucible_ember
+title: The Crucible Ember grants its seven permanent bonuses
+world: mm6
+mode: faithful
+tags: [hesper, items]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      party:
+        members:
+          - {name: Miranda, class: "Master Wizard", level: 60, skills: [], equipment: {}}
+  - lua_event:
+      source: |
+        evt.ForPlayer(0)
+        for _, stat in ipairs({BaseMight, BaseIntellect, BasePersonality, BaseEndurance, BaseAccuracy, BaseSpeed, BaseLuck}) do
+          SetValue(stat, 10)
+        end
+        for _, stat in ipairs({ActualMight, ActualIntellect, ActualPersonality, ActualEndurance, ActualAccuracy, ActualSpeed, ActualLuck}) do
+          assert(IsAtLeast(stat, 10) and not IsAtLeast(stat, 11), "Seeded character must have ten in each attribute")
+        end
+  - grant_item: {member_index: 0, item_id: 11001}
+  - use_item: {member_index: 0, item_id: 11001}
+  - save_game: hesper_ember_test
+  - load_game: hesper_ember_test
+  - lua_event:
+      source: |
+        evt.ForPlayer(0)
+        for _, stat in ipairs({ActualMight, ActualIntellect, ActualPersonality, ActualEndurance, ActualAccuracy, ActualSpeed, ActualLuck}) do
+          assert(IsAtLeast(stat, 25) and not IsAtLeast(stat, 26), "Crucible Ember should leave +15 to all seven stats")
+        end

@@ -1,0 +1,76 @@
+# Hesper implants: fitting an implant into a socket of the implants view (hh_implant_fit) and taking it out
+# (hh_implant_remove). Four prompts per sound, two takes each; finish.py trims, fades and levels them, the picks are
+# installed by install.yml (publish.py). Budget under 1,500 credits (the orchestrator's brief, 2026-11-26).
+schema: openyamm.elevenlabs.jobs.v1
+budget: 1500
+defaults:
+  kind: sfx
+  model: eleven_text_to_sound_v2
+  prompt_influence: 0.45
+  variants: 2
+  channels: 1
+  highpass_hz: 40
+  formats:
+  - mp3_44100_192
+  - mp3_44100_128
+jobs:
+- id: hh_implant_fit_a
+  group: Implant fit
+  use: fitting an implant into a socket (implants view)
+  prompt: 'A biomechanical implant being seated into a socket of flesh and alloy: a short wet organic squelch, a heavy
+    metallic clamp locking, a brief rising electric neural hum as it connects, then a crisp satisfying click of claws
+    closing on a brass rim. One isolated close game sound, dry, no music, no voices, no reverb tail.'
+  duration: 1.2
+- id: hh_implant_fit_b
+  group: Implant fit
+  use: fitting an implant into a socket (implants view)
+  prompt: 'A heavy brass and chitin latch snapping shut on a living part: a soft wet squish, a quick servo whir, two
+    tight metallic clicks as curved claws grip a rim, a short crackle of electricity. One isolated close game sound,
+    dry, no music, no voices, no reverb tail.'
+  duration: 1.1
+- id: hh_implant_fit_c
+  group: Implant fit
+  use: fitting an implant into a socket (implants view)
+  prompt: 'A living alien organ pushed into a socket: a slick wet slide ending in a suction pop, tiny chitin clicks of
+    tendrils gripping, a low violet energy hum swelling up as it connects, ending on one crisp click. One isolated
+    close game sound, dry, no music, no voices, no reverb tail.'
+  duration: 1.4
+- id: hh_implant_fit_d
+  group: Implant fit
+  use: fitting an implant into a socket (implants view)
+  prompt: 'A dark sci-fi item equip sound: a deep pneumatic thunk, a wet organic squelch, a quick rising power-up
+    shimmer with electric crackle, a final satisfying metallic lock click. Short and punchy. One isolated close game
+    sound, dry, no music, no voices, no reverb tail.'
+  duration: 1.0
+- id: hh_implant_remove_a
+  group: Implant remove
+  use: taking an implant out of a socket (implants view)
+  prompt: 'Metal claws unclamping from a biomechanical implant: a sharp hiss of released pressure and a metallic click,
+    then a wet tearing organic pull, an electric hum powering down and dying out. One isolated close game sound, dry,
+    no music, no voices, no reverb tail.'
+  duration: 1.0
+- id: hh_implant_remove_b
+  group: Implant remove
+  use: taking an implant out of a socket (implants view)
+  prompt: 'A brass latch releasing a living part: a quick pneumatic hiss and a clack, a slick sucking pop as something
+    is pulled out of flesh, a short descending electrical whine fading away. One isolated close game sound, dry, no
+    music, no voices, no reverb tail.'
+  duration: 0.9
+- id: hh_implant_remove_c
+  group: Implant remove
+  use: taking an implant out of a socket (implants view)
+  # Redone 2026-11-26 (the user): the first prompt's two takes (63ee5d3b97) built up to their loudest point and were
+  # cut off there; this one puts the tear first and asks for the decay.
+  prompt: 'A living alien implant ripped out of flesh: it opens with one sharp, sticky wet tearing snap, the loudest
+    moment, right at the start; then a few smaller wet snaps of tendrils letting go, thinning out and getting quieter,
+    and a soft crackle of energy that fades away quickly to complete silence. Loud first, then decaying. One isolated
+    close game sound, dry, no music, no voices, no reverb tail.'
+  duration: 1.2
+  variants: 4
+- id: hh_implant_remove_d
+  group: Implant remove
+  use: taking an implant out of a socket (implants view)
+  prompt: 'A dark sci-fi item unequip sound: a quick hydraulic release hiss with a metallic unlock click, a short wet
+    ripping tug, a falling power-down tone. Short. One isolated close game sound, dry, no music, no voices, no reverb
+    tail.'
+  duration: 0.8

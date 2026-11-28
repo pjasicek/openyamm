@@ -1,0 +1,96 @@
+exit: true
+settle_seconds: 1.5
+shots:
+- name: arrival_hatch
+  commands: [render hud off]
+  position: [-2150, 0, 0]
+  yaw: 0.0
+  pitch: 0.05
+- name: painting_coil_well
+  position: [-680, -520, 0]
+  yaw: 0.65
+  pitch: 0.5
+- name: machine_gallery
+  position: [-950, 1056, 0]
+  yaw: 0.0
+  pitch: 0.0
+- name: capacitor_bank
+  position: [-780, 1400, 0]
+  yaw: 0.55
+  pitch: 0.0
+- name: painting_relay_room
+  position: [1380, 0, 512]
+  yaw: 0.0
+  pitch: 0.02
+- name: alloy_ramp
+  position: [-950, -1056, 256]
+  yaw: 0.0
+  pitch: 0.0
+- name: bulkhead_landing
+  position: [-1056, 250, 1024]
+  yaw: -1.5708
+  pitch: 0.0
+- name: flesh_breach
+  position: [-1400, 0, 1024]
+  yaw: 3.1416
+  pitch: 0.05
+- name: coolant_tank
+  position: [1400, 0, 1536]
+  yaw: 0.0
+  pitch: -0.05
+- name: grafted_ramp
+  position: [-950, -1056, 1280]
+  yaw: 0.0
+  pitch: 0.0
+- name: lancer_barracks
+  position: [-1420, 64, 2048]
+  yaw: 3.1416
+  pitch: 0.05
+- name: painting_chitin_ramp
+  position: [950, -1056, 2304]
+  yaw: 3.1416
+  pitch: 0.0
+- name: storm_balcony
+  position: [1400, 0, 2560]
+  yaw: 0.0
+  pitch: 0.1
+- name: well_from_horn_landing
+  position: [-950, 0, 3072]
+  yaw: 0.0
+  pitch: -0.12
+- name: vestry
+  position: [-1420, 0, 3072]
+  yaw: 3.1416
+  pitch: 0.0
+- name: crown_landing
+  position: [1000, 0, 3584]
+  yaw: 2.6
+  pitch: 0.05
+- name: painting_storm_crown
+  position: [0, 1950, 3712]
+  yaw: -1.5708
+  pitch: 0.02
+- name: closeup_ramp_leg
+  position: [-1056, -700, 2174]
+  yaw: 3.1416
+  pitch: 0.1
+- name: closeup_ramp_slits
+  position: [0, -1000, 256]
+  yaw: -1.5708
+  pitch: 0.05
+- name: closeup_ramp_window
+  position: [300, -1100, 1280]
+  yaw: 1.5708
+  pitch: 0.0
+- name: crown_heart_close
+  position: [560, -700, 3584]
+  yaw: 2.0
+  pitch: 0.12
+- name: coil_from_balcony
+  position: [0, -860, 1280]
+  yaw: 1.5708
+  pitch: 0.12
+- name: painting_coil_well_b
+  position: [-900, 0, 0]
+  yaw: 0.0
+  pitch: 0.45

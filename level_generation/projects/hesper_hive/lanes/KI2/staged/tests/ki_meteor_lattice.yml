@@ -1,0 +1,64 @@
+# KI2 update (H-91): HalfBurnDamage and evt.PartyMemberHasEffectFlag are gone; the Ember Lattice adds 5 + 0.5/lvl % of total fire resistance, so the check now runs in MAW (Standard's evt.DamagePlayer applies no resistance) and asks only that the wearer loses less.
+# Lane KI: an Ember Lattice lessens a meteor's burn for its wearer alone (DECISIONS H-37/H-59/H-91, lane K10's
+# meteorBurnParty through evt.DamagePlayer). Two identical members with 50 base fire resistance stand under one strike;
+# Grafted wears an Ember Lattice I at Implants 50 (+30 %: 65 fire resistance), Plain wears nothing.
+# Why MAW: in Standard, evt.DamagePlayer deals the amount as given (CombatRules::environmentDamage returns it, and
+# Party::applyDamageToMember has no damage type), so both members lose the same and the Lattice's share cannot show.
+# MAW's environmentDamage replaces an outdoor fire hit with its trap damage, mitigated by each member's sheet fire
+# resistance (the Lattice's share included) by formula, so the wearer's smaller loss is deterministic. The strike's
+# own roll (hh_mt_damage) is not what MAW deals, so the losses are compared with each other only.
+id: hesper.ki_meteor_lattice
+title: An Ember Lattice lessens a meteor's burn for its wearer alone (MAW)
+world: mm6
+mode: faithful
+tags: [hesper, ki, maw]
+steps:
+  - new_game_flow:
+      start_map: hh_cinder.odm
+      ruleset: {id: maw}
+      party:
+        members:
+          - {name: Grafted, class: Knight, level: 80, skills: [{name: Implants, level: 50, mastery: 1}], equipment: {}}
+          - {name: Plain, class: Knight, level: 80, skills: [], equipment: {}}
+  - grant_item: {item_id: 11400, member_index: 0}
+  - fit_implant: {item_id: 11400, member_index: 0, socket: dermal}
+  - set_pose: {map: hh_cinder.odm, x: 0, y: -8192, z: 416, yaw: 0, pitch: 0}
+  - clear_hostiles: {radius: 6000, min: 0}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(evt.RulesetInfo().id == "maw", "a MAW game")
+        assert(evt.PartyMemberHasEffectFlag == nil, "the effect-flag API is gone")
+        local function health(member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(CurrentHealth, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(CurrentHealth, m) then low = m else high = m end end
+          return low
+        end
+        evt.ForPlayer(Players.All); SetValue(BaseEndurance, 250); SetValue(FireResistance, 50); AddValue(CurrentHealth, 1000000)
+        evt.SetGlobalVar("ki_hp0", health(0))
+        evt.SetGlobalVar("ki_hp1", health(1))
+        local x, y, z = evt.GetPartyPosition()
+        evt.SetMapVar("hh_meteors", 1)
+        evt.SetMapVar("hh_mt_next", 100000)
+        local damage = Hesper.meteorStrike(x, y, z)
+        assert(damage > 0, "damage " .. damage)
+  - advance_runtime: {seconds: 4}
+  - lua_event:
+      world_common: true
+      source: |
+        local function health(member)
+          evt.ForPlayer(member)
+          local low, high = 0, 1
+          while IsAtLeast(CurrentHealth, high) do low, high = high, high * 2 end
+          while high - low > 1 do local m = (low + high) // 2; if IsAtLeast(CurrentHealth, m) then low = m else high = m end end
+          return low
+        end
+        assert(evt.GetMapVar("hh_mt_hit", 0) == 0, "the impact ran")
+        local before0, before1 = evt.GetGlobalVar("ki_hp0", 0), evt.GetGlobalVar("ki_hp1", 0)
+        local lost0, lost1 = before0 - health(0), before1 - health(1)
+        print("KI meteor roll " .. evt.GetMapVar("hh_mt_damage", 0) .. " lattice lost " .. lost0 .. " plain lost " .. lost1)
+        assert(lost1 > 0, "the plain member is burnt")
+        assert(lost1 < before1, "inconclusive: the burn took all of the plain member's " .. before1 .. " HP")
+        assert(lost0 < lost1, "the Lattice's wearer loses less: " .. lost0 .. " against " .. lost1)

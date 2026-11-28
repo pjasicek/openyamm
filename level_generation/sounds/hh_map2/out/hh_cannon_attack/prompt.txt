@@ -1,0 +1,6 @@
+A colossal cannon fires: a massive deep boom, a long rolling echo across open country, metal groaning under the recoil. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 2.2
+loop: false
+variants: 2

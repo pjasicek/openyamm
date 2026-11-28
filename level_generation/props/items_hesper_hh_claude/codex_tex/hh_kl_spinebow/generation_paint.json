@@ -1,0 +1,23 @@
+{
+  "prompt": "Initial generation: Paint only the existing grey object pixels in paint_mask_guide.png. Preserve the exact 3:4 canvas, 3x4 cell layout, all five orthographic silhouette positions, sizes, outlines, openings, view directions, and empty cells. Rows 1-2: unlit base colour for The Spinebow using the approved design_reference.png details and icon_x8.png palette: near-black purple chitin, bone-ivory horn and claw, dark worn bronze fittings and grip, dark red-maroon flesh and sinew, molten ember-orange channels and taut string. Rows 3-4: fill the duplicated silhouettes with flat exact material-mask colours only: #FFFF00 matte non-metal solids including bone, horn, chitin, flesh and sinew; #00FF00 leather/hide/fur; #FF0000 metal including bronze; #000000 gemstone/crystal/glass/enamel. Genuine transparency outside silhouettes and in all gaps. No lighting, shadows, ambient occlusion, reflections, glow halo, aura, ground, outlines, text, watermark, magenta, movement, enlargement, deformation, redesign, or painting outside silhouettes. Corrective regeneration: keep rows 1-2 and the canvas/layout unchanged; clean only rows 3-4 by removing stray coloured pixels outside the exact guide silhouettes, restoring transparent holes and background, and retaining only the four exact flat mask colours with hard material boundaries.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "db4b953691f407cdd15ecadfecaf62799bd04f229090abd5b106dfa010437038"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "c994b4588dee8e7c05cd319f0dff88f65c883fe5d19ae5be8c8528e667dea81b"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "a28861f3241972c46bd95e5112358a4f5d16982e56242ddd1fb40d1f3bd67764"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a21ed3-3ca2-7363-9fec-8e73abb6dac1/exec-ecff0680-fe64-447a-a363-b6f46cef4383.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

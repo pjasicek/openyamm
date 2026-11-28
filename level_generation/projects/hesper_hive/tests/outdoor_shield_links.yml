@@ -1,0 +1,28 @@
+# The mounted Hesper package on an outdoor map exercises the outdoor actor-group reader.
+# From oldest to newest the three summons are the Custodian, an ordinary drone, and a repair escort.
+id: hesper.outdoor.shield_groups
+title: Only the placed repair escort supplies an outdoor actor's energy shield
+world: mm6
+mode: faithful
+steps:
+  - new_game_flow: {start_map: oute3.odm}
+  - setup_shortcut: {kind: immortal}
+  - console:
+      line: >-
+        lua for i, row in ipairs({{10059,40}, {10050,42}, {10050,41}}) do
+        local n, ids = evt.SummonMonstersById{monster=row[1], group=row[2],
+        x=-9300, y=-11200+80*i, z=161, count=1, radius=0, speed=0}
+        assert(n == 1) evt.SetActorImmobile(ids[1], true) end
+      expect_contains: Lua ran.
+  - advance_runtime: {seconds: 1}
+  - assert: {actor_visible: {actor_index: last-2, shield_raised: true, shield_fraction: [1, 1]}}
+  - damage_actor: {actor_index: last-1, amount: 100000}
+  - advance_runtime: {seconds: 0.3}
+  - assert: {actor_visible: {actor_index: last-2, shield_raised: true, shield_fraction: [1, 1]}}
+  - damage_actor: {actor_index: last, amount: 100000}
+  - advance_runtime: {seconds: 9}
+  - assert: {actor_visible: {actor_index: last-2, shield_raised: false, shield_fraction: [0, 0]}}
+  - save_game: {name: linked_outdoor, path: saves/linked_outdoor.oysav}
+  - load_game: {path: saves/linked_outdoor.oysav}
+  - advance_runtime: {seconds: 7}
+  - assert: {actor_visible: {actor_index: last-2, shield_raised: false, shield_fraction: [0, 0]}}

@@ -1,0 +1,362 @@
+{
+ "hh_implant_adrenaline_gland": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_implant_adrenaline_gland_export.glb",
+  "items": [
+   11413
+  ],
+  "length": 26.1,
+  "model": "worlds/hesper/world_items/models/hh_implant_adrenaline_gland.glb",
+  "route": "meshy",
+  "sha256": "8d6996a1c214dddfec374b9bfc5f6a85454f8cdade19d029fd989a52d4369a57"
+ },
+ "hh_implant_berserkers_seed": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_implant_berserkers_seed_export.glb",
+  "items": [
+   11409
+  ],
+  "length": 26.1,
+  "model": "worlds/hesper/world_items/models/hh_implant_berserkers_seed.glb",
+  "route": "meshy",
+  "sha256": "3c66d1d574f9da1dd0ebf8fc64d5c7cdd7ee84eee95e4865f1997a2868aa69ca"
+ },
+ "hh_implant_blood_siphon": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_implant_blood_siphon_export.glb",
+  "items": [
+   11410
+  ],
+  "length": 26.1,
+  "model": "worlds/hesper/world_items/models/hh_implant_blood_siphon.glb",
+  "route": "meshy",
+  "sha256": "e1272b366fec1fe27ea4bd7f54311b99850abcef7c0929112647a5d652ba0ef2"
+ },
+ "hh_implant_chitin_graft": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_implant_chitin_graft_export.glb",
+  "items": [
+   11401
+  ],
+  "length": 26.1,
+  "model": "worlds/hesper/world_items/models/hh_implant_chitin_graft.glb",
+  "route": "meshy",
+  "sha256": "34fbbbad9e6c5517027ca0c24c9d1a91eabe552b25a56567c984dd26a3811004"
+ },
+ "hh_implant_converter": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_implant_converter_export.glb",
+  "items": [
+   11408
+  ],
+  "length": 26.1,
+  "model": "worlds/hesper/world_items/models/hh_implant_converter.glb",
+  "route": "meshy",
+  "sha256": "b6565b18a9a4d7d12791104d1b0888c047b23dfb38df029c06d01d7431ad5ae4"
+ },
+ "hh_implant_ember_lattice": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_implant_ember_lattice_export.glb",
+  "items": [
+   11400
+  ],
+  "length": 26.1,
+  "model": "worlds/hesper/world_items/models/hh_implant_ember_lattice.glb",
+  "route": "meshy",
+  "sha256": "27e64b59346f4cc5b9fdb0bbdd6d61b4cc76d6511affeb71e7be7f80974ae578"
+ },
+ "hh_implant_hunters_eye": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_implant_hunters_eye_export.glb",
+  "items": [
+   11407
+  ],
+  "length": 26.1,
+  "model": "worlds/hesper/world_items/models/hh_implant_hunters_eye.glb",
+  "route": "meshy",
+  "sha256": "a7de575ca236069de9eeefd14fc18b7161fd1cef4caa5772a044e7639dba903a"
+ },
+ "hh_implant_kinetic_coil": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_implant_kinetic_coil_export.glb",
+  "items": [
+   11412
+  ],
+  "length": 26.1,
+  "model": "worlds/hesper/world_items/models/hh_implant_kinetic_coil.glb",
+  "route": "meshy",
+  "sha256": "4361323f9297b34104d248a7a0dc554ac73fa3b1e5f23a372efacfbeaa45f9c7"
+ },
+ "hh_implant_kreegan_heart": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_implant_kreegan_heart_export.glb",
+  "items": [
+   11403
+  ],
+  "length": 26.1,
+  "model": "worlds/hesper/world_items/models/hh_implant_kreegan_heart.glb",
+  "route": "meshy",
+  "sha256": "dcf97e001582c2cc9d2ee445f6b54b72873479d50c82a0a93bdd4402be88e1c0"
+ },
+ "hh_implant_mana_gland": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_implant_mana_gland_export.glb",
+  "items": [
+   11404
+  ],
+  "length": 26.1,
+  "model": "worlds/hesper/world_items/models/hh_implant_mana_gland.glb",
+  "route": "meshy",
+  "sha256": "0f6fb1ebb14988f62c21f2611c3042410ecee440fd0c29c629f11a450802ffd4"
+ },
+ "hh_implant_mirror_carapace": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_implant_mirror_carapace_export.glb",
+  "items": [
+   11411
+  ],
+  "length": 26.1,
+  "model": "worlds/hesper/world_items/models/hh_implant_mirror_carapace.glb",
+  "route": "meshy",
+  "sha256": "f20b3cb6730460100b52a1010f47b0e46f1197623a551c3da3b04b6477b7fe11"
+ },
+ "hh_implant_neural_loom": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_implant_neural_loom_export.glb",
+  "items": [
+   11405
+  ],
+  "length": 26.1,
+  "model": "worlds/hesper/world_items/models/hh_implant_neural_loom.glb",
+  "route": "meshy",
+  "sha256": "30bd1b11c445766793844d2465ed59834bf48c5f2d6268f865968b1ebae8fe69"
+ },
+ "hh_implant_reflex_mesh": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_implant_reflex_mesh_export.glb",
+  "items": [
+   11406
+  ],
+  "length": 26.1,
+  "model": "worlds/hesper/world_items/models/hh_implant_reflex_mesh.glb",
+  "route": "meshy",
+  "sha256": "47457ba784ce4bde26532f979aa434d7fc7a9baa7445569f17246d5fa9e37858"
+ },
+ "hh_kl_ashwing_cloak": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_ashwing_cloak_export.glb",
+  "items": [
+   11306
+  ],
+  "length": 88.2,
+  "model": "worlds/hesper/world_items/models/hh_kl_ashwing_cloak.glb",
+  "route": "meshy",
+  "sha256": "af4d0ece44051580b08a5aa910456d93ca6e5d43437f7e632a086da7ff946d9c"
+ },
+ "hh_kl_blaster_cannon": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_blaster_cannon_export.glb",
+  "items": [
+   11202
+  ],
+  "length": 211.5,
+  "model": "worlds/hesper/world_items/models/hh_kl_blaster_cannon.glb",
+  "route": "meshy",
+  "sha256": "72de24346532536d2f57d3469225ad9afdf677499a3cf2363672ff2d25a26985"
+ },
+ "hh_kl_blaster_shotgun": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_blaster_shotgun_export.glb",
+  "items": [
+   11201
+  ],
+  "length": 167.4,
+  "model": "worlds/hesper/world_items/models/hh_kl_blaster_shotgun.glb",
+  "route": "meshy",
+  "sha256": "3f65f7c9afe99ce4c83a979739e599003e82b4b50c350f1057a29dd605827582"
+ },
+ "hh_kl_carapace_shield": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_carapace_shield_export.glb",
+  "items": [
+   11303
+  ],
+  "length": 144.9,
+  "model": "worlds/hesper/world_items/models/hh_kl_carapace_shield.glb",
+  "route": "meshy",
+  "sha256": "adb83f94007879a00165893257dc116a28247f88a02ef4b6a06b7831b90e9163"
+ },
+ "hh_kl_chitin_mail": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_chitin_mail_export.glb",
+  "items": [
+   11301
+  ],
+  "length": 184.9,
+  "model": "worlds/hesper/world_items/models/hh_kl_chitin_mail.glb",
+  "route": "meshy",
+  "sha256": "35bf5a1c018835768bbe117c2ddc4b54f3f0fdfe8abd40b5e4bf24d754c0fbcb"
+ },
+ "hh_kl_chitin_plate": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_chitin_plate_export.glb",
+  "items": [
+   11300
+  ],
+  "length": 137.5,
+  "model": "worlds/hesper/world_items/models/hh_kl_chitin_plate.glb",
+  "route": "meshy",
+  "sha256": "569af827b8a4970937a4be5ce289db3c4f08a358a288208f5c9d373100dbf940"
+ },
+ "hh_kl_clawed_greaves": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_clawed_greaves_export.glb",
+  "items": [
+   11308
+  ],
+  "length": 42.3,
+  "model": "worlds/hesper/world_items/models/hh_kl_clawed_greaves.glb",
+  "route": "meshy",
+  "sha256": "6c95f72747d1433941575ea2ee913463d18060793189ab49fe184782eaa9b485"
+ },
+ "hh_kl_crucible_maul": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_crucible_maul_export.glb",
+  "items": [
+   11208
+  ],
+  "length": 134.1,
+  "model": "worlds/hesper/world_items/models/hh_kl_crucible_maul.glb",
+  "route": "meshy",
+  "sha256": "c4215dcaaed1486fb7c1fa5fa6f26ded89d73fb79fd58b698b25b4aebc84086a"
+ },
+ "hh_kl_ember_blade": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_ember_blade_export.glb",
+  "items": [
+   11203
+  ],
+  "length": 148.1,
+  "model": "worlds/hesper/world_items/models/hh_kl_ember_blade.glb",
+  "route": "meshy",
+  "sha256": "0bf5f87d758a1c371a45985a70a37bc63678121c0644cf5ace9a0fd95c2d3502"
+ },
+ "hh_kl_ember_signet": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_ember_signet_export.glb",
+  "items": [
+   11320
+  ],
+  "length": 15.3,
+  "model": "worlds/hesper/world_items/models/hh_kl_ember_signet.glb",
+  "route": "meshy",
+  "sha256": "b57801ea589f6087cb7e0becf6b49f6d000e58f0c087e636b5f03850725a9294"
+ },
+ "hh_kl_ganglion_amulet": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_ganglion_amulet_export.glb",
+  "items": [
+   11321
+  ],
+  "length": 35.6,
+  "model": "worlds/hesper/world_items/models/hh_kl_ganglion_amulet.glb",
+  "route": "meshy",
+  "sha256": "846c1899b647cb95b484085b80897f8ead660a06944b8db0b1c9f75ff32e11b8"
+ },
+ "hh_kl_harrower_warglaive": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_harrower_warglaive_export.glb",
+  "items": [
+   11204
+  ],
+  "length": 176.4,
+  "model": "worlds/hesper/world_items/models/hh_kl_harrower_warglaive.glb",
+  "route": "meshy",
+  "sha256": "5928d4b16e6de3ad596f7c9ad0f67f75263df25e143df9081bdc95e204084e35"
+ },
+ "hh_kl_hellhound_hide": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_hellhound_hide_export.glb",
+  "items": [
+   11302
+  ],
+  "length": 120.5,
+  "model": "worlds/hesper/world_items/models/hh_kl_hellhound_hide.glb",
+  "route": "meshy",
+  "sha256": "9f0fb8653897e6f947ebab8bfc7f86a81285f21d9b9b839cad8c5e435eb976d4"
+ },
+ "hh_kl_hive_sting": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_hive_sting_export.glb",
+  "items": [
+   11206
+  ],
+  "length": 121.0,
+  "model": "worlds/hesper/world_items/models/hh_kl_hive_sting.glb",
+  "route": "meshy",
+  "sha256": "1c3b8f5e1628d106ba582eecac13eb4c3d1ea8703ef1712762e491d03c7b4d82"
+ },
+ "hh_kl_horned_helm": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_horned_helm_export.glb",
+  "items": [
+   11304
+  ],
+  "length": 62.6,
+  "model": "worlds/hesper/world_items/models/hh_kl_horned_helm.glb",
+  "route": "meshy",
+  "sha256": "a763ac2695e8a4bafc6883843dfd44a9e532c212d909aabac7f07727b7f02a8f"
+ },
+ "hh_kl_ichor_draught": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_ichor_draught_export.glb",
+  "items": [
+   11010
+  ],
+  "length": 27.4,
+  "model": "worlds/hesper/world_items/models/hh_kl_ichor_draught.glb",
+  "route": "meshy",
+  "sha256": "a2694fde7eb729abdcaa53ea0f309dd4fbe398c170797b904c4df670fa5ffebb"
+ },
+ "hh_kl_ion_pike": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_ion_pike_export.glb",
+  "items": [
+   11205
+  ],
+  "length": 257.4,
+  "model": "worlds/hesper/world_items/models/hh_kl_ion_pike.glb",
+  "route": "meshy",
+  "sha256": "d535a72934ee9ca451e3333d93aaef0c1288958ea76efd09a345c1c065e0a79e"
+ },
+ "hh_kl_pit_cleaver": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_pit_cleaver_export.glb",
+  "items": [
+   11207
+  ],
+  "length": 243.9,
+  "model": "worlds/hesper/world_items/models/hh_kl_pit_cleaver.glb",
+  "route": "meshy",
+  "sha256": "e5eb02425c417b892c750e9a7665da68b5e085e7a21ba20edc59185494f764fd"
+ },
+ "hh_kl_royal_jelly": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_royal_jelly_export.glb",
+  "items": [
+   11012
+  ],
+  "length": 27.0,
+  "model": "worlds/hesper/world_items/models/hh_kl_royal_jelly.glb",
+  "route": "meshy",
+  "sha256": "5b54a26a53c0907d8ba03f3d2c8b3e1117c74da947406bf9292d1cd7115c031b"
+ },
+ "hh_kl_sinew_girdle": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_sinew_girdle_export.glb",
+  "items": [
+   11305
+  ],
+  "length": 56.7,
+  "model": "worlds/hesper/world_items/models/hh_kl_sinew_girdle.glb",
+  "route": "meshy",
+  "sha256": "865dc98a6e8e10cd50b4401bbef2aaeeb304c56e67e4dbff7074640f6e55315f"
+ },
+ "hh_kl_spinebow": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_spinebow_export.glb",
+  "items": [
+   11209
+  ],
+  "length": 205.2,
+  "model": "worlds/hesper/world_items/models/hh_kl_spinebow.glb",
+  "route": "meshy",
+  "sha256": "96633cd2b59b72db01e954b7791559983dc846d7f958c6d3e4fbdbfa87b96a7e"
+ },
+ "hh_kl_talon_gauntlets": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_talon_gauntlets_export.glb",
+  "items": [
+   11307
+  ],
+  "length": 63.9,
+  "model": "worlds/hesper/world_items/models/hh_kl_talon_gauntlets.glb",
+  "route": "meshy",
+  "sha256": "d10b7cc3c100f2dab7df46b339b4e8318364e4d4f6530c01bd9caf15bc878645"
+ },
+ "hh_kl_vent_draught": {
+  "export": "level_generation/props/items_hesper_hh_claude/work/codex_tex/hh_kl_vent_draught_export.glb",
+  "items": [
+   11011
+  ],
+  "length": 27.4,
+  "model": "worlds/hesper/world_items/models/hh_kl_vent_draught.glb",
+  "route": "meshy",
+  "sha256": "21aeea6966917af8c889b16c3fae7eaf5640de4a79eca8aae5b6275d0c73f28f"
+ }
+}

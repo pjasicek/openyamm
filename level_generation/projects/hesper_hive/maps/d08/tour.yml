@@ -1,0 +1,60 @@
+exit: true
+settle_seconds: 1.5
+shots:
+- name: arrival_gate
+  commands: [render hud off]
+  position: [0, -120, 0]
+  yaw: -1.5708
+  pitch: 0.05
+- name: ore_hall
+  position: [0, -800, 0]
+  yaw: -1.5708
+  pitch: 0.05
+- name: bellows
+  position: [-1400, -1248, 0]
+  yaw: 3.1416
+  pitch: 0.05
+- name: painting_smelting
+  position: [0, -3260, -352]
+  yaw: -1.5708
+  pitch: 0.1
+- name: smelting_back
+  position: [0, -5800, -352]
+  yaw: 1.5708
+  pitch: 0.12
+- name: quench
+  position: [-2420, -4512, -384]
+  yaw: 3.1416
+  pitch: 0.0
+- name: painting_bay
+  position: [-3540, -4512, -384]
+  yaw: 3.1416
+  pitch: 0.02
+- name: armoury
+  position: [2420, -4512, -384]
+  yaw: 0.0
+  pitch: 0.0
+- name: bay_north
+  position: [4090, -1248, 0]
+  yaw: 0.0
+  pitch: 0.12
+- name: arming_yard
+  position: [0, -7480, -768]
+  yaw: -1.5708
+  pitch: 0.05
+- name: painting_anvil
+  position: [0, -8850, -768]
+  yaw: -1.5708
+  pitch: 0.1
+- name: slag_pits
+  position: [-3200, -8192, -1152]
+  yaw: 3.1416
+  pitch: 0.05
+- name: cistern
+  position: [-4800, -8000, -1152]
+  yaw: 3.1416
+  pitch: 0.0
+- name: forge_vault
+  position: [800, -11100, -768]
+  yaw: -1.5708
+  pitch: 0.0

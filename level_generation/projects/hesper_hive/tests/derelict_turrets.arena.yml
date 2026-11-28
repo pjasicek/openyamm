@@ -1,0 +1,9 @@
+name: derelict_engine_bay_turrets
+world: mm6
+map: hh_d03.blv
+party: {position: [1150, 550, 0], yaw_degrees: 180, invulnerable: false}
+monsters:
+  # Clear of the engine bay's conduit pillar (510-558, 622-670; KD2's revision): the sentinel's radius is 99, so at
+  # (450, 600) it was pushed off its spot (lane V-Q, 2026-11-26).
+  - {monster_id: 10051, position: [400, 520, 0], yaw_degrees: 0}
+  - {monster_id: 10052, position: [1150, 1250, 0], yaw_degrees: -90}

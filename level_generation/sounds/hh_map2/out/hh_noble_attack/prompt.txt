@@ -1,0 +1,6 @@
+A cold hiss and a sharp energy pistol shot, a high bright zap with a short whine. One isolated close game sound, dry, no music or background.
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 2

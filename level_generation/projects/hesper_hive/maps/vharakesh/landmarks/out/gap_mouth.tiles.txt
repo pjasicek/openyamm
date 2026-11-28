@@ -1,0 +1,2 @@
+gap_mouth.glb: {'tiled_rect': 10, 'tiled_free': 0, 'pictures': 0}
+partial tiles / cut pictures: 0

@@ -1,0 +1,103 @@
+# Lane MU (DECISIONS H-101): one looping track per map, maps.yml `music` (Kreegfall and Vharakesh the old Hesper's
+# "The Crown" 93012, D04/D06 the old "Kreegan" 93013, D12 the old "Crownspire" 93014, the rest unchanged); D14's
+# Queen arena 93010; the cleansed theme 93011 over Kreegfall, Vharakesh and D14 once 120060 is set.
+id: hesper_hive.mu.map_music
+title: Every Hesper map plays its one track (H-101); the Queen's arena and the cleansed theme switch
+world: mm6
+mode: faithful
+steps:
+- new_game_flow:
+    start_map: hh_kreegfall.odm
+- assert:
+    music_track: 93012
+- load_map:
+    map: hh_cinder.odm
+- assert:
+    music_track: 93001
+- load_map:
+    map: hh_d01.blv
+- assert:
+    music_track: 93002
+- load_map:
+    map: hh_d02.blv
+- assert:
+    music_track: 93002
+- load_map:
+    map: hh_d03.blv
+- assert:
+    music_track: 93003
+- load_map:
+    map: hh_d04.blv
+- assert:
+    music_track: 93013
+- load_map:
+    map: hh_d05.blv
+- assert:
+    music_track: 93002
+- load_map:
+    map: hh_d06.blv
+- assert:
+    music_track: 93013
+- load_map:
+    map: hh_d07.blv
+- assert:
+    music_track: 93002
+- load_map:
+    map: hh_vharakesh.odm
+- assert:
+    music_track: 93012
+- load_map:
+    map: hh_d08.blv
+- assert:
+    music_track: 93007
+- load_map:
+    map: hh_d09.blv
+- assert:
+    music_track: 93002
+- load_map:
+    map: hh_d10.blv
+- assert:
+    music_track: 93003
+- load_map:
+    map: hh_d11.blv
+- assert:
+    music_track: 93002
+- load_map:
+    map: hh_d12.blv
+- assert:
+    music_track: 93014
+- load_map:
+    map: hh_d13.blv
+- assert:
+    music_track: 93008
+- load_map:
+    map: hh_d14.blv
+- assert:
+    music_track: 93009
+- set_pose:
+    map: hh_d14.blv
+    x: 1000
+    y: 4400
+    z: 0
+    yaw_degrees: 90
+- assert:
+    music_track: 93010
+- load_map:
+    map: hh_kreegfall.odm
+- console:
+    line: qbit set 120060
+    expect_contains: 'true'
+- assert:
+    music_track: 93011
+- load_map:
+    map: hh_vharakesh.odm
+- assert:
+    music_track: 93011
+- load_map:
+    map: hh_d12.blv
+- assert:
+    music_track: 93014
+- load_map:
+    map: hh_d14.blv
+- assert:
+    music_track: 93011

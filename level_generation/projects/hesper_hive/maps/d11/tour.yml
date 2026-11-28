@@ -1,0 +1,149 @@
+exit: true
+settle_seconds: 1.5
+shots:
+- name: arrival_gate
+  position:
+  - 0
+  - -450
+  - 0
+  yaw: 1.5708
+  pitch: 0.05
+  commands:
+  - render hud off
+- name: painting_gate_yard
+  position:
+  - 0
+  - 1100
+  - 0
+  yaw: 1.5708
+  pitch: 0.12
+- name: yard_west_ranks
+  position:
+  - 800
+  - 1400
+  - 0
+  yaw: 2.2
+  pitch: 0.05
+- name: painting_anchor
+  position:
+  - -1900
+  - 1664
+  - 0
+  yaw: 3.1416
+  pitch: 0.08
+- name: rampart_balcony
+  position:
+  - -2100
+  - 3200
+  - 384
+  yaw: 0.6
+  pitch: -0.1
+- name: anchor_nw
+  position:
+  - -1700
+  - 5800
+  - 384
+  yaw: -2.6
+  pitch: 0.05
+- name: painting_portal_dais
+  position:
+  - 0
+  - 3600
+  - 0
+  yaw: 1.5708
+  pitch: 0.1
+- name: dais_south
+  position:
+  - 0
+  - 5600
+  - 384
+  yaw: -1.5708
+  pitch: -0.05
+- name: kennels
+  position:
+  - -1600
+  - 0
+  - 0
+  yaw: 3.1416
+  pitch: 0.0
+- name: painting_cradle_hall
+  position:
+  - 2460
+  - -328
+  - -384
+  yaw: 0.0
+  pitch: -0.05
+- name: spawning_font
+  position:
+  - 4576
+  - 60
+  - -384
+  yaw: -1.5708
+  pitch: -0.1
+- name: hold
+  position:
+  - 0
+  - 6800
+  - 528
+  yaw: 1.5708
+  pitch: 0.0
+- name: anchor_close
+  position:
+  - -2000
+  - 1400
+  - 0
+  yaw: 2.6
+  pitch: 0.15
+- name: cradle_hall_close
+  position:
+  - 2600
+  - -328
+  - -384
+  yaw: 0.0
+  pitch: -0.1
+- name: gate_ring_close
+  position:
+  - 0
+  - 4950
+  - 384
+  yaw: 1.5708
+  pitch: 0.28
+- name: gate_ring_side
+  position:
+  - -1100
+  - 5150
+  - 384
+  yaw: 0.95
+  pitch: 0.22
+- name: dead_gate_stair
+  position:
+  - 0
+  - 4170
+  - 0
+  yaw: 1.5708
+  pitch: 0.2
+  commands:
+  - lua evt.SetSprite(61, 0)
+  - lua evt.SetSprite(62, 1)
+  - lua evt.SetDoorState(10, DoorAction.Open)
+- name: dead_gate_close
+  position:
+  - 0
+  - 4950
+  - 384
+  yaw: 1.5708
+  pitch: 0.15
+- name: dead_gate_side
+  position:
+  - -1100
+  - 5150
+  - 384
+  yaw: 0.95
+  pitch: 0.12
+- name: dead_from_hold
+  position:
+  - 0
+  - 7000
+  - 528
+  yaw: -1.5708
+  pitch: -0.05

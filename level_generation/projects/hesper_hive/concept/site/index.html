@@ -1,0 +1,982 @@
+<title>Hesper: The Burning Hive</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fondamento&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an art bible for a hellworld. Full-bleed paintings, a narrow reading column, data in carved panels.
+   Single dark look by choice: the page is the planet. */
+:root {
+  color-scheme: dark;
+  --bg: #0c090a;
+  --bg2: #141012;
+  --panel: #1a1416;
+  --line: #3a2a2b;
+  --fg: #ebe1d1;
+  --muted: #a6978a;
+  --ember: #ff7a2f;
+  --lava: #ffb04a;
+  --oxblood: #7a1c18;
+  --flesh: #b0453a;
+  --chitin: #4a3352;
+  --bruise: #2a1a2e;
+  --sulphur: #d9b84a;
+  --bone: #d9ccb1;
+  --reactor: #9cf27a;
+  --ancient: #a9d6ff;
+  --display: "Fondamento", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --body: "Alegreya Sans", "Gill Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { background: var(--bg); color: var(--fg); font: 17px/1.55 var(--body); }
+a { color: var(--lava); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--lava); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.1; color: var(--bone); }
+h3 { font-size: 24px; line-height: 1.2; color: var(--bone); }
+p { margin: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.read { max-width: 68ch; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ember); }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+nav.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+nav.top .wrap { display: flex; gap: 4px 18px; align-items: center; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+nav.top a { color: var(--muted); text-decoration: none; font: 500 13px/1 var(--mono); letter-spacing: .06em; white-space: nowrap; }
+nav.top a:hover { color: var(--lava); }
+nav.top .brand { font: 20px/1 var(--display); color: var(--bone); letter-spacing: 0; margin-right: 8px; }
+
+/* hero */
+.hero { position: relative; min-height: 0; background: #000; }
+.hero img { display: block; width: 100%; height: clamp(380px, 62vw, 760px); object-fit: cover; object-position: 50% 60%; }
+.hero .over { position: absolute; inset: auto 0 0 0; padding-block: 90px 34px; background: linear-gradient(to top, var(--bg) 8%, rgba(12,9,10,.82) 45%, transparent); }
+.hero h1 { font-size: clamp(56px, 11vw, 150px); line-height: .9; color: var(--bone); text-shadow: 0 0 40px rgba(255,90,30,.35); }
+.hero .sub { font: 400 clamp(19px, 2.2vw, 26px)/1.35 var(--display); color: var(--lava); margin-top: 10px; max-width: 34ch; }
+.hero .cap { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: 14px; font: 12px var(--mono); color: rgba(235,225,209,.7); }
+
+section { padding-block: 72px 24px; }
+section > .wrap > header { display: grid; gap: 12px; margin-bottom: 30px; }
+.lede { font-size: 19px; color: var(--fg); }
+
+/* rules strip */
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 8px; }
+.rules > div { background: var(--bg2); padding: 20px; display: grid; gap: 6px; align-content: start; }
+.rules b { font: 22px/1.15 var(--display); color: var(--bone); font-weight: 400; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px 34px; margin-top: 28px; }
+.stats div { display: grid; }
+.stats b { font: 44px/1 var(--display); color: var(--lava); font-weight: 400; }
+.stats span { font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* look */
+.senses { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px 34px; }
+.senses div { display: grid; gap: 4px; min-width: 0; }
+.senses h3 { font-size: 21px; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-top: 28px; }
+.sw { border: 1px solid var(--line); background: var(--panel); }
+.sw i { display: block; height: 64px; }
+.sw div { padding: 8px 10px; display: grid; gap: 2px; }
+.sw b { font: 500 14px var(--body); }
+.sw span { font: 11px var(--mono); color: var(--muted); }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; background: var(--panel); }
+figcaption { font-size: 14px; color: var(--muted); padding-top: 8px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; align-items: start; }
+.two > * { min-width: 0; }
+.dodont { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 28px; }
+.dodont > div { border: 1px solid var(--line); padding: 18px 20px; background: var(--bg2); }
+.dodont h3 { font-size: 20px; margin-bottom: 8px; }
+.dodont ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
+.dodont .yes h3 { color: var(--lava); }
+.dodont .no h3 { color: var(--muted); }
+
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th { text-align: left; font: 500 11px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+td { padding: 10px 12px 10px 0; border-bottom: 1px solid #2a1f20; vertical-align: top; }
+td b { color: var(--bone); font-weight: 500; }
+.tbl { overflow-x: auto; }
+.tbl table { min-width: 760px; }
+
+/* chips */
+.chip { display: inline-block; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 4px 7px; border: 1px solid currentColor; white-space: nowrap; }
+.c-s { color: #e7b76a; } .c-m { color: var(--ember); } .c-l { color: #ff4b3a; }
+.c-keep { color: var(--reactor); } .c-retint { color: var(--sulphur); } .c-cut { color: #c86058; } .c-new { color: var(--ancient); } .c-check { color: var(--sulphur); } .c-exists { color: var(--reactor); }
+
+/* mockup */
+.mockbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.mockbar button { font: 500 13px var(--body); color: var(--fg); background: var(--panel); border: 1px solid var(--line); padding: 8px 12px; cursor: pointer; }
+.mockbar button[aria-pressed="true"] { border-color: var(--lava); color: var(--lava); background: #24160f; }
+.mockfit { width: 100%; max-width: 1280px; aspect-ratio: 4 / 3; position: relative; overflow: hidden; background: #000; border: 1px solid var(--line); }
+.mock { position: absolute; left: 0; top: 0; width: 1280px; height: 960px; transform-origin: 0 0; font-family: var(--body); color: #e9dfc8; }
+.mocknote { margin-top: 12px; display: grid; gap: 6px; }
+.mocknote p { font-size: 15px; }
+.mocknote .state-title { font: 20px var(--display); color: var(--bone); }
+
+/* --- town portal state --- */
+.tp { position: absolute; inset: 0; background: url(art/tp_page.webp) center / cover; }
+.tp .tabs { position: absolute; left: 104px; right: 104px; bottom: 30px; display: flex; gap: 8px; justify-content: center; }
+.tp .tab { height: 46px; padding: 0 16px; display: grid; place-items: center; font: 21px/1 var(--display); color: #e9dcc0; background: linear-gradient(#2a2326, #151113); border: 2px solid #8a6a3c; box-shadow: inset 0 0 0 1px #000, inset 0 2px 0 rgba(255,255,255,.06); text-shadow: 0 1px 0 #000; }
+.tp .tab.sel { color: #ffe3a6; border-color: #d8a24c; background: linear-gradient(#3a2b20, #1b1410); }
+.tp .tab.web { position: relative; padding: 0 18px 0 48px; color: #ffd3b0; border-color: #c05a2a; background: radial-gradient(120% 140% at 20% 50%, #4a1712, #160b0b); box-shadow: inset 0 0 0 1px #000, 0 0 18px rgba(255,100,40,.45); }
+.tp .tab.web svg { position: absolute; left: 12px; top: 9px; width: 26px; height: 26px; }
+.tp .tab.web.locked { color: #77706a; border-color: #4a4040; background: linear-gradient(#211d1e, #121011); box-shadow: inset 0 0 0 1px #000; }
+.tp .tab.web.locked svg { opacity: .35; filter: grayscale(1); }
+.tp .tip { position: absolute; bottom: 92px; right: 120px; width: 400px; background: #120e0f; border: 2px solid #8a6a3c; padding: 12px 14px; font-size: 18px; line-height: 1.35; box-shadow: 0 8px 30px rgba(0,0,0,.6); }
+.tp .tip b { font: 22px var(--display); color: #ffd9a0; font-weight: 400; display: block; margin-bottom: 4px; }
+.tp .rail { position: absolute; left: 120px; right: 120px; bottom: 0; height: 26px; font-size: 17px; text-align: center; color: #e9dcc0; }
+
+/* --- star map state --- */
+.sm { position: absolute; inset: 0; background: radial-gradient(60% 50% at 38% 45%, #2a0f12 0%, #12080b 55%, #060405 100%); }
+.sm .frame { position: absolute; inset: 0; border: 14px solid #151012; box-shadow: inset 0 0 0 2px #8a6a3c, inset 0 0 0 5px #000, inset 0 0 0 7px #5b452a, inset 0 0 80px rgba(0,0,0,.9); pointer-events: none; }
+.sm .title { position: absolute; left: 50%; top: 26px; transform: translateX(-50%); padding: 8px 46px 10px; font: 40px/1 var(--display); color: #f0d9a8; letter-spacing: .04em; background: linear-gradient(#2c2326, #141012); border: 2px solid #8a6a3c; box-shadow: inset 0 0 0 1px #000, 0 6px 20px rgba(0,0,0,.6); text-shadow: 0 2px 0 #000; }
+.sm canvas.stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sm svg.chart { position: absolute; left: 30px; top: 90px; width: 790px; height: 790px; }
+.sm .panel { position: absolute; right: 34px; top: 96px; bottom: 96px; width: 410px; background: linear-gradient(#18131a, #0f0c0e); border: 2px solid #8a6a3c; box-shadow: inset 0 0 0 1px #000, inset 0 0 40px rgba(0,0,0,.7); padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.sm .pimg { height: 230px; display: grid; place-items: center; position: relative; }
+.sm .pimg img { width: 230px; height: 230px; object-fit: contain; border-radius: 50%; }
+.sm .pimg .q { width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #3a3438, #120f11 70%); display: grid; place-items: center; font: 90px var(--display); color: #4d4548; }
+.sm .pname { font: 40px/1 var(--display); color: #f2dcae; text-align: center; }
+.sm .pepi { text-align: center; font-size: 18px; color: #bba98f; margin-top: -4px; }
+.sm .badges { display: flex; justify-content: center; gap: 8px; }
+.sm .badge { font: 500 14px/1 var(--mono); padding: 5px 9px; border: 1px solid; letter-spacing: .04em; }
+.sm .meter { display: grid; gap: 5px; }
+.sm .meter .lab { display: flex; justify-content: space-between; font-size: 17px; }
+.sm .meter .bar { height: 12px; background: #0a0809; border: 1px solid #5b452a; }
+.sm .meter .bar i { display: block; height: 100%; background: linear-gradient(90deg, #7a1c18, #ff6a24); }
+.sm .meter.clean .bar i { background: linear-gradient(90deg, #5d6f3c, #c9d77a); }
+.sm .kv { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; font-size: 17px; }
+.sm .kv span:nth-child(even) { color: #f2dcae; font-variant-numeric: tabular-nums; }
+.sm .dest { display: grid; gap: 4px; font-size: 17px; }
+.sm .dest .h { font: 20px var(--display); color: #d8b884; }
+.sm .dest div { display: flex; gap: 8px; align-items: center; }
+.sm .dest i { width: 12px; height: 12px; border: 2px solid #8a6a3c; transform: rotate(45deg); flex: none; }
+.sm .dest .lit i { background: #ffb04a; border-color: #ffd28a; box-shadow: 0 0 8px #ff8a2a; }
+.sm .dest .sel { color: #ffe0a8; }
+.sm .dest .off { color: #6b625c; }
+.sm .btns { display: flex; gap: 10px; margin-top: auto; }
+.sm .btn { flex: 1; height: 50px; display: grid; place-items: center; font: 24px var(--display); color: #f0dcb4; background: linear-gradient(#3a2b20, #1b1410); border: 2px solid #b8873e; box-shadow: inset 0 0 0 1px #000; }
+.sm .btn.dim { color: #6b625c; border-color: #4a4040; background: #151213; }
+.sm .msg { font-size: 17px; line-height: 1.35; color: #c9b79a; text-align: center; }
+.sm .rail { position: absolute; left: 34px; right: 34px; bottom: 26px; height: 40px; display: grid; place-items: center; font-size: 19px; color: #e9dcc0; background: rgba(8,6,7,.8); border-top: 1px solid #5b452a; }
+.sm .legend { position: absolute; left: 50px; bottom: 82px; display: flex; gap: 18px; font-size: 15px; color: #a8987f; }
+.sm .legend span { display: flex; align-items: center; gap: 6px; }
+.sm .legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+@keyframes pulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes flow { to { stroke-dashoffset: -40; } }
+.sm .thread-live { stroke-dasharray: 4 16; animation: flow 1.6s linear infinite; }
+.sm .halo { animation: pulse 2.4s ease-in-out infinite; }
+
+/* planet map */
+.pmap { position: relative; border: 1px solid var(--line); background: #0a0708; overflow-x: auto; }
+.pmap svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.pmap text { font-family: var(--body); }
+
+/* region */
+.region { display: grid; gap: 22px; padding-block: 40px; border-top: 1px solid var(--line); }
+.region:first-of-type { border-top: 0; }
+.region .art { position: relative; }
+.region .art img { aspect-ratio: 3 / 2; object-fit: cover; }
+.region .key { position: absolute; left: 0; top: 0; display: flex; }
+.region .key i { width: 34px; height: 10px; }
+.region .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; }
+.region .head h3 { font-size: clamp(30px, 4vw, 40px); }
+.region .tier { font: 14px var(--mono); color: var(--lava); }
+.region .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 28px; }
+.region .cols > div { min-width: 0; display: grid; gap: 6px; align-content: start; }
+.region h4 { margin: 0; font: 500 12px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ember); }
+.region ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15.5px; }
+.region .dlinks { display: flex; flex-wrap: wrap; gap: 6px; }
+.region .dlinks a { text-decoration: none; font: 500 13px var(--mono); color: var(--bone); border: 1px solid var(--line); padding: 4px 8px; background: var(--bg2); }
+.region .dlinks a:hover { border-color: var(--lava); }
+
+/* dungeons */
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.filters button { font: 500 13px var(--mono); color: var(--muted); background: transparent; border: 1px solid var(--line); padding: 7px 11px; cursor: pointer; }
+.filters button[aria-pressed="true"] { color: var(--lava); border-color: var(--lava); }
+.dgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 26px 22px; }
+.dcard { display: grid; grid-template-rows: auto 1fr; background: var(--bg2); border: 1px solid var(--line); min-width: 0; scroll-margin-top: 60px; }
+.dcard img { aspect-ratio: 3 / 2; object-fit: cover; }
+.dcard .b { padding: 14px 16px 16px; display: grid; gap: 8px; align-content: start; }
+.dcard .t { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.dcard h3 { font-size: 23px; }
+.dcard .meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.dcard .meta .mono { color: var(--muted); }
+.dcard dl { margin: 0; display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 5px 10px; font-size: 15px; }
+.dcard dt { font: 500 11px/1.9 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.dcard dd { margin: 0; }
+
+/* bestiary */
+.beasts { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin-top: 24px; }
+.beast { border: 1px solid var(--line); background: var(--bg2); padding: 14px 16px; display: grid; gap: 5px; align-content: start; }
+.beast .t { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.beast b { font: 21px/1.15 var(--display); color: var(--bone); font-weight: 400; }
+.beast p { font-size: 15px; }
+.beast .src { font: 12px var(--mono); color: var(--muted); }
+
+/* directives */
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border: 1px solid var(--line); margin-bottom: 26px; }
+.flow > div { padding: 16px; border-right: 1px solid var(--line); display: grid; gap: 6px; align-content: start; background: var(--bg2); }
+.flow > div:last-child { border-right: 0; background: #1d1310; }
+.flow b { font: 21px var(--display); font-weight: 400; color: var(--bone); }
+.flow .eyebrow { color: var(--muted); }
+.lantern { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 20px; align-items: start; border: 1px solid #2b3a48; background: linear-gradient(90deg, #0f141a, var(--bg2)); padding: 18px 20px; margin-bottom: 26px; }
+.lantern svg { width: 96px; height: 96px; }
+.lantern .say { font: 19px/1.4 var(--display); color: var(--ancient); }
+
+/* arsenal + audit */
+.cap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.cap-grid figure { border: 1px solid var(--line); background: var(--bg2); }
+.cap-grid figcaption { padding: 8px 12px 12px; }
+footer { padding-block: 50px 70px; border-top: 1px solid var(--line); margin-top: 60px; color: var(--muted); font-size: 14px; }
+
+/* capture mode: only the mockup at 1280x960 */
+body.capture { overflow: hidden; background: #000; }
+body.capture > *:not(#capture-root) { display: none !important; }
+#capture-root { display: none; }
+body.capture #capture-root { display: block; position: fixed; inset: 0; }
+body.capture #capture-root .mock { transform: none !important; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  section { padding-block: 52px 16px; }
+  .dcard dl { grid-template-columns: 1fr; }
+  .lantern { grid-template-columns: 1fr; }
+}
+</style>
+
+<nav class="top" aria-label="Sections"><div class="wrap">
+  <a class="brand" href="#top">Hesper</a>
+  <a href="#pitch">Pitch</a><a href="#look">The look</a><a href="#web">Web of Worlds</a><a href="#planet">Planet</a>
+  <a href="#regions">Regions</a><a href="#dungeons">Dungeons</a><a href="#bestiary">Bestiary</a><a href="#bosses">Bosses</a>
+  <a href="#directives">Directives</a><a href="#loot">Loot</a><a href="#arsenal">Arsenal</a><a href="#audit">Audit</a><a href="#build">Build order</a>
+</div></nav>
+
+<div class="hero" id="top">
+  <img src="art/o00_arrival.webp" alt="Stepping out of a pale Ancient gate onto a basalt mesa above a burning ash plain under an oxblood sky.">
+  <span class="cap">Concept · arrival at the Gate Mesa, Cinder Reach</span>
+  <div class="over"><div class="wrap">
+    <div class="eyebrow">OpenYAMM · post-campaign world · concept 2026-11-23</div>
+    <h1>Hesper</h1>
+    <p class="sub">A Kreegan hive world. You step through the Web, kill everything that breeds there, take what it hoards, and leave it dead.</p>
+  </div></div>
+</div>
+
+<section id="pitch"><div class="wrap">
+  <header>
+    <div class="eyebrow">The pitch</div>
+    <h2>Go in. Kill. Loot. Get stronger.</h2>
+    <p class="lede read">Hesper is the first planet of the Web of Worlds, opened after the party finishes Enroth, Antagarich or Jadame. It has no story to follow and nobody to talk to except the party's own guide. Every map is a hive to burn out, and the final dungeon ends the Kreegan on this planet for good.</p>
+  </header>
+  <div class="rules">
+    <div><span class="eyebrow">No story</span><b>Objectives, not plot</b><p class="muted">The goal never changes: kill the Kreegan here. Text is short and practical, giving the target, where it is and what it pays.</p></div>
+    <div><span class="eyebrow">No friendlies</span><b>No towns, no NPCs</b><p class="muted">No villagers, guards, shops or houses. The Kreegan ate whoever lived here. Resting, buying and selling happen at home through the Web.</p></div>
+    <div><span class="eyebrow">One guide</span><b>The Lantern</b><p class="muted">An Ancient seeker AI joins as a follower when you arrive. It issues Directives that complete themselves on the spot and pay at once.</p></div>
+    <div><span class="eyebrow">No new skills</span><b>Same party, bigger numbers</b><p class="muted">Kreegan arms use the existing Blaster, Sword and Spear skills. Rewards are artifacts, rare consumables with large permanent gains, gold and experience.</p></div>
+  </div>
+  <div class="stats" id="stats"></div>
+</div></section>
+
+<section id="look"><div class="wrap">
+  <header>
+    <div class="eyebrow">Art direction</div>
+    <h2>What you see when you land</h2>
+    <p class="lede read">The look grows out of what the series already showed of the Kreegan: the Hive under Sweet Water in Might and Magic VI (red veined flesh, dark purple chitin girders, a reactor at the heart), Colony Zod in VII, and the Inferno town of Heroes III (lava ground, brimstone clouds, birthing pools, kennels, a demon gate). Hesper is what a planet looks like after that hive has eaten it.</p>
+  </header>
+  <div class="senses" id="senses"></div>
+  <div class="swatches" id="swatches"></div>
+  <div class="two" style="margin-top:34px">
+    <figure><img src="art/s02_kit.webp" alt="Sheet of nine Kreegan props: horn spire, bone cage, spawning pods, crucible chimney, rib arch gate, chitin wall, membrane banner, horn fire bowl, crashed pod." loading="lazy"><figcaption>Architecture kit: horn spire, bone-cage kennel, spawning pods, crucible chimney, rib-arch gate, triangle-tessellated chitin wall, membrane banner, horn fire bowl, crashed hive pod. Each one becomes a 3D decoration or a BModel kit piece.</figcaption></figure>
+    <div>
+      <h3 style="margin-bottom:12px">The series' Kreegan, mapped onto Hesper</h3>
+      <div class="tbl" style="overflow-x:auto"><table style="min-width:0">
+        <thead><tr><th>Source</th><th>Becomes on Hesper</th></tr></thead>
+        <tbody id="lore"></tbody>
+      </table></div>
+      <p class="muted" style="font-size:14px;margin-top:10px">MM6 monster names in the merged tables: Devil Worker, Devil Spawn, Devil Warrior, Devil Master, Devil Captain, Devil King, Demon Queen. Heroes III Inferno buildings: Imp Crucible, Hall of Sins, Kennels, Demon Gate, Hell Hole, Fire Lake, Forsaken Palace, Birthing Pool, Cages, Brimstone Stormclouds, Order of Fire, Castle Gate.</p>
+    </div>
+  </div>
+  <div class="dodont">
+    <div class="yes"><h3>Do</h3><ul id="do"></ul></div>
+    <div class="no"><h3>Leave behind (from the earlier Hesper)</h3><ul id="dont"></ul></div>
+  </div>
+</div></section>
+
+<section id="web"><div class="wrap">
+  <header>
+    <div class="eyebrow">Mockup · Town Portal and star travel</div>
+    <h2>The Web of Worlds</h2>
+    <p class="lede read">Town Portal gains a seventh tab, <i>Web of Worlds</i>, beside the continent tabs. It stays locked until the party has finished one of the MM6, MM7 or MM8 campaigns. Opening it shows a star chart of the Ancients' gate web. Each planet is one destination, as each continent is now. On a planet, the lit beacons are its towns: the Gate Mesa first, then one per region as you purge it.</p>
+  </header>
+  <div class="mockbar" role="group" aria-label="Mockup state" id="mockbar"></div>
+  <div class="mockfit" id="mockfit"><div class="mock" id="mock"></div></div>
+  <div class="mocknote" id="mocknote"></div>
+  <div class="tbl" style="margin-top:22px"><table>
+    <thead><tr><th>Rule</th><th>Proposal</th></tr></thead>
+    <tbody>
+      <tr><td><b>Unlock</b></td><td>A new QBit, set by the existing ending of each campaign (MM6 Hive/Kreegan Queen, MM7 either ending, MM8 Escaton). Any one opens the tab. The Lantern speaks once when it first opens.</td></tr>
+      <tr><td><b>Cost</b></td><td>Same as a Town Portal cast, with no extra price. The Web counts as one more continent, so Town Portal's mastery rules apply unchanged.</td></tr>
+      <tr><td><b>Destinations</b></td><td>Per planet, its lit beacons. Hesper starts with the Gate Mesa only. Purging a region's spawn pods lights that region's beacon. The Crown has no beacon until its shield falls.</td></tr>
+      <tr><td><b>Way home</b></td><td>Town Portal from Hesper opens on the Web tab. Picking a home continent tab returns you there. Lloyd's Beacon works on Hesper as anywhere else.</td></tr>
+      <tr><td><b>Cleared planet</b></td><td>The planet turns ash-gold on the chart, its regions keep their beacons, monsters stop respawning, and the next signal sharpens to a name. That signal is the hook for the next planet.</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin:34px 0 12px">Captures</h3>
+  <div class="cap-grid" id="captures"></div>
+</div></section>
+
+<section id="planet"><div class="wrap">
+  <header>
+    <div class="eyebrow">The planet</div>
+    <h2>Four regions, fourteen dungeons</h2>
+    <p class="lede read">The Gate Mesa sits in Cinder Reach. The Creepmire lies north and the Brimstone Shelf east. Each of those three regions holds a Ward Heart deep in a dungeon, and the three wards together power the shield over the Crown. Break all three, the shield falls, and the Crown, its four dungeons and the final descent open.</p>
+  </header>
+  <div class="two" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)">
+    <div class="pmap" id="pmap"></div>
+    <figure><img src="art/o05_planet.webp" alt="Hesper from orbit: black continents veined with lava, a violet bruise of hive biomass, burning hive ships in orbit." loading="lazy"><figcaption>Hesper from orbit, used on the star chart. When the planet is cleared, its chart icon turns ash-gold and stops pulsing.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="regions"><div class="wrap">
+  <header>
+    <div class="eyebrow">Outdoor maps · four ODMs</div>
+    <h2>The regions</h2>
+    <p class="lede read">Every region shares the hellworld palette but owns one key colour, so a screenshot tells you where you are: ash grey for Cinder Reach, bruise violet for the Creepmire, sulphur yellow for the Brimstone Shelf, and eclipse black for the Crown. The concept paintings all lean red. The in-game skies and terrain push each region's key colour harder than the paintings do.</p>
+  </header>
+  <div id="regionlist"></div>
+</div></section>
+
+<section id="dungeons"><div class="wrap">
+  <header>
+    <div class="eyebrow">Indoor maps · fourteen BLVs</div>
+    <h2>The dungeons</h2>
+    <p class="lede read">Four small, eight medium, two big. Small means about eight to twelve rooms and fifteen minutes; medium means twenty to thirty rooms with a set piece and a boss; big means a multi-level hive on the scale of the MM6 Hive. Every dungeon has one idea you remember it by and one fight at the end.</p>
+  </header>
+  <div class="filters" role="group" aria-label="Filter dungeons" id="filters"></div>
+  <div class="dgrid" id="dgrid"></div>
+</div></section>
+
+<section id="bestiary"><div class="wrap">
+  <header>
+    <div class="eyebrow">Monsters</div>
+    <h2>Bestiary: more than MM6 devils</h2>
+    <p class="lede read">The existing Kreegan castes stay. They are built on the MM6 Demon body with armour, weapons and scale, and they get new colour ramps: black chitin and bone with ember seams in place of the ivory-and-gold shells with blue energy. Six new families give each region its own silhouette: swarming imps, fire casters, a heavy brute, a floating hazard, a three-headed alpha and a dragon. The Hive Queen is the finale.</p>
+  </header>
+  <figure><img src="art/s01_creatures.webp" alt="Line-up of new Kreegan creatures with a human silhouette for scale: small imp, squat fire-caster, horned brute with scythe, floating flesh sac, three-headed hound, and a demon dragon behind." loading="lazy"><figcaption>New families at relative scale (grey human for size): Cinderling, Pyre-Gog, Pit Lord, Bile Bloat, Cerberus, Hellwyrm.</figcaption></figure>
+  <div class="beasts" id="beasts"></div>
+</div></section>
+
+<section id="bosses"><div class="wrap">
+  <header>
+    <div class="eyebrow">Bosses</div>
+    <h2>One fight to remember per dungeon</h2>
+    <p class="lede read">Each boss uses one mechanic the party can read: break the thing that shields it, kill the spawner first, dodge the charge, stay off the crumbling ledge. They use the engine's existing pieces: actor scripts, energy shields, modifiers (blink, charge, never staggers), destructibles, cinematics and camera shake.</p>
+  </header>
+  <div class="tbl"><table>
+    <thead><tr><th>Boss</th><th>Where</th><th>Model</th><th>How the fight works</th><th>Drops</th></tr></thead>
+    <tbody id="bosstable"></tbody>
+  </table></div>
+</div></section>
+
+<section id="directives"><div class="wrap">
+  <header>
+    <div class="eyebrow">Quests</div>
+    <h2>Directives from the Lantern</h2>
+    <p class="lede read">There are no quest givers to walk back to. A Directive completes the moment its condition is met, wherever you are. The Lantern says one line, the journal entry closes, and the experience and item rewards are paid at once. Each Directive has one sentence of text and one condition.</p>
+  </header>
+  <div class="lantern">
+    <svg viewBox="0 0 96 96" aria-hidden="true"><defs><radialGradient id="lg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e8f6ff"/><stop offset=".45" stop-color="#7fc4ff"/><stop offset="1" stop-color="#0d1824" stop-opacity="0"/></radialGradient></defs><circle cx="48" cy="48" r="44" fill="url(#lg)"/><circle cx="48" cy="48" r="13" fill="#eaf7ff"/><g stroke="#a9d6ff" stroke-width="2" fill="none"><circle cx="48" cy="48" r="24"/><path d="M48 8v14M48 74v14M8 48h14M74 48h14"/></g></svg>
+    <div>
+      <div class="eyebrow" style="color:var(--ancient)">Follower · the Lantern</div>
+      <p class="say">"Gate secured. Kreegan signatures: four regions, one brood. Nearest target: the crucible under the crater. I will mark it."</p>
+      <p class="muted" style="margin-top:8px;font-size:15px">An Ancient seeker AI, seen as a small drone of cold blue light, the only cool colour on the planet. It sits in the followers panel and takes no combat role. Talking to it gives three topics: <i>Directives</i> (open ones with map hints), <i>Planet status</i> (purge percentage per region) and <i>Signal</i> (what the next planet is). It joins on arrival at any Web planet and stays on Hesper.</p>
+    </div>
+  </div>
+  <div class="flow" id="flow"></div>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Directive</th><th>Condition (auto-completes)</th><th>Region</th><th>Pays</th></tr></thead>
+    <tbody id="dirtable"></tbody>
+  </table></div>
+  <p class="muted" style="margin-top:12px;font-size:14px">Experience figures follow the benchmarks the current Hesper README already uses: 100,000 for an MM6 Oracle memory module and 500,000 for MM7's Xenofex hand-in. They are placeholders to calibrate in the balance pass.</p>
+  <figure style="margin-top:34px"><img src="art/o06_cleansed.webp" alt="Cinder Reach after the hive dies: the overcast tears open to a dusky amber and violet sky, a toppled grey spire, cooled lava." loading="lazy"><figcaption>The payoff for End the Brood: on every region the eclipse ends, the ash stops falling, the overcast tears open to dusk and the flesh goes grey. Monsters stop respawning, and the cleansed sky is what you see from then on.</figcaption></figure>
+</div></section>
+
+<section id="loot"><div class="wrap">
+  <header>
+    <div class="eyebrow">Rewards</div>
+    <h2>Loot worth the trip</h2>
+    <p class="lede read">The planet pays in four ways. Exact numbers come later; the categories and where they drop are fixed here.</p>
+  </header>
+  <div class="beasts" id="lootlist"></div>
+</div></section>
+
+<section id="arsenal"><div class="wrap">
+  <header>
+    <div class="eyebrow">Encounters and effects</div>
+    <h2>Using the whole Studio arsenal</h2>
+    <p class="lede read">Hesper should be the showcase for what OpenYAMM and Map Studio can do now. Almost everything below already exists in the engine. The few gaps are small and are marked.</p>
+  </header>
+  <h3 style="margin-bottom:12px">Outdoor encounters</h3>
+  <div class="beasts" id="encounters" style="margin-top:0;margin-bottom:34px"></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Engine feature</th><th>On Hesper</th><th>Status</th></tr></thead>
+    <tbody id="arsenaltable"></tbody>
+  </table></div>
+</div></section>
+
+<section id="audit"><div class="wrap">
+  <header>
+    <div class="eyebrow">Audit of the current Hesper</div>
+    <h2>What stays, what changes, what goes</h2>
+    <p class="lede read">The levels are scrapped: both the old Python-built campaign (Landfall, zones 1–4, D0–D16) and the two new Studio maps (Starport Reach and Starport Terminal). Most of the Kreegan creature work survives, some of it with new colour ramps. Everything human or friendly goes.</p>
+  </header>
+  <div class="tbl"><table>
+    <thead><tr><th>Item</th><th>Verdict</th><th>Why / what to do</th></tr></thead>
+    <tbody id="audittable"></tbody>
+  </table></div>
+</div></section>
+
+<section id="build"><div class="wrap">
+  <header>
+    <div class="eyebrow">Production</div>
+    <h2>Build order in Map Studio</h2>
+    <p class="lede read">Each map is its own Studio project under <span class="mono">level_generation/projects/hesper/</span> and builds through the existing <span class="mono">build.py</span> into <span class="mono">output/hesper_expedition</span>. Slice one is a playable vertical slice. Every later slice adds a region with its dungeons and new families.</p>
+  </header>
+  <div class="tbl"><table>
+    <thead><tr><th>Slice</th><th>Maps</th><th>Art and engine</th><th>Done when</th></tr></thead>
+    <tbody id="buildtable"></tbody>
+  </table></div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Concept for the OpenYAMM Hesper rework, 2026-11-23. Paintings were generated as art targets (Codex image generation, prompts in <span class="mono">level_generation/projects/hesper/kreegan_concept/art/</span>); they set mood and palette, not geometry. Lore sources: the merged MM6–MM8 monster tables in the repository, the MM6 Hive and MM7 Colony Zod as they play in OpenYAMM, and the Heroes III Inferno building list (<a href="https://heroes.shoutwiki.com/wiki/Inferno" target="_blank" rel="noopener">Heroes Wiki: Inferno</a>). Background reading: <a href="https://heroes3wog.net/homm-olden-era-hive-overview-with-lore" target="_blank" rel="noopener">Olden Era Hive overview</a> and <a href="https://heroes.thelazy.net/index.php/List_of_games_set_in_Enroth_(world)" target="_blank" rel="noopener">games set in Enroth</a>.</p>
+</div></footer>
+
+<div id="capture-root"><div class="mock" id="capmock"></div></div>
+
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function imgFallback(img, label) {
+  img.addEventListener("error", () => {
+    const d = document.createElement("div");
+    d.style.cssText = "aspect-ratio:3/2;display:grid;place-items:center;background:#1a1416;color:#a6978a;font:13px var(--mono);padding:16px;text-align:center";
+    d.textContent = "Painting pending: " + label;
+    img.replaceWith(d);
+  }, { once: true });
+}
+
+/* ---------- data ---------- */
+const REGIONS = [
+  { id: "cinder", name: "Cinder Reach", stem: "hes_cinder.odm", img: "o01_cinder_reach", tier: "Threat I · entry", keys: ["#6f6a68", "#2a2526", "#ff7a2f"],
+    pitch: "The landing zone. Grey-black ash dunes over basalt shelves, a petrified forest of black glass, lava rivers in branching cracks. A crashed hive pod smoulders in its crater, and the Kreegan have built their first outposts around it: kennels, a crucible chimney and palisades of horn.",
+    sky: "Oxblood-to-charcoal overcast, a dim swollen red sun low in the west, brown fog at the horizon. Ash falls the whole time (the snow system with ash flakes, slow and drifting).",
+    ground: "Ash, basalt, black obsidian glass, cracked crust with lava seams; lava as liquid. No grass: ash tufts, glass shards and bone litter take its place.",
+    land: ["Gate Mesa: the arrival point, a pale Ancient ring on a basalt table, cleared first", "The Fallen Pod: a meteor crater with a hive pod cracked open, glowing inside", "Glassfall: the petrified forest of black glass spires", "The kennel compound and the crucible chimney, under one long horn palisade", "The Derelict Ridge: an Ancient ship's hull broken across a ridge", "Hall of Sins: a stepped basalt ziggurat with a red beam rising from it (Ward I)"],
+    enc: ["Meteor drops: a burning pod streaks in, the ground shakes, a squad climbs out", "Imp vents along the lava cracks", "Hound packs hunting the roads; you hear the howl first", "Ashkite flocks over the glass forest"],
+    mons: "Drudges, Troopers, Cinderlings, Hounds, Ashkites", dungeons: ["d01", "d02", "d03", "d05"] },
+  { id: "creep", name: "The Creepmire", stem: "hes_creep.odm", img: "o02_creepmire", tier: "Threat II", keys: ["#5a2f63", "#2a1a2e", "#b0453a"],
+    pitch: "Where the hive's living biomass has grown over the land. The ground is red flesh membrane veined with violet, flowing over black rock. Bone ribs arch out of it like a forest, egg pods glisten in clusters, and sinew cables hang between fleshy chitin towers above pools of tar.",
+    sky: "Bruised violet-maroon with a pale sickly sun behind spore haze. Low maroon ground mist across the whole map; coloured fog volumes over the acid pools.",
+    ground: "Flesh membrane (the old creep_resin material made redder), black rock, tar as liquid, bone. Sickly green bioluminescent veins only near brood sites.",
+    land: ["The Rib Forest", "The Clutch Fields: hundreds of egg pods, the Spawning Pits below", "The Gullet's mouth: the dungeon entrance is a living throat that breathes", "The Leviathan: a fossil skeleton half a kilometre long, the Ossuary inside (Ward II)", "Sinew bridges over the tar lakes"],
+    enc: ["Spawn pods that burst into crawlers when you come close", "Bile Bloats drifting over the tar, bursting into poison clouds", "Brood waves at night from the Clutch Fields", "Gloamers surfacing from the tar"],
+    mons: "Acid crawlers, Brood, Bile Bloats, Overseers, Gloamers", dungeons: ["d04", "d06", "d07"] },
+  { id: "brim", name: "The Brimstone Shelf", stem: "hes_brim.odm", img: "o03_brimstone_shelf", tier: "Threat III", keys: ["#d9b84a", "#2b2230", "#9cf27a"],
+    pitch: "The coast of a lava sea under a permanent storm. Sulphur-yellow terraces step down to the lava, fire geysers burst from black glass cliffs, and the gutted towers of the planet's eaten natives stand half swallowed by chitin. The Kreegan war-forge smokes on a cliff, and offshore the Storm Spire draws the lightning down.",
+    sky: "Towering brimstone storm clouds, purple-black, with green-white forked lightning and lava glow on their undersides. Lightning without rain (the weather system's thunder and flashes).",
+    ground: "Sulphur crust, basalt, obsidian, a lava sea along one edge of the map. Fire geysers as animated decorations with particle bursts.",
+    land: ["The lava sea coast and the Storm Spire offshore, reached by a rib causeway (Ward III)", "Ruins of the Eaten: native towers, the only trace of who lived here", "The Hellforge on its cliff, with smoke stacks and molten runoff falling to the sea", "Wyrm Cliffs: the cave mouth of the Hellwyrm Roost", "Gun ridges with Kreegan siege turrets"],
+    enc: ["Lightning strikes on marked circles during storms", "A Hellwyrm circling the coast; it lands on a ridge to fight", "Siege turrets on the ridges shelling the roads until destroyed", "Harrower hunting parties"],
+    mons: "Lancers, Pyre-Gogs, Harrowers, Bulwarks, Hellwyrm whelps", dungeons: ["d08", "d09", "d10"] },
+  { id: "crown", name: "The Crown", stem: "hes_crown.odm", img: "o04_crown_caldera", tier: "Threat IV · finale", keys: ["#0b0809", "#5e1414", "#ff4b3a"],
+    pitch: "A giant caldera with the Kreegan hive-ship crashed in its centre: a burnt meteor hundreds of metres long, its cracked shell open to red flesh and violet chitin. Around it stands a city of horn spires, rib bridges and a ring of portal arches. Until the three Ward Hearts fall, a shield dome closes the whole caldera.",
+    sky: "A black eclipsed sun with an ember-red corona, crimson clouds spiralling around it; heavy fog. When the planet is cleansed, the eclipse ends.",
+    ground: "Black resin paving, lava moat, basalt, chitin plates. Great cannons on the rim.",
+    land: ["The Crown Shield: a translucent red dome over the caldera, gone after Ward III", "The Hive-Ship crater with the Descent under it", "The Demon Gate ring", "The Forsaken Palace on the inner rim", "The Blooding Ring: Huntmaster Vreth's duel arena (optional)"],
+    enc: ["Gate surges: the portal pulses and a wave pours out every few minutes until the Demon Gate is shut", "Great cannons shelling the rim road", "Noble patrols with energy shields", "Pit Lords guarding the bridges"],
+    mons: "Nobles, Overseers, Harrowers, Pit Lords, turrets", dungeons: ["d11", "d12", "d13", "d14"] }
+];
+const REGION_BY_ID = Object.fromEntries(REGIONS.map(r => [r.id, r]));
+
+const DUNGEONS = [
+  { id: "d01", name: "Imp Crucible", size: "S", region: "cinder", img: "d01_imp_crucible", idea: "The forge-warren where imps are poured from molten pools. Low, round chambers with nest niches in the walls and a narrow bridge over lava.",
+    fight: "Crucible Mother: keeps spawning Cinderlings from three vents until you smash the vents (destructibles). Each broken vent kills a pulsing light and the room grows darker.", set: "Vents as destructibles, pulsing lights, ember particles", reward: "Crucible Ember (consumable)" },
+  { id: "d02", name: "The Kennels", size: "S", region: "cinder", img: "d02_kennels", idea: "Rows of bone cages along a long hall, a raised overseer walkway, gnawed bones of big alien beasts. The alpha's pen waits behind a jaw-shaped gate.",
+    fight: "Kennelmaster Vharg pulls the lever and every cage opens at once (rotating movers). Three-Jaws, the Cerberus, comes out last.", set: "Cage doors on one lever, howl ambience", reward: "Collar of Three-Jaws (artifact)" },
+  { id: "d03", name: "The Derelict", size: "S", region: "cinder", img: "d03_derelict", idea: "An Ancient starship hull broken across a ridge, being digested by the hive. Cold blue emergency light on one side of each room, warm red rot on the other.",
+    fight: "The Grafted Custodian: an Ancient guardian construct with flesh grown through it, still running its Light shield. Corrupted drones and sentinels on the way.", set: "Two light colours per room, a burst armoury", reward: "First Ancient blaster for the party" },
+  { id: "d04", name: "Spawning Pits", size: "S", region: "creep", img: "d04_spawning_pits", idea: "Stepped pits of glossy eggs in red-orange fluid under catwalks of bone. The eggs hatch when you come near.",
+    fight: "The Brood Mother. Her clutches hatch in waves; burn the egg clusters first or fight everything at once.", set: "Egg cluster actors, green accent veins", reward: "Brood Pearl (permanent stat)" },
+  { id: "d05", name: "Hall of Sins", size: "M", region: "cinder", img: "d05_hall_of_sins", idea: "A tall ritual nave of horn-shaped basalt pillars, two levels of galleries, and at the altar the first Ward Heart pulsing inside a cage of ribs.",
+    fight: "The High Pyre, an elder Pyre-Gog, fights from the altar while gogs fire from the galleries. Break the Ward Heart and the beam it sends into the sky dies, with camera shake.", set: "Ward I: cinematic beam collapse, gallery fights", reward: "Ward I down · Pyre Crown (artifact)" },
+  { id: "d06", name: "The Gullet", size: "M", region: "creep", img: "d06_gullet", idea: "The inside of a colossal living burrower the Kreegan nest in. Ribbed throat tunnels, acid pools and tooth ridges. Iris doors close behind you.",
+    fight: "The Gullet Maw, a stationary heart-mouth with tentacles. It is shielded until its four ganglia are cut. The organism swallows (shake) every time one dies.", set: "Iris doors as movers, acid mist volumes", reward: "Acidproof Hide (artifact)" },
+  { id: "d07", name: "Ossuary of the Eaten", size: "M", region: "creep", img: "d07_ossuary", idea: "Caverns hollowed inside the Leviathan's fossil. The ribs make a cathedral vault and the vertebrae bridge black tar lakes, with the second Ward Heart at the far end.",
+    fight: "The Ossuary Tyrant, a Pit Lord in bone armour that never staggers. Gloamers rise from the tar around the bridges.", set: "Ward II, tar lakes, bridges", reward: "Ward II down · Tyrant's Scythe" },
+  { id: "d08", name: "The Hellforge", size: "M", region: "brim", img: "d08_hellforge", idea: "The Kreegan war-forge: molten channels in the floor, hammers and crucibles on chains, racks of green-edged blades and heavy blasters.",
+    fight: "The Forgemaster sits behind an energy shield fed by capacitor columns. Each column you destroy weakens it. When the last one goes, the shield drops.", set: "Capacitor columns, molten channels, conveyors", reward: "Guaranteed Kreegan weapon" },
+  { id: "d09", name: "Hellwyrm Roost", size: "M", region: "brim", img: "d09_hellwyrm_roost", idea: "A lava cave where demon dragons nest on high ledges beside lava falls. Optional and the hardest medium dungeon.",
+    fight: "The Cinder Matriarch moves between ledges, and the ledges crumble under fire (destructibles), so the fight floor shrinks as it goes on.", set: "Crumbling ledges, lava falls, whelp nests", reward: "Matriarch's Heartscale (artifact)" },
+  { id: "d10", name: "Storm Spire", size: "M", region: "brim", img: "d10_storm_spire", idea: "A vertical climb up a spiral chitin ramp around a conductor coil, with the storm outside the slits. The third Ward Heart sits at the top.",
+    fight: "The Conductor, with lightning turrets on the landings. Breaking Ward III ends the storm over the whole Brimstone Shelf.", set: "Ward III, weather turns off on the region", reward: "Ward III down · Storm Coil" },
+  { id: "d11", name: "The Demon Gate", size: "M", region: "crown", img: "d11_demon_gate", idea: "The gate-yard around a colossal portal of horn and chitin, a fire vortex showing another world beyond, and ranks of spawning cradles.",
+    fight: "Waves pour from the portal until its four anchor horns are broken. Then the Gatekeeper steps through. The gate collapses in a cinematic and the Crown's gate surges stop.", set: "Anchors as destructibles, collapse cinematic", reward: "Gatekeeper's Gorget" },
+  { id: "d12", name: "The Forsaken Palace", size: "M", region: "crown", img: "d12_forsaken_palace", idea: "The court of the Kreegan nobles. Obsidian floors reflect the fire, gilded bone sits on black chitin, and a dais holds three horn thrones.",
+    fight: "Lady Ssekh, Lord Mraal and Lord Xith fight one after another on the duelling floor. Each one blinks when its shield breaks. Their treasury waits behind the dais.", set: "Three-phase duel, treasury vault", reward: "Noble arms, treasury" },
+  { id: "d13", name: "The Hive-Ship", size: "L", region: "crown", img: "d13_hive_ship", idea: "Inside the crashed meteor-ship, built directly from the MM6 Hive's materials: flesh corridors framed by purple chitin girders, organic machinery and iris doors. A labyrinth on three decks around the reactor.",
+    fight: "The Hierarch holds the reactor chamber, shielded by the throne conduits. Destroying the reactor is a cinematic with heavy shake, and it opens the Descent.", set: "Reactor cinematic, three decks, the MM6 Hive homage", reward: "Hierarch's regalia · the Descent opens" },
+  { id: "d14", name: "The Brood Throne", size: "L", region: "crown", img: "d14_brood_throne", idea: "The Descent through the planet's crust to the core, where the Hive Queen is rooted into the world. Three levels: the crust tunnels, the root caverns, the throne.",
+    fight: "The Hive Queen in three phases: brood waves, then a shield fed by egg sacs, then the enraged queen. Her death is the finale cinematic, and the sky clears on all four maps.", set: "Finale cinematic, sky change everywhere", reward: "Queen's Eye (artifact) · planet cleansed" }
+];
+const DUN_BY_ID = Object.fromEntries(DUNGEONS.map(d => [d.id, d]));
+const SIZE = { S: ["Small", "c-s"], M: ["Medium", "c-m"], L: ["Big", "c-l"] };
+
+const BEASTS = [
+  { n: "Kreegan castes", v: "keep", t: "Retint", p: "Drudge, Trooper, Lancer, Overseer, Noble, Harrower (MM6 Demon and winged Demon bodies). Armour to black chitin and bone with ember seams; energy to ember-orange, reactor green for elite tech.", s: "hes_kreegan_claude, existing" },
+  { n: "Hell hounds", v: "keep", t: "Keep", p: "Three tiers. They live in the Kennels and hunt the Cinder Reach roads.", s: "hes_hound, existing" },
+  { n: "Brood, crawlers, eggs", v: "keep", t: "Keep", p: "Brood Mother, egg clusters, brood sacs, acid crawlers. They form the Creepmire's ecology.", s: "existing" },
+  { n: "War machines", v: "keep", t: "Keep", p: "Bulwark, Harvester, turrets, great and ion cannons, capacitor columns. The Kreegan's siege kit.", s: "existing" },
+  { n: "Cinderling", v: "new", t: "New", p: "A small fast imp with ember-cracked skin and bat wings. Weak alone, comes in swarms of ten. Heroes III Imp and Familiar, MM6 Devil Spawn.", s: "Meshy; small rig" },
+  { n: "Pyre-Gog", v: "new", t: "New", p: "A squat hunched fire-caster holding a burning orb. Its fireballs splash. Heroes III Gog and Magog.", s: "Meshy; humanoid playbook" },
+  { n: "Pit Lord", v: "new", t: "New", p: "A huge horned brute with a bone scythe and chitin plates. Slow, never staggers, hits for a third of a knight's health.", s: "Meshy; humanoid playbook" },
+  { n: "Bile Bloat", v: "new", t: "New", p: "A floating swollen flesh sac with short tentacles. Drifts at the party and bursts into a poison cloud. Kill it at range.", s: "Meshy; no legs, simple float clips" },
+  { n: "Cerberus", v: "new", t: "New", p: "A three-headed armoured alpha hound. One per pack, and Three-Jaws is the boss version.", s: "hes_hound body plus two head add-ons" },
+  { n: "Hellwyrm", v: "new", t: "New", p: "A demon dragon with black scales and lava cracks. Whelps on the Brimstone Shelf, the Cinder Matriarch in the Roost.", s: "MM9 Dragon King rig, new skin and ramps" },
+  { n: "Hive Queen", v: "new", t: "New · boss", p: "The planet's queen, rooted into the core. A horned many-limbed matriarch fused to a throne of flesh. The MM6 Demon Queen's kin.", s: "Meshy; static-root boss with arm clips" },
+  { n: "Ashkites, Gloamers", v: "keep", t: "Keep", p: "Native carrion flyers over the ash and creatures that rise from the tar. These are the few fights that are not Kreegan.", s: "existing" }
+];
+
+const BOSSES = [
+  ["Crucible Mother", "d01", "Cinderling, scaled ×3 with a crucible back", "Vents spawn Cinderlings until destroyed; fire immune", "Crucible Ember"],
+  ["Kennelmaster Vharg & Three-Jaws", "d02", "Overseer + Cerberus", "One lever opens every cage; the alpha comes last; Mass Fear scatters hounds", "Collar of Three-Jaws"],
+  ["The Grafted Custodian", "d03", "hes_custodian with flesh grafts", "Light shield; corrupted drones repair it until killed", "Ancient blaster"],
+  ["Brood Mother", "d04", "hes_brood_mother", "Egg waves; burn clutches first", "Brood Pearl"],
+  ["High Pyre", "d05", "Pyre-Gog elder", "Splash fireballs from the altar; the Ward Heart shields him until broken", "Pyre Crown"],
+  ["The Gullet Maw", "d06", "New stationary organ (hes_ganglion family)", "Four ganglia keep its shield up; it swallows when each one dies", "Acidproof Hide"],
+  ["Ossuary Tyrant", "d07", "Pit Lord, bone armour", "Never staggers; charges along the vertebra bridges", "Tyrant's Scythe"],
+  ["The Forgemaster", "d08", "hes_forgemaster", "Capacitor columns feed his shield; each one destroyed weakens it", "Kreegan weapon"],
+  ["Cinder Matriarch", "d09", "Hellwyrm (MM9 dragon rig)", "Moves between ledges; the ledges crumble; breath cone", "Matriarch's Heartscale"],
+  ["The Conductor", "d10", "hes_conductor", "Lightning turrets on landings; strikes telegraphed on the floor", "Storm Coil"],
+  ["The Gatekeeper", "d11", "hes_gatekeeper", "Anchor horns first, then the duel; gate collapse cinematic", "Gatekeeper's Gorget"],
+  ["Ssekh, Mraal, Xith", "d12", "Noble boss models", "One at a time; blink on shield break; true aim", "Noble Fang, Sidearm"],
+  ["The Hierarch", "d13", "hes_hierarch + throne", "Throne conduits shield him; the reactor dies with him", "Regalia, the Descent"],
+  ["The Hive Queen", "d14", "New", "Brood waves → egg-sac shield → enrage; finale cinematic", "Queen's Eye, planet cleansed"],
+  ["Huntmaster Vreth", "crown", "Harrower boss", "Optional duel in the Blooding Ring; step aside from the charge", "Striking Lattice"]
+];
+
+const DIRECTIVES = [
+  ["Beachhead", "Kill every Kreegan on the Gate Mesa", "cinder", "50k XP · Gate beacon lit"],
+  ["Douse the Crucible", "Crucible Mother dies", "cinder", "100k XP"],
+  ["Empty the Kennels", "Three-Jaws dies", "cinder", "100k XP"],
+  ["Strip the Derelict", "Reach the Derelict's armoury", "cinder", "100k XP · blaster"],
+  ["First Ward", "Ward Heart I broken", "cinder", "150k XP"],
+  ["Burn the Pods: Cinder Reach", "All 10 spawn pods destroyed", "cinder", "100k XP · beacon lit, no respawns"],
+  ["Crack the Clutch", "Brood Mother dies", "creep", "100k XP"],
+  ["Cut Out the Gullet", "The Gullet Maw dies", "creep", "150k XP"],
+  ["Second Ward", "Ward Heart II broken", "creep", "150k XP"],
+  ["Burn the Pods: Creepmire", "All 12 spawn pods destroyed", "creep", "100k XP · beacon lit"],
+  ["Bank the Forge", "The Forgemaster dies", "brim", "150k XP"],
+  ["Ground the Storm", "Ward Heart III broken", "brim", "150k XP · storm ends"],
+  ["Burn the Pods: Brimstone Shelf", "All 12 spawn pods destroyed", "brim", "100k XP · beacon lit"],
+  ["Break the Crown", "Automatic when all three wards are down: the shield falls (cinematic)", "crown", "200k XP · Crown beacon"],
+  ["Shut the Gate", "The Gatekeeper dies and the gate collapses", "crown", "200k XP · gate surges stop"],
+  ["Depose the Court", "All three noble lords die", "crown", "200k XP"],
+  ["Kill the Ship", "The Hive-Ship's reactor is destroyed", "crown", "300k XP · the Descent opens"],
+  ["End the Brood", "The Hive Queen dies", "crown", "500k XP · Hesper cleansed"]
+];
+const OPTIONAL = [
+  ["Slay the Matriarch", "Cinder Matriarch dies (Hellwyrm Roost)", "brim", "250k XP"],
+  ["Blood the Huntmaster", "Huntmaster Vreth dies in the Blooding Ring", "crown", "200k XP"],
+  ["Marked: Ashjaw", "A named alpha hound that hunts Cinder Reach at night", "cinder", "50k XP · relic"],
+  ["Marked: The Swollen", "A giant Bile Bloat drifting over the tar lakes", "creep", "75k XP · relic"],
+  ["Marked: Slagback", "A Bulwark that walks the Brimstone coast road", "brim", "100k XP · relic"]
+];
+
+const LOOT = [
+  { n: "Kreegan arms", t: "WIP", p: "Hellfire Scattergun (blaster shotgun), Ember Blade (energy sword), the existing Kreegan Carbine, Ion Lance and Noble arms. They use the Blaster, Sword and Spear skills. Racks in the Hellforge, drops from Lancers and Nobles." },
+  { n: "Hive relics", t: "Artifacts", p: "One per boss, each with a clear effect: Collar of Three-Jaws, Pyre Crown, Matriarch's Heartscale, Queen's Eye and the rest. They are the reason to clear every dungeon." },
+  { n: "Brimstone consumables", t: "Permanent gains", p: "Brood Pearls, Crucible Embers and Heart-shards. Each one permanently adds a large amount to a stat or resistance for one character, and each boss drops a fixed number. They work like MM6–MM8's rare stat potions but with bigger numbers." },
+  { n: "Hoards", t: "Gold and gems", p: "Treasure at the top tier everywhere. Pod chests (hes_kreegan_pod_chest) in the field, crate chests in the dungeons, a treasury in the Forsaken Palace." }
+];
+
+const ENCOUNTERS = [
+  { n: "Meteor drop", p: "A burning hive pod streaks across the sky and hits nearby. The ground shakes, a crater forms and a squad climbs out. It happens on a timer and stops when the region is purged.", s: "Timer event, summon, camera shake, new fall effect" },
+  { n: "Imp vents", p: "Cracks along the lava rivers that spit Cinderling swarms when the party comes close. Each vent is destructible.", s: "Proximity event, outdoor destructible" },
+  { n: "Spawn pods", p: "The purge target in every region: fleshy pods that respawn monsters around them until destroyed. Burning all of them lights the region's beacon.", s: "Stationary actors, map counter" },
+  { n: "Gate surge", p: "The Crown's portal ring pulses and a wave of Kreegan pours out every few minutes, until the Demon Gate is shut from inside.", s: "Timer event, pulsing light, summon" },
+  { n: "Brimstone storm", p: "Lightning strikes telegraphed circles on the Shelf. Standing in one hurts. The storm ends with Ward III.", s: "Weather lightning + strike decals (small gap)" },
+  { n: "Wyrm pass", p: "A Hellwyrm circles the coast, then lands on a ridge to fight. It is the biggest outdoor fight before the Crown.", s: "Flying actor, actor script" }
+];
+
+const ARSENAL = [
+  ["Sky presets", "Four region skies plus their cleansed variants; the Crown's eclipse", "exists", "Swap to the cleansed sky by a QBit at map load: small change"],
+  ["Weather", "Ash fall in Cinder Reach, lightning storm on the Brimstone Shelf", "exists", "Ash flakes as a snow variant: small data and shader change"],
+  ["Mist and coloured fog volumes", "Creepmire ground mist, acid pools, the Gullet", "exists", ""],
+  ["Terrain materials and liquids", "Ash, basalt, obsidian, sulphur, flesh; lava and tar", "exists", "Hesper's creep_resin is the precedent"],
+  ["Surface materials", "Glowing lava seams, emissive chitin, reactor glass", "exists", ""],
+  ["Indoor baked lighting", "Dungeons lit from below by lava", "exists", "Opt-in per map"],
+  ["Pulsing lights", "Ward Hearts, the reactor, egg sacs, gate surges", "exists", ""],
+  ["Destructibles", "Vents, anchor horns, crumbling ledges, Ward Hearts", "exists", "Indoor and outdoor BModels"],
+  ["Rotating movers", "Jaw gates, cage doors, iris doors as hinged leaves", "exists", ""],
+  ["Cinematics and camera shake", "Ward falls, Crown shield, gate collapse, reactor, the Queen's death", "exists", ""],
+  ["Actor scripting", "Every boss phase", "exists", ""],
+  ["Energy shields, relations, modifiers", "Kreegan shields, blink, charge, never staggers, true aim", "exists", ""],
+  ["Animated decorations", "Beating hearts, breathing sacs, crucible chimneys", "exists", ""],
+  ["3D projectiles and melee feedback", "Fireballs, blaster bolts, breath cones", "exists", ""],
+  ["Ambient sounds", "Lava, hive breathing, distant howls, thunder", "exists", ""],
+  ["Followers panel", "The Lantern", "check", "Talking to a follower and its three topics need a check"],
+  ["Town Portal tab and star chart screen", "The Web of Worlds", "new", "New UI screen in the Obsidian style"],
+  ["Meteor fall effect", "The meteor drop encounter", "new", "One projectile-style effect"]
+];
+
+const AUDIT = [
+  ["Kreegan caste models (Drudge, Trooper, Lancer, Overseer, Noble, Harrower)", "retint", "Keep the bodies, armour and weapons. Swap ivory and gold to black chitin and bone, and blue energy to ember. The ramps are colour-tier data, with no remodelling."],
+  ["Noble bosses, Hierarch, Gatekeeper, Forgemaster, Conductor, Coil Keeper, Vreth", "keep", "Bosses already built. Each gets a dungeon above."],
+  ["Hounds, Brood Mother, eggs, sacs, crawlers, Bulwark, Harvester, turrets, cannons", "keep", "The Kreegan ecology and war kit; they fit the new look."],
+  ["Ashkites, Gloamers", "keep", "Native survivors; the few fights that are not Kreegan."],
+  ["Ancient machines (Custodian, Sentinel, Drone)", "keep", "Only in the Derelict, as flesh-grafted hostiles."],
+  ["Glassbacks", "cut", "A native beast with no place in the four regions. Keep it on the shelf."],
+  ["Villagers, guards, wardens, Ashrunners, the Kept, freed Kept, farmers, scouts", "cut", "Every friendly or human actor goes. No towns, no NPCs."],
+  ["Kreegan props: outpost, drop pod, nest and hive mounds, hatchery tower, membrane banner, nerve node, ribs, creep pods, vents, furnace eye, pod chests", "keep", "Base of the dressing kit; new pieces from the kit sheet fill the gaps."],
+  ["Gilded fire bowls and lattice coils, the blue glass tree and boulders", "retint", "Gold to dark brass and bone; blue glass to black obsidian."],
+  ["Colony and human props: benches, bedrolls, market goods, luggage, lockers, founder statue, fountain, shelters, hull homes, stalls, watchtower, lamp strings, colonist corpses", "cut", "Leftovers of the abandoned Landfall campaign."],
+  ["Starport Reach and Starport Terminal (Studio, Codex)", "cut", "Built around an intact starship and a colony gun battery in the bright porcelain style. Their tooling stays."],
+  ["Porcelain Parasite visual studies (visual_targets A and B)", "cut", "Bright gouache, ivory shells, blue skies: the opposite of this direction."],
+  ["Old campaign (design/kreegan_world: Landfall, zones 1–4, D0–D16, story, dialogue)", "cut", "Archive only. A few ideas carry over: the Blooding Ring, capacitor shields, the Hierarch's throne."],
+  ["build.py pipeline, Studio project layout, Hesper stage art", "keep", "Builds every new map into output/hesper_expedition."],
+  ["Hesper audio (ElevenLabs)", "keep", "Keep the Kreegan sounds and the dark music; drop NPC voice lines."]
+];
+const VERDICT = { keep: ["Keep", "c-keep"], retint: ["Retint", "c-retint"], cut: ["Cut", "c-cut"] };
+
+const BUILD = [
+  ["1 · Vertical slice", "Cinder Reach · Imp Crucible · Kennels · Derelict · Hall of Sins", "Four sky presets, ash fall, terrain set, caste ramps, about 15 kit props, Cinderling, Pyre-Gog. Web of Worlds tab and star chart screen. The Lantern.", "From a finished MM6 save: Town Portal → Web → Hesper → Ward I down, then back home."],
+  ["2 · Creepmire", "The Creepmire · Spawning Pits · Gullet · Ossuary", "Mist volumes, flesh terrain, Bile Bloat, Pit Lord, Cerberus heads.", "Ward II down; Creepmire beacon lit."],
+  ["3 · Brimstone Shelf", "Brimstone Shelf · Hellforge · Hellwyrm Roost · Storm Spire", "Lightning storm, strike decals, Hellwyrm skin on the MM9 dragon rig, fire geysers.", "Ward III down; the storm ends."],
+  ["4 · The Crown", "The Crown · Demon Gate · Forsaken Palace · Hive-Ship · Brood Throne", "Eclipse sky, shield dome, Hive Queen, finale cinematic, cleansed skies on all four maps.", "Hesper cleansed; the next signal named. Playthrough segment recorded."],
+  ["5 · Balance", "All", "Monster levels, XP and reward pass against finished MM6, MM7 and MM8 parties (and MAW).", "One clear from each campaign's end save."]
+];
+
+/* ---------- render: pitch, look ---------- */
+$("#stats").innerHTML = [
+  [REGIONS.length, "outdoor regions"], [DUNGEONS.length, "dungeons"], [BOSSES.length, "bosses"],
+  [DIRECTIVES.length + OPTIONAL.length, "directives"], [BEASTS.filter(b => b.v === "new").length, "new families"]
+].map(([n, l]) => `<div><b class="num">${n}</b><span>${l}</span></div>`).join("");
+
+const SENSES = [
+  ["Sky", "Never blue. A low overcast from oxblood to charcoal, a swollen dim red sun, or a black eclipse with an ember corona. Burning hive pods streak across it. Over the Brimstone Shelf, green-white lightning."],
+  ["Light", "It comes from below. Lava cracks and fire pits light faces and ceilings warm, while the shadows go cold violet. The one cool light on the planet is the Ancients': the Gate and the Lantern."],
+  ["Ground", "Black basalt, glassy obsidian, ash dunes, sulphur crust, tar. In the Creepmire, the hive's flesh membrane grows over all of it, veined violet like the walls of the MM6 Hive."],
+  ["Air", "Ash drifting like snow, embers rising, heat shimmer over the lava, maroon spore mist in the low ground."],
+  ["Architecture", "The Kreegan do not build homes. They grow hives and bolt war kit onto them: horn-crowned spires, rib arches, jaw gates, bone-cage kennels, spawning pits, lava moats and crashed meteor-ships cracked open. Purple-black chitin plates, tessellated in triangles, hold it all together."],
+  ["Sound", "Lava hiss and the low breathing of the hive. Distant howls before a hound pack arrives, thunder on the Shelf, and silence where the planet's own people used to be."]
+];
+$("#senses").innerHTML = SENSES.map(([h, p]) => `<div><h3>${h}</h3><p class="muted">${p}</p></div>`).join("");
+
+const SWATCHES = [
+  ["Obsidian", "#120d10", "ground, night"], ["Bruise", "#2a1a2e", "shadows, Creepmire"], ["Chitin", "#4a3352", "Kreegan plates"],
+  ["Oxblood", "#7a1c18", "sky, flesh"], ["Flesh", "#b0453a", "membrane"], ["Ember", "#ff7a2f", "fire, seams"],
+  ["Lava", "#ffb04a", "light source"], ["Sulphur", "#d9b84a", "Brimstone Shelf"], ["Bone", "#d9ccb1", "ribs, horns"],
+  ["Reactor", "#9cf27a", "Kreegan tech only"], ["Ancient", "#a9d6ff", "Gate and Lantern only"]
+];
+$("#swatches").innerHTML = SWATCHES.map(([n, c, u]) => `<div class="sw"><i style="background:${c}"></i><div><b>${n}</b><span>${c} · ${u}</span></div></div>`).join("");
+
+const LORE = [
+  ["MM6 Hive: flesh walls, purple chitin girders, reactor and queen", "The Hive-Ship (D13), built directly from its materials, and the Brood Throne"],
+  ["MM6 Demon Queen and the Kreegan arriving in meteor-like ships", "The Hive Queen; crashed pods in every region; meteor drops"],
+  ["MM7 Colony Zod: a Kreegan base of cages and pits", "The Kennels and the Forsaken Palace"],
+  ["H3 Imp Crucible, Birthing Pool", "Imp Crucible (D01), Spawning Pits (D04)"],
+  ["H3 Hall of Sins (Gog, Magog)", "Hall of Sins (D05) and the Pyre-Gogs"],
+  ["H3 Kennels, Cages (Hell Hound, Cerberus)", "The Kennels (D02), Cerberus alphas"],
+  ["H3 Demon Gate, Castle Gate", "The Demon Gate (D11) and the gate surges"],
+  ["H3 Hell Hole (Pit Fiend, Pit Lord)", "The Hellforge (D08) and Pit Lords"],
+  ["H3 Forsaken Palace (Devil, Arch Devil)", "The Forsaken Palace (D12) and its noble lords"],
+  ["H3 Brimstone Stormclouds", "The Brimstone Shelf's permanent storm and the Storm Spire"],
+  ["H3 native terrain: lava", "Lava everywhere as the light source"]
+];
+$("#lore").innerHTML = LORE.map(([a, b]) => `<tr><td class="muted">${a}</td><td>${b}</td></tr>`).join("");
+
+$("#do").innerHTML = ["Dark skies with the light coming from below", "One key colour per region on top of the shared palette", "Shapes that read at MM sizes: a spire, a cage, a pod, a rib", "The MM6 Hive's flesh and chitin as the house material", "Cold blue only for the Ancients (the Gate, the Lantern, the Derelict)", "Big fight floors, short routes, visible landmarks"].map(x => `<li>${x}</li>`).join("");
+$("#dont").innerHTML = ["Blue skies, cobalt glass, noon light", "Ivory oyster-shell valves and porcelain shells", "Colony towns, houses, shops, friendly people", "Intact human starships and landing guns as the centrepiece", "Medieval or Earth props (benches, market stalls, lamp strings)", "Story chains, dialogue trees, factions to talk to"].map(x => `<li>${x}</li>`).join("");
+
+/* ---------- star chart mockup ---------- */
+const WEB_GLYPH = `<svg viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#ffb06a" stroke-width="1.6"><circle cx="13" cy="13" r="10"/><path d="M13 3L13 23M3 13H23M6 6L20 20M20 6L6 20"/></g><circle cx="13" cy="13" r="3" fill="#ff7a2f"/></svg>`;
+function townPortal(locked) {
+  const tabs = ["Enroth", "Antagarich", "Jadame", "Chedian", "Cloudside", "Darkside"]
+    .map(t => `<div class="tab${t === "Cloudside" ? " sel" : ""}">${t}</div>`).join("");
+  const tip = locked
+    ? `<div class="tip"><b>Web of Worlds</b>The gate web is silent. Finish the campaign of Enroth, Antagarich or Jadame to wake it.</div>`
+    : `<div class="tip"><b>Web of Worlds</b>Travel between worlds through the Ancients' gates. One planet answers: Hesper.</div>`;
+  return `<div class="tp">${tip}<div class="tabs">${tabs}<div class="tab web${locked ? " locked" : ""}">${WEB_GLYPH}Web of Worlds</div></div>
+    <div class="rail">${locked ? "Web of Worlds (locked)" : "Open the Web of Worlds"}</div></div>`;
+}
+const NODES = {
+  home: [
+    { n: "Enroth", sub: "Enroth · Antagarich · Jadame", x: 230, y: 470, r: 26, c: "#ece6da" },
+    { n: "Xeen", sub: "Cloudside · Darkside", x: 120, y: 300, r: 18, c: "#d6cfc2" },
+    { n: "Chedian", sub: "", x: 150, y: 640, r: 18, c: "#d6cfc2" }
+  ],
+  hesper: { n: "Hesper", x: 520, y: 300, r: 40 },
+  signals: [
+    { n: "Signal II", x: 640, y: 560, r: 16 }, { n: "Signal III", x: 430, y: 120, r: 14 }, { n: "Signal IV", x: 700, y: 170, r: 12 }
+  ]
+};
+let chartSeq = 0;
+function chartSVG(state) {
+  const u = "c" + (++chartSeq);
+  const cleared = state === "cleared";
+  const selSignal = state === "signal";
+  const hc = cleared ? "#d9c27a" : "#ff5a2a";
+  let s = `<svg class="chart" viewBox="0 0 790 790" aria-hidden="true">`;
+  s += `<defs><radialGradient id="hg${u}"><stop offset="0" stop-color="${hc}" stop-opacity=".55"/><stop offset="1" stop-color="${hc}" stop-opacity="0"/></radialGradient>
+    <clipPath id="pc${u}"><circle cx="${NODES.hesper.x}" cy="${NODES.hesper.y}" r="${NODES.hesper.r}"/></clipPath></defs>`;
+  // web rings
+  s += `<g fill="none" stroke="#5b452a" stroke-opacity=".35"><circle cx="230" cy="470" r="200"/><circle cx="230" cy="470" r="380"/><circle cx="230" cy="470" r="560"/></g>`;
+  // threads between home worlds
+  s += `<g stroke="#8a6a3c" stroke-width="1.5" stroke-opacity=".7">`;
+  NODES.home.forEach(a => NODES.home.forEach(b => { if (a.n < b.n) s += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`; }));
+  s += `</g>`;
+  // thread to Hesper
+  s += `<line x1="230" y1="470" x2="${NODES.hesper.x}" y2="${NODES.hesper.y}" stroke="${cleared ? "#d9c27a" : "#ff8a3a"}" stroke-width="2.5" class="thread-live"/>`;
+  // threads to signals
+  NODES.signals.forEach((g, i) => {
+    const strong = cleared && i === 0;
+    s += `<line x1="${NODES.hesper.x}" y1="${NODES.hesper.y}" x2="${g.x}" y2="${g.y}" stroke="${strong ? "#c9a46a" : "#6b5a48"}" stroke-width="${strong ? 2 : 1.2}" stroke-dasharray="${strong ? "6 6" : "2 8"}"/>`;
+  });
+  // home nodes
+  NODES.home.forEach(h => {
+    s += `<circle cx="${h.x}" cy="${h.y}" r="${h.r + 10}" fill="none" stroke="#8a6a3c" stroke-opacity=".5"/>`;
+    s += `<circle cx="${h.x}" cy="${h.y}" r="${h.r}" fill="${h.c}" opacity=".9"/><circle cx="${h.x - h.r * .3}" cy="${h.y - h.r * .3}" r="${h.r * .55}" fill="#fff" opacity=".18"/>`;
+    s += `<text x="${h.x}" y="${h.y + h.r + 26}" text-anchor="middle" fill="#e8d6ae" font-size="22" font-family="Fondamento, serif">${h.n}</text>`;
+    if (h.sub) s += `<text x="${h.x}" y="${h.y + h.r + 46}" text-anchor="middle" fill="#9c8b72" font-size="15">${h.sub}</text>`;
+  });
+  // Hesper
+  const H = NODES.hesper;
+  s += `<circle cx="${H.x}" cy="${H.y}" r="${H.r + 34}" fill="url(#hg${u})" class="${cleared ? "" : "halo"}"/>`;
+  s += `<image href="art/o05_planet.webp" x="${H.x - H.r}" y="${H.y - H.r}" width="${H.r * 2}" height="${H.r * 2}" clip-path="url(#pc${u})" ${cleared ? 'style="filter:sepia(.9) saturate(.6) brightness(1.15)"' : ""}/>`;
+  if (!selSignal) s += `<circle cx="${H.x}" cy="${H.y}" r="${H.r + 8}" fill="none" stroke="#ffd28a" stroke-width="2"/><path d="M${H.x - H.r - 18} ${H.y}h-14M${H.x + H.r + 18} ${H.y}h14M${H.x} ${H.y - H.r - 18}v-14M${H.x} ${H.y + H.r + 18}v14" stroke="#ffd28a" stroke-width="2"/>`;
+  s += `<text x="${H.x}" y="${H.y + H.r + 56}" text-anchor="middle" fill="#ffd9a8" font-size="28" font-family="Fondamento, serif">Hesper</text>`;
+  // signals
+  NODES.signals.forEach((g, i) => {
+    const named = cleared && i === 0;
+    const sel = selSignal && i === 0;
+    s += `<circle cx="${g.x}" cy="${g.y}" r="${g.r}" fill="#1c1719" stroke="${named ? "#c9a46a" : "#4d4548"}" stroke-width="2"/>`;
+    s += `<text x="${g.x}" y="${g.y + 6}" text-anchor="middle" fill="${named ? "#c9a46a" : "#5d5458"}" font-size="${g.r}" font-family="Fondamento, serif">?</text>`;
+    if (sel) s += `<circle cx="${g.x}" cy="${g.y}" r="${g.r + 8}" fill="none" stroke="#ffd28a" stroke-width="2"/>`;
+    s += `<text x="${g.x}" y="${g.y + g.r + 24}" text-anchor="middle" fill="${named ? "#c9a46a" : "#6b625c"}" font-size="17">${named ? "Signal II · a frozen moon" : g.n}</text>`;
+  });
+  s += `</svg>`;
+  return s;
+}
+const PANEL = {
+  fresh: { status: ["INFESTED", "#ff6a3a"], threat: "★★★★", purge: 0, regions: "0 / 4", dungeons: "0 / 14", dirs: "0 / 18",
+    dest: [["Gate Mesa · Cinder Reach", "lit sel"], ["Creepmire beacon", "off"], ["Brimstone beacon", "off"], ["The Crown (shielded)", "off"]],
+    rail: "Travel to Hesper: the Gate Mesa, Cinder Reach" },
+  mid: { status: ["INFESTED", "#ff6a3a"], threat: "★★★★", purge: 46, regions: "2 / 4", dungeons: "7 / 14", dirs: "9 / 18",
+    dest: [["Gate Mesa · Cinder Reach", "lit"], ["Creepmire beacon", "lit sel"], ["Brimstone beacon", "off"], ["The Crown (shielded)", "off"]],
+    rail: "Travel to Hesper: the Creepmire beacon" },
+  cleared: { status: ["CLEANSED", "#d9c27a"], threat: "★★★★", purge: 100, regions: "4 / 4", dungeons: "14 / 14", dirs: "18 / 18",
+    dest: [["Gate Mesa · Cinder Reach", "lit sel"], ["Creepmire beacon", "lit"], ["Brimstone beacon", "lit"], ["Crown beacon", "lit"]],
+    rail: "Travel to Hesper: the Gate Mesa, Cinder Reach" }
+};
+function starMap(state) {
+  let panel;
+  if (state === "signal") {
+    panel = `<div class="pimg"><div class="q">?</div></div><div class="pname">Signal II</div><div class="pepi">A faint answer on the web</div>
+      <div class="badges"><span class="badge" style="color:#7d7470;border-color:#4d4548">UNREACHABLE</span></div>
+      <p class="msg">The signal is too faint to follow. Cleanse Hesper and the Lantern can trace it.</p>
+      <div class="btns"><div class="btn dim">Travel</div><div class="btn">Close</div></div>`;
+  } else {
+    const p = PANEL[state];
+    const cleared = state === "cleared";
+    panel = `<div class="pimg"><img src="art/o05_planet.webp" alt="" ${cleared ? 'style="filter:sepia(.9) saturate(.6) brightness(1.15)"' : ""}></div>
+      <div class="pname">Hesper</div><div class="pepi">${cleared ? "A dead hive world" : "A Kreegan hive world"}</div>
+      <div class="badges"><span class="badge" style="color:${p.status[1]};border-color:${p.status[1]}">${p.status[0]}</span><span class="badge" style="color:#d8b884;border-color:#5b452a">THREAT ${p.threat}</span></div>
+      <div class="meter${cleared ? " clean" : ""}"><div class="lab"><span>Purged</span><span>${p.purge}%</span></div><div class="bar"><i style="width:${Math.max(p.purge, 1)}%"></i></div></div>
+      <div class="kv"><span>Regions purged</span><span>${p.regions}</span><span>Dungeons cleared</span><span>${p.dungeons}</span><span>Directives</span><span>${p.dirs}</span></div>
+      <div class="dest"><div class="h">Beacons</div>${p.dest.map(([n, c]) => `<div class="${c.split(" ").map(x => x === "off" ? "off" : x).join(" ")}"><i></i>${n}</div>`).join("")}</div>
+      <div class="btns"><div class="btn">Travel</div><div class="btn">Close</div></div>`;
+  }
+  const rail = state === "signal" ? "Signal II: unreachable" : PANEL[state].rail;
+  return `<div class="sm"><canvas class="stars" width="1280" height="960"></canvas>${chartSVG(state)}
+    <div class="legend"><span><i style="background:#ece6da"></i>Known worlds (Town Portal)</span><span><i style="background:#ff5a2a"></i>Infested</span><span><i style="background:#d9c27a"></i>Cleansed</span><span><i style="background:#4d4548"></i>Signal</span></div>
+    <div class="panel">${panel}</div><div class="title">Web of Worlds</div><div class="rail">${rail}</div><div class="frame"></div></div>`;
+}
+function paintStars(root) {
+  const c = root.querySelector("canvas.stars"); if (!c) return;
+  const g = c.getContext("2d"); let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 520; i++) {
+    const x = rnd() * 1280, y = rnd() * 960, r = rnd() * 1.3 + .2, a = rnd() * .7 + .2;
+    g.fillStyle = `rgba(${230 + rnd() * 25 | 0},${200 + rnd() * 40 | 0},${180 + rnd() * 60 | 0},${a})`;
+    g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  }
+  const neb = g.createRadialGradient(560, 300, 10, 560, 300, 360);
+  neb.addColorStop(0, "rgba(140,30,24,.32)"); neb.addColorStop(1, "rgba(140,30,24,0)");
+  g.fillStyle = neb; g.fillRect(0, 0, 1280, 960);
+}
+const STATES = [
+  { id: "tp-locked", label: "Town Portal · locked", title: "Town Portal with the Web of Worlds tab locked",
+    note: "Before any campaign is finished. The seventh tab shows, greyed, so the player knows it exists. Hovering it says how to unlock it.", html: () => townPortal(true) },
+  { id: "tp-open", label: "Town Portal · unlocked", title: "Town Portal with the Web of Worlds tab awake",
+    note: "After the MM6, MM7 or MM8 ending. The tab glows ember-red. Clicking it replaces the continent page with the star chart.", html: () => townPortal(false) },
+  { id: "chart-fresh", label: "Star chart · first visit", title: "Star chart: Hesper selected, first visit",
+    note: "Known worlds sit at left on brass threads; Town Portal's own tabs cover them. Hesper pulses on a live thread. Only the Gate Mesa beacon is lit, so Travel lands the party on the mesa.", html: () => starMap("fresh") },
+  { id: "chart-mid", label: "Star chart · midway", title: "Star chart: Hesper about half purged",
+    note: "Two regions purged, their beacons lit and selectable. The purge meter and counters come from the Directives and the region pod counts.", html: () => starMap("mid") },
+  { id: "chart-cleared", label: "Star chart · cleansed", title: "Star chart: Hesper cleansed",
+    note: "The Hive Queen is dead. Hesper turns ash-gold and stops pulsing, every beacon stays lit, and Signal II resolves into a hint for the next planet.", html: () => starMap("cleared") },
+  { id: "chart-signal", label: "Star chart · locked signal", title: "Star chart: an unreachable signal selected",
+    note: "Selecting a signal shows what it takes to reach it. Travel is disabled.", html: () => starMap("signal") }
+];
+function showState(id, target) {
+  const st = STATES.find(s => s.id === id) || STATES[2];
+  target.innerHTML = st.html();
+  paintStars(target);
+  return st;
+}
+const mock = $("#mock"), fit = $("#mockfit");
+function fitMock() { const s = fit.clientWidth / 1280; mock.style.transform = `scale(${s})`; }
+new ResizeObserver(fitMock).observe(fit);
+let current = "chart-fresh";
+function selectState(id) {
+  current = id;
+  const st = showState(id, mock);
+  $("#mocknote").innerHTML = `<div class="state-title">${st.title}</div><p class="muted">${st.note}</p>`;
+  document.querySelectorAll("#mockbar button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
+  fitMock();
+}
+$("#mockbar").innerHTML = STATES.map(s => `<button type="button" data-id="${s.id}" aria-pressed="false">${s.label}</button>`).join("");
+$("#mockbar").addEventListener("click", e => { const b = e.target.closest("button"); if (b) selectState(b.dataset.id); });
+selectState(current);
+$("#captures").innerHTML = STATES.map(s => `<figure><img src="captures/${s.id}.webp" alt="Capture: ${esc(s.title)}" loading="lazy"><figcaption>${esc(s.title)} · <a href="captures/${s.id}.webp" target="_blank" rel="noopener">full size</a></figcaption></figure>`).join("");
+document.querySelectorAll("#captures img").forEach((im, i) => imgFallback(im, STATES[i].id));
+
+/* capture mode: #cap-<state> renders only the mockup at 1280x960 */
+if (location.hash.startsWith("#cap-")) {
+  document.body.classList.add("capture");
+  showState(location.hash.slice(5), $("#capmock"));
+}
+
+/* ---------- planet map ---------- */
+(function planetMap() {
+  const pos = {
+    creep: { x: 280, y: 30 }, crown: { x: 640, y: 30 }, cinder: { x: 280, y: 320 }, brim: { x: 640, y: 320 }
+  };
+  const W = 330, H = 260;
+  let s = `<svg viewBox="0 0 1000 610" role="img" aria-label="Schematic map of Hesper's four regions with their dungeons and routes">`;
+  s += `<rect width="1000" height="610" fill="#0a0708"/>`;
+  // routes between regions (drawn first, under the boxes)
+  s += `<g stroke="#d9ccb1" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M445 290 V320"/><path d="M610 450 H640"/></g>
+    <g stroke="#d9ccb1" stroke-width="4" fill="none" stroke-dasharray="6 7"><path d="M610 160 H640"/><path d="M805 290 V320"/></g>`;
+  REGIONS.forEach(r => {
+    const p = pos[r.id];
+    const edge = r.keys[0] === "#0b0809" ? "#7a1c18" : r.keys[0];
+    s += `<rect x="${p.x}" y="${p.y}" width="${W}" height="${H}" fill="${r.keys[1]}" stroke="${edge}" stroke-width="2"/>`;
+    s += `<text x="${p.x + 16}" y="${p.y + 34}" fill="#ebe1d1" font-size="24" font-family="Fondamento, serif">${r.name}</text>`;
+    s += `<text x="${p.x + 16}" y="${p.y + 56}" fill="#a6978a" font-size="13" font-family="IBM Plex Mono, monospace">${r.stem} · ${r.tier}</text>`;
+    r.dungeons.forEach((id, i) => {
+      const d = DUN_BY_ID[id];
+      const cy = p.y + 96 + i * 38, cx = p.x + 34;
+      const rr = d.size === "L" ? 12 : d.size === "M" ? 9 : 6;
+      const ward = ["d05", "d07", "d10"].includes(id);
+      s += `<a href="#${id}"><circle cx="${cx}" cy="${cy}" r="${rr}" fill="${ward ? "#ff4b3a" : "#ff9a4a"}" stroke="#0a0708" stroke-width="2"/>`;
+      s += `<text x="${cx + 22}" y="${cy + 5}" fill="#ebe1d1" font-size="16">${id.toUpperCase()} · ${d.name}${ward ? "  (Ward)" : ""}</text></a>`;
+    });
+  });
+  // Crown shield
+  s += `<rect x="646" y="36" width="${W - 12}" height="${H - 12}" fill="none" stroke="#ff4b3a" stroke-width="2" stroke-dasharray="8 6"/>`;
+  s += `<text x="${640 + W - 14}" y="${30 + H - 16}" text-anchor="end" fill="#ff7a5a" font-size="13" font-family="IBM Plex Mono, monospace">shielded until 3 wards fall</text>`;
+  // Gate Mesa in Cinder Reach
+  s += `<circle cx="${280 + W - 50}" cy="${320 + 110}" r="16" fill="none" stroke="#a9d6ff" stroke-width="3"/><circle cx="${280 + W - 50}" cy="${320 + 110}" r="6" fill="#a9d6ff"/>`;
+  s += `<text x="${280 + W - 50}" y="${320 + 148}" text-anchor="middle" fill="#a9d6ff" font-size="13" font-family="IBM Plex Mono, monospace">Gate Mesa</text>`;
+  // legend
+  s += `<g font-size="14" fill="#a6978a" font-family="IBM Plex Mono, monospace">
+    <text x="24" y="52" fill="#ebe1d1" font-family="Fondamento, serif" font-size="20">Key</text>
+    <circle cx="36" cy="84" r="6" fill="#ff9a4a"/><text x="58" y="89">small dungeon</text>
+    <circle cx="36" cy="114" r="9" fill="#ff9a4a"/><text x="58" y="119">medium</text>
+    <circle cx="36" cy="146" r="12" fill="#ff9a4a"/><text x="58" y="151">big</text>
+    <circle cx="36" cy="178" r="9" fill="#ff4b3a"/><text x="58" y="183">holds a Ward Heart</text>
+    <path d="M24 212 h26" stroke="#d9ccb1" stroke-width="4"/><text x="58" y="217">open route</text>
+    <path d="M24 242 h26" stroke="#d9ccb1" stroke-width="4" stroke-dasharray="6 7"/><text x="58" y="247">opens when the</text><text x="58" y="265">shield falls</text>
+    <text x="24" y="330" fill="#ebe1d1" font-family="Fondamento, serif" font-size="20">Order of play</text>
+    <text x="24" y="360">1 Cinder Reach</text><text x="24" y="384">2 Creepmire and</text><text x="24" y="402">  Brimstone Shelf,</text><text x="24" y="420">  either order</text>
+    <text x="24" y="446">3 The Crown</text><text x="24" y="470">4 The Descent</text></g>`;
+  s += `</svg>`;
+  $("#pmap").innerHTML = s;
+})();
+
+/* ---------- regions ---------- */
+$("#regionlist").innerHTML = REGIONS.map(r => `
+  <article class="region" id="r-${r.id}">
+    <div class="art"><img src="art/${r.img}.webp" alt="Concept painting of ${esc(r.name)}" loading="lazy"><div class="key">${r.keys.map(k => `<i style="background:${k}"></i>`).join("")}</div></div>
+    <div class="head"><div><div class="eyebrow">${r.stem}</div><h3>${r.name}</h3></div><div class="tier">${r.tier}</div></div>
+    <p class="read" style="font-size:18px">${r.pitch}</p>
+    <div class="cols">
+      <div><h4>Sky and weather</h4><p class="muted">${r.sky}</p><h4 style="margin-top:10px">Ground</h4><p class="muted">${r.ground}</p></div>
+      <div><h4>Landmarks</h4><ul>${r.land.map(x => `<li>${x}</li>`).join("")}</ul></div>
+      <div><h4>Encounters</h4><ul>${r.enc.map(x => `<li>${x}</li>`).join("")}</ul><h4 style="margin-top:10px">Monsters</h4><p class="muted">${r.mons}</p>
+        <h4 style="margin-top:10px">Dungeons</h4><div class="dlinks">${r.dungeons.map(id => `<a href="#${id}">${id.toUpperCase()} ${DUN_BY_ID[id].name}</a>`).join("")}</div></div>
+    </div>
+  </article>`).join("");
+
+/* ---------- dungeons ---------- */
+function renderDungeons(filter) {
+  $("#dgrid").innerHTML = DUNGEONS.filter(d => filter === "all" || d.size === filter).map(d => `
+    <article class="dcard" id="${d.id}">
+      <img src="art/${d.img}.webp" alt="Concept painting of ${esc(d.name)}" loading="lazy">
+      <div class="b">
+        <div class="t"><h3>${d.name}</h3><span class="mono muted">${d.id.toUpperCase()}</span></div>
+        <div class="meta"><span class="chip ${SIZE[d.size][1]}">${SIZE[d.size][0]}</span><span class="mono">${REGION_BY_ID[d.region].name} · hes_${d.id}.blv</span></div>
+        <p>${d.idea}</p>
+        <dl><dt>Boss</dt><dd>${d.fight}</dd><dt>Set piece</dt><dd class="muted">${d.set}</dd><dt>Reward</dt><dd>${d.reward}</dd></dl>
+      </div>
+    </article>`).join("");
+  document.querySelectorAll("#dgrid img").forEach(im => imgFallback(im, im.alt));
+}
+const FILTERS = [["all", "All 14"], ["S", "Small · 4"], ["M", "Medium · 8"], ["L", "Big · 2"]];
+$("#filters").innerHTML = FILTERS.map(([v, l]) => `<button type="button" data-f="${v}" aria-pressed="${v === "all"}">${l}</button>`).join("");
+$("#filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#filters button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  renderDungeons(b.dataset.f);
+});
+renderDungeons("all");
+
+/* ---------- bestiary, bosses ---------- */
+const VCLS = { keep: "c-keep", new: "c-new" };
+$("#beasts").innerHTML = BEASTS.map(b => `<div class="beast"><div class="t"><b>${b.n}</b><span class="chip ${b.t === "Retint" ? "c-retint" : VCLS[b.v]}">${b.t}</span></div><p class="muted">${b.p}</p><span class="src">${b.s}</span></div>`).join("");
+$("#bosstable").innerHTML = BOSSES.map(([n, where, model, how, drop]) => {
+  const w = DUN_BY_ID[where] ? `<a href="#${where}">${where.toUpperCase()} ${DUN_BY_ID[where].name}</a>` : "The Crown (outdoors)";
+  return `<tr><td><b>${n}</b></td><td>${w}</td><td class="muted">${model}</td><td>${how}</td><td>${drop}</td></tr>`;
+}).join("");
+
+/* ---------- directives ---------- */
+const FLOW = [
+  ["Arrive", "Gate Mesa", "Beachhead. Clearing the mesa lights the first beacon."],
+  ["Region I", "Cinder Reach", "Three small dungeons and Ward I in the Hall of Sins."],
+  ["Regions II and III", "Creepmire and Brimstone", "Either order. Ward II in the Ossuary, Ward III atop the Storm Spire."],
+  ["The Crown", "Shield falls", "Demon Gate, Forsaken Palace, then the Hive-Ship's reactor."],
+  ["Finale", "The Brood Throne", "The Hive Queen dies, the eclipse ends and the ash stops falling."]
+];
+$("#flow").innerHTML = FLOW.map(([e, b, p]) => `<div><span class="eyebrow">${e}</span><b>${b}</b><p class="muted" style="font-size:15px">${p}</p></div>`).join("");
+$("#dirtable").innerHTML = DIRECTIVES.map((d, i) => `<tr><td class="mono muted num">${i + 1}</td><td><b>${d[0]}</b></td><td>${d[1]}</td><td class="muted">${REGION_BY_ID[d[2]].name}</td><td class="mono">${d[3]}</td></tr>`).join("")
+  + `<tr><td colspan="5" style="padding-top:22px"><span class="eyebrow">Optional</span></td></tr>`
+  + OPTIONAL.map(d => `<tr><td class="mono muted">+</td><td><b>${d[0]}</b></td><td>${d[1]}</td><td class="muted">${REGION_BY_ID[d[2]].name}</td><td class="mono">${d[3]}</td></tr>`).join("");
+
+/* ---------- loot, arsenal, audit, build ---------- */
+$("#lootlist").innerHTML = LOOT.map(l => `<div class="beast"><div class="t"><b>${l.n}</b><span class="chip c-retint">${l.t}</span></div><p class="muted">${l.p}</p></div>`).join("");
+$("#encounters").innerHTML = ENCOUNTERS.map(e => `<div class="beast"><b>${e.n}</b><p class="muted">${e.p}</p><span class="src">${e.s}</span></div>`).join("");
+const ST = { exists: ["Exists", "c-exists"], check: ["Check", "c-check"], new: ["New", "c-new"] };
+$("#arsenaltable").innerHTML = ARSENAL.map(([f, u, st, n]) => `<tr><td><b>${f}</b></td><td>${u}${n ? `<div class="muted" style="font-size:14px">${n}</div>` : ""}</td><td><span class="chip ${ST[st][1]}">${ST[st][0]}</span></td></tr>`).join("");
+$("#audittable").innerHTML = AUDIT.map(([i, v, w]) => `<tr><td><b>${i}</b></td><td><span class="chip ${VERDICT[v][1]}">${VERDICT[v][0]}</span></td><td class="muted">${w}</td></tr>`).join("");
+$("#buildtable").innerHTML = BUILD.map(([a, b, c, d]) => `<tr><td><b>${a}</b></td><td>${b}</td><td class="muted">${c}</td><td>${d}</td></tr>`).join("");
+
+document.querySelectorAll("img").forEach(im => { if (!im.closest("#captures") && !im.closest("#dgrid")) imgFallback(im, im.alt); });
+</script>
