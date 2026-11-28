@@ -126,7 +126,10 @@ public:
 
     // With no actor under the crosshair, a standing destructible there (a face, BModel or prop a party blow or
     // missile damages) takes the attack instead of the nearest hostile, unless that hostile is within blow reach.
-    static bool crosshairDestructibleOverridesFallback(bool crosshairOnStandingDestructible, float fallbackDistance);
+    // A standing destructible under the crosshair wins over the fallback hostile when that one is out of blow reach,
+    // or when a ward holds it (a blow would do nothing: aiming at a Ward Heart beside its boss hits the Heart).
+    static bool crosshairDestructibleOverridesFallback(bool crosshairOnStandingDestructible, float fallbackDistance,
+        bool fallbackWarded = false);
     // Whether a party attack made now meets an actor in blow reach, as executePartyAttack picks its target (the usable
     // actor under the crosshair, else the nearest hostile the fallback finds): a solo dragon rakes it, or breathes.
     static bool partyAttackTargetInMeleeReach(IGameplayWorldRuntime &world, const GameplayPartyAttackFrameInput &input,

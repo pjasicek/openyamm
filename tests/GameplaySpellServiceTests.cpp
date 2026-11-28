@@ -1076,6 +1076,9 @@ TEST_CASE("a crosshair destructible wins over a fallback hostile out of blow rea
     CHECK(GameplayActionController::crosshairDestructibleOverridesFallback(true, 3000.0f));
     CHECK_FALSE(GameplayActionController::crosshairDestructibleOverridesFallback(true, 200.0f));
     CHECK_FALSE(GameplayActionController::crosshairDestructibleOverridesFallback(false, 3000.0f));
+    // A warded fallback (a Ward boss beside its Heart) never takes the blow meant for the crosshair's destructible.
+    CHECK(GameplayActionController::crosshairDestructibleOverridesFallback(true, 200.0f, true));
+    CHECK_FALSE(GameplayActionController::crosshairDestructibleOverridesFallback(false, 200.0f, true));
 }
 
 TEST_CASE("a bow shot with no actor under the crosshair flies at a standing destructible there")

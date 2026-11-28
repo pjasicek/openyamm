@@ -303,6 +303,13 @@ struct IndoorDestructible
     std::array<float, 3> center = {};
     uint16_t destroyedEvent = 0;
     uint16_t damagedEvent = 0;          // runs on the first damage (MM9's DamageTrigger)
+    // Right-click inspect (`title`, `description`): a name, a line of text and its hit points; empty title: none.
+    std::string title;
+    std::string description;
+    // `ward_link`: while it stands it holds up the ward of the living actors of this group (a Ward Heart and its
+    // boss), drawn as the beam effect from its centre to each; their inspect panels say "Warded by <title>". 0: none.
+    uint32_t wardGroup = 0;
+    std::string wardBeam;
 };
 
 // Scene `pulsing_lights` (devdocs/INDOOR_PULSING_LIGHTS.md): MM9's GlowingLight, a dynamic point light

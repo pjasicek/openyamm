@@ -1233,7 +1233,9 @@ AttackOrderFacts attackOrderFacts(
         if (facts.target
             && GameplayActionController::crosshairDestructibleOverridesFallback(
                 facts.bModelTargetHit || facts.entityTargetHit,
-                actorDistanceFromParty(*facts.target, config.partyPosition)))
+                actorDistanceFromParty(*facts.target, config.partyPosition),
+                config.pWorldRuntime != nullptr
+                    && !config.pWorldRuntime->actorWardSourceNames(facts.target->actorIndex).empty()))
         {
             facts.target.reset();
         }
@@ -1577,9 +1579,10 @@ GameplayActionController::AttackActionDecision GameplayActionController::updateA
 
 bool GameplayActionController::crosshairDestructibleOverridesFallback(
     bool crosshairOnStandingDestructible,
-    float fallbackDistance)
+    float fallbackDistance,
+    bool fallbackWarded)
 {
-    return crosshairOnStandingDestructible && fallbackDistance > CharacterMeleeAttackDistance;
+    return crosshairOnStandingDestructible && (fallbackWarded || fallbackDistance > CharacterMeleeAttackDistance);
 }
 
 // One press for the active combatant: a hireling's attack, or a member's battle orders and weapon.

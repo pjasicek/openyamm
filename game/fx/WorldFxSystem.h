@@ -16,6 +16,7 @@
 #include "game/fx/WaterRippleRuntime.h"
 #include "game/fx/import/EffectResourceLibrary.h"
 #include "game/gameplay/ActorModelPresentation.h"
+#include "game/gameplay/GameplayWardLink.h"
 #include "game/render/ShieldDomeRenderer.h"
 #include "game/render/lighting/RenderLight.h"
 
@@ -180,6 +181,13 @@ public:
     // Scripted beams (EventRuntimeState::beamRequests, beamStops): starts and ends them, keeps a party beam on the
     // party and ends each after its seconds.
     void syncBeams(IGameplayWorldRuntime &world, float deltaSeconds);
+    // Ward links (IGameplayWorldRuntime::wardLinks): a beam from each ward source to each actor it wards while the
+    // pair holds; it drains away when the source breaks or dies. Nothing on a map without one.
+    void syncWardLinks(const IGameplayWorldRuntime &world);
+    size_t activeWardLinkCount() const
+    {
+        return m_wardLinks.size();
+    }
     // Scripted effects carried on actors (EventRuntimeState::actorEffectRequests, evt.SpawnActorEffect and
     // evt.StopActorEffect): starts and stops them and ends each after its seconds; syncProjectileFx keeps them on their
     // sockets.
@@ -771,6 +779,15 @@ private:
         float remainingSeconds = 0.0f;
     };
     std::vector<ActiveBeam> m_beams;
+    struct ActiveWardLink
+    {
+        uint64_t key = 0;
+        std::string effectId;
+        EffectHandle handle;
+        bool wanted = false;
+    };
+    std::vector<ActiveWardLink> m_wardLinks;
+    std::vector<GameplayWardLink> m_wardLinkScratch;
     struct CorpseSatchel
     {
         uint32_t actorId = 0;

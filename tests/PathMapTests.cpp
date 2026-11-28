@@ -148,6 +148,49 @@ TEST_CASE("path map walking climbs a stair whose treads are shorter than the bod
     CHECK_FALSE(ledge.traceWalkSegment({-300.0f, 0.0f, 0.0f}, {450.0f, 0.0f, 96.0f}, object));
 }
 
+TEST_CASE("path map upper body probe climbs the risers the feet climb on a steep stair")
+{
+    // D07's Pelvis Lake flights (2026-11-27): eight 32 risers on 31 treads up to a ledge at 256. A Gloamer (r 50,
+    // h 140) has its upper sphere's bottom 40 over its feet: before, that probe met the riser two or three treads
+    // ahead and the plan stopped at the first step, while the movement climbed it.
+    std::vector<OpenYAMM::Game::PathFacet> facets = {makeFloor(-400.0f, 0.0f, -300.0f, 300.0f, 0.0f)};
+    for (int step = 0; step < 8; ++step)
+    {
+        const float x = float(step) * 31.0f;
+        const float top = float(step + 1) * 32.0f;
+        facets.push_back(makeWall(x, -300.0f, 300.0f, top - 32.0f, top));
+        facets.push_back(makeFloor(x, step == 7 ? 700.0f : x + 31.0f, -300.0f, 300.0f, top));
+    }
+    PathMap map;
+    map.setFacets(facets);
+    for (const std::array<float, 2> body : {std::array<float, 2>{50.0f, 140.0f}, {62.0f, 175.0f}, {72.0f, 201.0f},
+             {44.0f, 140.0f}})
+    {
+        CAPTURE(body[0]);
+        CAPTURE(body[1]);
+        PathObject object = {};
+        object.radius = body[0];
+        object.height = body[1];
+        object.stepHeight = 40.0f;
+        object.dropHeight = 512.0f;
+        object.riserHeight = 80.0f;
+        CHECK(map.traceWalkSegment({-300.0f, 0.0f, 0.0f}, {550.0f, 0.0f, 256.0f}, object));
+        CHECK(map.traceWalkSegment({550.0f, 0.0f, 256.0f}, {-300.0f, 0.0f, 0.0f}, object));
+    }
+
+    // A wall of 96 still stops the upper probe as it stops the feet.
+    PathMap ledge;
+    ledge.setFacets({makeFloor(-400.0f, 0.0f, -300.0f, 300.0f, 0.0f), makeWall(0.0f, -300.0f, 300.0f, 0.0f, 96.0f),
+        makeFloor(0.0f, 600.0f, -300.0f, 300.0f, 96.0f)});
+    PathObject gloamer = {};
+    gloamer.radius = 50.0f;
+    gloamer.height = 140.0f;
+    gloamer.stepHeight = 40.0f;
+    gloamer.dropHeight = 512.0f;
+    gloamer.riserHeight = 80.0f;
+    CHECK_FALSE(ledge.traceWalkSegment({-300.0f, 0.0f, 0.0f}, {450.0f, 0.0f, 96.0f}, gloamer));
+}
+
 TEST_CASE("path map walking checks full height beneath ceilings")
 {
     PathFacet ceiling = makeFloor(50.0f, 200.0f, -100.0f, 100.0f, 120.0f);

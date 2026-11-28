@@ -13947,6 +13947,7 @@ bool GameApplication::presentWorldFrame(
     worldFx.syncCorpseSatchels(worldRuntime, worldDeltaSeconds);
     worldFx.syncShieldDomes(worldRuntime, worldDeltaSeconds);
     worldFx.syncBeams(worldRuntime, worldDeltaSeconds);
+    worldFx.syncWardLinks(worldRuntime);
     worldFx.syncScriptedActorEffects(worldRuntime, worldDeltaSeconds);
     if (EventRuntimeState *pEvents = worldRuntime.eventRuntimeState())
     {

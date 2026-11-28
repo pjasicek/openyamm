@@ -7447,9 +7447,19 @@ GameplayActorShieldHit OutdoorWorldRuntime::applyActorShieldHit(
     const ShieldHitModifiers &shieldModifiers)
 {
     // An actor script's self:setInvulnerable: nothing reaches it, shield included (an MM9 script's physical
-    // immunity: no physical hit).
+    // immunity: no physical hit). A raised shield (a Ward boss's) still ripples where the hit meets it.
     if (m_actorBehaviors.invulnerable(actorIndex, shieldTier))
     {
+
+        if (m_actorShields.active() && actorIndex < m_mapActors.size())
+        {
+            const MapActorState &actor = m_mapActors[actorIndex];
+            const std::array<float, 3> impact = actorShieldImpactPoint({actor.preciseX, actor.preciseY,
+                actor.preciseZ}, float(actor.radius), float(actor.height), {sourceX, sourceY, sourceZ});
+            // Only a picture: the hit stays refused (no damage, no effects of the blow).
+            m_actorShields.rippleRaised(actorIndex, &impact);
+        }
+
         return GameplayActorShieldHit{.bodyDamage = 0};
     }
 

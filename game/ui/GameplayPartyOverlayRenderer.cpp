@@ -8501,10 +8501,13 @@ void GameplayPartyOverlayRenderer::renderReadableScrollOverlay(GameplayScreenRun
     }
 }
 
-void GameplayPartyOverlayRenderer::renderBuffInspectOverlay(GameplayScreenRuntime &context, int width, int height)
+namespace
 {
-    const GameplayUiController::BuffInspectOverlayState &overlay = context.buffInspectOverlayReadOnly();
-
+// The buff inspect popup's frame, title and wrapped body; with a meter (a world object's hit points), a health bar
+// under the body.
+void renderTitledInspectPopup(GameplayScreenRuntime &context, int width, int height,
+    const GameplayUiController::BuffInspectOverlayState &overlay, std::optional<float> meterFraction)
+{
     if (!overlay.active
         || !context.hasHudRenderResources()
         || width <= 0
@@ -8553,10 +8556,13 @@ void GameplayPartyOverlayRenderer::renderBuffInspectOverlay(GameplayScreenRuntim
             : std::vector<std::string>{overlay.body};
     const float bodyHeight = bodyLines.empty() ? bodyLineHeight : bodyLineHeight * static_cast<float>(bodyLines.size());
     static constexpr float BuffInspectBottomPadding = 14.0f;
+    static constexpr float MeterGap = 6.0f;
+    static constexpr float MeterHeight = 10.0f;
+    const float meterSpace = meterFraction ? (MeterGap + MeterHeight) * popupScale : 0.0f;
     const float rootWidth = provisionalRoot.width;
     const float rootHeight = std::max(
         provisionalRoot.height,
-        bodyRectForSizing.y + bodyHeight + BuffInspectBottomPadding * popupScale);
+        bodyRectForSizing.y + bodyHeight + meterSpace + BuffInspectBottomPadding * popupScale);
     const float popupGap = 10.0f * popupScale;
     float rootX = overlay.sourceX + overlay.sourceWidth + popupGap;
 
@@ -8701,6 +8707,46 @@ void GameplayPartyOverlayRenderer::renderBuffInspectOverlay(GameplayScreenRuntim
         context.renderHudFontLayer(*pBodyFont, coloredMainLayer, line, textX, textY, popupScale);
         textY += bodyLineHeight;
     }
+
+    if (!meterFraction)
+    {
+        return;
+    }
+
+    // The bar: a bronze rim, a dark trough and the health gradient for what is left.
+    const auto submitSolidQuad = [&context](float x, float y, float quadWidth, float quadHeight, uint32_t abgr)
+    {
+        const std::optional<GameplayScreenRuntime::HudTextureHandle> solidTexture =
+            context.gameplayUiRuntime().ensureSolidHudTextureLoaded("__inspect_meter_" + std::to_string(abgr), abgr);
+
+        if (solidTexture && quadWidth > 0.0f && quadHeight > 0.0f)
+        {
+            context.submitHudTexturedQuad(*solidTexture, x, y, quadWidth, quadHeight);
+        }
+    };
+    const float inset = std::max(1.0f, std::round(popupScale));
+    const float meterX = textX;
+    const float meterY = std::round(textY + MeterGap * popupScale);
+    const float meterWidth = std::round(bodyWidthScaled);
+    const float meterHeight = std::round(MeterHeight * popupScale);
+    const float fraction = std::clamp(*meterFraction, 0.0f, 1.0f);
+    submitSolidQuad(meterX - inset, meterY - inset, meterWidth + 2 * inset, meterHeight + 2 * inset,
+        makeAbgrColor(107, 90, 62, 255));
+    submitSolidQuad(meterX, meterY, meterWidth, meterHeight, makeAbgrColor(20, 14, 12, 240));
+    const std::optional<GameplayScreenRuntime::HudTextureHandle> fill = GameplayUiSkin::healthMeterTexture(context,
+        fraction);
+
+    if (fill && fraction > 0.0f)
+    {
+        context.submitHudTexturedQuad(*fill, meterX, meterY, std::max(1.0f, std::round(meterWidth * fraction)),
+            meterHeight);
+    }
+}
+}
+
+void GameplayPartyOverlayRenderer::renderBuffInspectOverlay(GameplayScreenRuntime &context, int width, int height)
+{
+    renderTitledInspectPopup(context, width, height, context.buffInspectOverlayReadOnly(), std::nullopt);
 }
 
 void GameplayPartyOverlayRenderer::renderCharacterDetailOverlay(GameplayScreenRuntime &context, int width, int height)
@@ -11790,6 +11836,27 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
     const uint32_t animationTicks = context.gameplayUiRuntime().actorInspectAnimationTicks(
         actorInspect.active && pWorldRuntime != nullptr, currentAnimationTicks());
 
+    if (actorInspect.active && actorInspect.worldObject)
+    {
+        // A map object (a Ward Heart): its name, its text and its hit points as a bar.
+        GameplayUiController::BuffInspectOverlayState popup;
+        popup.active = true;
+        popup.title = actorInspect.objectTitle;
+        popup.body = actorInspect.objectDescription.empty()
+            ? Engine::tr("Hit points: {hp} / {max}", {{"hp", std::to_string(actorInspect.objectHp)},
+                {"max", std::to_string(actorInspect.objectMaxHp)}})
+            : Engine::tr("{text}\nHit points: {hp} / {max}", {{"text", actorInspect.objectDescription},
+                {"hp", std::to_string(actorInspect.objectHp)}, {"max", std::to_string(actorInspect.objectMaxHp)}});
+        popup.sourceX = actorInspect.sourceX;
+        popup.sourceY = actorInspect.sourceY;
+        popup.sourceWidth = actorInspect.sourceWidth;
+        popup.sourceHeight = actorInspect.sourceHeight;
+        renderTitledInspectPopup(context, width, height, popup, actorInspect.objectMaxHp > 0
+                ? std::optional<float>(float(actorInspect.objectHp) / float(actorInspect.objectMaxHp))
+                : std::nullopt);
+        return;
+    }
+
     if (!actorInspect.active
         || pWorldRuntime == nullptr
         || pMonsterTable == nullptr
@@ -12073,6 +12140,51 @@ void GameplayPartyOverlayRenderer::renderActorInspectOverlay(GameplayScreenRunti
         if (!rulesNumbers)
         {
             effectRows = {activeEffects.empty() ? Engine::tr("None") : joinNonEmptyTexts(activeEffects)};
+        }
+    }
+
+    // What holds its ward up (a Ward Heart, the Throne Conduits) shows whatever the party knows of the monster: a
+    // Ward boss must read as one.
+    if (!actorState.isDead)
+    {
+        std::vector<std::pair<std::string, int>> wardSources;
+
+        for (const std::string &name : pWorldRuntime->actorWardSourceNames(actorInspect.runtimeActorIndex))
+        {
+            const std::string shown = localizedActorName(name);
+            const auto known = std::find_if(wardSources.begin(), wardSources.end(),
+                [&shown](const std::pair<std::string, int> &source) { return source.first == shown; });
+
+            if (known != wardSources.end())
+            {
+                ++known->second;
+            }
+            else
+            {
+                wardSources.emplace_back(shown, 1);
+            }
+        }
+
+        std::vector<std::string> sourceTexts;
+
+        for (const auto &[name, count] : wardSources)
+        {
+            sourceTexts.push_back(count > 1
+                ? Engine::tr("{source} ({count})", {{"source", name}, {"count", std::to_string(count)}}) : name);
+        }
+
+        if (!sourceTexts.empty())
+        {
+            const std::string wardedBy = Engine::tr("Warded by {sources}", {{"sources", joinNonEmptyTexts(sourceTexts)}});
+
+            if (effectRows.size() == 1 && (effectRows[0] == unknownValueText || effectRows[0] == Engine::tr("None")))
+            {
+                effectRows[0] = wardedBy;
+            }
+            else
+            {
+                effectRows.push_back(wardedBy);
+            }
         }
     }
 

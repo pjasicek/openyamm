@@ -236,17 +236,85 @@ bool GameplayActorShields::allied(const Entry &linker, const Entry &other) const
             || m_pRelations->getRelationBetweenMonsters(linker.monsterId, other.monsterId) <= 0);
 }
 
+bool GameplayActorShields::inReach(const Entry &linker, const Entry &other)
+{
+    const float deltaX = other.center[0] - linker.center[0];
+    const float deltaY = other.center[1] - linker.center[1];
+    const float deltaZ = other.center[2] - linker.center[2];
+    const float radius = linker.pProfile->linkRadius;
+    return deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ <= radius * radius;
+}
+
+bool GameplayActorShields::holdsUp(const Entry &linker, const Entry &other) const
+{
+    return linker.used && linker.alive && linker.suppliesLink && &linker != &other && other.used && other.alive
+        && other.pProfile != nullptr && other.pProfile->requiresLink && other.current > 0.0f
+        && other.suspendedSeconds == 0.0f && allied(linker, other) && inReach(linker, other);
+}
+
+void GameplayActorShields::appendWardLinks(std::vector<GameplayWardLink> &links) const
+{
+    if (!active() || !m_pTable->hasLinkBeams())
+    {
+        return;
+    }
+    for (size_t linkerIndex = 0; linkerIndex < m_entries.size(); ++linkerIndex)
+    {
+        const Entry &linker = m_entries[linkerIndex];
+        if (!linker.used || !linker.alive || !linker.suppliesLink || linker.pProfile->linkBeam.empty())
+        {
+            continue;
+        }
+        for (size_t otherIndex = 0; otherIndex < m_entries.size(); ++otherIndex)
+        {
+            if (holdsUp(linker, m_entries[otherIndex]))
+            {
+                links.push_back({(uint64_t(linkerIndex) << 32) | uint64_t(otherIndex), linker.pProfile->linkBeam,
+                    linker.center, m_entries[otherIndex].center});
+            }
+        }
+    }
+}
+
+void GameplayActorShields::wardSources(size_t actorIndex, std::vector<size_t> &sources) const
+{
+    sources.clear();
+    if (!active() || actorIndex >= m_entries.size())
+    {
+        return;
+    }
+    for (size_t linkerIndex = 0; linkerIndex < m_entries.size(); ++linkerIndex)
+    {
+        if (holdsUp(m_entries[linkerIndex], m_entries[actorIndex]))
+        {
+            sources.push_back(linkerIndex);
+        }
+    }
+}
+
+bool GameplayActorShields::rippleRaised(size_t actorIndex, const std::array<float, 3> *pImpactPoint)
+{
+    if (!active() || actorIndex >= m_entries.size())
+    {
+        return false;
+    }
+    Entry &entry = m_entries[actorIndex];
+    if (!entry.used || !entry.alive || entry.pProfile == nullptr || entry.current <= 0.0f)
+    {
+        return false;
+    }
+    const std::array<float, 3> impact = pImpactPoint != nullptr ? *pImpactPoint : entry.center;
+    addRipple(entry, impact);
+    if (const ShieldGradeDefinition *pGrade = m_pTable->grade(*entry.pProfile))
+    {
+        queueSound(pGrade->hitSound, impact);
+    }
+    return true;
+}
+
 void GameplayActorShields::updateLinks()
 {
     m_regenMultipliers.assign(m_entries.size(), -1.0f);
-    const auto inReach = [](const Entry &linker, const Entry &other)
-    {
-        const float deltaX = other.center[0] - linker.center[0];
-        const float deltaY = other.center[1] - linker.center[1];
-        const float deltaZ = other.center[2] - linker.center[2];
-        const float radius = linker.pProfile->linkRadius;
-        return deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ <= radius * radius;
-    };
     for (const Entry &linker : m_entries)
     {
         if (!linker.alive || !linker.suppliesLink)

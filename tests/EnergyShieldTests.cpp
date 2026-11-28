@@ -882,3 +882,115 @@ monsters:
   10049: {shield: 900, shield_fraction: 0, grade: Ward}
 )", "hesper", 10000, 10999, error));
 }
+
+TEST_CASE("ward links: a beam from each living emitter to the raised requires_link shields it holds up")
+{
+    MonsterShieldTable table;
+    std::string error;
+    REQUIRE_MESSAGE(table.loadWorldYaml(R"(schema: openyamm.shields.v1
+grades:
+  Ward:
+    rates: {physical: 0.0, classic_blaster: 0.0, kreegan_energy: 0.0, spell: 0.0}
+monsters:
+  10184: {shield: 2000, grade: Ward, requires_link: true}
+  10201:
+    link: {radius: 6000, regen_multiplier: 2, drop_on_death: true, beam: openyamm:fx/ward_link}
+  10030:
+    link: {radius: 2560, regen_multiplier: 2}
+  10010: {shield: 500, grade: Ward}
+)", "hesper", 10000, 10999, error), error);
+    CHECK(table.hasLinkBeams());
+    CHECK(table.find(10201)->linkBeam == "openyamm:fx/ward_link");
+    CHECK(table.find(10030)->linkBeam.empty());
+
+    GameplayActorShields shields;
+    shields.bind(&table);
+    // The Hierarch, two Throne Conduits, an Overseer-like link without a beam, a Ward without a link.
+    std::array<GameplayActorShields::ActorFacts, 5> actors = {{
+        {10184, true, {0, 0, 100}, true},
+        {10201, true, {3000, 0, 200}, true},
+        {10201, true, {-3000, 0, 200}, true},
+        {10030, true, {100, 0, 0}, true},
+        {10010, true, {50, 0, 0}, true}}};
+    const auto step = [&](float seconds)
+    {
+        shields.update(seconds, actors.size(), [&](size_t index) { return actors[index]; });
+    };
+    step(0.1f);
+    std::vector<GameplayWardLink> links;
+    shields.appendWardLinks(links);
+    REQUIRE(links.size() == 2);
+    CHECK(links[0].key == ((uint64_t(1) << 32) | 0));
+    CHECK(links[0].effectId == "openyamm:fx/ward_link");
+    CHECK(links[0].from[0] == 3000.0f);
+    CHECK(links[0].to[2] == 100.0f);
+    // Every living link in reach holds it up, the one without a beam too; a Ward without requires_link has none.
+    std::vector<size_t> sources;
+    shields.wardSources(0, sources);
+    CHECK(sources == std::vector<size_t>{1, 2, 3});
+    shields.wardSources(4, sources);
+    CHECK(sources.empty());
+
+    // A conduit dies: its death pulse breaks the ward (no beam while it is down); the other conduit raises it again
+    // after the delay, and only its beam is drawn.
+    actors[1].alive = false;
+    step(0.1f);
+    links.clear();
+    shields.appendWardLinks(links);
+    CHECK(links.empty());
+    step(5.0f);
+    step(2.5f);
+    links.clear();
+    shields.appendWardLinks(links);
+    REQUIRE(links.size() == 1);
+    CHECK(links[0].key == ((uint64_t(2) << 32) | 0));
+
+    // The last links die: the ward drops and no beam is left.
+    actors[2].alive = false;
+    actors[3].alive = false;
+    step(0.1f);
+    links.clear();
+    shields.appendWardLinks(links);
+    CHECK(links.empty());
+    shields.wardSources(0, sources);
+    CHECK(sources.empty());
+}
+
+TEST_CASE("a hit an invulnerable actor ignores ripples its raised shield and leaves the points alone")
+{
+    MonsterShieldTable table;
+    std::string error;
+    REQUIRE_MESSAGE(table.loadWorldYaml(R"(schema: openyamm.shields.v1
+sounds:
+  ward_hit: {}
+grades:
+  Ward:
+    rates: {physical: 0.0, classic_blaster: 0.0, kreegan_energy: 0.0, spell: 0.0}
+    hit_sound: ward_hit
+monsters:
+  10149: {shield: 900, grade: Ward}
+)", "hesper", 10000, 10999, error), error);
+    CHECK_FALSE(table.hasLinkBeams());
+    GameplayActorShields shields;
+    shields.bind(&table);
+    std::array<GameplayActorShields::ActorFacts, 2> actors = {{{10149, true, {0, 0, 100}, true}, {10000, true}}};
+    shields.update(0.1f, actors.size(), [&](size_t index) { return actors[index]; });
+    std::vector<GameplayWardLink> links;
+    shields.appendWardLinks(links);
+    CHECK(links.empty());
+
+    GameplayActorShieldView before;
+    shields.view(0, before);
+    const std::array<float, 3> impact = {40, 0, 120};
+    CHECK(shields.rippleRaised(0, &impact));
+    GameplayActorShieldView after;
+    shields.view(0, after);
+    CHECK(after.hitSerial == before.hitSerial + 1);
+    CHECK(shields.shieldPoints(0) == 900.0f);
+    CHECK(shields.drainSounds().size() == 1);
+    CHECK_FALSE(shields.rippleRaised(1));
+
+    // Once its event suspends the shield (the Ward Heart broke), nothing ripples.
+    REQUIRE(shields.suspend(0, 10149, -1.0f));
+    CHECK_FALSE(shields.rippleRaised(0, &impact));
+}

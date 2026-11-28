@@ -1484,7 +1484,8 @@ bool parseWaterVolumesNode(const YAML::Node &node, std::vector<IndoorWaterVolume
 }
 
 // `destructibles`: a sequence of {id, name, cog, decoration_cog, hp, damage_enabled, trigger_destroy_only, unbreakable,
-// sound, effect, effect_scale, center, destroyed_event, damaged_event} (devdocs/INDOOR_DESTRUCTIBLES.md), sorted by id.
+// sound, effect, effect_scale, center, destroyed_event, damaged_event, title, description, ward_link: {group, beam}}
+// (devdocs/INDOOR_DESTRUCTIBLES.md), sorted by id.
 bool parseDestructiblesNode(
     const YAML::Node &node,
     std::vector<IndoorDestructible> &destructibles,
@@ -1513,7 +1514,8 @@ bool parseDestructiblesNode(
             if (key != "id" && key != "name" && key != "cog" && key != "decoration_cog" && key != "hp"
                 && key != "damage_enabled" && key != "trigger_destroy_only" && key != "unbreakable" && key != "sound"
                 && key != "effect"
-                && key != "effect_scale" && key != "center" && key != "destroyed_event" && key != "damaged_event")
+                && key != "effect_scale" && key != "center" && key != "destroyed_event" && key != "damaged_event"
+                && key != "title" && key != "description" && key != "ward_link")
             {
                 errorMessage = "a destructibles entry has an unknown key " + key;
                 return false;
@@ -1534,10 +1536,27 @@ bool parseDestructiblesNode(
             || !readScalarNode(entryNode, "effect", destructible.effect, errorMessage, false)
             || !readScalarNode(entryNode, "effect_scale", destructible.effectScale, errorMessage, false)
             || !readScalarNode(entryNode, "destroyed_event", destructible.destroyedEvent, errorMessage, false)
-            || !readScalarNode(entryNode, "damaged_event", destructible.damagedEvent, errorMessage, false))
+            || !readScalarNode(entryNode, "damaged_event", destructible.damagedEvent, errorMessage, false)
+            || !readScalarNode(entryNode, "title", destructible.title, errorMessage, false)
+            || !readScalarNode(entryNode, "description", destructible.description, errorMessage, false))
         {
             errorMessage = "destructible: " + errorMessage;
             return false;
+        }
+
+        if (const YAML::Node wardNode = entryNode["ward_link"])
+        {
+            destructible.wardBeam = "openyamm:fx/ward_link";
+
+            if (!wardNode.IsMap()
+                || !readScalarNode(wardNode, "group", destructible.wardGroup, errorMessage)
+                || !readScalarNode(wardNode, "beam", destructible.wardBeam, errorMessage, false)
+                || destructible.wardGroup == 0)
+            {
+                errorMessage = "destructible " + std::to_string(destructible.id)
+                    + " ward_link needs a group above 0 (and an optional beam): " + errorMessage;
+                return false;
+            }
         }
 
         if (const YAML::Node centerNode = entryNode["center"];

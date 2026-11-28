@@ -400,6 +400,15 @@ struct GameplayActorInspectState
     ActorRulesetFacts rulesetFacts;
 };
 
+// A map object a right-click inspects (a destructible with a title: a Ward Heart): what it is and how much is left.
+struct GameplayWorldObjectInspectState
+{
+    std::string title;
+    std::string description;
+    int currentHp = 0;
+    int maxHp = 0;
+};
+
 struct GameplayActorSpellEffectState
 {
     float slowRemainingSeconds = 0.0f;
@@ -1820,6 +1829,50 @@ public:
     virtual bool isPartyAttackMeleeEntityTarget(size_t entityIndex) const
     {
         (void)entityIndex;
+        return false;
+    }
+    // The ward links to draw this frame (WorldFxSystem::syncWardLinks): the actors' shield links that draw a beam, and
+    // a world's own ward sources (an indoor map's destructibles with a ward_link).
+    virtual void wardLinks(std::vector<GameplayWardLink> &links) const
+    {
+        links.clear();
+
+        if (const GameplayActorShields *pShields = actorShields())
+        {
+            pShields->appendWardLinks(links);
+        }
+    }
+    // What holds the actor's ward up, by name, for its inspect panel ("Warded by ..."); empty when nothing does.
+    virtual std::vector<std::string> actorWardSourceNames(size_t actorIndex) const
+    {
+        std::vector<std::string> names;
+        const GameplayActorShields *pShields = actorShields();
+
+        if (pShields == nullptr)
+        {
+            return names;
+        }
+
+        std::vector<size_t> sources;
+        pShields->wardSources(actorIndex, sources);
+
+        for (const size_t source : sources)
+        {
+            GameplayActorInspectState sourceState = {};
+
+            if (actorInspectState(source, 0, sourceState) && !sourceState.displayName.empty())
+            {
+                names.push_back(sourceState.displayName);
+            }
+        }
+
+        return names;
+    }
+    // A right-click on a world hit: the inspect facts of the map object there (a standing destructible with a title).
+    virtual bool worldObjectInspectState(const GameplayWorldHit &hit, GameplayWorldObjectInspectState &state) const
+    {
+        (void)hit;
+        (void)state;
         return false;
     }
     virtual void applyPartyAttackMeleeEffects(

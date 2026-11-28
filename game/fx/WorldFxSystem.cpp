@@ -608,6 +608,7 @@ void WorldFxSystem::reset()
     m_waterRipples = {};
     m_namedEffects.clear();
     m_beams.clear();
+    m_wardLinks.clear();
     m_scriptedActorEffects.clear();
     processNamedEffectAudio();
     for (const auto &[key, instanceId] : m_namedSoundInstances)
@@ -2698,6 +2699,69 @@ void WorldFxSystem::syncBeams(IGameplayWorldRuntime &world, float deltaSeconds)
         }
         m_namedEffects.setBeamTarget(beam->handle, beam->toParty ? party : beam->to);
         ++beam;
+    }
+}
+
+void WorldFxSystem::syncWardLinks(const IGameplayWorldRuntime &world)
+{
+    world.wardLinks(m_wardLinkScratch);
+
+    if (m_wardLinkScratch.empty() && m_wardLinks.empty())
+    {
+        return;
+    }
+
+    for (ActiveWardLink &link : m_wardLinks)
+    {
+        link.wanted = false;
+    }
+
+    for (const GameplayWardLink &wanted : m_wardLinkScratch)
+    {
+        auto link = std::find_if(m_wardLinks.begin(), m_wardLinks.end(), [&wanted](const ActiveWardLink &active)
+        {
+            return active.key == wanted.key && active.effectId == wanted.effectId;
+        });
+
+        // A beam effect has a duration (energy beams: ten minutes): one that ran out starts again.
+        if (link == m_wardLinks.end() || !m_namedEffects.contains(link->handle))
+        {
+            EffectSpawnParams params;
+            params.position = wanted.from;
+            const EffectHandle handle = m_namedEffects.spawn(std::string(wanted.effectId), params);
+
+            if (!m_namedEffects.contains(handle))
+            {
+                continue;
+            }
+
+            if (link == m_wardLinks.end())
+            {
+                m_wardLinks.push_back({wanted.key, std::string(wanted.effectId), handle, true});
+                link = std::prev(m_wardLinks.end());
+            }
+            else
+            {
+                link->handle = handle;
+            }
+        }
+
+        link->wanted = true;
+        m_namedEffects.setTransform(link->handle, wanted.from, {0.0f, 0.0f, 0.0f, 1.0f}, 1.0f);
+        m_namedEffects.setBeamTarget(link->handle, wanted.to);
+    }
+
+    // A source that broke or died, or a warded actor gone: its beam drains away.
+    for (auto link = m_wardLinks.begin(); link != m_wardLinks.end();)
+    {
+        if (link->wanted)
+        {
+            ++link;
+            continue;
+        }
+
+        m_namedEffects.stop(link->handle, EffectStopMode::Drain);
+        link = m_wardLinks.erase(link);
     }
 }
 

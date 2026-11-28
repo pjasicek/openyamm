@@ -272,6 +272,7 @@ bool MonsterShieldTable::loadWorldYaml(const std::string &text, const std::strin
                     {
                         profile.linkSourceGroup = group.as<uint32_t>();
                     }
+                    profile.linkBeam = link["beam"].as<std::string>(std::string());
                     if (!finiteIn(profile.linkRadius, 1.0f, 20000.0f)
                         || !finiteIn(profile.linkRegenMultiplier, 0.0f, 20.0f))
                     {
@@ -341,6 +342,7 @@ void MonsterShieldTable::addProfile(const MonsterShieldProfile &profile)
 {
     m_profiles[profile.monsterId] = profile;
     m_hasLinks = m_hasLinks || profile.linkRadius > 0.0f;
+    m_hasLinkBeams = m_hasLinkBeams || (profile.linkRadius > 0.0f && !profile.linkBeam.empty());
     m_minimumMonsterId = std::min(m_minimumMonsterId, profile.monsterId);
     m_maximumMonsterId = std::max(m_maximumMonsterId, profile.monsterId);
 }

@@ -976,6 +976,34 @@ effects:
     - {time: 0, value: 1}
     color_keys:
     - {time: 0, rgb: [200, 225, 255], transparency: 20}
+- id: openyamm:fx/ward_link
+  display_name: Ward link
+  # A ward's link (devdocs/ENERGY_SHIELDS_AND_RELATIONS.md "Ward links"): a thin pulsing ember-red tether from what holds a
+  # ward up (a Ward Heart, a Throne Conduit) to the boss it wards, drawn while both stand; it drains when the source
+  # breaks. Ward grade colour.
+  duration_seconds: 600
+  compatibility_profile: predictable
+  components:
+  - id: 1
+    type: ribbon
+    start_seconds: 0
+    end_seconds: 600
+    sprite_resource: openyamm:effect-sprite/trail_noise
+    blend: additive
+    beam: true
+    lifetime_seconds: 1
+    width: 22
+    sample_distance: 32
+    texture_length: 220
+    scroll_speed: -1.6
+    fill: 0.6
+    core: 0.45
+    jitter: 5
+    jitter_rate: 3
+    width_keys:
+    - {time: 0, value: 1}
+    color_keys:
+    - {time: 0, rgb: [255, 58, 24], transparency: 30}
 # Destructibles (devdocs/INDOOR_DESTRUCTIBLES.md): a wall, window or prop breaking, at its centre, sized for a piece
 # about 200 units across (the scene's effect_scale fits it). Stone: a settling dust cloud and falling rubble.
 - id: openyamm:fx/destructible/stone

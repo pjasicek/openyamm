@@ -1,6 +1,7 @@
 #pragma once
 
 #include "game/gameplay/GameMechanics.h"
+#include "game/gameplay/GameplayWardLink.h"
 #include "game/tables/MonsterShields.h"
 
 #include <array>
@@ -117,6 +118,15 @@ public:
     // An actor script's self:suspendShield: the shield drops (a break, if it was up) and does not regenerate for the
     // seconds (negative: until restore). False without a shield.
     bool suspend(size_t actorIndex, int16_t monsterId, float seconds);
+    // A hit an invulnerable actor ignores (a script's setInvulnerable: a Ward boss while its heart stands) still
+    // ripples a raised shield, with its hit sound, so the player sees what stops it (the hit stays refused). False
+    // without a raised shield.
+    bool rippleRaised(size_t actorIndex, const std::array<float, 3> *pImpactPoint = nullptr);
+    // The beams of links that draw one (MonsterShieldProfile::linkBeam): from each living emitter to every living
+    // allied requires_link shield in its reach that is raised. Appends; nothing without such a link.
+    void appendWardLinks(std::vector<GameplayWardLink> &links) const;
+    // The living emitters (actor indices) whose link holds up actorIndex's raised requires_link shield.
+    void wardSources(size_t actorIndex, std::vector<size_t> &sources) const;
     bool restore(size_t actorIndex);
     // Seconds since the shield broke while it is still down; -1 while it is up, without a shield, or long ago.
     float secondsDownSinceBreak(size_t actorIndex) const;
@@ -160,6 +170,9 @@ private:
     void addRipple(Entry &entry, const std::array<float, 3> &impact);
     void breakShield(Entry &entry, const std::array<float, 3> &impact);
     bool allied(const Entry &linker, const Entry &other) const;
+    static bool inReach(const Entry &linker, const Entry &other);
+    // other's raised requires_link shield draws on linker's link.
+    bool holdsUp(const Entry &linker, const Entry &other) const;
     // Regeneration multipliers of living links and the breaks of a dead linker's allies (MonsterShieldProfile::link*).
     void updateLinks();
 

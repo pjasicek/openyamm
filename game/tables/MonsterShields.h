@@ -85,6 +85,9 @@ struct MonsterShieldProfile
     bool requiresLink = false;
     // When set, only placements of this monster in the named group emit its link.
     std::optional<uint32_t> linkSourceGroup;
+    // link.beam: an effect (a beam ribbon) drawn from this emitter to each requires_link shield it holds up, so the
+    // player sees what wards whom (WorldFxSystem::syncWardLinks). Empty: no beam.
+    std::string linkBeam;
 };
 
 // Energy Blades Grandmaster: each hit on a raised shield may cut it to remainingFraction of what is left.
@@ -190,6 +193,11 @@ public:
     {
         return m_hasLinks;
     }
+    // Some link draws a beam to the shields it holds up (MonsterShieldProfile::linkBeam).
+    bool hasLinkBeams() const
+    {
+        return m_hasLinkBeams;
+    }
     int16_t minimumMonsterId() const
     {
         return m_minimumMonsterId;
@@ -217,6 +225,7 @@ private:
     EmpGrenadeRules m_empGrenadeRules;
     bool m_rulesDeclared = false;
     bool m_hasLinks = false;
+    bool m_hasLinkBeams = false;
     int16_t m_minimumMonsterId = INT16_MAX;
     int16_t m_maximumMonsterId = INT16_MIN;
 };

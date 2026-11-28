@@ -14400,6 +14400,18 @@ GameplayActorShieldHit IndoorWorldRuntime::applyActorShieldHit(
     // immunity: no physical hit). MM9's CanDamage off: no hit at all.
     if (m_actorBehaviors.invulnerable(actorIndex, shieldTier) || mm9ActorRefusesDamage(actorIndex))
     {
+        // A raised shield (a Ward boss's while its heart stands) still ripples where the hit meets it.
+
+        if (m_actorShields.active() && actorIndex < m_mapActorAiStates.size())
+        {
+            const MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
+            const std::array<float, 3> impact = actorShieldImpactPoint(
+                {aiState.preciseX, aiState.preciseY, aiState.preciseZ}, float(aiState.collisionRadius),
+                float(aiState.collisionHeight), {source.x, source.y, source.z});
+            // Only a picture: the hit stays refused (no damage, no effects of the blow).
+            m_actorShields.rippleRaised(actorIndex, &impact);
+        }
+
         return GameplayActorShieldHit{.bodyDamage = 0};
     }
 
@@ -24902,11 +24914,16 @@ void IndoorWorldRuntime::initializeIndoorDestructibles()
     m_mm9FoundPlayerAccumulatorSeconds = 0.0f;
     m_destructiblePropColliders.clear();
     m_destructibleBounds.clear();
+    m_hasWardDestructibles = false;
 
     if (m_pIndoorMapData == nullptr)
     {
         return;
     }
+
+    m_hasWardDestructibles = std::any_of(m_pIndoorMapData->destructibles.begin(),
+        m_pIndoorMapData->destructibles.end(),
+        [](const IndoorDestructible &destructible) { return destructible.wardGroup != 0; });
 
     for (const IndoorDestructible &destructible : m_pIndoorMapData->destructibles)
     {
@@ -25491,6 +25508,125 @@ bool IndoorWorldRuntime::indoorDestructibleTakesDamage(const IndoorDestructible 
     return stateIt == pEventRuntimeState->destructibles.end()
         ? pDestructible->damageEnabled
         : !stateIt->second.destroyed && stateIt->second.damageEnabled;
+}
+
+bool IndoorWorldRuntime::indoorDestructibleStanding(const IndoorDestructible &destructible) const
+{
+    const EventRuntimeState *pEventRuntimeState = eventRuntimeState();
+
+    if (pEventRuntimeState == nullptr)
+    {
+        return false;
+    }
+
+    const auto stateIt = pEventRuntimeState->destructibles.find(destructible.id);
+    return stateIt == pEventRuntimeState->destructibles.end() || !stateIt->second.destroyed;
+}
+
+void IndoorWorldRuntime::wardLinks(std::vector<GameplayWardLink> &links) const
+{
+    IGameplayWorldRuntime::wardLinks(links);
+
+    if (!m_hasWardDestructibles || m_pIndoorMapData == nullptr)
+    {
+        return;
+    }
+
+    const MapDeltaData *pMapDeltaData = mapDeltaData();
+
+    if (pMapDeltaData == nullptr)
+    {
+        return;
+    }
+
+    for (const IndoorDestructible &destructible : m_pIndoorMapData->destructibles)
+    {
+        if (destructible.wardGroup == 0 || destructible.wardBeam.empty() || !indoorDestructibleStanding(destructible))
+        {
+            continue;
+        }
+
+        const size_t actorCount = std::min(pMapDeltaData->actors.size(), m_mapActorAiStates.size());
+
+        for (size_t actorIndex = 0; actorIndex < actorCount; ++actorIndex)
+        {
+            const MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
+            const MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
+
+            if (actor.group != destructible.wardGroup || actor.hp <= 0
+                || aiState.motionState == ActorAiMotionState::Dead
+                || (actor.attributes & static_cast<uint32_t>(EvtActorAttribute::Invisible)) != 0)
+            {
+                continue;
+            }
+
+            links.push_back({GameplayWardLink::WardLinkObjectBit | (uint64_t(destructible.id) << 32)
+                    | uint64_t(actorIndex),
+                destructible.wardBeam, destructible.center,
+                {aiState.preciseX, aiState.preciseY,
+                    aiState.preciseZ + static_cast<float>(aiState.collisionHeight) * 0.5f}});
+        }
+    }
+}
+
+std::vector<std::string> IndoorWorldRuntime::actorWardSourceNames(size_t actorIndex) const
+{
+    std::vector<std::string> names = IGameplayWorldRuntime::actorWardSourceNames(actorIndex);
+    const MapDeltaData *pMapDeltaData = mapDeltaData();
+
+    if (!m_hasWardDestructibles || m_pIndoorMapData == nullptr || pMapDeltaData == nullptr
+        || actorIndex >= pMapDeltaData->actors.size() || pMapDeltaData->actors[actorIndex].group == 0)
+    {
+        return names;
+    }
+
+    for (const IndoorDestructible &destructible : m_pIndoorMapData->destructibles)
+    {
+        if (destructible.wardGroup == pMapDeltaData->actors[actorIndex].group && indoorDestructibleStanding(destructible))
+        {
+            names.push_back(destructible.title.empty() ? destructible.name : destructible.title);
+        }
+    }
+
+    return names;
+}
+
+bool IndoorWorldRuntime::worldObjectInspectState(
+    const GameplayWorldHit &hit,
+    GameplayWorldObjectInspectState &state) const
+{
+    if (!hit.hasHit || hit.kind != GameplayWorldHitKind::EventTarget || !hit.eventTarget)
+    {
+        return false;
+    }
+
+    const GameplayEventTargetHit &target = *hit.eventTarget;
+    const IndoorDestructible *pDestructible =
+        target.targetKind == GameplayWorldEventTargetKind::Entity ? indoorDestructibleOfEntity(target.targetIndex)
+        : target.targetKind == GameplayWorldEventTargetKind::Surface ? indoorDestructibleOfFace(target.targetIndex)
+        : nullptr;
+
+    if (pDestructible == nullptr || pDestructible->title.empty() || !indoorDestructibleStanding(*pDestructible))
+    {
+        return false;
+    }
+
+    state.title = pDestructible->title;
+    state.description = pDestructible->description;
+    state.maxHp = pDestructible->hp;
+    state.currentHp = pDestructible->hp;
+
+    if (const EventRuntimeState *pEventRuntimeState = eventRuntimeState())
+    {
+        const auto stateIt = pEventRuntimeState->destructibles.find(pDestructible->id);
+
+        if (stateIt != pEventRuntimeState->destructibles.end())
+        {
+            state.currentHp = std::max(0, stateIt->second.hp);
+        }
+    }
+
+    return true;
 }
 
 bool IndoorWorldRuntime::isPartyAttackMeleeBModelTarget(size_t faceIndex) const

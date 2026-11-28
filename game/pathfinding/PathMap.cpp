@@ -1363,9 +1363,19 @@ PathWalkSegmentDebug PathMap::debugTraceWalkSegment(
 PathTraceResult PathMap::traceWalkBody(
     const PathPoint &from,
     const PathPoint &to,
-    const PathObject &object,
+    const PathObject &requestedObject,
     TraceCandidateCache &cache) const
 {
+    // Indoors a walking body's riser allowance is at least its radius over a step: its spheres reach a radius ahead,
+    // and up a stair as steep as 45 degrees the faces there top out a radius higher (D07's Pelvis Lake flights, 32
+    // risers on 31 treads, stopped every Gloamer and Pit Lord, 2026-11-27). The floor sampling still limits each rise.
+    PathObject object = requestedObject;
+
+    if (object.riserHeight > 0.0f)
+    {
+        object.riserHeight = std::max(object.riserHeight, object.radius + std::max(0.0f, object.stepHeight));
+    }
+
     if (object.radius > PathEpsilon)
     {
         // Most floor samples are in open space. Enclose all radius probes and the
@@ -1410,7 +1420,11 @@ PathTraceResult PathMap::traceWalkBody(
     const bool squatBody = object.riserHeight > 0.0f && object.height < 2.0f * object.radius;
     if (highOffset > object.radius + PathEpsilon)
     {
-        result = traceLineInternal(highFrom, highTo, object.radius, true, &cache);
+        // The upper sphere's bottom is highOffset - radius over the feet: a stair face the feet climb (within
+        // riserHeight of them) reaches into it two or three treads ahead. Its allowance is measured from the feet, as
+        // the low probes' is (2026-11-27: D07's Gloamers, h 140 r 50, stopped at the Pelvis Lake's 32-unit flights).
+        result = traceLineInternal(highFrom, highTo, object.radius, true, &cache,
+            std::max(0.0f, object.riserHeight - (highOffset - object.radius)));
         if (result.blocked)
         {
             return result;
@@ -1439,6 +1453,18 @@ PathTraceResult PathMap::traceWalkBody(
         // that same riser while the feet are still on the lower floor.
         if (facet.kind == PathFacetKind::Wall
             && geometry.bounds.maxZ <= from.z + std::max(0.0f, object.stepHeight) + PathEpsilon)
+        {
+            continue;
+        }
+
+        // Indoors the same holds for a stair's further risers with their treads on top, up to riserHeight over the
+        // feet (isClimbedStepFace): the body rises with the treads, so its upper probes must not stop at them. A
+        // railing (no tread on it) still blocks. Dropping straight down a tread, the riser just climbed down stays
+        // behind the upper body.
+        if (facet.kind == PathFacetKind::Wall
+            && (isClimbedStepFace(facet, geometry, from, to, object)
+                || (to.z < from.z && xyDistance(from, to) <= PathEpsilon
+                    && isSteppableRiser(geometry, from.z, object.riserHeight))))
         {
             continue;
         }

@@ -254,6 +254,13 @@ public:
         std::string displayNameOverride;
         // Alt held: the rules' numbers before the selected member's defences (MAW).
         bool rawNumbers = false;
+        // A map object under the right-click instead of an actor (a Ward Heart: IGameplayWorldRuntime::
+        // worldObjectInspectState): a titled popup with its text and a hit point bar.
+        bool worldObject = false;
+        std::string objectTitle;
+        std::string objectDescription;
+        int objectHp = 0;
+        int objectMaxHp = 0;
         float sourceX = 0.0f;
         float sourceY = 0.0f;
         float sourceWidth = 0.0f;

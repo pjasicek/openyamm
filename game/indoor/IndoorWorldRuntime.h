@@ -391,6 +391,11 @@ public:
     // A melee blow on a decoration (an entity index): a destructible prop takes its damage.
     bool applyPartyAttackMeleeEntityDamage(size_t entityIndex, int damage) override;
     bool isPartyAttackMeleeEntityTarget(size_t entityIndex) const override;
+    // Ward links: the actors' shield links with a beam and the destructibles with a ward_link, to each living
+    // visible actor of their group while they stand (devdocs/INDOOR_DESTRUCTIBLES.md "Ward sources").
+    void wardLinks(std::vector<GameplayWardLink> &links) const override;
+    std::vector<std::string> actorWardSourceNames(size_t actorIndex) const override;
+    bool worldObjectInspectState(const GameplayWorldHit &hit, GameplayWorldObjectInspectState &state) const override;
     const std::vector<WorldAmbientSound> *ambientSounds() const override;
     bool consumeWorldItem(const std::string &sourceId) override;
     bool setPersistentItemMechanismState(
@@ -1303,6 +1308,8 @@ private:
     const IndoorDestructible *indoorDestructibleOfFace(size_t faceIndex) const;
     const IndoorDestructible *indoorDestructibleOfEntity(size_t entityIndex) const;
     bool indoorDestructibleTakesDamage(const IndoorDestructible *pDestructible) const;
+    // Not destroyed (a destructible nothing has hit yet stands).
+    bool indoorDestructibleStanding(const IndoorDestructible &destructible) const;
     RuntimeDestructibleState *indoorDestructibleState(const IndoorDestructible &destructible);
     void hideIndoorDestructible(const IndoorDestructible &destructible);
     // Whether a decoration of this SetSprite key carries a light (unknown: true).
@@ -1424,6 +1431,8 @@ private:
     };
     std::vector<DestructiblePropCollider> m_destructiblePropColliders;
     std::vector<std::array<GameplayWorldPoint, 2>> m_destructibleBounds;
+    // Some destructible holds up a ward (IndoorDestructible::wardGroup): wardLinks and the inspect panel look.
+    bool m_hasWardDestructibles = false;
     // Per map actor: its FoundPlayer greeting has run this visit; and the time since the last check.
     std::vector<bool> m_mm9FoundPlayerDone;
     float m_mm9FoundPlayerAccumulatorSeconds = 0.0f;

@@ -53,6 +53,32 @@ TEST_CASE("indoor scene destructibles parse, sorted by id")
     CHECK(boat.damagedEvent == 645);
 }
 
+TEST_CASE("indoor scene destructibles read an inspect title and the ward they hold up")
+{
+    const std::string yaml = R"(
+- {id: 1, name: heart2, decoration_cog: 2, hp: 1000, title: Ward Heart II,
+   description: "While it beats, the Ossuary Tyrant cannot be harmed.", ward_link: {group: 71}}
+- {id: 2, name: pane, cog: 20002, hp: 5, ward_link: {group: 9, beam: openyamm:fx/arc_beam}}
+- {id: 3, name: crate, decoration_cog: 7, hp: 5}
+)";
+    std::vector<IndoorDestructible> destructibles;
+    std::string error;
+    REQUIRE_MESSAGE(parseIndoorSceneDestructibles(yaml, destructibles, error), error);
+    REQUIRE(destructibles.size() == 3);
+    CHECK(destructibles[0].title == "Ward Heart II");
+    CHECK(destructibles[0].description == "While it beats, the Ossuary Tyrant cannot be harmed.");
+    CHECK(destructibles[0].wardGroup == 71);
+    CHECK(destructibles[0].wardBeam == "openyamm:fx/ward_link");
+    CHECK(destructibles[1].title.empty());
+    CHECK(destructibles[1].wardGroup == 9);
+    CHECK(destructibles[1].wardBeam == "openyamm:fx/arc_beam");
+    CHECK(destructibles[2].wardGroup == 0);
+    CHECK(destructibles[2].wardBeam.empty());
+
+    CHECK_FALSE(parseIndoorSceneDestructibles("- {id: 1, cog: 5, hp: 5, ward_link: {beam: x}}", destructibles, error));
+    CHECK_FALSE(parseIndoorSceneDestructibles("- {id: 1, cog: 5, hp: 5, ward_link: {group: 0}}", destructibles, error));
+}
+
 TEST_CASE("indoor scene destructibles reject bad entries")
 {
     std::vector<IndoorDestructible> destructibles;
