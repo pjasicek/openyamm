@@ -1,0 +1,16 @@
+# Hesper's missile tokens (lane K10; format in game/tables/MonsterProjectileTable.cpp loadWorldYaml): evt.FireMissile
+# names them. Objects are Hesper's own (world/source/objects.yml); 1081 is the engine's Meteor Shower impact.
+schema: openyamm.monsterProjectiles.v1
+missiles:
+  HHMeteor: {object: 23001, impact_object: 1081}
+  HHMeteorCore: {object: 23002}
+  HHLightning: {object: 23003}
+  # Lane KL: the Blaster Cannon's shot, Kreegan energy, bursting as Fireball's explosion object 1051. Lane CV: a plasma
+  # orb and a plasma blast (source/effect_bindings.yml), its burst spares the party (objects.yml SparesParty, H-108);
+  # impact sound hh_cannon_blast (level_generation/sounds/hh_cv).
+  HHCannonOrb: {object: 23010, impact_object: 1051, tier: kreegan_energy, impact_sound_id: 60313}
+# Lane KL: the party's guns that fly a world missile (GameplayActionController resolvePartyGunMissile); loaded for every
+# mounted world, so the cannon looks the same when the party carries it to MM6-MM8.
+party:
+  # Its shot sound hh_cannon_shot (lane CV).
+  11202: {missile: HHCannonOrb, shot_sound_id: 60312}

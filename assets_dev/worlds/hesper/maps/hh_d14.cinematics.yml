@@ -1,0 +1,63 @@
+format_version: 1
+kind: openyamm_cinematics
+source: "Written by oymap build from the Map Studio project \"hh_d14\" (wiring.yml cinematics). Change the project, not this file."
+cinematics:
+  queen_dies:
+    skippable: true
+    shots:
+      - duration: 4.5
+        easing: smooth
+        keys:
+          - at: 0
+            position: [1030, 3998, -4250]
+            look_at: [2330, 4448, -3850]
+            fov: 70
+          - at: 4.5
+            position: [1330, 4148, -4300]
+            look_at: [2330, 4448, -3700]
+            fov: 70
+      - duration: 2
+        position: [-3328, 6900, -3000]
+        look_at: [-3328, 5000, -3500]
+        fov: 74
+      - duration: 2.5
+        easing: smooth
+        keys:
+          - at: 0
+            position: [0, 2950, -1300]
+            look_at: [0, 4400, -1250]
+            fov: 74
+          - at: 2.5
+            position: [0, 3150, -1250]
+            look_at: [0, 4500, -1200]
+            fov: 74
+      - duration: 4.5
+        position: [-640, 4448, -4400]
+        look_at: [2330, 4448, -3950]
+        fov: 74
+      - duration: 0.5
+        party: true
+    cues:
+      - at: 0.2
+        sound: hesper/hh_queen_death.wav
+      - at: 0.3
+        shake: 0.9
+        seconds: 2.5
+      - at: 4.6
+        sound: hesper/hh_roots_crack.wav
+      - at: 5
+        event: 60
+      - at: 7
+        sound: hesper/hh_roots_crack.wav
+      - at: 9.2
+        event: 70
+      - at: 9.3
+        sound: hesper/hh_throne_rumble.wav
+      - at: 9.4
+        shake: 0.5
+        seconds: 2
+      - at: 12.6
+        sound: hesper/hh_finale_sting.wav
+      - at: 13.4
+        fade: out
+        seconds: 0.6

@@ -1,0 +1,32 @@
+{
+  "backend": "5.3.0",
+  "extra_lights": [],
+  "geometry_helper_sha256": "f687907eff16452afa4f1ef03fbb8768535e96a2203ac3f78ffb5a9be5f025b2",
+  "producer_sha256": "a76c2c165707a794632d3ed9a434b1b47e11818d5e5d057baa481942fef9e268",
+  "profile": {
+    "ambient_colour": [
+      0.75,
+      1.0,
+      1.5
+    ],
+    "ambient_scale": 0.25,
+    "blur_radius": 2,
+    "bounce_scale": 1.0,
+    "bounces": 3,
+    "direct_scale": 1.0,
+    "emitters": [],
+    "glass": [],
+    "light_size": 32,
+    "map": "hh_d03.blv",
+    "max_lighting": 1.0,
+    "outward_distance": 4096,
+    "padding": 2,
+    "page_size": 2048,
+    "samples": 64,
+    "shadowless_faces": [],
+    "sky_bounce_scale": 1.0,
+    "sky_scale": 1.0,
+    "units_per_texel": 12,
+    "world": "hesper"
+  }
+}

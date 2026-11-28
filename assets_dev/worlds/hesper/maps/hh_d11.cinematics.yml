@@ -1,0 +1,46 @@
+format_version: 1
+kind: openyamm_cinematics
+source: "Written by oymap build from the Map Studio project \"hh_d11\" (wiring.yml cinematics). Change the project, not this file."
+cinematics:
+  gate_collapse:
+    shots:
+      - duration: 3
+        easing: smooth
+        keys:
+          - at: 0
+            position: [0, 2600, 260]
+            look_at: [0, 6100, 1100]
+            fov: 70
+          - at: 3
+            position: [0, 3200, 320]
+            look_at: [0, 6100, 1100]
+            fov: 70
+      - duration: 3
+        easing: smooth
+        keys:
+          - at: 0
+            position: [0, 5100, 600]
+            look_at: [0, 6140, 1100]
+            fov: 60
+          - at: 3
+            position: [0, 5400, 700]
+            look_at: [0, 6140, 1100]
+            fov: 60
+      - duration: 2.6
+        position: [-900, 5000, 900]
+        look_at: [0, 6000, 900]
+        fov: 74
+      - duration: 0.4
+        party: true
+    cues:
+      - at: 1
+        shake: 0.4
+        seconds: 1.5
+      - at: 4.5
+        event: 36
+      - at: 4.6
+        shake: 1
+        seconds: 2
+      - at: 4.6
+        subtitle: The vortex folds into a point and is gone.
+        seconds: 3

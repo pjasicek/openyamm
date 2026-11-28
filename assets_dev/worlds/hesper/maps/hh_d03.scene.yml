@@ -1,0 +1,373 @@
+format_version: 1
+kind: indoor_scene
+source:
+  geometry_file: hh_d03.blv
+environment:
+  sky_texture: ""
+  day_bits_raw: 0
+  map_extra_bits_raw: 0
+  ceiling: 1024
+  flags:
+    foggy: false
+    raining: false
+    snowing: false
+    underwater: false
+    no_terrain: false
+    always_dark: false
+    always_light: false
+    always_foggy: false
+    red_fog: false
+  fog:
+    weak_distance: 4096
+    strong_distance: 8192
+initial_state:
+  location:
+    respawn_count: 0
+    last_respawn_day: 0
+    reputation: 0
+    alert_status: 0
+  visible_outlines:
+    bitset_hex: "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  face_attribute_overrides: []
+  decoration_flags: []
+  actors:
+    - actor_index: 0
+      name: The Grafted Custodian
+      npc_id: 0
+      attributes: 524288
+      hp: 2950
+      hostility_type: 0
+      monster_info_id: 10059
+      monster_id: -10536
+      radius: 150
+      height: 330
+      move_speed: 200
+      position:
+        x: 0
+        y: 3334
+        z: 24
+      initial_yaw_units: 1536
+      leash_radius: 700
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 3
+      current_action_animation: 0
+      carried_item_id: 867
+      group: 40
+      ally: 0
+      unique_name_index: 506
+    - actor_index: 1
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 400
+      hostility_type: 0
+      monster_info_id: 10050
+      monster_id: 3000
+      radius: 40
+      height: 60
+      move_speed: 200
+      position:
+        x: 420
+        y: 3454
+        z: -19
+      initial_yaw_units: 0
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 3
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 41
+      ally: 0
+      unique_name_index: 0
+    - actor_index: 2
+      name: ""
+      npc_id: 0
+      attributes: 524288
+      hp: 400
+      hostility_type: 0
+      monster_info_id: 10050
+      monster_id: 3000
+      radius: 40
+      height: 60
+      move_speed: 200
+      position:
+        x: -420
+        y: 3454
+        z: 19
+      initial_yaw_units: 0
+      sprite_ids: [0, 0, 0, 0]
+      sector_id: 3
+      current_action_animation: 0
+      carried_item_id: 0
+      group: 41
+      ally: 0
+      unique_name_index: 0
+  sprite_objects: []
+  chests: []
+  doors:
+    - door_index: 0
+      legacy_attributes: 0
+      door_id: 1
+      time_since_triggered_ms: 0
+      direction: [0, 0, -65536]
+      move_length: 210
+      open_speed: 128
+      close_speed: 128
+      state: 2
+      vertex_ids: [2144, 2145, 2146, 2147, 2148, 2149, 2150, 2151, 2152, 2153, 2154, 2155]
+      face_ids: [1593, 1594, 1595]
+      sector_ids: [11]
+      delta_us: [-2230, 2659, 0]
+      delta_vs: [602, 602, 0]
+      x_offsets: [-632, -519, -519, -632, -644, -531, -531, -644, -519, -632, -644, -531]
+      y_offsets: [3853, 3966, 3966, 3853, 3864, 3977, 3977, 3864, 3966, 3853, 3864, 3977]
+      z_offsets: [234, 234, 442, 442, 442, 442, 234, 234, 236, 236, 236, 236]
+      mover:
+        bodies: reverse
+  variables:
+    map: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    decor: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+party_start_points:
+  - start_index: 0
+    source_name: StartPoint0
+    position: [-32, -823, 0]
+    direction_degrees: 90
+loot_containers:
+  - source_id: hesper:hh_d03:command
+    source_object_index: 0
+    source_name: command
+    position:
+      x: 0
+      y: 3894
+      z: 0
+    container_id: 0
+    kind: chest
+    presentation: wooden chest
+    random_treasure_level: 6
+    treasure_type: 0
+    gold: 4000
+    gold_only: false
+    random: true
+    ai_drop: false
+    trap_level: 0
+    should_repopulate: true
+    fixed_items: []
+    remove_when_empty: false
+    random_records: 4
+  - source_id: hesper:hh_d03:cryo
+    source_object_index: 1
+    source_name: cryo
+    position:
+      x: -900
+      y: 1290
+      z: 0
+    container_id: 1
+    kind: chest
+    presentation: wooden chest
+    random_treasure_level: 5
+    treasure_type: 0
+    gold: 1000
+    gold_only: false
+    random: true
+    ai_drop: false
+    trap_level: 0
+    should_repopulate: true
+    fixed_items: []
+    remove_when_empty: false
+    random_records: 2
+  - source_id: hesper:hh_d03:locker
+    source_object_index: 3
+    source_name: locker
+    position:
+      x: -760
+      y: 4060
+      z: 24
+    container_id: 3
+    kind: chest
+    presentation: wooden chest
+    random_treasure_level: 6
+    treasure_type: 0
+    gold: 2500
+    gold_only: false
+    random: true
+    ai_drop: false
+    trap_level: 0
+    should_repopulate: true
+    fixed_items: []
+    remove_when_empty: false
+    random_records: 2
+  - source_id: hesper:hh_d03:medbay
+    source_object_index: 2
+    source_name: medbay
+    position:
+      x: 906
+      y: 2312
+      z: -32
+    container_id: 2
+    kind: chest
+    presentation: wooden chest
+    random_treasure_level: 5
+    treasure_type: 0
+    gold: 0
+    gold_only: false
+    random: true
+    ai_drop: false
+    trap_level: 0
+    should_repopulate: true
+    fixed_items: []
+    remove_when_empty: false
+    random_records: 3
+  - source_id: hesper:hh_d03:rack
+    source_object_index: 4
+    source_name: rack
+    position:
+      x: -1080
+      y: 2288
+      z: 0
+    container_id: 4
+    kind: chest
+    presentation: wooden chest
+    random_treasure_level: 0
+    treasure_type: 0
+    gold: 0
+    gold_only: false
+    random: true
+    ai_drop: false
+    trap_level: 0
+    should_repopulate: true
+    fixed_items:
+      - slot: 1
+        raw_mm9_item_id: 0
+        item_id: 11201
+    remove_when_empty: false
+    random_records: 1
+pulsing_lights:
+  - key: 40014
+    position: [-300, -330, 24]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.4, 0.2]
+    radius: [760, 760, 0.4, 0.2]
+    start_on: true
+  - key: 40002
+    position: [120, -420, 24]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.4, 0]
+    radius: [760, 760, 0.4, 0]
+    start_on: true
+  - key: 40015
+    position: [-560, 3560, 49.14903846153847]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.4, 0.2]
+    radius: [820, 820, 0.4, 0.2]
+    start_on: true
+  - key: 40017
+    position: [-560, 3108, 49.237662056165924]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.4, 0.4]
+    radius: [820, 820, 0.4, 0.4]
+    start_on: true
+  - key: 40003
+    position: [-640, 3334, 52.80288461538461]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.4, 0]
+    radius: [820, 820, 0.4, 0]
+    start_on: true
+  - key: 40019
+    position: [1084, 896, 296]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.45, 0]
+    radius: [560, 560, 0.45, 0]
+    start_on: true
+  - key: 40016
+    position: [784, 896, 1292]
+    color: [255, 44, 22]
+    intensity: [0.55, 1, 0.3, 0]
+    radius: [1000, 1000, 0.3, 0]
+    start_on: true
+  - key: 40021
+    position: [470, 3020, 64]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.35, 0]
+    radius: [540, 540, 0.35, 0]
+    start_on: true
+  - key: 40004
+    position: [-975, 990, 24]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.4, 0.4]
+    radius: [560, 560, 0.4, 0.4]
+    start_on: true
+  - key: 40005
+    position: [980, 640, 24]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.4, 0.8]
+    radius: [800, 800, 0.4, 0.8]
+    start_on: true
+  - key: 40006
+    position: [-420, 840, 24]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.4, 0]
+    radius: [560, 560, 0.4, 0]
+    start_on: true
+  - key: 40007
+    position: [300, 2440, 24]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.4, 0.2]
+    radius: [560, 560, 0.4, 0.2]
+    start_on: true
+  - key: 40018
+    position: [-600, 3990, 48]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.4, 0.8]
+    radius: [400, 400, 0.4, 0.8]
+    start_on: true
+  - key: 40020
+    position: [940, 2380, -8]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.4, 0.6]
+    radius: [540, 540, 0.4, 0.6]
+    start_on: true
+  - key: 40008
+    position: [480, 2200, 24]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.4, 0.4]
+    radius: [540, 540, 0.4, 0.4]
+    start_on: true
+  - key: 40012
+    position: [100, 1560, 24]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.4, 0.6]
+    radius: [560, 560, 0.4, 0.6]
+    start_on: true
+  - key: 40013
+    position: [100, 640, 24]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.4, 0.4]
+    radius: [560, 560, 0.4, 0.4]
+    start_on: true
+  - key: 40022
+    position: [60, 410, 190]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.4, 0.3333333333333333]
+    radius: [420, 420, 0.4, 0.3333333333333333]
+    start_on: true
+  - key: 40023
+    position: [60, 1200, 186.66666666666666]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.4, 0.6666666666666666]
+    radius: [420, 420, 0.4, 0.6666666666666666]
+    start_on: true
+  - key: 40024
+    position: [60, 1770, 190]
+    color: [255, 44, 22]
+    intensity: [0.6, 1, 0.4, 1]
+    radius: [420, 420, 0.4, 1]
+    start_on: true
+ambient_sounds:
+  - key: 1
+    sound: hesper/hh_amb_derelict.wav
+    position: [900, 1100, 280]
+    inner_radius: 700
+    outer_radius: 2650
+    volume: 0.64
+    loop: true
+    start_on: true
+decoration_collision_faces: [1433, 1434, 1435, 1436, 1437, 1438, 1439, 1440, 1441, 1442, 1443, 1444, 1445, 1446, 1447, 1448, 1449, 1450, 1451, 1452, 1453, 1454, 1455, 1456, 1457, 1458, 1459, 1460, 1461, 1462, 1463, 1464, 1465, 1466, 1467, 1468, 1469, 1470, 1471, 1472, 1473, 1474, 1475, 1476, 1477, 1478, 1479, 1480, 1481, 1482, 1483, 1484, 1485, 1486, 1487, 1488, 1489, 1490, 1491, 1492, 1493, 1494, 1495, 1496, 1497, 1498, 1499, 1500, 1501, 1502, 1503, 1504, 1505, 1506, 1507, 1508, 1509, 1510, 1511, 1512, 1513, 1514, 1515, 1516, 1517, 1518, 1519, 1520, 1521, 1522, 1523, 1524, 1525, 1526, 1527, 1528, 1529, 1530, 1531, 1532, 1533, 1534, 1535, 1536, 1537, 1538, 1539, 1540, 1541, 1542, 1543, 1544, 1545, 1546, 1547, 1548, 1549, 1550, 1551, 1552, 1553, 1554, 1555, 1556, 1557, 1558, 1559, 1560, 1561, 1562, 1563, 1564, 1565, 1566, 1567, 1568, 1569, 1570, 1571, 1572, 1573, 1574, 1575, 1576, 1577, 1578, 1579, 1580, 1581, 1582, 1583, 1584, 1585, 1586, 1587, 1588, 1589, 1590, 1591, 1592]

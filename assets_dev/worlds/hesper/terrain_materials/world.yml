@@ -1,0 +1,287 @@
+# Hesper terrain materials (Cinder Reach first), written by level_generation/projects/hesper_hive/art/
+# tools/hh_terrain.py write: do not edit by hand. Installs as worlds/hesper/terrain_materials/world.yml;
+# the world stands on MM8's tileset (world.yml terrainTileset: mm8). No shore: lava has no beach.
+version: 1
+tile_table: terrain_tile_data.txt
+tile_art_world: mm8
+continuous_bank_projection: true
+edge_softness: 120
+fringe:
+  strength: 1.8
+  scale: 2048
+materials:
+  ash:
+    library: hh_ash_dry
+    reference_tile: dirttyl
+    tint_scale:
+    - 0.861
+    - 1.241
+    - 2.432
+    repeat: 370
+    height_contrast: 0.5
+    macro_brightness: 0.17
+    macro_tint:
+    - 1.02
+    - 0.94
+    - 0.94
+    cavity: 0.48
+    normal_strength: 1.3
+    variant: ash_basalt
+    variant_amount: 0.22
+    cliff_from: cliff
+  ash_basalt:
+    library: hh_ashrock_dry
+    reference_tile: rktyl
+    tint_scale:
+    - 0.717
+    - 0.733
+    - 0.856
+    repeat: 620
+    height_contrast: 0.5
+    macro_brightness: 0.15
+    cavity: 0.7
+    normal_strength: 1.6
+    cliff_from: cliff
+  basalt:
+    library: slag_crust
+    reference_tile: voltyl
+    tint_scale:
+    - 0.682
+    - 0.542
+    - 0.677
+    repeat: 660
+    height_contrast: 0.55
+    macro_brightness: 0.12
+    cavity: 0.6
+    normal_strength: 1.8
+    cliff_from: cliff
+  obsidian:
+    library: glass_obsidian
+    reference_tile: gstyl
+    tint_scale:
+    - 0.505
+    - 0.417
+    - 0.552
+    repeat: 520
+    height_contrast: 0.5
+    macro_brightness: 0.1
+    cavity: 0.3
+    normal_strength: 1.4
+    cliff_from: cliff
+  crust:
+    library: hh_ember_crust
+    reference_tile: plntyl
+    tint_scale:
+    - 0.32
+    - 0.395
+    - 1.496
+    repeat: 3900
+    height_contrast: 0.5
+    macro_brightness: 0.1
+    cavity: 0.5
+    normal_strength: 1.6
+    cliff_from: cliff
+  rubble:
+    library: soil_stony
+    reference_tile: gdtyl
+    tint_scale:
+    - 0.929
+    - 0.773
+    - 0.785
+    repeat: 448
+    height_contrast: 0.46
+    macro_brightness: 0.1
+    cavity: 0.45
+    normal_strength: 1.3
+    fringe: 0.54
+    edge_softness: 66
+    cliff_from: cliff
+  cliff:
+    library: slag_crust
+    reference_tile: voltyl
+    tint_scale:
+    - 0.783
+    - 0.615
+    - 0.771
+    repeat: 820
+    height_contrast: 0.5
+    macro_brightness: 0.15
+    cavity: 0.45
+    normal_strength: 1.4
+  sulphur:
+    library: hh_sulphur_crust
+    reference_tile: grastyl
+    tint_scale:
+    - 1.763
+    - 0.973
+    - 0.484
+    repeat: 880
+    height_contrast: 0.55
+    macro_brightness: 0.24
+    macro_tint:
+    - 1.04
+    - 0.97
+    - 0.9
+    cavity: 0.55
+    normal_strength: 1.5
+  glass_cliff:
+    library: hh_glass_cliff
+    reference_tile: voltyl
+    tint_scale:
+    - 1.276
+    - 0.536
+    - 1.078
+    repeat: 700
+    height_contrast: 0.5
+    macro_brightness: 0.12
+    cavity: 0.35
+    normal_strength: 1.5
+  hull_plates:
+    library: hh_hull_plates
+    reference_tile: rctyl
+    tint_scale:
+    - 0.751
+    - 1.179
+    - 2.408
+    repeat: 640
+    height_contrast: 0.5
+    macro_brightness: 0.12
+    cavity: 0.5
+    normal_strength: 1.3
+tiles:
+- match:
+  - wtrtyl
+  - hdwtr*
+  water: true
+- match:
+  - lavtyl
+  - tartyl
+  water: true
+  shore: false
+- match:
+  - lvdr*
+  material: crust
+  shore: false
+- match:
+  - lv*
+  material: crust
+  shore: false
+- match:
+  - dirttyl
+  - dirt1
+  - dirt2
+  material: ash
+- match:
+  - grastyl
+  - grastyl2
+  material: ash
+- match:
+  - gdtyl
+  material: rubble
+- match:
+  - rktyl
+  - rktylx
+  material: ash_basalt
+- match:
+  - voltyl
+  - voltylx
+  material: basalt
+- match:
+  - gstyl
+  - gstylx
+  material: obsidian
+- match:
+  - rctyl
+  - rctylx
+  material: ash_basalt
+- match:
+  - plntyl
+  material: crust
+- match:
+  - plsatyl
+  - plsatylx
+  material: ash
+- match:
+  - grdrt*
+  material: ash
+- match:
+  - rk*
+  materials:
+  - ash_basalt
+  - ash
+- match:
+  - vol*
+  materials:
+  - basalt
+  - ash
+- match:
+  - gs*
+  materials:
+  - obsidian
+  - rubble
+- match:
+  - rc*
+  materials:
+  - ash_basalt
+  - ash
+- match:
+  - plsa*
+  materials:
+  - ash
+  - crust
+- match:
+  - plrd*
+  materials:
+  - rubble
+  - crust
+- match:
+  - gdrd*
+  materials:
+  - rubble
+  - ash
+  shape_from:
+  - gdrd
+  - drsr
+- match:
+  - drsr*
+  - rd*
+  materials:
+  - rubble
+  - ash
+- match:
+  - tr*
+  material: rubble
+  shore: false
+- match:
+  - wa*
+  material: rubble
+- match:
+  - wtrdr*
+  material: ash
+slope:
+  material: cliff
+  start: 0.13
+  end: 0.3
+maps:
+  hh_vharakesh.odm:
+    tiles:
+    - match:
+      - grastyl
+      - grastyl2
+      material: sulphur
+    - match:
+      - grdrt*
+      materials:
+      - sulphur
+      - ash
+    - match:
+      - rctyl
+      - rctylx
+      material: hull_plates
+    - match:
+      - rc*
+      materials:
+      - hull_plates
+      - ash
+    slope:
+      material: glass_cliff

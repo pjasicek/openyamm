@@ -1,0 +1,27 @@
+format_version: 1
+kind: openyamm_cinematics
+source: "Written by oymap build from the Map Studio project \"hh_d10\" (wiring.yml cinematics). Change the project, not this file."
+cinematics:
+  ward3_falls:
+    shots:
+      - duration: 0.75
+        position: [700, -500, 3700]
+        look_at: [0, 0, 4000]
+        fov: 74
+      - duration: 1.5
+        easing: smooth
+        keys:
+          - at: 0
+            position: [900, -900, 3660]
+            look_at: [0, 0, 4600]
+          - at: 1.5
+            position: [500, -700, 3700]
+            look_at: [0, 0, 4300]
+      - duration: 0.4
+        party: true
+    cues:
+      - at: 0.42
+        event: 4
+      - at: 0.44
+        shake: 0.8
+        seconds: 1

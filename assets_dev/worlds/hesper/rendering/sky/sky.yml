@@ -1,0 +1,1472 @@
+# Hesper sky presets, written by level_generation/projects/hesper_hive/art/tools/hh_sky.py write:
+# do not edit by hand. Installs as worlds/hesper/rendering/sky/sky.yml (a world adds aliases, presets,
+# themes and maps). Schema: level_generation/lighting/SKY_RENDERING.md. Colours linear RGB.
+version: 1
+aliases:
+  hh_cinder: hh_cinder
+  hh_creep: hh_creep
+  hh_brim: hh_brim
+  hh_crown: hh_crown
+  hh_cinder_cleansed: hh_cinder_cleansed
+  hh_vhar_storm: hh_vhar_storm
+  hh_vhar_storm_indoor: hh_vhar_storm_indoor
+  hh_crown_eclipse: hh_crown_eclipse
+  hh_vhar_cleansed: hh_vhar_cleansed
+presets:
+  hh_cinder:
+    inherits: base
+    keys:
+    - time: 02:00
+      zenith: [0.004, 0.001, 0.003]
+      horizon: [0.034, 0.0058, 0.0051]
+      horizon_exponent: 3.4
+      fog: [0.027, 0.006, 0.006]
+      sun_glow: [0.14, 0.012, 0.006]
+      sun_glow_exponent: 5.0
+      sun_glow_strength: 0
+      sun_disc: [1.65, 0.12, 0.075]
+      sun_disc_visibility: 0
+      cloud_lit: [0.0264, 0.0037, 0.0048]
+      cloud_shadow: [0.012, 0.003, 0.007]
+      ambient_tint: [0.66, 0.36, 0.53]
+      water_sun: [0.126, 0.011, 0.005]
+      water_sky: [0.027, 0.005, 0.004]
+      stars: 1
+      moon_visibility: 0.0
+      aerial_haze: 0.64
+    - time: 05:00
+      zenith: [0.0153, 0.0018, 0.0044]
+      horizon: [0.0885, 0.0095, 0.0082]
+      horizon_exponent: 3.4
+      fog: [0.0712, 0.0126, 0.0107]
+      sun_glow: [0.3844, 0.0534, 0.0163]
+      sun_glow_exponent: 5.0
+      sun_glow_strength: 0.085
+      sun_disc: [1.65, 0.1482, 0.075]
+      sun_disc_visibility: 0.43
+      cloud_lit: [0.246, 0.0365, 0.0356]
+      cloud_shadow: [0.0176, 0.0039, 0.0098]
+      ambient_tint: [1.0548, 0.3036, 0.577]
+      water_sun: [0.346, 0.048, 0.015]
+      water_sky: [0.071, 0.008, 0.007]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.64
+    - time: 06:30
+      zenith: [0.0158, 0.0018, 0.0045]
+      horizon: [0.0893, 0.0096, 0.0083]
+      horizon_exponent: 3.4
+      fog: [0.0731, 0.0129, 0.0109]
+      sun_glow: [0.3948, 0.0551, 0.0168]
+      sun_glow_exponent: 5.0
+      sun_glow_strength: 0.085
+      sun_disc: [1.65, 0.1494, 0.075]
+      sun_disc_visibility: 0.43
+      cloud_lit: [0.2493, 0.0372, 0.0361]
+      cloud_shadow: [0.0179, 0.004, 0.0099]
+      ambient_tint: [1.0716, 0.3012, 0.579]
+      water_sun: [0.355, 0.05, 0.015]
+      water_sky: [0.071, 0.008, 0.007]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.64
+    - time: '12:00'
+      zenith: [0.016, 0.0018, 0.0045]
+      horizon: [0.0914, 0.0101, 0.0088]
+      horizon_exponent: 3.4
+      fog: [0.074, 0.013, 0.011]
+      sun_glow: [0.4, 0.056, 0.017]
+      sun_glow_exponent: 5.0
+      sun_glow_strength: 0.09
+      sun_disc: [1.65, 0.15, 0.075]
+      sun_disc_visibility: 0.43
+      cloud_lit: [0.256, 0.0398, 0.0387]
+      cloud_shadow: [0.018, 0.004, 0.01]
+      ambient_tint: [1.08, 0.3, 0.58]
+      water_sun: [0.36, 0.05, 0.015]
+      water_sky: [0.073, 0.008, 0.007]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.64
+    - time: '19:00'
+      zenith: [0.016, 0.0018, 0.0045]
+      horizon: [0.0914, 0.0101, 0.0088]
+      horizon_exponent: 3.4
+      fog: [0.074, 0.013, 0.011]
+      sun_glow: [0.4, 0.056, 0.017]
+      sun_glow_exponent: 5.0
+      sun_glow_strength: 0.09
+      sun_disc: [1.65, 0.15, 0.075]
+      sun_disc_visibility: 0.43
+      cloud_lit: [0.256, 0.0398, 0.0387]
+      cloud_shadow: [0.018, 0.004, 0.01]
+      ambient_tint: [1.08, 0.3, 0.58]
+      water_sun: [0.36, 0.05, 0.015]
+      water_sky: [0.073, 0.008, 0.007]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.64
+    - time: '20:00'
+      zenith: [0.0118, 0.0015, 0.004]
+      horizon: [0.0878, 0.0094, 0.008]
+      horizon_exponent: 3.4
+      fog: [0.0575, 0.0105, 0.0092]
+      sun_glow: [0.309, 0.0406, 0.0132]
+      sun_glow_exponent: 5.0
+      sun_glow_strength: 0.085
+      sun_disc: [1.65, 0.1395, 0.075]
+      sun_disc_visibility: 0.43
+      cloud_lit: [0.2444, 0.0356, 0.0346]
+      cloud_shadow: [0.0159, 0.0037, 0.0089]
+      ambient_tint: [0.933, 0.321, 0.5625]
+      water_sun: [0.278, 0.037, 0.012]
+      water_sky: [0.07, 0.008, 0.006]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.64
+    - time: '21:15'
+      zenith: [0.0082, 0.0013, 0.0035]
+      horizon: [0.08, 0.0089, 0.0076]
+      horizon_exponent: 3.4
+      fog: [0.0434, 0.0084, 0.0077]
+      sun_glow: [0.231, 0.0274, 0.0099]
+      sun_glow_exponent: 5.0
+      sun_glow_strength: 0.085
+      sun_disc: [1.65, 0.1305, 0.075]
+      sun_disc_visibility: 0.43
+      cloud_lit: [0.2127, 0.0311, 0.0304]
+      cloud_shadow: [0.0141, 0.0034, 0.008]
+      ambient_tint: [0.807, 0.339, 0.5475]
+      water_sun: [0.208, 0.025, 0.009]
+      water_sky: [0.064, 0.007, 0.006]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.64
+    - time: '22:00'
+      zenith: [0.004, 0.001, 0.003]
+      horizon: [0.034, 0.0058, 0.0051]
+      horizon_exponent: 3.4
+      fog: [0.027, 0.006, 0.006]
+      sun_glow: [0.14, 0.012, 0.006]
+      sun_glow_exponent: 5.0
+      sun_glow_strength: 0
+      sun_disc: [1.65, 0.12, 0.075]
+      sun_disc_visibility: 0
+      cloud_lit: [0.0264, 0.0037, 0.0048]
+      cloud_shadow: [0.012, 0.003, 0.007]
+      ambient_tint: [0.66, 0.36, 0.53]
+      water_sun: [0.126, 0.011, 0.005]
+      water_sky: [0.027, 0.005, 0.004]
+      stars: 1
+      moon_visibility: 0.0
+      aerial_haze: 0.64
+    stars: {brightness: 0}
+    sun_disc_degrees: 5.1
+    horizon_ring: {texture: worlds/hesper/rendering/sky/hh_ring_cinder, opacity: 0.92, height: 0.32}
+    clouds:
+    - {texture: clouds_storm, scale: 0.16, speed: 0.0012, direction_deg: 255, coverage: 0.59, softness: 0.42, opacity: 0.48,
+      curvature: 0.19}
+    - {texture: worlds/hesper/rendering/sky/hh_ash_ceiling, mode: color, scale: 0.195, speed: 0.0007, direction_deg: 246,
+      opacity: 0.95, curvature: 0.15}
+    sun_direction: [-0.966105, 0.153016, 0.207912]
+  hh_creep:
+    inherits: base
+    keys:
+    - time: 02:00
+      zenith: [0.005, 0.001, 0.005]
+      horizon: [0.03, 0.006, 0.016]
+      horizon_exponent: 3.4
+      fog: [0.021, 0.005, 0.012]
+      sun_glow: [0.19, 0.08, 0.022]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0
+      sun_disc: [0.75, 0.36, 0.13]
+      sun_disc_visibility: 0
+      cloud_lit: [0.033, 0.006, 0.019]
+      cloud_shadow: [0.011, 0.002, 0.01]
+      ambient_tint: [0.66, 0.4, 0.68]
+      water_sun: [0.171, 0.072, 0.02]
+      water_sky: [0.024, 0.005, 0.013]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.76
+    - time: 05:00
+      zenith: [0.0285, 0.0038, 0.0304]
+      horizon: [0.1378, 0.0236, 0.0568]
+      horizon_exponent: 3.4
+      fog: [0.0699, 0.0116, 0.0355]
+      sun_glow: [0.7164, 0.2398, 0.053]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.17
+      sun_disc: [1.267, 0.6044, 0.1582]
+      sun_disc_visibility: 0.39
+      cloud_lit: [0.1947, 0.0342, 0.1356]
+      cloud_shadow: [0.0223, 0.0029, 0.0363]
+      ambient_tint: [0.801, 0.4752, 0.821]
+      water_sun: [0.645, 0.216, 0.048]
+      water_sky: [0.11, 0.019, 0.045]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.76
+    - time: 06:30
+      zenith: [0.0295, 0.0039, 0.0315]
+      horizon: [0.1392, 0.0238, 0.0577]
+      horizon_exponent: 3.4
+      fog: [0.072, 0.0119, 0.0365]
+      sun_glow: [0.7388, 0.2466, 0.0543]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.17
+      sun_disc: [1.289, 0.6148, 0.1594]
+      sun_disc_visibility: 0.39
+      cloud_lit: [0.2016, 0.0354, 0.1405]
+      cloud_shadow: [0.0228, 0.003, 0.0374]
+      ambient_tint: [0.807, 0.4784, 0.827]
+      water_sun: [0.665, 0.222, 0.049]
+      water_sky: [0.111, 0.019, 0.046]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.76
+    - time: '12:00'
+      zenith: [0.03, 0.004, 0.032]
+      horizon: [0.14, 0.024, 0.063]
+      horizon_exponent: 3.4
+      fog: [0.073, 0.012, 0.037]
+      sun_glow: [0.75, 0.25, 0.055]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.18
+      sun_disc: [1.3, 0.62, 0.16]
+      sun_disc_visibility: 0.4
+      cloud_lit: [0.205, 0.036, 0.143]
+      cloud_shadow: [0.023, 0.003, 0.038]
+      ambient_tint: [0.81, 0.48, 0.83]
+      water_sun: [0.675, 0.225, 0.05]
+      water_sky: [0.112, 0.019, 0.05]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.76
+    - time: '19:00'
+      zenith: [0.03, 0.004, 0.032]
+      horizon: [0.14, 0.024, 0.063]
+      horizon_exponent: 3.4
+      fog: [0.073, 0.012, 0.037]
+      sun_glow: [0.75, 0.25, 0.055]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.18
+      sun_disc: [1.3, 0.62, 0.16]
+      sun_disc_visibility: 0.4
+      cloud_lit: [0.205, 0.036, 0.143]
+      cloud_shadow: [0.023, 0.003, 0.038]
+      ambient_tint: [0.81, 0.48, 0.83]
+      water_sun: [0.675, 0.225, 0.05]
+      water_sky: [0.112, 0.019, 0.05]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.76
+    - time: '20:00'
+      zenith: [0.0212, 0.003, 0.0226]
+      horizon: [0.1381, 0.0237, 0.0546]
+      horizon_exponent: 3.4
+      fog: [0.0548, 0.0095, 0.0282]
+      sun_glow: [0.554, 0.1905, 0.0435]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.17
+      sun_disc: [1.1075, 0.529, 0.1495]
+      sun_disc_visibility: 0.39
+      cloud_lit: [0.1448, 0.0255, 0.0996]
+      cloud_shadow: [0.0188, 0.0027, 0.0282]
+      ambient_tint: [0.7575, 0.452, 0.7775]
+      water_sun: [0.499, 0.171, 0.039]
+      water_sky: [0.11, 0.019, 0.044]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.76
+    - time: '21:15'
+      zenith: [0.0137, 0.0021, 0.0145]
+      horizon: [0.1221, 0.0211, 0.0494]
+      horizon_exponent: 3.4
+      fog: [0.0392, 0.0075, 0.0207]
+      sun_glow: [0.386, 0.1395, 0.0335]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.17
+      sun_disc: [0.9425, 0.451, 0.1405]
+      sun_disc_visibility: 0.39
+      cloud_lit: [0.0932, 0.0165, 0.0624]
+      cloud_shadow: [0.0152, 0.0024, 0.0198]
+      ambient_tint: [0.7125, 0.428, 0.7325]
+      water_sun: [0.347, 0.126, 0.03]
+      water_sky: [0.098, 0.017, 0.04]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.76
+    - time: '22:00'
+      zenith: [0.005, 0.001, 0.005]
+      horizon: [0.03, 0.006, 0.016]
+      horizon_exponent: 3.4
+      fog: [0.021, 0.005, 0.012]
+      sun_glow: [0.19, 0.08, 0.022]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0
+      sun_disc: [0.75, 0.36, 0.13]
+      sun_disc_visibility: 0
+      cloud_lit: [0.033, 0.006, 0.019]
+      cloud_shadow: [0.011, 0.002, 0.01]
+      ambient_tint: [0.66, 0.4, 0.68]
+      water_sun: [0.171, 0.072, 0.02]
+      water_sky: [0.024, 0.005, 0.013]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.76
+    sun_disc_degrees: 3.1
+    horizon_ring: {texture: worlds/hesper/rendering/sky/hh_ring_creep, opacity: 0.9, height: 0.22}
+    clouds:
+    - {texture: clouds_stratus, scale: 0.15, speed: 0.0009, direction_deg: 20, coverage: 0.72, softness: 0.32, opacity: 0.7,
+      curvature: 0.15}
+    - {texture: worlds/hesper/rendering/sky/hh_ash_ceiling, mode: color, scale: 0.14, speed: 0.0005, direction_deg: 25,
+      opacity: 0.72, curvature: 0.23}
+    sun_direction: [-0.966105, 0.153016, 0.207912]
+  hh_brim:
+    inherits: base
+    storm: true
+    keys:
+    - time: 02:00
+      zenith: [0.004, 0.001, 0.006]
+      horizon: [0.036, 0.008, 0.012]
+      horizon_exponent: 8
+      fog: [0.024, 0.006, 0.009]
+      sun_glow: [0.15, 0.07, 0.017]
+      sun_glow_exponent: 50
+      sun_glow_strength: 0
+      sun_disc: [1.3, 0.3, 0.1]
+      sun_disc_visibility: 0
+      cloud_lit: [0.039, 0.009, 0.012]
+      cloud_shadow: [0.014, 0.002, 0.011]
+      ambient_tint: [0.69, 0.39, 0.65]
+      water_sun: [0.135, 0.063, 0.015]
+      water_sky: [0.029, 0.006, 0.01]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.68
+    - time: 05:00
+      zenith: [0.0134, 0.0029, 0.0126]
+      horizon: [0.1183, 0.0635, 0.0133]
+      horizon_exponent: 8
+      fog: [0.0503, 0.0154, 0.0184]
+      sun_glow: [0.761, 0.5212, 0.0584]
+      sun_glow_exponent: 50
+      sun_glow_strength: 0.16
+      sun_disc: [1.488, 0.676, 0.1]
+      sun_disc_visibility: 0.34
+      cloud_lit: [0.1433, 0.1039, 0.0148]
+      cloud_shadow: [0.014, 0.002, 0.0176]
+      ambient_tint: [0.7934, 0.484, 0.7252]
+      water_sun: [0.685, 0.469, 0.053]
+      water_sky: [0.095, 0.051, 0.011]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.68
+    - time: 06:30
+      zenith: [0.0138, 0.003, 0.0129]
+      horizon: [0.1194, 0.0643, 0.0132]
+      horizon_exponent: 8
+      fog: [0.0514, 0.0158, 0.0188]
+      sun_glow: [0.787, 0.5404, 0.0601]
+      sun_glow_exponent: 50
+      sun_glow_strength: 0.16
+      sun_disc: [1.496, 0.692, 0.1]
+      sun_disc_visibility: 0.34
+      cloud_lit: [0.1478, 0.108, 0.0149]
+      cloud_shadow: [0.014, 0.002, 0.0179]
+      ambient_tint: [0.7978, 0.488, 0.7284]
+      water_sun: [0.708, 0.486, 0.054]
+      water_sky: [0.096, 0.051, 0.011]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.68
+    - time: '12:00'
+      zenith: [0.014, 0.003, 0.013]
+      horizon: [0.12, 0.066, 0.012]
+      horizon_exponent: 8
+      fog: [0.052, 0.016, 0.019]
+      sun_glow: [0.8, 0.55, 0.061]
+      sun_glow_exponent: 50
+      sun_glow_strength: 0.17
+      sun_disc: [1.5, 0.7, 0.1]
+      sun_disc_visibility: 0.36
+      cloud_lit: [0.15, 0.11, 0.015]
+      cloud_shadow: [0.014, 0.002, 0.018]
+      ambient_tint: [0.8, 0.49, 0.73]
+      water_sun: [0.72, 0.495, 0.055]
+      water_sky: [0.096, 0.053, 0.01]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.68
+    - time: '19:00'
+      zenith: [0.014, 0.003, 0.013]
+      horizon: [0.12, 0.066, 0.012]
+      horizon_exponent: 8
+      fog: [0.052, 0.016, 0.019]
+      sun_glow: [0.8, 0.55, 0.061]
+      sun_glow_exponent: 50
+      sun_glow_strength: 0.17
+      sun_disc: [1.5, 0.7, 0.1]
+      sun_disc_visibility: 0.36
+      cloud_lit: [0.15, 0.11, 0.015]
+      cloud_shadow: [0.014, 0.002, 0.018]
+      ambient_tint: [0.8, 0.49, 0.73]
+      water_sun: [0.72, 0.495, 0.055]
+      water_sky: [0.096, 0.053, 0.01]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.68
+    - time: '20:00'
+      zenith: [0.0105, 0.0023, 0.0105]
+      horizon: [0.1185, 0.0631, 0.0139]
+      horizon_exponent: 8
+      fog: [0.0422, 0.0125, 0.0155]
+      sun_glow: [0.5725, 0.382, 0.0456]
+      sun_glow_exponent: 50
+      sun_glow_strength: 0.16
+      sun_disc: [1.43, 0.56, 0.1]
+      sun_disc_visibility: 0.34
+      cloud_lit: [0.1111, 0.0747, 0.014]
+      cloud_shadow: [0.014, 0.002, 0.0155]
+      ambient_tint: [0.7615, 0.455, 0.702]
+      water_sun: [0.515, 0.344, 0.041]
+      water_sky: [0.095, 0.05, 0.011]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.68
+    - time: '21:15'
+      zenith: [0.0075, 0.0017, 0.0084]
+      horizon: [0.1064, 0.0551, 0.0135]
+      horizon_exponent: 8
+      fog: [0.0338, 0.0095, 0.0125]
+      sun_glow: [0.3775, 0.238, 0.0324]
+      sun_glow_exponent: 50
+      sun_glow_strength: 0.16
+      sun_disc: [1.37, 0.44, 0.1]
+      sun_disc_visibility: 0.34
+      cloud_lit: [0.0779, 0.0444, 0.013]
+      cloud_shadow: [0.014, 0.002, 0.0135]
+      ambient_tint: [0.7285, 0.425, 0.678]
+      water_sun: [0.34, 0.214, 0.029]
+      water_sky: [0.085, 0.044, 0.011]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.68
+    - time: '22:00'
+      zenith: [0.004, 0.001, 0.006]
+      horizon: [0.036, 0.008, 0.012]
+      horizon_exponent: 8
+      fog: [0.024, 0.006, 0.009]
+      sun_glow: [0.15, 0.07, 0.017]
+      sun_glow_exponent: 50
+      sun_glow_strength: 0
+      sun_disc: [1.3, 0.3, 0.1]
+      sun_disc_visibility: 0
+      cloud_lit: [0.039, 0.009, 0.012]
+      cloud_shadow: [0.014, 0.002, 0.011]
+      ambient_tint: [0.69, 0.39, 0.65]
+      water_sun: [0.135, 0.063, 0.015]
+      water_sky: [0.029, 0.006, 0.01]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.68
+    sun_disc_degrees: 3.7
+    horizon_ring: {texture: worlds/hesper/rendering/sky/hh_ring_brim, opacity: 0.95, height: 0.32}
+    clouds:
+    - {texture: clouds_storm, scale: 0.2, speed: 0.0022, direction_deg: 60, coverage: 0.63, softness: 0.25, opacity: 0.93,
+      curvature: 0.18}
+    - {texture: worlds/hesper/rendering/sky/hh_ash_ceiling, mode: color, scale: 0.17, speed: 0.0014, direction_deg: 74,
+      opacity: 0.76, curvature: 0.14}
+    sun_direction: [-0.966105, 0.153016, 0.207912]
+  hh_crown:
+    inherits: base
+    keys:
+    - time: 02:00
+      zenith: [0.003, 0.001, 0.001]
+      horizon: [0.06, 0.008, 0.006]
+      horizon_exponent: 3.4
+      fog: [0.04, 0.008, 0.006]
+      sun_glow: [1.0, 0.18, 0.04]
+      sun_glow_exponent: 160
+      sun_glow_strength: 0
+      sun_disc: [0.03, 0.006, 0.004]
+      sun_disc_visibility: 0
+      cloud_lit: [0.08, 0.01, 0.008]
+      cloud_shadow: [0.02, 0.003, 0.003]
+      ambient_tint: [0.9, 0.6, 0.58]
+      water_sun: [0.9, 0.162, 0.036]
+      water_sky: [0.048, 0.006, 0.005]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.7
+    - time: 05:00
+      zenith: [0.0143, 0.0019, 0.0057]
+      horizon: [0.1061, 0.0136, 0.0119]
+      horizon_exponent: 3.4
+      fog: [0.0635, 0.0108, 0.0088]
+      sun_glow: [1.47, 0.1988, 0.0278]
+      sun_glow_exponent: 160
+      sun_glow_strength: 0.65
+      sun_disc: [0.03, 0.006, 0.004]
+      sun_disc_visibility: 1
+      cloud_lit: [0.2304, 0.0269, 0.0334]
+      cloud_shadow: [0.0388, 0.0058, 0.0058]
+      ambient_tint: [0.994, 0.6188, 0.5612]
+      water_sun: [1.0, 0.179, 0.025]
+      water_sky: [0.085, 0.011, 0.01]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.7
+    - time: 06:30
+      zenith: [0.0148, 0.002, 0.0059]
+      horizon: [0.1065, 0.0136, 0.012]
+      horizon_exponent: 3.4
+      fog: [0.0645, 0.0109, 0.0089]
+      sun_glow: [1.49, 0.1996, 0.0273]
+      sun_glow_exponent: 160
+      sun_glow_strength: 0.65
+      sun_disc: [0.03, 0.006, 0.004]
+      sun_disc_visibility: 1
+      cloud_lit: [0.2368, 0.0276, 0.0345]
+      cloud_shadow: [0.0396, 0.0059, 0.0059]
+      ambient_tint: [0.998, 0.6196, 0.5604]
+      water_sun: [1.0, 0.18, 0.025]
+      water_sky: [0.085, 0.011, 0.01]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.7
+    - time: '12:00'
+      zenith: [0.015, 0.002, 0.006]
+      horizon: [0.105, 0.013, 0.012]
+      horizon_exponent: 3.4
+      fog: [0.065, 0.011, 0.009]
+      sun_glow: [1.5, 0.2, 0.027]
+      sun_glow_exponent: 160
+      sun_glow_strength: 0.7
+      sun_disc: [0.03, 0.006, 0.004]
+      sun_disc_visibility: 1
+      cloud_lit: [0.24, 0.028, 0.035]
+      cloud_shadow: [0.04, 0.006, 0.006]
+      ambient_tint: [1.0, 0.62, 0.56]
+      water_sun: [1.0, 0.18, 0.024]
+      water_sky: [0.084, 0.01, 0.01]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.7
+    - time: '19:00'
+      zenith: [0.015, 0.002, 0.006]
+      horizon: [0.105, 0.013, 0.012]
+      horizon_exponent: 3.4
+      fog: [0.065, 0.011, 0.009]
+      sun_glow: [1.5, 0.2, 0.027]
+      sun_glow_exponent: 160
+      sun_glow_strength: 0.7
+      sun_disc: [0.03, 0.006, 0.004]
+      sun_disc_visibility: 1
+      cloud_lit: [0.24, 0.028, 0.035]
+      cloud_shadow: [0.04, 0.006, 0.006]
+      ambient_tint: [1.0, 0.62, 0.56]
+      water_sun: [1.0, 0.18, 0.024]
+      water_sky: [0.084, 0.01, 0.01]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.7
+    - time: '20:00'
+      zenith: [0.0108, 0.0017, 0.0043]
+      horizon: [0.1071, 0.0139, 0.0119]
+      horizon_exponent: 3.4
+      fog: [0.0563, 0.01, 0.008]
+      sun_glow: [1.325, 0.193, 0.0315]
+      sun_glow_exponent: 160
+      sun_glow_strength: 0.65
+      sun_disc: [0.03, 0.006, 0.004]
+      sun_disc_visibility: 1
+      cloud_lit: [0.184, 0.0217, 0.0256]
+      cloud_shadow: [0.033, 0.005, 0.005]
+      ambient_tint: [0.965, 0.613, 0.567]
+      water_sun: [1.0, 0.174, 0.028]
+      water_sky: [0.086, 0.011, 0.01]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.7
+    - time: '21:15'
+      zenith: [0.0072, 0.0014, 0.0027]
+      horizon: [0.0999, 0.0129, 0.011]
+      horizon_exponent: 3.4
+      fog: [0.0488, 0.0091, 0.007]
+      sun_glow: [1.175, 0.187, 0.0355]
+      sun_glow_exponent: 160
+      sun_glow_strength: 0.65
+      sun_disc: [0.03, 0.006, 0.004]
+      sun_disc_visibility: 1
+      cloud_lit: [0.136, 0.0163, 0.0175]
+      cloud_shadow: [0.027, 0.004, 0.004]
+      ambient_tint: [0.935, 0.607, 0.573]
+      water_sun: [1.0, 0.168, 0.032]
+      water_sky: [0.08, 0.01, 0.009]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.7
+    - time: '22:00'
+      zenith: [0.003, 0.001, 0.001]
+      horizon: [0.06, 0.008, 0.006]
+      horizon_exponent: 3.4
+      fog: [0.04, 0.008, 0.006]
+      sun_glow: [1.0, 0.18, 0.04]
+      sun_glow_exponent: 160
+      sun_glow_strength: 0
+      sun_disc: [0.03, 0.006, 0.004]
+      sun_disc_visibility: 0
+      cloud_lit: [0.08, 0.01, 0.008]
+      cloud_shadow: [0.02, 0.003, 0.003]
+      ambient_tint: [0.9, 0.6, 0.58]
+      water_sun: [0.9, 0.162, 0.036]
+      water_sky: [0.048, 0.006, 0.005]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.7
+    sun_disc_degrees: 5.6
+    eclipse: true
+    horizon_ring: {texture: worlds/hesper/rendering/sky/hh_ring_crown, opacity: 1.0, height: 0.22}
+    clouds:
+    - {texture: worlds/hesper/rendering/sky/hh_ash_ceiling, mode: color, scale: 0.23, speed: 0.0009, direction_deg: 90,
+      opacity: 0.46, curvature: 0.14}
+    sun_direction: [-0.966105, 0.153016, 0.207912]
+  hh_cinder_cleansed:
+    inherits: base
+    keys:
+    - time: 02:00
+      zenith: [0.004, 0.002, 0.014]
+      horizon: [0.04, 0.016, 0.04]
+      horizon_exponent: 8
+      fog: [0.022, 0.012, 0.03]
+      sun_glow: [0.7, 0.3, 0.12]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.0
+      sun_disc: [1.0, 0.6, 0.3]
+      sun_disc_visibility: 0.0
+      cloud_lit: [0.05, 0.02, 0.045]
+      cloud_shadow: [0.01, 0.005, 0.02]
+      ambient_tint: [0.85, 0.78, 0.98]
+      water_sun: [0.63, 0.27, 0.108]
+      water_sky: [0.032, 0.013, 0.032]
+      stars: 1.0
+      moon_visibility: 0.0
+      aerial_haze: 0.6
+    - time: 05:00
+      zenith: [0.0228, 0.0058, 0.0572]
+      horizon: [0.465, 0.1213, 0.0315]
+      horizon_exponent: 8
+      fog: [0.0577, 0.0252, 0.0582]
+      sun_glow: [0.935, 0.3, 0.0542]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.4
+      sun_disc: [0.906, 0.4308, 0.1496]
+      sun_disc_visibility: 0.6
+      cloud_lit: [0.3409, 0.0772, 0.0597]
+      cloud_shadow: [0.0194, 0.0078, 0.0482]
+      ambient_tint: [0.991, 0.8364, 0.8672]
+      water_sun: [0.842, 0.27, 0.049]
+      water_sky: [0.372, 0.097, 0.025]
+      stars: 0.45
+      moon_visibility: 0.0
+      aerial_haze: 0.55
+    - time: 06:30
+      zenith: [0.0236, 0.0059, 0.0591]
+      horizon: [0.4667, 0.1217, 0.0313]
+      horizon_exponent: 8
+      fog: [0.0592, 0.0257, 0.0594]
+      sun_glow: [0.945, 0.3, 0.0514]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.4
+      sun_disc: [0.902, 0.4236, 0.1432]
+      sun_disc_visibility: 0.6
+      cloud_lit: [0.3427, 0.0777, 0.0599]
+      cloud_shadow: [0.0198, 0.0079, 0.0494]
+      ambient_tint: [0.997, 0.8388, 0.8624]
+      water_sun: [0.85, 0.27, 0.046]
+      water_sky: [0.373, 0.097, 0.025]
+      stars: 0.45
+      moon_visibility: 0.0
+      aerial_haze: 0.55
+    - time: '12:00'
+      zenith: [0.024, 0.006, 0.06]
+      horizon: [0.42, 0.11, 0.03]
+      horizon_exponent: 8
+      fog: [0.06, 0.026, 0.06]
+      sun_glow: [0.95, 0.3, 0.05]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.36
+      sun_disc: [0.9, 0.42, 0.14]
+      sun_disc_visibility: 0.58
+      cloud_lit: [0.32, 0.075, 0.06]
+      cloud_shadow: [0.02, 0.008, 0.05]
+      ambient_tint: [1.0, 0.84, 0.86]
+      water_sun: [0.855, 0.27, 0.045]
+      water_sky: [0.336, 0.088, 0.024]
+      stars: 0.35
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '19:00'
+      zenith: [0.024, 0.006, 0.06]
+      horizon: [0.42, 0.11, 0.03]
+      horizon_exponent: 8
+      fog: [0.06, 0.026, 0.06]
+      sun_glow: [0.95, 0.3, 0.05]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.36
+      sun_disc: [0.9, 0.42, 0.14]
+      sun_disc_visibility: 0.58
+      cloud_lit: [0.32, 0.075, 0.06]
+      cloud_shadow: [0.02, 0.008, 0.05]
+      ambient_tint: [1.0, 0.84, 0.86]
+      water_sun: [0.855, 0.27, 0.045]
+      water_sky: [0.336, 0.088, 0.024]
+      stars: 0.35
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '20:00'
+      zenith: [0.017, 0.0046, 0.0439]
+      horizon: [0.4894, 0.1274, 0.0321]
+      horizon_exponent: 8
+      fog: [0.0467, 0.0211, 0.0495]
+      sun_glow: [0.8625, 0.3, 0.0745]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.4
+      sun_disc: [0.935, 0.483, 0.196]
+      sun_disc_visibility: 0.6
+      cloud_lit: [0.3533, 0.0788, 0.0597]
+      cloud_shadow: [0.0165, 0.007, 0.0395]
+      ambient_tint: [0.9475, 0.819, 0.902]
+      water_sun: [0.776, 0.27, 0.067]
+      water_sky: [0.392, 0.102, 0.026]
+      stars: 0.45
+      moon_visibility: 0.0
+      aerial_haze: 0.55
+    - time: '21:15'
+      zenith: [0.011, 0.0034, 0.0301]
+      horizon: [0.4183, 0.1097, 0.0331]
+      horizon_exponent: 8
+      fog: [0.0353, 0.0169, 0.0405]
+      sun_glow: [0.7875, 0.3, 0.0955]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.4
+      sun_disc: [0.965, 0.537, 0.244]
+      sun_disc_visibility: 0.6
+      cloud_lit: [0.3061, 0.0698, 0.0575]
+      cloud_shadow: [0.0135, 0.006, 0.0305]
+      ambient_tint: [0.9025, 0.801, 0.938]
+      water_sun: [0.709, 0.27, 0.086]
+      water_sky: [0.335, 0.088, 0.026]
+      stars: 0.45
+      moon_visibility: 0.0
+      aerial_haze: 0.55
+    - time: '22:00'
+      zenith: [0.004, 0.002, 0.014]
+      horizon: [0.04, 0.016, 0.04]
+      horizon_exponent: 8
+      fog: [0.022, 0.012, 0.03]
+      sun_glow: [0.7, 0.3, 0.12]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.0
+      sun_disc: [1.0, 0.6, 0.3]
+      sun_disc_visibility: 0.0
+      cloud_lit: [0.05, 0.02, 0.045]
+      cloud_shadow: [0.01, 0.005, 0.02]
+      ambient_tint: [0.85, 0.78, 0.98]
+      water_sun: [0.63, 0.27, 0.108]
+      water_sky: [0.032, 0.013, 0.032]
+      stars: 1.0
+      moon_visibility: 0.0
+      aerial_haze: 0.6
+    sun_disc_degrees: 2.0
+    horizon_ring: {texture: worlds/hesper/rendering/sky/hh_ring_cleansed, opacity: 0.8, height: 0.15}
+    stars: {texture: night_sky, density: 0.7, brightness: 1.2, pole_elevation_deg: 55}
+    clouds:
+    - {texture: clouds_cirrus, scale: 0.07, speed: 0.0012, direction_deg: 260, coverage: 0.35, softness: 0.45, opacity: 0.7,
+      curvature: 0.1}
+    - {texture: clouds_stratus, scale: 0.09, speed: 0.0014, direction_deg: 255, coverage: 0.4, softness: 0.55, opacity: 0.75,
+      curvature: 0.16}
+    sun_direction: [-0.966105, 0.153016, 0.207912]
+  hh_vhar_storm:
+    inherits: base
+    storm: true
+    keys:
+    - time: 02:00
+      zenith: [0.004, 0.0008, 0.003]
+      horizon: [0.06, 0.008, 0.008]
+      horizon_exponent: 7
+      fog: [0.02, 0.004, 0.005]
+      sun_glow: &id001 [0.9, 0.12, 0.02]
+      sun_glow_exponent: 220
+      sun_glow_strength: 0.34
+      sun_disc: &id002 [0.01, 0.002, 0.003]
+      sun_disc_visibility: 1
+      cloud_lit: [0.07, 0.008, 0.01]
+      cloud_shadow: [0.005, 0.0012, 0.0016]
+      ambient_tint: &id003 [0.62, 0.29, 0.2]
+      water_sun: &id004 [0.81, 0.108, 0.018]
+      water_sky: [0.048, 0.006, 0.006]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: 05:00
+      zenith: [0.0096, 0.0015, 0.0086]
+      horizon: [0.1092, 0.0126, 0.0119]
+      horizon_exponent: 7
+      fog: [0.0294, 0.0049, 0.0069]
+      sun_glow: &id005 [1.558, 0.2328, 0.0294]
+      sun_glow_exponent: 220
+      sun_glow_strength: 0.6
+      sun_disc: &id006 [0.01, 0.002, 0.003]
+      sun_disc_visibility: 1
+      cloud_lit: [0.1358, 0.0136, 0.0175]
+      cloud_shadow: [0.005, 0.0008, 0.0039]
+      ambient_tint: &id007 [0.7704, 0.3558, 0.2376]
+      water_sun: &id008 [1.0, 0.21, 0.026]
+      water_sky: [0.087, 0.01, 0.01]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: 06:30
+      zenith: [0.0099, 0.0015, 0.0089]
+      horizon: [0.1084, 0.0125, 0.012]
+      horizon_exponent: 7
+      fog: [0.0298, 0.005, 0.007]
+      sun_glow: &id009 [1.586, 0.2376, 0.0298]
+      sun_glow_exponent: 220
+      sun_glow_strength: 0.6
+      sun_disc: &id010 [0.01, 0.002, 0.003]
+      sun_disc_visibility: 1
+      cloud_lit: [0.1386, 0.0139, 0.0178]
+      cloud_shadow: [0.005, 0.0008, 0.004]
+      ambient_tint: &id011 [0.7768, 0.3586, 0.2392]
+      water_sun: &id012 [1.0, 0.214, 0.027]
+      water_sky: [0.087, 0.01, 0.01]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '12:00'
+      zenith: [0.01, 0.0015, 0.009]
+      horizon: [0.09, 0.01, 0.012]
+      horizon_exponent: 7
+      fog: [0.03, 0.005, 0.007]
+      sun_glow: &id013 [1.6, 0.24, 0.03]
+      sun_glow_exponent: 220
+      sun_glow_strength: 0.65
+      sun_disc: &id014 [0.01, 0.002, 0.003]
+      sun_disc_visibility: 1
+      cloud_lit: [0.14, 0.014, 0.018]
+      cloud_shadow: [0.005, 0.0008, 0.004]
+      ambient_tint: &id015 [0.78, 0.36, 0.24]
+      water_sun: &id016 [1.0, 0.216, 0.027]
+      water_sky: [0.072, 0.008, 0.01]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '19:00'
+      zenith: [0.01, 0.0015, 0.009]
+      horizon: [0.09, 0.01, 0.012]
+      horizon_exponent: 7
+      fog: [0.03, 0.005, 0.007]
+      sun_glow: &id017 [1.6, 0.24, 0.03]
+      sun_glow_exponent: 220
+      sun_glow_strength: 0.65
+      sun_disc: &id018 [0.01, 0.002, 0.003]
+      sun_disc_visibility: 1
+      cloud_lit: [0.14, 0.014, 0.018]
+      cloud_shadow: [0.005, 0.0008, 0.004]
+      ambient_tint: &id019 [0.78, 0.36, 0.24]
+      water_sun: &id020 [1.0, 0.216, 0.027]
+      water_sky: [0.072, 0.008, 0.01]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '20:00'
+      zenith: [0.0079, 0.0013, 0.0069]
+      horizon: [0.118, 0.0138, 0.0119]
+      horizon_exponent: 7
+      fog: [0.0265, 0.0047, 0.0063]
+      sun_glow: &id021 [1.355, 0.198, 0.0265]
+      sun_glow_exponent: 220
+      sun_glow_strength: 0.6
+      sun_disc: &id022 [0.01, 0.002, 0.003]
+      sun_disc_visibility: 1
+      cloud_lit: [0.1155, 0.0119, 0.0152]
+      cloud_shadow: [0.005, 0.0009, 0.0032]
+      ambient_tint: &id023 [0.724, 0.3355, 0.226]
+      water_sun: &id024 [1.0, 0.178, 0.024]
+      water_sky: [0.094, 0.011, 0.01]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '21:15'
+      zenith: [0.0061, 0.001, 0.0051]
+      horizon: [0.1076, 0.0127, 0.0114]
+      horizon_exponent: 7
+      fog: [0.0235, 0.0043, 0.0057]
+      sun_glow: &id025 [1.145, 0.162, 0.0235]
+      sun_glow_exponent: 220
+      sun_glow_strength: 0.6
+      sun_disc: &id026 [0.01, 0.002, 0.003]
+      sun_disc_visibility: 1
+      cloud_lit: [0.0945, 0.0101, 0.0128]
+      cloud_shadow: [0.005, 0.0011, 0.0024]
+      ambient_tint: &id027 [0.676, 0.3145, 0.214]
+      water_sun: &id028 [1.0, 0.146, 0.021]
+      water_sky: [0.086, 0.01, 0.009]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '22:00'
+      zenith: [0.004, 0.0008, 0.003]
+      horizon: [0.06, 0.008, 0.008]
+      horizon_exponent: 7
+      fog: [0.02, 0.004, 0.005]
+      sun_glow: &id029 [0.9, 0.12, 0.02]
+      sun_glow_exponent: 220
+      sun_glow_strength: 0.34
+      sun_disc: &id030 [0.01, 0.002, 0.003]
+      sun_disc_visibility: 1
+      cloud_lit: [0.07, 0.008, 0.01]
+      cloud_shadow: [0.005, 0.0012, 0.0016]
+      ambient_tint: &id031 [0.62, 0.29, 0.2]
+      water_sun: &id032 [0.81, 0.108, 0.018]
+      water_sky: [0.048, 0.006, 0.006]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    sun_disc_degrees: 4.6
+    eclipse: true
+    horizon_ring: &id033 {texture: worlds/hesper/rendering/sky/hh_ring_brim, opacity: 0.95, height: 0.3}
+    clouds:
+    - {texture: clouds_storm, scale: 0.19, speed: 0.0026, direction_deg: 226, coverage: 0.56, softness: 0.24, opacity: 0.88,
+      curvature: 0.18}
+    - {texture: worlds/hesper/rendering/sky/hh_ash_ceiling, mode: color, scale: 0.17, speed: 0.0015, direction_deg: 236,
+      opacity: 0.12, curvature: 0.14}
+    sun_direction: [0.644076, 0.66696, 0.374607]
+  hh_vhar_storm_indoor:
+    inherits: base
+    storm: true
+    keys:
+    - time: 02:00
+      zenith: [0.0016, 0.00032, 0.0012]
+      horizon: [0.024, 0.0032, 0.0032]
+      horizon_exponent: 7
+      fog: [0.008, 0.0016, 0.002]
+      sun_glow: *id001
+      sun_glow_exponent: 220
+      sun_glow_strength: 0.34
+      sun_disc: *id002
+      sun_disc_visibility: 1
+      cloud_lit: [0.028, 0.0032, 0.004]
+      cloud_shadow: [0.002, 0.00048, 0.00064]
+      ambient_tint: *id003
+      water_sun: *id004
+      water_sky: [0.0192, 0.0024, 0.0024]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: 05:00
+      zenith: [0.00384, 0.0006, 0.00344]
+      horizon: [0.04368, 0.00504, 0.00476]
+      horizon_exponent: 7
+      fog: [0.01176, 0.00196, 0.00276]
+      sun_glow: *id005
+      sun_glow_exponent: 220
+      sun_glow_strength: 0.6
+      sun_disc: *id006
+      sun_disc_visibility: 1
+      cloud_lit: [0.05432, 0.00544, 0.007]
+      cloud_shadow: [0.002, 0.00032, 0.00156]
+      ambient_tint: *id007
+      water_sun: *id008
+      water_sky: [0.0348, 0.004, 0.004]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: 06:30
+      zenith: [0.00396, 0.0006, 0.00356]
+      horizon: [0.04336, 0.005, 0.0048]
+      horizon_exponent: 7
+      fog: [0.01192, 0.002, 0.0028]
+      sun_glow: *id009
+      sun_glow_exponent: 220
+      sun_glow_strength: 0.6
+      sun_disc: *id010
+      sun_disc_visibility: 1
+      cloud_lit: [0.05544, 0.00556, 0.00712]
+      cloud_shadow: [0.002, 0.00032, 0.0016]
+      ambient_tint: *id011
+      water_sun: *id012
+      water_sky: [0.0348, 0.004, 0.004]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '12:00'
+      zenith: [0.004, 0.0006, 0.0036]
+      horizon: [0.036, 0.004, 0.0048]
+      horizon_exponent: 7
+      fog: [0.012, 0.002, 0.0028]
+      sun_glow: *id013
+      sun_glow_exponent: 220
+      sun_glow_strength: 0.65
+      sun_disc: *id014
+      sun_disc_visibility: 1
+      cloud_lit: [0.056, 0.0056, 0.0072]
+      cloud_shadow: [0.002, 0.00032, 0.0016]
+      ambient_tint: *id015
+      water_sun: *id016
+      water_sky: [0.0288, 0.0032, 0.004]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '19:00'
+      zenith: [0.004, 0.0006, 0.0036]
+      horizon: [0.036, 0.004, 0.0048]
+      horizon_exponent: 7
+      fog: [0.012, 0.002, 0.0028]
+      sun_glow: *id017
+      sun_glow_exponent: 220
+      sun_glow_strength: 0.65
+      sun_disc: *id018
+      sun_disc_visibility: 1
+      cloud_lit: [0.056, 0.0056, 0.0072]
+      cloud_shadow: [0.002, 0.00032, 0.0016]
+      ambient_tint: *id019
+      water_sun: *id020
+      water_sky: [0.0288, 0.0032, 0.004]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '20:00'
+      zenith: [0.00316, 0.00052, 0.00276]
+      horizon: [0.0472, 0.00552, 0.00476]
+      horizon_exponent: 7
+      fog: [0.0106, 0.00188, 0.00252]
+      sun_glow: *id021
+      sun_glow_exponent: 220
+      sun_glow_strength: 0.6
+      sun_disc: *id022
+      sun_disc_visibility: 1
+      cloud_lit: [0.0462, 0.00476, 0.00608]
+      cloud_shadow: [0.002, 0.00036, 0.00128]
+      ambient_tint: *id023
+      water_sun: *id024
+      water_sky: [0.0376, 0.0044, 0.004]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '21:15'
+      zenith: [0.00244, 0.0004, 0.00204]
+      horizon: [0.04304, 0.00508, 0.00456]
+      horizon_exponent: 7
+      fog: [0.0094, 0.00172, 0.00228]
+      sun_glow: *id025
+      sun_glow_exponent: 220
+      sun_glow_strength: 0.6
+      sun_disc: *id026
+      sun_disc_visibility: 1
+      cloud_lit: [0.0378, 0.00404, 0.00512]
+      cloud_shadow: [0.002, 0.00044, 0.00096]
+      ambient_tint: *id027
+      water_sun: *id028
+      water_sky: [0.0344, 0.004, 0.0036]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '22:00'
+      zenith: [0.0016, 0.00032, 0.0012]
+      horizon: [0.024, 0.0032, 0.0032]
+      horizon_exponent: 7
+      fog: [0.008, 0.0016, 0.002]
+      sun_glow: *id029
+      sun_glow_exponent: 220
+      sun_glow_strength: 0.34
+      sun_disc: *id030
+      sun_disc_visibility: 1
+      cloud_lit: [0.028, 0.0032, 0.004]
+      cloud_shadow: [0.002, 0.00048, 0.00064]
+      ambient_tint: *id031
+      water_sun: *id032
+      water_sky: [0.0192, 0.0024, 0.0024]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    sun_disc_degrees: 4.6
+    eclipse: true
+    horizon_ring: *id033
+    clouds:
+    - {texture: clouds_storm, scale: 0.19, speed: 0.0026, direction_deg: 226, coverage: 0.56, softness: 0.24, opacity: 0.88,
+      curvature: 0.18}
+    - {texture: worlds/hesper/rendering/sky/hh_ash_ceiling, mode: color, scale: 0.17, speed: 0.0015, direction_deg: 236,
+      opacity: 0.6, curvature: 0.14}
+    sun_direction: [0.644076, 0.66696, 0.374607]
+  hh_crown_eclipse:
+    inherits: base
+    keys:
+    - time: 02:00
+      zenith: [0.005, 0.0002, 0.0008]
+      horizon: [0.135, 0.0035, 0.0032]
+      horizon_exponent: 7
+      fog: [0.03, 0.0014, 0.0021]
+      sun_glow: [1.4, 0.12, 0.015]
+      sun_glow_exponent: 200
+      sun_glow_strength: 0.5
+      sun_disc: [0.01, 0.002, 0.002]
+      sun_disc_visibility: 1
+      cloud_lit: [0.04, 0.005, 0.004]
+      cloud_shadow: [0.006, 0.001, 0.0015]
+      ambient_tint: [0.9, 0.38, 0.43]
+      water_sun: [1.0, 0.108, 0.013]
+      water_sky: [0.108, 0.003, 0.003]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: 05:00
+      zenith: [0.0116, 0.0001, 0.0012]
+      horizon: [0.3998, 0.0039, 0.0056]
+      horizon_exponent: 7
+      fog: [0.0488, 0.001, 0.0028]
+      sun_glow: [2.716, 0.1764, 0.0197]
+      sun_glow_exponent: 200
+      sun_glow_strength: 0.8
+      sun_disc: [0.01, 0.002, 0.002]
+      sun_disc_visibility: 1
+      cloud_lit: [0.0494, 0.0041, 0.0049]
+      cloud_shadow: [0.0079, 0.0008, 0.0015]
+      ambient_tint: [0.994, 0.3988, 0.3924]
+      water_sun: [1.0, 0.159, 0.018]
+      water_sky: [0.32, 0.003, 0.004]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: 06:30
+      zenith: [0.0119, 0.0001, 0.0012]
+      horizon: [0.4011, 0.0038, 0.0056]
+      horizon_exponent: 7
+      fog: [0.0496, 0.001, 0.0028]
+      sun_glow: [2.772, 0.1788, 0.0199]
+      sun_glow_exponent: 200
+      sun_glow_strength: 0.8
+      sun_disc: [0.01, 0.002, 0.002]
+      sun_disc_visibility: 1
+      cloud_lit: [0.0498, 0.004, 0.005]
+      cloud_shadow: [0.008, 0.0008, 0.0015]
+      ambient_tint: [0.998, 0.3996, 0.3908]
+      water_sun: [1.0, 0.161, 0.018]
+      water_sky: [0.321, 0.003, 0.004]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '12:00'
+      zenith: [0.012, 0.0001, 0.0012]
+      horizon: [0.375, 0.0032, 0.0056]
+      horizon_exponent: 7
+      fog: [0.05, 0.001, 0.0028]
+      sun_glow: [2.8, 0.18, 0.02]
+      sun_glow_exponent: 200
+      sun_glow_strength: 0.8
+      sun_disc: [0.01, 0.002, 0.002]
+      sun_disc_visibility: 1
+      cloud_lit: [0.05, 0.004, 0.005]
+      cloud_shadow: [0.008, 0.0008, 0.0015]
+      ambient_tint: [1.0, 0.4, 0.39]
+      water_sun: [1.0, 0.162, 0.018]
+      water_sky: [0.3, 0.003, 0.004]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '19:00'
+      zenith: [0.012, 0.0001, 0.0012]
+      horizon: [0.375, 0.0032, 0.0056]
+      horizon_exponent: 7
+      fog: [0.05, 0.001, 0.0028]
+      sun_glow: [2.8, 0.18, 0.02]
+      sun_glow_exponent: 200
+      sun_glow_strength: 0.8
+      sun_disc: [0.01, 0.002, 0.002]
+      sun_disc_visibility: 1
+      cloud_lit: [0.05, 0.004, 0.005]
+      cloud_shadow: [0.008, 0.0008, 0.0015]
+      ambient_tint: [1.0, 0.4, 0.39]
+      water_sun: [1.0, 0.162, 0.018]
+      water_sky: [0.3, 0.003, 0.004]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '20:00'
+      zenith: [0.0095, 0.0001, 0.0011]
+      horizon: [0.4135, 0.0042, 0.0056]
+      horizon_exponent: 7
+      fog: [0.043, 0.0011, 0.0026]
+      sun_glow: [2.31, 0.159, 0.0183]
+      sun_glow_exponent: 200
+      sun_glow_strength: 0.8
+      sun_disc: [0.01, 0.002, 0.002]
+      sun_disc_visibility: 1
+      cloud_lit: [0.0465, 0.0043, 0.0047]
+      cloud_shadow: [0.0073, 0.0009, 0.0015]
+      ambient_tint: [0.965, 0.393, 0.404]
+      water_sun: [1.0, 0.143, 0.016]
+      water_sky: [0.331, 0.003, 0.004]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '21:15'
+      zenith: [0.0075, 0.0002, 0.0009]
+      horizon: [0.3698, 0.004, 0.0052]
+      horizon_exponent: 7
+      fog: [0.037, 0.0013, 0.0023]
+      sun_glow: [1.89, 0.141, 0.0168]
+      sun_glow_exponent: 200
+      sun_glow_strength: 0.8
+      sun_disc: [0.01, 0.002, 0.002]
+      sun_disc_visibility: 1
+      cloud_lit: [0.0435, 0.0047, 0.0043]
+      cloud_shadow: [0.0067, 0.0009, 0.0015]
+      ambient_tint: [0.935, 0.387, 0.416]
+      water_sun: [1.0, 0.127, 0.015]
+      water_sky: [0.296, 0.003, 0.004]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '22:00'
+      zenith: [0.005, 0.0002, 0.0008]
+      horizon: [0.135, 0.0035, 0.0032]
+      horizon_exponent: 7
+      fog: [0.03, 0.0014, 0.0021]
+      sun_glow: [1.4, 0.12, 0.015]
+      sun_glow_exponent: 200
+      sun_glow_strength: 0.5
+      sun_disc: [0.01, 0.002, 0.002]
+      sun_disc_visibility: 1
+      cloud_lit: [0.04, 0.005, 0.004]
+      cloud_shadow: [0.006, 0.001, 0.0015]
+      ambient_tint: [0.9, 0.38, 0.43]
+      water_sun: [1.0, 0.108, 0.013]
+      water_sky: [0.108, 0.003, 0.003]
+      stars: 0
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    sun_disc_degrees: 6.8
+    eclipse: true
+    horizon_ring: {texture: worlds/hesper/rendering/sky/hh_ring_crown, opacity: 0.9, height: 0.2}
+    clouds:
+    - {texture: clouds_stratus, scale: 0.1, speed: 0.0011, direction_deg: 236, coverage: 0.4, softness: 0.3, opacity: 0.6,
+      curvature: 0.14}
+    sun_direction: [0.644076, 0.66696, 0.374607]
+  hh_vhar_cleansed:
+    inherits: base
+    keys:
+    - time: 02:00
+      zenith: [0.004, 0.002, 0.014]
+      horizon: [0.04, 0.016, 0.04]
+      horizon_exponent: 8
+      fog: [0.022, 0.012, 0.03]
+      sun_glow: [0.7, 0.3, 0.12]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.0
+      sun_disc: [1.0, 0.6, 0.3]
+      sun_disc_visibility: 0.0
+      cloud_lit: [0.05, 0.02, 0.045]
+      cloud_shadow: [0.01, 0.005, 0.02]
+      ambient_tint: [0.85, 0.78, 0.98]
+      water_sun: [0.63, 0.27, 0.108]
+      water_sky: [0.032, 0.013, 0.032]
+      stars: 1.0
+      moon_visibility: 0.0
+      aerial_haze: 0.6
+    - time: 05:00
+      zenith: [0.0228, 0.0058, 0.0572]
+      horizon: [0.465, 0.1213, 0.0315]
+      horizon_exponent: 8
+      fog: [0.0577, 0.0252, 0.0582]
+      sun_glow: [0.935, 0.3, 0.0542]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.4
+      sun_disc: [0.906, 0.4308, 0.1496]
+      sun_disc_visibility: 0.6
+      cloud_lit: [0.3409, 0.0772, 0.0597]
+      cloud_shadow: [0.0194, 0.0078, 0.0482]
+      ambient_tint: [0.991, 0.8364, 0.8672]
+      water_sun: [0.842, 0.27, 0.049]
+      water_sky: [0.372, 0.097, 0.025]
+      stars: 0.45
+      moon_visibility: 0.0
+      aerial_haze: 0.55
+    - time: 06:30
+      zenith: [0.0236, 0.0059, 0.0591]
+      horizon: [0.4667, 0.1217, 0.0313]
+      horizon_exponent: 8
+      fog: [0.0592, 0.0257, 0.0594]
+      sun_glow: [0.945, 0.3, 0.0514]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.4
+      sun_disc: [0.902, 0.4236, 0.1432]
+      sun_disc_visibility: 0.6
+      cloud_lit: [0.3427, 0.0777, 0.0599]
+      cloud_shadow: [0.0198, 0.0079, 0.0494]
+      ambient_tint: [0.997, 0.8388, 0.8624]
+      water_sun: [0.85, 0.27, 0.046]
+      water_sky: [0.373, 0.097, 0.025]
+      stars: 0.45
+      moon_visibility: 0.0
+      aerial_haze: 0.55
+    - time: '12:00'
+      zenith: [0.024, 0.006, 0.06]
+      horizon: [0.42, 0.11, 0.03]
+      horizon_exponent: 8
+      fog: [0.06, 0.026, 0.06]
+      sun_glow: [0.95, 0.3, 0.05]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.36
+      sun_disc: [0.9, 0.42, 0.14]
+      sun_disc_visibility: 0.58
+      cloud_lit: [0.32, 0.075, 0.06]
+      cloud_shadow: [0.02, 0.008, 0.05]
+      ambient_tint: [1.0, 0.84, 0.86]
+      water_sun: [0.855, 0.27, 0.045]
+      water_sky: [0.336, 0.088, 0.024]
+      stars: 0.35
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '19:00'
+      zenith: [0.024, 0.006, 0.06]
+      horizon: [0.42, 0.11, 0.03]
+      horizon_exponent: 8
+      fog: [0.06, 0.026, 0.06]
+      sun_glow: [0.95, 0.3, 0.05]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.36
+      sun_disc: [0.9, 0.42, 0.14]
+      sun_disc_visibility: 0.58
+      cloud_lit: [0.32, 0.075, 0.06]
+      cloud_shadow: [0.02, 0.008, 0.05]
+      ambient_tint: [1.0, 0.84, 0.86]
+      water_sun: [0.855, 0.27, 0.045]
+      water_sky: [0.336, 0.088, 0.024]
+      stars: 0.35
+      moon_visibility: 0.0
+      aerial_haze: 0.5
+    - time: '20:00'
+      zenith: [0.017, 0.0046, 0.0439]
+      horizon: [0.4894, 0.1274, 0.0321]
+      horizon_exponent: 8
+      fog: [0.0467, 0.0211, 0.0495]
+      sun_glow: [0.8625, 0.3, 0.0745]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.4
+      sun_disc: [0.935, 0.483, 0.196]
+      sun_disc_visibility: 0.6
+      cloud_lit: [0.3533, 0.0788, 0.0597]
+      cloud_shadow: [0.0165, 0.007, 0.0395]
+      ambient_tint: [0.9475, 0.819, 0.902]
+      water_sun: [0.776, 0.27, 0.067]
+      water_sky: [0.392, 0.102, 0.026]
+      stars: 0.45
+      moon_visibility: 0.0
+      aerial_haze: 0.55
+    - time: '21:15'
+      zenith: [0.011, 0.0034, 0.0301]
+      horizon: [0.4183, 0.1097, 0.0331]
+      horizon_exponent: 8
+      fog: [0.0353, 0.0169, 0.0405]
+      sun_glow: [0.7875, 0.3, 0.0955]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.4
+      sun_disc: [0.965, 0.537, 0.244]
+      sun_disc_visibility: 0.6
+      cloud_lit: [0.3061, 0.0698, 0.0575]
+      cloud_shadow: [0.0135, 0.006, 0.0305]
+      ambient_tint: [0.9025, 0.801, 0.938]
+      water_sun: [0.709, 0.27, 0.086]
+      water_sky: [0.335, 0.088, 0.026]
+      stars: 0.45
+      moon_visibility: 0.0
+      aerial_haze: 0.55
+    - time: '22:00'
+      zenith: [0.004, 0.002, 0.014]
+      horizon: [0.04, 0.016, 0.04]
+      horizon_exponent: 8
+      fog: [0.022, 0.012, 0.03]
+      sun_glow: [0.7, 0.3, 0.12]
+      sun_glow_exponent: 42
+      sun_glow_strength: 0.0
+      sun_disc: [1.0, 0.6, 0.3]
+      sun_disc_visibility: 0.0
+      cloud_lit: [0.05, 0.02, 0.045]
+      cloud_shadow: [0.01, 0.005, 0.02]
+      ambient_tint: [0.85, 0.78, 0.98]
+      water_sun: [0.63, 0.27, 0.108]
+      water_sky: [0.032, 0.013, 0.032]
+      stars: 1.0
+      moon_visibility: 0.0
+      aerial_haze: 0.6
+    sun_disc_degrees: 2.0
+    horizon_ring: {texture: worlds/hesper/rendering/sky/hh_ring_cleansed, opacity: 0.8, height: 0.15}
+    stars: {texture: night_sky, density: 0.7, brightness: 1.2, pole_elevation_deg: 55}
+    clouds:
+    - {texture: clouds_cirrus, scale: 0.07, speed: 0.0012, direction_deg: 226, coverage: 0.35, softness: 0.45, opacity: 0.7,
+      curvature: 0.1}
+    - {texture: clouds_stratus, scale: 0.09, speed: 0.0014, direction_deg: 236, coverage: 0.4, softness: 0.55, opacity: 0.75,
+      curvature: 0.16}
+    sun_direction: [0.644076, 0.66696, 0.374607]
+themes:
+  hh_cinder:
+    preset: hh_cinder
+    stars: 0
+    rim_glow:
+      direction_deg: 310
+      width_deg: 153
+      height_deg: 8
+      below_deg: 1.5
+      color: [0.58, 0.245, 0.03]
+      day: 0.34
+      night: 0.018
+  hh_cinder_cleansed: {preset: hh_cinder_cleansed}
+  hh_vhar_storm: {preset: hh_vhar_storm, stars: 0}
+  hh_vhar_storm_indoor: {preset: hh_vhar_storm_indoor, stars: 0}
+  hh_crown_eclipse: {preset: hh_crown_eclipse, stars: 0}
+  hh_vhar_cleansed: {preset: hh_vhar_cleansed}
+maps:
+  hh_cinder.odm:
+    theme: hh_cinder
+    when_qbit:
+    - {qbit: 120060, theme: hh_cinder_cleansed}
+  hh_kreegfall.odm:
+    theme: hh_cinder
+    when_qbit:
+    - {qbit: 120060, theme: hh_cinder_cleansed}
+  hh_vharakesh.odm:
+    theme: hh_vhar_storm
+    when_qbit:
+    - {qbit: 120071, theme: hh_crown_eclipse}
+    - {qbit: 120060, theme: hh_vhar_cleansed}
+  hh_d10.blv:
+    theme: hh_vhar_storm_indoor
+    when_qbit:
+    - {qbit: 120071, theme: hh_crown_eclipse}
+    - {qbit: 120060, theme: hh_vhar_cleansed}
+  hh_d11.blv:
+    theme: hh_vhar_storm_indoor
+    when_qbit:
+    - {qbit: 120071, theme: hh_crown_eclipse}
+    - {qbit: 120060, theme: hh_vhar_cleansed}
+  hh_d12.blv:
+    theme: hh_vhar_storm_indoor
+    when_qbit:
+    - {qbit: 120071, theme: hh_crown_eclipse}
+    - {qbit: 120060, theme: hh_vhar_cleansed}
+  hh_d13.blv:
+    theme: hh_vhar_storm_indoor
+    when_qbit:
+    - {qbit: 120071, theme: hh_crown_eclipse}
+    - {qbit: 120060, theme: hh_vhar_cleansed}
+  hh_d14.blv:
+    theme: hh_vhar_storm_indoor
+    when_qbit:
+    - {qbit: 120071, theme: hh_crown_eclipse}
+    - {qbit: 120060, theme: hh_vhar_cleansed}

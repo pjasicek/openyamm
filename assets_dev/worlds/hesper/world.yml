@@ -1,0 +1,126 @@
+# Hesper: The Burning Hive (level_generation/projects/hesper_hive, concept/site/index.html). Owner: lane W.
+# Hand-written. build.py copies this package into assets_dev/worlds/hesper (since 2026-11-27, DECISIONS H-104; before,
+# output/hesper_hive/root, H-1); world/tools/build_world.py writes the tables listed under tableContributions.
+#
+# No new-game card: the world adds no `new_game_continents` contribution, so the New Game screen never offers it. The
+# party reaches it only through the Web of Worlds (lane E). Its maps' rows carry world_id hesper (map_stats column 34,
+# filled by the engine for a world's own rows).
+id: hesper
+name: Hesper
+contentSchemaVersion: 1
+# MM6-MM8 bodies and art (the Kreegan castes are the MM6 Demon), never MM9 (the Xeen rule, D-44).
+dependencies:
+  - engine
+  - mm6
+  - mm7
+  - mm8
+# Never a new-game start (no card); the map the world's tools and a direct `--world hesper` start use.
+start:
+  map: hh_kreegfall.odm
+terrainTileset: mm8
+# Lane V-AU (lanes/V-AU.md): a map's bed may follow the story, the first choice whose QBits hold when the map loads:
+# Vharakesh's storm until Ward III (120071), then map 1's ash wind; both outdoor maps go calm once cleansed (120060).
+ambience:
+  hh_cinder.odm: hh_amb_cinder
+  hh_kreegfall.odm: [{sound: hh_amb_cleansed, qbit: 120060}, {sound: hh_amb_cinder}]
+  hh_vharakesh.odm: [{sound: hh_amb_cleansed, qbit: 120060}, {sound: hh_amb_storm, until_qbit: 120071},
+                     {sound: hh_amb_cinder}]
+# Music (H-101, lane MU): one looping track per map (maps.yml `music`), no areas. Two exceptions sit here: the
+# cleansed theme 93011 replaces the whole map's track on both outdoor maps and the Brood Throne once the Queen is dead
+# (120060, the story's switch), and the Queen's fight 93010 plays in D14's arena (lane V-AU).
+musicAreas:
+  hh_kreegfall.odm:
+    - {track: 93011, rect: [-32768, -32768, 32768, 32768], qbit: 120060}
+  hh_vharakesh.odm:
+    - {track: 93011, rect: [-32768, -32768, 32768, 32768], qbit: 120060}
+  hh_d14.blv:
+    - {track: 93011, rect: [-32768, -32768, 32768, 32768], qbit: 120060}
+    - {track: 93010, rect: [-704, 2720, 2786, 6176]}
+loadingScreens: [hh_load_cinder, hh_load_hive, hh_load_derelict]
+mapLoadingScreens:
+  hh_cinder.odm: hh_load_cinder
+  hh_kreegfall.odm: hh_load_cinder
+  hh_d01.blv: hh_load_hive
+  hh_d02.blv: hh_load_hive
+  hh_d03.blv: hh_load_derelict
+  hh_d05.blv: hh_load_hive
+  # Map 2, Vharakesh (lane V-T, art/ui/INDEX.md).
+  hh_vharakesh.odm: hh_load_vharakesh
+  hh_d08.blv: hh_load_forge
+  hh_d09.blv: hh_load_roost
+  hh_d10.blv: hh_load_spire
+  hh_d11.blv: hh_load_crown
+  hh_d12.blv: hh_load_crown
+  hh_d13.blv: hh_load_brood
+  hh_d14.blv: hh_load_brood
+# Lava seams, ember glow and the Ancients' blue light are content: drawn with Surface materials off too.
+surfaceGlowContent: true
+# Lane V-W (H-79): Hesper's own completion certificate (art and text by lane V-T, art/ui/certificate/); not in the
+# grand certificate (engine/hud_x2/certificates lists its worlds by name).
+completion:
+  qbit: 120060                # End the Brood: the Hive Queen dead, the planet cleansed
+  continent: Hesper
+  art: hhwinbg
+  headline: Congratulations!
+  text: >-
+    The Hive Queen is dead and the brood is broken. Hesper's fires are cooling, its storms have cleared, and the
+    Kreegan will not rise from this world again.
+  layout:
+    text: [100, 80, 540, 410]
+    mark: [320, 422, 20]
+tavernHirelings: false
+streetNpcGroupNews: false
+idRanges:
+  # Checked free on 2026-11-23 against the engine tables, MM9, Xeen, MAW and the mod fixtures (lanes/W.md "Ids").
+  # decorations, sounds and continent 8 are the ranges the earlier Hesper stage registered for this world
+  # (devdocs/WORLD_DECORATION_CONTRIBUTIONS.md, the Xeen sounds note); the rest are new.
+  maps: {begin: 9201, end: 9299}
+  continents: {begin: 8, end: 8}
+  qbits: {begin: 120000, end: 120999}
+  monsters: {begin: 10000, end: 10999}
+  items: {begin: 11000, end: 11999}
+  objects: {begin: 23000, end: 23999}
+  decorations: {begin: 3001, end: 3999}
+  sounds: {begin: 60000, end: 61999}
+  placed_monster_names: {begin: 501, end: 599}
+  autonotes: {begin: 5001, end: 5999}
+  awards: {begin: 501, end: 599}
+  npcs: {begin: 6001, end: 6099}
+  npc_topics: {begin: 50000, end: 50999}
+  transitions: {begin: 6001, end: 6099}
+# Every file below is written by world/tools/build_world.py (header-only where it has no rows yet): a listed file that
+# is missing stops the game.
+tableContributions:
+  - {table: monster_data, idDomain: monsters, mode: append, path: data_tables/monster_data.txt}
+  - {table: monster_descriptors, idDomain: monsters, mode: append, path: data_tables/monster_descriptors.txt}
+  - {table: bolster_monsters, idDomain: monsters, mode: append, path: data_tables/bolster_monsters.txt}
+  - {table: place_mon, idDomain: placed_monster_names, mode: append, path: data_tables/english/place_mon.txt}
+  - {table: items, idDomain: items, mode: append, path: data_tables/items.txt, sourceIdColumn: 19, canonicalIdColumn: 18}
+  - {table: item_effects, idDomain: items, mode: append, path: data_tables/item_effects.txt}
+  # Lane KI: the implants (socket and mastery line of each Implant item; devdocs/hesper/IMPLANTS_SPEC.md 1.3).
+  - {table: implants, idDomain: items, mode: append, path: data_tables/implants.txt}
+  - {table: potion_effects, idDomain: items, mode: append, path: data_tables/potion_effects.yml}
+  - {table: complex_item_pictures, idDomain: items, mode: append, path: data_tables/complex_item_pictures.txt}
+  # Lane KL: Hesper's random loot (World:hesper items weighted for treasure levels 1-6) and the Kreegan Chitin set.
+  - {table: random_items, idDomain: items, mode: append, path: data_tables/random_items.txt}
+  - {table: item_sets, idDomain: items, mode: append, path: data_tables/item_sets.txt}
+  # Lane K10: the meteor's objects (world/source/objects.yml), flown by world/monster_projectiles.yml's tokens.
+  - {table: object_descriptors, idDomain: objects, mode: append, path: data_tables/object_descriptors.txt}
+  - {table: npc, idDomain: npcs, mode: append, path: data_tables/npc.txt}
+  - {table: npc_greet, idDomain: npcs, mode: append, path: data_tables/npc_greet.txt}
+  - {table: npc_topic, idDomain: npc_topics, mode: append, path: data_tables/npc_topic.txt}
+  - {table: npc_topic_text, idDomain: npc_topics, mode: append, path: data_tables/npc_topic_text.txt}
+  # Lane E's Web of Worlds (lanes/E.md): the planet, its counters and beacons.
+  - {table: web_of_worlds, idDomain: qbits, mode: append, path: data_tables/web_of_worlds.yml}
+  - {table: map_stats, idDomain: maps, mode: append, path: data_tables/map_stats.txt}
+  # Lane K9: Kreegfall's walkable square on the 160 grid (+/-28928; the engine's default is the classic 23143).
+  - {table: map_navigation, idDomain: maps, mode: append, path: data_tables/map_navigation.txt}
+  - {table: bolster_maps, idDomain: maps, mode: append, path: data_tables/bolster_maps.txt}
+  # Lane MK: the dungeon doors of the outdoor maps, marked on the minimap and the journal map once explored. Written by
+  # tools/map_entrances.py --world hesper from the installed maps (build.py runs it after map installs).
+  - {table: map_entrances, idDomain: maps, mode: append, path: data_tables/map_entrances.txt}
+  - {table: continent_settings, idDomain: continents, mode: append, path: data_tables/continent_settings.txt}
+  - {table: quests, idDomain: qbits, mode: append, path: data_tables/english/quests.txt}
+  - {table: autonote, idDomain: autonotes, mode: append, path: data_tables/english/autonote.txt}
+  - {table: decorations, idDomain: decorations, mode: append, path: data_tables/decoration_data.txt}
+  - {table: sounds, idDomain: sounds, mode: append, path: data_tables/sounds.txt}

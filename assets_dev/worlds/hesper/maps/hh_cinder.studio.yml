@@ -1,0 +1,13 @@
+# Written by oymap install: the Map Studio project this map was built from. The game's `pin` copies it into
+# every pin made on the map; `oymap pins import` files the pin into that project.
+project: "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/maps/cinder"
+revision: "e852af80755a3bd82b3cefc5c1408fab"
+lock_hash: "2bc4c721674d93429872f9c584b052c1"
+# Where a party arrives (`into: {map, arrival}` and a neighbour's `arrival: <name>` of other maps).
+arrivals:
+  - {name: "start", at: [11776, -512, 2016], facing: 1024}
+  - {name: "entrance:d01", at: [-11264, 4608, 1184], facing: 1536}
+  - {name: "entrance:d02", at: [-14336, 3072, 1184], facing: 1536}
+  - {name: "entrance:d03", at: [-16384, 15360, 2112], facing: 1536}
+  - {name: "entrance:d05", at: [2048, 14848, 1504], facing: 1536}
+  - {name: "entrance:gate_mesa", at: [11776, -512, 2016], facing: 1024}

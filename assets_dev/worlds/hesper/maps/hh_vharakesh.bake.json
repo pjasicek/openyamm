@@ -1,0 +1,30 @@
+{
+  "asset_helper_sha256": "e389cdf1a28f6df02011b5971425e4c8e6964b32b109b65fc9ffb8d0fc0e3262",
+  "backend": "5.3.0",
+  "decoration_helper_sha256": "10cd5da773419d2dd1a6c902f1763263b39204cac5ebcc0409839495c5bc40f6",
+  "geometry_helper_sha256": "f687907eff16452afa4f1ef03fbb8768535e96a2203ac3f78ffb5a9be5f025b2",
+  "producer_sha256": "576468fa563a3f2457cc7f8cdd9940b8006d8f7502123a64e917cd60fc1a130b",
+  "profile": {
+    "azimuth": 46,
+    "building_page_size": 1024,
+    "decoration_shadows": true,
+    "elevation": 22,
+    "map": "hh_vharakesh.odm",
+    "preview_position": [
+      -23552,
+      -21504,
+      2600
+    ],
+    "preview_target": [
+      11264,
+      0,
+      2000
+    ],
+    "samples": 64,
+    "sky_energy": 0.11,
+    "sun_energy": 0.5,
+    "terrain_size": 1024,
+    "units_per_texel": 32,
+    "world": "hesper"
+  }
+}

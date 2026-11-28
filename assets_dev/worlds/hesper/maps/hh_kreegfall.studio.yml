@@ -1,0 +1,16 @@
+# Written by oymap install: the Map Studio project this map was built from. The game's `pin` copies it into
+# every pin made on the map; `oymap pins import` files the pin into that project.
+project: "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/maps/kreegfall"
+revision: "420cc398da8460c29dfc05ff187c9ca5"
+lock_hash: "5e4f435da93eaafac1ddb36085a5a6bf"
+# Where a party arrives (`into: {map, arrival}` and a neighbour's `arrival: <name>` of other maps).
+arrivals:
+  - {name: "start", at: [-23552, -20480, 3584], facing: 0}
+  - {name: "entrance:d01", at: [-5120, -6656, 1152], facing: 1536}
+  - {name: "entrance:d02", at: [512, -9216, 1152], facing: 1024}
+  - {name: "entrance:d03", at: [21504, -6144, 1093], facing: 1024}
+  - {name: "entrance:d04", at: [18432, 15872, 1024], facing: 1536}
+  - {name: "entrance:d05", at: [512, 5632, 1408], facing: 1536}
+  - {name: "entrance:d06", at: [-18432, 21504, 1000], facing: 1536}
+  - {name: "entrance:d07", at: [9216, 24576, 1136], facing: 1536}
+  - {name: "entrance:gate_mesa", at: [-23552, -20480, 3584], facing: 0}
