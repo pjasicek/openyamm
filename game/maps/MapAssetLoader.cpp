@@ -884,19 +884,10 @@ std::optional<LiquidTable> loadLiquidTable(
         return pSharedCache->liquidTable;
     }
 
-    constexpr const char *pPath = "engine/liquids/liquids.yml";
-    const std::optional<std::string> contents = assetFileSystem.readTextFile(pPath);
-
-    if (!contents)
-    {
-        std::cerr << "Failed to read liquids: " << pPath << '\n';
-        return std::nullopt;
-    }
-
-    LiquidTable liquidTable = {};
     std::string errorMessage;
+    const std::optional<LiquidTable> liquidTable = loadMountedLiquidTable(assetFileSystem, errorMessage);
 
-    if (!liquidTable.loadFromYaml(*contents, errorMessage))
+    if (!liquidTable)
     {
         std::cerr << "Failed to load liquids: " << errorMessage << '\n';
         return std::nullopt;

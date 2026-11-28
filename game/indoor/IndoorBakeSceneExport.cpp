@@ -90,16 +90,16 @@ int exportIndoorBakeScene(
         mapData, pState, map->indoorDecorationBillboardSet ? &*map->indoorDecorationBillboardSet : nullptr, false);
     // The map's liquids: a see-through one (liquids.yml opacity) lets light through to its bed.
     LiquidTable liquids;
-    if (const std::optional<std::string> liquidYaml = assetFileSystem.readTextFile("engine/liquids/liquids.yml"))
+    if (assetFileSystem.exists("engine/liquids/liquids.yml"))
     {
         std::string error;
-        LiquidTable allLiquids;
-        if (!allLiquids.loadFromYaml(*liquidYaml, error))
+        const std::optional<LiquidTable> allLiquids = loadMountedLiquidTable(assetFileSystem, error);
+        if (!allLiquids)
         {
             std::cerr << "Indoor bake export failed: liquids: " << error << '\n';
             return 1;
         }
-        liquids = allLiquids.forWorld(map->map.worldId);
+        liquids = allLiquids->forWorld(map->map.worldId);
     }
 
     std::ofstream out(outputPath);

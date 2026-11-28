@@ -1,5 +1,6 @@
 #include "game/tables/LiquidTable.h"
 
+#include "engine/AssetFileSystem.h"
 #include "game/FaceEnums.h"
 #include "game/StringUtils.h"
 
@@ -280,6 +281,71 @@ bool LiquidTable::loadFromYaml(const std::string &yamlText, std::string &errorMe
         m_liquids.push_back(std::move(liquid));
     }
     return true;
+}
+
+bool LiquidTable::appendWorldLiquids(const std::string &yamlText, const std::string &worldId,
+    std::string &errorMessage)
+{
+    const std::string normalizedWorldId = toLowerCopy(worldId);
+    LiquidTable world;
+
+    if (!world.loadFromYaml(yamlText, errorMessage))
+    {
+        errorMessage = "worlds/" + worldId + "/liquids/liquids.yml: " + errorMessage;
+        return false;
+    }
+
+    for (LiquidDefinition &liquid : world.m_liquids)
+    {
+        if (liquid.worlds.empty())
+        {
+            liquid.worlds.push_back(normalizedWorldId);
+        }
+
+        if (liquid.worlds.size() != 1 || toLowerCopy(liquid.worlds.front()) != normalizedWorldId)
+        {
+            errorMessage = "worlds/" + worldId + "/liquids/liquids.yml: liquid '" + liquid.id
+                + "' may apply only to world " + worldId;
+            return false;
+        }
+
+        liquid.worlds.front() = normalizedWorldId;
+    }
+
+    m_liquids.insert(m_liquids.begin(), world.m_liquids.begin(), world.m_liquids.end());
+    return true;
+}
+
+std::optional<LiquidTable> loadMountedLiquidTable(const Engine::AssetFileSystem &assetFileSystem,
+    std::string &errorMessage)
+{
+    const std::optional<std::string> engineText = assetFileSystem.readTextFile("engine/liquids/liquids.yml");
+
+    if (!engineText)
+    {
+        errorMessage = "engine/liquids/liquids.yml is missing";
+        return std::nullopt;
+    }
+
+    LiquidTable table;
+
+    if (!table.loadFromYaml(*engineText, errorMessage))
+    {
+        return std::nullopt;
+    }
+
+    for (const std::string &worldId : assetFileSystem.enumerate("worlds"))
+    {
+        const std::optional<std::string> worldText =
+            assetFileSystem.readTextFile("worlds/" + worldId + "/liquids/liquids.yml");
+
+        if (worldText && !table.appendWorldLiquids(*worldText, worldId, errorMessage))
+        {
+            return std::nullopt;
+        }
+    }
+
+    return table;
 }
 
 uint32_t liquidFaceColorAbgr(const LiquidDefinition &liquid)

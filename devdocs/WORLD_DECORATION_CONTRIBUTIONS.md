@@ -71,3 +71,21 @@ is its number + 22000, so 25001-25999). The stage's engine `decoration_data.txt`
 are plain copies of `assets_dev` again, and stage.py only checks that the engine table ends before 3001. The rows were
 674-934 of a stage copy of the engine table before; every Hesper map was rebuilt once with the new ids (by name,
 through the map projects' builds, which read `output/hesper_stage/decoration_ids.json`).
+
+## World liquids
+
+Since 2026-11-27 (Hesper's release preparation, lane HR) a world may also ship its own liquids file,
+`worlds/<id>/liquids/liquids.yml`, in the format of `engine/liquids/liquids.yml` (its header comment). Every entry
+applies to that world's maps alone: one without `worlds` gets it, one naming another world is refused. A world's
+entries are matched before the engine file's, so a world can give a shared tile or texture its own look
+(`LiquidTable::appendWorldLiquids` and `loadMountedLiquidTable` in `game/tables/LiquidTable.*`, used by
+`MapAssetLoader` and the indoor bake export; doctest "a world's own liquids file applies to that world alone ..." in
+`tests/GameplayRuleRegressionTests.cpp`). No file, no change: the engine file alone, as before.
+
+The tools read it the same way: `tools/liquid_files.py` (the surface cook's liquid face matcher, `terrain_materials.py`
+edges and weights for that world), Map Studio's `readLiquidTable` (`openyamm-studio/core/Project.*`: indoor lowering,
+outdoor building textures, the view meshes) and the lighting bakes (`tools/lighting/bake_assets.py
+liquid_face_colours`, which records the file that gave each liquid's colour, so a world file never makes another
+world's bake stale). Hesper's file is `level_generation/projects/hesper_hive/art/liquids_hesper.yml`, installed by the
+project's build.py; before, it was appended to a private copy of the engine file, which would have made Xeen's 13
+outdoor bakes stale once Hesper joined assets_dev.

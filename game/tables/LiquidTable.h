@@ -3,9 +3,15 @@
 #include "game/render/LiquidKind.h"
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
+
+namespace OpenYAMM::Engine
+{
+class AssetFileSystem;
+}
 
 namespace OpenYAMM::Game
 {
@@ -53,6 +59,10 @@ class LiquidTable
 {
 public:
     bool loadFromYaml(const std::string &yamlText, std::string &errorMessage);
+    // A world's own liquids file (worlds/<id>/liquids/liquids.yml, the same format): every entry applies to that
+    // world alone (an entry without `worlds` gets it; one naming another world is refused) and is matched before the
+    // engine file's entries for that world.
+    bool appendWorldLiquids(const std::string &yamlText, const std::string &worldId, std::string &errorMessage);
     const LiquidDefinition *findMatch(std::string_view textureName, uint32_t faceAttributes, bool isTerrain) const;
     // The liquids that apply to one world's maps: that world's own first, then the shared ones in file order.
     LiquidTable forWorld(std::string_view worldId) const;
@@ -61,4 +71,8 @@ public:
 private:
     std::vector<LiquidDefinition> m_liquids;
 };
+
+// engine/liquids/liquids.yml with every mounted world's own liquids file, if it has one.
+std::optional<LiquidTable> loadMountedLiquidTable(const Engine::AssetFileSystem &assetFileSystem,
+    std::string &errorMessage);
 }

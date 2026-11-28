@@ -2801,6 +2801,48 @@ TEST_CASE("mm7 Temple of the Moon scene keeps MMerge initial door states")
     }
 }
 
+TEST_CASE("a world's own liquids file applies to that world alone, before the engine's entries")
+{
+    const std::string engineYaml = R"(liquids:
+  - {id: lava, kind: lava, color: [255, 80, 0], applies_to: [face], match: {texture_names: [lavatyl]}}
+  - {id: water, kind: water, color: [20, 60, 150], applies_to: [terrain], match: {texture_names: [wtrtyl]}}
+)";
+    OpenYAMM::Game::LiquidTable table;
+    std::string error;
+    REQUIRE_MESSAGE(table.loadFromYaml(engineYaml, error), error);
+    // Entries without `worlds` take the file's world; one may also name it.
+    REQUIRE_MESSAGE(table.appendWorldLiquids(R"(liquids:
+  - {id: dark_lava, kind: lava, color: [196, 48, 9], applies_to: [face], match: {texture_names: [lavatyl]}}
+  - {id: ichor, kind: lava, color: [90, 200, 40], applies_to: [face], worlds: [TestPlanet],
+     match: {texture_names: [tp_ichor]}}
+)", "TestPlanet", error), error);
+
+    const OpenYAMM::Game::LiquidTable planet = table.forWorld("testplanet");
+    REQUIRE(planet.findMatch("lavatyl", 0, false) != nullptr);
+    CHECK(planet.findMatch("lavatyl", 0, false)->id == "dark_lava");
+    REQUIRE(planet.findMatch("tp_ichor", 0, false) != nullptr);
+    CHECK(planet.findMatch("tp_ichor", 0, false)->id == "ichor");
+    CHECK(planet.findMatch("wtrtyl", 0, true)->id == "water");
+
+    // Every other world sees the engine file alone.
+    for (const char *pWorld : {"mm6", "mm7", "xeen", ""})
+    {
+        const OpenYAMM::Game::LiquidTable other = table.forWorld(pWorld);
+        REQUIRE(other.findMatch("lavatyl", 0, false) != nullptr);
+        CHECK(other.findMatch("lavatyl", 0, false)->id == "lava");
+        CHECK(other.findMatch("tp_ichor", 0, false) == nullptr);
+    }
+
+    // A world file may not give another world (or every world) a liquid.
+    OpenYAMM::Game::LiquidTable refused;
+    REQUIRE(refused.loadFromYaml(engineYaml, error));
+    CHECK_FALSE(refused.appendWorldLiquids(
+        "liquids:\n  - {id: x, kind: tar, color: [1, 2, 3], applies_to: [face], worlds: [mm7], "
+        "match: {texture_names: [x]}}\n", "testplanet", error));
+    CHECK(error.find("may apply only to world testplanet") != std::string::npos);
+    CHECK_FALSE(refused.appendWorldLiquids("liquids: 3\n", "testplanet", error));
+}
+
 TEST_CASE("liquids scoped to a world override the shared ones there alone and shallow ones are waded")
 {
     OpenYAMM::Engine::AssetFileSystem assetFileSystem;
