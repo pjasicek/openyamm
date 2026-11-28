@@ -1,0 +1,7 @@
+# Hesper's projectile models (lane K10), extending engine/models/projectiles.yml (same schema; objects only from
+# Hesper's idRanges.objects). The meteor rock is lane K6's (level_generation/props/hh_kit2_claude): long axis along
+# glTF +Z, blunt hot end forward, origin at its centre; its fire trail and impact stay the Meteor Shower recipe's.
+schema: openyamm.projectileModels.v1
+projectiles:
+  - {object: 23001, model: worlds/hesper/models/hh_meteor_rock.glb, length: 126,
+     spin: {axis: forward, degrees_per_second: 120}}
