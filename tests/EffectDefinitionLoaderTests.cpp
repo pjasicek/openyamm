@@ -313,12 +313,15 @@ TEST_CASE("EffectDefinitionLoader composes authored showcase with MM9 for all le
         INFO(world, ": ", error);
         REQUIRE(definitions.has_value());
         // Twenty authored recipes (three showcase, three creature hand/staff emitters, the behaviour ward sparks,
-        // six ground item sparkles, three beams, four destructibles breaking), the 122 generated projectile flight, settled, impact and aura
-        // effects, the 73 melee effects (nine blows, three misses, 18 element accents, eleven material contacts in
-        // three strengths, ten dragon claw rakes), the MM8 wisp stars and the MM9 library.
-        REQUIRE_EQ(definitions->size(), 260);
+        // six ground item sparkles, three beams, four destructibles breaking), the 124 generated projectile flight, settled, impact and aura
+        // effects (with Hesper's Blaster Cannon plasma orb and blast, lane CV), the 73 melee effects (nine blows,
+        // three misses, 18 element accents, eleven material contacts in three strengths, ten dragon claw rakes), the
+        // MM8 wisp stars and the MM9 library.
+        REQUIRE_EQ(definitions->size(), 262);
         Game::EffectLibrary library;
         REQUIRE(library.replace(*definitions, error));
+        REQUIRE(library.find("openyamm:fx/projectile/plasma_orb") != nullptr);
+        REQUIRE(library.find("openyamm:fx/impact/plasma_blast") != nullptr);
         REQUIRE(library.find("mm9:spell_reaver") != nullptr);
         REQUIRE(library.find("openyamm:fx/creature_dark_staff") != nullptr);
         REQUIRE(library.find("openyamm:fx/energy_beam") != nullptr);
@@ -671,7 +674,9 @@ TEST_CASE("Projectile effect bindings name existing effects and resolve monster 
     CHECK(none.empty());
     Game::EffectLibrary empty;
     CHECK_FALSE(Game::loadProjectileEffectBindings(assets, "engine/effects/projectiles.yml", empty, none, error));
-    CHECK(error.find("unknown water_splash effect") != std::string::npos);
+    // The objects block (Hesper's cannon orb, lane CV) is read first, so its flight is the first unknown effect.
+    CHECK(error.find("object HH cannon plasma orb: unknown flight effect openyamm:fx/projectile/plasma_orb") !=
+        std::string::npos);
     const auto parse = [&](const std::string &projectiles)
     {
         Game::ProjectileEffectBindings parsed;
@@ -683,6 +688,8 @@ TEST_CASE("Projectile effect bindings name existing effects and resolve monster 
     CHECK(error.find("unknown key flihgt") != std::string::npos);
     CHECK_FALSE(parse("  fire_bolt: {flight: openyamm:fx/projectile/fire_bolt, sprite: shown}\n"));
     CHECK(parse("  fire_bolt: {sprite: hidden}\n"));
+    CHECK_FALSE(parse("  fire_bolt: {sprite: hidden}\nwater_splash: openyamm:fx/impact/missing\n"));
+    CHECK(error.find("unknown water_splash effect") != std::string::npos);
     CHECK_FALSE(parse("  fire_bolt: {impact_follows_target: true}\n"));
     CHECK_FALSE(parse("  fire_bolt: {flight: openyamm:fx/projectile/fire_bolt, light: {rgb: [1, 2], radius: 5}}\n"));
     CHECK_FALSE(parse("  fire_bolt: {flight: openyamm:fx/projectile/fire_bolt, variants: [{flight: x}]}\n"));
@@ -703,8 +710,11 @@ TEST_CASE("Projectile effect bindings name existing effects and resolve monster 
             impacts.insert(definition->id);
         }
     }
-    CHECK_EQ(flights.size(), 50);
-    CHECK_EQ(impacts.size(), 72);
+    // Hesper's Blaster Cannon (lane CV) adds one of each, bound by object name.
+    CHECK_EQ(flights.size(), 51);
+    CHECK_EQ(impacts.size(), 73);
+    CHECK(flights.contains("openyamm:fx/projectile/plasma_orb"));
+    CHECK(impacts.contains("openyamm:fx/impact/plasma_blast"));
     for (const std::string &id : impacts)
     {
         INFO(id);

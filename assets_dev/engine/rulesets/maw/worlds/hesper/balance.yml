@@ -1,0 +1,88 @@
+# MAW in Hesper: every Hesper number MAW uses (DECISIONS H-43, H-50). build.py installs this file as the Hesper root's
+# private engine package's rulesets/maw/worlds/hesper/balance.yml (the engine's MAW world balance file; it reads only
+# its own keys: `maps`, `implants`); world/tools/build_world.py copies `meteors` into events/common/hesper_data.lua for
+# hesper_common.lua. Never put into assets_dev while Hesper is built (DECISIONS H-1).
+version: 4
+changelog:
+  - {version: 1, date: 2026-11-25, note: "meteor damage factor 1.0 until MAW's Hesper balance exists (H-43)"}
+  - {version: 2, date: 2026-11-25, note: "map bands from the natives' B levels, 105 + 0.6 (B - 40): Hesper above the Lincoln and the Hive (lane KB)"}
+  - {version: 3, date: 2026-11-25, note: "map 2's bands 9 lower, 135-141, Beyond Madness up to 705 (H-88)"}
+  - {version: 4, date: 2026-11-25, note: "map 2 back to 144-150 (H-88's check: a level-280 party killed a Crown elite in about 5 s at 135-141)"}
+
+# Meteor strikes (H-37, H-43): under MAW their 250-500 fire damage is multiplied by the factor MAW applies to Hesper's
+# monster damage. Radius, warning and fire immunity unchanged.
+meteors:
+  damage_factor: 1.0
+
+# Implants (DECISIONS H-91): the effect level is min(skill, 50) in every ruleset and MAW's per-part values are the
+# implants table's maw_ columns (world/source/items.yml `maw`). Here only stage II's threshold factor: 250 x 3 = 750
+# party-credited kills. Read by MawMapLevels (game/rules/maw/MawMonsterLevels.cpp).
+implants:
+  evolve_factor: 3.0
+
+# Map bands (lane KB, decided by the orchestrator 2026-11-25; the user: Hesper harder than Land of the Giants, the
+# Lincoln and the Hive). MAW sizes monsters from these alone (devdocs/maw/BALANCE_MODEL.md 6-7): each native family's B
+# level X = 105 + 0.6 (its Hesper B level - 40), so map 1 sits above the Lincoln's [100] and the Hive's [80, 90, 100];
+# map 2 too (144-150; DECISIONS H-88: 135-141 let a level-280 MAW party kill a Crown elite in about 5 s). Beyond
+# Madness level 5x the band's high (the Hive and the Lincoln 500). Without them every Hesper map read band {1, 1, 1}
+# (natives at level 5 in horizontal progression). Comparison: output/hesper_hive/KB/tools/maw_compare.py.
+maps:
+  # Cinder Reach: natives HH Kreegan B60, HH Hound B55, HH Cinderling B40.
+  hh_cinder.odm: {band: [105, 114, 117], madness_level: 585}
+  # Kreegfall: natives HH Kreegan B60, HH Hound B55, HH Brood B65.
+  hh_kreegfall.odm: {band: [114, 117, 120], madness_level: 600}
+  # Imp Crucible: natives HH Cinderling B40, HH Kreegan B60.
+  hh_d01.blv: {band: [105, 111, 117], madness_level: 585}
+  # The Kennels: natives HH Hound B55, HH Kreegan B60.
+  hh_d02.blv: {band: [114, 116, 117], madness_level: 585}
+  # The Derelict: natives HH Machine B70, HH Kreegan B60.
+  hh_d03.blv: {band: [117, 120, 123], madness_level: 615}
+  # Spawning Pits: natives HH Brood B65, HH Crawler B60.
+  hh_d04.blv: {band: [117, 118, 120], madness_level: 600}
+  # Hall of Sins: natives HH Pyre-Gog B65, HH Kreegan B60, HH Brood B65.
+  hh_d05.blv: {band: [117, 120, 120], madness_level: 600}
+  # The Gullet: natives HH Brood B65, HH Crawler B60, HH Bile Bloat B65.
+  hh_d06.blv: {band: [117, 120, 120], madness_level: 600}
+  # Ossuary of the Eaten: natives HH Gloamer B65, HH Kreegan B60, HH Bile Bloat B65.
+  hh_d07.blv: {band: [117, 120, 120], madness_level: 600}
+  # Vharakesh: natives HH Lancer B110, HH Harrower B112, HH Hound II B112.
+  hh_vharakesh.odm: {band: [147, 148, 148], madness_level: 740}
+  # The Hellforge: natives HH Kreegan II B112, HH Lancer B110, HH Cinderling II B106.
+  hh_d08.blv: {band: [145, 147, 148], madness_level: 740}
+  # Hellwyrm Roost: natives HH Hellwyrm B115, HH Harrower B112, HH Cinderling II B106.
+  hh_d09.blv: {band: [145, 148, 150], madness_level: 750}
+  # Storm Spire: natives HH Lancer B110, HH Kreegan II B112, HH Machine II B105.
+  hh_d10.blv: {band: [144, 147, 148], madness_level: 740}
+  # The Demon Gate: natives HH Kreegan II B112, HH Harrower B112, HH Lancer B110.
+  hh_d11.blv: {band: [147, 148, 148], madness_level: 740}
+  # The Forsaken Palace: natives HH Noble B110, HH Kreegan II B112, HH Lancer B110.
+  hh_d12.blv: {band: [147, 147, 148], madness_level: 740}
+  # The Hive-Ship: natives HH Lancer B110, HH Brood II B110, HH Harrower B112.
+  hh_d13.blv: {band: [147, 147, 148], madness_level: 740}
+  # The Brood Throne: natives HH Brood II B110, HH Harrower B112, HH Crawler II B108.
+  hh_d14.blv: {band: [146, 147, 148], madness_level: 740}
+
+# Bosses (DECISIONS H-86): written by world/tools/build_world.py from each boss row's hp_x; edit monsters.yml.
+bosses:
+  10019: 2.5  # Kennelmaster Vharg
+  10028: 3  # Three-Jaws
+  10029: 2.5  # Ashjaw
+  10039: 3  # Crucible Mother
+  10049: 3  # The High Pyre
+  10059: 3  # The Grafted Custodian
+  10089: 3  # The Brood Mother
+  10119: 2.5  # The Swollen
+  10129: 3  # The Gullet Maw
+  10148: 3  # The Sin-Harvester
+  10149: 2.5  # The Ossuary Tyrant
+  10169: 3  # The Forgemaster
+  10179: 2.5  # Huntmaster Vreth
+  10184: 3  # The Hierarch
+  10185: 2.5  # The Conductor
+  10186: 2  # Lady Ssekh
+  10187: 2.5  # Lord Mraal
+  10188: 2.5  # Lord Xith
+  10189: 2.5  # The Gatekeeper
+  10229: 3  # The Cinder Matriarch
+  10239: 4  # The Hive Queen
+  10349: 2  # The Ruin Warden

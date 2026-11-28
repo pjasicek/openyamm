@@ -10151,3 +10151,469 @@ effects:
     - {time: 1, rgb: [70, 190, 100], transparency: 255}
     motion_keys: []
     offset: [0, 0, -50]
+# Hesper's Blaster Cannon: a big ball of crackling plasma, a blue-white core in two electric shells breathing out
+#   of step (cyan and violet) and a cyan halo, trailing a glow ribbon, two jittering electric arcs and a spray of sparks.
+- id: openyamm:fx/projectile/plasma_orb
+  display_name: Plasma orb (projectile)
+  duration_seconds: 30
+  compatibility_profile: predictable
+  components:
+  - id: 1
+    type: sprite
+    start_seconds: 0
+    end_seconds: 30
+    sprite_resource: openyamm:effect-sprite/glow
+    blend: additive
+    scale_keys:
+    - {time: 0, value: 1.6}
+    color_keys:
+    - {time: 0, rgb: [80, 160, 255], transparency: 165}
+    motion_keys: []
+  - id: 2
+    type: sprite
+    start_seconds: 0
+    end_seconds: 30
+    sprite_resource: openyamm:effect-sprite/electric
+    blend: additive
+    repeat_count: 300
+    scale_keys:
+    - {time: 0, value: 0.496}
+    - {time: 0.5, value: 0.744}
+    - {time: 1, value: 0.496}
+    color_keys:
+    - {time: 0, rgb: [190, 235, 255], transparency: 0}
+    motion_keys: []
+  - id: 3
+    type: sprite
+    start_seconds: 0
+    end_seconds: 30
+    sprite_resource: openyamm:effect-sprite/electric
+    blend: additive
+    repeat_count: 214
+    scale_keys:
+    - {time: 0, value: 0.529}
+    - {time: 0.5, value: 0.36800000000000005}
+    - {time: 1, value: 0.529}
+    color_keys:
+    - {time: 0, rgb: [170, 130, 255], transparency: 30}
+    motion_keys: []
+  - id: 4
+    type: sprite
+    start_seconds: 0
+    end_seconds: 30
+    sprite_resource: openyamm:effect-sprite/flare_cross
+    blend: additive
+    repeat_count: 428
+    scale_keys:
+    - {time: 0, value: 0.32000000000000006}
+    - {time: 0.5, value: 0.48}
+    - {time: 1, value: 0.32000000000000006}
+    color_keys:
+    - {time: 0, rgb: [230, 245, 255], transparency: 20}
+    motion_keys: []
+  - id: 5
+    type: sprite
+    start_seconds: 0
+    end_seconds: 30
+    sprite_resource: openyamm:effect-sprite/glow
+    blend: additive
+    scale_keys:
+    - {time: 0, value: 0.36}
+    color_keys:
+    - {time: 0, rgb: [245, 252, 255], transparency: 0}
+    motion_keys: []
+  - id: 6
+    type: ribbon
+    start_seconds: 0
+    end_seconds: 30
+    sprite_resource: openyamm:effect-sprite/trail_noise
+    blend: additive
+    lifetime_seconds: 0.4
+    max_length: 380
+    width: 34
+    sample_distance: 16
+    texture_length: 140
+    scroll_speed: 2.5
+    fill: 0.6
+    erosion: 0.35
+    core: 0.8
+    width_keys:
+    - {time: 0.0, value: 1.0}
+    - {time: 1.0, value: 0.35}
+    color_keys:
+    - {time: 0, rgb: [200, 240, 255], transparency: 30}
+    - {time: 0.5, rgb: [90, 170, 255], transparency: 110}
+    - {time: 1, rgb: [70, 60, 220], transparency: 255}
+  - id: 7
+    type: ribbon
+    start_seconds: 0
+    end_seconds: 30
+    sprite_resource: openyamm:effect-sprite/trail_electric
+    blend: additive
+    lifetime_seconds: 0.42
+    max_length: 620
+    width: 46
+    sample_distance: 20
+    texture_length: 100
+    scroll_speed: 7
+    fill: 0
+    erosion: 0.35
+    jitter: 13
+    jitter_rate: 26
+    width_keys:
+    - {time: 0.0, value: 1.0}
+    - {time: 1.0, value: 0.7}
+    color_keys:
+    - {time: 0, rgb: [235, 250, 255], transparency: 0}
+    - {time: 0.4, rgb: [120, 215, 255], transparency: 40}
+    - {time: 1, rgb: [90, 70, 240], transparency: 255}
+  - id: 8
+    type: ribbon
+    start_seconds: 0
+    end_seconds: 30
+    sprite_resource: openyamm:effect-sprite/trail_electric
+    blend: additive
+    lifetime_seconds: 0.32
+    max_length: 420
+    width: 30
+    sample_distance: 24
+    texture_length: 70
+    scroll_speed: -5
+    fill: 0
+    erosion: 0.5
+    jitter: 9
+    jitter_rate: 30
+    width_keys:
+    - {time: 0.0, value: 1.0}
+    - {time: 1.0, value: 0.5}
+    color_keys:
+    - {time: 0, rgb: [255, 255, 255], transparency: 0}
+    - {time: 1, rgb: [150, 100, 255], transparency: 255}
+  - id: 9
+    type: sprite_system
+    start_seconds: 0
+    end_seconds: 30
+    sprite_resource: openyamm:effect-sprite/spark
+    particle_space: world
+    blend: additive
+    alignment: velocity
+    stretch_u: 3
+    sprites_per_emission: 2
+    emission_interval_seconds: 0.03
+    particle_lifetime_seconds: 0.3
+    emission_shape: sphere
+    radius: 14
+    velocity: 170
+    scale_keys:
+    - {time: 0.0, value: 0.045}
+    - {time: 1.0, value: 0.01}
+    color_keys:
+    - {time: 0, rgb: [235, 250, 255], transparency: 0}
+    - {time: 1, rgb: [90, 140, 255], transparency: 255}
+    motion_keys: []
+  - id: 10
+    type: sprite_system
+    start_seconds: 0
+    end_seconds: 30
+    sprite_resource: openyamm:effect-sprite/soft_star
+    particle_space: world
+    blend: additive
+    random_roll: true
+    spin_speed: 3
+    sprites_per_emission: 1
+    emission_distance: 28
+    particle_lifetime_seconds: 0.45
+    emission_shape: sphere
+    radius: 16
+    velocity: 40
+    scale_keys:
+    - {time: 0.0, value: 0.12}
+    - {time: 1.0, value: 0.02}
+    color_keys:
+    - {time: 0, rgb: [210, 240, 255], transparency: 20}
+    - {time: 1, rgb: [120, 90, 255], transparency: 255}
+    motion_keys: []
+# Hesper's Blaster Cannon (its burst reaches 512, as Fireball's): a blinding blue-white flash and rays, a crackling
+#   plasma ball with electric arcs flickering across the blast, a shock ring and a shockwave racing over the ground to its edge, sparks flung to the edge, lingering crackles and a faint ozone haze.
+- id: openyamm:fx/impact/plasma_blast
+  display_name: Plasma blast
+  duration_seconds: 2.2
+  compatibility_profile: predictable
+  components:
+  - id: 1
+    type: sprite
+    start_seconds: 0
+    end_seconds: 0.4
+    sprite_resource: openyamm:effect-sprite/glow
+    blend: additive
+    offset: [0, 0, 30]
+    scale_keys:
+    - {time: 0.0, value: 2.5}
+    - {time: 1.0, value: 6.0}
+    color_keys:
+    - {time: 0, rgb: [205, 235, 255], transparency: 0}
+    - {time: 1, rgb: [205, 235, 255], transparency: 255}
+    motion_keys: []
+  - id: 2
+    type: sprite
+    start_seconds: 0
+    end_seconds: 0.3
+    sprite_resource: openyamm:effect-sprite/rays
+    blend: additive
+    offset: [0, 0, 30]
+    scale_keys:
+    - {time: 0.0, value: 2.0}
+    - {time: 1.0, value: 5.0}
+    color_keys:
+    - {time: 0, rgb: [150, 210, 255], transparency: 0}
+    - {time: 1, rgb: [150, 210, 255], transparency: 255}
+    motion_keys: []
+  - id: 3
+    type: sprite
+    start_seconds: 0
+    end_seconds: 0.3
+    sprite_resource: openyamm:effect-sprite/flare_wide
+    blend: additive
+    offset: [0, 0, 30]
+    scale_keys:
+    - {time: 0.0, value: 2.5}
+    - {time: 1.0, value: 5.5}
+    color_keys:
+    - {time: 0, rgb: [190, 225, 255], transparency: 0}
+    - {time: 1, rgb: [190, 225, 255], transparency: 255}
+    motion_keys: []
+  - id: 4
+    type: sprite
+    start_seconds: 0
+    end_seconds: 0.85
+    sprite_resource: openyamm:effect-sprite/glow
+    blend: additive
+    offset: [0, 0, 40]
+    scale_keys:
+    - {time: 0.0, value: 2.0}
+    - {time: 1.0, value: 4.5}
+    color_keys:
+    - {time: 0, rgb: [60, 150, 255], transparency: 60}
+    - {time: 1, rgb: [110, 60, 240], transparency: 255}
+    motion_keys: []
+  - id: 5
+    type: sprite
+    start_seconds: 0
+    end_seconds: 0.8
+    sprite_resource: openyamm:effect-sprite/electric
+    blend: additive
+    offset: [0, 0, 50]
+    scale_keys:
+    - {time: 0.0, value: 1.8}
+    - {time: 1.0, value: 3.8}
+    color_keys:
+    - {time: 0, rgb: [200, 235, 255], transparency: 0}
+    - {time: 1, rgb: [120, 90, 255], transparency: 255}
+    motion_keys: []
+  - id: 6
+    type: sprite_system
+    start_seconds: 0.0
+    end_seconds: 0.7
+    sprite_resource: openyamm:effect-sprite/electric
+    particle_space: world
+    blend: additive
+    random_roll: true
+    sprites_per_emission: 5
+    emission_interval_seconds: 0.05
+    particle_lifetime_seconds: 0.14
+    emission_shape: sphere
+    radius: 170
+    velocity: 40
+    scale_keys:
+    - {time: 0.0, value: 1.0}
+    - {time: 1.0, value: 1.8}
+    color_keys:
+    - {time: 0, rgb: [160, 220, 255], transparency: 0}
+    - {time: 1, rgb: [110, 150, 255], transparency: 255}
+    motion_keys: []
+    offset: [0, 0, 50]
+  - id: 7
+    type: sprite
+    start_seconds: 0
+    end_seconds: 0.35
+    sprite_resource: openyamm:effect-sprite/ring
+    blend: additive
+    offset: [0, 0, 50]
+    scale_keys:
+    - {time: 0.0, value: 0.5}
+    - {time: 1.0, value: 4.0}
+    color_keys:
+    - {time: 0, rgb: [220, 240, 255], transparency: 20}
+    - {time: 1, rgb: [120, 160, 255], transparency: 255}
+    motion_keys: []
+  - id: 8
+    type: sprite
+    start_seconds: 0
+    end_seconds: 0.9
+    sprite_resource: openyamm:effect-sprite/glow
+    blend: additive
+    offset: [0, 0, 12]
+    alignment: world_plane
+    plane_right: [1, 0, 0]
+    plane_up: [0, 1, 0]
+    scale_keys:
+    - {time: 0.0, value: 3.0}
+    - {time: 1.0, value: 5.0}
+    color_keys:
+    - {time: 0, rgb: [70, 150, 255], transparency: 40}
+    - {time: 1, rgb: [90, 60, 220], transparency: 255}
+    motion_keys: []
+  - id: 9
+    type: sprite
+    start_seconds: 0
+    end_seconds: 0.6
+    sprite_resource: openyamm:effect-sprite/ripple
+    blend: additive
+    offset: [0, 0, 24]
+    alignment: world_plane
+    plane_right: [1, 0, 0]
+    plane_up: [0, 1, 0]
+    scale_keys:
+    - {time: 0.0, value: 1.0}
+    - {time: 1.0, value: 8.0}
+    color_keys:
+    - {time: 0, rgb: [190, 232, 255], transparency: 0}
+    - {time: 1, rgb: [110, 90, 255], transparency: 255}
+    motion_keys: []
+  - id: 10
+    type: sprite
+    start_seconds: 0.08
+    end_seconds: 0.75
+    sprite_resource: openyamm:effect-sprite/ring
+    blend: additive
+    offset: [0, 0, 24]
+    alignment: world_plane
+    plane_right: [1, 0, 0]
+    plane_up: [0, 1, 0]
+    scale_keys:
+    - {time: 0.0, value: 0.8}
+    - {time: 1.0, value: 6.5}
+    color_keys:
+    - {time: 0, rgb: [140, 205, 255], transparency: 60}
+    - {time: 1, rgb: [120, 70, 255], transparency: 255}
+    motion_keys: []
+  - id: 11
+    type: sprite_system
+    start_seconds: 0.0
+    end_seconds: 0.03
+    sprite_resource: openyamm:effect-sprite/spark
+    particle_space: world
+    blend: additive
+    alignment: velocity
+    stretch_u: 3
+    sprites_per_emission: 50
+    emission_interval_seconds: 1.0
+    particle_lifetime_seconds: 1.0
+    emission_shape: sphere
+    radius: 10
+    velocity: 620
+    wind_direction: [0, 0, -1]
+    wind_amount: 120
+    scale_keys:
+    - {time: 0.0, value: 0.07}
+    - {time: 1.0, value: 0.012}
+    color_keys:
+    - {time: 0, rgb: [235, 250, 255], transparency: 0}
+    - {time: 0.5, rgb: [110, 200, 255], transparency: 40}
+    - {time: 1, rgb: [100, 60, 240], transparency: 255}
+    motion_keys: []
+    offset: [0, 0, 20]
+  - id: 12
+    type: sprite_system
+    start_seconds: 0.0
+    end_seconds: 0.03
+    sprite_resource: openyamm:effect-sprite/spark
+    particle_space: world
+    blend: additive
+    alignment: velocity
+    stretch_u: 6
+    sprites_per_emission: 20
+    emission_interval_seconds: 1.0
+    particle_lifetime_seconds: 0.22
+    emission_shape: sphere
+    radius: 8
+    velocity: 950
+    scale_keys:
+    - {time: 0.0, value: 0.12}
+    - {time: 1.0, value: 0.03}
+    color_keys:
+    - {time: 0, rgb: [245, 252, 255], transparency: 0}
+    - {time: 1, rgb: [130, 190, 255], transparency: 255}
+    motion_keys: []
+    offset: [0, 0, 40]
+  - id: 13
+    type: sprite_system
+    start_seconds: 0.5
+    end_seconds: 1.6
+    sprite_resource: openyamm:effect-sprite/electric
+    particle_space: world
+    blend: additive
+    random_roll: true
+    sprites_per_emission: 2
+    emission_interval_seconds: 0.07
+    particle_lifetime_seconds: 0.1
+    emission_shape: sphere
+    radius: 260
+    velocity: 20
+    scale_keys:
+    - {time: 0.0, value: 0.3}
+    - {time: 1.0, value: 0.5}
+    color_keys:
+    - {time: 0, rgb: [200, 230, 255], transparency: 30}
+    - {time: 1, rgb: [130, 100, 255], transparency: 255}
+    motion_keys: []
+    offset: [0, 0, 40]
+  - id: 14
+    type: sprite_system
+    start_seconds: 0.2
+    end_seconds: 1.4
+    sprite_resource: openyamm:effect-sprite/soft_star
+    particle_space: world
+    blend: additive
+    sprites_per_emission: 3
+    emission_interval_seconds: 0.06
+    particle_lifetime_seconds: 0.7
+    emission_shape: sphere
+    radius: 220
+    velocity: 30
+    wind_direction: [0, 0, 1]
+    wind_amount: 60
+    scale_keys:
+    - {time: 0.0, value: 0.14}
+    - {time: 1.0, value: 0.03}
+    color_keys:
+    - {time: 0, rgb: [200, 235, 255], transparency: 20}
+    - {time: 1, rgb: [120, 90, 255], transparency: 255}
+    motion_keys: []
+    offset: [0, 0, 40]
+  - id: 15
+    type: sprite_system
+    start_seconds: 0.25
+    end_seconds: 0.28
+    sprite_resource: openyamm:effect-sprite/wisp_smoke
+    particle_space: world
+    blend: alpha
+    random_roll: true
+    spin_speed: 0.4
+    sprites_per_emission: 4
+    emission_interval_seconds: 1.0
+    particle_lifetime_seconds: 1.8
+    emission_shape: sphere
+    radius: 160
+    velocity: 50
+    wind_direction: [0, 0, 1]
+    wind_amount: 30
+    scale_keys:
+    - {time: 0.0, value: 0.8}
+    - {time: 1.0, value: 1.6}
+    color_keys:
+    - {time: 0, rgb: [70, 90, 140], transparency: 170}
+    - {time: 0.4, rgb: [70, 90, 140], transparency: 170}
+    - {time: 1, rgb: [70, 90, 140], transparency: 255}
+    motion_keys: []
+    offset: [0, 0, 60]

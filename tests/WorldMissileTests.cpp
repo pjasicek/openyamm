@@ -192,11 +192,20 @@ TEST_CASE("projectile bindings by object name win over the recipe and its monste
     EffectLibrary library;
     REQUIRE(library.replace(*definitions, error));
 
-    // MM's file has no objects: lookups with an object name are what they were without one.
+    // The engine file's only object binding is Hesper's Blaster Cannon orb (lane CV, written by the Hesper project's
+    // build.py): it draws that object whatever its recipe, and MM's lookups with an object name are what they were
+    // without one.
     ProjectileEffectBindings engine;
     REQUIRE_MESSAGE(loadProjectileEffectBindings(assets, "engine/effects/projectiles.yml", library, engine, error),
         error);
-    CHECK(engine.objectNames().empty());
+    CHECK_EQ(engine.objectNames(), std::vector<std::string>{"hh cannon plasma orb"});
+    const ProjectileEffectBinding *pOrb = engine.find(ProjectileRecipe::Fireball, "", "HH cannon plasma orb");
+    REQUIRE(pOrb != nullptr);
+    CHECK_EQ(pOrb->flight, "openyamm:fx/projectile/plasma_orb");
+    CHECK_EQ(pOrb->impact, "openyamm:fx/impact/plasma_blast");
+    REQUIRE(pOrb->impactLight.has_value());
+    CHECK(pOrb->impactLight->radius == doctest::Approx(720.0f));
+    CHECK_NE(engine.find(ProjectileRecipe::Fireball, "", "Fireball")->flight, "openyamm:fx/projectile/plasma_orb");
     CHECK_EQ(engine.find(ProjectileRecipe::Blaster, "Robot A", "Laser"), engine.find(ProjectileRecipe::Blaster, "Robot A"));
     CHECK_EQ(engine.find(ProjectileRecipe::Blaster, "Crystal Dragon A", "Laser")->flight,
         "openyamm:fx/projectile/energy_breath");

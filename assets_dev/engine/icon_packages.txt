@@ -9,3 +9,4 @@ worlds/mm7 x2
 worlds/mm8 x2
 worlds/mm9 x2
 worlds/xeen x2
+worlds/hesper x2

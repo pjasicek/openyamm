@@ -177,3 +177,12 @@ projectiles:
   berserk: {sprite: hidden}
   enslave: {sprite: hidden}
   control_undead: {sprite: hidden}
+# Hesper's object bindings (lane CV): written by level_generation/projects/hesper_hive/build.py from its
+# world/source/effect_bindings.yml; edit that file, not this block.
+objects:
+  HH cannon plasma orb:
+    flight: openyamm:fx/projectile/plasma_orb
+    impact: openyamm:fx/impact/plasma_blast
+    sprite: hidden
+    light: {rgb: [110, 190, 255], radius: 300}
+    impact_light: {rgb: [150, 205, 255], radius: 720}

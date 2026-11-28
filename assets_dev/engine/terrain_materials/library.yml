@@ -10,6 +10,13 @@ materials:
     physical_size_m: 2.0
     license: CC0 1.0
     origin: https://polyhaven.com/a/cracked_red_ground
+  glass_obsidian:
+    albedo_height: glass_obsidian/albedo_height.oytex
+    normal_ao_rough: glass_obsidian/normal_ao_rough.oytex
+    mean_color: [0.0615, 0.1019, 0.1146]
+    physical_size_m: 2.0
+    license: CC0 1.0
+    origin: https://ambientcg.com/view?id=Rock035
   grass_meadow:
     albedo_height: grass_meadow/albedo_height.oytex
     normal_ao_rough: grass_meadow/normal_ao_rough.oytex
@@ -41,6 +48,64 @@ materials:
     physical_size_m: 4.0
     license: CC0 1.0
     origin: https://polyhaven.com/a/dry_ground_01
+  hh_ash_dry:
+    albedo_height: gravel_volcanic/albedo_height.oytex
+    normal_ao_rough: gravel_volcanic/normal_ao_rough.oytex
+    mean_color: [0.2947, 0.2895, 0.2769]
+    physical_size_m: 1.5
+    specular: 0.08
+    license: CC0 1.0
+    origin: https://ambientcg.com/view?id=Gravel024 (the stock gravel_volcanic layer, Hesper gloss)
+    wet_sheen: 0
+  hh_ashrock_dry:
+    albedo_height: rock_ground/albedo_height.oytex
+    normal_ao_rough: rock_ground/normal_ao_rough.oytex
+    mean_color: [0.4503, 0.42, 0.3592]
+    physical_size_m: 3.0
+    specular: 0.12
+    license: CC0 1.0
+    origin: https://polyhaven.com/a/rock_ground_02 (the stock rock_ground layer, Hesper gloss)
+    wet_sheen: 0
+  hh_ember_crust:
+    albedo_height: hh_ember_crust/albedo_height.oytex
+    normal_ao_rough: hh_ember_crust/normal_ao_rough.oytex
+    mean_color: [0.196, 0.123, 0.116]
+    physical_size_m: 1.5
+    license: OpenYAMM original
+    origin: Hesper hive art/textures/source/worlds/hesper, hh_lava_crust colour and relief by lane T
+    specular: 0.12
+    wet_sheen: 0
+    emissive:
+      color: [1.42, 0.58, 0.2]
+      threshold: 0.23
+      pulse: {amount: 0.19, seconds: 3.0}
+  hh_glass_cliff:
+    albedo_height: hh_glass_cliff/albedo_height.oytex
+    normal_ao_rough: hh_glass_cliff/normal_ao_rough.oytex
+    mean_color: [0.1907, 0.0801, 0.1608]
+    physical_size_m: 2.4
+    license: OpenYAMM original
+    origin: Hesper hive art/textures/finished/hh_glass_cliff.png (Codex painting, lane V-T)
+    specular: 0.55
+    wet_sheen: 0
+  hh_hull_plates:
+    albedo_height: hh_hull_plates/albedo_height.oytex
+    normal_ao_rough: hh_hull_plates/normal_ao_rough.oytex
+    mean_color: [0.3393, 0.2834, 0.2903]
+    physical_size_m: 2.4
+    license: OpenYAMM original
+    origin: Hesper hive art/textures/finished/hh_hull_buried.png (Codex painting, lane V-T)
+    specular: 0.35
+    wet_sheen: 0
+  hh_sulphur_crust:
+    albedo_height: hh_sulphur_crust/albedo_height.oytex
+    normal_ao_rough: hh_sulphur_crust/normal_ao_rough.oytex
+    mean_color: [0.4822, 0.3035, 0.0633]
+    physical_size_m: 2.2
+    license: OpenYAMM original
+    origin: Hesper hive art/textures/finished/hh_sulphur_crust.png (Codex painting, lane V-T)
+    specular: 0.1
+    wet_sheen: 0
   ice:
     albedo_height: ice/albedo_height.oytex
     normal_ao_rough: ice/normal_ao_rough.oytex
@@ -119,6 +184,15 @@ materials:
     physical_size_m: 2.0
     license: CC0 1.0
     origin: https://ambientcg.com/view?id=Ground097
+  slag_crust:
+    albedo_height: slag_crust/albedo_height.oytex
+    normal_ao_rough: slag_crust/normal_ao_rough.oytex
+    mean_color: [0.1276, 0.1081, 0.0909]
+    physical_size_m: 2.42
+    license: CC0 1.0
+    origin: https://polyhaven.com/a/dark_rock
+    specular: 0.25
+    wet_sheen: 0
   snow:
     albedo_height: snow/albedo_height.oytex
     normal_ao_rough: snow/normal_ao_rough.oytex

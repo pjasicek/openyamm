@@ -293,3 +293,19 @@ WATEKGCIMN	0	1	0	0x1	HasMore
 WATEWF44XR	0	1	0	0x1	HasMore
 WATEWEIECU	0	1	0	0x1	HasMore
 WATEKKQKKE	0	1	0	0x0	
+hh_portal	0	2	32	0x3	HasMore,First
+hh_portl01	0	2	0	0x1	HasMore
+hh_portl02	0	2	0	0x1	HasMore
+hh_portl03	0	2	0	0x1	HasMore
+hh_portl04	0	2	0	0x1	HasMore
+hh_portl05	0	2	0	0x1	HasMore
+hh_portl06	0	2	0	0x1	HasMore
+hh_portl07	0	2	0	0x1	HasMore
+hh_portl08	0	2	0	0x1	HasMore
+hh_portl09	0	2	0	0x1	HasMore
+hh_portl10	0	2	0	0x1	HasMore
+hh_portl11	0	2	0	0x1	HasMore
+hh_portl12	0	2	0	0x1	HasMore
+hh_portl13	0	2	0	0x1	HasMore
+hh_portl14	0	2	0	0x1	HasMore
+hh_portl15	0	2	0	0x0	
