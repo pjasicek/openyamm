@@ -1,4 +1,7 @@
 #include "doctest/doctest.h"
+#include "engine/AssetFileSystem.h"
+#include "engine/TextTable.h"
+#include "game/gameplay/GameMechanics.h"
 #include "game/items/AlchemyBenchRuntime.h"
 #include "game/items/CraftingRuntime.h"
 #include "game/items/InventoryBags.h"
@@ -114,6 +117,77 @@ CraftingContext context(int ownerLevel = 200)
     result.ownerLevel = ownerLevel;
     return result;
 }
+
+// The engine's items with the rows of other worlds the tests below need, as their worlds' items.txt give them:
+// Hesper's Kreegan arms, an artifact and the Sinew Girdle (World:hesper), and MM9's Peasant Belt.
+const ItemTable &itemTableWithWorldItems()
+{
+    static const ItemTable table = []()
+    {
+        const auto rows = [](const std::string &text)
+        {
+            const std::optional<OpenYAMM::Engine::TextTable> parsed =
+                OpenYAMM::Engine::TextTable::parseTabSeparated(text);
+            REQUIRE(parsed.has_value());
+            std::vector<std::vector<std::string>> result;
+
+            for (size_t index = 0; index < parsed->getRowCount(); ++index)
+            {
+                result.push_back(parsed->getRow(index));
+            }
+
+            return result;
+        };
+        OpenYAMM::Engine::AssetFileSystem assetFileSystem;
+        const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+        REQUIRE(assetFileSystem.initialize(
+            sourceRoot, sourceRoot / "assets_dev", OpenYAMM::Engine::AssetScaleTier::X1));
+        std::vector<std::vector<std::string>> itemRows =
+            rows(*assetFileSystem.readTextFile("engine/data_tables/items.txt"));
+        const std::vector<std::vector<std::string>> worldRows = rows(
+            "10150\tmm9_item_10150\tPeasant Belt\t10\tBelt\tMisc\t0\t2\t3\t1\tBelt\t28\t0\t0\t0\t0\tA belt.\tmm9"
+            "\tmm9:item/peasant_belt\t150\t\n"
+            "11110\t7item065\tXith's Storm Rifle\t30000\tWeapon\tBlaster\t5d5\t12\tRelic\t20\tRelic Weapon\t172\t0\t0"
+            "\t13\t70\tA rifle.\thesper\thesper:item/xith_rifle\t11110\tUnique|NoRandom|NoShop|World:hesper\n"
+            "11201\thh_kl_blaster_shotgun\tBlaster Shotgun\t0\tWeapon\tBlaster\t3d4\t6\t10\t20\tAncient Weapon"
+            "\t417\t0\t0\t30\t74\tA shotgun.\thesper\thesper:item/blaster_shotgun\t11201"
+            "\tScatterBlaster|EnergyGun|Recovery35|World:hesper\n"
+            "11202\thh_kl_blaster_cannon\tBlaster Cannon\t0\tWeapon\tBlaster\t6d8\t20\t10\t20\tAncient Weapon"
+            "\t321\t0\t0\t28\t117\tA cannon.\thesper\thesper:item/blaster_cannon\t11202"
+            "\tEnergyGun|Recovery50|BlastBlaster|World:hesper\n"
+            "11203\thh_kl_ember_blade\tEmber Blade\t1800\tWeapon\tSword\t3d5\t18\t8\t15\tBroadsword\t3\t0\t0\t20\t145"
+            "\tA sword.\thesper\thesper:item/ember_blade\t11203\tEnergyBlade|World:hesper\n"
+            "11305\thh_kl_sinew_girdle\tSinew Girdle\t700\tBelt\tMisc\t0\t0\t3\t12\tBelt\t28\t0\t0\t0\t0\tA belt."
+            "\thesper\thesper:item/sinew_girdle\t11305\tWorld:hesper\n");
+        itemRows.insert(itemRows.end(), worldRows.begin(), worldRows.end());
+        const std::vector<std::vector<std::string>> randomItemRows =
+            rows(*assetFileSystem.readTextFile("engine/data_tables/random_items.txt"));
+        ItemTable loaded = {};
+        REQUIRE(loaded.load(assetFileSystem, itemRows, randomItemRows));
+        return loaded;
+    }();
+    return table;
+}
+
+// MAW's items with MM9's bases and Hesper's (rulesets/maw/worlds/hesper/item_bases.yml, written by Hesper's
+// build_world.py) for the rows above.
+MawItemData itemDataWithWorldBases()
+{
+    MawItemData data = installedItemData();
+    std::string error;
+    REQUIRE_MESSAGE(
+        data.loadWorldBases(readSource("assets_dev/engine/rulesets/maw/worlds/mm9/item_bases.yml"), error), error);
+    const std::string hesperBases =
+        "bases:\n"
+        "  11201: [6, 1, 0, 0, 0, 1.25]\n"
+        "  11202: [6, 4, 0, 0, 0, 1.25]\n"
+        "  11203: [6, 3, 0, 0, 0, 1.25]\n"
+        "  11305: [6, 0, 0, 12, 12, 1.25]\n"
+        "artifacts:\n"
+        "  11110: {drop: 0, base: weapon, dice: 5, strength: 1.2, stats: {Accuracy: 3.6}}\n";
+    REQUIRE_MESSAGE(data.loadWorldBases(hesperBases, error), error);
+    return data;
+}
 }
 
 TEST_CASE("a world's MAW base items load after MAW's own, with a strength")
@@ -135,6 +209,116 @@ TEST_CASE("a world's MAW base items load after MAW's own, with a strength")
     // An id MAW or another world already gives, or a strength beyond 1.25, is refused.
     CHECK_FALSE(data.loadWorldBases("bases:\n  1: [1, 2, 0, 0, 0]\n", error));
     CHECK_FALSE(data.loadWorldBases("bases:\n  19997: [1, 2, 0, 0, 0, 1.5]\n", error));
+}
+
+TEST_CASE("a world's MAW artifacts load with its bases: never in MAW's drop list, with a strength")
+{
+    MawItemData data = installedItemData();
+    std::string error;
+    const std::string worldArtifact =
+        "bases: {}\nartifacts:\n  19990: {drop: 0, base: flat, slot_mult: 1.875, stats: {Might: 3.6}}\n";
+    REQUIRE_MESSAGE(data.loadWorldBases(worldArtifact, error), error);
+    REQUIRE(data.artifact(19990) != nullptr);
+    CHECK_EQ(data.artifact(19990)->dropWeight, 0);
+    CHECK(data.artifact(19990)->strength == doctest::Approx(1));
+    CHECK(data.artifact(19990)->slotMultiplier == doctest::Approx(1.875));
+
+    // A world's artifact MAW's list would drop, an id MAW or a world already has, or a strength past 1.25: refused.
+    CHECK_FALSE(data.loadWorldBases("artifacts:\n  19991: {drop: 1, base: flat}\n", error));
+    CHECK_FALSE(data.loadWorldBases("artifacts:\n  500: {drop: 0, base: weapon}\n", error));
+    CHECK_FALSE(data.loadWorldBases("artifacts:\n  19990: {drop: 0, base: flat}\n", error));
+    CHECK_FALSE(data.loadWorldBases("artifacts:\n  19992: {drop: 0, base: flat, strength: 1.5}\n", error));
+
+    // Its strength raises the top-rung weapon it is at the party's level: Xith's rifle, 1.2 x MAW's Blaster Rifle.
+    MawRules rules(RulesetOptions{}, MawMapLevels{}, itemDataWithWorldBases());
+    rules.state().continentLevels[0] = 110;
+    const ItemTable &items = itemTableWithWorldItems();
+    const std::optional<MawWeaponDamage> xith = rules.itemRules().weaponDamage(*items.get(11110), {}, 110);
+    const std::optional<MawWeaponDamage> rifle = rules.itemRules().weaponDamage(*items.get(867), {}, 110);
+    REQUIRE(xith);
+    REQUIRE(rifle);
+    CHECK_EQ(xith->diceCount, 5);
+    CHECK(xith->bonus == doctest::Approx(rifle->bonus * 1.2));
+    CHECK(xith->sides == doctest::Approx(rifle->sides * 1.2));
+}
+
+TEST_CASE("the Emerald of Power stays on the map's world and never steps down (DECISIONS H-100)")
+{
+    const ItemTable &items = itemTableWithWorldItems();
+    MawRules rules(RulesetOptions{}, MawMapLevels{}, itemDataWithWorldBases(), MawPromotionData{},
+        installedCraftingData());
+    const CraftingRules &crafting = rules.gameRules().crafting;
+    constexpr uint32_t Emerald = 1065;
+    const auto upgrade = [&](uint32_t itemId, const std::string &worldId)
+    {
+        CraftingContext craftingContext = context();
+        craftingContext.pItemTable = &items;
+        craftingContext.worldId = worldId;
+        InventoryItem target = item(*items.get(itemId), 0, 0);
+        target.identified = true;
+        const CraftResult result = crafting.craft(target, material(Emerald), craftingContext);
+        return result.possible ? result.target.objectDescriptionId : 0u;
+    };
+
+    // The Blaster Shotgun's next step is the Blaster Cannon, on Hesper; elsewhere there is none.
+    CHECK_EQ(upgrade(11201, "hesper"), 11202u);
+    CHECK_EQ(upgrade(11201, "mm7"), 0u);
+    // The Archangel Broadsword becomes the Ember Blade only where the Kreegan arms are found.
+    CHECK_EQ(upgrade(15, "hesper"), 11203u);
+    CHECK_NE(upgrade(15, "mm7"), 11203u);
+    // Rung 6 at 1.25: no belt is a step up from the Sinew Girdle, MM9's rung-1 Peasant Belt least of all.
+    CHECK_EQ(upgrade(11305, "hesper"), 0u);
+    // MM6-MM8's top belt (rung 6) no longer turns into the Peasant Belt.
+    CHECK_NE(upgrade(121, "mm7"), 10150u);
+    CHECK_NE(upgrade(121, "hesper"), 10150u);
+}
+
+TEST_CASE("MAW's Blaster Shotgun volley stands to a Blaster Rifle shot as Standard's does (DECISIONS H-97, H-100)")
+{
+    const ItemTable &items = itemTableWithWorldItems();
+    MawRules rules(RulesetOptions{}, MawMapLevels{}, itemDataWithWorldBases());
+    rules.state().continentLevels[0] = 110;
+    // One character in both rules: level 110, Grandmaster Blaster 20, Might and Accuracy 100; the shotgun at the
+    // item power of a drop at the party's level (the rifle, an artifact, is at that level by itself).
+    Character gunner;
+    gunner.className = "Knight";
+    gunner.level = 110;
+    gunner.might = 100;
+    gunner.accuracy = 100;
+    gunner.skills["Blaster"] = {"Blaster", 20, SkillMastery::Grandmaster};
+    gunner.equipmentRuntime.mainHand.rulesetFields.itemPower = 22;
+    const CharacterAttackTuning tuning = {BlasterSkillScalingMode::ScalingDamage};
+    const auto shot = [&](uint32_t itemId)
+    {
+        gunner.equipment.mainHand = itemId;
+        const CharacterAttackProfile profile =
+            GameMechanics::buildCharacterAttackProfile(gunner, &items, nullptr, tuning);
+        CHECK(profile.hasBlaster);
+        return profile.rangedProjectileCount * (profile.rangedMinDamage + profile.rangedMaxDamage) / 2.0;
+    };
+    const double standard = shot(11201) / shot(867);
+    double maw = 0;
+    {
+        // Unbound again on the way out, so no later test plays MAW.
+        struct BoundRules
+        {
+            explicit BoundRules(const GameRules &boundRules)
+            {
+                bindGameRules(&boundRules);
+            }
+
+            ~BoundRules()
+            {
+                bindGameRules(nullptr);
+            }
+        } bound(rules.gameRules());
+        maw = shot(11201) / shot(867);
+    }
+    MESSAGE("point-blank volley / Blaster Rifle shot: Standard " << standard << ", MAW " << maw);
+    CHECK(maw == doctest::Approx(standard).epsilon(0.02));
+
+    // The plain Blaster Shotgun (2201) has no MAW base, so the share never touches it.
+    CHECK_FALSE(rules.itemRules().weaponDamage(*items.get(2201), {}, 110).has_value());
 }
 
 TEST_CASE("MAW gem caps match CRAFTING.md §3.3 for every tier and slot")

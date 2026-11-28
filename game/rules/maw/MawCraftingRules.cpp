@@ -897,12 +897,21 @@ CraftResult MawCraftingRules::upgradeBaseType(
 {
     InventoryItem &item = result.target;
     const MawItemData &itemData = m_rules.itemData();
+    const MawBaseItem &own = *itemData.baseItem(definition.itemId);
     const ItemDefinition *pNext = context.pItemTable->get(definition.itemId + 1);
     uint32_t upgradeId = 0;
 
+    // A base item found on the map's world, never a step down: a higher rung, or the same rung at least as strong
+    // (DEVIATIONS.md, "The Emerald never downgrades").
+    const auto reachable = [&](const ItemDefinition &candidate)
+    {
+        const MawBaseItem *pBase = itemData.baseItem(candidate.itemId);
+        return pBase != nullptr && candidate.availableInWorld(context.worldId)
+            && (pBase->rung > own.rung || (pBase->rung == own.rung && pBase->strength >= own.strength));
+    };
+
     // The next rung of the item's family, else the weakest base item of its kind stronger than it.
-    if (pNext != nullptr && itemData.baseItem(pNext->itemId) != nullptr
-        && pNext->unidentifiedName == definition.unidentifiedName)
+    if (pNext != nullptr && reachable(*pNext) && pNext->unidentifiedName == definition.unidentifiedName)
     {
         upgradeId = pNext->itemId;
     }
@@ -914,7 +923,7 @@ CraftResult MawCraftingRules::upgradeBaseType(
 
         for (const ItemDefinition &candidate : context.pItemTable->entries())
         {
-            if (itemData.baseItem(candidate.itemId) == nullptr || candidate.equipStat != definition.equipStat
+            if (!reachable(candidate) || candidate.equipStat != definition.equipStat
                 || canonicalSkillName(candidate.skillGroup) != skill)
             {
                 continue;

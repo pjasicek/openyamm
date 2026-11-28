@@ -23,6 +23,9 @@ struct CraftingContext
     const PotionEffectTable *pPotionEffects = nullptr;
     // The level of the character who carries or wears the item.
     int ownerLevel = 1;
+    // The world of the map being played (MapStatsEntry::worldId): the Emerald of Power never makes an item that world
+    // does not have (ItemDefinition::availableInWorld).
+    std::string worldId;
     // The option the player picked when the step offers several (CraftResult::choices); past the last, the last.
     size_t choice = 0;
 };

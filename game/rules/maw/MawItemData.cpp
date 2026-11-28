@@ -61,11 +61,84 @@ bool MawItemData::loadBases(const YAML::Node &bases, bool worldBases, std::strin
     return true;
 }
 
+bool MawItemData::loadArtifacts(const YAML::Node &artifacts, bool worldArtifacts, std::string &errorMessage)
+{
+    for (const auto &entry : artifacts)
+    {
+        const YAML::Node &node = entry.second;
+        MawArtifact artifact;
+        artifact.itemId = entry.first.as<uint32_t>();
+        artifact.dropWeight = node["drop"].as<int>(1);
+        const std::string base = node["base"].as<std::string>();
+
+        if (base == "weapon")
+        {
+            artifact.base = MawArtifact::Base::Weapon;
+        }
+        else if (base == "armor")
+        {
+            artifact.base = MawArtifact::Base::Armor;
+        }
+        else if (base == "flat")
+        {
+            artifact.base = MawArtifact::Base::Flat;
+        }
+        else
+        {
+            errorMessage = "artifact " + std::to_string(artifact.itemId) + " has unknown base " + base;
+            return false;
+        }
+
+        artifact.slotMultiplier = node["slot_mult"].as<double>(1);
+        artifact.twoHanded = node["two_handed"].as<bool>(false);
+        artifact.diceCount = node["dice"].as<int>(1);
+        artifact.rung = node["rung"].as<double>(6);
+        artifact.printedArmorClass = node["printed_ac"].as<int>(0);
+        artifact.referenceArmorClass = node["reference_ac"].as<int>(0);
+        artifact.stats = readBudget(node["stats"]);
+        artifact.skills = readBudget(node["skills"]);
+        artifact.flat = readBudget(node["flat"]);
+
+        if (const YAML::Node onHit = node["on_hit"])
+        {
+            artifact.onHitType = onHit["kind"].as<std::string>();
+            artifact.onHitDamage = onHit["damage"].as<double>(0);
+            artifact.onHitVersus = readBudget(onHit["versus"]);
+            artifact.onHitSlow = onHit["slow"].as<bool>(false);
+        }
+
+        artifact.spellBonus = node["spell_bonus"].as<std::vector<std::string>>(std::vector<std::string>{});
+        artifact.attackDelayMultiplier = node["attack_delay"].as<double>(1);
+        artifact.strength = node["strength"].as<double>(1);
+
+        if (artifact.strength < 1 || artifact.strength > 1.25)
+        {
+            errorMessage = "artifact " + std::to_string(artifact.itemId) + " has a strength outside 1-1.25";
+            return false;
+        }
+
+        if (worldArtifacts
+            && (artifact.dropWeight != 0 || m_artifactIndex.contains(artifact.itemId)
+                || m_baseItems.contains(artifact.itemId)))
+        {
+            errorMessage = "world artifact " + std::to_string(artifact.itemId)
+                + (artifact.dropWeight != 0 ? " must have drop 0" : " is given twice");
+            return false;
+        }
+
+        m_artifactIndex[artifact.itemId] = m_artifacts.size();
+        m_artifacts.push_back(std::move(artifact));
+    }
+
+    return true;
+}
+
 bool MawItemData::loadWorldBases(const std::string &text, std::string &errorMessage)
 {
     try
     {
-        return loadBases(YAML::Load(text)["bases"], true, errorMessage);
+        const YAML::Node root = YAML::Load(text);
+        return loadBases(root["bases"], true, errorMessage) && loadArtifacts(root["artifacts"], true, errorMessage);
     }
     catch (const std::exception &exception)
     {
@@ -90,54 +163,9 @@ bool MawItemData::loadFromYaml(const std::string &text, std::string &errorMessag
             return false;
         }
 
-        for (const auto &entry : root["artifacts"])
+        if (!loadArtifacts(root["artifacts"], false, errorMessage))
         {
-            const YAML::Node &node = entry.second;
-            MawArtifact artifact;
-            artifact.itemId = entry.first.as<uint32_t>();
-            artifact.dropWeight = node["drop"].as<int>(1);
-            const std::string base = node["base"].as<std::string>();
-
-            if (base == "weapon")
-            {
-                artifact.base = MawArtifact::Base::Weapon;
-            }
-            else if (base == "armor")
-            {
-                artifact.base = MawArtifact::Base::Armor;
-            }
-            else if (base == "flat")
-            {
-                artifact.base = MawArtifact::Base::Flat;
-            }
-            else
-            {
-                errorMessage = "artifact " + std::to_string(artifact.itemId) + " has unknown base " + base;
-                return false;
-            }
-
-            artifact.slotMultiplier = node["slot_mult"].as<double>(1);
-            artifact.twoHanded = node["two_handed"].as<bool>(false);
-            artifact.diceCount = node["dice"].as<int>(1);
-            artifact.rung = node["rung"].as<double>(6);
-            artifact.printedArmorClass = node["printed_ac"].as<int>(0);
-            artifact.referenceArmorClass = node["reference_ac"].as<int>(0);
-            artifact.stats = readBudget(node["stats"]);
-            artifact.skills = readBudget(node["skills"]);
-            artifact.flat = readBudget(node["flat"]);
-
-            if (const YAML::Node onHit = node["on_hit"])
-            {
-                artifact.onHitType = onHit["kind"].as<std::string>();
-                artifact.onHitDamage = onHit["damage"].as<double>(0);
-                artifact.onHitVersus = readBudget(onHit["versus"]);
-                artifact.onHitSlow = onHit["slow"].as<bool>(false);
-            }
-
-            artifact.spellBonus = node["spell_bonus"].as<std::vector<std::string>>(std::vector<std::string>{});
-            artifact.attackDelayMultiplier = node["attack_delay"].as<double>(1);
-            m_artifactIndex[artifact.itemId] = m_artifacts.size();
-            m_artifacts.push_back(std::move(artifact));
+            return false;
         }
     }
     catch (const std::exception &exception)

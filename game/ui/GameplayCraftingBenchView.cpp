@@ -6,6 +6,7 @@
 #include "game/items/ItemRuntime.h"
 #include "game/rules/GameRules.h"
 #include "game/tables/ItemTable.h"
+#include "game/tables/MapStats.h"
 #include "game/tables/MergedBaseTables.h"
 #include "game/ui/GameplayAlchemyBenchView.h"
 
@@ -85,6 +86,8 @@ std::optional<CraftingTables> GameplayCraftingBenchView::tables(const GameplaySc
     result.pSpecialEnchantTable = context.specialItemEnchantTable();
     result.pPotionEffects =
         context.mergedPotionSettingTable() != nullptr ? &context.mergedPotionSettingTable()->effects() : nullptr;
+    const MapStatsEntry *pMap = context.mapStats().findByFileName(context.currentMapFileName());
+    result.worldId = pMap != nullptr ? pMap->worldId : std::string();
     return result;
 }
 
@@ -160,6 +163,7 @@ std::optional<GameplayCraftingBenchModel> GameplayCraftingBenchView::buildModel(
     craftingContext.pStandardEnchantTable = craftingTables->pStandardEnchantTable;
     craftingContext.pSpecialEnchantTable = craftingTables->pSpecialEnchantTable;
     craftingContext.pPotionEffects = craftingTables->pPotionEffects;
+    craftingContext.worldId = craftingTables->worldId;
     const auto possible = [&](const CraftTargetEntry &target, const CraftMaterialEntry &material)
     {
         const Character *pOwner = pParty->member(target.ref.memberIndex);

@@ -53,6 +53,10 @@ constexpr int CelestialLevelCap = 600;
 constexpr int MadnessCelestialLevelCap = 1000;
 // The inspect popup's lines for what crafting would add.
 constexpr uint32_t CraftPreviewColor = 0x8c8c8c;
+// A Scatter blaster's bolt (Hesper's Blaster Shotgun fires seven) as a share of the base item's shot, so that a
+// point-blank volley stands to one MAW Blaster Rifle shot as Standard's does: measured on one character in both rules
+// (DECISIONS H-97, H-100; tests/MawCraftingTests.cpp).
+constexpr double ScatterBoltShare = 0.45;
 
 // The specials MAW swaps between a melee and a caster flavour (zzMaw-Items.lua:1267-1295).
 constexpr uint16_t AscensionSpecial = 39;
@@ -1022,14 +1026,16 @@ void eraseNote(std::string &text, TextSpan note)
 
 std::string mawArtifactDescription(const std::string &notes, const std::string &shown)
 {
-    // Which of the English notes go: the "(Special Powers: ...)" one and a "(...)" that opens the text.
+    // Which of the English notes go: the "(Special Powers: ...)" one (a world's artifact: "(Effects: ...)") and a
+    // "(...)" that opens the text.
     const std::vector<TextSpan> englishNotes = parentheticalNotes(notes);
     const size_t first = notes.find_first_not_of(" \t\n");
     std::vector<size_t> removed;
 
     for (size_t index = 0; index < englishNotes.size(); ++index)
     {
-        const bool special = notes.compare(englishNotes[index].begin, 8, "(Special") == 0;
+        const bool special = notes.compare(englishNotes[index].begin, 8, "(Special") == 0
+            || notes.compare(englishNotes[index].begin, 9, "(Effects:") == 0;
         const bool opening = index == 0 && englishNotes[index].begin == first;
 
         if (special || opening)
@@ -1662,8 +1668,8 @@ std::optional<MawWeaponDamage> MawItemRules::weaponDamage(
     {
         // An artifact is a top-rung weapon of its kind at the party's level.
         return pArtifact->base == MawArtifact::Base::Weapon
-            ? std::optional<MawWeaponDamage>(mawWeaponDamage(
-                m_rules.state().totalLevel(), pArtifact->twoHanded, pArtifact->rung, pArtifact->diceCount, quality))
+            ? std::optional<MawWeaponDamage>(mawWeaponDamage(m_rules.state().totalLevel(), pArtifact->twoHanded,
+                pArtifact->rung, pArtifact->diceCount, quality * pArtifact->strength))
             : std::nullopt;
     }
 
@@ -1682,8 +1688,9 @@ std::optional<MawWeaponDamage> MawItemRules::weaponDamage(
         itemPower = mawItemPower(int(celestialLevel(wearerLevel)), MawRarity::Celestial, 24);
     }
 
+    const double bolt = itemDefinition.hasContentFlag("ScatterBlaster") ? ScatterBoltShare : 1;
     return mawWeaponDamage(
-        itemPower * 5.0, pBase->twoHanded, pBase->rung, pBase->diceCount, quality * pBase->strength);
+        itemPower * 5.0, pBase->twoHanded, pBase->rung, pBase->diceCount, quality * pBase->strength * bolt);
 }
 
 std::optional<int> MawItemRules::weaponGuardBase(
@@ -1714,7 +1721,8 @@ std::optional<int> MawItemRules::armorClass(
         const int power = pArtifact->base == MawArtifact::Base::Armor
             ? mawItemPowerForLevel(m_rules.state().totalLevel())
             : 0;
-        return mawArmorClass(pArtifact->printedArmorClass, pArtifact->referenceArmorClass, power, quality);
+        return mawArmorClass(
+            pArtifact->printedArmorClass, pArtifact->referenceArmorClass, power, quality * pArtifact->strength);
     }
 
     const MawBaseItem *pBase = data.baseItem(itemDefinition.itemId);
@@ -2634,6 +2642,9 @@ std::vector<ItemInspectLine> MawItemRules::inspectLines(
         craftingContext.pStandardEnchantTable = pStandardTable;
         craftingContext.pSpecialEnchantTable = pSpecialTable;
         craftingContext.ownerLevel = pViewer != nullptr ? int(pViewer->level) : 1;
+        const MapStatsEntry *pMap =
+            m_rules.mapTable() != nullptr ? m_rules.mapTable()->findByFileName(m_rules.currentMap()) : nullptr;
+        craftingContext.worldId = pMap != nullptr ? pMap->worldId : std::string();
         forecast = m_rules.craftingRules().forecast(storedItem, craftingContext);
     }
 

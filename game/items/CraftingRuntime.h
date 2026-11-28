@@ -82,6 +82,8 @@ struct CraftingTables
     const StandardItemEnchantTable *pStandardEnchantTable = nullptr;
     const SpecialItemEnchantTable *pSpecialEnchantTable = nullptr;
     const PotionEffectTable *pPotionEffects = nullptr;
+    // The world of the map being played (CraftingContext::worldId).
+    std::string worldId;
 };
 
 // The Workbench's crafting over the party's items (devdocs/maw/CRAFTING_BENCH_DESIGN.md §6): materials are counted

@@ -84,6 +84,7 @@ CraftingContext craftingContext(const Party &party, const CraftItemRef &target, 
     context.pStandardEnchantTable = tables.pStandardEnchantTable;
     context.pSpecialEnchantTable = tables.pSpecialEnchantTable;
     context.pPotionEffects = tables.pPotionEffects;
+    context.worldId = tables.worldId;
     const Character *pOwner = party.member(target.memberIndex);
     context.ownerLevel = pOwner != nullptr ? int(pOwner->level) : 1;
     return context;
