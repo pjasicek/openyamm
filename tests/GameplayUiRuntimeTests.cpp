@@ -15,6 +15,7 @@
 #include "game/events/EventRuntime.h"
 #include "game/ui/GameplayHudCommon.h"
 #include "game/ui/GameplayTransportSchedule.h"
+#include "game/tables/WebOfWorldsTable.h"
 #include "game/ui/GameplayUiRuntime.h"
 
 #include "tests/RegressionGameData.h"
@@ -290,10 +291,13 @@ TEST_CASE("town portal loads every continent's map and starts on the current map
     const bool xeenMounted = Game::isWorldPackageMounted(assets, "xeen")
         && data.mapStats().findByFileName("xeen_x1.odm") != nullptr;
     const bool darksideMounted = xeenMounted && data.mapStats().findByFileName("xeen_d1.odm") != nullptr;
+    // A mounted planet (Hesper, in assets_dev since 2026-11-27) adds the Web of Worlds page, last.
+    const bool webMounted = !data.webOfWorldsTable().planets().empty();
     REQUIRE(ui.ensureTownPortalDestinationsLoaded("oute3.odm", ""));
     const std::vector<Game::GameplayTownPortalContinent> &continents = ui.townPortalContinents();
     REQUIRE_EQ(continents.size(),
-        3u + (mm9Mounted ? 1u : 0u) + (xeenMounted ? 1u : 0u) + (darksideMounted ? 1u : 0u));
+        3u + (mm9Mounted ? 1u : 0u) + (xeenMounted ? 1u : 0u) + (darksideMounted ? 1u : 0u) + (webMounted ? 1u : 0u));
+    CHECK(continents.back().webOfWorlds == webMounted);
     CHECK_EQ(continents[0].label, "Enroth");
     CHECK_EQ(continents[1].label, "Antagarich");
     CHECK_EQ(continents[2].label, "Jadame");

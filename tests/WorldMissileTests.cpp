@@ -159,13 +159,21 @@ TEST_CASE("MM's monster missiles load as before without a world add-on")
         GameDataLoader data;
         REQUIRE(data.loadForHeadlessGameplay(assets));
         const MonsterProjectileTable &missiles = data.getMonsterProjectileTable();
-        CHECK_EQ(missiles.entries().size(), 20);
+        // A mounted world's own missiles (Hesper's, objects 23000-23999, since it is in assets_dev) come after MM's
+        // 20 and leave them as they were.
+        size_t mmMissiles = 0;
         for (const MonsterProjectileEntry &entry : missiles.entries())
         {
             INFO(entry.token);
+            if (entry.objectId >= 23000 && entry.objectId <= 23999)
+            {
+                continue;
+            }
+            ++mmMissiles;
             CHECK_FALSE(entry.shieldTier.has_value());
             CHECK(entry.objectId < 21000);
         }
+        CHECK_EQ(mmMissiles, 20);
         CHECK_EQ(missiles.findByToken("Ener")->objectId, 555);
         CHECK_EQ(missiles.findByToken("Ener")->impactObjectId, 556);
         CHECK(data.getObjectTable().findByObjectId(21000) == nullptr);
@@ -255,6 +263,13 @@ TEST_CASE("the staged Hesper missiles resolve to their objects, tiers and effect
     if (!std::filesystem::exists(stage / "worlds/hesper/monster_projectiles.yml"))
     {
         MESSAGE("no Hesper stage with missiles; skipped");
+        return;
+    }
+    // Since 2026-11-27 Hesper is in assets_dev (its world package replaced the stage), which the stage would mount a
+    // second time: the release Hesper's missiles are checked by its own scenarios.
+    if (std::filesystem::exists(sourceRoot / "assets_dev/worlds/hesper/world.yml"))
+    {
+        MESSAGE("Hesper is in assets_dev; the old stage is not mounted beside it; skipped");
         return;
     }
     GameDataLoader data;
