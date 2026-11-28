@@ -797,10 +797,13 @@ const OutdoorMovementEffects &OutdoorMovementDriver::pendingEffects() const
 
 bool OutdoorMovementDriver::drowningHere() const
 {
+    // Lava tiles are water as well as burning ground (lavtyl's tile flags 0x0003): Lava Walk covers the whole tile,
+    // or the party walking on lava drowns in it.
     return m_state.supportOnDeepWater()
         && !m_partyMovementState.waterWalk
         && !m_partyMovementState.flying
-        && !m_levitateActive;
+        && !m_levitateActive
+        && !(m_lavaWalkActive && m_state.supportOnBurning);
 }
 
 bool OutdoorMovementDriver::burningHere() const

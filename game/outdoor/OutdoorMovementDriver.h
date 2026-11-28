@@ -154,7 +154,7 @@ public:
     void setFeatherFallActive(bool active);
     // Levitate keeps the party off water and lava damage.
     void setLevitateActive(bool active);
-    // Hesper's Lava Walk (PartyBuffId::LavaWalk): burning ground does not burn the party.
+    // Hesper's Lava Walk (PartyBuffId::LavaWalk): burning ground neither burns nor drowns the party.
     void setLavaWalkActive(bool active);
     void setSpeedMultiplier(float multiplier);
     void setBodyDimensions(float radius, float height, float maxStepHeight = 128.0f);

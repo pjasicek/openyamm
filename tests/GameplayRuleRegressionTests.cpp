@@ -803,6 +803,49 @@ TEST_CASE("outdoor Levitate keeps the party off lava and water damage")
     }
 }
 
+TEST_CASE("outdoor Lava Walk keeps lava from burning or drowning the party")
+{
+    // A lava tile is water and burning ground (lavtyl's tile flags 0x0003). Lava Walk covers both; Water Walk only
+    // the water, so the lava still burns.
+    SyntheticOutdoorWaterBoundaryScenario lava = createSyntheticOutdoorWaterBoundaryScenario();
+    const size_t lavaTileIndex = static_cast<size_t>(63 * OpenYAMM::Game::OutdoorMapData::TerrainWidth + 62);
+    lava.mapData.attributeMap[lavaTileIndex] = 0x03;
+    OpenYAMM::Game::OutdoorMovementDriver movementDriver(
+        lava.mapData,
+        std::nullopt,
+        std::nullopt,
+        std::nullopt,
+        std::nullopt);
+    OpenYAMM::Game::ItemTable itemTable = {};
+    OpenYAMM::Game::OutdoorPartyRuntime partyRuntime(std::move(movementDriver), itemTable);
+    partyRuntime.initialize(lava.waterX, lava.waterY, 0.0f, true);
+
+    partyRuntime.update(OpenYAMM::Game::OutdoorMovementInput{}, 1.0f);
+
+    CHECK_EQ(partyRuntime.party().burningDamageTicks(), 1u);
+    CHECK_EQ(partyRuntime.movementStatusText(), "You are burning!");
+
+    partyRuntime.party().applyPartyBuff(
+        OpenYAMM::Game::PartyBuffId::LavaWalk, 36000.0f, 0, 0, 0, OpenYAMM::Game::SkillMastery::None, 0);
+    partyRuntime.syncSpellMovementStatesFromPartyBuffs();
+    const uint32_t waterTicks = partyRuntime.party().waterDamageTicks();
+    partyRuntime.update(OpenYAMM::Game::OutdoorMovementInput{}, 2.0f);
+
+    CHECK_EQ(partyRuntime.party().burningDamageTicks(), 1u);
+    CHECK_EQ(partyRuntime.party().waterDamageTicks(), waterTicks);
+    CHECK(partyRuntime.movementStatusText().empty());
+
+    partyRuntime.party().clearPartyBuff(OpenYAMM::Game::PartyBuffId::LavaWalk);
+    partyRuntime.party().applyPartyBuff(
+        OpenYAMM::Game::PartyBuffId::WaterWalk, 36000.0f, 0, 27, 1, OpenYAMM::Game::SkillMastery::Expert, 0);
+    partyRuntime.syncSpellMovementStatesFromPartyBuffs();
+    partyRuntime.update(OpenYAMM::Game::OutdoorMovementInput{}, 1.0f);
+
+    CHECK_EQ(partyRuntime.party().burningDamageTicks(), 2u);
+    CHECK_EQ(partyRuntime.party().waterDamageTicks(), waterTicks);
+    CHECK_EQ(partyRuntime.movementStatusText(), "You are burning!");
+}
+
 TEST_CASE("outdoor running recovery penalty applies only while the party runs")
 {
     const SyntheticOutdoorWaterBoundaryScenario boundary = createSyntheticOutdoorWaterBoundaryScenario();
