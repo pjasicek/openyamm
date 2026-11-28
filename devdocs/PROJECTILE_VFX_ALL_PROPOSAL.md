@@ -370,5 +370,11 @@ plays and renders exactly as before.
 - **Not done:** the party's guns still fire the blaster object 555 (a per-item missile is designed in
   PROJECTILES.md); a missile's own fire and impact sounds (named in PROJECTILES.md; a shot plays its monster's
   attack sound).
+- **A burst that spares parties (2026-11-28):** object flag `SparesParty` (`ObjectDescSparesParty` 0x4000, OpenYAMM's
+  own bit, named in an object table's Flags column): the object's area burst harms no party, any co-op player's
+  included, while monsters take it (`GameplayProjectileService::blastSparesParties`). Hesper's Blaster Cannon orb
+  23010 sets it; no MM object does. Hesper's `objects` bindings (its cannon's `plasma_orb` and `plasma_blast`,
+  generated in `world_effects`) are written into `engine/effects/projectiles.yml` by Hesper's build.py from
+  `world/source/effect_bindings.yml`.
 - **Checks:** `./build/tests/openyamm_unit_tests --test-case='*world missile*,*MM*s monster missiles*,*by object
   name*,*staged Hesper missiles*'` (`tests/WorldMissileTests.cpp`; the last runs only against a built Hesper stage).

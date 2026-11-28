@@ -9468,7 +9468,8 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
             : struckParty ? facts.nonPartyProjectileDamage : 0;
 
         if (m_pGameplayCombatController != nullptr && blastDamage > 0
-            && (!projectile.eventMissile || projectile.eventMissileStrikesParty))
+            && (!projectile.eventMissile || projectile.eventMissileStrikesParty)
+            && !GameplayProjectileService::blastSparesParties(projectile))
         {
             if (struckParty && facts.collision.partyPlayer != LocalPlayer)
             {

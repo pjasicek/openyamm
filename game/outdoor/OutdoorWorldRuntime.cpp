@@ -16947,7 +16947,8 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
             : struckParty ? resolveProjectilePartyImpactDamage(projectile) : 0;
 
         if (m_pGameplayCombatController != nullptr && blastDamage > 0
-            && (!projectile.eventMissile || projectile.eventMissileStrikesParty))
+            && (!projectile.eventMissile || projectile.eventMissileStrikesParty)
+            && !GameplayProjectileService::blastSparesParties(projectile))
         {
             if (struckParty && collision.partyPlayer != LocalPlayer
                 && GameplayProjectileService::areaImpactReachesParty(

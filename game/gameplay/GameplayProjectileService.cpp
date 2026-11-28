@@ -1809,7 +1809,8 @@ GameplayProjectileService::buildProjectileAreaImpact(
         ? std::max(1, projectile.damage)
         : input.nonPartyProjectileDamage;
 
-    if (input.canHitParty && (!projectile.eventMissile || projectile.eventMissileStrikesParty))
+    if (input.canHitParty && (!projectile.eventMissile || projectile.eventMissileStrikesParty)
+        && !blastSparesParties(projectile))
     {
         const float partyCenterZ = input.partyZ + input.partyCollisionHeight * 0.5f;
         impact.hitParty = pointWithinExpandedCylinder(
@@ -2253,6 +2254,11 @@ bool GameplayProjectileService::steerHomingProjectile(
         homing.speed,
         homing.turnRadiansPerSecond * deltaSeconds);
     return false;
+}
+
+bool GameplayProjectileService::blastSparesParties(const ProjectileState &projectile)
+{
+    return (projectile.objectFlags & ObjectDescSparesParty) != 0;
 }
 
 bool GameplayProjectileService::areaImpactReachesParty(

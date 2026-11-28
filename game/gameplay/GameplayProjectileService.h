@@ -877,6 +877,8 @@ public:
     // stepIndex (from 0) sees the party that far from its position at the previous frame to its position now, so a
     // missile homing on it steers the same at any frame rate (a lock tested per step would otherwise see two steps'
     // movement in one at 30 fps).
+    // Its burst harms no party, any player's (object flag SparesParty: Hesper's Blaster Cannon); monsters take it.
+    static bool blastSparesParties(const ProjectileState &projectile);
     // Whether an area impact reaches a party standing at the point (its feet), as buildProjectileAreaImpact tests the
     // world's own party: for a co-op session's other parties.
     static bool areaImpactReachesParty(

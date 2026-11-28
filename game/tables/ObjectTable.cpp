@@ -28,7 +28,8 @@ constexpr FlagNameBit FlagNameBits[] = {
     {"Bounce", 0x0080},
     {"TrailParticle", 0x0100},
     {"TrailFire", 0x0200},
-    {"TrailLine", 0x0400}
+    {"TrailLine", 0x0400},
+    {"SparesParty", 0x4000}
 };
 
 std::string trimCopy(const std::string &value)

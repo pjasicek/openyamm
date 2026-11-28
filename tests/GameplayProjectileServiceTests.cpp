@@ -1,5 +1,6 @@
 #include "doctest/doctest.h"
 
+#include "game/SpriteObjectDefs.h"
 #include "game/audio/SoundIds.h"
 #include "game/gameplay/ArmageddonSpell.h"
 #include "game/gameplay/GameplayProjectileService.h"
@@ -10,6 +11,7 @@
 #include "game/party/Party.h"
 #include "game/party/SkillData.h"
 #include "game/party/SpellIds.h"
+#include "game/tables/ObjectTable.h"
 
 #include <algorithm>
 #include <cctype>
@@ -25,6 +27,8 @@
 
 using OpenYAMM::Game::GameplayProjectileEndPresentationState;
 using OpenYAMM::Game::GameplayProjectileService;
+using OpenYAMM::Game::ObjectDescSparesParty;
+using OpenYAMM::Game::ObjectTable;
 using OpenYAMM::Game::SoundId;
 using OpenYAMM::Game::SkillMastery;
 using OpenYAMM::Game::SpellId;
@@ -133,6 +137,56 @@ TEST_CASE("projectile area impact hits party and filters actors without map runt
     REQUIRE_EQ(impact.actorHits.size(), 1u);
     CHECK_EQ(impact.actorHits.front().actorIndex, 3u);
     CHECK_EQ(impact.actorHits.front().damage, 12);
+}
+
+TEST_CASE("a SparesParty object's burst spares the party at point-blank and still hurts the monsters in it")
+{
+    // Hesper's Blaster Cannon orb (DECISIONS H-108): a Carnage-like burst that never harms a party; a plain party
+    // burst (a Carnage arrow, Fireball) still does.
+    GameplayProjectileService service;
+    GameplayProjectileService::ProjectileAreaImpactInput input = {};
+    input.impactX = 0.0f;
+    input.impactY = 0.0f;
+    input.impactZ = 64.0f;
+    input.impactRadius = 512.0f;
+    input.partyX = 0.0f;
+    input.partyY = 0.0f;
+    input.partyZ = 0.0f;
+    input.partyCollisionRadius = 32.0f;
+    input.partyCollisionHeight = 128.0f;
+    input.canHitParty = true;
+    GameplayProjectileService::ProjectileAreaImpactActorFacts actor = {};
+    actor.actorIndex = 7;
+    actor.actorId = 200;
+    actor.x = 90.0f;
+    actor.radius = 32;
+    actor.height = 128;
+    input.actors.push_back(actor);
+
+    GameplayProjectileService::ProjectileState plain = makePartyProjectile(40);
+    plain.explosionRadius = 512.0f;
+    GameplayProjectileService::ProjectileState sparing = plain;
+    sparing.objectFlags |= ObjectDescSparesParty;
+
+    const GameplayProjectileService::ProjectileAreaImpact plainImpact =
+        service.buildProjectileAreaImpact(plain, input);
+    const GameplayProjectileService::ProjectileAreaImpact sparingImpact =
+        service.buildProjectileAreaImpact(sparing, input);
+
+    CHECK(plainImpact.hitParty);
+    CHECK_FALSE(GameplayProjectileService::blastSparesParties(plain));
+    CHECK(GameplayProjectileService::blastSparesParties(sparing));
+    CHECK_FALSE(sparingImpact.hitParty);
+    REQUIRE_EQ(sparingImpact.actorHits.size(), 1u);
+    CHECK_EQ(sparingImpact.actorHits.front().actorIndex, 7u);
+    CHECK_EQ(sparingImpact.actorHits.front().damage, 40);
+
+    // The flag's name in an object_list.txt row.
+    ObjectTable objects;
+    REQUIRE(objects.loadRows({{"HH cannon plasma orb", "null", "23010", "16", "16", "768", "4000", "0",
+        "0x00000000", "0", "0", "0", "LifeTime,NoPickup,NoGravity,FlagOnIntercept,SparesParty"}}));
+    REQUIRE(objects.findByObjectId(23010) != nullptr);
+    CHECK_EQ(objects.findByObjectId(23010)->flags & ObjectDescSparesParty, ObjectDescSparesParty);
 }
 
 TEST_CASE("monster spell projectile damage uses spell dice instead of monster level fallback")
