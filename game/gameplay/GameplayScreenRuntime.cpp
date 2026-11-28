@@ -5057,6 +5057,21 @@ void GameplayScreenRuntime::renderPortraitFx(
     uiRuntime().renderPortraitFx(memberIndex, portraitX, portraitY, portraitWidth, portraitHeight);
 }
 
+std::vector<GameplayKnownMapEntrance> GameplayScreenRuntime::knownMapEntrances() const
+{
+    const IGameplayWorldRuntime *pWorldRuntime = worldRuntime();
+    GameplayMinimapState minimapState = {};
+
+    if (pWorldRuntime == nullptr || pWorldRuntime->isIndoorMap() || !m_session.data().isBound()
+        || !pWorldRuntime->tryGetGameplayMinimapState(minimapState))
+    {
+        return {};
+    }
+
+    return gameplayKnownMapEntrances(m_session.data().mapEntranceTable(), currentMapFileName(), minimapState,
+        pWorldRuntime->journalMapFullyRevealedCells());
+}
+
 bool GameplayScreenRuntime::tryGetGameplayMinimapState(GameplayMinimapState &state) const
 {
     IGameplayWorldRuntime *pWorldRuntime = worldRuntime();

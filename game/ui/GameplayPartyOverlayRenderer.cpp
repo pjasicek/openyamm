@@ -35,6 +35,7 @@
 #include "game/tables/SpellTable.h"
 #include "game/ui/GameplayHudCommon.h"
 #include "game/ui/GameplayJournalMapUi.h"
+#include "game/ui/GameplayMapEntrances.h"
 #include "game/ui/GameplayJournalAuras.h"
 #include "game/ui/GameplayJournalProgress.h"
 #include "game/ui/GameplayJournalTrainers.h"
@@ -535,49 +536,13 @@ void submitJournalTextureClipped(
         v1);
 }
 
-bool runtimeMapNoteMatchesMap(
-    const JournalMapNote &note,
-    const std::string &normalizedCurrentMapFileName)
-{
-    return !note.mapFileName.empty()
-        && gameplayJournalNormalizeMapFileName(note.mapFileName) == normalizedCurrentMapFileName;
-}
-
-const JournalMapNote *findVisibleRuntimeMapNote(
-    const Party *pParty,
-    const std::string &normalizedCurrentMapFileName,
-    uint32_t noteId)
-{
-    if (pParty == nullptr || noteId == 0)
-    {
-        return nullptr;
-    }
-
-    for (const JournalMapNote &note : pParty->campaign().journalMapNotes())
-    {
-        if (note.id == noteId && runtimeMapNoteMatchesMap(note, normalizedCurrentMapFileName))
-        {
-            return &note;
-        }
-    }
-
-    return nullptr;
-}
-
-const JournalMapNote *activeJournalMapNote(
-    const Party *pParty,
-    const std::string &normalizedCurrentMapFileName,
+// The pin the note line under the map describes: the hovered one, else the selected one.
+const GameplayJournalMapPin *activeJournalMapPin(
+    const std::vector<GameplayJournalMapPin> &pins,
     const GameplayUiController::JournalScreenState &journalScreen)
 {
-    const JournalMapNote *pHoveredNote =
-        findVisibleRuntimeMapNote(pParty, normalizedCurrentMapFileName, journalScreen.hoveredMapNoteId);
-
-    if (pHoveredNote != nullptr)
-    {
-        return pHoveredNote;
-    }
-
-    return findVisibleRuntimeMapNote(pParty, normalizedCurrentMapFileName, journalScreen.selectedMapNoteId);
+    const GameplayJournalMapPin *pHoveredPin = findGameplayJournalMapPin(pins, journalScreen.hoveredMapNoteId);
+    return pHoveredPin != nullptr ? pHoveredPin : findGameplayJournalMapPin(pins, journalScreen.selectedMapNoteId);
 }
 
 // A search field (the journal's notes, the inventory's items): a dark well, its border lit while typing goes to it, the
@@ -644,44 +609,23 @@ void renderRuntimeMapNotes(
     GameplayScreenRuntime &context,
     const GameplayScreenRuntime::ResolvedHudLayoutElement &mapResolved,
     const GameplayUiController::JournalScreenState &journalScreen,
-    const Party *pParty,
-    const std::string &normalizedCurrentMapFileName,
+    const std::vector<GameplayJournalMapPin> &pins,
     const GameplayMinimapState *pMinimapState = nullptr)
 {
-    if (pParty == nullptr)
-    {
-        return;
-    }
-
     const uint32_t highlightedNoteId =
         journalScreen.hoveredMapNoteId != 0 ? journalScreen.hoveredMapNoteId : journalScreen.selectedMapNoteId;
-    std::vector<const JournalMapNote *> notes;
-
-    for (const JournalMapNote &note : pParty->campaign().journalMapNotes())
-    {
-        if (runtimeMapNoteMatchesMap(note, normalizedCurrentMapFileName))
-        {
-            notes.push_back(&note);
-        }
-    }
-
-    std::sort(
-        notes.begin(),
-        notes.end(),
-        [](const JournalMapNote *pLeft, const JournalMapNote *pRight)
-        {
-            return pLeft->id < pRight->id;
-        });
 
     const auto renderNote =
         [&context, &mapResolved, &journalScreen, pMinimapState](
-            const JournalMapNote &note,
+            const GameplayJournalMapPin &pin,
             bool highlighted)
         {
-            // The player's own notes are gold.
+            // The player's own notes are gold; a known map entrance is a door, lit while hovered or selected.
+            const char *pTextureName = pin.entrance
+                ? (highlighted ? MapEntranceMarkerHoverTextureName : MapEntranceMarkerTextureName)
+                : highlighted ? "map-pin2" : pin.personal ? "map-pin-personal" : "map-pin";
             const std::optional<GameplayScreenRuntime::HudTextureHandle> pinTexture =
-                context.gameplayUiRuntime().ensureHudTextureLoaded(
-                    highlighted ? "map-pin2" : note.personal ? "map-pin-personal" : "map-pin");
+                context.gameplayUiRuntime().ensureHudTextureLoaded(pTextureName);
 
             if (!pinTexture)
             {
@@ -689,8 +633,8 @@ void renderRuntimeMapNotes(
             }
 
             const GameplayJournalMapPoint screenPoint = gameplayJournalWorldToScreen(
-                static_cast<float>(note.x),
-                static_cast<float>(note.y),
+                static_cast<float>(pin.x),
+                static_cast<float>(pin.y),
                 mapResolved.x,
                 mapResolved.y,
                 mapResolved.width,
@@ -710,27 +654,28 @@ void renderRuntimeMapNotes(
                 mapResolved);
         };
 
-    for (const JournalMapNote *pNote : notes)
+    // Doors under the notes, the highlighted pin on top.
+    for (const bool entrances : {true, false})
     {
-        if (pNote->id != highlightedNoteId)
+        for (const GameplayJournalMapPin &pin : pins)
         {
-            renderNote(*pNote, false);
+            if (pin.entrance == entrances && pin.id != highlightedNoteId)
+            {
+                renderNote(pin, false);
+            }
         }
     }
 
-    for (const JournalMapNote *pNote : notes)
+    if (const GameplayJournalMapPin *pHighlighted = findGameplayJournalMapPin(pins, highlightedNoteId))
     {
-        if (pNote->id == highlightedNoteId)
-        {
-            renderNote(*pNote, true);
-        }
+        renderNote(*pHighlighted, true);
     }
 }
 
 std::string journalMapCoordinatesText(
     const GameplayScreenRuntime &context,
     const GameplayUiController::JournalScreenState &journalScreen,
-    const JournalMapNote *pActiveNote)
+    const GameplayJournalMapPin *pActiveNote)
 {
     if (pActiveNote != nullptr)
     {
@@ -754,7 +699,7 @@ void renderJournalMapTextFields(
     const GameplayUiController::JournalScreenState &journalScreen,
     int width,
     int height,
-    const JournalMapNote *pActiveNote)
+    const GameplayJournalMapPin *pActiveNote)
 {
     const GameplayScreenRuntime::HudLayoutElement *pNoteLayout =
         context.findHudLayoutElement("JournalMapNoteText");
@@ -788,7 +733,9 @@ void renderJournalMapTextFields(
         }
         else if (pActiveNote != nullptr)
         {
-            context.renderLayoutLabel(*pNoteLayout, *noteResolved, pActiveNote->text);
+            // A door says which dungeon it leads into, by the dungeon's name.
+            context.renderLayoutLabel(*pNoteLayout, *noteResolved,
+                pActiveNote->entrance ? Engine::localize(pActiveNote->text) : pActiveNote->text);
         }
         else
         {
@@ -809,8 +756,7 @@ void renderJournalVectorMap(
     GameplayScreenRuntime &context,
     const GameplayScreenRuntime::ResolvedHudLayoutElement &mapResolved,
     GameplayUiController::JournalScreenState &journalScreen,
-    int width,
-    int height)
+    const std::vector<GameplayJournalMapPin> &pins)
 {
     GameplayMinimapState minimapState = {};
 
@@ -904,15 +850,7 @@ void renderJournalVectorMap(
         return;
     }
 
-    const std::string normalizedCurrentMapFileName =
-        gameplayJournalNormalizeMapFileName(context.currentMapFileName());
-    renderRuntimeMapNotes(
-        context,
-        mapResolved,
-        journalScreen,
-        context.partyReadOnly(),
-        normalizedCurrentMapFileName,
-        &minimapState);
+    renderRuntimeMapNotes(context, mapResolved, journalScreen, pins, &minimapState);
 
     const GameplayJournalMapPoint markerPoint = gameplayJournalWorldToScreen(
         context.partyX(),
@@ -4712,8 +4650,12 @@ void GameplayPartyOverlayRenderer::renderJournalOverlay(GameplayScreenRuntime &c
             pWorldRuntime != nullptr ? pWorldRuntime->eventRuntimeState() : nullptr;
         const std::string normalizedCurrentMapFileName =
             gameplayJournalNormalizeMapFileName(context.currentMapFileName());
-        const JournalMapNote *pActiveMapNote =
-            activeJournalMapNote(context.partyReadOnly(), normalizedCurrentMapFileName, journalScreen);
+        const Party *pMapParty = context.partyReadOnly();
+        const std::vector<GameplayJournalMapPin> mapPins = gameplayJournalMapPins(
+            pMapParty != nullptr ? &pMapParty->campaign() : nullptr,
+            normalizedCurrentMapFileName,
+            context.knownMapEntrances());
+        const GameplayJournalMapPin *pActiveMapNote = activeJournalMapPin(mapPins, journalScreen);
 
         if (pMapTitleLayout != nullptr && mapTitleResolved && pWorldRuntime != nullptr)
         {
@@ -4895,8 +4837,7 @@ void GameplayPartyOverlayRenderer::renderJournalOverlay(GameplayScreenRuntime &c
                         context,
                         *mapResolved,
                         journalScreen,
-                        context.partyReadOnly(),
-                        normalizedCurrentMapFileName,
+                        mapPins,
                         hasMinimapState ? &minimapState : nullptr);
 
                     const GameplayJournalMapPoint markerPoint = gameplayJournalWorldToScreen(
@@ -4933,7 +4874,7 @@ void GameplayPartyOverlayRenderer::renderJournalOverlay(GameplayScreenRuntime &c
             }
             else
             {
-                renderJournalVectorMap(context, *mapResolved, journalScreen, width, height);
+                renderJournalVectorMap(context, *mapResolved, journalScreen, mapPins);
             }
         }
 

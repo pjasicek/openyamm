@@ -62,6 +62,7 @@ void GameDataRepository::clear()
     m_pMergedTownPortalSwitchTable = nullptr;
     m_pMergedDimensionDoorTable = nullptr;
     m_pWebOfWorldsTable = nullptr;
+    m_pMapEntranceTable = nullptr;
     m_pMergedCharacterSelectionTable = nullptr;
     m_pMergedNewsAreaTopicTable = nullptr;
     m_pMergedNewsContinentTopicTable = nullptr;
@@ -127,6 +128,7 @@ void GameDataRepository::bind(const GameDataLoader &loader)
     m_pMergedTownPortalSwitchTable = &loader.getMergedTownPortalSwitchTable();
     m_pMergedDimensionDoorTable = &loader.getMergedDimensionDoorTable();
     m_pWebOfWorldsTable = &loader.getWebOfWorldsTable();
+    m_pMapEntranceTable = &loader.getMapEntranceTable();
     m_pMergedCharacterSelectionTable = &loader.getMergedCharacterSelectionTable();
     m_pMergedNewsAreaTopicTable = &loader.getMergedNewsAreaTopicTable();
     m_pMergedNewsContinentTopicTable = &loader.getMergedNewsContinentTopicTable();
@@ -373,6 +375,11 @@ const MergedDimensionDoorTable &GameDataRepository::mergedDimensionDoorTable() c
 const WebOfWorldsTable &GameDataRepository::webOfWorldsTable() const
 {
     return requireBound(m_pWebOfWorldsTable);
+}
+
+const MapEntranceTable &GameDataRepository::mapEntranceTable() const
+{
+    return requireBound(m_pMapEntranceTable);
 }
 
 const MergedCharacterSelectionTable &GameDataRepository::mergedCharacterSelectionTable() const

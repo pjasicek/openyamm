@@ -1,0 +1,108 @@
+#include "game/ui/GameplayMapEntrances.h"
+
+#include "game/party/CampaignState.h"
+#include "game/tables/MapEntranceTable.h"
+#include "game/ui/GameplayJournalMapUi.h"
+#include "game/ui/GameplayOverlayTypes.h"
+
+#include <algorithm>
+#include <cmath>
+
+namespace OpenYAMM::Game
+{
+bool gameplayOutdoorPointFullyRevealed(
+    int revealSide,
+    float revealHalfExtent,
+    const std::vector<uint8_t> &fullyRevealedCells,
+    float worldX,
+    float worldY)
+{
+    if (revealSide <= 0 || revealHalfExtent <= 0.0f)
+    {
+        return false;
+    }
+
+    // The cell the party's reveal pass marks for this point (OutdoorWorldRuntime's updateOutdoorJournalRevealMask).
+    const float u = std::clamp((worldX + revealHalfExtent) / (revealHalfExtent * 2.0f), 0.0f, 0.999999f);
+    const float v = std::clamp((revealHalfExtent - worldY) / (revealHalfExtent * 2.0f), 0.0f, 0.999999f);
+    const size_t cellX = size_t(std::floor(u * float(revealSide)));
+    const size_t cellY = size_t(std::floor(v * float(revealSide)));
+    const size_t index = cellY * size_t(revealSide) + cellX;
+    const size_t byteIndex = index / 8;
+
+    if (byteIndex >= fullyRevealedCells.size())
+    {
+        return false;
+    }
+
+    return (fullyRevealedCells[byteIndex] & uint8_t(1u << (7u - unsigned(index % 8)))) != 0;
+}
+
+std::vector<GameplayKnownMapEntrance> gameplayKnownMapEntrances(
+    const MapEntranceTable &table,
+    const std::string &mapFileName,
+    const GameplayMinimapState &minimapState,
+    const std::vector<uint8_t> *pFullyRevealedCells)
+{
+    std::vector<GameplayKnownMapEntrance> known;
+
+    for (const size_t index : table.entranceIndicesOn(gameplayJournalNormalizeMapFileName(mapFileName)))
+    {
+        const MapEntrance &entrance = table.entries()[index];
+        const bool revealed = minimapState.revealEntireMap
+            || (pFullyRevealedCells != nullptr
+                && gameplayOutdoorPointFullyRevealed(minimapState.revealSide, minimapState.revealHalfExtent,
+                    *pFullyRevealedCells, entrance.x, entrance.y));
+
+        if (revealed)
+        {
+            known.push_back({index, entrance.x, entrance.y, entrance.name});
+        }
+    }
+
+    return known;
+}
+
+std::vector<GameplayJournalMapPin> gameplayJournalMapPins(
+    const CampaignState *pCampaign,
+    const std::string &normalizedMapFileName,
+    const std::vector<GameplayKnownMapEntrance> &knownEntrances)
+{
+    std::vector<GameplayJournalMapPin> pins;
+
+    if (pCampaign != nullptr)
+    {
+        for (const JournalMapNote &note : pCampaign->journalMapNotes())
+        {
+            if (!note.mapFileName.empty()
+                && gameplayJournalNormalizeMapFileName(note.mapFileName) == normalizedMapFileName)
+            {
+                pins.push_back({note.id, note.x, note.y, note.text, note.personal, false});
+            }
+        }
+
+        std::sort(pins.begin(), pins.end(),
+            [](const GameplayJournalMapPin &left, const GameplayJournalMapPin &right) { return left.id < right.id; });
+    }
+
+    for (const GameplayKnownMapEntrance &entrance : knownEntrances)
+    {
+        pins.push_back({MapEntranceJournalPinIdBase + uint32_t(entrance.index), int32_t(std::lround(entrance.x)),
+            int32_t(std::lround(entrance.y)), entrance.name, false, true});
+    }
+
+    return pins;
+}
+
+const GameplayJournalMapPin *findGameplayJournalMapPin(const std::vector<GameplayJournalMapPin> &pins, uint32_t id)
+{
+    if (id == 0)
+    {
+        return nullptr;
+    }
+
+    const auto found = std::find_if(pins.begin(), pins.end(),
+        [id](const GameplayJournalMapPin &pin) { return pin.id == id; });
+    return found != pins.end() ? &*found : nullptr;
+}
+}

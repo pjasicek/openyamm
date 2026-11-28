@@ -50,8 +50,10 @@
 #include "game/tables/ClassMultiplierTable.h"
 #include "game/tables/ClassSkillTable.h"
 #include "game/tables/ItemTable.h"
+#include "game/tables/MapEntranceTable.h"
 #include "game/tables/NpcDialogTable.h"
 #include "game/ui/GameplayFormationBuilder.h"
+#include "game/ui/GameplayMapEntrances.h"
 #include "game/ui/GameplayWebOfWorlds.h"
 #include "game/ui/GameplaySoloBarSelector.h"
 #include "game/ui/screens/ArcomageScreen.h"
@@ -6714,6 +6716,41 @@ void GameApplication::registerDebugConsoleCommands()
                         ? selectedMap->localEventProgram->eventIds().size() : 0)
                     << " global_events=" << (selectedMap->globalEventProgram
                         ? selectedMap->globalEventProgram->eventIds().size() : 0);
+            }
+
+            return commandResult(true, out.str());
+        },
+        .readOnly = true});
+
+    m_debugConsole.registerCommand({
+        .name = "entrances",
+        .description = "The map entrances of this outdoor map (the world's map_entrances) and which the party knows.",
+        .usage = "entrances",
+        .callback = [this, commandResult](const DebugConsole::CommandContext &)
+        {
+            const IGameplayWorldRuntime *pWorldRuntime = m_gameSession.activeWorldRuntime();
+            GameplayMinimapState minimapState = {};
+
+            if (pWorldRuntime == nullptr || pWorldRuntime->isIndoorMap()
+                || !pWorldRuntime->tryGetGameplayMinimapState(minimapState))
+            {
+                return commandResult(false, "Entrances are marked on outdoor maps only.");
+            }
+
+            const MapEntranceTable &table = m_gameSession.data().mapEntranceTable();
+            const std::string mapFileName = toLowerCopy(m_gameSession.currentMapFileName());
+            const std::vector<GameplayKnownMapEntrance> known = gameplayKnownMapEntrances(
+                table, mapFileName, minimapState, pWorldRuntime->journalMapFullyRevealedCells());
+            std::ostringstream out;
+            out << mapFileName << ":";
+
+            for (const size_t index : table.entranceIndicesOn(mapFileName))
+            {
+                const MapEntrance &entrance = table.entries()[index];
+                const bool isKnown = std::any_of(known.begin(), known.end(),
+                    [index](const GameplayKnownMapEntrance &entry) { return entry.index == index; });
+                out << " " << entrance.targetMapFileName << "=" << (isKnown ? "known" : "hidden") << " (\""
+                    << entrance.name << "\" at " << int(entrance.x) << " " << int(entrance.y) << ")";
             }
 
             return commandResult(true, out.str());

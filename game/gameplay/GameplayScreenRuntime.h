@@ -8,6 +8,7 @@
 #include "game/gameplay/CombatLog.h"
 #include "game/gameplay/GameplayDialogUiFlow.h"
 #include "game/ui/GameplayCombatLogPanel.h"
+#include "game/ui/GameplayMapEntrances.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
 #include "game/gameplay/GameplayTouchControl.h"
 #include "game/ui/GameplayOverlayAdapters.h"
@@ -527,6 +528,9 @@ public:
     void zoomGameplayMinimapOut();
     void collectGameplayMinimapLines(std::vector<GameplayMinimapLineState> &lines);
     void collectGameplayMinimapMarkers(std::vector<GameplayMinimapMarkerState> &markers) const;
+    // The map entrances the party knows on the current outdoor map (gameplayKnownMapEntrances); none indoors or where
+    // the world marks none.
+    std::vector<GameplayKnownMapEntrance> knownMapEntrances() const;
     bool ensureTownPortalDestinationsLoaded();
     bool ensureDimensionDoorDestinationsLoaded();
     const std::string &townPortalBackgroundTextureName() const;

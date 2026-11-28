@@ -1670,6 +1670,36 @@ void GameplayUiRenderer::renderGameplayHudArt(GameplayScreenRuntime &context, in
             }
         }
 
+        // The dungeon doors the party has found (the world's map_entrances), with or without Wizard Eye, under the
+        // party's arrow.
+        const std::vector<GameplayKnownMapEntrance> entrances = context.knownMapEntrances();
+        const std::optional<GameplayHudTextureHandle> entranceTexture = entrances.empty()
+            ? std::nullopt
+            : context.gameplayUiRuntime().ensureHudTextureLoaded(MapEntranceMarkerTextureName);
+        const float entranceSize = MinimapEntranceMarkerLogicalSize * minimapOverlay.scale;
+
+        for (size_t index = 0; entranceTexture && index < entrances.size(); ++index)
+        {
+            const GameplayMinimapPoint mark =
+                gameplayMinimapWorldToUv(minimapState, entrances[index].x, entrances[index].y);
+            const float centerX =
+                minimapOverlay.x + ((mark.x - minimapState.u0) / minimapState.uSpan) * minimapOverlay.width;
+            const float centerY =
+                minimapOverlay.y + ((mark.y - minimapState.v0) / minimapState.vSpan) * minimapOverlay.height;
+            const float centerDx = centerX - minimapOverlay.x - minimapOverlay.width * 0.5f;
+            const float centerDy = centerY - minimapOverlay.y - minimapOverlay.height * 0.5f;
+            const float radius = minimapOverlay.width * 0.5f - markerMargin - entranceSize * 0.5f;
+
+            if (centerDx * centerDx + centerDy * centerDy > radius * radius)
+            {
+                continue;
+            }
+
+            submitQuadClipped(queuedHudQuads, *entranceTexture, std::round(centerX - entranceSize * 0.5f),
+                std::round(centerY - entranceSize * 0.5f), entranceSize, entranceSize, minimapScissorX,
+                minimapScissorY, minimapScissorWidth, minimapScissorHeight);
+        }
+
         const int arrowIndex = outdoorMinimapArrowIndex(
             gameplayMinimapDisplayYaw(minimapState, context.gameplayCameraYawRadians()));
         const std::optional<GameplayHudTextureHandle> arrowTexture =

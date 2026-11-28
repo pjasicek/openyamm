@@ -20,6 +20,7 @@ add_executable(openyamm_unit_tests
     ChestRegressionTests.cpp
     CompletionCertificateTests.cpp
     WebOfWorldsTests.cpp
+    MapEntranceTests.cpp
     ContentManifestTests.cpp
     WorldDecorationTests.cpp
     RulesetTests.cpp
@@ -398,6 +399,7 @@ add_executable(openyamm_unit_tests
     ../game/tables/MonsterProjectileTable.cpp
     ../game/tables/MergedBaseTables.cpp
     ../game/tables/WebOfWorldsTable.cpp
+    ../game/tables/MapEntranceTable.cpp
     ../game/tables/PotionEffectTable.cpp
     ../game/rules/CombatRules.cpp
     ../game/rules/CrowdControlDiminishing.cpp
@@ -479,6 +481,7 @@ add_executable(openyamm_unit_tests
     ../game/tables/TextureFrameTable.cpp
     ../game/ui/GameplayUiController.cpp
     ../game/ui/GameplayMapProgressText.cpp
+    ../game/ui/GameplayMapEntrances.cpp
     ../game/ui/CalendarText.cpp
     ../game/ui/HouseShopLayout.cpp
     ../game/ui/HouseShopLedger.cpp

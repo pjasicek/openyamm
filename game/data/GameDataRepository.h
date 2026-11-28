@@ -47,6 +47,7 @@
 namespace OpenYAMM::Game
 {
 class GameDataLoader;
+class MapEntranceTable;
 class MawItemData;
 struct MawPromotionData;
 class MawCraftingData;
@@ -104,6 +105,7 @@ public:
     const MergedTownPortalSwitchTable &mergedTownPortalSwitchTable() const;
     const MergedDimensionDoorTable &mergedDimensionDoorTable() const;
     const WebOfWorldsTable &webOfWorldsTable() const;
+    const MapEntranceTable &mapEntranceTable() const;
     const MergedCharacterSelectionTable &mergedCharacterSelectionTable() const;
     const MergedNewsTopicTable &mergedNewsAreaTopicTable() const;
     const MergedNewsTopicTable &mergedNewsContinentTopicTable() const;
@@ -177,6 +179,7 @@ private:
     const MergedTownPortalSwitchTable *m_pMergedTownPortalSwitchTable = nullptr;
     const MergedDimensionDoorTable *m_pMergedDimensionDoorTable = nullptr;
     const WebOfWorldsTable *m_pWebOfWorldsTable = nullptr;
+    const MapEntranceTable *m_pMapEntranceTable = nullptr;
     const MergedCharacterSelectionTable *m_pMergedCharacterSelectionTable = nullptr;
     const MergedNewsTopicTable *m_pMergedNewsAreaTopicTable = nullptr;
     const MergedNewsTopicTable *m_pMergedNewsContinentTopicTable = nullptr;
