@@ -213,6 +213,16 @@ public:
         return false;
     }
 
+    // evt.AddMonsterLoot: the item joins a dead or dying actor's loot beside what it already holds (its corpse's loot,
+    // rolled now if it was not yet), to be looted as the rest; for an actor that leaves no corpse it falls where the
+    // actor died. False for a living actor, an invisible one or none.
+    virtual bool addMapActorLootItem(size_t actorIndex, const InventoryItem &item)
+    {
+        (void)actorIndex;
+        (void)item;
+        return false;
+    }
+
     // evt.ReviveMapActor: the dead actor stands again where the map first placed it (where it fell for an actor
     // spawned later or a map filled before save version 185), at full hit points and seen, its corpse and loot gone
     // and its AI as at a map load; its attitude stays as it was, for the script to set (Tamur Leng, killed in a 2.8

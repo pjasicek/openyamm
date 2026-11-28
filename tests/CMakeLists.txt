@@ -572,6 +572,7 @@ add_executable(openyamm_runtime_tests
     GameplaySpellServiceTests.cpp
     IndoorActorDetectionRuntimeTests.cpp
     IndoorActorFlyingRuntimeTests.cpp
+    MonsterLootEventRuntimeTests.cpp
     IndoorMovingFloorRuntimeTests.cpp
     IndoorFacetBitRuntimeTests.cpp
     IndoorActorFactionRuntimeTests.cpp

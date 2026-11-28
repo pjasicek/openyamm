@@ -44,6 +44,9 @@ void addGuaranteedCorpseItems(
     const ItemTable *pItemTable,
     const std::vector<uint32_t> &guaranteedItemIds);
 
+// Adds one item to a corpse's loot beside what it holds (evt.AddMonsterLoot), unlike the guaranteed items above.
+void appendCorpseLootItem(GameplayCorpseViewState &view, const InventoryItem &item);
+
 GameplayCorpseViewState buildMonsterCorpseView(
     const std::string &title,
     const MonsterTable::LootPrototype &loot,

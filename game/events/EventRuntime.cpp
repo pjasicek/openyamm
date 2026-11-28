@@ -5506,6 +5506,53 @@ int luaKillMapActor(lua_State *pLuaState)
     return 1;
 }
 
+// evt.AddMonsterLoot(actorIndex, itemId[, {identified = true}]): the item joins a dead or dying actor's loot beside
+// what it already holds, to be looted with it (ISceneEventContext::addMapActorLootItem), where evt.SetMonsterItem's
+// items take the place of its rolled item. A kill hook's drop: nothing reaches the party or the cursor until it loots
+// the corpse. Returns whether the item went in (false for a living actor or none).
+int luaAddMonsterLoot(lua_State *pLuaState)
+{
+    LuaExecutionContext *pExecutionContext = executionContextFromLua(pLuaState);
+    ISceneEventContext *pSceneEventContext = pExecutionContext != nullptr && !pExecutionContext->readonly
+        ? pExecutionContext->pSceneEventContext
+        : nullptr;
+    const lua_Integer actorIndex = luaL_checkinteger(pLuaState, 1);
+    const uint32_t itemId = static_cast<uint32_t>(std::max<lua_Integer>(0, luaL_checkinteger(pLuaState, 2)));
+    std::optional<bool> identified;
+
+    if (lua_istable(pLuaState, 3))
+    {
+        lua_getfield(pLuaState, 3, "identified");
+
+        if (!lua_isnil(pLuaState, -1))
+        {
+            identified = luaEventBoolean(pLuaState, -1);
+        }
+
+        lua_pop(pLuaState, 1);
+    }
+
+    const Party *pParty = readableParty(pLuaState);
+    const ItemTable *pItemTable = pParty != nullptr ? pParty->itemTable() : nullptr;
+
+    if (pSceneEventContext == nullptr || actorIndex < 0 || itemId == 0 || pItemTable == nullptr
+        || pItemTable->get(itemId) == nullptr)
+    {
+        lua_pushboolean(pLuaState, 0);
+        return 1;
+    }
+
+    InventoryItem item = ItemGenerator::makeInventoryItem(itemId, *pItemTable, ItemGenerationMode::MonsterLoot);
+
+    if (identified)
+    {
+        item.identified = *identified;
+    }
+
+    lua_pushboolean(pLuaState, pSceneEventContext->addMapActorLootItem(size_t(actorIndex), item) ? 1 : 0);
+    return 1;
+}
+
 // evt.ReviveMapActor(actorIndex): the dead actor stands again at its placement (ISceneEventContext::reviveMapActor).
 // Returns whether it did.
 int luaReviveMapActor(lua_State *pLuaState)
@@ -10721,6 +10768,7 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "GetEnemyDetectorState", luaGetEnemyDetectorState);
     registerLuaFunction(pLuaState, "SetMapActorPosition", luaSetMapActorPosition);
     registerLuaFunction(pLuaState, "KillMapActor", luaKillMapActor);
+    registerLuaFunction(pLuaState, "AddMonsterLoot", luaAddMonsterLoot);
     registerLuaFunction(pLuaState, "ReviveMapActor", luaReviveMapActor);
     registerLuaFunction(pLuaState, "GetMapActorHp", luaGetMapActorHp);
     registerLuaFunction(pLuaState, "CallMapHook", luaCallMapHook);

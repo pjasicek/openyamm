@@ -493,6 +493,7 @@ public:
     bool attachMapActorItem(size_t actorIndex, const std::string &model, const std::string &node) override;
     bool detachMapActorItem(size_t actorIndex, const std::string &node) override;
     bool killMapActor(size_t actorIndex) override;
+    bool addMapActorLootItem(size_t actorIndex, const InventoryItem &item) override;
     bool reviveMapActor(size_t actorIndex) override;
     bool setMapActorHp(size_t actorIndex, int hp) override;
     bool setMapActorImmobile(size_t actorIndex, bool immobile) override;

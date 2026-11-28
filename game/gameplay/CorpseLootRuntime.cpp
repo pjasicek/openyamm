@@ -460,6 +460,22 @@ void addGuaranteedCorpseItems(
     }
 }
 
+void appendCorpseLootItem(GameplayCorpseViewState &view, const InventoryItem &item)
+{
+    if (item.objectDescriptionId == 0)
+    {
+        return;
+    }
+
+    GameplayChestItemState lootItem = {};
+    lootItem.item = item;
+    lootItem.itemId = item.objectDescriptionId;
+    lootItem.quantity = item.quantity;
+    lootItem.width = item.width;
+    lootItem.height = item.height;
+    view.items.push_back(lootItem);
+}
+
 GameplayCorpseViewState buildMonsterCorpseView(
     const std::string &title,
     const MonsterTable::LootPrototype &loot,

@@ -22368,6 +22368,48 @@ bool OutdoorWorldRuntime::ensureMapActorCorpseView(size_t actorIndex)
     return true;
 }
 
+bool OutdoorWorldRuntime::addMapActorLootItem(size_t actorIndex, const InventoryItem &item)
+{
+    if (actorIndex >= m_mapActors.size() || item.objectDescriptionId == 0 || m_pMonsterTable == nullptr)
+    {
+        return false;
+    }
+
+    const MapActorState &actor = m_mapActors[actorIndex];
+
+    if (!actor.isDead && actor.aiState != ActorAiState::Dying)
+    {
+        return false;
+    }
+
+    // An actor without a corpse is hidden at its death: the item falls where it died.
+    if (!actorShouldLeaveCorpse(m_pMonsterTable, actor))
+    {
+        return spawnMonsterDeathDropWorldItem(item, actor.preciseX, actor.preciseY, actor.preciseZ + 16.0f,
+            m_sessionChestSeed ^ actor.actorId * 2654435761u ^ item.objectDescriptionId * 3266489917u);
+    }
+
+    if (actor.isInvisible)
+    {
+        return false;
+    }
+
+    // A dying actor's loot is rolled now rather than at its death, so the item joins what it carries.
+    if (!ensureMapActorCorpseView(actorIndex))
+    {
+        return false;
+    }
+
+    appendCorpseLootItem(*m_mapActorCorpseViews[actorIndex], item);
+
+    if (m_activeCorpseView && m_activeCorpseView->sourceIndex == actorIndex)
+    {
+        appendCorpseLootItem(*m_activeCorpseView, item);
+    }
+
+    return true;
+}
+
 CorpseLoot OutdoorWorldRuntime::mapActorCorpseLoot(
     size_t actorIndex,
     const MonsterTable::MonsterStatsEntry &stats,

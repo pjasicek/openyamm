@@ -23530,6 +23530,55 @@ CorpseLoot IndoorWorldRuntime::mapActorCorpseLoot(
     });
 }
 
+bool IndoorWorldRuntime::addMapActorLootItem(size_t actorIndex, const InventoryItem &item)
+{
+    const MapDeltaData *pMapDeltaData = mapDeltaData();
+
+    if (pMapDeltaData == nullptr || actorIndex >= pMapDeltaData->actors.size()
+        || actorIndex >= m_mapActorAiStates.size() || item.objectDescriptionId == 0 || m_pMonsterTable == nullptr)
+    {
+        return false;
+    }
+
+    const MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
+    const MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
+
+    if (actor.hp > 0
+        || (aiState.motionState != ActorAiMotionState::Dying && aiState.motionState != ActorAiMotionState::Dead))
+    {
+        return false;
+    }
+
+    // An actor without a corpse is hidden at its death: the item falls where it died.
+    if (!actorShouldLeaveCorpse(m_pMonsterTable, actor))
+    {
+        return spawnMonsterDeathDropItem(item, aiState.preciseX, aiState.preciseY, aiState.preciseZ + 16.0f,
+            actor.sectorId,
+            m_sessionChestSeed ^ uint32_t((actorIndex + 1u) * 2654435761u) ^ item.objectDescriptionId * 3266489917u);
+    }
+
+    if ((actor.attributes & static_cast<uint32_t>(EvtActorAttribute::Invisible)) != 0)
+    {
+        return false;
+    }
+
+    // A dying actor's loot is rolled now rather than at its death (as opening its corpse would), so the item joins
+    // what it carries.
+    if (!ensureMapActorCorpseView(actorIndex))
+    {
+        return false;
+    }
+
+    appendCorpseLootItem(*m_mapActorCorpseViews[actorIndex], item);
+
+    if (m_activeCorpseView && m_activeCorpseView->sourceIndex == actorIndex)
+    {
+        appendCorpseLootItem(*m_activeCorpseView, item);
+    }
+
+    return true;
+}
+
 std::vector<uint32_t> IndoorWorldRuntime::mapActorGuaranteedItemIds(size_t actorIndex) const
 {
     const MapDeltaData *pMapDeltaData = mapDeltaData();

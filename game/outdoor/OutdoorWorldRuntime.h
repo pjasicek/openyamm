@@ -837,6 +837,7 @@ public:
     std::optional<uint32_t> corpseLootValue(size_t actorIndex) const override;
     std::optional<CorpseViewState> revealActorLoot(size_t actorIndex) override;
     bool setMapActorPosition(size_t actorIndex, float x, float y, float z) override;
+    bool addMapActorLootItem(size_t actorIndex, const InventoryItem &item) override;
     bool attachMapActorItem(size_t actorIndex, const std::string &model, const std::string &node) override;
     bool detachMapActorItem(size_t actorIndex, const std::string &node) override;
     bool setMm9ActorCanReceiveDamage(size_t actorIndex, bool canReceiveDamage) override;

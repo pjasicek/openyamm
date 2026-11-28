@@ -347,6 +347,60 @@ TEST_CASE("an item an event gives waits for the hand-over through the events tha
     CHECK_EQ(runtimeState.grantedItems.front().objectDescriptionId, 244u);
 }
 
+TEST_CASE("evt.AddMonsterLoot hands the scene an item for an actor's loot and gives the party nothing")
+{
+    // Hesper's implant drops (lane IL): the item lies in the corpse with its other loot, never on the cursor.
+    class LootScene : public MissileScene
+    {
+    public:
+        std::vector<std::pair<size_t, InventoryItem>> loot;
+
+        // Actor 2 is the dead one.
+        bool addMapActorLootItem(size_t actorIndex, const InventoryItem &item) override
+        {
+            if (actorIndex != 2)
+            {
+                return false;
+            }
+
+            loot.emplace_back(actorIndex, item);
+            return true;
+        }
+    };
+
+    REQUIRE_MESSAGE(OpenYAMM::Tests::regressionGameDataLoaded(), OpenYAMM::Tests::regressionGameDataFailure().c_str());
+    const std::string source = eventSupportText() + "\n"
+        "RegisterGlobalEvent(9040, \"Loot\", function()\n"
+        "    local results = {evt.AddMonsterLoot(2, 1, {identified = true}),\n"
+        "        evt.AddMonsterLoot(2, 1, {identified = false}), evt.AddMonsterLoot(1, 1), evt.AddMonsterLoot(2, 0),\n"
+        "        evt.AddMonsterLoot(-1, 1)}\n"
+        "    for index, result in ipairs(results) do results[index] = tostring(result) end\n"
+        "    evt.StatusText(table.concat(results, \" \"))\n"
+        "end)\n";
+    std::string error;
+    const std::optional<ScriptedEventProgram> program =
+        ScriptedEventProgram::loadFromLuaText(source, "@monster_loot_test.lua", ScriptedEventScope::Global, error);
+    REQUIRE_MESSAGE(program.has_value(), error.c_str());
+    Party party = OpenYAMM::Tests::makeSpellRegressionParty(OpenYAMM::Tests::regressionGameData());
+    EventRuntime eventRuntime = {};
+    EventRuntimeState runtimeState = {};
+    LootScene scene;
+
+    REQUIRE(eventRuntime.executeEventById(std::nullopt, program, 9040, runtimeState, &party, &scene));
+    REQUIRE_FALSE(runtimeState.statusMessages.empty());
+    CHECK_EQ(runtimeState.statusMessages.back(), "true true false false false");
+    REQUIRE_EQ(scene.loot.size(), 2u);
+    CHECK_EQ(scene.loot[0].second.objectDescriptionId, 1u);
+    CHECK(scene.loot[0].second.identified);
+    CHECK_FALSE(scene.loot[1].second.identified);
+    CHECK(runtimeState.grantedItems.empty());
+    CHECK(runtimeState.grantedItemIds.empty());
+
+    // Without a scene (no world) it adds nothing.
+    REQUIRE(eventRuntime.executeEventById(std::nullopt, program, 9040, runtimeState, &party));
+    CHECK_EQ(runtimeState.statusMessages.back(), "false false false false false");
+}
+
 TEST_CASE("evt.SetSectorAmbient overrides a sector's ambient level until a negative level restores the map's")
 {
     const std::string source = eventSupportText() + "\n"
