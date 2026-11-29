@@ -76040,291 +76040,291 @@ msgstr ""
 msgid "OpenYAMM {version} is ready. Restart to play it."
 msgstr ""
 
-#: game/app/GameApplication.cpp:10102
+#: game/app/GameApplication.cpp:10227
 msgid "test party"
 msgstr ""
 
-#: game/app/GameApplication.cpp:10590
+#: game/app/GameApplication.cpp:10715
 msgid "Say: {text}"
 msgstr ""
 
-#: game/app/GameApplication.cpp:10794
+#: game/app/GameApplication.cpp:10919
 msgid "Answer: {answer}_"
 msgstr ""
 
-#: game/app/GameApplication.cpp:12639
+#: game/app/GameApplication.cpp:12764
 msgid "immortal"
 msgstr ""
 
-#: game/app/GameApplication.cpp:12640
+#: game/app/GameApplication.cpp:12765
 msgid "unlimited mana"
 msgstr ""
 
-#: game/app/GameApplication.cpp:12641
+#: game/app/GameApplication.cpp:12766
 msgid "start flying"
 msgstr ""
 
-#: game/app/GameApplication.cpp:12642
+#: game/app/GameApplication.cpp:12767
 msgid "turbo movement"
 msgstr ""
 
-#: game/app/GameApplication.cpp:12643
+#: game/app/GameApplication.cpp:12768
 msgid "movement speed"
 msgstr ""
 
-#: game/app/GameApplication.cpp:12644
+#: game/app/GameApplication.cpp:12769
 msgid "time scale"
 msgstr ""
 
-#: game/app/GameApplication.cpp:13933
+#: game/app/GameApplication.cpp:14058
 msgid "Fast mode is not available in a co-op game."
 msgstr ""
 
-#: game/app/GameApplication.cpp:13961
+#: game/app/GameApplication.cpp:14086
 msgid "Fast mode ({speed}x)"
 msgstr ""
 
-#: game/app/GameApplication.cpp:13962
+#: game/app/GameApplication.cpp:14087
 msgid "Normal mode (1x)"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14200
+#: game/app/GameApplication.cpp:14325
 msgid "{name}: here"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14234 game/app/GameApplication.cpp:15742
+#: game/app/GameApplication.cpp:14359 game/app/GameApplication.cpp:15871
 msgid "away"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14366
+#: game/app/GameApplication.cpp:14491
 msgid "Travel to {place}?"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14367
+#: game/app/GameApplication.cpp:14492
 msgid ""
 "With the party: the other players are asked, and everyone goes when all agree."
 msgstr ""
 
-#: game/app/GameApplication.cpp:14369
+#: game/app/GameApplication.cpp:14494
 msgid ""
 "Alone: you leave their game for now and travel in your own. The Multiplayer menu brings you back."
 msgstr ""
 
-#: game/app/GameApplication.cpp:14372
+#: game/app/GameApplication.cpp:14497
 msgid "Travel with the Party"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14373 game/app/GameApplication.cpp:14436
+#: game/app/GameApplication.cpp:14498 game/app/GameApplication.cpp:14561
 msgid "Go Alone"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14374 game/app/GameApplication.cpp:14446
+#: game/app/GameApplication.cpp:14499 game/app/GameApplication.cpp:14571
 msgid "Cancel the Trip"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14378
+#: game/app/GameApplication.cpp:14503
 msgid "Everyone agreed to travel to {place}."
 msgstr ""
 
-#: game/app/GameApplication.cpp:14379
+#: game/app/GameApplication.cpp:14504
 msgid "Waiting for the host to arrive there ..."
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/dialogue.yml:553 game/app/GameApplication.cpp:14380 game/events/EventDialogContent.cpp:1366
+#: assets_dev/engine/ui/gameplay/dialogue.yml:553 game/app/GameApplication.cpp:14505 game/events/EventDialogContent.cpp:1366
 #: game/ui/screens/LoadGameScreen.cpp:837 game/ui/screens/MainMenuScreen.cpp:565 game/ui/screens/MainMenuScreen.cpp:803
 #: game/ui/screens/MainMenuScreen.cpp:825
 msgid "OK"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14386
+#: game/app/GameApplication.cpp:14511
 msgid "You want to travel to {place}."
 msgstr ""
 
-#: game/app/GameApplication.cpp:14387
+#: game/app/GameApplication.cpp:14512
 msgid "{name} wants to travel to {place}."
 msgstr ""
 
-#: game/app/GameApplication.cpp:14393
+#: game/app/GameApplication.cpp:14518
 msgid "The trip takes {days} day and costs each player {gold} gold."
 msgid_plural "The trip takes {days} days and costs each player {gold} gold."
 msgstr[0] ""
 msgstr[1] ""
 
-#: game/app/GameApplication.cpp:14396
+#: game/app/GameApplication.cpp:14521
 msgid "The trip takes {days} day and {food} food from each player."
 msgid_plural "The trip takes {days} days and {food} food from each player."
 msgstr[0] ""
 msgstr[1] ""
 
-#: game/app/GameApplication.cpp:14421
+#: game/app/GameApplication.cpp:14546
 msgid "{name}: proposed it"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14422
+#: game/app/GameApplication.cpp:14547
 msgid "{name}: agreed"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14423
+#: game/app/GameApplication.cpp:14548
 msgid "{name}: has not answered"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14426
+#: game/app/GameApplication.cpp:14551
 msgid "The world waits while the players decide."
 msgstr ""
 
-#: game/app/GameApplication.cpp:14430 game/events/EventDialogContent.cpp:1289 game/gameplay/GameplayDialogController.cpp:2030
+#: game/app/GameApplication.cpp:14555 game/events/EventDialogContent.cpp:1289 game/gameplay/GameplayDialogController.cpp:2035
 #: game/gameplay/GameplayInteractionController.cpp:347 game/ui/GameplayStatisticsScreen.cpp:1173 game/ui/GameplayWebOfWorlds.cpp:551
 #: game/ui/GameplayWebOfWorlds.cpp:657
 msgid "Travel"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14431
+#: game/app/GameApplication.cpp:14556
 msgid "Stay Here"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14441
+#: game/app/GameApplication.cpp:14566
 msgid "Travel Anyway"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14451
+#: game/app/GameApplication.cpp:14576
 msgid "Stay Here After All"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14457
+#: game/app/GameApplication.cpp:14582
 msgid "Drop Out"
 msgstr ""
 
-#: game/app/GameApplication.cpp:14487
+#: game/app/GameApplication.cpp:14612
 msgid "Another player wants to rest. Press the Rest key to agree."
 msgstr ""
 
-#: game/app/GameApplication.cpp:14488
+#: game/app/GameApplication.cpp:14613
 msgid "Another player wants to wait. Press the Rest key to agree."
 msgstr ""
 
-#: game/app/GameApplication.cpp:14516
+#: game/app/GameApplication.cpp:14641
 msgid ""
 "You are down. Another player can heal or raise you. In {seconds} s {key} returns you to where you arrived."
 msgstr ""
 
-#: game/app/GameApplication.cpp:14519
+#: game/app/GameApplication.cpp:14644
 msgid ""
 "You are down. Another player can heal or raise you, or press {key} to return to where you arrived."
 msgstr ""
 
-#: game/app/GameApplication.cpp:14980
+#: game/app/GameApplication.cpp:15105
 msgid "{warning} Press again to load."
 msgstr ""
 
-#: game/app/GameApplication.cpp:14994
+#: game/app/GameApplication.cpp:15119
 msgid "You can't save here!"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15041
+#: game/app/GameApplication.cpp:15166
 msgid "Asked the host to save the game"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15042
+#: game/app/GameApplication.cpp:15167
 msgid "Only the host can save a co-op game"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15080
+#: game/app/GameApplication.cpp:15205
 msgid "Not enough food: saving here costs {food}"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15134
+#: game/app/GameApplication.cpp:15259
 msgid "Quick save failed!"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15164
+#: game/app/GameApplication.cpp:15289
 msgid "Game Saved! {food} food ({left} left)"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:659 game/app/GameApplication.cpp:15166
+#: assets_dev/engine/data_tables/english/Global.txt:659 game/app/GameApplication.cpp:15291
 msgid "Game Saved!"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15294
+#: game/app/GameApplication.cpp:1540
+msgid "{map} has changed since this save: it starts afresh"
+msgstr ""
+
+#: game/app/GameApplication.cpp:15423
 msgid ""
 "this save was made on {map}, a map that is not installed (a mod that brought it may be off)"
 msgstr ""
 
-#: game/app/GameApplication.cpp:1531
-msgid "{map} has changed since this save: it starts afresh"
-msgstr ""
-
-#: game/app/GameApplication.cpp:15545
+#: game/app/GameApplication.cpp:15674
 msgid "The {ruleset} ruleset does not allow that change."
 msgstr ""
 
-#: game/app/GameApplication.cpp:15558
+#: game/app/GameApplication.cpp:15687
 msgid "Only a party of one adventurer can become a solo run."
 msgstr ""
 
-#: game/app/GameApplication.cpp:15624
+#: game/app/GameApplication.cpp:15753
 msgid "{world} - Day {day}"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15728
+#: game/app/GameApplication.cpp:15857
 msgid "you"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15741
+#: game/app/GameApplication.cpp:15870
 msgid "the host"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15743
+#: game/app/GameApplication.cpp:15872
 msgid "loading the map"
 msgstr ""
 
-#: game/app/GameApplication.cpp:15825
+#: game/app/GameApplication.cpp:15954
 msgid "That is no name for a file"
 msgstr ""
 
-#: game/app/GameApplication.cpp:16201
+#: game/app/GameApplication.cpp:16330
 msgid "debug start"
 msgstr ""
 
-#: game/app/GameApplication.cpp:16359
+#: game/app/GameApplication.cpp:16488
 msgid "god lich party"
 msgstr ""
 
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:502 assets_dev/engine/ui/gameplay/statistics.yml:50 assets_dev/engine/ui/menu/settings_catalog.yml:246
 #: assets_dev/engine/ui/menu/settings_catalog.yml:252 assets_dev/engine/ui/menu/settings_catalog.yml:258 assets_dev/engine/ui/menu/settings_catalog.yml:264
-#: game/app/GameApplication.cpp:18289 game/ui/screens/LoadGameScreen.cpp:1293 game/ui/screens/NewGameScreenPartySheet.cpp:1489
+#: game/app/GameApplication.cpp:18418 game/ui/screens/LoadGameScreen.cpp:1293 game/ui/screens/NewGameScreenPartySheet.cpp:1489
 #: game/ui/screens/NewGameScreenPartySheet.cpp:2303
 msgid "Party"
 msgstr ""
 
-#: game/app/GameApplication.cpp:18570
+#: game/app/GameApplication.cpp:18707
 msgid "Dimension Door destinations unavailable"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:740 game/app/GameApplication.cpp:18581
+#: assets_dev/engine/data_tables/english/Global.txt:740 game/app/GameApplication.cpp:18718
 msgid "You feel high magic presence here."
 msgstr ""
 
-#: game/app/GameApplication.cpp:18709
+#: game/app/GameApplication.cpp:18846
 msgid "Certificate saved in the certificates folder"
 msgstr ""
 
-#: game/app/GameApplication.cpp:19170 game/ui/screens/ArcomageScreen.cpp:1295
+#: game/app/GameApplication.cpp:19307 game/ui/screens/ArcomageScreen.cpp:1295
 msgid "You have won {gold} gold!"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:643 game/app/GameApplication.cpp:19171
+#: assets_dev/engine/data_tables/english/Global.txt:643 game/app/GameApplication.cpp:19308
 msgid "You won!"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:644 game/app/GameApplication.cpp:19176
+#: assets_dev/engine/data_tables/english/Global.txt:644 game/app/GameApplication.cpp:19313
 msgid "You lost!"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:642 game/app/GameApplication.cpp:19210
+#: assets_dev/engine/data_tables/english/Global.txt:642 game/app/GameApplication.cpp:19347
 msgid "A tie!"
 msgstr ""
 
-#: game/app/GameApplication.cpp:3111
+#: game/app/GameApplication.cpp:3120
 msgid "debug console"
 msgstr ""
 
@@ -76763,7 +76763,7 @@ msgid_plural "{count} Days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets_dev/engine/data_tables/monster_data.txt:409 game/content/CompletionCertificates.cpp:305 game/gameplay/GameplayPartyOverlayInputController.cpp:3911
+#: assets_dev/engine/data_tables/monster_data.txt:409 game/content/CompletionCertificates.cpp:305 game/gameplay/GameplayPartyOverlayInputController.cpp:3917
 #: game/gameplay/StoryTextFormatter.cpp:24
 msgid "Adventurer"
 msgstr ""
@@ -76809,7 +76809,7 @@ msgid "Easy"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:434 assets_dev/engine/ui/menu/settings_catalog.yml:734 game/content/RulesetOptions.cpp:21
-#: game/party/SkillData.cpp:428 game/ui/GameplayAlchemyBenchView.cpp:396 game/ui/GameplayHudOverlaySupport.cpp:1815
+#: game/party/SkillData.cpp:428 game/ui/GameplayAlchemyBenchView.cpp:396 game/ui/GameplayHudOverlaySupport.cpp:1814
 #: game/ui/GameplayJournalAuras.cpp:101 game/ui/screens/NewGameScreenPartySheet.cpp:83 game/ui/screens/PartyCreationSheet.cpp:18
 msgid "Normal"
 msgstr ""
@@ -76828,7 +76828,7 @@ msgstr ""
 msgid "Hard"
 msgstr ""
 
-#: assets_dev/engine/ui/menu/settings_catalog.yml:737 game/content/RulesetOptions.cpp:24 game/rules/maw/MawItemRules.cpp:2741
+#: assets_dev/engine/ui/menu/settings_catalog.yml:737 game/content/RulesetOptions.cpp:24 game/rules/maw/MawItemRules.cpp:2747
 msgid "Hell"
 msgstr ""
 
@@ -76913,206 +76913,206 @@ msgstr ""
 msgid "Custom"
 msgstr ""
 
-#: game/coop/CoopCharacter.cpp:292
+#: game/coop/CoopCharacter.cpp:336
 msgid "the host plays \"{host}\" and this game \"{guest}\""
 msgstr ""
 
-#: game/coop/CoopCharacter.cpp:298
+#: game/coop/CoopCharacter.cpp:342
 msgid "only games of the same ruleset play together"
 msgstr ""
 
-#: game/coop/CoopCharacter.cpp:308
+#: game/coop/CoopCharacter.cpp:352
 msgid "a solo run and a party do not play together under these rules"
 msgstr ""
 
-#: game/coop/CoopCharacter.cpp:353
+#: game/coop/CoopCharacter.cpp:397
 msgid "the host has \"{line}\" and this game does not"
 msgstr ""
 
-#: game/coop/CoopCharacter.cpp:361
+#: game/coop/CoopCharacter.cpp:405
 msgid "this game has \"{line}\" and the host does not"
 msgstr ""
 
-#: game/coop/CoopCharacter.cpp:367
+#: game/coop/CoopCharacter.cpp:411
 msgid "the two games mount their mods in a different order"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:1066
+#: game/coop/CoopSession.cpp:1073
 msgid "You left the game for now. Return from the Multiplayer menu."
 msgstr ""
 
-#: game/coop/CoopSession.cpp:1067
+#: game/coop/CoopSession.cpp:1074
 msgid "You left {name}'s game for now. Return from the Multiplayer menu."
 msgstr ""
 
-#: game/coop/CoopSession.cpp:1584
+#: game/coop/CoopSession.cpp:1608
 msgid "The game is no longer hosted"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:1623
+#: game/coop/CoopSession.cpp:1647
 msgid "No word from {name} for {seconds} seconds"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:1678 game/coop/CoopSession.cpp:3188
+#: game/coop/CoopSession.cpp:1702 game/coop/CoopSession.cpp:3284
 msgid "the map took too long to load"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:1697
+#: game/coop/CoopSession.cpp:1721
 msgid ""
 "The lobby server {address} was not found: this game is open to your network only."
 msgstr ""
 
-#: game/coop/CoopSession.cpp:1837
+#: game/coop/CoopSession.cpp:1862
 msgid "{name} stepped out for now"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:1838
+#: game/coop/CoopSession.cpp:1863
 msgid "{name} left the game"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:1919
+#: game/coop/CoopSession.cpp:1944
 msgid "{name} asks you to save the game"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:2066
+#: game/coop/CoopSession.cpp:2091
 msgid "the two games are different versions of OpenYAMM"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:2086
+#: game/coop/CoopSession.cpp:2111
 msgid "the join request could not be read"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:2092
+#: game/coop/CoopSession.cpp:2117
 msgid "the host is ending the game"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:2108
+#: game/coop/CoopSession.cpp:2133
 msgid "the host is not in a game"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:2114
+#: game/coop/CoopSession.cpp:2139
 msgid "this game asks for a password"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:2115
+#: game/coop/CoopSession.cpp:2140
 msgid "the password is wrong"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:2121
+#: game/coop/CoopSession.cpp:2146
 msgid "the session is full"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:2130
+#: game/coop/CoopSession.cpp:2155
 msgid "the character could not be read"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:2189
+#: game/coop/CoopSession.cpp:2217
 msgid "the host could not gather the map's state"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:2193
+#: game/coop/CoopSession.cpp:2221
 msgid "{name} is back"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:2194
+#: game/coop/CoopSession.cpp:2222
 msgid "{name} joined the game"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:3699
+#: game/coop/CoopSession.cpp:384 game/coop/CoopSession.cpp:777 game/ui/screens/CoopMenuScreen.cpp:496
+msgid "{name}'s world"
+msgstr ""
+
+#: game/coop/CoopSession.cpp:3843
 msgid "No word from the host for {seconds} seconds. Waiting ..."
 msgstr ""
 
-#: game/coop/CoopSession.cpp:3721
+#: game/coop/CoopSession.cpp:3865
 msgid "Connected to the host through the lobby server"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:3722
+#: game/coop/CoopSession.cpp:3866
 msgid "Connected to the host directly"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:3728
+#: game/coop/CoopSession.cpp:3872
 msgid "The lobby knows no session by that code"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:3729
+#: game/coop/CoopSession.cpp:3873
 msgid "The lobby did not answer"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:3730
+#: game/coop/CoopSession.cpp:3874
 msgid "No path to the host could be opened"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:3742
+#: game/coop/CoopSession.cpp:3886
 msgid "The host did not answer"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:3778
+#: game/coop/CoopSession.cpp:3922
 msgid ""
 "The connection to the host was lost. Its world as of its last save is kept as {name}, under Load Game."
 msgstr ""
 
-#: game/coop/CoopSession.cpp:3781
+#: game/coop/CoopSession.cpp:3925
 msgid "The connection to the host was lost"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:3805
+#: game/coop/CoopSession.cpp:3949
 msgid "There is no character to join with"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:381 game/coop/CoopSession.cpp:770 game/ui/screens/CoopMenuScreen.cpp:496
-msgid "{name}'s world"
-msgstr ""
-
-#: game/coop/CoopSession.cpp:3887
+#: game/coop/CoopSession.cpp:4031
 msgid "The host refused: {reason}"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:3950
+#: game/coop/CoopSession.cpp:4094
 msgid "The host saved the game"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:4089
+#: game/coop/CoopSession.cpp:4237
 msgid "The host's map state could not be read"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:4120
+#: game/coop/CoopSession.cpp:4276
 msgid "The host's map could not be loaded"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:4131
+#: game/coop/CoopSession.cpp:4288
 msgid "This game's copy of the host's map is not the host's"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:4160
+#: game/coop/CoopSession.cpp:4317
 msgid "You play by the host's rules here: {rules}"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:770
+#: game/coop/CoopSession.cpp:777
 msgid "The host's world"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:800
+#: game/coop/CoopSession.cpp:807
 msgid ""
 "The host ended the game. Its world is kept as {name}, under Load Game."
 msgstr ""
 
-#: game/coop/CoopSession.cpp:808
+#: game/coop/CoopSession.cpp:815
 msgid "This world is kept for you as {name}, renewed when the host saves"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:837
+#: game/coop/CoopSession.cpp:844
 msgid "The copy of this world could not be saved"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:842
+#: game/coop/CoopSession.cpp:849
 msgid "A copy of the host's world was saved as {name}"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:844
+#: game/coop/CoopSession.cpp:851
 msgid "A copy of this world was saved as {name}"
 msgstr ""
 
-#: game/coop/CoopSession.cpp:976
+#: game/coop/CoopSession.cpp:983
 msgid "Ending the game: the other players are sent this world to keep ..."
 msgstr ""
 
@@ -77193,7 +77193,7 @@ msgstr ""
 msgid "Join"
 msgstr ""
 
-#: game/events/EventDialogContent.cpp:1914 game/gameplay/GameplayDialogController.cpp:4477
+#: game/events/EventDialogContent.cpp:1914 game/gameplay/GameplayDialogController.cpp:4482
 msgid "You already have enough followers."
 msgstr ""
 
@@ -77205,7 +77205,7 @@ msgstr ""
 msgid "Profession"
 msgstr ""
 
-#: assets_dev/engine/ui/gameplay/character.yml:103 game/events/EventDialogContent.cpp:1968 game/gameplay/GameplayDialogController.cpp:2035
+#: assets_dev/engine/ui/gameplay/character.yml:103 game/events/EventDialogContent.cpp:1968 game/gameplay/GameplayDialogController.cpp:2040
 msgid "Dismiss"
 msgstr ""
 
@@ -77313,7 +77313,7 @@ msgstr ""
 msgid "{stat} +{amount} (Permanent)"
 msgstr ""
 
-#: game/events/EventRuntime.cpp:11296
+#: game/events/EventRuntime.cpp:11354
 msgid "+{experience} experience"
 msgstr ""
 
@@ -77391,7 +77391,7 @@ msgstr ""
 msgid "{affix} {monster}"
 msgstr ""
 
-#: game/gameplay/ArenaRuntime.cpp:168 game/gameplay/GameplayDialogController.cpp:4798
+#: game/gameplay/ArenaRuntime.cpp:168 game/gameplay/GameplayDialogController.cpp:4803
 msgid "The Arena is unavailable here."
 msgstr ""
 
@@ -77431,7 +77431,7 @@ msgid "Lord"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:431 game/gameplay/ArmageddonSpell.cpp:42 game/gameplay/ArmageddonSpell.cpp:56
-#: game/gameplay/GameplayScreenRuntime.cpp:3830 game/party/PartySpellSystem.cpp:46
+#: game/gameplay/GameplayScreenRuntime.cpp:3915 game/party/PartySpellSystem.cpp:46
 msgid "Spell failed"
 msgstr ""
 
@@ -77444,7 +77444,7 @@ msgid "No Armageddon casts left today"
 msgstr ""
 
 #: game/gameplay/BountyHuntRuntime.cpp:443 game/gameplay/BountyHuntRuntime.cpp:451 game/gameplay/BountyHuntRuntime.cpp:554
-#: game/gameplay/GameplayDialogController.cpp:1508 game/gameplay/GameplayDialogController.cpp:2557 game/gameplay/HouseInteraction.cpp:2562
+#: game/gameplay/GameplayDialogController.cpp:1513 game/gameplay/GameplayDialogController.cpp:2562 game/gameplay/HouseInteraction.cpp:2562
 msgid "The bounty office is unavailable right now."
 msgstr ""
 
@@ -77469,14 +77469,14 @@ msgid "You have already claimed this bounty."
 msgstr ""
 
 #: game/gameplay/CorpseLootRuntime.cpp:159 game/gameplay/CorpseLootRuntime.cpp:175 game/gameplay/GameplayInteractionController.cpp:567
-#: game/gameplay/GameplayInteractionController.cpp:646 game/indoor/IndoorWorldRuntime.cpp:17397 game/indoor/IndoorWorldRuntime.cpp:20349
+#: game/gameplay/GameplayInteractionController.cpp:646 game/indoor/IndoorWorldRuntime.cpp:17426 game/indoor/IndoorWorldRuntime.cpp:20372
 #: game/indoor/IndoorWorldRuntime.cpp:835 game/items/ItemRuntime.cpp:358 game/outdoor/OutdoorInteractionController.cpp:183
-#: game/outdoor/OutdoorInteractionController.cpp:5040 game/outdoor/OutdoorWorldRuntime.cpp:18686 game/ui/GameplayCraftingBenchRenderer.cpp:294
+#: game/outdoor/OutdoorInteractionController.cpp:5050 game/outdoor/OutdoorWorldRuntime.cpp:18717 game/ui/GameplayCraftingBenchRenderer.cpp:294
 msgid "item"
 msgstr ""
 
-#: game/gameplay/CorpseLootRuntime.cpp:163 game/gameplay/GameplayInteractionController.cpp:568 game/indoor/IndoorWorldRuntime.cpp:17398
-#: game/indoor/IndoorWorldRuntime.cpp:836 game/outdoor/OutdoorInteractionController.cpp:191 game/outdoor/OutdoorWorldRuntime.cpp:18687
+#: game/gameplay/CorpseLootRuntime.cpp:163 game/gameplay/GameplayInteractionController.cpp:568 game/indoor/IndoorWorldRuntime.cpp:17427
+#: game/indoor/IndoorWorldRuntime.cpp:836 game/outdoor/OutdoorInteractionController.cpp:191 game/outdoor/OutdoorWorldRuntime.cpp:18718
 msgid "You found an item ({item})!"
 msgstr ""
 
@@ -77499,10 +77499,10 @@ msgid "({item}), and {gold} gold"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:566 game/gameplay/CorpseLootRuntime.cpp:659 game/gameplay/GameplayHeldItemController.cpp:312
-#: game/gameplay/GameplayInteractionController.cpp:808 game/gameplay/GameplayPartyOverlayInputController.cpp:2032 game/gameplay/GameplayPartyOverlayInputController.cpp:2300
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4321 game/gameplay/GameplayPartyOverlayInputController.cpp:4427 game/gameplay/GameplayPartyOverlayInputController.cpp:4461
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4542 game/gameplay/GameplayScreenRuntime.cpp:1923 game/gameplay/GameplayScreenRuntime.cpp:3016
-#: game/gameplay/GameplayScreenRuntime.cpp:3050 game/indoor/IndoorWorldRuntime.cpp:17384 game/outdoor/OutdoorWorldRuntime.cpp:18673
+#: game/gameplay/GameplayInteractionController.cpp:808 game/gameplay/GameplayPartyOverlayInputController.cpp:2032 game/gameplay/GameplayPartyOverlayInputController.cpp:2306
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4334 game/gameplay/GameplayPartyOverlayInputController.cpp:4440 game/gameplay/GameplayPartyOverlayInputController.cpp:4474
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4555 game/gameplay/GameplayScreenRuntime.cpp:1923 game/gameplay/GameplayScreenRuntime.cpp:3044
+#: game/gameplay/GameplayScreenRuntime.cpp:3078 game/indoor/IndoorWorldRuntime.cpp:17413 game/outdoor/OutdoorWorldRuntime.cpp:18704
 msgid "Pack is Full!"
 msgstr ""
 
@@ -77743,50 +77743,50 @@ msgstr ""
 msgid "a spell"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:1153 game/gameplay/GameplayInputController.cpp:830
+#: game/gameplay/GameplayDialogController.cpp:1158 game/gameplay/GameplayInputController.cpp:830
 msgid "The Adventurer's Inn is empty."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:1717 game/gameplay/GameplayDialogController.cpp:1838 game/gameplay/GameplayDialogController.cpp:4269
-#: game/gameplay/GameplayDialogController.cpp:4323 game/gameplay/GameplayDialogController.cpp:4773 game/gameplay/GameplayDialogController.cpp:4859
+#: game/gameplay/GameplayDialogController.cpp:1722 game/gameplay/GameplayDialogController.cpp:1843 game/gameplay/GameplayDialogController.cpp:4274
+#: game/gameplay/GameplayDialogController.cpp:4328 game/gameplay/GameplayDialogController.cpp:4778 game/gameplay/GameplayDialogController.cpp:4864
 msgid "That topic does not have an event yet."
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:564 game/gameplay/GameplayDialogController.cpp:1733 game/gameplay/HouseInteraction.cpp:1917
+#: assets_dev/engine/data_tables/english/Global.txt:564 game/gameplay/GameplayDialogController.cpp:1738 game/gameplay/HouseInteraction.cpp:1917
 #: game/gameplay/HouseInteraction.cpp:2087
 msgid "Sorry, come back another day"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:143 game/gameplay/GameplayDialogController.cpp:1771
+#: assets_dev/engine/data_tables/english/Global.txt:143 game/gameplay/GameplayDialogController.cpp:1776
 msgid "Your packs are already full!"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:641 game/gameplay/GameplayDialogController.cpp:1797 game/party/PartySpellSystem.cpp:48
+#: assets_dev/engine/data_tables/english/Global.txt:641 game/gameplay/GameplayDialogController.cpp:1802 game/party/PartySpellSystem.cpp:48
 msgid "There are hostile creatures nearby!"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:572 assets_dev/engine/data_tables/npc_topic_text.txt:7080 game/gameplay/GameplayDialogController.cpp:1843
+#: assets_dev/engine/data_tables/english/Global.txt:572 assets_dev/engine/data_tables/npc_topic_text.txt:7080 game/gameplay/GameplayDialogController.cpp:1848
 #: game/gameplay/HouseServiceRuntime.cpp:2466
 msgid "Done!"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2027
+#: game/gameplay/GameplayDialogController.cpp:2032
 msgid "Shop"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2028 game/ui/GameplayStatisticsScreen.cpp:1169
+#: game/gameplay/GameplayDialogController.cpp:2033 game/ui/GameplayStatisticsScreen.cpp:1169
 msgid "Training"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2029 game/gameplay/GameplayDialogController.cpp:2185 game/gameplay/HouseInteraction.cpp:1611
+#: game/gameplay/GameplayDialogController.cpp:2034 game/gameplay/GameplayDialogController.cpp:2190 game/gameplay/HouseInteraction.cpp:1611
 msgid "Train"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2031
+#: game/gameplay/GameplayDialogController.cpp:2036
 msgid "Bank"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2032
+#: game/gameplay/GameplayDialogController.cpp:2037
 msgid "Inn"
 msgstr ""
 
@@ -77804,15 +77804,15 @@ msgstr ""
 #: assets_dev/engine/data_tables/house_data.txt:812 assets_dev/engine/data_tables/house_data.txt:822 assets_dev/engine/data_tables/house_data.txt:832
 #: assets_dev/engine/data_tables/house_data.txt:842 assets_dev/engine/data_tables/house_data.txt:851 assets_dev/engine/data_tables/house_data.txt:859
 #: assets_dev/engine/data_tables/house_data.txt:866 assets_dev/engine/data_tables/house_data.txt:870 assets_dev/engine/data_tables/news_topics_profession.txt:11
-#: assets_dev/engine/data_tables/npc_professions.txt:12 game/gameplay/GameplayDialogController.cpp:2033 game/ui/GameplayBattleOrders.cpp:107
+#: assets_dev/engine/data_tables/npc_professions.txt:12 game/gameplay/GameplayDialogController.cpp:2038 game/ui/GameplayBattleOrders.cpp:107
 msgid "Healer"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:409 assets_dev/engine/ui/gameplay/adventurers_inn.yml:76 game/gameplay/GameplayDialogController.cpp:2034
+#: assets_dev/engine/data_tables/english/Global.txt:409 assets_dev/engine/ui/gameplay/adventurers_inn.yml:76 game/gameplay/GameplayDialogController.cpp:2039
 msgid "Hire"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2036
+#: game/gameplay/GameplayDialogController.cpp:2041
 msgid "Combine"
 msgstr ""
 
@@ -77865,147 +77865,147 @@ msgstr ""
 #: assets_dev/engine/events/Global.lua:3030 assets_dev/engine/events/Global.lua:3113 assets_dev/engine/events/Global.lua:3284
 #: assets_dev/engine/events/Global.lua:381 assets_dev/engine/events/Global.lua:464 assets_dev/engine/events/Global.lua:483
 #: assets_dev/engine/events/Global.lua:583 assets_dev/engine/events/Global.lua:6139 assets_dev/engine/events/Global.lua:883
-#: assets_dev/engine/events/Global.lua:941 assets_dev/engine/events/Global.lua:964 game/gameplay/GameplayDialogController.cpp:2037
+#: assets_dev/engine/events/Global.lua:941 assets_dev/engine/events/Global.lua:964 game/gameplay/GameplayDialogController.cpp:2042
 msgid "Quest"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2038
+#: game/gameplay/GameplayDialogController.cpp:2043
 msgid "Service"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:71 game/gameplay/GameplayDialogController.cpp:2039
+#: assets_dev/engine/data_tables/english/Global.txt:71 game/gameplay/GameplayDialogController.cpp:2044
 msgid "Donate"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2110
+#: game/gameplay/GameplayDialogController.cpp:2115
 msgid "NPC {id}"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2146 game/gameplay/GameplayDialogController.cpp:2838 game/gameplay/GameplayDialogController.cpp:2932
+#: game/gameplay/GameplayDialogController.cpp:2151 game/gameplay/GameplayDialogController.cpp:2843 game/gameplay/GameplayDialogController.cpp:2937
 msgid "Train · {mastery}"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2172 game/gameplay/GameplayDialogController.cpp:2520
+#: game/gameplay/GameplayDialogController.cpp:2177 game/gameplay/GameplayDialogController.cpp:2525
 msgid "Promote our eligible characters."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2173
+#: game/gameplay/GameplayDialogController.cpp:2178
 msgid "Promotion"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2184 game/gameplay/GameplayDialogController.cpp:2819
+#: game/gameplay/GameplayDialogController.cpp:2189 game/gameplay/GameplayDialogController.cpp:2824
 msgid "We want to train our racial abilities."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2196 game/gameplay/GameplayDialogController.cpp:2635
+#: game/gameplay/GameplayDialogController.cpp:2201 game/gameplay/GameplayDialogController.cpp:2640
 msgid "We've lost something."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2219
+#: game/gameplay/GameplayDialogController.cpp:2224
 msgid "Bounty hunt"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2220 game/rules/maw/MawMonsterRules.cpp:1496
+#: game/gameplay/GameplayDialogController.cpp:2225 game/rules/maw/MawMonsterRules.cpp:1496
 msgid "Bounty"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2273 game/gameplay/GameplayDialogController.cpp:2675 game/gameplay/GameplayDialogController.cpp:4665
+#: game/gameplay/GameplayDialogController.cpp:2278 game/gameplay/GameplayDialogController.cpp:2680 game/gameplay/GameplayDialogController.cpp:4670
 #: game/gameplay/HouseInteraction.cpp:2099 game/gameplay/HouseInteraction.cpp:2774 game/ui/GameplayTransportSchedule.cpp:374
 msgid "You don't have enough gold."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2303
+#: game/gameplay/GameplayDialogController.cpp:2308
 msgid "{name} joins the party."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2317
+#: game/gameplay/GameplayDialogController.cpp:2322
 msgid "{name} leaves the party."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2381
+#: game/gameplay/GameplayDialogController.cpp:2386
 msgid "{name} heals the party."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2500
+#: game/gameplay/GameplayDialogController.cpp:2505
 msgid "{name} is now a {class}."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2506
+#: game/gameplay/GameplayDialogController.cpp:2511
 msgid "No one among you can take this promotion now."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2595
+#: game/gameplay/GameplayDialogController.cpp:2600
 msgid "You never had anything I could give back."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2615
+#: game/gameplay/GameplayDialogController.cpp:2620
 msgid "I have your {item}, but your packs are full."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2620
+#: game/gameplay/GameplayDialogController.cpp:2625
 msgid "Here is your {item}. Try not to lose it again."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2668 game/gameplay/HouseInteraction.cpp:2039 game/gameplay/HouseInteraction.cpp:2062
+#: game/gameplay/GameplayDialogController.cpp:2673 game/gameplay/HouseInteraction.cpp:2039 game/gameplay/HouseInteraction.cpp:2062
 #: game/gameplay/HouseInteraction.cpp:2079
 msgid "That route is not available."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2685 game/gameplay/HouseInteraction.cpp:2110
+#: game/gameplay/GameplayDialogController.cpp:2690 game/gameplay/HouseInteraction.cpp:2110
 msgid "You don't have enough food to wait {days} day."
 msgid_plural "You don't have enough food to wait {days} days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: game/gameplay/GameplayDialogController.cpp:2742
+#: game/gameplay/GameplayDialogController.cpp:2747
 msgid "It will take {days} day to travel to {destination}."
 msgid_plural "It will take {days} days to travel to {destination}."
 msgstr[0] ""
 msgstr[1] ""
 
-#: game/gameplay/GameplayDialogController.cpp:2780
+#: game/gameplay/GameplayDialogController.cpp:2785
 msgid "No racial ability to train."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2795
+#: game/gameplay/GameplayDialogController.cpp:2800
 msgid "Seek a grandmaster to go further in {skill}."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2834 game/gameplay/GameplayDialogController.cpp:2990
+#: game/gameplay/GameplayDialogController.cpp:2839 game/gameplay/GameplayDialogController.cpp:2995
 msgid "{member}: {lesson}"
 msgstr ""
 
 #: assets_dev/engine/ui/gameplay/ruleset_rules.yml:170 assets_dev/engine/ui/gameplay/settings_audio.yml:342 assets_dev/engine/ui/gameplay/settings_controls.yml:342
 #: assets_dev/engine/ui/gameplay/settings_game.yml:342 assets_dev/engine/ui/gameplay/settings_gameplay.yml:342 assets_dev/engine/ui/gameplay/settings_interface.yml:342
 #: assets_dev/engine/ui/gameplay/settings_keyboard.yml:342 assets_dev/engine/ui/gameplay/settings_updates.yml:342 assets_dev/engine/ui/gameplay/settings_video.yml:342
-#: assets_dev/engine/ui/menu/credits.yml:379 game/gameplay/GameplayDialogController.cpp:2851 game/gameplay/GameplayDialogController.cpp:3011
-#: game/gameplay/GameplayDialogController.cpp:3062 game/gameplay/GameplayDialogController.cpp:3267 game/ui/screens/CoopMenuScreen.cpp:320
+#: assets_dev/engine/ui/menu/credits.yml:379 game/gameplay/GameplayDialogController.cpp:2856 game/gameplay/GameplayDialogController.cpp:3016
+#: game/gameplay/GameplayDialogController.cpp:3067 game/gameplay/GameplayDialogController.cpp:3272 game/ui/screens/CoopMenuScreen.cpp:320
 msgid "Back"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:2859
+#: game/gameplay/GameplayDialogController.cpp:2864
 msgid "Let us see what your blood allows."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:3043 game/ui/GameplayJournalTrainers.cpp:797
+#: game/gameplay/GameplayDialogController.cpp:3048 game/ui/GameplayJournalTrainers.cpp:797
 msgid "{mastery} {skill}"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:3049
+#: game/gameplay/GameplayDialogController.cpp:3054
 msgid "{learners} of {members} can learn"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:3241
+#: game/gameplay/GameplayDialogController.cpp:3246
 msgid "{days} day to {destination} for {price} gold"
 msgid_plural "{days} days to {destination} for {price} gold"
 msgstr[0] ""
 msgstr[1] ""
 
-#: game/gameplay/GameplayDialogController.cpp:3251
+#: game/gameplay/GameplayDialogController.cpp:3256
 msgid "Sorry, come back another day."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:3261 game/gameplay/HouseInteraction.cpp:1866
+#: game/gameplay/GameplayDialogController.cpp:3266 game/gameplay/HouseInteraction.cpp:1866
 msgid "Schedule"
 msgstr ""
 
@@ -78034,28 +78034,28 @@ msgid ""
 "Good tidings. I am {name}, {impression} {class}. I'd love to see the world and taste the adventure, but it'd be foolish to go alone. Perhaps I could come with you?"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:3931 game/gameplay/GameplayDialogController.cpp:3964
+#: game/gameplay/GameplayDialogController.cpp:3936 game/gameplay/GameplayDialogController.cpp:3969
 msgid "That companion is not ready to join yet."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4009
+#: game/gameplay/GameplayDialogController.cpp:4014
 msgid "You travel alone: nobody joins a solo run."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4040
+#: game/gameplay/GameplayDialogController.cpp:4045
 msgid "{name} waits at the Adventurer's Inn."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4053 game/gameplay/GameplayDialogController.cpp:4125
+#: game/gameplay/GameplayDialogController.cpp:4058 game/gameplay/GameplayDialogController.cpp:4130
 msgid "Recruitment is not available for this companion yet."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4068 game/gameplay/GameplayDialogController.cpp:4139 game/gameplay/GameplayPartyOverlayInputController.cpp:3938
+#: game/gameplay/GameplayDialogController.cpp:4073 game/gameplay/GameplayDialogController.cpp:4144 game/gameplay/GameplayPartyOverlayInputController.cpp:3944
 msgid "{name} joined the party."
 msgstr ""
 
 #: assets_dev/engine/data_tables/npc_topic_text.txt:2388 assets_dev/engine/data_tables/npc_topic_text.txt:367 assets_dev/engine/data_tables/npc_topic_text.txt:5045
-#: game/gameplay/GameplayDialogController.cpp:4279 game/gameplay/GameplayDialogController.cpp:4333
+#: game/gameplay/GameplayDialogController.cpp:4284 game/gameplay/GameplayDialogController.cpp:4338
 msgid "You're already a member of this guild."
 msgstr ""
 
@@ -78065,51 +78065,51 @@ msgstr ""
 #: assets_dev/engine/events/Global.lua:3309 assets_dev/engine/events/Global.lua:3374 assets_dev/engine/events/Global.lua:3439
 #: assets_dev/engine/events/Global.lua:3504 assets_dev/engine/events/Global.lua:3569 assets_dev/engine/events/Global.lua:3634
 #: assets_dev/engine/events/Global.lua:3699 assets_dev/engine/events/Global.lua:3764 assets_dev/engine/events/Global.lua:3829
-#: assets_dev/engine/events/Global.lua:5071 game/gameplay/GameplayDialogController.cpp:4340
+#: assets_dev/engine/events/Global.lua:5071 game/gameplay/GameplayDialogController.cpp:4345
 msgid "You don't have enough gold!"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4389 game/gameplay/GameplayDialogController.cpp:4464
+#: game/gameplay/GameplayDialogController.cpp:4394 game/gameplay/GameplayDialogController.cpp:4469
 msgid "That follower is not available."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4397
+#: game/gameplay/GameplayDialogController.cpp:4402
 msgid "I will join you."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4469
+#: game/gameplay/GameplayDialogController.cpp:4474
 msgid "{name} is already following you."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4490 game/gameplay/MasteryTeacherDialog.cpp:614
+#: game/gameplay/GameplayDialogController.cpp:4495 game/gameplay/MasteryTeacherDialog.cpp:614
 msgid "You do not have enough gold."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4522
+#: game/gameplay/GameplayDialogController.cpp:4527
 msgid "{name} joined the followers."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4593
+#: game/gameplay/GameplayDialogController.cpp:4598
 msgid "{name} left the followers."
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:4595
+#: game/gameplay/GameplayDialogController.cpp:4600
 msgid "The follower"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:63 game/gameplay/GameplayDialogController.cpp:5595 game/gameplay/HouseInteraction.cpp:1701
+#: assets_dev/engine/data_tables/english/Global.txt:63 game/gameplay/GameplayDialogController.cpp:5600 game/gameplay/HouseInteraction.cpp:1701
 msgid "Deposit"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:247 game/gameplay/GameplayDialogController.cpp:5596 game/gameplay/HouseInteraction.cpp:1705
+#: assets_dev/engine/data_tables/english/Global.txt:247 game/gameplay/GameplayDialogController.cpp:5601 game/gameplay/HouseInteraction.cpp:1705
 msgid "Withdraw"
 msgstr ""
 
-#: game/gameplay/GameplayDialogController.cpp:5599 game/gameplay/HouseInteraction.cpp:1183
+#: game/gameplay/GameplayDialogController.cpp:5604 game/gameplay/HouseInteraction.cpp:1183
 msgid "Balance: {gold}"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:115 game/gameplay/GameplayDialogController.cpp:5602
+#: assets_dev/engine/data_tables/english/Global.txt:115 game/gameplay/GameplayDialogController.cpp:5607
 msgid "How Much?"
 msgstr ""
 
@@ -78302,7 +78302,7 @@ msgid "potion"
 msgstr ""
 
 #: game/gameplay/GameplayItemService.cpp:114 game/party/Party.cpp:2028 game/party/Party.cpp:2064
-#: game/party/Party.cpp:7526 game/party/Party.cpp:7850
+#: game/party/Party.cpp:7597 game/party/Party.cpp:7921
 msgid "Nothing to repair."
 msgstr ""
 
@@ -78420,13 +78420,13 @@ msgstr ""
 msgid "The upkeep potions are in stock"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:449 game/gameplay/GameplayItemService.cpp:40 game/gameplay/GameplayScreenController.cpp:810
-#: game/gameplay/HouseServiceRuntime.cpp:2455 game/party/Party.cpp:7444 game/party/Party.cpp:7768
+#: assets_dev/engine/data_tables/english/Global.txt:449 game/gameplay/GameplayItemService.cpp:40 game/gameplay/GameplayScreenController.cpp:801
+#: game/gameplay/HouseServiceRuntime.cpp:2455 game/party/Party.cpp:7515 game/party/Party.cpp:7839
 msgid "Identify Failed"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:451 game/gameplay/GameplayItemService.cpp:41 game/gameplay/GameplayScreenController.cpp:826
-#: game/gameplay/HouseServiceRuntime.cpp:2580 game/party/Party.cpp:7540 game/party/Party.cpp:7864
+#: assets_dev/engine/data_tables/english/Global.txt:451 game/gameplay/GameplayItemService.cpp:41 game/gameplay/GameplayScreenController.cpp:817
+#: game/gameplay/HouseServiceRuntime.cpp:2580 game/party/Party.cpp:7611 game/party/Party.cpp:7935
 msgid "Repair Failed"
 msgstr ""
 
@@ -78438,9 +78438,9 @@ msgstr ""
 msgid "Unknown scroll spell"
 msgstr ""
 
-#: game/gameplay/GameplayItemService.cpp:74 game/party/Party.cpp:7416 game/party/Party.cpp:7512
-#: game/party/Party.cpp:7606 game/party/Party.cpp:7671 game/party/Party.cpp:7740
-#: game/party/Party.cpp:7836 game/party/Party.cpp:7927 game/party/Party.cpp:7989
+#: game/gameplay/GameplayItemService.cpp:74 game/party/Party.cpp:7487 game/party/Party.cpp:7583
+#: game/party/Party.cpp:7677 game/party/Party.cpp:7742 game/party/Party.cpp:7811
+#: game/party/Party.cpp:7907 game/party/Party.cpp:7998 game/party/Party.cpp:8060
 msgid "Unavailable."
 msgstr ""
 
@@ -78449,7 +78449,7 @@ msgid "Empty slot"
 msgstr ""
 
 #: game/gameplay/GameplayItemService.cpp:83 game/gameplay/GameplayItemService.cpp:95 game/party/Party.cpp:2015
-#: game/party/Party.cpp:2042 game/party/Party.cpp:7430 game/party/Party.cpp:7754
+#: game/party/Party.cpp:2042 game/party/Party.cpp:7501 game/party/Party.cpp:7825
 msgid "Already identified."
 msgstr ""
 
@@ -78540,148 +78540,148 @@ msgstr ""
 msgid "Can't set quick spell"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2275
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2281
 msgid "Crafting materials"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2276
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2282
 msgid "Potions and reagents"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2277
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2283
 msgid "Quest items"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2278
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2284
 msgid "New loot"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2306 game/party/Party.cpp:6929
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2312 game/party/Party.cpp:6983
 msgid "Stored with the crafting materials"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2307 game/party/Party.cpp:6928
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2313 game/party/Party.cpp:6982
 msgid "Stored with the potions and reagents"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2308 game/party/Party.cpp:6930
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2314 game/party/Party.cpp:6984 game/party/Party.cpp:7012
 msgid "Stored with the quest items"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2309
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2315
 msgid "Stored with the new loot"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2317
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2323
 msgid "Put the item down first."
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2381
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2387
 msgid "{skill} disabled"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2381
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2387
 msgid "{skill} enabled"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2402
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2408
 msgid "Elementalist rotation disabled"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:2402
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:2408
 msgid "Elementalist rotation enabled"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:3632
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:3638
 msgid "Elementalist rotation"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:3636
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:3642
 msgid "Tab {tab} (Shift+{key})"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:3822
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:3828
 msgid "Select an item"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:3943
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:3949
 msgid "Can't hire adventurer."
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:3971
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:3977
 msgid "To confirm {name} dismissal press the button again..."
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:3983
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:3989
 msgid "{name} dismissed."
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:3987
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:3993
 msgid "Dismissal failed."
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4024
-msgid "Crafting materials sorted"
-msgstr ""
-
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4025
-msgid "Potions and reagents sorted"
-msgstr ""
-
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4026
-msgid "Quest items sorted"
-msgstr ""
-
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4027
-msgid "New loot sorted"
-msgstr ""
-
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4046 game/gameplay/GameplayPartyOverlayInputController.cpp:4057
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4031 game/gameplay/GameplayPartyOverlayInputController.cpp:4059 game/gameplay/GameplayPartyOverlayInputController.cpp:4070
 msgid "Not enough room to sort."
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4047
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4037
+msgid "Crafting materials sorted"
+msgstr ""
+
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4038
+msgid "Potions and reagents sorted"
+msgstr ""
+
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4039
+msgid "Quest items sorted"
+msgstr ""
+
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4040
+msgid "New loot sorted"
+msgstr ""
+
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4060
 msgid "All bags of the party sorted"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4048
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4061
 msgid "All inventories have been sorted"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4049
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4062
 msgid "All of {name}'s bags sorted"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4051
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4064
 msgid "Inventory sorted"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4193 game/gameplay/GameplayPartyOverlayInputController.cpp:4248 game/gameplay/GameplayPartyOverlayInputController.cpp:4346
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4666
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4206 game/gameplay/GameplayPartyOverlayInputController.cpp:4261 game/gameplay/GameplayPartyOverlayInputController.cpp:4359
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4679
 msgid "Can't do that"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4225
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4238
 msgid "Only an implant fits there"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4227
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4240
 msgid "This implant belongs in the {socket} socket"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4228
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4241
 msgid "Learn Implants to open this socket"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4304
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4317
 msgid "Can't equip that item there"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4380
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4393
 msgid "Implants are fitted in the implants view"
 msgstr ""
 
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4410
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4423
 msgid "Can't equip that item"
 msgstr ""
 
@@ -78903,7 +78903,7 @@ msgstr ""
 msgid "You are already resting."
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:1642 game/gameplay/PlayerCommands.cpp:615
+#: game/gameplay/GameplayScreenRuntime.cpp:1642 game/gameplay/PlayerCommands.cpp:624
 msgid "You don't have enough food to rest."
 msgstr ""
 
@@ -78935,32 +78935,32 @@ msgstr ""
 msgid "Choose an answer: the other players are waiting"
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:2286
+#: game/gameplay/GameplayScreenRuntime.cpp:2288
 msgid "Your rest is interrupted."
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:3158
+#: game/gameplay/GameplayScreenRuntime.cpp:3186
 msgid "Turn-based mode is not available in a co-op game."
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:3178
+#: game/gameplay/GameplayScreenRuntime.cpp:3206
 msgid "Cannot leave turn-based mode now."
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:3183
+#: game/gameplay/GameplayScreenRuntime.cpp:3211
 msgid "Realtime mode"
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:3183
+#: game/gameplay/GameplayScreenRuntime.cpp:3211
 msgid "Turn-based mode"
 msgstr ""
 
-#: game/gameplay/GameplayScreenRuntime.cpp:3796
+#: game/gameplay/GameplayScreenRuntime.cpp:3881
 msgid "That character is not active"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:618 assets_dev/engine/ui/gameplay/menu.yml:109 assets_dev/engine/ui/gameplay/save_game.yml:94
-#: game/gameplay/GameplayScreenRuntime.cpp:3936
+#: game/gameplay/GameplayScreenRuntime.cpp:4021
 msgid "Save Game"
 msgstr ""
 
@@ -79541,7 +79541,7 @@ msgid "That item is unavailable."
 msgstr ""
 
 #: engine/Localization.h:58 game/gameplay/HouseServiceRuntime.cpp:1834 game/gameplay/HouseServiceRuntime.cpp:1892
-#: game/gameplay/HouseServiceRuntime.cpp:2441 game/gameplay/HouseServiceRuntime.cpp:2566 game/party/Party.cpp:5350
+#: game/gameplay/HouseServiceRuntime.cpp:2441 game/gameplay/HouseServiceRuntime.cpp:2566 game/party/Party.cpp:5397
 msgid "Not enough gold."
 msgstr ""
 
@@ -79576,9 +79576,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: game/gameplay/HouseServiceRuntime.cpp:2266 game/gameplay/HouseServiceRuntime.cpp:2382 game/gameplay/HouseServiceRuntime.cpp:2507
-#: game/party/Party.cpp:7400 game/party/Party.cpp:7496 game/party/Party.cpp:7590
-#: game/party/Party.cpp:7655 game/party/Party.cpp:7723 game/party/Party.cpp:7819
-#: game/party/Party.cpp:7910 game/party/Party.cpp:7972
+#: game/party/Party.cpp:7471 game/party/Party.cpp:7567 game/party/Party.cpp:7661
+#: game/party/Party.cpp:7726 game/party/Party.cpp:7794 game/party/Party.cpp:7890
+#: game/party/Party.cpp:7981 game/party/Party.cpp:8043
 msgid "No item there."
 msgstr ""
 
@@ -79667,7 +79667,7 @@ msgstr ""
 msgid "You found {gold} gold (followers take {share})!"
 msgstr ""
 
-#: game/gameplay/NpcFollowerRuntime.cpp:423 game/indoor/IndoorWorldRuntime.cpp:17352 game/outdoor/OutdoorWorldRuntime.cpp:18641
+#: game/gameplay/NpcFollowerRuntime.cpp:423 game/indoor/IndoorWorldRuntime.cpp:17381 game/outdoor/OutdoorWorldRuntime.cpp:18672
 msgid "You found {gold} gold!"
 msgstr ""
 
@@ -79684,33 +79684,37 @@ msgstr ""
 msgid "You are burning!"
 msgstr ""
 
-#: game/indoor/IndoorWorldRuntime.cpp:17312 game/outdoor/OutdoorWorldRuntime.cpp:18601
+#: game/indoor/IndoorWorldRuntime.cpp:17341 game/outdoor/OutdoorWorldRuntime.cpp:18632
 msgid "You need Stealing skill."
 msgstr ""
 
-#: game/indoor/IndoorWorldRuntime.cpp:17323 game/outdoor/OutdoorWorldRuntime.cpp:18612
+#: game/indoor/IndoorWorldRuntime.cpp:17352 game/outdoor/OutdoorWorldRuntime.cpp:18643
 msgid "Too far away."
 msgstr ""
 
-#: game/indoor/IndoorWorldRuntime.cpp:17325 game/outdoor/OutdoorWorldRuntime.cpp:18614
+#: game/indoor/IndoorWorldRuntime.cpp:17354 game/outdoor/OutdoorWorldRuntime.cpp:18645
 msgid "Nothing to steal."
 msgstr ""
 
-#: game/indoor/IndoorWorldRuntime.cpp:17327 game/outdoor/OutdoorWorldRuntime.cpp:18616
+#: game/indoor/IndoorWorldRuntime.cpp:17356 game/outdoor/OutdoorWorldRuntime.cpp:18647
 msgid "Caught stealing!"
 msgstr ""
 
-#: game/indoor/IndoorWorldRuntime.cpp:17328 game/outdoor/OutdoorWorldRuntime.cpp:18617
+#: game/indoor/IndoorWorldRuntime.cpp:17357 game/outdoor/OutdoorWorldRuntime.cpp:18648
 msgid "Failed to steal."
 msgstr ""
 
-#: game/indoor/IndoorWorldRuntime.cpp:23745 game/indoor/IndoorWorldRuntime.cpp:24523 game/outdoor/OutdoorWorldRuntime.cpp:17768
-#: game/outdoor/OutdoorWorldRuntime.cpp:22684
+#: game/indoor/IndoorWorldRuntime.cpp:23862 game/indoor/IndoorWorldRuntime.cpp:24640 game/outdoor/OutdoorWorldRuntime.cpp:17799
+#: game/outdoor/OutdoorWorldRuntime.cpp:22807
 msgid "Another player is using this"
 msgstr ""
 
 #: game/items/CraftingRuntime.cpp:293
 msgid "The item is gone"
+msgstr ""
+
+#: game/items/InventoryBags.cpp:426
+msgid "The quest items are the host's world's: they stay where they lie"
 msgstr ""
 
 #: game/items/InventoryItemMixingRuntime.cpp:123
@@ -80058,8 +80062,8 @@ msgstr ""
 #: assets_dev/engine/data_tables/monster_data.txt:587 assets_dev/engine/data_tables/monster_data.txt:74 assets_dev/engine/data_tables/monster_data.txt:77
 #: assets_dev/engine/data_tables/monster_data.txt:78 assets_dev/engine/data_tables/monster_data.txt:79 assets_dev/engine/rulesets/maw/patches/monster_data.txt:18
 #: assets_dev/engine/rulesets/maw/patches/monster_data.txt:236 assets_dev/engine/ui/gameplay/actor_inspect.yml:197 assets_dev/engine/ui/gameplay/character.yml:970
-#: game/mm9/Mm9HirelingHud.cpp:39 game/rules/maw/MawClassRules.cpp:86 game/rules/maw/MawItemRules.cpp:2303
-#: game/rules/maw/MawItemRules.cpp:2741 game/rules/maw/MawItemRules.cpp:401 game/ui/GameplayHudOverlaySupport.cpp:377
+#: game/mm9/Mm9HirelingHud.cpp:39 game/rules/maw/MawClassRules.cpp:86 game/rules/maw/MawItemRules.cpp:2309
+#: game/rules/maw/MawItemRules.cpp:2747 game/rules/maw/MawItemRules.cpp:401 game/ui/GameplayHudOverlaySupport.cpp:377
 #: game/ui/GameplayStatisticsScreen.cpp:62 game/ui/HouseShopLedger.cpp:61
 msgid "Fire"
 msgstr ""
@@ -80131,7 +80135,7 @@ msgid "Mind"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:32 assets_dev/engine/ui/gameplay/actor_inspect.yml:341 assets_dev/engine/ui/gameplay/character.yml:1110
-#: game/mm9/Mm9HirelingHud.cpp:45 game/rules/maw/MawClassRules.cpp:91 game/rules/maw/MawItemRules.cpp:2302
+#: game/mm9/Mm9HirelingHud.cpp:45 game/rules/maw/MawClassRules.cpp:91 game/rules/maw/MawItemRules.cpp:2308
 #: game/rules/maw/MawItemRules.cpp:400 game/ui/GameplayHudOverlaySupport.cpp:384 game/ui/GameplayStatisticsScreen.cpp:63
 #: game/ui/HouseShopLedger.cpp:73
 msgid "Body"
@@ -80185,13 +80189,13 @@ msgstr ""
 msgid "Magic"
 msgstr ""
 
-#: game/outdoor/OutdoorGameView.cpp:722 game/ui/GameplayCraftingBenchRenderer.cpp:58 game/ui/GameplayHudOverlaySupport.cpp:2455
+#: game/outdoor/OutdoorGameView.cpp:722 game/ui/GameplayCraftingBenchRenderer.cpp:58 game/ui/GameplayHudOverlaySupport.cpp:2454
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2633 game/ui/GameplayPartyOverlayRenderer.cpp:6603
 msgid "Not identified"
 msgstr ""
 
 #: game/outdoor/OutdoorGameView.cpp:826 game/outdoor/OutdoorGameView.cpp:841 game/outdoor/OutdoorGameView.cpp:857
-#: game/outdoor/OutdoorGameView.cpp:878 game/outdoor/OutdoorGameView.cpp:881 game/ui/GameplayHudOverlaySupport.cpp:2450
+#: game/outdoor/OutdoorGameView.cpp:878 game/outdoor/OutdoorGameView.cpp:881 game/ui/GameplayHudOverlaySupport.cpp:2449
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2700
 msgid "Broken"
 msgstr ""
@@ -80257,35 +80261,35 @@ msgstr ""
 msgid "{name}'s {implant} evolves to {stage}"
 msgstr ""
 
-#: game/party/Party.cpp:5344 game/party/Party.cpp:5356
+#: game/party/Party.cpp:5391 game/party/Party.cpp:5403
 msgid "No skills can be reset."
 msgstr ""
 
-#: game/party/Party.cpp:5363
+#: game/party/Party.cpp:5410
 msgid "{name}'s skills were reset: {points} skill points."
 msgstr ""
 
-#: game/party/Party.cpp:6939
+#: game/party/Party.cpp:6993
 msgid "Only potions, bottles and reagents go here"
 msgstr ""
 
-#: game/party/Party.cpp:6940
+#: game/party/Party.cpp:6994
 msgid "Only crafting materials go here"
 msgstr ""
 
-#: game/party/Party.cpp:6941
+#: game/party/Party.cpp:6995
 msgid "Only quest items go here"
 msgstr ""
 
-#: game/party/Party.cpp:7040 game/party/Party.cpp:7041 game/party/Party.cpp:7078
+#: game/party/Party.cpp:7111 game/party/Party.cpp:7112 game/party/Party.cpp:7149
 msgid "cannot equip"
 msgstr ""
 
-#: game/party/Party.cpp:7055
+#: game/party/Party.cpp:7126
 msgid "Level {level} required"
 msgstr ""
 
-#: game/party/Party.cpp:8435
+#: game/party/Party.cpp:8506
 msgid "An equipped relic exacts its weekly price"
 msgstr ""
 
@@ -80589,7 +80593,7 @@ msgid "Implants"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:436 game/party/SkillData.cpp:430 game/rules/SoloTalents.cpp:489
-#: game/rules/maw/MawItemRules.cpp:3490 game/ui/GameplayAlchemyBenchView.cpp:398 game/ui/GameplayHudOverlaySupport.cpp:1816
+#: game/rules/maw/MawItemRules.cpp:3496 game/ui/GameplayAlchemyBenchView.cpp:398 game/ui/GameplayHudOverlaySupport.cpp:1815
 #: game/ui/GameplayJournalAuras.cpp:101 game/ui/GameplayJournalTrainers.cpp:63 game/ui/screens/NewGameScreenPartySheet.cpp:83
 #: game/ui/screens/PartyCreationSheet.cpp:18
 msgid "Expert"
@@ -80597,13 +80601,13 @@ msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:435 assets_dev/engine/data_tables/english/class.txt:26 assets_dev/engine/data_tables/monster_data.txt:310
 #: assets_dev/engine/data_tables/npc_topic.txt:815 assets_dev/engine/data_tables/npc_topic.txt:816 game/party/SkillData.cpp:432
-#: game/rules/SoloTalents.cpp:489 game/rules/maw/MawItemRules.cpp:3490 game/ui/GameplayAlchemyBenchView.cpp:400
-#: game/ui/GameplayHudOverlaySupport.cpp:1817 game/ui/GameplayJournalAuras.cpp:102 game/ui/GameplayJournalTrainers.cpp:63
+#: game/rules/SoloTalents.cpp:489 game/rules/maw/MawItemRules.cpp:3496 game/ui/GameplayAlchemyBenchView.cpp:400
+#: game/ui/GameplayHudOverlaySupport.cpp:1816 game/ui/GameplayJournalAuras.cpp:102 game/ui/GameplayJournalTrainers.cpp:63
 #: game/ui/screens/NewGameScreenPartySheet.cpp:84 game/ui/screens/PartyCreationSheet.cpp:19
 msgid "Master"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:228 game/party/SkillData.cpp:434 game/rules/maw/MawItemRules.cpp:3490
+#: assets_dev/engine/data_tables/english/Global.txt:228 game/party/SkillData.cpp:434 game/rules/maw/MawItemRules.cpp:3496
 #: game/ui/GameplayAlchemyBenchView.cpp:402 game/ui/GameplayJournalAuras.cpp:102 game/ui/screens/NewGameScreenPartySheet.cpp:84
 #: game/ui/screens/PartyCreationSheet.cpp:19
 msgid "Grandmaster"
@@ -81303,7 +81307,7 @@ msgstr ""
 msgid "{name} - Elemental stacks"
 msgstr ""
 
-#: game/rules/maw/MawClassRules.cpp:404 game/ui/GameplayHudOverlaySupport.cpp:1341
+#: game/rules/maw/MawClassRules.cpp:404 game/ui/GameplayHudOverlaySupport.cpp:1340
 msgid "{count} stack"
 msgid_plural "{count} stacks"
 msgstr[0] ""
@@ -81699,7 +81703,7 @@ msgstr ""
 msgid "Add a first enchantment"
 msgstr ""
 
-#: game/rules/maw/MawCraftingRules.cpp:339 game/rules/maw/MawItemRules.cpp:2762
+#: game/rules/maw/MawCraftingRules.cpp:339 game/rules/maw/MawItemRules.cpp:2768
 msgid "Item Bonus Power: {power}/{cap}"
 msgstr ""
 
@@ -81727,7 +81731,7 @@ msgstr ""
 msgid "Works on weapons, armour and jewellery only"
 msgstr ""
 
-#: game/rules/maw/MawCraftingRules.cpp:520 game/rules/maw/MawItemRules.cpp:3369
+#: game/rules/maw/MawCraftingRules.cpp:520 game/rules/maw/MawItemRules.cpp:3375
 msgid "Identify the item first"
 msgstr ""
 
@@ -81906,250 +81910,250 @@ msgid ""
 "No, no -- you will still need that item. Come back once the task it is for is done."
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2212
+#: game/rules/maw/MawItemRules.cpp:2218
 msgid "Potion Deleted in Austerity"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2218
+#: game/rules/maw/MawItemRules.cpp:2224
 msgid "{map} Map"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2224
+#: game/rules/maw/MawItemRules.cpp:2230
 msgid "Portal to the rift in {map}"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2245
+#: game/rules/maw/MawItemRules.cpp:2251
 msgid "{rarity} {item}"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2283
+#: game/rules/maw/MawItemRules.cpp:2289
 msgid "Explosive Impact! ({percent} % damage per arrow)"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:46 game/rules/maw/MawItemRules.cpp:2300
+#: assets_dev/engine/data_tables/english/Global.txt:46 game/rules/maw/MawItemRules.cpp:2306
 msgid "Cold"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2301
+#: game/rules/maw/MawItemRules.cpp:2307
 msgid "Electrical"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2307
+#: game/rules/maw/MawItemRules.cpp:2313
 msgid ""
 "Adds {amount} to spell damage and +{intellect} Intellect and personality."
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2313
+#: game/rules/maw/MawItemRules.cpp:2319
 msgid ""
 "Adds {amount} points of Fire damage to Bow attacks and +{might} Might."
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2313
+#: game/rules/maw/MawItemRules.cpp:2319
 msgid ""
 "Adds {amount} points of Fire damage to Melee attacks and +{might} Might."
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2313
+#: game/rules/maw/MawItemRules.cpp:2319
 msgid "Missile"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2319
+#: game/rules/maw/MawItemRules.cpp:2325
 msgid "Adds {amount} points of {kind} damage."
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2378 game/rules/maw/MawItemRules.cpp:2398
+#: game/rules/maw/MawItemRules.cpp:2384 game/rules/maw/MawItemRules.cpp:2404
 msgid "{stat} +{amount}"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2394
+#: game/rules/maw/MawItemRules.cpp:2400
 msgid "{stat} +{percent}%"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2425 game/rules/maw/MawItemRules.cpp:2453
+#: game/rules/maw/MawItemRules.cpp:2431 game/rules/maw/MawItemRules.cpp:2459
 msgid "Map Level: {level}"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2428
+#: game/rules/maw/MawItemRules.cpp:2434
 msgid "+{percent}% craft items drop chances"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2431
+#: game/rules/maw/MawItemRules.cpp:2437
 msgid "+{percent}% item quality"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2433
+#: game/rules/maw/MawItemRules.cpp:2439
 msgid "+{percent}% monster density"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2456 game/ui/GameplayJournalProgress.cpp:57 game/ui/GameplayJournalProgress.cpp:806
+#: game/rules/maw/MawItemRules.cpp:2462 game/ui/GameplayJournalProgress.cpp:57 game/ui/GameplayJournalProgress.cpp:806
 #: game/ui/GameplayMapProgressText.cpp:48
 msgid "Cleared"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2457
+#: game/rules/maw/MawItemRules.cpp:2463
 msgid "Slain {slain} of {counted}"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2459
+#: game/rules/maw/MawItemRules.cpp:2465
 msgid "The rift is open; you have not entered it yet"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2460
+#: game/rules/maw/MawItemRules.cpp:2466
 msgid "Nothing slain yet"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2479 game/ui/GameplayHudOverlaySupport.cpp:1312 game/ui/GameplayHudOverlaySupport.cpp:1449
+#: game/rules/maw/MawItemRules.cpp:2485 game/ui/GameplayHudOverlaySupport.cpp:1311 game/ui/GameplayHudOverlaySupport.cpp:1448
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2749 game/ui/GameplayPartyOverlayRenderer.cpp:2761
 msgid "Power: {power}"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2487
+#: game/rules/maw/MawItemRules.cpp:2493
 msgid "Adds {count} drink"
 msgid_plural "Adds {count} drinks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: game/rules/maw/MawItemRules.cpp:2514
+#: game/rules/maw/MawItemRules.cpp:2520
 msgid "{stat}: Immune"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2544
+#: game/rules/maw/MawItemRules.cpp:2550
 msgid "Slows its target on hit"
 msgstr ""
 
-#: assets_dev/engine/data_tables/special_item_enchants.txt:20 game/rules/maw/MawItemRules.cpp:2544
+#: assets_dev/engine/data_tables/special_item_enchants.txt:20 game/rules/maw/MawItemRules.cpp:2550
 msgid "Vampiric"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2551
+#: game/rules/maw/MawItemRules.cpp:2557
 msgid "Adds {minimum}-{maximum} {kind} damage to every hit"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2551
+#: game/rules/maw/MawItemRules.cpp:2557
 msgid "Adds {minimum}-{maximum} {kind} damage to every hit, slows"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2558
+#: game/rules/maw/MawItemRules.cpp:2564
 msgid "{kind} damage on hit"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2558
+#: game/rules/maw/MawItemRules.cpp:2564
 msgid "{kind} damage on hit, slows"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2568
+#: game/rules/maw/MawItemRules.cpp:2574
 msgid "x{factor} damage vs {kind}"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2575
+#: game/rules/maw/MawItemRules.cpp:2581
 msgid "+50% skill in {skill}"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2587
+#: game/rules/maw/MawItemRules.cpp:2593
 msgid "Regenerates Hit Points"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2592
+#: game/rules/maw/MawItemRules.cpp:2598
 msgid "Regenerates Spell Points"
 msgstr ""
 
-#: assets_dev/engine/data_tables/special_item_enchants.txt:63 game/rules/maw/MawItemRules.cpp:2597
+#: assets_dev/engine/data_tables/special_item_enchants.txt:63 game/rules/maw/MawItemRules.cpp:2603
 msgid "Swift"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2610
+#: game/rules/maw/MawItemRules.cpp:2616
 msgid "Artifact level: {level}"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2628
+#: game/rules/maw/MawItemRules.cpp:2634
 msgid "Quality bonus: +{percent}%"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2678
+#: game/rules/maw/MawItemRules.cpp:2684
 msgid "{stat} +X"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2706
+#: game/rules/maw/MawItemRules.cpp:2712
 msgid "Current bonus Damage: {percent}%"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2712
+#: game/rules/maw/MawItemRules.cpp:2718
 msgid "Current Reduction: {percent}%"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2719
+#: game/rules/maw/MawItemRules.cpp:2725
 msgid "Grows with its wearer up to level {level}"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2732
+#: game/rules/maw/MawItemRules.cpp:2738
 msgid "Attack speed: {speed}"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2741
+#: game/rules/maw/MawItemRules.cpp:2747
 msgid "Flame"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/spells.txt:12 assets_dev/engine/data_tables/items.txt:1114 assets_dev/engine/data_tables/items.txt:1214
 #: assets_dev/engine/data_tables/items.txt:1814 assets_dev/engine/data_tables/items.txt:1916 assets_dev/engine/data_tables/items.txt:312
-#: assets_dev/engine/data_tables/items.txt:412 assets_dev/engine/data_tables/spells.txt:11 game/rules/maw/MawItemRules.cpp:2741
+#: assets_dev/engine/data_tables/items.txt:412 assets_dev/engine/data_tables/spells.txt:11 game/rules/maw/MawItemRules.cpp:2747
 msgid "Inferno"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2744
+#: game/rules/maw/MawItemRules.cpp:2750
 msgid "{aura} Aura: adds {damage} Fire Damage to any attack"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2751
+#: game/rules/maw/MawItemRules.cpp:2757
 msgid "Vampiric Aura: damage done will restore player HP."
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2755
+#: game/rules/maw/MawItemRules.cpp:2761
 msgid "Item level: {level}"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2764
+#: game/rules/maw/MawItemRules.cpp:2770
 msgid "Item Bonus Power: {power}"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:2773
+#: game/rules/maw/MawItemRules.cpp:2779
 msgid "Level required: {level}"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:3058
+#: game/rules/maw/MawItemRules.cpp:3064
 msgid "The rift it led to is gone."
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:3081
+#: game/rules/maw/MawItemRules.cpp:3087
 msgid ""
 "The portal does not know the way back: leave the rift by its own way out."
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:3107
+#: game/rules/maw/MawItemRules.cpp:3113
 msgid ""
 "The rift in {map} is still open. Clear it, or ask the one who gave you its map to close it."
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:3363
+#: game/rules/maw/MawItemRules.cpp:3369
 msgid "Not enough disarm skill"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:3470
+#: game/rules/maw/MawItemRules.cpp:3476
 msgid "{name}: {change}%"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:452 game/rules/maw/MawItemRules.cpp:3473
+#: assets_dev/engine/data_tables/english/Global.txt:452 game/rules/maw/MawItemRules.cpp:3479
 msgid "Power"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:3474 game/rules/maw/MawSkillRules.cpp:1910 game/rules/maw/MawSkillRules.cpp:932
+#: game/rules/maw/MawItemRules.cpp:3480 game/rules/maw/MawSkillRules.cpp:1910 game/rules/maw/MawSkillRules.cpp:932
 msgid "Vitality"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:3489
+#: game/rules/maw/MawItemRules.cpp:3495
 msgid "Novice"
 msgstr ""
 
-#: game/rules/maw/MawItemRules.cpp:3493
+#: game/rules/maw/MawItemRules.cpp:3499
 msgid "You need at least {mastery} skill in {school} Magic to open the book"
 msgstr ""
 
@@ -82425,54 +82429,54 @@ msgstr ""
 msgid "Madness is not a place for cowards"
 msgstr ""
 
-#: game/rules/maw/MawMonsterRules.cpp:2500
+#: game/rules/maw/MawMonsterRules.cpp:2501
 msgid "There is no unfinished rift of mine for you to repeat."
 msgstr ""
 
-#: game/rules/maw/MawMonsterRules.cpp:2508
+#: game/rules/maw/MawMonsterRules.cpp:2509
 msgid ""
 "The rift is not open: use the map I gave you. Should you slay {percent}% of its creatures and find no way to finish, I can close the rift and give you its map again."
 msgstr ""
 
-#: game/rules/maw/MawMonsterRules.cpp:2533
+#: game/rules/maw/MawMonsterRules.cpp:2534
 msgid ""
 "You have slain {slain} of the {counted} creatures in the rift in {map}. Slay {needed} of them, {percent}%, and I can close the rift and give you its map again."
 msgstr ""
 
-#: game/rules/maw/MawMonsterRules.cpp:2541
+#: game/rules/maw/MawMonsterRules.cpp:2542
 msgid "I cannot close a rift you stand in. Leave it, then ask me again."
 msgstr ""
 
-#: game/rules/maw/MawMonsterRules.cpp:2548
+#: game/rules/maw/MawMonsterRules.cpp:2549
 msgid ""
 "You opened the rift in {map} and never set foot in it. I can close it and give you its map again. Type \"yes\" to have it so."
 msgstr ""
 
-#: game/rules/maw/MawMonsterRules.cpp:2551
+#: game/rules/maw/MawMonsterRules.cpp:2552
 msgid ""
 "You have slain {slain} of the {counted} creatures in the rift in {map}. I can close this rift unfinished and give you its map again: what you slew and left there is lost. Type \"yes\" to have it so."
 msgstr ""
 
-#: game/rules/maw/MawMonsterRules.cpp:2568 game/rules/maw/MawMonsterRules.cpp:2697
+#: game/rules/maw/MawMonsterRules.cpp:2569 game/rules/maw/MawMonsterRules.cpp:2698
 msgid "Your packs are too full to take the map."
 msgstr ""
 
-#: game/rules/maw/MawMonsterRules.cpp:2575
+#: game/rules/maw/MawMonsterRules.cpp:2576
 msgid ""
 "The rift in {map} is closed. Take this map: it opens {target} anew (Map Level {level})."
 msgstr ""
 
-#: game/rules/maw/MawMonsterRules.cpp:2633
+#: game/rules/maw/MawMonsterRules.cpp:2634
 msgid ""
 "The rift leads nowhere but back: use the Dimensional Portal or Town Portal."
 msgstr ""
 
-#: game/rules/maw/MawMonsterRules.cpp:2644
+#: game/rules/maw/MawMonsterRules.cpp:2645
 msgid ""
 "No road leads out of a rift: use the Dimensional Portal or Town Portal."
 msgstr ""
 
-#: game/rules/maw/MawMonsterRules.cpp:2649
+#: game/rules/maw/MawMonsterRules.cpp:2650
 msgid "Lloyd's Beacon finds no hold in a rift."
 msgstr ""
 
@@ -84715,37 +84719,37 @@ msgstr ""
 msgid "Chest"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1082
+#: game/ui/GameplayHudOverlaySupport.cpp:1081
 msgid ""
 "Blaster weapons provide an accurate ranged attack. With scaling damage enabled, only Grandmaster rank adds damage per skill point."
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/skill_des.txt:9 game/ui/GameplayHudOverlaySupport.cpp:1084
+#: assets_dev/engine/data_tables/english/skill_des.txt:9 game/ui/GameplayHudOverlaySupport.cpp:1083
 msgid "Skill added to Attack Bonus (double effect)"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/skill_des.txt:9 game/ui/GameplayHudOverlaySupport.cpp:1085
+#: assets_dev/engine/data_tables/english/skill_des.txt:9 game/ui/GameplayHudOverlaySupport.cpp:1084
 msgid "Skill added to Attack Bonus (triple effect)"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1087
+#: game/ui/GameplayHudOverlaySupport.cpp:1086
 msgid ""
 "Skill added to Attack Bonus (quintuple effect); +1 damage per skill point"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1107
+#: game/ui/GameplayHudOverlaySupport.cpp:1106
 msgid "Normal: {effect}"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1115
+#: game/ui/GameplayHudOverlaySupport.cpp:1114
 msgid "Expert: {effect}"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1123
+#: game/ui/GameplayHudOverlaySupport.cpp:1122
 msgid "Master: {effect}"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1131
+#: game/ui/GameplayHudOverlaySupport.cpp:1130
 msgid "Grandmaster: {effect}"
 msgstr ""
 
@@ -84757,7 +84761,7 @@ msgstr ""
 msgid "{count} x {damage}"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1212 game/ui/GameplayHudOverlaySupport.cpp:1414
+#: game/ui/GameplayHudOverlaySupport.cpp:1211 game/ui/GameplayHudOverlaySupport.cpp:1413
 msgid "{buff} - {duration}"
 msgstr ""
 
@@ -84769,7 +84773,7 @@ msgstr ""
 msgid "Damage: {damage}, average {average}"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1347
+#: game/ui/GameplayHudOverlaySupport.cpp:1346
 msgid "Protecting: {time}"
 msgstr ""
 
@@ -84777,31 +84781,31 @@ msgstr ""
 msgid "Critical hit: {chance} % chance, x{multiplier} damage"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1352
+#: game/ui/GameplayHudOverlaySupport.cpp:1351
 msgid "Cooldown: {time}"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1357
+#: game/ui/GameplayHudOverlaySupport.cpp:1356
 msgid "Ready"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1382 game/ui/GameplaySoloTalentsPage.cpp:420
+#: game/ui/GameplayHudOverlaySupport.cpp:1381 game/ui/GameplaySoloTalentsPage.cpp:420
 msgid "Active · cooldown {seconds} s"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1384 game/ui/GameplaySoloTalentsPage.cpp:422
+#: game/ui/GameplayHudOverlaySupport.cpp:1383 game/ui/GameplaySoloTalentsPage.cpp:422
 msgid "Passive"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1386 game/ui/GameplaySoloTalentsPage.cpp:427
+#: game/ui/GameplayHudOverlaySupport.cpp:1385 game/ui/GameplaySoloTalentsPage.cpp:427
 msgid "Now (rank {rank}): {effect}"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1388 game/ui/GameplaySoloTalentsPage.cpp:433
+#: game/ui/GameplayHudOverlaySupport.cpp:1387 game/ui/GameplaySoloTalentsPage.cpp:433
 msgid "Next (rank {rank}): {effect}"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1406
+#: game/ui/GameplayHudOverlaySupport.cpp:1405
 msgid "Active Party Buffs"
 msgstr ""
 
@@ -84809,31 +84813,31 @@ msgstr ""
 msgid "Spells deal {percent} % of their damage here."
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1422
+#: game/ui/GameplayHudOverlaySupport.cpp:1421
 msgid "No active buffs"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1426
+#: game/ui/GameplayHudOverlaySupport.cpp:1425
 msgid "Click: open the aura panel"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1543
+#: game/ui/GameplayHudOverlaySupport.cpp:1542
 msgid "Member"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1548
+#: game/ui/GameplayHudOverlaySupport.cpp:1547
 msgid "{name} the {class}"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1563 game/ui/GameplayHudOverlaySupport.cpp:1568
+#: game/ui/GameplayHudOverlaySupport.cpp:1562 game/ui/GameplayHudOverlaySupport.cpp:1567
 msgid "({points} held)"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1810
+#: game/ui/GameplayHudOverlaySupport.cpp:1809
 msgid "{mastery}: {text}"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:1818 game/ui/GameplayJournalTrainers.cpp:64
+#: game/ui/GameplayHudOverlaySupport.cpp:1817 game/ui/GameplayJournalTrainers.cpp:64
 msgid "Grand Master"
 msgstr ""
 
@@ -84841,7 +84845,7 @@ msgstr ""
 msgid "Recovery time: N/A"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:2592 game/ui/GameplayPartyOverlayRenderer.cpp:11521
+#: game/ui/GameplayHudOverlaySupport.cpp:2591 game/ui/GameplayPartyOverlayRenderer.cpp:11521
 msgid "Rotation"
 msgstr ""
 

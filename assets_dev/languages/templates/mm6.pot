@@ -551,11 +551,11 @@ msgstr ""
 msgid "You find nothing."
 msgstr ""
 
-#: assets_dev/worlds/mm6/events/maps/6d13.lua:191 assets_dev/worlds/mm6/events/maps/6d13.lua:221 assets_dev/worlds/mm6/events/maps/6d13_mmmerge.lua:29
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:191 assets_dev/worlds/mm6/events/maps/6d13.lua:221 assets_dev/worlds/mm6/events/maps/6d13_mmmerge.lua:30
 msgid "Evil Altar"
 msgstr ""
 
-#: assets_dev/worlds/mm6/events/maps/6d13.lua:206 assets_dev/worlds/mm6/events/maps/6d13_mmmerge.lua:19
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:206 assets_dev/worlds/mm6/events/maps/6d13_mmmerge.lua:20
 msgid "+5 Personality permanent to Druids and Clerics."
 msgstr ""
 
@@ -1101,7 +1101,7 @@ msgid ""
 "\"Etched into the tree a message reads:                                                                                                                                                                                                                              The forth is eight from the end, Archibald really is your friend!\""
 msgstr ""
 
-#: assets_dev/worlds/mm6/events/maps/cd1.lua:286 assets_dev/worlds/mm6/events/maps/cd1.lua:295 assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:6
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:286 assets_dev/worlds/mm6/events/maps/cd1.lua:295 assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:8
 msgid "Wrong!"
 msgstr ""
 
@@ -1109,27 +1109,27 @@ msgstr ""
 msgid "\"Who told you!  Alright, you may pass!\""
 msgstr ""
 
-#: assets_dev/worlds/mm6/events/maps/cd1.lua:300 assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:12
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:300 assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:14
 msgid "Ok!"
 msgstr ""
 
 #: assets_dev/worlds/mm6/events/maps/cd1.lua:312 assets_dev/worlds/mm6/events/maps/cd1.lua:319 assets_dev/worlds/mm6/events/maps/cd1.lua:323
-#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:24
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:26
 msgid "Restricted area - Keep out."
 msgstr ""
 
 #: assets_dev/worlds/mm6/events/maps/cd1.lua:313 assets_dev/worlds/mm6/events/maps/cd1.lua:320 assets_dev/worlds/mm6/events/maps/cd1.lua:324
-#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:25
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:27
 msgid "JBARD"
 msgstr ""
 
 #: assets_dev/worlds/mm6/events/maps/cd1.lua:313 assets_dev/worlds/mm6/events/maps/cd1.lua:320 assets_dev/worlds/mm6/events/maps/cd1.lua:324
-#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:25
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:27
 msgid "What's the password?"
 msgstr ""
 
 #: assets_dev/worlds/mm6/events/maps/cd1.lua:313 assets_dev/worlds/mm6/events/maps/cd1.lua:320 assets_dev/worlds/mm6/events/maps/cd1.lua:324
-#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:25
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:27
 msgid "jbard"
 msgstr ""
 
