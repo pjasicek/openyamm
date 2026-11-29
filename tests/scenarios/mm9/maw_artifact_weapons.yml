@@ -1,0 +1,68 @@
+# MM9's artifact and relic weapons under MAW. MAW takes a weapon's damage from its own rows (a base item or an
+# artifact, rulesets/maw/worlds/mm9/item_bases.yml), never from the item's printed dice. MM9's ordinary weapons had
+# base rows; its 24 artifact and relic weapons, four set weapons and the Wooden Sword had none, so under MAW a blow
+# with Black's Heart did 1 point and Everstrike loosed no arrow (Discord, 2026-11-27: "the Dagger doesn't do any damage
+# and the Bow doesn't fire at all"; reported as a co-op fault, it is the same in a game of one). Under Standard both
+# always worked.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/maw_artifact_weapons.yml --scenario-no-color
+id: mm9.maw_artifact_weapons
+title: "MM9 under MAW: Black's Heart hits harder than a plain dagger and Everstrike looses arrows"
+world: mm9
+mode: faithful
+tags: [mm9, maw, items, regression]
+steps:
+  # Standard, the control: the artifact dagger hits harder than the Elite Dagger, and the bow shoots.
+  - new_game_flow:
+      start_map: sturmford.blv
+      party:
+        gold: 100
+        food: 20
+        members:
+          - {name: Ragnar, class: Knight, level: 40, portrait_id: 77, race_id: 0,
+             skills: [{name: Dagger, level: 10, mastery: 2}, {name: Bow, level: 10, mastery: 2}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {all: true, amount: 1000000}
+  - spawn_actor: {monster_id: 9150, near_party: true}
+  - grant_item: {item_id: 10029, equip: main_hand}
+  - party_attack: {actor_index: last, member_index: 0, count: 80, record: plain_dagger, report: true}
+  - grant_item: {item_id: 10180, equip: main_hand}
+  - party_attack: {actor_index: last, member_index: 0, count: 80, ratio_to: plain_dagger, damage_ratio: [2, 100],
+                   report: true}
+  - damage_actor: {all: true, amount: 1000000}
+  - spawn_actor: {monster_id: 9150, x: 8711, y: -17581, z: 246}
+  - advance_runtime: {seconds: 0.5}
+  - grant_item: {item_id: 10184, equip: bow}
+  - press_action: {action: attack}
+  - assert:
+      projectiles: {source: party, min_count: 1}
+
+  # MAW: the same two checks.
+  - new_game_flow:
+      start_map: sturmford.blv
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 100
+        food: 20
+        members:
+          - {name: Ragnar, class: Knight, level: 40, portrait_id: 77, race_id: 0,
+             skills: [{name: Dagger, level: 10, mastery: 2}, {name: Bow, level: 10, mastery: 2}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - damage_actor: {all: true, amount: 1000000}
+  - spawn_actor: {monster_id: 9150, near_party: true}
+  - grant_item: {item_id: 10029, equip: main_hand}
+  - party_attack: {actor_index: last, member_index: 0, count: 80, record: maw_plain_dagger, report: true}
+  # A new game's party level is low: the artifact is MAW's top-rung dagger at that level, a tenth stronger.
+  - grant_item: {item_id: 10180, equip: main_hand}
+  - party_attack: {actor_index: last, member_index: 0, count: 80, ratio_to: maw_plain_dagger, damage_ratio: [1.25, 100],
+                   report: true}
+  # It grows with the party's level, as MAW's own artifacts do (the plain dagger keeps its item power).
+  - console: {line: "ruleset banks 0 0 0 40"}
+  - party_attack: {actor_index: last, member_index: 0, count: 80, ratio_to: maw_plain_dagger, damage_ratio: [1.7, 1000],
+                   report: true}
+  - damage_actor: {all: true, amount: 1000000}
+  - spawn_actor: {monster_id: 9150, x: 8711, y: -17581, z: 246}
+  - advance_runtime: {seconds: 0.5}
+  - grant_item: {item_id: 10184, equip: bow}
+  - press_action: {action: attack}
+  - assert:
+      projectiles: {source: party, min_count: 1}

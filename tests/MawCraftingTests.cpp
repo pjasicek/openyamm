@@ -242,6 +242,61 @@ TEST_CASE("a world's MAW artifacts load with its bases: never in MAW's drop list
     CHECK(xith->sides == doctest::Approx(rifle->sides * 1.2));
 }
 
+TEST_CASE("MM9's artifact, relic and set weapons have MAW damage and keep their own effects")
+{
+    // Discord, 2026-11-27: under MAW Black's Heart hit for 1 and Everstrike loosed no arrow. MAW takes a weapon's
+    // damage from a base or an artifact row only, and MM9's artifact, relic and set weapons had neither
+    // (tools/maw/mm9_balance.py now fails when an MM9 weapon has no row).
+    MawRules rules(RulesetOptions{}, MawMapLevels{}, itemDataWithWorldBases());
+    rules.state().continentLevels[0] = 110;
+    const MawItemData &data = rules.itemData();
+    constexpr uint32_t Foulfang = 508;
+    constexpr uint32_t BlacksHeart = 10180;
+    constexpr uint32_t Everstrike = 10184;
+    constexpr uint32_t ExcalaBanna = 10176;
+    constexpr uint32_t PrizeGladius = 10219;
+    constexpr uint32_t WoodenSword = 10362;
+    // A weapon's MAW damage is looked up by its id alone.
+    const auto damageOf = [&rules](uint32_t itemId, int wearerLevel)
+    {
+        ItemDefinition definition = {};
+        definition.itemId = itemId;
+        return rules.itemRules().weaponDamage(definition, {}, wearerLevel);
+    };
+
+    for (const uint32_t itemId : {BlacksHeart, Everstrike, ExcalaBanna, PrizeGladius})
+    {
+        CAPTURE(itemId);
+        REQUIRE(data.artifact(itemId) != nullptr);
+        CHECK_EQ(data.artifact(itemId)->dropWeight, 0);
+        CHECK(data.artifact(itemId)->ownEffects);
+        CHECK(damageOf(itemId, 110).has_value());
+    }
+
+    // MAW's own artifacts follow their budget.
+    REQUIRE(data.artifact(Foulfang) != nullptr);
+    CHECK_FALSE(data.artifact(Foulfang)->ownEffects);
+
+    // An artifact is MAW's top-rung one-handed weapon at the party's level and a tenth more, a relic 15 % more; a set
+    // weapon stands lower on the ladder.
+    const std::optional<MawWeaponDamage> foulfang = damageOf(Foulfang, 110);
+    const std::optional<MawWeaponDamage> heart = damageOf(BlacksHeart, 110);
+    const std::optional<MawWeaponDamage> banna = damageOf(ExcalaBanna, 110);
+    const std::optional<MawWeaponDamage> gladius = damageOf(PrizeGladius, 110);
+    REQUIRE(foulfang);
+    REQUIRE(heart);
+    REQUIRE(banna);
+    REQUIRE(gladius);
+    CHECK_EQ(heart->diceCount, 5);
+    CHECK(heart->bonus == doctest::Approx(foulfang->bonus * 1.1));
+    CHECK(banna->bonus == doctest::Approx(foulfang->bonus * 1.15));
+    CHECK(gladius->bonus < heart->bonus);
+
+    // The Bootcamp's Wooden Sword is a plain base item.
+    REQUIRE(data.baseItem(WoodenSword) != nullptr);
+    CHECK(damageOf(WoodenSword, 1).has_value());
+}
+
 TEST_CASE("the Emerald of Power stays on the map's world and never steps down (DECISIONS H-100)")
 {
     const ItemTable &items = itemTableWithWorldItems();

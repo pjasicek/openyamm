@@ -1910,25 +1910,31 @@ void MawItemRules::applyItemEffects(
         const CharacterStatBonuses statsBefore = bonuses.magicalBonuses;
         const std::unordered_map<std::string, int> skillsBefore = bonuses.itemSkillBonuses;
         applyStandardItemEffects(itemDefinition, runtimeState, pStandardTable, pSpecialTable, bonuses);
-        // MAW's buffs for these artifacts (artifactBuffs, zzzMaw_Artifacts.lua:735-749): Excalibur's Bless adds 3 attack,
-        // not Standard's skill-scaled amount; Galahad's and Pellinore's Stoneskin 20 armour.
-        constexpr uint32_t Excalibur = 2023;
-        constexpr uint32_t Galahad = 2026;
-        constexpr uint32_t Pellinore = 2027;
-        const int attackCap = itemDefinition.itemId == Excalibur ? 3 : std::numeric_limits<int>::max();
-        const int meleeAttack =
-            statsBefore.meleeAttack + std::min(bonuses.magicalBonuses.meleeAttack - statsBefore.meleeAttack, attackCap);
-        const int rangedAttack = statsBefore.rangedAttack
-            + std::min(bonuses.magicalBonuses.rangedAttack - statsBefore.rangedAttack, attackCap);
-        const int meleeDamage = bonuses.magicalBonuses.meleeDamage;
-        const int rangedDamage = bonuses.magicalBonuses.rangedDamage;
-        bonuses.magicalBonuses = statsBefore;
-        bonuses.magicalBonuses.meleeAttack = meleeAttack;
-        bonuses.magicalBonuses.rangedAttack = rangedAttack;
-        bonuses.magicalBonuses.meleeDamage = meleeDamage;
-        bonuses.magicalBonuses.rangedDamage = rangedDamage;
-        bonuses.magicalBonuses.armorClass += itemDefinition.itemId == Galahad || itemDefinition.itemId == Pellinore ? 20 : 0;
-        bonuses.itemSkillBonuses = skillsBefore;
+
+        // A world's artifact with its own effects (MM9's: MawArtifact::ownEffects) keeps what its item gives whole.
+        if (!pArtifact->ownEffects)
+        {
+            // MAW's buffs for these artifacts (artifactBuffs, zzzMaw_Artifacts.lua:735-749): Excalibur's Bless adds 3
+            // attack, not Standard's skill-scaled amount; Galahad's and Pellinore's Stoneskin 20 armour.
+            constexpr uint32_t Excalibur = 2023;
+            constexpr uint32_t Galahad = 2026;
+            constexpr uint32_t Pellinore = 2027;
+            const int attackCap = itemDefinition.itemId == Excalibur ? 3 : std::numeric_limits<int>::max();
+            const int meleeAttack = statsBefore.meleeAttack
+                + std::min(bonuses.magicalBonuses.meleeAttack - statsBefore.meleeAttack, attackCap);
+            const int rangedAttack = statsBefore.rangedAttack
+                + std::min(bonuses.magicalBonuses.rangedAttack - statsBefore.rangedAttack, attackCap);
+            const int meleeDamage = bonuses.magicalBonuses.meleeDamage;
+            const int rangedDamage = bonuses.magicalBonuses.rangedDamage;
+            bonuses.magicalBonuses = statsBefore;
+            bonuses.magicalBonuses.meleeAttack = meleeAttack;
+            bonuses.magicalBonuses.rangedAttack = rangedAttack;
+            bonuses.magicalBonuses.meleeDamage = meleeDamage;
+            bonuses.magicalBonuses.rangedDamage = rangedDamage;
+            bonuses.magicalBonuses.armorClass +=
+                itemDefinition.itemId == Galahad || itemDefinition.itemId == Pellinore ? 20 : 0;
+            bonuses.itemSkillBonuses = skillsBefore;
+        }
 
         const MawArtifactBonuses budget = artifactBonuses(*pArtifact, itemDefinition, runtimeState.rulesetFields);
 
@@ -3498,8 +3504,10 @@ std::optional<std::string> MawItemRules::itemDescription(const InventoryItem &it
     }
 
     // An artifact's description without MMMerge's "(Special Powers: ...)" numbers and leading "(...)" summary, which
-    // MAW's popup replaces with its own lines (Tooltip.lua:495-534, audit FITM-2-5).
-    if (pItemTable != nullptr && m_rules.itemData().artifact(item.objectDescriptionId) != nullptr)
+    // MAW's popup replaces with its own lines (Tooltip.lua:495-534, audit FITM-2-5). An artifact with its own effects
+    // has no such lines: its "(Effects: ...)" note stays.
+    if (const MawArtifact *pArtifact = m_rules.itemData().artifact(item.objectDescriptionId);
+        pItemTable != nullptr && pArtifact != nullptr && !pArtifact->ownEffects)
     {
         if (const ItemDefinition *pDefinition = pItemTable->get(item.objectDescriptionId))
         {

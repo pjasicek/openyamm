@@ -21,11 +21,12 @@
 #                    toward the map's clearing, besides the file-wide list below
 # Bands and their derivation: devdocs/maw/mm9_drafts/map_levels_draft.yml (levels each band gives, free/horizontal).
 
-version: 3
+version: 4
 changelog:
   - {version: 1, date: 2026-11-09, note: "first bands: MM9's acts on MAW's MM7 stages; arena as MAW's; Frosgard City's battle; natives of six maps; density; Thjorad Mine x3; regions ~90 monsters, Ta'Sar, Honks, arrivals"}
   - {version: 2, date: 2026-11-09, note: "the rebuild grows Thjorad Mine 1.4x and the Tomb 2x for every game; Thjorad Mine's MAW density 3.0 -> 2.1 on top (still ~3x MM9's)"}
   - {version: 3, date: 2026-11-23, note: "Bootcamp and the Isle of Ashes are ranged-free: from Hell up their melee monsters gain no ranged attack, as on MAW's six starting maps"}
+  - {version: 4, date: 2026-11-28, note: "MM9's 24 artifact and relic weapons, four set weapons and the Wooden Sword get MAW damage (they had no row: Black's Heart hit for 1, Everstrike loosed no arrow); artifacts and relics a top-rung weapon at the party's level, set weapons a mid one, their own effects kept"}
 
 # The sea's creatures guard the water: a party may leave them (the user, 2026-11-09).
 completion_exclude: ["MM9 Sea Monster", "MM9 Jellyspore"]
@@ -209,7 +210,15 @@ maps:
 # or armour) does `best` times the damage or armour of its MAW peers, `best_at_top_quality` at quality 5 (the user:
 # some MM9 items 10-15 % ahead, an incentive, not over the top). overrides: item id -> {rung, dice, two_handed, ac,
 # reference_ac, strength}.
+# MAW takes a weapon's damage only from a base or an artifact row, and a placed item has power 0 for ever, so MM9's
+# weapons that are no ordinary equipment get MAW artifact rows (never in MAW's drop list, the item's own effects
+# kept): artifact_weapons for the artifacts and relics (a weapon of that rung at the party's level; relics a step
+# above for their drawbacks), set_weapons for the four set weapons (a mid-ladder weapon at any level). extra_bases:
+# item id -> rung, a plain base (the Bootcamp's Wooden Sword). A weapon with no row at all is an error.
 items:
   rung_by_quality: {1: 1, 2: 2.25, 3: 3.5, 4: 4.75, 5: 6}
   strength: {best: 1.10, best_at_top_quality: 1.15}
   overrides: {}
+  artifact_weapons: {rung: 6, strength: {Artifact: 1.10, Relic: 1.15}}
+  set_weapons: {rung: 3.5, strength: 1}
+  extra_bases: {10362: 1}

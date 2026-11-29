@@ -167,7 +167,8 @@ This also fixes MM6-MM8 MAW games with MM9 installed, where MM9's gear drops pla
 
 **Artifacts and relics**: they keep MM9's fixed effects; quest-placed ones stay where they are. MM9's black chests'
 level-7 slots already roll as MAW's boss drops under MAW (the user: fine; no guaranteed artifacts). Set pieces and
-Bootcamp's gear get no base, as MM6-MM8's unique items.
+Bootcamp's gear get no base, as MM6-MM8's unique items; their weapons, and the artifacts' and relics', get MAW damage
+through artifact rows since 2026-11-28 (section 7, "MM9's artifact, relic and set weapons").
 
 Also needed: `mawShownRarity` finds rarity by MM6-MM8 id ranges (`MawItemRules.cpp:77`) and must use the base
 instead; `adjustShopStock` knows shops by MM6-MM8 house types, so MM9's spellbook shops get crafting gems and its
@@ -215,6 +216,24 @@ Proposal:
 - No guaranteed artifacts from black chests under MAW; quest-placed items stay.
 - Density grows deterministically, not by rolled duplicates (section 4).
 - Drowning stays MM9's 1/6 of maximum HP a tick; falls follow the generic rules.
+- **MM9's artifact, relic and set weapons** (decided by a design decider session, 2026-11-28; the user may overrule).
+  The rule above ("set pieces and Bootcamp's gear get no base") left 29 MM9 weapons without MAW damage: Black's Heart
+  hit for 1 and Everstrike loosed no arrow (Discord, 2026-11-27; `tests/scenarios/mm9/maw_artifact_weapons.yml`). MAW
+  takes a weapon's damage only from a base or an artifact row, and a placed item keeps power 0, so:
+  - The 24 artifacts and relics (10175-10199) are world artifact rows in `worlds/mm9/item_bases.yml`: `drop: 0`,
+    `base: weapon`, rung 6, the item's dice, two-handed when MM9's equip kind is `Weapon2`, strength 1.10 (Artifact) or
+    1.15 (Relic, for their drawbacks). Throwing weapons need nothing more.
+  - They keep MM9's fixed effects (`own_effects: true`, `MawArtifact::ownEffects`: the equip path keeps the item's
+    stats, resistances and skills, and the description keeps its "(Effects: ...)" note). Their damage follows the
+    party's level; their flat bonuses do not, so late in the game they fall behind MAW's own artifacts.
+  - The set weapons 10219, 10224, 10229 and 10234 are artifact rows at rung 3.5, strength 1, `own_effects: true`: a
+    mid-ladder weapon at any level, set bonuses unchanged.
+  - The Wooden Sword (10362) gets the base `[1, 1, 0, 0, 0, 1]`.
+  - Written by `mm9_balance.py` from `balance.yml` (`items.artifact_weapons`, `items.set_weapons`,
+    `items.extra_bases`); the tool fails when an MM9 weapon has no row.
+
+  Open for the user: level-scaled budgets for MM9's artifacts later (as Hesper's have), so that they stay level with
+  MAW's own past about level 100; the set weapons' popup says "Artifact level", as every artifact row's does.
 
 - **Natives**: the map table's encounter pictures do not always match what MM9's scenes place (Inventa Storca lists
   Zombies and has none, its liches unlisted), so `balance.yml` names a map's natives where they differ (six maps), and

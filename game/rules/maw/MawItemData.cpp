@@ -110,6 +110,7 @@ bool MawItemData::loadArtifacts(const YAML::Node &artifacts, bool worldArtifacts
         artifact.spellBonus = node["spell_bonus"].as<std::vector<std::string>>(std::vector<std::string>{});
         artifact.attackDelayMultiplier = node["attack_delay"].as<double>(1);
         artifact.strength = node["strength"].as<double>(1);
+        artifact.ownEffects = node["own_effects"].as<bool>(false);
 
         if (artifact.strength < 1 || artifact.strength > 1.25)
         {

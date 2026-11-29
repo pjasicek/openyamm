@@ -54,6 +54,10 @@ struct MawArtifact
     // A world's artifact a step stronger than MM6-MM8's (as MawBaseItem::strength, 1-1.25): its weapon damage and
     // armour.
     double strength = 1;
+    // A world's artifact that keeps its own item's effects whole (`own_effects: true`: MM9's artifact, relic and set
+    // weapons, whose row only gives the weapon its damage at the party's level): the stats, resistances and skills its
+    // item gives are not replaced by a budget, and its description keeps its "(Effects: ...)" note.
+    bool ownEffects = false;
 };
 
 // A base item MAW rolls (the enchantable equipment of the three games): its rung in its family (1-6), the weapon dice
@@ -76,7 +80,7 @@ public:
     bool loadFromYaml(const std::string &text, std::string &errorMessage);
     // A world's base items (rulesets/maw/worlds/<world>/item_bases.yml, written by tools/maw/mm9_balance.py from
     // its balance.yml), after items.yml: `bases` as there, with an optional sixth value, the strength, and
-    // `artifacts` as there, never dropped by MAW's list (`drop: 0`), with an optional `strength`.
+    // `artifacts` as there, never dropped by MAW's list (`drop: 0`), with an optional `strength` and `own_effects`.
     // An id items.yml or another world already gives is an error.
     bool loadWorldBases(const std::string &text, std::string &errorMessage);
     const std::vector<MawArtifact> &artifacts() const;
