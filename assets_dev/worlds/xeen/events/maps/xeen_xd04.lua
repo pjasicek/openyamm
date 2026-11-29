@@ -347,7 +347,7 @@ RegisterEvent(35, "Talking skull (Mind)", function(continueStep)
         return
     end
     evt.SetMessage("\"Feed me!\" the skull demands, and clacks its jaw. 'Three scrolls of Mind Blast for it, dearie. One gem. A shiny one. And do something about that face.'")
-    evt.AskQuestion(35, 1, 0, 2, "Toss a gem (Yes/No)?", {"Yes", "Y"})
+    evt.AskChoiceWithAnswerSteps(35, 1, "Toss a gem (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Talking skull (Mind)")
 
 -- evt:skull_2
@@ -375,7 +375,7 @@ RegisterEvent(36, "Talking skull (Body)", function(continueStep)
         return
     end
     evt.SetMessage("The skull clacks its jaw. 'Three scrolls of Heal, dearie? One gem. A shiny one. And do something about that face.'")
-    evt.AskQuestion(36, 1, 0, 2, "Pay a gem (Yes/No)?", {"Yes", "Y"})
+    evt.AskChoiceWithAnswerSteps(36, 1, "Pay a gem (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Talking skull (Body)")
 
 -- evt:skull_3
@@ -403,7 +403,7 @@ RegisterEvent(37, "Talking skull (Air)", function(continueStep)
         return
     end
     evt.SetMessage("The skull clacks its jaw. 'Three scrolls of Sparks, dearie? One gem. A shiny one. And do something about that face.'")
-    evt.AskQuestion(37, 1, 0, 2, "Pay a gem (Yes/No)?", {"Yes", "Y"})
+    evt.AskChoiceWithAnswerSteps(37, 1, "Pay a gem (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Talking skull (Air)")
 
 -- evt:slate

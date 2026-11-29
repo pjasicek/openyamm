@@ -4560,11 +4560,23 @@ q-c23.arrival:
   needs: {}
   takes: {}
   call: XeenQuests.hook("q-c23.arrival")
+q-c23.chief_dead:
+  quest: Q-C23
+  map: XD-27
+  where: 'the Ogre Chieftain''s death (built: evt:chief_dead): the band is broken, Nystor pays (issue #50: killing every ogre
+    did not finish the quest without the seat''s click)'
+  sets: {ogre_lair_destroyed: 110340}
+  reads: {}
+  gives: {}
+  needs: {}
+  takes: {}
+  call: XeenQuests.hook("q-c23.chief_dead")
 q-c23.chieftain:
   quest: Q-C23
   map: XD-27
-  where: 'the lair destroyed once the chieftain is dead (built: evt:lair)'
-  sets: {ogre_lair_destroyed: 110340}
+  where: 'the Chieftain''s seat broken once he is dead (built: evt:lair); also sets ogre_lair_destroyed for a save whose evt:chief_dead
+    ran before the chief_dead hook existed'
+  sets: {lair_broken: 110343, ogre_lair_destroyed: 110340}
   reads: {}
   gives: {}
   needs: {}

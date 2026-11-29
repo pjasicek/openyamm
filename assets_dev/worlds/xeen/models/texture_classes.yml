@@ -4,7 +4,7 @@ textures:
   xaenergy: {border: [30, 108, 101], class: tile, mirror: 0.65, motif: 1.25, seam: [1.95, 0.94], size: [128, 256], tiles: [true, true]}
   xafield: {border: [4, 91, 137], class: tile, mirror: 0.46, motif: 0.13, seam: [1.66, 1.32], size: [128, 256], tiles: [true, true]}
   xaglyph: {border: [22, 39, 25], class: feature, mirror: 0.25, motif: 0.4, seam: [1.08, 0.91], size: [128, 256], tiles: [true, true]}
-  xahull: {border: [55, 93, 78], class: trim_u, mirror: 0.12, motif: 0.17, seam: [1.27, 10.26], size: [256, 256], tiles: [true, false]}
+  xahull: {border: [55, 93, 78], class: tile, mirror: 0.12, motif: 0.17, override: true, seam: [1.27, 10.26], size: [256, 256], tiles: [true, false]}
   xahullbn: {border: [77, 67, 55], class: tile, mirror: 0.11, motif: 0.02, seam: [1.66, 0.94], size: [256, 256], tiles: [true, true]}
   xalavahd: {border: [42, 74, 65], class: feature, mirror: 0.81, motif: 1.17, seam: [0.41, 2.31], size: [128, 128], tiles: [true, true]}
   xalavahdx: {border: [42, 74, 65], class: feature, mirror: 0.79, motif: 0.69, seam: [0.43, 2.47], size: [128, 128], tiles: [true, true]}
@@ -68,7 +68,7 @@ textures:
   xkmirror: {border: [135, 131, 126], class: tile, mirror: 0.0, motif: 0.24, seam: [0.98, 1.05], size: [128, 128], tiles: [true, true]}
   xkncsban: {border: [174, 144, 111], class: feature, mirror: 0.84, motif: 1.01, seam: [1.8, 1.6], size: [128, 256], tiles: [true, true]}
   xkncscrst: {border: [178, 127, 83], class: feature, mirror: 0.79, motif: 0.9, seam: [1.42, 1.72], size: [128, 256], tiles: [true, true]}
-  xkportc: {border: [74, 52, 54], class: trim_u, mirror: 0.68, motif: 0.09, override: true, seam: [1.6, 5.46], size: [256, 256], tiles: [true, false]}
+  xkportc: {border: [78, 60, 56], class: trim_u, door: tile, mirror: 0.7, motif: 0.04, override: true, seam: [1.03, 1.06], size: [256, 256], tiles: [true, true]}
   xkshimmer: {border: [164, 151, 162], class: tile, mirror: 0.3, motif: 0.1, seam: [0.87, 0.6], size: [128, 128], tiles: [true, true]}
   xlferry: {border: [78, 61, 42], class: feature, mirror: 0.3, motif: 1.45, seam: [0.69, 2.73], size: [128, 64], tiles: [true, true]}
   xlinn: {border: [79, 67, 53], class: feature, mirror: 0.25, motif: 1.23, seam: [0.58, 2.26], size: [128, 64], tiles: [true, true]}

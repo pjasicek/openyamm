@@ -133,6 +133,7 @@ hooks:
     do: [{treasure: 6}]
     text: "Under the straw tick, something Cyrano has not got round to selling yet."
     else_text: "Nothing here."
+    else_status: true   # check_empty_prompts.py: the spent hook on the status line, no empty window
   stair_exit:
     map: DD-26
     where: "the marble stair's top under D7's grate: the exit preset's meaning (D-24) to D7's entrance:dd26_stair"

@@ -1,0 +1,47 @@
+# MAW in the World of Xeen: Leafpoint (T2-LEAFPOINT, D4's Forest of Peril) counts a MAW Shaman, as MM6 and MM7 do with
+# their honorary druid bits. Leafpoint sets his done bit (114560) only for a member he accepts, and MAW promotes the
+# Shaman line from that bit (rulesets/maw/data/promotions.yml kind 19), so a party whose only druid is a Shaman used to
+# hear "come back" forever (Discord, 2026-11-26). Xeen.PromotionQualifiers lets the Shaman and the Sekhem count without
+# being renamed: the hand-in pays, sets the bit, and MAW makes the Sekhem a Marabou. The other members are untouched.
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/xeen/maw_shaman_leafpoint.yml --scenario-no-color
+id: xeen.maw_shaman_leafpoint
+title: "MAW in Xeen: Leafpoint promotes a Sekhem (the Shaman line) to Marabou"
+world: xeen
+mode: faithful
+tags: [xeen, rulesets, maw, promotions]
+steps:
+  - new_game_flow:
+      start_map: xeen_d4.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 1000
+        food: 10
+        members:
+          - {name: Healer, class: Shaman, level: 30, skills: [], equipment: {}}
+          - {name: Seraph, class: Seraphim, level: 30, skills: [], equipment: {}}
+          - {name: Knight, class: DeathKnight, level: 30, skills: [], equipment: {}}
+          - {name: Caster, class: Elementalist, level: 30, skills: [], equipment: {}}
+  # The Seasons Relay (q-c10.done): the Shaman a Sekhem, the Seraphim an Angel.
+  - console: {line: "qbit set 112201"}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      ruleset: {id: maw, member_classes: [Sekhem, Angel, DeathKnight, Elementalist]}
+  # Thickbark's Civilized Ones (q-c15.done), then Leafpoint in his grove (actor 22).
+  - console: {line: "qbit set 112302"}
+  - assert: {qbit_clear: [114560]}
+  - set_pose: {map: xeen_d4.odm, x: -11264, y: 819, z: 1504, yaw: 0.0, pitch: 0.0}
+  - advance_runtime: {seconds: 0.5}
+  - clear_hostiles: {radius: 3000}
+  - interact_actor: {actor_index: 22}
+  - assert: {dialog: {active: true, source_id: 5319, action_label_present: "Promotion"}}
+  - select_topic: {action_id: 46101, match_label: "Promotion"}
+  - assert: {dialog: {active: true, text_contains: "A tree's patience is the last lesson"}}
+  - press_action: {action: cancel_dialog}
+  - assert: {qbit_set: [114560]}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      ruleset: {id: maw, member_classes: [Marabou, Angel, DeathKnight, Elementalist]}
+  # Asked again: nobody left for him, Thickbark's new ring.
+  - interact_actor: {actor_index: 22}
+  - select_topic: {action_id: 46101, match_label: "Promotion"}
+  - assert: {dialog: {active: true, text_contains: "The wind says Thickbark has grown a new ring"}}

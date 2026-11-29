@@ -123,6 +123,8 @@ steps:
   - advance_runtime: {seconds: 3.0}
   - interact_actor: {actor_index: 0}
   - play_lua: {source: "wait(1); if held() ~= 0 then stow() end; close(); if not has_item(12170) then error('the Chieftain\\'s corpse did not hold the larder key') end"}
+  # Issue #50: his death alone ends the band (q-c23.chief_dead); the seat below is optional.
+  - play_lua: {source: "if not qbit(110340) then error('ogre_lair_destroyed not set by the Chieftain\\'s death') end"}
   # The boulder rack (q-c23.rack): the heap goes into the river.
   - walk_to: {x: 2752, y: 5800, z: 128, radius: 48, timeout_seconds: 30, clear_hostiles: 1500, close_dialogs: true}
   - play_lua: {source: "click(18); wait(0.5)"}
@@ -152,7 +154,7 @@ steps:
       source: |
         local s = tostring(status())
         if not string.find(s, [[You break everything you can find in the lair.]], 1, true) then error("status line: " .. s) end
-  - play_lua: {source: "if not qbit(110340) then error('ogre_lair_destroyed not set') end; close()"}
+  - play_lua: {source: "if not qbit(110343) then error('lair_broken not set') end; close()"}
   # Out by the gate and the mouth to X2.
   - walk_to: {x: -1600, y: 3616, z: 32, radius: 64, timeout_seconds: 30, clear_hostiles: 1500, close_dialogs: true}
   - walk_to: {x: -1100, y: 3616, z: 0, radius: 64, timeout_seconds: 40, clear_hostiles: 1500, close_dialogs: true}

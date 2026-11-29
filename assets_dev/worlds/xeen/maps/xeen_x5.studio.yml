@@ -1,7 +1,7 @@
 # Written by oymap install: the Map Studio project this map was built from. The game's `pin` copies it into
 # every pin made on the map; `oymap pins import` files the pin into that project.
 project: "/home/pjasicek/github/OpenYAMM/devdocs/xeen/briefs/x5/L4"
-revision: "fbd207843310301de2ca6863924bf5dc"
+revision: "77981e6421c97f1095d3a5be8dae64e0"
 lock_hash: "31533cced634b62e80f3f9311fe45dff"
 # Where a party arrives (`into: {map, arrival}` and a neighbour's `arrival: <name>` of other maps).
 arrivals:

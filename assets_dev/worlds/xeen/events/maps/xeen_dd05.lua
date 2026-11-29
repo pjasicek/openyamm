@@ -312,7 +312,7 @@ RegisterEvent(42, "Bed", function(continueStep)
         return
     end
     if IsQBitSet(QBit(113124)) then
-        XeenQuests.hook("q-d6.humble")
+        evt.StatusText("Nothing here.")
         return
     end
     if continueStep == 1 then
@@ -409,7 +409,7 @@ RegisterEvent(49, "Bed", function(continueStep)
         return
     end
     if IsQBitSet(QBit(113128)) then
-        XeenQuests.hook("q-d6.pious")
+        evt.StatusText("Nothing here.")
         return
     end
     if continueStep == 1 then

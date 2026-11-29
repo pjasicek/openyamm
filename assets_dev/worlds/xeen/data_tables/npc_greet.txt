@@ -101,7 +101,7 @@
 4147	The Guild of Mind keeps its roll here. Your names are on it already.	I knew you'd be back.		X2	
 4148	The Guild of Spirit takes all who seek.	Be welcome again.		X2	
 4149	Baskets. For fish, mostly.	Basket?		X2	
-4150	I can teach you how to swim for a mere 100 gold. Or sell you a scroll, if you sink.	Water's fine.		X2	
+4150	Swimming lessons are off. Water Walk scrolls are on, a mere 100 gold.	Water's fine.		X2	
 4151	The sorceresses of Rivercity have stolen a magical pendant of mine. I want it back.	No pendant, no reward.		X2	
 4152	Three dragons live in my lake. You can't fish with dragons.	Are the beasts gone?		X2	
 4153	The Holy Book of Elvenkind was lost in the Troll Forest.	Any word of the Book?		X2	

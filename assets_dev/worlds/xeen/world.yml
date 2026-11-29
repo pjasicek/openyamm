@@ -124,6 +124,7 @@ tableContributions:
   - {table: house_animations, idDomain: houses, mode: append, path: data_tables/house_animations.txt}
   - {table: house_movies, idDomain: houses, mode: append, path: data_tables/house_movies.txt}
   - {table: house_exits, idDomain: maps, mode: append, path: data_tables/house_exits.txt}
+  - {table: house_rules, idDomain: houses, mode: append, path: data_tables/house_rules.txt}
   - {table: npc, idDomain: npcs, mode: append, path: data_tables/npc.txt}
   - {table: npc_greet, idDomain: npcs, mode: append, path: data_tables/npc_greet.txt}
   - {table: npc_topic, idDomain: npc_topics, mode: append, path: data_tables/npc_topic.txt}

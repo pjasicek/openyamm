@@ -858,7 +858,7 @@ RegisterEvent(84, "Shrine of Ultimate Evil", function(continueStep)
         return
     end
     evt.SetMessage("Shrine of Ultimate Evil. The walls seem to lean on it, and dust runs from the ceiling. Destroy?")
-    evt.AskQuestion(84, 1, 0, 2, "Destroy (Yes/No)?", {"Yes", "Y"})
+    evt.AskChoiceWithAnswerSteps(84, 1, "Destroy (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Shrine of Ultimate Evil")
 
 -- evt:shrine_ultimate_down

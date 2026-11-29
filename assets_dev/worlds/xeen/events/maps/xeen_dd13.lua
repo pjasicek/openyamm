@@ -301,7 +301,7 @@ RegisterEvent(19, "Fire pit", function(continueStep)
         return
     end
     evt.SetMessage("You've found an Ogre fort, but the Ogres are out hunting. Burn?")
-    evt.AskQuestion(19, 1, 0, 2, "Burn (Yes/No)?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(19, 1, "Burn (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Fire pit")
 
 -- evt:pit_w
@@ -347,7 +347,7 @@ RegisterEvent(20, "Fire pit", function(continueStep)
         return
     end
     evt.SetMessage("You've found an Ogre fort, but the Ogres are out hunting. Burn?")
-    evt.AskQuestion(20, 1, 0, 2, "Burn (Yes/No)?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(20, 1, "Burn (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Fire pit")
 
 -- evt:run_seen

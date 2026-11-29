@@ -39,11 +39,11 @@ steps:
   - assert:
       dialog: {text_contains: "Only twelve thousand gold!"}
   - play_lua: {source: "remember('gold', gold())"}
-  - select_topic: {action_id: 40402, match_label: "Quest"}
+  - select_topic: {action_id: 40402, match_label: "Buy the deed (12,000 gold)"}
   - assert:
       dialog: {text_contains: "Thanks a lot! You won't regret your decision."}
   - assert:
-      dialog: {action_label_absent: "Quest"}
+      dialog: {action_label_absent: "Buy the deed (12,000 gold)"}
   - select_topic: {match_label: "Newcastle"}
   - assert:
       dialog: {text_contains: "you should see the King's engineers. Emerson"}

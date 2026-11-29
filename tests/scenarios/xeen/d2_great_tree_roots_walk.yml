@@ -1,0 +1,31 @@
+# D2 p3 "here is an invisible wall" (F79, 2026-11-27): the great tree's roots were 45-degree slide faces (normal z
+# 0.7071, under the game's 0.70767) the party stuck on beside the trunk: walking from the pin at headings 187 and 210
+# stopped dead after 231. With the studio's buttress `front` (d2/gen.py root_buttresses) the party walks on west.
+id: xeen.d2_great_tree_roots_walk
+title: D2's great tree roots do not stop a party walking past
+world: xeen
+mode: faithful
+steps:
+- new_game_flow:
+    start_map: xeen_d2.odm
+- setup_shortcut:
+    kind: immortal
+    value: true
+- movement_segment:
+    input: forward
+    seconds: 3.0
+    actor_collision: true
+    actor_ai: false
+    start: {map: xeen_d2.odm, x: -11843.5, y: -6919.5, z: 993, yaw_degrees: 187, pitch: 0}
+    expect_stop: {map: xeen_d2.odm, x: -14084, y: -7233, z: 993, yaw_degrees: 187, pitch: 0}
+    tolerance_xy: 400
+    tolerance_z: 200
+- movement_segment:
+    input: forward
+    seconds: 3.0
+    actor_collision: true
+    actor_ai: false
+    start: {map: xeen_d2.odm, x: -11843.5, y: -6919.5, z: 993, yaw_degrees: 210, pitch: 0}
+    expect_stop: {map: xeen_d2.odm, x: -13790, y: -7980, z: 993, yaw_degrees: 210, pitch: 0}
+    tolerance_xy: 400
+    tolerance_z: 200

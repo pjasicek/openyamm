@@ -534,7 +534,7 @@ RegisterEvent(70, "Throne", function(continueStep)
         XeenQuests.hook("m35.scepter")
         return
     end
-    evt.AskQuestion(70, 1, 0, 2, "Take (Yes/No)?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(70, 1, "Take (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Throne")
 
 -- evt:treasury_load

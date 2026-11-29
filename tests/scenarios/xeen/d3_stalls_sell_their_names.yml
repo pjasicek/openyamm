@@ -1,0 +1,93 @@
+# D3 p12 (2026-11-27, "she sells chains and plates"): the Crossroads stalls of Sandcaster sell what their names say.
+# No engine house_rules row sells only cloaks, belts, boots or amulets, so each stall has its own row (TOWNS_FORMAT.md
+# section 3: source/towns/d3.yml `shop.kinds`, gen_towns writes data_tables/house_rules.txt, world.yml's
+# `house_rules` contribution, GameDataLoader::appendWorldHouseRuleRows). towns.py --strict checks every shop's name
+# against its stock. Here each stall's Standard and Special shelves hold only its kind (`coop shop` lists the kinds).
+#   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/d3_stalls_sell_their_names.yml --scenario-no-color
+id: xeen.d3p12.stalls_sell_their_names
+title: "D3 p12: Robes and Cloaks sells cloaks, Necklaces of Note amulets, Belts and Buckles belts, Boots for the Road boots"
+world: xeen
+mode: faithful
+tags: [xeen, towns, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_d3.odm
+      party:
+        gold: 50000
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 10, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 6, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  - lua_event: {source: "evt.EnterHouse(4642)"}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - select_topic: {match_label: Buy Standard}
+  - advance_runtime: {seconds: 0.2}
+  - console: {line: coop shop, expect_contains: "stock of Robes and Cloaks: "}
+  - console: {line: coop shop, expect_not_contains: ": 0 things"}
+  - console: {line: coop shop, expect_contains: "kinds: Cloak."}
+  - play_lua: {source: "close() close() close()"}
+  - advance_runtime: {seconds: 0.2}
+  - lua_event: {source: "evt.EnterHouse(4642)"}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - select_topic: {match_label: Buy Special}
+  - advance_runtime: {seconds: 0.2}
+  - console: {line: coop shop, expect_contains: "stock of Robes and Cloaks: "}
+  - console: {line: coop shop, expect_not_contains: ": 0 things"}
+  - console: {line: coop shop, expect_contains: "kinds: Cloak."}
+  - play_lua: {source: "close() close() close()"}
+  - advance_runtime: {seconds: 0.2}
+  - lua_event: {source: "evt.EnterHouse(4643)"}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - select_topic: {match_label: Buy Standard}
+  - advance_runtime: {seconds: 0.2}
+  - console: {line: coop shop, expect_contains: "stock of Necklaces of Note: "}
+  - console: {line: coop shop, expect_not_contains: ": 0 things"}
+  - console: {line: coop shop, expect_contains: "kinds: Amulet."}
+  - play_lua: {source: "close() close() close()"}
+  - advance_runtime: {seconds: 0.2}
+  - lua_event: {source: "evt.EnterHouse(4643)"}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - select_topic: {match_label: Buy Special}
+  - advance_runtime: {seconds: 0.2}
+  - console: {line: coop shop, expect_contains: "stock of Necklaces of Note: "}
+  - console: {line: coop shop, expect_not_contains: ": 0 things"}
+  - console: {line: coop shop, expect_contains: "kinds: Amulet."}
+  - play_lua: {source: "close() close() close()"}
+  - advance_runtime: {seconds: 0.2}
+  - lua_event: {source: "evt.EnterHouse(4644)"}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - select_topic: {match_label: Buy Standard}
+  - advance_runtime: {seconds: 0.2}
+  - console: {line: coop shop, expect_contains: "stock of Belts and Buckles: "}
+  - console: {line: coop shop, expect_not_contains: ": 0 things"}
+  - console: {line: coop shop, expect_contains: "kinds: Belt."}
+  - play_lua: {source: "close() close() close()"}
+  - advance_runtime: {seconds: 0.2}
+  - lua_event: {source: "evt.EnterHouse(4644)"}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - select_topic: {match_label: Buy Special}
+  - advance_runtime: {seconds: 0.2}
+  - console: {line: coop shop, expect_contains: "stock of Belts and Buckles: "}
+  - console: {line: coop shop, expect_not_contains: ": 0 things"}
+  - console: {line: coop shop, expect_contains: "kinds: Belt."}
+  - play_lua: {source: "close() close() close()"}
+  - advance_runtime: {seconds: 0.2}
+  - lua_event: {source: "evt.EnterHouse(4645)"}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - select_topic: {match_label: Buy Standard}
+  - advance_runtime: {seconds: 0.2}
+  - console: {line: coop shop, expect_contains: "stock of Boots for the Road: "}
+  - console: {line: coop shop, expect_not_contains: ": 0 things"}
+  - console: {line: coop shop, expect_contains: "kinds: Boots."}
+  - play_lua: {source: "close() close() close()"}
+  - advance_runtime: {seconds: 0.2}
+  - lua_event: {source: "evt.EnterHouse(4645)"}
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - select_topic: {match_label: Buy Special}
+  - advance_runtime: {seconds: 0.2}
+  - console: {line: coop shop, expect_contains: "stock of Boots for the Road: "}
+  - console: {line: coop shop, expect_not_contains: ": 0 things"}
+  - console: {line: coop shop, expect_contains: "kinds: Boots."}
+  - play_lua: {source: "close() close() close()"}
+  - advance_runtime: {seconds: 0.2}

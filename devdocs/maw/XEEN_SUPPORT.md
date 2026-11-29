@@ -204,7 +204,10 @@ changes for a game without Xeen (no Xeen bit can be set there). Built.
 The racial bits Dragon (112507) and Troll (113262) are set only when such a member is promoted (the Great Wyrm topic
 and Hobstadt's trial need one in the party); that is the racial line's promotion done, which is what MAW counts.
 Xeen's own `Xeen.promote` still renames members of the classes it knows (Knight -> Cavalier ...); MAW then moves a kind
-to its final step once a world's bit is set, as on Chedian. Test: `MawClassTests` "MAW counts Xeen's promotion quests
+to its final step once a world's bit is set, as on Chedian. Leafpoint sets his bit (114560) only when he accepts a
+member, so `Xeen.PromotionQualifiers` (`xeen_common.lua`) lets MAW's Shaman and Sekhem count there without being
+renamed; before that, a party whose only druid was a Shaman could never take the Light path (Discord, 2026-11-27;
+scenario `tests/scenarios/xeen/maw_shaman_leafpoint.yml`). Test: `MawClassTests` "MAW counts Xeen's promotion quests
 as a fifth world, Supreme from any four"; scenario `tests/scenarios/xeen/maw_new_game.yml`.
 
 ## 6. Items, shops, loot

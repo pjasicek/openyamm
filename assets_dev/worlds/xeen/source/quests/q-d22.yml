@@ -106,6 +106,7 @@ hooks:
     do: [{xp: 500}]
     text: "Thanks for getting me out of there. The witches turn people into monsters: the good ones guard Castle Blackfang, the rejects end up on the Isle of Lost Souls. There are others. Find them."
     else_text: "Nothing here."
+    else_status: true   # check_empty_prompts.py: the spent hook on the status line, no empty window
   aretha:
     map: DD-20
     status: true   # D-90: experience, a find's answer or a death on the status line
@@ -115,6 +116,7 @@ hooks:
     do: [{xp: 500}]
     text: "Oh, thank you for rescuing me! The witches were going to use me for spare parts in their potions."
     else_text: "Nothing here."
+    else_status: true   # check_empty_prompts.py: the spent hook on the status line, no empty window
   isabella:
     map: DD-20
     status: true   # D-90: experience, a find's answer or a death on the status line
@@ -124,6 +126,7 @@ hooks:
     do: [{xp: 500}]
     text: "(yawn) Thank you for saving me from my hideous fate. I am forever in your debt. I'll be going now. See you."
     else_text: "Nothing here."
+    else_status: true   # check_empty_prompts.py: the spent hook on the status line, no empty window
   rhett:
     map: DD-20
     status: true   # D-90: experience, a find's answer or a death on the status line
@@ -133,6 +136,7 @@ hooks:
     do: [{xp: 500}]
     text: "Thank you for saving me. I'm tired of adventuring and I'm going home, but the dragon statuette is in the sewer below us. The witches caught me just as I was reaching for it."
     else_text: "Nothing here."
+    else_status: true   # check_empty_prompts.py: the spent hook on the status line, no empty window
   head_witch:
     map: DD-20
     where: "the Head Witch's death (her room in the coven's north-west corner; A8: her group). Members of the coven (joined) find her peaceful until they attack"

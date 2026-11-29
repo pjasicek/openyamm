@@ -89,7 +89,7 @@ RegisterEvent(11, nil, function(continueStep)
     if not ((not (IsQBitSet(QBit(111767)))) and (not (IsAtLeast(MapVar(1), 1)))) then
         return
     end
-    evt.AskQuestion(11, 1, 0, 2, "Accept the test of Water?", {"Yes", "Y"})
+    evt.AskChoiceWithAnswerSteps(11, 1, "Accept the test of Water?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, nil)
 
 -- evt:test_check

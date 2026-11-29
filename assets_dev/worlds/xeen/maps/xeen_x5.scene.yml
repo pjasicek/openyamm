@@ -15578,7 +15578,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 7
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
@@ -15590,7 +15590,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 9
-      legacy_attributes: 33554688
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
@@ -15602,19 +15602,19 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 11
-      legacy_attributes: 33554688
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 12
-      legacy_attributes: 33555456
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 13
-      legacy_attributes: 33555456
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
@@ -15632,7 +15632,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 16
-      legacy_attributes: 33554688
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
@@ -15644,19 +15644,19 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 18
-      legacy_attributes: 33555456
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 19
-      legacy_attributes: 33554688
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 20
-      legacy_attributes: 33554688
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
@@ -15668,13 +15668,13 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 22
-      legacy_attributes: 33555456
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 23
-      legacy_attributes: 33555456
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
@@ -15692,7 +15692,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 26
-      legacy_attributes: 33554688
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
@@ -15704,19 +15704,19 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 28
-      legacy_attributes: 33555456
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 29
-      legacy_attributes: 33554688
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 30
-      legacy_attributes: 33554688
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
@@ -15728,13 +15728,13 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 32
-      legacy_attributes: 33555456
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 33
-      legacy_attributes: 33555456
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
@@ -15752,7 +15752,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 36
-      legacy_attributes: 33554688
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
@@ -15764,37 +15764,37 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 38
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 93
-      cog_trigger: 0
-    - bmodel_index: 64
-      face_index: 39
       legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
     - bmodel_index: 64
-      face_index: 40
+      face_index: 39
       legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 93
+      cog_trigger: 0
+    - bmodel_index: 64
+      face_index: 40
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 41
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 42
-      legacy_attributes: 33554944
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 43
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
@@ -15806,7 +15806,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 45
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 93
       cog_trigger: 0
@@ -15878,6 +15878,30 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 64
       face_index: 57
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 93
+      cog_trigger: 0
+    - bmodel_index: 64
+      face_index: 58
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 93
+      cog_trigger: 0
+    - bmodel_index: 64
+      face_index: 59
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 93
+      cog_trigger: 0
+    - bmodel_index: 64
+      face_index: 60
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 93
+      cog_trigger: 0
+    - bmodel_index: 64
+      face_index: 61
       legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 93

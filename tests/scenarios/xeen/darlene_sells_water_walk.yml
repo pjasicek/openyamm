@@ -1,0 +1,37 @@
+# Issue #50: Darlene the Swimming Teacher (X2, Spratt Residence, house 4094, NPC 4150) offered lessons and a Water
+# Walk scroll for 100 gold but sold nothing. She now sells the scroll (engine item 326) by her topic "Buy a Water Walk
+# scroll (100 gold)" (topic 47569, source/npcs/x2.yml); short of gold she refuses and keeps it.
+#   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/darlene_sells_water_walk.yml --scenario-no-color
+id: xeen.darlene_sells_water_walk
+title: "Darlene sells a Water Walk scroll for 100 gold"
+world: xeen
+mode: faithful
+tags: [xeen]
+steps:
+  - new_game_flow:
+      start_map: xeen_x2.odm
+      party:
+        gold: 150
+        food: 10
+        members:
+          - {name: Hilda, class: Knight, level: 5, skills: [], equipment: {}}
+          - {name: Mirel, class: Sorcerer, level: 5, skills: [], equipment: {}}
+  - advance_runtime: {seconds: 6, present_dialogs: true}
+  - play_lua: {source: "close()"}
+  - lua_event: {source: "evt.EnterHouse(4094)"}
+  - advance_runtime: {seconds: 0.5, present_dialogs: true}
+  - assert:
+      dialog: {active: true, source_id: 4150, action_label_present: "Buy a Water Walk scroll (100 gold)"}
+  - select_topic: {action_id: 47569, match_label: "Buy a Water Walk scroll (100 gold)"}
+  - assert:
+      dialog: {text_contains: "Read it on the bank, not halfway across."}
+  - play_lua:
+      source: |
+        if held() ~= 0 then stow() end
+        if not has_item(326) then error("no Water Walk scroll from Darlene") end
+        if gold() ~= 50 then error("the scroll cost " .. (150 - gold())) end
+  # 50 gold left: she keeps the next one.
+  - select_topic: {action_id: 47569, match_label: "Buy a Water Walk scroll (100 gold)"}
+  - assert:
+      dialog: {text_contains: "The lake is free; the scroll isn't."}
+  - play_lua: {source: "if gold() ~= 50 then error('paid while short: ' .. gold()) end"}

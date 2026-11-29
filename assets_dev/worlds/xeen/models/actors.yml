@@ -98,6 +98,7 @@
 #   colour), scale 160.5 (about 245 tall, his descriptor's height; the cloud dragons stand 352), Xeen's Pet's clips and sockets.
 # 2026-11-22 S session 15 (D91 §1): Xeen Elder Druid (11928; the Winter Druid npc 4529 on X5, the Spring Druid npc 4048 on X1) on xeen_sor1 skin xsor_i (moss-green robe, bark-brown trims, white hair and beard), as Picard's binding.
 # 2026-11-22 S session 16 (D91 §1): Xeen Druidess (11929; the Autumn Druid npc 4321 on X4, the Summer Druid npc 4601 on X6) on MM6's Druidess A body (mm6_dru1 skin dru1_a, row 517's binding), so row 517 stays hostile.
+# D-202 (2026-11-27): Xeen Minotaur A/B/C on xeen_m484 (Xeen copy of mm8_m484); the Gorgon (B) takes its bronze skin xmin_gorgon
 actors:
 - descriptor: Xeen Goblin A
   model: worlds/xeen/models/xeen_gob2.glb
@@ -898,7 +899,7 @@ actors:
   - model: worlds/mm8/models/mm8_m520_boulder.glb
     node: Boulder
 - descriptor: Xeen Minotaur A
-  model: worlds/mm8/models/mm8_m484.glb
+  model: worlds/xeen/models/xeen_m484.glb
   scale: 173.2569363302
   yaw_offset: -1.570796327
   skin: m484_a
@@ -951,10 +952,10 @@ actors:
   - model: worlds/mm8/models/mm8_m484_axe.glb
     node: Axe
 - descriptor: Xeen Minotaur B
-  model: worlds/mm8/models/mm8_m484.glb
+  model: worlds/xeen/models/xeen_m484.glb
   scale: 173.2569363302
   yaw_offset: -1.570796327
-  skin: m484_b
+  skin: xmin_gorgon
   animation:
     sockets:
       axe:
@@ -1004,7 +1005,7 @@ actors:
   - model: worlds/mm8/models/mm8_m484_axe.glb
     node: Axe
 - descriptor: Xeen Minotaur C
-  model: worlds/mm8/models/mm8_m484.glb
+  model: worlds/xeen/models/xeen_m484.glb
   scale: 173.2569363302
   yaw_offset: -1.570796327
   skin: m484_c

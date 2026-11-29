@@ -61,8 +61,8 @@
 40351	"The old pyramids are said to lead to the land below the land. The Prince went there, they say, before he came home. The King will not hear of it. So, quietly: the Pyramid Sigil. Try the pyramid on the knoll east of Vertigo."	m7 npc 4402 Quest	Xeen
 40400	"If you want to make some improvements here you should see the King's engineers. Emerson, at Castle Burlock. I am sure he will be able to help you."	m8 npc 4201 Newcastle	Xeen
 40401	Wanna buy the land this lovely castle rests upon? Only twelve thousand gold! The rubble is included. So are the wood golems in the foundations.	m8 npc 4201 Newcastle	Xeen
-40402	"Thanks a lot! You won't regret your decision. Sign here. And here. The golems are yours too, of course."	m8 npc 4201 Quest	Xeen
-40403	"Twelve thousand gold, not a copper less. The King's tax is the King's tax."	m8 npc 4201 Quest	Xeen
+40402	"Thanks a lot! You won't regret your decision. Sign here. And here. The golems are yours too, of course."	m8 npc 4201 Buy the deed (12,000 gold)	Xeen
+40403	"Twelve thousand gold in your purse, not a copper less. I take no promises on a bank vault. The King's tax is the King's tax."	m8 npc 4201 Buy the deed (12,000 gold)	Xeen
 40450	We want to make sure you approve of the work we have already done. Please go and take a look at your castle.	m9 npc 4403 Quest	Xeen
 40451	Thanks! We'll have the work done by the time you get back to the site.	m9 npc 4403 Quest	Xeen
 40452	You don't have enough Megacredits. Five. Craftsmen don't count in gold.	m9 npc 4403 Quest	Xeen
@@ -694,7 +694,7 @@
 43608	"A cottage, newly thatched, the door locked. Nobody lives here yet."	q-c22.cottage fail_text	Xeen
 43650	"Not a boulder in a month! The boats run upriver again, and my crews have stopped flinching at loud noises. Mostly."	q-c23 npc 4113 Quest	Xeen
 43651	Thank you for getting rid of the Ogres. Here is your reward. The upriver run opens tomorrow.	q-c23 npc 4113 Quest	Xeen
-43652	"The Ogres aren't gone yet. I think their base of operation is in the hills to the Northwest of here, up the north river."	q-c23 npc 4113 Quest	Xeen
+43652	"The Ogres aren't gone yet. Their lair is in the hills to the Northwest of here, up the north river. Their Chieftain directs the throwing from a ledge above the gorge. Kill him and the band breaks."	q-c23 npc 4113 Quest	Xeen
 43653	Those Ogres are ruining me! For months they have been throwing boulders at the boats that ply the waters around here. Three of my ships have gone to the bottom in as many months because the Ogres like the sound of crunching wood and screaming men. I want those Ogres gone and I am willing to pay well for the service.	q-c23 npc 4113 Quest	Xeen
 43654	"The ogres' lair, in the river bluff. Boulders stacked by the cliff edge, and a smell of cooking you would rather not ask about."	q-c23.arrival text	Xeen
 43655	You break everything you can find in the lair.	q-c23.chieftain text	Xeen
@@ -1508,13 +1508,15 @@
 47564	"Fighting is simple. Hit them before they hit you. The rest is details, and I teach the details."	x2 npc 4135 Fighting	Xeen
 47565	I used to pay 100 gold for a week of work. Then the robbers under the bridge took every job in town and paid themselves. There's nothing left for honest hands.	x2 npc 4136 Work	Xeen
 47566	"Touch the mirror on the square, and any other mirror you've touched will send you there. Faster than my ferry. Everything is faster than my ferry."	x2 npc 4142 Mirrors	Xeen
-47567	"I can teach you how to swim for a mere 100 gold. Or sell you a Water Walk scroll, if you sink."	x2 npc 4150 Swimming	Xeen
-47568	"If you can read this ad, so can your customers."	x2.ad_customers text	Xeen
-47569	REAL adventurers try Deep Mine Alpha!	x2.ad_deep_mine text	Xeen
-47570	School of Navigation 9N	x2.ad_navigation text	Xeen
-47571	Mountains in your way? Try due N.	x2.ad_mountains text	Xeen
-47572	"What did you expect, money?"	x2.bank_chest text	Xeen
-47573	The chest is empty.	x2.bank_chest else_text	Xeen
+47567	Swimming lessons? In armour? I gave those up after the third student. What I sell now is a Water Walk scroll: read it and you stroll over the lake like a heron. A mere 100 gold.	x2 npc 4150 Swimming	Xeen
+47568	"There you go. Read it on the bank, not halfway across."	x2 npc 4150 Buy a Water Walk scroll (100 gold)	Xeen
+47569	A hundred gold. The lake is free; the scroll isn't.	x2 npc 4150 Buy a Water Walk scroll (100 gold)	Xeen
+47570	"If you can read this ad, so can your customers."	x2.ad_customers text	Xeen
+47571	REAL adventurers try Deep Mine Alpha!	x2.ad_deep_mine text	Xeen
+47572	School of Navigation 9N	x2.ad_navigation text	Xeen
+47573	Mountains in your way? Try due N.	x2.ad_mountains text	Xeen
+47574	"What did you expect, money?"	x2.bank_chest text	Xeen
+47575	The chest is empty.	x2.bank_chest else_text	Xeen
 47650	Death and taxes. Out here in the lagoon it's mostly death. That's why the land is cheap.	x3 npc 4201 Taxes	Xeen
 47651	"The sorceress who did this lives in Rivercity now, by the south quay, with her sisters. Barok the Sorcerer knows them. Everyone who has lost something to them knows them."	x3 npc 4202 The sorceress	Xeen
 47652	"You ruin their food, burn their tents, and poison their water."	x3.ranger_camp text	Xeen

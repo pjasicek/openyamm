@@ -136,7 +136,7 @@ RegisterEvent(23, "Pay box", function(continueStep)
         return
     end
     evt.SetMessage("It costs 5,000 gold to use the gym. Pay?")
-    evt.AskQuestion(23, 1, 0, 2, "Pay (Yes/No)?", {"Yes", "Y"})
+    evt.AskChoiceWithAnswerSteps(23, 1, "Pay (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Pay box")
 
 -- evt:protein_brew

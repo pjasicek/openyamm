@@ -222,7 +222,7 @@ npcs:
   - {id: 4147, name: Aldous, title: Mind Guild Steward, profession: Counselor, teaches: [{skill: Mind Magic, mastery: expert}], greet: ["The Guild of Mind keeps its roll here. Your names are on it already.", "I knew you'd be back."]}
   - {id: 4148, name: Brother Cael, profession: Acolyte, teaches: [{skill: Spirit Magic, mastery: expert}], greet: ["The Guild of Spirit takes all who seek.", "Be welcome again."]}
   - {id: 4149, name: Reed, title: Basket Weaver, profession: Weaver, greet: ["Baskets. For fish, mostly.", "Basket?"]}
-  - {id: 4150, name: Darlene, title: Swimming Teacher, profession: Sailor, greet: ["I can teach you how to swim for a mere 100 gold. Or sell you a scroll, if you sink.", "Water's fine."], source: "xeen/aaze0030:10-11"}
+  - {id: 4150, name: Darlene, title: Swimming Teacher, profession: Sailor, greet: ["Swimming lessons are off. Water Walk scrolls are on, a mere 100 gold.", "Water's fine."], source: "xeen/aaze0030:10-11"}
 
   # ---- outside the town ----
   - {id: 4151, name: Barok, title: Sorcerer, profession: Spell Master, greet: ["The sorceresses of Rivercity have stolen a magical pendant of mine. I want it back.", "No pendant, no reward."], source: "xeen/aaze0030:34-35, :38"}

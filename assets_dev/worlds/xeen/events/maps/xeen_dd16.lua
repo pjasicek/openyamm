@@ -169,7 +169,7 @@ RegisterEvent(20, "Phaser Control", function(continueStep)
         return
     end
     evt.SetMessage("Phaser Control. A status indicator on the weapon shows it to be disarmed. Fire anyway?")
-    evt.AskQuestion(20, 1, 0, 2, "Fire (Yes/No)?", {"Yes", "Y"})
+    evt.AskChoiceWithAnswerSteps(20, 1, "Fire (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Phaser Control")
 
 -- evt:photon
@@ -182,7 +182,7 @@ RegisterEvent(21, "Photon Control", function(continueStep)
         return
     end
     evt.SetMessage("Photon Control. A status indicator on the weapon shows it to be disarmed. Fire anyway?")
-    evt.AskQuestion(21, 1, 0, 2, "Fire (Yes/No)?", {"Yes", "Y"})
+    evt.AskChoiceWithAnswerSteps(21, 1, "Fire (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Photon Control")
 
 -- evt:power
@@ -223,7 +223,7 @@ RegisterEvent(22, "Main Power Console", function(continueStep)
         return
     end
     evt.SetMessage("Main Power Console. Activate?")
-    evt.AskQuestion(22, 1, 0, 2, "Activate (Yes/No)?", {"Yes", "Y"})
+    evt.AskChoiceWithAnswerSteps(22, 1, "Activate (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Main Power Console")
 
 -- evt:power_load

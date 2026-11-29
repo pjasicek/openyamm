@@ -63,7 +63,14 @@ npcs:
       - {n: 17, label: Mirrors, text: "Touch the mirror on the square, and any other mirror you've touched will send you there. Faster than my ferry. Everything is faster than my ferry."}
   4150:              # Darlene the Swimmer
     topics:
-      - {n: 18, label: Swimming, text: "I can teach you how to swim for a mere 100 gold. Or sell you a Water Walk scroll, if you sink."}
+      - {n: 18, label: Swimming, text: "Swimming lessons? In armour? I gave those up after the third student. What I sell now is a Water Walk scroll: read it and you stroll over the lake like a heron. A mere 100 gold."}
+      - n: 19          # issue #50: she promised a sale nobody could make; the scroll is the engine's Water Walk (326)
+        label: Buy a Water Walk scroll (100 gold)
+        states:
+          - when: {gold: 100}
+            text: "There you go. Read it on the bank, not halfway across."
+            do: [{pay: 100}, {give: engine:326}]
+          - text: "A hundred gold. The lake is free; the scroll isn't."
 
 hooks:
   ad_customers:
@@ -89,3 +96,4 @@ hooks:
     once: true
     text: "What did you expect, money?"
     else_text: "The chest is empty."
+    else_status: true   # check_empty_prompts.py: the spent hook on the status line, no empty window

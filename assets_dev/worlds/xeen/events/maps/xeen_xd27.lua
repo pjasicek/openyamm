@@ -48,7 +48,8 @@ RegisterEvent(6, nil, function()
     end
     SetValue(MapVar(1), 1)
     AddValue(Experience, 500)
-    evt.StatusText("The Ogre Chieftain crashes down. A heavy iron key hangs from his belt.", 5)
+    XeenQuests.hook("q-c23.chief_dead")
+    evt.StatusText("The Ogre Chieftain crashes down, and his band is broken: Captain Nystor will pay for this. A heavy iron key hangs from his belt.", 6)
 end, nil)
 
 -- evt:chute_trap

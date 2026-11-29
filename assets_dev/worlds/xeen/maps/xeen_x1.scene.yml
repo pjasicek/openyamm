@@ -26576,91 +26576,91 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 137
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 138
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 139
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 140
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 141
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 142
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 143
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 144
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 145
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 146
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 147
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 148
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 149
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 150
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 151
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
@@ -26684,19 +26684,19 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 155
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 156
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 157
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
@@ -26720,7 +26720,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 161
-      legacy_attributes: 33554944
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
@@ -26738,13 +26738,13 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 164
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 165
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
@@ -26768,198 +26768,18 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 169
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 170
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 61
       cog_trigger: 0
     - bmodel_index: 65
       face_index: 171
-      legacy_attributes: 33554944
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 172
-      legacy_attributes: 33554944
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 173
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 174
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 175
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 176
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 177
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 178
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 179
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 180
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 181
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 182
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 183
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 184
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 185
-      legacy_attributes: 33554944
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 186
-      legacy_attributes: 33554944
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 187
-      legacy_attributes: 33554944
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 188
-      legacy_attributes: 33554944
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 189
-      legacy_attributes: 33554944
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 190
-      legacy_attributes: 33554944
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 191
-      legacy_attributes: 33554688
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 192
-      legacy_attributes: 33554944
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 193
-      legacy_attributes: 33554944
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 194
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 195
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 196
-      legacy_attributes: 33554944
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 197
-      legacy_attributes: 33554944
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 198
-      legacy_attributes: 33554944
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 199
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 200
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 61
-      cog_trigger: 0
-    - bmodel_index: 65
-      face_index: 201
       legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 61
@@ -40292,7 +40112,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 7
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
@@ -40304,7 +40124,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 9
-      legacy_attributes: 33554688
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
@@ -40316,19 +40136,19 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 11
-      legacy_attributes: 33554688
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 12
-      legacy_attributes: 33555456
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 13
-      legacy_attributes: 33555456
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
@@ -40346,7 +40166,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 16
-      legacy_attributes: 33554688
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
@@ -40358,19 +40178,19 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 18
-      legacy_attributes: 33555456
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 19
-      legacy_attributes: 33554688
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 20
-      legacy_attributes: 33554688
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
@@ -40382,13 +40202,13 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 22
-      legacy_attributes: 33555456
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 23
-      legacy_attributes: 33555456
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
@@ -40406,7 +40226,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 26
-      legacy_attributes: 33554688
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
@@ -40418,19 +40238,19 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 28
-      legacy_attributes: 33555456
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 29
-      legacy_attributes: 33554688
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 30
-      legacy_attributes: 33554688
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
@@ -40442,13 +40262,13 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 32
-      legacy_attributes: 33555456
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 33
-      legacy_attributes: 33555456
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
@@ -40466,7 +40286,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 36
-      legacy_attributes: 33554688
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
@@ -40478,37 +40298,37 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 38
-      legacy_attributes: 33555456
-      cog_number: 0
-      cog_triggered_number: 64
-      cog_trigger: 0
-    - bmodel_index: 101
-      face_index: 39
       legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
     - bmodel_index: 101
-      face_index: 40
+      face_index: 39
       legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 64
+      cog_trigger: 0
+    - bmodel_index: 101
+      face_index: 40
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 41
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 42
-      legacy_attributes: 33554944
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 43
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
@@ -40520,7 +40340,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 45
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 64
       cog_trigger: 0
@@ -40592,6 +40412,30 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 101
       face_index: 57
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 64
+      cog_trigger: 0
+    - bmodel_index: 101
+      face_index: 58
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 64
+      cog_trigger: 0
+    - bmodel_index: 101
+      face_index: 59
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 64
+      cog_trigger: 0
+    - bmodel_index: 101
+      face_index: 60
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 64
+      cog_trigger: 0
+    - bmodel_index: 101
+      face_index: 61
       legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 64
@@ -54825,8 +54669,8 @@ entities:
     decoration_list_id: 637
     ai_attributes: 0
     position:
-      x: -1696
-      y: 9792
+      x: -6720
+      y: 9120
       z: 640
     facing: 0
     event_id_primary: 0
@@ -54840,8 +54684,8 @@ entities:
     decoration_list_id: 637
     ai_attributes: 0
     position:
-      x: -6720
-      y: 9120
+      x: -5216
+      y: 10304
       z: 640
     facing: 0
     event_id_primary: 0
@@ -54870,8 +54714,8 @@ entities:
     decoration_list_id: 637
     ai_attributes: 0
     position:
-      x: -1440
-      y: 10304
+      x: -5024
+      y: 10784
       z: 640
     facing: 0
     event_id_primary: 0
@@ -54930,21 +54774,6 @@ entities:
     decoration_list_id: 474
     ai_attributes: 0
     position:
-      x: -2112
-      y: 12608
-      z: 1152
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 515
-    name: 7tree16
-    decoration_list_id: 474
-    ai_attributes: 0
-    position:
       x: -10720
       y: 8160
       z: 640
@@ -54955,7 +54784,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 516
+  - entity_index: 515
     name: 7tree13
     decoration_list_id: 465
     ai_attributes: 0
@@ -54970,7 +54799,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 517
+  - entity_index: 516
     name: tree37
     decoration_list_id: 522
     ai_attributes: 0
@@ -54985,7 +54814,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 518
+  - entity_index: 517
     name: 7tree16
     decoration_list_id: 474
     ai_attributes: 0
@@ -55000,7 +54829,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 519
+  - entity_index: 518
     name: 7tree13
     decoration_list_id: 465
     ai_attributes: 0
@@ -55015,7 +54844,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 520
+  - entity_index: 519
     name: 7tree16
     decoration_list_id: 474
     ai_attributes: 0
@@ -55030,7 +54859,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 521
+  - entity_index: 520
     name: 7tree13
     decoration_list_id: 465
     ai_attributes: 0
@@ -55045,7 +54874,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 522
+  - entity_index: 521
     name: tree37
     decoration_list_id: 522
     ai_attributes: 0
@@ -55060,7 +54889,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 523
+  - entity_index: 522
     name: 7tree16
     decoration_list_id: 474
     ai_attributes: 0
@@ -55075,7 +54904,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 524
+  - entity_index: 523
     name: 7tree13
     decoration_list_id: 465
     ai_attributes: 0
@@ -55090,7 +54919,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 525
+  - entity_index: 524
     name: 7tree16
     decoration_list_id: 474
     ai_attributes: 0
@@ -55105,7 +54934,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 526
+  - entity_index: 525
     name: 7tree13
     decoration_list_id: 465
     ai_attributes: 0
@@ -55120,7 +54949,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 527
+  - entity_index: 526
     name: tree37
     decoration_list_id: 522
     ai_attributes: 0
@@ -55135,7 +54964,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 528
+  - entity_index: 527
     name: 7tree16
     decoration_list_id: 474
     ai_attributes: 0
@@ -55150,7 +54979,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 529
+  - entity_index: 528
     name: 7tree13
     decoration_list_id: 465
     ai_attributes: 0
@@ -55165,7 +54994,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 530
+  - entity_index: 529
     name: 7tree16
     decoration_list_id: 474
     ai_attributes: 0
@@ -55180,7 +55009,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 531
+  - entity_index: 530
     name: 7tree13
     decoration_list_id: 465
     ai_attributes: 0
@@ -55195,7 +55024,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 532
+  - entity_index: 531
     name: tree37
     decoration_list_id: 522
     ai_attributes: 0
@@ -55210,7 +55039,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 533
+  - entity_index: 532
     name: 7tree16
     decoration_list_id: 474
     ai_attributes: 0
@@ -55225,7 +55054,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 534
+  - entity_index: 533
     name: 7tree13
     decoration_list_id: 465
     ai_attributes: 0
@@ -55240,7 +55069,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 535
+  - entity_index: 534
     name: 7tree16
     decoration_list_id: 474
     ai_attributes: 0
@@ -55255,7 +55084,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 536
+  - entity_index: 535
     name: 7tree13
     decoration_list_id: 465
     ai_attributes: 0
@@ -55270,7 +55099,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 537
+  - entity_index: 536
     name: tree37
     decoration_list_id: 522
     ai_attributes: 0
@@ -55285,7 +55114,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 538
+  - entity_index: 537
     name: 7tree16
     decoration_list_id: 474
     ai_attributes: 0
@@ -55300,7 +55129,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 539
+  - entity_index: 538
     name: 7tree13
     decoration_list_id: 465
     ai_attributes: 0
@@ -55315,7 +55144,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 540
+  - entity_index: 539
     name: 7tree16
     decoration_list_id: 474
     ai_attributes: 0
@@ -55330,7 +55159,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 541
+  - entity_index: 540
     name: 7tree13
     decoration_list_id: 465
     ai_attributes: 0
@@ -55345,7 +55174,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 542
+  - entity_index: 541
     name: tree37
     decoration_list_id: 522
     ai_attributes: 0
@@ -55360,7 +55189,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 543
+  - entity_index: 542
     name: 7tree16
     decoration_list_id: 474
     ai_attributes: 0
@@ -55375,7 +55204,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 544
+  - entity_index: 543
     name: 7tree13
     decoration_list_id: 465
     ai_attributes: 0
@@ -55390,14 +55219,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 545
+  - entity_index: 544
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
     position:
       x: -1568
       y: 11104
-      z: 960
+      z: 640
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -55405,7 +55234,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 546
+  - entity_index: 545
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
@@ -55420,7 +55249,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 547
+  - entity_index: 546
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
@@ -55435,7 +55264,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 548
+  - entity_index: 547
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
@@ -55450,7 +55279,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 549
+  - entity_index: 548
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
@@ -55465,7 +55294,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 550
+  - entity_index: 549
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
@@ -55480,7 +55309,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 551
+  - entity_index: 550
     name: flower02
     decoration_list_id: 637
     ai_attributes: 0
@@ -55495,7 +55324,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 552
+  - entity_index: 551
     name: flower02
     decoration_list_id: 637
     ai_attributes: 0
@@ -55510,7 +55339,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 553
+  - entity_index: 552
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
@@ -55525,7 +55354,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 554
+  - entity_index: 553
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
@@ -55540,7 +55369,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 555
+  - entity_index: 554
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
@@ -55555,12 +55384,27 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 556
+  - entity_index: 555
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
     position:
       x: -9760
+      y: 3264
+      z: 640
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 556
+    name: flower06
+    decoration_list_id: 641
+    ai_attributes: 0
+    position:
+      x: -9696
       y: 3264
       z: 640
     facing: 0
@@ -55576,7 +55420,7 @@ entities:
     ai_attributes: 0
     position:
       x: -9696
-      y: 3264
+      y: 3904
       z: 640
     facing: 0
     event_id_primary: 0
@@ -55586,11 +55430,11 @@ entities:
     special_trigger: 0
     initial_decoration_flag: 0
   - entity_index: 558
-    name: flower06
-    decoration_list_id: 641
+    name: flower02
+    decoration_list_id: 637
     ai_attributes: 0
     position:
-      x: -9696
+      x: -4384
       y: 3904
       z: 640
     facing: 0
@@ -55606,7 +55450,7 @@ entities:
     ai_attributes: 0
     position:
       x: -4384
-      y: 3904
+      y: 3264
       z: 640
     facing: 0
     event_id_primary: 0
@@ -55616,11 +55460,11 @@ entities:
     special_trigger: 0
     initial_decoration_flag: 0
   - entity_index: 560
-    name: flower02
-    decoration_list_id: 637
+    name: flower01
+    decoration_list_id: 636
     ai_attributes: 0
     position:
-      x: -4384
+      x: -4576
       y: 3264
       z: 640
     facing: 0
@@ -55636,21 +55480,6 @@ entities:
     ai_attributes: 0
     position:
       x: -4576
-      y: 3264
-      z: 640
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 562
-    name: flower01
-    decoration_list_id: 636
-    ai_attributes: 0
-    position:
-      x: -4576
       y: 3904
       z: 640
     facing: 0
@@ -55660,7 +55489,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 563
+  - entity_index: 562
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
@@ -55675,7 +55504,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 564
+  - entity_index: 563
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
@@ -55690,7 +55519,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 565
+  - entity_index: 564
     name: flower02
     decoration_list_id: 637
     ai_attributes: 0
@@ -55705,7 +55534,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 566
+  - entity_index: 565
     name: flower02
     decoration_list_id: 637
     ai_attributes: 0
@@ -55720,7 +55549,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 567
+  - entity_index: 566
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
@@ -55735,7 +55564,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 568
+  - entity_index: 567
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
@@ -55750,7 +55579,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 569
+  - entity_index: 568
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
@@ -55765,7 +55594,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 570
+  - entity_index: 569
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
@@ -55780,7 +55609,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 571
+  - entity_index: 570
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
@@ -55795,7 +55624,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 572
+  - entity_index: 571
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
@@ -55810,7 +55639,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 573
+  - entity_index: 572
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
@@ -55825,7 +55654,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 574
+  - entity_index: 573
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
@@ -55840,7 +55669,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 575
+  - entity_index: 574
     name: flower02
     decoration_list_id: 637
     ai_attributes: 0
@@ -55855,7 +55684,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 576
+  - entity_index: 575
     name: flower02
     decoration_list_id: 637
     ai_attributes: 0
@@ -55870,7 +55699,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 577
+  - entity_index: 576
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
@@ -55885,7 +55714,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 578
+  - entity_index: 577
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
@@ -55900,7 +55729,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 579
+  - entity_index: 578
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
@@ -55915,12 +55744,27 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 580
+  - entity_index: 579
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
     position:
       x: -224
+      y: 11616
+      z: 640
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 580
+    name: flower02
+    decoration_list_id: 637
+    ai_attributes: 0
+    position:
+      x: 2272
       y: 11616
       z: 640
     facing: 0
@@ -55936,21 +55780,6 @@ entities:
     ai_attributes: 0
     position:
       x: 2272
-      y: 11616
-      z: 640
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 582
-    name: flower02
-    decoration_list_id: 637
-    ai_attributes: 0
-    position:
-      x: 2272
       y: 11168
       z: 640
     facing: 0
@@ -55960,7 +55789,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 583
+  - entity_index: 582
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
@@ -55975,7 +55804,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 584
+  - entity_index: 583
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
@@ -55990,7 +55819,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 585
+  - entity_index: 584
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
@@ -56005,7 +55834,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 586
+  - entity_index: 585
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
@@ -56020,7 +55849,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 587
+  - entity_index: 586
     name: flower02
     decoration_list_id: 637
     ai_attributes: 0
@@ -56035,7 +55864,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 588
+  - entity_index: 587
     name: flower02
     decoration_list_id: 637
     ai_attributes: 0
@@ -56050,7 +55879,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 589
+  - entity_index: 588
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
@@ -56065,7 +55894,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 590
+  - entity_index: 589
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
@@ -56080,7 +55909,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 591
+  - entity_index: 590
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
@@ -56095,7 +55924,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 592
+  - entity_index: 591
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
@@ -56110,7 +55939,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 593
+  - entity_index: 592
     name: flower02
     decoration_list_id: 637
     ai_attributes: 0
@@ -56125,7 +55954,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 594
+  - entity_index: 593
     name: flower02
     decoration_list_id: 637
     ai_attributes: 0
@@ -56140,7 +55969,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 595
+  - entity_index: 594
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
@@ -56155,7 +55984,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 596
+  - entity_index: 595
     name: flower01
     decoration_list_id: 636
     ai_attributes: 0
@@ -56170,7 +55999,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 597
+  - entity_index: 596
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
@@ -56185,7 +56014,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 598
+  - entity_index: 597
     name: flower06
     decoration_list_id: 641
     ai_attributes: 0
@@ -56200,7 +56029,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 599
+  - entity_index: 598
     name: flower02
     decoration_list_id: 637
     ai_attributes: 0
@@ -56215,7 +56044,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 600
+  - entity_index: 599
     name: flower02
     decoration_list_id: 637
     ai_attributes: 0
@@ -56230,7 +56059,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 601
+  - entity_index: 600
     name: north start
     decoration_list_id: 13
     ai_attributes: 2
@@ -56245,7 +56074,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 2
-  - entity_index: 602
+  - entity_index: 601
     name: west start
     decoration_list_id: 13
     ai_attributes: 2
@@ -56260,7 +56089,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 2
-  - entity_index: 603
+  - entity_index: 602
     name: bigbarel
     decoration_list_id: 155
     ai_attributes: 0
@@ -56275,7 +56104,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 604
+  - entity_index: 603
     name: 7dec21
     decoration_list_id: 262
     ai_attributes: 0
@@ -56290,7 +56119,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 605
+  - entity_index: 604
     name: 7dec12
     decoration_list_id: 245
     ai_attributes: 0
@@ -56305,7 +56134,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 606
+  - entity_index: 605
     name: bigbarel
     decoration_list_id: 155
     ai_attributes: 0
@@ -56320,7 +56149,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 607
+  - entity_index: 606
     name: 7dec32
     decoration_list_id: 274
     ai_attributes: 0
@@ -56335,7 +56164,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 608
+  - entity_index: 607
     name: 7dec21
     decoration_list_id: 262
     ai_attributes: 0
@@ -56350,7 +56179,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 609
+  - entity_index: 608
     name: haybale2
     decoration_list_id: 182
     ai_attributes: 0
@@ -56365,7 +56194,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 610
+  - entity_index: 609
     name: haybale2
     decoration_list_id: 182
     ai_attributes: 0
@@ -56380,7 +56209,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 611
+  - entity_index: 610
     name: 7dec21
     decoration_list_id: 262
     ai_attributes: 0
@@ -56395,7 +56224,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 612
+  - entity_index: 611
     name: 7dec12
     decoration_list_id: 245
     ai_attributes: 0
@@ -56410,7 +56239,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 613
+  - entity_index: 612
     name: bigbarel
     decoration_list_id: 155
     ai_attributes: 0
@@ -56425,7 +56254,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 614
+  - entity_index: 613
     name: 7dec32
     decoration_list_id: 274
     ai_attributes: 0
@@ -56440,7 +56269,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 615
+  - entity_index: 614
     name: 7dec21
     decoration_list_id: 262
     ai_attributes: 0
@@ -56455,7 +56284,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 616
+  - entity_index: 615
     name: 7dec11
     decoration_list_id: 243
     ai_attributes: 0
@@ -56470,7 +56299,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 617
+  - entity_index: 616
     name: smlbarel
     decoration_list_id: 156
     ai_attributes: 0
@@ -56485,7 +56314,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 618
+  - entity_index: 617
     name: bigbarel
     decoration_list_id: 155
     ai_attributes: 0
@@ -56500,7 +56329,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 619
+  - entity_index: 618
     name: smlbarel
     decoration_list_id: 156
     ai_attributes: 0
@@ -56515,7 +56344,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 620
+  - entity_index: 619
     name: smlbarel
     decoration_list_id: 156
     ai_attributes: 0
@@ -56530,7 +56359,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 621
+  - entity_index: 620
     name: 7dec21
     decoration_list_id: 262
     ai_attributes: 0
@@ -56545,7 +56374,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 622
+  - entity_index: 621
     name: smlbarel
     decoration_list_id: 156
     ai_attributes: 0
@@ -56560,7 +56389,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 623
+  - entity_index: 622
     name: tree37
     decoration_list_id: 522
     ai_attributes: 0
@@ -56575,7 +56404,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 624
+  - entity_index: 623
     name: bigbarel
     decoration_list_id: 155
     ai_attributes: 0
@@ -56590,7 +56419,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 625
+  - entity_index: 624
     name: 7dec16
     decoration_list_id: 253
     ai_attributes: 0
@@ -56605,7 +56434,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 626
+  - entity_index: 625
     name: 7dec16
     decoration_list_id: 253
     ai_attributes: 0
@@ -56620,7 +56449,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 627
+  - entity_index: 626
     name: stump5a
     decoration_list_id: 217
     ai_attributes: 0
@@ -56635,7 +56464,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 628
+  - entity_index: 627
     name: smlbarel
     decoration_list_id: 156
     ai_attributes: 0
@@ -56650,7 +56479,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 629
+  - entity_index: 628
     name: bigbarel
     decoration_list_id: 155
     ai_attributes: 0
@@ -56665,7 +56494,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 630
+  - entity_index: 629
     name: 7dec01
     decoration_list_id: 224
     ai_attributes: 0
@@ -56680,7 +56509,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 631
+  - entity_index: 630
     name: dec23
     decoration_list_id: 303
     ai_attributes: 0
@@ -56695,7 +56524,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 632
+  - entity_index: 631
     name: dec06
     decoration_list_id: 235
     ai_attributes: 0
@@ -56710,7 +56539,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 633
+  - entity_index: 632
     name: dec06
     decoration_list_id: 235
     ai_attributes: 0
@@ -56725,7 +56554,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 634
+  - entity_index: 633
     name: rock10
     decoration_list_id: 369
     ai_attributes: 0
@@ -56740,7 +56569,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 635
+  - entity_index: 634
     name: rock12
     decoration_list_id: 371
     ai_attributes: 0
@@ -56755,7 +56584,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 636
+  - entity_index: 635
     name: 7rock04
     decoration_list_id: 357
     ai_attributes: 0
@@ -56770,7 +56599,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 637
+  - entity_index: 636
     name: rock26
     decoration_list_id: 385
     ai_attributes: 0
@@ -56785,7 +56614,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 638
+  - entity_index: 637
     name: 7rock09
     decoration_list_id: 367
     ai_attributes: 0
@@ -56800,7 +56629,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 639
+  - entity_index: 638
     name: 7rock05
     decoration_list_id: 359
     ai_attributes: 0
@@ -56815,7 +56644,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 640
+  - entity_index: 639
     name: rock10
     decoration_list_id: 369
     ai_attributes: 0
@@ -56830,7 +56659,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 641
+  - entity_index: 640
     name: fla3__01
     decoration_list_id: 105
     ai_attributes: 0
@@ -56845,7 +56674,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 642
+  - entity_index: 641
     name: fla3__01
     decoration_list_id: 105
     ai_attributes: 0
@@ -56860,7 +56689,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 643
+  - entity_index: 642
     name: sklplrev
     decoration_list_id: 157
     ai_attributes: 0
@@ -56875,7 +56704,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 644
+  - entity_index: 643
     name: sklplrev
     decoration_list_id: 157
     ai_attributes: 0
@@ -56890,7 +56719,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 645
+  - entity_index: 644
     name: dec19
     decoration_list_id: 259
     ai_attributes: 0
@@ -56905,7 +56734,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 646
+  - entity_index: 645
     name: dec21
     decoration_list_id: 263
     ai_attributes: 0
@@ -56920,7 +56749,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 647
+  - entity_index: 646
     name: dec05
     decoration_list_id: 233
     ai_attributes: 0
@@ -56935,7 +56764,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 648
+  - entity_index: 647
     name: dec29
     decoration_list_id: 269
     ai_attributes: 0
@@ -56950,7 +56779,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 649
+  - entity_index: 648
     name: cmpfyr00
     decoration_list_id: 159
     ai_attributes: 0
@@ -56965,7 +56794,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 650
+  - entity_index: 649
     name: dec22
     decoration_list_id: 264
     ai_attributes: 0
@@ -56980,7 +56809,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 651
+  - entity_index: 650
     name: corpse04
     decoration_list_id: 120
     ai_attributes: 0
@@ -56995,7 +56824,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 652
+  - entity_index: 651
     name: 7rock08
     decoration_list_id: 365
     ai_attributes: 0
@@ -57010,7 +56839,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 653
+  - entity_index: 652
     name: rock12
     decoration_list_id: 371
     ai_attributes: 0
@@ -57025,7 +56854,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 654
+  - entity_index: 653
     name: 7rock04
     decoration_list_id: 357
     ai_attributes: 0
@@ -57040,7 +56869,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 655
+  - entity_index: 654
     name: rock26
     decoration_list_id: 385
     ai_attributes: 0
@@ -57055,7 +56884,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 656
+  - entity_index: 655
     name: 7dec16
     decoration_list_id: 253
     ai_attributes: 0
@@ -57070,7 +56899,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 657
+  - entity_index: 656
     name: 7dec16
     decoration_list_id: 253
     ai_attributes: 0
@@ -57085,7 +56914,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 658
+  - entity_index: 657
     name: smlbarel
     decoration_list_id: 156
     ai_attributes: 0
@@ -57100,7 +56929,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 659
+  - entity_index: 658
     name: bigbarel
     decoration_list_id: 155
     ai_attributes: 0
@@ -57115,7 +56944,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 660
+  - entity_index: 659
     name: stump5a
     decoration_list_id: 217
     ai_attributes: 0
@@ -57130,7 +56959,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 661
+  - entity_index: 660
     name: rock10
     decoration_list_id: 369
     ai_attributes: 0
@@ -57145,7 +56974,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 662
+  - entity_index: 661
     name: rock12
     decoration_list_id: 371
     ai_attributes: 0
@@ -57160,7 +56989,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 663
+  - entity_index: 662
     name: 7rock04
     decoration_list_id: 357
     ai_attributes: 0
@@ -57175,7 +57004,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 664
+  - entity_index: 663
     name: dec06
     decoration_list_id: 235
     ai_attributes: 0
@@ -57190,7 +57019,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 665
+  - entity_index: 664
     name: dec06
     decoration_list_id: 235
     ai_attributes: 0
@@ -57205,7 +57034,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 666
+  - entity_index: 665
     name: bigbarel
     decoration_list_id: 155
     ai_attributes: 0
@@ -57220,7 +57049,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 667
+  - entity_index: 666
     name: smlbarel
     decoration_list_id: 156
     ai_attributes: 0
@@ -57235,7 +57064,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 668
+  - entity_index: 667
     name: 7dec21
     decoration_list_id: 262
     ai_attributes: 0
@@ -57250,7 +57079,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 669
+  - entity_index: 668
     name: dec06
     decoration_list_id: 235
     ai_attributes: 0
@@ -57265,7 +57094,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 670
+  - entity_index: 669
     name: dec06
     decoration_list_id: 235
     ai_attributes: 0
@@ -57280,7 +57109,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 671
+  - entity_index: 670
     name: dec06
     decoration_list_id: 235
     ai_attributes: 0
@@ -57295,7 +57124,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 672
+  - entity_index: 671
     name: dec06
     decoration_list_id: 235
     ai_attributes: 0
@@ -57310,7 +57139,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 673
+  - entity_index: 672
     name: 7rock08
     decoration_list_id: 365
     ai_attributes: 0
@@ -57325,7 +57154,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 674
+  - entity_index: 673
     name: 7rock09
     decoration_list_id: 367
     ai_attributes: 0
@@ -57340,7 +57169,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 675
+  - entity_index: 674
     name: 7rock09
     decoration_list_id: 367
     ai_attributes: 0
@@ -57355,7 +57184,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 676
+  - entity_index: 675
     name: 7rock08
     decoration_list_id: 365
     ai_attributes: 0
@@ -57370,7 +57199,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 677
+  - entity_index: 676
     name: 7rock08
     decoration_list_id: 365
     ai_attributes: 0
@@ -57385,7 +57214,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 678
+  - entity_index: 677
     name: snd_brook
     decoration_list_id: 84
     ai_attributes: 0
@@ -57400,7 +57229,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 679
+  - entity_index: 678
     name: ped02
     decoration_list_id: 8
     ai_attributes: 0
@@ -57415,7 +57244,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 680
+  - entity_index: 679
     name: ped02
     decoration_list_id: 8
     ai_attributes: 0
@@ -57430,7 +57259,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 681
+  - entity_index: 680
     name: rock65
     decoration_list_id: 422
     ai_attributes: 0
@@ -57445,7 +57274,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 682
+  - entity_index: 681
     name: dec24
     decoration_list_id: 305
     ai_attributes: 0
@@ -57460,7 +57289,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 683
+  - entity_index: 682
     name: dec24
     decoration_list_id: 305
     ai_attributes: 0
@@ -57475,7 +57304,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 684
+  - entity_index: 683
     name: dec24
     decoration_list_id: 305
     ai_attributes: 0
@@ -57490,7 +57319,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 685
+  - entity_index: 684
     name: cmpfyr00
     decoration_list_id: 159
     ai_attributes: 0
@@ -57505,7 +57334,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 686
+  - entity_index: 685
     name: dec05
     decoration_list_id: 233
     ai_attributes: 0
@@ -57520,7 +57349,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 687
+  - entity_index: 686
     name: dec24
     decoration_list_id: 305
     ai_attributes: 0
@@ -57535,7 +57364,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 688
+  - entity_index: 687
     name: bigbarel
     decoration_list_id: 155
     ai_attributes: 0
@@ -57550,7 +57379,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 689
+  - entity_index: 688
     name: smlbarel
     decoration_list_id: 156
     ai_attributes: 0
@@ -57565,7 +57394,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 690
+  - entity_index: 689
     name: dec05
     decoration_list_id: 233
     ai_attributes: 0
@@ -57580,7 +57409,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 691
+  - entity_index: 690
     name: dec24
     decoration_list_id: 305
     ai_attributes: 0
@@ -57595,7 +57424,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 692
+  - entity_index: 691
     name: bigbarel
     decoration_list_id: 155
     ai_attributes: 0
@@ -57610,7 +57439,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 693
+  - entity_index: 692
     name: smlbarel
     decoration_list_id: 156
     ai_attributes: 0
@@ -57625,7 +57454,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 694
+  - entity_index: 693
     name: dec05
     decoration_list_id: 233
     ai_attributes: 0
@@ -57640,7 +57469,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 695
+  - entity_index: 694
     name: dec24
     decoration_list_id: 305
     ai_attributes: 0
@@ -57655,7 +57484,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 696
+  - entity_index: 695
     name: 7dec20
     decoration_list_id: 260
     ai_attributes: 0
@@ -57670,7 +57499,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 697
+  - entity_index: 696
     name: 7dec18
     decoration_list_id: 257
     ai_attributes: 0
@@ -57685,7 +57514,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 698
+  - entity_index: 697
     name: dec06
     decoration_list_id: 235
     ai_attributes: 0
@@ -57700,7 +57529,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 699
+  - entity_index: 698
     name: 7rock08
     decoration_list_id: 365
     ai_attributes: 0
@@ -57715,7 +57544,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 700
+  - entity_index: 699
     name: rock65
     decoration_list_id: 422
     ai_attributes: 0
@@ -57730,7 +57559,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 701
+  - entity_index: 700
     name: rock65
     decoration_list_id: 422
     ai_attributes: 0
@@ -57745,7 +57574,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 702
+  - entity_index: 701
     name: rock65
     decoration_list_id: 422
     ai_attributes: 0
@@ -57760,7 +57589,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 703
+  - entity_index: 702
     name: rock65
     decoration_list_id: 422
     ai_attributes: 0
@@ -57775,7 +57604,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 704
+  - entity_index: 703
     name: rock65
     decoration_list_id: 422
     ai_attributes: 0
@@ -57790,7 +57619,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 705
+  - entity_index: 704
     name: cmpfyr00
     decoration_list_id: 159
     ai_attributes: 0
@@ -57805,7 +57634,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 706
+  - entity_index: 705
     name: bigbarel
     decoration_list_id: 155
     ai_attributes: 0
@@ -57820,7 +57649,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 707
+  - entity_index: 706
     name: smlbarel
     decoration_list_id: 156
     ai_attributes: 0
@@ -57835,7 +57664,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 708
+  - entity_index: 707
     name: 7dec21
     decoration_list_id: 262
     ai_attributes: 0
@@ -57850,7 +57679,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 709
+  - entity_index: 708
     name: cmpfyr00
     decoration_list_id: 159
     ai_attributes: 0
@@ -57865,7 +57694,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 710
+  - entity_index: 709
     name: stump5a
     decoration_list_id: 217
     ai_attributes: 0
@@ -57880,7 +57709,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 711
+  - entity_index: 710
     name: stump5a
     decoration_list_id: 217
     ai_attributes: 0
@@ -57895,7 +57724,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 712
+  - entity_index: 711
     name: 7dec16
     decoration_list_id: 253
     ai_attributes: 0
@@ -57910,7 +57739,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 713
+  - entity_index: 712
     name: 7dec16
     decoration_list_id: 253
     ai_attributes: 0
@@ -57925,7 +57754,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 714
+  - entity_index: 713
     name: ped01
     decoration_list_id: 7
     ai_attributes: 0
@@ -57940,7 +57769,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 715
+  - entity_index: 714
     name: 7rock04
     decoration_list_id: 357
     ai_attributes: 0
@@ -57955,7 +57784,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 716
+  - entity_index: 715
     name: smlbarel
     decoration_list_id: 156
     ai_attributes: 0
@@ -57970,7 +57799,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 717
+  - entity_index: 716
     name: 7dec21
     decoration_list_id: 262
     ai_attributes: 0
@@ -57985,7 +57814,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 718
+  - entity_index: 717
     name: 7rock04
     decoration_list_id: 357
     ai_attributes: 0
@@ -58000,7 +57829,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 719
+  - entity_index: 718
     name: haybale2
     decoration_list_id: 182
     ai_attributes: 0
@@ -58015,7 +57844,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 720
+  - entity_index: 719
     name: 7dec21
     decoration_list_id: 262
     ai_attributes: 0
@@ -58030,7 +57859,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 721
+  - entity_index: 720
     name: 7dec18
     decoration_list_id: 257
     ai_attributes: 0
@@ -58045,7 +57874,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 722
+  - entity_index: 721
     name: plant02
     decoration_list_id: 555
     ai_attributes: 0
@@ -58060,7 +57889,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 723
+  - entity_index: 722
     name: plant02
     decoration_list_id: 555
     ai_attributes: 0
@@ -58075,7 +57904,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 724
+  - entity_index: 723
     name: plant02
     decoration_list_id: 555
     ai_attributes: 0
@@ -58090,7 +57919,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 725
+  - entity_index: 724
     name: plant02
     decoration_list_id: 555
     ai_attributes: 0
@@ -58105,7 +57934,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 726
+  - entity_index: 725
     name: rock68
     decoration_list_id: 425
     ai_attributes: 0
@@ -58120,7 +57949,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 727
+  - entity_index: 726
     name: 7dec41
     decoration_list_id: 284
     ai_attributes: 0
@@ -58135,7 +57964,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 728
+  - entity_index: 727
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58150,7 +57979,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 729
+  - entity_index: 728
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58165,7 +57994,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 730
+  - entity_index: 729
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58180,7 +58009,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 731
+  - entity_index: 730
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58195,7 +58024,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 732
+  - entity_index: 731
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58210,7 +58039,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 733
+  - entity_index: 732
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58225,7 +58054,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 734
+  - entity_index: 733
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58240,7 +58069,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 735
+  - entity_index: 734
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58255,7 +58084,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 736
+  - entity_index: 735
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58270,7 +58099,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 737
+  - entity_index: 736
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58285,7 +58114,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 738
+  - entity_index: 737
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58300,7 +58129,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 739
+  - entity_index: 738
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58315,7 +58144,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 740
+  - entity_index: 739
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58330,7 +58159,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 741
+  - entity_index: 740
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58345,7 +58174,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 742
+  - entity_index: 741
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58360,7 +58189,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 743
+  - entity_index: 742
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58375,7 +58204,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 744
+  - entity_index: 743
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58390,7 +58219,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 745
+  - entity_index: 744
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58405,7 +58234,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 746
+  - entity_index: 745
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58420,7 +58249,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 747
+  - entity_index: 746
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58435,7 +58264,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 748
+  - entity_index: 747
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58450,7 +58279,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 749
+  - entity_index: 748
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58465,7 +58294,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 750
+  - entity_index: 749
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58480,7 +58309,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 751
+  - entity_index: 750
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58495,7 +58324,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 752
+  - entity_index: 751
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58510,7 +58339,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 753
+  - entity_index: 752
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58525,7 +58354,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 754
+  - entity_index: 753
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58540,7 +58369,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 755
+  - entity_index: 754
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58555,7 +58384,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 756
+  - entity_index: 755
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58570,7 +58399,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 757
+  - entity_index: 756
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58585,7 +58414,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 758
+  - entity_index: 757
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58600,7 +58429,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 759
+  - entity_index: 758
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58615,7 +58444,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 760
+  - entity_index: 759
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58630,7 +58459,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 761
+  - entity_index: 760
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58645,7 +58474,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 762
+  - entity_index: 761
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58660,7 +58489,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 763
+  - entity_index: 762
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58675,7 +58504,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 764
+  - entity_index: 763
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58690,7 +58519,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 765
+  - entity_index: 764
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58705,7 +58534,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 766
+  - entity_index: 765
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58720,7 +58549,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 767
+  - entity_index: 766
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58735,7 +58564,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 768
+  - entity_index: 767
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58750,7 +58579,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 769
+  - entity_index: 768
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58765,7 +58594,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 770
+  - entity_index: 769
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58780,7 +58609,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 771
+  - entity_index: 770
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58795,7 +58624,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 772
+  - entity_index: 771
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58810,7 +58639,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 773
+  - entity_index: 772
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58825,7 +58654,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 774
+  - entity_index: 773
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58840,7 +58669,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 775
+  - entity_index: 774
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58855,7 +58684,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 776
+  - entity_index: 775
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58870,7 +58699,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 777
+  - entity_index: 776
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58885,7 +58714,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 778
+  - entity_index: 777
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58900,7 +58729,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 779
+  - entity_index: 778
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58915,7 +58744,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 780
+  - entity_index: 779
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58930,7 +58759,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 781
+  - entity_index: 780
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58945,7 +58774,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 782
+  - entity_index: 781
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -58960,7 +58789,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 783
+  - entity_index: 782
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58975,7 +58804,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 784
+  - entity_index: 783
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -58990,7 +58819,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 785
+  - entity_index: 784
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -59005,7 +58834,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 786
+  - entity_index: 785
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -59020,7 +58849,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 787
+  - entity_index: 786
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -59035,7 +58864,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 788
+  - entity_index: 787
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59050,7 +58879,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 789
+  - entity_index: 788
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59065,7 +58894,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 790
+  - entity_index: 789
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59080,7 +58909,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 791
+  - entity_index: 790
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59095,7 +58924,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 792
+  - entity_index: 791
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59110,7 +58939,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 793
+  - entity_index: 792
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59125,7 +58954,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 794
+  - entity_index: 793
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59140,7 +58969,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 795
+  - entity_index: 794
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59155,7 +58984,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 796
+  - entity_index: 795
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59170,7 +58999,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 797
+  - entity_index: 796
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59185,7 +59014,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 798
+  - entity_index: 797
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59200,7 +59029,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 799
+  - entity_index: 798
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -59215,7 +59044,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 800
+  - entity_index: 799
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59230,7 +59059,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 801
+  - entity_index: 800
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59245,7 +59074,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 802
+  - entity_index: 801
     name: xeen_hull4
     decoration_list_id: 4058
     ai_attributes: 0
@@ -59260,7 +59089,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 803
+  - entity_index: 802
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59275,7 +59104,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 804
+  - entity_index: 803
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59290,7 +59119,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 805
+  - entity_index: 804
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59305,7 +59134,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 806
+  - entity_index: 805
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59320,7 +59149,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 807
+  - entity_index: 806
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59335,7 +59164,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 808
+  - entity_index: 807
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59350,7 +59179,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 809
+  - entity_index: 808
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59365,7 +59194,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 810
+  - entity_index: 809
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59380,7 +59209,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 811
+  - entity_index: 810
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59395,7 +59224,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 812
+  - entity_index: 811
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59410,7 +59239,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 813
+  - entity_index: 812
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59425,7 +59254,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 814
+  - entity_index: 813
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59440,7 +59269,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 815
+  - entity_index: 814
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59455,7 +59284,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 816
+  - entity_index: 815
     name: xeen_hull1
     decoration_list_id: 4059
     ai_attributes: 0
@@ -59470,7 +59299,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 817
+  - entity_index: 816
     name: xeen_hullc
     decoration_list_id: 4062
     ai_attributes: 0

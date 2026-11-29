@@ -279,7 +279,7 @@ families:
     name: Minotaurs and gorgons
     picture: Xeen Minotaur
     stand_in: Minotaur
-    model: reuse MM8 minotaur (gorgon a bronze tier)
+    model: worlds/xeen/models/xeen_m484.glb  # mm8_m484 with Xeen tiers: A m484_a, B Gorgon xmin_gorgon (bronze, D-202), C m484_c
     where: Dungeon of Lost Souls
     ac_x: 1.3
     resist: {mind: +10, spirit: +10, body: +10}

@@ -29,13 +29,14 @@ npcs:
             text: "If you want to make some improvements here you should see the King's engineers. Emerson, at Castle Burlock. I am sure he will be able to help you."
           - text: "Wanna buy the land this lovely castle rests upon? Only twelve thousand gold! The rubble is included. So are the wood golems in the foundations."
       - n: 2
-        role: quest
+        label: Buy the deed (12,000 gold)
+        named: "issue #50: a purchase reads as what it buys (MM7's Pay 1000 Gold); 'Quest' did not read as the sale"
         show: {not: {qbit: deed}}
         states:
           - when: {gold: 12000}
             text: "Thanks a lot! You won't regret your decision. Sign here. And here. The golems are yours too, of course."
             do: [{pay: 12000}, {give: deed_to_newcastle}, {set: deed}]
-          - text: "Twelve thousand gold, not a copper less. The King's tax is the King's tax."
+          - text: "Twelve thousand gold in your purse, not a copper less. I take no promises on a bank vault. The King's tax is the King's tax."
 
 hooks:
   site:

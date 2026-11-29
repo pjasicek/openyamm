@@ -98,10 +98,10 @@
 4639	0	House	9110	human poor house 1	Date Palm House			0	0	0	0	1.5						0	0	0	0	0	0
 4640	0	House	9110	human poor house 1	Well House			0	0	0	0	1.5						0	0	0	0	0	0
 4641	0	Tavern	9110	human tavern01	The Food Stall	Fat Marwan	Food Seller	15240	0	0	0	14	1					5	2	0	0	0	0
-4642	6	Armor Shop	9110	human armor01	Robes and Cloaks	Selima	Robe Seller	15241	0	0	0	3	1.5		21			6	18	0	0	0	0
-4643	6	Magic Shop	9110	warlock magic shop	Necklaces of Note	Jamila	Necklace Seller	15242	0	0	0	3	1.5		21			6	18	0	0	0	0
-4644	6	Armor Shop	9110	human armor01	Belts and Buckles	Bashir	Belt Seller	15243	0	0	0	3	1.5		21			6	18	0	0	0	0
-4645	6	Armor Shop	9110	human armor01	Boots for the Road	Kadir	Boot Seller	15244	0	0	0	3	1.5		21			6	18	0	0	0	0
+4642	4642	Armor Shop	9110	human armor01	Robes and Cloaks	Selima	Robe Seller	15241	0	0	0	3	1.5		21			6	18	0	0	0	0
+4643	4643	Magic Shop	9110	warlock magic shop	Necklaces of Note	Jamila	Necklace Seller	15242	0	0	0	3	1.5		21			6	18	0	0	0	0
+4644	4644	Armor Shop	9110	human armor01	Belts and Buckles	Bashir	Belt Seller	15243	0	0	0	3	1.5		21			6	18	0	0	0	0
+4645	4645	Armor Shop	9110	human armor01	Boots for the Road	Kadir	Boot Seller	15244	0	0	0	3	1.5		21			6	18	0	0	0	0
 4646	0	House	9110	human poor house 1	Caleb's Workshop			0	0	0	0	1.5						0	0	0	0	0	0
 4647	0	House	9110	human poor house 1	Celia and Derek's Cottage			0	0	0	0	1.5						0	0	0	0	0	0
 4648	0	House	9110	human poor house 1	The Fountain Keeper's Hut			0	0	0	0	1.5						0	0	0	0	0	0
@@ -308,7 +308,7 @@
 4252	0	Tavern	9103	human tavern01	The Frozen Flagon	Ulla	Innkeeper	14503	0	0	0	20	1.5					5	2	0	0	0	0
 4253	0	Temple	9103	human temple02	Temple of the Thaw	Father Ingram		14504	0	0	0	30	1.5		0			1	24	0	0	0	0
 4254	3	Dark Guild	9103	dark guild	The Guild of Shadows	Morwenna the Shade	Mistress of Shadows	14505	0	0	0	4	2		14			6	18	0	0	0	0
-4255	6	Armor Shop	9103	human armor01	Furs and Fittings	Bjorn Fellmonger	Furrier	14506	0	0	0	3	1.5		21			6	18	0	0	0	0
+4255	7	Armor Shop	9103	human armor01	Furs and Fittings	Bjorn Fellmonger	Furrier	14506	0	0	0	3	1.5		21			6	18	0	0	0	0
 4257	0	House	9103	human poor house 1	Ottilie's House			0	0	0	0	1.5						0	0	0	0	0	0
 4258	0	House	9103	human poor house 1	Grimwald's Lodge			0	0	0	0	1.5						0	0	0	0	0	0
 4259	0	House	9103	human poor house 1	Sven's House			0	0	0	0	1.5						0	0	0	0	0	0

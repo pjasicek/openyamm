@@ -184,3 +184,14 @@ decorations:
     height: 200
     height_jitter: 0.15
     yaw: random
+  # D-201 (2026-11-27, lane S): Mirabeth's memorial on D4's shore, a grey stone mermaid (no wings) seated on a rough rock,
+  # her fish tail curled round it with the fluke over its edge, on a 160 x 160 x 40 plinth with a plain plaque. Built
+  # free from MM7 dec94's recipe (MPFB2 CC0 woman, no Meshy): level_generation/decorations/xeen_mermaid_claude/README.md.
+  # Origin = the plinth's bottom centre: place z = the ground. The map's facing is the way she looks (her face on glTF
+  # +Z; facing 0 east, 90 north, 180 west, 270 south); the plaque is on the opposite side. LOD0 bounds 1.535 high
+  # (plinth 1.064 wide, 0.266 high) scaled to 230.
+  - name: xeen_statue_mermaid
+    model: worlds/xeen/models/xeen_deco_statue_mermaid.glb
+    height: 230
+    yaw: facing
+    yaw_offset: -1.570796327

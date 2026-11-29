@@ -1106,14 +1106,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1763, 1764, 1767, 1768]
+      vertex_ids: [1763, 1764, 1767, 1768, 1770, 1771, 1772, 1773]
       face_ids: [1383, 1384, 1385]
       sector_ids: [4]
       delta_us: [124, 4, 0]
       delta_vs: [2176, 2176, 0]
-      x_offsets: [4, 4, 4, 4]
-      y_offsets: [952, 952, 968, 968]
-      z_offsets: [1920, 2176, 2176, 1920]
+      x_offsets: [4, 4, 4, 4, 2, 2, 2, 2]
+      y_offsets: [952, 952, 968, 968, 952, 968, 968, 952]
+      z_offsets: [1920, 2176, 2176, 1920, 1920, 1920, 2176, 2176]
       mover:
         bodies: reverse
     - door_index: 1
@@ -1125,14 +1125,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1770, 1773, 1774, 1777]
+      vertex_ids: [1774, 1777, 1778, 1781, 1782, 1783, 1784, 1785]
       face_ids: [1386, 1387, 1388]
       sector_ids: [4]
       delta_us: [-252, 380, 0]
       delta_vs: [2176, 2176, 0]
-      x_offsets: [252, 252, 252, 252]
-      y_offsets: [952, 952, 968, 968]
-      z_offsets: [1920, 2176, 2176, 1920]
+      x_offsets: [252, 252, 252, 252, 254, 254, 254, 254]
+      y_offsets: [952, 952, 968, 968, 952, 968, 968, 952]
+      z_offsets: [1920, 2176, 2176, 1920, 2176, 2176, 1920, 1920]
       mover:
         bodies: reverse
     - door_index: 2
@@ -1144,14 +1144,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1779, 1780, 1783, 1784]
+      vertex_ids: [1787, 1788, 1791, 1792, 1794, 1795, 1796, 1797]
       face_ids: [1389, 1390, 1391]
       sector_ids: [9]
       delta_us: [252, -124, 0]
       delta_vs: [896, 896, 0]
-      x_offsets: [328, 328, 312, 312]
-      y_offsets: [-124, -124, -124, -124]
-      z_offsets: [640, 896, 896, 640]
+      x_offsets: [328, 328, 312, 312, 328, 312, 312, 328]
+      y_offsets: [-124, -124, -124, -124, -126, -126, -126, -126]
+      z_offsets: [640, 896, 896, 640, 640, 640, 896, 896]
       mover:
         bodies: reverse
     - door_index: 3
@@ -1163,14 +1163,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1786, 1789, 1790, 1793]
+      vertex_ids: [1798, 1801, 1802, 1805, 1806, 1807, 1808, 1809]
       face_ids: [1392, 1393, 1394]
       sector_ids: [9]
       delta_us: [-124, 252, 0]
       delta_vs: [896, 896, 0]
-      x_offsets: [328, 328, 312, 312]
-      y_offsets: [124, 124, 124, 124]
-      z_offsets: [640, 896, 896, 640]
+      x_offsets: [328, 328, 312, 312, 328, 312, 312, 328]
+      y_offsets: [124, 124, 124, 124, 126, 126, 126, 126]
+      z_offsets: [640, 896, 896, 640, 896, 896, 640, 640]
       mover:
         bodies: reverse
     - door_index: 4
@@ -1182,14 +1182,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1795, 1796, 1799, 1800]
+      vertex_ids: [1811, 1812, 1815, 1816, 1818, 1819, 1820, 1821]
       face_ids: [1395, 1396, 1397]
       sector_ids: [15]
       delta_us: [1148, -1020, 0]
       delta_vs: [2176, 2176, 0]
-      x_offsets: [-1020, -1020, -1020, -1020]
-      y_offsets: [-1096, -1096, -1080, -1080]
-      z_offsets: [1920, 2176, 2176, 1920]
+      x_offsets: [-1020, -1020, -1020, -1020, -1022, -1022, -1022, -1022]
+      y_offsets: [-1096, -1096, -1080, -1080, -1096, -1080, -1080, -1096]
+      z_offsets: [1920, 2176, 2176, 1920, 1920, 1920, 2176, 2176]
       mover:
         bodies: reverse
     - door_index: 5
@@ -1201,14 +1201,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1802, 1805, 1806, 1809]
+      vertex_ids: [1822, 1825, 1826, 1829, 1830, 1831, 1832, 1833]
       face_ids: [1398, 1399, 1400]
       sector_ids: [15]
       delta_us: [772, -644, 0]
       delta_vs: [2176, 2176, 0]
-      x_offsets: [-772, -772, -772, -772]
-      y_offsets: [-1096, -1096, -1080, -1080]
-      z_offsets: [1920, 2176, 2176, 1920]
+      x_offsets: [-772, -772, -772, -772, -770, -770, -770, -770]
+      y_offsets: [-1096, -1096, -1080, -1080, -1096, -1080, -1080, -1096]
+      z_offsets: [1920, 2176, 2176, 1920, 2176, 2176, 1920, 1920]
       mover:
         bodies: reverse
     - door_index: 6
@@ -1220,14 +1220,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1810, 1811, 1816, 1817]
+      vertex_ids: [1834, 1835, 1840, 1841, 1842, 1843, 1844, 1845]
       face_ids: [1401, 1402, 1403]
       sector_ids: [8]
       delta_us: [-640, 896, 0]
       delta_vs: [636, 636, 0]
-      x_offsets: [-1336, -1336, -1352, -1352]
-      y_offsets: [640, 896, 896, 640]
-      z_offsets: [316, 316, 316, 316]
+      x_offsets: [-1336, -1336, -1352, -1352, -1336, -1336, -1352, -1352]
+      y_offsets: [640, 896, 896, 640, 896, 640, 640, 896]
+      z_offsets: [316, 316, 316, 316, 318, 318, 318, 318]
       mover:
         bodies: reverse
     - door_index: 7
@@ -1239,14 +1239,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1818, 1819, 1824, 1825]
+      vertex_ids: [1846, 1847, 1852, 1853, 1854, 1855, 1856, 1857]
       face_ids: [1404, 1405, 1406]
       sector_ids: [9]
       delta_us: [-640, 896, 0]
       delta_vs: [1276, 1276, 0]
-      x_offsets: [1336, 1336, 1352, 1352]
-      y_offsets: [-640, -896, -896, -640]
-      z_offsets: [956, 956, 956, 956]
+      x_offsets: [1336, 1336, 1352, 1352, 1336, 1336, 1352, 1352]
+      y_offsets: [-640, -896, -896, -640, -896, -640, -640, -896]
+      z_offsets: [956, 956, 956, 956, 958, 958, 958, 958]
       mover:
         bodies: reverse
     - door_index: 8
@@ -1258,14 +1258,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1826, 1827, 1832, 1833]
+      vertex_ids: [1858, 1859, 1864, 1865, 1866, 1867, 1868, 1869]
       face_ids: [1407, 1408, 1409]
       sector_ids: [10]
       delta_us: [-640, 896, 0]
       delta_vs: [1916, 1916, 0]
-      x_offsets: [-1336, -1336, -1352, -1352]
-      y_offsets: [640, 896, 896, 640]
-      z_offsets: [1596, 1596, 1596, 1596]
+      x_offsets: [-1336, -1336, -1352, -1352, -1336, -1336, -1352, -1352]
+      y_offsets: [640, 896, 896, 640, 896, 640, 640, 896]
+      z_offsets: [1596, 1596, 1596, 1596, 1598, 1598, 1598, 1598]
       mover:
         bodies: reverse
     - door_index: 9
@@ -1277,14 +1277,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1835, 1836, 1839, 1840]
+      vertex_ids: [1871, 1872, 1875, 1876, 1878, 1879, 1880, 1881]
       face_ids: [1410, 1411, 1412]
       sector_ids: [5]
       delta_us: [-1348, 1476, 0]
       delta_vs: [256, 256, 0]
-      x_offsets: [-184, -184, -200, -200]
-      y_offsets: [1476, 1476, 1476, 1476]
-      z_offsets: [0, 256, 256, 0]
+      x_offsets: [-184, -184, -200, -200, -184, -200, -200, -184]
+      y_offsets: [1476, 1476, 1476, 1476, 1474, 1474, 1474, 1474]
+      z_offsets: [0, 256, 256, 0, 0, 0, 256, 256]
       mover:
         bodies: reverse
     - door_index: 10
@@ -1296,14 +1296,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1842, 1845, 1846, 1849]
+      vertex_ids: [1882, 1885, 1886, 1889, 1890, 1891, 1892, 1893]
       face_ids: [1413, 1414, 1415]
       sector_ids: [5]
       delta_us: [-1724, 1852, 0]
       delta_vs: [256, 256, 0]
-      x_offsets: [-184, -184, -200, -200]
-      y_offsets: [1724, 1724, 1724, 1724]
-      z_offsets: [0, 256, 256, 0]
+      x_offsets: [-184, -184, -200, -200, -184, -200, -200, -184]
+      y_offsets: [1724, 1724, 1724, 1724, 1726, 1726, 1726, 1726]
+      z_offsets: [0, 256, 256, 0, 256, 256, 0, 0]
       mover:
         bodies: reverse
     - door_index: 11
@@ -1315,14 +1315,14 @@ initial_state:
       open_speed: 1200
       close_speed: 1200
       state: 2
-      vertex_ids: [1852, 1853, 1854, 1855]
+      vertex_ids: [1896, 1897, 1898, 1899, 1902, 1903, 1904, 1905]
       face_ids: [1416, 1417, 1418]
       sector_ids: [24]
       delta_us: [-192, 448, 0]
       delta_vs: [4, 4, 0]
-      x_offsets: [1208, 1208, 1224, 1224]
-      y_offsets: [-448, -192, -192, -448]
-      z_offsets: [4, 4, 4, 4]
+      x_offsets: [1208, 1208, 1224, 1224, 1224, 1224, 1208, 1208]
+      y_offsets: [-448, -192, -192, -448, -448, -192, -192, -448]
+      z_offsets: [4, 4, 4, 4, 2, 2, 2, 2]
       mover:
         bodies: reverse
     - door_index: 12
@@ -1334,14 +1334,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1858, 1859, 1864, 1865]
+      vertex_ids: [1906, 1907, 1912, 1913, 1914, 1915, 1916, 1917]
       face_ids: [1419, 1420, 1421]
       sector_ids: [8]
       delta_us: [-640, 896, 896]
       delta_vs: [636, 636, -1080]
-      x_offsets: [-640, -896, -896, -640]
-      y_offsets: [-1080, -1080, -1096, -1096]
-      z_offsets: [316, 316, 316, 316]
+      x_offsets: [-640, -896, -896, -640, -896, -640, -640, -896]
+      y_offsets: [-1080, -1080, -1096, -1096, -1080, -1080, -1096, -1096]
+      z_offsets: [316, 316, 316, 316, 318, 318, 318, 318]
       mover:
         bodies: reverse
     - door_index: 13
@@ -1353,14 +1353,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1867, 1868, 1871, 1872]
+      vertex_ids: [1919, 1920, 1923, 1924, 1926, 1927, 1928, 1929]
       face_ids: [1422, 1423, 1424]
       sector_ids: [17]
       delta_us: [-1348, 1476, 0]
       delta_vs: [896, 896, 0]
-      x_offsets: [568, 568, 584, 584]
-      y_offsets: [-1476, -1476, -1476, -1476]
-      z_offsets: [640, 896, 896, 640]
+      x_offsets: [568, 568, 584, 584, 568, 584, 584, 568]
+      y_offsets: [-1476, -1476, -1476, -1476, -1474, -1474, -1474, -1474]
+      z_offsets: [640, 896, 896, 640, 640, 640, 896, 896]
       mover:
         bodies: reverse
     - door_index: 14
@@ -1372,14 +1372,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1874, 1877, 1878, 1881]
+      vertex_ids: [1930, 1933, 1934, 1937, 1938, 1939, 1940, 1941]
       face_ids: [1425, 1426, 1427]
       sector_ids: [17]
       delta_us: [-1724, 1852, 0]
       delta_vs: [896, 896, 0]
-      x_offsets: [568, 568, 584, 584]
-      y_offsets: [-1724, -1724, -1724, -1724]
-      z_offsets: [640, 896, 896, 640]
+      x_offsets: [568, 568, 584, 584, 568, 584, 584, 568]
+      y_offsets: [-1724, -1724, -1724, -1724, -1726, -1726, -1726, -1726]
+      z_offsets: [640, 896, 896, 640, 896, 896, 640, 640]
       mover:
         bodies: reverse
     - door_index: 15
@@ -1391,14 +1391,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1883, 1884, 1887, 1888]
+      vertex_ids: [1943, 1944, 1947, 1948, 1950, 1951, 1952, 1953]
       face_ids: [1428, 1429, 1430]
       sector_ids: [25]
       delta_us: [-1220, 1476, 0]
       delta_vs: [1600, 1600, 0]
-      x_offsets: [1336, 1336, 1352, 1352]
-      y_offsets: [-1476, -1476, -1476, -1476]
-      z_offsets: [1280, 1600, 1600, 1280]
+      x_offsets: [1336, 1336, 1352, 1352, 1336, 1352, 1352, 1336]
+      y_offsets: [-1476, -1476, -1476, -1476, -1474, -1474, -1474, -1474]
+      z_offsets: [1280, 1600, 1600, 1280, 1280, 1280, 1600, 1600]
       mover:
         bodies: reverse
     - door_index: 16
@@ -1410,14 +1410,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1891, 1892, 1895, 1896]
+      vertex_ids: [1955, 1956, 1959, 1960, 1962, 1963, 1964, 1965]
       face_ids: [1431, 1432, 1433]
       sector_ids: [25]
       delta_us: [764, -636, 0]
       delta_vs: [1536, 1536, 0]
-      x_offsets: [712, 712, 696, 696]
-      y_offsets: [-636, -636, -636, -636]
-      z_offsets: [1280, 1536, 1536, 1280]
+      x_offsets: [712, 712, 696, 696, 712, 696, 696, 712]
+      y_offsets: [-636, -636, -636, -636, -638, -638, -638, -638]
+      z_offsets: [1280, 1536, 1536, 1280, 1280, 1280, 1536, 1536]
       mover:
         bodies: reverse
     - door_index: 17
@@ -1429,14 +1429,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1898, 1901, 1902, 1905]
+      vertex_ids: [1966, 1969, 1970, 1973, 1974, 1975, 1976, 1977]
       face_ids: [1434, 1435, 1436]
       sector_ids: [25]
       delta_us: [388, -260, 0]
       delta_vs: [1536, 1536, 0]
-      x_offsets: [712, 712, 696, 696]
-      y_offsets: [-388, -388, -388, -388]
-      z_offsets: [1280, 1536, 1536, 1280]
+      x_offsets: [712, 712, 696, 696, 712, 696, 696, 712]
+      y_offsets: [-388, -388, -388, -388, -386, -386, -386, -386]
+      z_offsets: [1280, 1536, 1536, 1280, 1536, 1536, 1280, 1280]
       mover:
         bodies: reverse
     - door_index: 18
@@ -1448,14 +1448,14 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [1907, 1908, 1911, 1912]
+      vertex_ids: [1979, 1980, 1983, 1984, 1986, 1987, 1988, 1989]
       face_ids: [1437, 1438, 1439]
       sector_ids: [6]
       delta_us: [-1220, 1476, 0]
       delta_vs: [960, 960, 0]
-      x_offsets: [1336, 1336, 1352, 1352]
-      y_offsets: [-1476, -1476, -1476, -1476]
-      z_offsets: [640, 960, 960, 640]
+      x_offsets: [1336, 1336, 1352, 1352, 1336, 1352, 1352, 1336]
+      y_offsets: [-1476, -1476, -1476, -1476, -1474, -1474, -1474, -1474]
+      z_offsets: [640, 960, 960, 640, 640, 640, 960, 960]
       mover:
         bodies: reverse
     - door_index: 19
@@ -1467,7 +1467,7 @@ initial_state:
       open_speed: 50
       close_speed: 50
       state: 2
-      vertex_ids: [1914, 1915, 1916, 1917, 1918, 1919, 1920, 1921]
+      vertex_ids: [1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997]
       face_ids: [1440, 1441, 1442, 1443, 1444]
       sector_ids: [24]
       delta_us: [1167, 846, -1151, -1135, -1135]

@@ -129,7 +129,7 @@ RegisterEvent(16, "Larder", function(continueStep)
         return
     end
     evt.SetMessage("Food.  Fill pack?")
-    evt.AskQuestion(16, 1, 0, 2, "Fill pack (Yes/No)?", {"Yes", "Y"})
+    evt.AskChoiceWithAnswerSteps(16, 1, "Fill pack (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Larder")
 
 -- evt:notebooks

@@ -102,7 +102,7 @@ NPC Data (Special)			Group			Current	Profession	Greet	Join	Event	Event	Event	Eve
 4147	Aldous	14147	0	0	0	4091	0	4147	0	351	0	0	0	0	0	X2	Mind Guild Steward
 4148	Brother Cael	14148	0	0	0	4092	0	4148	0	348	0	0	0	0	0	X2	
 4149	Reed	14149	0	0	0	4093	0	4149	0	0	0	0	0	0	0	X2	Basket Weaver
-4150	Darlene	14150	0	0	0	4094	0	4150	0	47568	0	0	0	0	0	X2	Swimming Teacher
+4150	Darlene	14150	0	0	0	4094	0	4150	0	47568	47569	0	0	0	0	X2	Swimming Teacher
 4151	Barok	14151	0	0	0	4095	0	4151	0	42601	42603	45801	0	0	0	X2	Sorcerer
 4152	Medin	14152	0	0	0	4096	0	4152	0	43151	43152	0	0	0	0	X2	Fisherman
 4153	Tito	14153	0	0	0	4097	0	4153	0	43401	43402	349	0	0	0	X2	Elf Priest

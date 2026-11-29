@@ -89,10 +89,10 @@ houses:
   - {id: 4640, door: "building:sc_houses#23", town: Sandcaster, kind: residence, name: Well House, residents: [5239]}
   # ---- the Crossroads market (town: Crossroads) ----
   - {id: 4641, door: "building:xr_stall#1", town: Crossroads, was: 239, kind: tavern, name: The Food Stall, owner: 5240, price: 14}
-  - {id: 4642, door: "building:xr_stall#2", town: Crossroads, was: 59, kind: armor_shop, name: Robes and Cloaks, owner: 5241, shop: {quality: 4}}
-  - {id: 4643, door: "building:xr_stall#3", town: Crossroads, was: 92, kind: magic_shop, name: Necklaces of Note, owner: 5242, shop: {quality: 4}}
-  - {id: 4644, door: "building:xr_stall#4", town: Crossroads, was: 59, kind: armor_shop, name: Belts and Buckles, owner: 5243, shop: {quality: 4}}
-  - {id: 4645, door: "building:xr_stall#5", town: Crossroads, was: 59, kind: armor_shop, name: Boots for the Road, owner: 5244, shop: {quality: 4}}
+  - {id: 4642, door: "building:xr_stall#2", town: Crossroads, was: 59, kind: armor_shop, name: Robes and Cloaks, owner: 5241, shop: {quality: 4, kinds: [cloak]}}
+  - {id: 4643, door: "building:xr_stall#3", town: Crossroads, was: 92, kind: magic_shop, name: Necklaces of Note, owner: 5242, shop: {quality: 4, kinds: [amulet]}}
+  - {id: 4644, door: "building:xr_stall#4", town: Crossroads, was: 59, kind: armor_shop, name: Belts and Buckles, owner: 5243, shop: {quality: 4, kinds: [belt]}}
+  - {id: 4645, door: "building:xr_stall#5", town: Crossroads, was: 59, kind: armor_shop, name: Boots for the Road, owner: 5244, shop: {quality: 4, kinds: [boots]}}
   - {id: 4646, door: "building:xr_stall#6", town: Crossroads, kind: residence, name: Caleb's Workshop, residents: [5245]}
   # ---- the Aging Forest and the desert edge ----
   - {id: 4647, door: building:celia_derek_cottage, kind: residence, outside: true, name: Celia and Derek's Cottage, residents: [], note: "Empty at first: A3 moves Celia (4041) and Derek (4046) in after Q-C22 (the Clouds award link)."}

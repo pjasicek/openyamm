@@ -292,7 +292,7 @@ RegisterEvent(39, "Initiation cauldron", function(continueStep)
         return
     end
     evt.SetMessage("Initiation cauldron. The brew smells of toad and ambition. Drink?")
-    evt.AskQuestion(39, 1, 0, 2, "Drink (Yes/No)?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(39, 1, "Drink (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Initiation cauldron")
 
 -- evt:lake_bars

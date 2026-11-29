@@ -365,7 +365,7 @@ RegisterEvent(43, "Button", function(continueStep)
         return
     end
     evt.SetMessage("Activate Mirror Portals?")
-    evt.AskQuestion(43, 1, 0, 2, "Yes or no?", {"Yes", "Y"})
+    evt.AskChoiceWithAnswerSteps(43, 1, "Yes or no?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Button")
 
 -- evt:mist_cloud

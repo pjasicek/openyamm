@@ -7154,31 +7154,31 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 22
       face_index: 7
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 35
       cog_trigger: 0
     - bmodel_index: 22
       face_index: 8
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 35
       cog_trigger: 0
     - bmodel_index: 22
       face_index: 9
-      legacy_attributes: 33554688
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 35
       cog_trigger: 0
     - bmodel_index: 22
       face_index: 10
-      legacy_attributes: 33554944
+      legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 35
       cog_trigger: 0
     - bmodel_index: 22
       face_index: 11
-      legacy_attributes: 33554944
+      legacy_attributes: 33554688
       cog_number: 0
       cog_triggered_number: 35
       cog_trigger: 0
@@ -7190,7 +7190,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 22
       face_index: 13
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 35
       cog_trigger: 0
@@ -7202,7 +7202,7 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 22
       face_index: 15
-      legacy_attributes: 33555456
+      legacy_attributes: 33554944
       cog_number: 0
       cog_triggered_number: 35
       cog_trigger: 0
@@ -7226,6 +7226,30 @@ bmodel_faces:
       cog_trigger: 0
     - bmodel_index: 22
       face_index: 19
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 35
+      cog_trigger: 0
+    - bmodel_index: 22
+      face_index: 20
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 35
+      cog_trigger: 0
+    - bmodel_index: 22
+      face_index: 21
+      legacy_attributes: 33555456
+      cog_number: 0
+      cog_triggered_number: 35
+      cog_trigger: 0
+    - bmodel_index: 22
+      face_index: 22
+      legacy_attributes: 33554944
+      cog_number: 0
+      cog_triggered_number: 35
+      cog_trigger: 0
+    - bmodel_index: 22
+      face_index: 23
       legacy_attributes: 33555456
       cog_number: 0
       cog_triggered_number: 35
@@ -31206,8 +31230,8 @@ entities:
     decoration_list_id: 228
     ai_attributes: 0
     position:
-      x: 6257
-      y: -13107
+      x: 6359
+      y: -13169
       z: 2048
     facing: 0
     event_id_primary: 0
@@ -35774,9 +35798,9 @@ spawns:
     group: 0
   - spawn_index: 40
     position:
-      x: 8736
-      y: -24512
-      z: 1740
+      x: 17600
+      y: -21792
+      z: 2124
     radius: 32
     type_id: 3
     index: 1

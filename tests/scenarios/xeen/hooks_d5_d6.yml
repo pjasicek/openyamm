@@ -44,18 +44,17 @@ steps:
         remember("stats_d5", stats)
         log("stats before D5: " .. stats)
   - press_action: {action: select_member, member_index: 0}
-  # ---- D5. The Shrine of Great Power on its mesa (event 54): Yes, the prayer; again, silence.
+  # ---- D5. The Shrine of Great Power on its mesa (event 54): a click is the prayer (F82, D-144: no typed Yes/No);
+  # again, silence.
   - set_pose: {map: xeen_d5.odm, x: -16384, y: -10957, z: 1888, yaw: 1.5708, pitch: 0.0}
   - advance_runtime: {seconds: 0.5}
   - play_lua: {source: "click(54); wait(0.5)"}
-  - answer_input: {text: "Yes"}
   - advance_runtime: {seconds: 0.5}
   - play_lua:
       source: |
         local s = tostring(status())
         if not string.find(s, [[the Gods answer your prayers. (+15 to every statistic until you rest)]], 1, true) then error("status line: " .. s) end
   - play_lua: {source: "close(); wait(0.3); click(54); wait(0.5)"}
-  - answer_input: {text: "Yes"}
   - advance_runtime: {seconds: 0.5}
   - play_lua:
       source: |
@@ -154,11 +153,11 @@ steps:
         end
         if bad ~= "" then error("D5 device amounts:" .. bad) end
   - press_action: {action: select_member, member_index: 0}
-  # The Giant's lair in the Quivering Forest (event 34): Destroy? Yes, 1,000 experience each; again, nothing.
+  # The Giant's lair in the Quivering Forest (event 34): one click tears it down (F82, D-144: no typed Yes/No) and
+  # hides the lean-to, 1,000 experience each; its event again, nothing.
   - set_pose: {map: xeen_d5.odm, x: -14746, y: 10957, z: 2611, yaw: 1.5708, pitch: 0.0}
   - advance_runtime: {seconds: 0.5}
   - play_lua: {source: "for i = 0, 3 do remember('x' .. i, experience(i)) end; click(34); wait(0.5)"}
-  - answer_input: {text: "Yes"}
   - advance_runtime: {seconds: 0.5}
   - play_lua:
       source: |
@@ -174,7 +173,6 @@ steps:
         end
         if not qbit(116180) then error("d5.lair_destroyed 116180 not set") end
         click(34); wait(0.5)
-  - answer_input: {text: "Yes"}
   - advance_runtime: {seconds: 0.5}
   - assert: {dialog: {active: true, text_contains: "Broken trunks and bones. Nobody has rebuilt it."}}
   - play_lua:
@@ -389,11 +387,11 @@ steps:
         end
         if bad ~= "" then error("the books' ages:" .. bad) end
   - press_action: {action: select_member, member_index: 0}
-  # The archers' camp (event 94): Destroy? Yes, 1,000 experience each; again, ash.
+  # The archers' camp (event 94): one click burns it (F82, D-144: no typed Yes/No) and hides its tents, 1,000
+  # experience each; again, ash.
   - set_pose: {map: xeen_d6.odm, x: -14029, y: -11571, z: 1952, yaw: 3.1416, pitch: 0.0}
   - advance_runtime: {seconds: 0.5}
   - play_lua: {source: "for i = 0, 3 do remember('x' .. i, experience(i)) end; click(94); wait(0.5)"}
-  - answer_input: {text: "Yes"}
   - advance_runtime: {seconds: 0.5}
   - play_lua:   # D-90: the camp's experience on the status line
       source: |

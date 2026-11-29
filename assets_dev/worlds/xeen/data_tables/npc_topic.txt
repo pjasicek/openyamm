@@ -20,7 +20,7 @@
 40301	Quest	0	M6	40300	Artemus	4402
 40351	Quest	0	M7	40350	Artemus	4402
 40401	Newcastle	0	M8	40400	Ebenezer	4201
-40402	Quest	0	M8	40402	Ebenezer	4201
+40402	Buy the deed (12,000 gold)	0	M8	40402	Ebenezer	4201
 40451	Quest	0	M9	40450	Emerson	4403
 40452	Quest	0	M9	40455	Ebenezer	4201
 40501	Quest	0	M10	40500	Emerson	4403
@@ -275,6 +275,7 @@
 47566	Work	0	x2	47565	Lindon	4136
 47567	Mirrors	0	x2	47566	Ott	4142
 47568	Swimming	0	x2	47567	Darlene	4150
+47569	Buy a Water Walk scroll (100 gold)	0	x2	47568	Darlene	4150
 47651	Taxes	0	x3	47650	Ebenezer	4201
 47652	The sorceress	0	x3	47651	Mirabeth	4202
 47701	Falagar	0	x4	47700	Carlawna	4303

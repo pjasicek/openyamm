@@ -66,7 +66,7 @@ houses:
     kind: armor_shop
     name: Furs and Fittings
     owner: 4506
-    shop: {quality: 4}
+    shop: {quality: 4, bottom: [leather, chain, plate, shield]}   # D3 p12's check: furs are leather (towns.py)
     opens: q-c6.done
     closed_text: "Closed. Empty coats hang in the window and turn to watch you."
   - id: 4256

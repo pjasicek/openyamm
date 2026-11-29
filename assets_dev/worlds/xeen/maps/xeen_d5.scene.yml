@@ -52,7 +52,7 @@ ambient_sounds:
     start_on: true
   - key: 4
     sound: humming
-    position: [5990.4, 15257.6, 3470.72]
+    position: [5990.4, 15257.6, 3475.2]
     inner_radius: 800
     outer_radius: 3000
     volume: 0.35
@@ -60,7 +60,7 @@ ambient_sounds:
     start_on: true
   - key: 5
     sound: humming
-    position: [10598.4, 16281.6, 3480.32]
+    position: [10598.4, 16281.6, 3494.4]
     inner_radius: 800
     outer_radius: 3000
     volume: 0.35
@@ -103,7 +103,7 @@ ambient_sounds:
     pan: false
   - key: 10
     sound: xeen_amb_aspen
-    position: [-8448, 12288, 2848]
+    position: [-8448, 12288, 2832]
     inner_radius: 3500
     outer_radius: 9000
     volume: 0.45
@@ -229,7 +229,7 @@ ambient_sounds:
     pan: false
   - key: 24
     sound: xeen_amb_tundra
-    position: [4608, 19968, 3424]
+    position: [4608, 19968, 3456]
     inner_radius: 4500
     outer_radius: 11000
     volume: 0.25
@@ -7937,151 +7937,151 @@ bmodel_faces:
     - bmodel_index: 24
       face_index: 0
       legacy_attributes: 33554944
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 1
       legacy_attributes: 33555456
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 2
       legacy_attributes: 33554944
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 3
       legacy_attributes: 33555456
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 4
       legacy_attributes: 33554688
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 5
       legacy_attributes: 33555456
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 6
       legacy_attributes: 33554944
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 7
       legacy_attributes: 33555456
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 8
       legacy_attributes: 33554944
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 9
       legacy_attributes: 33554688
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 10
       legacy_attributes: 33554944
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 11
       legacy_attributes: 33555456
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 12
       legacy_attributes: 33554944
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 13
       legacy_attributes: 33555456
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 14
       legacy_attributes: 33554688
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 15
       legacy_attributes: 33555456
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 16
       legacy_attributes: 33554944
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 17
       legacy_attributes: 33555456
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 18
       legacy_attributes: 33554944
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 19
       legacy_attributes: 33554688
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 20
       legacy_attributes: 33554688
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 21
       legacy_attributes: 33554944
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 22
       legacy_attributes: 33554944
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 23
       legacy_attributes: 33555456
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 24
       face_index: 24
       legacy_attributes: 33555456
-      cog_number: 0
+      cog_number: 1
       cog_triggered_number: 34
       cog_trigger: 0
     - bmodel_index: 25
@@ -11796,7 +11796,7 @@ entities:
     position:
       x: -8352
       y: 13760
-      z: 2816
+      z: 2834
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -11931,7 +11931,7 @@ entities:
     position:
       x: -6304
       y: 12256
-      z: 2784
+      z: 2774
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12276,7 +12276,7 @@ entities:
     position:
       x: -11200
       y: 6112
-      z: 2330
+      z: 2332
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12426,7 +12426,7 @@ entities:
     position:
       x: -6944
       y: 14464
-      z: 2856
+      z: 2880
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12501,7 +12501,7 @@ entities:
     position:
       x: -11520
       y: 6656
-      z: 2400
+      z: 2416
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12651,7 +12651,7 @@ entities:
     position:
       x: -8800
       y: 6752
-      z: 2496
+      z: 2444
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -12756,7 +12756,7 @@ entities:
     position:
       x: -7872
       y: 12288
-      z: 2764
+      z: 2752
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -14136,7 +14136,7 @@ entities:
     position:
       x: -8128
       y: 7392
-      z: 2492
+      z: 2478
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -14586,7 +14586,7 @@ entities:
     position:
       x: -8576
       y: 14752
-      z: 2848
+      z: 2850
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -14706,7 +14706,7 @@ entities:
     position:
       x: -6304
       y: 11936
-      z: 2784
+      z: 2774
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -15231,7 +15231,7 @@ entities:
     position:
       x: -8608
       y: 14080
-      z: 2832
+      z: 2838
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -15246,7 +15246,7 @@ entities:
     position:
       x: -7008
       y: 12352
-      z: 2766
+      z: 2756
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -15651,7 +15651,7 @@ entities:
     position:
       x: 5792
       y: 10432
-      z: 2894
+      z: 2914
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -15666,7 +15666,7 @@ entities:
     position:
       x: 20192
       y: 8128
-      z: 2514
+      z: 2524
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -15711,7 +15711,7 @@ entities:
     position:
       x: 20832
       y: 14880
-      z: 3042
+      z: 3066
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -15786,7 +15786,7 @@ entities:
     position:
       x: -2144
       y: 10368
-      z: 2802
+      z: 2730
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -15846,7 +15846,7 @@ entities:
     position:
       x: 21376
       y: 14816
-      z: 3060
+      z: 3068
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -15876,7 +15876,7 @@ entities:
     position:
       x: 18944
       y: 9920
-      z: 2744
+      z: 2776
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -15891,7 +15891,7 @@ entities:
     position:
       x: 9536
       y: 8800
-      z: 2742
+      z: 2754
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16041,7 +16041,7 @@ entities:
     position:
       x: 18528
       y: 9568
-      z: 2732
+      z: 2736
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16056,7 +16056,7 @@ entities:
     position:
       x: 20320
       y: 8640
-      z: 2580
+      z: 2584
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16176,7 +16176,7 @@ entities:
     position:
       x: 5280
       y: 10464
-      z: 2876
+      z: 2886
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16221,7 +16221,7 @@ entities:
     position:
       x: -1760
       y: 10016
-      z: 2706
+      z: 2664
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16251,7 +16251,7 @@ entities:
     position:
       x: 8864
       y: 10592
-      z: 3138
+      z: 3224
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16326,7 +16326,7 @@ entities:
     position:
       x: 19360
       y: 9472
-      z: 2688
+      z: 2720
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16371,7 +16371,7 @@ entities:
     position:
       x: 12352
       y: 12192
-      z: 3368
+      z: 3514
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16431,7 +16431,7 @@ entities:
     position:
       x: 21248
       y: 8736
-      z: 2614
+      z: 2628
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16461,7 +16461,7 @@ entities:
     position:
       x: 6400
       y: 11296
-      z: 3026
+      z: 3042
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16476,7 +16476,7 @@ entities:
     position:
       x: 19680
       y: 9984
-      z: 2752
+      z: 2768
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16485,21 +16485,6 @@ entities:
     special_trigger: 0
     initial_decoration_flag: 0
   - entity_index: 330
-    name: rock16
-    decoration_list_id: 375
-    ai_attributes: 0
-    position:
-      x: 9376
-      y: 10560
-      z: 3012
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 331
     name: rock16
     decoration_list_id: 375
     ai_attributes: 0
@@ -16514,7 +16499,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 332
+  - entity_index: 331
     name: rock16
     decoration_list_id: 375
     ai_attributes: 0
@@ -16529,7 +16514,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 333
+  - entity_index: 332
     name: rock16
     decoration_list_id: 375
     ai_attributes: 0
@@ -16544,14 +16529,29 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 334
+  - entity_index: 333
     name: rock16
     decoration_list_id: 375
     ai_attributes: 0
     position:
       x: 8384
       y: 10816
-      z: 3156
+      z: 3232
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 334
+    name: rock16
+    decoration_list_id: 375
+    ai_attributes: 0
+    position:
+      x: 12640
+      y: 12800
+      z: 3584
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16560,21 +16560,6 @@ entities:
     special_trigger: 0
     initial_decoration_flag: 0
   - entity_index: 335
-    name: rock16
-    decoration_list_id: 375
-    ai_attributes: 0
-    position:
-      x: 12640
-      y: 12800
-      z: 3424
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 336
     name: rock16
     decoration_list_id: 375
     ai_attributes: 0
@@ -16589,7 +16574,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 337
+  - entity_index: 336
     name: rock16
     decoration_list_id: 375
     ai_attributes: 0
@@ -16604,7 +16589,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 338
+  - entity_index: 337
     name: rock16
     decoration_list_id: 375
     ai_attributes: 0
@@ -16619,14 +16604,29 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 339
+  - entity_index: 338
     name: rock16
     decoration_list_id: 375
     ai_attributes: 0
     position:
       x: 19776
       y: 9120
-      z: 2644
+      z: 2670
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 339
+    name: rock16
+    decoration_list_id: 375
+    ai_attributes: 0
+    position:
+      x: 12896
+      y: 12000
+      z: 3502
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16635,21 +16635,6 @@ entities:
     special_trigger: 0
     initial_decoration_flag: 0
   - entity_index: 340
-    name: rock16
-    decoration_list_id: 375
-    ai_attributes: 0
-    position:
-      x: 12896
-      y: 12000
-      z: 3320
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 341
     name: rock16
     decoration_list_id: 375
     ai_attributes: 0
@@ -16664,7 +16649,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 342
+  - entity_index: 341
     name: rock16
     decoration_list_id: 375
     ai_attributes: 0
@@ -16679,14 +16664,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 343
+  - entity_index: 342
     name: rock16
     decoration_list_id: 375
     ai_attributes: 0
     position:
       x: 12096
       y: 12896
-      z: 3424
+      z: 3572
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16694,7 +16679,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 344
+  - entity_index: 343
     name: rock16
     decoration_list_id: 375
     ai_attributes: 0
@@ -16709,7 +16694,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 345
+  - entity_index: 344
     name: rock16
     decoration_list_id: 375
     ai_attributes: 0
@@ -16724,14 +16709,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 346
+  - entity_index: 345
     name: rock16
     decoration_list_id: 375
     ai_attributes: 0
     position:
       x: 20288
       y: 9536
-      z: 2696
+      z: 2728
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16739,7 +16724,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 347
+  - entity_index: 346
     name: rock16
     decoration_list_id: 375
     ai_attributes: 0
@@ -16754,6 +16739,21 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
+  - entity_index: 347
+    name: rock16
+    decoration_list_id: 375
+    ai_attributes: 0
+    position:
+      x: 9184
+      y: 11008
+      z: 3398
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
   - entity_index: 348
     name: rock16
     decoration_list_id: 375
@@ -16761,7 +16761,7 @@ entities:
     position:
       x: 8480
       y: 10176
-      z: 3046
+      z: 3106
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16776,7 +16776,7 @@ entities:
     position:
       x: 17120
       y: 12576
-      z: 2948
+      z: 2930
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16791,7 +16791,7 @@ entities:
     position:
       x: 9024
       y: 9984
-      z: 3024
+      z: 3088
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16864,6 +16864,21 @@ entities:
     decoration_list_id: 82
     ai_attributes: 0
     position:
+      x: -3520
+      y: 10368
+      z: 3032
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 356
+    name: snoweed1
+    decoration_list_id: 82
+    ai_attributes: 0
+    position:
       x: -3712
       y: 12704
       z: 2854
@@ -16874,7 +16889,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 356
+  - entity_index: 357
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -16889,7 +16904,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 357
+  - entity_index: 358
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -16904,14 +16919,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 358
+  - entity_index: 359
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
     position:
       x: 18144
       y: 4448
-      z: 2242
+      z: 2252
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -16919,7 +16934,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 359
+  - entity_index: 360
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -16934,7 +16949,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 360
+  - entity_index: 361
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -16949,7 +16964,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 361
+  - entity_index: 362
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -16964,7 +16979,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 362
+  - entity_index: 363
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -16979,7 +16994,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 363
+  - entity_index: 364
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -16994,14 +17009,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 364
+  - entity_index: 365
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
     position:
       x: 14496
       y: 8928
-      z: 2716
+      z: 2708
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -17009,7 +17024,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 365
+  - entity_index: 366
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17024,7 +17039,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 366
+  - entity_index: 367
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17039,7 +17054,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 367
+  - entity_index: 368
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17054,14 +17069,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 368
+  - entity_index: 369
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
     position:
       x: 9312
       y: 11808
-      z: 3318
+      z: 3538
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -17069,7 +17084,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 369
+  - entity_index: 370
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17084,7 +17099,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 370
+  - entity_index: 371
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17099,14 +17114,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 371
+  - entity_index: 372
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
     position:
       x: 12992
       y: 12256
-      z: 3384
+      z: 3518
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -17114,7 +17129,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 372
+  - entity_index: 373
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17129,7 +17144,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 373
+  - entity_index: 374
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17144,29 +17159,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 374
+  - entity_index: 375
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
     position:
       x: 11680
       y: 6912
-      z: 2544
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 375
-    name: snoweed1
-    decoration_list_id: 82
-    ai_attributes: 0
-    position:
-      x: 9632
-      y: 14336
-      z: 3296
+      z: 2566
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -17175,6 +17175,21 @@ entities:
     special_trigger: 0
     initial_decoration_flag: 0
   - entity_index: 376
+    name: snoweed1
+    decoration_list_id: 82
+    ai_attributes: 0
+    position:
+      x: 9632
+      y: 14336
+      z: 3328
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 377
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17189,7 +17204,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 377
+  - entity_index: 378
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17204,7 +17219,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 378
+  - entity_index: 379
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17219,7 +17234,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 379
+  - entity_index: 380
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17234,14 +17249,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 380
+  - entity_index: 381
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
     position:
       x: 11584
       y: 13792
-      z: 3334
+      z: 3372
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -17249,7 +17264,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 381
+  - entity_index: 382
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17264,29 +17279,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 382
+  - entity_index: 383
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
     position:
       x: 7072
       y: 8448
-      z: 2714
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 383
-    name: snoweed1
-    decoration_list_id: 82
-    ai_attributes: 0
-    position:
-      x: 7040
-      y: 12224
-      z: 3076
+      z: 2730
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -17295,6 +17295,21 @@ entities:
     special_trigger: 0
     initial_decoration_flag: 0
   - entity_index: 384
+    name: snoweed1
+    decoration_list_id: 82
+    ai_attributes: 0
+    position:
+      x: 7040
+      y: 12224
+      z: 3096
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 385
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17309,7 +17324,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 385
+  - entity_index: 386
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17324,7 +17339,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 386
+  - entity_index: 387
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17339,7 +17354,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 387
+  - entity_index: 388
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17354,7 +17369,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 388
+  - entity_index: 389
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17369,29 +17384,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 389
+  - entity_index: 390
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
     position:
       x: 18816
       y: 10528
-      z: 2820
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 390
-    name: snoweed1
-    decoration_list_id: 82
-    ai_attributes: 0
-    position:
-      x: 15264
-      y: 12672
-      z: 2994
+      z: 2834
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -17400,6 +17400,21 @@ entities:
     special_trigger: 0
     initial_decoration_flag: 0
   - entity_index: 391
+    name: snoweed1
+    decoration_list_id: 82
+    ai_attributes: 0
+    position:
+      x: 15264
+      y: 12672
+      z: 3000
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 392
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17414,7 +17429,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 392
+  - entity_index: 393
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17429,14 +17444,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 393
+  - entity_index: 394
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
     position:
       x: 13952
       y: 9184
-      z: 2724
+      z: 2722
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -17444,7 +17459,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 394
+  - entity_index: 395
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17459,7 +17474,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 395
+  - entity_index: 396
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17474,7 +17489,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 396
+  - entity_index: 397
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17489,14 +17504,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 397
+  - entity_index: 398
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
     position:
       x: 13568
       y: 12352
-      z: 3364
+      z: 3512
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -17504,7 +17519,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 398
+  - entity_index: 399
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17519,7 +17534,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 399
+  - entity_index: 400
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17534,14 +17549,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 400
+  - entity_index: 401
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
     position:
       x: 11936
       y: 14304
-      z: 3268
+      z: 3300
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -17549,7 +17564,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 401
+  - entity_index: 402
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17564,7 +17579,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 402
+  - entity_index: 403
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17579,7 +17594,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 403
+  - entity_index: 404
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17594,7 +17609,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 404
+  - entity_index: 405
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17609,7 +17624,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 405
+  - entity_index: 406
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17617,21 +17632,6 @@ entities:
       x: 11264
       y: 5440
       z: 2472
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 406
-    name: snoweed1
-    decoration_list_id: 82
-    ai_attributes: 0
-    position:
-      x: -3840
-      y: 10144
-      z: 3030
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -17691,7 +17691,7 @@ entities:
     position:
       x: 21344
       y: 8800
-      z: 2632
+      z: 2636
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -17779,6 +17779,21 @@ entities:
     decoration_list_id: 82
     ai_attributes: 0
     position:
+      x: -4192
+      y: 10400
+      z: 2986
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 417
+    name: snoweed1
+    decoration_list_id: 82
+    ai_attributes: 0
+    position:
       x: 21888
       y: 8608
       z: 2612
@@ -17789,7 +17804,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 417
+  - entity_index: 418
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17804,7 +17819,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 418
+  - entity_index: 419
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17819,7 +17834,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 419
+  - entity_index: 420
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17834,7 +17849,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 420
+  - entity_index: 421
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17849,7 +17864,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 421
+  - entity_index: 422
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17864,7 +17879,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 422
+  - entity_index: 423
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17879,7 +17894,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 423
+  - entity_index: 424
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17894,7 +17909,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 424
+  - entity_index: 425
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17909,29 +17924,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 425
+  - entity_index: 426
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
     position:
       x: 9152
       y: 14016
-      z: 3272
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 426
-    name: snoweed1
-    decoration_list_id: 82
-    ai_attributes: 0
-    position:
-      x: 18880
-      y: 4448
-      z: 2270
+      z: 3328
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -17940,6 +17940,21 @@ entities:
     special_trigger: 0
     initial_decoration_flag: 0
   - entity_index: 427
+    name: snoweed1
+    decoration_list_id: 82
+    ai_attributes: 0
+    position:
+      x: 18880
+      y: 4448
+      z: 2280
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 428
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17954,7 +17969,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 428
+  - entity_index: 429
     name: snoweed1
     decoration_list_id: 82
     ai_attributes: 0
@@ -17969,21 +17984,6 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 429
-    name: snoweed1
-    decoration_list_id: 82
-    ai_attributes: 0
-    position:
-      x: -4288
-      y: 10528
-      z: 2966
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
   - entity_index: 430
     name: snoweed1
     decoration_list_id: 82
@@ -17991,7 +17991,7 @@ entities:
     position:
       x: 7328
       y: 12832
-      z: 3094
+      z: 3114
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18021,7 +18021,7 @@ entities:
     position:
       x: 10144
       y: 13760
-      z: 3304
+      z: 3370
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18066,7 +18066,7 @@ entities:
     position:
       x: 14048
       y: 8672
-      z: 2682
+      z: 2670
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18096,7 +18096,7 @@ entities:
     position:
       x: -2208
       y: 8480
-      z: 2656
+      z: 2686
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18156,7 +18156,7 @@ entities:
     position:
       x: 11392
       y: 13216
-      z: 3424
+      z: 3552
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18261,7 +18261,7 @@ entities:
     position:
       x: 7776
       y: 12000
-      z: 3148
+      z: 3186
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18276,7 +18276,7 @@ entities:
     position:
       x: 11840
       y: 6464
-      z: 2524
+      z: 2544
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18306,7 +18306,7 @@ entities:
     position:
       x: 7840
       y: 10912
-      z: 3112
+      z: 3154
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18321,7 +18321,7 @@ entities:
     position:
       x: 11072
       y: 12096
-      z: 3344
+      z: 3508
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18381,7 +18381,7 @@ entities:
     position:
       x: -14400
       y: 3680
-      z: 1992
+      z: 2068
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18396,7 +18396,7 @@ entities:
     position:
       x: -2496
       y: 5216
-      z: 2246
+      z: 2276
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18411,7 +18411,7 @@ entities:
     position:
       x: 15008
       y: 3392
-      z: 2108
+      z: 2142
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18426,7 +18426,7 @@ entities:
     position:
       x: 14528
       y: 1888
-      z: 1994
+      z: 2006
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18456,7 +18456,7 @@ entities:
     position:
       x: -4768
       y: 6368
-      z: 2226
+      z: 2592
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18486,7 +18486,7 @@ entities:
     position:
       x: -3264
       y: 7328
-      z: 2878
+      z: 2930
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18501,7 +18501,7 @@ entities:
     position:
       x: -7648
       y: 5248
-      z: 2144
+      z: 2280
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18516,7 +18516,7 @@ entities:
     position:
       x: -16992
       y: 3040
-      z: 1962
+      z: 2070
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18546,7 +18546,7 @@ entities:
     position:
       x: -12544
       y: 3904
-      z: 1608
+      z: 1960
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18561,7 +18561,7 @@ entities:
     position:
       x: -224
       y: 4608
-      z: 2080
+      z: 2130
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18591,7 +18591,7 @@ entities:
     position:
       x: -16032
       y: 1824
-      z: 1970
+      z: 1996
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18621,7 +18621,7 @@ entities:
     position:
       x: -16032
       y: 4480
-      z: 2192
+      z: 2232
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18651,7 +18651,7 @@ entities:
     position:
       x: 2464
       y: 3616
-      z: 2080
+      z: 2148
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18681,7 +18681,7 @@ entities:
     position:
       x: -10304
       y: 4960
-      z: 1758
+      z: 2212
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18786,7 +18786,7 @@ entities:
     position:
       x: -13792
       y: 3840
-      z: 1708
+      z: 2012
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18816,7 +18816,7 @@ entities:
     position:
       x: -544
       y: 3872
-      z: 1910
+      z: 1908
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18846,7 +18846,7 @@ entities:
     position:
       x: -1376
       y: 6528
-      z: 2764
+      z: 2636
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18861,7 +18861,7 @@ entities:
     position:
       x: -17664
       y: 3584
-      z: 2208
+      z: 2112
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18891,7 +18891,7 @@ entities:
     position:
       x: -12032
       y: 3552
-      z: 1888
+      z: 1918
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18906,7 +18906,7 @@ entities:
     position:
       x: -10400
       y: 5504
-      z: 2054
+      z: 2278
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18936,7 +18936,7 @@ entities:
     position:
       x: 14976
       y: 1184
-      z: 1952
+      z: 1984
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -18951,7 +18951,7 @@ entities:
     position:
       x: -7072
       y: 5600
-      z: 1862
+      z: 2308
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19026,7 +19026,7 @@ entities:
     position:
       x: 3072
       y: 4000
-      z: 1742
+      z: 2196
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19041,7 +19041,7 @@ entities:
     position:
       x: 14368
       y: 1344
-      z: 1942
+      z: 1974
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19056,7 +19056,7 @@ entities:
     position:
       x: -4864
       y: 6976
-      z: 2468
+      z: 2684
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19071,7 +19071,7 @@ entities:
     position:
       x: -800
       y: 4416
-      z: 2032
+      z: 2034
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19116,7 +19116,7 @@ entities:
     position:
       x: -16576
       y: 4352
-      z: 2304
+      z: 2224
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19221,7 +19221,7 @@ entities:
     position:
       x: 2528
       y: 4224
-      z: 1976
+      z: 2232
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19236,7 +19236,7 @@ entities:
     position:
       x: -13888
       y: 3296
-      z: 1938
+      z: 1956
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19326,7 +19326,7 @@ entities:
     position:
       x: 15008
       y: 1696
-      z: 1962
+      z: 1994
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19341,7 +19341,7 @@ entities:
     position:
       x: -5280
       y: 6624
-      z: 1978
+      z: 2598
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19356,7 +19356,7 @@ entities:
     position:
       x: -12480
       y: 4512
-      z: 2012
+      z: 2062
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19371,7 +19371,7 @@ entities:
     position:
       x: -2016
       y: 6592
-      z: 2778
+      z: 2698
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19386,7 +19386,7 @@ entities:
     position:
       x: -5984
       y: 5312
-      z: 2346
+      z: 2358
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19431,7 +19431,7 @@ entities:
     position:
       x: 13312
       y: 1600
-      z: 1992
+      z: 1988
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19446,7 +19446,7 @@ entities:
     position:
       x: -640
       y: 3328
-      z: 1776
+      z: 1768
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19519,9 +19519,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: -7360
-      y: 3072
-      z: 2240
+      x: -3456
+      y: 7136
+      z: 2880
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19534,9 +19534,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: -5024
-      y: 6432
-      z: 2146
+      x: -7360
+      y: 2976
+      z: 2234
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19549,9 +19549,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: -8512
-      y: 4704
-      z: 2278
+      x: -4832
+      y: 6240
+      z: 2564
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19564,9 +19564,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: 17216
-      y: 3008
-      z: 2016
+      x: -9088
+      y: 4800
+      z: 2284
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19579,9 +19579,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: 4480
-      y: 4576
-      z: 2296
+      x: 16384
+      y: 1888
+      z: 2016
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19594,9 +19594,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: 17152
-      y: 1888
-      z: 2016
+      x: -16576
+      y: 4256
+      z: 2216
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19609,9 +19609,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: 2848
-      y: 2880
-      z: 2068
+      x: -1440
+      y: 4960
+      z: 2164
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19624,9 +19624,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: -15424
-      y: 1952
-      z: 1978
+      x: 1792
+      y: 4800
+      z: 2312
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19639,9 +19639,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: 10176
-      y: 1248
-      z: 1924
+      x: 2944
+      y: 2720
+      z: 2058
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19654,9 +19654,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: 1248
-      y: 3136
-      z: 2062
+      x: -15488
+      y: 2176
+      z: 2032
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19669,9 +19669,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: -16576
-      y: 4480
-      z: 2304
+      x: 13888
+      y: 1536
+      z: 1984
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19684,9 +19684,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: 13888
-      y: 1536
-      z: 1980
+      x: 11488
+      y: 2912
+      z: 1870
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19699,9 +19699,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: -3808
-      y: 7904
-      z: 2958
+      x: 4928
+      y: 4480
+      z: 2256
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19714,9 +19714,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: -15040
-      y: 2432
-      z: 2020
+      x: -17120
+      y: 3968
+      z: 2160
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19725,6 +19725,21 @@ entities:
     special_trigger: 0
     initial_decoration_flag: 0
   - entity_index: 546
+    name: plant53
+    decoration_list_id: 628
+    ai_attributes: 0
+    position:
+      x: -1056
+      y: 5440
+      z: 2290
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 547
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -19739,29 +19754,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 547
-    name: plant53
-    decoration_list_id: 628
-    ai_attributes: 0
-    position:
-      x: 3136
-      y: 2400
-      z: 2034
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
   - entity_index: 548
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: 1952
-      y: 3200
-      z: 2074
+      x: -5344
+      y: 6784
+      z: 2612
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19770,6 +19770,51 @@ entities:
     special_trigger: 0
     initial_decoration_flag: 0
   - entity_index: 549
+    name: plant53
+    decoration_list_id: 628
+    ai_attributes: 0
+    position:
+      x: -8288
+      y: 5408
+      z: 2322
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 550
+    name: plant53
+    decoration_list_id: 628
+    ai_attributes: 0
+    position:
+      x: 16672
+      y: 1408
+      z: 2016
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 551
+    name: plant53
+    decoration_list_id: 628
+    ai_attributes: 0
+    position:
+      x: 3648
+      y: 2784
+      z: 2040
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 552
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -19784,59 +19829,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 550
-    name: plant53
-    decoration_list_id: 628
-    ai_attributes: 0
-    position:
-      x: 11296
-      y: 2944
-      z: 1858
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 551
-    name: plant53
-    decoration_list_id: 628
-    ai_attributes: 0
-    position:
-      x: 16512
-      y: 1760
-      z: 1992
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 552
-    name: plant53
-    decoration_list_id: 628
-    ai_attributes: 0
-    position:
-      x: 10496
-      y: 1824
-      z: 1904
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
   - entity_index: 553
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: 14432
-      y: 1248
-      z: 1940
+      x: 17280
+      y: 2976
+      z: 2016
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19849,9 +19849,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: -9024
-      y: 4928
-      z: 1972
+      x: 11680
+      y: 3712
+      z: 2432
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19864,9 +19864,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: 16096
-      y: 1408
-      z: 1984
+      x: -5568
+      y: 6304
+      z: 2520
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19879,9 +19879,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: -4320
-      y: 7872
-      z: 2890
+      x: -14816
+      y: 2560
+      z: 2014
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19890,6 +19890,51 @@ entities:
     special_trigger: 0
     initial_decoration_flag: 0
   - entity_index: 557
+    name: plant53
+    decoration_list_id: 628
+    ai_attributes: 0
+    position:
+      x: 14432
+      y: 1248
+      z: 1972
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 558
+    name: plant53
+    decoration_list_id: 628
+    ai_attributes: 0
+    position:
+      x: 4288
+      y: 4160
+      z: 2224
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 559
+    name: plant53
+    decoration_list_id: 628
+    ai_attributes: 0
+    position:
+      x: -17632
+      y: 3936
+      z: 2156
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 560
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -19904,14 +19949,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 558
+  - entity_index: 561
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: -8832
-      y: 4256
-      z: 2250
+      x: -5152
+      y: 5792
+      z: 2460
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19919,22 +19964,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 559
-    name: plant53
-    decoration_list_id: 628
-    ai_attributes: 0
-    position:
-      x: 4864
-      y: 4128
-      z: 2200
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 560
+  - entity_index: 562
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -19949,44 +19979,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 561
-    name: plant53
-    decoration_list_id: 628
-    ai_attributes: 0
-    position:
-      x: -8640
-      y: 5472
-      z: 1952
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 562
-    name: plant53
-    decoration_list_id: 628
-    ai_attributes: 0
-    position:
-      x: -6784
-      y: 3072
-      z: 2240
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
   - entity_index: 563
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: 3456
-      y: 2816
-      z: 2048
+      x: 12192
+      y: 3008
+      z: 1962
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -19999,9 +19999,9 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: -9344
-      y: 2688
-      z: 2104
+      x: -2880
+      y: 7136
+      z: 2892
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -20886,7 +20886,7 @@ entities:
     position:
       x: -7488
       y: -11648
-      z: 1548
+      z: 1580
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -20946,7 +20946,7 @@ entities:
     position:
       x: -6912
       y: -11296
-      z: 1538
+      z: 1570
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -21111,7 +21111,7 @@ entities:
     position:
       x: -6784
       y: -11904
-      z: 1576
+      z: 1600
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -21126,7 +21126,7 @@ entities:
     position:
       x: -6784
       y: -10656
-      z: 1498
+      z: 1524
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -21349,21 +21349,6 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
-      x: -13696
-      y: -3136
-      z: 1504
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 655
-    name: plant53
-    decoration_list_id: 628
-    ai_attributes: 0
-    position:
       x: -12448
       y: -12704
       z: 1866
@@ -21374,7 +21359,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 656
+  - entity_index: 655
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21389,7 +21374,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 657
+  - entity_index: 656
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21404,7 +21389,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 658
+  - entity_index: 657
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21419,7 +21404,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 659
+  - entity_index: 658
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21434,7 +21419,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 660
+  - entity_index: 659
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21449,7 +21434,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 661
+  - entity_index: 660
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21464,7 +21449,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 662
+  - entity_index: 661
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21479,7 +21464,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 663
+  - entity_index: 662
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21494,7 +21479,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 664
+  - entity_index: 663
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21509,7 +21494,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 665
+  - entity_index: 664
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21524,7 +21509,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 666
+  - entity_index: 665
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21539,14 +21524,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 667
+  - entity_index: 666
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
     position:
       x: -14688
       y: -96
-      z: 1678
+      z: 1656
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -21554,7 +21539,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 668
+  - entity_index: 667
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21569,14 +21554,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 669
+  - entity_index: 668
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
     position:
       x: -7168
       y: -11424
-      z: 1546
+      z: 1578
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -21584,7 +21569,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 670
+  - entity_index: 669
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21599,7 +21584,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 671
+  - entity_index: 670
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21614,7 +21599,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 672
+  - entity_index: 671
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21629,7 +21614,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 673
+  - entity_index: 672
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21644,7 +21629,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 674
+  - entity_index: 673
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21659,7 +21644,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 675
+  - entity_index: 674
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21674,7 +21659,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 676
+  - entity_index: 675
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21689,7 +21674,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 677
+  - entity_index: 676
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21704,7 +21689,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 678
+  - entity_index: 677
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21719,7 +21704,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 679
+  - entity_index: 678
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21734,7 +21719,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 680
+  - entity_index: 679
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21749,7 +21734,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 681
+  - entity_index: 680
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21764,7 +21749,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 682
+  - entity_index: 681
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21779,7 +21764,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 683
+  - entity_index: 682
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21794,7 +21779,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 684
+  - entity_index: 683
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21809,7 +21794,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 685
+  - entity_index: 684
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21824,7 +21809,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 686
+  - entity_index: 685
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21839,7 +21824,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 687
+  - entity_index: 686
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -21847,6 +21832,21 @@ entities:
       x: -17984
       y: -6048
       z: 1708
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 687
+    name: plant53
+    decoration_list_id: 628
+    ai_attributes: 0
+    position:
+      x: -13248
+      y: -3104
+      z: 1504
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -21876,7 +21876,7 @@ entities:
     position:
       x: -8512
       y: -11008
-      z: 1504
+      z: 1516
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -22311,7 +22311,7 @@ entities:
     position:
       x: -7616
       y: -12000
-      z: 1550
+      z: 1572
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -22416,7 +22416,7 @@ entities:
     position:
       x: -8448
       y: -11936
-      z: 1504
+      z: 1520
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -22444,6 +22444,21 @@ entities:
     decoration_list_id: 628
     ai_attributes: 0
     position:
+      x: -13856
+      y: -2944
+      z: 1504
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 728
+    name: plant53
+    decoration_list_id: 628
+    ai_attributes: 0
+    position:
       x: -7328
       y: 896
       z: 2000
@@ -22454,7 +22469,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 728
+  - entity_index: 729
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -22469,7 +22484,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 729
+  - entity_index: 730
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -22484,7 +22499,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 730
+  - entity_index: 731
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -22499,7 +22514,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 731
+  - entity_index: 732
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -22514,7 +22529,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 732
+  - entity_index: 733
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -22529,7 +22544,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 733
+  - entity_index: 734
     name: plant53
     decoration_list_id: 628
     ai_attributes: 0
@@ -22537,21 +22552,6 @@ entities:
       x: -21856
       y: -8512
       z: 2508
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 734
-    name: plant53
-    decoration_list_id: 628
-    ai_attributes: 0
-    position:
-      x: -8928
-      y: -1984
-      z: 1640
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -22746,7 +22746,7 @@ entities:
     position:
       x: -6560
       y: -11104
-      z: 1526
+      z: 1558
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -22776,7 +22776,7 @@ entities:
     position:
       x: -7968
       y: -7296
-      z: 1382
+      z: 1388
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -23151,7 +23151,7 @@ entities:
     position:
       x: -7264
       y: -11072
-      z: 1524
+      z: 1556
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -23586,7 +23586,7 @@ entities:
     position:
       x: 14176
       y: -32
-      z: 1878
+      z: 1898
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -23854,21 +23854,6 @@ entities:
     decoration_list_id: 626
     ai_attributes: 0
     position:
-      x: 11360
-      y: -9184
-      z: 1376
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 822
-    name: plant51
-    decoration_list_id: 626
-    ai_attributes: 0
-    position:
       x: 10560
       y: -13504
       z: 1480
@@ -23879,7 +23864,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 823
+  - entity_index: 822
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -23894,7 +23879,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 824
+  - entity_index: 823
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -23909,7 +23894,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 825
+  - entity_index: 824
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -23924,7 +23909,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 826
+  - entity_index: 825
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -23939,7 +23924,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 827
+  - entity_index: 826
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -23954,7 +23939,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 828
+  - entity_index: 827
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -23969,7 +23954,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 829
+  - entity_index: 828
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -23984,7 +23969,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 830
+  - entity_index: 829
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -23999,7 +23984,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 831
+  - entity_index: 830
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24014,7 +23999,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 832
+  - entity_index: 831
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24029,7 +24014,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 833
+  - entity_index: 832
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24044,7 +24029,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 834
+  - entity_index: 833
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24059,7 +24044,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 835
+  - entity_index: 834
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24074,7 +24059,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 836
+  - entity_index: 835
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24089,7 +24074,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 837
+  - entity_index: 836
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24104,7 +24089,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 838
+  - entity_index: 837
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24119,7 +24104,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 839
+  - entity_index: 838
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24134,7 +24119,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 840
+  - entity_index: 839
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24149,7 +24134,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 841
+  - entity_index: 840
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24164,7 +24149,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 842
+  - entity_index: 841
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24179,7 +24164,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 843
+  - entity_index: 842
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24194,7 +24179,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 844
+  - entity_index: 843
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24209,7 +24194,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 845
+  - entity_index: 844
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24224,7 +24209,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 846
+  - entity_index: 845
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24239,14 +24224,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 847
+  - entity_index: 846
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
     position:
       x: 6368
       y: -4224
-      z: 1550
+      z: 1558
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -24254,7 +24239,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 848
+  - entity_index: 847
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24269,7 +24254,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 849
+  - entity_index: 848
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24284,7 +24269,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 850
+  - entity_index: 849
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24299,7 +24284,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 851
+  - entity_index: 850
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24314,7 +24299,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 852
+  - entity_index: 851
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24322,6 +24307,21 @@ entities:
       x: 11776
       y: -5824
       z: 1516
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 852
+    name: plant51
+    decoration_list_id: 626
+    ai_attributes: 0
+    position:
+      x: 11744
+      y: -9152
+      z: 1376
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -24381,7 +24381,7 @@ entities:
     position:
       x: 16416
       y: -640
-      z: 1984
+      z: 2008
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -24529,6 +24529,21 @@ entities:
     decoration_list_id: 626
     ai_attributes: 0
     position:
+      x: 11072
+      y: -8768
+      z: 1376
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 867
+    name: plant51
+    decoration_list_id: 626
+    ai_attributes: 0
+    position:
       x: 10048
       y: -13536
       z: 1430
@@ -24539,7 +24554,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 867
+  - entity_index: 868
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24554,7 +24569,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 868
+  - entity_index: 869
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24569,7 +24584,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 869
+  - entity_index: 870
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24584,7 +24599,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 870
+  - entity_index: 871
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24599,7 +24614,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 871
+  - entity_index: 872
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24614,7 +24629,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 872
+  - entity_index: 873
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24629,7 +24644,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 873
+  - entity_index: 874
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24644,7 +24659,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 874
+  - entity_index: 875
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24659,7 +24674,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 875
+  - entity_index: 876
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24674,7 +24689,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 876
+  - entity_index: 877
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24689,7 +24704,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 877
+  - entity_index: 878
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24704,7 +24719,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 878
+  - entity_index: 879
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24719,7 +24734,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 879
+  - entity_index: 880
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24734,7 +24749,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 880
+  - entity_index: 881
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24749,7 +24764,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 881
+  - entity_index: 882
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24764,14 +24779,14 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 882
+  - entity_index: 883
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
     position:
       x: 13952
       y: -6112
-      z: 1662
+      z: 1654
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -24779,7 +24794,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 883
+  - entity_index: 884
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24794,7 +24809,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 884
+  - entity_index: 885
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24809,7 +24824,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 885
+  - entity_index: 886
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24824,7 +24839,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 886
+  - entity_index: 887
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24839,7 +24854,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 887
+  - entity_index: 888
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24854,7 +24869,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 888
+  - entity_index: 889
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24869,7 +24884,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 889
+  - entity_index: 890
     name: plant51
     decoration_list_id: 626
     ai_attributes: 0
@@ -24877,21 +24892,6 @@ entities:
       x: 6080
       y: -3392
       z: 1532
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 890
-    name: plant51
-    decoration_list_id: 626
-    ai_attributes: 0
-    position:
-      x: 10688
-      y: -9024
-      z: 1376
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -24996,7 +24996,7 @@ entities:
     position:
       x: 6368
       y: -2624
-      z: 1556
+      z: 1578
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -25161,7 +25161,7 @@ entities:
     position:
       x: 14624
       y: -3616
-      z: 1600
+      z: 1614
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -25176,7 +25176,7 @@ entities:
     position:
       x: 8512
       y: -3488
-      z: 1600
+      z: 1612
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -25341,7 +25341,7 @@ entities:
     position:
       x: 12832
       y: -3040
-      z: 1634
+      z: 1666
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -25416,7 +25416,7 @@ entities:
     position:
       x: 6176
       y: -2656
-      z: 1536
+      z: 1564
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -25506,7 +25506,7 @@ entities:
     position:
       x: 13056
       y: -3616
-      z: 1646
+      z: 1648
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -25551,7 +25551,7 @@ entities:
     position:
       x: 6720
       y: -2848
-      z: 1568
+      z: 1586
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -25581,7 +25581,7 @@ entities:
     position:
       x: 8000
       y: -3904
-      z: 1600
+      z: 1632
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -25611,7 +25611,7 @@ entities:
     position:
       x: 16768
       y: -160
-      z: 2008
+      z: 2016
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -27975,13 +27975,13 @@ entities:
     special_trigger: 0
     initial_decoration_flag: 0
   - entity_index: 1096
-    name: xeen_hull4
-    decoration_list_id: 4058
+    name: xeen_hull1
+    decoration_list_id: 4059
     ai_attributes: 0
     position:
-      x: 9728
+      x: 10496
       y: 20470
-      z: 3520
+      z: 3472
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -27994,9 +27994,9 @@ entities:
     decoration_list_id: 4058
     ai_attributes: 0
     position:
-      x: 7680
+      x: 9216
       y: 20470
-      z: 3584
+      z: 3616
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -28005,13 +28005,13 @@ entities:
     special_trigger: 0
     initial_decoration_flag: 0
   - entity_index: 1098
-    name: xeen_hull1
-    decoration_list_id: 4059
+    name: xeen_hull4
+    decoration_list_id: 4058
     ai_attributes: 0
     position:
-      x: 6400
+      x: 7168
       y: 20470
-      z: 3520
+      z: 3584
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -28041,7 +28041,7 @@ entities:
     position:
       x: 3072
       y: 20470
-      z: 3296
+      z: 3328
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -28727,9 +28727,9 @@ spawns:
     group: 0
   - spawn_index: 15
     position:
-      x: -11712
-      y: 3936
-      z: 1888
+      x: -11904
+      y: 4256
+      z: 2014
     radius: 32
     type_id: 3
     index: 2
@@ -28739,7 +28739,7 @@ spawns:
     position:
       x: -12864
       y: 3104
-      z: 1888
+      z: 1890
     radius: 32
     type_id: 3
     index: 2
@@ -28749,7 +28749,7 @@ spawns:
     position:
       x: -9792
       y: 6336
-      z: 2440
+      z: 2420
     radius: 32
     type_id: 3
     index: 2
@@ -28759,7 +28759,7 @@ spawns:
     position:
       x: -3616
       y: 5632
-      z: 2306
+      z: 2464
     radius: 32
     type_id: 3
     index: 2
@@ -28809,7 +28809,7 @@ spawns:
     position:
       x: 16064
       y: 1888
-      z: 1984
+      z: 2016
     radius: 32
     type_id: 3
     index: 2
@@ -28939,7 +28939,7 @@ spawns:
     position:
       x: -6848
       y: 13984
-      z: 2848
+      z: 2858
     radius: 32
     type_id: 3
     index: 3
@@ -29029,7 +29029,7 @@ spawns:
     position:
       x: 20224
       y: 12384
-      z: 2896
+      z: 2880
     radius: 32
     type_id: 3
     index: 2
@@ -29265,7 +29265,7 @@ initial_state:
       position:
         x: -7111
         y: 5772
-        z: 2013
+        z: 2325
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0

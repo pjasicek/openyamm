@@ -51,7 +51,9 @@ end, "Chest")
 -- evt:chest_valio
 RegisterEvent(8, "Chest", function()
     evt.OpenChest(4)
-    XeenQuests.hook("q-d5.valio_chest")
+    if not IsQBitSet(QBit(113103)) then
+        XeenQuests.hook("q-d5.valio_chest")
+    end
 end, "Chest")
 
 -- evt:culvert_water
@@ -209,16 +211,6 @@ RegisterEvent(30, nil, function()
     XeenQuests.hook("q-d5.rooka")
 end, nil)
 
--- evt:rubble_1
-RegisterEvent(31, "Rubble", function()
-    evt.StatusText("Nothing here.")
-end, "Rubble")
-
--- evt:rubble_2
-RegisterEvent(32, "Rubble", function()
-    evt.StatusText("Nothing here.")
-end, "Rubble")
-
 -- evt:shiny_heap
 RegisterEvent(33, "Heap of shiny things", function()
     XeenQuests.hook("m16.necklace")
@@ -249,3 +241,27 @@ RegisterEvent(36, nil, function()
     evt.SetMapVar("studio_peaceful_groups", 1)
     evt.SetMonGroupBit(21, MonsterBits.Hostile, 0)
 end, nil)
+
+-- evt:heap_rubble_1
+RegisterEvent(37, "Rubble", function()
+    if not (not (IsAtLeast(MapVar(7), 1))) then
+        evt.StatusText("Nothing here.")
+        return
+    end
+    SetValue(MapVar(7), 1)
+    local kinds = {ItemType.Armor_, ItemType.Weapon_, ItemType.Misc}
+    evt.GiveItem(2, kinds[math.random(1, 3)])
+    evt.StatusText("You dig through the rubble and find something the rats missed.")
+end, "Rubble")
+
+-- evt:heap_rubble_2
+RegisterEvent(38, "Rubble", function()
+    if not (not (IsAtLeast(MapVar(8), 1))) then
+        evt.StatusText("Nothing here.")
+        return
+    end
+    SetValue(MapVar(8), 1)
+    local kinds = {ItemType.Armor_, ItemType.Weapon_, ItemType.Misc}
+    evt.GiveItem(2, kinds[math.random(1, 3)])
+    evt.StatusText("You dig through the rubble and find something the rats missed.")
+end, "Rubble")

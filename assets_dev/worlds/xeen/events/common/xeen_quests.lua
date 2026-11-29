@@ -42,6 +42,7 @@ XeenQuests.qbits = {
     ["q-c23.ogre_lair_destroyed"] = 110340,
     ["q-c23.ogre_boulders_dumped"] = 110341,
     ["q-c23.arrived_once"] = 110342,
+    ["q-c23.lair_broken"] = 110343,
     ["q-c12.elixir_found"] = 110400,
     ["m10.yak_master_slain"] = 110401,
     ["m10.treasury_opened"] = 110402,
@@ -914,7 +915,7 @@ RegisterGlobalEvent(40401, "Newcastle", function()
     evt.SetMessage(NPCText(40401, "Wanna buy the land this lovely castle rests upon? Only twelve thousand gold! The rubble is included. So are the wood golems in the foundations."))
 end)
 
-RegisterGlobalEvent(40402, "Quest", function()
+RegisterGlobalEvent(40402, "Buy the deed (12,000 gold)", function()
     if IsAtLeast(Gold, 12000) then
         evt.SetMessage(NPCText(40402, "Thanks a lot! You won't regret your decision. Sign here. And here. The golems are yours too, of course."))
         SubtractValue(Gold, 12000)
@@ -922,7 +923,7 @@ RegisterGlobalEvent(40402, "Quest", function()
         SetQBit(QBit(111160))
         return
     end
-    evt.SetMessage(NPCText(40403, "Twelve thousand gold, not a copper less. The King's tax is the King's tax."))
+    evt.SetMessage(NPCText(40403, "Twelve thousand gold in your purse, not a copper less. I take no promises on a bank vault. The King's tax is the King's tax."))
 end)
 RegisterCanShowTopic(40402, function()
     return not (IsQBitSet(QBit(111160)))
@@ -2460,7 +2461,7 @@ RegisterGlobalEvent(43651, "Quest", function()
         return
     end
     if IsQBitSet(QBit(112460)) then
-        evt.SetMessage(NPCText(43652, "The Ogres aren't gone yet. I think their base of operation is in the hills to the Northwest of here, up the north river."))
+        evt.SetMessage(NPCText(43652, "The Ogres aren't gone yet. Their lair is in the hills to the Northwest of here, up the north river. Their Chieftain directs the throwing from a ledge above the gorge. Kill him and the band breaks."))
         return
     end
     evt.SetMessage(NPCText(43653, "Those Ogres are ruining me! For months they have been throwing boulders at the boats that ply the waters around here. Three of my ships have gone to the bottom in as many months because the Ogres like the sound of crunching wood and screaming men. I want those Ogres gone and I am willing to pay well for the service."))
@@ -4255,7 +4256,17 @@ RegisterGlobalEvent(47567, "Mirrors", function()
 end)
 
 RegisterGlobalEvent(47568, "Swimming", function()
-    evt.SetMessage(NPCText(47567, "I can teach you how to swim for a mere 100 gold. Or sell you a Water Walk scroll, if you sink."))
+    evt.SetMessage(NPCText(47567, "Swimming lessons? In armour? I gave those up after the third student. What I sell now is a Water Walk scroll: read it and you stroll over the lake like a heron. A mere 100 gold."))
+end)
+
+RegisterGlobalEvent(47569, "Buy a Water Walk scroll (100 gold)", function()
+    if IsAtLeast(Gold, 100) then
+        evt.SetMessage(NPCText(47568, "There you go. Read it on the bank, not halfway across."))
+        SubtractValue(Gold, 100)
+        AddValue(InventoryItem(326), 326)
+        return
+    end
+    evt.SetMessage(NPCText(47569, "A hundred gold. The lake is free; the scroll isn't."))
 end)
 
 RegisterGlobalEvent(47651, "Taxes", function()
@@ -8374,10 +8385,17 @@ XeenQuests.hooks["q-c23.arrival"] = {
     end,
 }
 
+XeenQuests.hooks["q-c23.chief_dead"] = {
+    run = function()
+        SetQBit(QBit(110340))
+    end,
+}
+
 XeenQuests.hooks["q-c23.chieftain"] = {
-    once = 110340,
+    once = 110343,
     elseText = function() return NPCText(43656, "Nothing is left to break.") end,
     run = function()
+        SetQBit(QBit(110343))
         SetQBit(QBit(110340))
         evt.StatusText(NPCText(43655, "You break everything you can find in the lair."), 5)
     end,
@@ -9875,6 +9893,7 @@ XeenQuests.hooks["q-d21.woodpile"] = {
 XeenQuests.hooks["q-d22.aretha"] = {
     once = 113444,
     elseText = function() return NPCText(45112, "Nothing here.") end,
+    elseStatus = true,
     run = function()
         SetQBit(QBit(113444))
         evt.ForPlayer(Players.All)
@@ -9886,6 +9905,7 @@ XeenQuests.hooks["q-d22.aretha"] = {
 XeenQuests.hooks["q-d22.camilla"] = {
     once = 113443,
     elseText = function() return NPCText(45110, "Nothing here.") end,
+    elseStatus = true,
     run = function()
         SetQBit(QBit(113443))
         evt.ForPlayer(Players.All)
@@ -9986,6 +10006,7 @@ XeenQuests.hooks["q-d22.initiation"] = {
 XeenQuests.hooks["q-d22.isabella"] = {
     once = 113445,
     elseText = function() return NPCText(45114, "Nothing here.") end,
+    elseStatus = true,
     run = function()
         SetQBit(QBit(113445))
         evt.ForPlayer(Players.All)
@@ -9997,6 +10018,7 @@ XeenQuests.hooks["q-d22.isabella"] = {
 XeenQuests.hooks["q-d22.rhett"] = {
     once = 113446,
     elseText = function() return NPCText(45116, "Nothing here.") end,
+    elseStatus = true,
     run = function()
         SetQBit(QBit(113446))
         evt.ForPlayer(Players.All)
@@ -10474,6 +10496,7 @@ XeenQuests.hooks["q-d28.arrival"] = {
 XeenQuests.hooks["q-d28.bed"] = {
     once = 117806,
     elseText = function() return NPCText(45422, "Nothing here.") end,
+    elseStatus = true,
     run = function()
         SetQBit(QBit(117806))
         evt.GiveItem(6, 0)
@@ -11353,34 +11376,35 @@ XeenQuests.hooks["x1.sign_rent"] = {
 
 XeenQuests.hooks["x2.ad_customers"] = {
     run = function()
-        evt.SimpleMessage(NPCText(47568, "If you can read this ad, so can your customers."))
+        evt.SimpleMessage(NPCText(47570, "If you can read this ad, so can your customers."))
     end,
 }
 
 XeenQuests.hooks["x2.ad_deep_mine"] = {
     run = function()
-        evt.SimpleMessage(NPCText(47569, "REAL adventurers try Deep Mine Alpha!"))
+        evt.SimpleMessage(NPCText(47571, "REAL adventurers try Deep Mine Alpha!"))
     end,
 }
 
 XeenQuests.hooks["x2.ad_mountains"] = {
     run = function()
-        evt.SimpleMessage(NPCText(47571, "Mountains in your way? Try due N."))
+        evt.SimpleMessage(NPCText(47573, "Mountains in your way? Try due N."))
     end,
 }
 
 XeenQuests.hooks["x2.ad_navigation"] = {
     run = function()
-        evt.SimpleMessage(NPCText(47570, "School of Navigation 9N"))
+        evt.SimpleMessage(NPCText(47572, "School of Navigation 9N"))
     end,
 }
 
 XeenQuests.hooks["x2.bank_chest"] = {
     once = 116020,
-    elseText = function() return NPCText(47573, "The chest is empty.") end,
+    elseText = function() return NPCText(47575, "The chest is empty.") end,
+    elseStatus = true,
     run = function()
         SetQBit(QBit(116020))
-        evt.SimpleMessage(NPCText(47572, "What did you expect, money?"))
+        evt.SimpleMessage(NPCText(47574, "What did you expect, money?"))
     end,
 }
 

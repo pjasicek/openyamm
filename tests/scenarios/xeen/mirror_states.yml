@@ -1,0 +1,40 @@
+# D-207 (D3 p10, 2026-11-27, "sometimes the mirror works ... i really dont know what this triggers"): Sandcaster's Magic
+# Mirror (D3 event 116, house 4612, qbit 119009). The behaviour is kept (a touch sets the mirror's qbit, also its Town
+# Portal entry; the Darkside's mirrors sleep until Castle Kalindra's stage 4; travel between touched mirrors of a face),
+# and Xeen.useMirror now says each state: asleep with Ellinger's hint, awake and alone with the towns that have
+# mirrors, and the mirrors that do not know the party yet beside the choice. One helper, every Xeen mirror.
+#   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/mirror_states.yml --scenario-no-color
+id: xeen.d207.mirror_states
+title: "D-207: a Darkside mirror says when it sleeps, who wakes it, where mirrors stand and which do not know you yet"
+world: xeen
+mode: faithful
+tags: [xeen, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_d3.odm
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 6, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  - assert: {qbit_clear: [119009, 111522, 119007]}
+  # 1. Asleep (Kalindra below stage 4): the hint, and the touch is kept.
+  - play_lua: {source: "click(116); wait(0.5)"}
+  - assert: {dialog: {active: true, text_contains: "Castle Kalindra stands whole again"}}
+  - assert: {dialog: {active: true, text_contains: "Ellinger, in his tower in Castleview"}}
+  - play_lua: {source: "close(); wait(0.3)"}
+  - assert: {qbit_set: [119009]}
+  # 2. Awake, no other mirror touched: where mirrors stand.
+  - setup_shortcut: {kind: set_qbit, id: 111522, value: true}
+  - play_lua: {source: "click(116); wait(0.5)"}
+  - assert: {dialog: {active: true, text_contains: "Mirrors stand in Castle Kalindra, Castleview, Lakeside, Necropolis and Olympus."}}
+  - play_lua: {source: "close(); wait(0.3)"}
+  # 3. Castleview touched: the choice offers it and names the mirrors that do not know the party yet.
+  - setup_shortcut: {kind: set_qbit, id: 119007, value: true}
+  - play_lua: {source: "click(116); wait(0.5)"}
+  - assert: {dialog: {active: true, text_contains: "Where to? The mirrors of Castle Kalindra, Lakeside, Necropolis and Olympus do not know you yet."}}
+  # 4. Castleview: the party stands in Castleview's square on D1.
+  - select_topic: {match_label: Castleview}
+  - advance_runtime: {seconds: 2, present_dialogs: true}
+  - assert:
+      map: xeen_d1.odm
+  - assert:
+      party_position: {x: -512, y: 4096, radius: 300}

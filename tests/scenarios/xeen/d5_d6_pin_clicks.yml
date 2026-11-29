@@ -1,0 +1,55 @@
+# The player's pins of 2026-11-27 (F82, "make it clickable"): D5 p1, the Shrine of Great Power's altar; D5 p3, the
+# underside of the Giant's lair; D6 p2, the archers' campfire. Each is used with the interact key at the pin's own pose
+# (or, for the fire, from the camp's side 320 off) and does its thing at once: no typed Yes/No (D-144), no scattered
+# rock in front of the fire (check_click_clear.py). The lair's lean-to is hidden when torn down (D-152).
+#   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/d5_d6_pin_clicks.yml --scenario-no-color
+id: xeen.d5_d6_pin_clicks
+title: "Xeen D5/D6 pins: the shrine's altar, the lair's roof and the archers' fire take a click"
+world: xeen
+mode: faithful
+tags: [xeen]
+steps:
+  - new_game_flow:
+      start_map: xeen_d5.odm
+      party:
+        gold: 100
+        food: 10
+        members:
+          - {name: Brokk, class: Knight, level: 30, skills: [], equipment: {}}
+          - {name: Hild, class: Cleric, level: 30, skills: [], equipment: {}}
+  - play_lua: {source: "wait(2); for _ = 1, 3 do if not close() then break end end"}
+  # D5 p1: the altar under the crosshair at the pin's pose; the prayer at once
+  - play_lua:
+      source: |
+        clear_hostiles(30000, 30000)
+        pose(-16760.674, -12714.619, 1889, 1.269, -21.249 * math.pi / 180); wait(0.3)
+        local hit, ev = interact(); wait(0.5)
+        if ev ~= 54 then error("D5 p1: the interact key ran event " .. tostring(ev) .. ", not the altar's 54") end
+        local s = tostring(status())
+        if not string.find(s, "the Gods answer your prayers", 1, true) then error("D5 p1: no prayer: " .. s) end
+        close(); wait(0.3)
+  # D5 p3: the lean-to's roof from under it at the pin's pose; torn down at once, then gone
+  - play_lua:
+      source: |
+        pose(-14487.156, 12664.192, 2689, 3.752, 24.588 * math.pi / 180); wait(0.3)
+        local hit, ev = interact(); wait(0.5)
+        if ev ~= 34 then error("D5 p3: the interact key ran event " .. tostring(ev) .. ", not the lair's 34") end
+        local s = tostring(status())
+        if not string.find(s, "tear the place apart", 1, true) then error("D5 p3: not torn down: " .. s) end
+        if not qbit(116180) then error("D5 p3: d5.lair_destroyed 116180 not set") end
+        close(); wait(0.5)
+        -- the lean-to is hidden: the crosshair no longer finds it (the interact key's fallback still does: an engine
+        -- REQUEST of 2026-11-27, hidden faces kept as keyboard candidates; its after-line is all it gives)
+        if hover() == "A Giant's lair" then error("D5 p3: the lean-to still stands after it was torn down") end
+  # D6 p2: the archers' fire from the camp's side
+  - set_pose: {map: xeen_d6.odm, x: -14733, y: -11366, z: 1952, yaw: 3.1416, pitch: -0.35}
+  - advance_runtime: {seconds: 2}
+  - play_lua:
+      source: |
+        for _ = 1, 3 do if not close() then break end end
+        clear_hostiles(30000, 30000)
+        pose(-15053 + 320, -11366, 1952, math.pi, -0.35); wait(0.3)
+        local hit, ev = interact(); wait(0.5)
+        if ev ~= 92 then error("D6 p2: the interact key ran event " .. tostring(ev) .. " (hover " .. hover() .. "), not the fire's 92") end
+        local s = tostring(status())
+        if not string.find(s, "by the fire", 1, true) then error("D6 p2: the fire gave nothing: " .. s) end

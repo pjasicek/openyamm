@@ -61,7 +61,7 @@ RegisterEvent(4, "Black barrel", function(continueStep)
         return
     end
     evt.SetMessage("The barrel is filled with a strange black sludge. A note on the inside of the lid reads, \"Danger: Unpredictable Effects.\" Drink?")
-    evt.AskQuestion(4, 1, 0, 2, "Drink (Yes/No)?", {"Yes", "Y"})
+    evt.AskChoiceWithAnswerSteps(4, 1, "Drink (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Black barrel")
 
 -- evt:blue_flask
@@ -201,7 +201,7 @@ RegisterEvent(21, "Dial", function(continueStep)
     local n = 1
     for v = 1, 3 do if IsAtLeast(MapVar(3), v) then n = v + 1 end end
     evt.SetMessage(tr("Dial reads {reading}. Turn?", {reading = n}))
-    evt.AskQuestion(eventId, 1, 0, 2, "Turn (Yes/No)?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(eventId, 1, "Turn (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Dial")
 
 -- evt:dial_north
@@ -221,7 +221,7 @@ RegisterEvent(22, "Dial", function(continueStep)
     local n = 1
     for v = 1, 3 do if IsAtLeast(MapVar(2), v) then n = v + 1 end end
     evt.SetMessage(tr("Dial reads {reading}. Turn?", {reading = n}))
-    evt.AskQuestion(eventId, 1, 0, 2, "Turn (Yes/No)?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(eventId, 1, "Turn (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Dial")
 
 -- evt:dial_west
@@ -241,7 +241,7 @@ RegisterEvent(23, "Dial", function(continueStep)
     local n = 1
     for v = 1, 3 do if IsAtLeast(MapVar(1), v) then n = v + 1 end end
     evt.SetMessage(tr("Dial reads {reading}. Turn?", {reading = n}))
-    evt.AskQuestion(eventId, 1, 0, 2, "Turn (Yes/No)?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(eventId, 1, "Turn (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Dial")
 
 -- evt:diary
@@ -360,7 +360,7 @@ RegisterEvent(38, "Kettle", function(continueStep)
         return
     end
     XeenQuests.hook("q-d10.kettle")
-    evt.AskQuestion(eventId, 1, 0, 2, "Drink (Yes/No)?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(eventId, 1, "Drink (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Kettle")
 
 -- evt:ledger
@@ -388,7 +388,7 @@ RegisterEvent(40, "Limb alcove", function(continueStep)
         return
     end
     evt.SetMessage("Feed me! Give gem?")
-    evt.AskQuestion(40, 1, 0, 2, "Give gem (Yes/No)?", {"Yes", "Y"})
+    evt.AskChoiceWithAnswerSteps(40, 1, "Give gem (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Limb alcove")
 
 -- evt:limb_2
@@ -411,7 +411,7 @@ RegisterEvent(41, "Limb alcove", function(continueStep)
         return
     end
     evt.SetMessage("Feed me! Give gem?")
-    evt.AskQuestion(41, 1, 0, 2, "Give gem (Yes/No)?", {"Yes", "Y"})
+    evt.AskChoiceWithAnswerSteps(41, 1, "Give gem (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Limb alcove")
 
 -- evt:limb_3
@@ -434,7 +434,7 @@ RegisterEvent(42, "Limb alcove", function(continueStep)
         return
     end
     evt.SetMessage("Feed me! Give gem?")
-    evt.AskQuestion(42, 1, 0, 2, "Give gem (Yes/No)?", {"Yes", "Y"})
+    evt.AskChoiceWithAnswerSteps(42, 1, "Give gem (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Limb alcove")
 
 -- evt:pen_lever
@@ -540,7 +540,7 @@ RegisterEvent(50, "Root alcove", function(continueStep)
         return
     end
     evt.SetMessage("Feed me! Give gem?")
-    evt.AskQuestion(50, 1, 0, 2, "Give gem (Yes/No)?", {"Yes", "Y"})
+    evt.AskChoiceWithAnswerSteps(50, 1, "Give gem (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Root alcove")
 
 -- evt:root_west
@@ -557,7 +557,7 @@ RegisterEvent(51, "Root alcove", function(continueStep)
         return
     end
     evt.SetMessage("Feed me! Give gem?")
-    evt.AskQuestion(51, 1, 0, 2, "Give gem (Yes/No)?", {"Yes", "Y"})
+    evt.AskChoiceWithAnswerSteps(51, 1, "Give gem (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Root alcove")
 
 -- evt:shaalth_dead

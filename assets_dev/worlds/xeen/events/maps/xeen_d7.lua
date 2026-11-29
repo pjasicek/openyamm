@@ -258,7 +258,7 @@ RegisterEvent(42, "Ellinger's Tower's hatch", function(continueStep)
         return
     end
     evt.SetMessage("Descend into Ellinger's Tower?")
-    evt.AskQuestion(42, 1, 0, 2, "Yes or No?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(42, 1, "Yes or No?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Ellinger's Tower's hatch")
 
 -- evt:hatch_dd03
@@ -271,7 +271,7 @@ RegisterEvent(43, "Castle Kalindra's hatch", function(continueStep)
         return
     end
     evt.SetMessage("Descend into Castle Kalindra?")
-    evt.AskQuestion(43, 1, 0, 2, "Yes or No?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(43, 1, "Yes or No?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Castle Kalindra's hatch")
 
 -- evt:hatch_dd05
@@ -284,7 +284,7 @@ RegisterEvent(44, "The Western Tower's hatch", function(continueStep)
         return
     end
     evt.SetMessage("Enter West Tower?")
-    evt.AskQuestion(44, 1, 0, 2, "Yes or No?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(44, 1, "Yes or No?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "The Western Tower's hatch")
 
 -- evt:hatch_dd06
@@ -297,7 +297,7 @@ RegisterEvent(45, "The Southern Tower's hatch", function(continueStep)
         return
     end
     evt.SetMessage("Descend into the South Tower?")
-    evt.AskQuestion(45, 1, 0, 2, "Yes or No?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(45, 1, "Yes or No?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "The Southern Tower's hatch")
 
 -- evt:hatch_dd07
@@ -310,7 +310,7 @@ RegisterEvent(46, "The Eastern Tower's hatch", function(continueStep)
         return
     end
     evt.SetMessage("Descend to the East Tower?")
-    evt.AskQuestion(46, 1, 0, 2, "Yes or No?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(46, 1, "Yes or No?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "The Eastern Tower's hatch")
 
 -- evt:hatch_dd08
@@ -323,7 +323,7 @@ RegisterEvent(47, "The Northern Tower's hatch", function(continueStep)
         return
     end
     evt.SetMessage("Descend to the North Tower?")
-    evt.AskQuestion(47, 1, 0, 2, "Yes or No?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(47, 1, "Yes or No?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "The Northern Tower's hatch")
 
 -- evt:hatch_dd14
@@ -336,7 +336,7 @@ RegisterEvent(48, "Castle Blackfang's trapdoor", function(continueStep)
         return
     end
     evt.SetMessage("Descend to Castle Blackfang?")
-    evt.AskQuestion(48, 1, 0, 2, "Yes or No?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(48, 1, "Yes or No?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Castle Blackfang's trapdoor")
 
 -- evt:hatch_dd17
@@ -645,7 +645,7 @@ RegisterEvent(102, "Bucket o' Darkness", function(continueStep)
         return
     end
     evt.SetMessage("Descend to the Darkness Below?")
-    evt.AskQuestion(102, 1, 0, 2, "Descend (Yes/No)?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(102, 1, "Descend (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Bucket o' Darkness")
 
 -- evt:rope_beam
@@ -659,7 +659,7 @@ RegisterEvent(103, "Bucket o' Darkness", function(continueStep)
         return
     end
     evt.SetMessage("Descend to the Darkness Below?")
-    evt.AskQuestion(103, 1, 0, 2, "Descend (Yes/No)?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(103, 1, "Descend (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Bucket o' Darkness")
 
 -- evt:sewer_grate
@@ -683,7 +683,7 @@ RegisterEvent(106, "Scarab seller", function(continueStep)
         return
     end
     evt.SetMessage("Clara the Cold: \"I sell scarabs that protect against cold. Buy it for 8 gems or begone.\"")
-    evt.AskQuestion(106, 1, 0, 2, "Yes or No?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(106, 1, "Yes or No?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Scarab seller")
 
 -- evt:stall_clara_awning
@@ -696,7 +696,7 @@ RegisterEvent(107, "Scarab seller", function(continueStep)
         return
     end
     evt.SetMessage("Clara the Cold: \"I sell scarabs that protect against cold. Buy it for 8 gems or begone.\"")
-    evt.AskQuestion(107, 1, 0, 2, "Yes or No?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(107, 1, "Yes or No?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Scarab seller")
 
 -- evt:stall_dorion
@@ -709,7 +709,7 @@ RegisterEvent(108, "Scarab seller", function(continueStep)
         return
     end
     evt.SetMessage("Dorion the Energy Merchant: \"Will you buy my Kinetic Scarab for 16 gems? Guaranteed...\"")
-    evt.AskQuestion(108, 1, 0, 2, "Yes or No?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(108, 1, "Yes or No?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Scarab seller")
 
 -- evt:stall_dorion_awning
@@ -722,7 +722,7 @@ RegisterEvent(109, "Scarab seller", function(continueStep)
         return
     end
     evt.SetMessage("Dorion the Energy Merchant: \"Will you buy my Kinetic Scarab for 16 gems? Guaranteed...\"")
-    evt.AskQuestion(109, 1, 0, 2, "Yes or No?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(109, 1, "Yes or No?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Scarab seller")
 
 -- evt:stall_rahib
@@ -735,7 +735,7 @@ RegisterEvent(110, "Scarab seller", function(continueStep)
         return
     end
     evt.SetMessage("Rahib the Scarab Merchant: \"I have the best possible Fire scarab available, just 8 gems. Would you like to purchase it?\"")
-    evt.AskQuestion(110, 1, 0, 2, "Yes or No?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(110, 1, "Yes or No?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Scarab seller")
 
 -- evt:stall_rahib_awning
@@ -748,7 +748,7 @@ RegisterEvent(111, "Scarab seller", function(continueStep)
         return
     end
     evt.SetMessage("Rahib the Scarab Merchant: \"I have the best possible Fire scarab available, just 8 gems. Would you like to purchase it?\"")
-    evt.AskQuestion(111, 1, 0, 2, "Yes or No?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(111, 1, "Yes or No?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Scarab seller")
 
 -- evt:stall_wardoz
@@ -761,7 +761,7 @@ RegisterEvent(112, "Scarab seller", function(continueStep)
         return
     end
     evt.SetMessage("Wardoz the Blue: \"What would you pay for a powerful scarab that will protect you from electricity? 3 gems? 5? Nay, you are a customer of fine, discerning taste. For you, 8 gems! A customer of your quality would never pay less!\"")
-    evt.AskQuestion(112, 1, 0, 2, "Yes or No?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(112, 1, "Yes or No?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Scarab seller")
 
 -- evt:stall_wardoz_awning
@@ -774,7 +774,7 @@ RegisterEvent(113, "Scarab seller", function(continueStep)
         return
     end
     evt.SetMessage("Wardoz the Blue: \"What would you pay for a powerful scarab that will protect you from electricity? 3 gems? 5? Nay, you are a customer of fine, discerning taste. For you, 8 gems! A customer of your quality would never pay less!\"")
-    evt.AskQuestion(113, 1, 0, 2, "Yes or No?", {"Yes", "Y", "yes", "y"})
+    evt.AskChoiceWithAnswerSteps(113, 1, "Yes or No?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Scarab seller")
 
 -- evt:statue_1

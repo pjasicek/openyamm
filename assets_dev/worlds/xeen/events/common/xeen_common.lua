@@ -126,6 +126,13 @@ Xeen.Promotions = {
     elf = {DarkElf = "Patriarch"},                                                     -- Q-C17
 }
 
+-- MAW's own class lines that a promoter accepts without renaming them: MAW promotes them itself once the quest's bit is
+-- set (rulesets/maw/data/promotions.yml `xeen` and `mid`). Only promoters that set their bit just for an eligible
+-- member need them. These classes exist only under MAW.
+Xeen.PromotionQualifiers = {
+    leafpoint = {"Shaman", "Sekhem"},                                                  -- MAW's Shaman line, kind 19
+}
+
 local function classKey(name)
     return (string.gsub(string.lower(tostring(name or "")), "[%s_%-]", ""))
 end
@@ -144,9 +151,20 @@ function Xeen.promotionTarget(key, playerIndex)
     return nil
 end
 
+-- Whether a member is of one of the MAW lines that count the promoter's quest (Xeen.PromotionQualifiers).
+function Xeen.qualifiesForPromotion(key, playerIndex)
+    local current = classKey(GetPlayerClassName(playerIndex))
+    for _, name in ipairs(Xeen.PromotionQualifiers[key] or {}) do
+        if classKey(name) == current then
+            return true
+        end
+    end
+    return false
+end
+
 function Xeen.canPromote(key)
     for _, playerIndex in ipairs(PartyMembers()) do
-        if Xeen.promotionTarget(key, playerIndex) ~= nil then
+        if Xeen.promotionTarget(key, playerIndex) ~= nil or Xeen.qualifiesForPromotion(key, playerIndex) then
             return true
         end
     end
@@ -558,10 +576,32 @@ function Xeen.mirrorDestinations(face)
     return destinations
 end
 
+-- Town names as one phrase: "A", "A and B", "A, B and C".
+function Xeen.townList(names)
+    if #names <= 1 then
+        return names[1] or ""
+    end
+    return tr("{towns} and {last}", {towns = table.concat(names, ", ", 1, #names - 1), last = names[#names]})
+end
+
+-- The towns of the other mirrors of a face, in name order; untouchedOnly: only those the party has not touched yet.
+function Xeen.mirrorTowns(face, exceptId, untouchedOnly)
+    local towns = {}
+    for otherId, other in pairs(Xeen.Mirrors) do
+        if other.face == face and otherId ~= exceptId and not (untouchedOnly and IsQBitSet(QBit(other.qbit))) then
+            table.insert(towns, other.town)
+        end
+    end
+    table.sort(towns)
+    return towns
+end
+
 -- A mirror's map event: function(continueStep) Xeen.useMirror(<mirror id>, <this event id>, continueStep) end.
 -- The first call touches the mirror and offers the other touched mirrors of its face as buttons
 -- (AskChoiceWithAnswerSteps); the button continues the same event with the picked mirror's step, which moves the party.
--- Returns whether the party travelled.
+-- D-207 (D3 p10): every state says what is going on: the first touch, the Darkside asleep before Kalindra stands whole
+-- (with Ellinger's hint), awake with no other mirror known (where mirrors stand), and which mirrors do not know the
+-- party yet. Returns whether the party travelled.
 function Xeen.useMirror(id, eventId, continueStep)
     local mirror = Xeen.Mirrors[id]
     if mirror == nil then
@@ -572,6 +612,7 @@ function Xeen.useMirror(id, eventId, continueStep)
         evt.SimpleMessage(mirror.closedText or "The mirror shows the square, but not you.")
         return false
     end
+    local firstTouch = not IsQBitSet(QBit(mirror.qbit))
     Xeen.touchMirror(id)
     local choices = {}
     for _, otherId in ipairs(Xeen.mirrorDestinations(mirror.face)) do
@@ -579,25 +620,41 @@ function Xeen.useMirror(id, eventId, continueStep)
             table.insert(choices, otherId)
         end
     end
-    if continueStep ~= nil and continueStep >= 1 and continueStep <= #choices then
-        local arrival = Xeen.Mirrors[choices[continueStep]].arrival
-        evt.PlaySoundName("xeen_mirror_travel")
-        -- direct: the player already chose the destination; no second "leave?" from a mirror inside a dungeon
-        evt.MoveToMap(arrival[1], arrival[2], arrival[3], arrival[4], 0, 0, 0, 0, arrival[5], {direct = true})
-        return true
-    end
-    if continueStep ~= nil or #choices == 0 then
-        if #choices == 0 then
-            evt.SimpleMessage("The mirror shows the square, and you in it.")
+    if continueStep ~= nil then
+        if continueStep >= 1 and continueStep <= #choices then
+            local arrival = Xeen.Mirrors[choices[continueStep]].arrival
+            evt.PlaySoundName("xeen_mirror_travel")
+            -- direct: the player already chose the destination; no second "leave?" from a mirror inside a dungeon
+            evt.MoveToMap(arrival[1], arrival[2], arrival[3], arrival[4], 0, 0, 0, 0, arrival[5], {direct = true})
+            return true
         end
         return false
     end
     evt.PlaySoundName("xeen_mirror_touch")
+    if firstTouch then
+        evt.StatusText(tr("The mirror knows you now. Town Portal can bring you here."))
+    end
+    if mirror.face == "darkside" and Xeen.stageOf("kalindra") < 4 then
+        evt.SimpleMessage(tr("The glass is dark and cold, but it takes the print of your hand. When the Darkside's "
+            .. "mirrors wake, this one will know you. They sleep until Castle Kalindra stands whole again. Ellinger, "
+            .. "in his tower in Castleview, gathers the Energy Disks that bring it back."))
+        return false
+    end
+    if #choices == 0 then
+        evt.SimpleMessage(tr("The mirror knows you. Touch the mirror of another town, and each will carry you to the "
+            .. "other. Mirrors stand in {towns}.", {towns = Xeen.townList(Xeen.mirrorTowns(mirror.face, id, false))}))
+        return false
+    end
+    local untouched = Xeen.mirrorTowns(mirror.face, id, true)
+    local prompt = tr("Where to?")
+    if #untouched > 0 then
+        prompt = tr("Where to? The mirrors of {towns} do not know you yet.", {towns = Xeen.townList(untouched)})
+    end
     local answers = {}
     for index, otherId in ipairs(choices) do
         table.insert(answers, {Answer = Xeen.Mirrors[otherId].town, Step = index})
     end
-    AskChoiceWithAnswerSteps(eventId, #choices + 1, "Where to?", answers)
+    AskChoiceWithAnswerSteps(eventId, #choices + 1, prompt, answers)
     return false
 end
 
