@@ -294,3 +294,5 @@ dd17_barracks.jpg (the barracks chest from another side; a robot stood in the fi
   [768, -144] (L4 (992, -256) -> (992, -192)), off the gate island's edge: the audit's `support.edge` is gone (warnings
   14 -> 13, errors 0). Installed 03:02, baked 03:03; check_exits 0, check_drops 0, MAW reserve and check 0; tests 28/28
   from assets_dev (`output/xeen_fixups/dd17/c030228`). Backup of the generator `output/xeen_fixups/dd17/dress.py.before`.
+
+- F83 (2026-11-27, check_stairs, sub-agent `xeen-fb6-dungeon2-a`, `geo.py`): the stair hall's flight is solid (no `open_below`: the closed tunnel under it) and on y -2784 (was -2864), its north cheek 32 off the north wall (was a lane 112 wide); foot x, head and rise unchanged; playtest.yml's (48, -2864) -> (1296, -2864) line stays on the steps.

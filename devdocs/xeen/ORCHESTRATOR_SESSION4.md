@@ -669,3 +669,180 @@ F77 portal, D1 quest line, X7 campfire click, F75 AI).
   in DECISIONS.md. Nothing implemented yet; lanes: A1 (D-191 field, D-192 doctest, D-193, D-194, Sand Worm item),
   A3 (D-191 text), A5 (D-192 rim/check_wild, D-197 door_check, D-199 check_plinths), A6 (D-196 doors D1–D3, D-200 D4
   and P4), A7 (D-195 check_drops, playtests), A8 (D-191 playtest), A2 (D-200 monsters.yml).
+
+## A player's fifth pin archive (2026-11-27)
+
+`pins_inbox_yamm_4.7z`: 62 pins, all new (2026-11-26 12:31 to 11-27 00:25), all Darkside (D2–D6, DD-01, -05, -06,
+-08, -09, -12, -13, -15, -19, -21, -25), filed with `oymap pins import --project <map>/L4` one map at a time. Families
+F78–F86 in [reviews/PLAYER_FEEDBACK_20261127.md](reviews/PLAYER_FEEDBACK_20261127.md) (with the round's agent rules);
+originals, contact sheets and `pins.txt` in `output/xeen_fb/p7_20261127/`. Pins up to 22:41 predate 3.5 (tagged 23:12).
+Decider brief [reviews/DECIDER_BRIEF_20261127.md](reviews/DECIDER_BRIEF_20261127.md): D-201, D-202, D-204–D-207 (one
+decider → `reviews/D201_D207_DECISION.md`), D-203 Darkside doors and openings (panel a/b/c → `reviews/D203_panel/`,
+`D203_DECISION.md`). Fix agents started: `xeen-fb6-dungeon` (p7_dungeon), `xeen-fb6-outdoor` (p7_outdoor),
+`xeen-fb6-engine` (p7_engine, the only C++ builder). Agent ids (this session only): decider a377b4540a9328b33; panel
+a af9a790277903b225, b a436b99b396ab3625, c aea5ee1c8c3a2c598; dungeon a84907df4a7785b50; outdoor a93ee56453420bf00;
+engine a5640b8dc440ed2db. Held pins wait for the deciders: D2 p5, D3 p1/p2/p10, D4 p10, D6 p1, DD-01 loot, DD-12 p2,
+DD-19 p2.
+- Decider D-201, D-202, D-204–D-207 done (`reviews/D201_D207_DECISION.md`, rows in DECISIONS.md). Relayed: D-204,
+  D-206 → dungeon; D-205 → outdoor; D-207 → engine (A3 text). Queued (a fourth heavy agent would break the cap of
+  three): an S-lane agent for D-201 (free mermaid statue model, row 4070, `deco_figures.py`) and D-202 (`xeen_m484`
+  bronze Gorgon skin); after install, D4's binding → outdoor, DD-12 p2 capture → dungeon. D-203 panel in round 2.
+- D-203 panel converged in round 2 (no vote; `reviews/D203_DECISION.md`, row in DECISIONS.md): one 128 × 256 single
+  kit door on every house-scale kit-town building, town halls keep the pair (U-14), east gate wings swapped in
+  `d3/places.py`, `hclgdr` classed, `hand` on wings, three new `door_check` rules, rebuild D1/D3/D4/D6. Relayed to
+  outdoor (acting for A6 + A5). Open for the orchestrator: `lanes/README.md` "Double doors" line, the regressions.sh
+  door_check block once 0.
+- xeen-fb6-dungeon done: 13 of 18 pins resolved (DD-01 p1–p3, DD-05 p3, DD-08 p1, DD-09 p2, DD-12 p3–p5, DD-15 p1,
+  DD-19 p1–p2, DD-21 p1); rebuilt/installed/baked DD-01, DD-05, DD-08, DD-09, DD-12, DD-15, DD-19, DD-21, FD-04; D-204
+  and D-206 done. New gates in regressions.sh: check_faces --indoor (per-map ceilings), check_deco_facing,
+  check_pale_floors, check_stairs, check_empty_prompts, check_door_leaves, heaps --check (whole script not yet run).
+  Open: DD-12 p1 + DD-13 p1 wait for the studio door-leaf fix (relayed to engine with the yes/no wiring buttons and
+  A3's else_status hooks); DD-09 p1/p4 not reproduced; DD-09 p3 reachable from close by; DD-12 p2 waits D-202.
+  Later: XD-11 orair32 (A7), 18 stair findings on 8 maps, 482 face pairs lowered per map at rebuild, DD-21 ledge-shot
+  error (HEAD too), lane G: side_darkside.yml quotes "Snuff it? Yes". Started xeen-fb6-models (a25b9c6b32c424e20):
+  D-202 bronze Gorgon, D-201 mermaid statue + deco_figures.py; D4 change to be folded with outdoor's D4 rebuild.
+- xeen-fb6-outdoor done (with sub-agents -d3, -d56): 31 pins resolved incl. D-203 (D3 p1/p2, D6 p1) and D-205 (D2 p5);
+  D2–D6 rebuilt once, installed, baked; D4 p14 was already fixed by 3.5; D6 (13900, -10496) not a fault (camera in
+  the temple). Checks: door_check +4 rules (0 on all outdoor maps but D1: 33 until rebuilt), town_fit_check
+  on_snow/in_building/ramp/trench/foot_gap/buttress_step, check_faces shell.rim_gap, check_cliff_feet,
+  check_click_clear, check_wiring_rules yes/no; scenario d5_d6_pin_clicks.yml; none in regressions.sh yet (findings on
+  maps not rebuilt). Requests `output/xeen_fb/p7_outdoor/requests.md`: RQ-1 water reflection fallback (game) and the
+  hidden-face keyboard interact → engine; RQ-2 bridge kerb end faces, RQ-3 buttress `front`, scatter clearance → new
+  agent **xeen-fb6-studio** (ae64efbb4942c5fd8), which also took the dungeon's door-leaf planes and yes/no buttons
+  from the engine agent. Models agent: D4 gen.py change only, no D4 install. After studio + models: one follow-up
+  rebuilding D1 (33 doors, foundation rule, roots), D2 (roots), D4 (kerbs, mermaid), DD-12/DD-13/DD-09/DD-15 (door
+  leaves), then door_check etc. into regressions.sh. DECIDE noted: D1's Strongroom becomes a single door too (33);
+  D5 Griffin Cliffs west half removed; D-152 torn lean-to/burned tents hide on load.
+- xeen-fb6-models done: D-202 (xeen_m484 + xmin_gorgon tier, Minotaur A/B/C rebound, DD-12 p2 resolved), D-201
+  (xeen_statue_mermaid free from dec94's recipe, row 4070, 4,695 tris, D4 gen.py + L3/L4 sketches ready, D4 not
+  installed: follow-up rebuild with RQ-2, then resolve D4 p10). Orchestrator: deco_figures.py added to regressions.sh
+  (0 of 68), check_deco_facing.py now reads Xeen rows from worlds/xeen/models/decoration_data.txt (0 facing a wall).
+- xeen-fb6-engine done (game released 01:51:15 and 02:34:31): DD-05 p1/p2 (indoor right-click pixel-accurate), DD-06
+  p1 (indoor area spells skipped unvisited rooms, shared; MAW Master Spirit Lash 1152, DEVIATIONS 207), DD-25 p1 (MAW
+  Nightmare save food: a map with nothing to clear counts as cleared, DEVIATIONS 206), D-207 mirror lines, D4 p1 by
+  design (3,485 from home > 2,560), D6 p3/p4 fixed by D-182 in 3.5, A3 else_status hooks, RQ-1 water (capture serves
+  water within 160, sloped water grouped by level; D2 p1/p2/p4, D4 p9 resolved), keyboard Use on hidden faces. Unit
+  3274/3274, regressions 73/73. Studio work handed over (studio_handoff.md).
+- Orchestrator applied its world.yml `house_rules` line for D3 p12: the world then failed to load ("unknown section
+  'Index by type'": the generated `# Generated` line pushes the header to row 1). Line removed again at once (world
+  loads; checked with mirror_states.yml), engine agent resumed to fix appendWorldRows, re-add the line and finish D3
+  p12. Lesson: run one scenario from assets_dev right after any world.yml table line.
+- xeen-fb6-studio done: oymap released 02:38:41 (studio tests 557/557): door leaves 2 inside their frames (DD-12 7→0,
+  DD-09 1→0 on scratch), yes-only questions → Yes/No buttons (41 on 16 maps), bridge kerb/rail ends closed, buttress
+  `front`, scatter clearance radius + 48 from clicked decorations. Non-Xeen maps change at their next build: Map
+  Studio's mm6–mm8 dungeons (6d01, 6d16, 6d18, cd2, hive, scifi, 7d06, 7d23, d05, d20), outdoor outd3, oute3,
+  7out02, 7out03, out02, out06; Hesper hive d01–d14, cinder, vharakesh, kreegfall.
+- Started rebuild sweeps: xeen-fb6-outdoor2 (a61964b849b608a6d: roots `front`, D4 kerbs + mermaid, D2, D1 D-203
+  doors, D3, D5, X1–X5, X7, D7/P2–P4 if outdoor; outdoor gates into regressions.sh) and xeen-fb6-dungeon2
+  (a1ccb98a6ec9bedee: DD-13 swing 90, DD-09 lua questions, DD-12/13/09/15 first, then the 58-dungeon door-leaf list
+  and the Yes/No list; check_faces ceilings lowered).
+- Engine agent fixed the loader (appendWorldRows skips '#' rows and the header wherever it sits; doctest), game
+  released 02:41:19, unit 3274/3274; world.yml house_rules line back; world loads (3 scenarios from assets_dev);
+  D3 p12 resolved; d3_stalls_sell_their_names.yml in regressions.sh. All engine-side pins of the round done.
+- xeen-fb6-dungeon2 done (02:46–03:13 queue): 59 dungeons rebuilt/installed/baked (DD-02–DD-26, FD-01–04, P1,
+  XD-01–16, XD-18–27), DD-12 p1 and DD-13 p1 resolved (DD-13 swing 90), DD-09 choice() Yes/No buttons; stairs 18→0
+  (DD-06, -08, -14, -17, FD-01, -02, XD-01), two-room planes DD-04 3→2, DD-16 11→0, FD-03 4→0, XD-12 23→5; XD-11
+  orair32 judged fine; check_faces ceilings 482→365 (dungeons 372→255). Playtests updated for this round's wording
+  (DD-03, DD-20, DD-26, DD-22). a2c back to `door: tile` (outdoor2 told). Open: DD-26 playtest_hostility step 18 (a
+  Water Elemental stops 1,522 away; fails on the old map too) → investigation agent xeen-fb6-dd26
+  (a7ca00dba55e20a7f); XD-12 L3 rooms.yml stale roof outline; 255 dungeon face findings not re-triaged.
+- xeen-fb6-dd26 done: cause = sconce_12 (scon100, solid, z 192) wedged the 202-high Water Elemental against the wall
+  since the 2026-11-25 cylinder-sweep fix (4a5dcfd26b; older binaries let it walk through). DD-26's 20 sconces raised
+  to 240 in dd26/dress.py, rebuilt/installed 03:37, baked 03:38, playtests pass. Same snag possible on ~22 dungeons
+  → decider D-208 (aab9cc71bfc294e30): a check + raises, or no body collision on wall-mounted fixtures.
+- xeen-fb6-outdoor2 done: D4, D2, D1, D5, D6, D3, X1–X5, X7 rebuilt/installed/baked on the 02:38:41 oymap; D7, P2–P4
+  rebuilt (open-air, no bake); D4 p5/p6/p7/p12/p10 and D2 p3 resolved; roots `front: -32` (D1, D2), cliff gouges 0,
+  door classes complete (doors.unclassed an error), D1 Kalindra gate portcullis 384 × 448; outdoor gates in
+  regressions.sh; whole regressions.sh 81 PASS 0 FAIL. Round summary written at the top of Results in
+  PLAYER_FEEDBACK_20261127.md: 59 of 62 pins resolved (DD-09 p1/p3/p4 open with replies); D-208 pending.
+- Decider D-208 done (`reviews/D208_DECISION.md`, row in DECISIONS.md): engine fix (actor held by a fixture at a wall
+  steps away from the collider), test-first, three scenarios; no map changes. Started xeen-fb6-engine2 for it.
+- xeen-fb6-engine2 done: D-208 in `roundColliderDetour` (IndoorMovementController.cpp), game 04:56:01, 02:41 kept
+  as `openyamm.prev_d208`. Unit 3276/3276; regressions.sh 85/0 with the three fixture_corner scenarios (old game
+  9/9 fail, new 12/12 pass); MM6–MM8 92-scenario shard 80/12 vs 77/15, same 12 fail on both, no regression, so
+  the fallback is unused. Outdoor unchanged (no corner there); outdoor actors walking through touched decorations
+  is a separate, older item. DECISIONS D-208 row and the round summary updated.
+- Follow-up round (user: address every open item; decider if unsure, panel if vague): xeen-fb7-studio, -outdoor,
+  -dungeon and a decider for D-209/D-210 (`reviews/DECIDER_BRIEF_20261127b.md`). Table at the end of
+  PLAYER_FEEDBACK_20261127.md. No question was vague enough for a panel.
+  Agent ids: xeen-fb7-studio a28b71b8ab979695c, xeen-fb7-outdoor ac45f38d2ad74d7e8, xeen-fb7-dungeon a6d58d8405da46241,
+  decider D-209/D-210 a214b87b0b98e46a6. X1 rebuild waits on output/xeen_fb/p8_studio/OYMAP_RELEASED.
+- Decider D-209/D-210 done (`reviews/D209_D210_DECISION.md`, rows in DECISIONS.md): D-209 outdoor decorations never let
+  a step go deeper (engine bug in every world, with D-208's outdoor detour); D-210 the water capture fades with its
+  plane offset and the Enhanced sky fallback. Both A1: started as xeen-fb7-engine once xeen-fb7-studio finishes (three
+  heavy agents running; one C++ builder at a time).
+- xeen-fb7-studio BLOCKED on memory (Chrome ~80 GB; heavy.sh 24 never started 07:05-08:49): walls.foot_gap done in
+  wall_check.py --foot-gap (Xeen 3: X1 wall_run_5 159, wall_run_4 31, X6 yard_wall 10; other studio maps 0); the
+  studio fix and doctest ready as output/xeen_fb/p8_studio/apply_fix.py. Started xeen-fb7-engine (a82180563561c89aa):
+  studio fix + release + OYMAP_RELEASED, then D-209 and D-210, one game release. Told xeen-fb7-outdoor to rebuild X6
+  too. Asked the user to free memory.
+- xeen-fb7-engine BLOCKED on memory 08:52-09:50 (26-30 GB available; build needs 48): code and tests for the studio
+  fix, D-209 and D-210 written (single-file compiles pass), nothing built or released; resume order and scripts in
+  output/xeen_fb/p8_engine/ and its section in PLAYER_FEEDBACK_20261127.md. A background wait (until 48 GB) will tell
+  me when to resume it.
+- Peer session openyamm-4e fixed GitHub issue #50 (user's request), installed, uncommitted: M8 Ebenezer's topic 40402
+  "Buy the deed (12,000 gold)" (named, bank vault does not count; playthrough 19_the_deed.yml updated, pass); Darlene
+  (X2, NPC 4150) new topic 47569 sells a Water Walk scroll for 100 (X2 ad/bank-chest text ids 47568-47573 moved to
+  47570-47575; scenario darlene_sells_water_walk.yml pass); Q-C23 completes on the Chieftain's death (hook
+  q-c23.chief_dead sets 110340; the seat optional, once bit 110343; XD-27 Lua only, .blv identical, no bake;
+  q-c23_ogre_boulders.yml pass). build_world --check 0 before and after; site story act2.yml, side_cloudside.yml.
+  Its new scenarios are not in regressions.sh (add at the next merge point).
+- After the user closed Chrome (96 GB free ~09:55): xeen-fb7-outdoor installed and baked D5 (10:03:45), X7 (10:05:05),
+  D6 (~10:08), installed-map checks 0 (door, wall, faces, wild, fit, d85, reach). oymap with the wall-base fix released
+  10:05:18 (xeen-fb7-engine); X1 and X6 rebuilding on it.
+- xeen-fb7-dungeon done: indoor faces 365 -> 0 open (ceilings `maps: {}`): check_faces.py false positives fixed
+  (solid contacts on 26 rays -99, concave faces triangulated -5, kept lines by `at`/`textures`), real faults fixed on
+  11 maps (XD-04, DD-20, XD-25, FD-01 bars/fields 2 off the floor; P1-P5, X9, D7 dressing sunk 4), 79 kept lines for
+  92 findings. XD-12 L3 from shell.py; site text stale prompt quotes fixed, build_site.py reads tr() (site builds,
+  not deployed). New: FD-02 door leaves at the breast steps render black; A1 request: oymap writes invisible faces
+  (level edges on walls, shared level edges, stair heads, platform undersides).
+  Started xeen-fb7-review (a0cda6e7890337c91): independent review of the check_faces.py changes and kept lines
+  (old vs new checker, 15+ sampled captures), and FD-02's black door leaves at the source on every BLV. The oymap
+  invisible-faces request waits for A1 after the D-209/D-210 release.
+- xeen-fb7-outdoor done: D5, X7, D6, X6, X1 rebuilt, installed, baked (10:03-10:14). walls.ramp ignores tops < 48 wide;
+  X7 spawn 40 moved inside (gen refuses markers past the bounds; D-142 rings listed in empty_zones.yml); D6 mine
+  frames 448 deep + new town_fit `doorways.proud` (also fixed D5 Giants' Hall); xahull class tile (D5 audit 0);
+  foot-gap 0 on 13 maps. Held: 52 kit window `textures.feature_repeated` errors (design). I added
+  "check_reach.py $outdoor" and "wall_check.py --foot-gap $outdoor" to regressions.sh's outdoor loop (both exit 0;
+  each gate now logs under its own name). Decider D-211 (windows) / D-212 (D-142 rings, X1/X6 empty zones) started
+  (a283a023576b3725a); one outdoor agent implements both afterwards so X1/X6 rebuild once.
+- Decider D-211/D-212 done (`reviews/D211_D212_DECISION.md`, rows in DECISIONS.md): D-211 option (a), the plain wall
+  over a single door beside kit windows, `windows: all` -> alternate in six generator lines, kit raises on it; rebuild
+  D1, D3, D4, X1-X6; audit gate for `error textures.`. D-212: X7 confirmed; X1 Elder Druid and X6 Saul D-85 rings
+  kept as quiet land with anchors; empty_zones --check gate. Started xeen-fb7-outdoor2 (a42a39a425b08442c) for both.
+- xeen-fb7-review done: the check_faces.py changes hide nothing visible (old checker 211 raw vs new 92, all kept;
+  26 captures, no flicker); kept lines now also match the overlap area (`areas` on all 79). FD-02's "black leaves"
+  were its two 7solid01 exit faces with a 16 strip between: one 448 opening now (fd02/gen.py), rebuilt, baked, MAW
+  reserve; new check_exits `exits.split`, 0 on all 69 BLVs. I added check_exits.py to regressions.sh's dungeon loop
+  (exit 0, 82 projects).
+- xeen-fb7-engine done: oymap 10:05:18 (wall base, studio 558/558, oymap.prev_fb7), game 10:49:48 (D-209, D-210;
+  openyamm.prev_fb7 = 04:56). Unit 3280/3280; regressions.sh 89/0 (D-209's two scenarios added); MM6–MM8 shard 81/12
+  of 93, no new failure (goblins_mixed_close_in random on both). D-209 step 5 widened (slide keeps the actor's speed,
+  head-on side by index, slide clears the 0.5 minimum move): recorded in the D-209 row as reversible, no new decider
+  (the decision's own step, MM8's turn-away keeps speed). D-210 FPS -0.2 %. Behaviour changes for the STATUS entry:
+  outdoor actors stop at and go round decorations and sprite objects (MM6–MM8 too); the party is also stopped by a
+  decoration behind another in dense stands; water away from its capture's height and uncaptured water under the
+  Enhanced sky reflect differently.
+  Decider D-213 (studio invisible indoor faces) started: aa1f71d7c69e4b310.
+- Decider D-213 done (`reviews/D213_DECISION.md`, row in DECISIONS.md): the studio drops a static solid block's side
+  or underside wholly covered by opposite opaque faces of its plane (Xeen 5,743 of 113,406 faces; ends 80 of 92 kept
+  findings); saved state of a rebuilt map resets as on every rebuild; each map at its next rebuild. Started
+  xeen-fb7-studio2 (a8ce9632b3fa71d93): test-first, six-map proof, release without installing maps. After release:
+  tell Hesper's integrator (orchestrator).
+- xeen-fb7-outdoor2 done: D-211 (D1, D3, D4, X1-X6 rebuilt and baked 10:52-11:20; audit 0 errors on 13 maps; 51
+  playtests) and D-212 (anchors, --check 0). I looked at d211_before_after.jpg: plain wall over the doors, chapels
+  alternate, tower tops alternate. Added "empty_zones.py --check" to the outdoor loop and the oymap audit textures
+  gate after it in regressions.sh. Full regressions.sh run started as the end check.
+- End check: tools/xeen/regressions.sh 92 PASS, 0 FAIL (game 10:49:48; log output/xeen_fb/p8_final/regressions.log). Waiting on xeen-fb7-studio2 (D-213).
+- xeen-fb7-studio2 done: D-213 in openyamm-studio/core/ContactFaces.{h,cpp}, oymap 11:45:42 (prev kept as
+  oymap.prev_d213), proof holds. Caveat: 15 checker false findings on DD-06, DD-07, P4, XD-02, XD-03, XD-13 when they
+  are next rebuilt (open_share). Chose the checker fix over kept lines (kept lines would hide future pairs on those
+  faces); started xeen-fb7-faces (a6461f9235af95d6d) with three proofs. Hesper note: maps take D-213 at their next
+  build (hh_d05: 710 faces, findings 18 -> 2; saved state resets, re-bake .lighting) — told the user, not messaged
+  (no known Hesper integrator session among the peers).
+- xeen-fb7-faces: check_faces rule `Rays.inside`/`lost_face` (a solid that lost faces only to covers is closed): new
+  oymap stage gate 0 (15 gone, 33 -> 10 raw, all kept); installed 92 -> 47 raw (45 dropped, all kept findings, none
+  open, none new); XD-25 fault, HEAD maps (324 -> 278, nothing new) and planted doubled sheets still found. My call:
+  identity on installed maps is not required (only kept, invisible findings dropped); asked it to prune the 40 kept
+  lines that match nothing anywhere (31 wait for rebuilds). Added test_check_faces.py to regressions.sh (exit 0).
+- Final end check: regressions.sh 93 PASS 0 FAIL after the D-213 oymap and the check_faces fix (output/xeen_fb/p8_final/regressions2.log). STATUS.md entry written. Follow-up round closed.

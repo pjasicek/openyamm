@@ -451,7 +451,7 @@ rooms:
     platforms:
       - {id: platform:stair_head, rise: 32, surface: {texture: swll4dk, size: [128, 256]}, outline: [[992, -3248], [1504, -3248], [1504, -2576], [992, -2576]], top_surface: {texture: swankdk, size: [128, 128]}, bottom_surface: {texture: swfloor2b, size: [128, 128]}, base: 608, notes: "The stair's head (640) along the east wall: the south walk through its south wall."}
     flights:
-      - {from: [80, -2864], to: [992, -2864], open_below: 32, to_height: 640, width: 320, steps: 20, sides: {height: 48, thickness: 16, surface: {texture: swgirder, size: [64, 64]}}, notes: "Twenty steps of 32 up the north wall, rising east to the head."}
+      - {from: [80, -2784], to: [992, -2784], to_height: 640, width: 320, steps: 20, sides: {height: 48, thickness: 16, surface: {texture: swgirder, size: [64, 64]}}, notes: "Twenty steps of 32 up the north wall, rising east to the head."}
     notes: "Two storeys behind the Hall of Order's leaves: the stair up the north wall to the head (640) and the south walk; the sump's door in the west wall."
   - id: room:store_ne
     name: Parts store

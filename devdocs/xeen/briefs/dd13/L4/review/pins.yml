@@ -1,0 +1,29 @@
+format: 1
+counter: 3
+pins:
+  - id: pin:p1
+    text: z-fighting
+    source: game
+    world: xeen
+    map: xeen_dd13.blv
+    pose:
+      position: [5693, -1105.056, -176]
+      yaw_radians: 2.044
+      pitch_degrees: 4.884
+      heading_yaw_units: 666
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-26T13:36:30
+    status: resolved
+    from: 20261126-133630-xeen_dd13.yml
+    replies:
+      - author: agent:xeen-fb6-dungeon
+        text: "Found: you were on Graalg's ladder in the trapdoor shaft; the 'beam' overhead is the trapdoor leaf, whose bark ends are exactly as long as the hole and lie in the planes of the shaft's plank walls, so they flicker whenever the leaf swings or hangs open. Every hinged leaf in the studio is built this way; the fix (leaves 2 short of the opening along the hinge) is requested from the engine agent, then DD-13 is rebuilt."
+        created: 2026-11-27T01:52:52
+        revision: ec6fd7455be61abcc1278519ac2802ee
+      - author: agent:xeen-fb6-dungeon2
+        text: "Fixed (2026-11-27): Map Studio now draws a door leaf's ends 2 inside the leaf and turns a trapdoor about a line 2 inside its hole, and DD-13's trapdoors swing 90 degrees (95 cut into the hole's side). The leaf's bark ends no longer lie in the shaft's plank walls, shut, swinging or open. DD-13 rebuilt and installed; pictures at your pose shut, during the swing and open, and from the cellar while it closes."
+        created: 2026-11-27T02:49:13
+        revision: d8cfef12bb0e774db2952d6da6c593bc
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r2.png, .oymap/pins/pictures/p1-r2-2.png, .oymap/pins/pictures/p1-r2-3.png]

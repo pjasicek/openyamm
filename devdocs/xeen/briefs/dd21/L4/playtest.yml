@@ -81,7 +81,7 @@ steps:
   - walk_to: {x: -830, y: -1408, z: 0, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -830, y: -1088, z: 0, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -1560, y: -1088, z: -512, z_tolerance: 120, radius: 64, timeout_seconds: 30, close_dialogs: true}
-  - walk_to: {x: -1500, y: -1500, z: -512, radius: 64, timeout_seconds: 20, close_dialogs: true}
+  - walk_to: {x: -1500, y: -1500, z: -512, radius: 64, timeout_seconds: 20, clear_hostiles: 1000, close_dialogs: true}
   - walk_to: {x: -2300, y: -1500, z: -512, radius: 64, timeout_seconds: 20, clear_hostiles: 1000, close_dialogs: true}
   - play_lua: {source: "clear_hostiles(1300)"}
   # A drain's find (drain_1 117724), then "Nothing here.".
@@ -125,8 +125,8 @@ steps:
   - walk_to: {x: -1600, y: -2560, z: -512, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -640, y: -2560, z: -512, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -704, y: -3360, z: -512, radius: 48, timeout_seconds: 20, close_dialogs: true}
-  - walk_to: {x: -704, y: -3800, z: -512, radius: 64, timeout_seconds: 20, close_dialogs: true}
-  - walk_to: {x: -704, y: -4480, z: -896, z_tolerance: 120, radius: 64, timeout_seconds: 30, clear_hostiles: 1000, close_dialogs: true}
+  - walk_to: {x: -640, y: -3800, z: -512, radius: 64, timeout_seconds: 20, close_dialogs: true}
+  - walk_to: {x: -600, y: -4480, z: -896, z_tolerance: 120, radius: 64, timeout_seconds: 30, clear_hostiles: 1000, close_dialogs: true}
   - play_lua: {source: "clear_hostiles(1400)"}
   - walk_to: {x: -832, y: -4500, z: -896, radius: 48, timeout_seconds: 20, close_dialogs: true}
   - play_lua: {source: "click(33); wait(0.5)"}
@@ -143,7 +143,8 @@ steps:
         if not string.find(s, [[An empty jar.]], 1, true) then error("status line: " .. s) end
   - play_lua: {source: "close()"}
   # Back by the east culvert and the east arm (the ring), up the railed stair.
-  - walk_to: {x: -704, y: -3800, z: -512, z_tolerance: 120, radius: 64, timeout_seconds: 30, close_dialogs: true}
+  - walk_to: {x: -600, y: -4480, z: -896, radius: 64, timeout_seconds: 20, close_dialogs: true}
+  - walk_to: {x: -640, y: -3800, z: -512, z_tolerance: 120, radius: 64, timeout_seconds: 30, close_dialogs: true}
   - walk_to: {x: -704, y: -3300, z: -512, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -600, y: -2848, z: -512, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: 0, y: -2848, z: -512, radius: 64, timeout_seconds: 20, clear_hostiles: 900, close_dialogs: true}

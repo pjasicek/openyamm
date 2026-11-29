@@ -79,7 +79,7 @@ rooms:
     platforms:
       - {id: platform:great_head, rise: 32, surface: {texture: gston1wl, size: [128, 256]}, outline: [[-640, 768], [640, 768], [640, 1152], [-640, 1152]], top_surface: {texture: gcstflor, size: [128, 256]}, bottom_surface: {texture: gston1wl, size: [128, 256]}, base: 416, notes: "The great stair's head (448) across the core's north end: the L2 landing, the armouries' doors west and east."}
     flights:
-      - {from: [0, 128], to: [0, 768], open_below: 32, to_height: 448, width: 320, steps: 14, sides: {height: 48, thickness: 16, surface: {texture: gston1wl, size: [128, 256]}}, notes: "The great stair: fourteen steps of 32 up the middle of the core, rising north to its head."}
+      - {from: [0, 128], to: [0, 768], to_height: 448, width: 320, steps: 14, sides: {height: 48, thickness: 16, surface: {texture: gston1wl, size: [128, 256]}}, notes: "The great stair: fourteen steps of 32 up the middle of the core, rising north to its head."}
     notes: "The central core's foot: arches south (the Hall of Arms), west and east (the galleries); the great stair up the middle to its head (L2)."
   - id: room:core2
     name: Stair of Silence
@@ -90,7 +90,7 @@ rooms:
     platforms:
       - {id: platform:silence_head, rise: 32, surface: {texture: gston1wl, size: [128, 256]}, outline: [[-640, 768], [640, 768], [640, 1152], [-640, 1152]], top_surface: {texture: 7tfb1, size: [128, 128]}, bottom_surface: {texture: gston1wl, size: [128, 256]}, base: 416, notes: "The Stair of Silence's head (1344) across the core's north end: the chapter hall's doors west, the Hall of Thrones' arch east."}
     flights:
-      - {from: [0, 128], to: [0, 768], open_below: 32, to_height: 1344, width: 320, steps: 14, sides: {height: 48, thickness: 16, surface: {texture: gston1wl, size: [128, 256]}}, notes: "The Stair of Silence: fourteen steps up the middle of the core to the sanctum."}
+      - {from: [0, 128], to: [0, 768], to_height: 1344, width: 320, steps: 14, sides: {height: 48, thickness: 16, surface: {texture: gston1wl, size: [128, 256]}}, notes: "The Stair of Silence: fourteen steps up the middle of the core to the sanctum."}
     notes: "The core again, above the great stair's vault: arcades west and east onto the drill hall, the upper flight to L4."
   - id: room:dormitory0
     name: Dormitory
@@ -175,13 +175,13 @@ rooms:
         panels:
           - {offset: 1536, length: 128, bottom: 512, height: 256, surface: {texture: t19b04c, size: [128, 256], fit: true}, notes: The slit by the seventh book.}
     platforms:
-      - {id: platform:estair_head, rise: 32, surface: {texture: gston1wl, size: [128, 256]}, outline: [[1792, 768], [2176, 768], [2176, 1280], [1792, 1280]], top_surface: {texture: gcstflor, size: [128, 256]}, bottom_surface: {texture: gston1wl, size: [128, 256]}, base: 416, notes: "The east wall stair's head (896): the drill hall west, the east study north, the seventh book by the slit."}
+      - {id: platform:estair_head, rise: 32, surface: {texture: gston1wl, size: [128, 256]}, outline: [[1794, 768], [2174, 768], [2174, 1280], [1794, 1280]], top_surface: {texture: gcstflor, size: [128, 256]}, bottom_surface: {texture: gston1wl, size: [128, 256]}, base: 416, notes: "The east wall stair's head (896): the drill hall west, the east study north, the seventh book by the slit."}
       - {at: [1984, -320], size: [96, 96], rise: 96, surface: {texture: 7trimd, size: [128, 256]}, top_surface: {texture: 7trimd, size: [128, 256]}, notes: The lectern's post.}
       - {id: platform:book_love_of_money, at: [1984, -320], size: [128, 128], rise: 16, surface: {texture: 7trimd, size: [128, 256]}, top_surface: {texture: xnpbook, size: [128, 128]}, bottom_surface: {texture: 7trimd, size: [128, 256]}, base: 96, notes: "A lectern: a book of the Voweless Knights."}
       - {at: [2112, 1088], size: [96, 96], rise: 96, surface: {texture: 7trimd, size: [128, 256]}, top_surface: {texture: 7trimd, size: [128, 256]}, notes: The lectern's post.}
       - {id: platform:book_wishes_horses, at: [2112, 1088], size: [128, 128], rise: 16, surface: {texture: 7trimd, size: [128, 256]}, top_surface: {texture: xnpbook, size: [128, 128]}, bottom_surface: {texture: 7trimd, size: [128, 256]}, base: 96, notes: "A lectern: a book of the Voweless Knights."}
     flights:
-      - {from: [1984, 128], to: [1984, 768], open_below: 32, to_height: 896, width: 256, steps: 14, sides: {height: 48, thickness: 16, surface: {texture: gston1wl, size: [128, 256]}}, notes: "Fourteen steps in the east wall's thickness, rising north."}
+      - {from: [1984, 128], to: [1984, 768], to_height: 896, width: 380, steps: 14, sides: {height: 48, thickness: 16, surface: {texture: gston1wl, size: [128, 256]}}, notes: "Fourteen steps in the east wall's thickness, rising north."}
     notes: "The east twin from L2 to L3; the fourth book on its landing, the seventh on its head."
   - id: room:gatehouse
     name: Gatehouse
@@ -349,11 +349,11 @@ rooms:
     ceiling: 1280
     theme: theme:stair
     platforms:
-      - {id: platform:wstair_head, rise: 32, surface: {texture: gston1wl, size: [128, 256]}, outline: [[-2176, 768], [-1792, 768], [-1792, 1280], [-2176, 1280]], top_surface: {texture: gcstflor, size: [128, 256]}, bottom_surface: {texture: gston1wl, size: [128, 256]}, base: 416, notes: "The west wall stair's head (896): the drill hall east, the west study north."}
+      - {id: platform:wstair_head, rise: 32, surface: {texture: gston1wl, size: [128, 256]}, outline: [[-2174, 768], [-1794, 768], [-1794, 1280], [-2174, 1280]], top_surface: {texture: gcstflor, size: [128, 256]}, bottom_surface: {texture: gston1wl, size: [128, 256]}, base: 416, notes: "The west wall stair's head (896): the drill hall east, the west study north."}
       - {at: [-1984, -320], size: [96, 96], rise: 96, surface: {texture: 7trimd, size: [128, 256]}, top_surface: {texture: 7trimd, size: [128, 256]}, notes: The lectern's post.}
       - {id: platform:book_needs_of_many, at: [-1984, -320], size: [128, 128], rise: 16, surface: {texture: 7trimd, size: [128, 256]}, top_surface: {texture: xnpbook, size: [128, 128]}, bottom_surface: {texture: 7trimd, size: [128, 256]}, base: 96, notes: "A lectern: a book of the Voweless Knights."}
     flights:
-      - {from: [-1984, 128], to: [-1984, 768], open_below: 32, to_height: 896, width: 256, steps: 14, sides: {height: 48, thickness: 16, surface: {texture: gston1wl, size: [128, 256]}}, notes: "Fourteen steps in the west wall's thickness, rising north."}
+      - {from: [-1984, 128], to: [-1984, 768], to_height: 896, width: 380, steps: 14, sides: {height: 48, thickness: 16, surface: {texture: gston1wl, size: [128, 256]}}, notes: "Fourteen steps in the west wall's thickness, rising north."}
     notes: "The stair in the west wall's thickness from L2 to L3; the third book on its landing."
 openings:
   - id: open:ante_thrones

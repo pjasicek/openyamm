@@ -105,7 +105,7 @@ rooms:
         surface: {texture: swprrf3, liquid: water}
         notes: The black cistern the sewer falls into.
     flights:
-      - {from: [-704, -4416], to: [-704, -3968], open_below: 32, to_height: -512, width: 320, steps: 12, sides: {height: 48, thickness: 16, surface: {texture: d1mbea, size: [64, 64]}}, notes: Twelve steps of 32 down south from the gate's head to the culvert's floor.}
+      - {from: [-592, -4416], to: [-592, -3968], to_height: -512, width: 320, steps: 12, sides: {height: 48, thickness: 16, surface: {texture: d1mbea, size: [64, 64]}}, notes: Twelve steps of 32 down south from the gate's head to the culvert's floor.}
     notes: "The sewer's lowest culvert falling into a black cistern; the jar of green glass on its ledge."
   - id: room:landing
     name: Stair landing
@@ -114,9 +114,9 @@ rooms:
     ceiling: 512
     theme: theme:channel
     platforms:
-      - {id: platform:landing_head, rise: 32, surface: {texture: d1wle, size: [256, 256]}, outline: [[-1024, -1920], [-640, -1920], [-640, -896], [-1024, -896]], top_surface: {texture: d7flor4, size: [128, 128]}, bottom_surface: {texture: d1wle, size: [256, 256]}, base: 480, notes: "The railed stair's head (0) along the landing's east wall, off the Hall of Biers."}
+      - {id: platform:landing_head, rise: 32, surface: {texture: d1wle, size: [256, 256]}, outline: [[-896, -1920], [-640, -1920], [-640, -896], [-896, -896]], top_surface: {texture: d7flor4, size: [128, 128]}, bottom_surface: {texture: d1wle, size: [256, 256]}, base: 480, notes: "The railed stair's head (0) along the landing's east wall, off the Hall of Biers."}
     flights:
-      - {from: [-1600, -1088], to: [-1024, -1088], open_below: 32, to_height: 0, width: 320, steps: 16, sides: {height: 48, thickness: 16, surface: {texture: d1mbea, size: [64, 64]}}, notes: "Sixteen steps of 32 with stone rails, up east along the north wall to the head."}
+      - {from: [-1408, -1088], to: [-896, -1088], to_height: 0, width: 320, steps: 16, sides: {height: 48, thickness: 16, surface: {texture: d1mbea, size: [64, 64]}}, notes: "Sixteen steps of 32 with stone rails, up east along the north wall to the head."}
     notes: "The railed stair's foot on a stone platform where the main channel's two arms meet; the head overhead east, the stair along the north wall."
   - id: room:main_east
     name: Main channel (east)
@@ -175,10 +175,10 @@ rooms:
     levels:
       - id: level:basin
         outline: [[-1344, -3200], [-896, -3200], [-768, -3072], [-768, -2816], [-896, -2688], [-1344, -2688], [-1472, -2816], [-1472, -3072]]
-        floor: -608
+        floor: -560
         edge: {texture: d1mbea, size: [64, 64]}
         surface: {texture: swprrf3, liquid: water}
-        notes: The round basin both culverts pour into.
+        notes: "The round basin both culverts pour into (48 deep as the channels: one step out, check_drops; it was 96, a pocket the party could not climb out of)."
     notes: "Both culverts pour into a round basin; the sluice gate in the south wall over the steps down."
   - id: room:reliquary
     name: Sandro's reliquary
@@ -219,7 +219,7 @@ rooms:
     platforms:
       - {id: platform:stair_head, rise: 32, surface: {texture: d2wlbctr, size: [128, 256]}, outline: [[-320, 896], [320, 896], [320, 1216], [-320, 1216]], top_surface: {texture: d2flor4, size: [128, 128]}, bottom_surface: {texture: d2wlbctr, size: [128, 256]}, base: 416, notes: "The stair's head (448) before the grille pair: D6's crypt door above."}
     flights:
-      - {from: [0, 256], to: [0, 896], open_below: 32, to_height: 448, width: 320, steps: 14, notes: Fourteen steps of 32 up north from the foot to the head before the grille pair.}
+      - {from: [0, 256], to: [0, 896], to_height: 448, width: 576, steps: 14, notes: Fourteen steps of 32 up north from the foot to the head before the grille pair.}
     notes: "The foot of the crypt stair under D6's Necropolis (the arrival); the stair climbs north to the grille pair (the way out); the Hall of Biers south."
   - id: room:west_culvert
     name: West culvert

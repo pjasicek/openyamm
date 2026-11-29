@@ -386,3 +386,16 @@ closed rockfall; they are rocks, not containers, and hide once cleft_open is set
 - Installed with its bake 19:05. Stage checks: audit 0, door 0, wall 0, wild 0 errors, faces 0, fit 0, D-85 0, empty
   zones pass; walk, hostility, `x7_edges`, `x7_orc_outpost_burn` pass; second regen identical. Found, not mine:
   `check_reach` `reach.spawn` spawn 40 at (8736, -24512) past the map's bounds (on the installed map before too).
+
+## reach.spawn: spawn 40 past the bounds (agent xeen-fb7-outdoor, 2026-11-27; run files output/xeen_fb/p8_outdoor/x7/)
+
+- `places.SOUTH_MOVES` had moved `pop:red_river` marker 2 by hand to [82, 112] (for `empty_zones`): past the map's
+  bounds (the party is held inside +-23,106, row 109.1); its spawn landed at (8736, -24512) (`check_reach
+  reach.spawn`). No circle inside the bounds keeps `spot_ok` and D-142 and covers that strip: it is D-142's ring round
+  the XD-05 gate's arrival and the X1 road's (5,888, every X7 slot shoots). `SOUTH_MOVES` is empty: the marker stays
+  where D-142 puts it, (99, 106). `gen.py` `in_bounds()` joins `spot_ok`, and the sketch step refuses any circle past
+  the bounds after D-142's moves. `tools/xeen/empty_zones.yml` lists the two D-142 rings as quiet land (as Sablewing's
+  D-85 ring): X7's largest zone 267 tiles, deepest 10,884. Sketch diff: that one circle.
+- Installed with its bake 10:05:05; installed checks 0 (door, wall, faces, wild, fit, d85, reach), second regen
+  identical. Stage: audit 0, door 0, fit 0, faces 0, reach 0, empty zones pass; walk, hostility, `x7_edges`,
+  `x7_orc_outpost_burn` pass; two builds identical.

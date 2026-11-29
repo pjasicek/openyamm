@@ -96,7 +96,7 @@ rooms:
     platforms:
       - {id: platform:back_head, rise: 32, surface: {texture: wall, size: [128, 256]}, outline: [[-2944, 256], [-2560, 256], [-2560, 1024], [-2944, 1024]], top_surface: {texture: 7tfb1, size: [128, 128]}, bottom_surface: {texture: twb2, size: [128, 256]}, base: 608, notes: "The back stair's head (640) along its east wall: the Countess's rooms through it."}
     flights:
-      - {from: [-4224, 832], to: [-2944, 832], open_below: 32, to_height: 640, width: 320, steps: 20, notes: "The servants' stair, twenty steps up east along the north wall."}
+      - {from: [-4096, 832], to: [-2944, 832], open_below: 32, to_height: 640, width: 320, steps: 20, notes: "The servants' stair, twenty steps up east along the north wall."}
     notes: "The servants' back stair, two storeys, behind the kitchen and the Countess's rooms: in from the kitchen under the head, west along the south side to the foot, up the north wall to the head."
   - id: room:cellar
     name: Cask cellar
@@ -270,7 +270,7 @@ rooms:
     platforms:
       - {id: platform:dstair_head, rise: 32, surface: {texture: twb2, size: [128, 256]}, outline: [[-2432, 2560], [-1408, 2560], [-1408, 2944], [-2432, 2944]], top_surface: {texture: 7tfb1, size: [128, 128]}, bottom_surface: {texture: twb2, size: [128, 256]}, base: 608, notes: "The dungeon stair's head (0) behind the bar: the Count's hall east."}
     flights:
-      - {from: [-1600, 3840], to: [-1600, 2944], open_below: 32, to_height: 0, width: 320, steps: 20, notes: Twenty steps of 32 down north into the crag from the head.}
+      - {from: [-1600, 3712], to: [-1600, 2944], open_below: 32, to_height: 0, width: 320, steps: 20, notes: Twenty steps of 32 down north into the crag from the head.}
     notes: "The stair down into the crag, two storeys: the head behind the black iron bar (the Count's hall); down north along the east wall to the gaolers' post at the foot; under the head the doors into the question room and the undercroft."
   - id: room:east_walk
     name: East wall walk
@@ -617,7 +617,7 @@ rooms:
     platforms:
       - {id: platform:grand_head, rise: 32, surface: {texture: ceb1sa, size: [128, 256]}, outline: [[0, 2048], [1280, 2048], [1280, 2432], [0, 2432]], top_surface: {texture: 7tfb1, size: [128, 128]}, bottom_surface: {texture: twb2, size: [128, 256]}, base: 608, notes: "The grand stair's head gallery (640) across the hall's north end: the keep's upper hall west, the library east."}
     flights:
-      - {from: [640, 1344], to: [640, 2048], open_below: 32, to_height: 640, width: 384, steps: 20, sides: {height: 48, thickness: 16, surface: {texture: cwb, size: [128, 256]}}, notes: "The grand stair: twenty steps of 32 from the keep door up north to the head gallery."}
+      - {from: [640, 1344], to: [640, 2048], to_height: 640, width: 384, steps: 20, sides: {height: 48, thickness: 16, surface: {texture: cwb, size: [128, 256]}}, notes: "The grand stair: twenty steps of 32 from the keep door up north to the head gallery."}
     notes: "The keep's ground floor, two storeys: the keep's double door from the courtyard, the grand stair up to its head gallery (L2), the Count's hall's double doors north under the gallery."
   - id: room:study
     name: The Count's study

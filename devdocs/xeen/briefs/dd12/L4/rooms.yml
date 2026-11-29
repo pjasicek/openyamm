@@ -316,7 +316,7 @@ rooms:
     notes: The fourth gate (two leaves) in the east wall at the stair's head.
   - id: room:gate_hall5
     name: Fifth gate
-    outline: [[-1888, 1600], [-864, 1600], [-864, 2624], [-1888, 2624]]
+    outline: [[-1888, 1600], [-896, 1600], [-896, 2624], [-1888, 2624]]
     floor: -2560
     ceiling: -2048
     theme: theme:deep

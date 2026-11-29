@@ -2,6 +2,22 @@
 
 > **Start here (2026-11-21 ~17:00):** the third orchestrator stopped at usage limits; the fourth starts from [HANDOFF_ORCHESTRATOR4.md](HANDOFF_ORCHESTRATOR4.md).
 
+**2026-11-27 ~12:40 (orchestrator, record `ORCHESTRATOR_SESSION4.md`): a player's fifth pin archive (62 pins, F78–F86,
+`reviews/PLAYER_FEEDBACK_20261127.md`): 59 resolved, DD-09 p1/p3/p4 open with replies; then every open item.** Decisions
+D-201–D-213. Binaries: game 10:49:48 (unit 3280/3280; `openyamm.prev_fb7`), oymap 11:45:42 (studio 565/565;
+`oymap.prev_d213`). **Shared behaviour changes (MM6–MM8 too):** D-208 an indoor actor held by a decoration or sprite
+object at a wall goes round it; D-209 outdoor actors no longer walk through decorations or sprite objects (they stop and
+go round at walking speed), and the party is also stopped by a decoration behind another in dense stands; D-210 water
+away from its capture's height fades its reflection, and uncaptured water under the Enhanced sky shows the sky's
+gradient (Classic and reflections off unchanged). **Map Studio (every world, at each map's next build):** a wall's foot
+reaches the lowest land under its whole footprint; D-213 covered contact faces of solid blocks are not built (a rebuilt
+map's saved state resets, as on every rebuild; Hesper maps too, re-bake their `.lighting`). Rebuilt this round: every
+outdoor map, D7, P1–P5, X9 and every dungeon; indoor face findings 482 -> 47 on the installed maps, all kept with a
+reason. New gates in `tools/xeen/regressions.sh`: spawn reach, wall foot gaps, empty zones with anchors, the outdoor
+texture audit, exits.split, check_faces' own tests. Open: 31 kept face lines wait for their maps' rebuilds; D-213's
+`open_share` re-measure after ~40 rebuilt BLVs; l10n of the new English text at release; MAW DEVIATIONS 206/207 (MAW
+session); the Xeen guide site builds clean but is not deployed. Nothing committed.
+
 **2026-11-23 ~20:40 (fifth orchestrator): U-13, Xeen's music is the original MM4/MM5 songs with modern instruments.** 92001-92008 replaced: every note from the game's `.m` files (with the MT-32 velocities, volumes and the percussion track the AdLib never played) rendered through FluidSynth with the MuseScore General SoundFont (MIT), in the composed keys, seamless loops at -17 dBFS RMS (`level_generation/sounds/xeen_music_modern_20261123/`, all 55 songs rendered; `MUSIC.md` has the table; credits `worlds/xeen/music/XEEN_MUSIC_CREDITS.md`). X1 plays 92001 then 92003 in Vertigo (traced). The Eleven Music themes of U-10 are backed up in `output/xeen_music_modern_install/`. Also made, not installed: eight Eleven Music sound-alikes (`level_generation/sounds/xeen_music_alike_20261123/`, 18 000 credits).
 
 **2026-11-23 ~17:30 (fifth orchestrator, this session): a player's 20 pins (F24–F39, `reviews/PLAYER_FEEDBACK_20261123.md`) fixed world-wide; the user's U-12 done: the world's edge is a void with stars and an Ancient ship's hull on all 13 outdoor maps (X1 south now a rim too; falls down spillways; the void dark in every weather), `reviews/WORLD_RIM_VOID_20261123.md`, D-102–D-116.** Also: MAW's Hell ranged attacks spare each world's start map (Vertigo, MM9's Bootcamp and Isle of Ashes), and melee monsters with a second ranged or spell attack close to melee in every world (D-110, D-111; OY-657); hidden cave-mouth exits on six dungeons (XD-05's Orc Caves, a Discord report); a water plane drawn over void cells. All 12 other outdoor maps rebuilt, installed and baked. **On the final `build-xeen`: main 52/52 normal and --reload, promotions 41/41 normal and --reload, side quests 71/71**; regressions.sh 48 pass (the staged Hesper missiles unit case fails, not Xeen's); stale bakes 0, build_world 0 differ, quests 0, towns --strict 0. Segment 87 and 39 updated for D-111 and D1's moved gate.

@@ -215,3 +215,21 @@ Rebuilt and installed 01:29 (open air, no bake); MAW reserve rewritten (59 copie
 
 - `rail_posts()`: the three rope bridges' rails are tied at both ends to posts on the islands (12 posts;
   `tools/xeen/check_beam_ends.py` 12 errors to 0).
+
+## Back-to-back faces (agent xeen-fb7-dungeon-b, 2026-11-27)
+
+`tools/xeen/check_faces.py` `faces.back_to_back` 89 -> 4. Olympus' house dressing (`facade_parts()` in `d7/gen.py`)
+laid blocks on each other: the pilasters and corner pilasters now stand SINK (4) into the plinth, the parapets into the
+cornice and the finials into the parapets (tops unchanged); the plinth runs at a door end 4 inside the door's gilt
+frame instead of on its sides; each shop sign stands half in the wall (its back lay on the wall) and 4 into the hood.
+Reaching the temple's architrave 4 into the wall put its top in the roof's plane (`faces.coplanar`), so it was left.
+
+Kept, hidden (each pair lies between two solids, both faces pointing into the other one):
+- the temple's architrave back on the temple's south wall (faces 3747/4337, y 8,960);
+- a plinth corner: the east strip's end on the north strip's inner side (4495/4587, the Light Guild, y 10,208);
+- two parapet corners: an end parapet on the long parapet's inner side (6687/6691 Athena's house, 7761/7771 the dock).
+The same corner joints stand on every house; the probe calls these few open, as it did the pilasters' feet before.
+
+Audit 0 errors (1 warning, the installed map's `geometry.coplanar` at (-27,912, -11,295)); playtests 11 of 11 on the
+first stage, 3 of 3 (walk, doors, Megadragon) on the final one (only the architrave put back); installed (no bake
+profile). Captures `output/xeen_fb/p7_fb7_dungeon/b/d7/before|after/`.

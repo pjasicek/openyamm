@@ -112,3 +112,12 @@ The "254 glass face" (dungeon5's last `floor.lid` on P1) was the test plate's ow
 Crucible's halves (east top z 256, west z + 2) and was sunk SINK under the west half's top, so its bottom lay 2 under
 the east half's. `gen.py` `crucible()`: base z - SINK (its top unchanged). `floor.lid` 3 -> 2 (the gate's lintel and
 gables, out of reach); 9/9 playtests; installed, MAW reserve.
+
+## Back-to-back faces (agent xeen-fb7-dungeon-b, 2026-11-27)
+
+- `tools/xeen/check_faces.py` `faces.back_to_back` 2 -> 1: the spire's red seam (`spires()`) stands SINK (4) into the
+  shelf (its bottom lay on the shelf's top), its top where it was.
+- Kept, hidden: causeway_ne's slope meets its level landing `_b` end to end (`causeways()`, `SP.link_spans`): the
+  slope's end (faces 633, 96..260) lies inside `_b`'s side (641, -32..260), each pointing into the other piece, so no
+  camera sees the shared part. Overlapping the pieces would leave one top a fraction over the other (a real z-fight).
+- Audit 0, 9 of 9 playtests; installed (no bake profile). Captures `output/xeen_fb/p7_fb7_dungeon/b/p1/before|after/`.

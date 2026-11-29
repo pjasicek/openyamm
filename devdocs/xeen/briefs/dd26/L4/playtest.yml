@@ -59,7 +59,8 @@ steps:
   - assert: {dialog: {active: true, text_contains: "Under the straw tick, something Cyrano has not got round to selling yet."}}
   - play_lua: {source: "close(); local after = #pack_items() + ((held() ~= nil and held() ~= 0) and 1 or 0); if after ~= recall('items') + 1 then error('the bed gave ' .. (after - recall('items')) .. ' items') end; if not qbit(117806) then error('bed 117806 not set') end; click(2); wait(0.5)"}
   - advance_runtime: {seconds: 0.5, present_dialogs: true}
-  - assert: {dialog: {active: true, text_contains: "Nothing here."}}
+  # Since 2026-11-27 (else_status on the hook, check_empty_prompts.py) a spent click says it on the status line.
+  - play_lua: {source: "local s = tostring(status()); if not string.find(s, 'Nothing here.', 1, true) then error('status line: ' .. s) end"}
   - play_lua: {source: "close()"}
   # West along the conduit's north walkway into the west culvert.
   - walk_to: {x: 0, y: 1150, z: 0, radius: 64, timeout_seconds: 20, close_dialogs: true}

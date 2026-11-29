@@ -1,0 +1,267 @@
+format: 1
+counter: 25
+pins:
+  - id: pin:p1
+    text: maye mirror the doors in to on big door
+    source: game
+    world: xeen
+    map: xeen_d3.odm
+    pose:
+      position: [-8338.842, 16605.094, 1505]
+      yaw_radians: 3.063
+      pitch_degrees: -9.383
+      heading_yaw_units: 999
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-26T13:53:56
+    status: resolved
+    from: 20261126-135356-xeen_d3.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor-d3
+        text: "D-203: the east gate's pairs take left and right from their outward normal: seen from outside, t30a03b1 left and t30a03b2 right read as one double door (places.py gate loop; door_check doors.wings_swapped)."
+        created: 2026-11-27T02:12:47
+        revision: 4bf798ce5af42138b3e77d90a3ce83f8
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r1.png]
+  - id: pin:p2
+    text: "maybe make the texture smaller, or use another door"
+    source: game
+    world: xeen
+    map: xeen_d3.odm
+    pose:
+      position: [-10418.621, 21975.924, 1729]
+      yaw_radians: 1.713
+      pitch_degrees: -0.024
+      heading_yaw_units: 558
+    picture: .oymap/pins/pictures/p2.png
+    author: user
+    created: 2026-11-26T13:56:13
+    status: resolved
+    from: 20261126-135613-xeen_d3.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor-d3
+        text: "D-203: hclgdr classed a single door (texture_classes_overrides.yml), laid whole once over the 256 x 256 guild gate (door_check doors.part_picture)."
+        created: 2026-11-27T02:12:48
+        revision: 4bf798ce5af42138b3e77d90a3ce83f8
+        status: resolved
+        pictures: [.oymap/pins/pictures/p2-r1.png]
+  - id: pin:p3
+    text: the tree is inside the building
+    source: game
+    world: xeen
+    map: xeen_d3.odm
+    pose:
+      position: [-10995.403, 18961.139, 1729]
+      yaw_radians: 0.821
+      pitch_degrees: 18.787
+      heading_yaw_units: 268
+    picture: .oymap/pins/pictures/p3.png
+    author: user
+    created: 2026-11-26T14:20:12
+    status: resolved
+    from: 20261126-142012-xeen_d3.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor-d3
+        text: "F80: the palm stood inside the Appraiser's Tower; moved to the quarter's court (places.py). New check town_fit_check decorations.in_building."
+        created: 2026-11-27T02:12:48
+        revision: 4bf798ce5af42138b3e77d90a3ce83f8
+        status: resolved
+        pictures: [.oymap/pins/pictures/p3-r1.png]
+  - id: pin:p4
+    text: maybe fill that whole
+    source: game
+    world: xeen
+    map: xeen_d3.odm
+    pose:
+      position: [-11928.035, 20973.324, 1729]
+      yaw_radians: 4.349
+      pitch_degrees: -21.357
+      heading_yaw_units: 1417
+    picture: .oymap/pins/pictures/p4.png
+    author: user
+    created: 2026-11-26T14:20:28
+    status: resolved
+    from: 20261126-142028-xeen_d3.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor-d3
+        text: "F79/F80: the guild row's bed dug the terrace behind the quarter wall; the terrace's step now lies behind the wall under a paved walk (land.py QUARTER_TOP, places.py quarter_walk_*). Check walls.trench."
+        created: 2026-11-27T02:12:48
+        revision: 4bf798ce5af42138b3e77d90a3ce83f8
+        status: resolved
+        pictures: [.oymap/pins/pictures/p4-r1.png]
+  - id: pin:p5
+    text: Level the ground
+    source: game
+    world: xeen
+    map: xeen_d3.odm
+    pose:
+      position: [-12849.887, 20440.197, 1534.512]
+      yaw_radians: 5.066
+      pitch_degrees: -13.622
+      heading_yaw_units: 1651
+    picture: .oymap/pins/pictures/p5.png
+    author: user
+    created: 2026-11-26T14:22:23
+    status: resolved
+    from: 20261126-142223-xeen_d3.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor-d3
+        text: "F79/F80: the quarter's one-cell step lay in front of its retaining wall (a 168 ramp up its foot); the step is behind the wall now, the street level to it. Check town_fit_check walls.ramp."
+        created: 2026-11-27T02:12:48
+        revision: 4bf798ce5af42138b3e77d90a3ce83f8
+        status: resolved
+        pictures: [.oymap/pins/pictures/p5-r1.png]
+  - id: pin:p6
+    text: Level the ground
+    source: game
+    world: xeen
+    map: xeen_d3.odm
+    pose:
+      position: [-12849.887, 20440.197, 1534.512]
+      yaw_radians: 1.164
+      pitch_degrees: -10.064
+      heading_yaw_units: 379
+    picture: .oymap/pins/pictures/p6.png
+    author: user
+    created: 2026-11-26T14:22:30
+    status: resolved
+    from: 20261126-142230-xeen_d3.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor-d3
+        text: "F79/F80: as p5: the street is level to the quarter wall's foot (the step behind it under a paved walk). Check walls.ramp."
+        created: 2026-11-27T02:12:48
+        revision: 4bf798ce5af42138b3e77d90a3ce83f8
+        status: resolved
+        pictures: [.oymap/pins/pictures/p6-r1.png]
+  - id: pin:p7
+    text: this looks strange
+    source: game
+    world: xeen
+    map: xeen_d3.odm
+    pose:
+      position: [9114.662, 21043.691, 993]
+      yaw_radians: 2.314
+      pitch_degrees: 3.781
+      heading_yaw_units: 754
+    picture: .oymap/pins/pictures/p7.png
+    author: user
+    created: 2026-11-26T14:50:37
+    status: resolved
+    from: 20261126-145037-xeen_d3.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor-d3
+        text: "F79: the spring fall's line ran along the head, so its sheet fell east out of a box's side; it now pours south out of the head's gap from a rock lip with crags (places.py spring_fall)."
+        created: 2026-11-27T02:12:48
+        revision: 4bf798ce5af42138b3e77d90a3ce83f8
+        status: resolved
+        pictures: [.oymap/pins/pictures/p7-r1.png]
+  - id: pin:p8
+    text: "fill gaps, i got stuck"
+    source: game
+    world: xeen
+    map: xeen_d3.odm
+    pose:
+      position: [9920.453, 13609.92, 3999.86]
+      yaw_radians: 2.065
+      pitch_degrees: -41.004
+      heading_yaw_units: 673
+    picture: .oymap/pins/pictures/p8.png
+    author: user
+    created: 2026-11-26T14:51:38
+    status: resolved
+    from: 20261126-145138-xeen_d3.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor-d3
+        text: "F79: the gorge's rock faces fill their cells from the rim to the river and overlap at each joint: no slots between pieces, no trough behind them (places.py GORGE_FACES). New check wall_check walls.slot."
+        created: 2026-11-27T02:12:48
+        revision: 4bf798ce5af42138b3e77d90a3ce83f8
+        status: resolved
+        pictures: [.oymap/pins/pictures/p8-r1.png]
+  - id: pin:p9
+    text: here
+    source: game
+    world: xeen
+    map: xeen_d3.odm
+    pose:
+      position: [9064.116, 15009.868, 1902.883]
+      yaw_radians: 1.54
+      pitch_degrees: -21.667
+      heading_yaw_units: 502
+    picture: .oymap/pins/pictures/p9.png
+    author: user
+    created: 2026-11-26T14:51:49
+    status: resolved
+    from: 20261126-145149-xeen_d3.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor-d3
+        text: "F79: as p8: the pieces meet with no gap and no trough behind; the party cannot drop between them."
+        created: 2026-11-27T02:12:49
+        revision: 4bf798ce5af42138b3e77d90a3ce83f8
+        status: resolved
+        pictures: [.oymap/pins/pictures/p9-r1.png]
+  - id: pin:p10
+    text: "sometimes the mirror works, or is is enabled, and i really dont know what this triggers"
+    source: game
+    world: xeen
+    map: xeen_d3.odm
+    pose:
+      position: [-15119.302, 16590.207, 1521]
+      yaw_radians: 3.122
+      pitch_degrees: -7.589
+      heading_yaw_units: 1018
+    picture: .oymap/pins/pictures/p10.png
+    author: user
+    created: 2026-11-26T19:01:29
+    status: resolved
+    from: 20261126-190129-xeen_d3.yml
+    replies:
+      - author: agent:xeen-fb6-engine
+        text: "D-207: the mirror keeps its rules but now says each state (Xeen.useMirror, xeen_common.lua): the first touch ('The mirror knows you now. Town Portal can bring you here.'), the Darkside asleep until Castle Kalindra stands whole (Ellinger's Energy Disks), awake and alone (where mirrors stand), and which mirrors do not know you yet beside the choice. Test tests/scenarios/xeen/mirror_states.yml."
+        created: 2026-11-27T01:47:08
+        revision: 8da488077224341318478835ea258c02
+        status: resolved
+        pictures: [.oymap/pins/pictures/p10-r1.png]
+  - id: pin:p11
+    text: tree is stuck in house
+    source: game
+    world: xeen
+    map: xeen_d3.odm
+    pose:
+      position: [-17189.402, 14761.585, 1505]
+      yaw_radians: 3.042
+      pitch_degrees: 13.837
+      heading_yaw_units: 992
+    picture: .oymap/pins/pictures/p11.png
+    author: user
+    created: 2026-11-26T21:02:29
+    status: resolved
+    from: 20261126-210229-xeen_d3.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor-d3
+        text: "F80: the palm stood inside house 7; moved to the yard north-east of it (places.py). Check decorations.in_building."
+        created: 2026-11-27T02:12:49
+        revision: 4bf798ce5af42138b3e77d90a3ce83f8
+        status: resolved
+        pictures: [.oymap/pins/pictures/p11-r1.png]
+  - id: pin:p12
+    text: she sells chains and plates
+    source: game
+    world: xeen
+    map: xeen_d3.odm
+    pose:
+      position: [-2819.133, 10926.331, 1249]
+      yaw_radians: 3.673
+      pitch_degrees: -7.14
+      heading_yaw_units: 1197
+    picture: .oymap/pins/pictures/p12.png
+    author: user
+    created: 2026-11-26T22:41:16
+    status: resolved
+    claimed_by: agent:xeen-fb6-engine
+    from: 20261126-224116-xeen_d3.yml
+    replies:
+      - author: agent:xeen-fb6-engine
+        text: "Fixed (game 02:41): no engine shop row sells only cloaks, so the stall took chain and plate. A world may now add its own shop rows (world.yml house_rules contribution, gen_towns writes them from source/towns kinds); Robes and Cloaks sells cloaks, Necklaces of Note amulets, Belts and Buckles belts, Boots for the Road boots; X5's Furs and Fittings now sells leather too. towns.py --strict checks every shop's name against its stock. Test tests/scenarios/xeen/d3_stalls_sell_their_names.yml."
+        created: 2026-11-27T02:44:03
+        revision: 4bf798ce5af42138b3e77d90a3ce83f8
+        status: resolved

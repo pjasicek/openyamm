@@ -208,3 +208,17 @@ Tests 20 of 20 from assets_dev (`output/studio_cal/a8_s26/run/dd21/t003336`); au
   cistern; doors 16, 18, 19, lever 39) as one pocket. Not a trap: the stair rooms' flights (steps of 32, e.g. the heart
   culvert's from -512 down to -896) stand over their rooms' continuous floors, so their treads share no edge with them
   and the check misses them. The playtest walks down to the jar (-896) and back up to 0.
+
+## F83 (2026-11-27, `agent:xeen-fb6-dungeon-b`): DD-21 p1 "this needs more space"
+
+- The landing stair's foot stood 64 from the west wall (the slot by the west arm's doorway). `geo.py`: the landing's
+  head 256 deep (`LANDING_HEAD_D`), the foot `FOOT_D` 256 from the wall (steps of 32); every stair solid (no
+  `open_below`: the landing's and the heart culvert's were closed tunnels between their cheeks, the crypt stair's a
+  crawl space); the heart culvert's steps on `HEART_X` (east cheek 32 off the wall, was a lane 144 wide); the crypt
+  stair 576 wide in its 640 corridor (was 320 with two 160 lanes to a dead bay under the head; a solid head block
+  instead put two faces back to back, so the head stays hanging). The outfall's basin is 48 deep like the channels
+  (was 96: `check_drops` found it a pocket the party could not climb out of). `playtest.yml` and
+  `playtest_heart_first.yml` walk the moved stairs (and clear the landing's hostiles on the way west).
+  `check_stairs.py --maps dd21` 0 (was 5), check_faces 0. Installed and baked, 5 of 5, audit 0 errors. Left (before
+  this change too, HEAD's map): `check_ledge_shots` error at the heart culvert's head lip (the Greater Lich at
+  (-1152, -4064) clears it by 4.9). Pictures `output/xeen_fb/p7_dungeon/b/dd21/{before,after_baked}/`.

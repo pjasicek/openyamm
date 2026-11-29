@@ -1362,8 +1362,8 @@ steps:
     clear_hostiles: 3000
 - note: Barok's hut by the west road (Q-C2)
 - walk_to:
-    x: -10224
-    y: 13098
+    x: -10176
+    y: 13092
     z: 1024
     z_tolerance: 600
     radius: 160
@@ -1371,8 +1371,8 @@ steps:
     clear_hostiles: 3000
 - set_pose:
     map: xeen_x2.odm
-    x: -10224
-    y: 13098
+    x: -10176
+    y: 13092
     z: 1024
     yaw: 1.4657
     pitch: 0.0

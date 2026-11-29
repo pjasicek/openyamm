@@ -186,3 +186,12 @@ south. Measured landing Z: 1802, 1505 (ground), 1057, 1505, 1821.5, 3593. Exit p
 ## Door pictures (2026-11-22, lane A7 twenty-seventh session)
 
 F12(b), the orchestrator's decision (plank-strip leaves titled Door show a door picture of the family): the three plank doors (trim9_32a strips: stair, pens, keeper) are two leaves parting sideways with the troll-home kit's plank door pair gkp103a/b; the keeper's doorway 256 wide (was 192). gen.py. Installed with the bake; build warnings and audit as before; tests 4 of 4.
+
+## Cut-out contacts (2026-11-27, `xeen-fb7-dungeon-a`)
+
+`tools/xeen/check_faces.py` `faces.back_to_back` (6 findings): the pens' cage gates (mover and parts) lay on the floor,
+and the transformer's underside on its plinth and its lid under the crown; all showed through the bars (xwcage, a
+cut-out), the plinth contact as visible stripes. `gen.py`: the gates stand 2 over the floor (bottom 2, height 254,
+travel 232 unchanged); `platform:transformer` base 34, rise 284 (2 over the plinth, 2 under the crown). Findings 6 -> 0;
+audit 0 errors (6 warnings), drops 0, monster fit 0, playtests 4 of 4; installed, baked. Pictures
+`output/xeen_fb/p7_fb7_dungeon/a/xd25/before|after/`.

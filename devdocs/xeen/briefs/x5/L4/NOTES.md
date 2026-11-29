@@ -358,3 +358,12 @@ lock); minimap re-rendered with `present/ice_minimap.py` as `redo_minimap.sh` do
   (XEEN_WILD_MAPS on the scratch build) it is 928. Installed with its bake 10:01; town_fit 0, check_wild 0, reach 0,
   spawn_clear 0, check_d85 as before (Randon's line, group 40 kept), walk/hostility/randon and
   x5_winterkill_ghosts_move pass. Captures before/ and after/ (p8, p9, the outpost from the north, the barn's hay).
+
+## D-211: the kit windows one per bay (agent xeen-fb7-outdoor2, 2026-11-27; run files output/xeen_fb/p9_outdoor2/x5/)
+
+- `common/classic_kit.py` `_over_door`: 3 walls over a ground-storey single door with a kit window beside it now show
+  the plain wall (`upper_walls`). Rebuilt once (two builds identical), installed with its bake 11:13:46. Stage: `oymap
+  audit` textures errors 3 -> 0 (0 errors in all, warnings unchanged), door, fit, faces, reach, props 0; playtest,
+  randon, hostility and the extras x5_winterkill_ghosts_move, x5_winterkill_mirror_opens pass; second regen identical.
+  The sketch changed only by those `upper_walls` rows and `windows` values
+  (`output/xeen_fb/p9_outdoor2/tools/sketch_only_windows.py`).

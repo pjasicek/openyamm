@@ -221,7 +221,7 @@ rooms:
     platforms:
       - {id: platform:stair_head, rise: 32, surface: {texture: swgirder, size: [64, 64]}, outline: [[1280, -320], [1472, -320], [1472, 320], [1280, 320]], top_surface: {texture: swankdk, size: [128, 128]}, bottom_surface: {texture: swgirder, size: [64, 64]}, base: 608, notes: "The stair's head (640) under the gatehouse hatch: the way up to D6."}
     flights:
-      - {from: [256, 0], to: [1280, 0], open_below: 32, to_height: 640, width: 384, steps: 20, sides: {height: 48, thickness: 16, surface: {texture: swgirder, size: [64, 64]}}, notes: Twenty steps of 32 up east from the foot to the head under the hatch.}
+      - {from: [256, 0], to: [1280, 0], to_height: 640, width: 544, steps: 20, sides: {height: 48, thickness: 16, surface: {texture: swgirder, size: [64, 64]}}, notes: Twenty steps of 32 up east from the foot to the head under the hatch.}
     notes: "The ruin stair under the gatehouse's floor: the arrival from D6 at its foot (0, 0, 0) facing west into the undercroft hall; the stair climbs east 640 to the hatch's underside (the exit to D6). Quiet."
   - id: room:stairhall
     name: Undercroft hall

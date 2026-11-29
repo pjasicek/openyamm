@@ -121,9 +121,9 @@ rooms:
     ceiling: 2816
     theme: theme:ancient
     platforms:
-      - {id: platform:apex_head, rise: 32, surface: {texture: swll4dk, size: [128, 256]}, outline: [[2176, -1792], [3072, -1792], [3072, -1408], [2176, -1408]], top_surface: {texture: egyflora, size: [128, 128]}, bottom_surface: {texture: swll4dk, size: [128, 256]}, base: 736, notes: "The apex stair's head (2304) across the north end: the apex landing north."}
+      - {id: platform:apex_head, rise: 32, surface: {texture: swll4dk, size: [128, 256]}, outline: [[2176, -1664], [3072, -1664], [3072, -1408], [2176, -1408]], top_surface: {texture: egyflora, size: [128, 128]}, bottom_surface: {texture: swll4dk, size: [128, 256]}, base: 736, notes: "The apex stair's head (2304) across the north end: the apex landing north."}
     flights:
-      - {from: [2880, -2560], to: [2880, -1792], open_below: 32, to_height: 2304, width: 320, steps: 24, sides: {height: 48, thickness: 16, surface: {texture: swll4dk, size: [128, 256]}}, notes: "Twenty-four steps up the east side, rising north to the head."}
+      - {from: [2880, -2432], to: [2880, -1664], to_height: 2304, width: 320, steps: 24, sides: {height: 48, thickness: 16, surface: {texture: swll4dk, size: [128, 256]}}, notes: "Twenty-four steps up the east side, rising north to the head."}
     notes: From the far cell's door up to the Pharaoh's apartments.
   - id: room:atrium_ne
     name: Visitor's Atrium
@@ -461,7 +461,7 @@ rooms:
     platforms:
       - {id: platform:registry_head, rise: 32, surface: {texture: egybigb, size: [256, 256]}, outline: [[-3072, 1280], [-1664, 1280], [-1664, 1664], [-3072, 1664]], top_surface: {texture: swfloor2b, size: [128, 128]}, bottom_surface: {texture: egybigb, size: [256, 256]}, base: 736, notes: "The registry stair's head (1536) across the south end: the maze landing east."}
     flights:
-      - {from: [-2720, 3520], to: [-2720, 1664], open_below: 32, to_height: 1536, width: 320, steps: 24, sides: {height: 48, thickness: 16, surface: {texture: egybigb, size: [256, 256]}}, notes: "Twenty-four steps up the west side, rising south to the head."}
+      - {from: [-2864, 3456], to: [-2864, 1664], to_height: 1536, width: 320, steps: 24, sides: {height: 48, thickness: 16, surface: {texture: egybigb, size: [256, 256]}}, notes: "Twenty-four steps up the west side, rising south to the head."}
     notes: "Behind the bronze registry door: the stair up to the Ancients' level."
   - id: room:shaft
     name: Pharaoh's lift
@@ -503,7 +503,7 @@ rooms:
     platforms:
       - {id: platform:grand_head, rise: 32, surface: {texture: egybigb, size: [256, 256]}, outline: [[-1920, -3712], [-128, -3712], [-128, -3328], [-1920, -3328]], top_surface: {texture: egyflord, size: [256, 256]}, bottom_surface: {texture: egybigb, size: [256, 256]}, base: 736, notes: "The grand stair's head (768) across the room's north end: L2's stair head north."}
     flights:
-      - {from: [-1696, -4736], to: [-1696, -3712], open_below: 32, to_height: 768, width: 320, steps: 24, sides: {height: 48, thickness: 16, surface: {texture: egybigb, size: [256, 256]}}, notes: "The grand stair: twenty-four steps of 32 up the west wall, rising north to the head."}
+      - {from: [-1696, -4608], to: [-1696, -3712], to_height: 768, width: 320, steps: 24, sides: {height: 48, thickness: 16, surface: {texture: egybigb, size: [256, 256]}}, notes: "The grand stair: twenty-four steps of 32 up the west wall, rising north to the head."}
     notes: "Behind the torch door: the grand stair up the west wall to its head (L2); the Pharaoh's lift's cage east, under the head."
   - id: room:throne_c
     name: Throne hall

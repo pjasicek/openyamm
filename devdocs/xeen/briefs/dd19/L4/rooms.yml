@@ -55,11 +55,11 @@ themes:
     notes: "The Mirage Guild (MM6 Icewind Keep 6d15): grey-blue brick (t3wspp), framed stone panels (d2flor3), beams (d2ceil1)."
   - id: theme:mirage_hall
     wall: {texture: t3wbltd, size: [256, 256], scale: 2}
-    floor: {texture: orair32, size: [32, 32], scale: 4}
+    floor: {texture: d2flor3, size: [128, 128]}
     ceiling: {texture: d2ceil1, size: [256, 256]}
     reveal: {texture: t3wspp, size: [128, 256], scale: 2}
     door: {texture: d8dord, size: [128, 256]}
-    notes: "Xenoc's Hall of Mirages: grey brick under a red cornice (t3wbltd), a floor of orair32 shimmering like water."
+    notes: "Xenoc's Hall of Mirages: grey brick under a red cornice (t3wbltd), a floor of d2flor3's framed stone panels (D-204)."
   - id: theme:mirage_stair
     wall: {texture: t3wspp, size: [128, 256], scale: 2}
     floor: {texture: d2flor3, size: [128, 128]}
@@ -132,7 +132,7 @@ rooms:
     ceiling: 512
     theme: theme:hc
     platforms:
-      - {id: platform:font, at: [-512, 2816], size: [384, 384], rise: 96, surface: {texture: t1trimb, size: [32, 32], scale: 2}, top_surface: {texture: orair32, size: [32, 32], scale: 4}, notes: "The font of spell points: a marble basin of shimmering water."}
+      - {id: platform:font, at: [-512, 2816], size: [384, 384], rise: 96, surface: {texture: t1trimb, size: [32, 32], scale: 2}, top_surface: {texture: 7wtrtyl, liquid: water}, notes: "The font of spell points: a marble basin of shimmering water."}
       - {at: [-832, 2816], size: [128, 768], rise: 80, surface: {texture: deskside, size: [64, 64], scale: 1.25}, top_surface: {texture: cedsqrdk, size: [128, 128]}, notes: A long table by the west wall.}
       - {id: platform:hearth, at: [-768, 3392], size: [384, 128], rise: 48, surface: {texture: d2flor4, size: [128, 128]}, top_surface: {texture: d2flor4, size: [128, 128]}, notes: The hearth on the north wall.}
       - {id: platform:blastem_table, at: [512, 3072], size: [384, 192], rise: 80, surface: {texture: deskside, size: [64, 64], scale: 1.25}, top_surface: {texture: cedsqrdk, size: [128, 128]}, notes: "Blastem's own table, apart from the others."}

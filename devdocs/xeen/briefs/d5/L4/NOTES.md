@@ -196,3 +196,33 @@ Rebuilt on merge point 41, installed with its bake 01:28. Rows 5036, 5047, 5052,
   went on past the east end (a 32-wide slot at (98.05, 23.86)). `thing:barrier_block`'s line runs on north to
   y RIM_N - 0.8 at both ends, across the ledge into the cliff. `wall_check` 0, `towns.py --strict` 0 errors.
   Left: `check_faces` on the broken pyramid (`faces.back_to_back` 1, `shell.open_edge` 1) and the basin's 2 `on_land`.
+
+## F79/F82: the player's pins p1, p2, p3 (2026-11-27, agent `xeen-fb6-outdoor-d56`, installed with its bake)
+
+- p1 "make it clickable" (the shrine's altar) and p3 (the underside of the Giant's lair): both clicks already ran
+  (every face of the altar and of the lean-to carries its event, the roof's underside too; the crosshair names them
+  at the pins' poses), but each asked a **typed** "(Yes/No)" (`evt.AskQuestion`), which D-144's `ask.free` did not
+  read. Both are clicks now (D-144): the prayer at once; the lair torn down at once, its lean-to hidden then and on
+  every load (`evt:lair_gone`, 116180; D-152). `tools/xeen/check_wiring_rules.py` `ask.free` now reads typed
+  questions answered only Yes/Y on every outdoor and open-air map.
+- p2 "this looks strange" (a straight gouge in the hillside): the L1's Griffin Cliffs west half (30, 57)-(70, 55),
+  drop 700, had no fall in the land function, so the studio set only the row at its foot 700 under the top (a trench
+  one node wide, across the lane into the Quivering Forest at (33, 57)). The line is gone; the east half ends at
+  (90, 57) (its last stretch had no fall either); Bosco's crag `down: left` (drawn north to south, `right` is west:
+  the gouge lay between the crag and the terrace). New check `tools/xeen/check_cliff_feet.py` (`cliffs.trench`): D5 0.
+- Checks: audit 9 errors as installed before (xahull trim_tiled), door 0 (the stage), town_fit 0, faces 0, walk and
+  hostility pass, `hooks_d5_d6` passes (shrine and lair steps without answers), second regen identical.
+  After pictures `output/xeen_fb/p7_outdoor/after/pair_d5.jpg`, `after/d5_extra.jpg` (Bosco's crag, the hillside).
+
+## The Giants' Hall doors set into the hillside; xahull a tile (agent xeen-fb7-outdoor, 2026-11-27; run files output/xeen_fb/p8_outdoor/d5/)
+
+- `town_fit_check doorways.proud` (new): DD-24's great doors, a frame 640 high (top 3,456), stood 426 over the hillside
+  behind them, whose crest was 3,392. The hillside's rows 41 and 40 now stand at 3,488 and 3,520 (`HALL_HILL`; the land
+  control points behind it 100 higher) and the frame reaches 768 back into it (`GIANTS_DEPTH`): 23 over. check_cliff_feet
+  0 on the build.
+- The 9 `textures.trim_tiled` of xahull (the broken pyramid) are gone without a rebuild: xahull is a tile by its
+  registry (`tools/xeen/texture_classes_overrides.yml`); 9 `textures.tile_seams` warnings stay (its top and bottom
+  rows do not meet: the plating's panel lines end at the edge, read as staggered plates; kept).
+- Installed with its bake 10:03:45; installed checks 0 (door, wall, faces, wild, fit, d85, reach), second regen
+  identical. Stage: audit 0 errors, door 0, fit 0, faces 0, reach 0; walk, hostility, `hooks_d5_d6`,
+  `d5_d6_pin_clicks` pass; builds b2 and b3 identical (b1 differed in one scattered hull rock, as on earlier runs).

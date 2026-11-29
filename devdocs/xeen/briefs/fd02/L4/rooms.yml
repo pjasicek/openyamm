@@ -60,7 +60,7 @@ rooms:
         surface: {texture: egyflord, size: [256, 256]}
         notes: "The top step inside the leaves: sand blown in under the doors."
     flights:
-      - {from: [-800, 0], to: [-320, 0], width: 512, steps: 8, riser: {texture: egywla, size: [256, 256]}, tread: {texture: egyflorf, size: [256, 256]}, notes: Eight broad steps down into the body.}
+      - {from: [-640, 0], to: [-320, 0], width: 512, steps: 8, riser: {texture: egywla, size: [256, 256]}, tread: {texture: egyflorf, size: [256, 256]}, notes: Eight broad steps down into the body.}
     ambient: 16
     notes: "The arrival (entrance:x6_door) on the top step inside the two leaves; eight broad steps down west into the body."
   - id: room:canopic
@@ -202,7 +202,7 @@ rooms:
         surface: {texture: egyflorf, size: [256, 256]}
         notes: "The top landing: the voice asks the name here (every climb until named)."
     flights:
-      - {from: [-1344, 640], to: [-1344, 2048], width: 352, steps: 32, riser: {texture: egywla, size: [256, 256]}, tread: {texture: egyflorf, size: [256, 256]}, notes: 32 steps of 32 up into the head.}
+      - {from: [-1344, 768], to: [-1344, 2048], width: 352, steps: 32, riser: {texture: egywla, size: [256, 256]}, tread: {texture: egyflorf, size: [256, 256]}, notes: 32 steps of 32 up into the head.}
     ambient: 14
     notes: "From the hall's north-east corner a straight flight of 32 steps of 32, 352 wide, climbs 1,024 north into the head; on the top landing the door of the name."
   - id: room:pres_n

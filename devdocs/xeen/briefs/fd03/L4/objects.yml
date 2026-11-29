@@ -118,8 +118,8 @@ movers:
     room: room:l3_stair
     at: [272, -1760]
     size: [512, 512]
-    bottom: -130
-    height: 128
+    bottom: -120
+    height: 118
     travel: [0, 0, 770]
     speed: 128
     surface: {texture: gkp4-bs, size: [128, 256]}

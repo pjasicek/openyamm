@@ -257,3 +257,16 @@ book-stand and desk tops stand on the floor (no underside faces). Installed, bak
 as before: family_switch, four stranded monsters, four question.answer on the registry door), check_exits 0,
 check_drops 0; tests 4 of 4 (16 of 16, output/studio_cal/a8_s26/run/dd15/c021959). Chest pictures:
 output/studio_cal/a8_s29/shots/dd15_chests.jpg (all four on the floor against a wall).
+
+## F83 (2026-11-27, `agent:xeen-fb6-dungeon-b`): DD-15 p1 "maybe close this"
+
+- The pinned corridor was the space under the registry stair: `open_below` steps between two cheeks (`sides`) that
+  stand on the floor, so a closed tunnel 320 wide under the flight, open only under the head, ending nowhere. The grand
+  and apex stairs had the same tunnel, and all three feet stood 128-192 from the end wall; the registry stair left a
+  lane 176 wide between its west cheek and the wall. `geo.py`: all three stairs solid to the floor (no `open_below`),
+  `FOOT_D` 256 of floor before each foot, the registry stair on `RS_X` (west cheek 32 off the wall), the apex head
+  256 deep (`APEX_HEAD_D`, steps keep a tread of 32). Playtest walk points moved with them. No other long dead ends:
+  `tools/xeen/check_stairs.py --maps dd15` 0 (was 6). check_faces 5 -> 4 (the apex head's end on the west wall is
+  gone; left: the lift gate's bottom on its sill under the cut-out bars, the throne's and the seat's bottoms on the
+  dais, the tomb doors' meeting edges: none shows in captures, `output/xeen_fb/p7_dungeon/b/dd15/faces/`).
+  Installed and baked, 4 of 4, audit 0 errors; pictures `output/xeen_fb/p7_dungeon/b/dd15/{before,after_baked}/`.

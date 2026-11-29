@@ -59,6 +59,9 @@ user's example); MM7's storey bands shown 1.5 times up a face (`t5s1b`, `hwm1bs1
 narrow faces (`hkm3el`, `hkm3er`). Every warning is fixed or kept with one line under "Texture fit exceptions" in the
 map's NOTES.md (as the dressing's).
 
+Xeen's kit windows (`xvwin`, `xvswin`, `xvtwin`) stand one per bay with a plain bay or a post between, as MM7's framed
+window bays; no window over a ground-floor door that has a window beside it (D-211).
+
 ## Calibration
 
 - **The pixel measures alone do not tell a picture meant once from a wall.** Over the textures the shipped maps repeat

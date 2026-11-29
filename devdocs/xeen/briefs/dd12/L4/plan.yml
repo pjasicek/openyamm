@@ -177,7 +177,7 @@ spaces:
     name: Fifth gate
     kind: room
     size: M
-    extent: [1024, 1024]
+    extent: [992, 1024]
     floor: -2560
     clear_height: 512
     purpose: The fifth gate (m24.gate5) and a Minotaur Lord.

@@ -49,7 +49,7 @@ doors:
     opening: open:graalg_cellar
     kind: hinged
     hinge: west
-    swing: 95
+    swing: 90
     thickness: 16
     surface: {texture: gkp1ceil, size: [256, 256]}
     back_surface: {texture: gkp1ceil, size: [256, 256]}
@@ -92,7 +92,7 @@ doors:
     opening: open:plunder_cellar
     kind: hinged
     hinge: east
-    swing: 95
+    swing: 90
     thickness: 16
     surface: {texture: gkp1ceil, size: [256, 256]}
     back_surface: {texture: gkp1ceil, size: [256, 256]}

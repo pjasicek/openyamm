@@ -1027,7 +1027,7 @@ steps:
     seconds: 0.5
 - note: 'Carlawna''s Hut (building:carlawna_hut, house 4166): walk to its door and open it'
 - walk_to:
-    x: -12210
+    x: -12160
     y: 5154
     z: 1376
     z_tolerance: 600
@@ -1037,7 +1037,7 @@ steps:
     close_dialogs: true
 - set_pose:
     map: xeen_x4.odm
-    x: -12210
+    x: -12160
     y: 5154
     z: 1376
     yaw: 1.5708

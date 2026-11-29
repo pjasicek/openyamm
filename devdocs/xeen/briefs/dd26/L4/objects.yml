@@ -309,121 +309,121 @@ decorations:
     decoration: scon100
     wall: e
     along: 0.75
-    height: 192
+    height: 240
   - id: deco:sconce_1
     room: room:stair
     decoration: scon100
     wall: w
     along: 0.75
-    height: 192
+    height: 240
   - id: deco:sconce_10
     room: room:spill
     decoration: scon100
     wall: e
     along: 0.2
-    height: 192
+    height: 240
   - id: deco:sconce_11
     room: room:outfall
     decoration: scon100
     wall: w
     along: 0.8
-    height: 192
+    height: 240
   - id: deco:sconce_12
     room: room:cistern
     decoration: scon100
     wall: n
     along: 0.25
-    height: 192
+    height: 240
   - id: deco:sconce_13
     room: room:cistern
     decoration: scon100
     wall: n
     along: 0.75
-    height: 192
+    height: 240
   - id: deco:sconce_14
     room: room:cistern
     decoration: scon100
     wall: s
     along: 0.3
-    height: 192
+    height: 240
   - id: deco:sconce_15
     room: room:cistern
     decoration: scon100
     wall: s
     along: 0.7
-    height: 192
+    height: 240
   - id: deco:sconce_16
     room: room:tdoor
     decoration: scon100
     wall: n
     along: 0.5
-    height: 192
+    height: 240
   - id: deco:sconce_17
     room: room:tdoor
     decoration: scon100
     wall: s
     along: 0.5
-    height: 192
+    height: 240
   - id: deco:sconce_18
     room: room:vault
     decoration: scon200
     wall: n
     along: 0.6
-    height: 192
+    height: 240
   - id: deco:sconce_19
     room: room:vault
     decoration: scon200
     wall: s
     along: 0.6
-    height: 192
+    height: 240
   - id: deco:sconce_2
     room: room:conduit
     decoration: scon100
     wall: s
     along: 0.25
-    height: 192
+    height: 240
   - id: deco:sconce_3
     room: room:conduit
     decoration: scon100
     wall: s
     along: 0.75
-    height: 192
+    height: 240
   - id: deco:sconce_4
     room: room:conduit
     decoration: scon100
     wall: n
     along: 0.2
-    height: 192
+    height: 240
   - id: deco:sconce_5
     room: room:conduit
     decoration: scon100
     wall: n
     along: 0.8
-    height: 192
+    height: 240
   - id: deco:sconce_6
     room: room:den
     decoration: scon100
     wall: w
     along: 0.85
-    height: 192
+    height: 240
   - id: deco:sconce_7
     room: room:den
     decoration: scon100
     wall: e
     along: 0.15
-    height: 192
+    height: 240
   - id: deco:sconce_8
     room: room:west
     decoration: scon100
     wall: e
     along: 0.75
-    height: 192
+    height: 240
   - id: deco:sconce_9
     room: room:east
     decoration: scon100
     wall: w
     along: 0.25
-    height: 192
+    height: 240
   - id: deco:vault_coin_1
     room: room:vault
     decoration: bag01

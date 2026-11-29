@@ -151,7 +151,7 @@ rooms:
       - {at: [608, -2784], size: [128, 128], rise: 448, surface: {texture: xngong1, size: [128, 32]}, top_surface: {texture: xnrustirn, size: [64, 64]}, base: 32, notes: "Coil, south-east"}
       - {at: [160, -2336], size: [128, 128], rise: 448, surface: {texture: xngong1, size: [128, 32]}, top_surface: {texture: xnrustirn, size: [64, 64]}, base: 32, notes: "Coil, north-west"}
       - {at: [608, -2336], size: [128, 128], rise: 448, surface: {texture: xngong1, size: [128, 32]}, top_surface: {texture: xnrustirn, size: [64, 64]}, base: 32, notes: "Coil, north-east"}
-      - {id: platform:transformer, at: [384, -2560], size: [192, 192], rise: 288, surface: {texture: xwcage, size: [128, 256], scale: 1.125}, end_surface: {texture: xwcage, size: [128, 256], scale: 1.125}, top_surface: {texture: xwiron, size: [128, 128]}, base: 32, notes: "The transformer's chamber: a cage of bars between the coils, an empty socket shaped like a scarab in its face."}
+      - {id: platform:transformer, at: [384, -2560], size: [192, 192], rise: 284, surface: {texture: xwcage, size: [128, 256], scale: 1.125}, end_surface: {texture: xwcage, size: [128, 256], scale: 1.125}, top_surface: {texture: xwiron, size: [128, 128]}, base: 34, notes: "The transformer's chamber: a cage of bars between the coils, an empty socket shaped like a scarab in its face."}
       - {id: platform:crown, at: [384, -2560], size: [320, 320], rise: 64, surface: {texture: xngong1, size: [128, 32]}, top_surface: {texture: xnquartz, size: [256, 256]}, base: 320, notes: "The crown over the chamber, its crystals glowing blue."}
     ceiling_levels:
       - ceiling: 128

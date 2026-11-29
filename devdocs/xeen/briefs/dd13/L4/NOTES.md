@@ -221,7 +221,7 @@ Generator before: `output/studio_cal/dd13/s15/gen_before_s15.py` (L4 before: `s1
 22 (01:40:33).
 
 - **Trapdoors** (`door:plunder_trap` on `open:plunder_cellar`, `door:graalg_trap` on `open:graalg_cellar`): one plank
-  leaf each (gkp1ceil at its size, both faces; t66abc10a edges), `thickness: 16`, `swing: 95` (gen.py `TRAP_SWING`),
+  leaf each (gkp1ceil at its size, both faces; t66abc10a edges), `thickness: 16`, `swing: 90` (gen.py `TRAP_SWING`; 95 until 2026-11-27),
   hinged on the side away from the ladder's top (the plunder store's ladder is on the hole's west side: `hinge: east`;
   Graalg's on its east: `hinge: west`), so the open leaf hangs on the far side of the hole from the ladder. Events
   `evt:trap_plunder` (30, door 14) and `evt:trap_graalg` (29, door 13), door presets "Trapdoor". The bunkhouse's ladder

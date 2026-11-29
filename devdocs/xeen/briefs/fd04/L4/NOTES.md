@@ -293,3 +293,9 @@ test refuses). D-186 named the nest's south-west quarter; it already holds three
 playtests were regenerated. Fit 0, audit 0 errors, playtests 9 of 9, installed and baked; after captures
 `output/xeen_fb/p5_dungeon2/fd04/after/`. Not mine: `check_ledge_shots` reports one error at the machine's lip
 (z -1888, the Autobots of group 54), already on HEAD's FD-04.
+
+## F83 fountain facing (2026-11-27, agent:xeen-fb6-dungeon)
+
+`deco:fountain` (sta1a) `facing: 180`, toward the gong hall's doorway (it faced the east wall 224 away; found by the new
+`tools/xeen/check_deco_facing.py`, which afterwards dropped sta1a as round). Playtests 9/9, installed, baked. The
+ledge-shot error at the machine's lip is still the one on HEAD.

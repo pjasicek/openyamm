@@ -292,3 +292,14 @@ and `tools/gen.py` (before: `output/studio_cal/a8_s29/before/dd19/`; the generat
   after tour adds a look up at a brazier and at the bridge's windows, `dd19_tour2.yml`).
 - Left: the braziers are small hanging fixtures with their own orange flame (the violet is the light round them); the
   other rooms (Common, robing room, quarters) unchanged.
+
+## F82 and D-204: the ward lamps answer a click; the Hall of Mirages' floor (agent `xeen-fb6-dungeon-a`, 2026-11-27)
+
+- **p1 "make both clickable":** both ward lamps asked a typed "Snuff it (Yes/No)?" (no buttons; No changed nothing).
+  `dress.py` `lamp_lua`: a click snuffs the lamp at once, "You snuff the lamp. The ward thins, but holds." / "... The
+  ward flickers and goes out." on the status line, then "The lamp is out."; `playtest.yml` lost its two typed answers.
+  Lane G: `tools/xeen_site/story/side_darkside.yml` still says "'Snuff it? Yes'".
+- **p2, D-204:** `SHIMMER` (orair32 at 4x) is gone: the Hall of Mirages' floor is ICEFLOOR (d2flor3) and the font of
+  spell points' top `FONT_WATER` (7wtrtyl, liquid water); one texture out, one in (budget unchanged).
+- Rebuilt, 3 of 3 playtests, audit 0 errors / 0 warnings, installed, baked, MAW reserve rerun. check_faces 2 (both
+  door leaves, the studio's).

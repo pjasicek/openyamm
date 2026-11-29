@@ -281,7 +281,7 @@ rooms:
     name: Guardroom
     outline: [[1920, 1920], [3072, 1920], [3072, 3072], [1920, 3072]]
     floor: 0
-    ceiling: 640
+    ceiling: 608
     theme: theme:gate
     platforms:
       - {at: [2496, 2496], size: [384, 192], rise: 72, surface: {texture: 7trimd, size: [128, 256]}, top_surface: {texture: 7trimda, size: [256, 128]}, notes: Guards' table.}
@@ -508,15 +508,15 @@ rooms:
     ambient: 18
   - id: room:roof_e
     name: "Roof, east"
-    outline: [[1024, -1024], [1920, -1024], [1920, 1024], [1024, 1024], [1024, 528], [912, 528], [912, -528], [1024, -528]]
+    outline: [[1024, -1024], [1888, -1024], [1888, -1008], [1920, -1008], [1920, 1008], [1888, 1008], [1888, 1024], [1024, 1024], [1024, 528], [912, 528], [912, -528], [1024, -528]]
     floor: 3072
     ceiling: 4224
     theme: theme:roof
     bands:
       - {height: 128, surface: {texture: cnb, size: [128, 256]}}
     platforms:
-      - {rise: 160, surface: {texture: cnb, size: [128, 256]}, outline: [[1856, 960], [1918, 960], [1918, 1024], [1856, 1024]], top_surface: {texture: cnb, size: [128, 256]}, notes: A post of keep stone where the roof's three parts and the sky stair's gallery meet.}
-      - {rise: 160, surface: {texture: cnb, size: [128, 256]}, outline: [[1856, -1024], [1918, -1024], [1918, -960], [1856, -960]], top_surface: {texture: cnb, size: [128, 256]}, notes: A post of keep stone where the roof's three parts and the sky stair's gallery meet.}
+      - {rise: 160, surface: {texture: cnb, size: [128, 256]}, outline: [[1856, 960], [1886, 960], [1886, 1024], [1856, 1024]], top_surface: {texture: cnb, size: [128, 256]}, notes: A post of keep stone where the roof's three parts and the sky stair's gallery meet.}
+      - {rise: 160, surface: {texture: cnb, size: [128, 256]}, outline: [[1856, -1024], [1886, -1024], [1886, -960], [1856, -960]], top_surface: {texture: cnb, size: [128, 256]}, notes: A post of keep stone where the roof's three parts and the sky stair's gallery meet.}
     ambient: 24
     notes: "The roof reaches over the keep's outer wall to 32 short of the open air, and to 16 short of the Well's four flat faces, so its parapets are thin and the party can look down over them."
   - id: room:roof_n
@@ -1354,7 +1354,7 @@ openings:
   - id: open:roof_ne
     from: room:roof_e
     to: room:roof_n
-    from_wall: 2
+    from_wall: 6
     to_wall: 4
     width: full
     height: full
@@ -1382,7 +1382,7 @@ openings:
   - id: open:roof_well_e
     from: room:roof_e
     to: room:well
-    from_wall: 5
+    from_wall: 9
     to_wall: 2
     width: full
     height: full
@@ -1422,9 +1422,8 @@ openings:
     from: room:sky_stair
     to: room:roof_e
     from_wall: 3
-    to_wall: 1
-    along: 0.5
-    width: 2016
+    to_wall: 3
+    width: full
     height: full
   - id: open:skystair_roof_n
     from: room:sky_stair

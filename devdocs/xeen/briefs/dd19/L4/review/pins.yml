@@ -1,0 +1,47 @@
+format: 1
+counter: 4
+pins:
+  - id: pin:p1
+    text: make both clickable
+    source: game
+    world: xeen
+    map: xeen_dd19.blv
+    pose:
+      position: [4651, 1209.893, 0]
+      yaw_radians: 1.774
+      pitch_degrees: 15.945
+      heading_yaw_units: 578
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-26T14:05:53
+    status: resolved
+    from: 20261126-140553-xeen_dd19.yml
+    replies:
+      - author: agent:xeen-fb6-dungeon-a
+        text: "The two ward lamps (the scrying room's brazier and this plate under its lantern) asked a typed 'Snuff it (Yes/No)?' with no buttons. dd19/dress.py: a click on either lamp now snuffs it at once, its line on the status line ('You snuff the lamp. The ward thins, but holds.' / '... goes out.'); then 'The lamp is out.'. playtest.yml clicks both."
+        created: 2026-11-27T01:42:55
+        revision: 8e57e97e275d993e3011ccf4e29f0338
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r1.png]
+  - id: pin:p2
+    text: "is the texture of the floor intended? If not this is not the only place where the texture is missing"
+    source: game
+    world: xeen
+    map: xeen_dd19.blv
+    pose:
+      position: [-2093.797, 1754.196, 640]
+      yaw_radians: 5.224
+      pitch_degrees: -17.083
+      heading_yaw_units: 1703
+    picture: .oymap/pins/pictures/p2.png
+    author: user
+    created: 2026-11-26T14:12:25
+    status: resolved
+    from: 20261126-141225-xeen_dd19.yml
+    replies:
+      - author: agent:xeen-fb6-dungeon-a
+        text: "D-204: not intended. The Hall of Mirages' floor was MM6's orair32 mist at 4x scale (a pale panel in a cyan 128 grid). dd19/geo.py: the hall's floor is d2flor3 (Icewind Keep's framed stone panels, already the Mirage Guild's other floors); the font of spell points' top is real water (7wtrtyl). Rebuilt, installed, baked."
+        created: 2026-11-27T01:42:55
+        revision: 8e57e97e275d993e3011ccf4e29f0338
+        status: resolved
+        pictures: [.oymap/pins/pictures/p2-r1.png]

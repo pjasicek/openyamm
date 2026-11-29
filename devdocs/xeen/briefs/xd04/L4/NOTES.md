@@ -843,3 +843,10 @@ still meets the hoisted cage's bars at their rest place ("Locked cage"), so the 
   cauldron has a 96 rail on its seven open edges (mitred, 16 wide; open on the bridge's side). dungeon5's lid probes
   345/351 now stop on the bridge (`output/xeen_fb/p4_dungeon6/xd04/xd04_lid*.log`). Audit 0 errors (26 warnings as
   before), drops 0 pockets, playtest, playtest_m4, playtest_hostility pass; installed, baked.
+
+- Cage bars (2026-11-27, `xeen-fb7-dungeon-a`, `objects.yml` `mover:cage_1..4` parts): the bar walls' undersides lay
+  on the floor and showed through the cut-out bars (xwcage), flickering (`tools/xeen/check_faces.py`
+  `faces.back_to_back`, 16 findings). The bars stand 2 over the floor (bottom 2, height 253; the lid still 1 over
+  their tops) and the short sides are 172 long, 2 short of the long sides' inner faces. Findings 16 -> 0; audit 0
+  errors (26 warnings as before), drops 0, monster fit 0 stuck, playtest, playtest_m4, playtest_hostility pass;
+  installed, baked. Pictures `output/xeen_fb/p7_fb7_dungeon/a/xd04/before|after/`.

@@ -263,3 +263,8 @@ the generator reproduced the installed L4 first (snapshot `output/studio_cal/a8_
   `output/studio_cal/a8_s28/shots/dd20_after.jpg` (tour `output/studio_cal/a8_s28/dd20_tour.yml`, 26 of `tour.py rooms`).
 - Rebuilt on oymap merge point 42 (the style chest): reinstalled 02:09, baked, audit 0 / 0, tests 12 of 12
   (`output/studio_cal/a8_s26/run/dd20/c020911`).
+- Cage fronts (2026-11-27, `xeen-fb7-dungeon-a`, `dress.py` `gate()`): the four fronts' ends lay on their cages'
+  sides of bars and their undersides on the floor, both seen through the cut-out bars (xwcage) and flickering
+  (`check_faces.py` `faces.back_to_back`, 12 findings). As DD-09's gates, each front is 364 long (2 short of each side)
+  and stands 2 over the floor (bottom 2, height 254, travel -248 unchanged). Findings 12 -> 0; audit 0 / 0, drops 0,
+  monster fit 0, playtests 3 of 3; installed, baked. Pictures `output/xeen_fb/p7_fb7_dungeon/a/dd20/before|after/`.

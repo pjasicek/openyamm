@@ -1,0 +1,117 @@
+format: 1
+counter: 11
+pins:
+  - id: pin:p1
+    text: z-fighting
+    source: game
+    world: xeen
+    map: xeen_dd12.blv
+    pose:
+      position: [-2268.348, 894.214, 0]
+      yaw_radians: 1.727
+      pitch_degrees: -46.653
+      heading_yaw_units: 563
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-26T18:30:34
+    status: resolved
+    from: 20261126-183034-xeen_dd12.yml
+    replies:
+      - author: agent:xeen-fb6-dungeon
+        text: "Cause found: the lift gate's bars (a slide-up door in a cut-out texture) rest their underside on the sill, and the two show through the bars at the same depth. Door leaves are built by Map Studio: a fix for every door (closing faces drawn 2 inside the leaf) is requested from the engine agent; this pin is resolved when it lands."
+        created: 2026-11-27T01:33:39
+        revision: 9fefd0838e5d86660fc1ced505e6f6f2
+      - author: agent:xeen-fb6-dungeon2
+        text: "Fixed in Map Studio for every door (2026-11-27): a door leaf's closing faces (underside, ends, top) are now drawn 2 inside the leaf, so the lift gate's underside no longer lies on the sill under the bars. DD-12 rebuilt and installed: the face check finds 0 flickering pairs on DD-12 (7 before: this gate, the gate pairs and the cells' bars)."
+        created: 2026-11-27T02:49:12
+        revision: 9fefd0838e5d86660fc1ced505e6f6f2
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r2.png]
+  - id: pin:p2
+    text: "isn't that a Minotaur?"
+    source: game
+    world: xeen
+    map: xeen_dd12.blv
+    pose:
+      position: [884.195, -2870.414, -1280]
+      yaw_radians: 2.544
+      pitch_degrees: 0.762
+      heading_yaw_units: 829
+    picture: .oymap/pins/pictures/p2.png
+    author: user
+    created: 2026-11-26T18:35:02
+    status: resolved
+    from: 20261126-183502-xeen_dd12.yml
+    replies:
+      - author: agent:xeen-fb6-models
+        text: "Yes, by the source: Darkside's dark.mon draws the Gorgon with the Minotaur's picture (37), the bronze bull of the legend; it only differed from the Minotaur by its kilt. D-202: the Gorgon now has its own Xeen skin xmin_gorgon on xeen_m484 (dark bronze metal hide, verdigris in the creases, blackened iron horns, dull green glowing eyes; silver kilt and axe kept); Minotaur A and Lord C unchanged. No stat or placement change."
+        created: 2026-11-27T02:08:58
+        revision: 9fefd0838e5d86660fc1ced505e6f6f2
+        status: resolved
+        pictures: [.oymap/pins/pictures/p2-r1.png, .oymap/pins/pictures/p2-r1-2.png]
+  - id: pin:p3
+    text: is there a reason why the statues are looking at the wall
+    source: game
+    world: xeen
+    map: xeen_dd12.blv
+    pose:
+      position: [7201.73, -423.507, -2560]
+      yaw_radians: 1.341
+      pitch_degrees: -2.255
+      heading_yaw_units: 437
+    picture: .oymap/pins/pictures/p3.png
+    author: user
+    created: 2026-11-26T18:44:25
+    status: resolved
+    from: 20261126-184425-xeen_dd12.yml
+    replies:
+      - author: agent:xeen-fb6-dungeon
+        text: "Alamar's four statues now face the hall (facing 180; they faced the east wall a plinth's width away). New check tools/xeen/check_deco_facing.py (deco.faces_wall) found one more site, FD-04's fountain, turned to its doorway."
+        created: 2026-11-27T01:33:39
+        revision: 9fefd0838e5d86660fc1ced505e6f6f2
+        status: resolved
+        pictures: [.oymap/pins/pictures/p3-r1.png]
+  - id: pin:p4
+    text: z-fighting
+    source: game
+    world: xeen
+    map: xeen_dd12.blv
+    pose:
+      position: [-645.742, 2745.57, -2560]
+      yaw_radians: 3.882
+      pitch_degrees: 1.767
+      heading_yaw_units: 1265
+    picture: .oymap/pins/pictures/p4.png
+    author: user
+    created: 2026-11-26T18:46:19
+    status: resolved
+    from: 20261126-184619-xeen_dd12.yml
+    replies:
+      - author: agent:xeen-fb6-dungeon
+        text: "The Fifth gate hall's east wall lay in the same plane as the Soul Maze's west wall with no thickness between: two rooms' walls back to back (ivy and rock) fought. The hall now ends 32 short, one wall of its own (tools/xeen/check_faces.py faces.back_to_back, gated per map)."
+        created: 2026-11-27T01:33:39
+        revision: 9fefd0838e5d86660fc1ced505e6f6f2
+        status: resolved
+        pictures: [.oymap/pins/pictures/p4-r1.png]
+  - id: pin:p5
+    text: z-fighting
+    source: game
+    world: xeen
+    map: xeen_dd12.blv
+    pose:
+      position: [-1492.098, 2101.886, -2560]
+      yaw_radians: 0.509
+      pitch_degrees: 5.171
+      heading_yaw_units: 166
+    picture: .oymap/pins/pictures/p5.png
+    author: user
+    created: 2026-11-26T18:46:46
+    status: resolved
+    from: 20261126-184646-xeen_dd12.yml
+    replies:
+      - author: agent:xeen-fb6-dungeon
+        text: "Same wall as p4: the two rooms' walls no longer share a plane; the rock face is gone and the hall's ivy wall shows alone."
+        created: 2026-11-27T01:33:39
+        revision: 9fefd0838e5d86660fc1ced505e6f6f2
+        status: resolved
+        pictures: [.oymap/pins/pictures/p5-r1.png]

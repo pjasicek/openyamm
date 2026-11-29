@@ -238,3 +238,13 @@ Rebuilt on oymap merge point 42 (2026-11-22 ~02:20). The generator reproduced th
 only the four chests: the style world's 7gt002 chest in place of MM6's ch1, same places, none moved. Installed,
 baked; audit 0/0, check_exits 0, check_drops 0; tests 4 of 4 (16 of 16, output/studio_cal/a8_s26/run/dd08/c021903).
 Chest pictures: output/studio_cal/a8_s29/shots/dd08_chests.jpg (all on the floor against a wall).
+
+## F83: the wall stairs fill their rooms (agent `xeen-fb6-dungeon-a`, 2026-11-27, DD-08 p1 "how do i get there?")
+
+- The east wall stair was reachable from its L2 landing; the player stood at the landing's corner beside the flight's
+  foot. The flights were 256 wide in 384 rooms: a 64 slot beside each ran along the stair under its head and led the
+  party in. `geo.py`: `WALL_STAIR_W` 380 (2 off each wall) and the two heads `inset_x(..., 2)` (a head flush with
+  the wall put its slab's side back to back with the wall). New `playtest_wallstairs.yml` walks up both from the
+  landings' corners in under 10 s. check_faces 3 -> 2 (the two left are door leaves, the studio's).
+- Rebuilt, 5 of 5 playtests, audit 0 errors / 0 warnings, installed, baked, MAW reserve rerun.
+- F83 (2026-11-27, check_stairs stairs.tunnel, sub-agent `xeen-fb6-dungeon2-a`): the four stairs (great stair, Stair of Silence, both wall stairs) are solid down to the floor (`geo.py` `flight()`: no `open_below`); widths, feet and heads unchanged.

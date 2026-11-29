@@ -273,10 +273,10 @@ steps:
   - answer_input: {text: "No"}
   - advance_runtime: {seconds: 1, present_dialogs: true}
   - assert: {dialog: {active: true, text_contains: "Thank you for sparing my life."}}
-  - play_lua: {source: "close(); wait(0.5); if not qbit(113124) then error('humble_spared not set') end; if qbit(117361) then error('humble_slain set by No') end; click(42); wait(0.5)"}
+  # F82 (DD-05 p3, 2026-11-27): the spared cleric's bed is a plain bed: "Nothing here." on the status line, no window.
+  - play_lua: {source: "close(); wait(0.5); if not qbit(113124) then error('humble_spared not set') end; if qbit(117361) then error('humble_slain set by No') end; status(); click(42); wait(0.5); local seen = status(); if not string.find(seen, 'Nothing here.', 1, true) then error('the spared bed said: ' .. seen) end"}
   - advance_runtime: {seconds: 1, present_dialogs: true}
-  - assert: {dialog: {active: true, text_contains: "Nothing here."}}
-  - play_lua: {source: "close()"}
+  - assert: {dialog: {active: false}}
   - assert: {actor_visible: {actor_index: 35, monster_id: 11910, hidden: true}}
   # Down the east stair to L1.
   - walk_to: {x: 1024, y: 1150, z: 640, radius: 64, timeout_seconds: 20, close_dialogs: true}

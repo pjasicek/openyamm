@@ -1,0 +1,69 @@
+format: 1
+counter: 6
+pins:
+  - id: pin:p1
+    text: make it clickable
+    source: game
+    world: xeen
+    map: xeen_d5.odm
+    pose:
+      position: [-16760.674, -12714.619, 1889]
+      yaw_radians: 1.269
+      pitch_degrees: -21.249
+      heading_yaw_units: 413
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-26T19:26:55
+    status: resolved
+    from: 20261126-192655-xeen_d5.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor-d56
+        text: "The prayer is one click on the altar now (it asked a typed Yes/No, D-144); every face of the altar carries it. tests/scenarios/xeen/d5_d6_pin_clicks.yml uses it at this pose."
+        created: 2026-11-27T02:03:23
+        revision: e951f4d2493cedc2f5b11ce3fddbb67b
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r1.png]
+  - id: pin:p2
+    text: this looks strange
+    source: game
+    world: xeen
+    map: xeen_d5.odm
+    pose:
+      position: [-8486.578, 5002.631, 2297.665]
+      yaw_radians: 2.894
+      pitch_degrees: -19.965
+      heading_yaw_units: 943
+    picture: .oymap/pins/pictures/p2.png
+    author: user
+    created: 2026-11-26T19:44:42
+    status: resolved
+    from: 20261126-194442-xeen_d5.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor-d56
+        text: "The gouge was the foot of a cliff line the land never had (the studio dropped one row of nodes 700); the line is gone and the hillside runs smooth. Check: tools/xeen/check_cliff_feet.py."
+        created: 2026-11-27T02:03:23
+        revision: e951f4d2493cedc2f5b11ce3fddbb67b
+        status: resolved
+        pictures: [.oymap/pins/pictures/p2-r1.png]
+  - id: pin:p3
+    text: make it clickable
+    source: game
+    world: xeen
+    map: xeen_d5.odm
+    pose:
+      position: [-14487.156, 12664.192, 2689]
+      yaw_radians: 3.752
+      pitch_degrees: 24.588
+      heading_yaw_units: 1223
+    picture: .oymap/pins/pictures/p3.png
+    author: user
+    created: 2026-11-26T19:46:40
+    status: resolved
+    from: 20261126-194640-xeen_d5.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor-d56
+        text: "The lair is torn down with one click from any face, the roof's underside too (it asked a typed Yes/No, D-144), and the lean-to is gone afterwards."
+        created: 2026-11-27T02:03:23
+        revision: e951f4d2493cedc2f5b11ce3fddbb67b
+        status: resolved
+        pictures: [.oymap/pins/pictures/p3-r1.png]

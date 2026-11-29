@@ -246,3 +246,10 @@ in gen.py); rebuilt (`b.sh`), audit 0/0, walk 94 and the played ending 1/1 again
 - Stage 7 of 10: the walk, refusal, both endings, reload, disc, hostility pass; the three fall tests fail on X5 (A6's
   map rebuilt 01:08): two markers at (-960, 4512) and (-672, 4000), about 4,100 from the landing (-4608, 2560), reach
   the party within the 20 s and Brokk dies. Not P5's change: request to A6.
+
+## Back-to-back faces (agent xeen-fb7-dungeon-b, 2026-11-27)
+
+- `tools/xeen/check_faces.py` `faces.back_to_back` 13 -> 0: the board legs on a lobe of cloud (`boards()` in
+  `p5/gen.py`) lay with their bottoms on the lobe's top (`height_at` knows no lobes, so `block()` did not sink them).
+  They now stand SINK (4) into the lobe, their tops where they were. Rebuilt with `regen.py --build p5`; audit 0, 10 of
+  10 playtests, installed (no bake profile). Captures `output/xeen_fb/p7_fb7_dungeon/b/p5/before|after/`.

@@ -512,3 +512,12 @@ Rebuilt on merge point 41 (chests as chest kinds, ground heights, scatter), inst
   `xvtdoor` once, fitted over the leaf (`classic_kit.py`), not MM7's framed `hkm1d`/`hkm3dr` (1.5 and 1.25 doors).
   Audit `doors.*` 0, door_check 0; all 6 playtests and extras pass; installed with its bake 19:30. Captures
   `output/xeen_fb/p6_doors/shots/d1_installed/`.
+
+## D-211: the kit windows one per bay (agent xeen-fb7-outdoor2, 2026-11-27; run files output/xeen_fb/p9_outdoor2/d1/)
+
+- `common/classic_kit.py` `_over_door`: 1 wall over a ground-storey single door with a kit window beside it now shows
+  the plain wall (`upper_walls`). Rebuilt once (two builds identical), installed with its bake 11:20:43. Stage: `oymap
+  audit` textures errors 1 -> 0 (0 errors in all, warnings unchanged), door, fit, faces, reach, props 0; playtest,
+  daily, hostility and the extras d1_ramp, d1_dreyfus_tower_steps, d1_hull_edge pass; second regen identical. The sketch
+  changed only by those `upper_walls` rows and `windows` values
+  (`output/xeen_fb/p9_outdoor2/tools/sketch_only_windows.py`).

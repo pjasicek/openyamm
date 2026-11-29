@@ -363,7 +363,7 @@ steps:
   - walk_to: {x: 64, y: -1300, z: 0, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -128, y: -2900, z: 0, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - play_lua: {source: "click(42); wait(0.5)"}
-  - assert: {dialog: {active: true, text_contains: "you in it"}}
+  - assert: {dialog: {active: true, text_contains: "The mirror knows you"}}
   - play_lua:
       source: |
         close()

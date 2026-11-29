@@ -33,7 +33,7 @@ houses:
     residents: [4030]        # further NPCs in the house (1 usually, 2-3 where the story has them)
     hours: [6, 18]           # optional; the kind's default otherwise (equal = always open; 5-2 wraps midnight)
     price: 1.5               # optional; house_data Val (shops: price factor, tavern: room and food, temple: healing)
-    shop: {quality: 1, kinds: [sword, bow, axe, any]}   # shops: stock quality and, optionally, the first item kinds
+    shop: {quality: 1, kinds: [sword, bow, axe, any]}   # shops: stock quality and, optionally, the item kinds (section 3)
     guild: {spells: 4}       # guilds: the highest spell sold in each of the guild's schools
     training: {cap: 10, price: 10}   # training halls: the level cap and Val (price = level x Val x class tier)
     routes:                  # stables and boats
@@ -137,7 +137,7 @@ down from Olympus, dropped by D-5.3).
 
 | kind | house_data Type | Default hours | What decides the service |
 | --- | --- | --- | --- |
-| weapon_shop, armor_shop, magic_shop, alchemist | Weapon Shop, Armor Shop, Magic Shop, Alchemist | 6-18 | `shop`: an engine `house_rules` row of that quality (and kinds) |
+| weapon_shop, armor_shop, magic_shop, alchemist | Weapon Shop, Armor Shop, Magic Shop, Alchemist | 6-18 | `shop`: an engine `house_rules` row of that quality whose first kinds are `kinds` (and, an armour shop, whose lower shelf is `bottom`); when no engine row sells them, the shop's own row (below) |
 | fire_guild … dark_guild (nine) | Fire Guild … Dark Guild | 6-18 | `guild.spells`: the engine "Spellbook shops" row selling that many spells per school |
 | training | Training | 6-18 | `training.cap`: the engine "Training halls" row with that cap; with none (cap 10), typeIndex 0 and the cap in column 17 (A1 reads it) |
 | stables, boats | Stables, Boats | 6-18 | `routes`: a `transport_index` row (house id, up to three `transport_locations` ids; A1 reads it for a world house) |
@@ -146,6 +146,17 @@ down from Olympus, dropped by D-5.3).
 | residence | House | always | its residents |
 | throne | Throne | always | its residents (a castle's throne room, e.g. Castle Burlock's) |
 | mirror | (no house row) | — | `mirror`: written to `data_tables/mirrors.yml` for the world's Lua (A3's mirror list) |
+
+**A shop's own stock row (D3 p12, 2026-11-27).** No engine row sells only cloaks, belts, boots or amulets. A shop
+whose `kinds` (up to four; an armour shop's top shelf: helm, belt, cloak, gauntlets, boots) and `bottom` (an armour
+shop's lower shelf, up to four of leather, chain, plate, shield; none when left out) match no engine row gets its own:
+gen_towns writes `data_tables/house_rules.txt` (the engine's sections, rows keyed by the house id; Standard at
+`quality`, Special one higher) and the house's typeIndex is its id. The game reads it through world.yml's
+`tableContributions` entry `{table: house_rules, idDomain: houses, mode: append, path: data_tables/house_rules.txt}`
+(`GameDataLoader::appendWorldHouseRuleRows`); gen_towns refuses such a shop while that entry is missing.
+`towns.py` checks every shop's name against its stock: a kind the name promises (cloaks or robes, belts, boots,
+necklaces, furs or leather, mail, plate, swords …) must be sold, and a shop named only for accessories (cloaks, belts,
+boots, helms, gauntlets, amulets, rings) sells nothing else.
 
 Teacher offers are the engine's mastery topics 300-416 (`teacher_topics.txt`), placed in the NPC's topic slots before
 A3's topics; an NPC has six slots in all. Guild membership is not used: houses of a world other than MM6/MM7 need no

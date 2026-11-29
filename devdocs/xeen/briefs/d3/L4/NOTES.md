@@ -9,6 +9,28 @@ arrivals are in [DOORS.md](DOORS.md).
 
 ## State
 
+- **xeen-fb6-outdoor-d3 (2026-11-27): pins F79/F80 (p3-p9, p11) and D-203 (p1, p2), one rebuild, installed with its
+  bake** (`output/xeen_fb/p7_outdoor/d3/run.out`; generator `level_generation/projects/xeen/d3/`):
+  - Palms 3 and 6 (`places.py`) stood inside house 7 and the Appraiser's Tower: moved to (30.0, 33.9) and the quarter's
+    court (41.7, 23.7). Check `town_fit_check decorations.in_building`.
+  - The wizard quarter's step (`land.py` `QUARTER_TOP`, cliff `[[41, 20], [41, 26], [47, 26]]`) now lies behind the
+    retaining wall under two pavings (`quarter_walk_w` top 1,744, `quarter_walk_s` 1,752: one top over their shared
+    corner), so the street is level to the wall and the guild row's bed no longer digs a hole behind it. The stair
+    rises 240. Side effects: the north city wall starts at the west wall's inner face (27.1875) and the north and east
+    city walls come down to 288 over the town (their highest ground was the quarter's node). Corner towers get
+    `foundation: 128` (`houses.foot_gap`). Checks `walls.ramp` and `walls.trench`.
+  - Gorge faces (`GORGE_FACES`): each fills its cut cell from the rim node's line to 64 into the floor (576 thick).
+    The pieces of a side overlap at each joint, w1 and w2 run half a cell past their joints (no earth cone in the inner
+    corner), the tops sit 40 under the turf behind them and the feet are raised under the floor. That closes the 128
+    slots and the trough behind the blocks. Check `wall_check walls.slot`.
+  - Spring fall: the line was laid along the head, so the sheet fell east. It now pours south from the head's gap, with
+    its lip 64 out from the faces and `rocks: true`.
+  - D-203: the east gate's pairs take left and right from the outward normal (b1 on the left, seen from each pair's
+    side). Override rows `t30a03b1`/`t30a03b2` (wing, hand) and `hclgdr`, `hcsmdr`, `t07a03a`, `t07c03b` (single). The
+    wizard towers' door facet is listed as wall 31, door 128, wall 31.
+  - Exceptions: the gap-facing faces of the gate pairs are not judged by door_check (FACING_LEAF). The 8
+    `textures.feature_repeated` xvwin errors are the installed map's, unchanged.
+
 - **Twenty-fourth A5 session (2026-11-21, 13:00-): the guild gate into DD-19.** `places.INSIDE['dd19'] =
   'entrance:d3_guild_gate'` (A8's (0, 384, 0) facing north); `places.asked_dungeon_way()` (D-72, D4 74's shape): event
   124 runs A3's `q-d14.quarter_gate` (its line ends on "Enter?"), then Yes/No buttons; Yes moves, No and Escape stay.
@@ -446,3 +468,12 @@ The review of the seventh session's tour (`tour/sheet2_*.jpg`) asked for five ch
   fitted over the leaf (`classic_kit.py`), not MM7's framed `hkm1d` (1.5 doors). Audit `doors.*` 0 (the 8 kit-window
   `feature_repeated` stay, as before), door_check 0, 3 of 3 playtests; installed with its bake 19:32. Captures
   `output/xeen_fb/p6_doors/shots/d3_installed/`.
+
+## D-211: the kit windows one per bay (agent xeen-fb7-outdoor2, 2026-11-27; run files output/xeen_fb/p9_outdoor2/d3/)
+
+- `common/classic_kit.py` `_over_door`: 13 walls over a ground-storey single door with a kit window beside it now show
+  the plain wall (`upper_walls`). Rebuilt once (two builds identical), installed with its bake 10:54:48. Stage: `oymap
+  audit` textures errors 8 -> 0 (0 errors in all, warnings unchanged), door, fit, faces, reach, props 0; playtest,
+  d7_fall, hostility and the extras outdoor_hidden_face_not_used, mirror_states pass; second regen identical. The sketch
+  changed only by those `upper_walls` rows and `windows` values
+  (`output/xeen_fb/p9_outdoor2/tools/sketch_only_windows.py`).

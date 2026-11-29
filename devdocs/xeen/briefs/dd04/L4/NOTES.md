@@ -298,3 +298,7 @@ X
 ## D-104 dungeon campfires (2026-11-26, agent:xeen-fb5-dungeon2)
 
 `deco:barracks_fire`: the outdoor campfire's event (food 1-3 once, a small ring for a character with Perception), `once: true`, added by `level_generation/projects/xeen/common/campfires.py` (regen.py runs it after gen.py). Rebuilt, audit 0 errors, every playtest passing from the stage, installed and baked, MAW reserve rerun.
+
+## Rebuild for the studio's door leaves (2026-11-27, agent:xeen-fb6-dungeon2)
+
+Two rooms' walls in one plane (F83, faces 3 -> 2): `room:burrow`'s north corners at y 2272 (were 2304, on the Hall of pranks' south wall); the opening is a 32-deep arch. The 2 left are the court's own throne floor. Rebuilt with oymap 02:38:41 (door leaves 2 inside their frames), every playtest passing, audit 0 errors, installed, baked, MAW reserve.

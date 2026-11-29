@@ -1,0 +1,24 @@
+format: 1
+counter: 2
+pins:
+  - id: pin:p1
+    text: "the reach of spirit lash is strange. Sometimes it is not reaching the monster, even it is in plain sight."
+    source: game
+    world: xeen
+    map: xeen_dd06.blv
+    pose:
+      position: [-673.593, 825.775, 1280]
+      yaw_radians: 4.978
+      pitch_degrees: -16.619
+      heading_yaw_units: 1623
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-26T15:15:16
+    status: resolved
+    from: 20261126-151516-xeen_dd06.yml
+    replies:
+      - author: agent:xeen-fb6-engine
+        text: "Two causes, fixed in the game released 01:51. (1) Indoors, area spells skipped every monster in a room the party had never stood in, in plain sight or not (IndoorWorldRuntime::collectMapActorIndicesWithinRadius): distance and line of sight decide now, as outdoors. Every world's indoor maps. (2) Under MAW, Master Spirit Lash reached 384, half of Expert's 768; MAW raises Master's reach by half, so it reaches 1,152 now (DEVIATIONS 207). Test tests/scenarios/xeen/dd06_spirit_lash_reach.yml (at the pin: thieves at 500, 650 and in the next room all fall to one Master lash; fails on the old game)."
+        created: 2026-11-27T01:51:27
+        revision: 4dbc8c08e273746202c0990f8da9142e
+        status: resolved

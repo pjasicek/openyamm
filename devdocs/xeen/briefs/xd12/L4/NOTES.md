@@ -944,3 +944,7 @@ Main segments `run.py 81 83` and `run.py --reload 81 83` pass on it (A8 30th, `o
 - `check_body_fit.py`: Crodo (11900) in his secret cell (128-wide door) is penned on purpose: the prisoner stays there.
 - Installed and baked 2026-11-26; audit 0 errors / 9 warnings (as before); 6/6 playtests from the stage; drops only
   the island ground; floor_cross 6 lids as before. Captures `output/xeen_fb/p5_dungeon/f76/after/xd12b/`.
+
+## Rebuild for the studio's door leaves (2026-11-27, agent:xeen-fb6-dungeon2)
+
+Two rooms in one plane (F83, faces 23 -> 5): roof_e steps back 32 behind the sky stair's two strips (`shell.py` ROOF_E_NOTCH, `open:skystair_roof_e` full width, the F76 posts end at 1886); the guardroom's ceiling 608 under the smelter pit's lava floor (`dress.py`). L3's rooms.yml still has the old roof_e outline (regen.py writes L4 only). The 5 left are within one sector each. Rebuilt with oymap 02:38:41 (door leaves 2 inside their frames), every playtest passing, audit 0 errors, installed, baked, MAW reserve.

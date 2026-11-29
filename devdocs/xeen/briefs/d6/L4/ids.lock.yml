@@ -2,6 +2,7 @@ format: 0
 events:
   evt:alamar_hum: 132
   evt:alamar_ruin: 113
+  evt:archers_burned: 135
   evt:camp_gone: 111
   evt:crust: 114
   evt:door:building:np_embalmer: 5
@@ -162,6 +163,9 @@ cogs:
   cog:thing:alamar_wall_n: 5
   cog:thing:alamar_wall_ring: 25
   cog:thing:alamar_wall_s: 6
+  cog:thing:archer_tent_1: 29
+  cog:thing:archer_tent_2: 30
+  cog:thing:archer_tent_3: 31
   cog:thing:fd01_stair: 23
   cog:thing:np_gate_inner: 28
   cog:thing:np_gate_inner_l: 3

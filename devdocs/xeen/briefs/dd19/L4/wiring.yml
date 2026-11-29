@@ -166,14 +166,13 @@ events:
   - id: evt:lamp_robe
     preset: script
     source: panel:lamp_robe
-    question: {ask: "Snuff it (Yes/No)?", answers: [Yes, Y], message: A ward lamp. Its cold violet flame leans toward Morgana's door.}
     title: Ward lamp
     condition: {not: {map_var: lamp_robe}}
     lua: |-
       if IsAtLeast(MapVar(lamp_scry), 1) then
-          evt.StatusText("The ward flickers and goes out.")
+          evt.StatusText("You snuff the lamp. The ward flickers and goes out.")
       else
-          evt.StatusText("The ward thins, but holds.")
+          evt.StatusText("You snuff the lamp. The ward thins, but holds.")
       end
     effects:
       - set:
@@ -188,14 +187,13 @@ events:
   - id: evt:lamp_scry
     preset: script
     source: platform:lamp_scry
-    question: {ask: "Snuff it (Yes/No)?", answers: [Yes, Y], message: A ward lamp. Its cold violet flame leans toward Morgana's door.}
     title: Ward lamp
     condition: {not: {map_var: lamp_scry}}
     lua: |-
       if IsAtLeast(MapVar(lamp_robe), 1) then
-          evt.StatusText("The ward flickers and goes out.")
+          evt.StatusText("You snuff the lamp. The ward flickers and goes out.")
       else
-          evt.StatusText("The ward thins, but holds.")
+          evt.StatusText("You snuff the lamp. The ward thins, but holds.")
       end
     effects:
       - set:

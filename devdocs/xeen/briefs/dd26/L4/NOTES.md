@@ -214,3 +214,16 @@ Rebuilt on oymap merge point 42 (2026-11-22 ~02:27): the generator reproduced th
 the installed map (its two chests are already 7gt002; the fitted bed top stands on the floor), nothing to install;
 audit 0/0, check_exits 0, check_drops 0. Chest pictures: output/studio_cal/a8_s29/shots/dd26_chests.jpg (vault) and
 dd26_spill.jpg (the weir's ledge), both against a wall.
+
+## Session xeen-fb6-dd26 (2026-11-27): sconces at 240
+
+`playtest_hostility.yml` step 18 failed on the installed map and on HEAD's (the spawned Water Elemental stood 1,522
+from the party). It was wedged against the cistern's north wall by sconce_12 (1216, 2996, 192): a scon100 is a solid
+round collider (radius 30, 40 high) 12 off its wall, and the elemental's body (202 high, radius 60 indoors) reached
+over its foot, so no gap was left between the bracket and the wall. Older games let the body pass through the
+sconce's cylinder (the run that passed went through it, 57 from its axis); since the 2026-11-25 cylinder slide fix
+(`IndoorCollisionPrimitives.cpp`, F63) bodies stop on round colliders, so it stuck. All 20 sconces now hang at 240
+(`SCONCE_HEIGHT` in `dress.py`, DD-08's height, clear of the tallest walker's 202), on the dark band (pictures
+`output/xeen_fb/p7_dd26/shots/sconce/`). Installed 03:37, baked 03:38; audit 0/0, check_faces/drops/monster_fit/exits
+0; all six playtests 4 of 4 from the stage, hostility and playtest again from assets_dev; MAW pack reserve and
+key_npcs unchanged, stale_bakes 0.

@@ -1,0 +1,25 @@
+format: 1
+counter: 2
+pins:
+  - id: pin:p1
+    text: maybe close this
+    source: game
+    world: xeen
+    map: xeen_dd15.blv
+    pose:
+      position: [-2677.073, 1317, 768]
+      yaw_radians: 1.562
+      pitch_degrees: -2.1
+      heading_yaw_units: 509
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-26T19:35:43
+    status: resolved
+    from: 20261126-193543-xeen_dd15.yml
+    replies:
+      - author: agent:xeen-fb6-dungeon-b
+        text: "Closed. The corridor was the space under the registry stair: open_below steps between two cheeks standing on the floor made a 320-wide tunnel, open only under the stair head, ending nowhere. All three DD-15 stairs (registry, grand, apex) are now solid to the floor (geo.py), the registry stair stands 32 off the west wall (no 176-wide lane beside it) and each foot has 256 of floor in front (was 128-192). Checked by tools/xeen/check_stairs.py."
+        created: 2026-11-27T01:48:08
+        revision: d0766a9bd4ec323eda67afdf72e1e977
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r1.png]

@@ -1,0 +1,56 @@
+# The two "Rubble" heaps in the rat runs (D-206, DD-01 p1/p2 "no loot", 2026-11-27): each holds one random armour,
+# weapon or misc item (the map's treasure level 2), once, with "You dig through the rubble and find something the rats
+# missed."; a second click says "Nothing here." and gives nothing. Events 37 and 38 are ids.lock.yml's
+# evt:heap_rubble_1/2 (common/heaps.py). Run with --world xeen --map xeen_dd01.blv.
+id: xeen.dd01.l4.heaps
+title: Castleview Sewer (DD-01 L4), the rubble heaps' one find each
+world: xeen
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: xeen_dd01.blv
+      party:
+        gold: 0
+        food: 20
+        members:
+          - {name: Brokk, class: Knight, level: 20, skills: [], equipment: {}}
+          - {name: Hild, class: Cleric, level: 20, skills: [], equipment: {}}
+          - {name: Ivar, class: Archer, level: 20, skills: [], equipment: {}}
+          - {name: Sefa, class: Sorcerer, level: 20, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 2, present_dialogs: true}
+  - play_lua: {source: "close()"}
+  - set_pose: {map: xeen_dd01.blv, x: 644, y: -3523, z: -512, yaw_degrees: 154, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua: {source: "clear_hostiles(4000)"}
+  - play_lua:
+      source: |
+        if held() ~= 0 then stow() end
+        status(); click(37); wait(0.5)
+        local seen = status()
+        if not string.find(seen, "something the rats missed", 1, true) then error("the first heap said: " .. seen) end
+        if held() == 0 then error("the first heap gave no item") end
+        stow()
+        status(); click(37); wait(0.5)
+        seen = status()
+        if not string.find(seen, "Nothing here.", 1, true) then error("the first heap again said: " .. seen) end
+        if held() ~= 0 then error("the first heap gave a second item") end
+  - set_pose: {map: xeen_dd01.blv, x: 2182, y: -4334, z: -512, yaw_degrees: 30, pitch: 0}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua: {source: "clear_hostiles(4000)"}
+  - play_lua:
+      source: |
+        status(); click(38); wait(0.5)
+        local seen = status()
+        if not string.find(seen, "something the rats missed", 1, true) then error("the second heap said: " .. seen) end
+        if held() == 0 then error("the second heap gave no item") end
+        stow()
+        status(); click(38); wait(0.5)
+        seen = status()
+        if not string.find(seen, "Nothing here.", 1, true) then error("the second heap again said: " .. seen) end
+        if held() ~= 0 then error("the second heap gave a second item") end
+  # The find is kept after a save and a load (the heap's once bit is a map variable).
+  - save_game: {name: dd01_heaps}
+  - load_game: {name: dd01_heaps}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "close(); status(); click(37); wait(0.5); local seen = status(); if not string.find(seen, 'Nothing here.', 1, true) then error('the first heap after a load said: ' .. seen) end; if held() ~= 0 then error('the first heap gave again after a load') end"}

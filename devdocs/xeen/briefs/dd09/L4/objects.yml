@@ -53,9 +53,9 @@ movers:
   - id: mover:cage_sheewana
     room: room:shaalth
     at: [8512, 1156]
-    size: [368, 8]
-    bottom: 0
-    height: 256
+    size: [364, 8]
+    bottom: 2
+    height: 254
     travel: [0, 0, -248]
     speed: 160
     surface: {texture: xwcage, size: [128, 256]}
@@ -64,9 +64,9 @@ movers:
   - id: mover:gate_alicia
     room: room:cells
     at: [7104, 2692]
-    size: [368, 8]
-    bottom: 0
-    height: 256
+    size: [364, 8]
+    bottom: 2
+    height: 254
     travel: [0, 0, -248]
     speed: 160
     surface: {texture: xwcage, size: [128, 256]}
@@ -75,9 +75,9 @@ movers:
   - id: mover:gate_nathan
     room: room:pens
     at: [-6908, -1344]
-    size: [8, 368]
-    bottom: 0
-    height: 256
+    size: [8, 364]
+    bottom: 2
+    height: 254
     travel: [0, 0, -248]
     speed: 160
     surface: {texture: xwcage, size: [128, 256]}
@@ -86,9 +86,9 @@ movers:
   - id: mover:gate_sky
     room: room:pens
     at: [-6908, -2176]
-    size: [8, 368]
-    bottom: 0
-    height: 256
+    size: [8, 364]
+    bottom: 2
+    height: 254
     travel: [0, 0, -248]
     speed: 160
     surface: {texture: xwcage, size: [128, 256]}
@@ -97,9 +97,9 @@ movers:
   - id: mover:gate_snog
     room: room:cells
     at: [5952, 2692]
-    size: [368, 8]
-    bottom: 0
-    height: 256
+    size: [364, 8]
+    bottom: 2
+    height: 254
     travel: [0, 0, -248]
     speed: 160
     surface: {texture: xwcage, size: [128, 256]}

@@ -247,7 +247,7 @@ lights:
     color: [255, 200, 150]
   - id: light:gate_hall5
     room: room:gate_hall5
-    at: [-1376, 2112]
+    at: [-1392, 2112]
     height: 400
     radius: 1321
     color: [255, 200, 150]
@@ -890,25 +890,29 @@ decorations:
     decoration: 7dec55
     at: [7392, -64]
     floor_height: -2496
-    notes: "Alamar's statue on its plinth, verse 1."
+    facing: 180
+    notes: "Alamar's statue on its plinth, verse 1, facing the hall (F83, DD-12 p3: it faced the east wall; tools/xeen/check_deco_facing.py)."
   - id: deco:alamar_2
     room: room:statues5
     decoration: 7dec55
     at: [7392, 512]
     floor_height: -2496
-    notes: "Alamar's statue on its plinth, verse 2."
+    facing: 180
+    notes: "Alamar's statue on its plinth, verse 2, facing the hall (F83, DD-12 p3: it faced the east wall; tools/xeen/check_deco_facing.py)."
   - id: deco:alamar_3
     room: room:statues5
     decoration: 7dec55
     at: [7392, 1088]
     floor_height: -2496
-    notes: "Alamar's statue on its plinth, verse 3."
+    facing: 180
+    notes: "Alamar's statue on its plinth, verse 3, facing the hall (F83, DD-12 p3: it faced the east wall; tools/xeen/check_deco_facing.py)."
   - id: deco:alamar_4
     room: room:statues5
     decoration: 7dec55
     at: [7392, 1664]
     floor_height: -2496
-    notes: "Alamar's statue on its plinth, verse 4."
+    facing: 180
+    notes: "Alamar's statue on its plinth, verse 4, facing the hall (F83, DD-12 p3: it faced the east wall; tools/xeen/check_deco_facing.py)."
   - id: deco:aviary_lamp_1
     room: room:aviary
     decoration: chndlir0

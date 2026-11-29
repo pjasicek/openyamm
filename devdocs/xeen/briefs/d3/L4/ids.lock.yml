@@ -194,6 +194,9 @@ events:
   evt:thing:precinct_wall_5: 226
   evt:thing:quarter_notice: 119
   evt:thing:quarter_stair: 123
+  evt:thing:quarter_walk: 236
+  evt:thing:quarter_walk_s: 235
+  evt:thing:quarter_walk_w: 234
   evt:thing:quarter_wall_1: 120
   evt:thing:quarter_wall_2: 121
   evt:thing:quarter_wall_3: 122

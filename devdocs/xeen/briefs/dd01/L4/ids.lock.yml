@@ -47,6 +47,8 @@ events:
   evt:grate_bolt: 21
   evt:green_liquid: 22
   evt:guard_bones: 23
+  evt:heap_rubble_1: 37
+  evt:heap_rubble_2: 38
   evt:ladder_market: 24
   evt:ladder_north: 25
   evt:ladder_temple: 26
@@ -82,7 +84,11 @@ containers:
   chest:valio: 4
 map_vars:
   grate_open: 2
+  heap_rubble_1: 7
+  heap_rubble_2: 8
   once.arrive: 0
+  once.heap_rubble_1: 5
+  once.heap_rubble_2: 6
   once.rooka_dead: 3
   sluice_shut: 1
   valio_shown: 4

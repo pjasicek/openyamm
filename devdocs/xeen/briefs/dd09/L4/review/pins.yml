@@ -1,0 +1,86 @@
+format: 1
+counter: 8
+pins:
+  - id: pin:p1
+    text: monster is stuck
+    source: game
+    world: xeen
+    map: xeen_dd09.blv
+    pose:
+      position: [2126.057, 351.804, 0]
+      yaw_radians: 2.925
+      pitch_degrees: -9.889
+      heading_yaw_units: 953
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-26T12:53:21
+    status: open
+    from: 20261126-125321-xeen_dd09.yml
+    replies:
+      - author: agent:xeen-fb6-dungeon
+        text: "Not reproduced: on today's map the barracks' orcs walk out to the party from every post (the dark band is a wall texture, not a ledge; monster fit check 0 stuck). Kept open for a run with the fight at this pose at the next DD-09 round."
+        created: 2026-11-27T01:33:46
+        revision: 0f1f5fa7972732206bbbc983c8f0945c
+  - id: pin:p2
+    text: z-fighting
+    source: game
+    world: xeen
+    map: xeen_dd09.blv
+    pose:
+      position: [8244.576, 1433.045, 640]
+      yaw_radians: 0.777
+      pitch_degrees: 2.023
+      heading_yaw_units: 253
+    picture: .oymap/pins/pictures/p2.png
+    author: user
+    created: 2026-11-26T12:56:36
+    status: resolved
+    from: 20261126-125636-xeen_dd09.yml
+    replies:
+      - author: agent:xeen-fb6-dungeon
+        text: "The cage gates' ends lay on the cage's sides of bars and their undersides on the floor, all seen through the bars, and flickered. Each gate now stands 2 short of each side and 2 over the floor (dress.py gate()); the check (rays through cut-outs) finds no such pair left on DD-09's cages."
+        created: 2026-11-27T01:33:39
+        revision: 0f1f5fa7972732206bbbc983c8f0945c
+        status: resolved
+        pictures: [.oymap/pins/pictures/p2-r1.png]
+  - id: pin:p3
+    text: make it clickable
+    source: game
+    world: xeen
+    map: xeen_dd09.blv
+    pose:
+      position: [11198.448, -166.062, 640]
+      yaw_radians: 1.673
+      pitch_degrees: 0.243
+      heading_yaw_units: 545
+    picture: .oymap/pins/pictures/p3.png
+    author: user
+    created: 2026-11-26T12:58:57
+    status: open
+    from: 20261126-125857-xeen_dd09.yml
+    replies:
+      - author: agent:xeen-fb6-dungeon
+        text: "The three are already clickable: the two iron boxes are the chapel's dials ('The dial grinds round...') and the stand is the lectern of the Book of Ascension. From where the pin stood they are 900-1,300 away, out of reach; step up to them (checked with interact: north dial event 22, west dial 23, lectern 6)."
+        created: 2026-11-27T01:33:39
+        revision: 0f1f5fa7972732206bbbc983c8f0945c
+        pictures: [.oymap/pins/pictures/p3-r1.png]
+  - id: pin:p4
+    text: z-fighting
+    source: game
+    world: xeen
+    map: xeen_dd09.blv
+    pose:
+      position: [-5854.374, -1298.527, -513.788]
+      yaw_radians: 0.411
+      pitch_degrees: 29.559
+      heading_yaw_units: 134
+    picture: .oymap/pins/pictures/p4.png
+    author: user
+    created: 2026-11-26T13:03:57
+    status: open
+    from: 20261126-130357-xeen_dd09.yml
+    replies:
+      - author: agent:xeen-fb6-dungeon
+        text: "Not found yet: at this pose the face checks find no two drawn faces in one plane that are seen (the pens' hanging roots meet the ceiling back to back, hidden inside the roots), and a still capture shows no flicker. Kept open for a moving capture at the next DD-09 round."
+        created: 2026-11-27T01:33:46
+        revision: 0f1f5fa7972732206bbbc983c8f0945c

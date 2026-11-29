@@ -393,3 +393,16 @@ output/studio_cal/a8_s29/shots/dd09_chests.jpg (all four on the floor).
 ## D-104 dungeon campfires (2026-11-26, agent:xeen-fb5-dungeon2)
 
 `deco:cookfire`: the outdoor campfire's event (food 1-3 once, a small ring for a character with Perception), `once: true`, added by `level_generation/projects/xeen/common/campfires.py` (regen.py runs it after gen.py). Rebuilt, audit 0 errors, every playtest passing from the stage, installed and baked, MAW reserve rerun.
+
+## F83 cage gates (2026-11-27, agent:xeen-fb6-dungeon)
+
+The player's pin p2 ("z-fighting" at Sheewana's cage): each cage gate's ends lay on the cage's static sides of bars and
+its underside on the floor, all seen through the bars (`xwcage`, a cut-out), and flickered. `dress.py gate()`: every
+gate (the four prisoners' and Sheewana's) stands 2 short of each side and 2 over the floor (`bottom: 2`, `height: 254`).
+`tools/xeen/check_faces.py` (rays now pass through cut-outs) 9 back-to-back pairs to 1 (the vault's arched double
+door's meeting ends: the studio's door leaves, REQUEST). Pins p1 (stuck orc, not reproduced), p3 (the dials and the
+lectern are clickable within reach) and p4 (no flicker found in a still) replied. Playtests 3/3, installed, baked.
+
+## Rebuild for the studio's door leaves (2026-11-27, agent:xeen-fb6-dungeon2)
+
+Yes/No (studio item 5): `dress.py choice()` emits `evt.AskChoiceWithAnswerSteps` with Yes and No buttons (Yes step 2, No step 1), the form the studio compiles a yes-only `question` to: the three chapel dials and the kettle; no typed `evt.AskQuestion` left. Rebuilt with oymap 02:38:41 (door leaves 2 inside their frames), every playtest passing, audit 0 errors, installed, baked, MAW reserve.

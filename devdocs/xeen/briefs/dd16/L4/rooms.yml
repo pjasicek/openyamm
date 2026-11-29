@@ -61,7 +61,7 @@ rooms:
     name: Service crawlway
     outline: [[896, -2304], [1152, -2304], [1152, -64], [896, -64]]
     floor: -384
-    ceiling: 0
+    ceiling: -32
     theme: theme:engine
     ambient: 12
     notes: "A service crawlway from the engine room north under the gun deck, to a ladder up through the gun deck's floor hatch."

@@ -1145,3 +1145,5 @@ its north edge, 32 and 64 over its floor, the upper level with the room's floor;
 `rooms.yml` by hand (no generator). Installed with its bake; build 1 warning (the arrival line, kept), audit 0 errors,
 `check_drops` 0 pockets. `playtest.yml` step 128 (the culvert walk to (3956, 4000)) failed 2 of 4: the party snags at
 (3821, 4256) and jumps on (before this change too: F6's note); not the pool.
+
+- F83 (2026-11-27, check_stairs, sub-agent `xeen-fb6-dungeon2-a`, `rooms.yml` by hand): the loft stair is solid (no `open_below`: with its rails on the floor the space under it was a closed tunnel; the rails hid the underside anyway) and the crate at the loft's foot moved from x 860 to 820 (its east side 208 from the stair's west rail, was a lane 168 wide). Stair, rail gap and playtest waypoints unchanged.

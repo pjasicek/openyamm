@@ -155,10 +155,10 @@ movers:
     surface: {texture: xwiron, size: [128, 128]}
     top_surface: {texture: xwiron, size: [128, 128]}
     parts:
-      - {at: [-2880, -1758], size: [192, 8], bottom: 0, height: 255, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Bars}
-      - {at: [-2880, -1942], size: [192, 8], bottom: 0, height: 255, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Bars}
-      - {at: [-2788, -1850], size: [8, 174], bottom: 0, height: 255, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Bars}
-      - {at: [-2972, -1850], size: [8, 174], bottom: 0, height: 255, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Bars}
+      - {at: [-2880, -1758], size: [192, 8], bottom: 2, height: 253, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars: 2 over the floor, short sides 2 short of the long (their undersides and ends showed through the cut-out bars and flickered; check_faces back_to_back, 2026-11-27)"}
+      - {at: [-2880, -1942], size: [192, 8], bottom: 2, height: 253, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars: 2 over the floor, short sides 2 short of the long (their undersides and ends showed through the cut-out bars and flickered; check_faces back_to_back, 2026-11-27)"}
+      - {at: [-2788, -1850], size: [8, 172], bottom: 2, height: 253, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars: 2 over the floor, short sides 2 short of the long (their undersides and ends showed through the cut-out bars and flickered; check_faces back_to_back, 2026-11-27)"}
+      - {at: [-2972, -1850], size: [8, 172], bottom: 2, height: 253, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars: 2 over the floor, short sides 2 short of the long (their undersides and ends showed through the cut-out bars and flickered; check_faces back_to_back, 2026-11-27)"}
       - {at: [-2880, -1850], size: [8, 8], bottom: 264, height: 182, surface: {texture: xwiron, size: [128, 128]}, notes: "The chain, up to the roof"}
     notes: "Cage 1, against the lodge's west wall: the half-turned boy. Hoisted to 180 when opened; the boy stays under it until cured. A cage of iron bars (generated cut-out xwcage, see-through) under an iron lid, hanging on its chain from the roof; the warden's ring hoists it up its chain (pass two: the bone cage decoration had a skeleton in it, beside the child)."
   - id: mover:cage_2
@@ -172,10 +172,10 @@ movers:
     surface: {texture: xwiron, size: [128, 128]}
     top_surface: {texture: xwiron, size: [128, 128]}
     parts:
-      - {at: [2752, 2352], size: [192, 8], bottom: 0, height: 255, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Bars}
-      - {at: [2752, 2168], size: [192, 8], bottom: 0, height: 255, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Bars}
-      - {at: [2844, 2260], size: [8, 174], bottom: 0, height: 255, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Bars}
-      - {at: [2660, 2260], size: [8, 174], bottom: 0, height: 255, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Bars}
+      - {at: [2752, 2352], size: [192, 8], bottom: 2, height: 253, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars: 2 over the floor, short sides 2 short of the long (their undersides and ends showed through the cut-out bars and flickered; check_faces back_to_back, 2026-11-27)"}
+      - {at: [2752, 2168], size: [192, 8], bottom: 2, height: 253, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars: 2 over the floor, short sides 2 short of the long (their undersides and ends showed through the cut-out bars and flickered; check_faces back_to_back, 2026-11-27)"}
+      - {at: [2844, 2260], size: [8, 172], bottom: 2, height: 253, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars: 2 over the floor, short sides 2 short of the long (their undersides and ends showed through the cut-out bars and flickered; check_faces back_to_back, 2026-11-27)"}
+      - {at: [2660, 2260], size: [8, 172], bottom: 2, height: 253, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars: 2 over the floor, short sides 2 short of the long (their undersides and ends showed through the cut-out bars and flickered; check_faces back_to_back, 2026-11-27)"}
       - {at: [2752, 2260], size: [8, 8], bottom: 264, height: 278, surface: {texture: xwiron, size: [128, 128]}, notes: "The chain, up to the roof"}
     notes: "Cage 2, against the schoolroom's north wall: Rosebud. The pitched roof is 1184 over its chain; its lid ends 1155 at the wall side when hoisted. A cage of iron bars (generated cut-out xwcage, see-through) under an iron lid, hanging on its chain from the roof; the warden's ring hoists it up its chain (pass two: the bone cage decoration had a skeleton in it, beside the child)."
   - id: mover:cage_3
@@ -189,10 +189,10 @@ movers:
     surface: {texture: xwiron, size: [128, 128]}
     top_surface: {texture: xwiron, size: [128, 128]}
     parts:
-      - {at: [-2944, 2512], size: [192, 8], bottom: 0, height: 255, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Bars}
-      - {at: [-2944, 2328], size: [192, 8], bottom: 0, height: 255, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Bars}
-      - {at: [-2852, 2420], size: [8, 174], bottom: 0, height: 255, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Bars}
-      - {at: [-3036, 2420], size: [8, 174], bottom: 0, height: 255, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Bars}
+      - {at: [-2944, 2512], size: [192, 8], bottom: 2, height: 253, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars: 2 over the floor, short sides 2 short of the long (their undersides and ends showed through the cut-out bars and flickered; check_faces back_to_back, 2026-11-27)"}
+      - {at: [-2944, 2328], size: [192, 8], bottom: 2, height: 253, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars: 2 over the floor, short sides 2 short of the long (their undersides and ends showed through the cut-out bars and flickered; check_faces back_to_back, 2026-11-27)"}
+      - {at: [-2852, 2420], size: [8, 172], bottom: 2, height: 253, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars: 2 over the floor, short sides 2 short of the long (their undersides and ends showed through the cut-out bars and flickered; check_faces back_to_back, 2026-11-27)"}
+      - {at: [-3036, 2420], size: [8, 172], bottom: 2, height: 253, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars: 2 over the floor, short sides 2 short of the long (their undersides and ends showed through the cut-out bars and flickered; check_faces back_to_back, 2026-11-27)"}
       - {at: [-2944, 2420], size: [8, 8], bottom: 264, height: 246, surface: {texture: xwiron, size: [128, 128]}, notes: "The chain, up to the roof"}
     notes: "Cage 3, in the closet behind the bookcase. A cage of iron bars (generated cut-out xwcage, see-through) under an iron lid, hanging on its chain from the roof; the warden's ring hoists it up its chain (pass two: the bone cage decoration had a skeleton in it, beside the child)."
   - id: mover:cage_4
@@ -206,10 +206,10 @@ movers:
     surface: {texture: xwiron, size: [128, 128]}
     top_surface: {texture: xwiron, size: [128, 128]}
     parts:
-      - {at: [-3950, -408], size: [192, 8], bottom: 0, height: 255, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Bars}
-      - {at: [-3950, -592], size: [192, 8], bottom: 0, height: 255, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Bars}
-      - {at: [-3858, -500], size: [8, 174], bottom: 0, height: 255, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Bars}
-      - {at: [-4042, -500], size: [8, 174], bottom: 0, height: 255, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Bars}
+      - {at: [-3950, -408], size: [192, 8], bottom: 2, height: 253, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars: 2 over the floor, short sides 2 short of the long (their undersides and ends showed through the cut-out bars and flickered; check_faces back_to_back, 2026-11-27)"}
+      - {at: [-3950, -592], size: [192, 8], bottom: 2, height: 253, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars: 2 over the floor, short sides 2 short of the long (their undersides and ends showed through the cut-out bars and flickered; check_faces back_to_back, 2026-11-27)"}
+      - {at: [-3858, -500], size: [8, 172], bottom: 2, height: 253, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars: 2 over the floor, short sides 2 short of the long (their undersides and ends showed through the cut-out bars and flickered; check_faces back_to_back, 2026-11-27)"}
+      - {at: [-4042, -500], size: [8, 172], bottom: 2, height: 253, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: "Bars: 2 over the floor, short sides 2 short of the long (their undersides and ends showed through the cut-out bars and flickered; check_faces back_to_back, 2026-11-27)"}
       - {at: [-3950, -500], size: [8, 8], bottom: 264, height: 322, surface: {texture: xwiron, size: [128, 128]}, notes: "The chain, up to the roof"}
     notes: "Cage 4, against the bedchamber's north wall; the pitched roof is 2509 over its chain and 2445 at the wall side. A cage of iron bars (generated cut-out xwcage, see-through) under an iron lid, hanging on its chain from the roof; the warden's ring hoists it up its chain (pass two: the bone cage decoration had a skeleton in it, beside the child)."
   - id: mover:hoist

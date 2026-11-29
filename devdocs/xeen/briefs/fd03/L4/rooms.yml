@@ -355,7 +355,7 @@ rooms:
         surface: {texture: gston1fl, size: [128, 128], sky: true}
         notes: "The open hatch over the head: P5's cloud sky (atmosphere.yml)."
     flights:
-      - {from: [-600, 1904], to: [128, 1904], width: 224, steps: 24, notes: 24 steps of 32 up the outer wall to the head.}
+      - {from: [-544, 1904], to: [128, 1904], width: 224, steps: 24, notes: 24 steps of 32 up the outer wall to the head.}
     ambient: 12
     notes: "A tall stair hall in the outer north: through the seal, west along the floor, then the flight of 24 steps east up the outer wall to the top landing (3,072) under the open hatch."
   - id: room:seal

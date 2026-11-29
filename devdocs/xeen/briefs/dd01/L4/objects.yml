@@ -758,12 +758,12 @@ decorations:
     room: room:rat_runs
     decoration: 7dec10
     at: [452, -3460]
-    notes: "Rubble (clicked: evt:rubble_1)."
+    notes: "Rubble (clicked: evt:heap_rubble_1)."
   - id: deco:rubble_2
     room: room:rat_runs
-    decoration: 7dec01
-    at: [2304, -4256]
-    notes: "Rubble (clicked: evt:rubble_2)."
+    decoration: 7dec10
+    at: [2280, -4220]
+    notes: "Rubble (clicked: evt:heap_rubble_2)."
   - id: deco:runs_bones
     room: room:rat_runs
     decoration: dec29

@@ -77,3 +77,10 @@ The plates' `top_surface` is `{texture: xpascorch, size: [128, 128], fit: true}`
 `fit` lays it once over the 192 plate, and since merge point 42 once over its underside too). Rebuilt and installed
 ~02:00 through the stage (all stage tests pass); the 18 `textures.feature_repeated` errors are gone: the assets_dev
 audit is 0 errors, 0 warnings. MAW reserve rewritten, `xeen_balance.py --check` passes.
+
+## Back-to-back faces (agent xeen-fb7-dungeon-b, 2026-11-27)
+
+- `tools/xeen/check_faces.py` `faces.back_to_back` 4 -> 0: the aerie's dome columns (`dome()`) and the statue's
+  plinth stand SINK (4) into the tops under them (their bottoms lay on those tops), their tops where they were.
+  Rebuilt with `regen.py --build p2`; audit 0, 9 of 9 playtests, installed (no bake profile). Captures
+  `output/xeen_fb/p7_fb7_dungeon/b/p2/before|after/`.

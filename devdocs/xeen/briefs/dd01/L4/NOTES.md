@@ -319,3 +319,19 @@ output/studio_cal/a8_s29/shots/dd01_chests.jpg (all four on the floor against a 
   stale_bakes 0. Installed (a8_rebuild b_122417) and baked straight after (12:26).
 - **Captures** `output/cv45/shots_dd01/` (looked at): the lever and its lamp from the iron door and from the arch,
   close; Felix at his bench; the flooded culvert from the rat runs.
+
+## F81/F82/F84, D-206: the sluice gate's posts, the rubble finds, Valio's chest (agent `xeen-fb6-dungeon-a`, 2026-11-27)
+
+- **p3 "there is a door floating":** the sluice gate (`mover:sluice_gate`, wedged 160 up) stood alone in the channel,
+  64 over the floor, nothing at its ends. `geo.py` `sluice` `pillars`: two block-stone posts (32 x 64, floor to
+  ceiling) at `GATE_Y` either side of the channel, 2 clear of its sides (`POST_OFF`: a post touching the channel's
+  region is refused by the build). New rule `leaf.free` in `tools/xeen/check_door_leaves.py` (0 on all 69 BLVs).
+- **p1/p2, D-206:** the two Rubble heaps' events are `common/heaps.py`'s (added by `heaps.py apply dd01` after
+  `gen.py`, regen.py runs it): one random armour/weapon/misc item at treasure level 2, once (map variables
+  `heap_rubble_1/2`), "You dig through the rubble and find something the rats missed.", then "Nothing here.".
+  `rubble_2` is 7dec10 too (7dec01's shingles through its mound read as clipping), moved to (2280, -4220) so its drawn
+  outline clears the curved wall. New `playtest_heaps.yml` (events 37, 38; once, also after a save and a load).
+- **Valio's chest:** its event calls `q-d5.valio_chest` only while `chest_opened` 113103 is clear; spent, the hook's
+  "The chest is empty." opened a window over the chest on every later opening (`tools/xeen/check_empty_prompts.py`).
+- Rebuilt, 6 of 6 playtests, audit 0 errors / 1 warning (`ride.no_switch`, kept as before), installed, baked, MAW
+  reserve rerun; check_faces clean.

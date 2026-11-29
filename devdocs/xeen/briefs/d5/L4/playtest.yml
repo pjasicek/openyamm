@@ -143,11 +143,9 @@ steps:
     pitch: 0.0
 - advance_runtime:
     seconds: 0.5
-- note: 'The shrine: "Will the party pray?" Yes (d5.shrine)'
-- play_lua:
-    source: click(54); wait(0.5)
-- answer_input:
-    text: 'Yes'
+- note: 'The shrine: a click is the prayer (d5.shrine)'
+- execute_event:
+    id: 54
 - advance_runtime:
     seconds: 0.5
 - play_lua:
@@ -591,11 +589,9 @@ steps:
     pitch: 0.0
 - advance_runtime:
     seconds: 0.5
-- note: '"Destroy?" Yes (d5.lair, 116180)'
-- play_lua:
-    source: click(34); wait(0.5)
-- answer_input:
-    text: 'Yes'
+- note: 'The lair: a click tears it down (d5.lair, 116180)'
+- execute_event:
+    id: 34
 - advance_runtime:
     seconds: 0.5
 - play_lua:

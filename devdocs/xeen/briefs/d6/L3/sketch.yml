@@ -117,10 +117,6 @@ heights:
       drop: 1600
       down: right
       notes: "The world rim, north then west; the lava falls over it at (44, 24) and (24, 51)."
-    - line: [[79, 107], [84, 106], [89, 107]]
-      drop: 1300
-      down: right
-      notes: "The Sardaj cliff: the peaks' south face down to D1's spring pool at the border."
     - line: [[43, 56], [39, 50], [40, 43], [45, 38], [51, 36], [56, 38], [60, 43], [61, 50], [59, 56]]
       drop: 600
       down: left
@@ -293,11 +289,11 @@ districts:
   - space: town:necropolis
     polygon: [[82, 74], [100, 74], [100, 90], [82, 90]]
     plots:
-      - {building: building:np_guild, at: [84, 76], facing: e, parts: [{id: body, at: [64, 64], size: [1408, 1408], signs: [{wall: e, bay: 0, texture: sgdark, size: [64, 64], bottom: 192, out: 48, hang: true}], textures: {band: t09b11b, door: xvtdoorw, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 512, walls: {e: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [door, 256], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, band: 32, upper_walls: {e: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 40, eaves: 48, door_height: 288}], floor: 1664, textures: {door: t09a03a, gable: t09a01, post_left: t09a06, post_right: t09a07, ridge: t06a10, roof: xlslate, trim: t09b11b, wall: t09a01, window: t09a04b}, house: 4751, title: Necropolis Guild, kit: grey, door: {arch: round, leaves: 2, part: body, wall: e}}
-      - {building: building:np_market, at: [96, 76], facing: w, parts: [{id: body, at: [64, 64], size: [896, 1408], signs: [{wall: w, bay: 0, texture: sgmagic, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvtdoorw, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, trim: xvbeam, wall: xvtwall, window: xvtwin}, walls: {w: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [door, 256], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, upper_walls: {w: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1664, textures: {door: t09a03a, gable: t09a01, post_left: t09a06, post_right: t09a07, ridge: t06a10, roof: xlslate, trim: t09b11b, wall: t09a01, window: t09a04b}, house: 4753, title: The Grave Market, kit: grey, door: {leaves: 2, part: body, wall: w}}
-      - {building: building:np_embalmer, at: [96, 80], facing: w, parts: [{id: body, at: [64, 64], size: [896, 896], signs: [{wall: w, bay: 0, texture: sgalch, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvtdoorw, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, trim: xvbeam, wall: xvtwall, window: xvtwin}, walls: {w: [[post_left, 128], [window, 128], [wall, 64], [door, 256], [wall, 64], [window, 128], [post_right, 128]]}, upper_walls: {w: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1664, textures: {door: t09a03a, gable: t09a01, post_left: t09a06, post_right: t09a07, ridge: t06a10, roof: xlslate, trim: t09b11b, wall: t09a01, window: t09a04b}, house: 4754, title: The Embalmer, kit: grey, door: {leaves: 2, part: body, wall: w}}
-      - {building: building:np_tavern, at: [84, 80], facing: e, parts: [{id: body, at: [64, 64], size: [1408, 1408], signs: [{wall: e, bay: 0, texture: sgtvrn, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvtdoorw, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, trim: xvbeam, wall: xvtwall, window: xvtwin}, walls: {e: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [door, 256], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, upper_walls: {e: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1664, textures: {door: t09a03a, gable: t09a01, post_left: t09a06, post_right: t09a07, ridge: t06a10, roof: xlslate, trim: t09b11b, wall: t09a01, window: t09a04b}, house: 4755, title: The Warm Barrel, kit: grey, door: {leaves: 2, part: body, wall: e}}
-      - {building: building:np_temple, at: [89, 82], facing: n, parts: [{id: body, at: [64, 64], size: [1920, 1408], textures: {band: t09b11b, door: xvtdoorw, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 512, walls: {n: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [door, 256], [wall, 64], [window, 128], [wall, 128], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, band: 32, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 40, eaves: 48, door_height: 288}], floor: 1664, textures: {door: t09a03a, gable: t09a01, post_left: t09a06, post_right: t09a07, ridge: t06a10, roof: xlslate, trim: t09b11b, wall: t09a01, window: t09a04b}, house: 4752, title: Temple of the Dead, kit: grey, door: {arch: round, leaves: 2, part: body, wall: n}}
+      - {building: building:np_guild, at: [84, 76], facing: e, parts: [{id: body, at: [64, 64], size: [1408, 1408], signs: [{wall: e, bay: 0, texture: sgdark, size: [64, 64], bottom: 192, out: 48, hang: true}], textures: {band: t09b11b, door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 512, walls: {e: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [door, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, band: 32, upper_walls: {e: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 40, eaves: 48}], floor: 1664, textures: {door: t09a03a, gable: t09a01, post_left: t09a06, post_right: t09a07, ridge: t06a10, roof: xlslate, trim: t09b11b, wall: t09a01, window: t09a04b}, house: 4751, title: Necropolis Guild, kit: grey, door: {part: body, wall: e}}
+      - {building: building:np_market, at: [96, 76], facing: w, parts: [{id: body, at: [64, 64], size: [896, 1408], signs: [{wall: w, bay: 0, texture: sgmagic, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, trim: xvbeam, wall: xvtwall, window: xvtwin}, walls: {w: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [door, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, upper_walls: {w: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1664, textures: {door: t09a03a, gable: t09a01, post_left: t09a06, post_right: t09a07, ridge: t06a10, roof: xlslate, trim: t09b11b, wall: t09a01, window: t09a04b}, house: 4753, title: The Grave Market, kit: grey, door: {part: body, wall: w}}
+      - {building: building:np_embalmer, at: [96, 80], facing: w, parts: [{id: body, at: [64, 64], size: [896, 896], signs: [{wall: w, bay: 0, texture: sgalch, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, trim: xvbeam, wall: xvtwall, window: xvtwin}, walls: {w: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [door, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, upper_walls: {w: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1664, textures: {door: t09a03a, gable: t09a01, post_left: t09a06, post_right: t09a07, ridge: t06a10, roof: xlslate, trim: t09b11b, wall: t09a01, window: t09a04b}, house: 4754, title: The Embalmer, kit: grey, door: {part: body, wall: w}}
+      - {building: building:np_tavern, at: [84, 80], facing: e, parts: [{id: body, at: [64, 64], size: [1408, 1408], signs: [{wall: e, bay: 0, texture: sgtvrn, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, trim: xvbeam, wall: xvtwall, window: xvtwin}, walls: {e: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [door, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, upper_walls: {e: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1664, textures: {door: t09a03a, gable: t09a01, post_left: t09a06, post_right: t09a07, ridge: t06a10, roof: xlslate, trim: t09b11b, wall: t09a01, window: t09a04b}, house: 4755, title: The Warm Barrel, kit: grey, door: {part: body, wall: e}}
+      - {building: building:np_temple, at: [89, 82], facing: n, parts: [{id: body, at: [64, 64], size: [1920, 1408], textures: {band: t09b11b, door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 512, walls: {n: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [door, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, band: 32, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 40, eaves: 48}], floor: 1664, textures: {door: t09a03a, gable: t09a01, post_left: t09a06, post_right: t09a07, ridge: t06a10, roof: xlslate, trim: t09b11b, wall: t09a01, window: t09a04b}, house: 4752, title: Temple of the Dead, kit: grey, door: {part: body, wall: n}}
       - {building: building:np_houses, index: 1, at: [94, 83], facing: w, parts: [{id: body, at: [96, 96], size: [1344, 1344], textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 512, windows: none, roof: flat}, {id: cap, at: [160, 160], size: [1216, 1216], bottom: 384, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, trim: xvbeam, wall: xvtwall, window: xvtwall}, wall_height: 96, windows: none, roof: flat}], floor: 1664, textures: {door: t09a03c, gable: twb2, post_left: twb2, post_right: twb2, ridge: twb1, roof: twb1, trim: twb1, wall: twb2, window: twb2}, house: 4757, title: The Necromancers' House, kit: grey, door: {part: body, wall: w}}
       - {building: building:np_houses, index: 2, at: [90, 87], facing: n, parts: [{id: body, at: [96, 96], size: [1344, 832], textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 512, windows: none, roof: flat}, {id: cap, at: [160, 160], size: [1216, 704], bottom: 384, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, trim: xvbeam, wall: xvtwall, window: xvtwall}, wall_height: 96, windows: none, roof: flat}], floor: 1664, textures: {door: t09a03c, gable: twb2, post_left: twb2, post_right: twb2, ridge: twb1, roof: twb1, trim: twb1, wall: twb2, window: twb2}, house: 4758, title: Count Velkor's Crypt, kit: grey, door: {part: body, wall: n}}
       - {building: building:np_houses, index: 3, at: [84, 87], facing: n, parts: [{id: body, at: [96, 96], size: [832, 832], textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, trim: xvbeam, wall: xvtwall, window: xvtwin}, wall_height: 512, windows: none, roof: flat}, {id: cap, at: [160, 160], size: [704, 704], bottom: 384, textures: {door: xvtdoor, gable: xvtwall, post_left: xvtwall, post_right: xvtwall, ridge: xvridge, trim: xvbeam, wall: xvtwall, window: xvtwall}, wall_height: 96, windows: none, roof: flat}], floor: 1664, textures: {door: t09a03c, gable: twb2, post_left: twb2, post_right: twb2, ridge: twb1, roof: twb1, trim: twb1, wall: twb2, window: twb2}, house: 4759, title: The Quiet Tomb, kit: grey, door: {part: body, wall: n}}
@@ -637,12 +633,12 @@ scatter:
     count: 40
     clusters: 10
     steep: true
-    polygon: [[25, 63], [36, 63], [40, 59], [46, 63], [52, 66], [56, 74], [59, 80], [55, 88], [44, 89], [25, 89]]
+    polygon: [[25, 63], [36, 63], [40, 59], [46, 63], [52, 66], [56, 74], [59, 80], [55, 88], [44, 89], [38.5, 89], [38.5, 83.5], [30.5, 83.5], [30.5, 89], [25, 89]]
   - id: scatter:stones_cinder
     decoration: rock16
     count: 20
     clusters: 6
-    polygon: [[25, 63], [36, 63], [40, 59], [46, 63], [52, 66], [56, 74], [59, 80], [55, 88], [44, 89], [25, 89]]
+    polygon: [[25, 63], [36, 63], [40, 59], [46, 63], [52, 66], [56, 74], [59, 80], [55, 88], [44, 89], [38.5, 89], [38.5, 83.5], [30.5, 83.5], [30.5, 89], [25, 89]]
   - id: scatter:rocks_field
     decoration: 6rock07
     count: 50
@@ -696,7 +692,7 @@ scatter:
     decoration: swptree4
     count: 10
     clusters: 3
-    polygon: [[25, 63], [36, 63], [40, 59], [46, 63], [52, 66], [56, 74], [59, 80], [55, 88], [44, 89], [25, 89]]
+    polygon: [[25, 63], [36, 63], [40, 59], [46, 63], [52, 66], [56, 74], [59, 80], [55, 88], [44, 89], [38.5, 89], [38.5, 83.5], [30.5, 83.5], [30.5, 89], [25, 89]]
   - id: scatter:dead_trees_flats
     decoration: swptree4
     count: 6
@@ -808,6 +804,7 @@ structures:
       - {id: storey_7, at: [64, 64], size: [768, 768], bottom: 1536, wall_height: 256, walls: {e: [wall, wall, window, wall, wall, wall], n: [wall, wall, window, wall, wall, wall], s: [wall, wall, window, wall, wall, wall], w: [wall, wall, window, wall, wall, wall]}, roof: none}
       - {id: crown, at: [64, 64], size: [768, 768], bottom: 1792, textures: {roof: gn_mtl03, wall: xahull}, wall_height: 256, windows: none, roof: flat}
     floor: 2304
+    foundation: 512
     door: none
     title: Castle Alamar
   - id: thing:alamar_ruin_tower_ne
@@ -819,6 +816,7 @@ structures:
     parts:
       - {id: stub, at: [64, 64], size: [768, 768], wall_height: 768, windows: none, roof: none}
     floor: 2304
+    foundation: 512
     door: none
     title: Castle Alamar
     hidden: true
@@ -1482,7 +1480,7 @@ structures:
     decoration: 7dec20
     title: The archers' standard
     effects:
-      - lua: "if continueStep == 2 then XeenQuests.hook(\"d6.archers_camp\") return end if continueStep ~= nil then return end if Xeen.isSet(\"d6.archers_burned\") then XeenQuests.hook(\"d6.archers_camp\") return end evt.AskQuestion(eventId, 1, 0, 2, \"You have discovered a barbarian camp. Destroy? (Yes/No)\", {\"Yes\", \"Y\"})"
+      - lua: "XeenQuests.hook(\"d6.archers_camp\") HideThing(\"thing:archer_tent_1\") HideThing(\"thing:archer_tent_2\") HideThing(\"thing:archer_tent_3\")"
   - id: thing:dd10c_adit
     kind: cave_mouth
     at: [46, 97]
@@ -1511,9 +1509,9 @@ structures:
     at: [43.5, 97]
     turn: 180
     height: 256
-    width: 192
-    depth: 128
-    textures: {door: 7trimda, wall: vlcwl1lg}
+    width: 128
+    depth: 448
+    textures: {door: hhm1d, wall: vlcwl1lg}
     title: A boarded mine
     effects:
       - text: "Boarded up, and nailed twice."
@@ -1522,9 +1520,9 @@ structures:
     at: [48.5, 97]
     turn: 180
     height: 256
-    width: 192
-    depth: 128
-    textures: {door: 7trimda, wall: vlcwl1lg}
+    width: 128
+    depth: 448
+    textures: {door: hhm1d, wall: vlcwl1lg}
     title: A boarded mine
     effects:
       - text: "Boarded up, and nailed twice."
@@ -1932,6 +1930,7 @@ structures:
     kind: decoration
     at: [45.5, 24.02]
     turn: 0
+    raise: -8
     decoration: xeen_hullfbn
     notes: "U-12 (rim agent, 2026-11-23): the world's hull under the rim (common/rim.py)."
   - id: thing:hull_041
@@ -1952,6 +1951,7 @@ structures:
     kind: decoration
     at: [42.5, 24.02]
     turn: 0
+    raise: -8
     decoration: xeen_hullfbn
     notes: "U-12 (rim agent, 2026-11-23): the world's hull under the rim (common/rim.py)."
   - id: thing:hull_044
@@ -2036,6 +2036,7 @@ structures:
     kind: decoration
     at: [24.02, 49.5]
     turn: -90
+    raise: -8
     decoration: xeen_hullfbn
     notes: "U-12 (rim agent, 2026-11-23): the world's hull under the rim (common/rim.py)."
   - id: thing:hull_058
@@ -2056,6 +2057,7 @@ structures:
     kind: decoration
     at: [24.02, 52.5]
     turn: -90
+    raise: -8
     decoration: xeen_hullfbn
     notes: "U-12 (rim agent, 2026-11-23): the world's hull under the rim (common/rim.py)."
   - id: thing:hull_061
@@ -2420,6 +2422,11 @@ events:
     effects:
       - lua: "evt.SetMapVar(\"AmbientSound1\", 2)"
     notes: "AU: sound:alamar_hum off after m33.done (its map variable AmbientSound<key>, D1's pattern)."
+  - id: evt:archers_burned
+    trigger: load
+    condition: {qbit: archers_burned}
+    lua: "HideThing(\"thing:archer_tent_1\") HideThing(\"thing:archer_tent_2\") HideThing(\"thing:archer_tent_3\")"
+    notes: "F82 (2026-11-27): the archers' camp burned (d6.archers_camp, 116200): its three tents stay gone."
   - id: evt:crust
     trigger: load
     condition: {qbit: lava_cooled}

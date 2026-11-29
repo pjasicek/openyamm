@@ -378,3 +378,5 @@ output/studio_cal/a8_s29/shots/dd14_chests.jpg (all four on the floor; the ciste
 
 - `check_identity.py` measures 43 % in 7d32: the assigned 7d32 with 7d13's crypts make 60 % together; the halls' grey
   block (`wall`, 23 %) is the 27th session's castle look. Recorded as an exception in the tool (`EXCEPTIONS`).
+
+- F83 (2026-11-27, check_stairs, sub-agent `xeen-fb6-dungeon2-a`, `geo.py`): the back stair's foot at x -4096 and the dungeon stair's at y 3712, 256 of floor before each (were 128); the grand stair is solid (no `open_below`: the closed tunnel under it). Heads and rises unchanged.

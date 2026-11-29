@@ -29,7 +29,10 @@ steps:
   - assert: {party_position: {x: 7168, y: 12480, radius: 96}}
   - execute_event: {id: 44}
   - advance_runtime: {seconds: 0.5, present_dialogs: true}
-  - play_lua: {source: "log('hatch: ' .. status()); close(); wait(0.3)"}
+  # The hatch moves with D6's entrance window (trans 5057, a leave window since D6's rebuild): answer it.
+  - play_lua: {source: "log('hatch: ' .. status())"}
+  - assert: {dialog: {active: true, action_label_present: "OK"}}
+  - select_topic: {match_label: "OK"}
   - advance_runtime: {seconds: 1.5, follow_map_move: true}
   - assert: {map: xeen_dd22.blv}
   - advance_runtime: {seconds: 1}

@@ -348,3 +348,12 @@ with its bake 15:35 (`--sources output/studio_cal/x4/present/srcroot`); minimap 
 - Tests: walk, daily, hostility from the root twice and from assets_dev pass.
 - Captures `output/xeen_rimmap_a/x4/cap_after/` (rim low/along/high/mid day and night, the falls, the stair, the
   hull from the void day/night, the reachable rim at (46, 30), the far void); before `output/xeen_rim/before/x4/`.
+
+## D-211: the kit windows one per bay (agent xeen-fb7-outdoor2, 2026-11-27; run files output/xeen_fb/p9_outdoor2/x4/)
+
+- `common/classic_kit.py` `_over_door`: 3 walls over a ground-storey single door with a kit window beside it now show
+  the plain wall (`upper_walls`). The Chapel of the Crown's nave (places.py `_chapel`) says `windows: alternate`.
+  Rebuilt once (two builds identical), installed with its bake 10:59:27. Stage: `oymap audit` textures errors 6 -> 0 (0
+  errors in all, warnings unchanged), door, fit, faces, reach, props 0; playtest, daily, hostility and the extras
+  x4_hull_edge, x4_burlock_gates, x4_castle_ramp pass; second regen identical. The sketch changed only by those
+  `upper_walls` rows and `windows` values (`output/xeen_fb/p9_outdoor2/tools/sketch_only_windows.py`).

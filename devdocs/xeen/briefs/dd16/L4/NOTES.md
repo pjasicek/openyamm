@@ -126,3 +126,7 @@ None (Corak's talk and his index are merge point 22's `npc` and `ActorIndex`).
 - `ladder:hatch` moved from y -72 to -90: it now stands 10 inside `open:gun_hatch`'s north edge (hole y -208 to -80;
   the crawlway's north wall at -64), so the rails no longer pass through the floor's rim (merge point 30's ladder-hole
   warning, build warnings 0). The exit point (1024, 16) is unchanged; the ladder loop passes.
+
+## Rebuild for the studio's door leaves (2026-11-27, agent:xeen-fb6-dungeon2)
+
+Two rooms in one plane (F83, faces 11 -> 0): the service crawlway's ceiling at `CRAWL_CEILING` (MID - 32) under the gun deck's floor, its lamps 32 lower, the floor hatch a 32-deep shaft. Door picture a2c classed `door: tile` in `engine/models/texture_classes.yml` (it tiles across the 256 folding doors; the audit's doors.tiled had refused it as `single`). The three yes-only questions are Yes/No buttons (studio item 5). Rebuilt with oymap 02:38:41 (door leaves 2 inside their frames), every playtest passing, audit 0 errors, installed, baked, MAW reserve.

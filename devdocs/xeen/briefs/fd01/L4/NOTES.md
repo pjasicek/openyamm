@@ -296,3 +296,11 @@ Rebuilt on oymap merge point 42 (2026-11-22 ~02:30): the generator (gen.py L4 + 
 and the build equals the installed map (its four chests already a set kind, not MM6's ch1; no raised fitted top),
 nothing to install; audit 0/0, check_exits 0, check_drops 1 (the stasis vault, by design, see Drop pockets). Chest
 pictures: output/studio_cal/a8_s29/shots/fd01_chests.jpg (all four on the floor against a wall).
+
+- F83 (2026-11-27, check_stairs, sub-agent `xeen-fb6-dungeon2-a`, `geo.py`): the ruin stair is solid (no `open_below`: the closed tunnel under it) and 544 wide (was 384), its cheeks 32 off the north and south walls (were lanes 112 wide); foot, head, rise and the arrival unchanged.
+- Stasis field (2026-11-27, `xeen-fb7-dungeon-a`, `dress.py` `movers()` `mover:field`): the four cut-out sheets
+  (xafield) lay on the dais and the east and west sheets' ends on the north and south sheets, flickering through the
+  field (`check_faces.py` `faces.back_to_back`, 8 findings). The sheets stand 2 over the dais (bottom 2, height 222;
+  the sink unchanged) and the east and west ones are 300 long, 2 short of the long sheets. Findings 8 -> 0; audit 0/0,
+  drops as before (the stasis vault), monster fit 0, playtests 8 of 8; installed, baked. Pictures
+  `output/xeen_fb/p7_fb7_dungeon/a/fd01/before|after/`.

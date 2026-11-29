@@ -236,3 +236,12 @@ first; snapshot `output/studio_cal/a8_s28/before/dd12/`).
 - The aviary's eight cages were wall panels in `xwcage` (a cutout): the Darkside sky showed through the bars. Each is
   now a thin clicked block (`platform:cageN`, the bird's event) 4 off the wall over a black hole panel (`7solid01`)
   (`tools/xeen/check_cutout_backing.py`). Playtests 3/3, installed and baked.
+
+## F83 (2026-11-27, agent:xeen-fb6-dungeon)
+
+- Pins p4/p5 ("z-fighting", ivy and rock on one wall): the Fifth gate hall's east wall and the Soul Maze S's west wall
+  lay in one plane (x -864) with nothing between, back to back. `gate_hall5` ends at x -896 now (a 32 wall).
+- Pin p3 (the statues look at the wall): Alamar's four statues `facing: 180` (new `tools/xeen/check_deco_facing.py`).
+- Pin p1 (the lift gate over its sill) and the cells' bars, the gates' meeting leaves: door leaves whose underside or
+  ends lie on the sill, the floor or the other leaf, seen through the bars: the studio's door builder (REQUEST of
+  PLAYER_FEEDBACK_20261127.md). `check_faces.py` 11 -> 7, all door leaves. Playtests 3/3, installed, baked.

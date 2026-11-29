@@ -327,3 +327,13 @@ per face, and the leaves' and the target's ends are laid at their size.
   plaza's middle until every piece is 48 inside the plaza (704, 496, 800; the Accuracy booth fits).
 - D-181: the six offering statues are `7dec55` (a dry statue), not MM6's basin-less fountain `sta1a`
   (`gen_objects.py`; `tools/xeen/check_fountains.py`).
+
+## Back-to-back faces (agent xeen-fb7-dungeon-b, 2026-11-27)
+
+- `tools/xeen/check_faces.py` `faces.back_to_back` 5 -> 1: the Well of Fantastic Skill's water (`dragon_court()`)
+  reaches 4 into the curb on every side (its sides lay on the curb's inner faces), its bottom 2 over the curb's.
+- Kept, hidden: the gate's lintel fills the recess in `platform:castle_walls` (`castle()`), its ends and back on the
+  recess's sides (faces 2708/2725 at x 384, 1,408..4,096); both faces point into the other solid. Reaching the lintel
+  into the walls would put its top in the walls' top plane (or open a slit under the frieze), so it stays.
+- Audit 0 errors (the 5 warnings are the installed map's: path markers, the Eye's question); 8 of 8 playtests;
+  installed (no bake profile). Captures `output/xeen_fb/p7_fb7_dungeon/b/x9/before|after/`.

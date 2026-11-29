@@ -85,3 +85,13 @@ The plates' `top_surface` is `{texture: xperubble, size: [128, 128], fit: true}`
 `fit` lays it once over the 192 plate, and since merge point 42 once over its underside too). Rebuilt and installed
 ~02:00 through the stage (all stage tests pass); the 18 `textures.feature_repeated` errors are gone: the assets_dev
 audit is 0 errors, 0 warnings. MAW reserve rewritten, `xeen_balance.py --check` passes.
+
+## Back-to-back faces (agent xeen-fb7-dungeon-b, 2026-11-27)
+
+- `tools/xeen/check_faces.py` `faces.back_to_back` 6 -> 5: the last block's cut (`quarry()`) stands SINK (4) into the
+  quarry's top (its bottom lay on it).
+- Kept, hidden: the 5 left are the Root Stair's step joints (`stair()`: blocks from the scree side by side, faces
+  910/917, 915/922, 925/932, 940/947, 950/957). Both faces lie between two solid steps and point into each other; the
+  probe sees an open side only through the blocks' missing bottoms. Overlapping the steps would put their ends in one
+  plane (`faces.coplanar`, as on P4).
+- Audit 0, 7 of 7 playtests; installed (no bake profile). Captures `output/xeen_fb/p7_fb7_dungeon/b/p3/before|after/`.

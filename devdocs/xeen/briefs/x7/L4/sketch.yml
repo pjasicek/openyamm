@@ -1894,7 +1894,7 @@ areas:
     index: 2
     count: 1
     slot: 1
-    circle: {at: [82, 112], r: 1}
+    circle: {at: [99, 106], r: 1}
     notes: walkable ground
   - id: pop:east_range
     index: 1
@@ -2252,7 +2252,7 @@ structures:
     once: true
   - id: thing:sable_pot
     kind: decoration
-    at: [76.22, 89.6]
+    at: [76.42, 89.72]
     decoration: 7dec03
   - id: thing:sable_bones
     kind: decoration

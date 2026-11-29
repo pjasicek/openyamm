@@ -649,3 +649,13 @@ Scripts and logs `output/xeen_rimmap_a/` (`build.sh x2`, `install.sh x2`, `tests
   middle on all four sides at 17 degrees down; the interact key there puts the wand on the cursor. Audit, faces and
   props-support findings unchanged against the installed map. Built and checked in a private root only: the install
   and bake go with D-170's rebuild of X2 (the generator carries both).
+
+## D-211: the kit windows one per bay (agent xeen-fb7-outdoor2, 2026-11-27; run files output/xeen_fb/p9_outdoor2/x2/)
+
+- `common/classic_kit.py` `_over_door`: 10 walls over a ground-storey single door with a kit window beside it now show
+  the plain wall (`upper_walls`). Tito's Chapel (the `chapel` plot kind's nave) and Darzog's tower `top` say `windows:
+  alternate` (gen.py). Rebuilt once (two builds identical), installed with its bake 10:52:47. Stage: `oymap audit`
+  textures errors 17 -> 0 (0 errors in all, warnings unchanged), door, fit, faces, reach, props 0; playtest,
+  danulf_ring, lake_dragons, lake_dragons_leash, hostility and the extras q-c17, x2_fall_damage pass; second regen
+  identical. The sketch changed only by those `upper_walls` rows and `windows` values
+  (`output/xeen_fb/p9_outdoor2/tools/sketch_only_windows.py`).

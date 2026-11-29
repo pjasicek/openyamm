@@ -107,18 +107,14 @@ heights:
       drop: 320
       down: right
       notes: "A shelf on the Wrath crest's west face (eighth session: the crest broken, D-28)."
-    - line: [[96, 30], [97, 32], [97, 35]]
-      drop: 288
-      down: right
-      notes: A shelf under the crest's middle knob.
     - line: [[91, 35], [93, 36], [95, 38]]
       drop: 256
       down: right
       notes: A shelf on the crest's south face.
-    - line: [[40, 20], [40, 27], [47, 27]]
+    - line: [[41, 20], [41, 26], [47, 26]]
       drop: 224
       down: right
-      notes: "The wizard quarter's step (west then south face, the low side outside); its retaining wall stands in front of it."
+      notes: "The wizard quarter's step (west then south face, the low side outside); its retaining wall stands in front of it, the step under the paved walk behind the wall (F79/F80)."
   terraces:
     - polygon: [[78, 73], [84, 73], [84, 79], [78, 79]]
       height: 960
@@ -142,7 +138,7 @@ heights:
       height: 1504
       slope: 0
       notes: "Sandcaster's terrace, 200 over the caravan valley; the city wall stands on its edge."
-    - polygon: [[40, 20], [47, 20], [47, 27], [40, 27]]
+    - polygon: [[41, 20], [47, 20], [47, 26], [41, 26]]
       height: 1728
       slope: 0
       notes: "The wizard quarter (D-28): a walled terrace 224 over the city, its retaining wall below."
@@ -179,7 +175,7 @@ heights:
   grid:
     step: 4
     unit: 32
-    rows: [[61, 72, 79, 78, 71, 59, 44, 41, 38, 35, 37, 43, 52, 46, 51, 54, 51, 48, 43, 48, 46, 55, 54, 35, 32, 39, 0, 0, 0, 0, 0, 0], [79, 92, 102, 103, 78, 57, 44, 39, 35, 37, 40, 42, 55, 51, 48, 45, 47, 52, 49, 53, 48, 54, 54, 37, 39, 40, 0, 0, 0, 0, 0, 0], [90, 101, 106, 97, 72, 45, 35, 37, 41, 40, 39, 42, 51, 47, 50, 50, 46, 52, 53, 52, 41, 54, 54, 40, 43, 43, 0, 0, 0, 0, 0, 0], [94, 100, 100, 82, 52, 35, 35, 38, 42, 45, 40, 36, 51, 52, 51, 48, 46, 52, 51, 53, 44, 54, 54, 45, 45, 39, 0, 0, 0, 0, 0, 0], [83, 91, 81, 62, 44, 36, 36, 41, 40, 40, 40, 40, 47, 46, 52, 54, 49, 52, 51, 47, 42, 54, 54, 47, 57, 43, 0, 0, 0, 0, 0, 0], [83, 79, 58, 42, 35, 41, 44, 47, 47, 47, 54, 54, 52, 52, 50, 53, 49, 59, 66, 50, 51, 56, 59, 65, 71, 44, 0, 0, 0, 0, 0, 0], [84, 69, 40, 34, 39, 43, 44, 47, 47, 47, 54, 54, 51, 48, 47, 51, 49, 61, 61, 48, 46, 54, 59, 83, 74, 41, 0, 0, 0, 0, 0, 0], [62, 53, 40, 38, 40, 42, 44, 47, 47, 47, 47, 47, 49, 49, 46, 52, 49, 65, 51, 51, 46, 53, 52, 51, 74, 76, 0, 0, 0, 0, 0, 0], [41, 38, 40, 45, 43, 36, 44, 47, 47, 47, 47, 47, 45, 44, 44, 43, 42, 48, 49, 44, 41, 49, 39, 98, 52, 41, 0, 0, 0, 0, 0, 0], [36, 39, 45, 44, 40, 37, 44, 47, 47, 47, 47, 47, 39, 40, 39, 39, 39, 38, 37, 33, 39, 45, 40, 48, 83, 45, 0, 0, 0, 0, 0, 0], [43, 41, 41, 42, 41, 41, 39, 40, 41, 41, 41, 36, 37, 39, 39, 39, 39, 38, 34, 33, 40, 42, 43, 61, 61, 58, 0, 0, 0, 0, 0, 0], [43, 43, 39, 36, 41, 41, 43, 40, 40, 40, 40, 39, 42, 39, 39, 39, 39, 39, 33, 33, 39, 41, 43, 61, 61, 58, 0, 0, 0, 0, 0, 0], [43, 40, 36, 38, 40, 43, 45, 39, 32, 35, 40, 39, 41, 39, 39, 39, 39, 41, 34, 33, 38, 42, 42, 61, 61, 58, 0, 0, 0, 0, 0, 0], [37, 40, 39, 38, 44, 55, 52, 39, 37, 38, 41, 43, 40, 34, 35, 39, 42, 41, 39, 33, 33, 36, 40, 37, 37, 37, 0, 0, 0, 0, 0, 0], [36, 36, 41, 43, 44, 53, 56, 47, 39, 42, 40, 35, 34, 38, 39, 37, 39, 40, 37, 35, 33, 33, 33, 37, 35, 35, 0, 0, 0, 0, 0, 0], [35, 38, 39, 38, 45, 53, 55, 50, 44, 39, 33, 32, 36, 37, 42, 39, 33, 33, 38, 39, 35, 34, 33, 33, 33, 34, 0, 0, 0, 0, 0, 0], [36, 33, 36, 37, 45, 57, 65, 54, 41, 36, 35, 31, 36, 36, 38, 34, 33, 33, 35, 39, 39, 35, 34, 34, 33, 34, 0, 0, 0, 0, 0, 0], [37, 36, 32, 35, 52, 65, 66, 53, 40, 35, 35, 37, 36, 36, 35, 34, 32, 34, 36, 34, 34, 35, 32, 27, 29, 34, 0, 0, 0, 0, 0, 0], [36, 35, 36, 37, 49, 65, 64, 46, 35, 35, 35, 38, 37, 35, 29, 32, 36, 30, 29, 30, 30, 31, 30, 29, 28, 34, 0, 0, 0, 0, 0, 0], [37, 39, 36, 40, 53, 64, 60, 49, 37, 35, 37, 40, 34, 30, 33, 34, 29, 25, 25, 30, 30, 30, 32, 28, 28, 34, 0, 0, 0, 0, 0, 0], [35, 37, 39, 40, 48, 60, 59, 48, 39, 40, 34, 31, 34, 37, 36, 34, 28, 25, 25, 28, 30, 29, 31, 32, 27, 34, 0, 0, 0, 0, 0, 0], [36, 34, 35, 37, 46, 54, 55, 49, 40, 36, 32, 31, 34, 40, 42, 32, 27, 25, 25, 30, 32, 30, 27, 28, 30, 34, 0, 0, 0, 0, 0, 0], [33, 32, 35, 36, 46, 59, 61, 48, 37, 36, 32, 33, 39, 40, 36, 30, 26, 28, 31, 36, 32, 26, 26, 28, 28, 34, 0, 0, 0, 0, 0, 0], [36, 34, 33, 37, 44, 52, 60, 46, 32, 33, 39, 40, 36, 35, 33, 29, 30, 33, 32, 30, 30, 30, 27, 28, 28, 34, 0, 0, 0, 0, 0, 0], [35, 39, 37, 33, 35, 48, 57, 47, 36, 36, 38, 36, 36, 30, 29, 34, 36, 33, 29, 27, 27, 30, 32, 28, 27, 34, 0, 0, 0, 0, 0, 0], [39, 39, 37, 35, 34, 38, 48, 46, 34, 36, 37, 36, 35, 34, 34, 34, 35, 34, 34, 34, 34, 34, 34, 34, 34, 34, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+    rows: [[61, 72, 79, 78, 71, 59, 44, 41, 38, 35, 37, 43, 52, 46, 51, 54, 51, 48, 43, 48, 46, 55, 54, 35, 32, 39, 0, 0, 0, 0, 0, 0], [79, 92, 102, 103, 78, 57, 44, 39, 35, 37, 40, 42, 55, 51, 48, 45, 47, 52, 49, 53, 48, 54, 54, 37, 39, 40, 0, 0, 0, 0, 0, 0], [90, 101, 106, 97, 72, 45, 35, 37, 41, 40, 39, 42, 51, 47, 50, 50, 46, 52, 53, 52, 41, 54, 54, 40, 43, 43, 0, 0, 0, 0, 0, 0], [94, 100, 100, 82, 52, 35, 35, 38, 42, 45, 40, 36, 51, 52, 51, 48, 46, 52, 51, 53, 44, 54, 54, 45, 45, 39, 0, 0, 0, 0, 0, 0], [83, 91, 81, 62, 44, 36, 36, 41, 40, 40, 40, 40, 47, 46, 52, 54, 49, 52, 51, 47, 42, 54, 54, 47, 57, 43, 0, 0, 0, 0, 0, 0], [83, 79, 58, 42, 35, 41, 44, 47, 47, 47, 54, 54, 52, 52, 50, 53, 49, 59, 66, 50, 51, 56, 59, 65, 71, 44, 0, 0, 0, 0, 0, 0], [84, 69, 40, 34, 39, 43, 44, 47, 47, 47, 47, 47, 51, 48, 47, 51, 49, 61, 61, 48, 46, 54, 59, 83, 74, 41, 0, 0, 0, 0, 0, 0], [62, 53, 40, 38, 40, 42, 44, 47, 47, 47, 47, 47, 49, 49, 46, 52, 49, 65, 51, 51, 46, 53, 52, 51, 74, 76, 0, 0, 0, 0, 0, 0], [41, 38, 40, 45, 43, 36, 44, 47, 47, 47, 47, 47, 45, 44, 44, 43, 42, 48, 49, 44, 41, 49, 39, 98, 52, 41, 0, 0, 0, 0, 0, 0], [36, 39, 45, 44, 40, 37, 44, 47, 47, 47, 47, 47, 39, 40, 39, 39, 39, 38, 37, 33, 39, 45, 40, 48, 83, 45, 0, 0, 0, 0, 0, 0], [43, 41, 41, 42, 41, 41, 39, 40, 41, 41, 41, 36, 37, 39, 39, 39, 39, 38, 34, 33, 40, 42, 43, 61, 61, 58, 0, 0, 0, 0, 0, 0], [43, 43, 39, 36, 41, 41, 43, 40, 40, 40, 40, 39, 42, 39, 39, 39, 39, 39, 33, 33, 39, 41, 43, 61, 61, 58, 0, 0, 0, 0, 0, 0], [43, 40, 36, 38, 40, 43, 45, 39, 32, 35, 40, 39, 41, 39, 39, 39, 39, 41, 34, 33, 38, 42, 42, 61, 61, 58, 0, 0, 0, 0, 0, 0], [37, 40, 39, 38, 44, 55, 52, 39, 37, 38, 41, 43, 40, 34, 35, 39, 42, 41, 39, 33, 33, 36, 40, 37, 37, 37, 0, 0, 0, 0, 0, 0], [36, 36, 41, 43, 44, 53, 56, 47, 39, 42, 40, 35, 34, 38, 39, 37, 39, 40, 37, 35, 33, 33, 33, 37, 35, 35, 0, 0, 0, 0, 0, 0], [35, 38, 39, 38, 45, 53, 55, 50, 44, 39, 33, 32, 36, 37, 42, 39, 33, 33, 38, 39, 35, 34, 33, 33, 33, 34, 0, 0, 0, 0, 0, 0], [36, 33, 36, 37, 45, 57, 65, 54, 41, 36, 35, 31, 36, 36, 38, 34, 33, 33, 35, 39, 39, 35, 34, 34, 33, 34, 0, 0, 0, 0, 0, 0], [37, 36, 32, 35, 52, 65, 66, 53, 40, 35, 35, 37, 36, 36, 35, 34, 32, 34, 36, 34, 34, 35, 32, 27, 29, 34, 0, 0, 0, 0, 0, 0], [36, 35, 36, 37, 49, 65, 64, 46, 35, 35, 35, 38, 37, 35, 29, 32, 36, 30, 29, 30, 30, 31, 30, 29, 28, 34, 0, 0, 0, 0, 0, 0], [37, 39, 36, 40, 53, 64, 60, 49, 37, 35, 37, 40, 34, 30, 33, 34, 29, 25, 25, 30, 30, 30, 32, 28, 28, 34, 0, 0, 0, 0, 0, 0], [35, 37, 39, 40, 48, 60, 59, 48, 39, 40, 34, 31, 34, 37, 36, 34, 28, 25, 25, 28, 30, 29, 31, 32, 27, 34, 0, 0, 0, 0, 0, 0], [36, 34, 35, 37, 46, 54, 55, 49, 40, 36, 32, 31, 34, 40, 42, 32, 27, 25, 25, 30, 32, 30, 27, 28, 30, 34, 0, 0, 0, 0, 0, 0], [33, 32, 35, 36, 46, 59, 61, 48, 37, 36, 32, 33, 39, 40, 36, 30, 26, 28, 31, 36, 32, 26, 26, 28, 28, 34, 0, 0, 0, 0, 0, 0], [36, 34, 33, 37, 44, 52, 60, 46, 32, 33, 39, 40, 36, 35, 33, 29, 30, 33, 32, 30, 30, 30, 27, 28, 28, 34, 0, 0, 0, 0, 0, 0], [35, 39, 37, 33, 35, 48, 57, 47, 36, 36, 38, 36, 36, 30, 29, 34, 36, 33, 29, 27, 27, 30, 32, 28, 27, 34, 0, 0, 0, 0, 0, 0], [39, 39, 37, 35, 34, 38, 48, 46, 34, 36, 37, 36, 35, 34, 34, 34, 35, 34, 34, 34, 34, 34, 34, 34, 34, 34, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
     notes: Written by output/studio_cal/d3/tools/land.py from its height function.
   spires:
     - {at: [93, 26], height: 3264, width: 2, notes: a rock needle on the Wrath crest}
@@ -307,17 +303,17 @@ districts:
   - space: town:sandcaster
     polygon: [[27, 20], [47, 20], [47, 39], [27, 39]]
     plots:
-      - {building: building:sc_lucio_jetty, at: [27.5, 20.5], facing: s, door_to: zone:sc_north_street, parts: [{id: body, at: [48, 48], size: [928, 928], signs: [{wall: s, bay: 0, texture: sgdock, size: [64, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, windows: alternate, roof: flat, parapet: 64}, {id: tier2, at: [112, 64], size: [800, 672], bottom: 448, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, windows: alternate, roof: flat, parapet: 64}, {id: tier3, at: [176, 80], size: [672, 416], bottom: 832, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, windows: alternate, roof: flat, parapet: 64}, {id: tier4, at: [240, 96], size: [544, 208], bottom: 1216, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 256, windows: none, roof: flat}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4649, title: Lucio's Jetty, kit: plaster, door: {part: body, wall: s}, condition: {qbit: lucio_open}, else_effects: [{lua: "evt.SimpleMessage(\"A jetty that ends in thin air. A sign: \\\"Celestial boats. Chosen Ones only.\\\"\")"}]}
-      - {building: building:sc_guild_mind, at: [30, 21], facing: s, door_to: zone:sc_north_street, parts: [{id: body, at: [48, 48], size: [1184, 1120], porches: [{wall: s, depth: 112, height: 256, posts: 32, floor: 16}], signs: [{wall: s, bay: 0, texture: sgmind, size: [64, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, roof: gable, roof_pitch: 36, eaves: 24, verge: 40, ridge_along: ew}], textures: {base: cwb1, door: hcsmdr, gable: hcwall, post_left: hcw1le, post_right: hcw1re, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: hcwall, window: {fit: true, size: [128, 256], texture: hcwindo}}, house: 4608, title: Sandcaster Guild of Mind, kit: plaster, door: {part: body, wall: s}}
-      - {building: building:sc_guild_spirit, at: [33, 21], facing: s, door_to: zone:sc_north_street, parts: [{id: body, at: [48, 48], size: [1184, 1120], porches: [{wall: s, depth: 112, height: 256, posts: 32, floor: 16}], signs: [{wall: s, bay: 0, texture: sgspirit, size: [64, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, roof: gable, roof_pitch: 36, eaves: 24, verge: 40, ridge_along: ew}], textures: {base: cwb1, door: hcsmdr, gable: hcwall, post_left: hcw1le, post_right: hcw1re, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: hcwall, window: {fit: true, size: [128, 256], texture: hcwindo}}, house: 4609, title: Sandcaster Guild of Spirit, kit: plaster, door: {part: body, wall: s}}
-      - {building: building:sc_guild_light, at: [36, 21], facing: s, door_to: zone:sc_north_street, parts: [{id: body, at: [48, 48], size: [928, 1120], porches: [{wall: s, depth: 112, height: 256, posts: 32, floor: 16}], signs: [{wall: s, bay: 0, texture: sglight, size: [64, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, roof: gable, roof_pitch: 36, eaves: 24, verge: 40, ridge_along: ew}], textures: {base: cwb1, door: hcsmdr, gable: hcwall, post_left: hcw1le, post_right: hcw1re, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: hcwall, window: {fit: true, size: [128, 256], texture: hcwindo}}, house: 4610, title: Sandcaster Guild of Light, kit: plaster, door: {part: body, wall: s}}
+      - {building: building:sc_lucio_jetty, at: [27.5, 20.5], facing: s, door_to: zone:sc_north_street, parts: [{id: body, at: [48, 48], size: [928, 928], signs: [{wall: s, bay: 0, texture: sgdock, size: [64, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {s: [post_left, wall, window, wall, window, wall, post_right]}, windows: alternate, roof: flat, parapet: 64}, {id: tier2, at: [112, 64], size: [800, 672], bottom: 448, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, windows: alternate, roof: flat, parapet: 64}, {id: tier3, at: [176, 80], size: [672, 416], bottom: 832, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, windows: alternate, roof: flat, parapet: 64}, {id: tier4, at: [240, 96], size: [544, 208], bottom: 1216, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 256, windows: none, roof: flat}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4649, title: Lucio's Jetty, kit: plaster, door: {part: body, wall: s}, condition: {qbit: lucio_open}, else_effects: [{lua: "evt.SimpleMessage(\"A jetty that ends in thin air. A sign: \\\"Celestial boats. Chosen Ones only.\\\"\")"}]}
+      - {building: building:sc_guild_mind, at: [30, 21], facing: s, door_to: zone:sc_north_street, parts: [{id: body, at: [48, 48], size: [1184, 1120], porches: [{wall: s, depth: 112, height: 256, posts: 32, floor: 16}], signs: [{wall: s, bay: 0, texture: sgmind, size: [64, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, upper_walls: {s: [post_left, window, wall, window, wall, window, wall, window, post_right]}, roof: gable, roof_pitch: 36, eaves: 24, verge: 40, ridge_along: ew}], textures: {base: cwb1, door: hcsmdr, gable: hcwall, post_left: hcw1le, post_right: hcw1re, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: hcwall, window: {fit: true, size: [128, 256], texture: hcwindo}}, house: 4608, title: Sandcaster Guild of Mind, kit: plaster, door: {part: body, wall: s}}
+      - {building: building:sc_guild_spirit, at: [33, 21], facing: s, door_to: zone:sc_north_street, parts: [{id: body, at: [48, 48], size: [1184, 1120], porches: [{wall: s, depth: 112, height: 256, posts: 32, floor: 16}], signs: [{wall: s, bay: 0, texture: sgspirit, size: [64, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, upper_walls: {s: [post_left, window, wall, window, wall, window, wall, window, post_right]}, roof: gable, roof_pitch: 36, eaves: 24, verge: 40, ridge_along: ew}], textures: {base: cwb1, door: hcsmdr, gable: hcwall, post_left: hcw1le, post_right: hcw1re, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: hcwall, window: {fit: true, size: [128, 256], texture: hcwindo}}, house: 4609, title: Sandcaster Guild of Spirit, kit: plaster, door: {part: body, wall: s}}
+      - {building: building:sc_guild_light, at: [36, 21], facing: s, door_to: zone:sc_north_street, parts: [{id: body, at: [48, 48], size: [928, 1120], porches: [{wall: s, depth: 112, height: 256, posts: 32, floor: 16}], signs: [{wall: s, bay: 0, texture: sglight, size: [64, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, upper_walls: {s: [post_left, wall, window, wall, window, wall, post_right]}, roof: gable, roof_pitch: 36, eaves: 24, verge: 40, ridge_along: ew}], textures: {base: cwb1, door: hcsmdr, gable: hcwall, post_left: hcw1le, post_right: hcw1re, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: hcwall, window: {fit: true, size: [128, 256], texture: hcwindo}}, house: 4610, title: Sandcaster Guild of Light, kit: plaster, door: {part: body, wall: s}}
       - {building: building:sc_magic, at: [33, 25], facing: s, door_to: zone:sc_square, parts: [{id: body, at: [64, 64], size: [896, 896], signs: [{wall: s, bay: 0, texture: xsmagic, size: [128, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {e: [t07a01, t07a01, t07a01, t07a01, t07a01, t07a01, t07a01], n: [t07a01, t07a01, t07a01, t07a01, t07a01, t07a01, t07a01], s: [t07a01, t07a01, t07a01, t07a01, t07a01, t07a01, t07a01], w: [t07a01, t07a01, t07a01, t07a01, t07a01, t07a01, t07a01]}, roof: hip, roof_pitch: 26, eaves: 24}], textures: {base: cwb1, door: t07c03b, gable: t07a01, parapet: t07a01, post_left: t07c07, post_right: t07c07, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: t07a01b, window: t07c04c}, house: 4603, title: Aladdin's Lamps, kit: plaster, door: {part: body, wall: s}}
-      - {building: building:sc_alchemist, at: [37.5, 25], facing: s, door_to: zone:sc_square, parts: [{id: body, at: [48, 48], size: [672, 912], signs: [{wall: s, bay: 0, texture: xspotions, size: [128, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4604, title: Vulture Repellant and Other Remedies, kit: plaster, door: {part: body, wall: s}}
+      - {building: building:sc_alchemist, at: [37.5, 25], facing: s, door_to: zone:sc_square, parts: [{id: body, at: [48, 48], size: [672, 912], signs: [{wall: s, bay: 0, texture: xspotions, size: [128, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {s: [post_left, window, wall, window, post_right]}, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4604, title: Vulture Repellant and Other Remedies, kit: plaster, door: {part: body, wall: s}}
       - {building: building:sc_temple, at: [27.5, 25.5], facing: e, door_to: zone:sc_west_lane, parts: [{id: body, at: [64, 64], size: [1408, 1152], signs: [{wall: e, bay: 0, texture: xstemple, size: [128, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, upper_walls: {e: [t07a01, t07a02c, t07a01, t07a02c, t07a01, t07a02c, t07a01, t07a02c, t07a01], n: [t07a01, t07a02c, t07a01, t07a02c, t07a01, t07a02c, t07a01, t07a02c, t07a01, t07a02c, t07a01], s: [t07a01, t07a02c, t07a01, t07a02c, t07a01, t07a02c, t07a01, t07a02c, t07a01, t07a02c, t07a01], w: [t07a01, t07a02c, t07a01, t07a02c, t07a01, t07a02c, t07a01, t07a02c, t07a01]}, roof: flat, parapet: 96}, {id: dome, shape: round, at: [768, 640], radius: 384, sides: 12, bottom: 512, textures: {door: xvsdoor, gable: xvswall, post_left: xvswall, post_right: xvswall, ridge: xvridge, roof: desrf3a, trim: xvbeam, wall: xvswall, window: xvswall}, wall_height: 160, windows: none, roof: cone, roof_pitch: 38}], textures: {base: cwb1, door: t07c03b, gable: t07a01, parapet: t07a01, post_left: t07c07, post_right: t07c07, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: t07a01b, window: t07c04c}, house: 4605, title: Temple of the Desert Sun, kit: plaster, door: {part: body, wall: e}}
-      - {building: building:sc_training, at: [27.5, 29], facing: e, door_to: zone:sc_west_lane, parts: [{id: body, at: [644, 48], size: [844, 1184], signs: [{wall: e, bay: 0, texture: xstraining, size: [128, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, roof: flat, parapet: 64}, {id: wing, at: [49, 640], size: [675, 560], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 256, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4607, title: Barticus' Gym, kit: plaster, door: {part: body, wall: e}}
+      - {building: building:sc_training, at: [27.5, 29], facing: e, door_to: zone:sc_west_lane, parts: [{id: body, at: [644, 48], size: [844, 1184], signs: [{wall: e, bay: 0, texture: xstraining, size: [128, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {e: [post_left, window, wall, window, wall, window, wall, window, post_right]}, roof: flat, parapet: 64}, {id: wing, at: [49, 640], size: [675, 560], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 256, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4607, title: Barticus' Gym, kit: plaster, door: {part: body, wall: e}}
       - {building: building:sc_tavern, at: [33.5, 35], facing: e, door_to: zone:sc_main_street, parts: [{id: body, at: [413, 48], size: [563, 1184], signs: [{wall: e, bay: 0, texture: xstavern, size: [128, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {e: [t07a01, t07a01, t07a01, t07a01, t07a01, t07a01, t07a01, t07a01, t07a01], n: [t07a01, t07a01, t07a01, t07a01], s: [t07a01, t07a01, t07a01, t07a01], w: [t07a01, t07a01, t07a01, t07a01, t07a01, t07a01, t07a01, t07a01, t07a01]}, roof: flat, parapet: 64}, {id: wing, at: [49, 640], size: [444, 560], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 256, upper_walls: {e: [t07a01, t07a01, t07a01, t07a01], n: [t07a01, t07a01, t07a01], s: [t07a01, t07a01, t07a01], w: [t07a01, t07a01, t07a01, t07a01]}, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07c03b, gable: t07a01, parapet: t07a01, post_left: t07c07, post_right: t07c07, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: t07a01b, window: t07c04c}, house: 4606, title: The Thirsty Camel, kit: plaster, door: {part: body, wall: e}}
       - {building: building:sc_weapons, at: [40, 32.5], facing: n, door_to: zone:sc_east_street, parts: [{id: body, at: [48, 64], size: [928, 656], signs: [{wall: n, bay: 0, texture: xsweapons, size: [128, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {e: [t07a01, t07a02c, t07a01, t07a02c, t07a01], n: [t07a01, t07a02c, t07a01, t07a02c, t07a01, t07a02c, t07a01], s: [t07a01, t07a02c, t07a01, t07a02c, t07a01, t07a02c, t07a01], w: [t07a01, t07a02c, t07a01, t07a02c, t07a01]}, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07c03b, gable: t07a01, parapet: t07a01, post_left: t07c07, post_right: t07c07, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: t07a01b, window: t07c04c}, house: 4601, title: Sandsteel Blades, kit: plaster, door: {part: body, wall: n}}
-      - {building: building:sc_armour, at: [42.5, 32.5], facing: n, door_to: zone:sc_east_street, parts: [{id: body, at: [48, 64], size: [928, 656], signs: [{wall: n, bay: 0, texture: xsarmour, size: [128, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4602, title: The Brass Scale, kit: plaster, door: {part: body, wall: n}}
+      - {building: building:sc_armour, at: [42.5, 32.5], facing: n, door_to: zone:sc_east_street, parts: [{id: body, at: [48, 64], size: [928, 656], signs: [{wall: n, bay: 0, texture: xsarmour, size: [128, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {n: [post_left, wall, window, wall, window, wall, post_right]}, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4602, title: The Brass Scale, kit: plaster, door: {part: body, wall: n}}
       - {building: building:sc_houses, index: 1, at: [38.5, 21.5], facing: s, parts: [{id: body, at: [48, 48], size: [416, 656], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {e: [t07a01, t07a02c, t07a01, t07a02c, t07a01], n: [t07a01, t07a02c, t07a01], s: [t07a01, t07a02c, t07a01], w: [t07a01, t07a02c, t07a01, t07a02c, t07a01]}, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07c03b, gable: t07a01, parapet: t07a01, post_left: t07c07, post_right: t07c07, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: t07a01b, window: t07c04c}, house: 4618, title: Astra's House, kit: plaster, door: {part: body, wall: s}}
       - {building: building:sc_houses, index: 2, at: [35.5, 25], facing: s, parts: [{id: body, at: [48, 48], size: [672, 656], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {e: [t07a01, t07a02c, t07a01, t07a02c, t07a01], n: [t07a01, t07a02c, t07a01, t07a02c, t07a01], s: [t07a01, t07a02c, t07a01, t07a02c, t07a01], w: [t07a01, t07a02c, t07a01, t07a02c, t07a01]}, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07c03b, gable: t07a01, parapet: t07a01, post_left: t07c07, post_right: t07c07, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: t07a01b, window: t07c04c}, house: 4619, title: Natasha the Enchantress, kit: plaster, door: {part: body, wall: s}}
       - {building: building:sc_houses, index: 3, at: [32, 27.5], facing: e, parts: [{id: body, at: [48, 48], size: [400, 416], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4620, title: Madame Gloriana's, kit: plaster, door: {part: body, wall: e}}
@@ -327,11 +323,11 @@ districts:
       - {building: building:sc_houses, index: 7, at: [27.5, 34.5], facing: e, parts: [{id: body, at: [48, 48], size: [656, 416], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4624, title: School of Navigation, kit: plaster, door: {part: body, wall: e}}
       - {building: building:sc_houses, index: 8, at: [27.5, 36.5], facing: n, parts: [{id: body, at: [48, 64], size: [672, 656], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {e: [t07a01, t07a01, t07a01, t07a01, t07a01], n: [t07a01, t07a01, t07a01, t07a01, t07a01], s: [t07a01, t07a01, t07a01, t07a01, t07a01], w: [t07a01, t07a01, t07a01, t07a01, t07a01]}, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, parapet: t07a01, post_left: t07b07, post_right: t07b06, ridge: t07a11a, roof: t07b02, trim: t07a11a, wall: t07b01, window: t07b04a}, house: 4625, title: School of Tongues, kit: plaster, door: {part: body, wall: n}}
       - {building: building:sc_houses, index: 9, at: [29.5, 36.5], facing: n, parts: [{id: body, at: [48, 64], size: [416, 400], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {e: [t07a01, t07a01, t07a01], n: [t07a01, t07a01, t07a01], s: [t07a01, t07a01, t07a01], w: [t07a01, t07a01, t07a01]}, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, parapet: t07a01, post_left: t07b07, post_right: t07b06, ridge: t07a11a, roof: t07b02, trim: t07a11a, wall: t07b01, window: t07b04a}, house: 4626, title: The Knife House, kit: plaster, door: {part: body, wall: n}}
-      - {building: building:sc_houses, index: 10, at: [32, 33.5], facing: e, parts: [{id: body, at: [48, 48], size: [400, 672], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4627, title: Saffron House, kit: plaster, door: {part: body, wall: e}}
-      - {building: building:sc_houses, index: 11, at: [31, 37.5], facing: n, parts: [{id: body, at: [48, 64], size: [672, 400], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4628, title: The Archer's House, kit: plaster, door: {part: body, wall: n}}
+      - {building: building:sc_houses, index: 10, at: [32, 33.5], facing: e, parts: [{id: body, at: [48, 48], size: [400, 672], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {e: [post_left, window, wall, window, post_right]}, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4627, title: Saffron House, kit: plaster, door: {part: body, wall: e}}
+      - {building: building:sc_houses, index: 11, at: [31, 37.5], facing: n, parts: [{id: body, at: [48, 64], size: [672, 400], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {n: [post_left, window, wall, window, post_right]}, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4628, title: The Archer's House, kit: plaster, door: {part: body, wall: n}}
       - {building: building:sc_houses, index: 12, at: [45, 32.5], facing: n, parts: [{id: body, at: [48, 64], size: [416, 400], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {e: [t07a01, t07a01, t07a01], n: [t07a01, t07a01, t07a01], s: [t07a01, t07a01, t07a01], w: [t07a01, t07a01, t07a01]}, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, parapet: t07a01, post_left: t07b07, post_right: t07b06, ridge: t07a11a, roof: t07b02, trim: t07a11a, wall: t07b01, window: t07b04a}, house: 4629, title: Dune House, kit: plaster, door: {part: body, wall: n}}
       - {building: building:sc_houses, index: 13, at: [38, 34], facing: w, parts: [{id: body, at: [64, 48], size: [656, 416], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4630, title: The Dyer's, kit: plaster, door: {part: body, wall: w}}
-      - {building: building:sc_houses, index: 14, at: [38, 36], facing: w, parts: [{id: body, at: [64, 64], size: [640, 640], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, roof: hip, roof_pitch: 26, eaves: 24}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4631, title: Glassblower's House, kit: plaster, door: {part: body, wall: w}}
+      - {building: building:sc_houses, index: 14, at: [38, 36], facing: w, parts: [{id: body, at: [64, 64], size: [640, 640], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {w: [post_left, window, wall, window, post_right]}, roof: hip, roof_pitch: 26, eaves: 24}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4631, title: Glassblower's House, kit: plaster, door: {part: body, wall: w}}
       - {building: building:sc_houses, index: 15, at: [40.5, 35], facing: n, parts: [{id: body, at: [48, 64], size: [672, 400], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {e: [t07a01, t07a01, t07a01], n: [t07a01, t07a01, t07a01, t07a01, t07a01], s: [t07a01, t07a01, t07a01, t07a01, t07a01], w: [t07a01, t07a01, t07a01]}, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, parapet: t07a01, post_left: t07b07, post_right: t07b06, ridge: t07a11a, roof: t07b02, trim: t07a11a, wall: t07b01, window: t07b04a}, house: 4632, title: The Water Seller's, kit: plaster, door: {part: body, wall: n}}
       - {building: building:sc_houses, index: 16, at: [43, 35], facing: n, parts: [{id: body, at: [48, 64], size: [416, 400], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {e: [t07a01, t07a01, t07a01], n: [t07a01, t07a01, t07a01], s: [t07a01, t07a01, t07a01], w: [t07a01, t07a01, t07a01]}, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, parapet: t07a01, post_left: t07b07, post_right: t07b06, ridge: t07a11a, roof: t07b02, trim: t07a11a, wall: t07b01, window: t07b04a}, house: 4633, title: Camel House, kit: plaster, door: {part: body, wall: n}}
       - {building: building:sc_houses, index: 17, at: [45, 35], facing: w, parts: [{id: body, at: [64, 48], size: [656, 416], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4634, title: Scribe's House, kit: plaster, door: {part: body, wall: w}}
@@ -340,16 +336,16 @@ districts:
       - {building: building:sc_houses, index: 20, at: [40, 28.5], facing: s, parts: [{id: body, at: [48, 48], size: [672, 400], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {e: [t07a01, t07a01, t07a01], n: [t07a01, t07a01, t07a01, t07a01, t07a01], s: [t07a01, t07a01, t07a01, t07a01, t07a01], w: [t07a01, t07a01, t07a01]}, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07c03b, gable: t07a01, parapet: t07a01, post_left: t07c07, post_right: t07c07, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: t07a01b, window: t07c04c}, house: 4637, title: Courtyard House, kit: plaster, door: {part: body, wall: s}}
       - {building: building:sc_houses, index: 21, at: [43.5, 28.5], facing: s, parts: [{id: body, at: [48, 48], size: [416, 400], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4638, title: Sandal Maker's, kit: plaster, door: {part: body, wall: s}}
       - {building: building:sc_houses, index: 22, at: [45.5, 28.5], facing: s, parts: [{id: body, at: [48, 48], size: [416, 400], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4639, title: Date Palm House, kit: plaster, door: {part: body, wall: s}}
-      - {building: building:sc_houses, index: 23, at: [30.5, 24.5], facing: n, parts: [{id: body, at: [48, 64], size: [672, 400], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4640, title: Well House, kit: plaster, door: {part: body, wall: n}}
+      - {building: building:sc_houses, index: 23, at: [30.5, 24.5], facing: n, parts: [{id: body, at: [48, 64], size: [672, 400], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {n: [post_left, window, wall, window, post_right]}, roof: flat, parapet: 64}], textures: {base: cwb1, door: t07a03a, gable: t07a01, post_left: t07a10a, post_right: t07a10a, ridge: t07a11b, roof: t07a05, trim: t07a11a, wall: t07a01, window: t07a02c}, house: 4640, title: Well House, kit: plaster, door: {part: body, wall: n}}
     notes: "A4's d3.yml: 11 services, Lucio's Jetty (4649) on the Sky Stair, the mirror (4612, a thing on the square) and 23 homes inside a sandstone wall on a terrace 300 over the valley (20 x 19 cells); the caravan yard (stables 4611) outside the south gate. Two gates (south to the caravan road, east to the Crossroads), each with the pass check."
   - space: zone:wizard_quarter
     polygon: [[40, 20], [47, 20], [47, 27], [40, 27]]
     plots:
-      - {building: building:wq_guild_dark, at: [40.5, 20.5], facing: e, parts: [{id: body, at: [48, 48], size: [864, 928], porches: [{wall: e, depth: 112, height: 256, posts: 32, floor: 16}], signs: [{wall: e, bay: 0, texture: sgdark, size: [64, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, roof: gable, roof_pitch: 36, eaves: 24, verge: 40, ridge_along: ns}], textures: {base: cwb1, door: hcsmdr, gable: hcwall, post_left: hcw1le, post_right: hcw1re, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: hcwall, window: {fit: true, size: [128, 256], texture: hcwindo}}, house: 4613, title: The Guild of Night, kit: plaster, door: {part: body, wall: e}, condition: {qbit: quarter_open}, else_effects: [{lua: "evt.SimpleMessage(\"Sealed with a wizard's lock. A voice from inside: The quarter is closed to the insensitive.\")"}]}
-      - {building: building:wq_magic, at: [44.5, 20.5], facing: s, parts: [{id: body, at: [48, 48], size: [928, 608], porches: [{wall: s, depth: 112, height: 256, posts: 32, floor: 16}], signs: [{wall: s, bay: 0, texture: xsmagic, size: [128, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, roof: gable, roof_pitch: 36, eaves: 24, verge: 40, ridge_along: ew}], textures: {base: cwb1, door: hcsmdr, gable: hcwall, post_left: hcw1le, post_right: hcw1re, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: hcwall, window: {fit: true, size: [128, 256], texture: hcwindo}}, house: 4614, title: Esoterica, kit: plaster, door: {part: body, wall: s}, condition: {qbit: quarter_open}, else_effects: [{lua: "evt.SimpleMessage(\"Sealed with a wizard's lock. A voice from inside: The quarter is closed to the insensitive.\")"}]}
-      - {building: building:wq_houses, index: 1, at: [40.5, 25], facing: s, turn: -90, parts: [{id: body, shape: round, at: [384, 384], radius: 307, sides: 10, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, windows: alternate, roof: cone, roof_pitch: 48}], textures: {base: cwb1, door: hcsmdr, gable: hcwall, post_left: hcw1le, post_right: hcw1re, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: hcwall, window: {fit: true, size: [128, 256], texture: hcwindo}}, house: 4615, title: The Mindwright's Tower, kit: plaster, door: {part: body}, condition: {qbit: quarter_open}, else_effects: [{lua: "evt.SimpleMessage(\"Sealed with a wizard's lock. The wizards are sensitive to insults; best not to knock twice.\")"}]}
-      - {building: building:wq_houses, index: 2, at: [43, 25], facing: s, turn: 180, parts: [{id: body, shape: round, at: [384, 384], radius: 307, sides: 10, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, windows: alternate, roof: cone, roof_pitch: 48}], textures: {base: cwb1, door: hcsmdr, gable: hcwall, post_left: hcw1le, post_right: hcw1re, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: hcwall, window: {fit: true, size: [128, 256], texture: hcwindo}}, house: 4616, title: The Appraiser's Tower, kit: plaster, door: {part: body}, condition: {qbit: quarter_open}, else_effects: [{lua: "evt.SimpleMessage(\"Sealed with a wizard's lock. The wizards are sensitive to insults; best not to knock twice.\")"}]}
-      - {building: building:wq_houses, index: 3, at: [45, 23.5], facing: s, turn: 90, parts: [{id: body, shape: round, at: [384, 384], radius: 307, sides: 10, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, windows: alternate, roof: cone, roof_pitch: 48}], textures: {base: cwb1, door: hcsmdr, gable: hcwall, post_left: hcw1le, post_right: hcw1re, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: hcwall, window: {fit: true, size: [128, 256], texture: hcwindo}}, house: 4617, title: The Alembic Tower, kit: plaster, door: {part: body}, condition: {qbit: quarter_open}, else_effects: [{lua: "evt.SimpleMessage(\"Sealed with a wizard's lock. The wizards are sensitive to insults; best not to knock twice.\")"}]}
+      - {building: building:wq_guild_dark, at: [40.5, 20.5], facing: e, parts: [{id: body, at: [48, 48], size: [864, 928], porches: [{wall: e, depth: 112, height: 256, posts: 32, floor: 16}], signs: [{wall: e, bay: 0, texture: sgdark, size: [64, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, upper_walls: {e: [post_left, wall, window, wall, window, wall, post_right]}, roof: gable, roof_pitch: 36, eaves: 24, verge: 40, ridge_along: ns}], textures: {base: cwb1, door: hcsmdr, gable: hcwall, post_left: hcw1le, post_right: hcw1re, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: hcwall, window: {fit: true, size: [128, 256], texture: hcwindo}}, house: 4613, title: The Guild of Night, kit: plaster, door: {part: body, wall: e}, condition: {qbit: quarter_open}, else_effects: [{lua: "evt.SimpleMessage(\"Sealed with a wizard's lock. A voice from inside: The quarter is closed to the insensitive.\")"}]}
+      - {building: building:wq_magic, at: [44.5, 20.5], facing: s, parts: [{id: body, at: [48, 48], size: [928, 608], porches: [{wall: s, depth: 112, height: 256, posts: 32, floor: 16}], signs: [{wall: s, bay: 0, texture: xsmagic, size: [128, 64], bottom: 160, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, upper_walls: {s: [post_left, wall, window, wall, window, wall, post_right]}, roof: gable, roof_pitch: 36, eaves: 24, verge: 40, ridge_along: ew}], textures: {base: cwb1, door: hcsmdr, gable: hcwall, post_left: hcw1le, post_right: hcw1re, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: hcwall, window: {fit: true, size: [128, 256], texture: hcwindo}}, house: 4614, title: Esoterica, kit: plaster, door: {part: body, wall: s}, condition: {qbit: quarter_open}, else_effects: [{lua: "evt.SimpleMessage(\"Sealed with a wizard's lock. A voice from inside: The quarter is closed to the insensitive.\")"}]}
+      - {building: building:wq_houses, index: 1, at: [40.5, 25], facing: s, turn: -90, parts: [{id: body, shape: round, at: [384, 384], radius: 307, sides: 10, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, walls: {"0": [[wall, 30.9], [door, 128], [wall, 30.9]]}, windows: alternate, roof: cone, roof_pitch: 48}], textures: {base: cwb1, door: hcsmdr, gable: hcwall, post_left: hcw1le, post_right: hcw1re, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: hcwall, window: {fit: true, size: [128, 256], texture: hcwindo}}, house: 4615, title: The Mindwright's Tower, kit: plaster, door: {part: body}, condition: {qbit: quarter_open}, else_effects: [{lua: "evt.SimpleMessage(\"Sealed with a wizard's lock. The wizards are sensitive to insults; best not to knock twice.\")"}]}
+      - {building: building:wq_houses, index: 2, at: [43, 25], facing: s, turn: 180, parts: [{id: body, shape: round, at: [384, 384], radius: 307, sides: 10, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, walls: {"0": [[wall, 30.9], [door, 128], [wall, 30.9]]}, windows: alternate, roof: cone, roof_pitch: 48}], textures: {base: cwb1, door: hcsmdr, gable: hcwall, post_left: hcw1le, post_right: hcw1re, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: hcwall, window: {fit: true, size: [128, 256], texture: hcwindo}}, house: 4616, title: The Appraiser's Tower, kit: plaster, door: {part: body}, condition: {qbit: quarter_open}, else_effects: [{lua: "evt.SimpleMessage(\"Sealed with a wizard's lock. The wizards are sensitive to insults; best not to knock twice.\")"}]}
+      - {building: building:wq_houses, index: 3, at: [45, 23.5], facing: s, turn: 90, parts: [{id: body, shape: round, at: [384, 384], radius: 307, sides: 10, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, walls: {"0": [[wall, 30.9], [door, 128], [wall, 30.9]]}, windows: alternate, roof: cone, roof_pitch: 48}], textures: {base: cwb1, door: hcsmdr, gable: hcwall, post_left: hcw1le, post_right: hcw1re, ridge: t07a11b, roof: desrf2a, trim: t07a11b, wall: hcwall, window: {fit: true, size: [128, 256], texture: hcwindo}}, house: 4617, title: The Alembic Tower, kit: plaster, door: {part: body}, condition: {qbit: quarter_open}, else_effects: [{lua: "evt.SimpleMessage(\"Sealed with a wizard's lock. The wizards are sensitive to insults; best not to knock twice.\")"}]}
     notes: "The wizard quarter on a terrace 200 over the city, pink ashlar (the kit's hc): a small court with the Guild of Night, Esoterica and three towers (4613-4617, sealed until q-d14.done) and the guild gate in the back wall (DD-19, open from the start). A stair from the square's north-east corner."
   - space: zone:sc_square
     polygon: [[33, 27], [40, 27], [40, 33], [33, 33]]
@@ -1341,7 +1337,7 @@ structures:
     title: Sandcaster's walls
   - id: thing:city_wall_north
     kind: wall
-    line: [[27, 20], [39.5, 20]]
+    line: [[27.1875, 20], [39.5, 20]]
     height: 288
     thickness: 192
     textures: {top: t30a05c, wall: t30c01}
@@ -1373,9 +1369,10 @@ structures:
     textures: {door: t07c03b, gable: t30c01, post_left: t30a06, post_right: t30a07, ridge: t07a11a, roof: t07b02, trim: t07a11a, wall: t30c01, window: t30a04a}
     parts:
       - {id: tower, at: [32, 32], size: [345, 345], wall_height: 512, windows: none, roof: flat, battlements: true}
+    foundation: 128
     door: none
     title: Sandcaster's walls
-    notes: "F19: a corner tower over the joint of two walls of different height."
+    notes: "F19: a corner tower over the joint of two walls of different height. F80 (2026-11-27, houses.foot_gap): its walls carried 128 down to the dunes falling outside the wall."
   - id: thing:corner_tower_2
     kind: building
     at: [39.1, 19.6]
@@ -1384,9 +1381,10 @@ structures:
     textures: {door: t07c03b, gable: t30c01, post_left: t30a06, post_right: t30a07, ridge: t07a11a, roof: t07b02, trim: t07a11a, wall: t30c01, window: t30a04a}
     parts:
       - {id: tower, at: [32, 32], size: [345, 345], wall_height: 512, windows: none, roof: flat, battlements: true}
+    foundation: 128
     door: none
     title: Sandcaster's walls
-    notes: "F19: a corner tower over the joint of two walls of different height."
+    notes: "F19: a corner tower over the joint of two walls of different height. F80 (2026-11-27, houses.foot_gap): its walls carried 128 down to the dunes falling outside the wall."
   - id: thing:corner_tower_3
     kind: building
     at: [46.6, 27.1]
@@ -1395,9 +1393,10 @@ structures:
     textures: {door: t07c03b, gable: t30c01, post_left: t30a06, post_right: t30a07, ridge: t07a11a, roof: t07b02, trim: t07a11a, wall: t30c01, window: t30a04a}
     parts:
       - {id: tower, at: [32, 32], size: [345, 345], wall_height: 512, windows: none, roof: flat, battlements: true}
+    foundation: 128
     door: none
     title: Sandcaster's walls
-    notes: "F19: a corner tower over the joint of two walls of different height."
+    notes: "F19: a corner tower over the joint of two walls of different height. F80 (2026-11-27, houses.foot_gap): its walls carried 128 down to the dunes falling outside the wall."
   - id: thing:gate_tower_south_1
     kind: building
     at: [35.1, 38.55]
@@ -1504,7 +1503,7 @@ structures:
     title: Sandcaster's east gate
   - id: thing:east_gate_outer_l
     kind: wall
-    line: [[47.1, 31.25], [47.1, 31.5]]
+    line: [[47.1, 31.5], [47.1, 31.75]]
     height: 256
     thickness: 32
     textures: {top: 7trimda, wall: t30a03b1}
@@ -1518,7 +1517,7 @@ structures:
       - text: The gate swings open.
   - id: thing:east_gate_outer_r
     kind: wall
-    line: [[47.1, 31.5], [47.1, 31.75]]
+    line: [[47.1, 31.25], [47.1, 31.5]]
     height: 256
     thickness: 32
     textures: {top: 7trimda, wall: t30a03b2}
@@ -1532,7 +1531,7 @@ structures:
       - text: The gate swings open.
   - id: thing:east_gate_inner_l
     kind: wall
-    line: [[46.9, 31.5], [46.9, 31.75]]
+    line: [[46.9, 31.25], [46.9, 31.5]]
     height: 256
     thickness: 32
     textures: {top: 7trimda, wall: t30a03b1}
@@ -1545,7 +1544,7 @@ structures:
       - text: The gate swings open.
   - id: thing:east_gate_inner_r
     kind: wall
-    line: [[46.9, 31.25], [46.9, 31.5]]
+    line: [[46.9, 31.5], [46.9, 31.75]]
     height: 256
     thickness: 32
     textures: {top: 7trimda, wall: t30a03b2}
@@ -1620,11 +1619,27 @@ structures:
     thickness: 128
     textures: {top: t30a05c, wall: hcwall}
     title: The wizard quarter
+  - id: thing:quarter_walk_w
+    kind: platform
+    at: [40.5, 23.025]
+    size: [640, 3046]
+    raise: -144
+    height: 272
+    textures: {top: t30a05c, wall: hcwall}
+    title: The wizard quarter
+  - id: thing:quarter_walk_s
+    kind: platform
+    at: [43.425, 26.5]
+    size: [3610, 640]
+    raise: -144
+    height: 280
+    textures: {top: t30a05c, wall: hcwall}
+    title: The wizard quarter
   - id: thing:quarter_stair
     kind: stairs
     line: [[42.5, 29.4], [42.5, 27.05]]
     width: 384
-    rise: 224
+    rise: 240
     textures: {top: t30a05c, wall: hcwall}
     title: The quarter stair
   - id: thing:dd19_gate
@@ -1851,7 +1866,7 @@ structures:
       - lua: "XeenQuests.hook(\"q-d8.handle\")"
   - id: thing:spring_fall
     kind: waterfall
-    line: [[80.25, 20.75], [81.6, 20.75]]
+    line: [[81, 21.25], [81, 22]]
     width: 640
     title: The Wrath Spring
     notes: The river bursts from a cave in the gorge head.
@@ -1860,7 +1875,7 @@ structures:
     spread: 1.2
     back: 512
     pool: 384
-    rocks: false
+    rocks: true
   - id: thing:wrath_spring
     kind: well
     at: [84.2, 22.4]
@@ -1882,61 +1897,66 @@ structures:
     decoration: Snd_Brook
   - id: thing:gorge_face_w1
     kind: wall
-    line: [[78.75, 21], [78.75, 24.5]]
-    height: 456
-    thickness: 384
+    line: [[78.5625, 21], [78.5625, 25]]
+    raise: 0
+    height: 398
+    thickness: 576
     textures: {top: cwb1, wall: cwb1}
     title: The gorge
   - id: thing:gorge_face_w2
     kind: wall
-    line: [[77.75, 24.5], [77.75, 30.5]]
-    height: 204
-    thickness: 384
+    line: [[77.5625, 24.5], [77.5625, 31]]
+    raise: 0
+    height: 225
+    thickness: 576
     textures: {top: cwb1, wall: cwb1}
     title: The gorge
   - id: thing:gorge_face_w3
     kind: wall
-    line: [[76.75, 30.5], [76.75, 36.5]]
-    height: 284
-    thickness: 384
+    line: [[76.5625, 30.5], [76.5625, 36.5]]
+    raise: -160
+    height: 445
+    thickness: 576
     textures: {top: cwb1, wall: cwb1}
     title: The gorge
   - id: thing:gorge_face_e1
     kind: wall
-    line: [[82.25, 21], [82.25, 27.5]]
-    raise: -128
-    height: 308
-    thickness: 384
+    line: [[82.4375, 21], [82.4375, 27.5]]
+    raise: -256
+    height: 429
+    thickness: 576
     textures: {top: cwb1, wall: cwb1}
     title: The gorge
   - id: thing:gorge_face_e2
     kind: wall
-    line: [[81.25, 27.5], [81.25, 33.5]]
-    height: 164
-    thickness: 384
+    line: [[81.4375, 27.5], [81.4375, 33.5]]
+    raise: -128
+    height: 297
+    thickness: 576
     textures: {top: cwb1, wall: cwb1}
     title: The gorge
   - id: thing:gorge_face_e3
     kind: wall
-    line: [[80.25, 33.5], [80.25, 37.5]]
-    height: 384
-    thickness: 384
+    line: [[80.4375, 33.5], [80.4375, 37.5]]
+    raise: -128
+    height: 438
+    thickness: 576
     textures: {top: cwb1, wall: cwb1}
     title: The gorge
   - id: thing:gorge_face_head_w
     kind: wall
-    line: [[78.5, 20.75], [80.35, 20.75]]
-    raise: -128
-    height: 348
-    thickness: 384
+    line: [[77.875, 20.5625], [80.35, 20.5625]]
+    raise: -320
+    height: 355
+    thickness: 576
     textures: {top: cwb1, wall: cwb1}
     title: The Wrath Spring
   - id: thing:gorge_face_head_e
     kind: wall
-    line: [[81.65, 20.75], [83.5, 20.75]]
-    raise: -128
-    height: 160
-    thickness: 384
+    line: [[81.65, 20.5625], [83.125, 20.5625]]
+    raise: -288
+    height: 329
+    thickness: 576
     textures: {top: cwb1, wall: cwb1}
     title: The Wrath Spring
   - id: thing:crag_1
@@ -2049,7 +2069,8 @@ structures:
     kind: obelisk
     at: [97, 30.5]
     turn: 5
-    height: 576
+    raise: -96
+    height: 672
     width: 512
     taper: 0.45
     tip: 179
@@ -2425,7 +2446,7 @@ structures:
     decoration: tree05
   - id: thing:sc_palm_3
     kind: decoration
-    at: [28.6, 34.9]
+    at: [30, 33.9]
     decoration: tree07
   - id: thing:sc_palm_4
     kind: decoration
@@ -2437,7 +2458,7 @@ structures:
     decoration: tree05
   - id: thing:sc_palm_6
     kind: decoration
-    at: [43.6, 26]
+    at: [41.7, 23.7]
     decoration: tree07
   - id: thing:xr_palm_1
     kind: decoration

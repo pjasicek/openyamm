@@ -154,28 +154,28 @@ lights:
   - id: light:crawl_n
     room: room:crawlway
     at: [1024, -640]
-    height: 364
+    height: 332
     radius: 700
     color: [170, 190, 180]
     on: false
   - id: light:crawl_n_red
     room: room:crawlway
     at: [1024, -640]
-    height: 364
+    height: 332
     radius: 489
     color: [150, 40, 30]
     brightness: 10
   - id: light:crawl_s
     room: room:crawlway
     at: [1024, -1728]
-    height: 364
+    height: 332
     radius: 700
     color: [170, 190, 180]
     on: false
   - id: light:crawl_s_red
     room: room:crawlway
     at: [1024, -1728]
-    height: 364
+    height: 332
     radius: 489
     color: [150, 40, 30]
     brightness: 10

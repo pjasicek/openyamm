@@ -267,7 +267,7 @@ steps:
     map: xeen_d3.odm
     x: -12800
     y: 20756
-    z: 1519
+    z: 1504
     yaw: 1.5708
     pitch: 0.0
 - advance_runtime:

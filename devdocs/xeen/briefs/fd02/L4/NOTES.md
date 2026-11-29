@@ -217,3 +217,11 @@ shelves, the eyes' light, Picard in his chair), the crypt from its gallery. Ligh
 
 The six Dragon Mummies (450 high, radius 120) leashed (crypt 1,152 / 1,536, stalls 1,536) so a chase stops 64 clear
 of the crypt's 288 arch instead of sinking into it (`tools/xeen/check_monster_fit.py`: 6 stuck -> 0). Playtests 5/5.
+
+- F83 (2026-11-27, check_stairs stairs.foot, sub-agent `xeen-fb6-dungeon2-a`, `gen.py`): the breast steps' foot at x -640 (was -800: 96 before the body's doors) and the stair of the name's at y 768 (was 640: 64 before the hall's opening); tops, rises and the arrival unchanged, treads 40.
+- Breast exit leaves (2026-11-27, agent `xeen-fb7-review`, `gen.py`): `exit:leaf_l`/`exit:leaf_r` at y +-112 (were
+  +-120): the two black faces (F12's 7solid01 exit) now meet in the middle as one dark doorway 448 wide, as every other
+  two-leaf exit (XD-14, XD-15, XD-19, DD-12); a strip of wall 16 wide had stood between two black slabs.
+  `check_exits.py` `exits.split` now finds such a gap. Rebuilt, installed and baked; audit 0 errors (1 warning:
+  the stalls' skull pile `prop.wall` 42 into a wall, far from the exits and not from this change), playtests 5/5, MAW
+  reserve rewritten.

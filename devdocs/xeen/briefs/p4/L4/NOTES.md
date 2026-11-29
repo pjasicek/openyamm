@@ -113,3 +113,16 @@ terrace's west rim, actor 12 (1,522 off, with a clear line) rises to z -111 (und
 home and inks the party twice in 30 s (290 down to 184-245). Actor 11 is nearer (844) but sits under the terrace's lip
 with no line, so it never notices. Screenshots: `output/xeen_fb/p6_octopods/shots/p4_reef_*.png`. The swimmer is
 mostly hidden under the lip from the terrace, and the ink rises out of the water.
+
+## Back-to-back faces (agent xeen-fb7-dungeon-b, 2026-11-27)
+
+- `tools/xeen/check_faces.py` `faces.back_to_back` 31 -> 12. In `court()` the whirlpool, the eight mosaic slabs and
+  the broken columns stand SINK (4) into the court's top (their bottoms lay on it); in `spout()` the waterspout rises
+  from 4 under the basin's water. Tops unchanged.
+- Kept, hidden: the 12 left are the joints between two steps of a flight (`flight()`: blocks from the bed side by
+  side, the higher one's front and the lower one's back in one plane, -1,024 up to the lower step's top). Each face
+  points into the other step, so no camera sees it; the probe calls one side open because the blocks have no bottom
+  and its downward ray meets the sea bed. Overlapping the steps instead put their ends in one plane (140
+  `faces.coplanar`), so it was undone. Faces 474/481, 634/641, 674/681, 729/732, 850/858, 1022/1025, 1170/1177,
+  1430/1437, 1460/1467, 1470/1477, 1480/1487, 1510/1517.
+- Audit 0, 8 of 8 playtests; installed (no bake profile). Captures `output/xeen_fb/p7_fb7_dungeon/b/p4/before|after/`.

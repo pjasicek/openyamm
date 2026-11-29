@@ -37,16 +37,28 @@ heights:
       drop: 1200
       down: right
       notes: "Blackfang's crag: its south face straight into the lake."
-    - line: [[79, 42], [78, 46], [78, 51], [79, 56], [79, 59]]
+    - line: [[79, 42], [78, 46]]
+      drop: 448
+      down: right
+      notes: The crag's west face over the north-shore track.
+    - line: [[78, 46], [78, 49]]
+      drop: 640
+      down: right
+      notes: "The crag's west face over the north-shore track, north of the gatehouse."
+    - line: [[79, 54], [79, 59]]
       drop: 900
       down: right
-      notes: The crag's west face over the north-shore track and the gatehouse.
-    - line: [[95, 59], [97, 52], [96, 46], [94, 41]]
+      notes: "The crag's west face over the gatehouse's yard, south of the pass."
+    - line: [[95, 59], [97, 52]]
       drop: 800
       down: right
       notes: The crag's east face over the rim corner.
+    - line: [[97, 52], [96, 46], [94, 41]]
+      drop: 448
+      down: right
+      notes: "The crag's east face over the rim corner, its north end."
     - line: [[94, 41], [88, 39], [82, 39], [79, 42]]
-      drop: 700
+      drop: 384
       down: right
       notes: The crag's north face over the snow track.
     - line: [[43, 41], [50, 41]]
@@ -163,11 +175,11 @@ heights:
     - polygon: [[72.98, 71.98], [73.02, 71.98], [73.02, 72.02], [72.98, 72.02]]
       height: 1120
       notes: "D-170: the land under The Isle's jetty's deck (common/wild.py bridge_ends)"
-    - polygon: [[56.98, 51.98], [57.02, 51.98], [57.02, 54.02], [56.98, 54.02]]
-      height: 1120
+    - polygon: [[56.98, 50.98], [57.02, 50.98], [57.02, 52.02], [56.98, 52.02]]
+      height: 1280
       notes: "D-170: the land at The Snow River bridge's end, its lowest across it (common/wild.py bridge_ends)"
-    - polygon: [[60.98, 51.98], [61.02, 51.98], [61.02, 54.02], [60.98, 54.02]]
-      height: 1056
+    - polygon: [[60.98, 50.98], [61.02, 50.98], [61.02, 52.02], [60.98, 52.02]]
+      height: 1280
       notes: "D-170: the land at The Snow River bridge's end, its lowest across it (common/wild.py bridge_ends)"
     - polygon: [[48, 88], [52, 88], [52, 92], [48, 92]]
       height: 1344
@@ -236,15 +248,15 @@ roads:
     width: lane
     surface: soil
   - link: link:west_shore_track
-    line: [[59.5, 83], [58, 81], [56, 78.5], [54.5, 75], [53, 71], [52, 66], [52.5, 60], [55, 55.5], [57, 53], [61, 53]]
+    line: [[59.5, 83], [58, 81], [56, 78.5], [54.5, 75], [53, 71], [52, 66], [52.5, 60], [55, 55.5], [57, 51.5], [61, 51.5]]
     width: lane
     surface: soil
   - link: link:north_shore_track
-    line: [[61, 53], [64, 53.5], [68, 53.5], [73, 54], [76, 54]]
+    line: [[61, 51.5], [64, 53.5], [68, 53.5], [73, 54], [76, 54]]
     width: lane
     surface: soil
   - link: link:snow_track
-    line: [[61, 53], [61.5, 48], [62, 44], [63, 39], [64, 35.5], [65, 33], [66, 32], [72, 31], [80, 32], [88, 31.5], [94, 33], [98, 36], [99.5, 37.5]]
+    line: [[61, 51.5], [61.5, 48], [62, 44], [63, 39], [64, 35.5], [65, 33], [66, 32], [72, 31], [80, 32], [88, 31.5], [94, 33], [98, 36], [99.5, 37.5]]
     width: lane
     surface: soil_stony
   - link: link:forest_lane
@@ -271,21 +283,21 @@ districts:
   - space: town:lakeside
     polygon: [[60, 82], [85, 82], [86, 97], [60, 97]]
     plots:
-      - {building: building:lk_guild, at: [63.5, 87], facing: e, parts: [{id: body, at: [64, 64], size: [1920, 1920], signs: [{wall: e, bay: 6, texture: sgwater, size: [64, 64], bottom: 192, out: 48, hang: true}], textures: {band: t09b11b, door: xvsdoorw, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, walls: {e: [wall, window, wall, window, wall, window, [wall, 96], [door, 256], [wall, 96], window, wall, window, wall, window, wall], n: [wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall], s: [wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall], w: [wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall]}, band: 32, upper_walls: {e: [wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall], n: [wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall], s: [wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall], w: [wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall]}, roof: gable, roof_pitch: 38, eaves: 64, verge: 40, ridge_along: ew, door_height: 288}], floor: 1120, textures: {base: cwb1, door: t09a03a, gable: t09c01, post_left: t09c06, post_right: t09c07, ridge: t06a10, roof: xlslate, trim: t09b11b, wall: t09c01, window: t09a04b}, house: 4651, title: Lakeside Guild, kit: grey, door: {arch: round, leaves: 2, part: body, wall: e}, condition: {qbit: riddle_answered}, else_effects: [{lua: "if continueStep == 2 then XeenQuests.hook(\"q-d22.guild_right\") return end if continueStep == 1 then XeenQuests.hook(\"q-d22.guild_wrong\")  return end if continueStep ~= nil then return end if not XeenQuests.hook(\"q-d22.guild_door\") then return end evt.AskQuestion(eventId, 1, 0, 2, \"What am I?\", {\"witch\", \"witches\", \"a witch\"})"}]}
-      - {building: building:lk_smithy, at: [78.5, 87.5], facing: w, parts: [{id: body, at: [96, 48], size: [1376, 1075], signs: [{wall: w, bay: 0, texture: sgweap, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvdoorw, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {w: [[post_left, 128], [wall, 128], [window, 128], [wall, 25.5], [door, 256], [wall, 25.5], [window, 128], [wall, 128], [post_right, 128]]}, upper_walls: {w: [[post_left, 128], [wall, 128], [window, 128], [wall, 25.5], [wall, 64], [window, 128], [wall, 64], [wall, 25.5], [window, 128], [wall, 128], [post_right, 128]]}, roof: gable, roof_pitch: 45, verge: 40, ridge_along: ew}, {id: chimney, at: [1296, 1011], size: [96, 96], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, windows: none, roof: flat}, {id: shed, at: [128, 1123], size: [1280, 365], posts: 24, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 256, windows: none, roof: lean_to}], floor: 1120, textures: {base: cwb1, door: t06b03, gable: t06b01, post_left: t06b07, post_right: t06b06, ridge: t06a10, roof: t06a05, trim: t06a10, wall: t06b01, window: t06c04}, house: 4653, title: Lakeside Smithy, kit: grey, door: {leaves: 2, part: body, wall: w}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"These stairs once led to a blacksmith shop, but it was destroyed long ago.\")"}]}
-      - {building: building:lk_tavern, at: [69, 93.5], facing: n, parts: [{id: body, at: [64, 160], size: [1408, 1312], porches: [{wall: n, depth: 128, height: 224, posts: 24, floor: 16}], signs: [{wall: n, bay: 0, texture: sgtvrn, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvdoorw, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {n: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [door, 256], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, roof: gable, roof_pitch: 48, eaves: 24, verge: 40, ridge_along: ns}], floor: 1120, textures: {base: cwb1, door: t06b03, gable: t06b01, post_left: t06b07, post_right: t06b06, ridge: t06a10, roof: t06a05, trim: t06a10, wall: t06b01, window: t06c04}, house: 4652, title: The Cozy Lil' Tavern, kit: grey, door: {leaves: 2, part: body, wall: n}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"These stairs once led to a tavern, but it was destroyed long ago.\")"}]}
-      - {building: building:lk_temple, at: [73.5, 93.5], facing: n, parts: [{id: nave, at: [64, 64], size: [1920, 1152], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, roof: gable, roof_pitch: 50, eaves: 24, verge: 40, verge_walls: [n], ridge_along: ns}, {id: tower, at: [880, 1184], size: [288, 288], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 768, windows: none, roof: hip, roof_pitch: 62}], floor: 1120, textures: {base: cwb1, door: t09a03c, gable: t09a01, post_left: t09a06, post_right: t09a07, ridge: t06a10, roof: xlslate, trim: t09b11b, wall: t09a01, window: t09a04b}, house: 4654, title: Temple of Still Waters, kit: grey, door: {part: nave, wall: n}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"The temple doors are nailed shut. Someone has painted a broom on them.\")"}]}
-      - {building: building:lk_yachts, at: [70.5, 83.5], facing: n, parts: [{id: body, at: [48, 48], size: [1440, 512], signs: [{wall: n, bay: 0, texture: sgdock, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvdoorw, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {n: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 80], [door, 256], [wall, 80], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 80], [wall, 64], [window, 128], [wall, 64], [wall, 80], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, roof: gable, roof_pitch: 45, verge: 40, ridge_along: ew}, {id: wing, at: [768, 480], size: [656, 480], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, roof: gable, roof_pitch: 45, verge: 40, verge_walls: [s], ridge_along: ns}], floor: 1120, textures: {base: cwb1, door: t06b03, gable: t06b01, post_left: t06b07, post_right: t06b06, ridge: t06a10, roof: t06a05, trim: t06a10, wall: t06b01, window: t06c04}, house: 4655, title: Lakeside Yachts, kit: grey, door: {leaves: 2, part: body, wall: n}}
-      - {building: building:lk_houses, index: 1, at: [61, 83.5], facing: n, parts: [{id: body, at: [64, 64], size: [896, 896], textures: {door: xvdoorw, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {n: [[post_left, 128], [window, 128], [wall, 64], [door, 256], [wall, 64], [window, 128], [post_right, 128]]}, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1120, textures: {base: cwb1, door: t06a03, gable: t06a01, post_left: t06a07, post_right: t06a07, ridge: t06a10, roof: xlslatemos, trim: t06a10, wall: t06a01, window: t06a04}, house: 4657, title: Old Gill's Shack, kit: grey, door: {leaves: 2, part: body, wall: n}}
-      - {building: building:lk_houses, index: 2, at: [60, 92], facing: e, parts: [{id: body, at: [64, 64], size: [896, 1408], textures: {door: xvdoorw, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {e: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [door, 256], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, upper_walls: {e: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1120, textures: {base: cwb1, door: t06a03, gable: t06a01, post_left: t06a07, post_right: t06a07, ridge: t06a10, roof: xlslatemos, trim: t06a10, wall: t06a01, window: t06a04}, house: 4658, title: The Tannery, kit: grey, door: {leaves: 2, part: body, wall: e}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"Nobody answers. The window has a cauldron painted on it.\")"}]}
-      - {building: building:lk_houses, index: 3, at: [64, 83.5], facing: n, parts: [{id: body, at: [64, 160], size: [896, 800], porches: [{wall: n, depth: 128, height: 224, posts: 24, floor: 16}], textures: {door: xvdoorw, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {n: [[post_left, 128], [window, 128], [wall, 64], [door, 256], [wall, 64], [window, 128], [post_right, 128]]}, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, roof: gable, roof_pitch: 48, eaves: 24, verge: 40, ridge_along: ns}], floor: 1120, textures: {base: cwb1, door: t06b03, gable: t06b01, post_left: t06b07, post_right: t06b06, ridge: t06a10, roof: t06a05, trim: t06a10, wall: t06b01, window: t06c04}, house: 4659, title: Tidewater House, kit: grey, door: {leaves: 2, part: body, wall: n}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"Nobody answers. The window has a cauldron painted on it.\")"}]}
+      - {building: building:lk_guild, at: [63.5, 87], facing: e, parts: [{id: body, at: [64, 64], size: [1920, 1920], signs: [{wall: e, bay: 6, texture: sgwater, size: [64, 64], bottom: 192, out: 48, hang: true}], textures: {band: t09b11b, door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, walls: {e: [wall, window, wall, window, wall, window, [wall, 96], [wall, 64], [door, 128], [wall, 64], [wall, 96], window, wall, window, wall, window, wall], n: [wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall], s: [wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall], w: [wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall]}, band: 32, upper_walls: {e: [wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall], n: [wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall], s: [wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall], w: [wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall]}, roof: gable, roof_pitch: 38, eaves: 64, verge: 40, ridge_along: ew}], floor: 1120, textures: {base: cwb1, door: t09a03a, gable: t09c01, post_left: t09c06, post_right: t09c07, ridge: t06a10, roof: xlslate, trim: t09b11b, wall: t09c01, window: t09a04b}, house: 4651, title: Lakeside Guild, kit: grey, door: {part: body, wall: e}, condition: {qbit: riddle_answered}, else_effects: [{lua: "if continueStep == 2 then XeenQuests.hook(\"q-d22.guild_right\") return end if continueStep == 1 then XeenQuests.hook(\"q-d22.guild_wrong\")  return end if continueStep ~= nil then return end if not XeenQuests.hook(\"q-d22.guild_door\") then return end evt.AskQuestion(eventId, 1, 0, 2, \"What am I?\", {\"witch\", \"witches\", \"a witch\"})"}]}
+      - {building: building:lk_smithy, at: [78.5, 87.5], facing: w, parts: [{id: body, at: [96, 48], size: [1376, 1075], signs: [{wall: w, bay: 0, texture: sgweap, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {w: [[post_left, 128], [wall, 128], [window, 128], [wall, 25.5], [wall, 64], [door, 128], [wall, 64], [wall, 25.5], [window, 128], [wall, 128], [post_right, 128]]}, upper_walls: {w: [[post_left, 128], [wall, 128], [window, 128], [wall, 25.5], [wall, 64], [window, 128], [wall, 64], [wall, 25.5], [window, 128], [wall, 128], [post_right, 128]]}, roof: gable, roof_pitch: 45, verge: 40, ridge_along: ew}, {id: chimney, at: [1296, 1011], size: [96, 96], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 512, windows: none, roof: flat}, {id: shed, at: [128, 1123], size: [1280, 365], posts: 24, textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, wall_height: 256, windows: none, roof: lean_to}], floor: 1120, textures: {base: cwb1, door: t06b03, gable: t06b01, post_left: t06b07, post_right: t06b06, ridge: t06a10, roof: t06a05, trim: t06a10, wall: t06b01, window: t06c04}, house: 4653, title: Lakeside Smithy, kit: grey, door: {part: body, wall: w}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"These stairs once led to a blacksmith shop, but it was destroyed long ago.\")"}]}
+      - {building: building:lk_tavern, at: [69, 93.5], facing: n, parts: [{id: body, at: [64, 160], size: [1408, 1312], porches: [{wall: n, depth: 128, height: 224, posts: 24, floor: 16}], signs: [{wall: n, bay: 0, texture: sgtvrn, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {n: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [door, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, roof: gable, roof_pitch: 48, eaves: 24, verge: 40, ridge_along: ns}], floor: 1120, textures: {base: cwb1, door: t06b03, gable: t06b01, post_left: t06b07, post_right: t06b06, ridge: t06a10, roof: t06a05, trim: t06a10, wall: t06b01, window: t06c04}, house: 4652, title: The Cozy Lil' Tavern, kit: grey, door: {part: body, wall: n}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"These stairs once led to a tavern, but it was destroyed long ago.\")"}]}
+      - {building: building:lk_temple, at: [73.5, 93.5], facing: n, parts: [{id: nave, at: [64, 64], size: [1920, 1152], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 512, upper_walls: {n: [post_left, wall, window, wall, window, wall, window, wall, window, wall, window, wall, window, wall, post_right]}, roof: gable, roof_pitch: 50, eaves: 24, verge: 40, verge_walls: [n], ridge_along: ns}, {id: tower, at: [880, 1184], size: [288, 288], textures: {door: xvsdoor, gable: xvswall, post_left: xvscornl, post_right: xvscornr, ridge: xvridge, trim: xvbeam, wall: xvswall, window: xvswin}, wall_height: 768, windows: none, roof: hip, roof_pitch: 62}], floor: 1120, textures: {base: cwb1, door: t09a03c, gable: t09a01, post_left: t09a06, post_right: t09a07, ridge: t06a10, roof: xlslate, trim: t09b11b, wall: t09a01, window: t09a04b}, house: 4654, title: Temple of Still Waters, kit: grey, door: {part: nave, wall: n}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"The temple doors are nailed shut. Someone has painted a broom on them.\")"}]}
+      - {building: building:lk_yachts, at: [70.5, 83.5], facing: n, parts: [{id: body, at: [48, 48], size: [1440, 512], signs: [{wall: n, bay: 0, texture: sgdock, size: [64, 64], bottom: 120, out: 48, hang: true}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {n: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 80], [wall, 64], [door, 128], [wall, 64], [wall, 80], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 80], [wall, 64], [window, 128], [wall, 64], [wall, 80], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, roof: gable, roof_pitch: 45, verge: 40, ridge_along: ew}, {id: wing, at: [768, 480], size: [656, 480], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, roof: gable, roof_pitch: 45, verge: 40, verge_walls: [s], ridge_along: ns}], floor: 1120, textures: {base: cwb1, door: t06b03, gable: t06b01, post_left: t06b07, post_right: t06b06, ridge: t06a10, roof: t06a05, trim: t06a10, wall: t06b01, window: t06c04}, house: 4655, title: Lakeside Yachts, kit: grey, door: {part: body, wall: n}}
+      - {building: building:lk_houses, index: 1, at: [61, 83.5], facing: n, parts: [{id: body, at: [64, 64], size: [896, 896], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {n: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [door, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1120, textures: {base: cwb1, door: t06a03, gable: t06a01, post_left: t06a07, post_right: t06a07, ridge: t06a10, roof: xlslatemos, trim: t06a10, wall: t06a01, window: t06a04}, house: 4657, title: Old Gill's Shack, kit: grey, door: {part: body, wall: n}}
+      - {building: building:lk_houses, index: 2, at: [60, 92], facing: e, parts: [{id: body, at: [64, 64], size: [896, 1408], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {e: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [door, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, upper_walls: {e: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1120, textures: {base: cwb1, door: t06a03, gable: t06a01, post_left: t06a07, post_right: t06a07, ridge: t06a10, roof: xlslatemos, trim: t06a10, wall: t06a01, window: t06a04}, house: 4658, title: The Tannery, kit: grey, door: {part: body, wall: e}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"Nobody answers. The window has a cauldron painted on it.\")"}]}
+      - {building: building:lk_houses, index: 3, at: [64, 83.5], facing: n, parts: [{id: body, at: [64, 160], size: [896, 800], porches: [{wall: n, depth: 128, height: 224, posts: 24, floor: 16}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {n: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [door, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, roof: gable, roof_pitch: 48, eaves: 24, verge: 40, ridge_along: ns}], floor: 1120, textures: {base: cwb1, door: t06b03, gable: t06b01, post_left: t06b07, post_right: t06b06, ridge: t06a10, roof: t06a05, trim: t06a10, wall: t06b01, window: t06c04}, house: 4659, title: Tidewater House, kit: grey, door: {part: body, wall: n}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"Nobody answers. The window has a cauldron painted on it.\")"}]}
       - {building: building:lk_houses, index: 4, at: [64.5, 94.5], facing: n, parts: [{id: body, at: [64, 64], size: [1408, 896], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1120, textures: {base: cwb1, door: t09a03c, gable: t09a01, post_left: t09a06, post_right: t09a07, ridge: t06a10, roof: xlslate, trim: t09b11b, wall: t09a01, window: t09a04b}, house: 4660, title: The Gray Manor, kit: grey, door: {part: body, wall: n}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"The shutters are closed tight. Something inside prefers it that way.\")"}]}
-      - {building: building:lk_houses, index: 5, at: [75, 83.5], facing: n, parts: [{id: body, at: [64, 64], size: [896, 896], textures: {door: xvdoorw, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {n: [[post_left, 128], [window, 128], [wall, 64], [door, 256], [wall, 64], [window, 128], [post_right, 128]]}, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1120, textures: {base: cwb1, door: t06a03, gable: t06a01, post_left: t06a07, post_right: t06a07, ridge: t06a10, roof: xlslatemos, trim: t06a10, wall: t06a01, window: t06a04}, house: 4661, title: Netmender's House, kit: grey, door: {leaves: 2, part: body, wall: n}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"Nobody answers. The window has a cauldron painted on it.\")"}]}
-      - {building: building:lk_houses, index: 6, at: [79, 93.5], facing: n, parts: [{id: body, at: [64, 64], size: [896, 896], textures: {door: xvdoorw, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {n: [[post_left, 128], [window, 128], [wall, 64], [door, 256], [wall, 64], [window, 128], [post_right, 128]]}, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1120, textures: {base: cwb1, door: t06b03, gable: t06b01, post_left: t06b07, post_right: t06b06, ridge: t06a10, roof: t06a05, trim: t06a10, wall: t06b01, window: t06c04}, house: 4662, title: The Hollow House, kit: grey, door: {leaves: 2, part: body, wall: n}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"Two small faces at the window. Not quite children's faces. They duck.\")"}]}
-      - {building: building:lk_houses, index: 7, at: [60.5, 87], facing: e, parts: [{id: body, at: [64, 64], size: [800, 896], porches: [{wall: e, depth: 128, height: 224, posts: 24, floor: 16}], textures: {door: xvdoorw, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {e: [[post_left, 128], [window, 128], [wall, 64], [door, 256], [wall, 64], [window, 128], [post_right, 128]]}, upper_walls: {e: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, roof: gable, roof_pitch: 48, eaves: 24, verge: 40, ridge_along: ew}], floor: 1120, textures: {base: cwb1, door: t06a03, gable: t06a01, post_left: t06a07, post_right: t06a07, ridge: t06a10, roof: xlslatemos, trim: t06a10, wall: t06a01, window: t06a04}, house: 4663, title: Reedcutter's Cottage, kit: grey, door: {leaves: 2, part: body, wall: e}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"Nobody answers. The window has a cauldron painted on it.\")"}]}
-      - {building: building:lk_houses, index: 8, at: [67, 83.5], facing: n, parts: [{id: body, at: [64, 64], size: [896, 896], textures: {door: xvdoorw, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {n: [[post_left, 128], [window, 128], [wall, 64], [door, 256], [wall, 64], [window, 128], [post_right, 128]]}, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1120, textures: {base: cwb1, door: t06a03, gable: t06a01, post_left: t06a07, post_right: t06a07, ridge: t06a10, roof: xlslatemos, trim: t06a10, wall: t06a01, window: t06a04}, house: 4664, title: The Eel House, kit: grey, door: {leaves: 2, part: body, wall: n}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"Nobody answers. The window has a cauldron painted on it.\")"}]}
-      - {building: building:lk_houses, index: 9, at: [82.5, 87.5], facing: w, parts: [{id: body, at: [64, 64], size: [896, 896], textures: {door: xvdoorw, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {w: [[post_left, 128], [window, 128], [wall, 64], [door, 256], [wall, 64], [window, 128], [post_right, 128]]}, upper_walls: {w: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1120, textures: {base: cwb1, door: t06b03, gable: t06b01, post_left: t06b07, post_right: t06b06, ridge: t06a10, roof: t06a05, trim: t06a10, wall: t06b01, window: t06c04}, house: 4665, title: Widow Marsh's, kit: grey, door: {leaves: 2, part: body, wall: w}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"Nobody answers. The window has a cauldron painted on it.\")"}]}
-      - {building: building:lk_houses, index: 10, at: [78, 83.5], facing: n, parts: [{id: body, at: [48, 48], size: [1440, 634], textures: {door: xvdoorw, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {n: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 80], [door, 256], [wall, 80], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 80], [wall, 64], [window, 128], [wall, 64], [wall, 80], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, roof: gable, roof_pitch: 40, verge: 40, ridge_along: ew}, {id: shed, at: [96, 666], size: [1280, 325], textures: {door: xvdoor, gable: xvwall, post_left: xvwall, post_right: xvwall, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwall}, wall_height: 192, windows: none, roof: lean_to}], floor: 1120, textures: {base: cwb1, door: t06a03, gable: t06a01, post_left: t06a07, post_right: t06a07, ridge: t06a10, roof: xlslatemos, trim: t06a10, wall: t06a01, window: t06a04}, house: 4666, title: The Boathouse, kit: grey, door: {leaves: 2, part: body, wall: n}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"Nobody answers. The window has a cauldron painted on it.\")"}]}
+      - {building: building:lk_houses, index: 5, at: [75, 83.5], facing: n, parts: [{id: body, at: [64, 64], size: [896, 896], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {n: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [door, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1120, textures: {base: cwb1, door: t06a03, gable: t06a01, post_left: t06a07, post_right: t06a07, ridge: t06a10, roof: xlslatemos, trim: t06a10, wall: t06a01, window: t06a04}, house: 4661, title: Netmender's House, kit: grey, door: {part: body, wall: n}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"Nobody answers. The window has a cauldron painted on it.\")"}]}
+      - {building: building:lk_houses, index: 6, at: [79, 93.5], facing: n, parts: [{id: body, at: [64, 64], size: [896, 896], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {n: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [door, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1120, textures: {base: cwb1, door: t06b03, gable: t06b01, post_left: t06b07, post_right: t06b06, ridge: t06a10, roof: t06a05, trim: t06a10, wall: t06b01, window: t06c04}, house: 4662, title: The Hollow House, kit: grey, door: {part: body, wall: n}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"Two small faces at the window. Not quite children's faces. They duck.\")"}]}
+      - {building: building:lk_houses, index: 7, at: [60.5, 87], facing: e, parts: [{id: body, at: [64, 64], size: [800, 896], porches: [{wall: e, depth: 128, height: 224, posts: 24, floor: 16}], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {e: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [door, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, upper_walls: {e: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, roof: gable, roof_pitch: 48, eaves: 24, verge: 40, ridge_along: ew}], floor: 1120, textures: {base: cwb1, door: t06a03, gable: t06a01, post_left: t06a07, post_right: t06a07, ridge: t06a10, roof: xlslatemos, trim: t06a10, wall: t06a01, window: t06a04}, house: 4663, title: Reedcutter's Cottage, kit: grey, door: {part: body, wall: e}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"Nobody answers. The window has a cauldron painted on it.\")"}]}
+      - {building: building:lk_houses, index: 8, at: [67, 83.5], facing: n, parts: [{id: body, at: [64, 64], size: [896, 896], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {n: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [door, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1120, textures: {base: cwb1, door: t06a03, gable: t06a01, post_left: t06a07, post_right: t06a07, ridge: t06a10, roof: xlslatemos, trim: t06a10, wall: t06a01, window: t06a04}, house: 4664, title: The Eel House, kit: grey, door: {part: body, wall: n}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"Nobody answers. The window has a cauldron painted on it.\")"}]}
+      - {building: building:lk_houses, index: 9, at: [82.5, 87.5], facing: w, parts: [{id: body, at: [64, 64], size: [896, 896], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {w: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [door, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, upper_walls: {w: [[post_left, 128], [window, 128], [wall, 64], [wall, 64], [window, 128], [wall, 64], [wall, 64], [window, 128], [post_right, 128]]}, roof: hip, roof_pitch: 38, eaves: 24}], floor: 1120, textures: {base: cwb1, door: t06b03, gable: t06b01, post_left: t06b07, post_right: t06b06, ridge: t06a10, roof: t06a05, trim: t06a10, wall: t06b01, window: t06c04}, house: 4665, title: Widow Marsh's, kit: grey, door: {part: body, wall: w}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"Nobody answers. The window has a cauldron painted on it.\")"}]}
+      - {building: building:lk_houses, index: 10, at: [78, 83.5], facing: n, parts: [{id: body, at: [48, 48], size: [1440, 634], textures: {door: xvdoor, gable: xvwall, post_left: xvcornl, post_right: xvcornr, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwin}, walls: {n: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 80], [wall, 64], [door, 128], [wall, 64], [wall, 80], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, upper_walls: {n: [[post_left, 128], [window, 128], [wall, 128], [window, 128], [wall, 80], [wall, 64], [window, 128], [wall, 64], [wall, 80], [window, 128], [wall, 128], [window, 128], [post_right, 128]]}, roof: gable, roof_pitch: 40, verge: 40, ridge_along: ew}, {id: shed, at: [96, 666], size: [1280, 325], textures: {door: xvdoor, gable: xvwall, post_left: xvwall, post_right: xvwall, ridge: xvridge, trim: xvbeam, wall: xvwall, window: xvwall}, wall_height: 192, windows: none, roof: lean_to}], floor: 1120, textures: {base: cwb1, door: t06a03, gable: t06a01, post_left: t06a07, post_right: t06a07, ridge: t06a10, roof: xlslatemos, trim: t06a10, wall: t06a01, window: t06a04}, house: 4666, title: The Boathouse, kit: grey, door: {part: body, wall: n}, condition: {qbit: coven_broken}, else_effects: [{lua: "evt.SimpleMessage(\"Nobody answers. The window has a cauldron painted on it.\")"}]}
     notes: "A4's d4.yml: the guild 4651 (west of the square, its double door east), the smithy 4653 (east), the tavern 4652 and the temple 4654 (south), Lakeside Yachts 4655 on the waterfront with the jetty at x 72, ten houses 4657-4666 along the waterfront and the edges; the mirror 4656 on the square with Naomi's stocks."
   - space: zone:magic_mountain
     polygon: [[19, 24], [44, 24], [54, 28], [56, 40], [54, 48], [46, 54], [36, 56], [26, 57], [19, 58]]
@@ -345,7 +357,7 @@ points:
   - {id: entrance:blackfang_gate, at: [76, 53], facing: w}
   - {id: junction:well_fork, at: [86, 95]}
   - {id: junction:ector_fork, at: [36, 81]}
-  - {id: junction:snow_bridge, at: [61, 53]}
+  - {id: junction:snow_bridge, at: [61, 52]}
   - {id: entrance:d7_fall, at: [75, 90], facing: w}
   - {id: poi:obelisk, at: [57, 81]}
   - {id: poi:fountain_magic, at: [29, 49]}
@@ -782,14 +794,25 @@ scatter:
   - id: scatter:mountain_trees
     kinds:
       snotre01: 1
-      tree25: 1
+      snotre03: 1
       tree30: 2
-    count: 21
+    count: 13
     spacing: 2.6
     spacing_group: trees
     close_share: 0.1
     close_spacing: 1
-    polygon: [[19.5, 24.6], [44, 24.6], [54, 28], [56, 40], [54, 48], [46, 54], [36, 55.5], [26, 56.5], [19.5, 57]]
+    polygon: [[19.5, 24.6], [44, 24.6], [54, 28], [56, 40], [55.25, 43], [19.5, 43]]
+  - id: scatter:mountain_trees_low
+    kinds:
+      snotre01: 1
+      tree25: 1
+      tree30: 2
+    count: 8
+    spacing: 2.6
+    spacing_group: trees
+    close_share: 0.1
+    close_spacing: 1
+    polygon: [[55.25, 43], [54, 48], [46, 54], [36, 55.5], [26, 56.5], [19.5, 57], [19.5, 43]]
   - id: scatter:mountain_rocks
     decoration: 6rock07
     count: 60
@@ -930,15 +953,15 @@ ground:
     width: 1
     notes: a track
   - material: dirt
-    line: [[59.5, 83], [58, 81], [56, 78.5], [54.5, 75], [53, 71], [52, 66], [52.5, 60], [55, 55.5], [57, 53], [61, 53]]
+    line: [[59.5, 83], [58, 81], [56, 78.5], [54.5, 75], [53, 71], [52, 66], [52.5, 60], [55, 55.5], [57, 51.5], [61, 51.5]]
     width: 1
     notes: a track
   - material: dirt
-    line: [[61, 53], [64, 53.5], [68, 53.5], [73, 54], [76, 54]]
+    line: [[61, 51.5], [64, 53.5], [68, 53.5], [73, 54], [76, 54]]
     width: 1
     notes: a track
   - material: dirt
-    line: [[61, 53], [61.5, 48], [62, 44], [63, 39], [64, 35.5], [65, 33], [66, 32], [72, 31], [80, 32], [88, 31.5], [94, 33], [98, 36], [99.5, 37.5]]
+    line: [[61, 51.5], [61.5, 48], [62, 44], [63, 39], [64, 35.5], [65, 33], [66, 32], [72, 31], [80, 32], [88, 31.5], [94, 33], [98, 36], [99.5, 37.5]]
     width: 1
     notes: a track
   - material: dirt
@@ -986,17 +1009,17 @@ structures:
     title: The stocks
   - id: thing:guild_back_stair
     kind: hatch
-    at: [62.95, 89]
-    size: [384, 384]
+    at: [63.3, 89]
+    size: [256, 256]
     turn: 90
-    height: 160
+    height: 48
     textures: {door: 7trimda, wall: t09c01}
     title: The guild's back stair
     into: {map: xeen_dd20.blv, arrival: entrance:d4_guild, screen: {text: 5054}}
     condition: {qbit: riddle_answered}
     locked_text: A cellar door. The front door asks first.
     hint: The Lakeside Guild
-    form: wedge
+    form: pit
   - id: thing:sewer_shaft
     kind: hatch
     at: [69.75, 84.6]
@@ -1031,7 +1054,7 @@ structures:
     size: [0.7, 1.6]
     kit: grey
     parts:
-      - {id: hull, at: [72, 64], size: [216, 680], textures: {roof: 7trimd, wall: btrima2}, wall_height: 112, windows: none, roof: none, title: A boat on the shingle, effects: [{lua: "evt.SimpleMessage(\"There is a sign here that reads 'This boat under repair.'\")"}]}
+      - {id: hull, at: [72, 64], size: [216, 680], textures: {roof: 7trimd, wall: btrima2}, wall_height: 112, windows: none, roof: none, title: A boat on the shingle, effects: [{lua: "evt.SimpleMessage(\"There is a sign here that reads 'This boat under repair.'\")"}], ruin: {height: [112, 112], gaps: 0, thickness: 40, seed: 1}}
     floor: 1120
     door: none
     title: A boat on the shingle
@@ -1236,6 +1259,7 @@ structures:
   - id: thing:isle_dressing_6
     kind: decoration
     at: [74.6, 71.6]
+    raise: -12
     decoration: 7dec18
   - id: thing:blackfang_curtain
     kind: wall
@@ -1397,7 +1421,7 @@ structures:
     notes: "m25.blackfang_gate: never opens (DD-14 is entered by the griffin from D6, m25.flight)."
   - id: thing:snow_bridge
     kind: bridge
-    line: [[57.2, 53], [60.8, 53]]
+    line: [[57.2, 51.5], [60.8, 51.5]]
     width: 320
     rise: 64
     kerb: 48
@@ -1428,6 +1452,7 @@ structures:
   - id: thing:nest_bones
     kind: decoration
     at: [70.7, 33.4]
+    raise: -12
     decoration: 7dec18
   - id: thing:frozen_pilgrim
     kind: chest
@@ -1710,7 +1735,8 @@ structures:
   - id: thing:mirabeth
     kind: decoration
     at: [95, 76]
-    decoration: 7dec54
+    turn: -173
+    decoration: xeen_statue_mermaid
     title: Mirabeth's statue
     effects:
       - text: "A mermaid of grey stone, looking at the water. The plaque: 'Mirabeth, who waited.'"

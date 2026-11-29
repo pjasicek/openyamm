@@ -79,9 +79,10 @@ events:
       - add:
           var: Experience
           value: 500
-    text: The Ogre Chieftain crashes down. A heavy iron key hangs from his belt.
-    seconds: 5
-    notes: "goal:chieftain: says plainly that he carries the larder key."
+      - lua: "XeenQuests.hook(\"q-c23.chief_dead\")"
+    text: "The Ogre Chieftain crashes down, and his band is broken: Captain Nystor will pay for this. A heavy iron key hangs from his belt."
+    seconds: 6
+    notes: "goal:chieftain: says plainly that he carries the larder key; A3's hook q-c23.chief_dead sets Q-C23's bit (ogre_lair_destroyed: issue #50, the kill ends the quest, the seat is optional)."
   - id: evt:chute_trap
     preset: script
     source: plate:chute_trap

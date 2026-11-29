@@ -222,7 +222,8 @@ steps:
         end
         click(10); wait(0.5)
   - advance_runtime: {seconds: 1, present_dialogs: true}
-  - assert: {dialog: {active: true, text_contains: "Nothing here."}}
+  # Since 2026-11-27 (else_status on the hook, check_empty_prompts.py) a spent click says it on the status line.
+  - play_lua: {source: "local s = tostring(status()); if not string.find(s, 'Nothing here.', 1, true) then error('status line: ' .. s) end"}
   - play_lua: {source: "close()"}
   - save_game: {name: dd20_freed}
   - load_game: {name: dd20_freed}

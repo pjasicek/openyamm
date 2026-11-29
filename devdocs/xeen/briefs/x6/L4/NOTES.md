@@ -398,3 +398,22 @@ two services and two homes on a flat pan, as L1 and D-31 approved, and from the 
   resolved with it.
 - Installed with its bake 19:00. Stage checks: audit no new errors, door 0, wall 0, wild 0, reach 0, faces 0, fit 0;
   walk, hostility, `x6_warzone_entrance`, `x6_cove_worms_pursue` pass; second regen identical.
+
+## The yard wall's foot (agent xeen-fb7-outdoor, 2026-11-27; run files output/xeen_fb/p8_outdoor/x6/)
+
+- Rebuilt once on the studio's oymap of 10:05:18 (a `top: follow` wall's base on the lowest land across its
+  thickness), no generator change: `yard_wall`'s foot stood 10 over the land at (83.59, 98.14); `wall_check.py
+  --foot-gap` 0. Installed with its bake 10:11:28. Stage: audit 4 errors (the kit windows, unchanged), door 0, fit 0,
+  faces 0, reach 0; walk, hostility, `x6_warzone_entrance`, `x6_cove_worms_pursue`, `x6_sphinx_solid` pass; second
+  regen identical. `empty_zones` largest zone 536 tiles (over 520) as installed before (not new).
+
+## D-211: the kit windows one per bay (agent xeen-fb7-outdoor2, 2026-11-27; run files output/xeen_fb/p9_outdoor2/x6/)
+
+- `common/classic_kit.py` `_over_door`: 4 walls over a ground-storey single door with a kit window beside it now show
+  the plain wall (`upper_walls`). Rebuilt once (two builds identical), installed with its bake 11:05:08. Stage: `oymap
+  audit` textures errors 4 -> 0 (0 errors in all, warnings unchanged), door, fit, faces, reach, props 0; playtest,
+  hostility and the extras x6_warzone_entrance, x6_cove_worms_pursue, x6_sphinx_solid pass; second regen identical. The
+  sketch changed only by those `upper_walls` rows and `windows` values
+  (`output/xeen_fb/p9_outdoor2/tools/sketch_only_windows.py`).
+- D-212: `tools/xeen/empty_zones.yml` keeps Saul the Hermit's D-85 ring quiet (`at [-16845, -3379]`, 5,888, anchor `npc
+  4602`): the largest zone 297 tiles (was 536, over 520), deepest 9,359; `empty_zones.py --check` passes.

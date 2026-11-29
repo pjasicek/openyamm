@@ -1,0 +1,69 @@
+format: 1
+counter: 6
+pins:
+  - id: pin:p1
+    text: clipping and no loot
+    source: game
+    world: xeen
+    map: xeen_dd01.blv
+    pose:
+      position: [2182.325, -4334.761, -512]
+      yaw_radians: 0.518
+      pitch_degrees: -48.103
+      heading_yaw_units: 169
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-26T12:41:05
+    status: resolved
+    from: 20261126-124105-xeen_dd01.yml
+    replies:
+      - author: agent:xeen-fb6-dungeon-a
+        text: "Clipping: this heap was MM7's 7dec01, wooden shingles stuck through a grey mound (the model's own pieces crossing, its placement was clear of the wall). It is now MM7's barrels-and-crates heap (7dec10) like the other, moved so its drawn outline clears the curved wall (audit prop.wall 0). Loot (D-206): both Rubble heaps give one random armour/weapon/misc item at the map's treasure level once ('You dig through the rubble and find something the rats missed.'), then 'Nothing here.' (common/heaps.py; playtest_heaps.yml)."
+        created: 2026-11-27T01:43:46
+        revision: 4fe85478053b1ce5cc9835c2288c7b74
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r1.png]
+  - id: pin:p2
+    text: no loot
+    source: game
+    world: xeen
+    map: xeen_dd01.blv
+    pose:
+      position: [644.734, -3523.185, -512]
+      yaw_radians: 2.69
+      pitch_degrees: -23.042
+      heading_yaw_units: 877
+    picture: .oymap/pins/pictures/p2.png
+    author: user
+    created: 2026-11-26T12:41:19
+    status: resolved
+    from: 20261126-124119-xeen_dd01.yml
+    replies:
+      - author: agent:xeen-fb6-dungeon-a
+        text: "D-206: the Rubble heap now holds one random armour, weapon or misc item (treasure level 2), once, then 'Nothing here.' (shared level_generation/projects/xeen/common/heaps.py, its --check in regressions.sh; playtest_heaps.yml proves the find once, also after a save and a load)."
+        created: 2026-11-27T01:43:46
+        revision: 4fe85478053b1ce5cc9835c2288c7b74
+        status: resolved
+        pictures: [.oymap/pins/pictures/p2-r1.png]
+  - id: pin:p3
+    text: there is a door floating
+    source: game
+    world: xeen
+    map: xeen_dd01.blv
+    pose:
+      position: [-2200.03, 1190.238, 0]
+      yaw_radians: 0.756
+      pitch_degrees: 0.472
+      heading_yaw_units: 246
+    picture: .oymap/pins/pictures/p3.png
+    author: user
+    created: 2026-11-26T12:42:15
+    status: resolved
+    from: 20261126-124215-xeen_dd01.yml
+    replies:
+      - author: agent:xeen-fb6-dungeon-a
+        text: "The 'door' is the sluice gate, wedged 160 up in the channel: it stood alone, 64 over the floor, nothing at its ends. dd01/geo.py: two block-stone posts from floor to ceiling now hold it, one each side of the channel. New rule leaf.free in tools/xeen/check_door_leaves.py (a door or mover panel whose two ends touch nothing): 0 on all 69 Xeen BLVs."
+        created: 2026-11-27T01:43:46
+        revision: 4fe85478053b1ce5cc9835c2288c7b74
+        status: resolved
+        pictures: [.oymap/pins/pictures/p3-r1.png]

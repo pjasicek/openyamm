@@ -38,8 +38,8 @@ steps:
   # Through the gate, down the steps, the jar.
   - set_pose: {map: xeen_dd21.blv, x: -704, y: -3200, z: -512, yaw: -1.5708, pitch: 0.0}
   - advance_runtime: {seconds: 0.5}
-  - walk_to: {x: -704, y: -3800, z: -512, radius: 64, timeout_seconds: 20, close_dialogs: true}
-  - walk_to: {x: -704, y: -4480, z: -896, z_tolerance: 120, radius: 64, timeout_seconds: 30, clear_hostiles: 1000, close_dialogs: true}
+  - walk_to: {x: -640, y: -3800, z: -512, radius: 64, timeout_seconds: 20, close_dialogs: true}
+  - walk_to: {x: -600, y: -4480, z: -896, z_tolerance: 120, radius: 64, timeout_seconds: 30, clear_hostiles: 1000, close_dialogs: true}
   - play_lua: {source: "clear_hostiles(1400)"}
   - walk_to: {x: -832, y: -4500, z: -896, radius: 48, timeout_seconds: 20, close_dialogs: true}
   - play_lua: {source: "click(33); wait(0.5)"}

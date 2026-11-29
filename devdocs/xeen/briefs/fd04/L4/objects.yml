@@ -1331,7 +1331,8 @@ decorations:
     decoration: sta1a
     at: [1568, 9280]
     floor_height: -2512
-    notes: "The fountain in its basin, its base at the water line (aazex123:4-5)."
+    facing: 180
+    notes: "The fountain in its basin, its base at the water line (aazex123:4-5), facing the doorway west (F83: it faced the east wall 224 away; tools/xeen/check_deco_facing.py)."
   - id: deco:lizard
     room: room:alcove
     decoration: xeen_lizard

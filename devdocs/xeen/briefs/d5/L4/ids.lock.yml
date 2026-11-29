@@ -6,6 +6,7 @@ events:
   evt:door:thing:great_pyramid: 1
   evt:door:thing:northern_tower: 28
   evt:hold_struck: 80
+  evt:lair_gone: 88
   evt:name:thing:barrier_frame_1: 7
   evt:name:thing:barrier_frame_10: 16
   evt:name:thing:barrier_frame_11: 17
@@ -102,6 +103,7 @@ cogs:
   cog:thing:boulder_5: 30002
   cog:thing:boulder_6: 30003
   cog:thing:boulder_7: 30006
+  cog:thing:lair_leanto: 1
 map_vars:
   once.thing:hold_fire: 0
 sounds:

@@ -319,6 +319,9 @@ rooms:
     floor: 0
     ceiling: 640
     theme: theme:sluice
+    pillars:
+      - {at: [-1874, 1664], size: [32, 64], surface: {texture: d1wlbct1, size: [256, 256]}}
+      - {at: [-1582, 1664], size: [32, 64], surface: {texture: d1wlbct1, size: [256, 256]}}
     levels:
       - id: level:sluice_channel
         outline: [[-1856, 640], [-1600, 640], [-1600, 1792], [-1856, 1792]]

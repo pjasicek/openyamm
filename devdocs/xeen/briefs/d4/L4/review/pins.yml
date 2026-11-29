@@ -1,0 +1,315 @@
+format: 1
+counter: 29
+pins:
+  - id: pin:p1
+    text: octopod is not attacking
+    source: game
+    world: xeen
+    map: xeen_d4.odm
+    pose:
+      position: [9106.499, -8192.071, 1057]
+      yaw_radians: 1.14
+      pitch_degrees: -2.793
+      heading_yaw_units: 372
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-26T17:51:45
+    status: resolved
+    from: 20261126-175145-xeen_d4.yml
+    replies:
+      - author: agent:xeen-fb6-engine
+        text: "Pinned on 3.4, before D-200. On the current D4 the lake octopods notice a party within 2,560 (relation short) and shoot from their leash edge. At the pin the party stood 3,485 from the nearest Great Octopod's home (actor 18, (10752, -5120), leash 1,500), so it did not notice; 1,200 closer on the same line it targets the party, inks it within 20 s and stays over its water (probe output/xeen_fb/p7_engine/probes/d4p1_closer.yml; the shore case is tests/scenarios/xeen/d4_octopods_shore.yml). Working as decided."
+        created: 2026-11-27T01:47:08
+        revision: e8cd139b28ae37f287443d2c8c201b83
+        status: resolved
+  - id: pin:p2
+    text: "i guess it is intended, but make it maybe a bit thicker"
+    source: game
+    world: xeen
+    map: xeen_d4.odm
+    pose:
+      position: [9330.473, -9258.158, 1121]
+      yaw_radians: 5.541
+      pitch_degrees: -19.501
+      heading_yaw_units: 1806
+    picture: .oymap/pins/pictures/p2.png
+    author: user
+    created: 2026-11-26T17:52:45
+    status: resolved
+    from: 20261126-175245-xeen_d4.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor
+        text: "The beached boat's hull is a closed shell now: sides 40 thick with their tops and inner faces (a level ruin of no gaps), not single planks showing a house wall inside. D4 rebuilt and baked 2026-11-27."
+        created: 2026-11-27T02:04:28
+        revision: dd821ce5bc14519e42dc12f3137ca343
+        status: resolved
+        pictures: [.oymap/pins/pictures/p2-r1.png]
+  - id: pin:p3
+    text: textures are missing
+    source: game
+    world: xeen
+    map: xeen_d4.odm
+    pose:
+      position: [-258.831, -12427.944, 1121]
+      yaw_radians: 4.324
+      pitch_degrees: -9.213
+      heading_yaw_units: 1410
+    picture: .oymap/pins/pictures/p3.png
+    author: user
+    created: 2026-11-26T18:05:40
+    status: resolved
+    from: 20261126-180540-xeen_d4.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor
+        text: "The guild's back stair was a 384 wedge out in the lane whose shell hung 131 over the street (its dark underside); it is a 256 cellar hatch flush with the street against the guild's west wall. New check: check_faces shell.rim_gap."
+        created: 2026-11-27T02:04:28
+        revision: dd821ce5bc14519e42dc12f3137ca343
+        status: resolved
+        pictures: [.oymap/pins/pictures/p3-r1.png]
+  - id: pin:p4
+    text: i got stuck here
+    source: game
+    world: xeen
+    map: xeen_d4.odm
+    pose:
+      position: [-538.106, -12288.396, 1121.075]
+      yaw_radians: 3.101
+      pitch_degrees: -14.086
+      heading_yaw_units: 1011
+    picture: .oymap/pins/pictures/p4.png
+    author: user
+    created: 2026-11-26T18:06:04
+    status: resolved
+    from: 20261126-180604-xeen_d4.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor
+        text: "The party stuck in the 0.1-cell slot between Reedcutter's porch and the guild back stair's wedge; the stair is now a flush cellar hatch against the guild's wall, leaving the lane clear (about 0.6 cell). The cottage's door is D-203's single town door."
+        created: 2026-11-27T02:04:28
+        revision: dd821ce5bc14519e42dc12f3137ca343
+        status: resolved
+        pictures: [.oymap/pins/pictures/p4-r1.png]
+  - id: pin:p5
+    text: missing texture
+    source: game
+    world: xeen
+    map: xeen_d4.odm
+    pose:
+      position: [4262.826, -9995.147, 1121]
+      yaw_radians: 1.611
+      pitch_degrees: -18.804
+      heading_yaw_units: 525
+    picture: .oymap/pins/pictures/p5.png
+    author: user
+    created: 2026-11-26T18:07:38
+    status: resolved
+    from: 20261126-180738-xeen_d4.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor2
+        text: "Map Studio closes every bridge's kerb ends now (RQ-2, raiseBridge end faces); D4 rebuilt and installed with its bake 2026-11-27 03:09: the jetties', the ferry's and the skiff's kerbs are closed boxes, no open ends."
+        created: 2026-11-27T03:10:13
+        revision: ba6d86b14c6fc1a27370e299fae9cdde
+        status: resolved
+        pictures: [.oymap/pins/pictures/p5-r1.png]
+  - id: pin:p6
+    text: missing texture
+    source: game
+    world: xeen
+    map: xeen_d4.odm
+    pose:
+      position: [4427.854, -8994.284, 1057]
+      yaw_radians: 1.598
+      pitch_degrees: -19.037
+      heading_yaw_units: 521
+    picture: .oymap/pins/pictures/p6.png
+    author: user
+    created: 2026-11-26T18:07:42
+    status: resolved
+    from: 20261126-180742-xeen_d4.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor2
+        text: "Map Studio closes every bridge's kerb ends now (RQ-2, raiseBridge end faces); D4 rebuilt and installed with its bake 2026-11-27 03:09: the jetties', the ferry's and the skiff's kerbs are closed boxes, no open ends."
+        created: 2026-11-27T03:10:13
+        revision: ba6d86b14c6fc1a27370e299fae9cdde
+        status: resolved
+        pictures: [.oymap/pins/pictures/p6-r1.png]
+  - id: pin:p7
+    text: missing texture
+    source: game
+    world: xeen
+    map: xeen_d4.odm
+    pose:
+      position: [4584.602, -6561.655, 1057]
+      yaw_radians: 1.488
+      pitch_degrees: -13.622
+      heading_yaw_units: 485
+    picture: .oymap/pins/pictures/p7.png
+    author: user
+    created: 2026-11-26T18:07:50
+    status: resolved
+    from: 20261126-180750-xeen_d4.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor2
+        text: "Map Studio closes every bridge's kerb ends now (RQ-2, raiseBridge end faces); D4 rebuilt and installed with its bake 2026-11-27 03:09: the jetties', the ferry's and the skiff's kerbs are closed boxes, no open ends."
+        created: 2026-11-27T03:10:13
+        revision: ba6d86b14c6fc1a27370e299fae9cdde
+        status: resolved
+        pictures: [.oymap/pins/pictures/p7-r1.png]
+  - id: pin:p8
+    text: tree is out of place
+    source: game
+    world: xeen
+    map: xeen_d4.odm
+    pose:
+      position: [-15767.227, 17065.719, 3649.178]
+      yaw_radians: 1.016
+      pitch_degrees: -1.865
+      heading_yaw_units: 331
+    picture: .oymap/pins/pictures/p8.png
+    author: user
+    created: 2026-11-26T18:23:43
+    status: resolved
+    from: 20261126-182343-xeen_d4.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor
+        text: "Magic Mountain's tree stand mixed leafy tree25 into the snowfield; above the snow line it now holds pines and snow trees only (tree25 below it). New check: town_fit_check decorations.on_snow (3 sites on D4, 0 elsewhere)."
+        created: 2026-11-27T02:04:28
+        revision: dd821ce5bc14519e42dc12f3137ca343
+        status: resolved
+        pictures: [.oymap/pins/pictures/p8-r1.png]
+  - id: pin:p9
+    text: patches in the water
+    source: game
+    world: xeen
+    map: xeen_d4.odm
+    pose:
+      position: [-1888.241, 13338.841, 1729]
+      yaw_radians: 1.08
+      pitch_degrees: -5.423
+      heading_yaw_units: 352
+    picture: .oymap/pins/pictures/p9.png
+    author: user
+    created: 2026-11-26T18:24:43
+    status: resolved
+    from: 20261126-182443-xeen_d4.yml
+    replies:
+      - author: agent:xeen-fb6-engine
+        text: "Fixed in the game released 02:34 (every world): a water reflection capture served only water at exactly its plane's height, so the river's other 32-step levels and its sloped cells drew the much darker flat sky colour, a straight-edged dark patch at each seam. A capture now serves water within 160 of its plane, sloped water grouped by level (WaterRenderer, OutdoorTerrainMaterials). Before/after: output/xeen_fb/p7_engine/water/cmp_water.jpg."
+        created: 2026-11-27T02:34:38
+        revision: a972aed4c6816c3df615ba74f58388f0
+        status: resolved
+        pictures: [.oymap/pins/pictures/p9-r1.png]
+  - id: pin:p10
+    text: maybe use a female dwarf :D
+    source: game
+    world: xeen
+    map: xeen_d4.odm
+    pose:
+      position: [16158.609, -6121.552, 1092.826]
+      yaw_radians: 3.236
+      pitch_degrees: -27.391
+      heading_yaw_units: 1055
+    picture: .oymap/pins/pictures/p10.png
+    author: user
+    created: 2026-11-26T18:27:16
+    status: resolved
+    from: 20261126-182716-xeen_d4.yml
+    replies:
+      - author: agent:xeen-fb6-models
+        text: "D-201: Mirabeth gets her own statue, a grey stone mermaid seated on a rock with her tail curled round it (xeen_statue_mermaid, row 4070, built free from MM7 dec94's recipe), looking out over the lake (turn -173), the plaque on the land side; text unchanged. Model, row and binding are installed and D4's gen.py and L4 sketch use it; the pin is resolved once D4 is rebuilt and installed (follow-up agent). Pictures: a scratch build of D4."
+        created: 2026-11-27T02:25:54
+        revision: a972aed4c6816c3df615ba74f58388f0
+        pictures: [.oymap/pins/pictures/p10-r1.png, .oymap/pins/pictures/p10-r1-2.png]
+      - author: agent:xeen-fb6-outdoor2
+        text: "D-201: Mirabeth is a grey stone mermaid on a rock (xeen_statue_mermaid, S), looking west over the lake, the plaque on the land side; D4 rebuilt and installed with its bake 03:09. Pictures: at the pin, from the lake, close."
+        created: 2026-11-27T03:10:13
+        revision: ba6d86b14c6fc1a27370e299fae9cdde
+        status: resolved
+        pictures: [.oymap/pins/pictures/p10-r2.png, .oymap/pins/pictures/p10-r2-2.png, .oymap/pins/pictures/p10-r2-3.png]
+  - id: pin:p11
+    text: bones are floating
+    source: game
+    world: xeen
+    map: xeen_d4.odm
+    pose:
+      position: [5750.435, -4114.294, 1057]
+      yaw_radians: 2.581
+      pitch_degrees: -19.625
+      heading_yaw_units: 841
+    picture: .oymap/pins/pictures/p11.png
+    author: user
+    created: 2026-11-26T18:27:53
+    status: resolved
+    from: 20261126-182753-xeen_d4.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor
+        text: "MM7's egg-on-bones (7dec18) stood on its bones' raised ends over a dark base; it now lies 12 into the land (D4's two sites)."
+        created: 2026-11-27T02:04:29
+        revision: dd821ce5bc14519e42dc12f3137ca343
+        status: resolved
+        pictures: [.oymap/pins/pictures/p11-r1.png]
+  - id: pin:p12
+    text: texture missing
+    source: game
+    world: xeen
+    map: xeen_d4.odm
+    pose:
+      position: [4452.796, -3851.487, 1121]
+      yaw_radians: 4.657
+      pitch_degrees: -28.365
+      heading_yaw_units: 1518
+    picture: .oymap/pins/pictures/p12.png
+    author: user
+    created: 2026-11-26T18:28:05
+    status: resolved
+    from: 20261126-182805-xeen_d4.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor2
+        text: "Map Studio closes every bridge's kerb ends now (RQ-2, raiseBridge end faces); D4 rebuilt and installed with its bake 2026-11-27 03:09: the jetties', the ferry's and the skiff's kerbs are closed boxes, no open ends."
+        created: 2026-11-27T03:10:13
+        revision: ba6d86b14c6fc1a27370e299fae9cdde
+        status: resolved
+        pictures: [.oymap/pins/pictures/p12-r1.png]
+  - id: pin:p13
+    text: bridge is clipping
+    source: game
+    world: xeen
+    map: xeen_d4.odm
+    pose:
+      position: [-1368.027, 5847.352, 1233.421]
+      yaw_radians: 3.351
+      pitch_degrees: -21.589
+      heading_yaw_units: 1092
+    picture: .oymap/pins/pictures/p13.png
+    author: user
+    created: 2026-11-26T19:07:18
+    status: resolved
+    from: 20261126-190718-xeen_d4.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor
+        text: "The bridge stood on the lip where the Snow River drops 96-160 to the lake, its ends under beach corners held at the upper water's level; the crossing and its tracks' junction moved 1.5 cells upstream to row 51.5, where the river falls 32 under the deck (picture: the new bridge)."
+        created: 2026-11-27T02:04:29
+        revision: dd821ce5bc14519e42dc12f3137ca343
+        status: resolved
+        pictures: [.oymap/pins/pictures/p13-r1.png]
+  - id: pin:p14
+    text: texture missing
+    source: game
+    world: xeen
+    map: xeen_d4.odm
+    pose:
+      position: [-9279.716, 12206.733, 2739.288]
+      yaw_radians: 2.24
+      pitch_degrees: -15.478
+      heading_yaw_units: 730
+    picture: .oymap/pins/pictures/p14.png
+    author: user
+    created: 2026-11-26T19:13:01
+    status: resolved
+    from: 20261126-191301-xeen_d4.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor
+        text: "Already fixed on the current build (R1, the cave shells' winding, D4 rebuilt 2026-11-26): no black triangle in 'A cave in the crag' at this pose."
+        created: 2026-11-27T01:51:53
+        revision: e8cd139b28ae37f287443d2c8c201b83
+        status: resolved
+        pictures: [.oymap/pins/pictures/p14-r1.png]

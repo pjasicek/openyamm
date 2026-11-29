@@ -86,15 +86,15 @@ movers:
     room: room:pens
     at: [-716, 736]
     size: [8, 272]
-    bottom: 0
-    height: 256
+    bottom: 2
+    height: 254
     travel: [0, 0, 232]
     speed: 64
     surface: {texture: xwcage, size: [128, 256]}
     top_surface: {texture: xwiron, size: [128, 128]}
     parts:
-      - {at: [-716, 368], size: [8, 272], bottom: 0, height: 256, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Gate of cage 2}
-      - {at: [-716, 0], size: [8, 272], bottom: 0, height: 256, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Gate of cage 3}
+      - {at: [-716, 368], size: [8, 272], bottom: 2, height: 254, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Gate of cage 2}
+      - {at: [-716, 0], size: [8, 272], bottom: 2, height: 254, surface: {texture: xwcage, size: [128, 256]}, top_surface: {texture: xwiron, size: [128, 128]}, notes: Gate of cage 3}
     notes: "The three cages' barred gates, one mover: wired to the machine below, they lift together when it dies."
 plates:
   - id: plate:pens_entry

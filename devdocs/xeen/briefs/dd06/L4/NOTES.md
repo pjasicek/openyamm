@@ -317,3 +317,5 @@ that L4 exactly first).
 ## Door pictures (2026-11-22, lane A7 twenty-seventh session)
 
 F12(b), the orchestrator's decision (plank-strip leaves titled Door show a door picture of the family): the six plank doors (7trimd strips) are two leaves each showing MM8's plank door pair gkp103a/b (one wing a leaf, 128 by 256 at its own size); their doorways 256 high (were 320). gen.py. Installed with the bake; build warnings and audit as before; tests 4 of 4.
+
+- F83 (2026-11-27, check_stairs stairs.foot): the roof stair's foot moved to (1376, 1024), 256 of floor before it (was 128 at y 896); head and step rise unchanged, tread 40 (`gen.py`).

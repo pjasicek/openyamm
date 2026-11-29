@@ -315,7 +315,7 @@ rooms:
       - {at: [1536, 2196], size: [48, 48], rise: 576, surface: {texture: t66abc10a, size: [32, 128]}, top_surface: {texture: t66abc10a, size: [32, 128]}}
       - {at: [1660, 1546], size: [192, 160], rise: 192, surface: {texture: gt001a, size: [64, 64], fit: true, uneven: true}, top_surface: {texture: gt001a, size: [64, 64], fit: true, uneven: true}, notes: Shipping crates stacked in the south-east corner.}
       - {at: [1676, 1546], size: [128, 128], rise: 128, surface: {texture: gt001a, size: [64, 64], fit: true, uneven: true}, top_surface: {texture: gt001a, size: [64, 64], fit: true, uneven: true}, base: 192}
-      - {at: [860, 2406], size: [128, 128], rise: 128, surface: {texture: gt001a, size: [64, 64], fit: true, uneven: true}, top_surface: {texture: gt001a, size: [64, 64], fit: true, uneven: true}, notes: A crate left at the foot of the loft.}
+      - {at: [820, 2406], size: [128, 128], rise: 128, surface: {texture: gt001a, size: [64, 64], fit: true, uneven: true}, top_surface: {texture: gt001a, size: [64, 64], fit: true, uneven: true}, notes: "A crate left at the foot of the loft (F83, check_stairs: 208 west of the stair's rail, was a lane 168 wide at x 860)."}
       - {at: [256, 2512], size: [20, 20], rise: 76, surface: {texture: t66abc10a, size: [32, 128]}, top_surface: {texture: t66abc10a, size: [32, 128]}, base: 256, notes: Rail post on the loft's edge.}
       - {at: [640, 2512], size: [20, 20], rise: 76, surface: {texture: t66abc10a, size: [32, 128]}, top_surface: {texture: t66abc10a, size: [32, 128]}, base: 256}
       - {at: [1080, 2512], size: [20, 20], rise: 76, surface: {texture: t66abc10a, size: [32, 128]}, top_surface: {texture: t66abc10a, size: [32, 128]}, base: 256}
@@ -337,7 +337,7 @@ rooms:
         surface: {texture: t66roof, size: [128, 128]}
         notes: "The pitched roof: from the eaves at 640 to a ridge at 1088 along the hall's length."
     flights:
-      - {from: [1200, 2112], to: [1200, 2496], open_below: true, width: 192, steps: 8, sides: {height: 40, thickness: 12, surface: {texture: t66abc10a, size: [32, 128]}, top_surface: {texture: t66abc10a, size: [32, 128]}}, riser: {texture: t66abc11a, size: [128, 32]}, tread: {texture: t66floor, size: [128, 128]}, notes: "The loft stair: an open flight of pale treads with a hand rail either side, rising straight north from the middle of the hall to a gap in the loft's rail, in full view of the barn doors."}
+      - {from: [1200, 2112], to: [1200, 2496], width: 192, steps: 8, sides: {height: 40, thickness: 12, surface: {texture: t66abc10a, size: [32, 128]}, top_surface: {texture: t66abc10a, size: [32, 128]}}, riser: {texture: t66abc11a, size: [128, 32]}, tread: {texture: t66floor, size: [128, 128]}, notes: "The loft stair: an open flight of pale treads with a hand rail either side, rising straight north from the middle of the hall to a gap in the loft's rail, in full view of the barn doors (F83, check_stairs: solid, no open_below: with its rails on the floor the space under it was a closed tunnel)."}
     beams:
       - path: [[256, 2512], [1080, 2512]]
         width: 16

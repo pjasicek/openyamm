@@ -104,11 +104,10 @@ steps:
   - walk_to: {x: 2100, y: 1344, z: 640, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: 2750, y: 1344, z: 640, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - play_lua: {source: "status(); click(43); wait(0.5); local seen = status(); if not string.find(seen, 'The ward draws on two lamps, one above and one below.', 1, true) then error('the ward said: ' .. seen) end; if door_state(16) ~= 'closed' then error('the ward is not up') end"}
-  # Ward lamp 1 (the scrying room's brazier).
+  # Ward lamp 1 (the scrying room's brazier): a click snuffs it, no question (F82, DD-19 p1).
   - walk_to: {x: 2100, y: 1344, z: 640, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: 1728, y: 920, z: 640, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - play_lua: {source: "status(); click(26); wait(0.5)"}
-  - answer_input: {text: "Yes"}
   - advance_runtime: {seconds: 1}
   - play_lua: {source: "local seen = status(); if not string.find(seen, 'The ward thins, but holds.', 1, true) then error('lamp 1 said: ' .. seen) end; close()"}
   - play_lua: {source: "status(); click(26); wait(0.5); local seen = status(); if not string.find(seen, 'The lamp is out.', 1, true) then error('lamp 1 again said: ' .. seen) end"}
@@ -124,7 +123,6 @@ steps:
   - play_lua: {source: "clear_hostiles(1500)"}
   - walk_to: {x: 4544, y: 1340, z: 0, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - play_lua: {source: "status(); click(25); wait(0.5)"}
-  - answer_input: {text: "Yes"}
   - advance_runtime: {seconds: 1}
   - play_lua: {source: "local seen = status(); if not string.find(seen, 'The ward flickers and goes out.', 1, true) then error('lamp 2 said: ' .. seen) end; close(); for _ = 1, 20 do if door_state(16) == 'open' then break end; wait(0.5) end; if door_state(16) ~= 'open' then error('the ward did not sink: ' .. door_state(16)) end"}
   # Up again through the ward: Morgana.

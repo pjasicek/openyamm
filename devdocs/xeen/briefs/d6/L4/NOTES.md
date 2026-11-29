@@ -252,3 +252,30 @@ Rebuilt on merge point 41, installed with its bake 01:11: the gate's whole `swdo
   stays at 6,597. Captures `output/xeen_fb/p4_outdoor4/d6/tour/`.
 - `gen_hostility_d6.py` reads a build's scene (argv 1) or the installed map's: it read the lane's stale
   `output/studio_cal/d6/build` and kept the old elemental homes. Rerun it after an install (regen.py runs it before).
+
+## F80/F82/D-203: pins p2, p5 and p1 (2026-11-27, agent `xeen-fb6-outdoor-d56`)
+
+- p5 "tower is floating": Alamar's north-east tower (whole and ruin) stood at the mesa's lip with its walls ending
+  128 under the floor; the land at its north-east corner fell to 1,920, so the cliff's foot showed open air under
+  the corner. `common/wild.py building_feet` (every outdoor map, a building with a `floor`) gives it `foundation` 512
+  (the lowest land 32 outside its walls, + 32). New rule `tools/xeen/town_fit_check.py houses.foot_gap`; the tower's
+  `houses.plinth` keep in `town_fit_kept.yml` reworded.
+- p2 "make it clickable" (the archers' fire): the fire had D-104's event; a scattered rock (`scatter:rocks_cinder`)
+  stood 83 from it between the fire and the camp and took the crosshair. The camp's terrace is cut out of the cinder
+  plains' three scatter polygons. New check `tools/xeen/check_click_clear.py` (`click.crowded`). The archers' burn
+  was a typed "Destroy? (Yes/No)": now a click (D-144) that hides the three tents, also on load
+  (`evt:archers_burned`, 116200; D-152).
+- p1 (D-203 item 1): the guild, temple, market, embalmer and tavern take the town door, one `xvtdoor` leaf 128 x 256
+  (`common/classic_kit.py` town_door; the halls' `door_height: 288` and `arch: round` removed here).
+- The Sardaj cliff (79, 107)-(89, 107), drop 1300, is gone: its foot was a slot down to 0 along the D1 border
+  (`check_cliff_feet.py cliffs.trench`); the land function already falls there.
+
+## The boarded mines set into the crag (agent xeen-fb7-outdoor, 2026-11-27; run files output/xeen_fb/p8_outdoor/d6/)
+
+- The crag's foot rises 896 over two cells at the mouths (2,688 at row 96, 3,584 at 98): the two `doorway` frames, 128
+  deep, stood with their tops 183 over the slope behind them (`output/xeen_fb/p7_outdoor2/after/d6/01-d6_mine1_close.png`).
+  `MINE_DEPTH` 448: each frame reaches back to row 97.8, where the land stands over its top. New check
+  `town_fit_check doorways.proud` (a doorway on a slope whose frame top stands over the land behind it): D6 0.
+- Installed with its bake 10:07:04; installed checks 0 (door, wall, faces, wild, fit, d85, reach), second regen
+  identical. Stage: audit 0 errors, door 0, fit 0, faces 0, reach 0; walk, hostility, `d6_ambrose_flight`,
+  `hooks_d5_d6`, `d5_d6_pin_clicks` pass; two builds identical.

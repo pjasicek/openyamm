@@ -100,7 +100,8 @@ steps:
   - advance_runtime: {seconds: 0.5, present_dialogs: true}
   - assert: {dialog: {active: true, text_contains: "It answers only to the Pharaoh's guests."}}
   - play_lua: {source: "close(); if door_state(1) ~= 'closed' then error('the cage moved') end"}
-  - walk_to: {x: -1696, y: -4790, z: 0, radius: 64, timeout_seconds: 20, close_dialogs: true}
+  - walk_to: {x: -1300, y: -4730, z: 0, radius: 64, timeout_seconds: 20, close_dialogs: true}
+  - walk_to: {x: -1696, y: -4730, z: 0, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -1696, y: -3560, z: 768, z_tolerance: 120, radius: 64, timeout_seconds: 30, close_dialogs: true}
   - walk_to: {x: -640, y: -3500, z: 768, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -640, y: -2900, z: 768, radius: 64, timeout_seconds: 20, close_dialogs: true}
@@ -128,8 +129,9 @@ steps:
   - play_lua: {source: "close()"}
   # Up the registry stair to the pad hall: m28.maze.
   - walk_to: {x: -1900, y: 3200, z: 768, radius: 64, timeout_seconds: 20, close_dialogs: true}
-  - walk_to: {x: -2720, y: 3580, z: 768, radius: 64, timeout_seconds: 20, close_dialogs: true}
-  - walk_to: {x: -2720, y: 1560, z: 1536, z_tolerance: 120, radius: 64, timeout_seconds: 30, close_dialogs: true}
+  - walk_to: {x: -2600, y: 3600, z: 768, radius: 64, timeout_seconds: 20, close_dialogs: true}
+  - walk_to: {x: -2864, y: 3600, z: 768, radius: 64, timeout_seconds: 20, close_dialogs: true}
+  - walk_to: {x: -2864, y: 1560, z: 1536, z_tolerance: 120, radius: 64, timeout_seconds: 30, close_dialogs: true}
   - walk_to: {x: -2000, y: 1472, z: 1536, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -1300, y: 1472, z: 1536, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -960, y: 1500, z: 1536, radius: 64, timeout_seconds: 20, close_dialogs: true}
@@ -196,8 +198,8 @@ steps:
   - walk_to: {x: 1880, y: -2432, z: 1536, radius: 64, timeout_seconds: 20, clear_hostiles: 1500, close_dialogs: true}
   - play_lua: {source: "open_door(18, 3)"}
   - walk_to: {x: 2400, y: -2432, z: 1536, radius: 64, timeout_seconds: 20, close_dialogs: true}
-  - walk_to: {x: 2880, y: -2630, z: 1536, radius: 64, timeout_seconds: 20, close_dialogs: true}
-  - walk_to: {x: 2880, y: -1680, z: 2304, z_tolerance: 120, radius: 64, timeout_seconds: 30, close_dialogs: true}
+  - walk_to: {x: 2880, y: -2560, z: 1536, radius: 64, timeout_seconds: 20, close_dialogs: true}
+  - walk_to: {x: 2880, y: -1560, z: 2304, z_tolerance: 120, radius: 64, timeout_seconds: 30, close_dialogs: true}
   - walk_to: {x: 2624, y: -1250, z: 2304, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: 2624, y: -700, z: 2304, radius: 64, timeout_seconds: 20, clear_hostiles: 1500, close_dialogs: true}
   - play_lua: {source: "clear_hostiles(1500)"}

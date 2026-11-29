@@ -195,3 +195,7 @@ A2's rows had landed when the build started (2026-11-21, about 03:40): map_stats
   window: gen_tests.py asserts the window again (s26 had made it a status-line read, which found it empty).
 - F14: `check_drops.py` no longer lists the well's foot (the parapet round every well hole closes it; the check now
   sees blocks standing on a floor).
+
+## Rebuild for the studio's door leaves (2026-11-27, agent:xeen-fb6-dungeon2)
+
+F83 (faces 4 -> 0): `mover:slab3` bottom -120, height 118 (it reached 2 under L1's stairwell ceiling and lay in its inner wall); the roof stair's flight starts at -544 (160 of floor before the foot, check_stairs 0; treads 28). Rebuilt with oymap 02:38:41 (door leaves 2 inside their frames), every playtest passing, audit 0 errors, installed, baked, MAW reserve.

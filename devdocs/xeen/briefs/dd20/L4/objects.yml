@@ -60,9 +60,9 @@ movers:
   - id: mover:cage_aretha
     room: room:cells
     at: [5632, 1540]
-    size: [368, 8]
-    bottom: 0
-    height: 256
+    size: [364, 8]
+    bottom: 2
+    height: 254
     travel: [0, 0, -248]
     speed: 160
     surface: {texture: xwcage, size: [128, 256]}
@@ -71,9 +71,9 @@ movers:
   - id: mover:cage_camilla
     room: room:cells
     at: [4864, 1540]
-    size: [368, 8]
-    bottom: 0
-    height: 256
+    size: [364, 8]
+    bottom: 2
+    height: 254
     travel: [0, 0, -248]
     speed: 160
     surface: {texture: xwcage, size: [128, 256]}
@@ -82,9 +82,9 @@ movers:
   - id: mover:cage_isabella
     room: room:cells
     at: [6400, 1540]
-    size: [368, 8]
-    bottom: 0
-    height: 256
+    size: [364, 8]
+    bottom: 2
+    height: 254
     travel: [0, 0, -248]
     speed: 160
     surface: {texture: xwcage, size: [128, 256]}
@@ -93,9 +93,9 @@ movers:
   - id: mover:cage_rhett
     room: room:cells
     at: [7168, 1540]
-    size: [368, 8]
-    bottom: 0
-    height: 256
+    size: [364, 8]
+    bottom: 2
+    height: 254
     travel: [0, 0, -248]
     speed: 160
     surface: {texture: xwcage, size: [128, 256]}

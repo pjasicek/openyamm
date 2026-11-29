@@ -800,7 +800,7 @@ decorations:
 exits:
   - id: exit:leaf_l
     room: room:breast
-    at: [0, 120]
+    at: [0, 112]
     floor_height: 0
     size: [224, 256]
     surface: {texture: 7solid01, size: [256, 256], fit: true}
@@ -808,7 +808,7 @@ exits:
     notes: "The north leaf of the breast's doors (seen from inside, the left)."
   - id: exit:leaf_r
     room: room:breast
-    at: [0, -120]
+    at: [0, -112]
     floor_height: 0
     size: [224, 256]
     surface: {texture: 7solid01, size: [256, 256], fit: true}

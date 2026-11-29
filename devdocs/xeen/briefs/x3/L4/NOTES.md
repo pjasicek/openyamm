@@ -342,3 +342,12 @@ Scripts and logs `output/xeen_rimmap_a/` (`build.sh x3`, `install.sh x3`, `tests
   shore marker a cell in from the bounds (check_spawn_clear 0). Left: `faces.on_land` on nightshadow_temple and the
   causeway (not F58's ruins); audit's classic-kit `textures.feature_repeated` (6).
 - Installed with its bake 10:07; walk and hostility pass; stale_bakes 0.
+
+## D-211: the kit windows one per bay (agent xeen-fb7-outdoor2, 2026-11-27; run files output/xeen_fb/p9_outdoor2/x3/)
+
+- `common/classic_kit.py` `_over_door`: 2 walls over a ground-storey single door with a kit window beside it now show
+  the plain wall (`upper_walls`). The Tower of High Magic's `top` says `windows: alternate` (gen.py). Rebuilt once (two
+  builds identical), installed with its bake 11:08:04. Stage: `oymap audit` textures errors 6 -> 0 (0 errors in all,
+  warnings unchanged), door, fit, faces, reach, props 0; playtest, hostility and the extra q-c7 pass; second regen
+  identical. The sketch changed only by those `upper_walls` rows and `windows` values
+  (`output/xeen_fb/p9_outdoor2/tools/sketch_only_windows.py`).

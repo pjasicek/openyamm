@@ -791,11 +791,9 @@ steps:
     pitch: 0.0
 - advance_runtime:
     seconds: 0.5
-- note: '"Destroy?" Yes (d6.archers_camp, 116200; D-90: the status line)'
-- play_lua:
-    source: click(94); wait(0.5)
-- answer_input:
-    text: 'Yes'
+- note: 'A click burns the camp (d6.archers_camp, 116200; D-90: the status line)'
+- execute_event:
+    id: 94
 - advance_runtime:
     seconds: 0.5
 - play_lua:

@@ -199,3 +199,12 @@ Chest pictures: output/studio_cal/a8_s29/shots/dd05_chests.jpg (all four on the 
 ## D-104 dungeon campfires (2026-11-26, agent:xeen-fb5-dungeon2)
 
 `deco:kitchen_fire`: the outdoor campfire's event (food 1-3 once, a small ring for a character with Perception), `once: true`, added by `level_generation/projects/xeen/common/campfires.py` (regen.py runs it after gen.py). Rebuilt, audit 0 errors, every playtest passing from the stage, installed and baked, MAW reserve rerun.
+
+## F82: the spared clerics' beds (agent `xeen-fb6-dungeon-a`, 2026-11-27, DD-05 p3)
+
+- "Nothing here." in a message window over Humble's bed: once he was spared, the bed's click called `q-d6.humble`
+  again and the spent hook showed its else line in a window. `gen.py` `cleric_bed`: a spared cleric's bed says
+  "Nothing here." on the status line like the tower's other beds (Humble's and Pious's); `playtest.yml` asserts the
+  status line and no window. Rebuilt, 3 of 3 playtests, audit 0 errors, installed and baked, MAW reserve rerun.
+  The searchable beds and bones of the tower hold finds (D-206's one-of-several rule holds). New check
+  `tools/xeen/check_empty_prompts.py` (a clicked event calling a spent once hook whose empty line opens a window).

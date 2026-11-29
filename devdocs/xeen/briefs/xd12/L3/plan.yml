@@ -61,7 +61,7 @@ spaces:
     purpose: "The tower's water; eyes over the cistern."
     theme: "Castle Gloaming (MM7 d03): keep stone cnb, flags tfb03, ceiling blocks t4s1fl"
     population:
-      - {slot: 3, groups: 1, per_marker: [2, 3], levels: [30, 30], strength: light, rank: a}
+      - {slot: 3, groups: 2, per_marker: [2, 3], levels: [30, 30], strength: light, rank: a}
   - id: room:cloister_e
     name: East cloister
     kind: room
@@ -719,8 +719,7 @@ spaces:
     light: "a column of pulsing blue-white light up the axis (5 lights from 64 to 3200), torches at each floor"
     palette: ["brzier00: braziers round the rune circle"]
     furniture: ["the rune circle on a low dais (td1, the School of Sorcery's summoning circle)", Darzog's disc (a lift 384 square)]
-    population:
-      - {slot: 3, groups: 2, per_marker: [2, 3], levels: [30, 30], strength: light, rank: a, notes: Floating eyes that drift up and down the Well.}
+    population: []
   - id: room:west_stair
     name: West stair hall
     kind: room
@@ -1196,7 +1195,19 @@ links:
     kind: stairs
     rise: 768
     notes: From the stair hall's hanging gallery at the upper floor.
+  - id: link:skystair_roof_nw
+    from: room:sky_stair
+    to: room:roof_n
+    kind: stairs
+    rise: 768
+    notes: From the stair hall's hanging gallery at the upper floor.
   - id: link:skystair_roof_s
+    from: room:sky_stair
+    to: room:roof_s
+    kind: stairs
+    rise: 768
+    notes: From the stair hall's hanging gallery at the upper floor.
+  - id: link:skystair_roof_sw
     from: room:sky_stair
     to: room:roof_s
     kind: stairs

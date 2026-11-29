@@ -88,18 +88,18 @@ movers:
     room: room:stasis
     at: [96, 4060]
     size: [352, 8]
-    bottom: 0
+    bottom: 2
     floor_height: -720
-    height: 224
+    height: 222
     travel: [0, 0, -232]
     speed: 160
     surface: {texture: xafield, size: [128, 256], translucent: 0.5}
     top_surface: {texture: xafield, size: [128, 256], translucent: 0.5}
     end_surface: {texture: xafield, size: [128, 256], translucent: 0.5}
     parts:
-      - {at: [96, 3748], size: [352, 8], bottom: 0, height: 224}
-      - {at: [-76, 3904], size: [8, 304], bottom: 0, height: 224}
-      - {at: [268, 3904], size: [8, 304], bottom: 0, height: 224}
+      - {at: [96, 3748], size: [352, 8], bottom: 2, height: 222}
+      - {at: [-76, 3904], size: [8, 300], bottom: 2, height: 222}
+      - {at: [268, 3904], size: [8, 300], bottom: 2, height: 222}
     notes: "The stasis field (xafield, translucent, D-51): four sheets round the coffin on the dais; it sinks into the dais when m39.roland runs and stays down with m39.done (111781)."
   - id: mover:lever_east_arm
     room: room:levers

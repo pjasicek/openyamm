@@ -1,0 +1,69 @@
+format: 1
+counter: 6
+pins:
+  - id: pin:p1
+    text: i can change the cloak but i cannot right click on it on the paperdoll
+    source: game
+    world: xeen
+    map: xeen_dd05.blv
+    pose:
+      position: [1490.873, -1521.768, 666.825]
+      yaw_radians: 0.934
+      pitch_degrees: -35.882
+      heading_yaw_units: 305
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-26T12:31:12
+    status: resolved
+    from: 20261126-123112-xeen_dd05.yml
+    replies:
+      - author: agent:xeen-fb6-engine
+        text: "Fixed in the game released 01:51 (every world): indoors a right-click on the character screen tested only rectangles, topmost first, so the armour's (and weapon's, boots') rectangle over the cloak opened the armour; the cloak answered only from a thin strip where nothing is drawn. Indoors now uses the outdoor path: the item whose picture is under the pointer (IndoorGameView::updateItemInspectOverlayState; the rect-only option is gone). Checked on Xeen DD-05 and MM7 7d05: cloak pixels open the cloak, the armour the armour, empty space nothing."
+        created: 2026-11-27T01:51:27
+        revision: c547ee04f6aaed8dce974169f3a529cf
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r1.png]
+  - id: pin:p2
+    text: "i can right click on it, but it has a very small window"
+    source: game
+    world: xeen
+    map: xeen_dd05.blv
+    pose:
+      position: [1490.873, -1521.768, 666.825]
+      yaw_radians: 0.934
+      pitch_degrees: -35.882
+      heading_yaw_units: 305
+    picture: .oymap/pins/pictures/p2.png
+    author: user
+    created: 2026-11-26T12:32:25
+    status: resolved
+    from: 20261126-123225-xeen_dd05.yml
+    replies:
+      - author: agent:xeen-fb6-engine
+        text: "The same fault as p1: indoors the worn cloak answered a right-click only from a thin strip beside it, where nothing is drawn. Fixed (game 01:51): its own picture opens it. The cloak's popup is the full window (picture). A popup is short only for an unidentified or broken item: it then shows its state alone, by design."
+        created: 2026-11-27T01:51:27
+        revision: c547ee04f6aaed8dce974169f3a529cf
+        status: resolved
+        pictures: [.oymap/pins/pictures/p2-r1.png]
+  - id: pin:p3
+    text: "why do i get this prompt here?"
+    source: game
+    world: xeen
+    map: xeen_dd05.blv
+    pose:
+      position: [1049.7, 1635.015, 640]
+      yaw_radians: 3.584
+      pitch_degrees: -32.633
+      heading_yaw_units: 1168
+    picture: .oymap/pins/pictures/p3.png
+    author: user
+    created: 2026-11-26T12:35:56
+    status: resolved
+    from: 20261126-123556-xeen_dd05.yml
+    replies:
+      - author: agent:xeen-fb6-dungeon-a
+        text: "The prompt was Humble's quest hook: once he was spared, a click on his bed called the hook again and its spent line 'Nothing here.' showed in a message window. dd05/gen.py cleric_bed: a spared cleric's bed is a plain bed now, 'Nothing here.' on the status line like the tower's other beds (Humble's and Pious's). playtest.yml asserts the status line and no window."
+        created: 2026-11-27T01:39:21
+        revision: c547ee04f6aaed8dce974169f3a529cf
+        status: resolved
+        pictures: [.oymap/pins/pictures/p3-r1.png]

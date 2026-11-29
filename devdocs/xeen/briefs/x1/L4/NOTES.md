@@ -976,3 +976,28 @@ Start: band upper end waived (D-158); first fight XD-01 at 6,400, north-gate orc
   the wet bank. Named "Get Orothin's Bone Whistle" from 250-420 on the north, east and west; no decoration within 0.6
   cells (quests.py prop finds 0). Built and checked in a private root only: the install and bake go with D-170's
   rebuild of X1 (the generator carries both).
+
+## The town wall's foot on the land (agent xeen-fb7-outdoor, 2026-11-27; run files output/xeen_fb/p8_outdoor/x1/)
+
+- Rebuilt once on the studio's oymap of 10:05:18 (xeen-fb7-studio / xeen-fb7-engine: a `top: follow` wall's base on
+  the lowest land across its thickness), no generator change: `wall_run_5`'s battered foot (NE tower to the east
+  gate) stood 64-159 over the meadow at rows 39-42 and `wall_run_4`'s 31; `wall_check.py --foot-gap` 0 now. Picture
+  `output/xeen_fb/p8_outdoor/shots/pair_x1_tower4.jpg` (last round | now, tower 4 east).
+- `town_fit_check walls.ramp` no longer reads a fence's rail as paving (tools note of last round): the garden fence
+  may stand where it likes; `terrace_wall_4` has no finding.
+- Installed with its bake 10:14:18. Stage: audit 6 errors (the kit windows, unchanged: see PLAYER_FEEDBACK_20261127.md
+  DECIDE), door 0, fit 0, faces 0, reach 0; walk, hostility and the six extras pass; second regen identical.
+  `empty_zones` 12,548 past 12,000 as installed before (not new).
+
+## D-211: the kit windows one per bay (agent xeen-fb7-outdoor2, 2026-11-27; run files output/xeen_fb/p9_outdoor2/x1/)
+
+- `common/classic_kit.py` `_over_door`: 4 walls over a ground-storey single door with a kit window beside it now show
+  the plain wall (`upper_walls`). The Witch Tower's `mid` says `windows: alternate` and its `top` `windows: none`
+  (gen.py; the top shows xvtwall, so it looks the same). Rebuilt once (two builds identical), installed with its bake
+  11:02:31. Stage: `oymap audit` textures errors 6 -> 0 (0 errors in all, warnings unchanged), door, fit, faces, reach,
+  props 0; playtest, hostility and the extras q-c20, q-c17, x1_hull_edge, x1_start_nothing_in_reach, nystor_boats_back,
+  x1_bridge_walkers pass; second regen identical. The sketch changed only by those `upper_walls` rows and `windows`
+  values (`output/xeen_fb/p9_outdoor2/tools/sketch_only_windows.py`).
+- D-212: `tools/xeen/empty_zones.yml` keeps the Elder Druid's D-85 ring quiet (`at [-18842, 1638]`, 5,888, anchor `npc
+  4048`): the largest empty radius 11,019 (was 12,548 past 12,000), largest zone 476 tiles; `empty_zones.py --check`
+  passes.

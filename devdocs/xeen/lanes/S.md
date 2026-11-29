@@ -962,3 +962,14 @@ Meshy lane total: 330 (session 7: armadillo 10 more (20 in all), guard 15, octop
   ~150) into the void (`x4_hull_edge` failed); X1, X2, X3, X6, X7 and D1-D5 were installed with it for ~30 min.
 - `x6_cove_worms_pursue.yml` (engine2's repro) still fails: the first worm passes the 092/093 seam and holds at the
   cove's east corner (cell 33, 84), 3,605 from the party, not targeting it. Stays in `output/xeen_fb/p5_engine2/r5/`.
+
+## Log: 2026-11-27, agent `xeen-fb6-models` (D-202 the Gorgon's skin, D-201 Mirabeth's mermaid)
+
+- **D-202:** `xeen_m484.glb` (Xeen copy of `mm8_m484`) with skin `xmin_gorgon` (bronze metal hide, verdigris, iron
+  horns, green glowing eyes; kilt and axe kept); Xeen Minotaur A/B/C rebound (`m484_a`, `xmin_gorgon`, `m484_c`); 342
+  descriptors on 87 models, 0 refused; seen in DD-12, p2 resolved. Tools: `add_region.py` `bounds` and
+  `shadow_until`/`highlight_from`, new `metal_skin.py`, `build_minotaurs.sh` (`xeen_tiers_claude/README.md` "D-202").
+- **D-201:** `xeen_statue_mermaid` (row 4070, sprite 27070, outdoor binding height 230, yaw_offset -90),
+  `level_generation/decorations/xeen_mermaid_claude/` (dec94's recipe, MPFB2 CC0, Blender 5.2 via `blender52.sh`: MPFB
+  is installed for 5.2 only); LOD 4,695 / 2,210 / 721 / 396; installed. D4's `gen.py` uses it (turn -173); D4 waits for
+  its follow-up rebuild. New `tools/xeen/deco_figures.py` (+ yml), 0 on the world. 0 Meshy (total 330).

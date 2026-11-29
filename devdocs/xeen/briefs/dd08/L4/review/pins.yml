@@ -1,0 +1,25 @@
+format: 1
+counter: 2
+pins:
+  - id: pin:p1
+    text: "how do i get there?"
+    source: game
+    world: xeen
+    map: xeen_dd08.blv
+    pose:
+      position: [2139, 2.973, 448]
+      yaw_radians: 1.573
+      pitch_degrees: -4.653
+      heading_yaw_units: 513
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-26T20:30:52
+    status: resolved
+    from: 20261126-203052-xeen_dd08.yml
+    replies:
+      - author: agent:xeen-fb6-dungeon-a
+        text: "The stair was reachable: you stood at the east wall stair's landing (L2) beside its foot. The flight was 256 wide in a 384 room, so a 64 slot ran beside it under the head and led the eye (and the party) along the stair's side. dd08/geo.py: both wall stairs now fill their rooms (380 wide, 2 off each wall); walk straight up from the landing to the L3 head. New playtest_wallstairs.yml walks up both from the landings' corners."
+        created: 2026-11-27T01:42:55
+        revision: 5b17e35fe75e9ed08bf49310ae2ed491
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r1.png]

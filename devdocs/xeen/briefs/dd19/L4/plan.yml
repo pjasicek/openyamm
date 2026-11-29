@@ -143,7 +143,7 @@ spaces:
     floor: 640
     clear_height: 512
     purpose: "Xenoc's hall: his raised chair under the triple window, the floor shimmering like water; the bridge door's bolt. Xenoc's death: q-d14.xenoc."
-    theme: "Xenoc's Hall of Mirages: grey brick under a red cornice (t3wbltd), a floor of orair32 shimmering like water."
+    theme: "Xenoc's Hall of Mirages: grey brick under a red cornice (t3wbltd), a floor of d2flor3's framed stone panels (D-204)."
     population:
       - {actor: 11196, role: boss, groups: 1, levels: [60, 60], placed: true, strength: boss}
       - {actor: 11191, groups: 2, levels: [45, 45], placed: true, strength: heavy}

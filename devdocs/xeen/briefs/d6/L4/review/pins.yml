@@ -1,0 +1,111 @@
+format: 1
+counter: 10
+pins:
+  - id: pin:p1
+    text: make the opening for ever building the same
+    source: game
+    world: xeen
+    map: xeen_d6.odm
+    pose:
+      position: [16201.448, -8825.472, 1665]
+      yaw_radians: 0.425
+      pitch_degrees: -9.291
+      heading_yaw_units: 139
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-26T20:51:43
+    status: resolved
+    from: 20261126-205143-xeen_d6.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor-d56
+        text: "D-203: every Necropolis house, shop and hall has the same door now, one leaf of the tower kit's door 128 x 256."
+        created: 2026-11-27T02:03:24
+        revision: 883988908b8f7cca5fa7c614577dc845
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r1.png]
+  - id: pin:p2
+    text: make it clickable
+    source: game
+    world: xeen
+    map: xeen_d6.odm
+    pose:
+      position: [-14242.823, -11282.462, 1953]
+      yaw_radians: 3.094
+      pitch_degrees: -9.445
+      heading_yaw_units: 1009
+    picture: .oymap/pins/pictures/p2.png
+    author: user
+    created: 2026-11-26T23:58:00
+    status: resolved
+    from: 20261126-235800-xeen_d6.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor-d56
+        text: "A scattered rock stood between the camp and the fire and took the click; the camp is kept clear of scatter now. The fire feeds the party (D-104). Check: tools/xeen/check_click_clear.py."
+        created: 2026-11-27T02:03:24
+        revision: 883988908b8f7cca5fa7c614577dc845
+        status: resolved
+        pictures: [.oymap/pins/pictures/p2-r1.png]
+  - id: pin:p3
+    text: Fire Elemental have no loot
+    source: game
+    world: xeen
+    map: xeen_d6.odm
+    pose:
+      position: [-15963.364, 5666.461, 1738.811]
+      yaw_radians: 0.947
+      pitch_degrees: -5.856
+      heading_yaw_units: 309
+    picture: .oymap/pins/pictures/p3.png
+    author: user
+    created: 2026-11-27T00:00:11
+    status: resolved
+    from: 20261127-000011-xeen_d6.yml
+    replies:
+      - author: agent:xeen-fb6-engine
+        text: "D-182 (in 3.5) gave Xeen's elementals and robots corpse: dying with their table loot. On the current D6 the placed rows (actor 0 Lesser Fire Elemental 11620, actor 6 Fire Elemental 11621) killed leave gold (probe output/xeen_fb/p7_engine/probes/d6_placed_loot.yml; regression tests/scenarios/xeen/elementals_leave_loot.yml)."
+        created: 2026-11-27T01:47:09
+        revision: 050fdcff294b2fda9d05e6fdd20a0d53
+        status: resolved
+  - id: pin:p4
+    text: "patrol has no loot, maybe it is also intended"
+    source: game
+    world: xeen
+    map: xeen_d6.odm
+    pose:
+      position: [-18775.67, 13132.805, 1729]
+      yaw_radians: 6.197
+      pitch_degrees: -7.713
+      heading_yaw_units: 2020
+    picture: .oymap/pins/pictures/p4.png
+    author: user
+    created: 2026-11-27T00:05:38
+    status: resolved
+    from: 20261127-000538-xeen_d6.yml
+    replies:
+      - author: agent:xeen-fb6-engine
+        text: "D-182 (in 3.5): robots leave their table loot. On the current D6 the placed Patrol (actor 26, 11610) and Annihilator (actor 34, 11611) killed leave gold (probe output/xeen_fb/p7_engine/probes/d6_placed_loot.yml; regression tests/scenarios/xeen/elementals_leave_loot.yml)."
+        created: 2026-11-27T01:47:09
+        revision: 050fdcff294b2fda9d05e6fdd20a0d53
+        status: resolved
+  - id: pin:p5
+    text: tower is floating
+    source: game
+    world: xeen
+    map: xeen_d6.odm
+    pose:
+      position: [-3230.348, 12558.421, 1537]
+      yaw_radians: 3.815
+      pitch_degrees: 50.377
+      heading_yaw_units: 1244
+    picture: .oymap/pins/pictures/p5.png
+    author: user
+    created: 2026-11-27T00:25:27
+    status: resolved
+    from: 20261127-002527-xeen_d6.yml
+    replies:
+      - author: agent:xeen-fb6-outdoor-d56
+        text: "The tower's walls now reach the land all round (foundation 512); no open air under its corner. Check: town_fit_check houses.foot_gap."
+        created: 2026-11-27T02:03:24
+        revision: 883988908b8f7cca5fa7c614577dc845
+        status: resolved
+        pictures: [.oymap/pins/pictures/p5-r1.png]

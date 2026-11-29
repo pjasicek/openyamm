@@ -352,7 +352,7 @@ events:
           return
       end
       if IsQBitSet(QBit(113124)) then
-          XeenQuests.hook("q-d6.humble")
+          evt.StatusText("Nothing here.")
           return
       end
       if continueStep == 1 then
@@ -373,7 +373,7 @@ events:
           return
       end
       AskChoiceWithAnswerSteps(eventId, 3, "Oh, please don't kill me! I'm not like the others! I didn't want to mutiny against the High Priest! Slay him anyway?", {{Answer = "Yes", Step = 1}, {Answer = "No", Step = 2}})
-    notes: "Humble's bed: the plea again while he waits; after Yes the source's 'lifeless body' line (aaze0058:10), after No the hook's 'Nothing here.'"
+    notes: "Humble's bed: the plea again while he waits; after Yes the source's 'lifeless body' line (aaze0058:10), after No the other beds' 'Nothing here.' on the status line (F82)."
   - id: evt:leader_slain
     preset: script
     trigger: timer
@@ -453,7 +453,7 @@ events:
           return
       end
       if IsQBitSet(QBit(113128)) then
-          XeenQuests.hook("q-d6.pious")
+          evt.StatusText("Nothing here.")
           return
       end
       if continueStep == 1 then

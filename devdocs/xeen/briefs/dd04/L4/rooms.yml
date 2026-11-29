@@ -62,7 +62,7 @@ rooms:
     notes: "A steep earthen ramp 832 long, dropping 384 east from the burrow to the army's barracks."
   - id: room:burrow
     name: The burrow
-    outline: [[-192, 640], [192, 640], [192, 1088], [448, 1344], [448, 2048], [192, 2304], [-192, 2304], [-192, 1984], [64, 1728], [64, 1472], [-192, 1216]]
+    outline: [[-192, 640], [192, 640], [192, 1088], [448, 1344], [448, 2048], [192, 2272], [-192, 2272], [-192, 1984], [64, 1728], [64, 1472], [-192, 1216]]
     floor: 0
     rough: {step: 192, depth: 32}
     ceiling: 416

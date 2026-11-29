@@ -1,0 +1,24 @@
+format: 1
+counter: 2
+pins:
+  - id: pin:p1
+    text: it cost food to save here
+    source: game
+    world: xeen
+    map: xeen_dd25.blv
+    pose:
+      position: [2101.775, -1.427, 0]
+      yaw_radians: 3.125
+      pitch_degrees: -2.902
+      heading_yaw_units: 1019
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-26T20:44:05
+    status: resolved
+    from: 20261126-204405-xeen_dd25.yml
+    replies:
+      - author: agent:xeen-fb6-engine
+        text: "MAW Nightmare charges food for a save on a map not cleared (2 indoors). A map with no monster to clear (Bosco's Hall: villagers only) never counted as cleared, so it charged for ever. Such a map stands cleared now (MawMonsterRules::saveFoodCost, DEVIATIONS 206; game released 01:51): saving in Xeen's indoor towns is free; dungeons still charge. Test tests/scenarios/xeen/dd25_save_free_in_town.yml (food 20 stays 20; 18 on the old game)."
+        created: 2026-11-27T01:51:27
+        revision: c8050dca95ca4cd34c42b7b85d8676a6
+        status: resolved
