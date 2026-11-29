@@ -342,3 +342,131 @@ TEST_CASE("a broken destructible drops the party, the monsters and the items sta
     CHECK_EQ(pDelta->spriteObjects[0].z, doctest::Approx(RoomFloorZ + 1.0f).epsilon(0.01));
     CHECK_EQ(world.mapActorAiState(0)->preciseZ, doctest::Approx(RoomFloorZ).epsilon(0.01));
 }
+
+TEST_CASE("a co-op guest's map takes the faces the host's world hid: its party falls, its own seen marks stay")
+{
+    OpenYAMM::Engine::AssetFileSystem assets;
+    const std::filesystem::path sourceRoot = OPENYAMM_SOURCE_DIR;
+    REQUIRE(assets.initialize(sourceRoot, sourceRoot / "assets_dev", OpenYAMM::Engine::AssetScaleTier::X1, "mm9"));
+    GameDataLoader data;
+    REQUIRE(data.loadForHeadlessGameplay(assets));
+    REQUIRE(data.loadMapByFileNameForHeadlessGameplay(assets, "verhoffinruins.blv"));
+    const MapAssetInfo &loaded = *data.getSelectedMap();
+    REQUIRE(loaded.indoorMapData);
+    IndoorMapData map = *loaded.indoorMapData;
+    map.spawns.clear();
+    std::optional<MapDeltaData> hostDelta = loaded.indoorMapDeltaData;
+    REQUIRE(hostDelta);
+    hostDelta->actors.clear();
+    hostDelta->spriteObjects.clear();
+    std::optional<MapDeltaData> guestDelta = hostDelta;
+
+    // Two games on Verhoffin Ruins, the second a replica of the first. Destructible 598 (BreakOut0) is the ceiling
+    // slab of the test above: top at z 164, the room's floor below at z -328.
+    constexpr float SlabTopZ = 164.0f;
+    constexpr float RoomFloorZ = -328.0f;
+    Party hostParty;
+    hostParty.setItemTable(&data.getItemTable());
+    Party guestParty;
+    guestParty.setItemTable(&data.getItemTable());
+    GameplayActorService actorService;
+    actorService.bindTables(&data.getMonsterTable(), &data.getSpellTable());
+    IndoorSceneRuntime hostScene(loaded.map.fileName, loaded.map, map,
+        data.getMonsterTable(), data.getMonsterProjectileTable(), data.getObjectTable(), data.getSpellTable(),
+        data.getItemTable(), data.getChestTable(), hostParty, hostDelta, loaded.eventRuntimeState,
+        loaded.localEventProgram, std::nullopt, &actorService, nullptr);
+    IndoorSceneRuntime guestScene(loaded.map.fileName, loaded.map, map,
+        data.getMonsterTable(), data.getMonsterProjectileTable(), data.getObjectTable(), data.getSpellTable(),
+        data.getItemTable(), data.getChestTable(), guestParty, guestDelta, loaded.eventRuntimeState,
+        loaded.localEventProgram, std::nullopt, &actorService, nullptr);
+    IndoorWorldRuntime &host = hostScene.worldRuntime();
+    IndoorWorldRuntime &guest = guestScene.worldRuntime();
+    guest.setReplica(true);
+    IndoorPartyRuntime &guestPartyRuntime = guestScene.partyRuntime();
+    guestPartyRuntime.teleportPartyPosition(-3220.0f, -5420.0f, SlabTopZ);
+
+    for (int frame = 0; frame < 30; ++frame)
+    {
+        guestPartyRuntime.update(0.0f, 0.0f, false, false, 1.0f / 60.0f);
+        guestScene.advanceSimulation(1000.0f / 60.0f);
+    }
+
+    REQUIRE(guestPartyRuntime.movementState().grounded);
+    REQUIRE_EQ(guestPartyRuntime.movementState().footZ, doctest::Approx(SlabTopZ).epsilon(0.001));
+
+    // What the host's world has before and after the slab breaks: the faces that differ are what a guest is sent.
+    const uint64_t revisionBefore = host.replicaFaceAttributesRevision();
+    const std::vector<uint32_t> before = host.replicaFaceAttributes();
+    REQUIRE_EQ(before.size(), map.faces.size());
+    REQUIRE(host.destroyDestructible(598));
+    CHECK(host.replicaFaceAttributesRevision() != revisionBefore);
+    const std::vector<uint32_t> after = host.replicaFaceAttributes();
+    std::vector<ReplicaFaceAttributes> changed;
+    constexpr uint32_t Gone =
+        faceAttributeBit(FaceAttribute::Invisible) | faceAttributeBit(FaceAttribute::Untouchable);
+    constexpr uint32_t Seen = faceAttributeBit(FaceAttribute::SeenByParty);
+
+    for (size_t faceIndex = 0; faceIndex < after.size(); ++faceIndex)
+    {
+        CHECK_EQ(after[faceIndex] & Seen, 0u);
+
+        if (after[faceIndex] != before[faceIndex])
+        {
+            CHECK_EQ(map.faces[faceIndex].cogNumber, 20598);
+            CHECK_EQ(after[faceIndex] & Gone, Gone);
+            changed.push_back({uint32_t(faceIndex), after[faceIndex]});
+        }
+    }
+
+    REQUIRE_FALSE(changed.empty());
+
+    // The guest's own automap mark on one of those faces is the guest's.
+    MapDeltaData *pGuestDelta = guest.mapDeltaData();
+    REQUIRE(pGuestDelta != nullptr);
+    REQUIRE_EQ(pGuestDelta->faceAttributes.size(), map.faces.size());
+    const size_t markedFace = changed.front().faceIndex;
+    pGuestDelta->faceAttributes[markedFace] |= Seen;
+    const uint64_t guestRevision = pGuestDelta->surfaceRevision;
+
+    // A list that names a face the map has not is not taken at all.
+    std::vector<ReplicaFaceAttributes> beyond = changed;
+    beyond.push_back({uint32_t(map.faces.size()), Gone});
+    CHECK_FALSE(guest.applyReplicaFaceAttributes(beyond));
+    CHECK_EQ(pGuestDelta->surfaceRevision, guestRevision);
+    CHECK_EQ(pGuestDelta->faceAttributes[markedFace] & Gone, 0u);
+
+    REQUIRE(guest.applyReplicaFaceAttributes(changed));
+    CHECK(pGuestDelta->surfaceRevision != guestRevision);
+
+    for (const ReplicaFaceAttributes &face : changed)
+    {
+        CHECK_EQ(pGuestDelta->faceAttributes[face.faceIndex] & Gone, Gone);
+    }
+
+    CHECK_EQ(pGuestDelta->faceAttributes[markedFace] & Seen, Seen);
+
+    // The same list again changes nothing.
+    const uint64_t appliedRevision = pGuestDelta->surfaceRevision;
+    CHECK(guest.applyReplicaFaceAttributes(changed));
+    CHECK_EQ(pGuestDelta->surfaceRevision, appliedRevision);
+
+    for (int frame = 0; frame < 3 * 60; ++frame)
+    {
+        guestPartyRuntime.update(0.0f, 0.0f, false, false, 1.0f / 60.0f);
+        guestScene.advanceSimulation(1000.0f / 60.0f);
+        guest.updateWorld(1.0f / 60.0f);
+    }
+
+    CHECK(guestPartyRuntime.movementState().grounded);
+    CHECK_EQ(guestPartyRuntime.movementState().footZ, doctest::Approx(RoomFloorZ).epsilon(0.01));
+
+    // The break itself is the guest's game's to show: the scene's debris where the slab was.
+    EventRuntimeState *pGuestEvents = guest.eventRuntimeState();
+    REQUIRE(pGuestEvents != nullptr);
+    const size_t effectsBefore = pGuestEvents->worldEffectRequests.size();
+    const std::array<uint32_t, 2> broken = {598, 123456};
+    guest.showReplicaDestructibleBreaks(broken);
+    REQUIRE_EQ(pGuestEvents->worldEffectRequests.size(), effectsBefore + 1);
+    CHECK_EQ(pGuestEvents->worldEffectRequests.back().id, "openyamm:fx/destructible/stone");
+    CHECK_EQ(pGuestEvents->worldEffectRequests.back().position[2], doctest::Approx(82.0f));
+}

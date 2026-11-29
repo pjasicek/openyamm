@@ -1,0 +1,67 @@
+id: coop.net_destructible_host_breaks
+title: "Co-op - a wall the host's world breaks is gone in a guest's game too"
+world: mm9
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        Discord, 2026-11-27: "Clients can not see breakable walls change after they break." The Training Hall's wooden
+        wall at the east end of the second horse's lane is five scene destructibles (241, 235, 236, 238, 239); the map's
+        script breaks them when the horse rides through. Breaking one hides its faces in the map's face attributes
+        (the map delta), which a guest gets only with the whole map at joining. A joined guest was told the
+        destructible's state (hp 0, broken) and kept the faces: its game drew the wall and its party walked into it.
+        Here the host's world breaks the wall with the guest joined. Both games walk east along the lane from x 1500:
+        with the wall standing a party stops at x 2175, with the wall gone it reaches the debris room behind it
+        (x 2912). Without the fix the guest's walk ends at x 2175.
+  - new_game_flow:
+      start_map: traininghall.blv
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: bootcamp.blv
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop pose 1 1500 -4680 -695"}
+  - advance_runtime: {seconds: 1}
+  - assert: {party_position: {x: 1500, y: -4680, radius: 64}}
+    game: guest
+  - console: {line: destructible 241 state, expect_contains: standing}
+    game: guest
+  - lua_event:
+      source: "for _, id in ipairs({241, 235, 236, 238, 239}) do evt.DestroyDestructible(id) end"
+  - advance_runtime: {seconds: 1}
+  - console: {line: destructible 241 state, expect_contains: broken}
+  - console: {line: destructible 239 state, expect_contains: broken}
+  - note:
+      text: The destructible's state reaches the guest with the map's event state. This part passed before the fix.
+  - console: {line: destructible 241 state, expect_contains: broken}
+    game: guest
+  - console: {line: destructible 239 state, expect_contains: broken}
+    game: guest
+  - note:
+      text: The host's own party walks through the gap.
+  - movement_segment:
+      input: forward
+      seconds: 6
+      actor_collision: false
+      actor_ai: false
+      start: {map: traininghall.blv, x: 1500, y: -4680, z: -695, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: traininghall.blv, x: 2912, y: -4763, z: -578, yaw_degrees: 0, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 250
+      tolerance_z: 80
+  - note:
+      text: The guest's party walks through it too. Before the fix it stopped at the wall (x 2175).
+  - movement_segment:
+      input: forward
+      seconds: 6
+      actor_collision: false
+      actor_ai: false
+      start: {map: traininghall.blv, x: 1500, y: -4680, z: -695, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: traininghall.blv, x: 2912, y: -4763, z: -578, yaw_degrees: 0, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 250
+      tolerance_z: 80
+    game: guest

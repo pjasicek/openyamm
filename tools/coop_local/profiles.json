@@ -46,6 +46,43 @@
       "god_cleric"
     ]
   },
+  "mm9_2_parties_maw_solo_play": {
+    "world": "mm9",
+    "map": "drangheimcity.blv",
+    "ruleset": "maw:solo",
+    "players": [
+      "god_knight",
+      "god_cleric"
+    ]
+  },
+  "mm9_2_parties_solo_play_standard": {
+    "world": "mm9",
+    "map": "drangheimcity.blv",
+    "ruleset": "standard:solo",
+    "players": [
+      "god_knight",
+      "god_cleric"
+    ]
+  },
+  "maw_3_solo": {
+    "world": "mm8",
+    "map": "out01.odm",
+    "ruleset": "maw:solo",
+    "players": [
+      "god_knight",
+      "god_cleric",
+      "god_lich"
+    ]
+  },
+  "standard_2_solo_plain": {
+    "world": "mm8",
+    "map": "out01.odm",
+    "ruleset": "standard:solo",
+    "players": [
+      "plain_knight",
+      "plain_knight"
+    ]
+  },
   "standard_3_gear": {
     "world": "mm8",
     "map": "out01.odm",

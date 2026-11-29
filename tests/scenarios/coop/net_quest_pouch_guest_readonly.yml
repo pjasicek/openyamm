@@ -1,0 +1,103 @@
+id: coop.net_quest_pouch_guest_readonly
+title: "Co-op - a guest's game only shows the world's quest pouch: no lift, no sort; the host's own works as ever"
+world: mm9
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        Discord, 2026-11-27: "Items in the quest bag all duplicated in multiplayer mode." Beside the join that doubled
+        the pouch (net_quest_pouch_rejoin.yml) two more ways made copies: a guest's game compared its copy of the
+        world's quest pouch with the host's item by item, places included, so a copy its player had sorted or
+        rearranged reported every moved item as new at the next find; and an item lifted onto the cursor came back
+        with the host's next state while the cursor still held it. Decided 2026-11-28: in a session a guest's quest
+        pouch is look-only (Party::questPouchLookOnly). Its game refuses every lift onto the cursor, swap and sort of
+        a quest-pouch item and says why; the host's own pouch is its own; quest items still enter the guest's copy
+        with the host's state, and a quest item the guest gains still goes in and is told to the host. The places
+        no longer count in the comparison (questPouchAdditions).
+        The host has three MM9 quest items (Lock of Hair 10240, Ludwig's Manuscript 10248, Keg of Strange Brew 10249).
+  - new_game_flow:
+      start_map: traininghall.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - grant_item: {item_id: 10249, member_index: 0}
+  - grant_item: {item_id: 10248, member_index: 0}
+  - grant_item: {item_id: 10240, member_index: 0}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: bootcamp.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: B, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "coop check 0 quest_items = 3"}
+  - console: {line: "coop check 0 quest_items = 3"}
+    game: guest
+  - note:
+      text: The guest's player tries to lift a quest item out of the pouch. It stays, and the status line says why.
+  - play_lua:
+      source: |
+        local taken, why = take(10248)
+        if taken then error('the guest lifted a quest item out of the world\'s pouch') end
+        if not string.find(why, "host's world", 1, true) then error('the refusal says: ' .. tostring(why)) end
+        if held() ~= 0 then error('the guest holds ' .. held()) end
+    game: guest
+  - note:
+      text: The pouch's Sort button is refused the same way.
+  - console: {line: "item sort quest", expect_refusal: "host's world"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 quest_items = 3"}
+  - console: {line: "coop check 0 quest_items = 3"}
+    game: guest
+  - note:
+      text: >-
+        The guest finds a quest item (as out of a chest). It goes into the pouch and to the host: one more, and none
+        of the three a second time.
+  - grant_item: {item_id: 10250, member_index: 0}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 quest_items = 4"}
+  - console: {line: "coop check 0 quest_items = 4"}
+    game: guest
+  - note:
+      text: >-
+        The host's own pouch is the host's: its player sorts it and lifts an item out and puts it back. The guest's
+        copy follows the host's, and the guest's next find is again one more. Before the fix the places a sort
+        changed made every moved item a new one.
+  - console: {line: "item sort quest", expect_contains: "Sorted the quest pouch: 4 item(s)."}
+  - play_lua:
+      source: |
+        if not take(10248) then error('the host could not lift its own quest item') end
+        if held() ~= 10248 then error('the host holds ' .. held()) end
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 quest_items = 3"}
+  - play_lua: {source: "if not stow() then error('the host could not put its quest item back') end"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 quest_items = 4"}
+  - console: {line: "coop check 0 quest_items = 4"}
+    game: guest
+  - grant_item: {item_id: 10241, member_index: 0}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 quest_items = 5"}
+  - console: {line: "coop check 0 quest_items = 5"}
+    game: guest
+  - note:
+      text: An item an event hands the guest on the cursor still goes into the pouch when its player puts it away.
+  - lua_event: {player: 1, source: "GiveItem(10252)"}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "if held() ~= 10252 then error('the guest holds ' .. held()) end; stow()"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 quest_items = 6"}
+  - console: {line: "coop check 0 quest_items = 6"}
+    game: guest

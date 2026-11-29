@@ -1,0 +1,94 @@
+id: coop.net_mm9_guest_exit_event_once
+title: "Co-op - what an MM9 talk's end gives a guest is given once, by the host"
+world: mm9
+mode: faithful
+tags: [coop, regression, mm9, quest_items]
+steps:
+  - note:
+      text: >-
+        An MM9 talk runs its person's exit event when it ends. Sigmund the Stressed, Jarl of Drangheim (NPC87), then
+        gives the Trap Key (item 596, a quest item) to a party that holds key 44 and not yet key 489. A given item
+        comes to the cursor, and what the cursor held goes to the packs: a quest item into the world's quest pouch.
+        A guest's Escape ended the talk in its own game too, and that game ran the exit event on its copy of the
+        map: the key it held went into its copy of the pouch, was reported to the host as a quest item gained, and
+        the host's own run of the exit for the same close put the same key there again (the review of 2026-11-28; a
+        second source of "quest bag duplicated"). After the first talk the guest holds the key and the pouch is
+        empty; after a second one, with key 489 taken back, the pouch has exactly one key in both games; and after
+        a third, over a line of 60 ms each way, exactly two.
+  - new_game_flow:
+      start_map: drangheimcity.blv
+      party:
+        gold: 1000
+        food: 3
+        members:
+          - {name: H, class: Knight, level: 20, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - setup_shortcut: {kind: set_qbit, id: 90044, value: true}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: sturmfordcity.blv
+      party:
+        gold: 1000
+        food: 3
+        members:
+          - {name: G, class: Knight, level: 20, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop check 0 quest_items = 0"}
+  - note: {text: "The first talk: the key comes to the guest's cursor."}
+  - interact_actor: {actor_index: 20}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, source_id: 87}}
+    game: guest
+  - press_action: {action: cancel_dialog}
+    game: guest
+  - advance_runtime: {seconds: 1.0}
+    game: guest
+  - assert: {dialog: {active: false}, held_item: {active: true, item_id: 10596}}
+    game: guest
+  - assert: {qbit_set: [90489]}
+  - console: {line: "coop dialog 1", expect_contains: "has no dialogue open"}
+  - console: {line: "coop check 0 quest_items = 0"}
+  - console: {line: "coop check 0 quest_items = 0"}
+    game: guest
+  - note: {text: "The second talk: another key to the cursor, the first into the world's pouch, once."}
+  - setup_shortcut: {kind: set_qbit, id: 90489, value: false}
+  - advance_runtime: {seconds: 0.5}
+  - interact_actor: {actor_index: 20}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, source_id: 87}}
+    game: guest
+  - press_action: {action: cancel_dialog}
+    game: guest
+  - advance_runtime: {seconds: 1.0}
+    game: guest
+  - assert: {dialog: {active: false}, held_item: {active: true, item_id: 10596}}
+    game: guest
+  - assert: {qbit_set: [90489]}
+  - console: {line: "coop check 0 quest_items = 1"}
+  - console: {line: "coop check 0 quest_items = 1"}
+    game: guest
+  - note: {text: "The third talk, with the answers late."}
+  - coop_network: {delay_ms: 60}
+  - setup_shortcut: {kind: set_qbit, id: 90489, value: false}
+  - advance_runtime: {seconds: 1.0}
+  - interact_actor: {actor_index: 20}
+    game: guest
+  - advance_runtime: {seconds: 1.0}
+  - assert: {dialog: {active: true, source_id: 87}}
+    game: guest
+  - press_action: {action: cancel_dialog}
+    game: guest
+  - advance_runtime: {seconds: 1.5}
+    game: guest
+  - assert: {dialog: {active: false}, held_item: {active: true, item_id: 10596}}
+    game: guest
+  - assert: {qbit_set: [90489]}
+  - console: {line: "coop check 0 quest_items = 2"}
+  - console: {line: "coop check 0 quest_items = 2"}
+    game: guest
+  - console: {line: coop net, expect_contains: "joined as player 1"}
+    game: guest

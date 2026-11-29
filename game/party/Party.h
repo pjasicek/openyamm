@@ -671,6 +671,12 @@ public:
     // party is done here and sent to the host (game/coop/CoopSession.h).
     void setMirror(bool mirror);
     bool mirror() const;
+    // Whether this game only shows the quest pouch: in a co-op session a guest's game holds a copy of the world's
+    // quest pouch, which is the host's world's. A copy that its player changed would differ from the host's until
+    // the host's next state put it back, and what was lifted out of it meanwhile came back as a second item. So
+    // nothing of it is lifted onto the cursor, swapped out or sorted here (takeItemFromMemberInventoryCell,
+    // tryPlaceItemInMemberInventoryCell, InventoryBags::sortPouch); a quest item the player gained still goes in.
+    bool questPouchLookOnly() const;
     // What the ruleset keeps for this party (MAW: its auras, held food and deaths); empty under Standard. Part of the
     // snapshot, so it is saved, and travels with the party to another game.
     PartyRulesetState &rulesetState();

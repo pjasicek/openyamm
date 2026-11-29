@@ -1,0 +1,57 @@
+id: coop.net_solo_guest_regeneration_counted_once
+title: "Co-op - a guest's regeneration reaches the host once: both games have the guest's hit points alike"
+world: mm8
+mode: faithful
+tags: [coop, regression, maw, solo]
+steps:
+  - note:
+      text: >-
+        Found with "clients get stun locked" (Discord, 2026-11-27). Under MAW a hurt guest's own game regenerates
+        its character about twenty points a second and sends each change. The host measures a change against the
+        state the guest's game last took (CoopSession::hostHandleCharacterPut, sentParties). Until 2026-11-28 a
+        further change measured against the same state had the earlier ones added again (withHostChange) - the
+        host's copy was full in two seconds where the character's own regeneration takes eleven, and the guest's
+        game showed another number than the host had (gold the guest's game spent was taken many times over the
+        same way). Now a change that was taken stands in that state's place for the next one. Two Knights alike,
+        both hurt by 250 - three seconds on, the host has about as much for the guest as for itself, and the
+        guest's game shows what the host has.
+  - new_game_flow:
+      start_map: out01.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 60, skills: [{name: Sword, level: 10, mastery: 3}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out02.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: B, class: Knight, level: 60, skills: [{name: Sword, level: 10, mastery: 3}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - note:
+      text: >-
+        A good line between two homes - 30 ms each way. (With the two games in one process and no line set, a change
+        is answered within the frame and nothing goes wrong.)
+  - coop_network: {delay_ms: 30}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop damage 0 250"}
+  - console: {line: "coop damage 1 250", expect_contains: "player 1"}
+  - advance_runtime: {seconds: 3}
+  - console: {line: "coop show"}
+  - console: {line: "hp show"}
+    game: guest
+  - note:
+      text: "33 left, three seconds at some 22 a second - about 100, never 180."
+  - console: {line: "coop check 0 hp < 180"}
+  - console: {line: "coop check 1 hp < 180"}
+  - console: {line: "coop check 0 hp < 180"}
+    game: guest

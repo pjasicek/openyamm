@@ -1,5 +1,6 @@
 #include "game/items/InventoryBags.h"
 
+#include "engine/Localization.h"
 #include "game/party/Party.h"
 #include "game/rules/GameRules.h"
 #include "game/tables/ItemTable.h"
@@ -415,8 +416,23 @@ bool sortPartyBags(Party &party, const std::vector<size_t> &members, bool allBag
     return true;
 }
 
-void sortPouch(Party &party, ItemPouch pouch)
+std::optional<std::string> lookOnlyText(const Party &party, uint8_t bag)
 {
+    if (bag != QuestPouchBag || !party.questPouchLookOnly())
+    {
+        return std::nullopt;
+    }
+
+    return Engine::tr("The quest items are the host's world's: they stay where they lie");
+}
+
+bool sortPouch(Party &party, ItemPouch pouch)
+{
+    if (lookOnlyText(party, pouchBag(pouch)))
+    {
+        return false;
+    }
+
     std::vector<InventoryItem> &stored = party.pouchItemsMutable(pouch);
     std::vector<InventoryItem> items = stored;
     const ItemTable *pItemTable = party.itemTable();
@@ -495,7 +511,7 @@ void sortPouch(Party &party, ItemPouch pouch)
         // The pouch held them all before the sort, so every item finds a place; were one not to, nothing changes.
         if (!placed)
         {
-            return;
+            return true;
         }
 
         while (firstOpenRow < PouchRows && rowFull(firstOpenRow))
@@ -505,6 +521,7 @@ void sortPouch(Party &party, ItemPouch pouch)
     }
 
     stored = std::move(packed);
+    return true;
 }
 
 size_t fitIntoBagCount(Party &party, int bagCount)
@@ -813,7 +830,8 @@ PlacementPreview previewPlaceInBag(
     const std::optional<ItemPouch> pouch = party.pouchFor(item);
 
     // An item goes to its pouch wherever it is dropped, and a pouch of one kind takes nothing else: no place to show.
-    if (pouch ? bag != pouchBag(*pouch) : isKindPouchBag(bag))
+    // Nor in a pouch this game only shows, which takes an item into its first free place.
+    if ((pouch ? bag != pouchBag(*pouch) : isKindPouchBag(bag)) || lookOnlyText(party, bag))
     {
         return preview;
     }

@@ -1,0 +1,122 @@
+id: coop.net_mm9_guest_skill_trainer
+title: "Co-op - a guest learns a mastery from an MM9 skill trainer"
+world: mm9
+mode: faithful
+tags: [coop, regression, mm9, trainers]
+steps:
+  - note:
+      text: >-
+        Discord, 2026-11-27: "Clients still can't talk to NPC's in MM9 to rank up skills." Drangheim's bow trainer
+        Aefentid A'Feslo (NPC114, one skill) and its blade trainer Hagar the Horrible (NPC119, Sword, Dagger and
+        Axe) teach Expert at rank 4 for 2000 gold. The guest's knight has Bow and Sword at rank 4 and 50000 gold.
+        Its game must be shown each page the trainer's topic leads to (the skills, then the member's lesson), the
+        lesson must make the guest's knight an Expert and cost the guest 2000 gold, and the host's party must not
+        change. The host's own lesson at the end is the single-player path with a guest in the session.
+  - new_game_flow:
+      start_map: drangheimcity.blv
+      party:
+        gold: 30000
+        food: 3
+        members:
+          - {name: H, class: Knight, level: 20, skills: [{name: Sword, level: 4, mastery: 1}, {name: Bow, level: 4, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: sturmfordcity.blv
+      party:
+        gold: 50000
+        food: 3
+        members:
+          - {name: G, class: Knight, level: 20, skills: [{name: Sword, level: 4, mastery: 1}, {name: Bow, level: 4, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop check 0 gold = 30000"}
+  - console: {line: "coop check 1 gold = 50000"}
+  - note: {text: "The bow trainer: one skill, so its topic leads straight to the member's lesson."}
+  - interact_actor: {actor_index: 9}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, source_id: 114, action_label_present: "We'd like to become Experts in Bow."}}
+    game: guest
+  - assert: {dialog: {active: false}}
+  - select_topic: {match_label: "We'd like to become Experts in Bow."}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, action_label_present: "G: Become Expert in Bow for 2000 gold"}}
+    game: guest
+  - select_topic: {match_label: "G: Become Expert in Bow for 2000 gold"}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop check 1 gold = 48000"}
+  - console: {line: "coop check 0 gold = 30000"}
+  - console: {line: "skill get Bow", expect_contains: "G Bow 4 Expert"}
+    game: guest
+  - console: {line: "skill get Bow", expect_contains: "H Bow 4 Normal"}
+  - assert: {dialog: {active: true, action_label_present: "G: You are already an expert in this skill."}}
+    game: guest
+  - note: {text: "Escape on the lesson's page ends the talk in both games."}
+  - press_action: {action: cancel_dialog}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: false}}
+    game: guest
+  - console: {line: "coop dialog 1", expect_contains: "has no dialogue open"}
+  - note: {text: "The blade trainer: three skills, so its topic lists them and the chosen one lists the members."}
+  - interact_actor: {actor_index: 8}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "We'd like to become Experts in Blade."}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, action_label_present: "Expert Sword"}}
+    game: guest
+  - assert: {dialog: {active: false}}
+  - note: {text: "A skill the knight does not know, back to the skills, then the sword."}
+  - select_topic: {match_label: "Expert Axe"}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, action_label_absent: "Expert Sword", action_label_present: "Back"}}
+    game: guest
+  - select_topic: {match_label: "Back"}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, action_label_present: "Expert Sword"}}
+    game: guest
+  - select_topic: {match_label: "Expert Sword"}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, action_label_present: "G: Become Expert in Sword for 2000 gold"}}
+    game: guest
+  - select_topic: {match_label: "G: Become Expert in Sword for 2000 gold"}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop check 1 gold = 46000"}
+  - console: {line: "coop check 0 gold = 30000"}
+  - console: {line: "skill get Sword", expect_contains: "G Sword 4 Expert"}
+    game: guest
+  - console: {line: "skill get Sword", expect_contains: "H Sword 4 Normal"}
+  - note: {text: "Back to the skills, back to the talk's first page, and its own last row ends it."}
+  - select_topic: {match_label: "Back"}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Back"}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, source_id: 119, action_label_present: "We'd like to become Masters in Blade."}}
+    game: guest
+  - select_topic: {match_label: "Sorry to bother you."}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: false}}
+    game: guest
+  - console: {line: "coop dialog 1", expect_contains: "has no dialogue open"}
+  - note: {text: "The host's own lesson, with the guest in the session."}
+  - interact_actor: {actor_index: 9}
+  - select_topic: {match_label: "We'd like to become Experts in Bow."}
+  - select_topic: {match_label: "H: Become Expert in Bow for 2000 gold"}
+  - console: {line: "skill get Bow", expect_contains: "H Bow 4 Expert"}
+  - console: {line: "coop check 0 gold = 28000"}
+  - console: {line: "coop check 1 gold = 46000"}
+  - console: {line: coop net, expect_contains: "joined as player 1"}
+    game: guest

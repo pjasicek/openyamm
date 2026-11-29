@@ -1,0 +1,54 @@
+id: coop.net_destructible_facet_bit_event
+title: "Co-op - faces an event hides with evt.SetFacetBit are hidden in a guest's game too"
+world: mm9
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        The cause behind net_destructible_host_breaks.yml, shown without a destructible. An event's evt.SetFacetBit
+        goes into the event state's facet masks, the host's world applies them to the map's face attributes at once
+        and drops them (IndoorWorldRuntime::applyEventRuntimeState), and the event state a guest is sent afterwards
+        no longer holds them: nothing carries a map's face attributes to a joined guest. Every scripted change of a
+        face (a hidden passage shown, a force field gone, MM9's perception hints) stayed as it was in a guest's game.
+        Here the host's event makes the five pieces of the Training Hall's wooden wall invisible and untouchable;
+        the host's party walks through, and so must the guest's (before the fix it stopped at x 2175).
+  - new_game_flow:
+      start_map: traininghall.blv
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: bootcamp.blv
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop pose 1 1500 -4680 -695"}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      source: |
+        for _, cog in ipairs({20241, 20235, 20236, 20238, 20239}) do
+          evt.SetFacetBit(cog, FacetBits.Invisible, true)
+          evt.SetFacetBit(cog, FacetBits.Untouchable, true)
+        end
+  - advance_runtime: {seconds: 1}
+  - movement_segment:
+      input: forward
+      seconds: 6
+      actor_collision: false
+      actor_ai: false
+      start: {map: traininghall.blv, x: 1500, y: -4680, z: -695, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: traininghall.blv, x: 2912, y: -4763, z: -578, yaw_degrees: 0, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 250
+      tolerance_z: 80
+  - movement_segment:
+      input: forward
+      seconds: 6
+      actor_collision: false
+      actor_ai: false
+      start: {map: traininghall.blv, x: 1500, y: -4680, z: -695, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: traininghall.blv, x: 2912, y: -4763, z: -578, yaw_degrees: 0, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 250
+      tolerance_z: 80
+    game: guest

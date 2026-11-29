@@ -139,12 +139,58 @@ void mergeMember(const Character &base, const Character &host, Character &merged
         }
     }
 
-    // A recovery the host began (the guest's own began in its game): the longer one holds.
-    if (host.recoverySecondsRemaining > base.recoverySecondsRemaining)
+    // The recovery is counted down by the host alone (a guest's party is a mirror, whose timers stand still), so the
+    // guest's game sends back what it last saw of it. That is the guest's to say only where its game changed it: a
+    // recovery it began (the longer of the two then holds) or cut short (by as much). Left as sent, it set the
+    // host's count back with every change of the character.
+    const float putRecovery = merged.recoverySecondsRemaining;
+    merged.recoverySecondsRemaining = putRecovery > base.recoverySecondsRemaining
+        ? std::max(host.recoverySecondsRemaining, putRecovery)
+        : std::max(0.0f, host.recoverySecondsRemaining - (base.recoverySecondsRemaining - putRecovery));
+
+    // So with what else only the host's clock runs: the timed stat bonuses, a ruleset's timed potion effects and
+    // the parts of a point of regeneration. Where the guest's game changed none of them (a potion drunk there does)
+    // they are as the host has them.
+    for (size_t stat = 0; stat < merged.timedPrimaryStatBonuses.size(); ++stat)
     {
-        merged.recoverySecondsRemaining = std::max(merged.recoverySecondsRemaining, host.recoverySecondsRemaining);
+        const TimedPrimaryStatBonus &sent = base.timedPrimaryStatBonuses[stat];
+        const TimedPrimaryStatBonus &put = merged.timedPrimaryStatBonuses[stat];
+
+        if (put.power == sent.power && put.remainingSeconds <= sent.remainingSeconds)
+        {
+            merged.timedPrimaryStatBonuses[stat] = host.timedPrimaryStatBonuses[stat];
+        }
     }
+
+    if (merged.rulesetState.potionEffects == base.rulesetState.potionEffects)
+    {
+        merged.rulesetState.potionEffects = host.rulesetState.potionEffects;
+    }
+
+    merged.healthRegenAccumulator = host.healthRegenAccumulator;
+    merged.spellRegenAccumulator = host.spellRegenAccumulator;
 }
+
+// A buff's time left is the host's to count. The guest's game says it only for a buff it began or renewed itself (a
+// potion drunk there): one of another kind than the base's, or with more time left than the base had.
+template <typename Buff>
+bool guestBeganBuff(const Buff &base, const Buff &put)
+{
+    return !sameBuff(base, put) || put.remainingSeconds > base.remainingSeconds;
+}
+}
+
+bool hostChangedWhatIsCarried(const Party::Snapshot &base, const Party::Snapshot &host)
+{
+    // The party's own pouches go with what the characters carry.
+    bool changed = base.pouches != host.pouches || base.members.size() != host.members.size();
+
+    for (size_t member = 0; !changed && member < host.members.size(); ++member)
+    {
+        changed = !sameThings(base.members[member], host.members[member]);
+    }
+
+    return changed;
 }
 
 Party::Snapshot mergeGuestCharacter(
@@ -164,9 +210,12 @@ Party::Snapshot mergeGuestCharacter(
     merged.food = withHostChange(base.food, host.food, put.food);
     merged.fineGold = hostChangeFirst(base.fineGold, host.fineGold, put.fineGold);
 
+    // A buff the host began or ended is the host's, and so is the time left of every buff the guest's game did not
+    // begin itself: the host counts it down, the guest's game only sends back what it last saw.
     for (size_t buff = 0; buff < merged.partyBuffs.size(); ++buff)
     {
-        if (!sameBuff(base.partyBuffs[buff], host.partyBuffs[buff]))
+        if (!sameBuff(base.partyBuffs[buff], host.partyBuffs[buff])
+            || !guestBeganBuff(base.partyBuffs[buff], put.partyBuffs[buff]))
         {
             merged.partyBuffs[buff] = host.partyBuffs[buff];
         }
@@ -176,20 +225,15 @@ Party::Snapshot mergeGuestCharacter(
     {
         for (size_t buff = 0; buff < merged.characterBuffs[member].size(); ++buff)
         {
-            if (!sameBuff(base.characterBuffs[member][buff], host.characterBuffs[member][buff]))
+            if (!sameBuff(base.characterBuffs[member][buff], host.characterBuffs[member][buff])
+                || !guestBeganBuff(base.characterBuffs[member][buff], put.characterBuffs[member][buff]))
             {
                 merged.characterBuffs[member][buff] = host.characterBuffs[member][buff];
             }
         }
     }
 
-    // The party's own pouches go with what the characters carry.
-    bool hostChangedThings = base.pouches != host.pouches;
-
-    for (size_t member = 0; member < merged.members.size(); ++member)
-    {
-        hostChangedThings = hostChangedThings || !sameThings(base.members[member], host.members[member]);
-    }
+    const bool hostChangedThings = hostChangedWhatIsCarried(base, host);
 
     for (size_t member = 0; member < merged.members.size(); ++member)
     {
@@ -453,6 +497,56 @@ Party::Snapshot withoutCharacterVitals(Party::Snapshot party)
 
     party.itemEffectElapsedGameSeconds = 0.0f;
     return party;
+}
+
+std::vector<InventoryItem> questPouchAdditions(
+    const std::vector<InventoryItem> &hostPouch,
+    const std::vector<InventoryItem> &ownPouch)
+{
+    const auto withoutPlace = [](InventoryItem item)
+    {
+        item.gridX = 0;
+        item.gridY = 0;
+        return item;
+    };
+    std::vector<InventoryItem> known;
+    known.reserve(hostPouch.size());
+
+    for (const InventoryItem &item : hostPouch)
+    {
+        known.push_back(withoutPlace(item));
+    }
+
+    std::vector<InventoryItem> additions;
+
+    for (const InventoryItem &item : ownPouch)
+    {
+        const auto found = std::find(known.begin(), known.end(), withoutPlace(item));
+
+        if (found != known.end())
+        {
+            known.erase(found);
+            continue;
+        }
+
+        additions.push_back(item);
+    }
+
+    return additions;
+}
+
+void keepWholeStateClocks(Party::Snapshot &party, const Party::Snapshot &asSent)
+{
+    for (size_t member = 0; member < party.members.size() && member < asSent.members.size(); ++member)
+    {
+        Character &now = party.members[member];
+        const Character &sent = asSent.members[member];
+        now.healthRegenAccumulator = sent.healthRegenAccumulator;
+        now.spellRegenAccumulator = sent.spellRegenAccumulator;
+        now.rulesetState.poisonSeconds = sent.rulesetState.poisonSeconds;
+        now.timedPrimaryStatBonuses = sent.timedPrimaryStatBonuses;
+        now.rulesetState.potionEffects = sent.rulesetState.potionEffects;
+    }
 }
 
 bool applyCharacterVitals(Party::Snapshot &party, const CharacterVitals &vitals)

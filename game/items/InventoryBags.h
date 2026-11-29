@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <functional>
 #include <optional>
+#include <string>
 #include <vector>
 
 namespace OpenYAMM::Game
@@ -101,8 +102,12 @@ bool sortAllBags(Character &character, int bagCount, const ItemTable *pItemTable
 // with nothing changed, when a member's items no longer fit.
 bool sortPartyBags(Party &party, const std::vector<size_t> &members, bool allBags, int bagCount);
 // Sorts a pouch in sortAllBags' order, then by what tells two of a kind apart (a reagent's level, a bottle's
-// drinks), and packs it row by row from the top.
-void sortPouch(Party &party, ItemPouch pouch);
+// drinks), and packs it row by row from the top. False, with nothing changed, for a pouch this game only shows
+// (lookOnlyText).
+bool sortPouch(Party &party, ItemPouch pouch);
+// Why this game only shows a bag's items, lifting, moving and sorting none of them, in the player's language; nothing
+// for a bag whose items its player may move. Only the quest pouch of a co-op guest's game (Party::questPouchLookOnly).
+std::optional<std::string> lookOnlyText(const Party &party, uint8_t bag);
 // A save from when the ruleset had more bags (MAW had five, and 25 for a party of one, before 2026-10-25): every
 // member's items past `bagCount` bags go to the first free place of the owner's bags, else of another member's; a
 // member whose open bag is gone opens the first. Returns how many fit nowhere: they wait in OverflowBag for

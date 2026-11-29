@@ -1,0 +1,31 @@
+id: coop.net_destructible_prop
+title: "Co-op - a breakable prop the host's world breaks is hidden in a guest's game"
+world: mm9
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        The control for net_destructible_host_breaks.yml: a destructible that is a decoration (Ta'Sar Academy's
+        DestructableProp0, destructible 806, decoration cog 440) is hidden by a sprite override, which is part of
+        the map's event state and so reaches a joined guest. Only a destructible made of faces (a wall, a board,
+        a bar) stayed in a guest's game. This passed before the fix as well.
+  - new_game_flow:
+      start_map: tasaracademy.blv
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: bootcamp.blv
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 1}
+  - assert: {sprite_shown: [440]}
+    game: guest
+  - console: {line: destructible 806 destroy, expect_contains: destroy}
+  - advance_runtime: {seconds: 1}
+  - console: {line: destructible 806 state, expect_contains: broken}
+  - assert: {sprite_hidden: [440]}
+  - console: {line: destructible 806 state, expect_contains: broken}
+    game: guest
+  - assert: {sprite_hidden: [440]}
+    game: guest

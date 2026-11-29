@@ -60,6 +60,7 @@ class GameplayFxService;
 class GameplayProjectileService;
 class MergedBolsterMapTable;
 class MergedBolsterMonsterTable;
+struct MonsterTargetCandidate;
 class OutdoorGameView;
 class StandardItemEnchantTable;
 class SpecialItemEnchantTable;
@@ -232,9 +233,11 @@ public:
         // The player whose party this monster deals with: the nearest one that can still act
         // (assignActorPartyPlayers, each AI step). Always the local player in a game of one party; not saved.
         PlayerId partyPlayer = LocalPlayer;
-        // Who last hurt it and until when it fights that player for it (chooseMonsterTarget); a co-op host's.
+        // The player that holds it by having hurt it and until when (monsterBlowTakesHold, chooseMonsterTarget); a
+        // co-op host's. How often it turned from one player's party to another's (the console's `coop targets`).
         PlayerId threatPlayer = LocalPlayer;
-        float threatUntilGameMinutes = 0.0f;
+        double threatUntilGameMinutes = 0.0;
+        uint32_t partyPlayerSwitches = 0;
         // The monster that last hit it; it fights that one back (not saved).
         std::optional<uint32_t> lastActorAttackerId;
         int16_t monsterId = 0;
@@ -777,6 +780,9 @@ public:
     void applyReplicaActorPose(const ReplicaActorPose &pose) override;
     std::vector<uint8_t> encodeReplicaWorldItems() const override;
     bool applyReplicaWorldItems(std::span<const uint8_t> bytes) override;
+    uint64_t replicaFaceAttributesRevision() const override;
+    std::vector<uint32_t> replicaFaceAttributes() const override;
+    bool applyReplicaFaceAttributes(std::span<const ReplicaFaceAttributes> faces) override;
     void setReplicaLootViews(
         std::optional<GameplayChestViewState> chestView,
         std::optional<GameplayCorpseViewState> corpseView) override;
@@ -1140,6 +1146,7 @@ public:
     float partyEngagementRange() const override;
     float partyHitReach() const override;
     GameplayWorldPoint actorPartyFeet(size_t actorIndex) const override;
+    GameplayActorPartyTarget actorPartyTarget(size_t actorIndex) const override;
     float gameplayCameraYawRadians() const override;
     float gameplayCameraPitchRadians() const override;
     float gameplayViewAspectRatio() const override;
@@ -2133,7 +2140,9 @@ private:
     // co-op rule; one party in a game of one). Returns what the first party was given.
     uint32_t grantKillExperienceToPlayers(const MonsterKillReward &reward);
     // Gives every monster the player whose party it deals with (MapActorState::partyPlayer).
-    void assignActorPartyPlayers(float partyX, float partyY);
+    void assignActorPartyPlayers();
+    // Every player's party as a monster weighs it (chooseMonsterTarget, monsterBlowTakesHold).
+    std::vector<MonsterTargetCandidate> monsterTargetCandidates() const;
     void applyOutdoorActorTerminalUpdate(size_t actorIndex, MapActorState &actor, const ActorAiUpdate &update);
     void syncOutdoorActorIntegerPosition(MapActorState &actor) const;
     void activateOutdoorActorCorpsePhysics(size_t actorIndex);

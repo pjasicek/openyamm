@@ -24,6 +24,7 @@
 #include "game/gameplay/TurnBasedCombatRuntime.h"
 #include "game/scenario/ScenarioRuntimeDriver.h"
 #include "game/tables/ItemTable.h"
+#include "game/ui/SoloHudLayout.h"
 
 #include <SDL3/SDL.h>
 
@@ -4785,6 +4786,26 @@ int scenarioPlayStow(lua_State *pLuaState)
     return 1;
 }
 
+// A player lifting a carried item onto the empty cursor (out of a bag or a pouch): true when it is held now; false
+// when nobody carries one, the cursor is full or the game refuses the lift, then with the status line the refusal
+// shows ("" when it shows none).
+int scenarioPlayTake(lua_State *pLuaState)
+{
+    ScenarioPlayContext &play = scenarioPlayContext(pLuaState);
+    std::string refusal;
+    const bool taken =
+        play.pContext->runtimeDriver->liftCarriedItem(uint32_t(luaL_checkinteger(pLuaState, 1)), refusal);
+    lua_pushboolean(pLuaState, taken);
+
+    if (taken)
+    {
+        return 1;
+    }
+
+    lua_pushstring(pLuaState, refusal.c_str());
+    return 2;
+}
+
 std::string scenarioMechanismStateText(uint16_t state);
 
 int scenarioPlayDoorState(lua_State *pLuaState)
@@ -4953,10 +4974,10 @@ bool runPlayLua(
     luaL_requiref(pLuaState, LUA_TABLIBNAME, luaopen_table, 1);
     luaL_requiref(pLuaState, LUA_MATHLIBNAME, luaopen_math, 1);
     lua_settop(pLuaState, 0);
-    const std::array<std::pair<const char *, lua_CFunction>, 30> functions = {{
+    const std::array<std::pair<const char *, lua_CFunction>, 31> functions = {{
         {"clear_hostiles", scenarioPlayClearHostiles}, {"party", scenarioPlayParty}, {"held", scenarioPlayHeld},
         {"hover", scenarioPlayHover},
-        {"stow", scenarioPlayStow}, {"conditions", scenarioPlayConditions},
+        {"stow", scenarioPlayStow}, {"take", scenarioPlayTake}, {"conditions", scenarioPlayConditions},
         {"item_count", scenarioPlayItemCount}, {"pack_items", scenarioPlayPackItems},
         {"classes", scenarioPlayClasses}, {"experience", scenarioPlayExperience}, {"gold", scenarioPlayGold},
         {"remember", scenarioPlayRemember}, {"recall", scenarioPlayRecall},
@@ -7440,6 +7461,51 @@ bool assertMemberPoints(
     check("spell_points", pMember->spellPoints);
     check("health", pMember->health);
     return success;
+}
+
+// assert recovery_progress: {member_index, min, max}: how far the member's recovery has run as the solo HUD's marks
+// show it (soloRecoveryProgress: 0 just begun, 1 ready, and 1 too when the recovery's length is not known).
+bool assertRecoveryProgress(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures)
+{
+    const YAML::Node node = step.payload["recovery_progress"];
+
+    if (!node)
+    {
+        return true;
+    }
+
+    const Party *pParty = node.IsMap() && ensureRuntimeDriver(context, failures)
+        ? context.runtimeDriver->party()
+        : nullptr;
+    const Character *pMember = pParty != nullptr ? pParty->member(node["member_index"].as<size_t>(0)) : nullptr;
+
+    if (pMember == nullptr)
+    {
+        failures.push_back(stepLocation(step) + ": recovery_progress assertion requires an existing member");
+        return false;
+    }
+
+    const float minimum = node["min"].as<float>(0.0f);
+    const float maximum = node["max"].as<float>(1.0f);
+    const float progress = soloRecoveryProgress(pMember->recoverySecondsRemaining, pMember->recoveryTotalSeconds);
+    const bool matched = progress >= minimum && progress <= maximum;
+    scenarioLogAssert(context, step, "recovery_progress",
+        "[" + scenarioFloat(minimum) + ", " + scenarioFloat(maximum) + "]",
+        scenarioFloat(progress) + " (" + scenarioFloat(pMember->recoverySecondsRemaining) + " s of "
+            + scenarioFloat(pMember->recoveryTotalSeconds) + " s left)",
+        matched);
+
+    if (!matched)
+    {
+        failures.push_back(stepLocation(step) + ": member " + pMember->name + " recovery progress "
+            + scenarioFloat(progress) + ", expected " + scenarioFloat(minimum) + " to " + scenarioFloat(maximum));
+        return false;
+    }
+
+    return true;
 }
 
 // assert condition: {name, present, member_index}: whether a member (any member without member_index) has the
@@ -12672,6 +12738,7 @@ bool runAssert(
     success = assertCombatLog(context, step, failures) && success;
     success = assertTurnBased(context, step, failures) && success;
     success = assertMemberPoints(context, step, failures) && success;
+    success = assertRecoveryProgress(context, step, failures) && success;
 
     if (step.payload["mechanism"])
     {

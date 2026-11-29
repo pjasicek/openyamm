@@ -166,6 +166,25 @@ CC0 sprites of the effect library, sized for a piece about 200 units across.
   exploding destructibles there (a chain); a Death/DamageTrigger `off` to a PerceptionBrush the shared hints placed
   turns that hint off (`HintOff<cog>`; the damaged event is 34000 + the index).
 
+## Co-op
+
+(2026-11-28; Discord: "Clients can not see breakable walls change after they break".) The host's world breaks
+destructibles; a guest's blow or shot reaches it as a world call (`ReplicaWorldCalls::meleeBModelDamage`,
+`meleeEntityDamage`, the missile the host flies). A guest's game gets:
+
+- the state (hp, broken) and a broken prop's hidden decoration with the map's event state
+  (`Coop::MapSection::EventState`);
+- a broken wall's hidden faces with the faces whose attributes changed (`Coop::MapSection::FaceAttributes`,
+  `IGameplayWorldRuntime::replicaFaceAttributes` / `applyReplicaFaceAttributes`): the map delta's face attributes are
+  no part of the event state, and before this a joined guest kept drawing and walking into the wall. The same
+  section carries every `evt.SetFacetBit`, indoors and outdoors. The guest keeps its own SeenByParty bit, and its
+  party falls when the floor it stands on went;
+- the break's sound (the world's sounds), and its debris, which the guest's game spawns itself for each destructible
+  the state newly calls broken (`showReplicaDestructibleBreaks`).
+
+A game that joins later loads the broken map whole. `tests/scenarios/coop/net_destructible_*.yml`; the runtime test
+"a co-op guest's map takes the faces the host's world hid".
+
 ## Not yet
 
 - MM9's debris models and DestroyFilename swaps (a prop's broken model); SpawnObject other than a TreasureBag

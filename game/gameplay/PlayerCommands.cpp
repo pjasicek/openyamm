@@ -531,6 +531,15 @@ bool PlayerCommands::dialogueAction(
             return false;
         }
 
+        // A timetable is the player's own game's screen (GameplayScreenRuntime::executeActiveDialogAction): the host
+        // opens none for another player, whose game could not see it and whose Escape would close it alone.
+        if (action.kind == EventDialogActionKind::Mm9RudeTransportSchedule
+            || (action.kind == EventDialogActionKind::HouseService
+                && action.id == uint32_t(HouseActionId::TransportSchedule)))
+        {
+            return false;
+        }
+
         screenRuntime.eventDialogSelectionIndex() = selectionIndex;
         screenRuntime.executeActiveDialogAction();
     }
@@ -650,6 +659,9 @@ void PlayerCommands::dialogueClose(PlayerId player)
     }
 
     const ActingPartyScope acting(m_session, player, pParty);
+    // No timetable is kept here for another player (dialogueAction): were one open, the close would close it alone
+    // and leave the dialogue the player's game has closed.
+    m_session.gameplayScreenRuntime().closeTransportSchedule();
     m_session.gameplayScreenRuntime().handleDialogueCloseRequest();
     // The player's game closed its own: nothing of this is news for it.
     m_session.guestPlayer(player)->outcome.dialogueClosed = false;

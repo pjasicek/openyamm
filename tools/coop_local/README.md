@@ -13,11 +13,15 @@ tools/coop_local/yamm_multiplayer_2_parties_maw_solo_play.sh        # MAW solo r
 tools/coop_local/yamm_multiplayer_standard_2_parties_full.sh        # Standard, two parties of five, 2 windows
 tools/coop_local/yamm_multiplayer_maw_2_parties_full.sh             # MAW, two parties of five, 2 windows
 tools/coop_local/yamm_multiplayer_standard_3_parties.sh             # Standard, parties of five, three and one, 3 windows
+tools/coop_local/yamm_multiplayer_mm9_2_parties_maw_solo_play.sh    # MM9 (Drangheim, indoor), MAW solo run, 2 windows
+tools/coop_local/yamm_multiplayer_mm9_2_parties_solo_play_standard.sh   # MM9 (Drangheim), Standard solo run, 2 windows
 ```
 
 Each prints when all games are in the session. Close the host's window (the first one) to end them all, or press
 Ctrl+C in the terminal. Only the host's window plays sound. The windows are 1280x720 for two games and 960x540 for
-three; `--resolution 1600x900` changes it, and `--map out02.odm` starts on another map.
+three; `--resolution 1600x900` changes it, and `--map out02.odm` starts on another map (for the two MM9 sessions an MM9
+map: `--map traininghall.blv`; MM9 is all indoor maps, where rooms, doors, breakable walls and conversations differ from
+Dagger Wound's).
 
 The games are isolated runs (`tools/run_game.sh --isolated`): your own settings are copied, your saves are not
 touched. The game must be built first.
@@ -50,6 +54,7 @@ arms without talents.
 | `god_lich` | one Lich, level 150, all four elements and Dark at Grandmaster |
 | `god_knight` | one Knight, level 150, sword, shield and bow |
 | `god_cleric` | one Cleric, level 150, with Heal as an Attack order (an ally below 60 %) and on the Upkeep list |
+| `plain_knight` | one Knight, level 20, a sword and ordinary attributes: a blow's recovery lasts long enough to capture (`run.py standard_2_solo_plain`, a Standard solo run of two of them, for the solo HUD's recovery marks) |
 | `five` | Knight, Cleric, Sorcerer, Thief and Lich at level 120, with MM8, MM7 and lich faces |
 | `three` | Knight, Cleric and Sorcerer at level 120, with MM7 and MM9 faces |
 | `gear_fine_knight`, `gear_rich_sorceress`, `gear_relic_lich` | one character each in fine, rich and relic gear: the body's glow in the others' games is weak, strong and strongest |
@@ -76,6 +81,11 @@ before its screenshot. `--capture 50` has every game save a screenshot (`output/
 seconds after it is up; allow about twenty seconds for each later game to start. `--check` only prepares the
 parties' saves. The games' logs are named when the session is up; the prepared saves
 and tours are in `output/coop_local/<session>/`.
+
+`run.py maw_3_solo` is three MAW solo runs in one session, for what needs two guests. The host's `coop net` says how
+many states of its character each guest was sent: a guest that regenerates (`coop damage 1 600` in the host's
+console) gets about twenty a second, its own changes answered, and the other guest stays at the ten a second
+every guest gets (`--then "0:coop net" --then "0:coop damage 1 600" --then "0:!wait: 5" --then "0:coop net"`).
 
 ## How it works
 

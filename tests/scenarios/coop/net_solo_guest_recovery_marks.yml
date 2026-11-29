@@ -1,0 +1,71 @@
+id: coop.net_solo_guest_recovery_marks
+title: "Co-op - a guest's solo HUD shows its blow's recovery as the host's does (the marks beside the cross)"
+world: mm8
+mode: faithful
+tags: [coop, regression, solo]
+steps:
+  - note:
+      text: >-
+        Discord, 2026-11-27 - "the solo mode reticle doesn't work for clients". The two marks beside the cross and
+        the action bar's wedge fill as a blow's recovery runs out (soloRecoveryProgress - the time left against
+        the recovery's whole length, Character::recoveryTotalSeconds). That length is in no save and so in no
+        message; every change a guest's game sends is answered with its whole character, which replaced the
+        members (Party::applyMirror) and left the length at nothing, where the marks show "ready". They flashed
+        for the tenth of a second the answer took and stood empty for the rest of the recovery. A mirror now keeps
+        what no message carries. Two Knights alike in a Standard solo run on a line of 40 ms each way - 0.4
+        seconds after a blow the marks are part filled in both games, and full again when the recovery is over.
+  - new_game_flow:
+      start_map: out01.odm
+      ruleset: "standard:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 20, skills: [{name: Sword, level: 8, mastery: 2}], equipment: {}}
+  - grant_item: {item_id: 1, equip: mainhand}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - coop_network: {delay_ms: 40}
+  - new_game_flow:
+      start_map: out02.odm
+      ruleset: "standard:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: B, class: Knight, level: 20, skills: [{name: Sword, level: 8, mastery: 2}], equipment: {}}
+    game: guest
+  - grant_item: {item_id: 1, equip: mainhand}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - assert: {recovery_progress: {member_index: 0, min: 1}}
+  - assert: {recovery_progress: {member_index: 0, min: 1}}
+    game: guest
+  - note:
+      text: "The host's own blow, as the control."
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 0.4}
+  - assert: {recovering_members: 1}
+  - assert: {recovery_progress: {member_index: 0, min: 0.05, max: 0.95}}
+  - advance_runtime: {seconds: 3}
+  - assert: {recovery_progress: {member_index: 0, min: 1}}
+  - note:
+      text: >-
+        The guest's blow, in the guest's game. After 0.4 seconds the marks show a recovery under way (on a slower
+        line than this one the host's count has not come back yet and they still stand at its beginning - never at
+        "ready", as before); after 0.8 they are part filled.
+  - press_action: {action: attack}
+    game: guest
+  - advance_runtime: {seconds: 0.4}
+  - assert: {recovering_members: 1}
+    game: guest
+  - assert: {recovery_progress: {member_index: 0, max: 0.95}}
+    game: guest
+  - advance_runtime: {seconds: 0.4}
+  - assert: {recovery_progress: {member_index: 0, min: 0.05, max: 0.999}}
+    game: guest
+  - advance_runtime: {seconds: 3}
+  - assert: {recovery_progress: {member_index: 0, min: 1}}
+    game: guest

@@ -10,6 +10,11 @@ namespace
 constexpr size_t MaxNameLength = 256;
 constexpr size_t MaxSoundNameLength = 128;
 constexpr size_t MaxListLength = 64;
+// A conversation's page: its reply's paragraphs and its rows, a reply's length and a row's or a title's.
+constexpr size_t MaxDialogueLines = 32;
+constexpr size_t MaxDialogueActions = 64;
+constexpr size_t MaxDialogueTextLength = 8192;
+constexpr size_t MaxDialogueLabelLength = 1024;
 // A Lloyd's Beacon's picture of where it was set.
 constexpr size_t MaxPreviewBytes = 4u * 1024u * 1024u;
 
@@ -231,6 +236,169 @@ bool readSounds(Engine::ByteReader &reader, std::vector<EventRuntimeState::Pendi
         }
 
         sounds.push_back(std::move(sound));
+    }
+
+    return reader.ok();
+}
+
+void writeDialoguePage(Engine::ByteWriter &writer, const EventDialogContent &page)
+{
+    writer.u32(page.sourceId);
+    writer.i32(page.dialogueNodeId);
+    writer.boolean(page.sourceActorIndex.has_value());
+    writer.u32(page.sourceActorIndex.value_or(0));
+    writer.u32(page.participantPictureId);
+    writer.u8(uint8_t(page.participantVisual));
+    writer.u8(uint8_t(page.scenePolicy));
+    writer.boolean(page.mm9RudeExitCallbackExecuted);
+    writer.text(page.participantTextureName, MaxDialogueLabelLength);
+    writer.text(page.title, MaxDialogueLabelLength);
+    writer.text(page.echo, MaxDialogueTextLength);
+    const size_t lineCount = std::min(page.lines.size(), MaxDialogueLines);
+    writer.u8(uint8_t(lineCount));
+
+    for (size_t index = 0; index < lineCount; ++index)
+    {
+        writer.text(page.lines[index], MaxDialogueTextLength);
+    }
+
+    const size_t actionCount = std::min(page.actions.size(), MaxDialogueActions);
+    writer.u8(uint8_t(actionCount));
+
+    for (size_t index = 0; index < actionCount; ++index)
+    {
+        const EventDialogAction &action = page.actions[index];
+        writer.u8(uint8_t(action.kind));
+        writer.u32(action.id);
+        writer.u32(action.secondaryId);
+        writer.u32(uint32_t(action.memberIndex));
+        writer.u32(action.participantPictureId);
+        writer.u8(uint8_t(action.participantVisual));
+        writer.text(action.label, MaxDialogueLabelLength);
+        writer.text(action.argument, MaxDialogueLabelLength);
+        writer.boolean(action.enabled);
+        writer.boolean(action.textOnly);
+        writer.text(action.disabledReason, MaxDialogueLabelLength);
+        writer.u8(uint8_t(action.choiceMark));
+        writer.text(action.choiceTag, MaxDialogueLabelLength);
+    }
+}
+
+bool readDialoguePage(Engine::ByteReader &reader, EventDialogContent &page)
+{
+    page = {};
+    page.isActive = true;
+    page.presentation = EventDialogPresentation::Mm9Rude;
+    page.sourceId = reader.u32();
+    page.dialogueNodeId = reader.i32();
+    const bool hasActor = reader.boolean();
+    const uint32_t actorIndex = reader.u32();
+    page.participantPictureId = reader.u32();
+    const uint8_t participantVisual = reader.u8();
+    const uint8_t scenePolicy = reader.u8();
+    page.mm9RudeExitCallbackExecuted = reader.boolean();
+    page.participantTextureName = reader.text(MaxDialogueLabelLength);
+    page.title = reader.text(MaxDialogueLabelLength);
+    page.echo = reader.text(MaxDialogueTextLength);
+
+    if (participantVisual > uint8_t(EventDialogParticipantVisual::MapIcon)
+        || scenePolicy > uint8_t(DialogueScenePolicy::LiveGameplay))
+    {
+        return false;
+    }
+
+    page.participantVisual = EventDialogParticipantVisual(participantVisual);
+    page.scenePolicy = DialogueScenePolicy(scenePolicy);
+
+    if (hasActor)
+    {
+        page.sourceActorIndex = actorIndex;
+    }
+
+    const size_t lineCount = reader.u8();
+
+    if (lineCount > MaxDialogueLines)
+    {
+        return false;
+    }
+
+    for (size_t index = 0; index < lineCount && reader.ok(); ++index)
+    {
+        page.lines.push_back(reader.text(MaxDialogueTextLength));
+    }
+
+    const size_t actionCount = reader.u8();
+
+    if (actionCount > MaxDialogueActions)
+    {
+        return false;
+    }
+
+    for (size_t index = 0; index < actionCount && reader.ok(); ++index)
+    {
+        EventDialogAction action;
+        const uint8_t kind = reader.u8();
+        action.id = reader.u32();
+        action.secondaryId = reader.u32();
+        action.memberIndex = reader.u32();
+        action.participantPictureId = reader.u32();
+        const uint8_t actionVisual = reader.u8();
+        action.label = reader.text(MaxDialogueLabelLength);
+        action.argument = reader.text(MaxDialogueLabelLength);
+        action.enabled = reader.boolean();
+        action.textOnly = reader.boolean();
+        action.disabledReason = reader.text(MaxDialogueLabelLength);
+        const uint8_t choiceMark = reader.u8();
+        action.choiceTag = reader.text(MaxDialogueLabelLength);
+
+        if (kind > uint8_t(EventDialogActionKind::EventChoice)
+            || actionVisual > uint8_t(EventDialogParticipantVisual::MapIcon)
+            || choiceMark > uint8_t(EventDialogChoiceMark::Locked))
+        {
+            return false;
+        }
+
+        action.kind = EventDialogActionKind(kind);
+        action.participantVisual = EventDialogParticipantVisual(actionVisual);
+        action.choiceMark = EventDialogChoiceMark(choiceMark);
+        page.actions.push_back(std::move(action));
+    }
+
+    return reader.ok();
+}
+
+void writeFaceAttributes(Engine::ByteWriter &writer, std::span<const ReplicaFaceAttributes> faces)
+{
+    writer.u32(uint32_t(faces.size()));
+
+    for (const ReplicaFaceAttributes &face : faces)
+    {
+        writer.u32(face.faceIndex);
+        writer.u32(face.attributes);
+    }
+}
+
+bool readFaceAttributes(Engine::ByteReader &reader, std::vector<ReplicaFaceAttributes> &faces)
+{
+    constexpr size_t FaceBytes = 8;
+    const size_t count = reader.u32();
+    faces.clear();
+
+    // Before anything is set aside for them: a count the bytes cannot hold is no list.
+    if (!reader.ok() || count > reader.remaining() / FaceBytes)
+    {
+        reader.fail();
+        return false;
+    }
+
+    faces.reserve(count);
+
+    for (size_t index = 0; index < count; ++index)
+    {
+        ReplicaFaceAttributes face;
+        face.faceIndex = reader.u32();
+        face.attributes = reader.u32();
+        faces.push_back(face);
     }
 
     return reader.ok();

@@ -8,6 +8,7 @@
 #include "game/coop/CoopCharacter.h"
 #include "game/coop/CoopProtocol.h"
 #include "game/coop/LobbyLookup.h"
+#include "game/events/EventDialogContent.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
 #include "game/gameplay/PlayerCommands.h"
 #include "game/gameplay/PlayerId.h"
@@ -24,6 +25,7 @@
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 namespace OpenYAMM::Engine
@@ -249,6 +251,8 @@ public:
         float speed = 0.0f;
     };
     const std::vector<OtherPlayer> &otherPlayers() const;
+    // What this game's own character last began to do, as the other games' bodies of it are told.
+    const PlayerAction &ownAction() const;
 
     // What the players say to each other, oldest first and the last ChatHistory of them, and a count of every line
     // there ever was, by which whoever shows them tells a new one.
@@ -334,6 +338,8 @@ private:
         CharacterVitals sentVitals;
         uint32_t partyRevision = 0;
         std::deque<std::pair<uint32_t, Party::Snapshot>> sentParties;
+        // How many states of its character the peer was sent (the console's `coop net`).
+        uint32_t partyStatesSent = 0;
         // Counts what the host did for the peer's player on its command (a cast, an event, a purchase): a change the
         // peer's game made before it knew of that is dropped.
         uint32_t commandEpoch = 0;
@@ -357,6 +363,8 @@ private:
         // The chest and the corpse the peer's player has open, as its game was last told.
         std::vector<uint8_t> sentLootViews;
         std::vector<uint8_t> sentHouseScreens;
+        // The page of its MM9 conversation its game was last told (hostSendDialoguePage); empty: none.
+        std::vector<uint8_t> sentDialoguePage;
         // The lent auras its game was last told, and the map it was told them on (its game's rules start anew
         // with each map it loads).
         std::optional<std::pair<uint16_t, std::vector<LentAura>>> sentLentAuras;
@@ -439,6 +447,9 @@ private:
     void hostSendProjectiles();
     void hostSendSounds();
     void hostSendPartyStates();
+    // One guest's character: whole when something of it changed besides its vitals or a change of that game's is to
+    // be answered, else the vitals when they changed.
+    void hostSendPartyState(HostPeer &peer);
     // The campaign (quests, journal, shop stock, what NPCs remember), sent when it changed.
     void hostSendCampaign();
     void hostHandleCharacterPut(HostPeer &peer, Engine::ByteReader &reader);
@@ -448,6 +459,9 @@ private:
     void hostSendMoveOrders();
     void hostSendLootViews(HostPeer &peer);
     void hostSendHouseScreens(HostPeer &peer);
+    // The page of the MM9 conversation the host keeps for the peer's player, when it is another than its game was
+    // last told: the first page of a person its click opened, and every page a choice led to.
+    void hostSendDialoguePage(HostPeer &peer);
     // The travel proposal as it stands, sent to every guest when it changed.
     void hostSendTravelProposal();
     // What the ruleset remembers of the game (MAW's banked levels, cleared maps, pity counters), when it changed.
@@ -487,6 +501,10 @@ private:
     void guestHandlePartyState(Engine::ByteReader &reader);
     void guestHandlePartyVitals(Engine::ByteReader &reader);
     void guestHandleOutcome(Engine::ByteReader &reader);
+    void guestHandleDialoguePage(Engine::ByteReader &reader);
+    // Shows the page the host sent last, unless this game asks its own player something (the travel vote's
+    // window): then when that question is gone.
+    void guestShowHeldDialoguePage();
     void guestHandleMoveOrder(Engine::ByteReader &reader);
     void guestHandleLootViews(Engine::ByteReader &reader);
     void guestHandleCampaign(Engine::ByteReader &reader);
@@ -494,23 +512,44 @@ private:
     void guestHandleRulesState(Engine::ByteReader &reader);
     void guestHandleLentAuras(Engine::ByteReader &reader);
     // What this game's player took out of the open chest or corpse or put in, or closed, since the host last knew.
-    void guestSendLootChanges();
+    void guestSendLootChanges(std::vector<uint8_t> chest, std::vector<uint8_t> corpse);
     std::vector<uint8_t> guestChestBytes() const;
     std::vector<uint8_t> guestCorpseBytes() const;
     // Puts the local party at the place the host gave it, turned as the host turned it.
     void guestPlaceParty(const GameplayPlayerBody &body);
     // Takes the host's numbers of a state it sent and what this game now has as the state the host knows.
     void guestNotePartyState(uint32_t revision, uint32_t commandEpoch);
+    // Takes a state of the host's that answers this game's last change. What this game did with its character
+    // since that change is kept on top of the state and sent at once (mergeGuestCharacter from this side), unless
+    // the host has meanwhile done a command of this player's: its state is then the whole truth. pHeldItem: what
+    // the host has in this player's hand, null when the state said nothing of it (vitals alone). now: the character
+    // as this game has it (guestCharacterBytes).
+    void guestTakePartyState(
+        uint32_t revision,
+        uint32_t commandEpoch,
+        const Party::Snapshot &host,
+        const std::optional<InventoryItem> *pHeldItem,
+        const std::vector<uint8_t> &now);
     // A command for the host: its kind and what it carries. Returns the command's number.
     // withCharacterChange: the command is the world's half of what this frame's change of the character is the
     // other half of (a thing taken from a chest, an item dropped from the cursor): the host does it only when it
     // took that change.
     uint32_t guestSendCommand(
         Coop::Command command, const Engine::ByteWriter &payload, bool withCharacterChange = false);
-    // What this game's replica kept for the host since the last frame: its player's blows and the places stepped on.
-    void guestSendWorldRequests();
-    // Sends what this game did with the character since the host last knew.
-    void guestSendCharacterPut();
+    // What this game's replica kept for the host since the last frame: its player's blows (calls) and the places
+    // stepped on.
+    void guestSendWorldRequests(const std::vector<std::vector<uint8_t>> &calls);
+    // Sends what this game did with the character since the host last knew. One change is under way at a time: until
+    // the host has answered the last one, the next waits (and is merged onto the answer, guestTakePartyState). A game
+    // that changes its character many times a second (MAW's regeneration, a solo run's talent timers) otherwise never
+    // took a state of the host's, which alone counts its recovery down. atOnce: the change goes whatever is under
+    // way, because it has a half in the world that goes out in this frame (guestSendCommand) or began a recovery
+    // (guestBeganRecovery), which the host is to count from now and not from the answer.
+    void guestSendCharacterPut(bool atOnce);
+    // Whether this game began a recovery of a member since the host last knew the character.
+    bool guestBeganRecovery() const;
+    // Writes the change and notes the character as sent.
+    void guestWriteCharacterPut(std::vector<uint8_t> character);
     // The character and what the cursor holds, as bytes to compare.
     std::vector<uint8_t> guestCharacterBytes() const;
     void guestSendPosition();
@@ -599,6 +638,10 @@ private:
     std::vector<uint8_t> m_hostSentEventState;
     std::vector<uint8_t> m_hostSentWorldItems;
     uint64_t m_hostSentMechanismsKey = 0;
+    // The faces' attributes as the guests have them (IGameplayWorldRuntime::replicaFaceAttributes), and the map's
+    // number for them when they were last compared: only the faces that changed since are sent.
+    std::vector<uint32_t> m_hostSentFaceAttributes;
+    uint64_t m_hostSentFaceAttributesRevision = 0;
     // The missiles and impact effects the guests know of, each missile with where it last was.
     std::unordered_map<uint32_t, GameplayWorldPoint> m_hostSentProjectiles;
     std::unordered_set<uint32_t> m_hostSentImpacts;
@@ -619,10 +662,16 @@ private:
     // The character as the host last had it here, or as this game last sent it; the host's numbers it came with; and
     // the number of this game's last change.
     std::vector<uint8_t> m_guestCharacterBytes;
+    // The same character and hand as m_guestCharacterBytes, to measure this game's own changes against.
+    Party::Snapshot m_guestKnownCharacter;
+    std::optional<InventoryItem> m_guestKnownHeldItem;
     bool m_guestHasPartyState = false;
     uint32_t m_guestPartyRevision = 0;
     uint32_t m_guestCommandEpoch = 0;
     uint32_t m_guestPutSerial = 0;
+    // The last change the host has answered (a state came that names it) and how long the one under way has waited.
+    uint32_t m_guestAnsweredPutSerial = 0;
+    float m_guestPutWaitSeconds = 0.0f;
     // The number of the change of the character sent in this frame; 0 when none was.
     uint32_t m_guestFramePutSerial = 0;
     // The write of this game's own save that is under way off the frame thread (writeGuestOwnGame); waited for
@@ -641,6 +690,11 @@ private:
     // The shop screens the host has open for this player.
     bool m_guestHostStockScreen = false;
     bool m_guestHostServiceScreen = false;
+    // The conversation this game shows is a page the host sent (Message::DialoguePage), which the host may end; one
+    // this game's player closed or opened by itself is not.
+    bool m_guestShowsHostPage = false;
+    // The page the host sent last and its selected row, while it waits to be shown (guestShowHeldDialoguePage).
+    std::optional<std::pair<size_t, EventDialogContent>> m_guestHeldDialoguePage;
     std::vector<uint8_t> m_guestCorpseBytes;
     // The game this one had before it joined, and its save file.
     // The character file this game joined with and where it lies (setJoinCharacter); none when it joined with the

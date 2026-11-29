@@ -1,0 +1,83 @@
+id: coop.net_destructible_facet_bit_outdoor
+title: "Co-op - outdoors a gate an event opens with evt.SetFacetBit is open in a guest's game too"
+world: xeen
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        The outdoor twin of net_destructible_facet_bit_event.yml. An outdoor map keeps its BModel faces' attributes
+        in the map delta as an indoor one does, the host's world applies an event's evt.SetFacetBit there and drops
+        the event's masks (OutdoorWorldRuntime::applyEventRuntimeState), and nothing told a joined guest. Sandcaster's
+        south gate (Xeen D3) opens by hiding its four leaves (cogs 5 to 8: invisible and untouchable, as its event
+        188 does). With the gate shut a party walking north from before it stops at the leaves (y 12695); with the
+        leaves gone it walks through (y 14604 after three seconds). The host's event opens the gate with the guest
+        joined: the host's party walks through, the guest's Use key finds no leaf to use, and the guest's party
+        walks through too. Before the fix the guest's game kept the gate shut.
+  - new_game_flow:
+      start_map: xeen_d3.odm
+  - setup_shortcut: {kind: immortal, value: true}
+  - play_lua: {source: "wait(2); for _ = 1, 3 do if not close() then break end end"}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: xeen_d5.odm
+    game: guest
+  - play_lua: {source: "wait(2); for _ = 1, 3 do if not close() then break end end"}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop pose 1 -14080 12300 1379"}
+  - advance_runtime: {seconds: 1}
+  - note:
+      text: The gate is shut in the guest's game as it is in the host's.
+  - movement_segment:
+      input: forward
+      seconds: 3
+      actor_collision: false
+      actor_ai: false
+      start: {map: xeen_d3.odm, x: -14080, y: 12300, z: 1379, yaw: 1.5708, pitch: 0}
+      expect_stop: {map: xeen_d3.odm, x: -14080, y: 12695, z: 1428, yaw: 1.5708, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 80
+      tolerance_z: 80
+    game: guest
+  - lua_event:
+      source: |
+        for cog = 5, 8 do
+          evt.SetFacetBit(cog, FacetBits.Invisible, 1)
+          evt.SetFacetBit(cog, FacetBits.Untouchable, 1)
+        end
+  - advance_runtime: {seconds: 1}
+  - note:
+      text: The host's party walks through, and steps back out of the guest's way.
+  - movement_segment:
+      input: forward
+      seconds: 3
+      actor_collision: false
+      actor_ai: false
+      start: {map: xeen_d3.odm, x: -14080, y: 12300, z: 1379, yaw: 1.5708, pitch: 0}
+      expect_stop: {map: xeen_d3.odm, x: -14080, y: 14604, z: 1505, yaw: 1.5708, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 200
+      tolerance_z: 120
+  - set_pose: {map: xeen_d3.odm, x: -14080, y: 11500, z: 1379, yaw: 1.5708, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - note:
+      text: >-
+        The guest's game: the keyboard's Use, which reads the map's face flags, finds no leaf, and the party walks
+        through the gateway. Before the fix it stopped at y 12695.
+  - press_interact:
+      pose: {map: xeen_d3.odm, x: -14080, y: 12300, z: 1379, yaw: 1.5708, pitch: 0}
+      expect: {kind: none}
+    game: guest
+  - movement_segment:
+      input: forward
+      seconds: 3
+      actor_collision: false
+      actor_ai: false
+      start: {map: xeen_d3.odm, x: -14080, y: 12300, z: 1379, yaw: 1.5708, pitch: 0}
+      expect_stop: {map: xeen_d3.odm, x: -14080, y: 14604, z: 1505, yaw: 1.5708, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 200
+      tolerance_z: 120
+    game: guest

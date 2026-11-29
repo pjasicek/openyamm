@@ -773,12 +773,28 @@ struct GameplayPlayerBody
     bool flying = false;
 };
 
+// The player whose party a monster fights and how often that changed (IGameplayWorldRuntime::actorPartyTarget).
+struct GameplayActorPartyTarget
+{
+    PlayerId player = LocalPlayer;
+    uint32_t switches = 0;
+};
+
 // Another player's party in the world (IGameplayWorldRuntime::setGuestBodies).
 struct GameplayGuestBody
 {
     PlayerId player = LocalPlayer;
     Party *pParty = nullptr;
     GameplayPlayerBody body = {};
+};
+
+// A face's attributes as a co-op host tells its guests' replicas of them when they change
+// (IGameplayWorldRuntime::applyReplicaFaceAttributes): indoors by the face's index, outdoors by its place among the
+// BModels' faces taken one after another.
+struct ReplicaFaceAttributes
+{
+    uint32_t faceIndex = 0;
+    uint32_t attributes = 0;
 };
 
 // Where a monster is and what it is doing, as a co-op host sends it to its guests' replicas many times a second
@@ -1082,6 +1098,31 @@ public:
         static_cast<void>(bytes);
         return false;
     }
+    // The faces' attributes (shown or hidden, solid or not) as every game of a session has them: a host's list for
+    // its guests, one number a face in ReplicaFaceAttributes' order, without the bits that are one game's own (the
+    // automap's SeenByParty), and a number that changes whenever one of them may have changed. An event's
+    // SetFacetBit and a broken wall change them in the map itself, which no other part of a map's state carries.
+    virtual uint64_t replicaFaceAttributesRevision() const
+    {
+        return 0;
+    }
+    virtual std::vector<uint32_t> replicaFaceAttributes() const
+    {
+        return {};
+    }
+    // A replica takes the attributes of the faces its host names and from then on draws, collides with and paths
+    // over them so, as after an event's SetFacetBit; its own bits stay. False, with nothing taken, when a face is
+    // named that the map has not.
+    virtual bool applyReplicaFaceAttributes(std::span<const ReplicaFaceAttributes> faces)
+    {
+        return faces.empty();
+    }
+    // The destructibles the host's state says have broken since the state this replica had, by their ids: the
+    // replica shows the break (the debris where they stood), which a state alone does not.
+    virtual void showReplicaDestructibleBreaks(std::span<const uint32_t> ids)
+    {
+        static_cast<void>(ids);
+    }
     // The chest and the corpse the host opened for the local player: a replica shows them, and what its player takes
     // out or puts in goes back to the host.
     virtual void setReplicaLootViews(
@@ -1170,6 +1211,13 @@ public:
     {
         static_cast<void>(actorIndex);
         return GameplayWorldPoint{partyX(), partyY(), partyFootZ()};
+    }
+    // With several players (co-op): the player whose party a monster fights and how many times it has turned from
+    // one player's party to another's since it was placed (the console's `coop targets`).
+    virtual GameplayActorPartyTarget actorPartyTarget(size_t actorIndex) const
+    {
+        static_cast<void>(actorIndex);
+        return {};
     }
     virtual float gameplayCameraYawRadians() const
     {

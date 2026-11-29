@@ -45,7 +45,7 @@ const KeyList AssertKeys = {
     "quick_item_ring", "quick_item_popup", "implants_shown", "water", "ai_trace", "autonote", "teacher_ledger", "sprite_hidden",
     "sprite_shown",
     "chest_view", "decoration_clip", "party_position", "turn_based", "member_points", "light", "scripted_fog",
-    "recovering_members",
+    "recovering_members", "recovery_progress",
     // recorded:
     "scene_kind", "new_game_starting", "new_game_started", "state_dump_party", "state_dump_party_member",
     "state_dump_party_skill", "follower_hired", "follower_left", "gold_received", "starting_items"};
@@ -68,6 +68,7 @@ const std::vector<NestedKeys> AssertBlockKeys = {
     {"turn_based", {"active", "stage", "front_member", "actor_index", "actor_queued", "actor_effect", "effect_min",
         "effect_max", "report"}},
     {"member_points", {"member_index", "spell_points_min", "spell_points_max", "health_min", "health_max"}},
+    {"recovery_progress", {"member_index", "min", "max"}},
     {"condition", {"name", "present", "member_index"}},
     {"charges", {"started", "hits", "misses", "frenzies", "min_started", "min_hits", "min_misses", "min_frenzies",
         "detonations", "blasts", "cancels", "min_detonations", "min_blasts", "min_cancels"}},

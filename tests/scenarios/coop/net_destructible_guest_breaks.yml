@@ -1,0 +1,74 @@
+id: coop.net_destructible_guest_breaks
+title: "Co-op - a wall a guest breaks with a blow is gone in the guest's own game and in the host's"
+world: mm9
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        Discord, 2026-11-27: "Clients can not see breakable walls change after they break." The bar on the Training
+        Hall's end door (destructible 443, 1 HP) has an invisible slab across the door's recess that goes with it.
+        A guest's Knight strikes the bar. The blow travels to the host as a world call
+        (ReplicaWorldCalls::meleeBModelDamage), the host's world breaks the bar and runs its event, and the guest's
+        game is told the state. Before the fix the guest's game kept the bar's faces: the party that broke it still
+        stopped at the slab (y -3409) where the host's walks on into the recess (y -3588).
+  - new_game_flow:
+      start_map: traininghall.blv
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: bootcamp.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Ragnar
+            class: Knight
+            level: 10
+            skills:
+              - {name: Sword, level: 4, mastery: 1}
+            equipment: {main_hand: 1}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop pose 1 0 -3400 0"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: traininghall.blv, x: 0, y: -3400, z: 0, yaw_degrees: 270, pitch: 0}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: destructible 443 state, expect_contains: standing}
+  - console: {line: destructible 443 state, expect_contains: standing}
+    game: guest
+  - press_action: {action: attack}
+    game: guest
+  - advance_runtime: {seconds: 1.5}
+  - note:
+      text: The guest's blow reached the host's world, and the state came back. This part passed before the fix.
+  - console: {line: destructible 443 state, expect_contains: broken}
+  - console: {line: destructible 443 state, expect_contains: broken}
+    game: guest
+  - note:
+      text: The host's own party walks into the door's recess.
+  - movement_segment:
+      input: forward
+      seconds: 4
+      actor_collision: false
+      actor_ai: false
+      start: {map: traininghall.blv, x: 0, y: -3250, z: 0, yaw_degrees: 270, pitch: 0}
+      expect_stop: {map: traininghall.blv, x: 0, y: -3588, z: 0, yaw_degrees: 270, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 60
+      tolerance_z: 40
+  - note:
+      text: So does the guest's party. Before the fix it stopped at the slab (y -3409).
+  - movement_segment:
+      input: forward
+      seconds: 4
+      actor_collision: false
+      actor_ai: false
+      start: {map: traininghall.blv, x: 0, y: -3400, z: 0, yaw_degrees: 270, pitch: 0}
+      expect_stop: {map: traininghall.blv, x: 0, y: -3588, z: 0, yaw_degrees: 270, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 60
+      tolerance_z: 40
+    game: guest

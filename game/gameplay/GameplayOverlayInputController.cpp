@@ -5022,6 +5022,11 @@ void GameplayOverlayInputController::handleLootOverlayInput(
                     {
                         setHeldItem(heldItem);
                     }
+                    else if (const std::optional<std::string> refusal = InventoryBags::lookOnlyText(party, cell->bag))
+                    {
+                        // A pouch this game only shows says why its item stays.
+                        view.setStatusBarEvent(*refusal);
+                    }
                 }
 
                 view.interactionState().inventoryNestedOverlayItemClickLatch = true;

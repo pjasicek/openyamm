@@ -25,6 +25,7 @@
 #include "game/gameplay/ReputationRuntime.h"
 #include "game/scene/IndoorSceneRuntime.h"
 #include "game/scene/OutdoorSceneRuntime.h"
+#include "game/items/InventoryBags.h"
 #include "game/items/ItemGenerator.h"
 #include "game/party/PartySpellSystem.h"
 #include "game/party/SkillData.h"
@@ -3255,12 +3256,13 @@ void GameApplication::registerDebugConsoleCommands()
         .description = "Show or switch the co-op session; add, place, show and check its other players.",
         .usage = "coop [on | off | show | host [port] | join <address> | leave | net | add [dx dy]"
                  " | remove <player> | pose <player> <x> <y> <z>"
-                 " | check <player> <hp|max_hp|hurt|xp|gold|down|members> <op> <value> | damage <player> <amount>"
+                 " | check <player> <hp|max_hp|hurt|xp|skill_points|gold|down|members> <op> <value>"
+                 " | damage <player> <amount>"
                  " | chest <player> [show|take|close] | dialog <player> [<choice>|close] | shop [buy <slot>]"
                  " | rest [<player> yes|no]"
                  " | return <player>"
                  " | vote <player> yes|no | vote force | stepout | stepback | away | sync [player] | propose <map file>"
-                 " | avatar [member]]",
+                 " | avatar [member] | targets [radius] [most switches]]",
         .callback = [this, activeGameplayWorld, commandResult](const DebugConsole::CommandContext &context)
         {
             const std::string action = context.args.empty() ? std::string() : toLowerCopy(context.args[0]);
@@ -3802,6 +3804,53 @@ void GameApplication::registerDebugConsoleCommands()
                 return commandResult(true, describePlayer(player));
             }
 
+            if (action == "targets" && context.args.size() <= 3)
+            {
+                // Every living monster hostile to the party, within the radius of the local party when one is given:
+                // the player whose party it fights and how often it has turned from one player's party to another's.
+                // With a third word the line fails when a monster turned more often than that.
+                if (pWorldRuntime == nullptr)
+                {
+                    return commandResult(false, "no map is loaded");
+                }
+
+                const float radius = context.args.size() >= 2 ? std::strtof(context.args[1].c_str(), nullptr) : 0.0f;
+                const std::optional<uint32_t> mostSwitches = context.args.size() == 3
+                    ? std::optional<uint32_t>(uint32_t(std::max(0, std::atoi(context.args[2].c_str())))) : std::nullopt;
+                const MonsterTable *pMonsterTable = pWorldRuntime->monsterTable();
+                std::ostringstream out;
+                size_t listed = 0;
+                bool withinMost = true;
+
+                for (size_t actorIndex = 0; actorIndex < pWorldRuntime->mapActorCount(); ++actorIndex)
+                {
+                    GameplayRuntimeActorState state = {};
+
+                    if (!pWorldRuntime->actorRuntimeState(actorIndex, state) || state.isDead || !state.hostileToParty
+                        || (radius > 0.0f && std::hypot(state.preciseX - pWorldRuntime->partyX(),
+                            state.preciseY - pWorldRuntime->partyY()) > radius))
+                    {
+                        continue;
+                    }
+
+                    const MonsterTable::MonsterStatsEntry *pStats =
+                        pMonsterTable != nullptr ? pMonsterTable->findStatsById(state.monsterId) : nullptr;
+                    const GameplayActorPartyTarget target = pWorldRuntime->actorPartyTarget(actorIndex);
+                    out << (listed > 0 ? "\n" : "") << "actor " << actorIndex << ' '
+                        << (pStats != nullptr ? pStats->name : "?") << " fights player " << int(target.player) << ", "
+                        << target.switches << (target.switches == 1 ? " switch" : " switches");
+                    withinMost = withinMost && (!mostSwitches || target.switches <= *mostSwitches);
+                    ++listed;
+                }
+
+                if (listed == 0)
+                {
+                    return commandResult(false, "no living hostile monster");
+                }
+
+                return commandResult(withinMost, out.str());
+            }
+
             const PlayerId player =
                 context.args.size() >= 2 ? PlayerId(std::atoi(context.args[1].c_str())) : LocalPlayer;
 
@@ -3891,6 +3940,24 @@ void GameApplication::registerDebugConsoleCommands()
                 {
                     actual = static_cast<long long>(pParty->members().size());
                 }
+                else if (field == "actions")
+                {
+                    // What this game's own character has begun in a network session (a swing, a shot, a cast, a
+                    // talent), as the other games' bodies of it show; the count starts again after 255.
+                    if (player != LocalPlayer || m_pCoopSession == nullptr)
+                    {
+                        return commandResult(false, "coop check counts actions for player 0, the game's own, only");
+                    }
+
+                    actual = static_cast<long long>(m_pCoopSession->ownAction().serial);
+                }
+                else if (field == "skill_points")
+                {
+                    for (const Character &member : pParty->members())
+                    {
+                        actual += static_cast<long long>(member.skillPoints);
+                    }
+                }
                 else if (field == "day")
                 {
                     // The calendar is everyone's: the day the game is on, counted from its start.
@@ -3911,6 +3978,14 @@ void GameApplication::registerDebugConsoleCommands()
                         actual += static_cast<long long>(member.inventory.size());
                     }
                 }
+                else if (field == "pouch_items")
+                {
+                    // The party's own pouches (the quest pouch is the world's: quest_items).
+                    for (const ItemPouch pouch : {ItemPouch::Crafting, ItemPouch::Alchemy, ItemPouch::Loot})
+                    {
+                        actual += static_cast<long long>(pParty->pouchItems(pouch).size());
+                    }
+                }
                 else if (field == "auras")
                 {
                     // The auras the ruleset keeps for the party (MAW).
@@ -3919,8 +3994,8 @@ void GameApplication::registerDebugConsoleCommands()
                 else
                 {
                     return commandResult(false,
-                        "coop check knows hp, max_hp, hp_lost, hurt, xp, gold, food, down, day, auras, quest_items and "
-                        "bag_items");
+                        "coop check knows hp, max_hp, hp_lost, hurt, xp, skill_points, actions, gold, food, down, day, "
+                        "auras, quest_items, bag_items and pouch_items");
                 }
 
                 const bool holds = op == "<" ? actual < expected
@@ -9092,7 +9167,8 @@ void GameApplication::registerDebugConsoleCommands()
         .name = "item",
         .description = "Search for or grant an item to the party, or drop one on the ground (reviewing item models).",
         .usage = "item search <text> | item give <id|text> [qty] [potion power] | item add <id> [qty] | item drop <id> [x y z]"
-            " | item read <id> | item roll <treasure level 1-6> [count] [drop level] [ground]",
+            " | item read <id> | item roll <treasure level 1-6> [count] [drop level] [ground]"
+            " | item sort <quest|alchemy|crafting|loot>",
         .callback = [this, activeParty, activeGameplayWorld, commandResult](const DebugConsole::CommandContext &context)
         {
             if (context.args.size() < 2)
@@ -9102,6 +9178,33 @@ void GameApplication::registerDebugConsoleCommands()
 
             const std::string action = toLowerCopy(context.args[0]);
             const ItemTable &itemTable = m_gameDataLoader.getItemTable();
+
+            if (action == "sort")
+            {
+                // A pouch's Sort button (InventoryBags::sortPouch), for tests: a pouch this game only shows refuses.
+                static constexpr std::array<std::pair<std::string_view, ItemPouch>, 4> Pouches = {{
+                    {"crafting", ItemPouch::Crafting}, {"alchemy", ItemPouch::Alchemy}, {"quest", ItemPouch::Quest},
+                    {"loot", ItemPouch::Loot}}};
+                Party *pParty = activeParty();
+                const std::string name = toLowerCopy(context.args[1]);
+                const auto pouch = std::find_if(Pouches.begin(), Pouches.end(),
+                    [&name](const std::pair<std::string_view, ItemPouch> &entry) { return entry.first == name; });
+
+                if (pParty == nullptr || pouch == Pouches.end())
+                {
+                    return commandResult(false, "Usage: item sort <quest|alchemy|crafting|loot>");
+                }
+
+                if (!InventoryBags::sortPouch(*pParty, pouch->second))
+                {
+                    return commandResult(false,
+                        InventoryBags::lookOnlyText(*pParty, InventoryBags::pouchBag(pouch->second))
+                            .value_or("The pouch was not sorted."));
+                }
+
+                return commandResult(true, "Sorted the " + name + " pouch: "
+                    + std::to_string(pParty->pouchItems(pouch->second).size()) + " item(s).");
+            }
 
             if (action == "drop")
             {

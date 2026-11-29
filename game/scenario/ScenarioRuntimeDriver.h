@@ -432,6 +432,10 @@ public:
     bool placeHeldItemInInventory(std::string &failure);
     // The cursor item into the first member's packs it fits, the active member first (a player drops it on a portrait).
     bool placeHeldItemInAnyMemberInventory();
+    // A carried item of this id onto the empty cursor, as a player lifts it: out of the open bag of the first member
+    // that carries one, or out of the party's pouch it lies in. False when nobody carries one, the cursor holds
+    // something or the game refuses the lift: `refusal` then has the status line of a pouch it only shows.
+    bool liftCarriedItem(uint32_t itemId, std::string &refusal);
     // A MAW game's banked levels by world (Jadame, Antagarich, Enroth, other); false outside MAW.
     bool setRulesetBanks(const std::array<double, 5> &levels, std::string &failure);
     // The MAW rules of the game, or null outside MAW.

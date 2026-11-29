@@ -54,6 +54,9 @@ constexpr float MaxGuestUnitsPerSecond = 6000.0f;
 constexpr float GuestPositionSlack = 1024.0f;
 // How often a guest that joined with a character file writes it while it plays.
 constexpr float CharacterFileWriteSeconds = 120.0f;
+// How long a guest's game holds its next change of the character back for the host's answer to the last one. The
+// answer always comes; a change the host could not read at all must not hold the others back for ever.
+constexpr float PutAnswerWaitSeconds = 3.0f;
 // A game is told that the other side is silent after this long without a message from it, and again this often.
 constexpr float SilenceToldAfterSeconds = 4.0f;
 constexpr float SilenceToldEverySeconds = 4.0f;
@@ -606,6 +609,8 @@ void CoopSession::joinOn(std::unique_ptr<Engine::INetTransport> pTransport, Engi
     // state it sends is taken only when it answers this game's last change by its number. Left from an earlier
     // join in the same run, the numbers never met again and the character stood still in both games.
     m_guestPutSerial = 0;
+    m_guestAnsweredPutSerial = 0;
+    m_guestPutWaitSeconds = 0.0f;
     m_guestPartyRevision = 0;
     m_guestCommandEpoch = 0;
     m_guestCommandSerial = 0;
@@ -705,6 +710,8 @@ void CoopSession::close()
     m_hostSentRulesBytes.clear();
     m_guestHeldGameNews.clear();
     m_guestHostQuestPouch.clear();
+    m_guestShowsHostPage = false;
+    m_guestHeldDialoguePage.reset();
     m_chatLines.clear();
     m_pings.clear();
 }
@@ -1187,6 +1194,17 @@ std::string CoopSession::describe() const
                                                : std::string(", the lobby has not answered"));
             }
 
+            // How many states of its character each guest's game was sent: its own changes are answered to it
+            // alone, so another guest's changes do not add to the count.
+            for (const HostPeer &peer : m_hostPeers)
+            {
+                if (peer.player != LocalPlayer)
+                {
+                    out << "\nplayer " << int(peer.player) << " was sent " << peer.partyStatesSent
+                        << " states of its character";
+                }
+            }
+
             break;
 
         case Role::Guest:
@@ -1243,7 +1261,8 @@ std::string CoopSession::describe() const
     {
         out << "\n  map sections sent: event state " << m_traffic.sectionsSent[size_t(Coop::MapSection::EventState)]
             << ", mechanisms " << m_traffic.sectionsSent[size_t(Coop::MapSection::Mechanisms)]
-            << ", ground items " << m_traffic.sectionsSent[size_t(Coop::MapSection::WorldItems)];
+            << ", ground items " << m_traffic.sectionsSent[size_t(Coop::MapSection::WorldItems)]
+            << ", faces " << m_traffic.sectionsSent[size_t(Coop::MapSection::FaceAttributes)];
     }
 
     for (size_t kind = 0; kind < m_traffic.bytesSentByKind.size(); ++kind)
@@ -1467,6 +1486,11 @@ bool CoopSession::sendPing(float x, float y, float z)
     }
 
     return true;
+}
+
+const CoopSession::PlayerAction &CoopSession::ownAction() const
+{
+    return m_ownAction;
 }
 
 void CoopSession::updateOwnAction()
@@ -1757,6 +1781,7 @@ void CoopSession::updateHost(float deltaSeconds)
             for (HostPeer &peer : m_hostPeers)
             {
                 hostSendOutcome(peer);
+                hostSendDialoguePage(peer);
                 hostSendLootViews(peer);
                 hostSendHouseScreens(peer);
             }
@@ -2178,8 +2203,11 @@ void CoopSession::hostHandleHello(HostPeer &peer, Engine::ByteReader &reader)
     send(peer.peer, Coop::ChannelControl, Engine::NetDelivery::Reliable, welcome);
 
     // An open vote goes out again: a game admitted during one would otherwise never be asked, and the vote waits
-    // for it. The campaign is looked at on the next state tick, not up to half a second later.
+    // for it. So do the campaign and the ruleset's state, at the next state tick: each is sent when it differs from
+    // what was last sent to anyone, which a game admitted later has never been sent.
     m_hostSentTravelBytes.clear();
+    m_hostSentCampaignBytes.clear();
+    m_hostSentRulesBytes.clear();
     m_hostCampaignDue = true;
 
     if (!hostSendWorldState(peer))
@@ -2222,11 +2250,13 @@ bool CoopSession::hostSendWorldState(HostPeer &peer)
     pGuest->eventTransients = EventRuntimeState();
     pGuest->chestView.reset();
     pGuest->corpseView.reset();
+    pGuest->ui.clearEventDialog();
     pGuest->ui.houseShopOverlay() = {};
     pGuest->ui.inventoryNestedOverlay() = {};
     pGuest->ui.houseBankState() = {};
     peer.sentLootViews.clear();
     peer.sentHouseScreens.clear();
+    peer.sentDialoguePage.clear();
     Engine::ByteWriter message = beginMessage(Coop::Message::WorldState);
     message.u16(m_mapRevision);
     writeBody(message, pGuest->body);
@@ -2596,57 +2626,68 @@ void CoopSession::hostSendPartyStates()
 {
     for (HostPeer &peer : m_hostPeers)
     {
-        GameSession::GuestPlayer *pGuest = peer.player != LocalPlayer ? m_session.guestPlayer(peer.player) : nullptr;
-
-        if (pGuest == nullptr || peer.readyMapRevision != m_mapRevision)
-        {
-            continue;
-        }
-
-        Party::Snapshot party = characterForWire(pGuest->party.characterSnapshot());
-        // The whole character goes out when something of it changed besides its vitals; else the vitals alone.
-        Engine::ByteWriter stable;
-        const GameplayUiController::HeldInventoryItemState &held = pGuest->ui.heldInventoryItem();
-        const std::optional<InventoryItem> heldItem =
-            held.active ? std::optional<InventoryItem>(held.item) : std::nullopt;
-        writeHeldItem(stable, heldItem);
-        stable.block(SaveSections::encodeCharacters(withoutCharacterVitals(party)));
-        const CharacterVitals vitals = takeCharacterVitals(party);
-        const bool whole = peer.partyStateOwed || stable.bytes() != peer.sentPartyBytes;
-
-        if (!whole && vitals == peer.sentVitals)
-        {
-            continue;
-        }
-
-        peer.partyStateOwed = false;
-        peer.sentPartyBytes = stable.bytes();
-        peer.sentVitals = vitals;
-        ++peer.partyRevision;
-        Engine::ByteWriter message = beginMessage(whole ? Coop::Message::PartyState : Coop::Message::PartyVitals);
-        message.u32(peer.partyRevision);
-        message.u32(peer.commandEpoch);
-        message.u32(peer.putSerial);
-
-        if (whole)
-        {
-            writeHeldItem(message, heldItem);
-            message.block(SaveSections::encodeCharacters(party));
-        }
-        else
-        {
-            writeVitals(message, vitals);
-        }
-
-        peer.sentParties.emplace_back(peer.partyRevision, std::move(party));
-
-        while (peer.sentParties.size() > SentPartyHistory)
-        {
-            peer.sentParties.pop_front();
-        }
-
-        send(peer.peer, Coop::ChannelControl, Engine::NetDelivery::Reliable, message);
+        hostSendPartyState(peer);
     }
+}
+
+void CoopSession::hostSendPartyState(HostPeer &peer)
+{
+    GameSession::GuestPlayer *pGuest = peer.player != LocalPlayer ? m_session.guestPlayer(peer.player) : nullptr;
+
+    if (pGuest == nullptr || peer.readyMapRevision != m_mapRevision)
+    {
+        return;
+    }
+
+    Party::Snapshot party = characterForWire(pGuest->party.characterSnapshot());
+    // The whole character goes out when something of it changed besides its vitals; else the vitals alone.
+    Engine::ByteWriter stable;
+    const GameplayUiController::HeldInventoryItemState &held = pGuest->ui.heldInventoryItem();
+    const std::optional<InventoryItem> heldItem = held.active ? std::optional<InventoryItem>(held.item) : std::nullopt;
+    writeHeldItem(stable, heldItem);
+    stable.block(SaveSections::encodeCharacters(withoutCharacterVitals(party)));
+    const CharacterVitals vitals = takeCharacterVitals(party);
+    const bool whole = peer.partyStateOwed || stable.bytes() != peer.sentPartyBytes;
+
+    if (!whole && vitals == peer.sentVitals)
+    {
+        return;
+    }
+
+    peer.partyStateOwed = false;
+    peer.sentPartyBytes = stable.bytes();
+    peer.sentVitals = vitals;
+    ++peer.partyRevision;
+    Engine::ByteWriter message = beginMessage(whole ? Coop::Message::PartyState : Coop::Message::PartyVitals);
+    message.u32(peer.partyRevision);
+    message.u32(peer.commandEpoch);
+    message.u32(peer.putSerial);
+
+    if (whole)
+    {
+        writeHeldItem(message, heldItem);
+        message.block(SaveSections::encodeCharacters(party));
+    }
+    else
+    {
+        writeVitals(message, vitals);
+    }
+
+    // Kept as the guest's game has the character once it takes this state.
+    if (!whole && !peer.sentParties.empty())
+    {
+        keepWholeStateClocks(party, peer.sentParties.back().second);
+    }
+
+    peer.sentParties.emplace_back(peer.partyRevision, std::move(party));
+
+    while (peer.sentParties.size() > SentPartyHistory)
+    {
+        peer.sentParties.pop_front();
+    }
+
+    ++peer.partyStatesSent;
+    send(peer.peer, Coop::ChannelControl, Engine::NetDelivery::Reliable, message);
 }
 
 void CoopSession::hostHandleCharacterPut(HostPeer &peer, Engine::ByteReader &reader)
@@ -2658,36 +2699,49 @@ void CoopSession::hostHandleCharacterPut(HostPeer &peer, Engine::ByteReader &rea
     Party::Snapshot put;
     GameSession::GuestPlayer *pGuest = m_session.guestPlayer(peer.player);
 
-    if (!readHeldItem(reader, heldItem) || pGuest == nullptr
-        || !SaveSections::decodeCharacters(reader.block(Coop::MaxBlockBytes), put) || !reader.ok()
-        || put.members.empty() || put.members.size() > Party::MaxMembers)
+    // The change's own numbers could not be read: nothing to answer.
+    if (!reader.ok() || pGuest == nullptr)
     {
         return;
     }
 
-    // Whatever comes of it, the next state says the change was seen.
+    // Whatever comes of it, the next state says the change was seen: also of a change this game cannot read (the
+    // peer's game would otherwise wait for the answer and then take no state of this game's, each naming the change
+    // before it, until its character changed again).
     peer.putSerial = serial;
     peer.partyStateOwed = true;
+    const bool readable = readHeldItem(reader, heldItem)
+        && SaveSections::decodeCharacters(reader.block(Coop::MaxBlockBytes), put) && reader.ok()
+        && !put.members.empty() && put.members.size() <= Party::MaxMembers;
     const auto base = std::find_if(peer.sentParties.begin(), peer.sentParties.end(),
         [baseRevision](const std::pair<uint32_t, Party::Snapshot> &sent) { return sent.first == baseRevision; });
 
     // A change made before the peer's game knew what its last command did, or measured against a state too old to
     // be kept, is dropped: the state that follows puts its game right.
-    if (commandEpoch != peer.commandEpoch || base == peer.sentParties.end())
+    if (readable && commandEpoch == peer.commandEpoch && base != peer.sentParties.end())
     {
-        return;
+        peer.acceptedPutSerial = serial;
+        pGuest->party.applyMirror(
+            mergeGuestCharacter(base->second, characterForWire(pGuest->party.characterSnapshot()), put));
+        pGuest->ui.heldInventoryItem() = {};
+
+        if (heldItem)
+        {
+            pGuest->ui.heldInventoryItem().active = true;
+            pGuest->ui.heldInventoryItem().item = *heldItem;
+        }
+
+        // The peer's game has the character as this change says until it takes a later state: a further change it
+        // measures against the same state is measured against this one. Left as sent, the state had what this
+        // change did counted again by each one after it (hit points regenerated, gold spent), and a second move in
+        // the bags taken for the host's own.
+        base->second = std::move(put);
     }
 
-    peer.acceptedPutSerial = serial;
-    pGuest->party.applyMirror(
-        mergeGuestCharacter(base->second, characterForWire(pGuest->party.characterSnapshot()), put));
-    pGuest->ui.heldInventoryItem() = {};
-
-    if (heldItem)
-    {
-        pGuest->ui.heldInventoryItem().active = true;
-        pGuest->ui.heldInventoryItem().item = *heldItem;
-    }
+    // Answered at once, and this peer alone: its game holds its next change back until it has the answer. (A state
+    // to every guest for each guest's change would use up the states kept for the others, sentParties, as fast as
+    // any one of them changes its character.)
+    hostSendPartyState(peer);
 }
 
 void CoopSession::hostHandleCommand(HostPeer &peer, Engine::ByteReader &reader)
@@ -2769,6 +2823,9 @@ void CoopSession::hostHandleCommand(HostPeer &peer, Engine::ByteReader &reader)
             {
                 ++peer.commandEpoch;
                 commands.activateWorldHit(peer.player, hit);
+                // The peer's game is told again what conversation the host keeps for it, changed or not: the two
+                // cannot stay apart beyond its player's next click or choice.
+                peer.sentDialoguePage.assign(1, 0xff);
             }
 
             break;
@@ -3010,6 +3067,9 @@ void CoopSession::hostHandleCommand(HostPeer &peer, Engine::ByteReader &reader)
                 commands.dialogueAction(peer.player, selectionIndex, action, operation == DialogueOperationOverride);
             }
 
+            // As after a click (ActivateWorldHit): a talk the host still holds comes back to a game that closed
+            // it, and a game that shows one the host has ended is told so.
+            peer.sentDialoguePage.assign(1, 0xff);
             break;
         }
 
@@ -3018,6 +3078,7 @@ void CoopSession::hostHandleCommand(HostPeer &peer, Engine::ByteReader &reader)
     }
 
     hostSendOutcome(peer);
+    hostSendDialoguePage(peer);
     hostSendLootViews(peer);
     hostSendHouseScreens(peer);
 }
@@ -3065,6 +3126,41 @@ void CoopSession::hostSendOutcome(HostPeer &peer)
         message.f32(outcome.statusTexts[index].second);
     }
 
+    send(peer.peer, Coop::ChannelControl, Engine::NetDelivery::Reliable, message);
+}
+
+void CoopSession::hostSendDialoguePage(HostPeer &peer)
+{
+    const GameSession::GuestPlayer *pGuest = peer.player != LocalPlayer ? m_session.guestPlayer(peer.player) : nullptr;
+
+    if (pGuest == nullptr || peer.readyMapRevision != m_mapRevision)
+    {
+        return;
+    }
+
+    // An MM9 conversation's pages after its first are written by what the host did for the player (a topic's node,
+    // a trainer's skills and lessons, a boat's routes), and a person without a click event of its own is opened
+    // without a context too: neither is anything the player's game could present by itself, as it does what
+    // hostSendOutcome tells it. So the page travels as the host holds it, whenever it is another than was last sent.
+    const GameplayUiController::EventDialogState &dialogue = pGuest->ui.eventDialog();
+    Engine::ByteWriter page;
+
+    if (dialogue.content.isActive && dialogue.content.presentation == EventDialogPresentation::Mm9Rude)
+    {
+        page.u32(uint32_t(dialogue.selectionIndex));
+        CoopCodec::writeDialoguePage(page, dialogue.content);
+    }
+
+    if (page.bytes() == peer.sentDialoguePage)
+    {
+        return;
+    }
+
+    peer.sentDialoguePage = page.bytes();
+    Engine::ByteWriter message = beginMessage(Coop::Message::DialoguePage);
+    message.u16(m_mapRevision);
+    message.boolean(!page.bytes().empty());
+    message.raw(page.bytes());
     send(peer.peer, Coop::ChannelControl, Engine::NetDelivery::Reliable, message);
 }
 
@@ -3199,6 +3295,8 @@ void CoopSession::hostPrimeMapBaselines()
     m_hostSentEventState.clear();
     m_hostSentWorldItems.clear();
     m_hostSentMechanismsKey = 0;
+    m_hostSentFaceAttributes.clear();
+    m_hostSentFaceAttributesRevision = 0;
     m_hostSentProjectiles.clear();
     m_hostSentImpacts.clear();
     const IGameplayWorldRuntime *pWorldRuntime = m_session.activeWorldRuntime();
@@ -3233,6 +3331,8 @@ void CoopSession::hostPrimeMapBaselines()
     }
 
     m_hostSentWorldItems = pWorldRuntime->encodeReplicaWorldItems();
+    m_hostSentFaceAttributes = pWorldRuntime->replicaFaceAttributes();
+    m_hostSentFaceAttributesRevision = pWorldRuntime->replicaFaceAttributesRevision();
 
     if (const EventRuntimeState *pEventState = pWorldRuntime->eventRuntimeState())
     {
@@ -3612,6 +3712,36 @@ void CoopSession::hostSendMapSections()
         ++m_traffic.sectionsSent[size_t(section) % m_traffic.sectionsSent.size()];
     };
 
+    // The faces whose attributes changed since the guests were last told (an event's SetFacetBit, a broken wall),
+    // looked for only when the map says some may have. They live in the map itself, not in its event state: before
+    // they were sent a joined guest's game went on drawing and walking into what the host's world had taken away
+    // (Discord, 2026-11-27: "Clients can not see breakable walls change after they break").
+    if (const uint64_t revision = pWorldRuntime->replicaFaceAttributesRevision();
+        revision != m_hostSentFaceAttributesRevision)
+    {
+        m_hostSentFaceAttributesRevision = revision;
+        std::vector<uint32_t> faceAttributes = pWorldRuntime->replicaFaceAttributes();
+        std::vector<ReplicaFaceAttributes> changed;
+
+        for (size_t faceIndex = 0; faceIndex < faceAttributes.size(); ++faceIndex)
+        {
+            if (faceIndex >= m_hostSentFaceAttributes.size()
+                || faceAttributes[faceIndex] != m_hostSentFaceAttributes[faceIndex])
+            {
+                changed.push_back({uint32_t(faceIndex), faceAttributes[faceIndex]});
+            }
+        }
+
+        if (!changed.empty())
+        {
+            Engine::ByteWriter faces;
+            CoopCodec::writeFaceAttributes(faces, changed);
+            sendSection(Coop::MapSection::FaceAttributes, faces.bytes());
+        }
+
+        m_hostSentFaceAttributes = std::move(faceAttributes);
+    }
+
     if (const EventRuntimeState *pEventState = pWorldRuntime->eventRuntimeState())
     {
         std::vector<uint8_t> eventState = encodeSharedEventState(*pEventState);
@@ -3650,11 +3780,25 @@ void CoopSession::updateGuest(float deltaSeconds)
     if (m_guestMapLoaded && m_guestHasPartyState)
     {
         m_guestFramePutSerial = 0;
-        guestSendCharacterPut();
-        guestSendWorldRequests();
-        guestSendLootChanges();
+        m_guestPutWaitSeconds =
+            m_guestAnsweredPutSerial != m_guestPutSerial ? m_guestPutWaitSeconds + deltaSeconds : 0.0f;
+        IGameplayWorldRuntime *pWorldRuntime = m_session.activeWorldRuntime();
+        const std::vector<std::vector<uint8_t>> worldCalls =
+            pWorldRuntime != nullptr ? pWorldRuntime->takeReplicaWorldCalls() : std::vector<std::vector<uint8_t>>();
+        std::vector<uint8_t> chest = guestChestBytes();
+        std::vector<uint8_t> corpse = guestCorpseBytes();
+        // What the frame did with a chest or a corpse is half in the world, and so is whatever the player did to the
+        // map (a blow, a shot, a thing dropped from the hand): the character's half goes with it, whatever is under
+        // way. So does a recovery the game began (a swing, a potion drunk): only the host counts it down, and held
+        // back behind a change under way it began there a round trip late.
+        const bool atOnce = chest != m_guestChestBytes || corpse != m_guestCorpseBytes || !worldCalls.empty()
+            || guestBeganRecovery();
+        guestSendCharacterPut(atOnce);
+        guestSendWorldRequests(worldCalls);
+        guestSendLootChanges(std::move(chest), std::move(corpse));
         guestSendHouseScreenChanges();
         guestSendQuestPouchAdditions();
+        guestShowHeldDialoguePage();
         m_guestCharacterWriteSeconds += deltaSeconds;
 
         // What the character gains must outlive this game closing: a character from a file is kept there, and one
@@ -3961,9 +4105,9 @@ void CoopSession::guestHandleMessage(uint8_t, const std::vector<uint8_t> &payloa
             if (itemRead && reader.ok() && m_guestMapLoaded)
             {
                 GameplayInteractionController::receiveTakenWorldItem(m_session.gameplayScreenRuntime(), taken);
-                // Sent at once: a whole state of the host's that is already on its way acknowledges the last
-                // change sent, and would otherwise be taken as newer than the item just received and wipe it.
-                guestSendCharacterPut();
+                // Sent at once, whatever is under way: the item is out of the host's world, and a state of the
+                // host's already on its way must not be taken as newer than the item just received.
+                guestSendCharacterPut(true);
             }
 
             break;
@@ -4042,6 +4186,10 @@ void CoopSession::guestHandleMessage(uint8_t, const std::vector<uint8_t> &payloa
             guestHandleOutcome(reader);
             break;
 
+        case Coop::Message::DialoguePage:
+            guestHandleDialoguePage(reader);
+            break;
+
         case Coop::Message::MoveOrder:
             guestHandleMoveOrder(reader);
             break;
@@ -4110,10 +4258,18 @@ void CoopSession::guestHandleWorldState(Engine::ByteReader &reader)
 
     m_guestMapLoaded = false;
     m_guestHasPartyState = false;
+    m_guestShowsHostPage = false;
+    m_guestHeldDialoguePage.reset();
     m_guestActorPoses.clear();
     m_mapRevision = mapRevision;
     m_session.setCoopSession(true);
     m_session.setCoopRole(GameSession::CoopRole::Guest);
+
+    // The quest pouch of the world being loaded is what the host has. Its campaign message says so again only when
+    // the campaign changed: without this a game that joined a host that had already sent it (joining again, or as a
+    // second guest) knew of none of the pouch's items and reported every one as its own find, and the host added
+    // each a second time (Discord, 2026-11-27: "Items in the quest bag all duplicated").
+    std::vector<InventoryItem> hostQuestPouch = worldState->party.campaign.questPouch;
 
     if (!m_application.loadSaveData(*worldState, true, nullptr))
     {
@@ -4123,6 +4279,7 @@ void CoopSession::guestHandleWorldState(Engine::ByteReader &reader)
 
     // This game's party plays in the campaign the host's news is put into.
     m_session.bindLoadedPartyToCampaign();
+    m_guestHostQuestPouch = std::move(hostQuestPouch);
 
     // The host's state of the map was laid out for the host's copy of it: with another copy here, this game would
     // show another map than the host plays (devdocs/SAVED_MAP_STATE_IDENTITY.md).
@@ -4669,8 +4826,24 @@ void CoopSession::guestHandleMapSection(Engine::ByteReader &reader)
 
             keepTransientEventRuntimeState(next, *pEventState);
             next.mechanisms = pEventState->mechanisms;
+            // What broke in the host's world since the state this game had: the state says that it is broken, and
+            // the break itself (the debris) is this game's to show.
+            std::vector<uint32_t> broken;
+
+            for (const auto &[id, destructible] : next.destructibles)
+            {
+                const auto before = pEventState->destructibles.find(id);
+
+                if (destructible.destroyed
+                    && (before == pEventState->destructibles.end() || !before->second.destroyed))
+                {
+                    broken.push_back(id);
+                }
+            }
+
             *pEventState = std::move(next);
             pWorldRuntime->applyEventRuntimeState(true);
+            pWorldRuntime->showReplicaDestructibleBreaks(broken);
 
             // Applying the event state touches the monsters too (who is hidden, who is hostile); the host's poses
             // say how they are.
@@ -4712,6 +4885,20 @@ void CoopSession::guestHandleMapSection(Engine::ByteReader &reader)
         case Coop::MapSection::WorldItems:
             pWorldRuntime->applyReplicaWorldItems(bytes);
             break;
+
+        case Coop::MapSection::FaceAttributes:
+        {
+            Engine::ByteReader faceReader(bytes);
+            std::vector<ReplicaFaceAttributes> faces;
+
+            // A list that names a face the map has not is taken as a whole or not at all (the map checks).
+            if (CoopCodec::readFaceAttributes(faceReader, faces))
+            {
+                pWorldRuntime->applyReplicaFaceAttributes(faces);
+            }
+
+            break;
+        }
     }
 }
 
@@ -4729,7 +4916,7 @@ uint32_t CoopSession::guestSendCommand(
     return m_guestCommandSerial;
 }
 
-void CoopSession::guestSendWorldRequests()
+void CoopSession::guestSendWorldRequests(const std::vector<std::vector<uint8_t>> &calls)
 {
     IGameplayWorldRuntime *pWorldRuntime = m_session.activeWorldRuntime();
 
@@ -4738,7 +4925,7 @@ void CoopSession::guestSendWorldRequests()
         return;
     }
 
-    for (const std::vector<uint8_t> &call : pWorldRuntime->takeReplicaWorldCalls())
+    for (const std::vector<uint8_t> &call : calls)
     {
         Engine::ByteWriter payload;
         payload.block(call);
@@ -4771,7 +4958,31 @@ std::vector<uint8_t> CoopSession::guestCharacterBytes() const
     return bytes.bytes();
 }
 
-void CoopSession::guestSendCharacterPut()
+bool CoopSession::guestBeganRecovery() const
+{
+    // A mirror's recovery stands still until the host's state moves it, so a member that has more of it than the
+    // host last knew began one here.
+    const Party *pParty = m_session.partyOfPlayer(LocalPlayer);
+
+    if (pParty == nullptr)
+    {
+        return false;
+    }
+
+    const std::vector<Character> &members = pParty->members();
+
+    for (size_t member = 0; member < members.size() && member < m_guestKnownCharacter.members.size(); ++member)
+    {
+        if (members[member].recoverySecondsRemaining > m_guestKnownCharacter.members[member].recoverySecondsRemaining)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+void CoopSession::guestSendCharacterPut(bool atOnce)
 {
     std::vector<uint8_t> character = guestCharacterBytes();
 
@@ -4780,8 +4991,28 @@ void CoopSession::guestSendCharacterPut()
         return;
     }
 
+    const bool underWay = m_guestAnsweredPutSerial != m_guestPutSerial && m_guestPutWaitSeconds < PutAnswerWaitSeconds;
+
+    if (underWay && !atOnce)
+    {
+        return;
+    }
+
+    guestWriteCharacterPut(std::move(character));
+}
+
+void CoopSession::guestWriteCharacterPut(std::vector<uint8_t> character)
+{
+    const Party *pParty = m_session.partyOfPlayer(LocalPlayer);
+
+    if (pParty == nullptr)
+    {
+        return;
+    }
+
     ++m_guestPutSerial;
     m_guestFramePutSerial = m_guestPutSerial;
+    m_guestPutWaitSeconds = 0.0f;
     Engine::ByteWriter message = beginMessage(Coop::Message::CharacterPut);
     message.u32(m_guestPutSerial);
     message.u32(m_guestPartyRevision);
@@ -4789,6 +5020,9 @@ void CoopSession::guestSendCharacterPut()
     message.raw(character);
     send(m_guestHostPeer, Coop::ChannelControl, Engine::NetDelivery::Reliable, message);
     m_guestCharacterBytes = std::move(character);
+    m_guestKnownCharacter = characterForWire(pParty->characterSnapshot());
+    const GameplayUiController::HeldInventoryItemState &held = m_session.gameplayUiController().heldInventoryItem();
+    m_guestKnownHeldItem = held.active ? std::optional<InventoryItem>(held.item) : std::nullopt;
 }
 
 void CoopSession::guestHandlePartyState(Engine::ByteReader &reader)
@@ -4813,6 +5047,18 @@ void CoopSession::guestHandlePartyState(Engine::ByteReader &reader)
         return;
     }
 
+    m_guestAnsweredPutSerial = ackedPutSerial;
+    guestTakePartyState(revision, commandEpoch, character, &heldItem, guestCharacterBytes());
+}
+
+void CoopSession::guestTakePartyState(
+    uint32_t revision,
+    uint32_t commandEpoch,
+    const Party::Snapshot &host,
+    const std::optional<InventoryItem> *pHeldItem,
+    const std::vector<uint8_t> &now)
+{
+    const bool vitalsAlone = pHeldItem == nullptr;
     IGameplayWorldRuntime *pWorldRuntime = m_session.activeWorldRuntime();
     Party *pParty = m_session.partyOfPlayer(LocalPlayer);
 
@@ -4821,26 +5067,74 @@ void CoopSession::guestHandlePartyState(Engine::ByteReader &reader)
         return;
     }
 
-    pParty->applyMirror(character);
     GameplayUiController::HeldInventoryItemState &held = m_session.gameplayUiController().heldInventoryItem();
-
-    if (heldItem && (!held.active || !(held.item == *heldItem)))
+    const auto takeHostsHand = [&]()
     {
-        held = {};
-        held.active = true;
-        held.item = *heldItem;
-        pParty->setHeldItemForQueries(*heldItem);
-    }
-    else if (!heldItem && held.active)
+        if (pHeldItem == nullptr)
+        {
+            return;
+        }
+
+        const std::optional<InventoryItem> &heldItem = *pHeldItem;
+
+        if (heldItem && (!held.active || !(held.item == *heldItem)))
+        {
+            held = {};
+            held.active = true;
+            held.item = *heldItem;
+            pParty->setHeldItemForQueries(*heldItem);
+        }
+        else if (!heldItem && held.active)
+        {
+            held = {};
+            pParty->clearHeldItemForQueries();
+        }
+    };
+    const auto finishTaking = [&]()
     {
-        held = {};
-        pParty->clearHeldItemForQueries();
+        if (vitalsAlone)
+        {
+            // The hit points came alone: a member they struck down is down here at once, not only when the whole
+            // character arrives (until then it walked about with no hit points, 2026-11-21).
+            pParty->refreshIncapacitatedConditions();
+        }
+        else
+        {
+            // Fly, Water Walk and Feather Fall follow the buffs the host gave or ended.
+            pWorldRuntime->syncSpellMovementStatesFromPartyBuffs();
+        }
+    };
+
+    // This game changed nothing since the host last knew the character, it has no state yet, or the host did a
+    // command of this player's meanwhile (what the game did before it knew the outcome is dropped, as the host
+    // drops a change of that kind): the host's state as it stands.
+    if (!m_guestHasPartyState || commandEpoch != m_guestCommandEpoch || now == m_guestCharacterBytes)
+    {
+        pParty->applyMirror(host);
+        takeHostsHand();
+        finishTaking();
+        m_guestHasPartyState = m_guestHasPartyState || !vitalsAlone;
+        guestNotePartyState(revision, commandEpoch);
+        return;
     }
 
-    // Fly, Water Walk and Feather Fall follow the buffs the host gave or ended.
-    pWorldRuntime->syncSpellMovementStatesFromPartyBuffs();
-    m_guestHasPartyState = true;
-    guestNotePartyState(revision, commandEpoch);
+    // What the game did since: on top of the host's state. What it holds in its hand stays its own where it
+    // changed that, unless the host changed what the character carries: then all of it is the host's.
+    const std::optional<InventoryItem> ownHand = held.active ? std::optional<InventoryItem>(held.item) : std::nullopt;
+    const bool hostsHand = ownHand == m_guestKnownHeldItem || hostChangedWhatIsCarried(m_guestKnownCharacter, host);
+    pParty->applyMirror(
+        mergeGuestCharacter(m_guestKnownCharacter, host, characterForWire(pParty->characterSnapshot())));
+
+    if (hostsHand)
+    {
+        takeHostsHand();
+    }
+
+    finishTaking();
+    m_guestPartyRevision = revision;
+    m_guestCommandEpoch = commandEpoch;
+    // The host's answer is in: what was held back goes at once, measured against this state.
+    guestWriteCharacterPut(guestCharacterBytes());
 }
 
 void CoopSession::guestNotePartyState(uint32_t revision, uint32_t commandEpoch)
@@ -4848,6 +5142,14 @@ void CoopSession::guestNotePartyState(uint32_t revision, uint32_t commandEpoch)
     m_guestPartyRevision = revision;
     m_guestCommandEpoch = commandEpoch;
     m_guestCharacterBytes = guestCharacterBytes();
+
+    if (const Party *pParty = m_session.partyOfPlayer(LocalPlayer))
+    {
+        m_guestKnownCharacter = characterForWire(pParty->characterSnapshot());
+    }
+
+    const GameplayUiController::HeldInventoryItemState &held = m_session.gameplayUiController().heldInventoryItem();
+    m_guestKnownHeldItem = held.active ? std::optional<InventoryItem>(held.item) : std::nullopt;
 }
 
 void CoopSession::guestHandlePartyVitals(Engine::ByteReader &reader)
@@ -4856,27 +5158,33 @@ void CoopSession::guestHandlePartyVitals(Engine::ByteReader &reader)
     const uint32_t commandEpoch = reader.u32();
     const uint32_t ackedPutSerial = reader.u32();
     const CharacterVitals vitals = readVitals(reader);
-    Party *pParty = m_session.partyOfPlayer(LocalPlayer);
 
     // As for a whole state: not before the host saw this game's last change.
-    if (!reader.ok() || !m_guestMapLoaded || !m_guestHasPartyState || ackedPutSerial != m_guestPutSerial
-        || pParty == nullptr)
+    if (!reader.ok() || !m_guestMapLoaded || !m_guestHasPartyState || ackedPutSerial != m_guestPutSerial)
     {
         return;
     }
 
-    Party::Snapshot character = characterForWire(pParty->snapshot());
+    m_guestAnsweredPutSerial = ackedPutSerial;
+    const Party *pParty = m_session.partyOfPlayer(LocalPlayer);
 
-    if (!applyCharacterVitals(character, vitals))
+    if (pParty == nullptr)
     {
         return;
     }
 
-    pParty->applyMirror(character);
-    // The hit points came alone: a member they struck down is down here at once, not only when the whole
-    // character arrives (until then it walked about with no hit points, 2026-11-21).
-    pParty->refreshIncapacitatedConditions();
-    guestNotePartyState(revision, commandEpoch);
+    // The host's state is the character as it last knew it here, with these vitals: the character as it is while
+    // this game has changed nothing since.
+    const std::vector<uint8_t> now = guestCharacterBytes();
+    Party::Snapshot host =
+        now == m_guestCharacterBytes ? characterForWire(pParty->characterSnapshot()) : m_guestKnownCharacter;
+
+    if (!applyCharacterVitals(host, vitals))
+    {
+        return;
+    }
+
+    guestTakePartyState(revision, commandEpoch, host, nullptr, now);
 }
 
 void CoopSession::castSpell(const PartySpellCastRequest &request, std::optional<PlayerId> targetPlayer)
@@ -5013,6 +5321,8 @@ void CoopSession::dialogueAction(size_t selectionIndex, const EventDialogAction 
 
 void CoopSession::dialogueClose()
 {
+    // This game closes its conversation itself: what it shows from now on is no page of the host's to end.
+    m_guestShowsHostPage = false;
     Engine::ByteWriter payload;
     payload.u8(DialogueOperationClose);
     payload.u32(0);
@@ -5076,6 +5386,82 @@ void CoopSession::guestHandleOutcome(Engine::ByteReader &reader)
         pEventState->pendingDialogueContext = std::move(carrier.pendingDialogueContext);
         screenRuntime.presentPendingEventDialog(previousMessageCount, allowNpcFallbackContent);
     }
+}
+
+void CoopSession::guestHandleDialoguePage(Engine::ByteReader &reader)
+{
+    const uint16_t mapRevision = reader.u16();
+    const bool hasPage = reader.boolean();
+    const size_t selectionIndex = hasPage ? reader.u32() : 0;
+    EventDialogContent page;
+    const bool pageRead = !hasPage || CoopCodec::readDialoguePage(reader, page);
+
+    if (!reader.ok() || !pageRead || mapRevision != m_mapRevision || !m_guestMapLoaded
+        || m_session.activeWorldRuntime() == nullptr)
+    {
+        return;
+    }
+
+    // The newest word of the host counts: a page that waited for this game's own question is not shown after it.
+    m_guestHeldDialoguePage.reset();
+
+    if (hasPage)
+    {
+        m_guestHeldDialoguePage.emplace(selectionIndex, std::move(page));
+        guestShowHeldDialoguePage();
+        return;
+    }
+
+    GameplayScreenRuntime &screenRuntime = m_session.gameplayScreenRuntime();
+    const EventDialogContent &shown = screenRuntime.activeEventDialog();
+
+    // The host keeps no MM9 conversation for this player any more. A page it sent goes; a talk this game's player
+    // has opened since by itself (a hireling's) is not the host's to end.
+    if (m_guestShowsHostPage && shown.isActive && shown.presentation == EventDialogPresentation::Mm9Rude)
+    {
+        screenRuntime.closeActiveEventDialog();
+    }
+
+    m_guestShowsHostPage = false;
+}
+
+void CoopSession::guestShowHeldDialoguePage()
+{
+    IGameplayWorldRuntime *pWorldRuntime = m_session.activeWorldRuntime();
+    const EventRuntimeState *pEventState = pWorldRuntime != nullptr ? pWorldRuntime->eventRuntimeState() : nullptr;
+
+    // A question this game asks its own player (the travel vote's window, the map's edge) is no conversation of
+    // the host's: it stays, its buttons keep their meaning, and the page is shown when the question is answered.
+    if (!m_guestHeldDialoguePage || pEventState == nullptr || m_session.travelPromptSerial() != 0
+        || (pEventState->pendingDialogueContext && pEventState->pendingDialogueContext->boundaryTravel))
+    {
+        return;
+    }
+
+    const size_t selectionIndex = m_guestHeldDialoguePage->first;
+    const EventDialogContent page = std::move(m_guestHeldDialoguePage->second);
+    m_guestHeldDialoguePage.reset();
+    GameplayScreenRuntime &screenRuntime = m_session.gameplayScreenRuntime();
+    const EventDialogContent &shown = screenRuntime.activeEventDialog();
+    const bool showsTalk = shown.isActive && shown.presentation == EventDialogPresentation::Mm9Rude;
+
+    // Another dialogue this game still shows (a shop the host has left already) ends with what was kept of it.
+    if (shown.isActive && !showsTalk)
+    {
+        screenRuntime.closeActiveEventDialog();
+    }
+
+    m_session.gameplayUiController().setEventDialogContent(page);
+
+    // A conversation that opens is presented as one this game opened; a later page of it only replaces the rows.
+    if (!showsTalk)
+    {
+        screenRuntime.presentActiveEventDialog();
+    }
+
+    screenRuntime.eventDialogSelectionIndex() =
+        page.actions.empty() ? 0 : std::min(selectionIndex, page.actions.size() - 1);
+    m_guestShowsHostPage = true;
 }
 
 std::vector<uint8_t> CoopSession::guestChestBytes() const
@@ -5286,18 +5672,8 @@ void CoopSession::guestSendQuestPouchAdditions()
         return;
     }
 
-    std::vector<InventoryItem> known = m_guestHostQuestPouch;
-
-    for (const InventoryItem &item : pouch)
+    for (const InventoryItem &item : questPouchAdditions(m_guestHostQuestPouch, pouch))
     {
-        const auto found = std::find(known.begin(), known.end(), item);
-
-        if (found != known.end())
-        {
-            known.erase(found);
-            continue;
-        }
-
         Engine::ByteWriter payload;
         payload.block(SaveSections::encode(item));
         guestSendCommand(Coop::Command::QuestItem, payload);
@@ -5305,11 +5681,8 @@ void CoopSession::guestSendQuestPouchAdditions()
     }
 }
 
-void CoopSession::guestSendLootChanges()
+void CoopSession::guestSendLootChanges(std::vector<uint8_t> chest, std::vector<uint8_t> corpse)
 {
-    std::vector<uint8_t> chest = guestChestBytes();
-    std::vector<uint8_t> corpse = guestCorpseBytes();
-
     if (chest == m_guestChestBytes && corpse == m_guestCorpseBytes)
     {
         return;

@@ -1,0 +1,55 @@
+id: coop.net_guest_house_schedule
+title: "Co-op - a guest reads a boat house's timetable in its own game, and the host keeps no house of it behind"
+world: mm8
+mode: faithful
+tags: [coop, regression, travel]
+steps:
+  - note:
+      text: >-
+        The MM6 to MM8 twin of net_mm9_guest_schedule_then_talk.yml. The Windling at Dagger Wound (house 479) offers
+        its Schedule and today's boat. A guest's Schedule row opened the timetable only in the host's copy of that
+        guest's screens: the guest saw nothing, its Escape left the house in its own game, and the host closed the
+        timetable alone and went on holding the house (the review of 2026-11-28). The timetable is the guest's own
+        game's screen: Escape closes it and the house stays; a second Escape leaves the house in both games.
+  - new_game_flow:
+      start_map: out01.odm
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out02.odm
+      party:
+        gold: 50000
+        food: 10
+        members:
+          - {name: G, class: Knight, level: 1, skills: [{name: Sword, level: 1, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      player: 1
+      source: "evt.EnterHouse(479)"
+  - advance_runtime: {seconds: 0.3}
+  - assert: {dialog: {active: true, house_dialog: true, source_id: 479, action_label_present: "Schedule"}}
+    game: guest
+  - note: {text: "The host opens no timetable for another player: the row (the first) is refused there."}
+  - console: {line: "coop dialog 1 0", expect_refusal: "the choice was refused"}
+  - select_topic: {match_label: "Schedule"}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - note: {text: "Escape closes the timetable; the house stays in both games."}
+  - press_action: {action: cancel_dialog}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, house_dialog: true, source_id: 479, action_label_present: "Schedule"}}
+    game: guest
+  - console: {line: "coop dialog 1", expect_contains: "Calamar"}
+  - note: {text: "A second Escape leaves the house, and the host holds none for the guest."}
+  - press_action: {action: cancel_dialog}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: false}}
+    game: guest
+  - console: {line: "coop dialog 1", expect_contains: "has no dialogue open"}
+  - assert: {dialog: {active: false}}
+  - console: {line: coop net, expect_contains: "joined as player 1"}
+    game: guest

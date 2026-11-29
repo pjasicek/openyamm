@@ -1,0 +1,86 @@
+id: coop.net_quest_pouch_gains
+title: "Co-op - every way a quest item is gained puts one of it into the world's quest pouch, in both games"
+world: mm9
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        Discord, 2026-11-27: "Items in the quest bag all duplicated in multiplayer mode." The control beside
+        net_quest_pouch_rejoin.yml: the ways a quest item reaches the world's quest pouch while a guest stays joined,
+        each counted in both games. The host hosts with three MM9 quest items (Lock of Hair 10240, Ludwig's
+        Manuscript 10248, Keg of Strange Brew 10249). The guest's own game gains one (as out of a chest: 10250); an
+        event hands the host one on the cursor (10252) and the guest one (10241), each put away by its player; the
+        players travel to another map; the host loads a save. One of each, never two. This passed before the fix.
+  - new_game_flow:
+      start_map: traininghall.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - grant_item: {item_id: 10240, member_index: 0}
+  - grant_item: {item_id: 10248, member_index: 0}
+  - grant_item: {item_id: 10249, member_index: 0}
+  - console: {line: "coop check 0 bag_items = 3"}
+  - save_game: {name: coop_quest_pouch_three}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: bootcamp.blv
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: B, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 2}
+  - console: {line: "coop check 0 quest_items = 3"}
+  - console: {line: "coop check 0 bag_items = 0"}
+  - console: {line: "coop check 0 quest_items = 3"}
+    game: guest
+  - note: {text: "The guest's own game gains a quest item."}
+  - grant_item: {item_id: 10250, member_index: 0}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 quest_items = 4"}
+  - console: {line: "coop check 0 quest_items = 4"}
+    game: guest
+  - note: {text: "An event hands the host a quest item: it comes on the cursor, and the host's player puts it away."}
+  - lua_event: {source: "GiveItem(10252)"}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua: {source: "if held() ~= 10252 then error('the host holds ' .. held()) end; stow()"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 quest_items = 5"}
+  - console: {line: "coop check 0 quest_items = 5"}
+    game: guest
+  - note: {text: "An event hands the guest a quest item the same way."}
+  - lua_event: {player: 1, source: "GiveItem(10241)"}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "if held() ~= 10241 then error('the guest holds ' .. held()) end; stow()"}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 quest_items = 6"}
+  - console: {line: "coop check 0 quest_items = 6"}
+    game: guest
+  - note: {text: "A map change: the guest loads the host's world again."}
+  - console: {line: "coop propose bootcamp.blv", expect_contains: "proposed the trip"}
+  - advance_runtime: {seconds: 1, present_dialogs: true}
+  - select_topic: {match_label: "Travel"}
+    game: guest
+  - advance_runtime: {seconds: 3, follow_map_move: true}
+  - advance_runtime: {seconds: 2}
+  - console: {line: coop net, expect_contains: "joined as player 1, map revision 2"}
+    game: guest
+  - console: {line: "coop check 0 quest_items = 6"}
+  - console: {line: "coop check 0 quest_items = 6"}
+    game: guest
+  - note: {text: "The host loads the save with three."}
+  - load_game: {name: coop_quest_pouch_three}
+  - advance_runtime: {seconds: 3}
+  - console: {line: coop net, expect_contains: "joined as player 1, map revision 3"}
+    game: guest
+  - console: {line: "coop check 0 quest_items = 3"}
+  - console: {line: "coop check 0 quest_items = 3"}
+    game: guest

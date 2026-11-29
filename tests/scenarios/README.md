@@ -154,7 +154,10 @@ in one place) and prints its trail (`WALK` lines); a dialogue an event opens on 
 which `expect: dialog` wants. `clear_hostiles: {radius, height, min}` kills the party's enemies near it: within `radius` across the ground and `height` above or below the party's feet (default indoors 384, less than a storey, so monsters on the floors above and below live, unless the radius is 5,000 or more: a map clear, every storey; outdoors the radius); `walk_to`'s `clear_height` and Lua's `clear_hostiles(radius, height)` take the same height, and `open_door`'s clear (1,500) uses the default. `heal_at_temple: {house, min}` buys the temple's Heal (house `house`, its prices) for every member it can treat, each selected in turn as at the counter, and prints a `HEAL` line each; it fails below `min` treated (`playthrough_tools/heal_at_temple.yml`): a segment whose party came out of its fights Weak or Petrified heals it before going on (the party stands at the temple's door in the segment's walk; the step does not walk there). `play_lua: {source,
 max_seconds}` runs a player's reasoning in Lua: `click(event_id)`, `wait(seconds)`, `status()` (the status lines shown since
 its last call, in this step or an earlier one: a `walk_to`'s step plate, a move within the map), `qbit(id)`, `journal_quest(qbit)` (the text of the quest note the journal shows under that qbit, nil when it shows none), `has_item(item_id)`, `ground_items(item_id)` (how many lie in the map, falling ones included), `mapvar(name)` (a number reads the numbered variable a Map Studio map uses, `MapVar(n)`: its project's ids.lock.yml `map_vars` give the numbers), `held()` (the item on the cursor, 0: none), `hover()` (the status line the hover shows for what is under the crosshair, "" when it names nothing; a usable face or decoration is named only within the click's reach, D-153), `stow()` (puts the cursor item into the packs, the active member's first, as
-a player does; false when it fits nobody),
+a player does; false when it fits nobody), `take(item_id)` (lifts a carried item onto the empty cursor as a player
+does, out of the open bag of the first member that carries one or out of the party's pouch it lies in; true, or false
+and the status line the refusal shows, "" when it shows none: nobody carries one, the cursor is full, or the game only
+shows that pouch: `coop/net_quest_pouch_guest_readonly.yml`),
 `item_count(item_id)` (in the packs), `pack_items()` (every pack item), `discard(item_id)` (drops one from the packs),
 `door_state(id)` (open, closed, opening, closing), `take_chest()` (the open chest's Take All), `close()` (Escape),
 `classes()` (the members' class names, space-separated), `party()` (for a log line: the selected member's index and
@@ -217,6 +220,9 @@ each 1/30 s frame as fast mode and the turn-based speed settings do), and `asser
 engine (`front_member` is the member the queue waits for, or `none`; `actor_effect: slow | stun | paralyze | fear |
 control` with `effect_min`/`effect_max` checks the remaining seconds of a monster's effect, control being its charm,
 berserk or enslavement, and `actor_index` may be `last`; `report` prints the queue).
+`assert: {recovery_progress: {member_index, min, max}}` checks how far a member's recovery has run as the solo HUD's
+marks beside the cross show it (0 just begun, 1 ready, and 1 too while the recovery's length is unknown:
+`coop/net_solo_guest_recovery_marks.yml`).
 `assert: {member_points: {member_index, spell_points_min, spell_points_max, health_min, health_max}}` checks a member's
 points, `setup_shortcut: {kind: set_member_points, member_index, health, spell_points}` sets them, and `buff` takes
 `remaining_min`/`remaining_max` in game seconds. The driver applies a completed turn's game time after each gameplay
@@ -242,10 +248,17 @@ The local player is player 0; the console adds the others.
   beside it. `coop pose <p> x y z` places a player, `coop damage <p> <amount>` hurts every member, `coop mark <p>`
   notes its hit points for a later `coop check <p> hp_lost`, `coop remove <p>` takes the player out and `coop show`
   lists everyone (a player in the air by Fly is marked `flying`) and a waiting travel proposal.
-- `coop check <p> <hp|max_hp|hurt|xp|gold|food|down|day|auras|quest_items|bag_items> <op> <value>` fails the step
-  when the comparison does not hold (`day` is the game day counted from the start, the same for every player;
-  `auras` the number of auras the ruleset keeps for that party; `quest_items` what lies in the world's quest pouch
-  as that party sees it; `bag_items` what lies in its members' open bags).
+- `coop check <p> <hp|max_hp|hurt|xp|skill_points|actions|gold|food|down|day|auras|quest_items|bag_items|pouch_items>
+  <op> <value>` fails the step when the comparison does not hold (`day` is the game day counted from the start, the
+  same for every player; `auras` the number of auras the ruleset keeps for that party; `quest_items` what lies in the
+  world's quest pouch as that party sees it; `bag_items` what lies in its members' open bags; `pouch_items` what
+  lies in the party's own pouches, where MAW keeps potions; `skill_points` its members' unspent ones; `actions`,
+  for player 0 in a network session only, the swings, shots, casts and talents the game's own character has begun, as
+  the other games' bodies of it show them: `net_solo_guest_swing_rate.yml`).
+- `coop targets [radius] [most switches]` (a host's console) lists every living monster hostile to the party, within
+  the radius of the local party when one is given, with the player whose party it fights and how often it has turned
+  from one player's party to another's ("actor 5 Grey Wolf fights player 0, 0 switches"). With the third word the
+  line fails when a monster turned more often than that (`net_aggro_two_attackers.yml` and its indoor twin).
 - `coop net` ends each other player's line with the member of its party that stands for it and the party's gear
   tier ("member 2 gear 3"), then the last thing its body showed doing ("action 3 cast": the count of its actions
   and melee, shot or cast). `coop avatar [member]` picks the member of the game's own party the others see (1 the
@@ -264,6 +277,10 @@ The local player is player 0; the console adds the others.
   `target_member` is), `lua_event: {player, source}` and `spawn_actor: {near_player}`.
 - A scripted move out of a dungeon opens the transition prompt, in a single-player game too, so a travel vote is
   tested from an outdoor map.
+- `item sort <quest|alchemy|crafting|loot>` (any game's console) presses a pouch's Sort button
+  (`InventoryBags::sortPouch`). A guest's game only shows the world's quest pouch: its `item sort quest` and its
+  `play_lua` `take(item_id)` of a quest-pouch item are refused with the status line the player gets, which
+  `console: {line, expect_refusal}` and `take`'s second result check (`net_quest_pouch_guest_readonly.yml`).
 - `coop dialog <p> [<choice>|close]` shows the dialogue the host keeps for that player, makes a choice by its place
   or closes it. `coop rest [<p> yes|no]` shows the rest that is asked or answers it for a player; the console's own
   `rest heal <minutes>` asks. `coop shop [buy <slot>]` shows the stock screen the local player has open and buys.
@@ -271,8 +288,12 @@ The local player is player 0; the console adds the others.
 Two games in one scenario (slice E, "The replica as built"): the step `coop_guest: {}` makes a second game in the
 same process, and a step with the key `game: guest` beside its kind runs in that game (its own new game, console,
 asserts, casts). `coop_join: {expect: joined}` lets the first game host and the second join it through the real
-messages. From then on every frame of one game is a frame of the other. `coop net` in either game reports the
-connection and the traffic. The `net_*.yml` scenarios are the examples.
+messages. From then on every frame of one game is a frame of the other: the frames of `advance_runtime` and, since
+2026-11-28, of a key held by `press_action` (before, a held key ran its own game alone, the session and the line
+standing still, so a guest holding Attack struck once). `coop net` in either game reports the connection and the
+traffic, on the host also how many states of its character each guest was sent. The harness holds two games: what
+needs two guests (one guest's changes not adding to the states another is sent) is checked with real games,
+`tools/coop_local/run.py maw_3_solo`. The `net_*.yml` scenarios are the examples.
 
 - `coop_join: {expect: joined, character: <name>}` joins with the character file of that name
   (`saves/characters/<name>.oychar` in the run's user data folder) and not with the guest game's own character. The
@@ -290,3 +311,24 @@ connection and the traffic. The `net_*.yml` scenarios are the examples.
 - `tools/coop_bad_line/run.sh [delay_ms] [jitter_ms] [loss_permille]` runs every `net_*.yml` over such a line (a copy
   of each gets the step). The scenarios' waits are written for a good line, so much more than 100 ms each way fails
   them for being late.
+
+**Running them all, and the line (2026-11-28).** `tests/scenarios/coop/run.sh [name pattern ...]` runs the folder (or
+the scenarios a pattern names: `'net_mm9_*'`) one after another, each through `tools/heavy.sh` with a user data
+folder of its own, and prints a line each; `OPENYAMM_BIN=<binary>` picks the game, logs go to `output/coop_suite/`.
+`COOP_LINE="40 10 0" tests/scenarios/coop/run.sh` runs them over a line of 40 ms each way with 10 ms of jitter and no
+loss. Run it both ways after any change to `game/coop/`, a world runtime's replica side or `Party`'s mirror: two games
+in one process answer each other within the frame, and a fault that needs an answer to be late never shows there (a
+guest's recovery frozen by its own changes, a gain counted twice: `net_solo_*.yml` and
+`net_guest_gains_once_slow_line.yml`, which therefore set their own line). When a report comes from people who play
+together:
+
+- Reproduce it on the kind of map they play. MM9 is all indoor maps (rooms, people without click events, breakable
+  walls, sliding and turning movers); Dagger Wound outdoors, where most of these scenarios play, has none of that
+  (`net_mm9_*.yml`, `net_destructible_*.yml`, `net_quest_pouch_*.yml`, `net_aggro_two_attackers_indoor.yml`).
+- Check the same thing in a game of one first. Two of the seven reports of 2026-11-27 were not co-op's
+  (`mm9/maw_artifact_weapons.yml`, `mm9/traininghall_pushers_push.yml`).
+- Write the scenario so that it states what is right and fails; then fix; a late join, a rejoin and a slow line
+  are cases of their own.
+- For what is only drawn (the solo HUD's marks), `tools/coop_local/run.py <session> --hidden --then ... --capture`
+  starts real games on this PC and saves each one's picture ([Co-op on one PC](../../tools/coop_local/README.md);
+  the MM9 sessions are `mm9_2_parties_maw_solo_play` and `mm9_2_parties_solo_play_standard`).

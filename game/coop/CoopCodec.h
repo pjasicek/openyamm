@@ -1,6 +1,7 @@
 #pragma once
 
 #include "engine/net/ByteStream.h"
+#include "game/events/EventDialogContent.h"
 #include "game/events/EventRuntime.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
 #include "game/gameplay/GameplayWorldInteraction.h"
@@ -8,6 +9,7 @@
 #include "game/party/PartySpellSystem.h"
 
 #include <optional>
+#include <span>
 #include <vector>
 
 namespace OpenYAMM::Game::CoopCodec
@@ -27,6 +29,18 @@ bool finitePose(const ReplicaActorPose &pose);
 // replayed by the map, not by another game).
 void writeSounds(Engine::ByteWriter &writer, const std::vector<EventRuntimeState::PendingSound> &sounds);
 bool readSounds(Engine::ByteReader &reader, std::vector<EventRuntimeState::PendingSound> &sounds);
+
+// An MM9 conversation's page as a game holds it (Message::DialoguePage): who speaks, the reply, the party's sentence it
+// answers and the rows with what choosing each does. The texts are the sending game's, in its language. A page read
+// is active and of the MM9 presentation; more rows or lines than a page may carry, or a kind no game knows, fail it.
+void writeDialoguePage(Engine::ByteWriter &writer, const EventDialogContent &page);
+bool readDialoguePage(Engine::ByteReader &reader, EventDialogContent &page);
+
+// The faces whose attributes changed, as a host tells its guests (Coop::MapSection::FaceAttributes): how many, then
+// each face's index and attributes. A list that names more faces than its bytes hold fails; whether the map has each
+// face is the map's to say (IGameplayWorldRuntime::applyReplicaFaceAttributes).
+void writeFaceAttributes(Engine::ByteWriter &writer, std::span<const ReplicaFaceAttributes> faces);
+bool readFaceAttributes(Engine::ByteReader &reader, std::vector<ReplicaFaceAttributes> &faces);
 
 // What a player pointed at in the world.
 void writeWorldHit(Engine::ByteWriter &writer, const GameplayWorldHit &hit);

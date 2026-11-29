@@ -202,6 +202,193 @@ TEST_CASE("co-op net: what the host put into a guest's bags is kept; what only t
     }
 }
 
+TEST_CASE("co-op net: what only the host's clock runs is the host's, unless the guest's game began it")
+{
+    // A guest's party is a mirror whose timers stand still: its game sends back the recovery and the times left as
+    // it last saw them. Taken as the guest's, they set the host's count back with every change of the character.
+    Party::Snapshot base = oneCharacter(60, 0);
+    base.members[0].recoverySecondsRemaining = 0.9f;
+    PartyBuffState &baseBuff = base.partyBuffs[size_t(PartyBuffId::WizardEye)];
+    baseBuff.spellId = 5;
+    baseBuff.power = 3;
+    baseBuff.remainingSeconds = 100.0f;
+    CharacterBuffState &baseBless = base.characterBuffs[0][size_t(CharacterBuffId::Bless)];
+    baseBless.spellId = 46;
+    baseBless.remainingSeconds = 100.0f;
+    base.members[0].timedPrimaryStatBonuses[0] = {10, 100.0f};
+    base.members[0].rulesetState.potionEffects.push_back({TimedPotionEffect::Kind::Immunity, 3, 1, 60.0f});
+
+    Party::Snapshot host = base;
+    host.members[0].recoverySecondsRemaining = 0.4f;
+    host.partyBuffs[size_t(PartyBuffId::WizardEye)].remainingSeconds = 90.0f;
+    host.characterBuffs[0][size_t(CharacterBuffId::Bless)].remainingSeconds = 90.0f;
+    host.characterBuffs[0][size_t(CharacterBuffId::Bless)].periodicAccumulatorSeconds = 7.0f;
+    host.members[0].timedPrimaryStatBonuses[0].remainingSeconds = 80.0f;
+    host.members[0].rulesetState.potionEffects[0].remainingSeconds = 50.0f;
+    host.members[0].healthRegenAccumulator = 0.5f;
+
+    SUBCASE("a change that touched none of them leaves the host's counts as they are")
+    {
+        // The guest's game regenerated two points; everything else is as it last saw it.
+        Party::Snapshot put = base;
+        put.members[0].health = 62;
+
+        const Party::Snapshot merged = mergeGuestCharacter(base, host, put);
+        CHECK(merged.members[0].health == 62);
+        CHECK(merged.members[0].recoverySecondsRemaining == doctest::Approx(0.4f));
+        CHECK(merged.partyBuffs[size_t(PartyBuffId::WizardEye)].remainingSeconds == doctest::Approx(90.0f));
+        CHECK(merged.characterBuffs[0][size_t(CharacterBuffId::Bless)].remainingSeconds == doctest::Approx(90.0f));
+        CHECK(merged.characterBuffs[0][size_t(CharacterBuffId::Bless)].periodicAccumulatorSeconds
+            == doctest::Approx(7.0f));
+        CHECK(merged.members[0].timedPrimaryStatBonuses[0].remainingSeconds == doctest::Approx(80.0f));
+        REQUIRE(merged.members[0].rulesetState.potionEffects.size() == 1);
+        CHECK(merged.members[0].rulesetState.potionEffects[0].remainingSeconds == doctest::Approx(50.0f));
+        CHECK(merged.members[0].healthRegenAccumulator == doctest::Approx(0.5f));
+    }
+
+    SUBCASE("a recovery the guest's game began holds, the longer of the two; one it cut short is shorter by as much")
+    {
+        Party::Snapshot put = base;
+        put.members[0].recoverySecondsRemaining = 1.3f;
+        CHECK(mergeGuestCharacter(base, host, put).members[0].recoverySecondsRemaining == doctest::Approx(1.3f));
+
+        // The host began a longer one meanwhile (a spell it cast for the player).
+        Party::Snapshot casting = host;
+        casting.members[0].recoverySecondsRemaining = 2.0f;
+        CHECK(mergeGuestCharacter(base, casting, put).members[0].recoverySecondsRemaining == doctest::Approx(2.0f));
+
+        put.members[0].recoverySecondsRemaining = 0.6f;
+        CHECK(mergeGuestCharacter(base, host, put).members[0].recoverySecondsRemaining == doctest::Approx(0.1f));
+        put.members[0].recoverySecondsRemaining = 0.0f;
+        CHECK(mergeGuestCharacter(base, host, put).members[0].recoverySecondsRemaining == doctest::Approx(0.0f));
+    }
+
+    SUBCASE("a buff or bonus the guest's game began or renewed is the guest's; one the host ended is ended")
+    {
+        Party::Snapshot put = base;
+        // A potion drunk in the guest's game: Bless renewed, a stronger stat bonus, a second potion effect, and
+        // Torch Light begun.
+        put.characterBuffs[0][size_t(CharacterBuffId::Bless)].remainingSeconds = 300.0f;
+        put.members[0].timedPrimaryStatBonuses[0] = {20, 200.0f};
+        put.members[0].rulesetState.potionEffects.push_back({TimedPotionEffect::Kind::SkillBonus, 4, 2, 120.0f});
+        put.partyBuffs[size_t(PartyBuffId::TorchLight)].spellId = 1;
+        put.partyBuffs[size_t(PartyBuffId::TorchLight)].remainingSeconds = 600.0f;
+        // The host ended Wizard Eye meanwhile.
+        host.partyBuffs[size_t(PartyBuffId::WizardEye)] = {};
+
+        const Party::Snapshot merged = mergeGuestCharacter(base, host, put);
+        CHECK(merged.characterBuffs[0][size_t(CharacterBuffId::Bless)].remainingSeconds == doctest::Approx(300.0f));
+        CHECK(merged.members[0].timedPrimaryStatBonuses[0].power == 20);
+        CHECK(merged.members[0].timedPrimaryStatBonuses[0].remainingSeconds == doctest::Approx(200.0f));
+        CHECK(merged.members[0].rulesetState.potionEffects.size() == 2);
+        CHECK(merged.partyBuffs[size_t(PartyBuffId::TorchLight)].remainingSeconds == doctest::Approx(600.0f));
+        CHECK_FALSE(merged.partyBuffs[size_t(PartyBuffId::WizardEye)].active());
+    }
+}
+
+TEST_CASE("co-op net: a guest's changes measured against one state of the host's are each counted once")
+{
+    // A guest's game that has not yet taken the host's answer measures its next change against the same state. The
+    // host then measures it against the change before it (CoopSession::hostHandleCharacterPut keeps that in the
+    // state's place): against the state itself the first change was counted again, hit points regenerated twice
+    // over and gold spent twice, and the second move in the bags was taken for the host's own and undone.
+    Party::Snapshot sent = oneCharacter(60, 500);
+    sent.members[0].inventory.push_back(itemOf(1));
+    sent.members[0].skillPoints = 10;
+    Party::Snapshot host = sent;
+
+    // The first change: two points regenerated, 30 gold spent, a skill point spent, an item bought.
+    Party::Snapshot first = sent;
+    first.members[0].health = 62;
+    first.gold = 470;
+    first.members[0].skillPoints = 9;
+    first.members[0].inventory.push_back(itemOf(2));
+    host = mergeGuestCharacter(sent, host, first);
+    CHECK(host.members[0].health == 62);
+    CHECK(host.gold == 470);
+
+    // The world meanwhile: a monster's hit for 10 and a reward of 100 gold.
+    host.members[0].health -= 10;
+    host.gold += 100;
+
+    // The second change, made by a game that still has the state as it was sent: two more points, 30 more gold, one
+    // more skill point, one more item.
+    Party::Snapshot second = first;
+    second.members[0].health = 64;
+    second.gold = 440;
+    second.members[0].skillPoints = 8;
+    second.members[0].inventory.push_back(itemOf(3));
+    host = mergeGuestCharacter(first, host, second);
+    CHECK(host.members[0].health == 54);
+    CHECK(host.gold == 540);
+    CHECK(host.members[0].skillPoints == 8);
+    REQUIRE(host.members[0].inventory.size() == 3);
+    CHECK(host.members[0].inventory[2].objectDescriptionId == 3);
+}
+
+TEST_CASE("co-op net: a guest's game keeps what it did while its last change was under way")
+{
+    // The same rule from the guest's side (CoopSession::guestTakePartyState): the change it sent, the host's answer
+    // to it and the character as the game has it by then.
+    Party::Snapshot sent = oneCharacter(62, 470);
+    sent.members[0].recoverySecondsRemaining = 0.9f;
+    sent.members[0].inventory.push_back(itemOf(1));
+    // The host took the change, a monster hit for 10 and the recovery ran half a second.
+    Party::Snapshot answer = sent;
+    answer.members[0].health = 52;
+    answer.members[0].recoverySecondsRemaining = 0.4f;
+    // Meanwhile the game regenerated two more points and its player moved a potion into the bags.
+    Party::Snapshot now = sent;
+    now.members[0].health = 64;
+    now.members[0].inventory.push_back(itemOf(2));
+
+    Party::Snapshot merged = mergeGuestCharacter(sent, answer, now);
+    CHECK(merged.members[0].health == 54);
+    CHECK(merged.members[0].recoverySecondsRemaining == doctest::Approx(0.4f));
+    CHECK(merged.members[0].inventory.size() == 2);
+    CHECK_FALSE(hostChangedWhatIsCarried(sent, answer));
+
+    // A blow struck meanwhile begins its own recovery, which holds.
+    now.members[0].recoverySecondsRemaining = 1.2f;
+    merged = mergeGuestCharacter(sent, answer, now);
+    CHECK(merged.members[0].recoverySecondsRemaining == doctest::Approx(1.2f));
+
+    // The host gave the character something meanwhile: all it carries is the host's, the hand with it.
+    answer.members[0].inventory.push_back(itemOf(9));
+    merged = mergeGuestCharacter(sent, answer, now);
+    CHECK(hostChangedWhatIsCarried(sent, answer));
+    REQUIRE(merged.members[0].inventory.size() == 2);
+    CHECK(merged.members[0].inventory[1].objectDescriptionId == 9);
+    CHECK(merged.members[0].health == 54);
+}
+
+TEST_CASE("co-op net: a state sent as vitals alone is kept with the clocks the guest's game still has")
+{
+    // The timed stat bonuses and a ruleset's potion effects reach a guest's game only with its whole character.
+    // The host keeps each state it sent as that game has the character, so that the merge tells a potion drunk
+    // there from a time that merely grew old.
+    Party::Snapshot whole = oneCharacter(60, 0);
+    whole.members[0].timedPrimaryStatBonuses[0] = {10, 100.0f};
+    whole.members[0].rulesetState.potionEffects.push_back({TimedPotionEffect::Kind::Immunity, 3, 1, 60.0f});
+    Party::Snapshot later = whole;
+    later.members[0].health = 40;
+    later.members[0].timedPrimaryStatBonuses[0].remainingSeconds = 70.0f;
+    later.members[0].rulesetState.potionEffects[0].remainingSeconds = 30.0f;
+
+    Party::Snapshot kept = later;
+    keepWholeStateClocks(kept, whole);
+    CHECK(kept.members[0].health == 40);
+    CHECK(kept.members[0].timedPrimaryStatBonuses[0].remainingSeconds == doctest::Approx(100.0f));
+    CHECK(kept.members[0].rulesetState.potionEffects[0].remainingSeconds == doctest::Approx(60.0f));
+
+    // The guest's game changed nothing of them: the merge leaves the host's counts.
+    Party::Snapshot put = kept;
+    put.members[0].health = 45;
+    const Party::Snapshot merged = mergeGuestCharacter(kept, later, put);
+    CHECK(merged.members[0].timedPrimaryStatBonuses[0].remainingSeconds == doctest::Approx(70.0f));
+    CHECK(merged.members[0].rulesetState.potionEffects[0].remainingSeconds == doctest::Approx(30.0f));
+}
+
 TEST_CASE("co-op net: a party's ruleset state travels with it; the host's change of its auras holds")
 {
     Party::Snapshot base = oneCharacter(60, 0);
@@ -507,6 +694,84 @@ TEST_CASE("co-op net: a character's vitals travel alone and go back into the sam
     CHECK_FALSE(applyCharacterVitals(two, vitals));
 }
 
+TEST_CASE("co-op net: a guest tells its host only of the quest items its pouch holds beyond the host's")
+{
+    const auto at = [](uint32_t objectDescriptionId, uint8_t gridX, uint8_t gridY)
+    {
+        InventoryItem item = itemOf(objectDescriptionId);
+        item.gridX = gridX;
+        item.gridY = gridY;
+        return item;
+    };
+    const std::vector<InventoryItem> host = {at(733, 0, 0), at(732, 1, 0), at(740, 2, 0)};
+
+    // The same items laid out another way (a sorted copy, an item put back in another place) are not new.
+    CHECK(questPouchAdditions(host, {at(740, 0, 0), at(733, 1, 0), at(732, 5, 3)}).empty());
+
+    // A copy of a host that was never heard from (a game that joined again) would report every item: the caller
+    // takes the host's pouch from the world it loads.
+    CHECK(questPouchAdditions({}, host).size() == 3);
+
+    // One more is one new, wherever it lies.
+    const std::vector<InventoryItem> gained = questPouchAdditions(host, {at(750, 0, 0), at(733, 1, 0), at(732, 2, 0),
+        at(740, 3, 0)});
+    REQUIRE(gained.size() == 1);
+    CHECK(gained[0].objectDescriptionId == 750);
+
+    // Two of an item against the host's one is one new; the host's second answers for the guest's second.
+    const std::vector<InventoryItem> second = questPouchAdditions(host, {at(733, 0, 0), at(733, 4, 0), at(732, 1, 0),
+        at(740, 2, 0)});
+    REQUIRE(second.size() == 1);
+    CHECK(second[0].objectDescriptionId == 733);
+    CHECK(second[0].gridX == 4);
+    CHECK(questPouchAdditions({at(733, 0, 0), at(733, 1, 0)}, {at(733, 7, 7), at(733, 0, 0)}).empty());
+
+    // What differs in more than its place is another item (a wand with other charges).
+    InventoryItem charged = at(733, 0, 0);
+    charged.currentCharges = 5;
+    CHECK(questPouchAdditions(host, {charged, at(732, 1, 0), at(740, 2, 0)}).size() == 1);
+
+    // What the host has and the guest's copy lacks is nothing to tell.
+    CHECK(questPouchAdditions(host, {at(733, 0, 0)}).empty());
+}
+
+TEST_CASE("co-op net: the faces whose attributes changed reach another game, and a count the bytes cannot hold fails")
+{
+    const std::vector<ReplicaFaceAttributes> sent = {{12, 0x2000u}, {40000, 0x20002000u}, {0, 0}};
+    Engine::ByteWriter writer;
+    CoopCodec::writeFaceAttributes(writer, sent);
+    Engine::ByteReader reader(writer.bytes());
+    std::vector<ReplicaFaceAttributes> read;
+    REQUIRE(CoopCodec::readFaceAttributes(reader, read));
+    REQUIRE(read.size() == 3);
+    CHECK(read[1].faceIndex == 40000);
+    CHECK(read[1].attributes == 0x20002000u);
+    CHECK(read[2].attributes == 0);
+
+    // A list of none is a list.
+    Engine::ByteWriter none;
+    CoopCodec::writeFaceAttributes(none, {});
+    Engine::ByteReader noneReader(none.bytes());
+    CHECK(CoopCodec::readFaceAttributes(noneReader, read));
+    CHECK(read.empty());
+
+    // Four thousand million faces in sixteen bytes: refused before anything is set aside for them.
+    Engine::ByteWriter lying;
+    lying.u32(4000000000u);
+    lying.u32(1);
+    lying.u32(2);
+    lying.u32(3);
+    Engine::ByteReader lyingReader(lying.bytes());
+    CHECK_FALSE(CoopCodec::readFaceAttributes(lyingReader, read));
+    CHECK(read.empty());
+
+    // A list cut short fails as a whole.
+    std::vector<uint8_t> cut = writer.bytes();
+    cut.resize(cut.size() - 3);
+    Engine::ByteReader cutReader(cut);
+    CHECK_FALSE(CoopCodec::readFaceAttributes(cutReader, read));
+}
+
 TEST_CASE("co-op net: a sound reaches another game with all that playing it needs")
 {
     EventRuntimeState::PendingSound loop;
@@ -554,6 +819,94 @@ TEST_CASE("co-op net: a sound reaches another game with all that playing it need
     Engine::ByteReader badReader(bad);
     std::vector<EventRuntimeState::PendingSound> none;
     CHECK_FALSE(CoopCodec::readSounds(badReader, none));
+}
+
+TEST_CASE("co-op net: an MM9 conversation's page reaches another game as the host holds it")
+{
+    EventDialogContent page;
+    page.isActive = true;
+    page.presentation = EventDialogPresentation::Mm9Rude;
+    page.sourceId = 119;
+    page.dialogueNodeId = 119;
+    page.sourceActorIndex = 8;
+    page.mm9RudeExitCallbackExecuted = true;
+    page.title = "Hagar the Horrible";
+    page.echo = "We'd like to become Experts in Blade.";
+    page.lines = {"Which of the blades?", "Choose."};
+    EventDialogAction lesson;
+    lesson.kind = EventDialogActionKind::Mm9RudeSkillTrainerLearn;
+    lesson.id = 2;
+    lesson.secondaryId = 1;
+    lesson.memberIndex = 3;
+    lesson.label = "G: Become Expert in Dagger for 2000 gold";
+    lesson.choiceTag = "Train";
+    EventDialogAction locked = lesson;
+    locked.memberIndex = 4;
+    locked.label = "H: You are already an expert in this skill.";
+    locked.choiceMark = EventDialogChoiceMark::Locked;
+    locked.choiceTag.clear();
+    EventDialogAction back;
+    back.kind = EventDialogActionKind::Mm9RudeSkillTrainerOffer;
+    back.id = 2;
+    back.label = "Back";
+    back.choiceMark = EventDialogChoiceMark::Exit;
+    page.actions = {lesson, locked, back};
+
+    Engine::ByteWriter writer;
+    CoopCodec::writeDialoguePage(writer, page);
+    Engine::ByteReader reader(writer.bytes());
+    EventDialogContent read;
+    REQUIRE(CoopCodec::readDialoguePage(reader, read));
+    CHECK(read.isActive);
+    CHECK(read.presentation == EventDialogPresentation::Mm9Rude);
+    CHECK(read.sourceId == 119);
+    CHECK(read.dialogueNodeId == 119);
+    REQUIRE(read.sourceActorIndex.has_value());
+    CHECK(*read.sourceActorIndex == 8);
+    CHECK(read.mm9RudeExitCallbackExecuted);
+    CHECK(read.title == page.title);
+    CHECK(read.echo == page.echo);
+    CHECK(read.lines == page.lines);
+    REQUIRE(read.actions.size() == 3);
+    CHECK(read.actions[0].kind == EventDialogActionKind::Mm9RudeSkillTrainerLearn);
+    CHECK(read.actions[0].id == 2);
+    CHECK(read.actions[0].secondaryId == 1);
+    CHECK(read.actions[0].memberIndex == 3);
+    CHECK(read.actions[0].label == lesson.label);
+    CHECK(read.actions[0].choiceTag == "Train");
+    CHECK(read.actions[0].enabled);
+    CHECK(read.actions[1].memberIndex == 4);
+    CHECK(read.actions[1].choiceMark == EventDialogChoiceMark::Locked);
+    CHECK(read.actions[2].kind == EventDialogActionKind::Mm9RudeSkillTrainerOffer);
+    CHECK(read.actions[2].choiceMark == EventDialogChoiceMark::Exit);
+
+    // A page carries so many rows and no more: the rest is cut off where it is written.
+    EventDialogContent crowded = page;
+    crowded.actions.assign(200, back);
+    Engine::ByteWriter crowdedWriter;
+    CoopCodec::writeDialoguePage(crowdedWriter, crowded);
+    Engine::ByteReader crowdedReader(crowdedWriter.bytes());
+    EventDialogContent cut;
+    REQUIRE(CoopCodec::readDialoguePage(crowdedReader, cut));
+    CHECK(cut.actions.size() == 64);
+
+    // A row of a kind no game knows fails the whole page, and so does a page that ends early. The first row's
+    // kind is the byte after everything a page without rows holds.
+    EventDialogContent noRows = page;
+    noRows.actions.clear();
+    Engine::ByteWriter noRowsWriter;
+    CoopCodec::writeDialoguePage(noRowsWriter, noRows);
+    const size_t firstKindOffset = noRowsWriter.bytes().size();
+    std::vector<uint8_t> bad = writer.bytes();
+    bad[firstKindOffset] = 250;
+    Engine::ByteReader badReader(bad);
+    EventDialogContent none;
+    CHECK_FALSE(CoopCodec::readDialoguePage(badReader, none));
+
+    std::vector<uint8_t> shortBytes = writer.bytes();
+    shortBytes.resize(shortBytes.size() - 5);
+    Engine::ByteReader shortReader(shortBytes);
+    CHECK_FALSE(CoopCodec::readDialoguePage(shortReader, none));
 }
 
 TEST_CASE("co-op net: another player's body is a model of its race, then of its class, that the worlds have")

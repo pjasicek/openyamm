@@ -1,0 +1,103 @@
+id: coop.net_solo_guest_swing_rate
+title: "Co-op - a hurt guest holding Attack swings nearly as often as the host (MAW solo run, 60 and 120 ms)"
+world: mm8
+mode: faithful
+tags: [coop, regression, maw, solo]
+steps:
+  - note:
+      text: >-
+        A guest's game counts no recovery down itself - the host does and tells it. So a guest's next swing waits for
+        the line there and back and for the host's next state, however short the recovery (the user's players,
+        Discord 2026-11-27 - "stun locked in combat" - had the worse fault that it stood still altogether). What the
+        host must not add to that - a change of the character that begins a recovery, or has a half in the world, goes
+        to the host at once, also while another change is under way (CoopSession::guestSendCharacterPut, atOnce).
+        Held back behind the change under way, as from 2026-11-28 until the review of the same day, the recovery
+        began on the host up to a round trip late, and a regenerating guest always has a change under way.
+        Two Knights alike (a sword, 0.9 s of recovery), both kept hurt so that they regenerate throughout. The host
+        holds Attack for twenty seconds - twenty swings; the guest on a line without delay as many. Then the guest
+        for forty seconds each on a line of 60 ms each way (31 swings measured, 78 % of the host's rate) and of
+        120 ms (30 swings, 75 %; 27 with the recovery held back). The bars are one swing below what was measured.
+        What is left of the gap is the round trip itself - the guest's game would have to count its own recovery.
+  - new_game_flow:
+      start_map: out01.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 60, skills: [{name: Sword, level: 10, mastery: 3}], equipment: {}}
+  - grant_item: {item_id: 1, equip: mainhand}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out02.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: B, class: Knight, level: 60, skills: [{name: Sword, level: 10, mastery: 3}], equipment: {}}
+    game: guest
+  - grant_item: {item_id: 1, equip: mainhand}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - note:
+      text: "No line set - the host, then the guest, twenty seconds each."
+  - console: {line: "coop damage 0 200"}
+  - press_action: {action: attack, seconds: 10}
+  - console: {line: "coop damage 0 200"}
+  - press_action: {action: attack, seconds: 10}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop check 0 actions >= 19"}
+  - console: {line: "coop damage 1 200"}
+  - press_action: {action: attack, seconds: 10}
+    game: guest
+  - console: {line: "coop damage 1 200"}
+  - press_action: {action: attack, seconds: 10}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop check 0 actions >= 19"}
+    game: guest
+  - console: {line: "coop check 0 actions <= 21"}
+    game: guest
+  - note:
+      text: "60 ms each way, forty seconds - 31 more swings measured, 30 asked."
+  - coop_network: {delay_ms: 60}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop damage 1 200"}
+  - press_action: {action: attack, seconds: 10}
+    game: guest
+  - console: {line: "coop damage 1 200"}
+  - press_action: {action: attack, seconds: 10}
+    game: guest
+  - console: {line: "coop damage 1 200"}
+  - press_action: {action: attack, seconds: 10}
+    game: guest
+  - console: {line: "coop damage 1 200"}
+  - press_action: {action: attack, seconds: 10}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop check 0 actions >= 50"}
+    game: guest
+  - note:
+      text: "120 ms each way, forty seconds - 30 more swings measured, 29 asked (27 came with the recovery held back)."
+  - coop_network: {delay_ms: 120}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop damage 1 200"}
+  - press_action: {action: attack, seconds: 10}
+    game: guest
+  - console: {line: "coop damage 1 200"}
+  - press_action: {action: attack, seconds: 10}
+    game: guest
+  - console: {line: "coop damage 1 200"}
+  - press_action: {action: attack, seconds: 10}
+    game: guest
+  - console: {line: "coop damage 1 200"}
+  - press_action: {action: attack, seconds: 10}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop check 0 actions >= 79"}
+    game: guest
+  - console: {line: coop net}

@@ -596,7 +596,9 @@ void executeNpcHook(
     uint32_t npcId,
     std::optional<uint32_t> sourceActorIndex)
 {
-    if (context.pWorldRuntime == nullptr || npcId == 0)
+    // A co-op guest's map is a replica that decides nothing: a talk's hooks are run by the host, for that player
+    // (PlayerCommands), and the guest's game is told what came of them.
+    if (context.pWorldRuntime == nullptr || npcId == 0 || context.pWorldRuntime->replica())
     {
         return;
     }
@@ -639,7 +641,10 @@ void payQuestGoldBonus(GameplayDialogController::Context &context, const QuestRe
 
 bool executeMm9RudeExitCallback(GameplayDialogController::Context &context)
 {
+    // Not in a co-op guest's game: its Escape ends the talk there too, and the exit event run on its replica gave
+    // what the host's run for the same close gives (a quest item twice in the world's pouch, 2026-11-28).
     if (context.pWorldRuntime == nullptr
+        || context.pWorldRuntime->replica()
         || context.activeEventDialog.presentation != EventDialogPresentation::Mm9Rude
         || context.activeEventDialog.mm9RudeExitCallbackExecuted
         || !context.activeEventDialog.sourceActorIndex.has_value())

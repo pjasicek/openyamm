@@ -304,8 +304,12 @@ minds by `chooseMonsterTarget` (`game/gameplay/MonsterTargetChoice.h`), the same
 - **Only a party that can act.** A party that is down is left alone while another stands.
 - **Not an invisible party while a visible one stands.** Before, the nearest player's Invisibility switched the
   monster off for everyone.
-- **Whoever last hurt it,** for three game minutes (six seconds of play): a blow names the acting player, a missile
-  its shooter (`noteActorThreat`). A shooter far away so pulls the monster off the player beside it.
+- **Whoever holds it,** for three game minutes (six seconds of play): a blow names the acting player, a missile its
+  shooter (`noteActorThreat`). A shooter far away so pulls the monster off the player beside it. Since 2026-11-28
+  (CO-192) a blow takes the hold only when nobody holds it, when the holder itself strikes (which renews it), or when
+  the striker is 1600 units nearer to the monster than the holder (`monsterBlowTakesHold`; the rule MMMerge's own
+  multiplayer has for a monster's owner). Until then every blow took it, and two players who both hurt a monster
+  passed it to and fro without its ever striking. A holder that is down, unseen or gone holds nothing.
 - **Else the nearest, in three dimensions,** and its present target stays until another is a quarter nearer, so two
   players at a like distance do not pass it to and fro. A player on the floor above is not near.
 
@@ -337,6 +341,44 @@ What goes with the target (2026-11-21, after the pathfinding audit):
   on its copy of the world (`coop/net_maw_leecher_aura.yml`).
 
 The replica runs no monster minds and no path planning.
+
+### What two players of MM9 found (2026-11-28)
+
+Seven reports of 2026-11-27 (Discord), each reproduced by a scenario before it was fixed. Five were co-op's:
+
+- **An MM9 conversation's pages go to a guest as the host holds them** (CO-197). The host does a guest's talking in
+  a dialogue of its own for that player and told the guest's game of it only when an event left a dialogue pending.
+  MM9's people mostly have no click event (the host opens their talk directly), and every later page is written in
+  place. `CoopSession::hostSendDialoguePage` sends the page (title, lines, rows with their kinds and ids, the
+  selection) after every command of that guest and in the stream tick, when it differs from what was sent;
+  `guestHandleDialoguePage` shows it. A choice still goes to the host by its place, kind and id. The page is in the
+  host's language (CO-198). Two rules a review of this added: what a conversation runs when it ends (MM9's exit
+  event, an NPC's exit hook) runs on the host alone, never in a game whose map is a replica (CO-215: run in both, a
+  talk's gift came twice); and a timetable (a dock's or a boat house's Schedule row) is the guest's own screen, which
+  the host is not told of and refuses to open in its copy (CO-216).
+- **A face's attributes go to a joined guest** (CO-201): `MapSection::FaceAttributes`, the faces that changed since
+  the last send, when the world's surface revision moved. A broken wall, a scripted hidden face and an outdoor
+  model's face travel the same way; the guest keeps its own seen-by-party bit.
+- **The quest pouch** (CO-193, CO-194): a guest knows the host's pouch from the world it loads at joining, compares
+  without regard to an item's place, and cannot lift, move or sort what lies in it.
+- **A guest's character, one change at a time** (CO-202, CO-203). A guest's game sends what it did to its character
+  and refuses the host's states until that is answered. Under MAW the game changes the character many times a second
+  (regeneration, talent timers), so with any delay the answer never caught up: the host's states, which alone count a
+  guest's recovery down, were refused for as long as that went on. Now a guest holds a further change back until the
+  last is answered (a change goes at once all the same when a thing of the world goes with it or the game began a
+  recovery, CO-217), the host answers a change at once, to the guest that sent it alone, and measures the next
+  against it, and what the guest's game did meanwhile is merged onto the answer
+  (`mergeGuestCharacter`). The host's clocks (recovery, buff and potion seconds, regeneration) are the host's unless
+  the guest began them. A mirror keeps what no message carries (`keepUnsavedCharacterState`), among it the recovery's
+  whole length, which the solo HUD's marks need. A guest's recovery still ends about a round trip late (CO-209: 31
+  swings to the host's 40 at 60 ms each way).
+- **The hold on a monster** (CO-192, above).
+
+Two were a game of one's (CO-207): MAW gave MM9's artifact weapons no damage, and the Training Hall's beams waited
+at a body where MM9's push it.
+
+What the tests lacked is CO-205: MM9's indoor maps, and a line. `tests/scenarios/coop/run.sh` runs the folder, with
+`COOP_LINE` over a line.
 
 ### The world's half of a character's change
 

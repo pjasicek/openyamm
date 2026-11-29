@@ -23,12 +23,23 @@ namespace OpenYAMM::Game
 //   - if the host changed what the character carries or wears, all of that is the host's, as are the level, the class
 //     and the stats when the host changed them (a promotion, an event);
 //   - what the ruleset keeps for the party (PartyRulesetState): its auras are the host's when the host changed them;
+//   - what only the host's clock runs is the host's (a guest's party is a mirror, whose timers stand still, so its
+//     game sends back what it last saw): the recovery, unless the guest's game began one or cut it short; the time
+//     left of a buff, a timed stat bonus or a ruleset's potion effect, unless the guest's game began or renewed it;
 //   - everything else is the guest's.
 // The campaign is not part of it: the answer's is put's, which the caller leaves out.
+//
+// A guest's own game uses the same rule from its side when a state of the host's arrives while it has changed the
+// character since the change it last sent: base is the character as that change carried it, host the state, put the
+// character as the game has it now.
 Party::Snapshot mergeGuestCharacter(
     const Party::Snapshot &base,
     const Party::Snapshot &host,
     const Party::Snapshot &put);
+
+// Whether the host changed what the party carries or wears since the base: then all of it is the host's in the
+// merge, and what a guest's game holds in its hand goes with it.
+bool hostChangedWhatIsCarried(const Party::Snapshot &base, const Party::Snapshot &host);
 
 // The first thing in which a joining game's content differs from the host's (GameApplication::coopContentIdentity),
 // worded for the player who is refused; nothing when the two are alike.
@@ -48,6 +59,14 @@ std::string coopRulesText(const RulesetSelection &ruleset);
 //   - the ruleset;
 //   - under a ruleset package, the kind: a solo run or a party (the solo run is a rule of the whole world there).
 std::optional<std::string> coopRulesRefusal(const std::string &host, const std::string &guest);
+
+// The quest items a guest's game has to tell its host of: what its copy of the world's quest pouch holds beyond what
+// the host is known to have. Where an item lies in the pouch is no part of it (each game lays its own copy out, so a
+// place that differs is not another item), and each of the host's items answers for one of the guest's: two of an
+// item against the host's one is one new.
+std::vector<InventoryItem> questPouchAdditions(
+    const std::vector<InventoryItem> &hostPouch,
+    const std::vector<InventoryItem> &ownPouch);
 
 // A party's own state as two games exchange it: without the campaign, which travels by itself, and without what the
 // members' portraits show at the moment, which is each game's own.
@@ -76,6 +95,11 @@ struct CharacterVitals
 };
 
 CharacterVitals takeCharacterVitals(const Party::Snapshot &party);
+// The clocks withoutCharacterVitals sets aside that are no vitals (the timed stat bonuses, a ruleset's potion effects
+// and poison, the parts of a point of regeneration) reach a guest's game only with its whole character. The host
+// keeps every state it sent as that game then has the character, so one sent as vitals alone keeps these as the
+// state before it had them (asSent): the merge then tells what the guest's game changed from what merely grew old.
+void keepWholeStateClocks(Party::Snapshot &party, const Party::Snapshot &asSent);
 // The party with its vitals set to nothing: two parties that differ in vitals alone are then the same.
 Party::Snapshot withoutCharacterVitals(Party::Snapshot party);
 // False when the vitals are of a party of another shape.

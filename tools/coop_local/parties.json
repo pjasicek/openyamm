@@ -12,6 +12,14 @@
        "equipment": {}}
     ]
   },
+  "plain_knight": {
+    "gold": 1000, "food": 20,
+    "members": [
+      {"name": "Osric", "class": "Knight", "level": 20, "portrait_id": 0,
+       "skills": [{"name": "Sword", "level": 8, "mastery": 2}],
+       "equipment": {"main_hand": 1}}
+    ]
+  },
   "god_knight": {
     "gold": 500000, "food": 99,
     "members": [

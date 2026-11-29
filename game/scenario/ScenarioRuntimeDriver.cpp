@@ -721,6 +721,21 @@ bool ScenarioRuntimeDriver::holdGameplayAction(KeyboardAction action, float seco
     while (remaining > 0.0f)
     {
         const float deltaSeconds = std::min(RuntimeStepSeconds, remaining);
+        // A co-op session between games runs on while the key is held, as in advanceRuntime: this game's part of the
+        // session's frame, then the other game's whole frame. (Without it a held key ran one game alone: the line
+        // stood still, and a guest holding Attack struck once, its recovery never counted down by the host.)
+        if (Engine::LoopbackTransport *pEnd = coopLoopbackEnd())
+        {
+            pEnd->advanceClock(deltaSeconds);
+        }
+
+        ScenarioGameApplicationAccess::updateCoopSession(m_application, deltaSeconds);
+
+        if (m_pPeer != nullptr)
+        {
+            m_pPeer->advancePeerFrame(deltaSeconds);
+        }
+
         // Use the same input, selection, recovery, targeting and combat path as the live game.
         session.updateGameplay(input, deltaSeconds, false);
         ScenarioGameApplicationAccess::applyTurnBasedGameTime(m_application);
@@ -3454,6 +3469,37 @@ bool takeCarriedItemToCursor(GameplayScreenRuntime &runtime, const BagItemRef &p
 }
 }
 
+bool ScenarioRuntimeDriver::liftCarriedItem(uint32_t itemId, std::string &refusal)
+{
+    GameplayScreenRuntime &runtime =
+        ScenarioGameApplicationAccess::gameSession(m_application).gameplayScreenRuntime();
+    Party *pParty = runtime.party();
+    refusal.clear();
+
+    if (pParty == nullptr)
+    {
+        return false;
+    }
+
+    for (size_t memberIndex = 0; memberIndex < pParty->members().size(); ++memberIndex)
+    {
+        if (const std::optional<BagItemRef> found = findCarriedItem(*pParty, memberIndex, itemId))
+        {
+            std::string failure;
+
+            if (takeCarriedItemToCursor(runtime, *found, failure))
+            {
+                return true;
+            }
+
+            refusal = InventoryBags::lookOnlyText(*pParty, found->bag).value_or(std::string());
+            return false;
+        }
+    }
+
+    return false;
+}
+
 bool ScenarioRuntimeDriver::useInventoryItem(size_t memberIndex, uint32_t itemId, bool &used, std::string &failure)
 {
     GameplayScreenRuntime &runtime =
@@ -4972,6 +5018,9 @@ void ScenarioRuntimeDriver::advancePeerFrame(float deltaSeconds)
     pWorldRuntime->updateWorld(deltaSeconds);
     session.gameplayScreenRuntime().ensurePendingEventDialogPresented(true);
     advanceIndoorScene(deltaSeconds);
+    // As this game's own frame and the game's views do: what an event gave comes to the hand. Without it a guest's
+    // game that ran an event of its own kept the gift waiting, and the scenario did not see it given twice.
+    presentGrantedEventItems();
 }
 
 const TurnBasedCombatRuntime &ScenarioRuntimeDriver::turnBasedCombat() const

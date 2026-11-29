@@ -1941,16 +1941,18 @@ void GameplayScreenRuntime::handleDialogueCloseRequest()
         return;
     }
 
-    // A co-op guest's game closes its own screens here and tells the host, which keeps this player's screens too.
-    if (IPlayerCommandRemote *pRemote = m_session.playerCommands().remote(); pRemote != nullptr)
-    {
-        pRemote->dialogueClose();
-    }
-
+    // The timetable is the game's own screen over the dialogue (a co-op guest's game opens it itself, and the host
+    // keeps none for it): Escape closes it and nothing else, and is nothing the host has to do.
     if (transportSchedule().active)
     {
         closeTransportSchedule();
         return;
+    }
+
+    // A co-op guest's game closes its own screens here and tells the host, which keeps this player's screens too.
+    if (IPlayerCommandRemote *pRemote = m_session.playerCommands().remote(); pRemote != nullptr)
+    {
+        pRemote->dialogueClose();
     }
 
     if (houseBankState().inputActive())
@@ -2872,6 +2874,32 @@ void GameplayScreenRuntime::executeActiveDialogAction(
             pEventRuntimeState->pendingDialogueContext.reset();
             closeActiveEventDialog();
             return;
+        }
+
+        // A timetable (an MM9 dock's week of boats, a stable's or a boat house's) is this game's own screen over the
+        // dialogue: it opens here, from this game's tables and the party's copy, and the host is told nothing of it.
+        // A departure picked on it goes to the host as the override below.
+        if (!m_dialogActionOverride && selectionIndex < dialog.actions.size() && dialog.actions[selectionIndex].enabled)
+        {
+            const EventDialogAction &chosen = dialog.actions[selectionIndex];
+
+            if (chosen.kind == EventDialogActionKind::Mm9RudeTransportSchedule)
+            {
+                if (dialog.presentation == EventDialogPresentation::Mm9Rude)
+                {
+                    uiController().openMm9TransportSchedule(dialog.sourceId);
+                }
+
+                return;
+            }
+
+            if (chosen.kind == EventDialogActionKind::HouseService
+                && chosen.id == uint32_t(HouseActionId::TransportSchedule))
+            {
+                uiController().openTransportSchedule(
+                    dialog.isHouseDialog ? dialog.sourceId : pEventRuntimeState->dialogueState.hostHouseId);
+                return;
+            }
         }
 
         if (m_dialogActionOverride)

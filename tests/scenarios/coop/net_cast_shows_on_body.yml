@@ -43,7 +43,11 @@ steps:
   - coop_join: {expect: joined}
   - damage_actor: {all: true, amount: 1000000}
   - advance_runtime: {seconds: 2}
-  - console: {line: "actor spawn 181 1 4100 7696 545"}
+  - note:
+      text: >-
+        A Mercenary Captain (129 hit points) stands as the target - a Pirate's twenty sometimes went with the
+        host's bolt, and the guest's Attack then had nothing to cast at.
+  - console: {line: "actor spawn 195 1 4100 7696 545"}
   - console: {line: "actor immobile last on"}
   - advance_runtime: {seconds: 1}
   - press_action: {action: attack}

@@ -181,7 +181,9 @@ Engine and gameplay
 - Solo action mode and the first-person view model: [Solo action mode](devdocs/solo_action/README.md)
 - Co-op multiplayer (`game/coop/`, `engine/net/`):
   [architecture](devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md); every known gap is a row in
-  [open items](devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md) (check before, update after). Two PCs (`ssh oyamm-nb2`):
+  [open items](devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md) (check before, update after). A players' report is first
+  reproduced as a two-game scenario on the kind of map they play, and `tests/scenarios/coop/run.sh` passes with and
+  without `COOP_LINE` after a change ([co-op scenarios](tests/scenarios/README.md)). Two PCs (`ssh oyamm-nb2`):
   [Two machines](tools/coop_two_machines/README.md); several games on this PC:
   [Co-op on one PC](tools/coop_local/README.md); lobby service (built-in `oylobby.jasicek.net`; rebuild and
   redeploy whenever `engine/net/Rendezvous*` changes): [Lobby server](tools/lobby_server/README.md)

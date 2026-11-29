@@ -9,7 +9,7 @@ namespace OpenYAMM::Game::Coop
 // travels over the network"). Every message starts with its Message byte; the fields follow one by one
 // (Engine::ByteWriter). Larger pieces of state travel as blocks in the save's own encoding (SaveSections.h), which is
 // why both games must be the same build: the admission compares ProtocolVersion and the save version.
-constexpr uint32_t ProtocolVersion = 23;
+constexpr uint32_t ProtocolVersion = 24;
 
 // A message of PackFromBytes or more is sent packed when that makes it smaller: its kind's byte with PackedFlag set,
 // then the rest of it packed (Engine::packBytes). The three messages of the admission are never packed, so that a
@@ -113,6 +113,10 @@ enum class Message : uint8_t
     TravelDeparting = 61,
     // The auras the other players' parties near this player's lend it now (LentAura; a ruleset with auras).
     LentAuras = 62,
+    // The page of the MM9 conversation the host keeps for the guest's player, as the host holds it, or that it keeps
+    // none: such a page is made by what the host did (a topic's node, a trainer's skills and lessons) and from no
+    // context the guest's game could present by itself (Outcome). Its texts are in the host's language.
+    DialoguePage = 63,
 };
 
 // What a guest's player does that the host has to do (Message::Command). Each carries a number of its own, which the
@@ -151,6 +155,9 @@ enum class MapSection : uint8_t
     Mechanisms = 2,
     // What lies on the ground.
     WorldItems = 3,
+    // The faces whose attributes changed (shown or hidden, solid or not): an event's SetFacetBit, a broken wall.
+    // Each as its index and its attributes; a guest's game keeps what is its own of them (its automap's marks).
+    FaceAttributes = 4,
 };
 
 // The longest block a message may carry: a whole map's state with a long game's campaign fits many times over, and a

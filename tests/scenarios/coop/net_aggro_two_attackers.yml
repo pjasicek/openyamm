@@ -1,0 +1,91 @@
+id: coop.net_aggro_two_attackers
+title: "Co-op - a monster two players both hurt stays with one of them (outdoors)"
+world: mm8
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        Discord, 2026-11-27 - "enemies constantly change aggro in multiplayer". A monster fights whoever hurt it
+        last for six seconds (chooseMonsterTarget's threat, set anew by every blow or missile - noteActorThreat),
+        so two players who both hurt it pass it to and fro with every blow, and it drops its route each time.
+        Dagger Wound's shore, a Mercenary Captain, the players 1440 units apart. The host's Knight (a sword) stands where the monster is and hits it first; the guest's Knight
+        (bare hands) is across the floor and hurts it a second later, as a shot would, then the host again, six
+        rounds. Before 2026-11-28 it ran to the guest after each of the guest's blows and back after each of the
+        host's, and struck nobody. Now the player that first hurt it holds it for six seconds, the holder's own
+        blows keep the hold going, and another player's blow takes it only once the hold has run out, the holder
+        can no longer be fought, or that player is 1600 units nearer (monsterBlowTakesHold). The monster stays with
+        the host, strikes it within a few seconds, and in the twelve seconds turns to another player's party at
+        most once (the console's `coop targets`).
+  - new_game_flow:
+      start_map: out01.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 100, endurance: 500, accuracy: 500,
+             skills: [{name: Sword, level: 10, mastery: 2}], equipment: {}}
+  - grant_item: {item_id: 1, equip: mainhand}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out02.odm
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: B, class: Knight, level: 100, endurance: 500, accuracy: 500, skills: [], equipment: {}}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop pose 1 5000 7696 545", expect_contains: "player 1 at"}
+  - advance_runtime: {seconds: 1}
+  - spawn_actor: {monster_id: 195, x: 3760, y: 7696, z: 545}
+  - advance_runtime: {seconds: 3}
+  - assert:
+      actor_count: {monster_id: 195, near: [3560, 7696, 450], min: 1}
+  - party_attack: {actor_index: last, member_index: 0, count: 1}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop mark 0"}
+  - console: {line: "coop mark 1"}
+  - party_attack: {actor_index: last, member_index: 0, count: 1, player: 1}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      actor_count: {monster_id: 195, near: [3560, 7696, 450], min: 1}
+  - party_attack: {actor_index: last, member_index: 0, count: 1}
+  - advance_runtime: {seconds: 1}
+  - party_attack: {actor_index: last, member_index: 0, count: 1, player: 1}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      actor_count: {monster_id: 195, near: [3560, 7696, 450], min: 1}
+  - party_attack: {actor_index: last, member_index: 0, count: 1}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 hp_lost > 0"}
+  - party_attack: {actor_index: last, member_index: 0, count: 1, player: 1}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      actor_count: {monster_id: 195, near: [3560, 7696, 450], min: 1}
+  - party_attack: {actor_index: last, member_index: 0, count: 1}
+  - advance_runtime: {seconds: 1}
+  - party_attack: {actor_index: last, member_index: 0, count: 1, player: 1}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      actor_count: {monster_id: 195, near: [3560, 7696, 450], min: 1}
+  - party_attack: {actor_index: last, member_index: 0, count: 1}
+  - advance_runtime: {seconds: 1}
+  - party_attack: {actor_index: last, member_index: 0, count: 1, player: 1}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      actor_count: {monster_id: 195, near: [3560, 7696, 450], min: 1}
+  - party_attack: {actor_index: last, member_index: 0, count: 1}
+  - advance_runtime: {seconds: 1}
+  - party_attack: {actor_index: last, member_index: 0, count: 1, player: 1}
+  - advance_runtime: {seconds: 1}
+  - assert:
+      actor_count: {monster_id: 195, near: [3560, 7696, 450], min: 1}
+  - party_attack: {actor_index: last, member_index: 0, count: 1}
+  - advance_runtime: {seconds: 1}
+  - console: {line: coop show}
+  - console: {line: "coop targets 3000 1", expect_contains: "fights player 0"}
+  - console: {line: "coop check 1 hp_lost = 0"}

@@ -13854,7 +13854,7 @@ Party *OutdoorWorldRuntime::swapActingParty(Party *pParty)
     return pPrevious;
 }
 
-void OutdoorWorldRuntime::assignActorPartyPlayers(float partyX, float partyY)
+void OutdoorWorldRuntime::assignActorPartyPlayers()
 {
     if (m_guestBodies.empty())
     {
@@ -13871,13 +13871,43 @@ void OutdoorWorldRuntime::assignActorPartyPlayers(float partyX, float partyY)
         return;
     }
 
-    // Whom each monster fights (chooseMonsterTarget): a party that can act and can be seen, whoever last hurt it,
-    // else the nearest with some hold on its present target.
+    // Whom each monster fights (chooseMonsterTarget): a party that can act and can be seen, the player that holds
+    // it by having hurt it, else the nearest with some keep on its present target.
     m_actorPartyPlayersAssigned = true;
+    const std::vector<MonsterTargetCandidate> candidates = monsterTargetCandidates();
+
+    for (size_t actorIndex = 0; actorIndex < m_mapActors.size(); ++actorIndex)
+    {
+        MapActorState &actor = m_mapActors[actorIndex];
+        const std::optional<PlayerId> threat = m_gameMinutes < actor.threatUntilGameMinutes
+            ? std::optional<PlayerId>(actor.threatPlayer) : std::nullopt;
+        const PlayerId chosen = chooseMonsterTarget(
+            actor.preciseX, actor.preciseY, actor.preciseZ, actor.partyPlayer, threat, candidates);
+
+        if (chosen != actor.partyPlayer)
+        {
+            // Its route led to the party it fought before: it plans anew, with no wait left from a plan that
+            // failed towards that one.
+            actor.partyPlayer = chosen;
+            ++actor.partyPlayerSwitches;
+            m_actorPathRuntime.resetActor(actorIndex);
+        }
+    }
+}
+
+std::vector<MonsterTargetCandidate> OutdoorWorldRuntime::monsterTargetCandidates() const
+{
+    // The local player's own party and place, also while another player's party acts in its stead (a blow of that
+    // player's is noted then).
     std::vector<MonsterTargetCandidate> candidates;
-    candidates.push_back(MonsterTargetCandidate{LocalPlayer, partyX, partyY, partyFootZ(),
-        m_pParty != nullptr && m_pParty->hasActableMember(),
-        m_pParty != nullptr && m_pParty->hasPartyBuff(PartyBuffId::Invisibility)});
+
+    if (m_pPartyRuntime != nullptr)
+    {
+        const Party &localParty = m_pPartyRuntime->party();
+        candidates.push_back(MonsterTargetCandidate{LocalPlayer, m_pPartyRuntime->partyX(), m_pPartyRuntime->partyY(),
+            m_pPartyRuntime->partyFootZ(), localParty.hasActableMember(),
+            localParty.hasPartyBuff(PartyBuffId::Invisibility)});
+    }
 
     for (const GameplayGuestBody &guest : m_guestBodies)
     {
@@ -13888,22 +13918,14 @@ void OutdoorWorldRuntime::assignActorPartyPlayers(float partyX, float partyY)
         }
     }
 
-    for (size_t actorIndex = 0; actorIndex < m_mapActors.size(); ++actorIndex)
-    {
-        MapActorState &actor = m_mapActors[actorIndex];
-        const std::optional<PlayerId> threat = float(m_gameMinutes) < actor.threatUntilGameMinutes
-            ? std::optional<PlayerId>(actor.threatPlayer) : std::nullopt;
-        const PlayerId chosen = chooseMonsterTarget(
-            actor.preciseX, actor.preciseY, actor.preciseZ, actor.partyPlayer, threat, candidates);
+    return candidates;
+}
 
-        if (chosen != actor.partyPlayer)
-        {
-            // Its route led to the party it fought before: it plans anew, with no wait left from a plan that
-            // failed towards that one.
-            actor.partyPlayer = chosen;
-            m_actorPathRuntime.resetActor(actorIndex);
-        }
-    }
+GameplayActorPartyTarget OutdoorWorldRuntime::actorPartyTarget(size_t actorIndex) const
+{
+    return actorIndex < m_mapActors.size()
+        ? GameplayActorPartyTarget{m_mapActors[actorIndex].partyPlayer, m_mapActors[actorIndex].partyPlayerSwitches}
+        : GameplayActorPartyTarget{};
 }
 
 GameplayWorldPoint OutdoorWorldRuntime::actorPartyFeet(size_t actorIndex) const
@@ -13938,10 +13960,19 @@ PlayerId OutdoorWorldRuntime::nearestPartyPlayer(float x, float y) const
 
 void OutdoorWorldRuntime::noteActorThreat(size_t actorIndex, PlayerId player)
 {
-    if (actorIndex < m_mapActors.size() && !m_guestBodies.empty())
+    if (actorIndex >= m_mapActors.size() || m_guestBodies.empty())
     {
-        m_mapActors[actorIndex].threatPlayer = player;
-        m_mapActors[actorIndex].threatUntilGameMinutes = float(m_gameMinutes) + MonsterThreatGameMinutes;
+        return;
+    }
+
+    MapActorState &actor = m_mapActors[actorIndex];
+    const std::optional<PlayerId> holder = m_gameMinutes < actor.threatUntilGameMinutes
+        ? std::optional<PlayerId>(actor.threatPlayer) : std::nullopt;
+
+    if (monsterBlowTakesHold(actor.preciseX, actor.preciseY, actor.preciseZ, player, holder, monsterTargetCandidates()))
+    {
+        actor.threatPlayer = player;
+        actor.threatUntilGameMinutes = m_gameMinutes + MonsterThreatGameMinutes;
     }
 }
 
@@ -14039,7 +14070,7 @@ void OutdoorWorldRuntime::updateMapActors(float deltaSeconds, float partyX, floa
         }
 
         m_actorBehaviors.step(*this, ActorUpdateStepSeconds);
-        assignActorPartyPlayers(partyX, partyY);
+        assignActorPartyPlayers();
         const std::vector<bool> activeActorMask = selectOutdoorActiveActors(partyX, partyY, partyZ);
         ActorAiFrameFacts actorAiFacts =
             collectOutdoorActorAiFrameFacts(ActorUpdateStepSeconds, partyX, partyY, partyZ, activeActorMask);
@@ -20363,6 +20394,98 @@ bool OutdoorWorldRuntime::applyReplicaWorldItems(std::span<const uint8_t> bytes)
     }
 
     m_worldItems = std::move(worldItems);
+    return true;
+}
+
+uint64_t OutdoorWorldRuntime::replicaFaceAttributesRevision() const
+{
+    return m_pOutdoorMapDeltaData != nullptr ? m_pOutdoorMapDeltaData->surfaceRevision : 0;
+}
+
+std::vector<uint32_t> OutdoorWorldRuntime::replicaFaceAttributes() const
+{
+    if (m_pOutdoorMapData == nullptr || m_pOutdoorMapDeltaData == nullptr)
+    {
+        return {};
+    }
+
+    // The BModels' faces one after another, as the map delta keeps them; a face it does not hold yet has the map's.
+    const std::vector<uint32_t> &stored = m_pOutdoorMapDeltaData->faceAttributes;
+    std::vector<uint32_t> attributes;
+
+    for (const OutdoorBModel &bmodel : m_pOutdoorMapData->bmodels)
+    {
+        for (const OutdoorBModelFace &face : bmodel.faces)
+        {
+            attributes.push_back(attributes.size() < stored.size() ? stored[attributes.size()] : face.attributes);
+        }
+    }
+
+    return attributes;
+}
+
+bool OutdoorWorldRuntime::applyReplicaFaceAttributes(std::span<const ReplicaFaceAttributes> faces)
+{
+    if (m_pOutdoorMapData == nullptr || m_pOutdoorMapDeltaData == nullptr)
+    {
+        return false;
+    }
+
+    // Where each BModel's faces begin among all of them, and the map delta filled up to hold every face.
+    std::vector<uint32_t> &stored = m_pOutdoorMapDeltaData->faceAttributes;
+    std::vector<size_t> firstFaceOfBModel;
+    size_t faceCount = 0;
+
+    for (const OutdoorBModel &bmodel : m_pOutdoorMapData->bmodels)
+    {
+        firstFaceOfBModel.push_back(faceCount);
+
+        for (const OutdoorBModelFace &face : bmodel.faces)
+        {
+            if (faceCount == stored.size())
+            {
+                stored.push_back(face.attributes);
+            }
+
+            ++faceCount;
+        }
+    }
+
+    if (faces.size() > faceCount)
+    {
+        return false;
+    }
+
+    for (const ReplicaFaceAttributes &face : faces)
+    {
+        if (face.faceIndex >= faceCount)
+        {
+            return false;
+        }
+    }
+
+    bool changedAny = false;
+
+    for (const ReplicaFaceAttributes &face : faces)
+    {
+        if (stored[face.faceIndex] == face.attributes)
+        {
+            continue;
+        }
+
+        stored[face.faceIndex] = face.attributes;
+        changedAny = true;
+        const size_t bModelIndex = size_t(std::distance(firstFaceOfBModel.begin(),
+            std::upper_bound(firstFaceOfBModel.begin(), firstFaceOfBModel.end(), size_t(face.faceIndex)))) - 1;
+        setOutdoorFaceGeometryAttributes(bModelIndex, face.faceIndex - firstFaceOfBModel[bModelIndex], face.attributes);
+    }
+
+    if (changedAny)
+    {
+        ++m_pOutdoorMapDeltaData->surfaceRevision;
+        m_enclosedMinimapLinesValid = false;
+    }
+
     return true;
 }
 

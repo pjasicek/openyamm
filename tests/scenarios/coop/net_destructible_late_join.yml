@@ -1,0 +1,38 @@
+id: coop.net_destructible_late_join
+title: "Co-op - a guest that joins after a wall broke finds it gone"
+world: mm9
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        The control for net_destructible_host_breaks.yml: the Training Hall's wooden wall is broken before the guest
+        joins. The map's whole state, which a joining game loads as a save, holds the face attributes, so the guest's
+        game has the wall gone and its party walks into the debris room. This passed before the fix as well.
+  - new_game_flow:
+      start_map: traininghall.blv
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      source: "for _, id in ipairs({241, 235, 236, 238, 239}) do evt.DestroyDestructible(id) end"
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: bootcamp.blv
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop pose 1 1500 -4680 -695"}
+  - advance_runtime: {seconds: 1}
+  - console: {line: destructible 241 state, expect_contains: broken}
+    game: guest
+  - movement_segment:
+      input: forward
+      seconds: 6
+      actor_collision: false
+      actor_ai: false
+      start: {map: traininghall.blv, x: 1500, y: -4680, z: -695, yaw_degrees: 0, pitch: 0}
+      expect_stop: {map: traininghall.blv, x: 2912, y: -4763, z: -578, yaw_degrees: 0, pitch: 0}
+      loose_tolerance: true
+      tolerance_xy: 250
+      tolerance_z: 80
+    game: guest

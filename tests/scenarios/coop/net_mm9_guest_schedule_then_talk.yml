@@ -1,0 +1,81 @@
+id: coop.net_mm9_guest_schedule_then_talk
+title: "Co-op - a guest reads an MM9 dock's timetable, and the host keeps no talk of it behind"
+world: mm9
+mode: faithful
+tags: [coop, regression, mm9, travel]
+steps:
+  - note:
+      text: >-
+        Frosgard's dockmaster Jozka Atlia (NPC209), with the docks freed and the ice paid for (keys 72 and 73),
+        offers today's boat, the week's Schedule and Back. A guest's Schedule row opened the timetable only in the
+        host's copy of that guest's screens: the guest saw nothing, its Escape ended the talk in its own game, and
+        the host closed the timetable alone and went on holding the talk. From then on a person opened by a click
+        event showed the guest nothing until the map changed (the review of 2026-11-28). The timetable is the
+        guest's own game's screen: Escape closes it and the talk stays, as in a game of one; a second Escape ends
+        the talk in both games; and the banker (NPC206), opened by an event as his hatch's click opens him, and
+        the librarian Vel Dra'dna (NPC212), opened by her click event, then talk to the guest.
+  - new_game_flow:
+      start_map: frosgardcity.blv
+  - setup_shortcut: {kind: set_qbit, id: 90072, value: true}
+  - setup_shortcut: {kind: set_qbit, id: 90073, value: true}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: sturmfordcity.blv
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 0.5}
+  - interact_actor: {actor_index: 8}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - select_topic: {match_label: "Yes."}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, source_id: 209, action_label_present: "Schedule"}}
+    game: guest
+  - note: {text: "The host opens no timetable for another player: the row (the second) is refused there."}
+  - console: {line: "coop dialog 1 1", expect_refusal: "the choice was refused"}
+  - select_topic: {match_label: "Schedule"}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - note: {text: "Escape closes the timetable; the talk stays on the boats' page in both games."}
+  - press_action: {action: cancel_dialog}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, source_id: 209, action_label_present: "Schedule"}}
+    game: guest
+  - console: {line: "coop dialog 1", expect_contains: "Jozka Atlia"}
+  - note: {text: "A second Escape ends the talk, and the host holds none for the guest."}
+  - press_action: {action: cancel_dialog}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: false}}
+    game: guest
+  - console: {line: "coop dialog 1", expect_contains: "has no dialogue open"}
+  - note: {text: "A talk an event opens for the guest (the bank hatch's click opens the banker's) is shown to it."}
+  - lua_event: {player: 1, source: "evt.OpenMm9Rude(206, 7)"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, source_id: 206}}
+    game: guest
+  - press_action: {action: cancel_dialog}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: false}}
+    game: guest
+  - console: {line: "coop dialog 1", expect_contains: "has no dialogue open"}
+  - note: {text: "A person with a click event of her own talks to the guest."}
+  - interact_actor: {actor_index: 9}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true, source_id: 212}}
+    game: guest
+  - console: {line: "coop dialog 1", expect_contains: "Vel Dra'dna"}
+  - assert: {dialog: {active: false}}
+  - press_action: {action: cancel_dialog}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: false}}
+    game: guest
+  - console: {line: "coop dialog 1", expect_contains: "has no dialogue open"}
+  - console: {line: coop net, expect_contains: "joined as player 1"}
+    game: guest

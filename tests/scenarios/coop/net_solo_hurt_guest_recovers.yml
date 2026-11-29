@@ -1,0 +1,84 @@
+id: coop.net_solo_hurt_guest_recovers
+title: "Co-op - a hurt guest's blow recovers as an unhurt one's does (MAW solo run, an MM9 dungeon)"
+world: mm9
+mode: faithful
+tags: [coop, regression, maw, solo]
+steps:
+  - note:
+      text: >-
+        Discord, 2026-11-27 - "clients get stun locked in combat" in a solo run. A guest's game counts no recovery
+        down itself (its party is a mirror) - the host's states do. Under MAW the guest's own game regenerates its
+        character on that mirror every tenth of a second while it is hurt and sends each point as a change of the
+        character. Until 2026-11-28 the guest's game took no state of the host's while a change of its own was
+        unanswered, so while the character regenerated it took none - on a line of 60 ms each way (as here) the
+        recovery of a blow stood still until the hit points were full again, on one of 20 ms it took three times as
+        long. Now one change is under way at a time (CoopSession::guestSendCharacterPut), the host answers it at
+        once and what the game did meanwhile is merged onto the answer. The host's own character, as hurt, recovers
+        in its 0.9 seconds, and so does the guest's, whole or hurt. (Two games in one process with no line set
+        answer each other within the frame and never showed the fault.)
+  - new_game_flow:
+      start_map: bootcamp.blv
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 60, skills: [{name: Sword, level: 10, mastery: 3}], equipment: {}}
+  - grant_item: {item_id: 1, equip: mainhand}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: bootcamp.blv
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: B, class: Knight, level: 60, skills: [{name: Sword, level: 10, mastery: 3}], equipment: {}}
+    game: guest
+  - grant_item: {item_id: 1, equip: mainhand}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - coop_network: {delay_ms: 60}
+  - advance_runtime: {seconds: 1}
+  - note:
+      text: >-
+        The host's own character, hurt - its blow recovers within two seconds. (It comes before the guest's blows -
+        a key pressed in the guest's game runs the host's game as the other one, which shows the dialogue the Old Man
+        of this map has waiting, and the host's own key then goes to that dialogue.)
+  - console: {line: "coop damage 0 200"}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: attack}
+  - advance_runtime: {seconds: 0.1}
+  - assert: {recovering_members: 1}
+  - advance_runtime: {seconds: 2}
+  - assert: {recovering_members: 0}
+  - note:
+      text: "Whole - the guest's blow recovers within two seconds."
+  - press_action: {action: attack}
+    game: guest
+  - advance_runtime: {seconds: 0.1}
+  - assert: {recovering_members: 1}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - assert: {recovering_members: 0}
+    game: guest
+  - note:
+      text: >-
+        The guest's character, hurt by 200 of its 280 hit points (they take some ten seconds to come back) - the
+        same blow, the same two seconds.
+  - console: {line: "coop damage 1 200", expect_contains: "player 1"}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: attack}
+    game: guest
+  - advance_runtime: {seconds: 0.1}
+  - assert: {recovering_members: 1}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - console: {line: "hp show"}
+    game: guest
+  - console: {line: "coop show"}
+  - assert: {recovering_members: 0}
+    game: guest

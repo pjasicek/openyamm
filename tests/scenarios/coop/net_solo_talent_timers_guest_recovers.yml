@@ -1,0 +1,67 @@
+id: coop.net_solo_talent_timers_guest_recovers
+title: "Co-op - a guest whose talent timers run recovers from a blow as any character does (MAW solo run)"
+world: mm8
+mode: faithful
+tags: [coop, regression, maw, solo]
+steps:
+  - note:
+      text: >-
+        The second way into "clients get stun locked" (Discord, 2026-11-27), with no wound at all. A MAW solo
+        run's talent state is part of the character as it travels, and the guest's own game moves it four times a
+        second (MawSoloTalents::update - a cooldown running out, rage draining, Steady Aim's and Nimble's count of
+        the time stood still, which never stops). Each tick is a change of the character sent to the host. Until
+        2026-11-28 the guest's game took no state of the host's until that change was answered, and each change
+        carried the mirror's recovery as it last saw it, which the host took back for its own count - on a line of
+        40 ms each way a blow's 0.9 seconds of recovery took about thirteen, at 120 ms they never ended while the
+        character stood. Now the recovery is the host's to count unless the guest's game began one
+        (mergeGuestCharacter), and one change is under way at a time. Here - Steady Aim at rank 1, a whole
+        character, one blow, three seconds.
+  - new_game_flow:
+      start_map: out01.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: A, class: Knight, level: 60, skills: [{name: Sword, level: 10, mastery: 3}], equipment: {}}
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: out02.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: B, class: Knight, level: 60, skills: [{name: Sword, level: 10, mastery: 3}], equipment: {}}
+    game: guest
+  - grant_item: {item_id: 1, equip: mainhand}
+    game: guest
+  - coop_join: {expect: joined}
+  - damage_actor: {all: true, amount: 1000000}
+  - advance_runtime: {seconds: 2}
+  - coop_network: {delay_ms: 40}
+  - advance_runtime: {seconds: 1}
+  - note:
+      text: "Without the talent - the blow recovers."
+  - press_action: {action: attack}
+    game: guest
+  - advance_runtime: {seconds: 0.1}
+  - assert: {recovering_members: 1}
+    game: guest
+  - advance_runtime: {seconds: 3}
+  - assert: {recovering_members: 0}
+    game: guest
+  - note:
+      text: "With it - the same."
+  - console: {line: "talent steady_aim 1", expect_contains: "steady_aim"}
+    game: guest
+  - advance_runtime: {seconds: 2}
+  - press_action: {action: attack}
+    game: guest
+  - advance_runtime: {seconds: 0.1}
+  - assert: {recovering_members: 1}
+    game: guest
+  - advance_runtime: {seconds: 3}
+  - assert: {recovering_members: 0}
+    game: guest

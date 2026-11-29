@@ -6155,14 +6155,42 @@ void IndoorWorldRuntime::assignActorPartyPlayers()
         return;
     }
 
-    // Whom each monster fights (chooseMonsterTarget): a party that can act and can be seen, whoever last hurt it,
-    // else the nearest with some hold on its present target.
+    // Whom each monster fights (chooseMonsterTarget): a party that can act and can be seen, the player that holds
+    // it by having hurt it, else the nearest with some keep on its present target.
     m_actorPartyPlayersAssigned = true;
-    const ActorPartyBody local = actorPartyBody(LocalPlayer);
+    const std::vector<MonsterTargetCandidate> candidates = monsterTargetCandidates();
+
+    for (size_t actorIndex = 0; actorIndex < m_mapActorAiStates.size(); ++actorIndex)
+    {
+        MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
+        const std::optional<PlayerId> threat = m_gameMinutes < aiState.threatUntilGameMinutes
+            ? std::optional<PlayerId>(aiState.threatPlayer) : std::nullopt;
+        const PlayerId chosen = chooseMonsterTarget(
+            aiState.preciseX, aiState.preciseY, aiState.preciseZ, aiState.partyPlayer, threat, candidates);
+
+        if (chosen != aiState.partyPlayer)
+        {
+            // Its route led to the party it fought before: it plans anew, and what it had learned of reaching that
+            // one (no route, no straight walk for a while) is not true of this one.
+            aiState.partyPlayer = chosen;
+            ++aiState.partyPlayerSwitches;
+            m_actorPathRuntime.resetActor(actorIndex);
+            aiState.mm9World.targetUnreachable = false;
+            aiState.suppressDirectPathUntilSeconds = 0.0;
+        }
+    }
+}
+
+std::vector<MonsterTargetCandidate> IndoorWorldRuntime::monsterTargetCandidates() const
+{
+    // The local player's own party and place, also while another player's party acts in its stead (a blow of that
+    // player's is noted then).
     std::vector<MonsterTargetCandidate> candidates;
+    const ActorPartyBody local = actorPartyBody(LocalPlayer);
+    const Party *pLocalParty = m_pPartyRuntime != nullptr ? &m_pPartyRuntime->party() : m_pParty;
     candidates.push_back(MonsterTargetCandidate{LocalPlayer, local.x, local.y, local.footZ,
-        m_pParty != nullptr && m_pParty->hasActableMember(),
-        m_pParty != nullptr && m_pParty->hasPartyBuff(PartyBuffId::Invisibility)});
+        pLocalParty != nullptr && pLocalParty->hasActableMember(),
+        pLocalParty != nullptr && pLocalParty->hasPartyBuff(PartyBuffId::Invisibility)});
 
     for (const GameplayGuestBody &guest : m_guestBodies)
     {
@@ -6173,24 +6201,15 @@ void IndoorWorldRuntime::assignActorPartyPlayers()
         }
     }
 
-    for (size_t actorIndex = 0; actorIndex < m_mapActorAiStates.size(); ++actorIndex)
-    {
-        MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
-        const std::optional<PlayerId> threat = float(m_gameMinutes) < aiState.threatUntilGameMinutes
-            ? std::optional<PlayerId>(aiState.threatPlayer) : std::nullopt;
-        const PlayerId chosen = chooseMonsterTarget(
-            aiState.preciseX, aiState.preciseY, aiState.preciseZ, aiState.partyPlayer, threat, candidates);
+    return candidates;
+}
 
-        if (chosen != aiState.partyPlayer)
-        {
-            // Its route led to the party it fought before: it plans anew, and what it had learned of reaching that
-            // one (no route, no straight walk for a while) is not true of this one.
-            aiState.partyPlayer = chosen;
-            m_actorPathRuntime.resetActor(actorIndex);
-            aiState.mm9World.targetUnreachable = false;
-            aiState.suppressDirectPathUntilSeconds = 0.0;
-        }
-    }
+GameplayActorPartyTarget IndoorWorldRuntime::actorPartyTarget(size_t actorIndex) const
+{
+    return actorIndex < m_mapActorAiStates.size()
+        ? GameplayActorPartyTarget{m_mapActorAiStates[actorIndex].partyPlayer,
+            m_mapActorAiStates[actorIndex].partyPlayerSwitches}
+        : GameplayActorPartyTarget{};
 }
 
 GameplayWorldPoint IndoorWorldRuntime::actorPartyFeet(size_t actorIndex) const
@@ -6221,10 +6240,20 @@ PlayerId IndoorWorldRuntime::nearestPartyPlayer(float x, float y) const
 
 void IndoorWorldRuntime::noteActorThreat(size_t actorIndex, PlayerId player)
 {
-    if (actorIndex < m_mapActorAiStates.size() && !m_guestBodies.empty())
+    if (actorIndex >= m_mapActorAiStates.size() || m_guestBodies.empty())
     {
-        m_mapActorAiStates[actorIndex].threatPlayer = player;
-        m_mapActorAiStates[actorIndex].threatUntilGameMinutes = float(m_gameMinutes) + MonsterThreatGameMinutes;
+        return;
+    }
+
+    MapActorAiState &aiState = m_mapActorAiStates[actorIndex];
+    const std::optional<PlayerId> holder = m_gameMinutes < aiState.threatUntilGameMinutes
+        ? std::optional<PlayerId>(aiState.threatPlayer) : std::nullopt;
+
+    if (monsterBlowTakesHold(
+            aiState.preciseX, aiState.preciseY, aiState.preciseZ, player, holder, monsterTargetCandidates()))
+    {
+        aiState.threatPlayer = player;
+        aiState.threatUntilGameMinutes = m_gameMinutes + MonsterThreatGameMinutes;
     }
 }
 
@@ -21089,6 +21118,100 @@ bool IndoorWorldRuntime::applyReplicaWorldItems(std::span<const uint8_t> bytes)
     return true;
 }
 
+uint64_t IndoorWorldRuntime::replicaFaceAttributesRevision() const
+{
+    const MapDeltaData *pMapDeltaData = mapDeltaData();
+    return pMapDeltaData != nullptr ? pMapDeltaData->surfaceRevision : 0;
+}
+
+std::vector<uint32_t> IndoorWorldRuntime::replicaFaceAttributes() const
+{
+    const MapDeltaData *pMapDeltaData = mapDeltaData();
+
+    if (m_pIndoorMapData == nullptr || pMapDeltaData == nullptr)
+    {
+        return {};
+    }
+
+    // Which faces a party has seen is its own game's automap.
+    constexpr uint32_t OwnBits = faceAttributeBit(FaceAttribute::SeenByParty);
+    std::vector<uint32_t> attributes(m_pIndoorMapData->faces.size());
+
+    for (size_t faceIndex = 0; faceIndex < attributes.size(); ++faceIndex)
+    {
+        attributes[faceIndex] =
+            effectiveIndoorFaceAttributes(m_pIndoorMapData->faces[faceIndex], pMapDeltaData, faceIndex) & ~OwnBits;
+    }
+
+    return attributes;
+}
+
+bool IndoorWorldRuntime::applyReplicaFaceAttributes(std::span<const ReplicaFaceAttributes> faces)
+{
+    MapDeltaData *pMapDeltaData = mapDeltaData();
+
+    if (m_pIndoorMapData == nullptr || pMapDeltaData == nullptr || faces.size() > m_pIndoorMapData->faces.size())
+    {
+        return false;
+    }
+
+    for (const ReplicaFaceAttributes &face : faces)
+    {
+        if (face.faceIndex >= m_pIndoorMapData->faces.size())
+        {
+            return false;
+        }
+    }
+
+    ensureIndoorMapRevealState(*m_pIndoorMapData, *pMapDeltaData);
+    constexpr uint32_t OwnBits = faceAttributeBit(FaceAttribute::SeenByParty);
+    // The floor the party stands on, which it loses when the host's world took it away (a broken slab).
+    const size_t supportFaceIndex = m_pPartyRuntime != nullptr && m_pPartyRuntime->movementState().grounded
+        ? m_pPartyRuntime->movementState().supportFaceIndex
+        : static_cast<size_t>(-1);
+    bool changedAny = false;
+    bool floorGone = false;
+
+    for (const ReplicaFaceAttributes &face : faces)
+    {
+        uint32_t &attributes = pMapDeltaData->faceAttributes[face.faceIndex];
+        const uint32_t taken = (face.attributes & ~OwnBits) | (attributes & OwnBits);
+
+        if (taken == attributes)
+        {
+            continue;
+        }
+
+        attributes = taken;
+        changedAny = true;
+        floorGone = floorGone
+            || (face.faceIndex == supportFaceIndex && hasFaceAttribute(taken, FaceAttribute::Untouchable));
+    }
+
+    if (changedAny)
+    {
+        noteFaceAttributesChanged(*pMapDeltaData);
+    }
+
+    if (floorGone)
+    {
+        m_pPartyRuntime->pushPartyPosition(0.0f, 0.0f, 0.0f);
+    }
+
+    return true;
+}
+
+void IndoorWorldRuntime::showReplicaDestructibleBreaks(std::span<const uint32_t> ids)
+{
+    for (const uint32_t id : ids)
+    {
+        if (const IndoorDestructible *pDestructible = indoorDestructible(id))
+        {
+            requestIndoorDestructibleEffect(*pDestructible);
+        }
+    }
+}
+
 void IndoorWorldRuntime::setReplicaLootViews(
     std::optional<GameplayChestViewState> chestView,
     std::optional<GameplayCorpseViewState> corpseView)
@@ -24673,19 +24796,24 @@ bool IndoorWorldRuntime::setFacetBit(uint32_t cogNumber, uint32_t bit, bool isOn
 
     if (changedAny)
     {
-        ++pMapDeltaData->surfaceRevision;
-        // No face moved: the geometry caches redo the changed faces alone (IndoorFaceGeometryCache::geometryForFace,
-        // IndoorMovementController::refreshChangedFaceAttributes). A hole may open a route: the path map is rebuilt.
-        if (logIndoorPathfindingEnabled())
-        {
-            std::cout << "[IndoorPathfinding] path_map_dirty reason=face_attributes clear_actor_paths=0\n";
-        }
-        markIndoorPathMapStale();
-        m_indoorJournalRevealStateValid = false;
-        m_cachedGameplayMinimapLinesValid = false;
+        noteFaceAttributesChanged(*pMapDeltaData);
     }
 
     return matchedAny;
+}
+
+void IndoorWorldRuntime::noteFaceAttributesChanged(MapDeltaData &mapDeltaData)
+{
+    ++mapDeltaData.surfaceRevision;
+    // No face moved: the geometry caches redo the changed faces alone (IndoorFaceGeometryCache::geometryForFace,
+    // IndoorMovementController::refreshChangedFaceAttributes). A hole may open a route: the path map is rebuilt.
+    if (logIndoorPathfindingEnabled())
+    {
+        std::cout << "[IndoorPathfinding] path_map_dirty reason=face_attributes clear_actor_paths=0\n";
+    }
+    markIndoorPathMapStale();
+    m_indoorJournalRevealStateValid = false;
+    m_cachedGameplayMinimapLinesValid = false;
 }
 
 void IndoorWorldRuntime::applyMm9BarrelVisual(
@@ -25266,14 +25394,7 @@ bool IndoorWorldRuntime::destroyIndoorDestructible(const IndoorDestructible &des
         pEventRuntimeState->pendingSounds.push_back(std::move(sound));
     }
 
-    if (!destructible.effect.empty())
-    {
-        EventRuntimeState::WorldEffectRequest request;
-        request.id = destructible.effect;
-        request.position = destructible.center;
-        request.scale = destructible.effectScale;
-        pEventRuntimeState->worldEffectRequests.push_back(std::move(request));
-    }
+    requestIndoorDestructibleEffect(destructible);
 
     if (destructible.destroyedEvent != 0)
     {
@@ -25281,6 +25402,22 @@ bool IndoorWorldRuntime::destroyIndoorDestructible(const IndoorDestructible &des
     }
 
     return true;
+}
+
+void IndoorWorldRuntime::requestIndoorDestructibleEffect(const IndoorDestructible &destructible)
+{
+    EventRuntimeState *pEventRuntimeState = eventRuntimeState();
+
+    if (pEventRuntimeState == nullptr || destructible.effect.empty())
+    {
+        return;
+    }
+
+    EventRuntimeState::WorldEffectRequest request;
+    request.id = destructible.effect;
+    request.position = destructible.center;
+    request.scale = destructible.effectScale;
+    pEventRuntimeState->worldEffectRequests.push_back(std::move(request));
 }
 
 bool IndoorWorldRuntime::damageIndoorDestructible(const IndoorDestructible &destructible, int damage)

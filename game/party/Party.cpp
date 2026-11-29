@@ -3108,9 +3108,50 @@ void Party::refreshIncapacitatedConditions()
     }
 }
 
+namespace
+{
+// What a character keeps that no save and so no message between two games carries: it stays as this game has it
+// when the rest of the character is replaced (Party::applyMirror). A character taken whole from the other game
+// otherwise lost it many times a second: the solo HUD's recovery marks never filled, a ruleset's stacks and
+// regeneration timers began anew, and a personal shield stood full again after every change.
+void keepUnsavedCharacterState(Character &member, const Character &before)
+{
+    // The length of the recovery under way, for the solo HUD: the longest seen since the member was last ready.
+    member.recoveryTotalSeconds = member.recoverySecondsRemaining > 0.0f
+        ? std::max(before.recoveryTotalSeconds, member.recoverySecondsRemaining) : 0.0f;
+    member.rulesetState.runtime = before.rulesetState.runtime;
+
+    // The parts of a solo run's talent state that are not saved.
+    member.talentState.rageSecondGained = before.talentState.rageSecondGained;
+    member.talentState.rageSecondLeft = before.talentState.rageSecondLeft;
+    member.talentState.phaseSeconds = before.talentState.phaseSeconds;
+    member.talentState.meleeDrawn = before.talentState.meleeDrawn;
+    member.talentState.castCreditSeconds = before.talentState.castCreditSeconds;
+    member.talentState.areaManaLeechHits = before.talentState.areaManaLeechHits;
+    member.talentState.areaManaLeechSeconds = before.talentState.areaManaLeechSeconds;
+
+    // A personal shield's charge and its timers (its capacity is rebuilt with the equipment).
+    member.personalShield = before.personalShield;
+    member.personalShieldSecondsSinceDamage = before.personalShieldSecondsSinceDamage;
+    member.personalShieldSecondsSinceBreak = before.personalShieldSecondsSinceBreak;
+    member.personalShieldInitialized = before.personalShieldInitialized;
+    member.temporaryShieldPoints = before.temporaryShieldPoints;
+    member.temporaryShieldSecondsRemaining = before.temporaryShieldSecondsRemaining;
+
+    // Hesper's implants: Berserker's Seed at work and Siphoner's payments still running.
+    member.implantBerserkActive = before.implantBerserkActive;
+    member.implantSiphonGrants = before.implantSiphonGrants;
+    member.implantSiphonHealthAccumulator = before.implantSiphonHealthAccumulator;
+    member.implantSiphonSpellAccumulator = before.implantSiphonSpellAccumulator;
+    member.implantDrainHealthAccumulator = before.implantDrainHealthAccumulator;
+    member.implantDrainSpellAccumulator = before.implantDrainSpellAccumulator;
+}
+}
+
 void Party::applyMirror(const Snapshot &snapshot)
 {
-    // What a member shows on its portrait is this game's; the rest is the snapshot's.
+    // What a member shows on its portrait is this game's, and so is what no message carries; the rest is the
+    // snapshot's.
     const std::vector<Character> shownMembers = m_members;
     const int shownGold = m_gold;
     assignSnapshotFields(snapshot);
@@ -3131,6 +3172,7 @@ void Party::applyMirror(const Snapshot &snapshot)
             member.portraitDurationTicks = shown.portraitDurationTicks;
             member.portraitSequenceCounter = shown.portraitSequenceCounter;
             member.portraitImageIndex = shown.portraitImageIndex;
+            keepUnsavedCharacterState(member, shown);
         }
     }
 
@@ -3360,6 +3402,11 @@ void Party::setMirror(bool mirror)
 bool Party::mirror() const
 {
     return m_mirror;
+}
+
+bool Party::questPouchLookOnly() const
+{
+    return m_mirror && campaign().questPouchShared();
 }
 
 PartyRulesetState &Party::rulesetState()
@@ -6791,6 +6838,13 @@ bool Party::takeItemFromMemberInventoryCell(size_t memberIndex, uint8_t gridX, u
         return false;
     }
 
+    if (const std::optional<std::string> refusal =
+            InventoryBags::lookOnlyText(*this, pMember->rulesetState.currentBag))
+    {
+        m_lastStatus = *refusal;
+        return false;
+    }
+
     if (!pMember->takeInventoryItemAt(gridX, gridY, item))
     {
         return false;
@@ -6940,6 +6994,23 @@ bool Party::tryPlaceItemInMemberInventoryCell(
             : openPouch == ItemPouch::Crafting         ? Engine::tr("Only crafting materials go here")
                                                        : Engine::tr("Only quest items go here");
         return false;
+    }
+
+    // A pouch this game only shows takes what its player gained into the first free place: dropped on an item
+    // there, it would swap that item out onto the cursor.
+    if (InventoryBags::lookOnlyText(*this, openBag))
+    {
+        replacedItem.reset();
+
+        if (!addToPouch(InventoryBags::pouchOfBag(openBag), item))
+        {
+            m_lastStatus = "inventory full";
+            return false;
+        }
+
+        recordEverOwnedItemIfRelevant(item);
+        m_lastStatus = Engine::tr("Stored with the quest items");
+        return true;
     }
 
     if (!pMember->tryPlaceInventoryItemAt(item, gridX, gridY, replacedItem))

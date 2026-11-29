@@ -11,6 +11,10 @@ steps:
         the guest's game because the host opened it for that player. The guest buys the first weapon - the host
         takes the gold from the guest's character and the weapon off the shelf, and both games show one thing
         fewer and less gold.
+  - note:
+      text: >-
+        The waits are a second each - on a line of 120 ms each way an answer takes a third of a second to come back
+        (tests/scenarios/coop/run.sh with COOP_LINE).
   - new_game_flow:
       start_map: out01.odm
       party:
@@ -29,22 +33,22 @@ steps:
           - {name: B, class: Knight, level: 10, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
     game: guest
   - coop_join: {expect: joined}
-  - advance_runtime: {seconds: 0.3}
+  - advance_runtime: {seconds: 1}
   - lua_event:
       player: 1
       source: "evt.EnterHouse(1)"
-  - advance_runtime: {seconds: 0.3}
+  - advance_runtime: {seconds: 1}
   - assert:
       dialog: {active: true, action_label_present: Buy Standard}
     game: guest
   - select_topic: {match_label: "Buy Standard"}
     game: guest
-  - advance_runtime: {seconds: 0.3}
+  - advance_runtime: {seconds: 1}
   - console: {line: coop shop, expect_contains: "stock of True Mettle: 6 things, the party has 50000 gold"}
     game: guest
   - console: {line: coop shop buy 0}
     game: guest
-  - advance_runtime: {seconds: 0.5}
+  - advance_runtime: {seconds: 1}
   - console: {line: coop shop, expect_contains: "stock of True Mettle: 5 things"}
     game: guest
   - console: {line: coop shop, expect_not_contains: "50000 gold"}
@@ -55,11 +59,11 @@ steps:
       text: Escape leaves the stock screen, on the host too; a second Escape leaves the shop.
   - press_action: {action: escape}
     game: guest
-  - advance_runtime: {seconds: 0.3}
+  - advance_runtime: {seconds: 1}
   - console: {line: coop shop, expect_contains: "no stock screen is open"}
     game: guest
   - console: {line: "coop dialog 1", expect_contains: "player 1 has a dialogue open"}
   - press_action: {action: escape}
     game: guest
-  - advance_runtime: {seconds: 0.3}
+  - advance_runtime: {seconds: 1}
   - console: {line: "coop dialog 1", expect_contains: "player 1 has no dialogue open"}

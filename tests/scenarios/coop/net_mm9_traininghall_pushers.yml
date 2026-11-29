@@ -1,0 +1,56 @@
+id: coop.net_mm9_traininghall_pushers
+title: "Co-op - the Training Hall's sliding beams push a player off the pole room's beam, the host and a guest alike"
+world: mm9
+mode: faithful
+tags: [coop, regression, mm9, movers]
+steps:
+  - note:
+      text: >-
+        Discord, 2026-11-27: "The traps in the Training center dungeon in MM9 stop on the player instead of pushing
+        them off like they should." The pole room's three sliding beams (Pusher0-2, doors 16 to 18, looped by the
+        map's timer 402) sweep along the fixed beams the party walks on. Pusher0 slides from x 696 to 363 over the
+        beam at y 2520, z 1229, which ends at x 363 over the water (z 370). A player standing on that beam at x 530
+        must be pushed along it and off its end, and the pusher must reach its open place; it must not wait at the
+        player. First the host stands there, then the guest. The timer's count is set so that Pusher0 is shut and
+        comes out 5.25 seconds later.
+  - new_game_flow:
+      start_map: traininghall.blv
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: sturmfordcity.blv
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 0.5}
+  - note: {text: "The host on the beam."}
+  - lua_event: {source: 'evt.SetMapVar("PushTick", 32)'}
+  - advance_runtime: {seconds: 4.0}
+  - assert: {mechanism: {id: 16, state: closed}}
+  - set_pose: {map: traininghall.blv, x: 530, y: 2520, z: 1229, yaw_degrees: 90, pitch: 0}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {party_position: {x: 530, y: 2520, radius: 8, z_min: 1220, z_max: 1240}}
+  - advance_runtime: {seconds: 5.6}
+  - assert:
+      mechanism: {id: 16, state: open}
+      party_position: {x: 330, y: 2520, radius: 150, z_max: 900}
+  - assert: {mechanism: {id: 16, state: open}}
+    game: guest
+  - note: {text: "The guest on the beam; the host stands back at the start."}
+  - set_pose: {map: traininghall.blv, x: 0, y: 287, z: 1639, yaw_degrees: 270, pitch: 0}
+  - lua_event: {source: 'evt.SetMapVar("PushTick", 32)'}
+  - advance_runtime: {seconds: 4.0}
+  - assert: {mechanism: {id: 16, state: closed}}
+  - assert: {mechanism: {id: 16, state: closed}}
+    game: guest
+  - console: {line: "coop pose 1 530 2520 1229", expect_contains: "player 1 at 530"}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {party_position: {x: 530, y: 2520, radius: 8, z_min: 1220, z_max: 1240}}
+    game: guest
+  - advance_runtime: {seconds: 5.6}
+  - assert: {mechanism: {id: 16, state: open}}
+  - assert:
+      mechanism: {id: 16, state: open}
+      party_position: {x: 330, y: 2520, radius: 150, z_max: 900}
+    game: guest
+  - console: {line: coop net, expect_contains: "joined as player 1"}
+    game: guest
