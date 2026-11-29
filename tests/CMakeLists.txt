@@ -80,6 +80,7 @@ add_executable(openyamm_unit_tests
     LootFilterTests.cpp
     WorldItemSpotterTests.cpp
     ../game/gameplay/WorldItemSpotter.cpp
+    ../game/gameplay/VoiceLineQueue.cpp
     MawMonsterLevelTests.cpp
     GameplayActorAiSystemTests.cpp
     GameplayActorHitFeedbackTests.cpp
@@ -132,6 +133,7 @@ add_executable(openyamm_unit_tests
     InventoryEquipRegressionTests.cpp
     LegacyLuaExportTests.cpp
     EventScriptingTests.cpp
+    VoiceLineQueueTests.cpp
     MapStatsRegressionTests.cpp
     MapDeltaDataTests.cpp
     MM7MechanicsRuntimeTests.cpp

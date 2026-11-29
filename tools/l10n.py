@@ -628,7 +628,8 @@ def extract_lua_file(template, path, domain):
             continue
         shown.update(index for index, (start, _, _) in enumerate(literals) if start == match.end())
     # Xeen's helper tables: a riddle's or a toll's question, its pay and fight answers, a closed mirror's text.
-    named_text = r"\b(?:targetName|title|hint|destinationName|completionText|effect|question|pay|fight|closedText)" \
+    # Hesper's data (hesper_data.lua): the Lantern's lines, `lantern = "..."`.
+    named_text = r"\b(?:targetName|title|hint|destinationName|completionText|effect|question|pay|fight|closedText|lantern)" \
                  r"\s*=\s*(?=[\"'])"
     for match in re.finditer(named_text, text):
         shown.update(index for index, (start, _, _) in enumerate(literals) if start == match.end())

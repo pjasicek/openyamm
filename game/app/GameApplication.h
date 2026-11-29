@@ -245,7 +245,8 @@ private:
     bool processPendingEventMovie();
     bool processPendingReturnToMainMenu();
     bool processPendingDimensionDoorOverlay();
-    bool executeCurrentMapOnLeaveEvents();
+    // destinationMapName: where the party goes, for the events (evt.GetHookContext().destinationMapName).
+    bool executeCurrentMapOnLeaveEvents(const std::string &destinationMapName);
     // What the party's rules do as it leaves the current map (MonsterRules::leaveMap).
     void applyRulesMapLeave();
     bool processPendingPartyDefeat();

@@ -301,6 +301,32 @@ struct EventRuntimeState
         int32_t z = 0;
         bool positional = false;
         bool hasExplicitZ = false;
+        // A voice line's clip (evt.PlayVoiceLine): it plays on the voice volume (PlaybackGroup::Speech). Not saved.
+        bool speech = false;
+    };
+
+    // evt.PlayVoiceLine(text, sound[, seconds[, delaySeconds]]): a spoken line and its subtitle. The gameplay screen
+    // queues it (VoiceLineQueue) so lines play one at a time; the subtitle shows on the status bar while it plays.
+    // Not saved.
+    struct PendingVoiceLine
+    {
+        std::string text;
+        std::string soundName;
+        float seconds = 0.0f;
+        float delaySeconds = 0.0f;
+        // Starts right after the line queued just before it (VoiceLineQueue::Line::follows).
+        bool follows = false;
+    };
+
+    // A voice line the queue started (evt.VoiceLinesStarted, for scenarios), at startSeconds on the queue's clock.
+    // Not saved.
+    struct StartedVoiceLine
+    {
+        std::string text;
+        std::string soundName;
+        float startSeconds = 0.0f;
+        float seconds = 0.0f;
+        bool speech = false;
     };
 
     struct SpriteOverride
@@ -853,6 +879,8 @@ struct EventRuntimeState
     std::optional<PendingInputPrompt> pendingInputPrompt;
     std::optional<PendingArcomageGame> pendingArcomageGame;
     std::vector<PendingSound> pendingSounds;
+    std::vector<PendingVoiceLine> pendingVoiceLines;
+    std::vector<StartedVoiceLine> startedVoiceLines;
     std::vector<uint32_t> lastAffectedMechanismIds;
     std::optional<std::string> lastActivationResult;
     size_t localOnLoadEventsExecuted = 0;

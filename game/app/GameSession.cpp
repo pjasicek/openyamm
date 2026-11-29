@@ -1839,6 +1839,7 @@ void GameSession::updateGameplay(
     const uint64_t totalBeginTickCount = collectPerformanceDiagnostics ? SDL_GetTicksNS() : 0;
     // While a cinematic plays the party takes no input: the frame runs on an input with nothing held.
     const bool cinematicPlaying = updateCinematics(rawInput, deltaSeconds);
+    m_gameplayScreenRuntime.updateVoiceLines(deltaSeconds, cinematicPlaying);
     const GameplayInputFrame &input = cinematicPlaying ? m_cinematicInputFrame : rawInput;
 
     if (collectPerformanceDiagnostics)

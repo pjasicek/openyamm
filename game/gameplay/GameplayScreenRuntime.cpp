@@ -3751,8 +3751,8 @@ void GameplayScreenRuntime::consumePendingEventRuntimeAudioRequests()
             };
         }
 
-        const GameAudioSystem::PlaybackGroup group =
-            request.positional ? GameAudioSystem::PlaybackGroup::World : GameAudioSystem::PlaybackGroup::Ui;
+        const GameAudioSystem::PlaybackGroup group = request.speech ? GameAudioSystem::PlaybackGroup::Speech
+            : request.positional ? GameAudioSystem::PlaybackGroup::World : GameAudioSystem::PlaybackGroup::Ui;
 
         if (request.kind == EventRuntimeState::PendingSound::Kind::PlayLoopingKeyed)
         {
@@ -3795,6 +3795,63 @@ void GameplayScreenRuntime::consumePendingEventRuntimeAudioRequests()
     }
 
     pEventRuntimeState->pendingSounds.clear();
+}
+
+void GameplayScreenRuntime::updateVoiceLines(float deltaSeconds, bool hold)
+{
+    IGameplayWorldRuntime *pWorldRuntime = worldRuntime();
+    EventRuntimeState *pEvents = pWorldRuntime != nullptr ? pWorldRuntime->eventRuntimeState() : nullptr;
+
+    if (pEvents != nullptr)
+    {
+        for (const EventRuntimeState::PendingVoiceLine &pending : pEvents->pendingVoiceLines)
+        {
+            VoiceLineQueue::Line line;
+            line.text = Engine::localize(pending.text);
+            line.soundName = pending.soundName;
+            line.seconds = pending.seconds > 0.0f ? pending.seconds : statusTextReadingSeconds(line.text);
+            line.delaySeconds = pending.delaySeconds;
+            line.follows = pending.follows;
+            line.mapName = pending.delaySeconds > 0.0f ? pEvents->mapFileName : std::string();
+            m_voiceLines.push(line);
+        }
+
+        pEvents->pendingVoiceLines.clear();
+    }
+
+    // A message box or dialogue over the world holds the next line too (the finale's box, then the Lantern).
+    const bool dialogOpen = hasPendingEventDialog() || activeEventDialog().isActive;
+    m_voiceLines.update(deltaSeconds, hold || dialogOpen || pEvents == nullptr,
+        pEvents != nullptr ? pEvents->mapFileName : std::string(),
+        [this, pEvents](const VoiceLineQueue::Line &line, float clock)
+        {
+            // The subtitle stays at least its reading time (setStatusBarEvent), the next line replacing it.
+            setStatusBarEvent(line.text, line.seconds + 0.5f, GameplayUiController::StatusBarEventPriority::High);
+            EventRuntimeState::StartedVoiceLine started;
+            started.text = line.text;
+            started.soundName = line.soundName;
+            started.startSeconds = clock;
+            started.seconds = line.seconds;
+
+            if (!line.soundName.empty())
+            {
+                EventRuntimeState::PendingSound sound;
+                sound.soundScope = SoundScope::World;
+                sound.soundName = line.soundName;
+                sound.speech = true;
+                started.speech = sound.speech;
+                pEvents->pendingSounds.push_back(std::move(sound));
+            }
+
+            // A short history: scenarios read it; nothing else does.
+            constexpr size_t MaximumStartedLines = 64;
+            if (pEvents->startedVoiceLines.size() >= MaximumStartedLines)
+            {
+                pEvents->startedVoiceLines.erase(pEvents->startedVoiceLines.begin());
+            }
+
+            pEvents->startedVoiceLines.push_back(std::move(started));
+        });
 }
 
 bool GameplayScreenRuntime::tryCastSpellFromMember(

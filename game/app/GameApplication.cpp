@@ -135,6 +135,8 @@ struct PendingMapLeaveOutputs
     std::optional<EventRuntimeState::PendingMovie> pendingMovie;
     bool pendingReturnToMainMenu = false;
     std::vector<EventRuntimeState::PendingSound> pendingSounds;
+    // Voice lines the leaving map's events queued (a companion's goodbye): they play on the arriving map.
+    std::vector<EventRuntimeState::PendingVoiceLine> pendingVoiceLines;
     // Status lines the leaving map's events set and the game has not shown yet (a fall's line before its move): the
     // arriving map shows them.
     std::vector<std::string> statusMessages;
@@ -711,6 +713,8 @@ PendingMapLeaveOutputs consumePendingMapLeaveOutputs(EventRuntimeState &runtimeS
     runtimeState.pendingReturnToMainMenu = false;
     outputs.pendingSounds = std::move(runtimeState.pendingSounds);
     runtimeState.pendingSounds.clear();
+    outputs.pendingVoiceLines = std::move(runtimeState.pendingVoiceLines);
+    runtimeState.pendingVoiceLines.clear();
 
     for (size_t index = 0; index < runtimeState.statusMessages.size(); ++index)
     {
@@ -735,6 +739,10 @@ void appendPendingMapLeaveOutputs(EventRuntimeState &runtimeState, PendingMapLea
         runtimeState.pendingSounds.end(),
         std::make_move_iterator(outputs.pendingSounds.begin()),
         std::make_move_iterator(outputs.pendingSounds.end()));
+    runtimeState.pendingVoiceLines.insert(
+        runtimeState.pendingVoiceLines.begin(),
+        std::make_move_iterator(outputs.pendingVoiceLines.begin()),
+        std::make_move_iterator(outputs.pendingVoiceLines.end()));
 
     // Before the arriving map's own lines, each with its seconds (statusMessageSeconds is by index).
     if (!outputs.statusMessages.empty())
@@ -10275,7 +10283,7 @@ bool GameApplication::processPendingDebugMapJump()
 
     if (!isSameMapJump)
     {
-        executeCurrentMapOnLeaveEvents();
+        executeCurrentMapOnLeaveEvents(pTargetMap->fileName);
         onLeaveOutputs = pLeavingRuntimeState != nullptr
             ? consumePendingMapLeaveOutputs(*pLeavingRuntimeState)
             : PendingMapLeaveOutputs{};
@@ -18163,7 +18171,7 @@ bool GameApplication::processPendingMapMove()
 
     EventRuntimeState *pLeavingRuntimeState =
         m_pMapSceneRuntime != nullptr ? m_pMapSceneRuntime->eventRuntimeState() : nullptr;
-    executeCurrentMapOnLeaveEvents();
+    executeCurrentMapOnLeaveEvents(pendingMapMove->mapName.value_or(std::string()));
     PendingMapLeaveOutputs onLeaveOutputs = pLeavingRuntimeState != nullptr
         ? consumePendingMapLeaveOutputs(*pLeavingRuntimeState)
         : PendingMapLeaveOutputs{};
@@ -18490,7 +18498,7 @@ void GameApplication::applyRulesMapLeave()
     }
 }
 
-bool GameApplication::executeCurrentMapOnLeaveEvents()
+bool GameApplication::executeCurrentMapOnLeaveEvents(const std::string &destinationMapName)
 {
     if (m_pMapSceneRuntime == nullptr)
     {
@@ -18508,12 +18516,20 @@ bool GameApplication::executeCurrentMapOnLeaveEvents()
     EventRuntime eventRuntime = {};
     eventRuntime.bindHouseTable(&m_gameDataLoader.getHouseTable());
     eventRuntime.bindNpcDialogTable(&m_gameDataLoader.getNpcDialogTable());
-    return eventRuntime.executeOnLeaveEvents(
+    // The events read where the party goes (a world's companion says goodbye only when it leaves the world).
+    EventRuntimeState::ActiveHookContext leaveContext = {};
+    leaveContext.kind = EventRuntimeHookKind::MapTransition;
+    leaveContext.destinationMapName = destinationMapName;
+    const std::optional<EventRuntimeState::ActiveHookContext> previousContext = pRuntimeState->activeHookContext;
+    pRuntimeState->activeHookContext = leaveContext;
+    const bool executed = eventRuntime.executeOnLeaveEvents(
         m_pMapSceneRuntime->localEventProgram(),
         m_pMapSceneRuntime->globalEventProgram(),
         *pRuntimeState,
         &m_pMapSceneRuntime->party(),
         m_pMapSceneRuntime->sceneEventContext());
+    pRuntimeState->activeHookContext = previousContext;
+    return executed;
 }
 
 bool GameApplication::processPendingCompletionCertificate()
@@ -19198,7 +19214,7 @@ bool GameApplication::respawnPartyAfterDefeat(bool initializeView)
 
     if (!sameMapFileName(previousMapFileName, *m_pendingPartyDefeatRespawnMapFileName))
     {
-        executeCurrentMapOnLeaveEvents();
+        executeCurrentMapOnLeaveEvents(*m_pendingPartyDefeatRespawnMapFileName);
     }
 
     captureCurrentSceneState();

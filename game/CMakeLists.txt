@@ -372,6 +372,7 @@ add_library(openyamm_game STATIC
     gameplay/GameplaySpeechRules.cpp
     gameplay/PartyHostileAlert.cpp
     gameplay/GameplayScreenRuntime.cpp
+    gameplay/VoiceLineQueue.cpp
     ui/GameplayAlchemyBenchRenderer.cpp
     ui/GameplayAlchemyBenchView.cpp
     ui/GameplayLootSummaryRenderer.cpp

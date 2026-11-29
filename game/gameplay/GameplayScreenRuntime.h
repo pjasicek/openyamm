@@ -11,6 +11,7 @@
 #include "game/ui/GameplayMapEntrances.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
 #include "game/gameplay/GameplayTouchControl.h"
+#include "game/gameplay/VoiceLineQueue.h"
 #include "game/ui/GameplayOverlayAdapters.h"
 #include "game/ui/GameplayOverlayTypes.h"
 #include "game/tables/HouseTable.h"
@@ -371,6 +372,9 @@ public:
     void stopAllAudioPlayback();
     void consumePendingPartyAudioRequests();
     void consumePendingEventRuntimeAudioRequests();
+    // The voice lines events queued (evt.PlayVoiceLine): starts each in turn, its clip on the voice volume and its
+    // subtitle on the status bar; none starts while hold (a cinematic over the view) or a dialog is open.
+    void updateVoiceLines(float deltaSeconds, bool hold);
     bool tryCastSpellFromMember(
         size_t casterMemberIndex,
         uint32_t spellId,
@@ -721,6 +725,7 @@ private:
     mutable std::vector<GameplayMinimapLineState> m_cachedMinimapLines;
     mutable std::vector<GameplayMinimapMarkerState> m_cachedMinimapMarkers;
     std::unordered_map<uint64_t, uint64_t> m_keyedAudioInstances;
+    VoiceLineQueue m_voiceLines;
     ViewModelLink m_viewModelLink;
 };
 } // namespace OpenYAMM::Game
