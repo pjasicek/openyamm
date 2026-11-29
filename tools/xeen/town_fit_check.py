@@ -18,6 +18,18 @@ draws it (wall_check.py's terrain and models). Errors:
   `things.edge` (F73): a tent, well, fountain, crate or stone ring within EDGE_REACH of a drop of more than EDGE_DROP
   (D1's Sardaj tent at the gorge's lip). `things.overhang` no longer skips water under a
   set piece (only under a platform's or a model's span).
+- `decorations.on_snow` (F80, 2026-11-27, D4 p8): a green decoration (leafy tree, palm, bush, flower, cactus) on
+  ground the game draws as snow (the installed terrain weights): an apple tree on D4's snowfield.
+- `houses.buttress_step` (F79, 2026-11-27, D2 p3): a part's root `buttresses` whose top is too steep to walk
+  (WalkableNormalZ 0.7077: the studio slopes every buttress at exactly 45 degrees, normal z 0.7071), a front over
+  the land: a root the party sticks on beside a trunk, unseen at the view's edge ("an invisible wall" by D2's
+  great tree). Listed with --list only (BUTTRESS_PENDING) until the studio takes a buttress `front` (REQUEST
+  of PLAYER_FEEDBACK_20261127.md, outdoor section); then an error.
+- `houses.foot_gap` (F80, 2026-11-27, D6 p5 "tower is floating"): a building's walls end more than FOOT_GAP over
+  the land under their foot, read on the built model (its lowest faces' bottom edges, sampled every 32 on the game's
+  land triangles): open air under a corner (Alamar's north-east tower at the mesa's lip). The walls reach the land
+  with the building's `foundation` (0 to 1024). Not looked at: a building whose every part stands on another
+  (`bottom`: a lintel, a crown), posts and fittings under half a cell, a building `on` a deck, water under the foot.
 - `houses.buried_door` (F27): the land before a house door (32 to 160 in front of it, across its leaves) stands more
   than DOOR_BURY over the door's sill: the door is dug into a slope (pin p14).
 - `gates.road_off` (F28): the road tiles through a gate (each `seals` line of tools/xeen/town_walls.yml that a road
@@ -63,6 +75,13 @@ draws it (wall_check.py's terrain and models). Errors:
   piece's heights (Gorm's coach, a closed tent, through the coach house's pen at the Warzone). A piece standing on the
   other (its foot at the other's top) is not one; nor a building's own parts, a staged or hidden alternate, a piece
   and the building it is listed with in town_fit_kept.yml.
+- `decorations.in_building` (F80, 2026-11-27, D3 p3, p11): a tree standing on the land inside a building, under its
+  roof: the crown out of the roof (check_in_building).
+- `walls.ramp`, `walls.trench` (F79/F80, 2026-11-27, D3 p4-p6): in a district with plots, the ground at a wall's foot
+  RAMP over or under the level street a cell out: a terrace's step left in front of its wall, a road's bed dug in
+  behind it (check_ramps).
+- `doorways.proud` (2026-11-27, D6's boarded mines): a doorway's frame top standing more than PROUD over the land
+  (or a model) just behind its back: the frame stands proud of the slope it should be set into (check_doorways).
 - `props.in_wall` (F40): a decoration whose disc (its radius in decoration_data.txt) reaches more than PROP_INTO into
   a solid upright face of a model, at the decoration's height: a barrel through a tent's wall (Ebenezer's tent, X3
   p2), a crate in a house. A decoration placed on purpose in a model (D4's beacons on Blackfang's wall walk) is
@@ -267,6 +286,10 @@ def check_doors(mp, errors, listing):
             sill = pts[:, 2].min()
             c = pts[:, :2].mean(0)
             half = np.ptp(pts[:, :2] @ along) / 2
+            if (mp.things.get(record['name']) or {}).get('kind') == 'wall':
+                # a gate's leaf is a wall, its foot sunk 64 under the lowest land by the studio: its sill is the land
+                # along its foot (D-203, 2026-11-27: the gate wings became doors by their class)
+                sill = max(sill, min(float(mp.terrain.ground(*(c + along * half * s))) for s in (-0.9, 0.0, 0.9)))
             worst = -1e9
             for f in (32, 96, 160):
                 for s in (-0.6, 0.0, 0.6):
@@ -429,6 +452,56 @@ def scene_decorations(mp):
         out.setdefault((int(pos.get('x', 0)), int(pos.get('y', 0))), []).append((str(e.get('name', '')).lower(),
                                                                                float(pos.get('z', 0))))
     return out
+
+
+SNOW_WEIGHT = 0.5       # a decoration on ground drawn at least this much snow stands in the snow
+GREEN_WORDS = ('tree', 'palm tree', 'flower', 'flowers', 'bush', 'shrub', 'cactus', 'corn', 'mushroom')
+SNOW_KEPT = {'tree30', 'tree33', 'tree36'}   # 'tree' rows drawn as pines and firs (X5's snowfield firs)
+
+
+def snow_weights(mp):
+    """The map's drawn snow share per texel (its terrain_materials weights), or None."""
+    from PIL import Image
+    folder = Path(str(mp.odm_path)).parent.parent / 'terrain_materials'
+    config = folder / f'{mp.stem}.yml'
+    if not config.exists():
+        return None
+    data = yaml.safe_load(config.read_text()) or {}
+    names = [layer.get('name') for layer in data.get('layers') or []]
+    if 'snow' not in names or names.index('snow') >= int(data.get('weighted_layers', 0)):
+        return None
+    index = names.index('snow')
+    image = Image.open(folder / data['weights'][index // 4]).convert('RGBA')
+    return np.asarray(image)[:, :, index % 4].astype(np.float32) / 255.0
+
+
+def check_snow(mp, errors, listing):
+    """`decorations.on_snow` (F80, 2026-11-27, D4 p8 "tree is out of place"): a green decoration (a leafy or fruit
+    tree, a palm, a bush, a flower, a cactus: its decoration_data description in GREEN_WORDS, not a snow kind `sno*`
+    nor SNOW_KEPT) standing on ground the game draws as snow (the map's terrain_materials weights, SNOW_WEIGHT or
+    more): Magic Mountain's mixed stand put an apple tree on D4's snowfield. Installed maps only (a scratch build has
+    no weights yet)."""
+    weights = snow_weights(mp)
+    if weights is None:
+        return
+    words = {}
+    path = xeenlib.ROOT / 'assets_dev' / 'engine' / 'data_tables' / 'decoration_data.txt'
+    for line in path.read_text(encoding='latin-1').splitlines()[2:]:
+        cols = line.split('\t')
+        if len(cols) > 2 and cols[1]:
+            words[cols[1].lower()] = cols[2].strip().lower()
+    size = weights.shape[0]
+    for (x, y), items in scene_decorations(mp).items():
+        for name, _z in items:
+            if words.get(name) not in GREEN_WORDS or name.startswith('sno') or name in SNOW_KEPT:
+                continue
+            cx, cy = W.world_to_cell(x, y)
+            share = weights[min(size - 1, max(0, int(cy * size / 128))), min(size - 1, max(0, int(cx * size / 128)))]
+            if share >= SNOW_WEIGHT:
+                if listing:
+                    print('  %s %s at %.1f, %.1f: snow %.2f' % (mp.stem, name, cx, cy, share))
+                errors.append(('decorations.on_snow', mp.stem, name, 'a %s (%s) stands on snow at cell %.1f, %.1f: '
+                               'a green plant in the snowfield; use a snow kind there' % (words[name], name, cx, cy)))
 
 
 def check_slopes(mp, errors, listing):
@@ -1051,6 +1124,280 @@ def check_through(mp, errors, listing):
                                    '%s (drawn radius %d): it grows through it' % (name, d, pname, reach)))
 
 
+ROOT_SLOPE_MOST = 0.95   # a root buttress's fall over its depth: steeper is a slope the party cannot walk (0.7077)
+BUTTRESS_PENDING = False  # an error since D1 and D2 took the studio's buttress `front` (xeen-fb6-outdoor2, 2026-11-27)
+
+
+def check_buttresses(mp, errors, listing):
+    """`houses.buttress_step` (F79, 2026-11-27, D2 p3 "an invisible wall"): a part's `buttresses` whose front stands
+    over the floor (height over depth) or whose top slopes more steeply than ROOT_SLOPE_MOST: a low end face and a
+    45-degree top beside a trunk that the party sticks on, unseen at the view's edge (D2's great tree). Roots run
+    into the ground at about 30 degrees, walked over."""
+    def plots(node):
+        if isinstance(node, dict):
+            if isinstance(node.get('parts'), list):
+                yield node.get('id') or node.get('building'), node
+            for value in node.values():
+                yield from plots(value)
+        elif isinstance(node, list):
+            for value in node:
+                yield from plots(value)
+    for tid, s in plots(mp.sketch):
+        for part in s.get('parts') or []:
+            b = part.get('buttresses') if isinstance(part, dict) else None
+            if not isinstance(b, dict):
+                continue
+            depth, height = float(b.get('depth', 64)), float(b.get('height', 0) or 0)
+            front = float(b['front']) if 'front' in b else height - depth
+            if (height - front) <= depth * ROOT_SLOPE_MOST:
+                continue
+            text = ('%s: buttresses %d high over %d deep, their fronts %d over the floor: a top too steep to walk, '
+                    'a root the party sticks on; at most %.2f fall over the depth' % (
+                        part.get('id'), height, depth, front, ROOT_SLOPE_MOST))
+            if BUTTRESS_PENDING:
+                if listing:
+                    print('  pending houses.buttress_step %s %s %s' % (mp.stem, tid, text))
+                continue
+            errors.append(('houses.buttress_step', mp.stem, tid, text))
+
+
+FOOT_GAP = 24            # a building's walls ending this far over the land under them: open air under the wall
+
+
+def check_foot_gap(mp, errors, listing):
+    """`houses.foot_gap` (F80, 2026-11-27, D6 p5): see the module's docstring."""
+    for name, models in mp.models.items():
+        thing = mp.things.get(name) or mp.things.get(name.split('#')[0]) or {}
+        if not (name.startswith('building:') or thing.get('kind') == 'building') or thing.get('on'):
+            continue
+        parts = [part for part in thing.get('parts') or [] if isinstance(part, dict)]
+        if parts and all(float(part.get('bottom') or 0) > 0 for part in parts):
+            continue          # a lintel over a gate, a crown on a tower: it stands on another model
+        if thing.get('size') and min(float(thing['size'][0]), float(thing['size'][1])) < 0.5:
+            continue          # posts, a barred window on a wall
+        worst = None
+        for m in models:
+            foot = float(m.lo[2])
+            for pts, n, _solid in m.faces:
+                if abs(n[2]) > 0.3 or float(pts[:, 2].min()) > foot + 4:
+                    continue
+                low = pts[np.abs(pts[:, 2] - foot) <= 4]
+                if len(low) < 2:
+                    continue
+                far = int(np.argmax(np.hypot(low[:, 0] - low[0, 0], low[:, 1] - low[0, 1])))
+                a, b = low[0, :2], low[far, :2]
+                ts = np.linspace(0.0, 1.0, max(1, int(np.hypot(*(b - a)) / 32)) + 1)
+                xs, ys = a[0] + (b[0] - a[0]) * ts, a[1] + (b[1] - a[1]) * ts
+                wet = mp.terrain.blocked(xs, ys)[0]
+                for x, y, g, w in zip(xs, ys, mp.terrain.ground(xs, ys), wet):
+                    if not w and (worst is None or foot - float(g) > worst[0]):
+                        worst = (foot - float(g), x / 512.0 + 64, 64 - y / 512.0, foot)
+        if worst is None:
+            continue
+        if listing:
+            print('  %s %s: foot %d over the land' % (mp.stem, name, worst[0]))
+        if worst[0] > FOOT_GAP:
+            errors.append(('houses.foot_gap', mp.stem, name, 'its walls end at %d, %d over the land at cell %.2f, '
+                           '%.2f: open air under the wall; carry them down with `foundation`' % (
+                               worst[3], worst[0], worst[1], worst[2])))
+
+
+PROUD = 96               # a doorway's frame top this far over what stands behind it: its back shows over the slope
+PROUD_BEHIND = 24        # ... measured this far behind its back
+PROUD_SLOPE = 128        # ... where the land behind it stands this much over the land before it: a frame on a slope
+
+
+def check_doorways(mp, errors, listing):
+    """`doorways.proud` (2026-11-27, D6's boarded mines on the crag's foot, after/d6/01-d6_mine1_close.png): a
+    `doorway` set against a slope (the land PROUD_BEHIND behind its back more than PROUD_SLOPE over the land as far
+    before its front; the back is the side away from the way its door looks: `facing`, s when left out, turned
+    `turn` clockwise) whose frame's top stands more than PROUD over the land behind it, with no other model's face
+    within 96 behind it there: its top and back stand out over the hillside. Fix: a `depth` that reaches back into
+    the slope (or set it lower). A doorway on level land is a free-standing way in and not judged."""
+    looks = {'s': (0.0, -1.0), 'n': (0.0, 1.0), 'e': (1.0, 0.0), 'w': (-1.0, 0.0)}
+    faces = None
+    for tid, s in mp.things.items():
+        if s.get('kind') != 'doorway' or tid not in mp.models or s.get('hidden'):
+            continue
+        dx, dy = looks.get(s.get('facing', 's'), (0.0, -1.0))
+        t = math.radians(float(s.get('turn') or 0))
+        front = np.array([dx * math.cos(t) + dy * math.sin(t), -dx * math.sin(t) + dy * math.cos(t)])
+        side = np.array([-front[1], front[0]])
+        own = mp.models[tid]
+        pts = np.concatenate([np.concatenate([f[0] for f in m.faces]) for m in own])
+        top = float(pts[:, 2].max())
+        along = pts[:, :2] @ front
+        lo, hi = float((pts[:, :2] @ side).min()), float((pts[:, :2] @ side).max())
+        us = np.linspace(lo + 8, hi - 8, max(2, int((hi - lo) / 32) + 1))
+        back = side * 0 + front * (float(along.min()) - PROUD_BEHIND)
+        ahead = front * (float(along.max()) + PROUD_BEHIND)
+        before = float(np.mean([mp.terrain.ground(*(ahead + side * u)) for u in us]))
+        worst = None
+        for u in us:
+            q = back + side * u
+            ground = float(mp.terrain.ground(q[0], q[1]))
+            if ground - before <= PROUD_SLOPE:
+                continue                # level land behind it here: no slope to be set into
+            reach = ground
+            if reach < top - PROUD:     # a wall or a rock right behind it (a tower's door, a gate in a castle)
+                faces = faces or Faces(mp)
+                a = np.array([q[0] + front[0] * (PROUD_BEHIND + 4), q[1] + front[1] * (PROUD_BEHIND + 4), top - PROUD])
+                b = np.array([q[0] - front[0] * 96, q[1] - front[1] * 96, top - PROUD])
+                if faces.first_hit(a, b, facing_only=False, skip_name=tid) is not None:
+                    reach = top
+            if worst is None or top - reach > worst[0]:
+                worst = (top - reach, q, ground - before)
+        if worst is None:
+            if listing:
+                print('  %s %s: on level land' % (mp.stem, tid))
+            continue
+        if listing:
+            print('  %s %s: top %d over what stands behind it, on a slope rising %d' % (mp.stem, tid, worst[0],
+                                                                                         worst[2]))
+        if worst[0] > PROUD:
+            errors.append(('doorways.proud', mp.stem, tid, 'its frame\'s top (%d) stands %d over the slope behind it '
+                           '(rising %d from its front) at cell (%.2f, %.2f): the frame stands out of the hillside; '
+                           'give it a `depth` that reaches into the slope, or set it lower' % (
+                               top, worst[0], worst[2], *W.world_to_cell(*worst[1]))))
+
+
+IN_BUILDING_FOOT = 64     # a tree whose foot is this near the land under it stands on the ground (not a crown on a trunk)
+
+
+def check_in_building(mp, errors, listing):
+    """`decorations.in_building` (F80, 2026-11-27, D3 p3 "the tree is inside the building", p11 "tree is stuck in
+    house"): a tree (a placed or scattered decoration named tree or palm) standing on the land inside a building,
+    under one of its roofs or floors (a face of the building's model over its foot, its plan around the foot): its
+    crown grows out of the roof (Sandcaster's palms in house 7 and the Appraiser's Tower). A crown set on a tree
+    house's trunk (D2's treetops, its foot far over the land) is not one."""
+    buildings = [(name, m) for name, ms in mp.models.items() for m in ms
+                 if (name.startswith('building:') or (mp.things.get(name) or {}).get('kind') == 'building')
+                 and not (mp.things.get(name) or {}).get('hidden') and m.hull is not None]
+    for (x, y), items in scene_decorations(mp).items():
+        for name, z in items:
+            if 'tree' not in name and 'palm' not in name:
+                continue
+            if z - float(mp.terrain.ground(x, y)) > IN_BUILDING_FOOT:
+                continue
+            for bname, m in buildings:
+                if not (m.lo[0] < x < m.hi[0] and m.lo[1] < y < m.hi[1]) or m.hi[2] < z + 64 \
+                        or not W.in_polygon((x, y), m.hull):
+                    continue
+                if any(abs(n[2]) >= 0.3 and pts[:, 2].min() > z + 32 and W.in_polygon((x, y), pts[:, :2])
+                       for pts, n, _solid in m.faces):
+                    if listing:
+                        print('  %s %s: %s inside' % (mp.stem, bname, name))
+                    errors.append(('decorations.in_building', mp.stem, bname, 'a %s stands inside it at cell %.2f, '
+                                   '%.2f: its crown grows out of the roof; move it into a yard' % (
+                                       name, *W.world_to_cell(x, y))))
+                    break
+
+
+RAMP = 96                # the land this much higher (or lower) at a wall's foot than a cell out on level street
+RAMP_RUN = 128           # ... along at least this much of the wall's face
+
+
+FOOTING = 48             # a top narrower than this is no ground (a rail, a parapet's or a kerb's top): a party of 74
+#                          does not stand on it (stair treads are 54 or more, fence rails 8-16; 2026-11-27, X1's
+#                          garden fence along terrace_wall_4's back read as a step behind it)
+
+
+def _narrowest(xy):
+    """The least width of a convex outline (over its edges' normals)."""
+    best = float('inf')
+    for i in range(len(xy)):
+        e = xy[(i + 1) % len(xy)] - xy[i]
+        length = float(np.linalg.norm(e))
+        if length < 1e-6:
+            continue
+        s = xy @ (np.array([-e[1], e[0]]) / length)
+        best = min(best, float(s.max() - s.min()))
+    return best
+
+
+def _surface_tops(mp):
+    return [(pts, pts[:, :2].min(0), pts[:, :2].max(0)) for m in mp.all_models() for pts, n, solid in m.faces
+            if n[2] > 0.7 and solid and _narrowest(pts[:, :2]) >= FOOTING]
+
+
+def _surface(mp, tops, p):
+    """What a party stands on at p: the land, or a paving's or deck's top up to 288 over it."""
+    g = float(mp.terrain.ground(p[0], p[1]))
+    best = g
+    for pts, lo, hi in tops:
+        if lo[0] <= p[0] <= hi[0] and lo[1] <= p[1] <= hi[1]:
+            z = float(pts[:, 2].max())
+            if g - 8 <= z <= g + 288 and z > best and W.in_polygon(p, pts[:, :2]):
+                best = z
+    return best
+
+
+def check_ramps(mp, errors, listing):
+    """`walls.ramp` and `walls.trench` (F79/F80, 2026-11-27, D3 p4-p6 "level the ground", "fill that hole"): a
+    wall standing inside a district with plots (both its sides in it: a town's streets, yards and courts), the ground at a wall's foot stands more than RAMP over
+    (a ramp: a terrace's one-cell step left in front of its retaining wall) or under (a trench: a road's bed dug
+    into the terrace behind it) the ground a cell out, where the ground runs level beyond (a street; a hillside
+    falling past the wall is not one), over at least RAMP_RUN of a face. The ground is the land or a paving's top
+    (platform, stairs, deck) over it, never a top narrower than FOOTING (a fence's rail, a parapet)."""
+    towns = [[world(c) for c in d['polygon']] for d in mp.sketch.get('districts') or []
+             if d.get('polygon') and d.get('plots')]
+    if not towns:
+        return
+    tops = _surface_tops(mp)
+    models = list(mp.all_models())
+    for tid, s in wall_things(mp):
+        if float(s.get('thickness', 128)) <= 48:
+            continue            # a gate's leaf
+        gates = [(world(g['at']), g.get('width', 256) / 2 + 96) for g in s.get('gates') or [] if 'at' in g]
+        found = {}
+        for m in mp.models[tid]:
+            for pts, n, solid in m.faces:
+                if not solid or abs(n[2]) > 0.3:
+                    continue
+                low = pts[:, 2].min()
+                bottom = pts[np.abs(pts[:, 2] - low) < 2.0]
+                if len(bottom) < 2:
+                    continue
+                a = bottom[np.argmin(bottom[:, 0] + bottom[:, 1])][:2]
+                b = bottom[np.argmax(bottom[:, 0] + bottom[:, 1])][:2]
+                length = float(np.linalg.norm(b - a))
+                if length < RAMP_RUN or length <= float(s.get('thickness', 128)) + 8:
+                    continue        # an end face
+                n2 = n[:2] / max(np.linalg.norm(n[:2]), 1e-9)
+                k = max(1, int(length // 64))
+                for i in range(k):
+                    q = a + (b - a) * ((i + 0.5) / k)
+                    p0, p1, p2 = q + n2 * 24, q + n2 * 512, q + n2 * 1024
+                    behind = q - n2 * (float(s.get('thickness', 128)) + 24)
+                    if any(np.linalg.norm(q - c) < r for c, r in gates) \
+                            or not any(W.in_polygon(p0, t) and W.in_polygon(behind, t) for t in towns):
+                        continue    # a wall inside a district (a town's outer wall over a bank outside it is not)
+                    if bool(mp.terrain.blocked(np.array([p0[0], p1[0]]), np.array([p0[1], p1[1]]))[0].any()):
+                        continue
+                    z0 = float(mp.terrain.ground(p0[0], p0[1])) + 40
+                    if any(o.lo[0] <= p0[0] <= o.hi[0] and o.lo[1] <= p0[1] <= o.hi[1]
+                           and o.contains(np.array([p0[0], p0[1], z0])) for o in models):
+                        continue    # another piece stands at the foot
+                    g0, g1, g2 = (_surface(mp, tops, p) for p in (p0, p1, p2))
+                    if abs(g1 - g2) > 24:
+                        continue    # no level street a cell out
+                    for rule, rise in (('walls.ramp', g0 - g1), ('walls.trench', g1 - g0)):
+                        if rise > RAMP:
+                            f = found.setdefault(rule, [0.0, 0.0, None])
+                            f[0] += length / k
+                            if rise > f[1]:
+                                f[1], f[2] = rise, q
+        for rule, (run, rise, q) in sorted(found.items()):
+            if listing:
+                print('  %s %s %s: %d along, %d' % (mp.stem, tid, rule, run, rise))
+            if run >= RAMP_RUN:
+                what = ('the ground climbs %d to its foot within a cell of level street' if rule == 'walls.ramp' else
+                        'the ground falls %d to its foot within a cell of level ground')
+                errors.append((rule, mp.stem, tid, (what + ', %d along it, at cell (%.2f, %.2f): a %s against the '
+                               'wall; put the step behind it or level the ground') % (
+                                   rise, run, *W.world_to_cell(*q), 'ramp' if rule == 'walls.ramp' else 'trench')))
+
+
 def check_map(stem, odm=None, sketch=None, listing=False):
     errors = []
     mp = FitMap(stem, odm, sketch)
@@ -1069,7 +1416,13 @@ def check_map(stem, odm=None, sketch=None, listing=False):
     check_overhangs(mp, errors, listing)
     check_slopes(mp, errors, listing)
     check_plinths(mp, errors, listing)
+    check_foot_gap(mp, errors, listing)
     check_through(mp, errors, listing)
+    check_in_building(mp, errors, listing)
+    check_ramps(mp, errors, listing)
+    check_doorways(mp, errors, listing)
+    check_buttresses(mp, errors, listing)
+    check_snow(mp, errors, listing)
     return errors
 
 

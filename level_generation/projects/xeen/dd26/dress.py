@@ -94,6 +94,11 @@ PROPS = [
     ('vault_coin_2', 'bag_A', 'vault', [4256, 2976], None, None),
     ('vault_vase', 'dec97', 'vault', [3904, 2992], None, None),
 ]
+# The sconces' height over the floor: clear of the tallest walker's head. A sconce is a solid round collider (radius
+# 30, 40 high, decoration_data.txt) 12 off its wall, and at 192 it met a Water Elemental's body (202 high, radius 60
+# indoors), which then stood wedged between the bracket and the wall for good (playtest_hostility step 18, since the
+# 2026-11-25 cylinder slide fix stopped bodies passing through round colliders). 240 as DD-08's.
+SCONCE_HEIGHT = 240
 # (room, wall, along, decoration)
 SCONCES = [
     ('stair', 'e', 0.75, 'scon100'), ('stair', 'w', 0.75, 'scon100'),
@@ -124,7 +129,7 @@ def decorations():
         out.append(d)
     for i, (room, wall, along, dec) in enumerate(SCONCES):
         out.append({'id': f'deco:sconce_{i}', 'room': R(room), 'decoration': dec, 'wall': wall, 'along': along,
-                    'height': 192})
+                    'height': SCONCE_HEIGHT})
     return out
 
 

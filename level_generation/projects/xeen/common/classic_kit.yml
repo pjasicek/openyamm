@@ -30,6 +30,12 @@ fit_maps: [x1, x2, x3, x4, x5, x6, x7, d1, d2, d3, d4, d5, d6]
 # the kit's own door laid once over the leaf (classic_kit.py, D-196), not MM7's framed hkm1d/hkm3dr, which showed 1.5
 # doors there.
 keep_doors: [xkportc]
+# D-203 (2026-11-27, Darkside's town doors): every district-plot building of a kit town takes the town door, one leaf
+# `width` x `height` of its kit's single door (xvdoor, xvsdoor, xvtdoor), square-headed, the picture once; not a D-180
+# (b) big building, a door into a BLV (D-180 (a), D-196), a D-190 slim front, nor a town hall (a building id holding
+# one of `pair_words`: the kit's wing pair, 256 x 256, the user's U-14). Stalls and tents (leave_walls, `door: tile`)
+# are exempt. classic_kit._town_door.
+town_door: {width: 128, height: 256, pair_words: [town_hall]}
 leave_walls: [xdbark, t68a13mm, tentwal1, tentwal2, tentwal3, tentwal7a]
 special_walls: [xdbark, t68a13mm, tentwal1, tentwal2, tentwal3, tentwal7a, xkshimmer, cstr128, xahull, xahullbn,
   gn_mtl01, gn_mtl02, gn_mtl03, xaenergy, egybiga, egybigb, xngold6, 7trimda, 7trimd, t06a10, btrima2, t09a04a,

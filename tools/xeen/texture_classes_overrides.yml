@@ -36,6 +36,30 @@ textures:
   hkm1d: {class: feature, door: single}
   hkm3dr: {class: feature, door: single}
   hkm2d: {class: feature, door: single}
+  # D-203 (items 4, 5; 2026-11-27, D3 p1, p2): Sandcaster's gate leaves are MM8's paired gate wings, t30a03b1 the
+  # left and t30a03b2 the right seen from the side they face; the guild gate's hclgdr is one whole double door laid
+  # once over its 256 x 256 doorway (measured tile, it showed half the picture)
+  t30a03b1: {class: feature, door: wing, twin: t30a03b2, hand: left}
+  t30a03b2: {class: feature, door: wing, twin: t30a03b1, hand: right}
+  hclgdr: {class: feature, door: single}
+  # D-203 (item 6 doors.unclassed, 2026-11-27): D3's house doors, each one framed single door (MM6's hcsmdr on the
+  # wizard towers, MM8's t07a03a and t07c03b on Sandcaster's houses; measured tile)
+  hcsmdr: {class: feature, door: single}
+  t07a03a: {class: feature, door: single}
+  t07c03b: {class: feature, door: single}
+  # D-203 (item 6 doors.unclassed, 2026-11-27, agent xeen-fb6-outdoor2): the other door pictures Darkside's sketches
+  # name (sheet output/xeen_fb/p7_outdoor2/classes/sheet.png): MM8's arched plank door t09a03c (D1's rich houses, D4,
+  # D6's tombs) and MM6's arched tavern door tavsmdr (D2's treehouse feet) one single door each; MM7's iron grate c1d1
+  # (D1's outfall, D5's DD-18 grate) a door surface that repeats; MM7's ship panel a2c one hatch (D6's escape pods, one
+  # leaf). Xeen's portcullis xkportc below. MM7's planks 7trimda and MM6's canvas tentwal1 get none (every plank deck,
+  # stall and tent would count as a door): D6's boarded mines take a plank door picture, its tents have no door.
+  t09a03c: {class: feature, door: single}
+  tavsmdr: {class: feature, door: single}
+  # a2c a door surface that repeats (2026-11-27, agent xeen-fb6-dungeon2): DD-16 Corak's Pod tiles it across its
+  # four 256-wide folding doors (MM7's Lincoln panel), which `single` failed (audit doors.tiled); D6's one-leaf
+  # hatch shows it once either way.
+  a2c: {class: feature, door: tile}
+  c1d1: {class: tile, door: tile}
   hkm1dl: {class: feature, door: wing, twin: hkm1dr}
   hkm1dr: {class: feature, door: wing, twin: hkm1dl}
   hnrdl: {class: feature, door: wing, twin: hnrdr}
@@ -102,6 +126,11 @@ textures:
   # The stone kit's wall is a storey module that tiles both ways (its courses at the top and bottom edges meet the next
   # storey's): a tile, as the tower kit's, not the band its measured stripes made it (textures.trim_tiled, 2026-11-24).
   xvswall: {class: tile, storey_stack: module}
+  # xeen-fb7-outdoor (2026-11-27, D5's broken pyramid: 9 textures.trim_tiled): the landmark kit's hull plating is a
+  # tile by its registry (source/textures.yml kind: tile; Alamar's cladding, the pods, the pyramids); the tool read a
+  # band from its top and bottom rows (seam down 10: the panel lines end at the edge), but tiled 2 x 2 it reads as
+  # staggered plating with no line at the repeat (output/xeen_fb/p8_outdoor/xahull_2x2.png)
+  xahull: {class: tile}
   xvtwall: {storey_stack: module}
   xvtwin: {storey_stack: module}
   xvswin: {storey_stack: module}
@@ -151,7 +180,7 @@ textures:
   sgwater: {class: feature}
   sgweap: {class: feature}
   sgweapon: {class: feature}
-  xkportc: {class: trim_u}
+  xkportc: {class: trim_u, door: tile}   # D-203: one portcullis high, repeating across (D1's gates)
   xfgrid: {class: tile}      # A7 (FD-04): the crossword cells are meant to repeat (s32)
   # A6's storey_stack review (2026-11-20, session 10; sheet output/studio_cal/a6/tf/storey_kin.png): MM7's Nighon
   # panels with the carved frieze at the top (eaves) and Bracada's timber panels with the carved wainscot at the foot

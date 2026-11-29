@@ -645,7 +645,9 @@ def olympus():
         for tex, sb in SIGN.items():
             if sb == bid:
                 ssize = (8, 160) if f in ('e', 'w') else (160, 8)
-                out.append(block(f'platform:{k}_sign', (door[0] + nx * 4, door[1] + ny * 4), ssize, z + 448, 160,
+                # the sign half in the wall and SINK into the hood (its back lay on the wall, its foot on the hood's
+                # top: check_faces faces.back_to_back, 2026-11-27)
+                out.append(block(f'platform:{k}_sign', (door[0], door[1]), ssize, z + 448 - SINK, 160 + SINK,
                                  {'texture': tex, 'size': [64, 64], 'fit': True}, dict(STONE, fit=False), end_surface=dict(STONE, fit=False),
                                  notes=f'The sign over the door ({tex}, once).'))
     out += vault(z) + jetty() + lookout(z)
@@ -727,8 +729,10 @@ def facade_parts(b, z, h):
         probe = (c[0] + n[0] * 160, c[1] + n[1] * 160)
         crowded = near_other(k, probe, 0)     # a face against another house or the vault: no plinth, no dressing
         runs = [(u0, u1)]
+        # the front runs end 4 inside the door's frame (their ends lay on its sides: check_faces faces.back_to_back,
+        # 2026-11-27)
         if front:
-            runs = [(u0, u_door - DOOR_FRAME_W / 2), (u_door + DOOR_FRAME_W / 2, u1)]
+            runs = [(u0, u_door - DOOR_FRAME_W / 2 + 4), (u_door + DOOR_FRAME_W / 2 - 4, u1)]
         runs = [r for a, bb in runs for r in clear_runs(k, c, t, n, a, bb)]
         for j, (a, bb) in enumerate(runs):
             if bb - a > 8 and not crowded:
@@ -752,8 +756,10 @@ def facade_parts(b, z, h):
         pils = [u for u in pils if any(a + 80 <= u <= bb - 80 for a, bb in free)]
         wins = [u for u in wins if any(a + 120 <= u <= bb - 120 for a, bb in free)]
         for i, u in enumerate(pils):
+            # pilasters stand SINK into the plinth, their tops where they were (their feet lay on its top: check_faces
+            # faces.back_to_back, 2026-11-27)
             out.append(face_block(f'platform:{tag}_pilaster{i + 1}', c, t, n, u, (PIL_OUT - 16) / 2, PIL_W,
-                                  PIL_OUT + 16, z + PLINTH_H, h - PLINTH_H - CAP_H - 16, STONE, STONE,
+                                  PIL_OUT + 16, z + PLINTH_H - SINK, h - PLINTH_H - CAP_H - 16 + SINK, STONE, STONE,
                                   notes="Olympus' houses: a marble pilaster." if k == 'ol_smith' and side == 'n'
                                   and i == 0 else None))
             out.append(face_block(f'platform:{tag}_pilcap{i + 1}', c, t, n, u, (PIL_OUT + 8 - 20) / 2, PIL_W + 32,
@@ -786,8 +792,9 @@ def facade_parts(b, z, h):
         p = (cx + ex * sx / 2, cy + ey * sy / 2)
         if near_other(k, p, 176):
             continue
-        out.append(block(f'platform:{k}_corner{i + 1}', p, (128, 128), z + PLINTH_H, h - PLINTH_H - CAP_H - 16, STONE,
-                         STONE, notes="Olympus' houses: a marble corner pilaster." if k == 'ol_smith' and i == 0
+        out.append(block(f'platform:{k}_corner{i + 1}', p, (128, 128), z + PLINTH_H - SINK,
+                         h - PLINTH_H - CAP_H - 16 + SINK, STONE, STONE,
+                         notes="Olympus' houses: a marble corner pilaster." if k == 'ol_smith' and i == 0
                          else None))
         out.append(block(f'platform:{k}_cornercap{i + 1}', p, (160, 160), z + h - CAP_H - 16, CAP_H, GOLD, GOLD))
     # frieze, cornice, parapet, finials
@@ -803,13 +810,15 @@ def facade_parts(b, z, h):
     pt = 48
     for side, (ax, ay, bx, by) in (('n', (-hx, hy - pt, hx, hy)), ('s', (-hx, -hy, hx, -hy + pt)),
                                     ('e', (hx - pt, -hy + pt, hx, hy - pt)), ('w', (-hx, -hy + pt, -hx + pt, hy - pt))):
+        # the parapets stand SINK into the cornice and the finials into the parapets, their tops where they were
+        # (their feet lay on the tops under them: check_faces faces.back_to_back, 2026-11-27)
         out.append(block(f'platform:{k}_parapet_{side}', (cx + (ax + bx) / 2, cy + (ay + by) / 2), (bx - ax, by - ay),
-                         zp, PARAPET_H, STONE, GOLD, end_surface=edge,
+                         zp - SINK, PARAPET_H + SINK, STONE, GOLD, end_surface=edge,
                          notes="Olympus' houses: a parapet with a gilt coping round the roof terrace."
                          if k == 'ol_smith' and side == 'n' else None))
     for i, (ex, ey) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))):
         p = (cx + ex * (hx - 40), cy + ey * (hy - 40))
-        out.append(block(f'platform:{k}_finial{i + 1}', p, (112, 112), zp + PARAPET_H, 160, GOLD, GOLD,
+        out.append(block(f'platform:{k}_finial{i + 1}', p, (112, 112), zp + PARAPET_H - SINK, 160 + SINK, GOLD, GOLD,
                          top_size=[24, 24], notes="Olympus' houses: a gilt finial." if k == 'ol_smith' and i == 0
                          else None))
     if temple:

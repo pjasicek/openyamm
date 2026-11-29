@@ -422,7 +422,9 @@ EXTRA = {
             {'path': path, 'width': 32, 'bottom': ROOF_CEIL - 40, 'depth': 40, 'surface': BEAMS,
              'notes': "The roof hatch's frame: black beams round the trapdoor under the ceiling."}
             for path in hatch_frame(ROOF_HATCH)],
-        'flights': [{'from': [1376, 896], 'to': [1376, 1664], 'width': 320, 'steps': 16,
+        # F83 (check_stairs stairs.foot, 2026-11-27): the foot 256 north of the south wall (was 128 at y 896), the
+        # head where it was; sixteen steps of 32 rise, tread 40.
+        'flights': [{'from': [1376, ROOF_STAIR[1] + 256], 'to': [1376, 1664], 'width': 320, 'steps': 16,
                      'notes': "One flight up the east wall, 16 steps of 32, rising north to the head."}],
         'notes': "The roof stair (D-58): north of the getaway room, a flight up the east wall to a head under the roof trapdoor (to D7 after m30.done).",
     },

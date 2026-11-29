@@ -7,7 +7,8 @@
                               thing as it is, so the click should just do it (XD-05's drums; F13's rule for touch
                               effects). A question kept as a real choice (KEEP below, with its reason) is listed
                               as `kept`.
-  ask.free           error    (F69b, D-144) an outdoor map's Yes/No (AskChoiceWithAnswerSteps answered Yes/No in
+  ask.free           error    (F69b, D-144) an outdoor map's Yes/No (AskChoiceWithAnswerSteps answered Yes/No, or
+                              since F82 (2026-11-27) a typed evt.AskQuestion answered only "Yes"/"Y", in
                               assets_dev/worlds/xeen/events/maps/xeen_<outdoor>.lua; also the open-air BLVs X8, X9,
                               D7 and P1-P5, D-159) whose No changes nothing and
                               whose event has no cost (no gold or item taken, no damage, no move to another map):
@@ -60,11 +61,24 @@ OUTDOOR_KEEP = {
 # ask.free sites whose generator is changed but whose map is not rebuilt yet, or that wait for a decision; remove a
 # line when its map is rebuilt (or the decider rules).
 OUTDOOR_OPEN = {
+    # F82 (2026-11-27, agent xeen-fb6-outdoor-d56): found when ask.free learned the typed questions (evt.AskQuestion
+    # answered only Yes/Y); each is a click at its map's next rebuild, or a decider keeps it (a test that starts a
+    # fight, a stall that sells: a cost the COST pattern does not see)
+    ('d7', 'evt:hatch_*'): "typed \"Yes or No?\" before a hatch into a dungeon (D-72: an entrance moves at once)",
+    ('d7', 'evt:stall_*'): "typed \"Yes or No?\" at the Skyroads' stalls: a click unless the stall sells (a cost)",
+    ('p1', 'evt:test'): "typed \"Accept the test of Fire?\": a fight follows (a consequence?): the plane's owner",
+    ('p2', 'evt:test'): "typed \"Accept the test of Air?\": as P1's",
+    ('p3', 'evt:test'): "typed \"Accept the test of Earth?\": as P1's",
+    ('p4', 'evt:test'): "typed \"Accept the test of Water?\": as P1's",
 }
 MAPS = f'{R}/assets_dev/worlds/xeen/maps'
 ASK = re.compile(r'AskChoiceWithAnswerSteps\(\s*eventId\s*,\s*\d+\s*,\s*(.*?),\s*\{(\{\s*Answer\s*=.*?\})\s*\}\s*\)',
                  re.DOTALL)
 ANSWER = re.compile(r'\{\s*Answer\s*=\s*"([^"]*)"\s*,\s*Step\s*=\s*(\d+)\s*\}')
+# F82 (2026-11-27, D5 p1/p3 "make it clickable"): a typed question (evt.AskQuestion) whose answers are only "Yes"/"Y"
+# is a Yes/No too, and a worse one: the player types the answer (the D5 shrine's prayer, the Giant's lair)
+TYPED = re.compile(r'evt\.AskQuestion\(\s*(?:eventId|\d+)\s*,\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*("(?:[^"\\]|\\.)*")'
+                   r'\s*,\s*\{([^}]*)\}\s*\)')
 # A cost or a way out: gold, gems or an item taken, damage, a move to another map (D-72: a travel is a real choice)
 COST = re.compile(r'MoveToMap|SubtractValue|evt\.Subtract|DamagePlayer|evt\.Damage|RemoveItem|evt\.ForPlayer.*Subtract')
 STATUS = re.compile(r'evt\.StatusText\((?:[^()]|\([^()]*\))*\)')
@@ -175,6 +189,18 @@ def check_outdoor(key, lua_root):
             prompt = ask.group(1).strip()
             severity = 'kept' if kept else 'open' if pending else 'error'
             findings.append(('ask.free', severity, f"{eid} (event {m.group(2)}) asks {prompt} for free: "
+                             + (f"kept: {kept}" if kept else f"open: {pending}" if pending
+                                else "No changes nothing, the click should do it (D-144)")))
+            break
+        for ask in TYPED.finditer(body):
+            answers = {a.strip().strip('"').lower() for a in ask.group(2).split(',') if a.strip()}
+            if not answers or not answers <= {'yes', 'y'} or COST.search(body):
+                continue
+            kept = next((why for (k, pat), why in OUTDOOR_KEEP.items() if k == key and fnmatch.fnmatch(eid, pat)), None)
+            pending = next((why for (k, pat), why in OUTDOOR_OPEN.items()
+                            if k == key and fnmatch.fnmatch(eid, pat)), None)
+            severity = 'kept' if kept else 'open' if pending else 'error'
+            findings.append(('ask.free', severity, f"{eid} (event {m.group(2)}) asks {ask.group(1)} for free, typed: "
                              + (f"kept: {kept}" if kept else f"open: {pending}" if pending
                                 else "No changes nothing, the click should do it (D-144)")))
             break

@@ -319,6 +319,16 @@ TREES = [
     ('building:sprite_houses', 2, (29.0, 94.5), 360, 960, 700, 'tree10'),
 ]
 FOOT_H = 320
+# F79 (D2 p3 "an invisible wall", 2026-11-27): a root's top falls from its height at the trunk to ROOT_FRONT under the
+# floor (the studio's buttress `front`), ROOT_SLOPE over its depth (about 32 degrees, normal z 0.85): a root running
+# into the ground, walked over. The studio's old top fell by the depth (45 degrees, normal z 0.7071, under the game's
+# 0.70767): a slide face the party stuck on beside the great tree (town_fit_check houses.buttress_step).
+ROOT_SLOPE = 0.62
+ROOT_FRONT = -32
+
+def root_buttresses(width, depth, walls):
+    return {'count': 1, 'width': width, 'depth': depth, 'height': int(round(depth * ROOT_SLOPE / 8.0)) * 8 + ROOT_FRONT,
+            'front': ROOT_FRONT, 'walls': walls}
 # the treehouse services' boards (D-92: every service house hangs one; house_signs.py)
 TREE_SIGNS = {'building:sprite_guild_light': 'sglight', 'building:sprite_potions': 'sgalch'}
 
@@ -341,8 +351,7 @@ def trunk_parts(r, h, deck_bottom, deck_r, railing=True, foot_h=FOOT_H, sides=12
             'roof': 'flat', 'windows': 'none', 'door_height': 256,
             'textures': {'wall': BARK, 'door': DOOR, 'roof': BARK, 'trim': BARK, 'window': BARK}}
     if roots:
-        foot['buttresses'] = {'count': 1, 'width': 112, 'depth': int(r * 0.5), 'height': foot_h - 32,
-                              'walls': [k for k in range(2, sides - 1)]}
+        foot['buttresses'] = root_buttresses(112, int(r * 0.5), [k for k in range(2, sides - 1)])
     trunk = {'id': 'trunk', 'shape': 'round', 'at': None, 'radius': r, 'sides': sides, 'bottom': foot_h,
              'wall_height': h, 'taper': 0.72, 'roof': 'flat', 'windows': 'none',
              'textures': {'wall': BARK, 'roof': BARK, 'trim': BARK, 'window': BARK}}
@@ -452,6 +461,8 @@ WEST_FORT = (72.0, 33.6)
 EAST_FORT = (87.0, 44.6)
 DD13_WEST = (72.0, 36.1)            # the west fort's gate, looking south to the road
 DD13_EAST = (87.0, 42.1)            # the east fort's gate, looking north to the road
+GATE_W = 320                        # DD-13's fort gates: the doorway's opening
+GATE_FRAME = 80                     # the studio doorway's frame and jambs each side of it (built: 240 half-width)
 # texture fit (the user, 2026-11-20): the Southern Tower in Castle Ironfist's seamless ashlar hcwall, not the one-storey
 # skull-frieze panel hkm3b that tiled up it in bands, nor the castle kit's brown rubble ch1b1 in its window bays; no
 # windows (a round part's window bay is two 256-high faces 145 wide: the arrow slit xkarrow, 128 x 256, tiled in it);
@@ -741,7 +752,10 @@ def build():
         'cliffs': [
             {'line': [[0, RIM_Y], [128, RIM_Y]], 'drop': 940, 'down': 'right',
              'notes': 'The world rim, south (D-23: y 104); the Glimmerbrook falls over it at x 58 (Sprite Falls).'},
-            {'line': [[74, 48], [73, 55], [74, 61]], 'drop': 500, 'down': 'right',
+            # F79 (2026-11-27, tools/xeen/check_cliff_feet.py cliffs.trench): the face as far as the land function
+            # falls (about 300-480 from y 48 to 53; south of it the spur's side falls 100-250), its drop that fall (the
+            # studio dug the foot node of a face falling less than three quarters of its drop: a one-node gouge)
+            {'line': [[74, 48], [73, 53]], 'drop': 384, 'down': 'right',
              'notes': "The spur's west face over the Whispering Glades."},
             {'line': [[31, 30], [37, 30]], 'drop': 300, 'down': 'right',
              'notes': "The rock face with the mines' adit."},
@@ -1046,8 +1060,7 @@ def build():
     gx, gy = GREAT_C
     great_parts = trunk_parts(GREAT_R, GREAT_H, 0, 0, foot_h=GREAT_FOOT, sides=16)
     great_parts[0]['door_height'] = 352
-    great_parts[0]['buttresses'] = {'count': 1, 'width': 192, 'depth': 360, 'height': GREAT_FOOT - 32,
-                                    'walls': [k for k in range(2, 15)]}
+    great_parts[0]['buttresses'] = root_buttresses(192, 360, [k for k in range(2, 15)])
     great_parts[1]['taper'] = 0.72
     fp = 4
     for p in great_parts:
@@ -1212,14 +1225,19 @@ def build():
     for side, (fx_, fy_), gate, gate_turn in (('west', WEST_FORT, DD13_WEST, 0), ('east', EAST_FORT, DD13_EAST, 180)):
         x0, y0, x1, y1 = fx_ - 2.4, fy_ - 2.4, fx_ + 2.4, fy_ + 2.4
         gy_ = y1 if gate_turn == 0 else y0
+        # D-205 (2026-11-27, D2 p5): the line ends meet the gate's frame, 16 inside it (they stopped at fx +- 0.55,
+        # 282 from the middle, outside the built doorway's 240: a slit of about 40 each side, both forts)
+        ge = (GATE_W / 2 + GATE_FRAME - 16) / 512
         if gate_turn == 0:
-            line = [[fx_ + 0.55, gy_], [x1, gy_], [x1, y0], [x0, y0], [x0, gy_], [fx_ - 0.55, gy_]]
+            line = [[fx_ + ge, gy_], [x1, gy_], [x1, y0], [x0, y0], [x0, gy_], [fx_ - ge, gy_]]
             house_at = [fx_ - 1.6, y0 + 0.35]
         else:
-            line = [[fx_ - 0.55, gy_], [x0, gy_], [x0, y1], [x1, y1], [x1, gy_], [fx_ + 0.55, gy_]]
+            line = [[fx_ - ge, gy_], [x0, gy_], [x0, y1], [x1, y1], [x1, gy_], [fx_ + ge, gy_]]
             house_at = [fx_ - 1.6, y1 - 1.95]
         intact = ['thing:%s_palisade' % side, 'thing:%s_blockhouse' % side]
-        S({'id': intact[0], 'kind': 'wall', 'line': line, 'height': 416, 'thickness': 64, 'battlements': True,
+        # D-205: 400 high (was 416), so the line's end inside the gate's frame tops out 16 under the frame's top (at
+        # 416 both tops lay in one plane where they meet: faces.coplanar)
+        S({'id': intact[0], 'kind': 'wall', 'line': line, 'height': 400, 'thickness': 64, 'battlements': True,
            'textures': {'wall': DECK, 'top': DECK}, 'title': 'Log palisade',
            'notes': "Graalg's %s fort: hides when q-d11.%s_burned is set (D-23)." % (side, side)})
         S({'id': intact[1], 'kind': 'building', 'at': house_at, 'size': [3.2, 1.6], 'kit': 'timber', 'door': 'none',
@@ -1246,7 +1264,7 @@ def build():
            # D-189 (2026-11-26): a built gate shows a door picture, not a black 7solid01 face (read as a texture
            # missing): a barred pair of the house kit's plank wing xvdoorw, the second leaf mirrored, each fitted
            # whole to its 160 x 384 leaf, 128 behind the frame
-           'turn': gate_turn, 'floor': 2000 if side == 'west' else 2150, 'height': 384, 'width': 320, 'depth': 128,
+           'turn': gate_turn, 'floor': 2000 if side == 'west' else 2150, 'height': 384, 'width': GATE_W, 'depth': 128,
            'leaves': 2, 'textures': {'door': {'texture': 'xvdoorw', 'fit': True, 'size': [128, 256]}, 'wall': DECK},
            'title': "Graalg's %s fort" % side,
            **dungeon_way('dd13', 'Ogre fort', 'Ogre fort',
@@ -1338,14 +1356,15 @@ def build():
         a.update(kw)
         actors.append(a)
     # Graalg's 22 pass ogres, hostile at load (D-23): the fort yards and two road groups
-    wy = WEST_FORT[1] + 1.0
-    place(ROW['ogre'], (WEST_FORT[0], wy), 5, 1.0, G_WEST)
-    place(ROW['ogre_brute'], (WEST_FORT[0] - 1.2, wy + 0.2), 2, 0.5, G_WEST)
-    place(ROW['ogre_chief'], (WEST_FORT[0] + 1.2, wy + 0.2), 1, 0, G_WEST)
-    ey = EAST_FORT[1] - 1.0
-    place(ROW['ogre'], (EAST_FORT[0], ey), 5, 1.0, G_EAST)
-    place(ROW['ogre_brute'], (EAST_FORT[0] - 1.2, ey - 0.2), 2, 0.5, G_EAST)
-    place(ROW['ogre_chief'], (EAST_FORT[0] + 1.2, ey - 0.2), 1, 0, G_EAST)
+    # D-205 (2026-11-27, D2 p5): the fort groups stand on the aprons outside their gates (they stood in the closed
+    # yards, reachable only through the palisade's slits), between the gate and the caravan road, 900-1,700 from the
+    # gate's arrival (entrance:dd13_west (72, 37), dd13_east (87, 41)); rows, counts and groups as before (D-136)
+    place(ROW['ogre'], (69.6, 37.5), 5, 0.8, G_WEST)
+    place(ROW['ogre_brute'], (69.7, 38.5), 2, 0.5, G_WEST)
+    place(ROW['ogre_chief'], (70.4, 38.6), 1, 0, G_WEST)
+    place(ROW['ogre'], (84.6, 40.9), 5, 0.8, G_EAST)
+    place(ROW['ogre_brute'], (84.4, 40.0), 2, 0.5, G_EAST)
+    place(ROW['ogre_chief'], (85.3, 40.1), 1, 0, G_EAST)
     # D-142 (2026-11-25, F64): the road groups 4,096 from DD-13's gate exits (were 3,119 and 3,132), 3 cells down
     # the road on each side (from (65.5, 40.0) and (93.5, 40.6))
     place(ROW['ogre'], (62.5, 42.5), 2, 0.6, G_ROAD_W)

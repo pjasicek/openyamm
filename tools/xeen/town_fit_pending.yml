@@ -11,3 +11,10 @@
 # stone rings and models, `decorations.slope` is new, and `props.in_wall` measures barrels and crates by their model's
 # width. Sites on maps not rebuilt in that round; common/level_pads.py `auto` (run by wild.apply) pads or sinks most
 # of them at their map's next rebuild (D3's crags and D6's cinder vent need a look: obelisk rocks on a crest).
+# 2026-11-27 (F80, D6 p5 "tower is floating", agent xeen-fb6-outdoor-d56): `houses.foot_gap`, a building's walls ending
+# over the land under them, found when the rule was added; each needs a `foundation` in its generator (to the lowest
+# land round its foot) at its map's next rebuild. D6's Alamar towers are fixed in that round.
+# 2026-11-27 (F79/F80, D3 p4-p6, agent xeen-fb6-outdoor-d3): `walls.ramp` / `walls.trench`, the ground climbing to (or
+# dug at) a wall's foot within a cell of level street inside a town, found when the rule was added: each needs the
+# terrace's step put behind its wall (D3's quarter: land.py QUARTER_TOP, places.py quarter_walk_*) at its map's next
+# rebuild.

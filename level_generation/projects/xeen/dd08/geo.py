@@ -251,6 +251,14 @@ def strip_n(box, depth):
     return [[x0, y1 - depth], [x1, y1 - depth], [x1, y1], [x0, y1]]
 
 
+def inset_x(outline_, d):
+    """An outline drawn d in from its west and east ends: a wall stair's head 2 off its walls, as its flight (F83: a
+    head flush with the wall put its slab's side in the wall's plane, back to back with it)."""
+    x0 = min(p[0] for p in outline_)
+    x1 = max(p[0] for p in outline_)
+    return [[p[0] + d if p[0] == x0 else p[0] - d if p[0] == x1 else p[0], p[1]] for p in outline_]
+
+
 def head(pid, outline_, floor, top, surface, top_surface, notes):
     return {'id': pid, 'rise': 32, 'base': top - floor - 32, 'outline': outline_, 'surface': dict(surface),
             'top_surface': dict(top_surface), 'bottom_surface': dict(surface), 'notes': notes}
@@ -281,8 +289,15 @@ def panel(pid, length, bottom, height, surface, notes=None, offset=None):
     return d
 
 
+# The wall stairs fill their rooms' width, 2 off each wall (F83, DD-08 p1 2026-11-27: 256 wide in a 384 room left a
+# slot of 64 beside each flight that led the party in along the stair's side, under its head)
+WALL_STAIR_W = 380
+
+
+# F83 (2026-11-27, check_stairs stairs.tunnel): the four stairs are solid down to the floor (no `open_below`: with
+# their cheeks on the floor the space under the steps was a closed tunnel open only under the head).
 def flight(x, y0, y1, to_height, width=FLIGHT_W, notes=None):
-    return {'from': [x, y0], 'to': [x, y1], 'to_height': to_height, 'width': width, 'steps': 14, 'open_below': 32,
+    return {'from': [x, y0], 'to': [x, y1], 'to_height': to_height, 'width': width, 'steps': 14,
             'sides': {'height': 48, 'thickness': 16, 'surface': dict(STONE)}, 'notes': notes}
 
 
@@ -348,13 +363,13 @@ EXTRA = {
                                  "The Stair of Silence's head (1344) across the core's north end: the chapter hall's doors west, the Hall of Thrones' arch east.")],
               'flights': [flight(0, 128, 768, L4, notes="The Stair of Silence: fourteen steps up the middle of the core to the sanctum.")],
               'notes': "The core again, above the great stair's vault: arcades west and east onto the drill hall, the upper flight to L4."},
-    'wstair': {'platforms': [head('platform:wstair_head', strip_n(R['wstair'][1], 512), L2, L3, STONE, COBBLE,
+    'wstair': {'platforms': [head('platform:wstair_head', inset_x(strip_n(R['wstair'][1], 512), 2), L2, L3, STONE, COBBLE,
                                   "The west wall stair's head (896): the drill hall east, the west study north.")],
-               'flights': [flight(-1984, 128, 768, L3, width=256, notes="Fourteen steps in the west wall's thickness, rising north.")],
+               'flights': [flight(-1984, 128, 768, L3, width=WALL_STAIR_W, notes="Fourteen steps in the west wall's thickness, rising north.")],
                'notes': "The stair in the west wall's thickness from L2 to L3; the third book on its landing."},
-    'estair': {'platforms': [head('platform:estair_head', strip_n(R['estair'][1], 512), L2, L3, STONE, COBBLE,
+    'estair': {'platforms': [head('platform:estair_head', inset_x(strip_n(R['estair'][1], 512), 2), L2, L3, STONE, COBBLE,
                                   "The east wall stair's head (896): the drill hall west, the east study north, the seventh book by the slit.")],
-               'flights': [flight(1984, 128, 768, L3, width=256, notes="Fourteen steps in the east wall's thickness, rising north.")],
+               'flights': [flight(1984, 128, 768, L3, width=WALL_STAIR_W, notes="Fourteen steps in the east wall's thickness, rising north.")],
                'notes': "The east twin from L2 to L3; the fourth book on its landing, the seventh on its head."},
     'refectory': {'platforms': [plat(None, (2368, -128), (512, 128), 80, PLANK, PLANK, "A long table."),
                                 plat(None, (2368, 832), (512, 128), 80, PLANK, PLANK, "A long table."),

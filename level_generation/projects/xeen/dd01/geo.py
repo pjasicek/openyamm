@@ -268,6 +268,8 @@ def ladder_wall(wall, pid):
                                       'notes': "An iron ladder up the shaft to the street grate."}]}
 
 
+GATE_Y = 1664                                 # the sluice gate's middle across the channel (dress.py)
+POST_OFF = 2                                  # the gate's posts stand this clear of the channel's sides (the build cuts them apart)
 SLUICE_CH = {'id': 'level:sluice_channel', 'outline': [[-1856, 640], [-1600, 640], [-1600, 1792], [-1856, 1792]],
              'floor': -96, 'edge': BLOCK, 'surface': dict(SEWAGE),
              'notes': "The town's sluice channel: water from the streets runs through the gate down to the drains."}
@@ -330,6 +332,11 @@ EXTRA = {
     },
     'sluice': {
         'levels': [SLUICE_CH],
+        # F81 (DD-01 p3 "there is a door floating", 2026-11-27): the gate stood alone in the channel, 64 over the floor
+        # with nothing at its ends; two block-stone posts from floor to ceiling now hold it, one each side of the
+        # channel, their faces in line with the channel's sides (the gate runs 4 inside them)
+        'pillars': [{'at': [SLUICE_CH['outline'][0][0] - 16 - POST_OFF, GATE_Y], 'size': [32, 64], 'surface': dict(BLOCK)},
+                    {'at': [SLUICE_CH['outline'][1][0] + 16 + POST_OFF, GATE_Y], 'size': [32, 64], 'surface': dict(BLOCK)}],
         'notes': "The town's sluice house: the channel from the streets comes in under its north wall through a gate the gremlins wedged half open with the mill's gears; the lever on the north wall.",
     },
     'felix': {

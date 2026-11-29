@@ -116,8 +116,11 @@ ROOMS = [
      'theme': 'theme:burrow', 'ambient': 14,
      'notes': "Just inside the tiny door: a low earthen passage 320 wide and 240 high (the party stoops, by the look "
               "of it; 240 clears its 192), opening into the burrow after 640."},
+    # F83 (2026-11-27): the burrow's north wall above its opening lay on the hall of pranks' south wall (y 2304) with
+    # no thickness between, two rooms' walls back to back; the burrow now ends at 2272, the opening a 32 arch
+    # (tools/xeen/check_faces.py faces.back_to_back).
     {'id': 'room:burrow', 'name': 'The burrow',
-     'outline': [F(-192, 640), F(192, 640), F(192, 1088), F(448, 1344), F(448, 2048), F(192, 2304), F(-192, 2304),
+     'outline': [F(-192, 640), F(192, 640), F(192, 1088), F(448, 1344), F(448, 2048), F(192, 2272), F(-192, 2272),
                  F(-192, 1984), F(64, 1728), F(64, 1472), F(-192, 1216)],
      'floor': 0, 'rough': {'step': 192, 'depth': 32}, 'ceiling': 416,
      'ceiling_points': [F(256, 1700, 480), F(0, 1000, 448)],

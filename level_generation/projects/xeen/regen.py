@@ -25,6 +25,7 @@ import tempfile
 HERE = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, os.path.join(HERE, 'common'))
 import campfires  # noqa: E402
+import heaps  # noqa: E402
 REPO = os.path.realpath(os.path.join(HERE, '../../..'))
 OYMAP = os.path.join(REPO, 'openyamm-studio/build-xeen/oymap')
 HEAVY = os.path.join(REPO, 'tools/heavy.sh')
@@ -50,7 +51,9 @@ MAPS['x1'] = ([['gen.py', 'devdocs/xeen/briefs/x1/L4']], L4, [])
 MAPS['x3'] = ([['gen_l1.py'], ['gen.py']], ALL, [])
 MAPS['xd06'] = ([['gen.py'], ['gen_plan.py']], L4, ['L1', 'L2', 'L3'])
 MAPS['xd09'] = (GEN, ALL, ['L1', 'L2', 'L3'])
-MAPS['xd12'] = ([['emit.py', 'L4']], L4, [])
+# XD-12: L3's rooms come from the same shell as L4's (shell.py): writing both keeps L3's outlines in line with L4's
+# (F83 follow-up 2026-11-27: L3 still had roof_e's old outline after the notch moved it off the sky stair).
+MAPS['xd12'] = ([['emit.py', 'L3'], ['emit.py', 'L4']], ['L3', 'L4'], [])
 MAPS['xd17'] = (GEN, UPPER, [])
 MAPS['xd21'] = ([['gen.py'], ['plan.py']], L4, ['L1', 'L2', 'L3'])
 MAPS['xd27'] = ([['make_l3.py'], ['gen.py', '--l3'], ['gen.py']], ['L3', 'L4'], [])
@@ -91,6 +94,8 @@ def regen(m, build):
         ok &= run([HEAVY, '8', sys.executable, os.path.join(HERE, m, step[0])] + step[1:])
     if m in campfires.CAMPFIRES:   # D-104: the open dungeon fires' food-and-ring event (common/campfires.py)
         ok &= run([sys.executable, os.path.join(HERE, 'common', 'campfires.py'), 'apply', m])
+    if m in heaps.HEAPS:   # D-206: the titled junk heaps' one find (common/heaps.py)
+        ok &= run([sys.executable, os.path.join(HERE, 'common', 'heaps.py'), 'apply', m])
     for step in TESTS.get(m, []):
         ok &= run([HEAVY, '8', sys.executable, os.path.join(HERE, m, step[0])] + step[1:])
     if m in ('p5', 'x8', 'x9', 'd7'):   # their L3 (and D7's L2) take the L4 / L1 atmosphere as it is

@@ -16,6 +16,8 @@ Errors:
   map standing in front of it, looking the same way, within 64 over at least half of it (a rough wall's joints stand
   up to 48 into the room in front of an object hung on the plan's wall line), so nothing reaches it with a click.
   `tools/xeen/cave_shape.py` (`flat_behind_panels`) keeps a rough wall flat behind such objects.
+- `exits.split` (on the built map, 2026-11-27, FD-02's breast leaves): two black faces of one way out (exits with the
+  same `to`) in one plane and over one height, 0.5 to 64 apart: a strip of wall between two dark slabs, not a doorway.
 SPECIAL lists the exits kept on purpose (ladders, grates, water, sky and cloud ways, a throne): one line of reason
 each; add a line there, never a texture to the rule. Exit 1 on an error.
 """
@@ -186,6 +188,40 @@ def check_hidden(key, assets):
         if e['hidden']:
             errors.append(f'error {kind_of[source]}.hidden: {key} {source} (faces {e["faces"]}, event {e["event"]}) '
                           f'lies behind {sorted(e["by"])}, {e["near"]:.0f} in front of it: no click reaches it')
+    errors += split_leaves(key, objects, result, faces, vertices)
+    return errors
+
+
+SPLIT_GAP = 64.0
+
+
+def split_leaves(key, objects, result, faces, vertices):
+    """exits.split (FD-02's breast leaves, 2026-11-27): two exit faces of one way out (exits with the same `to`) in one
+    plane and over one height, standing 0.5 to SPLIT_GAP apart. The wall between them shows as a strip, and the two
+    black faces read as two dark slabs, not as one doorway (every other two-leaf exit meets in the middle)."""
+    to_of = {o['id']: o.get('to') for o in objects.get('exits') or [] if 'id' in o}
+    leaves = []
+    for source, e in result.items():
+        if source not in to_of:
+            continue
+        for i in e['faces']:
+            if faces[i]['texture'].lower() != BLACK:
+                continue
+            poly = vertices[faces[i]['vertices']]
+            normal = np.array(faces[i]['plane_normal'], float) / 65536
+            leaves.append((source, i, normal, float(np.dot(normal, poly[0])), poly.min(0), poly.max(0)))
+    errors = []
+    for n, (sa, ia, na, da, loa, hia) in enumerate(leaves):
+        for sb, ib, nb, db, lob, hib in leaves[n + 1:]:
+            if sa == sb or to_of[sa] != to_of[sb] or float(np.dot(na, nb)) < 0.999 or abs(da - db) > 1:
+                continue
+            if abs(loa[2] - lob[2]) > 1 or abs(hia[2] - hib[2]) > 1:
+                continue
+            axis = 0 if abs(na[0]) < 0.5 else 1
+            gap = max(loa[axis], lob[axis]) - min(hia[axis], hib[axis])
+            if 0.5 < gap <= SPLIT_GAP:
+                errors.append(f'error exits.split: {key} {sa} and {sb} (faces {ia}, {ib}), one way out, stand '
+                              f'{gap:.0f} apart: the wall between shows; let the leaves meet')
     return errors
 
 

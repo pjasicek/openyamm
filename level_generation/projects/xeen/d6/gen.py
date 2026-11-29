@@ -371,14 +371,15 @@ def add_plot(space, bid, index, at, facing, fp, grade, kind):
         plot['index'] = index
     Wp, Hp = K.plot_extent(facing, fp)
     if kind == 'hall':
-        # two storeys of t09 ashlar under slate, a band at the floor beam, the carved double door as two leaves
+        # two storeys of t09 ashlar under slate, a band at the floor beam; D-203 (2026-11-27): the town door, one
+        # leaf of the tower kit's single door 128 x 256 (common/classic_kit.py; was a round-headed pair 288 high)
         plot['parts'] = [{'id': 'body', 'at': [64, 64], 'size': [Wp - 128, Hp - 128], 'wall_height': 544,
-                          'band': 32, 'roof': 'hip', 'roof_pitch': 40, 'eaves': 48, 'door_height': 288,
+                          'band': 32, 'roof': 'hip', 'roof_pitch': 40, 'eaves': 48,
                           'textures': {'band': 't09b11b'}}]
         if SIGNS.get(bid):
             plot['parts'][0]['signs'] = [{'wall': facing, 'bay': 0, 'texture': SIGNS[bid], 'hang': True,
                                           'size': K.sign_size(SIGNS[bid]), 'out': 48, 'bottom': 192}]
-        plot['door'] = {'part': 'body', 'wall': facing, 'leaves': 2, 'arch': 'round'}
+        plot['door'] = {'part': 'body', 'wall': facing, 'leaves': 2}
     elif kind == 'tomb':
         # a mausoleum of Zokarr's Tomb stone: a flat-roofed block with a stepped top, its iron door once
         plot['parts'] = [{'id': 'body', 'at': [96, 96], 'size': [Wp - 192, Hp - 192], 'wall_height': 384,
@@ -623,8 +624,10 @@ def build():
         'cliffs': [
             {'line': [[128, RIM_N], [RIM_W, RIM_N], [RIM_W, 128]], 'drop': 1600, 'down': 'right',
              'notes': "The world rim, north then west; the lava falls over it at (44, 24) and (24, 51)."},
-            {'line': [[79, 107], [84, 106], [89, 107]], 'drop': 1300, 'down': 'right',
-             'notes': "The Sardaj cliff: the peaks' south face down to D1's spring pool at the border."},
+            # F79 (2026-11-27, tools/xeen/check_cliff_feet.py cliffs.trench): the Sardaj cliff (79, 107)-(89, 107),
+            # drop 1300, is gone: the land function already falls from the peaks (3,300 at y 102) to the pool's bank
+            # (1,000 at y 106), so the studio set only the row at its foot 1300 under the top, down to 0: a slot one
+            # node wide along the border with D1
             {'line': [[43, 56], [39, 50], [40, 43], [45, 38], [51, 36], [56, 38], [60, 43], [61, 50], [59, 56]],
              'drop': 600, 'down': 'left', 'notes': "Alamar's mesa: its cliffs into the moat."},
         ],
@@ -860,6 +863,9 @@ def build():
          'effects': [{'lua': 'evt.SetMapVar("AmbientSound%d", 2)' % HUM_KEY}],
          'else_effects': [{'lua': 'evt.SetMapVar("AmbientSound%d", 1)' % HUM_KEY}],
          'notes': "AU: sound:alamar_hum off after m33.done (its map variable AmbientSound<key>, D1's pattern)."},
+        {'id': 'evt:archers_burned', 'trigger': 'load', 'condition': {'qbit': 'archers_burned'},
+         'lua': ARCHER_TENTS_HIDE,
+         'notes': "F82 (2026-11-27): the archers' camp burned (d6.archers_camp, 116200): its three tents stay gone."},
         {'id': 'evt:crust', 'trigger': 'load', 'condition': {'qbit': 'lava_cooled'},
          'effects': [{'show': 'thing:pod_crust'}],
          'notes': "set:pod_lava (D-49 Q4): the crust over the lava round the hatch on lava_cooled (111564)."},
@@ -876,7 +882,11 @@ def build():
         scatter.append(e)
     WASTE = [[25, 25], [64, 25], [64, 31], [60, 34], [51, 31], [42, 34], [35, 40], [34, 50], [39, 58], [35, 62],
              [25, 62]]
-    CINDER = [[25, 63], [36, 63], [40, 59], [46, 63], [52, 66], [56, 74], [59, 80], [55, 88], [44, 89], [25, 89]]
+    # F82 (D6 p2 "make it clickable", 2026-11-27, tools/xeen/check_click_clear.py): the archers' camp (its terrace,
+    # x 31-38, y 84-88.5) is cut out of the cinder plains' scatter: a scattered rock stood 83 from the camp's fire,
+    # between the fire and the tents, and took the crosshair ("rock") from the fire's food and ring (D-104)
+    CINDER = [[25, 63], [36, 63], [40, 59], [46, 63], [52, 66], [56, 74], [59, 80], [55, 88], [44, 89], [38.5, 89],
+              [38.5, 83.5], [30.5, 83.5], [30.5, 89], [25, 89]]
     FIELD = [[65, 25], [108, 25], [108, 55], [100, 57], [88, 57], [80, 55], [70, 52], [66, 50], [66, 42], [61, 34],
              [65, 31]]
     PEAKS = [[25, 90], [58, 90], [60, 92], [60, 108], [25, 108]]
@@ -1317,6 +1327,10 @@ def necropolis(S):
 # ---------------------------------------------------------------------------------------------------------------
 # The wilds: the pass, the archers, the mines, the field, the waste
 # ---------------------------------------------------------------------------------------------------------------
+ARCHER_TENTS = (((32.0, 84.6), 's'), ((36.6, 84.4), 's'), ((32.4, 87.0), 'e'))
+ARCHER_TENTS_HIDE = ' '.join('HideThing("thing:archer_tent_%d")' % (i + 1) for i in range(len(ARCHER_TENTS)))
+
+
 def tent(tid, at, facing, floor, title, hide=False):
     w, r = ('tentwal1', 'tentrf1')     # plain grey canvas (xohide is a picture meant once)
     return {'id': tid, 'kind': 'building', 'at': list(at), 'size': [1.4, 1.4], 'kit': 'grey', 'door': 'none',
@@ -1357,15 +1371,15 @@ def wilds(S):
     S(lamp('thing:lamp_islet', (66.0, 63.0), 'd6_islet'))
     S(lamp('thing:lamp_crag', (88.0, 101.0), 'd6_crag'))
     # the archers' camp: tents, a fire, the strongbox and the burn question on its spot (D-49 change 5)
-    for i, (at, f) in enumerate((((32.0, 84.6), 's'), ((36.6, 84.4), 's'), ((32.4, 87.0), 'e'))):
+    for i, (at, f) in enumerate(ARCHER_TENTS):
         S(tent('thing:archer_tent_%d' % (i + 1), at, f, 1952, "A barbarian's tent", hide=True))
     S(deco('thing:archer_fire', 'cmpfyr00', (34.6, 86.2), title='A camp fire'))
     S({'id': 'thing:archers_chest', 'kind': 'chest', 'at': list(ARCHER_CHEST), 'title': "The archers' strongbox",
        'chest': {'level': 5, 'random_items': 3}})
-    burn = ('if continueStep == 2 then %s return end if continueStep ~= nil then return end '
-            'if Xeen.isSet("d6.archers_burned") then %s return end '
-            'evt.AskQuestion(eventId, 1, 0, 2, "You have discovered a barbarian camp. Destroy? (Yes/No)", '
-            '{"Yes", "Y"})' % (hcall('d6.archers_camp'), hcall('d6.archers_camp')))
+    # F82 (D5 p1/p3, D6, 2026-11-27; D-144): a free Yes/No is a click, its line on the status line: the burn was a
+    # typed "Destroy? (Yes/No)" (evt.AskQuestion, which check_wiring_rules ask.free did not read); the tents go with
+    # the burn and stay gone on every load (evt:archers_burned, D-152: what the after-line says is what is drawn)
+    burn = '%s %s' % (hcall('d6.archers_camp'), ARCHER_TENTS_HIDE)
     S(deco('thing:archers_standard', '7dec20', (ARCHER_CHEST[0] + 0.5, ARCHER_CHEST[1] - 0.2),
            title="The archers' standard", effects=[{'lua': burn}]))
     # the mines: DD-10C's adit (an open timbered mouth, no leaves), two boarded mouths, the prospector
@@ -1389,9 +1403,16 @@ def wilds(S):
                   'windows': 'none'},
                  {'id': 'lintel', 'at': [64, 96], 'size': [640, 64], 'bottom': 384, 'wall_height': 64,
                   'roof': 'flat', 'windows': 'none'}]})
+    MINE_DEPTH = 448
     for i, at in enumerate(((43.5, 97.0), (48.5, 97.0))):  # at the crag's foot (session 14; the crag starts at y 98)
+        # D-203 item 6 (doors.unclassed, 2026-11-27): MM7's braced plank door hhm1d, 128 wide, its picture once (the
+        # planks 7trimda have no door class: every plank deck would count as a door)
+        # xeen-fb7-outdoor (2026-11-27, town_fit_check doorways.proud): the crag's foot rises 896 over two cells here
+        # (2,688 at row 96 to 3,584 at 98), so a frame 128 deep stood with its top 183 over the slope behind it, its
+        # back and top showing (after/d6/01-d6_mine1_close.png); 448 deep it reaches back to row 97.8, where the land
+        # stands over its top: the frame is set into the slope
         S({'id': 'thing:mine_mouth_%d' % (i + 1), 'kind': 'doorway', 'at': list(at), 'turn': 180, 'height': 256,
-           'width': 192, 'depth': 128, 'textures': {'door': '7trimda', 'wall': 'vlcwl1lg'},
+           'width': 128, 'depth': MINE_DEPTH, 'textures': {'door': 'hhm1d', 'wall': 'vlcwl1lg'},
            'title': 'A boarded mine', 'effects': [{'text': 'Boarded up, and nailed twice.'}]})
     S({'id': 'thing:prospector', 'kind': 'chest', 'at': [40.0, 95.6], 'title': "A dead prospector's pack",
        'chest': {'level': 5, 'random_items': 2}})

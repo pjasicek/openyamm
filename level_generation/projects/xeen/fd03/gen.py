@@ -459,7 +459,9 @@ r = room('room:roof_stair', 'The roof stair', ROOF, z, z + 1280, ambient=12,
 r['platforms'] = [{'id': 'platform:roof_head', 'outline': [[128, 1792], [672, 1792], [672, 2048], [128, 2048]],
                    'rise': 768, 'surface': RUBBLE, 'top_surface': FLOOR2,
                    'notes': "The roof stair's head (3,072): entrance:p5_stair on its top step, facing down (west)."}]
-r['flights'] = [{'from': [-600, 1904], 'to': [128, 1904], 'width': 224, 'steps': 24,
+# F83 (2026-11-27): the foot had 104 of floor before the west wall (x -704); it starts at -544 now, 160 before it
+# (tools/xeen/check_stairs.py stairs.foot), the run 672 (treads of 28).
+r['flights'] = [{'from': [-544, 1904], 'to': [128, 1904], 'width': 224, 'steps': 24,
                  'notes': "24 steps of 32 up the outer wall to the head."}]
 r['ceiling_levels'] = [{'outline': [[256, 1824], [544, 1824], [544, 1984], [256, 1984]], 'ceiling': z + 1536,
                         'edge': RUBBLE, 'surface': SKY,
@@ -784,7 +786,10 @@ objects['movers'] = [
     slab('mover:slab2', 2, True, notes="L2's slab (north): raised by the L2 gong (118121)."),
     slab('mover:riser3', 3, False, travel=[0, 0, 320],
          notes="L3's riser: the dais, raised 320 by the first of the twin gongs (118122 or 118123): half height 448."),
-    slab('mover:slab3', 3, False, bottom=-130, travel=[0, 0, 770],
+    # F83 (2026-11-27): sunk 130 its bottom reached 2 below L1's stairwell ceiling (1408) and its north side lay in
+    # that stairwell's inner wall plane (y -1504), faces back to back; now 118 thick from 120 down, its top still 2
+    # under the floor, 8 of solid under it (tools/xeen/check_faces.py faces.back_to_back).
+    slab('mover:slab3', 3, False, bottom=-120, height=118, travel=[0, 0, 770],
          notes="L3's slab: sunk in the floor under the riser; raised to 768 (flush with L4) when both twin gongs are "
                "rung (118122 and 118123)."),
 ]

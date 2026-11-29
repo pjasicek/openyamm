@@ -44,6 +44,18 @@ scenarios=(
     tests/scenarios/xeen/p4_octopods_walks.yml
     tests/scenarios/xeen/dd15_lift_reload.yml
     tests/scenarios/xeen/fd04_rotating_door_reload.yml
+    tests/scenarios/xeen/mirror_states.yml
+    tests/scenarios/xeen/dd25_save_free_in_town.yml
+    tests/scenarios/xeen/dd06_spirit_lash_reach.yml
+    tests/scenarios/xeen/outdoor_hidden_face_not_used.yml
+    tests/scenarios/xeen/d2_great_tree_roots_walk.yml
+    tests/scenarios/xeen/d3_stalls_sell_their_names.yml
+    tests/scenarios/rulesets/maw_save_food_refund.yml
+    tests/scenarios/xeen/fixture_corner_dd12_sconce.yml
+    tests/scenarios/xeen/fixture_corner_xd12_torch.yml
+    tests/scenarios/mm6/fixture_corner_6d06_torch.yml
+    tests/scenarios/mm6/outdoor_actor_tree_oute3.yml
+    tests/scenarios/xeen/outdoor_actor_d2_mushrooms.yml
 )
 while read -r line; do
     [ -n "$line" ] && scenarios+=("tests/scenarios/$line")
@@ -125,6 +137,89 @@ if python3 "$root/level_generation/projects/xeen/common/campfires.py" --check > 
     echo "PASS campfires.py --check"
 else
     echo "FAIL campfires.py --check: $logs/campfires.log"
+    failed=1
+fi
+
+# Searchable junk heaps (D-206): every titled or clicked junk heap gives a find (common/heaps.py HEAPS), with its event
+# in the L4 and in the installed map Lua.
+if python3 "$root/level_generation/projects/xeen/common/heaps.py" --check > "$logs/heaps.log" 2>&1; then
+    echo "PASS heaps.py --check"
+else
+    echo "FAIL heaps.py --check: $logs/heaps.log"
+    failed=1
+fi
+
+# Empty prompts (F82, DD-05 p3): no clicked event calls a spent once hook whose empty line opens a window; and door or
+# mover panels stand in an opening or between posts (F81, DD-01 p3: leaf.free), with check_door_leaves' other rules.
+for check in check_empty_prompts check_door_leaves; do
+    if python3 "$root/tools/xeen/$check.py" > "$logs/$check.log" 2>&1; then
+        echo "PASS $check.py"
+    else
+        echo "FAIL $check.py: $logs/$check.log"
+        failed=1
+    fi
+done
+
+# The fifth pin round's dungeon gates (2026-11-27): faces that flicker indoors may not grow on any map (F83, D-171:
+# a ceiling per map in check_faces_indoor.yml, lowered as maps are rebuilt), statues do not face a wall (F83, DD-12 p3),
+# no glowing floor unless kept with a reason (D-204), no stair squeezed against a wall, walled-off lane beside a stair or
+# closed tunnel under one (F83, DD-21 p1, DD-15 p1: check_stairs.py, a ceiling per map in check_stairs_counts.yml);
+# a figure decoration's text names a figure its model shows (D-201, deco_figures.py); every exit wired and drawn as one
+# opening (check_exits.py, exits.split from the follow-up round: FD-02's split black leaves); check_faces' own rules
+# (test_check_faces.py: a solid whose covered faces the studio leaves out (D-213) is closed, a doubled sheet is found).
+for gate in "check_faces.py --indoor --quiet --counts $root/tools/xeen/check_faces_indoor.yml --check" \
+    check_deco_facing.py check_pale_floors.py check_stairs.py deco_figures.py check_exits.py test_check_faces.py; do
+    script="${gate%% *}"
+    # shellcheck disable=SC2086
+    if python3 "$root/tools/xeen/$script" ${gate#"$script"} > "$logs/${script%.py}.log" 2>&1; then
+        echo "PASS $script"
+    else
+        echo "FAIL $script: $logs/${script%.py}.log"
+        failed=1
+    fi
+done
+
+# The fifth pin round's outdoor gates (2026-11-27, xeen-fb6-outdoor2), on every outdoor map (D1-D6, X1-X7): the door
+# rules (D-180, D-189, D-203: one town door, wings the right way, every door picture classed; D-205: no gap beside a
+# doorway; findings kept with a reason in door_check.py DOOR_KEPT), the town fit rules (roots walkable, walls to the
+# land, no ramp or trench at a wall's foot, no tree in a building or leafy tree on snow, ...), no flickering or open
+# shell face (check_faces.py, shell.rim_gap included; kept lines in check_faces.yml), no wall slot (wall_check.py), no
+# cliff foot dug into a trench (F79), no clicked decoration crowded by another (F82), no typed Yes/No for a free
+# choice (check_wiring_rules.py, every project). The follow-up round (2026-11-27): every spawn reachable within the
+# map's bounds (check_reach.py), no wall foot standing over the land (wall_check.py --foot-gap, xeen-fb7-studio).
+outdoor="xeen_d1 xeen_d2 xeen_d3 xeen_d4 xeen_d5 xeen_d6 xeen_x1 xeen_x2 xeen_x3 xeen_x4 xeen_x5 xeen_x6 xeen_x7"
+for gate in "door_check.py $outdoor" "town_fit_check.py $outdoor" "check_faces.py --maps ${outdoor// /,} --check --quiet" \
+    "wall_check.py $outdoor" check_cliff_feet.py check_click_clear.py check_wiring_rules.py "check_reach.py $outdoor" \
+    "wall_check.py --foot-gap $outdoor" "empty_zones.py --check"; do
+    script="${gate%% *}"
+    flag="${gate#"$script" }"
+    flag="${flag%% *}"
+    name="${script%.py}"
+    [[ "$flag" == --* ]] && name="${name}_${flag#--}"
+    # shellcheck disable=SC2086
+    if python3 "$root/tools/xeen/$script" ${gate#"$script"} > "$logs/outdoor_$name.log" 2>&1; then
+        echo "PASS outdoor $name"
+    else
+        echo "FAIL outdoor $name: $logs/outdoor_$name.log"
+        failed=1
+    fi
+done
+
+# D-211: no texture fit error on any outdoor map (oymap audit exits 1 on any error, so its `error textures.` lines are
+# read; an exit above 1 is a crash).
+audit_failed=""
+for stem in $outdoor; do
+    rc=0
+    "$root/openyamm-studio/build-xeen/oymap" audit "$root/assets_dev/worlds/xeen/maps/$stem.odm" --world xeen \
+        --assets "$root/assets_dev" > "$logs/outdoor_audit_$stem.log" 2>&1 || rc=$?
+    if [ "$rc" -gt 1 ] || grep -q '^error textures\.' "$logs/outdoor_audit_$stem.log"; then
+        audit_failed="$audit_failed $stem"
+    fi
+done
+if [ -z "$audit_failed" ]; then
+    echo "PASS outdoor oymap_audit_textures"
+else
+    echo "FAIL outdoor oymap_audit_textures:$audit_failed ($logs/outdoor_audit_<map>.log)"
     failed=1
 fi
 

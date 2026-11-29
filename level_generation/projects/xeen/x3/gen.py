@@ -797,7 +797,7 @@ def build():
             # (family_switch 113); the plaster set's framed bay with its round window instead
             'textures': {'wall': 'hwp1bwall', 'window': 'hwp1b1w'}},
            {'id': 'top', 'shape': 'round', 'at': [1024, 1024], 'radius': 512, 'sides': 12, 'bottom': 2176,
-            'wall_height': 768, 'roof': 'cone', 'roof_pitch': 70, 'windows': 'all',
+            'wall_height': 768, 'roof': 'cone', 'roof_pitch': 70, 'windows': 'alternate',
             'textures': {'wall': 'hwp1bwall', 'window': 'hwp1b1w', 'roof': 'hwm2rf'}}],
        'door': {'part': 'base', 'wall': '6', 'leaves': 2},
        'into': {'map': 'xeen_xd11.blv'},

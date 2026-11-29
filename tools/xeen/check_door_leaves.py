@@ -11,6 +11,11 @@
                                draws it only while that room is seen: XD-05's gate leaves vanish when the yard is
                                seen through the firing step's window. A leaf whose swing crosses its doorway is
                                listed in both rooms (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md, "Rooms").
+  leaf.free             error  a door or mover panel (128 or more high, at most 64 thick, 96 or more long) whose two ends (the narrow sides of its long axis)
+                               touch nothing: no jamb, wall, post or other leaf within FREE_TOUCH of either end's
+                               middle. It reads as a door standing in the room (F81, DD-01 p3 "there is a door
+                               floating": the sluice gate stood alone in its channel, 64 over the floor). Set it in an
+                               opening, against a wall, or between posts.
 
 Usage: tools/xeen/check_door_leaves.py [--assets ROOT] [--maps xeen_xd24,...] [--json FILE]   exit 1 on an error.
 Reads `oymap export` of each BLV (cached under output/xeen_fb/door_leaves_cache) and its scene.yml door movers.
@@ -57,6 +62,47 @@ def big_sides(m, face_ids):
     return sides
 
 
+FREE_TOUCH = 12.0    # leaf.free: a face within this of an end's middle holds the end
+
+
+def box_dist(p, lo, hi):
+    return sum(max(lo[k] - p[k], 0.0, p[k] - hi[k]) ** 2 for k in range(3)) ** 0.5
+
+
+def free_leaves(m, doors):
+    """leaf.free: (door id, what) for each tall leaf with both ends free."""
+    V = m['vertices']
+    boxes = []
+    for i, f in enumerate(m['faces']):
+        if f['is_portal']:
+            continue
+        P = [V[v] for v in f['vertices']]
+        boxes.append((i, [min(q[k] for q in P) for k in range(3)], [max(q[k] for q in P) for k in range(3)]))
+    out = []
+    for door in doors:
+        own = set(door['faces'])
+        if not own:
+            continue
+        pts = [V[v] for fi in own for v in m['faces'][fi]['vertices']]
+        lo = [min(q[k] for q in pts) for k in range(3)]
+        hi = [max(q[k] for q in pts) for k in range(3)]
+        thin, wide = sorted((hi[0] - lo[0], hi[1] - lo[1]))
+        if hi[2] - lo[2] < 128 or thin > 64 or wide < 96:   # a leaf or a gate: a panel, not a lift or a block
+            continue
+        ax = 0 if hi[0] - lo[0] >= hi[1] - lo[1] else 1
+        mid = [(lo[k] + hi[k]) / 2 for k in range(3)]
+        held = 0
+        for end, sign in ((lo[ax], -1), (hi[ax], 1)):
+            p = list(mid)
+            p[ax] = end + sign * FREE_TOUCH / 2
+            if any(i not in own and box_dist(p, blo, bhi) <= FREE_TOUCH / 2 for i, blo, bhi in boxes):
+                held += 1
+        if held == 0:
+            out.append((f"door {door['id']}", f"{hi[0] - lo[0]:.0f} x {hi[1] - lo[1]:.0f} x {hi[2] - lo[2]:.0f} at "
+                        f"({mid[0]:.0f}, {mid[1]:.0f}), z {lo[2]:.0f}-{hi[2]:.0f}: neither end touches anything"))
+    return out
+
+
 def check_map(root, stem):
     d = export(root, stem)
     m = d['map']
@@ -68,7 +114,7 @@ def check_map(root, stem):
         if rotation and [round(a) for a in rotation.get('axis', [])] == [0, 0, 1]:
             movers[entry['door_index']] = rotation
     portals = [(i, f) for i, f in enumerate(m['faces']) if f['is_portal']]
-    findings = []
+    findings = [('leaf.free', where, what) for where, what in free_leaves(m, d['doors'])]
     for index, door in enumerate(d['doors']):
         rotation = movers.get(index)
         if rotation is None:

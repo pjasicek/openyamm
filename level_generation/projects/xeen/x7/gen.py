@@ -189,12 +189,21 @@ def dline(x, y, line):
 HULL_CELLS = 2.7
 
 
+# xeen-fb7-outdoor (2026-11-27, check_reach reach.spawn): the party is held inside +-23,106 of the map's middle, and a
+# marker's spawn lands anywhere in its circle (r 1): the whole circle stays inside (45.1 cells from the middle)
+BOUND_CELLS = (23143 - 37) / 512.0
+
+
+def in_bounds(x, y, r=1.0):
+    return max(abs(x - 64), abs(y - 64)) + r <= BOUND_CELLS
+
+
 def spot_ok(x, y, slot, clear, roads):
-    """A marker circle's centre at (x, y) (slot 1-3) on this map's own rules, outside any encounter polygon: walkable
-    (slot 3 anywhere off the lava), off the hull, the keep-clear areas, the door fronts, the arrivals and the roads; the
-    dragons (D-40) far from the cleft, the north track and the caves."""
+    """A marker circle's centre at (x, y) (slot 1-3) on this map's own rules, outside any encounter polygon: inside the
+    map's bounds, walkable (slot 3 anywhere off the lava), off the hull, the keep-clear areas, the door fronts, the
+    arrivals and the roads; the dragons (D-40) far from the cleft, the north track and the caves."""
     p = (x, y)
-    if LD.in_void(x, y) or min(LD.RIM_X - x, y - LD.RIM_Y) < HULL_CELLS or \
+    if not in_bounds(x, y) or LD.in_void(x, y) or min(LD.RIM_X - x, y - LD.RIM_Y) < HULL_CELLS or \
             (not K.inside(p, LD.COVE) and K.edge_dist(p, LD.COVE) < HULL_CELLS):
         return False
     ok = ((walkable(x, y) if slot != 3 else
@@ -371,6 +380,10 @@ def sketch():
     s['points'] = pts
     s['areas'] = markers()
     d142_enforce(s['areas'])
+    for a in s['areas']:
+        if 'circle' in a and not in_bounds(*a['circle']['at'], a['circle']['r']):
+            raise SystemExit('%s %s at %s: past the map\'s bounds (a hand move? places.SOUTH_MOVES)'
+                             % (a['id'], a.get('index'), a['circle']['at']))
     s['structures'] = P.structures()
     s['actors'] = P.actors()
     if P.LAVAFALL_LIVE:   # AU (2026-11-21): one looping point source over the three lava falls (panned, D-48)

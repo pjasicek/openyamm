@@ -1,0 +1,15 @@
+# Ceilings of open tools/xeen/check_faces.py findings per installed Xeen BLV (faces.back_to_back, faces.coplanar: faces
+# that flicker, z-fighting), gated by `check_faces.py --indoor --counts tools/xeen/check_faces_indoor.yml --check` in
+# tools/xeen/regressions.sh (F83, the player's pins 2026-11-26; D-171: about 400 old pairs, fixed at each map's next
+# rebuild). A map may not gain findings; when a rebuild lowers its count, rewrite the list with --write-counts (only the
+# list of maps below is rewritten). Causes found in the F83 triage (output/xeen_fb/p7_dungeon/faces_triage.txt):
+# door leaves whose underside or ends lie on the sill, a jamb or the other leaf, seen through cut-out bars (the
+# studio's door builder, REQUEST of PLAYER_FEEDBACK_20261127.md); two rooms' walls in one plane with no thickness
+# between (each map's generator); blocks (beams, posts, plinths) and room surfaces back to back where the ray test sees
+# open space (look at each at the map's next rebuild).
+# F83 follow-up (agent xeen-fb7-dungeon, 2026-11-27): 365 -> 0 open. Fixed at the source: cut-out cages and fields
+# on floors and sides (XD-04, DD-20, XD-25, FD-01: 2 over the floor, 2 short of each side), dressing blocks lying on
+# each other (P1-P5, X9, D7: sunk 4). The checker: concave faces cut by ear clipping, and indoor pairs both of whose
+# sides measure as the inside of a solid dropped (Rays.open_share); the rest hidden as built are kept lines in
+# check_faces.yml (by `at` and textures). Every map is at 0: any new finding fails the gate.
+maps: {}

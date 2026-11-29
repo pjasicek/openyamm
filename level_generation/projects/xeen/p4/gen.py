@@ -493,12 +493,15 @@ def court():
     out = []
     rnd = random.Random(1212)
     # the whirlpool and the mosaic ring
-    out.append(prism('platform:whirlpool', ring(ARENA_AT[0], ARENA_AT[1], POOL_R, 20), ARENA_FL, 2, MARBLE, SEA,
+    # the pool, the mosaic slabs and the columns stand SINK into the court's top (their bottoms lay on it: check_faces
+    # faces.back_to_back, 2026-11-27), their tops where they were
+    out.append(prism('platform:whirlpool', ring(ARENA_AT[0], ARENA_AT[1], POOL_R, 20), ARENA_FL - SINK, 2 + SINK,
+                     MARBLE, SEA,
                      notes="The whirlpool (landmark:whirlpool): the pool where the water turns and the guardians rise."))
     for k in range(8):
         th = 2 * math.pi * (k + 0.5) / 8
         c = (ARENA_AT[0] + 820 * math.cos(th), ARENA_AT[1] + 820 * math.sin(th))
-        out.append(block(f'platform:mosaic{k + 1}', c, (288, 288), ARENA_FL, 2, MARBLE, MOSAIC,
+        out.append(block(f'platform:mosaic{k + 1}', c, (288, 288), ARENA_FL - SINK, 2 + SINK, MARBLE, MOSAIC,
                          facing=math.degrees(th),
                          notes="The court's ring of mosaic slabs (gtemprf, once per face)." if k == 0 else None))
     # the ring of broken columns
@@ -516,7 +519,7 @@ def court():
         h = rnd.uniform(140, 320) if roll < 0.45 else (rnd.uniform(420, 640) if roll < 0.85 else 880)
         pid = f'platform:court_col{k}'
         ph = rnd.uniform(0, 0.5)
-        out.append(prism(pid, ring(c[0], c[1], 88, 12, ph), ARENA_FL, int(h), MARBLE, FLAGS,
+        out.append(prism(pid, ring(c[0], c[1], 88, 12, ph), ARENA_FL - SINK, int(h) + SINK, MARBLE, FLAGS,
                          notes="The court's ring of broken columns." if k == 1 else None))
         OBSTACLES.add(pid)
         if h > 800:
@@ -767,7 +770,9 @@ def spout():
                          facing=math.degrees(th)))
         OBSTACLES.add(pid)
     out.append(prism('platform:spout_basin', ring(wx, wy, 272, 14), fl - 9, 25, MARBLE, SEA))
-    out.append(prism('platform:way_up', ring(wx, wy, 150, 14), fl + 16, 2600, SPOUT, SPOUT, bottom_surface=SPOUT,
+    # the spout rises from SINK under the basin's water (its bottom lay on the water's top: faces.back_to_back)
+    out.append(prism('platform:way_up', ring(wx, wy, 150, 14), fl + 16 - SINK, 2600 + SINK, SPOUT, SPOUT,
+                     bottom_surface=SPOUT,
                      notes=("The waterspout (exit:way_up): a column of water rising from its basin into the sky; "
                             "clicked, the way up to the Skyroads.")))
     OBSTACLES.add('platform:way_up')

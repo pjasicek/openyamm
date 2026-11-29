@@ -151,7 +151,7 @@ playtest writers that read a build (`gen_walk.py`, `gen_daily.py` of X4, `gen_ho
 | xd09 | Golem Dungeon | `xd09/gen.py` | yes (L4; L1-L3 kept, see below) |
 | xd10 | Cave of Illusion | `xd10/gen.py L4` (`geo.py`, `dress.py`) | yes |
 | xd11 | Tower of High Magic | `xd11/gen.py L4` (`geo.py`, `dress.py`) | yes |
-| xd12 | Darzog's Tower | `xd12/emit.py L4` (`plan.py L1`/`L2`, `emit.py L3`; `shell.py`, `geo.py`, `dress.py`) | yes |
+| xd12 | Darzog's Tower | `xd12/emit.py L3`, `emit.py L4` (both from `shell.py`; `plan.py L1`/`L2`; `geo.py`, `dress.py`) | yes (L3, L4) |
 | xd13 | Newcastle Keep | `xd13/gen.py` | yes |
 | xd14 | Castle Basenji | `xd14/gen.py` | yes |
 | xd15 | The Sphinx | `xd15/gen.py L4`, `gen_tests.py` | **no**: one chest moved by hand in L4 objects.yml, see below |

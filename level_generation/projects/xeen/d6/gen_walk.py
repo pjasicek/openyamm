@@ -395,7 +395,9 @@ if 'entrance:d6_adit' in DD10C:
 else:
     event('evt:thing:dd10c_adit', 'The adit (DD-10C sealed: a status line, no question)', dialog=False)
 jump(36.6, 86.6, "The archers' camp: burn it", yaw=math.pi)
-ask('evt:thing:archers_standard', '"Destroy?" Yes (d6.archers_camp, 116200; D-90: the status line)', 'Yes', dialog_after=False, check=bit(116200))
+# F82 (2026-11-27, D-144): the camp burns with one click (no typed Yes/No), its tents hidden
+event('evt:thing:archers_standard', 'A click burns the camp (d6.archers_camp, 116200; D-90: the status line)',
+      dialog=False, check=bit(116200))
 jump(78.0, 40.6, "Sheltem's pod", yaw=math.pi / 2)
 door('thing:sheltem_pod', "Sheltem's hatch before m33.done (d6.sheltem_hatch's sealed line)",
      {'active': True, 'text_contains': 'sealed'})

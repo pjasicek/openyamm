@@ -473,8 +473,9 @@ def gate(id, opening, notes):
 # Merge point 22: the trapdoors over the plunder store's and Graalg's ladder holes, one plank leaf (gkp1ceil, the walls'
 # planks, at its size) 16 thick filling the hole, its top flush with the floor. It turns on the side of the hole away
 # from the ladder's top and swings down into the cellar (TRAP_SWING > 0), so the open leaf hangs on the far side of the
-# hole from the ladder. TRAP_SWING's sign: see NOTES ("Trapdoors").
-TRAP_SWING = 95
+# hole from the ladder. TRAP_SWING's sign: see NOTES ("Trapdoors"). 90, not 95 (F83, DD-13 p1, 2026-11-27): the studio
+# turns a trapdoor about a line 2 inside its hole, and at 95 the open leaf cut about 8 into the hole's hinge side.
+TRAP_SWING = 90
 
 
 def trapdoor(id, opening, hinge, notes):

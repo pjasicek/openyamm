@@ -103,7 +103,7 @@ textures:
   7winerack: {border: [52, 36, 20], class: tile, mirror: 0.53, motif: 0.15, seam: [1.2, 2.05], size: [128, 256], tiles: [true, true], used: [8.88, 1.0]}
   a1b: {border: [58, 71, 59], class: tile, mirror: 0.65, motif: 0.27, seam: [0.83, 9.4], size: [128, 256], tiles: [true, true], used: [23.0, 2.86]}
   a2b: {border: [63, 62, 60], class: tile, mirror: 0.33, motif: 0.84, seam: [3.13, 1.61], size: [128, 256], tiles: [true, true], used: [15.5, 11.5]}
-  a2c: {border: [63, 62, 60], class: tile, mirror: 0.33, motif: 0.84, seam: [3.13, 1.61], size: [128, 256], tiles: [true, true], used: [5.5, 1.0]}
+  a2c: {border: [63, 62, 60], class: feature, door: tile, mirror: 0.33, motif: 0.84, override: true, seam: [3.13, 1.61], size: [128, 256], tiles: [true, true], used: [5.5, 1.0]}
   a2d: {border: [56, 56, 54], class: tile, mirror: 0.5, motif: 1.58, seam: [9.69, 3.09], size: [128, 256], tiles: [true, true], used: [23.0, 5.38]}
   a2h: {border: [68, 67, 63], class: tile, mirror: 0.65, motif: 1.18, seam: [5.03, 2.55], size: [128, 256], tiles: [true, true], used: [13.5, 0.88]}
   a2i: {border: [68, 66, 63], class: tile, mirror: 0.67, motif: 1.16, seam: [4.91, 2.56], size: [128, 256], tiles: [true, true], used: [9.13, 1.0]}
@@ -260,7 +260,7 @@ textures:
   bwoodb3: {border: [126, 79, 41], class: trim_u, material: wood, mirror: 0.5, motif: 0.39, seam: [0.86, 5.87], size: [256, 256], tiles: [true, false], used: [2.0, 1.0]}
   bwoodb4: {border: [126, 79, 41], class: trim_u, material: wood, mirror: 0.53, motif: 0.53, seam: [0.93, 6.1], size: [256, 256], tiles: [true, false], used: [3.0, 1.0]}
   c1bs1: {border: [74, 59, 51], class: tile, mirror: 0.27, motif: 0.71, seam: [0.96, 1.39], size: [256, 256], tiles: [true, true], used: [0.5, 0.19]}
-  c1d1: {border: [27, 22, 20], class: tile, mirror: 0.27, motif: 0.53, seam: [2.12, 3.03], size: [128, 256], tiles: [true, true], used: [3.75, 2.0]}
+  c1d1: {border: [27, 22, 20], class: tile, door: tile, mirror: 0.27, motif: 0.53, override: true, seam: [2.12, 3.03], size: [128, 256], tiles: [true, true], used: [3.75, 2.0]}
   c1fl: {border: [61, 47, 32], class: tile, mirror: 0.08, motif: 0.21, seam: [1.03, 0.94], size: [128, 128], tiles: [true, true], used: [89.44, 91.5]}
   c1gold: {border: [41, 26, 19], class: tile, mirror: 0.23, motif: 0.31, seam: [0.62, 1.06], size: [256, 256], tiles: [true, true], used: [1.5, 1.37]}
   c1t1b1: {border: [97, 80, 69], class: tile, mirror: 0.12, motif: 0.67, seam: [3.3, 2.31], size: [128, 256], tiles: [false, true], used: [1.0, 1.0]}
@@ -1132,8 +1132,8 @@ textures:
   gwspout: {border: [76, 68, 66], class: tile, mirror: 0.35, motif: 1.38, seam: [1.64, 2.66], size: [256, 256], tiles: [true, true], used: [1.0, 1.0]}
   hcbalcwb: {border: [152, 123, 96], class: trim_u, material: stone, mirror: 0.49, motif: 0.73, seam: [2.3, 10.6], size: [128, 256], tiles: [true, false], used: [1.0, 1.0]}
   hcdoor32: {border: [137, 104, 75], class: feature, door: single, material: stone, mirror: 0.55, motif: 1.22, seam: [3.23, 11.84], size: [128, 256], tiles: [false, false], used: [1.05, 1.0]}
-  hclgdr: {border: [116, 83, 55], class: tile, material: brick, mirror: 0.43, motif: 0.35, seam: [2.53, 1.68], size: [256, 256], tiles: [true, true], used: [1.0, 1.0]}
-  hcsmdr: {border: [110, 74, 47], class: tile, material: stone, mirror: 0.59, motif: 0.68, seam: [3.06, 1.38], size: [128, 256], tiles: [false, true], used: [1.0, 1.0]}
+  hclgdr: {border: [116, 83, 55], class: feature, door: single, material: brick, mirror: 0.43, motif: 0.35, override: true, seam: [2.53, 1.68], size: [256, 256], tiles: [true, true], used: [1.0, 1.0]}
+  hcsmdr: {border: [110, 74, 47], class: feature, door: single, material: stone, mirror: 0.59, motif: 0.68, override: true, seam: [3.06, 1.38], size: [128, 256], tiles: [false, true], used: [1.0, 1.0]}
   hctriw: {border: [132, 100, 73], class: tile, material: stone, mirror: 0.37, motif: 0.3, seam: [2.53, 2.53], size: [128, 256], tiles: [true, true], used: [3.0, 1.0]}
   hcuniq2: {border: [137, 105, 76], class: tile, material: stone, mirror: 0.48, motif: 0.98, seam: [3.0, 2.08], size: [128, 256], tiles: [true, true], used: [1.0, 1.0]}
   hcuniq3: {border: [140, 107, 79], class: trim_u, material: stone, mirror: 0.38, motif: 0.35, seam: [2.53, 5.29], size: [128, 256], tiles: [true, false], used: [1.0, 1.0]}
@@ -2050,7 +2050,7 @@ textures:
   t07a01: {border: [177, 115, 55], class: tile, mirror: 0.11, motif: 0.37, seam: [1.17, 1.27], size: [128, 256], tiles: [true, true], used: [4.0, 1.0]}
   t07a01b: {border: [159, 103, 52], class: tile, mirror: 0.36, motif: 1.24, seam: [1.19, 4.65], size: [128, 256], tiles: [true, false], used: [5.84, 1.0]}
   t07a02c: {border: [177, 115, 55], class: tile, mirror: 0.49, motif: 2.22, seam: [1.17, 1.35], size: [128, 256], tiles: [true, true], used: [1.0, 1.0]}
-  t07a03a: {border: [149, 93, 47], class: tile, mirror: 0.55, motif: 1.46, seam: [3.54, 7.13], size: [128, 256], tiles: [false, false], used: [1.0, 1.0]}
+  t07a03a: {border: [149, 93, 47], class: feature, door: single, mirror: 0.55, motif: 1.46, override: true, seam: [3.54, 7.13], size: [128, 256], tiles: [false, false], used: [1.0, 1.0]}
   t07a03c: {border: [122, 78, 46], class: feature, door: wing, mirror: 0.29, motif: 0.99, override: true, seam: [6.17, 12.84], size: [128, 256], tiles: [false, false], twin: t07a03d, used: [1.0, 1.0]}
   t07a03d: {border: [117, 74, 43], class: feature, door: wing, mirror: 0.25, motif: 0.99, override: true, seam: [5.9, 12.46], size: [128, 256], tiles: [false, false], twin: t07a03c, used: [1.0, 1.0]}
   t07a05: {border: [76, 49, 38], class: tile, mirror: 0.36, motif: 0.89, seam: [1.36, 2.92], size: [128, 128], tiles: [true, true], used: [9.0, 4.92]}
@@ -2069,7 +2069,7 @@ textures:
   t07b06: {border: [134, 85, 46], class: trim_u, mirror: 0.41, motif: 1.4, override: true, seam: [2.4, 5.5], size: [128, 256], storey_stack: edge, tiles: [true, false], used: [1.0, 1.0]}
   t07b07: {border: [134, 85, 46], class: trim_u, mirror: 0.4, motif: 1.41, override: true, seam: [2.72, 5.07], size: [128, 256], storey_stack: edge, tiles: [true, false], used: [1.0, 1.0]}
   t07c01: {border: [159, 103, 52], class: tile, mirror: 0.36, motif: 1.24, seam: [1.19, 4.65], size: [128, 256], tiles: [true, false], used: [5.0, 1.0]}
-  t07c03b: {border: [131, 81, 44], class: tile, mirror: 0.5, motif: 0.97, seam: [4.66, 4.39], size: [128, 256], tiles: [false, false], used: [1.0, 1.0]}
+  t07c03b: {border: [131, 81, 44], class: feature, door: single, mirror: 0.5, motif: 0.97, override: true, seam: [4.66, 4.39], size: [128, 256], tiles: [false, false], used: [1.0, 1.0]}
   t07c03c: {border: [106, 66, 43], class: feature, door: wing, mirror: 0.18, motif: 0.58, override: true, seam: [6.22, 5.32], size: [128, 256], tiles: [false, false], twin: t07c03d, used: [1.0, 1.0]}
   t07c03d: {border: [97, 61, 41], class: feature, door: wing, mirror: 0.13, motif: 0.52, override: true, seam: [5.84, 5.49], size: [128, 256], tiles: [false, false], twin: t07c03c, used: [1.0, 1.0]}
   t07c04b: {border: [159, 103, 52], class: tile, mirror: 0.5, motif: 0.95, seam: [1.24, 4.91], size: [128, 256], tiles: [true, false], used: [1.0, 1.0]}
@@ -2094,7 +2094,7 @@ textures:
   t09a02b: {border: [81, 73, 66], class: tile, mirror: 0.36, motif: 1.24, seam: [1.9, 0.66], size: [128, 128], tiles: [true, true], used: [7.0, 7.0]}
   t09a03a: {border: [65, 55, 46], class: feature, door: wing, mirror: 0.22, motif: 1.12, override: true, seam: [3.7, 5.91], size: [128, 256], tiles: [false, false], twin: t09a03b, used: [1.0, 1.0]}
   t09a03b: {border: [57, 48, 41], class: feature, door: wing, mirror: 0.13, motif: 0.67, override: true, seam: [4.0, 7.7], size: [128, 256], tiles: [false, false], twin: t09a03a, used: [1.0, 1.0]}
-  t09a03c: {border: [64, 56, 50], class: trim_u, mirror: 0.56, motif: 1.29, seam: [1.61, 8.57], size: [128, 256], tiles: [true, false], used: [1.0, 1.0]}
+  t09a03c: {border: [64, 56, 50], class: feature, door: single, mirror: 0.56, motif: 1.29, override: true, seam: [1.61, 8.57], size: [128, 256], tiles: [true, false], used: [1.0, 1.0]}
   t09a04a: {border: [85, 77, 70], class: tile, mirror: 0.38, motif: 0.92, seam: [1.23, 4.43], size: [128, 256], tiles: [true, false], used: [6.0, 1.0]}
   t09a04b: {border: [85, 77, 70], class: tile, mirror: 0.48, motif: 1.08, seam: [1.2, 5.06], size: [128, 256], tiles: [true, true], used: [7.0, 2.0]}
   t09a05: {border: [86, 48, 29], class: tile, mirror: 0.0, motif: 0.01, seam: [2.82, 4.57], size: [128, 128], tiles: [true, true], used: [5.39, 3.0]}
@@ -2370,8 +2370,8 @@ textures:
   t2s1fl: {border: [128, 119, 96], class: tile, mirror: 0.25, motif: 0.82, seam: [0.69, 2.76], size: [128, 128], tiles: [true, true], used: [5.0, 9.0]}
   t2s2b: {border: [97, 84, 65], class: tile, mirror: 0.66, motif: 0.82, seam: [0.93, 1.14], size: [128, 256], tiles: [true, true], used: [16.0, 2.0]}
   t30a01: {border: [190, 143, 93], class: tile, mirror: 0.29, motif: 0.3, seam: [2.03, 2.54], size: [128, 256], tiles: [true, true], used: [13.64, 1.0]}
-  t30a03b1: {border: [120, 88, 56], class: feature, mirror: 0.08, motif: 1.79, seam: [5.78, 13.07], size: [128, 256], tiles: [false, false], used: [1.0, 1.0]}
-  t30a03b2: {border: [118, 87, 56], class: feature, mirror: 0.04, motif: 1.78, seam: [5.95, 14.3], size: [128, 256], tiles: [false, false], used: [1.0, 1.0]}
+  t30a03b1: {border: [120, 88, 56], class: feature, door: wing, hand: left, mirror: 0.08, motif: 1.79, override: true, seam: [5.78, 13.07], size: [128, 256], tiles: [false, false], twin: t30a03b2, used: [1.0, 1.0]}
+  t30a03b2: {border: [118, 87, 56], class: feature, door: wing, hand: right, mirror: 0.04, motif: 1.78, override: true, seam: [5.95, 14.3], size: [128, 256], tiles: [false, false], twin: t30a03b1, used: [1.0, 1.0]}
   t30a04a: {border: [190, 143, 93], class: tile, mirror: 0.54, motif: 1.34, seam: [2.05, 2.75], size: [128, 256], tiles: [true, true], used: [2.0, 1.0]}
   t30a05a: {border: [101, 85, 63], class: tile, mirror: 0.16, motif: 0.28, seam: [1.33, 0.79], size: [128, 128], tiles: [true, true], used: [39.63, 39.63]}
   t30a05b: {border: [189, 128, 76], class: tile, mirror: 0.05, motif: 0.27, seam: [0.99, 1.22], size: [128, 128], tiles: [true, true], used: [3.63, 3.63]}
@@ -2758,7 +2758,7 @@ textures:
   tavre: {border: [115, 79, 52], class: tile, material: stone, mirror: 0.18, motif: 0.38, seam: [0.82, 0.89], size: [128, 256], tiles: [true, true], used: [1.25, 3.0]}
   tavrf: {border: [128, 68, 30], class: tile, material: wood, mirror: 0.61, motif: 0.2, seam: [1.51, 0.71], size: [128, 128], tiles: [true, true], used: [12.5, 10.0]}
   tavrich: {border: [166, 114, 42], class: tile, mirror: 0.2, motif: 0.8, seam: [4.79, 6.9], size: [64, 64], tiles: [false, false], used: [1.0, 1.0]}
-  tavsmdr: {border: [113, 76, 48], class: tile, material: stone, mirror: 0.44, motif: 0.81, seam: [1.03, 2.52], size: [128, 256], tiles: [true, true], used: [1.0, 1.0]}
+  tavsmdr: {border: [113, 76, 48], class: feature, door: single, material: stone, mirror: 0.44, motif: 0.81, override: true, seam: [1.03, 2.52], size: [128, 256], tiles: [true, true], used: [1.0, 1.0]}
   tavwctr: {border: [121, 83, 54], class: tile, material: stone, mirror: 0.29, motif: 0.47, seam: [0.87, 1.1], size: [128, 256], tiles: [true, true], used: [6.0, 2.0]}
   tavwle: {border: [114, 79, 51], class: tile, material: stone, mirror: 0.1, motif: 0.44, seam: [0.87, 0.88], size: [128, 256], tiles: [true, true], used: [1.0, 2.0]}
   tavwre: {border: [111, 77, 51], class: tile, material: stone, mirror: 0.22, motif: 0.41, seam: [0.96, 1.44], size: [128, 256], tiles: [true, true], used: [1.0, 2.0]}

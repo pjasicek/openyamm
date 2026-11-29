@@ -1,0 +1,22 @@
+# Pale floors that tools/xeen/check_pale_floors.py (D-204) keeps: {map, texture, reason}. A kept floor is listed but
+# does not fail the check. Say why it is meant to be pale, or what ends the entry.
+kept:
+# Sky and cloud floors, meant to be pale (D-204's list): the cloud plane and the sky maps.
+- {map: xeen_d7, texture: xccloud, reason: "the Skyroads' cloud floor (sky map)"}
+- {map: xeen_p2, texture: xccloud, reason: "the Plane of Air's cloud islands"}
+- {map: xeen_p5, texture: xccloud, reason: "the Clouds of the Ancients' cloud floor"}
+- {map: xeen_x8, texture: xccloud, reason: "Cloudreach's cloud floor (sky map)"}
+- {map: xeen_x9, texture: xccloud, reason: "the Clouds of Xeen's cloud floor (sky map)"}
+- {map: xeen_xd11, texture: xccloud, reason: "the Stairway to Heaven's cloud top, open to the sky"}
+- {map: xeen_xd12, texture: xccloud, reason: "Darzog's Tower's cloud stair to X9, open to the sky"}
+# Snow (D-204's list).
+- {map: xeen_dd10c, texture: 7snow, reason: "the Gemstone Mines' frost pocket (DD-10C's frost, A8 25th session)"}
+- {map: xeen_dd23, texture: 7snow, reason: "snow drifted into the Gargoyle Lair's open court"}
+- {map: xeen_xd10, texture: snow, reason: "the Cave of Illusion's snow (Winterkill)"}
+# Sand and sandstone that capture fine (D-66: DD-15's lower bake; D-204's list).
+- {map: xeen_dd15, texture: egyflorc, reason: "the Great Pyramid's sandstone floor under D-66's lower bake (max 1.0, direct 1.2)"}
+- {map: xeen_xd15, texture: egyflorc, reason: "the Sphinx's sandstone floor, the same texture and bake rule as DD-15"}
+- {map: xeen_xd20, texture: 6sandtyl, reason: "the Warzone's arena sand"}
+- {map: xeen_dd02, texture: t1trima, reason: "a narrow trim strip (22,528 sq units), not a floor field"}
+# D-204 judged at XD-11's rebuild (2026-11-27, xeen-fb6-dungeon2): orair32 kept as ice at 6d15's own density.
+- {map: xeen_xd11, texture: orair32, reason: "D-204: the cold still's tank top (384 x 256, 128 high), not a floor field; already at 6d15's density (1 texel per unit, measured on 6d15's 240 faces); reads as blue ice, no glow (output/xeen_fb/p7_dungeon2/after/xd11/)"}

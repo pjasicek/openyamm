@@ -35,12 +35,17 @@ Every kit's door picture is one 128 bay. On a single leaf wider than that (a lis
 Darkside towers' 160 and 192 doors, D-180) the kit lays it once, stretched over the leaf (`{texture, fit: true, size:
 [128, 256]}`, D-196); a pair of leaves (`leaves: 2`) takes the kit's wing on each leaf.
 
+The kits' windows (xvwin, xvswin, xvtwin) stand one per bay with a plain bay or a post between, as MM7's framed window
+bays (D-211, 2026-11-27): a part with a kit window says `windows: alternate` or `none`, never `all` (apply() raises on
+it), and the wall over a ground-storey single door with a kit window beside it is plain (`upper_walls`, _over_door).
+
 Which building takes which kit beyond the rules above, and the rules for Darkside's towns (MM8 stand-ins named at the
 building level), are data: classic_kit.yml beside this file. apply(sketch, key) with the map key (x1 ... d6).
 
 Textures (assets_dev/worlds/xeen/textures_x4, registered in source/textures.yml, family cloudside_town):
 xvwall, xvwin, xvdoor, xvdoorw, xvcornl, xvcornr, xvbeam, xvridge, xvshgl, xvthat.
 """
+import math
 import os
 
 import yaml
@@ -229,6 +234,71 @@ def _wide_door_bay(part):
                for row in rows if isinstance(row, (list, tuple)) for bay in row)
 
 
+# D-180 (b) and D-190: what makes a building big (tools/xeen/door_check.py BIG_WALL, BIG_FRONT, BIG_WORDS)
+BIG_WALL = 640
+BIG_FRONT = 1024
+BIG_WORDS = ('temple', 'castle', 'keep', 'gatehouse', 'guild', 'tower')
+TOWN_DOOR_DROPS = ('leaves', 'arch', 'hood', 'frame')
+
+
+def _door_front(part, wall):
+    """The length of the part's wall the door is cut in (one facet of a round part)."""
+    if part.get('shape') == 'round' or 'radius' in part:
+        return 2.0 * float(part.get('radius', 0)) * math.sin(math.pi / float(part.get('sides') or 8))
+    size = part.get('size') or [0, 0]
+    return float(size[0] if wall in ('n', 's') else size[1])
+
+
+def _narrow_door_bays(part, width):
+    """D-203: a listed door bay wider than the town door (a pair's 256 bay) becomes the leaf with wall either side,
+    the wall's length kept. Returns whether a bay changed."""
+    changed = False
+    for key in ('walls', 'upper_walls'):
+        walls = part.get(key)
+        if not isinstance(walls, dict):
+            continue
+        for side, row in walls.items():
+            if not isinstance(row, list):
+                continue
+            new = []
+            for bay in row:
+                if isinstance(bay, (list, tuple)) and len(bay) == 2 and bay[0] == 'door' \
+                        and isinstance(bay[1], (int, float)) and bay[1] > width:
+                    edge = (bay[1] - width) / 2
+                    edge = int(edge) if edge == int(edge) else edge
+                    new += [['wall', edge], ['door', width], ['wall', edge]]
+                    changed = True
+                else:
+                    new.append(bay)
+            walls[side] = new
+    return changed
+
+
+def _town_door(plot, part):
+    """D-203: True when a district plot's door part takes the town door (one leaf of its kit's single door), False
+    for a town hall (the kit's wing pair), a D-180 (b) big building or a D-190 slim front (a door wall at least BIG_WALL
+    high on a building with a BIG_WORDS word or a front of BIG_FRONT), a door into a BLV (D-180 (a): its own sized bay,
+    D-196, or a plot whose click moves to a .blv) and a stall or tent (`door: tile`, a leave_walls wall)."""
+    town = CONFIG.get('town_door')
+    door = plot.get('door')
+    if not town or not isinstance(door, dict) or door.get('part') != part.get('id') or door.get('tile'):
+        return False
+    building = (plot.get('building') or '').lower()
+    if any(word in building for word in town.get('pair_words') or []):
+        return False
+    if _wall(plot.get('textures')) in CONFIG['leave_walls'] or (door.get('leaves') != 2 and _wide_door_bay(part)):
+        return False
+    clicks = str([plot.get(key) for key in ('effects', 'else_effects', 'lua')])
+    if 'MoveToMap' in clicks and '.blv' in clicks.lower():
+        return False
+    wall = float(part.get('wall_height', plot.get('wall_height', WALL_HEIGHT)))
+    words = '%s %s' % (building, (plot.get('title') or '').lower())
+    if wall >= BIG_WALL and (any(word in words for word in BIG_WORDS)
+                             or _door_front(part, door.get('wall')) >= BIG_FRONT):
+        return False
+    return True
+
+
 def _rule(key, building, is_plot):
     """The kit a building takes and how: {'kit': house | stone | tower | default, 'walls': [...]} or None."""
     names = CONFIG.get('buildings', {}).get(key) or {}
@@ -265,6 +335,72 @@ def _fit(building, part, own, is_plot, counts):
         if role in own:
             own[role] = own['wall']
     counts['plain'] = counts.get('plain', 0) + 1
+
+
+KIT_WINDOWS = {kit['window'] for kit in KITS.values()}   # each a picture meant once per bay (texture class feature)
+BAY = 128                  # Map Studio's bay width (BayWidth): a wall not listed has round(length / BAY) bays
+
+
+def _default_bays(count, posts, windows, door_bay):
+    """Map Studio's defaultBays (OutdoorBuildings.cpp): posts at the ends, the door with a window each side, windows
+    in every second bay away from it."""
+    bays = ['wall'] * count
+    if posts and count >= 2:
+        bays[0], bays[-1] = 'post_left', 'post_right'
+    first, last = (1, count - 1) if posts and count >= 2 else (0, count)
+    for bay in range(first, last):
+        offset = abs(bay - door_bay) + 1 if door_bay >= 0 else bay - first
+        if windows == 'all' or (windows == 'alternate' and offset % 2 == 0):
+            bays[bay] = 'window'
+    if 0 <= door_bay < count:
+        bays[door_bay] = 'door'
+    return bays
+
+
+def _over_door(building, part, own, counts):
+    """The rows above a ground-floor door (D-211; xeen-fb7-outdoor, 2026-11-27, `oymap audit`
+    textures.feature_repeated on D1, D3, D4, X1-X6): left to the studio they show a window over the door, so a door
+    with a window each side (every wall laid by rule) became three of the kit's window bays side by side up the
+    house, the window row the user named as bad tiling (devdocs/xeen/formats/TEXTURE_FIT.md). Where a bay beside the
+    door is one of the kits' windows, the part's `upper_walls` for that wall shows the plain wall over the door
+    instead; elsewhere it stays the studio's."""
+    if part.get('shape', 'box') != 'box' or len(part.get('size') or []) != 2:
+        return
+    if float(part.get('wall_height', building.get('wall_height', STOREY))) <= STOREY:
+        return
+    if own.get('window') not in KIT_WINDOWS:
+        return          # another world's window panel (MM7's half-timber storey modules) is the studio's business
+    doors = [building['door']] if isinstance(building.get('door'), dict) else []
+    doors += [d for d in building.get('doors') or [] if isinstance(d, dict)]
+    for door in doors:
+        wall = door.get('wall')
+        if door.get('part') != part.get('id') or wall not in ('n', 'e', 's', 'w') or door.get('leaves') == 2 \
+                or int(door.get('storey', 1)) != 1:
+            continue
+        upper = part.get('upper_walls') if isinstance(part.get('upper_walls'), dict) else {}
+        if wall in upper or wall in (building.get('upper_walls') or {}):
+            continue
+        listed = (part.get('walls') or building.get('walls') or {}).get(wall)
+        if isinstance(listed, list):
+            entries = [list(b) if isinstance(b, (list, tuple)) else b for b in listed]
+            roles = [b[0] if isinstance(b, list) else b for b in entries]
+            if 'door' not in roles:
+                continue
+            at = int(door['bay']) if 'bay' in door else roles.index('door')
+        else:
+            count = max(1, int(round(_door_front(part, wall) / BAY)))
+            posts = 'post_left' in own and 'post_right' in own
+            at = min(int(door.get('bay', (count - 1) // 2)), count - 1)
+            roles = _default_bays(count, posts, part.get('windows', 'alternate'), at)
+            entries = list(roles)
+        if not any(0 <= k < len(roles) and roles[k] == 'window' for k in (at - 1, at + 1)):
+            continue
+        row = []
+        for k, (entry, role) in enumerate(zip(entries, roles)):
+            role = 'wall' if k == at else role
+            row.append([role, entry[1]] if isinstance(entry, list) else role)
+        part.setdefault('upper_walls', {})[wall] = row
+        counts['over_door'] = counts.get('over_door', 0) + 1
 
 
 def apply(sketch, key=None):
@@ -317,6 +453,23 @@ def apply(sketch, key=None):
                     counts['fitted_doors'] = counts.get('fitted_doors', 0) + 1
                     continue
                 own[role] = texture
+            # D-203 (2026-11-27): a town building's door is one leaf of its kit's single door, square, the picture
+            # once; the pairs, arches, hoods and frames of the stand-in towns (D1's and D4's houses, Necropolis's
+            # shops and halls) go, as does a door height of the part's own
+            door_picture = own.get('door')
+            door_picture = door_picture.get('texture') if isinstance(door_picture, dict) else door_picture
+            if is_plot and door_picture in (KITS[name]['door'], WINGS[name]) and _town_door(building, part):
+                town = CONFIG['town_door']
+                if isinstance(own.get('door'), dict):
+                    counts['fitted_doors'] -= 1      # the pair's 256 bay, not a D-196 wide single leaf
+                dropped = [k for k in TOWN_DOOR_DROPS if building['door'].pop(k, None) is not None]
+                dropped += ['door_height'] if part.pop('door_height', None) is not None else []
+                dropped += ['bay'] if _narrow_door_bays(part, town.get('width', DOOR_PICTURE[0])) else []
+                if town.get('height', STOREY) != STOREY:
+                    part['door_height'] = town['height']
+                if dropped or own['door'] != KITS[name]['door']:
+                    counts['town_doors'] = counts.get('town_doors', 0) + 1
+                own['door'] = KITS[name]['door']
             # F74 (X6 p16, 2026-11-26): the doors of a building's `doors` list too (the Warzone's arena gate, Castle
             # Basenji's gate): a kit's single door hung whole on each of two leaves showed two arched doors side by
             # side, their frames meeting (tools/xeen/door_check.py doors.twin_singles)
@@ -336,6 +489,14 @@ def apply(sketch, key=None):
                     counts['thatch' if thatch else 'shingle'] += 1
             if key in (CONFIG.get('fit_maps') or []):
                 _fit(building, part, own, is_plot, counts)
+            # D-211 (2026-11-27): the kits' window bays are pictures meant once per bay, so `windows: all` laid a row
+            # of them along every wall (three to seven side by side, textures.feature_repeated); the generators say
+            # `alternate` (or `none`) themselves
+            if part.get('windows') == 'all' and own.get('window') in KIT_WINDOWS:
+                raise ValueError('%s, part %s: classic kit windows are one per bay: use windows: alternate (D-211)'
+                                 % (building.get('title') or building.get('id') or building.get('building'),
+                                    part.get('id')))
+            _over_door(building, part, own, counts)
             part['textures'] = own
             counts[name] += 1
             counts['parts'] += 1
@@ -350,5 +511,8 @@ def apply(sketch, key=None):
     return ['classic kit: %(buildings)d buildings, %(parts)d parts (house %(house)d, stone %(stone)d, tower %(tower)d; '
             '%(shingle)d shingle roofs, %(thatch)d thatch), %(verges)d verges, %(eaves)d eaves, %(stables)d stables, '
             '%(storeys)d heights in whole storeys, %(plain)d parts without windows or posts, %(fitted)d wide single '
-            'doors fitted' % dict(counts, stables=counts.get('stables', 0), storeys=counts.get('storeys', 0),
-                                  plain=counts.get('plain', 0), fitted=counts.get('fitted_doors', 0))]
+            'doors fitted, %(town)d town doors made single (D-203), %(over)d walls with the wall over their door '
+            '(D-211)'
+            % dict(counts, stables=counts.get('stables', 0), storeys=counts.get('storeys', 0),
+                   plain=counts.get('plain', 0), fitted=counts.get('fitted_doors', 0),
+                   town=counts.get('town_doors', 0), over=counts.get('over_door', 0))]

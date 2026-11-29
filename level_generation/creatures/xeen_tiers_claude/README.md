@@ -586,3 +586,29 @@ Work in `work_s13/` (the session-12 exports and specs are kept there as `*.s12.*
   robe `#46583a`, bark-brown trims `#6a4e30`, white hair and beard (preview `work_s15/sor_i.png`). Bound as Picard's
   binding. Rebuild order unchanged: `xeen_tiers.py` → `add_region.py body_wizards.json` → `add_region.py
   body_wizards_hair.json`.
+
+## D-202: the Gorgon's bronze skin on `xeen_m484.glb` (2026-11-27, agent `xeen-fb6-models`)
+
+DD-12 p2 "isn't that a Minotaur?": Darkside's `dark.mon` gives the Minotaur and the Gorgon the same picture (37), and
+MM8's `m484_b` differed from `m484_a` only in its silver kilt. `xeen_m484.glb` is the Xeen copy of `mm8_m484` (D-44)
+with one more skin; A and C keep `m484_a`/`m484_c` (their look unchanged: fitted ramps, 2-3 levels mean error).
+
+- Rebuild: `build_minotaurs.sh <work dir>` (from the installed MM8 source): `spec_minotaurs.json` (`xmin_gorgon` from
+  `m484_b`, kilt silver kept) -> `add_region.py` three times: channel 1 the eyes (`body_minotaurs_eyes.json`), 2 the
+  horns (`body_minotaurs_horns.json`), 3 the hide and fur (`body_minotaurs_fur.json`) -> `metal_skin.py`
+  (`metal_minotaurs.json`) -> `claude_shared/emission.py` (the eyes) -> `check_winding.py`; install
+  `tools/install_model.py export/xeen_m484.glb --world xeen`.
+- `add_region.py` gained `bounds` (model-space boxes: only texels of triangles whose centroid lies inside, on every
+  LOD's own atlas, per `classify` entry or for the whole spec; the cream horns and white wristbands share a colour),
+  `shadow_until`/`highlight_from` (where the shadow and highlight hues blend; the fur's texels sit on stops 1.5-4.7), and
+  a far LOD with too few texels of a small part takes LOD0's ramp.
+- New `metal_skin.py`: writes the listed mask channels into the shared metallic-roughness blue (it was 0 everywhere) and
+  raises metallicFactor only on the listed skins (others keep 0: B x 0); also roughnessFactor and a plain specular scale
+  (the specular mask off, since its red channel left the fur matte).
+- `xmin_gorgon`: fur mid #74481e (dark bronze), verdigris #3e7a60 in the darkest stops (`shadow_until` 2.7, the
+  occlusion baked into the colour), highlight #d09850 from stop 4; horns blackened iron #3a3a3e; eyes #4b9374 (the
+  descriptor's cast glow 75/147/116) with emission 1.2 x (0.07, 0.29, 0.175) on LOD0; metallic 0.6 on fur and horns,
+  roughness factor 0.5 (fur ~0.43), specular 0.7. Kilt (region 0) and axe unchanged.
+- Bound by a targeted edit of `actors.yml` (`rebind.py` rewrites other entries' flow style; the three descriptors only):
+  Xeen Minotaur A `m484_a`, B `xmin_gorgon`, C `m484_c` on `worlds/xeen/models/xeen_m484.glb`. Validate: 342
+  descriptors on 87 models, 0 refused. Seen in DD-12 at the pin's pose (`output/xeen_fb/p7_models/gorgon/ingame2/`).

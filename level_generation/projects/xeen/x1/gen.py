@@ -321,6 +321,9 @@ house_doors = []          # (title, house, door cell, facing) for the walk
 footprints = []           # (building id, index, polygon in cells) for the road check, aprons and gardens
 doors_out = []            # (building id, index, door cell, the cell 0.9 out in front, facing after turn)
 
+TOWN_LEAF_BAYS = ('building:armour_shop',)   # D-203 item 2: outlier bays listed (tools/xeen/door_check.py town_leaf)
+
+
 def add_plot(space, entry, door_to):
     bid, title, house, x, y, facing, fp, kit, kind, turn, extra = entry
     want = facing
@@ -403,6 +406,13 @@ def add_plot(space, entry, door_to):
                 p['wall_height'] = 384
         plot['parts'] = parts
         plot['door'] = door
+        if bid in TOWN_LEAF_BAYS:
+            # D-203 item 2 (2026-11-27): the town door is one leaf 128 x 256; the armoury's 320 front laid by rule
+            # was three bays of 106 (a 106 leaf), so its bays are listed: the leaf between the corner posts
+            body = next(p for p in parts if p['id'] == door['part'])
+            edge = (body['size'][0 if door['wall'] in ('n', 's') else 1] - 128) / 2
+            edge = int(edge) if edge == int(edge) else edge
+            body['walls'] = {door['wall']: [['post_left', edge], ['door', 128], ['post_right', edge]]}
     # F2 (2026-11-21): a wing picture (the rich kit's 7hhr1d2) is hung as a double door, never alone
     DOOR_NOTES.extend(HD.double_doors(plot, T.plot_extent(facing, fp)))
     plots_by_space.setdefault(space, []).append(plot)
@@ -462,7 +472,10 @@ for e in WILD:
 import dress as DR
 TOWN_THINGS = [
     T.well('thing:well_northwest', (43.55, 40.4)),
-    T.well('thing:well_northeast', (60.7, 40.55), roofed=True),
+    # F79/F80 (2026-11-27): 0.25 north, so its level pad (common/level_pads.py, whole cells round it) ends at row 41 like
+    # the terrace: at 40.55 the pad ran to row 42, past the terrace wall's front, and the street climbed 440 up to
+    # its foot at the wall's east end (town_fit_check walls.ramp)
+    T.well('thing:well_northeast', (60.7, 40.3), roofed=True),
     T.well('thing:well_south', (50.6, 46.9), roofed=True),
     T.well('thing:well_bank', (51.0, 57.4)),
     T.well('thing:well_farm', (31.7, 43.0)),
@@ -474,7 +487,9 @@ TOWN_THINGS = [
     T.shed('thing:shed_west', (33.6, 38.4), [1.5, 1], 0, kit='timber', roof='gable', title='Barn'),
     # pass six: the east barn (69.3, 38.6) dropped with the fringe homes beyond the stables (town spread)
     T.shed('thing:shed_bank', (44.5, 59.2), [1, 0.75], 0, kit='poor', title='Shed'),
-    T.fence('thing:garden_north', [[52.7, 39.2], [54.6, 39.2], [54.6, 40.95], [52.7, 40.95]], closed=True),
+    # F79/F80 (2026-11-27): the garden's south side 0.2 off the terrace wall's back (at 40.95 its rail lay along the
+    # wall's top edge, read as a step behind it: town_fit_check walls.ramp)
+    T.fence('thing:garden_north', [[52.7, 39.2], [54.6, 39.2], [54.6, 40.75], [52.7, 40.75]], closed=True),
     T.fence('thing:garden_south', [[49.8, 47.9], [51.3, 47.9], [51.3, 48.85], [49.8, 48.85]], closed=True),
     T.fence('thing:pen_stables', [[64.4, 48.9], [67.6, 48.9], [67.6, 50.4], [64.4, 50.4]], closed=True),
     T.fence('thing:pen_west', [[37.1, 47.2], [39.6, 47.2], [39.6, 47.9]]),
@@ -1406,10 +1421,10 @@ def build():
                            {'id': 'base', 'shape': 'round', 'at': [1024, 1024], 'radius': 640, 'sides': 10,
                             'wall_height': 768, 'roof': 'none', 'windows': 'none'},
                            {'id': 'mid', 'shape': 'round', 'at': [1088, 960], 'radius': 544, 'sides': 10,
-                            'bottom': 768, 'wall_height': 768, 'roof': 'none', 'windows': 'all'},
+                            'bottom': 768, 'wall_height': 768, 'roof': 'none', 'windows': 'alternate'},
                            {'id': 'top', 'shape': 'round', 'at': [1152, 896], 'radius': 480, 'sides': 10,
                             'bottom': 1536, 'wall_height': 640, 'roof': 'cone', 'roof_pitch': 70,
-                            'windows': 'all'}],
+                            'windows': 'none'}],
                        'notes': 'Each storey set a little further north-east: the crooked tower of XD-04.'})
     # Travel pyramid (sealed)
     structures.append({'id': 'thing:pyramid', 'kind': 'building', 'at': [82.5, 44.5], 'size': [3, 3], 'kit': 'stone',

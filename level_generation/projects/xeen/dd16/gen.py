@@ -141,7 +141,11 @@ room('room:device_bay', 'Device bay', outline=rect(-1408, -2432, -896, -2048), f
                 {'id': 'platform:device_2', 'at': [-1024, -2368], 'size': [128, 64], 'rise': 128, 'surface': ENERGY,
                  'top_surface': ENERGY, 'notes': "The second strange energy device."}],
      ambient=16, notes="A dead end with the two alien devices against its south wall.")
-room('room:crawlway', 'Service crawlway', outline=rect(896, -2304, 1152, -64), floor=STERN, ceiling=MID,
+# F83 (2026-11-27): the crawlway's roof lay on the gun deck's floor (z 0, where the crawlway runs under it) with no
+# thickness between, two rooms back to back; the roof is now 32 lower, the hatch a 32 shaft
+# (tools/xeen/check_faces.py faces.back_to_back).
+CRAWL_CEILING = MID - 32
+room('room:crawlway', 'Service crawlway', outline=rect(896, -2304, 1152, -64), floor=STERN, ceiling=CRAWL_CEILING,
      theme='theme:engine', ambient=12,
      notes="A service crawlway from the engine room north under the gun deck, to a ladder up through the gun deck's floor hatch.")
 
@@ -290,8 +294,8 @@ objects['lights'] = (
     + lamp_pair('slope', 'room:stern_slope', [0, -1152], 300, 800)
     + lamp_pair('engine', 'room:engine_room', [-256, -2240], STERN + 520, 1200)
     + lamp_pair('device', 'room:device_bay', [-1152, -2240], STERN + 300, 700)
-    + lamp_pair('crawl_s', 'room:crawlway', [1024, -1728], -20, 700)
-    + lamp_pair('crawl_n', 'room:crawlway', [1024, -640], -20, 700)
+    + lamp_pair('crawl_s', 'room:crawlway', [1024, -1728], CRAWL_CEILING - 20, 700)
+    + lamp_pair('crawl_n', 'room:crawlway', [1024, -640], CRAWL_CEILING - 20, 700)
     + lamp_pair('bridge', 'room:bridge', [0, 2432], BOW + 492, 1300)
     + [light('light:breach', 'room:engine_room', [448, -2400], STERN + 40, 900, LAVA_GLOW, brightness=24,
              pulse={'intensity': [0.6, 1.0], 'frequency': 0.4},

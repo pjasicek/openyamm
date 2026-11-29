@@ -406,6 +406,14 @@ def pillar(x, y, s, surface):
 SF_BOX = R['stair_foot'][1]
 RS_BOX = R['registry_stair'][1]
 AS_BOX = R['apex_stair'][1]
+# F83 (2026-11-27, DD-15 p1 "maybe close this"): the three stairs are solid down to the floor (no `open_below`: with
+# their cheeks on the floor the space under the steps was a closed tunnel 320 wide, open only under the head, ending
+# nowhere), each foot has FOOT_D of floor in front of it (was 128-192: the party squeezed round the end wall), and the
+# registry stair stands 32 off the west wall (was a lane 176 wide between its cheek and the wall). The apex stair's
+# head is 256 deep so its steps keep a tread of 32. tools/xeen/check_stairs.py checks all three.
+FOOT_D = 256
+RS_X = -3072 + 32 + 16 + STAIR_W // 2      # the registry stair's line: its west cheek 32 off the west wall
+APEX_HEAD_D = 256
 
 # The Pharaoh's throne on its dais at the throne hall's north end, the Brew of Pure Power beside it.
 THRONE_AT = (-384, 1856)
@@ -446,24 +454,24 @@ EXTRA = {
     'stair_foot': {
         'platforms': [head('platform:grand_head', strip(SF_BOX, 'n'), L1, L2, BIGB, FLORD,
                            "The grand stair's head (768) across the room's north end: L2's stair head north.")],
-        'flights': [{'from': [-1696, -4736], 'to': [-1696, -3712], 'to_height': L2, 'width': STAIR_W, 'steps': 24,
-                     'open_below': 32, 'sides': {'height': 48, 'thickness': 16, 'surface': dict(BIGB)},
+        'flights': [{'from': [-1696, -4864 + FOOT_D], 'to': [-1696, -3712], 'to_height': L2, 'width': STAIR_W,
+                     'steps': 24, 'sides': {'height': 48, 'thickness': 16, 'surface': dict(BIGB)},
                      'notes': "The grand stair: twenty-four steps of 32 up the west wall, rising north to the head."}],
         'notes': "Behind the torch door: the grand stair up the west wall to its head (L2); the Pharaoh's lift's cage east, under the head.",
     },
     'registry_stair': {
         'platforms': [head('platform:registry_head', strip(RS_BOX, 's'), L2, L3, BIGB, SWFLOOR,
                            "The registry stair's head (1536) across the south end: the maze landing east.")],
-        'flights': [{'from': [-2720, 3520], 'to': [-2720, 1664], 'to_height': L3, 'width': STAIR_W, 'steps': 24,
-                     'open_below': 32, 'sides': {'height': 48, 'thickness': 16, 'surface': dict(BIGB)},
+        'flights': [{'from': [RS_X, 3712 - FOOT_D], 'to': [RS_X, 1664], 'to_height': L3, 'width': STAIR_W, 'steps': 24,
+                     'sides': {'height': 48, 'thickness': 16, 'surface': dict(BIGB)},
                      'notes': "Twenty-four steps up the west side, rising south to the head."}],
         'notes': "Behind the bronze registry door: the stair up to the Ancients' level.",
     },
     'apex_stair': {
-        'platforms': [head('platform:apex_head', strip(AS_BOX, 'n'), L3, L4, SWWALL, FLORA,
+        'platforms': [head('platform:apex_head', strip(AS_BOX, 'n', APEX_HEAD_D), L3, L4, SWWALL, FLORA,
                            "The apex stair's head (2304) across the north end: the apex landing north.")],
-        'flights': [{'from': [2880, -2560], 'to': [2880, -1792], 'to_height': L4, 'width': STAIR_W, 'steps': 24,
-                     'open_below': 32, 'sides': {'height': 48, 'thickness': 16, 'surface': dict(SWWALL)},
+        'flights': [{'from': [2880, -2688 + FOOT_D], 'to': [2880, -1408 - APEX_HEAD_D], 'to_height': L4,
+                     'width': STAIR_W, 'steps': 24, 'sides': {'height': 48, 'thickness': 16, 'surface': dict(SWWALL)},
                      'notes': "Twenty-four steps up the east side, rising north to the head."}],
         'notes': "From the far cell's door up to the Pharaoh's apartments.",
     },

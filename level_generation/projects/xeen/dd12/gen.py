@@ -223,7 +223,10 @@ B = {
     # L5 (-2560)
     'statues5': (6560, -480, 7584, 2048),
     'maze_dead': (4256, 1248, 5024, 1760),
-    'gate_hall5': (-1888, 1600, -864, 2624),
+    # F83 (the player's pins DD-12 p4/p5, 2026-11-26, "z-fighting"): the hall's east wall lay on the Soul Maze S's
+    # west wall (x -864) with no thickness between, two rooms' walls back to back, ivy and rock fighting; a 32 wall
+    # now (tools/xeen/check_faces.py faces.back_to_back).
+    'gate_hall5': (-1888, 1600, -896, 2624),
     'aviary': (-3424, 1600, -1920, 3008),
 }
 # Flights (x0, y0, x1, y1, lower floor, toward the upper end)
@@ -722,8 +725,9 @@ DECORATIONS = [
     sconce('gate4_n', 'gate_hall4', (6912, -1792), 'north'),
     sconce('gate4_s', 'gate_hall4', (6912, -2816), 'south'),
     # L5
-] + [deco('alamar_%d' % n, 'statues5', '7dec55', (7392, y), floor_height=FL[4] + 64,
-          notes="Alamar's statue on its plinth, verse %d." % n) for n, y in enumerate(STATUE_Y, 1)] + [
+] + [deco('alamar_%d' % n, 'statues5', '7dec55', (7392, y), floor_height=FL[4] + 64, facing=180,
+          notes="Alamar's statue on its plinth, verse %d, facing the hall (F83, DD-12 p3: it faced the east wall; "
+                "tools/xeen/check_deco_facing.py)." % n) for n, y in enumerate(STATUE_Y, 1)] + [
     deco('statues_brazier_1', 'statues5', 'brzier00', (7440, 224), hangs=True, height=352, notes="A brazier hung between the statues."),
     deco('statues_brazier_2', 'statues5', 'brzier00', (7440, 1376), hangs=True, height=352, notes="A brazier hung between the statues."),
     sconce('statues_w', 'statues5', (6560, 640), 'west'),

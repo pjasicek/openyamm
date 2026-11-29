@@ -660,7 +660,9 @@ def quarry():
     lb = PLACE['poi:last_block']['at']
     out.append(block('platform:last_block', lb, (448, 320), fl, 256, PALE, PALE,
                      notes="The last block (poi:last_block): half-cut, a slate on it; clicked, A3's planes.last_block."))
-    out.append(block('platform:last_block_cut', (lb[0], lb[1] + 160 + 24), (448, 48), fl, 64, PALE, PALE))
+    # sunk SINK into the terrace (its bottom lay on the quarry's top: check_faces faces.back_to_back, 2026-11-27)
+    out.append(block('platform:last_block_cut', (lb[0], lb[1] + 160 + 24), (448, 48), fl - SINK, 64 + SINK, PALE,
+                     PALE))
     # the hut's ruin: three low broken walls round the cache's corner
     cx, cy = PLACE['poi:quarry_cache']['at']
     for k, (dx, dy, sx, sy, h) in enumerate(((-320, 160, 64, 512, 160), (0, 384, 576, 64, 224), (288, 304, 64, 224, 96))):

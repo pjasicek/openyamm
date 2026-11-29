@@ -1,0 +1,31 @@
+# tools/xeen/deco_figures.py's table (D-201, 2026-11-27): the figure decorations Xeen may place and the words each
+# figure supports. A placement's player-visible title and click text may name a figure from `lexicon` only when its
+# model's list holds that word (else figure.mismatch). Words are matched whole and without case; notes are not read.
+# A new figure decoration gets a row here with what its model shows (see devdocs/xeen/reviews/D201_D207_DECISION.md).
+lexicon: [mermaid, woman, lady, queen, goddess, maiden, she, her, elf, angel, dragon, yak, sphinx, serpent, bull,
+          horse, hand]
+figures:
+  7dec54: [dwarf, man, king, knight, warrior, hero, adventurer, guard, figure]    # MM7: horned dwarf, double axe
+  7dec55: [dwarf, man, king, knight, warrior, hero, adventurer, guard, figure]    # MM7: dwarf with a club
+  dec94: [woman, winged, angel, figure, she, her, lady, maiden, goddess]          # MM7: winged woman on a plinth
+  dec95: [knight, man, warrior, hero, guard, figure, sword]                       # MM7: small knight with a sword
+  dec01: [elf, swordsman, man, warrior, hero, guard, figure]                      # MM8: elf swordsman
+  sta1a: [figure, fountain]                                                       # MM6: fountain figure (D-181)
+  ped01: [bear, statuette, figure]
+  ped02: [tiger, statuette, figure]
+  ped03: [eagle, bird, statuette, figure]
+  ped04: [wolf, statuette, figure]
+  ped05: [dragon, statuette, figure]
+  dec96: [eagle, bird, golden, figure]                                            # MM7: golden eagle
+  xeen_statue_teal: [elf, swordsman, man, warrior, hero, figure]                  # MM8's elf cast in teal (DD-17)
+  xeen_statue_fire: [fire, elemental, figure]                                     # the planes' set pieces (D-58)
+  xeen_statue_air: [air, elemental, figure]
+  xeen_statue_earth: [earth, elemental, figure]
+  xeen_statue_water: [water, elemental, jar, figure]                              # fish-headed, not a mermaid
+  xeen_idol_demon: [demon, idol, figure]
+  xeen_idol_devil: [devil, demon, idol, winged, figure]
+  xeen_statue_mermaid: [mermaid, woman, mirabeth, figure, she, her, lady, maiden] # D-201: Mirabeth on D4's shore
+# Sites whose lexicon word names something other than the figure (map key, placement id, reason).
+kept:
+  - {map: x8, id: deco:rhyme_1, reason: "the verse names Yak, the clerics' town (Golem, Terror and Yak), not the dwarf statue"}
+  - {map: x8, id: deco:rhyme_2, reason: "the verse names the Clerics of Yak, not the dwarf statue"}

@@ -77,15 +77,15 @@ d4:
     - [73, 71]
     - [73, 72]
   thing:snow_bridge#0:
-    at: [57.2, 53.0]
-    height: 1120
+    at: [57.2, 51.5]
+    height: 1280
   thing:snow_bridge#1:
-    at: [60.8, 53.0]
-    height: 1056
+    at: [60.8, 51.5]
+    height: 1280
   thing:snow_bridge#cut:
     line:
-    - [57.2, 53.0]
-    - [60.8, 53.0]
+    - [57.2, 51.5]
+    - [60.8, 51.5]
     nodes: []
 x1:
   thing:nystor_jetty#cut:

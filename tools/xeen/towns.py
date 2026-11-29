@@ -328,6 +328,71 @@ def membership_text_errors(towns, npc_files=None):
     return errors
 
 
+# Words of a shop's name that promise a kind of stock (D3 p12, 2026-11-27: "Robes and Cloaks" sold chain and plate).
+SHOP_NAME_KINDS = [
+    (r'cloaks?|robes?', 'cloak'), (r'belts?|buckles?', 'belt'), (r'boots?', 'boots'), (r'helms?|hats?', 'helm'),
+    (r'gloves?|gauntlets?', 'gauntlets'), (r'necklaces?|amulets?', 'amulet'), (r'rings?', 'ring'),
+    (r'shields?', 'shield'), (r'furs?|leathers?', 'leather'), (r'mail|chains?', 'chain'), (r'plates?', 'plate'),
+    (r'swords?', 'sword'), (r'daggers?', 'dagger'), (r'axes?', 'axe'), (r'spears?', 'spear'), (r'bows?', 'bow'),
+    (r'maces?', 'mace'), (r'staff|staves', 'staff'), (r'wands?', 'wand'), (r'scrolls?', 'scroll'),
+    (r'potions?|philters?', 'potion'),
+]
+# What a shop sells when its rule row names no kinds (the engine's isShopItemFamilyAllowed).
+SHOP_FAMILY_KINDS = {
+    'magic_shop': {'ring', 'amulet', 'wand', 'scroll'}, 'alchemist': {'potion', 'reagent'},
+}
+WEAPON_KINDS = {'sword', 'dagger', 'axe', 'spear', 'bow', 'mace', 'club', 'staff'}
+# Kinds a stall may be named for alone; a shop named only for these sells nothing else.
+ACCESSORY_KINDS = {'cloak', 'belt', 'boots', 'helm', 'gauntlets', 'amulet', 'ring'}
+
+
+def shop_stock_kinds(house, rule_sections):
+    """The item kinds a shop's Standard and Special stock can hold, from its rule rows (the engine's or its own)."""
+    kind = house['kind']
+    names = {code: name for name, code in gen_towns.SHOP_KIND_CODES.items() if name not in ('any', 'weapon')}
+    key = gen_towns.pick_shop_row(rule_sections, kind, house['shop'])
+    if key is None:
+        rows = list(gen_towns.world_shop_rows(house, kind).values())
+    else:
+        title = gen_towns.SHOP_SECTIONS[kind]
+        rows = [rule_sections[t][key] for t in (title, title.replace('Standart', 'Special')) if key in rule_sections[t]]
+    stock = set()
+    for cells in rows:
+        codes = cells[1:5] + cells[6:10] if kind == 'armor_shop' else cells[1:]
+        for code in codes:
+            if code == gen_towns.SHOP_KIND_CODES['any']:
+                stock |= WEAPON_KINDS
+            elif code in names:
+                stock.add(names[code])
+        if kind in SHOP_FAMILY_KINDS and not codes:
+            stock |= SHOP_FAMILY_KINDS[kind]
+    return stock
+
+
+def shop_name_errors(houses, rule_sections):
+    """A shop whose name promises a kind sells it; one named only for accessories (cloaks, belts, boots, helms,
+    gauntlets, amulets, rings) sells only those."""
+    problems = []
+    for house in houses:
+        if 'shop' not in house:
+            continue
+        words = re.findall(r'[a-z]+', house['name'].lower())
+        named = {kind for pattern, kind in SHOP_NAME_KINDS for word in words if re.fullmatch(pattern, word)}
+        if not named:
+            continue
+        try:
+            stock = shop_stock_kinds(house, rule_sections)
+        except gen_towns.TownError:
+            continue  # the row check above reports it
+        missing = named - stock
+        extra = stock - named if named <= ACCESSORY_KINDS else set()
+        if missing or extra:
+            problems.append(f'shop {house["id"]} "{house["name"]}" sells {sorted(stock)}: '
+                            + (f'not {sorted(missing)}' if missing else f'also {sorted(extra)}')
+                            + ' (shop: kinds/bottom, TOWNS_FORMAT.md section 3)')
+    return problems
+
+
 def stock_scenario(towns):
     """The headless check: every built shop's Buy Standard and Buy Special and every guild's Buy Spellbooks shows a
     stock of at least one thing (the `coop shop` console line counts the open stock screen)."""
@@ -456,6 +521,7 @@ def main():
                     gen_towns.pick_guild_row(rule_sections, house['guild'])
             except gen_towns.TownError as error:
                 errors.append(f'{key}: house {house["id"]} {house["name"]}: {error}')
+        errors.extend(f'{key}: {problem}' for problem in shop_name_errors(town['houses'], rule_sections))
 
         # an indoor door is named by its own id: `#n` (an outdoor building's index) cannot name one (D-50 change 5)
         if town['stem'].endswith('.blv'):

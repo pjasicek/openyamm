@@ -377,7 +377,10 @@ def spires():
         out.append(prism(f'platform:column{i + 1}', ring(at[0], at[1], r, 6, 0.3 * i), z - 8, h + 8, BASALT, BASALT,
                          notes="Basalt columns among the spires." if i == 0 else None))
     sx, sy = PLACE['poi:spire_glass']['at']
-    out.append(block('platform:spire_seam', (sx - 224 * math.cos(math.pi / 6) - 6, sy), (8, 192), z, 480, RUBY,
+    # sunk SINK into the shelf, its top where it was (its bottom lay on the shelf's top: check_faces
+    # faces.back_to_back, 2026-11-27)
+    out.append(block('platform:spire_seam', (sx - 224 * math.cos(math.pi / 6) - 6, sy), (8, 192), z - SINK, 480 + SINK,
+                     RUBY,
                      BASALT, end_surface=dict(BASALT, uneven=True), notes="The seam of red crystal in the tallest spire (poi:spire_glass, planes.spire), "
                                    "on its west face."))
     return out

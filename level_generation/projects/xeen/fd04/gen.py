@@ -864,7 +864,9 @@ objects['decorations'] += [
      'notes': "On the floor by the west wall, south of the stall (F3, 2026-11-21: at (400, 200) it stood on the "
               "stall wall's end, half over its edge)."},
     {'id': 'deco:fountain', 'room': 'room:fountain', 'decoration': 'sta1a', 'at': list(FOUNTAIN_AT),
-     'floor_height': ZM + WATER_TOP, 'notes': "The fountain in its basin, its base at the water line (aazex123:4-5)."},
+     'floor_height': ZM + WATER_TOP, 'facing': 180,
+     'notes': "The fountain in its basin, its base at the water line (aazex123:4-5), facing the doorway west (F83: it "
+              "faced the east wall 224 away; tools/xeen/check_deco_facing.py)."},
     {'id': 'deco:candles_1', 'room': 'room:throne', 'decoration': 'dec02', 'at': [-700, 6560]},
     {'id': 'deco:candles_2', 'room': 'room:throne', 'decoration': 'dec02', 'at': [700, 6560]},
     {'id': 'deco:skulls_crypt', 'room': 'room:crypt', 'decoration': 'sklplrev', 'at': [-920, 5080]},

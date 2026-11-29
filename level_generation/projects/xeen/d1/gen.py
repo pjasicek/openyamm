@@ -903,7 +903,9 @@ def build():
         {'line': [[RIM_X, RIM_Y], [30, RIM_Y]], 'drop': 1000, 'down': 'right'},
         {'line': [[33, RIM_Y], [60, RIM_Y]], 'drop': 1000, 'down': 'right', 'notes': 'The rim, south: the bank.'},
         {'line': [[60, RIM_Y], [128, RIM_Y]], 'drop': 950, 'down': 'right', 'notes': 'The rim, south: the meadows.'},
-        {'line': [[36, 78], [46, 80]], 'drop': 450, 'down': 'right',
+        # F79 (2026-11-27, check_cliff_feet cliffs.trench): ends at x 44, where the rise has come down to the water
+        # (east of it the land function has no fall and the studio dug the foot node: a one-node gouge)
+        {'line': [[36, 78], [44, 80]], 'drop': 450, 'down': 'right',
          'notes': "Kalindra's rise, its south face over the Vale Water."},
     ]
     heights = {
@@ -1312,8 +1314,10 @@ def build():
                   'windows': 'none', 'textures': {'wall': 't06a10', 'roof': '7trimda'},
                   'title': "Lyle's bench",
                   'effects': [{'text': 'A brass plate: "This bench reserved for Lyle the Pigeon Feeder."'}]}]})
-    hatch = {'id': 'thing:dd01_hatch', 'kind': 'hatch', 'at': list(DD01_AT), 'form': 'wedge', 'height': 96,
-             'turn': 90, 'title': 'An iron hatch', 'hint': 'Castleview Sewer'}
+    # F79 (2026-11-27, check_faces shell.rim_gap, as D4's guild stair): an iron hatch flush with the paving (a pit,
+    # frame 48, 256 square), not a 96 wedge whose shell stood 72 over the street at its open edge
+    hatch = {'id': 'thing:dd01_hatch', 'kind': 'hatch', 'at': list(DD01_AT), 'form': 'pit', 'height': 48,
+             'size': [256, 256], 'turn': 90, 'title': 'An iron hatch', 'hint': 'Castleview Sewer'}
     if DUNGEON['dd01']:
         hatch['into'] = {'map': 'xeen_dd01.blv', 'arrival': 'entrance:d1_hatch'}   # the ladder's foot (A8, D-37)
     else:
@@ -1539,7 +1543,9 @@ def build():
        'size': [gfp, gfp], 'kit': 'timber', 'door': 'none', 'floor': GREAT_FLOOR, 'title': 'The great tree',
        'parts': [{'id': 'foot', 'shape': 'round', 'at': [gmid, gmid], 'radius': GREAT_R, 'sides': 16,
                   'wall_height': GREAT_FOOT, 'roof': 'flat', 'windows': 'none',
-                  'buttresses': {'count': 1, 'width': 176, 'depth': 320, 'height': GREAT_FOOT - 32,
+                  # F79 (D2 p3, 2026-11-27): the roots' tops fall to 32 under the floor (the studio's buttress
+                  # `front`) at about 32 degrees, walked over (45 degrees was a slide face: houses.buttress_step)
+                  'buttresses': {'count': 1, 'width': 176, 'depth': 320, 'height': 168, 'front': -32,
                                  'walls': [k for k in range(16) if k != ROPE_WALL]},
                   'textures': {'wall': 'xdbark', 'roof': 'xdbark', 'trim': 'xdbark'}},
                  {'id': 'trunk', 'shape': 'round', 'at': [gmid, gmid], 'radius': GREAT_R, 'sides': 16,
@@ -1742,16 +1748,17 @@ def build():
                  'at': [KAL_GATE[0] - 0.9, KAL_GATE[1] - 1.0], 'size': [1.4, 2.0], 'kit': 'grey', 'facing': 'e',
                  'floor': KAL_H, 'title': 'Castle Kalindra', 'hidden': restored,
                  'textures': dict(royal_tex if restored else ghost_tex, roof='csbr128'),
-                 # the gate a 256 x 256 portcullis (the picture's own size) in the middle of the east front, the arms
-                 # one whole panel above it in a coping frame (texture fit)
+                 # the gate a portcullis in the middle of the east front, the arms one whole panel above it in a
+                 # coping frame (texture fit). D-180 (2026-11-27, seen once xkportc got its door class): 384 x 448,
+                 # DD-03's way out 384 x 384 (rule a); one rising grate, not a wing pair (door_check DOOR_KEPT)
                  'parts': [{'id': 'gatehouse', 'at': [64, 64], 'size': [589, 896], 'wall_height': 896, 'roof': 'flat',
-                            'battlements': True, 'windows': 'none',
-                            'walls': {'e': [['wall', 320], ['door', 256], ['wall', 320]]},
-                            'upper_walls': {'e': [['wall', 320], ['wall', 256], ['wall', 320]]}},
-                           {'id': 'crest_frame', 'at': [653, 432], 'size': [32, 160], 'bottom': 304,
+                            'battlements': True, 'windows': 'none', 'door_height': 448,
+                            'walls': {'e': [['wall', 256], ['door', 384], ['wall', 256]]},
+                            'upper_walls': {'e': [['wall', 256], ['wall', 384], ['wall', 256]]}},
+                           {'id': 'crest_frame', 'at': [653, 432], 'size': [32, 160], 'bottom': 480,
                             'wall_height': 288, 'roof': 'flat', 'windows': 'none',
                             'textures': {'wall': 'cstr128', 'roof': 'cstr128'}},
-                           {'id': 'crest', 'at': [669, 448], 'size': [48, 128], 'bottom': 320, 'wall_height': 256,
+                           {'id': 'crest', 'at': [669, 448], 'size': [48, 128], 'bottom': 496, 'wall_height': 256,
                             'roof': 'none', 'windows': 'none', 'walls': CREST_WALLS_E}],
                  'door': {'part': 'gatehouse', 'wall': 'e'},
                  'condition': {'lua': hcall('m19.ghost_castle')},

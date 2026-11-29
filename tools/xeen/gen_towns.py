@@ -266,6 +266,14 @@ def built(town, key, empty):
     return town.get(key) or empty
 
 
+def world_declares_house_rules():
+    """Whether world.yml's tableContributions has the `house_rules` entry the game reads the world's own shop rows
+    from (the orchestrator's file)."""
+    world = yaml.safe_load((WORLD / 'world.yml').read_text())
+    return any(entry.get('table') == 'house_rules' and entry.get('path') == 'data_tables/house_rules.txt'
+               for entry in world.get('tableContributions') or [])
+
+
 def map_ids():
     maps = yaml.safe_load(MAPS.read_text())['maps']
     return {entry['key']: entry for entry in maps}
@@ -278,20 +286,58 @@ def fmt(value):
 
 
 def pick_shop_row(sections, kind, shop):
-    """The engine house_rules row (typeIndex) that gives this shop its stock."""
+    """The engine house_rules row (typeIndex) that gives this shop its stock, or None when no engine row sells what
+    `kinds` (and an armour shop's `bottom`) name: the world then writes the shop's own row (world_shop_rows)."""
     if 'rules' in shop:
         return shop['rules']
     section = sections[SHOP_SECTIONS[kind]]
     quality = shop['quality']
     wanted = [SHOP_KIND_CODES[k] for k in shop.get('kinds', [])]
+    bottom = [SHOP_KIND_CODES[k] for k in shop.get('bottom', [])]
+    if bottom and kind != 'armor_shop':
+        raise TownError(f'`bottom` is for an armour shop\'s lower shelf, not a {kind}')
     for key in sorted(section):
         cells = section[key]
         if cells[0] != quality:
             continue
         if wanted and cells[1:1 + len(wanted)] != wanted:
             continue
+        if 'bottom' in shop and cells[6:10] != (bottom + [0] * 4)[:4]:
+            continue
         return key
-    raise TownError(f'no {SHOP_SECTIONS[kind]} row with quality {quality} and kinds {shop.get("kinds")}')
+    if not wanted:
+        raise TownError(f'no {SHOP_SECTIONS[kind]} row with quality {quality}')
+    return None
+
+
+# Item kinds of an armour shop's two shelves (the engine's isArmorShopTopRowItem / isArmorShopBottomRowItem).
+ARMOR_TOP_KINDS = {'helm', 'belt', 'cloak', 'gauntlets', 'boots'}
+ARMOR_BOTTOM_KINDS = {'leather', 'chain', 'plate', 'shield'}
+
+
+def world_shop_rows(house, kind):
+    """A shop's own house_rules rows, keyed by its house id: {section: cells after the key}. Its Standard stock is
+    `kinds` at `quality` (an armour shop: the top shelf, `bottom` the lower one, empty when not given); its Special
+    stock the same kinds one quality up, as the engine's rows have it."""
+    shop = house['shop']
+    quality = shop['quality']
+    kinds = shop['kinds']
+    bottom = shop.get('bottom', [])
+    if len(kinds) > 4 or len(bottom) > 4:
+        raise TownError(f'house {house["id"]}: a shop row holds at most four kinds a shelf')
+    if kind == 'armor_shop' and (set(kinds) - ARMOR_TOP_KINDS or set(bottom) - ARMOR_BOTTOM_KINDS):
+        raise TownError(f'house {house["id"]}: an armour shop sells {sorted(ARMOR_TOP_KINDS)} on its top shelf and '
+                        f'{sorted(ARMOR_BOTTOM_KINDS)} below')
+    codes = [SHOP_KIND_CODES[k] for k in kinds]
+    rows = {}
+    for title, step in ((SHOP_SECTIONS[kind], 0), (SHOP_SECTIONS[kind].replace('Standart', 'Special'), 1)):
+        level = min(6, quality + step)
+        if kind == 'armor_shop':
+            pad = lambda values: (values + [0] * 4)[:4]
+            rows[title] = [level] + pad(codes) + [level] + pad([SHOP_KIND_CODES[k] for k in bottom])
+        else:
+            rows[title] = [level] + codes
+    return rows
 
 
 def pick_guild_row(sections, guild):
@@ -309,6 +355,7 @@ class Generator:
         self.towns = towns
         self.topics_by_npc = topics_by_npc or {}
         self.sections = read_rule_sections()
+        self.world_rules = {}
         self.professions, self.teacher_topics, self.engine_houses, self.engine_animations = engine_lookups()
         self.npc_title_column = any(cell.strip() == 'Title' for row in read_table('npc.txt')[:2] for cell in row)
         # an arrival's `place:` names the route's destination in the travel line ("1 day to the Isle of Lost Souls")
@@ -361,6 +408,24 @@ class Generator:
         return bool(npc.get('talks') or npc.get('teaches') or any(self.topics_by_npc.get(npc_id, [])))
 
     # ---- house_rules and transport ----
+    def add_world_shop_rows(self, house, kind):
+        """A shop no engine house_rules row fits: its own rows, keyed by its house id (the world's house_rules.txt,
+        tableContributions `house_rules` in world.yml, ids in the houses range)."""
+        if not world_declares_house_rules():
+            raise TownError(f'house {house["id"]} {house["name"]}: no engine row sells {house["shop"]}, and world.yml '
+                            'declares no `house_rules` contribution for the shop\'s own row')
+        for title, cells in world_shop_rows(house, kind).items():
+            self.world_rules.setdefault(title, []).append([house['id']] + cells)
+        return house['id']
+
+    def house_rules_rows(self, header):
+        """The world's house_rules.txt: the engine header, then each section with rows, titled as the engine's."""
+        rows = [header]
+        for title in sorted(self.world_rules):
+            rows.append([title])
+            rows.extend([str(cell) for cell in row] for row in sorted(self.world_rules[title]))
+        return rows
+
     def training_row(self, cap):
         """The engine "Training halls" row with this cap, or 0: house_data column 17 then carries the cap (the world
         cannot add house_rules rows; A1 reads column 17 for a world house without a row)."""
@@ -434,6 +499,8 @@ class Generator:
                 cap_note = ''
                 if kind in SHOP_SECTIONS:
                     type_index = pick_shop_row(self.sections, kind, house['shop'])
+                    if type_index is None:
+                        type_index = self.add_world_shop_rows(house, kind)
                 elif kind in GUILD_KINDS:
                     type_index = pick_guild_row(self.sections, house['guild'])
                 elif kind == 'training':
@@ -765,6 +832,7 @@ class Generator:
             'mirrors.yml': self.mirrors(),
             'new_game_continents.yml': self.new_game_continents(),
             'trainer_places.txt': self.trainer_places(engine['trainer_places.txt'][1]),
+            'house_rules.txt': self.house_rules_rows(read_table('house_rules.txt')[0]),
         }
 
 
@@ -795,6 +863,12 @@ def build(ctx):
         if name == 'town_portal_switch.txt':
             # Whole groups ('@ group topic label continent' and its rows): written as a plain file (TABLES.md).
             ctx.text('data_tables/' + name, render(name, content), sources=sources)
+            continue
+        if name == 'house_rules.txt':
+            # Sections of the engine's (a title row, then rows keyed by house id): a plain file, written only once a
+            # shop has its own rows (world_shop_rows).
+            if len(content) > 1:
+                ctx.text('data_tables/' + name, render(name, content), sources=sources)
             continue
         header_rows = HEADER_ROWS.get(name, 1)
         map_keyed = name == 'house_exits.txt'

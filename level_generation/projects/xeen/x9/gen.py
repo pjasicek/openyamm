@@ -528,7 +528,10 @@ def dragon_court():
     for nm, at_, sz in (('s', (wx, wy - (o - t) / 2), (o, t)), ('n', (wx, wy + (o - t) / 2), (o, t)),
                         ('w', (wx - (o - t) / 2, wy), (t, o - 2 * t)), ('e', (wx + (o - t) / 2, wy), (t, o - 2 * t))):
         out.append(block(f'platform:well_curb_{nm}', at_, sz, fl, 112, MARBLE, MARBLE, notes='The well\'s curb.'))
-    out.append(block('platform:well_water', (wx, wy), (o - 2 * t, o - 2 * t), fl, 64, MARBLE, WATER,
+    # the water reaches 4 into the curb on every side (its sides lay on the curb's inner faces: check_faces
+    # faces.back_to_back, 2026-11-27), its bottom 2 over the curb's (no bottoms in one plane)
+    out.append(block('platform:well_water', (wx, wy), (o - 2 * t + 8, o - 2 * t + 8), fl, 64, MARBLE, WATER,
+                     sink=SINK - 2,
                      notes='The Well of Fantastic Skill: the water inside the curb.'))
     return out
 

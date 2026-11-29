@@ -566,7 +566,7 @@ def add_plot(space, entry, door_to):
     elif kind == 'chapel':
         W_, H_ = K.plot_extent(facing, fp)
         plot['parts'] = [{'id': 'nave', 'at': [64, 96], 'size': [W_ - 384, H_ - 192], 'wall_height': 384,
-                          'roof': 'gable', 'roof_pitch': 50, 'ridge_along': 'ew', 'windows': 'all'},
+                          'roof': 'gable', 'roof_pitch': 50, 'ridge_along': 'ew', 'windows': 'alternate'},
                          {'id': 'bell', 'at': [W_ - 288, H_ // 2 - 112], 'size': [224, 224], 'wall_height': 768,
                           'roof': 'hip', 'roof_pitch': 60, 'windows': 'none', 'textures': {'roof': '7hhr1rf'}}]
         plot['door'] = {'part': 'nave', 'wall': 'w'}
@@ -580,6 +580,15 @@ def add_plot(space, entry, door_to):
         if extra.get('big'):
             for p in parts:
                 p['wall_height'] = 384
+        if kind == 'round_hut':
+            # D-203 item 2 (2026-11-27): the town door is one leaf 128 x 256; a hut 1.5 cells wide has 199 facets,
+            # laid by rule as two bays of 100 (Barok's door a 100 leaf), so its door facet's bays are listed: the
+            # leaf with wall either side (tools/xeen/door_check.py town_leaf)
+            body = next(p for p in parts if p['id'] == door['part'])
+            side = 2 * body['radius'] * math.sin(math.pi / body['sides'])
+            if side > 144:
+                edge = round((side - 128) / 2, 1)
+                body['walls'] = {'0': [['wall', edge], ['door', 128], ['wall', edge]]}
         plot['parts'] = parts
         plot['door'] = door
     plots_by_space.setdefault(space, []).append(plot)
@@ -1024,6 +1033,12 @@ def build():
             {'line': [[0, RIM_Y], [40, RIM_Y], [80, RIM_Y], [128, RIM_Y]], 'drop': 900, 'down': 'right',
              'notes': 'The world rim (drawn west to east, the low side south, on the right).'},
         ],
+        # F79/F80 (2026-11-27, town_fit_check walls.trench): the land Captain Nystor's pier's end levels on the quay
+        # (common/wild.py bridge_ends, 1.5 cells on with a slope of 2) ran on past the quay wall into the south
+        # terrace, the ground falling 129 at the wall's back (rows 58-59, x 77-81); the terrace's rows behind
+        # south_wall_5 held at its height (nodes are laid last)
+        'nodes': [{'at': [76, 58], 'unit': 32, 'rows': [[PLATEAU // 32] * 6, [PLATEAU // 32] * 6],
+                   'notes': "The south terrace behind the quay wall's east run, over the pier's land."}],
     }
     water = {
         'rivers': [
@@ -1413,7 +1428,7 @@ def build():
            {'id': 'mid', 'shape': 'round', 'at': [1280, 1280], 'radius': 704, 'sides': 12, 'bottom': 1024,
             'wall_height': 1024, 'roof': 'none', 'windows': 'alternate', 'textures': {'wall': 'cwb1'}},
            {'id': 'top', 'shape': 'round', 'at': [1280, 1280], 'radius': 576, 'sides': 12, 'bottom': 2048,
-            'wall_height': 768, 'roof': 'cone', 'roof_pitch': 72, 'windows': 'all',
+            'wall_height': 768, 'roof': 'cone', 'roof_pitch': 72, 'windows': 'alternate',
             'textures': {'wall': 'cwb1', 'roof': '7hhr1rf'}}],
        'door': {'part': 'base', 'wall': '3'},
        # XD-12's start in the gate hall, inside the tower door, facing west (its NOTES; A3/A8, seventh session:

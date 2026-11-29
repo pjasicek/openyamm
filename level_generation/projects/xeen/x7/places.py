@@ -167,7 +167,9 @@ PAY_CHEST = (68.6, 85.1)
 SABLE_CAVE = (77.0, 90.0)
 SABLEWING = (76.3, 90.05)   # D-91 (A5 s29): under his shelter's overhang (was 75.6, 90.1 before the mouth); F63
 # (2026-11-25, check_spawn_clear): 76.35 stood 141 from the shelter's solid face (152 for his radius)
-SABLE_FIRE, SABLE_POT, SABLE_BONES = (76.15, 89.72), (76.22, 89.6), (76.45, 90.38)   # D-91: under the overhang
+# F82 (2026-11-27, tools/xeen/check_click_clear.py click.crowded): the cauldron 0.27 deeper under the overhang than
+# the fire, 138 from it (it stood 71 off, inside the fire's click: radii 16 + 52 and a gap of 48)
+SABLE_FIRE, SABLE_POT, SABLE_BONES = (76.15, 89.72), (76.42, 89.72), (76.45, 90.38)   # D-91: under the overhang
 OUTPOST = (31.0, 86.0)
 OUTPOST_FIRE = (31.0, 86.2)
 OUTPOST_BONES = [('7dec18', (29.0, 86.6)), ('sklplrev', (33.2, 87.2)), ('dec19', (32.4, 84.0))]
@@ -214,7 +216,12 @@ SOUTH_QUOTA = {'pop:west_slopes': 2, 'pop:red_river': 2, 'pop:east_range': 1, 'p
 # arrival (87, 100) and D-142 moved the marker back east to (99, 106), leaving the zone at 717 tiles; [82, 112] is the
 # nearest circle D-142 (d142.Rule.why_not) keeps, and leaves the zone's largest piece 326 tiles (searched over the
 # installed map's land and every D-142-passing cell)
-SOUTH_MOVES = {('pop:red_river', 2): (82.5, 112.5)}
+# xeen-fb7-outdoor (2026-11-27, check_reach reach.spawn): [82, 112] lay past the map's bounds (row 109.1: spawn 40 at
+# y -24,512, the party held inside 23,106), the zone covered by a marker whose orcs never reach the party. No circle
+# inside the bounds both keeps D-142 and covers that strip: it is the ring D-142 keeps clear round the XD-05 gate's
+# arrival and the X1 road's (5,888), now quiet by that decision in tools/xeen/empty_zones.yml. The marker stays where
+# D-142 puts it, (99, 106) in its own area; gen.py refuses a circle past the bounds (BOUND_CELLS).
+SOUTH_MOVES = {}
 
 
 # ---------------------------------------------------------------- structures

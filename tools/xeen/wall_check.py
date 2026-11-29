@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Town wall check (F19, the user 2026-11-22): walled towns are closed, and wall pieces meet flush.
 
-  tools/xeen/wall_check.py [<stem>...] [--odm <built .odm> --sketch <sketch.yml>] [--png <dir>] [--list]
+  tools/xeen/wall_check.py [<stem>...] [--odm <built .odm> --sketch <sketch.yml>] [--png <dir>] [--list] [--foot-gap]
 
 Reads each built outdoor map (assets_dev, or --odm/--sketch for a build folder) as the game collides with it, and the
 enclosures in tools/xeen/town_walls.yml:
@@ -24,6 +24,17 @@ enclosures in tools/xeen/town_walls.yml:
   wall or tower ends in where it meets water, must end in water (the ground just past its nose is a water tile) and
   stand at least CLIMB (a step and a jump) over the land or water under every point of its top, so no party gets onto
   it from the bank and round the wall's end.
+
+- `walls.slot` (ERROR, F79 2026-11-27, D3 p8/p9): two wall pieces (not gate leaves) less than SLOT apart without
+  meeting, the land between them 40 or more under their tops and nothing filling the gap: a slot a party falls into
+  and sticks (the gorge's stepped rock faces).
+
+- `walls.foot_gap` (ERROR, 2026-11-27, X1 `wall_run_5`): the foot of a sketch wall stands over the land: the bottom
+  edge of an upright face of the wall (either long face, an end, a battered foot drawn out under the land) lies more
+  than FOOT_GAP over the ground under it (plus a positive `raise`: on a deck), outside its gates and not on another face of the
+  wall itself (a parapet on the top, a passage's side on its floor, a batter's knee). One line per wall, at its worst
+  point. Run with --foot-gap (only this rule; any built outdoor map with --odm and --sketch): it is not in the
+  default run until the studio's footprint base is released and X1/X6 are rebuilt.
 
 A wall end is the face at either end of a sketch wall's `line` (and the sides of a culvert's headwall), whatever the
 map: the joint rules hold for every wall of every built outdoor map, the closure rules for the enclosures listed.
@@ -76,8 +87,11 @@ class Terrain:
     def __init__(self, payload):
         rows = [line.split('\t') for line in (xeenlib.ENGINE_TABLES / 'terrain_tile_data_2.txt')
                 .read_text(encoding='latin-1').splitlines()[1:]]
-        self.h = np.array(payload['height_map'], dtype=np.int32).reshape(128, 128) * 32
-        tiles = np.array(payload['tile_map']).reshape(128, 128)
+        # a side of 128 (MM6-MM8, Xeen) or larger (Hesper's 160): world 0 at the middle node
+        self.n = int(round(math.sqrt(len(payload['height_map']))))
+        self.half = self.n // 2
+        self.h = np.array(payload['height_map'], dtype=np.int32).reshape(self.n, self.n) * 32
+        tiles = np.array(payload['tile_map']).reshape(self.n, self.n)
 
         def flags(tile):
             if tile >= 234:
@@ -92,8 +106,8 @@ class Terrain:
 
     def ground(self, x, y):
         """The terrain's height at world points (arrays), on the game's triangles."""
-        gx = np.clip(np.asarray(x, float) / TILE + 64, 0, 126.999)
-        gy = np.clip(64 - np.asarray(y, float) / TILE, 0, 126.999)
+        gx = np.clip(np.asarray(x, float) / TILE + self.half, 0, self.n - 1.001)
+        gy = np.clip(self.half - np.asarray(y, float) / TILE, 0, self.n - 1.001)
         c, r = np.floor(gx).astype(int), np.floor(gy).astype(int)
         fx, fy = gx - c, gy - r
         z00, z10 = self.h[r, c], self.h[r, c + 1]
@@ -104,10 +118,10 @@ class Terrain:
 
     def blocked(self, x, y):
         """(water, steep) at world points: water tiles, triangles rising over a tile, the rim below 256."""
-        gx = np.asarray(x, float) / TILE + 64
-        gy = 64 - np.asarray(y, float) / TILE
-        off = (gx < 0) | (gx >= 127) | (gy < 0) | (gy >= 127)
-        gx, gy = np.clip(gx, 0, 126.999), np.clip(gy, 0, 126.999)
+        gx = np.asarray(x, float) / TILE + self.half
+        gy = self.half - np.asarray(y, float) / TILE
+        off = (gx < 0) | (gx >= self.n - 1) | (gy < 0) | (gy >= self.n - 1)
+        gx, gy = np.clip(gx, 0, self.n - 1.001), np.clip(gy, 0, self.n - 1.001)
         c, r = np.floor(gx).astype(int), np.floor(gy).astype(int)
         fx, fy = gx - c, gy - r
         z00, z10 = self.h[r, c], self.h[r, c + 1]
@@ -211,6 +225,12 @@ class Map:
             self.models.setdefault(m.name, []).append(m)
         self.sketch = xeenlib.load_yaml(sketch) if sketch.exists() else {'structures': []}
         self.things = {s['id']: s for s in self.sketch.get('structures', []) if 'id' in s}
+
+    def cell_to_world(self, p):
+        return ((p[0] - self.terrain.half) * TILE, (self.terrain.half - p[1]) * TILE)
+
+    def world_to_cell(self, x, y):
+        return (x / TILE + self.terrain.half, self.terrain.half - y / TILE)
 
     def all_models(self):
         for ms in self.models.values():
@@ -396,6 +416,175 @@ def check_ends(mp, circuit_ids, seals=(), joints_ok=()):
             if not (wet | steep).all():
                 errors.append(f'walls.loose_end: {label}: a circuit wall ends on walkable land; run it into deep '
                               f'water, a cliff or a tower, gatehouse or building')
+    return errors
+
+
+SLOT = 160                # two wall pieces this near (and not touching) leave a slot a party falls into
+
+
+def _seg_point(p, a, b):
+    d = b - a
+    t = 0.0 if not d.any() else max(0.0, min(1.0, float(np.dot(p - a, d) / np.dot(d, d))))
+    return float(np.hypot(*(a + t * d - p))), a + t * d
+
+
+def _hull_gap(P, Q):
+    """The least distance between two convex plans (xy) and its two nearest points (0 when they meet)."""
+    for p in P:
+        if in_polygon(p, Q):
+            return 0.0, p, p
+    for q in Q:
+        if in_polygon(q, P):
+            return 0.0, q, q
+    best = (1e18, None, None)
+    for A, B in ((P, Q), (Q, P)):
+        for p in A:
+            for i in range(len(B)):
+                d, c = _seg_point(p, B[i], B[(i + 1) % len(B)])
+                if d < best[0]:
+                    best = (d, p, c)
+    return best
+
+
+def check_slots(mp):
+    """`walls.slot` (F79, 2026-11-27, D3 p8/p9 "fill gaps, i got stuck"): two wall pieces (not gate leaves, 48 thick
+    or less) whose plans come within SLOT of each other without meeting, the land in the gap under both tops by 40 or
+    more and no other piece filling it: a slot between consecutive pieces of one run (the gorge's rock faces stepped
+    a cell over at each joint, 128 apart) that a party falls into and sticks."""
+    errors = []
+    walls = [(tid, m) for tid, ms in mp.models.items() for m in ms
+             if mp.things.get(tid, {}).get('kind') == 'wall' and not mp.things[tid].get('hidden')
+             and float(mp.things[tid].get('thickness', 128)) > 48 and m.hull is not None and any(f[2] for f in m.faces)]
+    solid = [m for m in mp.all_models() if any(f[2] for f in m.faces)]
+    for i in range(len(walls)):
+        for j in range(i + 1, len(walls)):
+            (ta, a), (tb, b) = walls[i], walls[j]
+            if ta == tb or np.any(a.lo[:2] > b.hi[:2] + SLOT) or np.any(b.lo[:2] > a.hi[:2] + SLOT):
+                continue
+            d, pa, pb = _hull_gap(a.hull, b.hull)
+            if not 1.0 < d < SLOT:
+                continue
+            m = (pa + pb) / 2
+            g = float(mp.terrain.ground(m[0], m[1]))
+            top = min(a.hi[2], b.hi[2])
+            if g > top - 40:
+                continue          # the land fills the gap to their tops
+            if any(o is not a and o is not b and o.contains(np.array([m[0], m[1], (g + top) / 2])) for o in solid):
+                continue
+            c = world_to_cell(*m)
+            errors.append(f'walls.slot: {ta} and {tb}: a gap of {d:.0f} between them at ({c[0]:.2f}, {c[1]:.2f}), '
+                          f'the land {top - g:.0f} under their tops: close it (the pieces meeting or overlapping)')
+    return errors
+
+
+FOOT_GAP = 8              # a wall's foot this far over the land shows a gap under it
+FOOT_STEP = 16.0          # samples along a face's bottom edge
+
+
+def _gate_spans(mp, s):
+    """(stretch start, unit way, from, to) along a wall's line for each of its gates, as the studio places them (the
+    nearest place on the line, `width` across; the studio only narrows a span near a corner)."""
+    line = [np.array(mp.cell_to_world(p), float) for p in s.get('line', [])]
+    if s.get('closed') and line:
+        line.append(line[0])
+    spans = []
+    for gate in s.get('gates') or []:
+        if 'at' not in gate:
+            continue
+        at = np.array(mp.cell_to_world(gate['at']), float)
+        best = None
+        for a, b in zip(line, line[1:]):
+            length = float(np.linalg.norm(b - a))
+            if length < 1e-6:
+                continue
+            way = (b - a) / length
+            along = max(0.0, min(length, float(np.dot(at - a, way))))
+            distance = float(np.linalg.norm(a + way * along - at))
+            if best is None or distance < best[0]:
+                best = (distance, a, way, along)
+        if best:
+            half = float(gate.get('width', 384)) / 2
+            spans.append((best[1], best[2], best[3] - half - 8, best[3] + half + 8))
+    return spans
+
+
+def _in_gate(p, spans, half):
+    for a, way, lo, hi in spans:
+        rel = p[:2] - a
+        if lo <= float(np.dot(rel, way)) <= hi and abs(float(rel[0] * way[1] - rel[1] * way[0])) <= half + 64:
+            return True
+    return False
+
+
+def check_foot_gap(mp):
+    """`walls.foot_gap`: every sketch wall's foot meets the land along both faces and its ends (see the docstring)."""
+    errors = []
+    for tid, s in mp.things.items():
+        if s.get('kind') != 'wall' or tid not in mp.models:
+            continue
+        raise_ = max(float(s.get('raise', 0)), 0.0)   # a raised wall stands on a deck; a sunk one on the land
+        half = float(s.get('thickness', 128)) / 2
+        spans = _gate_spans(mp, s)
+        faces = [(pts, n) for m in mp.models[tid] for pts, n, _ in m.faces]
+        line = [np.array(mp.cell_to_world(p), float) for p in s.get('line', [])]
+        if s.get('closed') and line:
+            line.append(line[0])
+        stretches = [(a, (b - a) / np.linalg.norm(b - a)) for a, b in zip(line, line[1:]) if np.linalg.norm(b - a) > 1e-6]
+        lo = np.array([pts.min(0) for pts, _ in faces])
+        hi = np.array([pts.max(0) for pts, _ in faces])
+        worst, over, total = None, 0, 0
+        for index, (pts, n) in enumerate(faces):
+            if abs(n[2]) >= 0.7:
+                continue
+            if abs(n[2]) > 0.02 and stretches:
+                # a leaning face is a battered side (along the line) or a top following the land (level across the
+                # line, so leaning along it): only the side has a foot
+                c = pts[:, :2].mean(0)
+                way = min(stretches, key=lambda st: _seg_point(c, st[0], st[0] + st[1] * 1e5)[0])[1]
+                if abs(float(np.dot(n[:2], way))) / max(float(np.linalg.norm(n[:2])), 1e-9) > 0.3:
+                    continue
+            bottom = float(pts[:, 2].min())
+            for i in range(len(pts)):
+                a, b = pts[i], pts[(i + 1) % len(pts)]
+                if a[2] > bottom + 0.5 or b[2] > bottom + 0.5:
+                    continue
+                length = float(np.linalg.norm(b[:2] - a[:2]))
+                count = max(1, int(math.ceil(length / FOOT_STEP)))
+                for k in range(count + 1):
+                    q = a + (b - a) * (k / count)
+                    if _in_gate(q, spans, half):
+                        continue
+                    gap = q[2] - (float(mp.terrain.ground(q[0], q[1])) + raise_)
+                    total += 1
+                    if gap <= FOOT_GAP:
+                        continue
+                    # on the wall itself: another face of it reaches lower right there (a batter's knee over its
+                    # foot) or lies under it (the top under a parapet, a passage's floor under its sides)
+                    near = np.nonzero(np.all(lo <= q + 2, 1) & np.all(q - 2 <= hi, 1))[0]
+                    held = False
+                    for j in near:
+                        gp, gn = faces[j]
+                        if j == index or (abs(gn[2]) < 0.7 and lo[j, 2] >= q[2] - 1):
+                            continue
+                        if abs(float(np.dot(q - gp[0], gn))) > 2:
+                            continue
+                        u = gp[1] - gp[0]
+                        u = u / max(np.linalg.norm(u), 1e-9)
+                        v = np.cross(gn, u)
+                        if in_polygon((float(np.dot(q - gp[0], u)), float(np.dot(q - gp[0], v))),
+                                      np.stack([(gp - gp[0]) @ u, (gp - gp[0]) @ v], 1), edge=2.0):
+                            held = True
+                            break
+                    if held:
+                        continue
+                    over += 1
+                    if worst is None or gap > worst[0]:
+                        worst = (gap, q)
+        if worst:
+            c = mp.world_to_cell(worst[1][0], worst[1][1])
+            errors.append(f'walls.foot_gap: {tid}: its foot stands {worst[0]:.0f} over the land at '
+                          f'({c[0]:.2f}, {c[1]:.2f}) ({over} of {total} foot samples over {FOOT_GAP}): base the wall '
+                          f'on the lowest land under its whole footprint')
     return errors
 
 
@@ -598,6 +787,7 @@ def check_map(stem, config, odm=None, sketch=None, png_dir=None):
         joints_ok |= set(site.get('joints_ok', []))
     errors += [f'{stem}: {e}' for e in check_ends(mp, circuit, seals, joints_ok)]
     errors += [f'{stem}: {e}' for e in check_water_ends(mp)]
+    errors += [f'{stem}: {e}' for e in check_slots(mp)]
     for site in sites_of(config, stem):
         png = None
         if png_dir:
@@ -630,6 +820,7 @@ def main():
     ap.add_argument('--sketch')
     ap.add_argument('--png')
     ap.add_argument('--list', action='store_true', help='list the configured enclosures')
+    ap.add_argument('--foot-gap', action='store_true', help='only walls.foot_gap (any built outdoor map)')
     args = ap.parse_args()
     config = xeenlib.load_yaml(CONFIG) or {}
     if args.list:
@@ -637,9 +828,12 @@ def main():
             for site in sites or []:
                 print(f'{stem}: {site["name"]}: inside {site["inside"]}, {len(site.get("seals", []))} seals')
         return 0
-    stems = [s if s.startswith('xeen_') else 'xeen_' + s for s in args.stems] or outdoor_stems()
+    stems = [s if s.startswith('xeen_') or args.odm else 'xeen_' + s for s in args.stems] or outdoor_stems()
     errors, notes = [], []
     for stem in stems:
+        if args.foot_gap:
+            errors += [f'{stem}: {e}' for e in check_foot_gap(Map(stem, args.odm, args.sketch))]
+            continue
         e, n = check_map(stem, config, args.odm, args.sketch, args.png)
         errors += e
         notes += n

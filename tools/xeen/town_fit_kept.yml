@@ -10,6 +10,11 @@
   thing: thing:jetty_pier
   reason: "D-5.3: Lucio's Jetty ends in thin air on purpose, the celestial boats' mooring (the studio has no
     `ends_in_air` word on a bridge, so it is kept here)"
+- map: xeen_d1
+  rule: houses.foot_gap
+  thing: building:cv_lucio_jetty
+  reason: "D-5.3: the jetty's house at the end of Lucio's Jetty stands over thin air on purpose, the celestial boats'
+    mooring (houses.foot_gap added 2026-11-27, F80)"
 - map: xeen_x1
   rule: things.overhang
   thing: thing:culvert_cap
@@ -17,6 +22,7 @@
 - map: xeen_d6
   rule: houses.plinth
   thing: thing:alamar*_tower_ne
-  reason: "F73 (2026-11-26): Alamar's north-east tower stands at the mesa's lip, its walls carried 576 down the cliff
-    to the slope (no pin). Kept (xeen-fb5-outdoor3, 2026-11-26): a corner tower built down the cliff face, no ledge or
-    plinth in the air (output/xeen_fb/p5_outdoor3/after/d6/02-ne_tower_below.png, look/d6_ne_before/)"
+  reason: "F73 (2026-11-26): Alamar's north-east tower stands at the mesa's lip, its floor 384 over the slope at its
+    corner. Kept: a corner tower built down the cliff face; since F80 (2026-11-27, D6 p5 \"tower is floating\") its
+    walls reach the land all round (`foundation` 512 from common/wild.py building_feet; houses.foot_gap 0: the open
+    air seen under its corner from the cliff's foot is gone, output/xeen_fb/p7_outdoor/after/d6/)"

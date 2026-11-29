@@ -46,7 +46,9 @@ ICEWALL = S_('t3wspp', 128, 256, scale=2)     # grey-blue brick
 ICEBAND = S_('t3wbltd', 256, 256, scale=2)    # grey brick under its red-brick cornice: the Hall of Mirages
 ICEFLOOR = S_('d2flor3', 128, 128)            # stone panels in a frame
 BEAMS = S_('d2ceil1', 256, 256)               # beam ceiling
-SHIMMER = S_('orair32', 32, 32, scale=4)      # the Hall of Mirages' floor, shimmering like water
+# D-204 (DD-19 p2, 2026-11-27): the Hall of Mirages' floor was orair32 at 4x (a pale mist in a cyan 128 grid that read
+# as a missing texture): the hall takes ICEFLOOR and the font a basin of real water
+FONT_WATER = {'texture': '7wtrtyl', 'liquid': 'water'}
 WOOD = S_('cedsqrdk', 128, 128)               # dark red cedar boards: tables, benches, beds, racks
 WOOD_H = S_('bemh32a', 256, 32)               # a wooden rail (frames)
 WOOD_V = S_('bemsv16b', 16, 128)              # a wooden post (frames)
@@ -76,8 +78,8 @@ THEMES = [
      'notes': "The arcade and the covered bridge over it: pink ashlar, marble flags, cedar."},
     {'id': 'theme:mirage', 'wall': ICEWALL, 'floor': ICEFLOOR, 'ceiling': BEAMS, 'door': ICEDOOR, 'reveal': dict(ICEWALL),
      'notes': "The Mirage Guild (MM6 Icewind Keep 6d15): grey-blue brick (t3wspp), framed stone panels (d2flor3), beams (d2ceil1)."},
-    {'id': 'theme:mirage_hall', 'wall': ICEBAND, 'floor': SHIMMER, 'ceiling': BEAMS, 'door': ICEDOOR, 'reveal': dict(ICEWALL),
-     'notes': "Xenoc's Hall of Mirages: grey brick under a red cornice (t3wbltd), a floor of orair32 shimmering like water."},
+    {'id': 'theme:mirage_hall', 'wall': ICEBAND, 'floor': ICEFLOOR, 'ceiling': BEAMS, 'door': ICEDOOR, 'reveal': dict(ICEWALL),
+     'notes': "Xenoc's Hall of Mirages: grey brick under a red cornice (t3wbltd), a floor of d2flor3's framed stone panels (D-204)."},
     {'id': 'theme:mirage_stair', 'wall': ICEWALL, 'floor': ICEFLOOR, 'ceiling': BEAMS, 'door': ICEDOOR, 'reveal': dict(ICEWALL),
      'notes': "The Mirage stair: Icewind brick two storeys high."},
     {'id': 'theme:hq', 'wall': DARKWALL, 'floor': FLAGS, 'ceiling': EARTHCEIL, 'door': IRONDOOR, 'reveal': dict(STAIRWALL),
@@ -415,7 +417,7 @@ FURNISH = {
                   offset=wall_offset('court', 'e', 1152, 256))]},
     ]},
     'common': {
-        'platforms': [plat('platform:font', list(FONT_AT), [384, 384], 96, dict(TRIM, scale=2), dict(SHIMMER),
+        'platforms': [plat('platform:font', list(FONT_AT), [384, 384], 96, dict(TRIM, scale=2), dict(FONT_WATER),
                            "The font of spell points: a marble basin of shimmering water."),
                       plat(None, [-832, 2816], [128, 768], 80, dict(WOOD), dict(WOOD), "A long table by the west wall."),
                       plat('platform:hearth', [-768, 3392], [384, 128], 48, dict(FLAGS), dict(FLAGS),

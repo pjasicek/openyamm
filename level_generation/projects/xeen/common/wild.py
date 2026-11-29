@@ -38,6 +38,13 @@ Each outdoor map's gen.py calls `apply(sketch, '<key>')` on its finished sketch 
   fountains, wells, crates, stone rings, titled or clicked decorations, piles) on uneven land gets a level pad, and a
   plain rock, stump or bone heap sinks to its rim's lowest land (common/level_pads.py `auto`).
 
+- **Building feet (F80, D6 p5 "tower is floating", agent xeen-fb6-outdoor-d56, 2026-11-27).** A building with a
+  `floor` of its own whose walls would end over the land round them (the studio carries them FOUNDATION_DEFAULT under
+  the floor) gets a `foundation` down to the lowest land just outside its ground parts' walls (on either of a cell's
+  triangles), FOOT_MARGIN further, at most 1024: Castle Alamar's corner towers stand at the mesa's lip, and the north-east one showed open air under its corner
+  seen from the cliff's foot. The land is read as the rim fall's (the installed map, or XEEN_WILD_MAPS).
+  `tools/xeen/town_fit_check.py` `houses.foot_gap` checks the built walls.
+
 `tools/xeen/check_rim.py`, `tools/xeen/check_wild.py` and `tools/xeen/town_fit_check.py` (`bridges.step`) check the
 built maps.
 """
@@ -731,6 +738,87 @@ def _terrain_at(terrain, cx, cy):
             + h(x0 + 1, y0 + 1) * fx * fy)
 
 
+FOUNDATION_DEFAULT = 128   # Map Studio's `foundation` (OutdoorBuildings.h)
+FOOT_MARGIN = 32
+FOOT_OUT = 32.0 / 512      # the outline is read this far (cells) outside the walls, every FOOT_STEP
+
+
+FOOT_STEP = 1.0 / 16
+
+
+def _foot_outline(thing):
+    """Cell points just outside each ground part's walls (a rectangle part's edges, a round part's ring), turned with
+    the building about its plot's middle (as town_fit_check.plinth_points)."""
+    x0, y0 = float(thing['at'][0]), float(thing['at'][1])
+    w, h = float(thing['size'][0]), float(thing['size'][1])
+    parts = [part for part in thing.get('parts') or [] if isinstance(part, dict) and 'at' in part
+             and not float(part.get('bottom') or 0)]
+    rects, points = [], []
+    for part in parts:
+        px, py = x0 + float(part['at'][0]) / 512.0, y0 + float(part['at'][1]) / 512.0
+        if part.get('shape') == 'round' or 'radius' in part:
+            r = float(part.get('radius') or 0) / 512.0 + FOOT_OUT
+            points += [(px + r * math.cos(2 * math.pi * i / 32), py + r * math.sin(2 * math.pi * i / 32))
+                       for i in range(32)]
+        elif part.get('size'):
+            rects.append((px, py, px + float(part['size'][0]) / 512.0, py + float(part['size'][1]) / 512.0))
+    if not parts:
+        rects.append((x0, y0, x0 + w, y0 + h))
+    for a, b, c, d in rects:
+        a, b, c, d = a - FOOT_OUT, b - FOOT_OUT, c + FOOT_OUT, d + FOOT_OUT
+        n = max(1, int(max(c - a, d - b) / FOOT_STEP))
+        for i in range(n + 1):
+            t = i / n
+            points += [(a + (c - a) * t, b), (a + (c - a) * t, d), (a, b + (d - b) * t), (c, b + (d - b) * t)]
+    turn = math.radians(float(thing.get('turn') or 0))
+    if turn:
+        cx, cy = x0 + w / 2.0, y0 + h / 2.0
+        points = [(cx + (x - cx) * math.cos(turn) - (y - cy) * math.sin(turn),
+                   cy + (x - cx) * math.sin(turn) + (y - cy) * math.cos(turn)) for x, y in points]
+    return points
+
+
+def _land_low(terrain, cx, cy):
+    """The land at a cell point on either of a cell's two triangles, whichever is lower (the game splits each cell
+    one way; this need not know which)."""
+    width, scale, heights = terrain['width'], terrain['height_scale'], terrain['height_map']
+    x, y = int(math.floor(cx)), int(math.floor(cy))
+    fx, fy = cx - x, cy - y
+
+    def h(i, j):
+        return heights[max(0, min(width - 1, j)) * width + max(0, min(width - 1, i))] * scale
+    a, b, c, d = h(x, y), h(x + 1, y), h(x, y + 1), h(x + 1, y + 1)
+    one = a + (b - a) * fx + (c - a) * fy if fx + fy <= 1 else d + (c - d) * (1 - fx) + (b - d) * (1 - fy)
+    two = a + (b - a) * fx + (d - b) * fy if fx >= fy else a + (c - a) * fy + (d - c) * fx
+    return min(one, two)
+
+
+def building_feet(sketch, key):
+    """F80: a `foundation` under a building with a `floor` whose walls would end over the land round it (see above)."""
+    notes = []
+    terrain = None
+    for thing in sketch.get('structures') or []:
+        if thing.get('kind') != 'building' or thing.get('floor') is None or thing.get('on') or not thing.get('size'):
+            continue
+        parts = [part for part in thing.get('parts') or [] if isinstance(part, dict)]
+        if parts and all(float(part.get('bottom') or 0) > 0 for part in parts):
+            continue
+        if min(float(thing['size'][0]), float(thing['size'][1])) < 0.5:
+            continue
+        if terrain is None:
+            terrain = _export('xeen_' + key) or {}
+        if not terrain:
+            return notes
+        low = min(_land_low(terrain, x, y) for x, y in _foot_outline(thing))
+        need = int(math.ceil((float(thing['floor']) - low + FOOT_MARGIN) / 32.0)) * 32
+        have = float(thing.get('foundation', FOUNDATION_DEFAULT))
+        if need > have:
+            thing['foundation'] = min(1024, need)
+            notes.append('foundation %d under %s (land %d round it, floor %d)' % (thing['foundation'], thing['id'],
+                                                                                 low, thing['floor']))
+    return notes
+
+
 def apply(sketch, key):
     """All the rules on a finished outdoor sketch, then the rim's void and hull (common/rim.py, U-12); returns notes
     to print."""
@@ -740,4 +828,5 @@ def apply(sketch, key):
     notes = rim.apply(sketch, key)
     import level_pads  # noqa: E402 (beside this file; F59: pads and sunk rocks for things on slopes)
     return (shrine_altars(sketch) + campfires(sketch) + notes + rim_fall(sketch, key) + bridge_ends(sketch, key)
-            + house_tents(sketch) + free_mouths(sketch) + ruin_windows(sketch) + level_pads.auto(sketch, key))
+            + house_tents(sketch) + free_mouths(sketch) + ruin_windows(sketch) + level_pads.auto(sketch, key)
+            + building_feet(sketch, key))

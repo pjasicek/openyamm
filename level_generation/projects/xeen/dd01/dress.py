@@ -55,7 +55,7 @@ def movers():
         {'id': 'mover:water', 'room': R('culvert'), 'outline': WATER_OUTLINE, 'bottom': 0, 'height': WATER_H,
          'travel': [0, 0, -(WATER_H + 18)], 'speed': 58, 'surface': dict(geo.SEWAGE), 'top_surface': dict(geo.SEWAGE),
          'notes': "The culvert's water: one block from its floor to 16 under its roof while the sluice runs; the lever sinks it 290 (its top 18 under the floor) in about 5 s, and raises it again (XD-10's route)."},
-        {'id': 'mover:sluice_gate', 'room': R('sluice'), 'at': [-1728, 1664], 'size': [248, 48], 'floor_height': -96,
+        {'id': 'mover:sluice_gate', 'room': R('sluice'), 'at': [-1728, geo.GATE_Y], 'size': [248, 48], 'floor_height': -96,
          'bottom': 160, 'height': 400, 'travel': [0, 0, -160], 'speed': 64, 'surface': dict(geo.IRONDOOR),
          'top_surface': dict(geo.IRONDOOR),
          'notes': "The sluice gate, wedged 160 up by gremlins with the mill's gears; closed it drops onto the channel's floor."},
@@ -166,7 +166,9 @@ DECOS = [
     ('guard_bones', 'dec05', 'shaft_north', [1920, 1984], None, 'Bones'),
     ('shiny_heap', 'trasheap', 'rat_nest', [3904, -2880], None, 'Heap of shiny things'),
     ('rubble_1', '7dec10', 'rat_runs', [452, -3460], None, 'Rubble'),
-    ('rubble_2', '7dec01', 'rat_runs', [2304, -4256], None, 'Rubble'),
+    # F83 (DD-01 p1 'clipping', 2026-11-27): 7dec01's shingles stuck through its grey mound read as clipping; the
+    # second heap is MM7's barrels-and-crates heap too, its drawn outline (117) clear of the curved wall
+    ('rubble_2', '7dec10', 'rat_runs', [2280, -4220], None, 'Rubble'),
     ('barrel_1', 'bigbarel', 'cellar', [5792, -288], None, 'Barrel'),
 ]
 PROPS = [
@@ -190,7 +192,8 @@ TORCHES = [('cross', 'n', 0.25), ('cross', 's', 0.75), ('cross', 'e', 0.25), ('c
 def decorations():
     out = []
     for key, dec, room, at, fh, title in DECOS:
-        d = {'id': f'deco:{key}', 'room': R(room), 'decoration': dec, 'at': at, 'notes': f"{title} (clicked: evt:{key})."}
+        ev = f'evt:heap_{key}' if key.startswith('rubble') else f'evt:{key}'   # the heaps' events: common/heaps.py
+        d = {'id': f'deco:{key}', 'room': R(room), 'decoration': dec, 'at': at, 'notes': f"{title} (clicked: {ev})."}
         if fh is not None:
             d['floor_height'] = fh
         out.append(d)
@@ -390,9 +393,8 @@ def events():
                           {'text': "A gate guard who fell through the grate long ago. His purse is still on his belt: 150 gold."}],
               'else_effects': [{'text': "Nothing here."}],
               'notes': "A guard's bones (D-26 find); afterwards 'Nothing here.' (dark/aaze0030)."})
-    for k in ('rubble_1', 'rubble_2'):
-        E.append({'id': f'evt:{k}', 'preset': 'text', 'source': f'deco:{k}', 'title': 'Rubble', 'window': False,
-                  'text': "Nothing here.", 'notes': "'Rubble' / 'Nothing here.' (dark/aaze0030)."})
+    # The two 'Rubble' heaps (rubble_1, rubble_2): their events are common/heaps.py's (D-206: one random item at the
+    # map's treasure level, once, then the source's 'Nothing here.'), added by `heaps.py apply dd01` after this script.
     E.append({'id': 'evt:barrel_1', 'preset': 'text', 'source': 'deco:barrel_1', 'title': 'Barrel', 'window': False,
               'text': "The barrel is empty.", 'notes': "dark/aaze0030."})
     E.append({'id': 'evt:shiny_heap', 'preset': 'script', 'source': 'deco:shiny_heap', 'title': 'Heap of shiny things',
@@ -410,8 +412,10 @@ def events():
               'lua': 'evt.SpeakNPC(4958)',
               'notes': "Felix the Tinker (NPC 4958, D-26): a flavour talk at his bench, the sluice hint; sells nothing."})
     E.append({'id': 'evt:chest_valio', 'preset': 'chest', 'source': 'chest:valio', 'title': 'Chest',
-              'effects': [{'lua': 'XeenQuests.hook("q-d5.valio_chest")'}],
-              'notes': "q-d5.valio_chest (A3): opened before Valio pays, he yells and gets out of bed (valio_angered 113104)."})
+              # F82 (2026-11-27): the hook only while its chest_opened 113103 is clear; spent, its "The chest is empty."
+              # opened a window over the chest (and closed it) on every later opening (tools/xeen/check_empty_prompts.py)
+              'effects': [{'lua': 'if not IsQBitSet(QBit(113103)) then\n    XeenQuests.hook("q-d5.valio_chest")\nend'}],
+              'notes': "q-d5.valio_chest (A3) on the first opening only: opened before Valio pays, he yells and gets out of bed (valio_angered 113104)."})
     E.append({'id': 'evt:valio_angry', 'preset': 'script', 'trigger': 'timer', 'every': 1,
               'condition': {'qbit': 'valio_angered', 'not': {'map_var': 'valio_shown'}},
               'effects': [{'show_actors': VALIO_GROUP}, {'set': {'var': {'map_var': 'valio_shown'}, 'value': 1}}],

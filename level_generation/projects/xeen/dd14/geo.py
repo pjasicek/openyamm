@@ -279,6 +279,7 @@ DS_BOX = R['dstair'][1]
 YARD_HEAD = [[-1280, -1024], [-640, -1024], [-640, -640], [-1280, -640]]
 GATE_X = -960
 STAIR_W = 320
+FOOT_D = 256        # F83 (check_stairs): the floor in front of a stair's foot, more than two party widths
 
 OPENINGS = [
     # L1: the ring of walks and towers
@@ -440,7 +441,9 @@ EXTRA = {
     'stair_hall3': {
         'platforms': [head('platform:grand_head', strip(SH_BOX, 'n'), L3, L2, HALLWALL,
                            "The grand stair's head gallery (640) across the hall's north end: the keep's upper hall west, the library east.")],
-        'flights': [{'from': [640, 1344], 'to': [640, 2048], 'to_height': L2, 'width': 384, 'steps': 20, 'open_below': 32,
+        # F83 (2026-11-27, check_stairs stairs.tunnel): solid down to the floor (no `open_below`: with its cheeks on
+        # the floor the space under the steps was a closed tunnel open only under the gallery).
+        'flights': [{'from': [640, 1344], 'to': [640, 2048], 'to_height': L2, 'width': 384, 'steps': 20,
                      'sides': {'height': 48, 'thickness': 16, 'surface': dict(PILLAR)},
                      'notes': "The grand stair: twenty steps of 32 from the keep door up north to the head gallery."}],
         'notes': "The keep's ground floor, two storeys: the keep's double door from the courtyard, the grand stair up to its head gallery (L2), the Count's hall's double doors north under the gallery.",
@@ -448,14 +451,16 @@ EXTRA = {
     'back_stair': {
         'platforms': [head('platform:back_head', strip(BS_BOX, 'e'), L3, L2, DARKBRICK,
                            "The back stair's head (640) along its east wall: the Countess's rooms through it.")],
-        'flights': [{'from': [-4224, 832], 'to': [-2944, 832], 'to_height': L2, 'width': STAIR_W, 'steps': 20,
+        # F83 (2026-11-27, check_stairs stairs.foot): the foot FOOT_D east of the west wall (was 128 at x -4224).
+        'flights': [{'from': [BS_BOX[0] + FOOT_D, 832], 'to': [-2944, 832], 'to_height': L2, 'width': STAIR_W, 'steps': 20,
                      'open_below': 32, 'notes': "The servants' stair, twenty steps up east along the north wall."}],
         'notes': "The servants' back stair, two storeys, behind the kitchen and the Countess's rooms: in from the kitchen under the head, west along the south side to the foot, up the north wall to the head.",
     },
     'dstair': {
         'platforms': [head('platform:dstair_head', strip(DS_BOX, 's'), DUN, L3, BROWN,
                            "The dungeon stair's head (0) behind the bar: the Count's hall east.")],
-        'flights': [{'from': [-1600, 3840], 'to': [-1600, 2944], 'to_height': L3, 'width': STAIR_W, 'steps': 20,
+        # F83 (2026-11-27, check_stairs stairs.foot): the foot FOOT_D south of the north wall (was 128 at y 3840).
+        'flights': [{'from': [-1600, DS_BOX[3] - FOOT_D], 'to': [-1600, 2944], 'to_height': L3, 'width': STAIR_W, 'steps': 20,
                      'open_below': 32, 'notes': "Twenty steps of 32 down north into the crag from the head."}],
         'notes': "The stair down into the crag, two storeys: the head behind the black iron bar (the Count's hall); down north along the east wall to the gaolers' post at the foot; under the head the doors into the question room and the undercroft.",
     },

@@ -90,13 +90,16 @@ def movers():
          'floor_height': geo.COFFIN_TOP, 'height': 8, 'travel': [0, LID_SLIDE, 0], 'speed': 64,
          'surface': dict(geo.GIRDER), 'top_surface': dict(geo.GIRDER),
          'notes': "The coffin's steel lid: it slides back off the coffin's top when the field drops (m39.roland)."},
+        # The sheets stand 2 over the dais and the east and west ones 2 short of the north and south ones: their
+        # undersides on the dais and their ends on the long sheets showed through the field (a cut-out) and flickered
+        # (check_faces back_to_back, xeen-fb7-dungeon 2026-11-27).
         {'id': 'mover:field', 'room': R('stasis'), 'at': [cx, cy + FIELD_Y - 4], 'size': [2 * FIELD_X, 8],
-         'bottom': 0, 'floor_height': DAIS_TOP, 'height': FIELD_H, 'travel': [0, 0, -FIELD_SINK], 'speed': 160,
+         'bottom': 2, 'floor_height': DAIS_TOP, 'height': FIELD_H - 2, 'travel': [0, 0, -FIELD_SINK], 'speed': 160,
          'surface': sheet, 'top_surface': dict(sheet), 'end_surface': dict(sheet),
          'parts': [
-             {'at': [cx, cy - FIELD_Y + 4], 'size': [2 * FIELD_X, 8], 'bottom': 0, 'height': FIELD_H},
-             {'at': [cx - FIELD_X + 4, cy], 'size': [8, 2 * FIELD_Y - 16], 'bottom': 0, 'height': FIELD_H},
-             {'at': [cx + FIELD_X - 4, cy], 'size': [8, 2 * FIELD_Y - 16], 'bottom': 0, 'height': FIELD_H},
+             {'at': [cx, cy - FIELD_Y + 4], 'size': [2 * FIELD_X, 8], 'bottom': 2, 'height': FIELD_H - 2},
+             {'at': [cx - FIELD_X + 4, cy], 'size': [8, 2 * FIELD_Y - 20], 'bottom': 2, 'height': FIELD_H - 2},
+             {'at': [cx + FIELD_X - 4, cy], 'size': [8, 2 * FIELD_Y - 20], 'bottom': 2, 'height': FIELD_H - 2},
          ],
          'notes': "The stasis field (xafield, translucent, D-51): four sheets round the coffin on the dais; it sinks into the dais when m39.roland runs and stays down with m39.done (111781)."},
     ] + lever_movers()

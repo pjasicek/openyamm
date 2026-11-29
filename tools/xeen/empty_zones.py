@@ -17,6 +17,12 @@ Left out of the empty zones (not of the distances):
 - towns: land within 2,500 of a house door that has two more house doors within 3,000 (MM6-MM8 towns are quiet too);
 - the map's exemptions in tools/xeen/empty_zones.yml (a centre, a radius and the decision that keeps it quiet).
 
+Each exemption kept by D-85 (a talking giver's ring) or D-142 (an arrival's ring) names its `anchor:` (D-212,
+2026-11-27): `npc <id>`, a placed actor with that `npc_id` in the map's scene, or `entrance:<id>`, the map's named
+arrival (its studio file's `arrivals`, as d85.py and check_arrivals read them; a build folder's build.json
+`named_arrivals`). `--check` fails an entry whose anchor is missing from the map or stands more than ANCHOR_REACH
+(512) from its centre, and a D-85/D-142 entry without one: a giver or a marker that moved leaves no stale circle.
+
 Calibration (`--calibrate`, 37 shipped maps: MM6's 15, MM7's 13, MM8's 9, 2026-11-21): the largest empty radius on
 land outside towns has a median of 12,400 (p25 9,600, p75 16,800); land farther than 6,000 from any monster is a
 median 17 % of a map (p75 25 %); road tiles lie a median 3,400 from a monster (map medians; p75 4,600). An empty
@@ -59,6 +65,8 @@ ZONE = 6000                   # an empty zone: land farther than this from every
 LIMIT = 12000                 # a zone deeper than this is larger than the shipped maps' median largest (12,400)
 AREA_LIMIT = 520              # or a zone of more tiles than the shipped maps' p75 largest (median 228, p75 522)
 SHARE_LIMIT = 0.25            # the shipped maps' p75 share of land farther than ZONE (a warning)
+ANCHOR_REACH = 512            # D-212: an exemption's anchor stands within this of its centre
+ANCHORED = re.compile(r'\bD-(85|142)\b')   # D-212: the decisions whose exemptions name their anchor
 ENGINE_TILES = {'mm6': 'terrain_tile_data_3.txt', 'mm7': 'terrain_tile_data_2.txt', 'mm8': 'terrain_tile_data.txt',
                 'xeen': 'terrain_tile_data_2.txt'}
 CALIBRATION = {
@@ -193,6 +201,50 @@ def load_exemptions():
     return (data or {}).get('maps') or {}
 
 
+def named_arrivals(scene_path, stem):
+    """The map's named arrivals {name: (x, y)}: its studio file beside the scene, else a build folder's build.json."""
+    import yaml
+    studio = Path(scene_path).with_name(stem + '.studio.yml')
+    build = Path(scene_path).with_name('build.json')
+    if studio.exists():
+        rows = (yaml.load(studio.read_text(), Loader=yaml.CSafeLoader) or {}).get('arrivals') or []
+    elif build.exists():
+        rows = (yaml.load(build.read_text(), Loader=yaml.CSafeLoader) or {}).get('named_arrivals') or []
+    else:
+        rows = []
+    return {row['name']: (float(row['at'][0]), float(row['at'][1])) for row in rows if row.get('name')}
+
+
+def anchor_faults(scene, arrivals, exempt):
+    """D-212: each exemption with an anchor (and each D-85/D-142 one, which must have one) against the map."""
+    faults = []
+    for item in exempt:
+        anchor = item.get('anchor')
+        label = '(%d, %d) r %d' % (item['at'][0], item['at'][1], item['radius'])
+        if not anchor:
+            if ANCHORED.search(item.get('why') or ''):
+                faults.append('%s: a D-85/D-142 exemption without an anchor' % label)
+            continue
+        match = re.fullmatch(r'npc (\d+)', anchor)
+        if match:
+            points = [(a['position']['x'], a['position']['y'])
+                      for a in (scene.get('initial_state') or {}).get('actors') or []
+                      if a.get('npc_id') == int(match.group(1))]
+        elif anchor.startswith('entrance:'):
+            points = [arrivals[anchor]] if anchor in arrivals else []
+        else:
+            faults.append('%s: anchor %r is neither "npc <id>" nor "entrance:<id>"' % (label, anchor))
+            continue
+        if not points:
+            faults.append('%s: anchor %s is not on the map' % (label, anchor))
+            continue
+        off = min(float(np.hypot(x - item['at'][0], y - item['at'][1])) for x, y in points)
+        if off > ANCHOR_REACH:
+            faults.append('%s: anchor %s stands %.0f from the centre (more than %d)' % (label, anchor, off,
+                                                                                         ANCHOR_REACH))
+    return faults
+
+
 def measure(stem, world, scene_path, odm_path, lua_path, by_id, friendly, exempt=()):
     import yaml
     payload = parse_odm_file(Path(odm_path))['payload']
@@ -232,6 +284,7 @@ def measure(stem, world, scene_path, odm_path, lua_path, by_id, friendly, exempt
         'share': float((vals > ZONE).mean()) if vals.size else 0.0,
         'road': float(np.median(dist[road])) if road.any() else None,
         'zones': zones, 'dist': dist, 'counted': counted,
+        'anchor_faults': anchor_faults(scene, named_arrivals(scene_path, stem), exempt),
     }
 
 
@@ -310,8 +363,11 @@ def main():
         m = measure(stem, 'xeen', scene, odm, lua, by_id, friendly, exemptions.get(stem) or [])
         results.append(m)
         print(row(m))
-        if any(too_large(z) for z in m['zones']):
+        if any(too_large(z) for z in m['zones']) or m['anchor_faults']:
             failed.append(stem)
+    for m in results:
+        for fault in m['anchor_faults']:
+            print('%s: exemption %s (D-212)' % (m['stem'], fault))
     for m in results:
         if not m['zones']:
             continue
@@ -323,7 +379,8 @@ def main():
                   % (z['deepest'], z['at'][0], z['at'][1], z['tile'][0], z['tile'][1], z['tiles'],
                      '  TOO LARGE' if too_large(z) else ''))
     if args.check and failed:
-        print('\nempty zones deeper than %d or larger than %d tiles: %s' % (LIMIT, AREA_LIMIT, ', '.join(failed)))
+        print('\nempty zones deeper than %d or larger than %d tiles, or an exemption whose anchor is gone or more '
+              'than %d away: %s' % (LIMIT, AREA_LIMIT, ANCHOR_REACH, ', '.join(failed)))
         return 1
     return 0
 

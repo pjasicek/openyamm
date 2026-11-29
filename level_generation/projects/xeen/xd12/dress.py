@@ -285,6 +285,10 @@ spawn('spawn:hands_e', 'room:hall_of_hands', [1056, 2496], 1, 'b')
 
 @furn('room:guardroom')
 def _(r):
+    # F83 (2026-11-27): the guardroom's ceiling (640) lay on the smelter pit's lava floor above it (768 - 128) with no
+    # thickness between, two rooms back to back (the pit's ladder rungs' feet on it too); 32 lower now, solid between
+    # (tools/xeen/check_faces.py faces.back_to_back).
+    r['ceiling'] = CE[0] - 32
     plat(r, at=[2496, 2496], size=[384, 192], rise=72, surface=PLANKS, top_surface=PLANKSA, notes='Guards\' table.')
 
 

@@ -111,7 +111,8 @@ def panel(pid, offset, length, bottom, height, surface, **kw):
 room('room:breast', 'Breast steps', outline=rect(-896, -320, 0, 320), floor=BODY, ceiling=448, theme='theme:body',
      levels=[{'id': 'level:breast_top', 'outline': rect(-320, -320, 0, 320), 'floor': 0, 'surface': SAND,
               'notes': "The top step inside the leaves: sand blown in under the doors."}],
-     flights=[{'from': [-800, 0], 'to': [-320, 0], 'width': 512, 'steps': 8, 'tread': FLOOR, 'riser': FOOT,
+     # F83 (2026-11-27, check_stairs stairs.foot): the foot 256 east of the west wall (was 96 at x -800), tread 40.
+     flights=[{'from': [-640, 0], 'to': [-320, 0], 'width': 512, 'steps': 8, 'tread': FLOOR, 'riser': FOOT,
                'notes': "Eight broad steps down into the body."}],
      ambient=16, notes="The arrival (entrance:x6_door) on the top step inside the two leaves; eight broad steps down west into the body.")
 room('room:hall', 'Hall of embalming', outline=rect(-3200, -448, -1024, 448), floor=BODY, ceiling=384,
@@ -161,7 +162,8 @@ room('room:name_stair', 'Stair of the name', outline=rect(-1536, 576, -1152, 256
      ceiling_slope={'to': HEAD + 512, 'toward': 'north'}, theme='theme:body',
      levels=[{'id': 'level:landing', 'outline': rect(-1536, 2048, -1152, 2560), 'floor': HEAD, 'surface': FLOOR,
               'notes': "The top landing: the voice asks the name here (every climb until named)."}],
-     flights=[{'from': [-1344, 640], 'to': [-1344, 2048], 'width': 352, 'steps': 32, 'tread': FLOOR, 'riser': FOOT,
+     # F83 (2026-11-27, check_stairs stairs.foot): the foot 192 north of the south wall (was 64 at y 640), tread 40.
+     flights=[{'from': [-1344, 768], 'to': [-1344, 2048], 'width': 352, 'steps': 32, 'tread': FLOOR, 'riser': FOOT,
                'notes': "32 steps of 32 up into the head."}],
      walls=[{'wall': 'w', 'panels': [panel('panel:plaque_name', 64, 128, 64, 192, RUNES, from_='end',
                                            notes="A rune plaque at the stair's foot: 'Study the lessons to learn my name.'")]},
@@ -502,10 +504,12 @@ objects['decorations'] += [
     {'id': 'deco:skulls_1', 'room': 'room:stalls', 'decoration': 'sklplrev', 'at': [-8700, 560]},
     {'id': 'deco:bones_3', 'room': 'room:stalls', 'decoration': 'dec19', 'at': [-8700, -560]},
 ]
+# The two leaves meet in the middle (y 0), one dark doorway 448 wide as every other two-leaf exit (F12's black face);
+# at y +-120 a strip of wall 16 wide stood between two black slabs (2026-11-27, check_exits.py exits.split).
 objects['exits'] = [
-    {'id': 'exit:leaf_l', 'room': 'room:breast', 'at': [0, 120], 'floor_height': 0, 'size': [224, 256],
+    {'id': 'exit:leaf_l', 'room': 'room:breast', 'at': [0, 112], 'floor_height': 0, 'size': [224, 256],
      'surface': S('7solid01', 256, 256, fit=True), 'to': 'exit:x6_door', 'notes': "The north leaf of the breast's doors (seen from inside, the left)."},
-    {'id': 'exit:leaf_r', 'room': 'room:breast', 'at': [0, -120], 'floor_height': 0, 'size': [224, 256],
+    {'id': 'exit:leaf_r', 'room': 'room:breast', 'at': [0, -112], 'floor_height': 0, 'size': [224, 256],
      'surface': S('7solid01', 256, 256, fit=True), 'to': 'exit:x6_door', 'notes': "The south leaf."},
 ]
 objects['sounds'] = [

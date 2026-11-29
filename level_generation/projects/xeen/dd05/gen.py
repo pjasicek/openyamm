@@ -763,14 +763,16 @@ def cleric_ask(name, spared, slain, group):
 
 
 def cleric_bed(name, spared, slain, group):
+    """The cleric's bed. Once he is spared it is a plain bed: the other beds' "Nothing here." on the status line
+    (F82, DD-05 p3 2026-11-27: calling his hook again showed its spent else-line in a message window)."""
     return ("if IsQBitSet(QBit(%d)) then\n"
             "    evt.StatusText(\"%s\")\n"
             "    return\n"
             "end\n"
             "if IsQBitSet(QBit(%d)) then\n"
-            "    XeenQuests.hook(\"q-d6.%s\")\n"
+            "    evt.StatusText(\"Nothing here.\")\n"
             "    return\n"
-            "end\n" % (slain, BODY_LINE, spared, name)) + cleric_ask(name, spared, slain, group)
+            "end\n" % (slain, BODY_LINE, spared)) + cleric_ask(name, spared, slain, group)
 
 
 def fountain(i, hook, source, notes):
@@ -878,7 +880,7 @@ EVENTS = [
     {'id': 'evt:humble_bed', 'preset': 'script', 'source': 'platform:bed_humble', 'title': 'Bed',
      'lua': cleric_bed('humble', QBITS['humble_spared'], QBITS['humble_slain'], G_HUMBLE),
      'notes': "Humble's bed: the plea again while he waits; after Yes the source's 'lifeless body' line "
-              "(aaze0058:10), after No the hook's 'Nothing here.'"},
+              "(aaze0058:10), after No the other beds' 'Nothing here.' on the status line (F82)."},
     {'id': 'evt:pious_ask', 'preset': 'script', 'trigger': 'step', 'source': 'room:pious',
      'title': 'Pious the Cleric',
      'lua': cleric_ask('pious', QBITS['pious_spared'], QBITS['pious_slain'], G_PIOUS),

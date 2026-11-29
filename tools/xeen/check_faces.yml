@@ -15,3 +15,54 @@ kept:
 # F71 (agent xeen-fb5-outdoor, 2026-11-26): the cave shells' faces wound inward (faces.flipped), baked black (X7 p4/p5).
 # Cause in the studio (OutdoorWaysIn.cpp, the shell's per-triangle `outward` guess); each line ends when the engine
 # agent's shell winding fix (REQUEST of PLAYER_FEEDBACK_20261126.md, F71) is in the released oymap and the map is rebuilt.
+# F79 shell.rim_gap (agent xeen-fb6-outdoor, 2026-11-27): wedge hatches whose shell edge hangs over the land (D4's guild
+# back stair, now a pit). D1's dd01_hatch became a pit too (xeen-fb6-outdoor2, 2026-11-27): no line left.
+# F83 follow-up (agent xeen-fb7-dungeon with sub-agent -c, 2026-11-27): indoor pairs seen as open by the rays but closed
+# as built (a ray test of 4000 rays from inside found no way out; output/xeen_fb/p7_fb7_dungeon/c/hidden.tsv): matched by
+# the middle of the first face (at), the textures and each kept finding's overlap area (areas: one finding per entry;
+# review 2026-11-27, xeen-fb7-review: without it a line also kept any new pair on that face). A rebuild that moves a
+# face ends its line: look at it again.
+- {map: xeen_xd01, rule: faces.back_to_back, at: [768,2701,256], textures: [straw, t66abc10a], areas: [400,400,400,400,400,400], reason: "loft platform top (straw) + six small crates t66abc10a on it: crate bottoms on the loft; the loft is a sealed block"}
+- {map: xeen_xd02, rule: faces.back_to_back, at: [3115,5184,256], textures: [t3oor1, t3d2abs], areas: [1024,1024], reason: "mover:fall parts (t3d2abs props) on floor t3oor1: prop bottoms on the floor; below the floor is outside the map"}
+- {map: xeen_xd03, rule: faces.back_to_back, at: [3200,6216,-320], textures: [vlcwl3a, ctflor1], areas: [121856], reason: "level:dais (king_hall) + throne base, two brazier stands: bottoms on the dais; dais void sealed by its ctwl5 edges (0 escapes)"}
+- {map: xeen_xd03, rule: faces.back_to_back, at: [2880,6216,-320], textures: [vlcwl3a, ctflor1], areas: [9216], reason: "level:dais (king_hall) + throne base, two brazier stands: bottoms on the dais; dais void sealed by its ctwl5 edges (0 escapes)"}
+- {map: xeen_xd03, rule: faces.back_to_back, at: [3520,6216,-320], textures: [vlcwl3a, ctflor1], areas: [9216], reason: "level:dais (king_hall) + throne base, two brazier stands: bottoms on the dais; dais void sealed by its ctwl5 edges (0 escapes)"}
+- {map: xeen_xd03, rule: faces.back_to_back, at: [4912,3640,-128], textures: [vlcwl3a, vlcflore], areas: [30720], reason: "level:gallery (furnace_hall) + gong plinth: plinth bottom on the gallery; gallery void sealed (0 escapes)"}
+- {map: xeen_xd06, rule: faces.back_to_back, at: [0,5376,32], textures: [t4s1fl, t6s1fl], areas: [49152], reason: "dais (t6s1fl, edges 558-561) + altar box: altar bottom on the dais; dais sealed (0 escapes)"}
+- {map: xeen_xd09, rule: faces.back_to_back, at: [-704,4890,256], textures: [cfb1, cwb], areas: [65536], reason: "raised floor (cfb1) + cwb block: block bottom on the floor; nothing under the floor (outside the map)"}
+- {map: xeen_xd11, rule: faces.back_to_back, at: [1408,-681,613], textures: [hwm2wall, hwm2wall], areas: [4096], reason: "storey slab (608-640) west end on the tower wall: slab interior vs behind the wall (outside the map); slab sealed"}
+- {map: xeen_xd11, rule: faces.back_to_back, at: [1408,-1216,1941], textures: [hwm2wall, hwm2wall], areas: [1024], reason: "storey slab (1888-1920) west end on the tower wall: same"}
+- {map: xeen_xd12, rule: faces.back_to_back, at: [1920,-192,1495], textures: [cwb1, cwb1], areas: [71680], reason: "storey slab (1504-1536) west end on the wall: same"}
+- {map: xeen_xd13, rule: faces.back_to_back, at: [608,3328,416], textures: [ch1b1, ch1b1], areas: [56320], reason: "ramp block west side on the room's west wall: ramp interior (sealed, 0 escapes) vs behind the wall"}
+- {map: xeen_xd17, rule: faces.back_to_back, at: [-4064,-1312,256], textures: [7tws1f, 7hhr1d], areas: [2048], reason: "door leaf (7hhr1d) bottom on the terrace: leaf bottom on the floor; below is outside the map"}
+- {map: xeen_xd17, rule: faces.back_to_back, at: [608,3872,256], textures: [7tws1f, 7hhr1d], areas: [2048], reason: "door leaf (7hhr1d) bottom on the terrace: same"}
+- {map: xeen_xd17, rule: faces.back_to_back, at: [608,3872,256], textures: [7tws1f, xdpyrdor], areas: [2560], reason: "pyramid door leaf (xdpyrdor) bottom on the terrace: same"}
+- {map: xeen_xd17, rule: faces.back_to_back, at: [-5056,704,384], textures: [7tws1f, hhm3d], areas: [2048], reason: "door leaf (hhm3d) bottom on the terrace: same"}
+- {map: xeen_xd19, rule: faces.back_to_back, at: [-640,-3763,1766], textures: [gnecwal1, gnecwal1], areas: [6144], reason: "storey slab (1888-1920) end on the hall wall: slab interior (0 escapes) vs behind the wall"}
+- {map: xeen_xd19, rule: faces.back_to_back, at: [3360,-3840,448], textures: [gnecwal1, gnecwal1], areas: [20480], reason: "storey slab (608-640) end on the wall: same"}
+- {map: xeen_xd19, rule: faces.back_to_back, at: [4320,-3800,1109], textures: [gnecwal1, gnecwal1], areas: [6144], reason: "storey slab (1248-1280) end on the wall: same"}
+- {map: xeen_dd07, rule: faces.back_to_back, at: [-2752,704,1232], textures: [gston1wl, gston1wl], areas: [20480], reason: "storey slab (1248-1280) end on the tower wall: slab interior vs behind the wall"}
+- {map: xeen_fd04, rule: faces.back_to_back, at: [-224,8224,-1952], textures: [gnecwal3, gnecwal3], areas: [245760], reason: "bone_stair platform:bone_head faces on the room's south and west walls: head fills the room end; head sealed (0 escapes) vs behind the wall"}
+- {map: xeen_fd04, rule: faces.back_to_back, at: [-224,3808,-1184], textures: [gnecwal3, gnecwal3], areas: [245760], reason: "descent platform:descent_head faces on the room's south and west walls: same"}
+- {map: xeen_fd04, rule: faces.back_to_back, at: [0,12160,-2528], textures: [swfloor2b, swfloor2b], areas: [147456], reason: "machine platform bottom on platform:machine_base top: solid on solid (0 escapes)"}
+# F83 follow-up (sub-agent -b): solid joints the rays see as open because blocks without a bottom face let a ray down to the
+# floor; both faces lie inside the two blocks (output/xeen_fb/p7_fb7_dungeon/b/; each map's NOTES.md).
+- {map: xeen_p1, rule: faces.back_to_back, at: [1556,2560,178], textures: [vlcwl3a, vlcwl3a], areas: [104812], reason: "causeway_ne's end lies wholly inside the side of its level landing _b: both faces inside the two blocks"}
+- {map: xeen_p4, rule: faces.back_to_back, at: [1544,-3320,-510], textures: [gtempw1, gtempw1], areas: [657123], reason: "a stair step's riser on the next step's back in flight(): each step a block from the sea bed (no bottom face), both faces inside the two steps"}
+- {map: xeen_x9, rule: faces.back_to_back, at: [384,11536,2400], textures: [gnecwal1, gnecwal1], areas: [1290240], reason: "the gate lintel's end against the castle walls: inside lintel and wall"}
+- {map: xeen_d7, rule: faces.back_to_back, at: [-7168,4648,2758], textures: [gtempw1, gtempw1], areas: [7104], reason: "a corner joint of house dressing (temple architrave on the temple wall, plinth and parapet corners): inside the two blocks"}
+- {map: xeen_d7, rule: faces.back_to_back, at: [-4608,8960,2296], textures: [gtempw1, gtempw1], areas: [196608], reason: "a corner joint of house dressing (temple architrave on the temple wall, plinth and parapet corners): inside the two blocks"}
+- {map: xeen_d7, rule: faces.back_to_back, at: [-7680,10208,1856], textures: [gtempflr, gtempflr], areas: [6144], reason: "a corner joint of house dressing (temple architrave on the temple wall, plinth and parapet corners): inside the two blocks"}
+- {map: xeen_d7, rule: faces.back_to_back, at: [-1152,4264,2662], textures: [gtempw1, gtempw1], areas: [7104], reason: "a corner joint of house dressing (temple architrave on the temple wall, plinth and parapet corners): inside the two blocks"}
+# F83 follow-up (sub-agent -a): faces the studio emits where nothing can see them (a level's edge on its room's wall, two
+# side-by-side levels' shared edge, a flight's head on its level, a platform's underside on a level or platform: the
+# optional studio REQUEST of PLAYER_FEEDBACK_20261127.md would drop them).
+- {map: xeen_dd25, rule: faces.back_to_back, at: [-3360,0,224], textures: [7tfb1, 7trimda], areas: [4096,23040], reason: "the dais steps are side-by-side levels whose edges lie on the hall's walls and on each other (or the throne and its back on the top step): inside the closed hollow"}
+- {map: xeen_dd25, rule: faces.back_to_back, at: [-3584,384,581], textures: [cwb, cwb], areas: [32256], reason: "the dais steps are side-by-side levels whose edges lie on the hall's walls and on each other (or the throne and its back on the top step): inside the closed hollow"}
+- {map: xeen_dd14, rule: faces.back_to_back, at: [-1920,-597,-640], textures: [7tfb1, bemv], areas: [64,64], reason: "the shaft ladder's rail feet (bemv) on the shaft floor"}
+- {map: xeen_dd14, rule: faces.back_to_back, at: [-1280,-192,678], textures: [wall, wall], areas: [4096], reason: "the end of the 32-thick floor between storeys (z 1248-1280) on a wall face: the probe is inside the slab"}
+- {map: xeen_dd14, rule: faces.back_to_back, at: [1408,-2158,1262], textures: [wall, twb2], areas: [12288], reason: "the end of the 32-thick floor between storeys (z 1248-1280) on a wall face: the probe is inside the slab"}
+- {map: xeen_dd15, rule: faces.back_to_back, at: [-384,1936,2352], textures: [xngold5, egyflora], areas: [6144], reason: "platform:throne and its back (base 48) on platform:dais: inside the two blocks"}
+- {map: xeen_dd15, rule: faces.back_to_back, at: [-384,1728,2352], textures: [egyflora, xngold5], areas: [24576], reason: "platform:throne and its back (base 48) on platform:dais: inside the two blocks"}
+- {map: xeen_dd04, rule: faces.back_to_back, at: [0,5716,32], textures: [t09b10a, t09b10a], areas: [4608], reason: "platform:throne and throne_back (base 32) on the dais floor: inside the two blocks"}
+- {map: xeen_dd04, rule: faces.back_to_back, at: [0,5560,32], textures: [t09b10a, t09b10a], areas: [24576], reason: "platform:throne and throne_back (base 32) on the dais floor: inside the two blocks"}

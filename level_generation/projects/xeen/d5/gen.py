@@ -158,7 +158,7 @@ RIM_N = 24
 L1S = yaml.safe_load(open(os.path.join(BRIEFS, 'L1', 'sketch.yml')))
 CONTROL = [(p['at'][0], p['at'][1], p['h']) for p in L1S['heights']['points']]
 # extra control (the highlands' crest raised a little: D-49 (6), relief measured inside the box at L4)
-CONTROL += [(101, 103.6, 1950), (99.5, 103.4, 1900), (102.5, 103.4, 1900), (83, 40.5, 3350), (86, 40.5, 3450), (89, 40.5, 3350), (57, 46, 3150),
+CONTROL += [(101, 103.6, 1950), (99.5, 103.4, 1900), (102.5, 103.4, 1900), (83, 40.5, 3450), (86, 40.5, 3550), (89, 40.5, 3450), (57, 46, 3150),
             (57.5, 44, 3050), (57.5, 48, 3000), (80, 30, 3850), (72, 31, 3600), (26, 30, 3300), (24, 46, 3000), (28, 100, 2600)]
 
 PYR = (58.0, 80.0, 70.0, 92.0)          # the Great Pyramid's base, 12 x 12 cells
@@ -255,6 +255,12 @@ WEST_START = (23.0, 64.0)         # entrance:d6_pass, facing east
 PYR_DOOR = (64.0, 79.4)           # the pyramid's north door (porch front)
 HOLD_FIRE = (86.5, 46.5)
 GIANTS_DOORS = (86.0, 42.4)       # the great doors' front (south face of the hall block)
+# xeen-fb7-outdoor (2026-11-27, town_fit_check doorways.proud): the great doors' frame (640 high, its top at 3,456)
+# stood out of the hillside, whose crest was 3,392 (rows 41 and 40 at 3,264 and 3,392): its back and top stood 426
+# over the slope behind it. The hillside's rows 41 and 40 now stand over the frame's top, and the frame reaches back
+# GIANTS_DEPTH into it (its back at row 41, under the hill)
+HALL_HILL = (3488, 3520)
+GIANTS_DEPTH = 768
 DD24_ARRIVAL = (86.0, 43.0)       # A7's return point (11264, 10752), facing south
 GRATE = (101.0, 102.0)
 BOSCO = (61.0, 46.25)             # Bosco's door (east face of the crag block)
@@ -418,19 +424,32 @@ def build():
         'points': bpoints + [
             {'at': [80, 30], 'h': 3850, 'notes': "Gurodel's Crown, the highlands' crest (D-49 (6))"},
             {'at': [90, 92], 'h': 1000, 'notes': 'the salt pan'},
-        ] + [dict({'at': [x, 41], 'h': 3264}, **({'notes': "the hillside over DD-24's doors"} if x == 86 else {}))
-             for x in range(83, 91)] + [{'at': [x, 40], 'h': 3392} for x in range(83, 91)],
+        ] + [dict({'at': [x, 41], 'h': HALL_HILL[0]},
+                  **({'notes': "the hillside over DD-24's doors"} if x == 86 else {}))
+             for x in range(83, 91)] + [{'at': [x, 40], 'h': HALL_HILL[1]} for x in range(83, 91)],
         'terraces': [{'polygon': [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], 'height': h,
                       'slope': s, 'notes': n} for b, h, s, n in TERRACES],
         'cliffs': copy.deepcopy(L1S['heights']['cliffs']) + [
             {'line': [[83, 42], [90, 42]], 'drop': 560, 'down': 'right',
              'notes': "The hillside behind the hold: DD-24's great doors in its foot."},
-            {'line': [[59, 44], [59, 48]], 'drop': 400, 'down': 'right',
+            # F79 (D5 p2, 2026-11-27): 'left' (it said 'right', which for a line drawn north to south is west: the
+            # foot was set 400 under the crag's top on the crag's side, a gouge between the crag and the terrace)
+            {'line': [[59, 44], [59, 48]], 'drop': 400, 'down': 'left',
              'notes': "Bosco's crag over his terrace (drawn north to south, the low side east)."},
         ],
         'ridges': copy.deepcopy(L1S['heights']['ridges']),
     }
     heights['cliffs'] = [c for c in heights['cliffs'] if 'shrine mesa' not in c.get('notes', '')]
+    # F79 (D5 p2 "this looks strange", 2026-11-27, tools/xeen/check_cliff_feet.py cliffs.trench): the land function
+    # has no fall along the Griffin Cliffs' west half (its grid stands 200-400 lower south of the line), so the studio
+    # set only the row of nodes at the line's foot 700 under the top: a straight gouge one node wide from (30, 57) to
+    # (70, 55), across the lane into the Quivering Forest at (33, 57). The line is gone and the hillside runs down as
+    # the land function draws it. The east half falls 500 as drawn as far as x 90; its last stretch had no fall (a
+    # gouge at (94, 58)).
+    heights['cliffs'] = [c for c in heights['cliffs'] if c['line'][0] != [30, 57]]
+    for c in heights['cliffs']:
+        if c['line'] == [[78, 56], [86, 57], [94, 58]]:
+            c['line'] = [[78, 56], [86, 57], [90, 57]]
     heights['cliffs'].append({'line': [[29, 86], [34, 86], [34, 90], [29, 90], [29, 86]], 'drop': 380, 'down': 'right',
                               'notes': "The shrine mesa's sides (its ramp on the north side)."})
     water = {'bodies': [
@@ -648,7 +667,7 @@ def build():
     S(deco('thing:hold_boulders_2', 'rock16', (hx + 2.8, hy + 0.6)))
     gx, gy = GIANTS_DOORS
     hall = {'id': 'thing:giants_hall_doors', 'kind': 'doorway', 'at': [gx, gy], 'width': 768, 'height': 512,
-            'depth': 256, 'hood': 128, 'leaves': 2, 'title': "The Giants' Hall",
+            'depth': GIANTS_DEPTH, 'hood': 128, 'leaves': 2, 'title': "The Giants' Hall",
             'textures': {'door': 'xdgiantd', 'wall': 'hkm2bs'},
             'notes': "DD-24 Giants' Hall (A7): two leaves 384 x 512 of A7's xdgiantd, mirrored (D-47), in the hillside."}
     if DUNGEON['dd24']:
@@ -716,7 +735,9 @@ def build():
     gx2, gy2 = GRATE
     grate = {'id': 'thing:dd18_grate', 'kind': 'doorway', 'at': [gx2, gy2 - 0.4], 'turn': 180, 'width': 256,
              'height': 288, 'depth': 256, 'title': 'An iron grate',
-             'textures': {'door': 'jailc08oq3', 'wall': 'cswl128'},
+             # D-203 item 6 (doors.unclassed, 2026-11-27): MM7's iron grate c1d1 (tiles both ways), as D1's sewer
+             # outfall, a door picture with a class (MM9's jailc08oq3 has none: the class tool reads MM6-MM8 and Xeen)
+             'textures': {'door': 'c1d1', 'wall': 'cswl128'},
              'condition': {'qbit': 'd5_tunnel'},
              'else_effects': hook('dd18.d5_grate'),
              'notes': "DD-18 (A8, installed): the bolt drawn by dd18.d5_grate (116121), then the way in both ways."}
@@ -764,7 +785,8 @@ def build():
        'title': 'The Shrine of Great Power'})
     S({'id': 'thing:shrine_altar', 'kind': 'platform', 'at': [sx, sy], 'size': [256, 192], 'height': 96,
        'textures': {'top': 'egybiga', 'wall': 'egybiga'}, 'title': 'The Shrine of Great Power',
-       'question': {'ask': 'Shrine of Great Power. Will the party pray? (Yes/No)', 'answers': ['Yes', 'Y']},
+       # F82 (D5 p1 "make it clickable", 2026-11-27; D-144): the prayer is a click, its line on the status line (it
+       # was a typed "Will the party pray? (Yes/No)", evt.AskQuestion, a free question No changed nothing for)
        'effects': hook('d5.shrine')})
     S(deco('thing:lamp_hills', 'xeen_genielamp', LAMP_HILLS, title="A genie's lamp",
            effects=[{'lua': 'Xeen.genieLamp("d5_hills", eventId, continueStep)'}]))
@@ -785,9 +807,10 @@ def build():
        'parts': [{'id': 'leanto', 'at': [64, 64], 'size': [790, 590], 'wall_height': 320, 'posts': 48,
                   'roof': 'lean_to', 'windows': 'none',
                   'textures': {'roof': 'hhp2rf', 'post': 't06a10', 'trim': 't06a10'}, 'title': "A Giant's lair",
-                  'effects': [{'lua': ('if continueStep == 2 then %s return end if continueStep ~= nil then return '
-                                       'end evt.AskQuestion(eventId, 1, 0, 2, "You have found a Giant\'s lair. '
-                                       'Destroy? (Yes/No)", {"yes", "y"})' % hcall('d5.lair'))}]}]})
+                  # F82 (D5 p3 "make it clickable", 2026-11-27; D-144, D-152): the lair is torn down with one click
+                  # (it was a typed "Destroy? (Yes/No)"), and the lean-to goes with it, on every load too
+                  # (evt:lair_gone): "tear the place apart" left it standing whole
+                  'effects': [{'lua': '%s HideThing("thing:lair_leanto")' % hcall('d5.lair')}]}]})
     S({'id': 'thing:lair_hoard', 'kind': 'chest', 'at': [lx + 0.6, ly - 0.6], 'title': "The cyclopes' hoard",
        'chest': {'level': 5, 'random_items': 3}})
     S(deco('thing:lair_bones', '7dec18', (lx - 1.4, ly + 1.0)))
@@ -852,6 +875,9 @@ def build():
     events = [
         {'id': 'evt:sky', 'trigger': 'load', 'effects': [{'lua': 'Xeen.applyDarksideSky()'}],
          'notes': "Darkside's sky by the sun's stage (A3's helper)."},
+        {'id': 'evt:lair_gone', 'trigger': 'load', 'lua': 'if IsQBitSet(QBit(116180)) then '
+                                                          'HideThing("thing:lair_leanto") end',
+         'notes': "F82 (2026-11-27): the Giant's lair torn down (d5.lair, 116180): its lean-to stays gone."},
         {'id': 'evt:boulders_gone', 'trigger': 'load',
          'lua': crumble + ' if IsQBitSet(QBit(113480)) then HideThing("thing:boulder_7") end',
          'notes': "q-d24: the crumbled boulders and the answered seventh are gone (A3's crumbled_1-6, solved)."},

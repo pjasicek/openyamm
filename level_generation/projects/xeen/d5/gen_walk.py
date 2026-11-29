@@ -180,7 +180,8 @@ event('evt:thing:boulder_2', 'Clicked again: only sand', text='only sand')
 walkc(45.0, 75.6, 'Down the oasis track to the Last Water', timeout=90)
 event('evt:thing:last_water', 'The Last Water (d5.last_water: +2 Luck, once per character)', dialog=False)
 jump(32.0, 85.4, "The Shrine of Great Power's mesa", yaw=math.pi / 2)
-ask('evt:thing:shrine_altar', 'The shrine: "Will the party pray?" Yes (d5.shrine)', 'Yes')
+# F82 (2026-11-27, D-144): the prayer and the lair are clicks (no typed Yes/No)
+event('evt:thing:shrine_altar', 'The shrine: a click is the prayer (d5.shrine)', dialog=False)
 # ---------------------------------------------------------------- the east
 jump(EAST := 88.0, 79.0, 'The desert road at the east boulders', yaw=math.pi)
 event('evt:thing:boulder_sign', 'The weathered sign (q-d24.sign)', text='paladin')
@@ -261,7 +262,8 @@ event('evt:thing:fountain_might', 'The Fountain of Might (d5.fountain_might)', d
 jump(48.5, 31.0, "The Fountain of Energy Resistance by the Barrier's west end", yaw=math.pi / 2)
 event('evt:thing:fountain_energy', 'The Fountain of Energy Resistance (d5.fountain_energy)', dialog=False)
 jump(35.2, 42.6, "The cyclopes' lair", yaw=math.pi / 2)
-ask('evt:part:thing:lair_leanto/leanto', '"Destroy?" Yes (d5.lair, 116180)', 'Yes', check=bit(116180))
+event('evt:part:thing:lair_leanto/leanto', 'The lair: a click tears it down (d5.lair, 116180)', dialog=False,
+      check=bit(116180))
 # ---------------------------------------------------------------- the D4 edge
 if TRAVEL_LIVE:
     add({'note': 'Off the east edge to D4 (the travel prompt, OK)'})

@@ -390,6 +390,9 @@ TOWER_R = 352
 GATE_GAP = 640        # the passage between a gatehouse's towers
 GATE_TR = 288
 FOLLOW_RUNS = (5, 12)   # tower NE to the east gate, the west gate to tower NW
+# F80 (2026-11-27, town_fit_check houses.foot_gap): tower 4 (NE) stands on the terrace's corner, the meadow falling
+# away east of it: its walls ended 117 over the land there; the default foundation is 128
+TOWER_FOUNDATION = {4: 320}
 # Pass four (REVIEW_PASS3 5): dressed grey stone instead of one dark rock texture everywhere, the towers in a second,
 # coursed stone (Ironfist: lighter dressed stone, towers apart); a visible batter; arched gate openings (the gate
 # wall's `gates` with `arch`); the creek side left open (the ring closed all round dominated every outside view: no
@@ -459,9 +462,12 @@ def wall_structures():
                              'textures': {'wall': TOWER_TEX, 'roof': '7hhr1rf'}})
             else:
                 part.update({'roof': 'flat', 'parapet': 96, 'battlements': True})
-            out.append({'id': 'thing:wall_tower_%d' % t, 'kind': 'building',
-                        'at': [round(p[0] - size / 2, 3), round(p[1] - size / 2, 3)], 'size': [round(size, 3)] * 2,
-                        'kit': 'castle', 'door': 'none', 'title': 'Wall tower', 'parts': [part]})
+            tower = {'id': 'thing:wall_tower_%d' % t, 'kind': 'building',
+                     'at': [round(p[0] - size / 2, 3), round(p[1] - size / 2, 3)], 'size': [round(size, 3)] * 2,
+                     'kit': 'castle', 'door': 'none', 'title': 'Wall tower', 'parts': [part]}
+            if t in TOWER_FOUNDATION:
+                tower['foundation'] = TOWER_FOUNDATION[t]
+            out.append(tower)
         else:
             a, b = RING[i - 1][1], RING[(i + 1) % len(RING)][1]
             ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
@@ -531,10 +537,14 @@ RETAIN_MID = (UPPER_H + RETAIN_STREET) // 2
 # in their plots), a slot behind each (town_fit_check `houses.jammed`): the face comes 48 forward to meet them, its
 # back staying on the terrace's edge (row 41)
 RETAIN_FILL = 48
+# F79 (2026-11-27, wall_check walls.slot): the east end runs on into the body of the town wall's run from tower 4 to
+# the east gate (its middle at x 62.34 here): it stopped at the terrace's corner (61.5), a slot of 152 between the
+# two walls; at 62.2 its end stood out of the run's battered inner face (walls.step)
+RETAIN_EAST = 62.45
 
 def retaining_walls():
     out = []
-    xs = [UPPER[0][0]] + [v for g in RETAIN_GAPS for v in g] + [UPPER[1][0]]
+    xs = [UPPER[0][0]] + [v for g in RETAIN_GAPS for v in g] + [RETAIN_EAST]
     y = RETAIN_Y + RETAIN_FILL / 2.0 / 512
     for k in range(0, len(xs), 2):
         out.append({'id': 'thing:terrace_wall_%d' % (k // 2 + 1), 'kind': 'wall',

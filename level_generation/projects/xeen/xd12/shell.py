@@ -79,7 +79,13 @@ room('room:roof_s', 'Roof, south', [[-AR, -AR], [AR, -AR], [AR, -G], [B, -G], [B
      notes=NOTES_ROOF)
 room('room:roof_w', 'Roof, west', [[-AR, -I], [-I, -I], [-I, -528], [-RIM, -528], [-RIM, 528], [-I, 528], [-I, I],
                                     [-AR, I]], ROOF, SKY, 'theme:roof', bands=RB, ambient=24, notes=NOTES_ROOF)
-room('room:roof_e', 'Roof, east', [[I, -I], [B, -I], [B, I], [I, I], [I, 528], [RIM, 528], [RIM, -528], [I, -528]],
+# F83 (2026-11-27): roof_e's east wall over the two 16 of the sky stair's west wall between its three openings (y
+# +-1008..1024, below) lay on that wall (x 1920) with no thickness, two rooms' walls back to back; roof_e steps back
+# 32 there (ROOF_E_NOTCH), solid between (tools/xeen/check_faces.py faces.back_to_back).
+ROOF_E_NOTCH = B - 32
+room('room:roof_e', 'Roof, east', [[I, -I], [ROOF_E_NOTCH, -I], [ROOF_E_NOTCH, -I + 16], [B, -I + 16], [B, I - 16],
+                                   [ROOF_E_NOTCH, I - 16], [ROOF_E_NOTCH, I], [I, I], [I, 528], [RIM, 528],
+                                   [RIM, -528], [I, -528]],
      ROOF, SKY, 'theme:roof', bands=RB, ambient=24, notes=NOTES_ROOF)
 
 
@@ -216,10 +222,12 @@ op('open:skystair_roof_s', 'room:sky_stair', 'room:roof_s', 's', width='full', h
 # two openings of one wall, so the opening to roof_e stops 16 short at each end and a square post of keep stone (a
 # merlon's height) stands on roof_e's side over each 16 (2 in front of it, as the studio's panels), where the roof's
 # three parts and the gallery meet.
-op('open:skystair_roof_e', 'room:sky_stair', 'room:roof_e', 'w', centre=0, width=2016, height='full')
+# F83: roof_e's east wall now spans exactly those 2016 (its notches behind the two 16), so the opening is full.
+op('open:skystair_roof_e', 'room:sky_stair', 'room:roof_e', 'w', width='full', height='full')
 op('open:skystair_roof_nw', 'room:sky_stair', 'room:roof_n', 'w', width='full', height='full')
 op('open:skystair_roof_sw', 'room:sky_stair', 'room:roof_s', 'w', width='full', height='full')
-for _post in (rect(1856, 960, 1918, 1024), rect(1856, -1024, 1918, -960)):
+# F83: the posts end 2 in front of roof_e's notched wall (they reached 2 in front of x 1920).
+for _post in (rect(1856, 960, ROOF_E_NOTCH - 2, 1024), rect(1856, -1024, ROOF_E_NOTCH - 2, -960)):
     geo.ROOMS['room:roof_e'].setdefault('platforms', []).append(
         {'outline': _post, 'rise': 160, 'surface': CNB, 'top_surface': CNB,
          'notes': "A post of keep stone where the roof's three parts and the sky stair's gallery meet."})

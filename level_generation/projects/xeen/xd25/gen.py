@@ -173,7 +173,9 @@ room('room:machine_hall', 'Transformer hall', outline=rect(-1024, -3296, 1024, -
          block([MCX + 224, MCY - 224], [128, 128], 448, BRONZE, RUST, "Coil, south-east", base=32),
          block([MCX - 224, MCY + 224], [128, 128], 448, BRONZE, RUST, "Coil, north-west", base=32),
          block([MCX + 224, MCY + 224], [128, 128], 448, BRONZE, RUST, "Coil, north-east", base=32),
-         {'id': 'platform:transformer', 'at': [MCX, MCY], 'size': [192, 192], 'rise': 288, 'base': 32,
+         # 2 over the plinth and 2 under the crown: its underside on the plinth and its lid under the crown showed through
+         # the bars (a cut-out) and flickered (check_faces back_to_back, xeen-fb7-dungeon 2026-11-27).
+         {'id': 'platform:transformer', 'at': [MCX, MCY], 'size': [192, 192], 'rise': 284, 'base': 34,
           'surface': S('xwcage', 128, 256, scale=1.125), 'top_surface': IRON,
           'end_surface': S('xwcage', 128, 256, scale=1.125),
           'notes': "The transformer's chamber: a cage of bars between the coils, an empty socket shaped like a scarab in its face."},
@@ -362,11 +364,13 @@ _PAIR = [[S('gkp103a', 128, 256), S('gkp103b', 128, 256)]]
 for _d in objects['doors']:
     if _d['id'] in ('door:stair', 'door:pens', 'door:keeper'):
         _d.update(kind='slide_left', leaves=2, pictures=_PAIR, back_pictures=_PAIR)
+# The gates stand 2 over the floor: their undersides on it showed through the bars and flickered (check_faces
+# back_to_back, xeen-fb7-dungeon 2026-11-27).
 gate_parts = []
 for n, (y0, y1) in enumerate(CAGES, 1):
     if n == 1:
         continue
-    gate_parts.append({'at': [-716, (y0 + y1) / 2], 'size': [8, y1 - y0 - 16], 'bottom': 0, 'height': 256,
+    gate_parts.append({'at': [-716, (y0 + y1) / 2], 'size': [8, y1 - y0 - 16], 'bottom': 2, 'height': 254,
                        'surface': BARS, 'top_surface': IRON, 'notes': f"Gate of cage {n}"})
 y0, y1 = CAGES[0]
 objects['plates'] = [
@@ -375,7 +379,7 @@ objects['plates'] = [
 ]
 objects['movers'] = [
     {'id': 'mover:cage_gates', 'room': 'room:pens', 'at': [-716, (y0 + y1) / 2], 'size': [8, y1 - y0 - 16],
-     'bottom': 0, 'height': 256, 'travel': [0, 0, 232], 'speed': 64, 'surface': BARS, 'top_surface': IRON,
+     'bottom': 2, 'height': 254, 'travel': [0, 0, 232], 'speed': 64, 'surface': BARS, 'top_surface': IRON,
      'parts': gate_parts,
      'notes': "The three cages' barred gates, one mover: wired to the machine below, they lift together when it dies."},
 ]

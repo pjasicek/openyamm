@@ -149,7 +149,7 @@ footprints = []
 def _chapel(facing, fp):
     W_, H_ = K.plot_extent(facing, fp)
     parts = [{'id': 'nave', 'at': [64, 96], 'size': [W_ - 384, H_ - 192], 'wall_height': 384, 'roof': 'gable',
-              'roof_pitch': 50, 'ridge_along': 'ns', 'windows': 'all'},
+              'roof_pitch': 50, 'ridge_along': 'ns', 'windows': 'alternate'},
              {'id': 'bell', 'at': [W_ - 288, 96], 'size': [224, 224], 'wall_height': 768, 'roof': 'hip',
               'roof_pitch': 60, 'windows': 'none', 'textures': {'roof': '7hhr1rf'}}]
     return parts, {'part': 'nave', 'wall': facing}
@@ -191,6 +191,15 @@ def add_plot(space, bid, index, house, fp, at, facing, kit, door_to=None):
             for p in parts:
                 if 'bottom' not in p and p.get('shape') != 'round':
                     p['wall_height'] = 512
+        if kind == 'round_hut':
+            # D-203 item 2 (2026-11-27): the town door is one leaf 128 x 256; a hut 1.5 cells wide has 199 facets,
+            # laid by rule as two bays of 100 (Carlawna's door a 100 leaf), so its door facet's bays are listed: the
+            # leaf with wall either side (tools/xeen/door_check.py town_leaf)
+            body = next(p for p in parts if p['id'] == door['part'])
+            side = 2 * body['radius'] * math.sin(math.pi / body['sides'])
+            if side > 144:
+                edge = round((side - 128) / 2, 1)
+                body['walls'] = {'0': [['wall', edge], ['door', 128], ['wall', edge]]}
     plot['parts'] = parts
     plot['door'] = door
     plots_by_space.setdefault(space, []).append(plot)

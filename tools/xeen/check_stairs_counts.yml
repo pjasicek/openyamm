@@ -1,0 +1,3 @@
+# check_stairs.py ceilings: findings per map (F83, 2026-11-27). A map may not go above its row;
+# lower a row when its map is fixed (--write-counts). Maps not listed: 0.
+counts: {}

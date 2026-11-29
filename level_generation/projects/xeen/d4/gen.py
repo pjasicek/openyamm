@@ -170,8 +170,15 @@ def daily(key, effects, refusal, everyone=True):
                        ([{'lua': 'evt.ForPlayer(Players.All)'}] if everyone else []) + effects,
             'else_effects': [{'text': refusal}]}
 
+# F80 (2026-11-27, D4 p11 "bones are floating"): MM7's egg on a bone pile (7dec18) stands on its bones' raised
+# ends over a dark base, which read as floating 5-10 over the grass: it lies BONES_BED into the land
+BONES_BED = {'7dec18': -12}
+
+
 def deco(sid, name, at, **kw):
     d = {'id': sid, 'kind': 'decoration', 'decoration': name, 'at': [round(at[0], 3), round(at[1], 3)]}
+    if name in BONES_BED and 'raise' not in kw:
+        d['raise'] = BONES_BED[name]
     d.update(kw)
     return d
 
@@ -276,6 +283,19 @@ def roll(x, y):
 
 def in_lake(x, y):
     return inside((x, y), LAKE) and not any(inside((x, y), p) for p in ISLETS)
+
+
+def toward_lake(at, reach=4.0):
+    """The sketch's `turn` (degrees clockwise from east, the cells' y running south, -180..180: d7's toward_deg in cell
+    axes) from `at` toward the open lake water around it: the centroid of the lake within `reach` cells, sampled on a
+    quarter-cell grid (D-201: a shore statue that looks out over the water; Mirabeth's point has water from south
+    round to north, its nearest edge, 141, lies along the point's side)."""
+    ax, ay = at
+    n = int(reach * 4)
+    water = [(ax + i / 4, ay + j / 4) for i in range(-n, n + 1) for j in range(-n, n + 1)
+             if math.hypot(i, j) <= n and in_lake(ax + i / 4, ay + j / 4)]
+    cx, cy = sum(p[0] for p in water) / len(water), sum(p[1] for p in water) / len(water)
+    return round(math.degrees(math.atan2(cy - ay, cx - ax)))
 
 
 def land(x, y):
@@ -408,16 +428,18 @@ def guild_parts(facing, fp):
     n = 15
     alt = ['window' if k % 2 else 'wall' for k in range(n)]
     walls = {s_: list(alt) for s_ in ('n', 's', 'w')}
+    # D-203 (2026-11-27): no door_height 288 or round arch: classic_kit's town door makes this bay one leaf 128 x 256
+    # of the kit's single door (house_doors reads the 256 bay of the carved wing pair first)
     walls['e'] = ['wall', 'window', 'wall', 'window', 'wall', 'window', ['wall', 96], ['door', 256], ['wall', 96],
                   'window', 'wall', 'window', 'wall', 'window', 'wall']
     up = {s_: list(alt) for s_ in ('n', 's', 'e', 'w')}
     body = {'id': 'body', 'at': [64, 64], 'size': [w, d], 'wall_height': 544, 'band': 32, 'roof': 'gable',
             'ridge_along': 'ew', 'roof_pitch': 38, 'eaves': 64, 'walls': walls, 'upper_walls': up,
-            'door_height': 288, 'textures': {'band': 't09b11b'},
+            'textures': {'band': 't09b11b'},
             # D-92: the Water Guild's board hangs in the plain bay left of the double door (A4, 2026-11-22)
             'signs': [{'wall': facing, 'bay': 6, 'texture': 'sgwater', 'hang': True, 'size': [64, 64], 'out': 48,
                        'bottom': 192}]}
-    return [body], {'part': 'body', 'wall': 'e', 'leaves': 2, 'arch': 'round'}
+    return [body], {'part': 'body', 'wall': 'e'}
 
 
 def add_plot(space, bid, index, at, facing, fp, grade, kind, extra):
@@ -515,12 +537,16 @@ TOWN_ROAD_EAST = [[86, 95], [85, 92.5], [84, 91.5], [81.5, 91.5], [78, 91]]
 DESERT_ROAD = [[0, 80], [19, 80], [24, 80], [30, 80], [36, 81]]
 FOREST_ROAD = [[36, 81], [42, 82], [47, 84], [52, 86.5], [56, 88.5], [58.5, 90], [61, 91.0], [63, 91.5], [68, 91.5]]
 SHORE_PATH = [[86, 95], [88, 91], [90, 87], [92, 84], [94, 81.5], [95.5, 79], [95.5, 76.5]]
+# F80 (2026-11-27, D4 p13 "bridge is clipping"): the crossing 1.5 cells upstream, on the cells' middle row 51.5 where
+# the river falls 32 across the deck (1312 to 1280); at y 53 it sat on the lip over the river's 96-160 drop to the
+# lake (1280 / 1216 / 1120 under its width), its ends' pads at 1120 / 1056 under beach corners the studio holds at
+# the upper water's 1216, so the banks stood through the deck's ends
 WEST_SHORE_TRACK = [[59.5, 83], [58, 81], [56, 78.5], [54.5, 75], [53, 71], [52, 66], [52.5, 60], [55, 55.5],
-                    [57, 53], [61, 53]]          # over the Snow River by thing:snow_bridge
-SNOW_BRIDGE = [[57.2, 53.0], [60.8, 53.0]]       # the west-shore track over the Snow River to the junction
-JUNCTION = (61, 53)
-NORTH_SHORE_TRACK = [[61, 53], [64, 53.5], [68, 53.5], [73, 54], [76, 54]]
-SNOW_TRACK = [[61, 53], [61.5, 48], [62, 44], [63, 39], [64, 35.5], [65, 33], [66, 32], [72, 31], [80, 32], [88, 31.5],
+                    [57, 51.5], [61, 51.5]]      # over the Snow River by thing:snow_bridge
+SNOW_BRIDGE = [[57.2, 51.5], [60.8, 51.5]]       # the west-shore track over the Snow River to the junction
+JUNCTION = (61, 51.5)
+NORTH_SHORE_TRACK = [[61, 51.5], [64, 53.5], [68, 53.5], [73, 54], [76, 54]]
+SNOW_TRACK = [[61, 51.5], [61.5, 48], [62, 44], [63, 39], [64, 35.5], [65, 33], [66, 32], [72, 31], [80, 32], [88, 31.5],
               [94, 33], [98, 36], [99.5, 37.5]]
 FOREST_LANE = [[36, 81], [35, 77], [34.5, 74], [36, 69], [38.5, 65.5], [41, 62.5]]
 CAMP_LANE = [[36, 69], [33, 64], [30.5, 60], [32, 56.5], [29.5, 54], [28.5, 52.5]]
@@ -743,11 +769,21 @@ def build():
              'notes': "The world rim, north then east; the lake's outflow falls over it at (104, 67)."},
             {'line': [[79, 59], [84, 60], [90, 60], [95, 59]], 'drop': 1200, 'down': 'right',
              'notes': "Blackfang's crag: its south face straight into the lake."},
-            {'line': [[79, 42], [78, 46], [78, 51], [79, 56], [79, 59]], 'drop': 900, 'down': 'right',
-             'notes': "The crag's west face over the north-shore track and the gatehouse."},
-            {'line': [[95, 59], [97, 52], [96, 46], [94, 41]], 'drop': 800, 'down': 'right',
+            # F79 (2026-11-27, tools/xeen/check_cliff_feet.py cliffs.trench): each face's drop is the fall the land
+            # function gives it (the studio dug the foot node of a face that fell less than three quarters of its drop
+            # down to the drop: a one-node gouge along the crag's north, east and west faces); the west face stops
+            # where the crag's top comes down to the gatehouse's pass (y 49 to 54) and goes on south of it
+            {'line': [[79, 42], [78, 46]], 'drop': 448, 'down': 'right',
+             'notes': "The crag's west face over the north-shore track."},
+            {'line': [[78, 46], [78, 49]], 'drop': 640, 'down': 'right',
+             'notes': "The crag's west face over the north-shore track, north of the gatehouse."},
+            {'line': [[79, 54], [79, 59]], 'drop': 900, 'down': 'right',
+             'notes': "The crag's west face over the gatehouse's yard, south of the pass."},
+            {'line': [[95, 59], [97, 52]], 'drop': 800, 'down': 'right',
              'notes': "The crag's east face over the rim corner."},
-            {'line': [[94, 41], [88, 39], [82, 39], [79, 42]], 'drop': 700, 'down': 'right',
+            {'line': [[97, 52], [96, 46], [94, 41]], 'drop': 448, 'down': 'right',
+             'notes': "The crag's east face over the rim corner, its north end."},
+            {'line': [[94, 41], [88, 39], [82, 39], [79, 42]], 'drop': 384, 'down': 'right',
              'notes': "The crag's north face over the snow track."},
             {'line': [[43, 41], [50, 41]], 'drop': 448, 'down': 'right',
              'notes': "The rock face over the ledge: DD-23's cave mouth in its foot at (46, 41)."},
@@ -915,8 +951,12 @@ def build():
                  {'id': 'board', 'at': [56, 40], 'size': [72, 176], 'bottom': 128, 'wall_height': 48,
                   'roof': 'flat', 'windows': 'none', 'textures': {'wall': '7trimda', 'roof': '7trimda'}}]})
     # the guild's back stair (DD-20's coven hall, entrance:d4_guild): a cellar door in its west wall, for members
-    back = {'id': 'thing:guild_back_stair', 'kind': 'hatch', 'form': 'wedge',
-            'at': [round(GUILD_BACK[0] - 0.55, 3), GUILD_BACK[1]], 'turn': 90, 'height': 160, 'size': [384, 384],
+    # F79/F80 (2026-11-27, D4 p3 "textures are missing", p4 "i got stuck here"): a cellar hatch flush with the street
+    # against the guild's west wall (a pit, frame 48, 256 square), not a 384 wedge out in the lane: the wedge's shell
+    # hung 131 over the land (its dark underside across the street) and left 0.1 cell between it and Reedcutter's
+    # porch, where the party stuck (check_faces shell.rim_gap)
+    back = {'id': 'thing:guild_back_stair', 'kind': 'hatch', 'form': 'pit',
+            'at': [round(GUILD_BACK[0] - 0.2, 3), GUILD_BACK[1]], 'turn': 90, 'height': 48, 'size': [256, 256],
             'textures': {'wall': 't09c01', 'door': '7trimda'}, 'title': "The guild's back stair",
             'hint': "The Lakeside Guild", 'condition': {'qbit': 'riddle_answered'},
             'locked_text': 'A cellar door. The front door asks first.'}
@@ -947,9 +987,13 @@ def build():
        'title': "Ferris Gull's ferry"})
     # Skiff's beached boat (D-12.1): the source's sign, and its locker; the source's "Search the boat?" dropped (the
     # orchestrator 2026-11-22, as X7's den chest): the chest opens at once, the search's line on the status bar
+    # F79 (2026-11-27, D4 p2 "make it a bit thicker"): the hull's sides 40 thick with their tops and inner faces (a
+    # level `ruin` of no gaps: a closed shell, check_faces shell.open_edge), not single planks showing the kit's house
+    # wall inside
     S({'id': 'thing:beached_boat', 'kind': 'building', 'at': [BEACHED_BOAT[0] - 0.35, BEACHED_BOAT[1] - 0.8],
        'size': [0.7, 1.6], 'kit': 'grey', 'door': 'none', 'title': 'A boat on the shingle', 'floor': TOWN_H,
        'parts': [{'id': 'hull', 'at': [72, 64], 'size': [216, 680], 'wall_height': 112, 'roof': 'none',
+                  'ruin': {'height': [112, 112], 'gaps': 0, 'thickness': 40, 'seed': 1},
                   'windows': 'none', 'textures': {'wall': 'btrima2', 'roof': '7trimd'},
                   'title': 'A boat on the shingle',
                   'effects': [msg("There is a sign here that reads 'This boat under repair.'")]}]})
@@ -1245,7 +1289,11 @@ def build():
                    {'text': '+5 Mind and Body resistance (permanent)'}],
        'else_effects': [{'text': 'You have had your fill.'}]})
     S(deco('thing:cairn', 'searka01', (91.6, 84.0), title='A cairn of five stones', effects=hook('q-c24.cairn')))
-    S(deco('thing:mirabeth', '7dec54', (95.0, 76.0), title="Mirabeth's statue",
+    # D-201 (2026-11-27): Mirabeth's own statue, a grey stone mermaid (lane S's xeen_statue_mermaid; 7dec54 was MM7's
+    # horned dwarf under a generic "statue" row), facing the nearest lake water as the plaque says; the plaque is on its
+    # land side (S's binding: the turn is the way she looks). Text unchanged.
+    S(deco('thing:mirabeth', 'xeen_statue_mermaid', (95.0, 76.0), turn=toward_lake((95.0, 76.0)),
+           title="Mirabeth's statue",
            effects=[{'text': ("A mermaid of grey stone, looking at the water. The plaque: 'Mirabeth, who waited.'")}]))
     S({'id': 'thing:roc_hunter', 'kind': 'chest', 'at': [99.4, 99.0], 'title': "A roc-hunter's pack",
        'chest': {'level': 4, 'random_items': 2}})
@@ -1405,7 +1453,24 @@ def build():
     sc('scatter:upland_rocks', '6rock07', 40, UPLANDS, clusters=12, steep=True)
     sc('scatter:upland_weeds', 'snoweed1', 40, UPLANDS, clusters=12)
     MOUNTAIN = [[19.5, 24.6], [44, 24.6], [54, 28], [56, 40], [54, 48], [46, 54], [36, 55.5], [26, 56.5], [19.5, 57]]
-    stand('scatter:mountain_trees', MOUNTAIN, {'tree30': 2, 'snotre01': 1, 'tree25': 1}, 2.0, 2.6)
+    # F80 (2026-11-27, D4 p8 "tree is out of place"): the mountain's leafy tree25 only below the snowfield's line
+    # (y 43; the snow ground polygon reaches 40-43 there), pines and snow trees above it (an apple tree stood on the
+    # snowfield; town_fit_check decorations.on_snow)
+    def clip_y(poly, y, below):
+        out = []
+        for i, a in enumerate(poly):
+            b = poly[(i + 1) % len(poly)]
+            ina, inb = (a[1] >= y) == below, (b[1] >= y) == below
+            if ina:
+                out.append(a)
+            if ina != inb:
+                t = (y - a[1]) / (b[1] - a[1])
+                out.append([round(a[0] + (b[0] - a[0]) * t, 3), y])
+        return out
+    stand('scatter:mountain_trees', clip_y(MOUNTAIN, 43, False), {'tree30': 2, 'snotre01': 1, 'snotre03': 1}, 2.0,
+          2.6)
+    stand('scatter:mountain_trees_low', clip_y(MOUNTAIN, 43, True), {'tree30': 2, 'snotre01': 1, 'tree25': 1}, 2.0,
+          2.6)
     sc('scatter:mountain_rocks', '6rock07', 60, MOUNTAIN, clusters=18, steep=True)
     sc('scatter:mountain_rocks', 'rock16', 30, MOUNTAIN, clusters=10)
     sc('scatter:crag_rocks', '6rock07', 26, CRAG, clusters=8, steep=True)

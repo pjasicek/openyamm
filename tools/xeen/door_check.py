@@ -40,6 +40,19 @@ middle of its faces. Errors:
   earth stay dark:
   cave mouths, hatches (pits, wedges), culverts, and by id a mine adit, a stair down, a cleft (DARK_WORDS); a
   deliberate dark built door goes into DARK_KEPT with its reason (the sketch schema has no field for it).
+- `doors.wall_gap` (D-205, 2026-11-27, D2 p5): a `kind: doorway` whose frame stands within WALL_GAP_REACH of the end
+  of a `kind: wall` line leaves an opening wider than WALL_GAP_MOST between the wall's built end and the frame, on
+  either side of the doorway (Graalg's forts: the palisade stopped 42 short of each gate's frame, a slit each side).
+  Measured on the built models: along the doorway's width, from the frame's outer edge to the nearest point of the
+  wall's model within the doorway's depth band.
+- `doors.wings_swapped` (D-203, 2026-11-27, D3 p1): two wings in one plane are one pair (across models too); seen from
+  each visible face's front the left leaf shows a left wing (`hand` in texture_classes.yml; a picture laid mirrored
+  shows the other hand). A wing without `hand` is listed, not failed.
+- `doors.town_leaf` (D-203): a house-scale town building's door (a `building:` model's door under TOWN_BIG wide) that
+  is not one leaf 112-144 x 248-264 of its kit's single door; a town hall's (TOWN_PAIR_WORDS) that is not a wing pair
+  256 x 256. TOWN_LEAF_LATER: Cloudside's outliers, warnings until their maps' next rebuild.
+- `doors.unclassed` (D-203): a door picture the sketch names (`textures.door` of a building, doorway or plot; not
+  hatches, caves, culverts, tents, stalls, buildings with `door: none`) with no `door` class (an error since 2026-11-27).
 - `doors.off_steps`: a door with steps before it (a model named `..._steps` or `..._stairs` whose box starts within
   128 of the door's wall and lies before it) whose middle is more than 32 from the steps' middle along the wall.
 
@@ -84,8 +97,25 @@ LEAF_DEPTH = 128.0
 DARK_KINDS = {"cave_mouth", "hatch", "culvert"}
 DARK_WORDS = ("adit", "culvert", "stair", "cleft", "shaft", "hole", "pit")
 DARK_KEPT = {}      # thing id -> reason: a deliberate dark built door
+# (map, thing id, rule) -> reason: a finding kept with its reason, listed (--list), not failed (2026-11-27)
+DOOR_KEPT = {
+    ("xeen_d2", "thing:great_tree", "inside_mismatch"):
+        "the great tree's round foot door fills one facet of its 16-sided trunk (148 wide, D-23 route a); DD-09's way "
+        "out is 256: widening it tiles MM6's arched tavern door twice (seen once tavsmdr got its door class, 2026-11-27; "
+        "DECIDE: a 256 picture on the trunk or DD-09's way out narrowed)",
+    ("xeen_d1", "thing:kalindra_gate", "small_for_building"):
+        "Castle Kalindra's gatehouse closes with one rising portcullis (xkportc, a grate that repeats), not a wing "
+        "pair; 384 x 448 as rule b asks, DD-03's way out 384 x 384",
+    ("xeen_d1", "thing:kalindra_gate_restored", "small_for_building"):
+        "the restored gatehouse's portcullis, as thing:kalindra_gate's",
+    ("xeen_d1", "thing:kalindra_gate", "crowded"):
+        "the out-of-phase gatehouse and its restored twin (D-30) stand in one place, one of them hidden at any time",
+}
 # Single door pictures that are one leaf of a pair by design (each leaf framed): MM6's Control Center blast doors.
 LEAF_PICTURES = {"swdoora"}
+# D-205: a doorway this near a wall line's end leaves no opening wider than WALL_GAP_MOST beside its frame
+WALL_GAP_REACH = 192.0
+WALL_GAP_MOST = 16.0
 
 
 def load_classes(root):
@@ -129,12 +159,16 @@ def door_faces(data, classes):
                 continue
             us = face["texture_us"]
             texels = (max(us) - min(us)) if us else width
+            # the picture runs against the wall's left-to-right (seen from its front): laid mirrored
+            mirrored = bool(us) and sum((u - sum(us) / len(us)) * (x - sum(positions) / len(positions))
+                                        for u, x in zip(us, positions)) < 0
             size = row.get("size") or [128, 256]
             found.append({
                 "model": model_index, "name": model["name"], "face": face_index, "texture": face["texture"].lower(),
                 "door": row["door"], "normal": normal, "along": along, "from": min(positions), "to": max(positions),
                 "plane": points[0][0] * normal[0] + points[0][1] * normal[1], "width": width,
-                "copies": texels / float(size[0]), "event": face["cog_triggered"],
+                "copies": texels / float(size[0]), "event": face["cog_triggered"], "mirrored": mirrored,
+                "hand": row.get("hand"),
                 "low": min(p[2] for p in points), "high": max(p[2] for p in points), "point": points[0]})
     return found
 
@@ -142,10 +176,13 @@ def door_faces(data, classes):
 def group_doors(faces):
     """Faces in one plane touching along it: one door (one leaf, or the two leaves of a pair)."""
     groups = []
-    for face in sorted(faces, key=lambda f: (f["model"], f["from"])):
+    for face in sorted(faces, key=lambda f: (f["door"] != "wing", f["model"] if f["door"] != "wing" else 0, f["from"])):
         for group in groups:
             other = group[-1]
-            if (other["model"] == face["model"] and sum(a * b for a, b in zip(other["normal"], face["normal"])) > 0.99
+            # D-203 (item 6): two wings in one plane are one pair across models too (Sandcaster's gate leaves are one
+            # model each)
+            same = other["model"] == face["model"] or (other["door"] == "wing" and face["door"] == "wing")
+            if (same and sum(a * b for a, b in zip(other["normal"], face["normal"])) > 0.99
                     and abs(other["plane"] - face["plane"]) <= PLANE_SLACK
                     and face["from"] - other["to"] <= PAIR_GAP and other["from"] - face["to"] <= PAIR_GAP):
                 group.append(face)
@@ -344,6 +381,131 @@ def black_built(stem, data, sketch, errors, lines, classes):
                 seen.add(base)
 
 
+def wall_gaps(stem, data, sketch, errors, lines):
+    """D-205: doors.wall_gap (see the module's docstring)."""
+    structures = [s for s in (sketch or {}).get("structures") or [] if isinstance(s, dict)]
+    models = {}
+    for model in data["map"]["bmodels"]:
+        models.setdefault(model["name"].split("#")[0], []).extend(model["vertices"])
+
+    def world(cell):
+        return ((cell[0] - 64.0) * 512.0, (64.0 - cell[1]) * 512.0)
+
+    for door in structures:
+        if door.get("kind") != "doorway" or door.get("id") not in models:
+            continue
+        verts = models[door["id"]]
+        turn = math.radians(float(door.get("turn") or 0.0))
+        # the doorway's width axis: of the two readings of its turn, the one its model is wider along
+        best = None
+        for angle in (turn, -turn):
+            axis = (math.cos(angle), math.sin(angle))
+            along = [v[0] * axis[0] + v[1] * axis[1] for v in verts]
+            across = [-v[0] * axis[1] + v[1] * axis[0] for v in verts]
+            if best is None or max(along) - min(along) > best[0]:
+                best = (max(along) - min(along), axis, along, across)
+        _, axis, along, across = best
+        mid_a, half = (max(along) + min(along)) / 2.0, (max(along) - min(along)) / 2.0
+        mid_c, depth = (max(across) + min(across)) / 2.0, (max(across) - min(across)) / 2.0
+        for wall in structures:
+            if wall.get("kind") != "wall" or wall.get("id") not in models or len(wall.get("line") or []) < 2:
+                continue
+            ends = [world(wall["line"][0]), world(wall["line"][-1])]
+            near = [e for e in ends
+                    if abs(e[0] * axis[0] + e[1] * axis[1] - mid_a) <= half + WALL_GAP_REACH
+                    and abs(-e[0] * axis[1] + e[1] * axis[0] - mid_c) <= depth + WALL_GAP_REACH]
+            if not near:
+                continue
+            band = depth + float(wall.get("thickness") or 128.0)
+            offsets = [v[0] * axis[0] + v[1] * axis[1] - mid_a for v in models[wall["id"]]
+                       if abs(-v[0] * axis[1] + v[1] * axis[0] - mid_c) <= band]
+            for sign in (1.0, -1.0):
+                if not any((e[0] * axis[0] + e[1] * axis[1] - mid_a) * sign > 0 for e in near):
+                    continue
+                side = [o * sign for o in offsets if o * sign > 0]
+                if not side:
+                    continue
+                gap = min(side) - half
+                lines.append(f"{stem} {door['id']} beside {wall['id']}: opening {max(gap, 0):.0f}")
+                if gap > WALL_GAP_MOST:
+                    errors.append(f"error doors.wall_gap: {door['id']} leaves an opening {gap:.0f} wide between its "
+                                  f"frame and the end of {wall['id']} (D-205: at most {WALL_GAP_MOST:.0f})")
+
+
+TOWN_LEAF = ((112.0, 144.0), (248.0, 264.0))   # D-203: a town door, one leaf 128 x 256
+FACING_LEAF = 128.0                              # D-203: a pair's face this near another door's leaves, facing them
+TOWN_PAIR_WORDS = ("town_hall",)                 # ... except a town hall's wing pair, 256 x 256
+TOWN_BIG = 384.0                                 # D-180's big doors (rule b) and BLV ways in are not town doors
+# D-203 item 1 names its kit towns: D2's Sprite village (treehouse trunks, D-23) and D5 are not among them
+TOWN_LEAF_MAPS = {"xeen_d1", "xeen_d3", "xeen_d4", "xeen_d6", "xeen_x1", "xeen_x2", "xeen_x3", "xeen_x4", "xeen_x5",
+                  "xeen_x6", "xeen_x7"}
+# D-203 item 2: Cloudside's outlier bays, listed in their generators at each map's next rebuild; warnings until then
+# (2026-11-27: X1's armour shop, X2's and X4's huts and X5's burrows rebuilt and fixed, the set empty)
+TOWN_LEAF_LATER = {}
+# D-203 item 6: doors.unclassed is an error since every door picture the outdoor sketches name has a class row
+# (xeen-fb6-outdoor2, 2026-11-27: c1d1, t09a03c, xkportc, tavsmdr, a2c rows; D5's grate c1d1 for MM9's jailc08oq3;
+# D6's mines hhm1d for the planks 7trimda; D6's tents have no door)
+UNCLASSED_PENDING = False
+
+
+def town_leaves(stem, groups, lua_text, errors, lines):
+    """D-203 (item 6): doors.town_leaf (see the module's docstring)."""
+    if stem not in TOWN_LEAF_MAPS:
+        return
+    for group in groups:
+        first = group[0]
+        name = first["name"].split("#")[0]
+        if not name.startswith("building:"):
+            continue
+        left, right = min(f["from"] for f in group), max(f["to"] for f in group)
+        width = right - left
+        height = max(f["high"] for f in group) - min(f["low"] for f in group)
+        if width >= TOWN_BIG:
+            continue
+        where = f"model {first['model']} ({first['name']}) face {first['face']}"
+        if any(word in name for word in TOWN_PAIR_WORDS):
+            if len(group) != 2 or abs(width - 256.0) > SIZE_SLACK or abs(height - 256.0) > SIZE_SLACK:
+                errors.append(f"error doors.town_leaf: {where} is a town hall's door {width:.0f} x {height:.0f} in "
+                              f"{len(group)} leaves: a town hall keeps the kit's wing pair, 256 x 256 (D-203)")
+            continue
+        if (len(group) != 1 or not TOWN_LEAF[0][0] <= width <= TOWN_LEAF[0][1]
+                or not TOWN_LEAF[1][0] <= height <= TOWN_LEAF[1][1]):
+            (lines if name in TOWN_LEAF_LATER.get(stem, ()) else errors).append(f"error doors.town_leaf: {where} ({first['texture']}) is a town door {width:.0f} x "
+                          f"{height:.0f} in {len(group)} leaves: a house-scale town building takes one leaf 128 x 256 "
+                          f"of its kit's single door (D-203)")
+
+
+UNCLASSED_SKIP = ("hatch", "cave_mouth", "culvert", "tent", "stall")   # openings and cloth, not door pictures
+
+
+def unclassed(stem, sketch, classes, errors, lines):
+    """D-203 (item 6): doors.unclassed: a door picture the sketch names without a door class."""
+    named = set()
+
+    def walk(node):
+        if isinstance(node, dict):
+            # a building with `door: none` has no door: its kit's door role names no door picture (D6's tents)
+            if (node.get("kind") in UNCLASSED_SKIP or node.get("leave_walls")
+                    or node.get("door") in ("tile", "none")):
+                return
+            textures = node.get("textures")
+            door = textures.get("door") if isinstance(textures, dict) else None
+            if isinstance(door, dict):
+                door = door.get("texture")
+            if isinstance(door, str):
+                named.add(door.lower())
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+    walk(sketch or {})
+    for texture in sorted(named - BLACK_FACES):
+        if not (classes.get(texture) or {}).get("door"):
+            (lines if UNCLASSED_PENDING else errors).append(f"error doors.unclassed: {stem} names {texture} as a door picture, but it has no `door` "
+                          "class in texture_classes.yml (D-203)")
+
+
 def check(stem, data, classes, listing):
     errors = []
     lines = []
@@ -360,6 +522,25 @@ def check(stem, data, classes, listing):
         if len(group) == 2 and right - left < 192.0:
             errors.append(f"error doors.narrow_pair: {where} ({first['texture']}) is a pair of leaves {right - left:.0f} "
                           "wide: each leaf shows its picture squeezed to half; a double door is 256 wide (two 128 leaves)")
+        # a pair's face that looks at another door's leaves within FACING_LEAF (the gap between Sandcaster's two gate
+        # pairs, hidden with them by any leaf's click) is never seen from its front: not judged
+        facing_leaf = any(sum(a * b for a, b in zip(g[0]["normal"], first["normal"])) < -0.99
+                          and 0.0 < (g[0]["plane"] * -1.0) - first["plane"] <= FACING_LEAF
+                          and -max(f["to"] for f in g) <= right + PAIR_GAP
+                          and -min(f["from"] for f in g) >= left - PAIR_GAP
+                          for g in groups if g is not group) if wings else False
+        if len(wings) == 2 and len(group) == 2 and not facing_leaf:
+            # D-203 (item 6): seen from the faces' front (`along` runs to the viewer's right), the left leaf shows a
+            # left wing; a mirrored picture shows the other hand; a wing without `hand` is listed, not failed
+            for leaf, side in zip(sorted(wings, key=lambda f: f["from"]), ("left", "right")):
+                hand = leaf["hand"]
+                if hand and leaf["mirrored"]:
+                    hand = "right" if hand == "left" else "left"
+                if not hand:
+                    lines.append(f"{stem} {where} ({leaf['texture']}): a wing without `hand`")
+                elif hand != side:
+                    errors.append(f"error doors.wings_swapped: {where} ({leaf['texture']}) shows a {hand} wing on "
+                                  f"the {side} leaf seen from its front: the pair's wings are swapped (D-203)")
         if wings and len(group) == 1:
             errors.append(f"error doors.lone_wing: {where} ({first['texture']}, {first['width']:.0f} wide) hangs one "
                           "wing of a double door alone: the other half is blank wall. Make it a double door (two "
@@ -440,6 +621,14 @@ def main():
         table = []
         building_rules(key, data, groups, args.root, sketch, lua.read_text() if lua.exists() else "", errors, table)
         black_built(key, data, sketch, errors, table, classes)
+        wall_gaps(key, data, sketch, errors, table)
+        town_leaves(key, groups, lua.read_text() if lua.exists() else "", errors, table)
+        unclassed(key, sketch, classes, errors, table)
+        kept = [e for e in errors if any(key == m and f"({thing})" in e and f"doors.{rule}:" in e
+                                         for (m, thing, rule) in DOOR_KEPT)]
+        errors = [e for e in errors if e not in kept]
+        table += [f"kept ({DOOR_KEPT[next(k for k in DOOR_KEPT if k[0] == key and f'({k[1]})' in e)]}): {e}"
+                  for e in kept]
         if args.list:
             lines += ["D-180 " + row for row in table]
         for line in lines + errors:

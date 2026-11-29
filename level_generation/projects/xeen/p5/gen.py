@@ -510,8 +510,12 @@ def boards():
         phi = math.radians(deg)
         along = deg - 90
         k = key(pid)
+        # legs on a lobe are sunk SINK into it as block() sinks those on a road or pad (height_at knows no lobes; a
+        # leg's bottom on the lobe's top lies back to back with it: check_faces faces.back_to_back, 2026-11-27)
+        ls = SINK if lobe_of(pid) else 0
         for i, leg in enumerate(board_legs(pid)):
-            out.append(block(f'platform:{k}_leg{i + 1}', leg, (32, 32), z, BOARD_LIFT, PLANK, PLANK, facing=along))
+            out.append(block(f'platform:{k}_leg{i + 1}', leg, (32, 32), z - ls, BOARD_LIFT + ls, PLANK, PLANK,
+                             facing=along))
         # the lettered front and the blank back, 4 apart (no faces in one plane); their ends plain planks
         out.append(block(f'platform:{k}', frame(p['at'], phi, 0, 10), (BOARD_W, 8), z + BOARD_LIFT, BOARD_H,
                          board_face(tex), PLANK, facing=along, end_surface=dict(PLANK, fit=False),

@@ -321,11 +321,13 @@ WARD_LUA = "\n".join([
 
 
 def lamp_lua(other):
+    """A lamp's click snuffs it at once, its line on the status line (F82, DD-19 p1 "make both clickable",
+    2026-11-27: the typed "Snuff it (Yes/No)?" had no buttons, and No changed nothing: F47's and D-144's rule)."""
     return "\n".join([
         f'if IsAtLeast(MapVar({other}), 1) then',
-        f'    evt.StatusText("{GOES}")',
+        f'    evt.StatusText("You snuff the lamp. {GOES}")',
         'else',
-        f'    evt.StatusText("{THINS}")',
+        f'    evt.StatusText("You snuff the lamp. {THINS}")',
         'end',
     ])
 
@@ -378,8 +380,6 @@ def events():
                                           ('lamp_robe', 'lamp_scry', 'panel:lamp_robe', 'deco:flame_robe', 'below')):
         E.append({'id': f'evt:{lamp}', 'preset': 'script', 'source': src, 'title': 'Ward lamp',
                   'condition': {'not': {'map_var': lamp}},
-                  'question': {'message': "A ward lamp. Its cold violet flame leans toward Morgana's door.",
-                               'ask': "Snuff it (Yes/No)?", 'answers': ['Yes', 'Y']},
                   'effects': [{'set': {'var': {'map_var': lamp}, 'value': 1}}, {'lights_off': f'light:{lamp}'},
                               {'hide': deco}],
                   'lua': lamp_lua(other),

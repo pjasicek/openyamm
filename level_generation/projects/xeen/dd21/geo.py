@@ -275,7 +275,16 @@ FOOT_BOX = (-320, -128, 320, 1216)
 HEAD_D = 320
 # The landing: two storeys; its head (0) along the east wall off the hall, the railed stair down west along the north.
 LANDING_BOX = (-1664, -1920, -640, -896)
-LANDING_HEAD_D = 384
+LANDING_HEAD_D = 256
+# F83 (2026-11-27, DD-21 p1 "this needs more space"): the stairs are solid (no `open_below`: with cheeks on the floor
+# the space under the steps was a closed tunnel; without them, a crawl space under the high end and two lanes 160 wide
+# down the crypt stair's sides to a dead bay under its head), each foot has FOOT_D of floor in front of it (the
+# landing's foot was 64 from the west wall: the slot the party squeezed through), the heart culvert's steps stand 32
+# off the east wall (was a lane 144 wide) and the crypt stair fills its corridor bar two cracks of 32 (a solid head
+# block in place of the hanging one left two faces back to back on the north wall and the top riser: kept hanging).
+# The landing's head is 256 deep so its sixteen steps keep a tread of 32. tools/xeen/check_stairs.py checks them.
+FOOT_D = 256
+HEART_X = -384 - 32 - 16 - 160      # the heart culvert's steps: the east cheek 32 off the east wall
 # The heart culvert: two storeys; the steps' head (-512) along the north wall behind the sluice gate.
 HEART_BOX = (-1856, -4864, -384, -3584)
 HEART_HEAD_D = 384
@@ -294,8 +303,8 @@ EXTRA = {
     'stair_foot': {
         'platforms': [head('platform:stair_head', strip(FOOT_BOX, 'n', HEAD_D), CRYPT, STAIR_TOP, CRYPTWALL,
                            CRYPTFLOOR, "The stair's head (448) before the grille pair: D6's crypt door above.")],
-        'flights': [{'from': [0, 256], 'to': [0, 896], 'to_height': STAIR_TOP, 'width': 320, 'steps': 14,
-                     'open_below': 32,
+        'flights': [{'from': [0, 256], 'to': [0, 896], 'to_height': STAIR_TOP, 'width': FOOT_BOX[2] - FOOT_BOX[0] - 64,
+                     'steps': 14,
                      'notes': "Fourteen steps of 32 up north from the foot to the head before the grille pair."}],
         'notes': "The foot of the crypt stair under D6's Necropolis (the arrival); the stair climbs north to the grille pair (the way out); the Hall of Biers south.",
     },
@@ -335,8 +344,8 @@ EXTRA = {
     'landing': {
         'platforms': [head('platform:landing_head', strip(LANDING_BOX, 'e', LANDING_HEAD_D), SEWER, CRYPT, OLDWALL,
                            WALK, "The railed stair's head (0) along the landing's east wall, off the Hall of Biers.")],
-        'flights': [{'from': [-1600, -1088], 'to': [-1024, -1088], 'to_height': CRYPT, 'width': 320, 'steps': 16,
-                     'open_below': 32, 'sides': {'height': 48, 'thickness': 16, 'surface': dict(BEAM)},
+        'flights': [{'from': [LANDING_BOX[0] + FOOT_D, -1088], 'to': [LANDING_BOX[2] - LANDING_HEAD_D, -1088],
+                     'to_height': CRYPT, 'width': 320, 'steps': 16, 'sides': {'height': 48, 'thickness': 16, 'surface': dict(BEAM)},
                      'notes': "Sixteen steps of 32 with stone rails, up east along the north wall to the head."}],
         'notes': "The railed stair's foot on a stone platform where the main channel's two arms meet; the head overhead east, the stair along the north wall.",
     },
@@ -367,8 +376,9 @@ EXTRA = {
     'outfall': {
         'levels': [{'id': 'level:basin', 'outline': [[-1344, -3200], [-896, -3200], [-768, -3072], [-768, -2816],
                                                      [-896, -2688], [-1344, -2688], [-1472, -2816], [-1472, -3072]],
-                    'floor': SEWER - 96, 'edge': dict(BEAM), 'surface': dict(SEWAGE),
-                    'notes': "The round basin both culverts pour into."}],
+                    'floor': SEWER - 48, 'edge': dict(BEAM), 'surface': dict(SEWAGE),
+                    'notes': "The round basin both culverts pour into (48 deep as the channels: one step out, "
+                             "check_drops; it was 96, a pocket the party could not climb out of)."}],
         'walls': [{'wall': 'n', 'panels': [{'id': 'panel:alcove', 'at': 'centre', 'length': 192, 'bottom': 32,
                                              'height': 192, 'surface': dict(GRATE, fit=True),
                                              'notes': "The source's alcove (aaze0036:0): a grated outlet, nothing in it."}]}],
@@ -379,8 +389,8 @@ EXTRA = {
                            "The steps' head (-512) behind the sluice gate."),
                       plat('platform:jar_ledge', JAR_LEDGE[0], JAR_LEDGE[1], JAR_LEDGE[2], dict(MOSSWALL),
                            dict(BEAM, scale=2), "The ledge over the cistern where the jar of green glass stands.")],
-        'flights': [{'from': [-704, -4416], 'to': [-704, -3968], 'to_height': SEWER, 'width': 320, 'steps': 12,
-                     'open_below': 32, 'sides': {'height': 48, 'thickness': 16, 'surface': dict(BEAM)},
+        'flights': [{'from': [HEART_X, -4416], 'to': [HEART_X, -3968], 'to_height': SEWER, 'width': 320, 'steps': 12,
+                     'sides': {'height': 48, 'thickness': 16, 'surface': dict(BEAM)},
                      'notes': "Twelve steps of 32 down south from the gate's head to the culvert's floor."}],
         'levels': [{'id': 'level:cistern', 'outline': POOL, 'floor': LOW - POOL_DEPTH, 'bank': 128,
                     'surface': dict(SEWAGE), 'notes': "The black cistern the sewer falls into."}],

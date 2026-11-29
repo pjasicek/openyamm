@@ -21,6 +21,8 @@ culling: game/outdoor/OutdoorRenderer.cpp and game/indoor/IndoorRenderer.cpp set
   face, but the bake lights it from its back: it shows black (Sablewing's cave mouth on X7, p4/p5: the studio's cave
   shell chose each triangle's facing on its own and turned the ones a shake tilted down inward). Faces are flipped
   in turn until no face has more such edges than agreeing ones; what stays flipped is listed.
+- `shell.rim_gap` (error, F79 2026-11-27): a hatch's shell (pit frame, wedge mound) with an open edge more than
+  RIM_GAP over the land: an overhang showing its dark underside (D4's guild back stair over the street, p3).
 - `shell.open_edge` (error): a ruin's wall (a structure with `ruin:` in the map's sketch, or an indoor object with
   `ruin:`) must be a closed shell above the ground: every edge of its faces over the land is shared by another face.
   An open edge is a wall end or a corner seen as a paper-thin sheet (the Ruined watchtower on X1).
@@ -28,10 +30,19 @@ culling: game/outdoor/OutdoorRenderer.cpp and game/indoor/IndoorRenderer.cpp set
 Two planes are one when their normals agree within about a twentieth of a degree (opposite for back to back) and every
 point of each face lies within one unit of the other's plane; an overlap counts from 8 square units and 1.5 units wide
 on average (as the studio's core/Coplanar.h). Portal and invisible faces are not drawn and not looked at.
+A back-to-back pair counts only where one side is open space (class Rays: six rays 2 off the pair). Indoors a pair
+also counts only when one side measures as open space on 26 rays (`Rays.open_share`, faces met together counted as
+backs): solids touching, or a solid's face on a room's wall, floor or ceiling, are drawn where nothing can see them
+(F83 follow-up, 2026-11-27: 99 of the 365 indoor findings were such contacts). Since D-213 the studio leaves out a
+block's side or underside that opposite faces of its plane wholly cover, so rays from inside the block leave through
+the gap and meet the cover's front; a side also counts as a solid's inside when a face whose back is on it belongs to
+a solid whose only open edges lie on such covers (`Rays.lost_face`; tests: tools/xeen/test_check_faces.py).
 
   python3 tools/xeen/check_faces.py                       # every installed Xeen map (assets_dev)
   python3 tools/xeen/check_faces.py --maps xeen_x1,xeen_d1 [--assets ROOT] [--file built.odm] [--json out.json]
   python3 tools/xeen/check_faces.py --check               # exit 1 on any error not listed in check_faces.yml
+                                                          # (and a note for each indoor kept line that matched
+                                                          # nothing on the BLVs checked: delete it, D-213)
   python3 tools/xeen/check_faces.py --self-test           # the plane test on known faces
 
 Each map is exported once with `oymap export` into the cache (`output/xeen_fb/faces_cache/`, refreshed when the map
@@ -132,8 +143,45 @@ def clip(subject, clipper):
 
 
 def triangles(points):
-    """A fan: Xeen's faces are convex polygons."""
-    return [[points[0], points[index], points[index + 1]] for index in range(1, len(points) - 1)]
+    """The polygon cut into triangles by ear clipping. Most faces are convex, but the studio's slabs round a stairwell
+    are L-shaped and a cornice band is a ring cut open: a fan from the first corner of such a face covered ground
+    outside it, and the landing tops lying in the gap counted as overlaps (XD-12, DD-22; F83 follow-up 2026-11-27)."""
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    pts = [p for index, p in enumerate(points) if p != points[index - 1]]
+    if len(pts) < 3:
+        return []
+    if area2(pts) < 0:
+        pts = pts[::-1]
+    if all(cross(pts[index - 1], pts[index], pts[(index + 1) % len(pts)]) >= -1e-6 for index in range(len(pts))):
+        # convex: the fan, as before (the overlap's width sums the pieces' edges, so the cut is kept the same)
+        return [[points[0], points[index], points[index + 1]] for index in range(1, len(points) - 1)]
+
+    result = []
+    remaining = list(pts)
+    guard = 0
+    while len(remaining) > 3 and guard < 4 * len(pts):
+        guard += 1
+        count = len(remaining)
+        for index in range(count):
+            a, b, c = remaining[index - 1], remaining[index], remaining[(index + 1) % count]
+            if cross(a, b, c) <= 1e-9:
+                continue
+            if any(p not in (a, b, c) and cross(a, b, p) >= -1e-9 and cross(b, c, p) >= -1e-9
+                   and cross(c, a, p) >= -1e-9 for p in remaining):
+                continue
+            result.append([a, b, c])
+            del remaining[index]
+            break
+        else:
+            # no ear (collinear corners only): drop the flattest corner
+            index = min(range(count), key=lambda i: abs(cross(remaining[i - 1], remaining[i],
+                                                                remaining[(i + 1) % count])))
+            del remaining[index]
+    if len(remaining) == 3 and abs(cross(*remaining)) > 1e-9:
+        result.append(remaining)
+    return result
 
 
 def overlap(first, second):
@@ -250,18 +298,26 @@ def plane_pairs(faces: list[Face]):
 class Rays:
     """Where a point stands: in the open (a ray from it meets a face's front first, the land from above, or nothing)
     or shut inside a solid (its rays meet faces' backs). Faces face out of the solids they bound (BModels outdoors,
-    the rooms' walls indoors), so two solids touching leave their touching faces back to back, unseen."""
+    the rooms' walls indoors), so two solids touching leave their touching faces back to back, unseen.
+    Faces in a cut-out texture (bars, cages, grates: `see_through`) do not stop a ray: the closing faces of a cage or a
+    grate leaf that lie on a wall or a floor show through its bars and flicker there (F83, DD-09 p2, DD-12 p1)."""
 
     CELL = 512.0
     REACH = 8192.0
+    TOGETHER = 1.0     # faces a ray meets within this of each other are one surface
+    SPHERE = [unit((x + 0.0131, y + 0.0093, z + 0.0071)) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1)
+              if (x, y, z) != (0, 0, 0)]
+    INSIDE = 0.3       # an open share under this on both sides: the pair lies between solids (F83 follow-up)
     DIRECTIONS = [(1, 0.013, 0.007), (-1, -0.011, 0.009), (0.012, 1, 0.006), (-0.008, -1, 0.011),
                   (0.009, 0.007, 1), (0.006, -0.012, -1)]
 
-    def __init__(self, faces: list[Face], terrain: Terrain | None):
+    def __init__(self, faces: list[Face], terrain: Terrain | None, see_through: frozenset = frozenset()):
         self.terrain = terrain
         self.grid = defaultdict(list)
         self.flat = {}
         for face in faces:
+            if face.texture in see_through:
+                continue
             lo = [min(p[axis] for p in face.points) for axis in range(2)]
             hi = [max(p[axis] for p in face.points) for axis in range(2)]
             for gx in range(int(lo[0] // self.CELL), int(hi[0] // self.CELL) + 1):
@@ -288,6 +344,36 @@ class Rays:
             if (y1 > py) != (y2 > py) and px < (x2 - x1) * (py - y1) / (y2 - y1) + x1:
                 inside = not inside
         return (t, denominator < 0) if inside else None
+
+    def ray_first(self, origin, direction, skip) -> str:
+        """What a ray meets first: 'front', 'back', 'together' (a face's back and another's front at one distance:
+        one surface seen from one side, such as a solid's face flush with a room's wall) or 'none'."""
+        return self.ray_meets(origin, direction, skip)[0]
+
+    def ray_meets(self, origin, direction, skip) -> tuple:
+        """ray_first's answer and the nearest face met (None when nothing is met)."""
+        direction = unit(direction)
+        cells = set()
+        steps = int(self.REACH // 256) + 1
+        for step in range(steps):
+            x = origin[0] + direction[0] * step * 256
+            y = origin[1] + direction[1] * step * 256
+            cells.add((int(x // self.CELL), int(y // self.CELL)))
+            if abs(direction[2]) > 0.99:
+                break
+        hits = []
+        for cell in cells:
+            for face in self.grid.get(cell, ()):
+                if face.index in skip:
+                    continue
+                found = self.hit(face, origin, direction)
+                if found:
+                    hits.append((found[0], found[1], face))
+        if not hits:
+            return 'none', None
+        nearest, _, face = min(hits, key=lambda found: found[0])
+        sides = {found[1] for found in hits if found[0] <= nearest + self.TOGETHER}
+        return ('together' if len(sides) == 2 else ('front' if True in sides else 'back')), face
 
     def ray_open(self, origin, direction, skip) -> bool:
         direction = unit(direction)
@@ -324,8 +410,163 @@ class Rays:
         votes = sum(1 for direction in self.DIRECTIONS if self.ray_open(point, direction, skip))
         return votes >= 4
 
+    def open_share(self, point, side, skip) -> float:
+        """The share of 26 rays (every direction but those into the pair's plane) that meet a face's front, faces
+        met together counted as a back. Open space measures 0.8 to 1 (every spawn point of the Xeen BLVs); inside a
+        solid the rays meet its faces from behind, and only those leaving through a side it leaves open against a
+        room's wall, floor or ceiling meet a front."""
+        fronts, backs, met = self.side_counts(point, side, skip)
+        return fronts / met if met else 0.0
 
-def coplanar_findings(faces: list[Face], terrain: Terrain | None = None) -> list[dict]:
+    def side_counts(self, point, side, skip, backed=None) -> tuple:
+        """open_share's rays: how many meet a front first, how many a back alone, and how many meet anything; the
+        faces met from behind are added to `backed` (a dict by face index)."""
+        met = fronts = backs = 0
+        for direction in self.SPHERE:
+            if sum(direction[axis] * side[axis] for axis in range(3)) < -0.3:
+                continue
+            result, face = self.ray_meets(point, direction, skip)
+            if result == 'none':
+                continue
+            met += 1
+            fronts += result == 'front'
+            if result == 'back':
+                backs += 1
+                if backed is not None:
+                    backed[face.index] = face
+        return fronts, backs, met
+
+    def inside(self, first: Face, second: Face, centre, way: float, skip) -> bool:
+        """Whether the side `way` (along `first`'s normal or against it) of a back-to-back pair measures as the
+        inside of a solid: its open share under INSIDE, or a face of a solid that lost faces only to covers
+        (`lost_face`) has that side behind it: the pair's face whose back is on that side, or a face its rays meet
+        from behind. D-213 (2026-11-27): the studio no longer builds a block's side or underside that opposite faces
+        of its plane wholly cover, so rays from inside the block leave through the gap and meet the cover's front,
+        where they met the block's face and the cover together before (P4's steps, XD-02's crossbeam on its posts,
+        XD-13's landing under a wall block)."""
+        side = [first.normal[axis] * way for axis in range(3)]
+        backed = {}
+        fronts, backs, met = self.side_counts([centre[axis] + side[axis] * 2.0 for axis in range(3)], side, skip,
+                                              backed)
+        if (fronts / met if met else 0.0) < self.INSIDE:
+            return True
+        held = backs * self.HELD >= met > 0
+        if self.lost_face(second if way > 0 else first, skip, held):
+            return True
+        # a face met from behind counts only when many rays meet backs, and only on this side of the pair's plane
+        # (the pair's faces are skipped whole, so a ray can pass a wall of the pair into the other side)
+        plane = -sum(side[axis] * centre[axis] for axis in range(3))
+        return held and any(
+            all(sum(side[axis] * p[axis] for axis in range(3)) + plane >= -PLANE_UNITS for p in face.points)
+            and self.lost_face(face, skip, held) for face in backed.values())
+
+    LOST_OFF = 1.5     # how far behind a face its lost neighbour's cover is looked for
+    HELD = 4           # a side whose rays meet a back alone at least once in this many shows the face's solid
+
+    def lost_face(self, face: Face, pair, held: bool = False) -> bool:
+        """Whether `face` is a side of a solid that lost faces only to covers (D-213), so that what lies behind it is
+        that solid's inside. True when the face shares an edge with another face of its solid (a face not in its
+        plane that runs the edge the other way, as two faces of one closed surface do: so not a lone sheet, nor a
+        wall whose edge only lies along it), or `held` (its side's rays meet backs), and each edge no such face
+        shares lies in the plane of a cover (an opaque face that reaches behind `face` there, with `face` on its
+        front side) or runs outside the rooms. The studio leaves out a block's side or underside that opposite faces
+        of its plane wholly cover, and those covers are what now meets the edges (a landing top's edges on the
+        room's walls when its sides are gone, XD-13; a level top on the cave walls, XD-02). A face of a cut-out
+        texture (a cage's lid) is never judged so: the space behind it shows through."""
+        if face.index not in self.flat:
+            return False
+        lo = [min(p[axis] for p in face.points) - 2.0 for axis in range(3)]
+        hi = [max(p[axis] for p in face.points) + 2.0 for axis in range(3)]
+        near = {}
+        for gx in range(int(lo[0] // self.CELL), int(hi[0] // self.CELL) + 1):
+            for gy in range(int(lo[1] // self.CELL), int(hi[1] // self.CELL) + 1):
+                for other in self.grid.get((gx, gy), ()):
+                    if other.index == face.index or other.index in pair:
+                        continue
+                    if any(max(p[axis] for p in other.points) < lo[axis]
+                           or min(p[axis] for p in other.points) > hi[axis] for axis in range(3)):
+                        continue
+                    near[other.index] = other
+        shared = False
+        open_points = []
+        for index, a in enumerate(face.points):
+            b = face.points[(index + 1) % len(face.points)]
+            length = math.dist(a, b)
+            if length < 2.0:
+                continue
+            way = [(b[axis] - a[axis]) / length for axis in range(3)]
+            spans = []
+            beside = False
+            for other in near.values():
+                dot = sum(other.normal[axis] * face.normal[axis] for axis in range(3))
+                if dot < -NORMAL_COS:
+                    continue      # a face back to back with this one is no neighbour of its solid
+                for position, c in enumerate(other.points):
+                    d = other.points[(position + 1) % len(other.points)]
+                    if point_line_distance(c, a, b) > 1.0 or point_line_distance(d, a, b) > 1.0:
+                        continue
+                    if sum((d[axis] - c[axis]) * way[axis] for axis in range(3)) >= 0:
+                        continue      # run the same way: not the next face of this face's surface
+                    ends = sorted(sum((p[axis] - a[axis]) * way[axis] for axis in range(3)) for p in (c, d))
+                    low, high = max(ends[0], 0.0), min(ends[1], length)
+                    if high - low > 0.5:
+                        spans.append((low, high))
+                        beside = beside or dot < NORMAL_COS
+            tolerance = min(EDGE_OPEN, 0.25 * length)
+            covered = _covered(spans, 0.0)
+            if length - covered <= tolerance:
+                shared = shared or beside
+                continue
+            # inward: along the face, from the edge towards its middle
+            inward = [sum(p[axis] for p in face.points) / len(face.points) - (a[axis] + b[axis]) / 2.0
+                      for axis in range(3)]
+            along = sum(inward[axis] * way[axis] for axis in range(3))
+            inward = unit([inward[axis] - way[axis] * along for axis in range(3)])
+            for share in (0.1, 0.3, 0.5, 0.7, 0.9):
+                t = share * length
+                if not any(low <= t <= high for low, high in spans):
+                    open_points.append(([a[axis] + way[axis] * t for axis in range(3)], inward))
+        if not (shared or held) or not open_points:
+            return False
+        for point, inward in open_points:
+            behind = [point[axis] - face.normal[axis] * self.LOST_OFF for axis in range(3)]
+            if any(self.covers(other, face, point, behind) for other in near.values()):
+                continue
+            # the solid's corner there lies outside the rooms, behind an opaque face (a stair's side wall run into
+            # the room's wall, XD-03)
+            corner = [behind[axis] + inward[axis] * self.LOST_OFF for axis in range(3)]
+            if not any(self.walls_off(other, corner) for other in near.values()):
+                return False
+        return True
+
+    ROCK = 32.0        # how far behind a face a point counts as walled off by it
+
+    def walls_off(self, wall: Face, point) -> bool:
+        """Whether `point` lies behind `wall` (on its back side, within ROCK, inside its outline)."""
+        distance = sum(wall.normal[axis] * point[axis] for axis in range(3)) + wall.d
+        if not -self.ROCK <= distance < -0.5:
+            return False
+        u, v, polygon = self.flat[wall.index]
+        return point_in(polygon, sum(point[axis] * u[axis] for axis in range(3)),
+                        sum(point[axis] * v[axis] for axis in range(3)))
+
+    def covers(self, cover: Face, face: Face, point, behind) -> bool:
+        """Whether `cover` holds the edge point `point` of `face` in its plane, reaches behind `face` there (`behind`)
+        and has `face` on its front side: the cover of a face of `face`'s solid that the studio did not build."""
+        if abs(sum(cover.normal[axis] * face.normal[axis] for axis in range(3))) > 0.99:
+            return False
+        if abs(sum(cover.normal[axis] * point[axis] for axis in range(3)) + cover.d) > PLANE_UNITS:
+            return False
+        if any(sum(cover.normal[axis] * p[axis] for axis in range(3)) + cover.d < -PLANE_UNITS for p in face.points):
+            return False
+        u, v, polygon = self.flat[cover.index]
+        px = sum(behind[axis] * u[axis] for axis in range(3))
+        py = sum(behind[axis] * v[axis] for axis in range(3))
+        return point_in(polygon, px, py)
+
+
+def coplanar_findings(faces: list[Face], terrain: Terrain | None = None,
+                      see_through: frozenset = frozenset()) -> list[dict]:
     findings = []
     rays = None
     for first, second, same in plane_pairs(faces):
@@ -339,12 +580,20 @@ def coplanar_findings(faces: list[Face], terrain: Terrain | None = None) -> list
         if not same:
             # back to back: seen only when one of its sides is open space (two solids touching hide both)
             if rays is None:
-                rays = Rays(faces, terrain)
+                rays = Rays(faces, terrain, see_through)
             skip = {first.index, second.index}
             centre = shared_centre(first, second, u, v, flat_first, flat_second)
             sides = [rays.open_at([centre[axis] + first.normal[axis] * way * 2.0 for axis in range(3)], skip)
                      for way in (1.0, -1.0)]
             if not any(sides):
+                continue
+            # Six rays decide a tie between a solid's face and the room face it lies on by the order the faces are
+            # listed in; indoors, a pair both of whose sides measure as the inside of a solid is a contact between
+            # solids (a beam's underside on a post, a stair's head against its end wall), drawn nowhere it can be
+            # seen (F83 follow-up 2026-11-27: about 90 of the dungeons' findings).
+            # D-213: a block's face the studio no longer builds lets those rays out of the block to meet its
+            # cover's front; the pair's own face still shows such a block (Rays.lost_face).
+            if terrain is None and all(rays.inside(first, second, centre, way, skip) for way in (1.0, -1.0)):
                 continue
         rule = 'faces.coplanar' if same else 'faces.back_to_back'
         findings.append({'rule': rule, 'severity': 'error', 'model': first.model, 'other': second.model,
@@ -472,17 +721,36 @@ def open_edges(faces: list[Face], terrain: Terrain | None, floor_z=None) -> list
                             if point_line_distance(other[1], a, b) > 1.0 or point_line_distance(other[2], a, b) > 1.0:
                                 continue
                             covers.append((max(start, other[4]), min(end, other[5])))
-        covers = sorted(c for c in covers if c[1] > c[0])
-        covered = 0.0
-        reach = start
-        for low, high in covers:
-            if high <= reach:
-                continue
-            covered += high - max(low, reach)
-            reach = high
+        covered = _covered(covers, start)
+        if (end - start) - covered > EDGE_OPEN:
+            # 2026-11-27 (xeen-fb6-outdoor2-x): an edge along a few shorter edges that bend by a fraction of a unit
+            # (an arch's head cut at other points by the face beside it: X1's shaft-head and D1's DD-01 wedge hatches,
+            # whose crowns read as open) falls in other direction keys, and its line's foot far from the origin moves
+            # with the direction: look along every edge of the model within a unit of this one
+            covers = []
+            for other in edges:
+                if other[0] == face_index or point_line_distance(other[1], a, b) > 1.0 \
+                        or point_line_distance(other[2], a, b) > 1.0:
+                    continue
+                ends = sorted(sum((other[i][axis] - a[axis]) * (b[axis] - a[axis]) for axis in range(3))
+                              / max(end - start, 1e-9) + start for i in (1, 2))
+                covers.append((max(start, ends[0]), min(end, ends[1])))
+            covered = _covered(covers, start)
         if (end - start) - covered > EDGE_OPEN:
             found.append((a, b, (end - start) - covered))
     return found
+
+
+def _covered(covers, start):
+    """How much of an edge from `start` the spans (low, high) along its line cover."""
+    covered = 0.0
+    reach = start
+    for low, high in sorted(c for c in covers if c[1] > c[0]):
+        if high <= reach:
+            continue
+        covered += high - max(low, reach)
+        reach = high
+    return covered
 
 
 def point_line_distance(point, a, b):
@@ -642,11 +910,64 @@ def flipped_findings(data: dict, shells: set[str]) -> list[dict]:
     return findings
 
 
+_SEE_THROUGH = {}
+
+
+def see_through(assets: Path) -> frozenset:
+    """The cut-out textures (check_cutout_backing.py's: `kind: cutout` rows and mostly transparent pictures)."""
+    key = str(assets)
+    if key not in _SEE_THROUGH:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from check_cutout_backing import cutouts
+        _SEE_THROUGH[key] = frozenset(cutouts(str(assets)))
+    return _SEE_THROUGH[key]
+
+
+RIM_GAP = 32.0         # a hatch's shell edge this far over the land is an overhang (F79, D4 p3)
+
+
+def hatch_ids(project: Path) -> set[str]:
+    path = project / 'sketch.yml'
+    data = yaml.safe_load(path.read_text()) if path.exists() else {}
+    return {entry.get('id') for entry in (data or {}).get('structures') or []
+            if isinstance(entry, dict) and entry.get('kind') == 'hatch'}
+
+
+def rim_findings(faces: list[Face], hatches: set[str], terrain: Terrain) -> list[dict]:
+    """`shell.rim_gap` (F79, 2026-11-27, D4 p3 "textures are missing"): a hatch's shell (a pit's frame, a wedge's
+    mound) is an open surface whose rim lies on the land; an open edge more than RIM_GAP over the land is an overhang
+    whose underside shows dark (Lakeside guild's back stair: a 384 wedge hanging 131 over the street)."""
+    findings = []
+    by_model = defaultdict(list)
+    for face in faces:
+        if face.model.split('#')[0] in hatches:
+            by_model[face.model].append(face)
+    saved = globals()['OVER_LAND']
+    globals()['OVER_LAND'] = RIM_GAP
+    try:
+        for model, members in sorted(by_model.items()):
+            edges = open_edges(members, terrain)
+            if not edges:
+                continue
+            worst = max(edges, key=lambda e: max(e[0][2] - terrain.height(e[0][0], e[0][1]),
+                                                  e[1][2] - terrain.height(e[1][0], e[1][1])))
+            over = max(worst[0][2] - terrain.height(worst[0][0], worst[0][1]),
+                       worst[1][2] - terrain.height(worst[1][0], worst[1][1]))
+            findings.append({'rule': 'shell.rim_gap', 'severity': 'error', 'model': model, 'other': '',
+                             'textures': sorted({face.texture for face in members}), 'area': round(over),
+                             'at': [round(c) for c in worst[0]],
+                             'text': '%s: a hatch whose shell edge stands %d over the land (%d open edges): an '
+                                     'overhang with its underside showing' % (model, over, len(edges))})
+    finally:
+        globals()['OVER_LAND'] = saved
+    return findings
+
+
 def check_map(path: Path, assets: Path, cache: Path) -> list[dict]:
     data = export_map(path, assets, cache)
     faces = faces_of(data)
     terrain = Terrain(data) if 'bmodels' in data else None
-    findings = coplanar_findings(faces, terrain)
+    findings = coplanar_findings(faces, terrain, see_through(assets) if terrain is None else frozenset())
     if terrain is not None:
         findings += on_land_findings(faces, terrain)
     project = project_of(path.stem)
@@ -656,15 +977,33 @@ def check_map(path: Path, assets: Path, cache: Path) -> list[dict]:
             findings += shell_findings(faces, ruins, terrain)
         if terrain is not None:
             findings += flipped_findings(data, shell_ids(project))
+            findings += rim_findings(faces, hatch_ids(project), terrain)
     for finding in findings:
         finding['map'] = path.stem
     return findings
 
 
-def kept(finding: dict, exceptions: list[dict]) -> str | None:
-    for entry in exceptions:
-        if entry.get('map') == finding['map'] and entry.get('rule') == finding['rule'] \
-                and entry.get('model') in (finding['model'], finding['model'].split('#')[0]):
+def kept(finding: dict, exceptions: list[dict], used: defaultdict | None = None) -> str | None:
+    """A kept line names the finding's model (outdoors: a BModel), or, indoors, where a face numbering cannot last a
+    rebuild, its `at` (the middle of the finding's first face, within 2), `textures` (both, in order) and `areas` (the
+    overlap of each finding it keeps, within 1 %; each area keeps one finding). `at` is a whole face's middle, so
+    without the areas a line on a big wall or floor would also keep any new pair on that face with the same textures
+    (review 2026-11-27, agent xeen-fb7-review); a line with no `areas` keeps nothing."""
+    for index, entry in enumerate(exceptions):
+        if entry.get('map') != finding['map'] or entry.get('rule') != finding['rule']:
+            continue
+        if 'at' in entry:
+            if (all(abs(a - b) <= 2 for a, b in zip(entry['at'], finding['at']))
+                    and list(entry.get('textures') or finding['textures']) == list(finding['textures'])):
+                for slot, area in enumerate(entry.get('areas') or []):
+                    if abs(area - finding['area']) > max(2.0, 0.01 * area):
+                        continue
+                    if used is not None:
+                        if used[(index, slot)]:
+                            continue
+                        used[(index, slot)] = 1
+                    return entry.get('reason', '')
+        elif entry.get('model') in (finding['model'], finding['model'].split('#')[0]):
             return entry.get('reason', '')
     return None
 
@@ -714,6 +1053,10 @@ def main() -> int:
     parser.add_argument('--json')
     parser.add_argument('--check', action='store_true', help='exit 1 on an error not kept in check_faces.yml')
     parser.add_argument('--quiet', action='store_true', help='per-map counts only')
+    parser.add_argument('--indoor', action='store_true', help='every installed Xeen BLV (no outdoor maps)')
+    parser.add_argument('--counts', help='a per-map ceiling of open findings (check_faces_indoor.yml): with --check, '
+                                         'exit 1 only where a map has more than its ceiling (a map not listed: 0)')
+    parser.add_argument('--write-counts', action='store_true', help='write the open findings per map to --counts')
     args = parser.parse_args()
     if args.self_test:
         return self_test()
@@ -728,17 +1071,25 @@ def main() -> int:
             for suffix in ('.odm', '.blv'):
                 if (maps_dir / (stem + suffix)).exists():
                     paths.append(maps_dir / (stem + suffix))
+    elif args.indoor:
+        paths = sorted(maps_dir.glob('xeen_*.blv'))
     else:
         paths = sorted(list(maps_dir.glob('xeen_*.odm')) + list(maps_dir.glob('xeen_*.blv')))
+    ceilings = {}
+    if args.counts and Path(args.counts).exists() and not args.write_counts:
+        ceilings = (yaml.safe_load(Path(args.counts).read_text()) or {}).get('maps', {}) or {}
+    open_per_map = {}
+    over = 0
     exceptions_path = Path(__file__).with_name('check_faces.yml')
     exceptions = (yaml.safe_load(exceptions_path.read_text()) or {}).get('kept', []) if exceptions_path.exists() else []
     everything = []
     errors = 0
+    used = defaultdict(int)
     for path in paths:
         findings = check_map(path, assets, cache)
         open_count = 0
         for finding in findings:
-            reason = kept(finding, exceptions)
+            reason = kept(finding, exceptions, used)
             finding['kept'] = reason
             if reason is None:
                 open_count += 1
@@ -751,9 +1102,36 @@ def main() -> int:
             counts[finding['rule']] += 1
         print('%s: %s' % (path.stem, ', '.join('%s %d' % item for item in sorted(counts.items())) or 'clean'))
         errors += open_count
+        open_per_map[path.stem] = open_count
+        if args.counts and not args.write_counts and open_count > ceilings.get(path.stem, 0):
+            over += 1
+            print('%s: %d open findings, more than its ceiling %d in %s' % (
+                path.stem, open_count, ceilings.get(path.stem, 0), args.counts))
         everything += findings
+    if args.check:
+        # D-213: the studio no longer builds a block's faces that others of their plane wholly cover, so a rebuilt
+        # BLV loses most of its kept findings. A note, not a failure: the lane that rebuilds the map deletes the
+        # lines (or areas) that match nothing.
+        checked = {path.stem for path in paths if path.suffix == '.blv'}
+        for index, entry in enumerate(exceptions):
+            if 'at' not in entry or entry.get('map') not in checked:
+                continue
+            areas = entry.get('areas') or []
+            unused = [area for slot, area in enumerate(areas) if not used[(index, slot)]]
+            if areas and not unused:
+                continue
+            print('note: %s kept line at %s (%s) matched nothing%s: delete it from %s' % (
+                entry['map'], entry['at'], ', '.join(entry.get('textures') or []),
+                '' if len(unused) == len(areas) else ' in areas %s' % unused, exceptions_path.name))
     if args.json:
         Path(args.json).write_text(json.dumps(everything, indent=1))
+    if args.counts and args.write_counts:
+        old = Path(args.counts).read_text().split('\nmaps:')[0] + '\n' if Path(args.counts).exists() else ''
+        Path(args.counts).write_text(old + yaml.safe_dump({'maps': {k: v for k, v in sorted(open_per_map.items())
+                                                                     if v}}, sort_keys=True))
+    if args.counts and not args.write_counts:
+        print('%d map(s) over their ceiling in %s' % (over, args.counts))
+        return 1 if args.check and over else 0
     print('%d maps, %d findings, %d not kept' % (len(paths), len(everything), errors))
     return 1 if args.check and errors else 0
 

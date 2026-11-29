@@ -60,7 +60,11 @@ def doors():
 
 
 def gate(gid, room, at, size, notes):
-    return {'id': gid, 'room': R(room), 'at': at, 'size': size, 'bottom': 0, 'height': 256, 'travel': [0, 0, -248],
+    # F83 (the player's pin DD-09 p2, 2026-11-26, "z-fighting"): a gate's ends lay on its cage's sides of bars and its
+    # underside on the floor, and both showed through the bars (xwcage, a cut-out) and flickered: the gate stands 2
+    # short of each side and 2 over the floor (tools/xeen/check_faces.py, rays through cut-outs).
+    size = [size[0] - 4 if size[0] > size[1] else size[0], size[1] - 4 if size[1] > size[0] else size[1]]
+    return {'id': gid, 'room': R(room), 'at': at, 'size': size, 'bottom': 2, 'height': 254, 'travel': [0, 0, -248],
             'speed': 160, 'surface': dict(geo.GRILLE), 'top_surface': dict(geo.IRON, scale=3), 'notes': notes}
 
 
@@ -333,14 +337,15 @@ def flask_lua(bit, var, stat):
 
 
 def choice(question, yes_lines, pre_lines=(), ask='"Yes/No?"'):
-    """A Lua body that asks a typed Yes/No question (the studio's own compiled question form: the right answer comes
-    back as continueStep 2) and runs yes_lines on Yes."""
+    """A Lua body that asks a Yes/No question with Yes and No buttons (the form the studio compiles a yes-only
+    `question` to since 2026-11-27: Yes continues at step 2, No at step 1, Escape nothing) and runs yes_lines on Yes."""
     lines = ['if continueStep == 2 then'] + ['    ' + x for x in yes_lines] + ['    return', 'end',
                                                                                 'if continueStep ~= nil then', '    return', 'end']
     lines += list(pre_lines)
     if question:
         lines.append(f'evt.SetMessage({question})')
-    lines.append(f'evt.AskQuestion(eventId, 1, 0, 2, {ask}, {{"Yes", "Y", "yes", "y"}})')
+    lines.append(f'evt.AskChoiceWithAnswerSteps(eventId, 1, {ask}, '
+                 '{{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})')
     return "\n".join(lines)
 
 

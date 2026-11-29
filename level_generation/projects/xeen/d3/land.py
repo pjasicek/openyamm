@@ -108,6 +108,10 @@ HIGH_PATH = [[88, 22], [92, 21], [95.5, 20.5], [98, 21]]
 HIGH_PATH_H = [(0, 1820), (4.1, 1980), (7.6, 2180), (10.1, 2280)]
 
 # ---------------------------------------------------------------- level places: (polygon, height, blend cells)
+# F79/F80 (D3 p4-p6, 2026-11-27): the wizard quarter's level top starts one cell inside its district (x 40-47, y 20-27),
+# so the terrace's one-cell step (cliffs()) lies behind the retaining wall (places.py, x 39.76-40.0 and y 27.0-27.25),
+# under the paved walk; it lay in front of the wall, a slope of 168 up to its foot in the street
+QUARTER_TOP = [[41, 20], [47, 20], [47, 26], [41, 26]]
 PADS = [
     (L1.TOWNS['zone:thaddeus_yard'], THAD_H, 3),
     (L1.TOWNS['zone:cornelius_glade'], GLADE_H, 3),
@@ -116,7 +120,7 @@ PADS = [
     (L1.TOWNS['town:crossroads'], CROSS_H, 3),
     ([[33, 40], [44, 40], [44, 45], [33, 45]], YARD_H, 2),                 # the caravan yard and the gate fork
     (L1.TOWNS['town:sandcaster'], TOWN_H, 2.5),
-    (L1.TOWNS['zone:wizard_quarter'], QUARTER_H, 0),                      # a stepped terrace: the cliffs below
+    (QUARTER_TOP, QUARTER_H, 0),                                          # a stepped terrace: the cliffs below
 ]
 CALM = [(37, 30, 13), (60, 44, 8), (97, 46, 6), (81, 76, 5), (40, 72, 5), (65, 47, 4), (38.5, 42, 5), (20, 44, 4),
         (88, 20, 3), (50.5, 27, 3), (63.5, 28.5, 2.5), (45, 47.5, 3), (101, 57, 3), (88, 65, 3), (95, 95, 3),
@@ -304,8 +308,9 @@ def gorge_walls():
 CREST_SHELVES = [
         {'line': [[93, 22], [92, 24], [91, 26]], 'drop': 320, 'down': 'right',
          'notes': "A shelf on the Wrath crest's west face (eighth session: the crest broken, D-28)."},
-        {'line': [[96, 30], [97, 32], [97, 35]], 'drop': 288, 'down': 'right',
-         'notes': "A shelf under the crest's middle knob."},
+        # F79 (2026-11-27, check_cliff_feet cliffs.trench): the shelf under the crest's middle knob [[96, 30], [97, 32],
+        # [97, 35]] (drop 288) is gone: the land function's knobs fall both ways across its line, so either `down` the
+        # studio dug a one-node gouge along its foot; the crest's knobs stand as the land function draws them
         {'line': [[91, 35], [93, 36], [95, 38]], 'drop': 256, 'down': 'right',
          'notes': "A shelf on the crest's south face."},
 ]
@@ -330,9 +335,9 @@ def cliffs():
         {'line': [[RIM_X, RIM_Y], [52, RIM_Y], [0, RIM_Y]], 'drop': 1000, 'down': 'left',
          'notes': 'The south rim at y 104 (D-23), east to west, the low side south.'},
         *CREST_SHELVES,
-        {'line': [[40, 20], [40, 27], [47, 27]], 'drop': QUARTER_H - TOWN_H, 'down': 'right',
+        {'line': [[41, 20], [41, 26], [47, 26]], 'drop': QUARTER_H - TOWN_H, 'down': 'right',
          'notes': "The wizard quarter's step (west then south face, the low side outside); its retaining wall "
-                  'stands in front of it.'},
+                  'stands in front of it, the step under the paved walk behind the wall (F79/F80).'},
     ]
 
 

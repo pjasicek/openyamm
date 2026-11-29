@@ -343,8 +343,10 @@ EXTRA = {
                        'outline': [[1472 - HEAD_D, -320], [1472, -320], [1472, 320], [1472 - HEAD_D, 320]],
                        'surface': dict(GIRDER), 'top_surface': dict(PLATE), 'bottom_surface': dict(GIRDER),
                        'notes': "The stair's head (640) under the gatehouse hatch: the way up to D6."}],
-        'flights': [{'from': [STAIR_FROM, 0], 'to': [STAIR_TO, 0], 'to_height': STAIR_TOP, 'width': 384, 'steps': 20,
-                     'open_below': 32, 'sides': {'height': 48, 'thickness': 16, 'surface': dict(GIRDER)},
+        # F83 (2026-11-27, check_stairs stairs.slot/tunnel): solid down to the floor (no `open_below`: a closed tunnel
+        # under the steps) and 544 wide, its cheeks 32 off the north and south walls (384 left a lane 112 wide each side).
+        'flights': [{'from': [STAIR_FROM, 0], 'to': [STAIR_TO, 0], 'to_height': STAIR_TOP, 'width': 640 - 2 * (16 + 32),
+                     'steps': 20, 'sides': {'height': 48, 'thickness': 16, 'surface': dict(GIRDER)},
                      'notes': "Twenty steps of 32 up east from the foot to the head under the hatch."}],
         'notes': "The ruin stair under the gatehouse's floor: the arrival from D6 at its foot (0, 0, 0) facing west into the undercroft hall; the stair climbs east 640 to the hatch's underside (the exit to D6). Quiet.",
     },

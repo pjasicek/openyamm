@@ -606,7 +606,8 @@ def dome():
         at = (DOME_AT[0] + 512 * math.cos(th), DOME_AT[1] + 512 * math.sin(th))
         if not inside_by(at, poly, 96):
             continue
-        out.append(block(f'platform:dome_column{k + 1}', at, (96, 96), AERIE_FL, 704, BRICK, BRICK,
+        # sunk SINK into the chamber's top, their tops where they were (their bottoms lay on it: check_faces faces.back_to_back, 2026-11-27)
+        out.append(block(f'platform:dome_column{k + 1}', at, (96, 96), AERIE_FL - SINK, 704 + SINK, BRICK, BRICK,
                          notes="The aerie's open dome: six columns of pale brick." if k == 0 else None))
     z = AERIE_FL + 704
     for k, (r, h) in enumerate(((672, 64), (544, 96), (400, 96), (224, 80))):
@@ -667,7 +668,8 @@ def devices():
                          UNDER, facing=fac, top_size=[mult(s * 0.7, q), mult(s * 0.6, q)],
                          notes="The storm cairn: three stones fused by lightning (poi:storm_cairn)." if k == 0 else None))
     # the statue of Air's plinth (the statue itself is S's)
-    out.append(block('platform:plinth', PLACE['poi:statue']['at'], (448, 448), fl, 96, MARBLE, MARBLE,
+    # sunk SINK into the island, its top where it was (its bottom lay on the island's top: check_faces faces.back_to_back, 2026-11-27)
+    out.append(block('platform:plinth', PLACE['poi:statue']['at'], (448, 448), fl - SINK, 96 + SINK, MARBLE, MARBLE,
                      notes="The plinth of the statue of Air in the middle of its island (S's statue stands on it)."))
     return out
 

@@ -433,8 +433,11 @@ EXTRA = {
         'platforms': [{'id': 'platform:stair_head', 'rise': 32, 'base': L2 - L1 - 32, 'outline': strip(SH_BOX, 'e'),
                        'surface': dict(TEAL), 'top_surface': dict(TEALPLATE), 'bottom_surface': dict(METALFLOOR),
                        'notes': "The stair's head (640) along the east wall: the south walk through its south wall."}],
-        'flights': [{'from': [64, -2208], 'to': [768, -2208], 'to_height': L2, 'width': STAIR_W, 'steps': 20,
-                     'open_below': 32, 'sides': {'height': 48, 'thickness': 16, 'surface': dict(GIRDER)},
+        # F83 (2026-11-27, check_stairs stairs.slot/tunnel): solid down to the floor (no `open_below`: a closed tunnel
+        # under the steps) and on y -2144 (written -2784), its north cheek 32 off the north wall (on -2208 it left a
+        # lane 112 wide between them); the playtest's foot (48, -2864) and its line up east stay on the steps.
+        'flights': [{'from': [64, -2144], 'to': [768, -2144], 'to_height': L2, 'width': STAIR_W, 'steps': 20,
+                     'sides': {'height': 48, 'thickness': 16, 'surface': dict(GIRDER)},
                      'notes': "Twenty steps of 32 up the north wall, rising east to the head."}],
         'notes': "Two storeys behind the Hall of Order's leaves: the stair up the north wall to the head (640) and the south walk; the sump's door in the west wall.",
     },

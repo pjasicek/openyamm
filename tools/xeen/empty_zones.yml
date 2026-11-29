@@ -1,13 +1,21 @@
 # Land kept quiet by a decision, left out of tools/xeen/empty_zones.py's empty zones (not of its distances).
 # One entry per place: the map's stem, a centre (x, y in game units), a radius and the decision that keeps it quiet.
 # Add a place only with its decision; a town (three house doors within 3,000) is found by the tool itself.
+# A D-85 or D-142 place names its anchor (D-212): "npc <id>" (a placed actor with that npc_id in the scene) or
+# "entrance:<id>" (the named arrival); empty_zones.py --check fails it when the anchor is gone or more than 512 away.
 maps:
   xeen_x7:
-    - {at: [5939, -13363], radius: 5888, why: "Sablewing's cave: no hostile within 5,888 of a talking giver (D-85; D-5.2)"}
+    - {at: [5939, -13363], radius: 5888, anchor: "npc 4720", why: "Sablewing's cave: no hostile within 5,888 of a talking giver (D-85; D-5.2)"}
     - {at: [1280, -9728], radius: 4096, why: "the dwarves' watch: safe, spawns kept clear (L1, D-40)"}
+    - {at: [11776, -18432], radius: 5888, anchor: "entrance:xd05_gate", why: "the XD-05 gate's arrival: no marker of a slot that shoots within 5,888 of a dungeon's way out (D-142; X7's three slots all shoot)"}
+    - {at: [2560, -22016], radius: 5888, anchor: "entrance:south_road", why: "the X1 road's arrival: no marker of a slot that shoots within 5,888 of an edge arrival (D-142); the strip south of it is past every circle D-142 keeps inside the bounds"}
   xeen_d1:
-    - {at: [-17101, 717], radius: 5888, why: "Luna's grove: no hostile within 5,888 of a talking giver (D-85; L1 zone:luna_grove, safe)"}
-    - {at: [-9216, -3072], radius: 2500, why: "Kalindra's forecourt: Town Portal and griffin arrival, the town buffer (D-15; L1 zone:kalindra_gate, spawns kept clear)"}
+    - {at: [-17101, 717], radius: 5888, anchor: "npc 4952", why: "Luna's grove: no hostile within 5,888 of a talking giver (D-85; L1 zone:luna_grove, safe)"}
+    - {at: [-9216, -3072], radius: 2500, anchor: "entrance:kalindra_gate", why: "Kalindra's forecourt: Town Portal and griffin arrival, the town buffer (D-15; L1 zone:kalindra_gate, spawns kept clear)"}
+  xeen_x1:
+    - {at: [-18842, 1638], radius: 5888, anchor: "npc 4048", why: "the druid grove's Elder Druid: no hostile within 5,888 of a talking giver (D-85); the grove stands near the west edge, so no marker can stand beyond it (D-212)"}
+  xeen_x6:
+    - {at: [-16845, -3379], radius: 5888, anchor: "npc 4602", why: "Saul the Hermit's hermitage: no hostile within 5,888 of a talking giver (D-85; beside L1 zone:central_pan, the quiet pan of the caravan road) (D-212)"}
   xeen_d5:
     - {at: [-6144, 19328], radius: 1152, why: "behind the Parabolic Barrier (D-49 Q4 change 4: its blocking face stops walking and flying; L1 zone:barrier_lee)"}
     - {at: [-4608, 18944], radius: 1536, why: "behind the Parabolic Barrier (D-49 Q4 change 4: its blocking face stops walking and flying; L1 zone:barrier_lee)"}

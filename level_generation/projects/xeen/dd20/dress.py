@@ -51,8 +51,11 @@ def doors():
 
 
 def gate(key):
-    return {'id': f'mover:cage_{key}', 'room': R('cells'), 'at': [geo.CAGES[key], geo.CAGE_FRONT_Y], 'size': [368, 8],
-            'bottom': 0, 'height': 256, 'travel': [0, 0, -248], 'speed': 160, 'surface': dict(geo.GRILLE),
+    # The front's ends lay on its cage's sides of bars and its underside on the floor, and both showed through the bars
+    # (xwcage, a cut-out) and flickered: it stands 2 short of each side and 2 over the floor, as DD-09's gate()
+    # (tools/xeen/check_faces.py faces.back_to_back, xeen-fb7-dungeon 2026-11-27).
+    return {'id': f'mover:cage_{key}', 'room': R('cells'), 'at': [geo.CAGES[key], geo.CAGE_FRONT_Y], 'size': [364, 8],
+            'bottom': 2, 'height': 254, 'travel': [0, 0, -248], 'speed': 160, 'surface': dict(geo.GRILLE),
             'top_surface': dict(geo.IRON, scale=3),
             'notes': f"{PRISONER_NAME[key]}'s cage front: sinks into the floor once q-d22.{key} has freed her or him."}
 

@@ -228,6 +228,7 @@ QUARTER = [
     ('building:wq_houses', 3, 4617, [1.5, 1.5], [45, 23.5], 'w'),
 ]
 QUARTER_STAIR = [[42.5, 29.4], [42.5, 27.05]]
+WALK_TOP = 1744       # F79/F80: the paved walk over the terrace's step behind the quarter's retaining wall
 # the Sky Stair's tiers (u0 from each side, v0 from the front, bottom, wall height; map units on its 2 x 2 plot at
 # [27.5, 20.5] facing south): 1,536 in all, the top tier 544 x 256 against the north side
 SKY_PLOT = (27.5, 20.5)
@@ -330,6 +331,11 @@ def house_parts(kind, facing, fp, sign_tex=None):
         r = int(min(F, D) * 0.4)
         t = {'id': 'body', 'shape': 'round', 'at': [F // 2, D // 2], 'radius': r, 'sides': 10, 'wall_height': 512,
              'roof': 'cone', 'roof_pitch': 48, 'windows': 'alternate'}
+        # D-203 (2): the town door is one leaf 128 wide; the tower's door facet (wall 0, 190 at radius 307) is listed
+        # as the leaf with wall either side (it was one 190 leaf, the picture stretched)
+        side = 2 * r * math.sin(math.pi / 10)
+        edge = round((side - 128) / 2, 1)
+        t['walls'] = {'0': [['wall', edge], ['door', 128], ['wall', edge]]}
         return [t], {'part': 'body'}
     raise ValueError(kind)
 
@@ -445,7 +451,10 @@ def structures():
     # ground), so each joint stands inside a corner tower (CORNER_TOWERS), and the south gate's walls end inside its
     # towers (they stopped at the towers' edge: a 32 slit beside each tower)
     sides = [('west', [[35.9, 39], [27, 39], [27, 20]], None),
-             ('north', [[27, 20], [39.5, 20]], None),
+             # F79 (2026-11-27): from the west wall's inner face, not its middle: with the quarter's step behind its
+             # wall (land.py QUARTER_TOP) the north wall's top came down to the west wall's, and their tops lay in
+             # one plane over the corner they shared (faces.coplanar)
+             ('north', [[27.1875, 20], [39.5, 20]], None),
              ('quarter', [[39.5, 20], [47, 20], [47, 27.5]], None),
              ('east', [[47, 27.5], [47, 39], [37.1, 39]], {'at': list(GATES['east'][0]), 'width': GATE_W,
                                                        'height': GATE_H, 'arch': 'round', 'sides': 8})]
@@ -460,10 +469,11 @@ def structures():
     for k, (cx, cy) in enumerate(CORNER_TOWERS):
         S({'id': 'thing:corner_tower_%d' % (k + 1), 'kind': 'building', 'at': [round(cx - 0.4, 3), round(cy - 0.4, 3)],
            'size': [0.8, 0.8], 'kit': 'plaster', 'door': 'none', 'title': "Sandcaster's walls",
-           'textures': dict(T30),
+           'textures': dict(T30), 'foundation': 128,
            'parts': [{'id': 'tower', 'at': [32, 32], 'size': [345, 345], 'wall_height': 512, 'roof': 'flat',
                       'battlements': True, 'windows': 'none'}],
-           'notes': 'F19: a corner tower over the joint of two walls of different height.'})
+           'notes': 'F19: a corner tower over the joint of two walls of different height. F80 (2026-11-27, '
+                    'houses.foot_gap): its walls carried 128 down to the dunes falling outside the wall.'})
     for g, (mid, al, nrm) in GATES.items():
         # two square gate towers either side of each gate
         for k, s in enumerate((-1, 1)):
@@ -486,9 +496,14 @@ def structures():
         # both pairs stand inside the arch on the terrace's edge, so each leaf is exactly 256 over level ground
         for side, off in (('outer', 0.1), ('inner', -0.1)):
             c = (mid[0] + nrm[0] * off, mid[1] + nrm[1] * off)
-            # seen from outside the outer pair's left is along -al; from inside the inner pair's left is along +al
-            for half, sgn in (('l', -1), ('r', 1)):
-                a = sgn if side == 'outer' else -sgn
+            # D-203 (3): left and right from each pair's outward normal: seen from the side the pair faces (outside
+            # for the outer pair, looking along -nrm; inside for the inner, along +nrm) the left leaf shows t30a03b1.
+            # Cells run x east, y south: facing f, the left hand is (f.y, -f.x). The east gate's pairs had them swapped
+            look = (-nrm[0], -nrm[1]) if side == 'outer' else (nrm[0], nrm[1])
+            left = (look[1], -look[0])
+            s_left = 1 if left[0] * al[0] + left[1] * al[1] > 0 else -1
+            for half in ('l', 'r'):
+                a = s_left if half == 'l' else -s_left
                 p0 = (c[0] + al[0] * min(a, 0) * 0.25, c[1] + al[1] * min(a, 0) * 0.25)
                 p1 = (p0[0] + al[0] * 0.25, p0[1] + al[1] * 0.25)
                 tex = 't30a03b1' if half == 'l' else 't30a03b2'
@@ -528,8 +543,24 @@ def structures():
         S({'id': 'thing:quarter_wall_%d' % (k + 1), 'kind': 'wall', 'line': line,
            'height': LD.QUARTER_H - LD.TOWN_H + 128, 'thickness': 128, 'textures': dict(q_tex),
            'title': 'The wizard quarter'})
+    # F79/F80 (D3 p4-p6, 2026-11-27): the terrace's step (land.py cliffs, one cell of slope) lay in front of the wall,
+    # so the street climbed 168 to its foot ("level the ground") and the guild row's bed dug a hole behind it ("fill
+    # that hole"). The step now lies behind the wall (x 40-41, y 26-27) under a paved walk at the terrace's height
+    # plus 16 (WALK_TOP), from inside the wall to the step's top: the street is level to the wall's face, the terrace
+    # level to the parapet (town_fit_check walls.ramp, walls.trench)
+    # two pavings over the step's cell (x 39.875-41.125 and y 25.875-27.125), their outer sides inside the walls; a
+    # platform's top is the land at its middle (1,616, half way up the step) raised by `raise` and `height`: the foot
+    # sunk to 1,408 under the street. The south one 8 higher, so the corner they share has one top (coplanar faces
+    # flicker) and the stair's top tread (WALK_TOP) runs under its edge
+    for key, x0, y0, x1, y1, top in (('w', 39.875, 20.05, 41.125, 26.0, WALK_TOP),
+                                     ('s', 39.9, 25.875, 46.95, 27.125, WALK_TOP + 8)):
+        lift = 1472 - (LD.TOWN_H + LD.QUARTER_H) // 2
+        S({'id': 'thing:quarter_walk_%s' % key, 'kind': 'platform',
+           'at': [round((x0 + x1) / 2, 4), round((y0 + y1) / 2, 4)],
+           'size': [round((x1 - x0) * 512), round((y1 - y0) * 512)], 'raise': lift, 'height': top - 1472,
+           'textures': {'top': 't30a05c', 'wall': 'hcwall'}, 'title': 'The wizard quarter'})
     S({'id': 'thing:quarter_stair', 'kind': 'stairs', 'line': QUARTER_STAIR, 'width': 384,
-       'rise': LD.QUARTER_H - LD.TOWN_H, 'textures': {'wall': 'hcwall', 'top': 't30a05c'},
+       'rise': WALK_TOP - LD.TOWN_H, 'textures': {'wall': 'hcwall', 'top': 't30a05c'},
        'title': 'The quarter stair'})
     # hclgdr is one picture of a double door made for a 256 x 256 opening (eighth session, the double-door rule)
     gate = {'id': 'thing:dd19_gate', 'kind': 'doorway', 'at': list(DD19_GATE), 'turn': 0, 'width': 256,
@@ -635,8 +666,14 @@ def structures():
                   'windows': 'alternate'}]})
     S(deco('thing:vespar_rubble', 'rock65', (45.6, 48.6), title='Rubble', effects=[hook('q-d8.handle')]))
     # ======== the Wrath Spring at the gorge head, the gorge's cave fall ========================================
-    S({'id': 'thing:spring_fall', 'kind': 'waterfall', 'line': [[80.25, 20.75], [81.6, 20.75]], 'top': 1440,
-       'foot': LD.RIVER_LVL, 'width': 640, 'back': 512, 'pool': 384, 'spread': 1.2, 'rocks': False,
+    # F79 (D3 p7 "this looks strange", 2026-11-27): the line is the lip's middle and the way the water falls; it was
+    # written along the head ([80.25, 20.75] to [81.6, 20.75]), so the sheet fell east out of the west head face's
+    # side, its top water a plank in the air and its cut a water-tiled slope on the bank. Now it pours south out of
+    # the gap between the head's two faces (x 80.35-81.65), its lip 64 out from their river faces (y 21.125: the sheet
+    # in their plane flickered with them, faces.coplanar) into the gorge
+    # with the waterfall's own crags at its edges (`rocks`), so it pours from a rock lip, not out of a flat-topped box
+    S({'id': 'thing:spring_fall', 'kind': 'waterfall', 'line': [[81.0, 21.25], [81.0, 22.0]], 'top': 1440,
+       'foot': LD.RIVER_LVL, 'width': 640, 'back': 512, 'pool': 384, 'spread': 1.2, 'rocks': True,
        'title': 'The Wrath Spring',
        'notes': 'The river bursts from a cave in the gorge head.'})
     S({'id': 'thing:wrath_spring', 'kind': 'well', 'at': [84.2, 22.4], 'title': 'The Wrath Spring',
@@ -786,7 +823,10 @@ def structures():
                                   ((63.85, 46.6), (63.85, 46.9))]):
         S(deco('thing:barrel_%d' % (i + 1), 'bigbarel', p1))
         S(deco('thing:barrel_%d_pair' % (i + 1), 'smlbarel', p2))
-    for i, at in enumerate([(32.2, 36.4), (44.0, 30.9), (28.6, 34.9), (46.0, 36.6), (34.6, 38.3), (43.6, 26.0)]):
+    # F80 (D3 p3, p11, 2026-11-27): palms 3 and 6 stood inside Sandcaster's house 7 (28.6, 34.9) and the Appraiser's
+    # Tower (43.6, 26.0), their crowns out of the roofs; now in the yard north-east of house 7 and in the quarter's court
+    # west of the walk from the stair to the guild gate (town_fit_check decorations.in_building)
+    for i, at in enumerate([(32.2, 36.4), (44.0, 30.9), (30.0, 33.9), (46.0, 36.6), (34.6, 38.3), (41.7, 23.7)]):
         S(deco('thing:sc_palm_%d' % (i + 1), ['tree02', 'tree05', 'tree07'][i % 3], at))
     for i, at in enumerate([(56.4, 40.0), (63.8, 40.2), (56.0, 48.2), (64.4, 44.8)]):
         S(deco('thing:xr_palm_%d' % (i + 1), ['tree03', 'tree06'][i % 2], at))
@@ -795,30 +835,36 @@ def structures():
 
 # ---------------------------------------------------------------- rock (ninth pass, the lane review of sheet4)
 ROCK = {'wall': 'cwb1', 'top': 'cwb1'}     # the world's rock (MM7's cwb1, the studio's rock for waterfalls in mm7 tiles)
-# the gorge's rock faces, from the built land (`oymap export` of build_w, ninth pass): each a block of rock 384 thick in
-# the cell between a rim node and the floor's outermost node (the cut's one-node wall), 0.75 of a cell out from the rim,
-# its face sheer on the river from the floor up, its top (a wall's top is level at its highest ground plus its height)
-# about 96 under the rim, so the turf's lip shows over the rock: (key, line, height), each height read from the build
-# (its highest ground: the export's top less the height given).
-GORGE_FACES = [('w1', [[78.75, 21.0], [78.75, 24.5]], 456), ('w2', [[77.75, 24.5], [77.75, 30.5]], 204),
-               ('w3', [[76.75, 30.5], [76.75, 36.5]], 284), ('e1', [[82.25, 21.0], [82.25, 27.5]], 156),
-               ('e2', [[81.25, 27.5], [81.25, 33.5]], 140), ('e3', [[80.25, 33.5], [80.25, 37.5]], 360),
-               ('head_w', [[78.5, 20.75], [80.35, 20.75]], 220), ('head_e', [[81.65, 20.75], [83.5, 20.75]], 32)]
-# P2 F26 (town_fit_check, agent xeen-rimmap-c, 2026-11-23): the faces' feet stood 45-88 over the gorge floor before
-# them (`walls.hollow`: e1 and the head's two slabs) and the east rim's turf rose 56-58 over e1-e3's tops
-# (`walls.buried`, over the check's 48). The feet go 128 deeper (`raise`, the same top), and e1-e3's tops 24 higher:
-# the turf's lip still shows over the rock, about 32 over it. key: (raise, extra height)
-GORGE_FIT = {'e1': (-128, 152), 'e2': (0, 24), 'e3': (0, 24), 'head_w': (-128, 128), 'head_e': (-128, 128)}
+# the gorge's rock faces, from the built land (`oymap export` of build_w, ninth pass): rock in the cell between a rim
+# node and the floor's outermost node (the cut's one-node wall). F79 (D3 p7-p9, 2026-11-27, "fill gaps, i got stuck"):
+# each face was a block 384 thick, 0.75 of a cell out from the rim, so a trough ran between its back and the rim's
+# slope, and the next face one cell over left a 128 slot at each joint, where the party fell in and stuck. Each face
+# now fills its cell from the rim node's line (its top over only the cut's steep cell: no flicker with the turf) to 64
+# into the floor (its face sheer on the river, where it was): 576 thick, so the faces of one side overlap 64 at each
+# joint; its top 40 under the highest turf within 192 behind it, rounded up to 16 (the rim's lip reads as the rock's
+# edge, walls.buried keeps it under 48); its foot
+# `raise`d under the floor (a wall's foot and top go from its middle line's lowest and highest stored ground,
+# bilinear between the nodes; the foot 64 down). Read from the installed land
+# (2026-11-27, output/xeen_fb/p7_outdoor/d3/scr/gorge_calc.py): (key, line, thickness, height, raise); the head is two
+# faces across the gorge's north end with the spring's fall in the gap between them (thing:spring_fall). On the west
+# side the gorge widens a cell at each joint: w1 and w2 run half a cell on past it, over the cut's slope that rose as
+# a cone of earth in the inner corner.
+GORGE_FACES = [('w1', [[78.5625, 21.0], [78.5625, 25.0]], 576, 398, 0),
+               ('w2', [[77.5625, 24.5], [77.5625, 31.0]], 576, 225, 0),
+               ('w3', [[76.5625, 30.5], [76.5625, 36.5]], 576, 445, -160),
+               ('e1', [[82.4375, 21.0], [82.4375, 27.5]], 576, 429, -256),
+               ('e2', [[81.4375, 27.5], [81.4375, 33.5]], 576, 297, -128),
+               ('e3', [[80.4375, 33.5], [80.4375, 37.5]], 576, 438, -128),
+               ('head_w', [[77.875, 20.5625], [80.35, 20.5625]], 576, 355, -320),
+               ('head_e', [[81.65, 20.5625], [83.125, 20.5625]], 576, 329, -288)]
 
 
 def gorge_rock(S):
     """The gorge's walls in rock, and the head: the spring's fall in the head's gap (its own slabs off), so it comes
     out of the rock face."""
-    for key, line, height in GORGE_FACES:
-        lift, more = GORGE_FIT.get(key, (0, 0))
-        S({'id': 'thing:gorge_face_%s' % key, 'kind': 'wall', 'line': line, 'thickness': 384, 'height': height + more,
-           **({'raise': lift} if lift else {}),
-           'textures': dict(ROCK), 'title': 'The Wrath Spring' if key.startswith('head') else 'The gorge'})
+    for key, line, thickness, height, lift in GORGE_FACES:
+        S({'id': 'thing:gorge_face_%s' % key, 'kind': 'wall', 'line': line, 'thickness': thickness, 'height': height,
+           'raise': lift, 'textures': dict(ROCK), 'title': 'The Wrath Spring' if key.startswith('head') else 'The gorge'})
 
 
 # the ground each crag stands on (an obelisk's foot, read from the build, ninth pass): a crag tops out at Wrathtop's
@@ -839,7 +885,10 @@ CRAGS = [((91.5, 28.5), 576, 20), ((93.0, 25.5), 512, -15), ((94.5, 23.0), 448, 
 # F59 (2026-11-25, town_fit_check things.overhang): a crag on the crest's flank stood on the land at its middle and
 # hung 29-233 over the slope falling away under the rest of its foot (the build of 2026-11-24): each such crag sinks
 # its foot below the lowest land under it (the fall, a 32 step and 32 more) and grows by as much, the same top
-SINK = {'crag_3': 160, 'crag_4': 192, 'crag_5': 192, 'crag_8': 96, 'crag_10': 64, 'crag_11': 128, 'crag_13': 288}
+# crag_12 (2026-11-27): the shelf cliff under the middle knob gone (F79, land.py CREST_SHELVES), the land falls 37
+# under its foot
+SINK = {'crag_3': 160, 'crag_4': 192, 'crag_5': 192, 'crag_8': 96, 'crag_10': 64, 'crag_11': 128, 'crag_12': 96,
+        'crag_13': 288}
 
 
 def crest_rock(S):

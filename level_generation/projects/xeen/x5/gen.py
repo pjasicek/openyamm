@@ -417,9 +417,8 @@ def add_plot(space, bid, title, index, at, facing, fp, kit, kind, extra, door_to
         if kit == 'stone':
             roof = SLATE
         parts, door = K.shape(kind, facing, fp, kit, sign=extra.get('sign'), roof_tex=roof)
-        if kind == 'round_hut':
-            for p in parts:
-                p['wall_height'] = 192
+        # D-203 item 2 (2026-11-27): Glom's burrows keep the kit's round hut walls (256): at 192 their doors were
+        # 132 x 192, under the town door's 128 x 256 (tools/xeen/door_check.py town_leaf)
         plot['parts'] = parts
         plot['door'] = door
     plots_by_space.setdefault(space, []).append(plot)
@@ -1210,7 +1209,9 @@ def build():
         if k:
             p['bottom'] = bottom
         PAG.append(p)
-    PAG[0]['textures']['door'] = 'hkm2d'
+    # D-203 (2026-11-27): the door's picture shown once over the 160 leaf (D-196's fitted single leaf), not tiled
+    # 1.25 times at its own 128 width (tools/xeen/door_check.py doors.tiled)
+    PAG[0]['textures']['door'] = {'texture': 'hkm2d', 'fit': True, 'size': [128, 256]}
     # D-180 rule a (2026-11-26): the door 160 wide, XD-22's way out (160 x 320; 256 high is within 64), the north
     # wall's bays as the rule laid them (posts, windows alternate, the door the seventh bay)
     PAG[0]['walls'] = {'n': ['post_left', 'window', 'wall', 'window', 'wall', 'window', ['door', 160], 'window', 'wall',

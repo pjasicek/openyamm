@@ -7,11 +7,15 @@ model's mask missed (golem bodies, ogre armour, werewolf fur, orc skin). Mesh, c
 
 spec.json:
   {"channel": 2,                               # the new channel: the materials' ramp count (R=0 G=1 B=2 A=3)
-   "classify": [{"hue": [lo, hi], "sat": [lo, hi], "val": [lo, hi]}, ...],   # HSV boxes (deg, 0..1), union
+   "classify": [{"hue": [lo, hi], "sat": [lo, hi], "val": [lo, hi]}, ...],   # HSV boxes (deg, 0..1), union; an
+                                               # entry may carry its own "bounds" (below) for that box only
    "uv_rects": [[u0, v0, u1, v1], ...],        # optional: keep only texels inside these UV rectangles (LOD0 atlas)
+   "bounds": [[x0, y0, z0, x1, y1, z1], ...],  # optional: keep only texels of triangles whose centroid (mesh space,
+                                               # bind pose) lies in one of these boxes, on every LOD's own atlas
    "exclude_channels": [0, 1],                 # texels already in these channels (above 0.3) stay out
    "feather": 1,                               # box blur radius in texels
-   "skins": {"<skin>": {"mid": "#rrggbb", "contrast": k, "lift": l, "shadow": "#rrggbb", "highlight": "#rrggbb"}}}
+   "skins": {"<skin>": {"mid": "#rrggbb", "contrast": k, "lift": l, "shadow": "#rrggbb", "highlight": "#rrggbb",
+                        "shadow_until": 8, "highlight_from": 8}}}
 
 Every material carrying the mask gets one more ramp. A skin listed in "skins" gets its colour: the region's average
 shown colour becomes `mid` (xeen_tiers.py's rule: each stop = target x its luminance ratio to the region's mean
@@ -20,6 +24,9 @@ luminance, `contrast` and `lift` as there); optional `shadow`/`highlight` change
 the base colour itself (claude_shared/region_variants.fit_ramps), so it keeps its current look. Each LOD's own base and
 mask textures are classified alike (they were baked from LOD0; their gutters are already nearest-texel filled, so the
 mask is padded by construction).
+`bounds` separates parts that share a colour but not a place (the D-202 minotaur's cream horns from its white
+wristbands): every non-shadow primitive drawing a group's materials is rasterised into that atlas, its in-box triangles
+kept and grown by 4 texels so the gutters follow.
 """
 import colorsys
 import io
@@ -69,13 +76,58 @@ def classify(base_rgb, rules):
     return out
 
 
+def accessor(doc, binary, index):
+    acc = doc['accessors'][index]
+    view = doc['bufferViews'][acc['bufferView']]
+    kinds = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
+    sizes = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+    dtype, width = np.dtype(kinds[acc['componentType']]), sizes[acc['type']]
+    start = view.get('byteOffset', 0) + acc.get('byteOffset', 0)
+    stride = view.get('byteStride', dtype.itemsize * width)
+    raw = np.frombuffer(binary, np.uint8, count=stride * (acc['count'] - 1) + dtype.itemsize * width, offset=start)
+    rows = np.lib.stride_tricks.as_strided(raw, (acc['count'], dtype.itemsize * width), (stride, 1))
+    return np.ascontiguousarray(rows).view(dtype).reshape(acc['count'], width)
+
+
+def bounds_coverage(doc, binary, mats, size, boxes):
+    """Texels (H x W bool) covered by triangles whose centroid lies in one of the boxes, over every non-shadow
+    primitive that draws one of `mats` (its own material or a variant mapping)."""
+    from PIL import ImageDraw
+    W, H = size
+    img = Image.new('L', (W, H), 0)
+    draw = ImageDraw.Draw(img)
+    boxes = np.asarray(boxes, np.float64)
+    for mesh in doc['meshes']:
+        if mesh.get('name', '').endswith('_Shadow'):
+            continue
+        for prim in mesh['primitives']:
+            used = {prim.get('material')} | {m['material'] for m in prim.get('extensions', {}).get(
+                'KHR_materials_variants', {}).get('mappings', [])}
+            if not used & set(mats):
+                continue
+            pos = accessor(doc, binary, prim['attributes']['POSITION'])
+            uv = accessor(doc, binary, prim['attributes']['TEXCOORD_0'])
+            tri = accessor(doc, binary, prim['indices']).reshape(-1, 3)
+            cen = pos[tri].mean(1)
+            inside = np.zeros(len(tri), bool)
+            for b in boxes:
+                inside |= np.all((cen >= b[:3]) & (cen <= b[3:]), axis=1)
+            for t in tri[inside]:
+                draw.polygon([(float(uv[i, 0] * W), float(uv[i, 1] * H)) for i in t], fill=255)
+    img = img.filter(ImageFilter.MaxFilter(9))
+    return np.asarray(img) > 0
+
+
 def stop_targets(rule):
     mid = np.array(xt.srgb_hex_to_linear(rule['mid']))
     lo = np.array(xt.srgb_hex_to_linear(rule.get('shadow', rule['mid'])))
     hi = np.array(xt.srgb_hex_to_linear(rule.get('highlight', rule['mid'])))
+    # `shadow_until` / `highlight_from` (stops, default 8): where the shadow hue has blended into mid and where the
+    # highlight hue starts, for a region whose texels sit low on its ramp (the minotaur's fur: stops 1.5-4.7)
+    a, h = rule.get('shadow_until', 8), rule.get('highlight_from', 8)
     out = []
     for i in range(16):
-        c = lo + (mid - lo) * (i / 8) if i < 8 else mid + (hi - mid) * ((i - 8) / 7)
+        c = lo + (mid - lo) * min(i / a, 1.0) if i < a else mid + (hi - mid) * max(i - h, 0) / (15 - h)
         c = c * (xt.luminance(mid) / max(xt.luminance(c), 1e-6))     # hue only: the luminance stays mid's
         out.append(c)
     return out
@@ -109,6 +161,7 @@ def main(src, dst, spec_path, preview_dir=None):
             continue
         key = (mat['pbrMetallicRoughness']['baseColorTexture']['index'], ex['openyamm_region_mask']['index'])
         groups.setdefault(key, []).append(mi)
+    first = None
     for gi, ((base_tex, mask_tex), mats) in enumerate(sorted(groups.items())):
         base_img = Image.open(io.BytesIO(image_bytes(doc, binary, doc['textures'][base_tex]['source']))).convert('RGB')
         mask_index = doc['textures'][mask_tex]['source']
@@ -116,7 +169,12 @@ def main(src, dst, spec_path, preview_dir=None):
         base = np.asarray(base_img, np.float64) / 255
         H, Wd = base.shape[:2]
         mask_full = np.asarray(mask_img.resize((Wd, H), Image.BILINEAR), np.float64) / 255
-        sel = classify(base, spec['classify'])
+        sel = np.zeros(base.shape[:2], bool)
+        for entry in spec['classify']:
+            part = classify(base, [entry])
+            if entry.get('bounds'):
+                part &= bounds_coverage(doc, binary, mats, (Wd, H), entry['bounds'])
+            sel |= part
         for c in spec.get('exclude_channels', []):
             sel &= mask_full[..., c] < 0.3
         if spec.get('uv_rects') and gi == 0:
@@ -125,6 +183,8 @@ def main(src, dst, spec_path, preview_dir=None):
             for u0, v0, u1, v1 in spec['uv_rects']:
                 keep |= (uu >= u0) & (uu <= u1) & (vv >= v0) & (vv <= v1)
             sel &= keep
+        if spec.get('bounds'):
+            sel &= bounds_coverage(doc, binary, mats, (Wd, H), spec['bounds'])
         weight = Image.fromarray((sel * 255).astype(np.uint8), 'L')
         if spec.get('feather', 1):
             weight = weight.filter(ImageFilter.BoxBlur(spec.get('feather', 1)))
@@ -145,13 +205,22 @@ def main(src, dst, spec_path, preview_dir=None):
             vis = (base * 0.35 * 255).astype(np.uint8); vis[..., 0] = np.maximum(vis[..., 0], (wfull * 255).astype(np.uint8))
             Image.fromarray(vis).save(Path(preview_dir) / f'mask_{gi}_tex{mask_tex}.png')
         # ramps
-        identity, report = rv.fit_ramps(base, {'id': base}, wfull)
-        identity = identity['id']
-        lum = rv.luminance(base)[wfull >= 0.9]
-        lo, hi = identity['range']
-        t = np.clip((lum - lo) / max(hi - lo, 1e-4), 0, 1)
-        stops = np.array([xt.luminance(c) for c in identity['colors']])
-        reference = float(np.interp(t * 15, np.arange(16), stops).mean())
+        try:
+            identity, report = rv.fit_ramps(base, {'id': base}, wfull)
+            identity = identity['id']
+            lum = rv.luminance(base)[wfull >= 0.9]
+            lo, hi = identity['range']
+            t = np.clip((lum - lo) / max(hi - lo, 1e-4), 0, 1)
+            stops = np.array([xt.luminance(c) for c in identity['colors']])
+            reference = float(np.interp(t * 15, np.arange(16), stops).mean())
+            first = first or (identity, reference)
+        except ValueError:
+            # a far LOD's small atlas holds too few texels of a small part (the minotaur's eyes): its ramps follow
+            # the first (LOD0) group's
+            if not first:
+                raise
+            identity, reference = first
+            report = {'id': 'LOD0 ramp (too few texels here)'}
         print(f'group {gi}: base tex {base_tex} mask tex {mask_tex}: region {wfull.mean() * 100:.1f} % of the atlas, '
               f'identity fit {report["id"]}, reference luminance {reference:.4f}')
         for mi in mats:
