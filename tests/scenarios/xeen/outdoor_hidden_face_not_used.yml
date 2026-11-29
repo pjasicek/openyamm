@@ -1,0 +1,22 @@
+# F82 (2026-11-27, found by xeen-fb6-outdoor): the keyboard's Use picked outdoor faces by their map flags, so a face an
+# event had hidden (SetFacetBit Invisible) still answered from the keyboard, unlike a mouse click. The keyboard
+# candidates now read the map's current face flags (OutdoorInteractionController::pickKeyboardInteractionInspectHit;
+# every world). Here: Sandcaster's south gate (D3), its outer leaves answer Use, then hidden as its open event does,
+# answer nothing.
+#   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/outdoor_hidden_face_not_used.yml --scenario-no-color
+id: xeen.f82.outdoor_hidden_face_not_used
+title: "F82: a face an event hid is not used from the keyboard (D3's south gate)"
+world: xeen
+mode: faithful
+tags: [xeen, outdoor, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_d3.odm
+  - setup_shortcut: {kind: immortal, value: true}
+  - play_lua: {source: "wait(2); for _ = 1, 3 do if not close() then break end end"}
+  - set_pose: {map: xeen_d3.odm, x: -14080, y: 12300, z: 1600, yaw: 1.5708, pitch: 0.0}
+  - advance_runtime: {seconds: 1.0}
+  - press_interact: {expect: {kind: event_target, triggered_event: 188}}
+  - lua_event: {source: "for facet = 5, 8 do evt.SetFacetBit(facet, FacetBits.Invisible, 1) end"}
+  - advance_runtime: {seconds: 0.5}
+  - press_interact: {expect: {kind: none}}

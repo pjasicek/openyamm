@@ -316,6 +316,9 @@ private:
         const std::string &tableName,
         size_t keyColumn,
         std::vector<std::vector<std::string>> &rows);
+    // The shop and guild rows the mounted worlds add to house_rules (tableContributions `house_rules`, mode append):
+    // each under an engine section, keyed by an id in the world's range of the contribution's idDomain.
+    bool appendWorldHouseRuleRows(const Engine::AssetFileSystem &assetFileSystem);
     bool loadPotionEffects(const Engine::AssetFileSystem &assetFileSystem);
     // The solo run's talents (data_tables/talents.yml), bound for the rules and screens (soloTalentTable()).
     bool loadSoloTalents(const Engine::AssetFileSystem &assetFileSystem);

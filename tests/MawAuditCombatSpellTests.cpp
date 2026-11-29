@@ -774,10 +774,11 @@ TEST_CASE("Turn Undead on a living monster records no diminishing returns (SPL-1
     CHECK_GT(*first, 0.0f);
 }
 
-TEST_CASE("MAW's Master Spirit Lash reaches 384; Grandmaster and Standard keep 768 (SPL-13)")
+TEST_CASE("MAW's Master Spirit Lash reaches half as far again; Expert, Grandmaster and Standard keep 768 (SPL-13)")
 {
     MawRules rules(RulesetOptions{}, MawMapLevels{});
-    CHECK_EQ(rules.gameRules().spells.spiritLashRadius(SkillMastery::Master), doctest::Approx(384.0f));
+    CHECK_EQ(rules.gameRules().spells.spiritLashRadius(SkillMastery::Master), doctest::Approx(1152.0f));
+    CHECK_EQ(rules.gameRules().spells.spiritLashRadius(SkillMastery::Expert), doctest::Approx(768.0f));
     CHECK_EQ(rules.gameRules().spells.spiritLashRadius(SkillMastery::Grandmaster), doctest::Approx(768.0f));
     CHECK_EQ(standardGameRules().spells.spiritLashRadius(SkillMastery::Master), doctest::Approx(768.0f));
 }

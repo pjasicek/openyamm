@@ -852,10 +852,13 @@ bool OutdoorTerrainMaterials::createMesh(const OutdoorMapData &map,
         // Water at the levels over every water and shore cell (flat unless the native water slopes); the land
         // hides it above the waterline. Tar and lava keep their per-cell liquid surfaces (see OutdoorRenderer).
         std::map<float, WaterSurfaceGeometry> planes;
-        WaterSurfaceGeometry sloped;
-        sloped.planar = false;
-        std::map<std::tuple<float, int, int>, std::array<bx::Vec3, 2>> patches;
-        const float slopedKey = std::numeric_limits<float>::lowest();
+        // Sloped water (a river laid down the land in steps) by its cells' mean level, in steps of SlopedWaterStep: each
+        // group has a height, so the planar capture of a level near it serves it (WaterRenderer, F78: one sloped surface
+        // for the whole map had no height and always drew the darker flat sky).
+        constexpr float SlopedWaterStep = 32.0f;
+        std::map<float, WaterSurfaceGeometry> slopes;
+        // (sloped, level, chunk x, chunk y)
+        std::map<std::tuple<bool, float, int, int>, std::array<bx::Vec3, 2>> patches;
         const float size = float(OutdoorMapData::TerrainTileSize);
         // Land cells whose rendered ground dips under the water (the beach follows the smooth waterline, not the
         // cell grid) take the colour of the map's water.
@@ -915,8 +918,12 @@ bool OutdoorTerrainMaterials::createMesh(const OutdoorMapData &map,
                     continue;
                 }
                 const bool flat = corners[1] == corners[0] && corners[2] == corners[0] && corners[3] == corners[0];
-                WaterSurfaceGeometry &surface = flat ? planes[corners[0]] : sloped;
-                surface.height = corners[0];
+                const float level = flat ? corners[0]
+                    : std::round((corners[0] + corners[1] + corners[2] + corners[3]) / (4.0f * SlopedWaterStep))
+                        * SlopedWaterStep;
+                WaterSurfaceGeometry &surface = flat ? planes[level] : slopes[level];
+                surface.height = level;
+                surface.planar = flat;
                 const float west = float(cellX) * size - halfExtent();
                 const float north = halfExtent() - float(cellY) * size;
                 const auto corner = [&](int index)
@@ -931,7 +938,7 @@ bool OutdoorTerrainMaterials::createMesh(const OutdoorMapData &map,
                 const float low = std::min({corners[0], corners[1], corners[2], corners[3]});
                 const float high = std::max({corners[0], corners[1], corners[2], corners[3]});
                 const auto [iterator, inserted] = patches.try_emplace(
-                    std::make_tuple(flat ? corners[0] : slopedKey, cellX / ChunkCells, cellY / ChunkCells),
+                    std::make_tuple(!flat, level, cellX / ChunkCells, cellY / ChunkCells),
                     std::array<bx::Vec3, 2>{bx::Vec3{west, north - size, low}, bx::Vec3{west + size, north, high}});
                 if (!inserted)
                 {
@@ -945,15 +952,15 @@ bool OutdoorTerrainMaterials::createMesh(const OutdoorMapData &map,
         }
         for (const auto &[key, bounds] : patches)
         {
-            (std::get<0>(key) == slopedKey ? sloped : planes[std::get<0>(key)]).patches.push_back(bounds);
+            (std::get<0>(key) ? slopes : planes)[std::get<1>(key)].patches.push_back(bounds);
         }
         for (auto &[level, plane] : planes)
         {
             m_waterGeometry.push_back(std::move(plane));
         }
-        if (!sloped.vertices.empty())
+        for (auto &[level, slope] : slopes)
         {
-            m_waterGeometry.push_back(std::move(sloped));
+            m_waterGeometry.push_back(std::move(slope));
         }
     }
     return !m_chunks.empty();

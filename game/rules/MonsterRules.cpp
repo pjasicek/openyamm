@@ -115,7 +115,7 @@ bool MonsterRules::teleportBlockedNearEnemies() const
     return false;
 }
 
-int MonsterRules::saveFoodCost(const std::string &, bool, bool) const
+int MonsterRules::saveFoodCost(const std::string &, bool, bool, bool) const
 {
     return 0;
 }

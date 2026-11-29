@@ -1,0 +1,26 @@
+# Pin DD-25 p1 (2026-11-27, "it cost food to save here"): MAW Nightmare charges food for a save on a map that is not
+# cleared, and a map with no monster to clear (Bosco's Hall: villagers only) never counted as cleared, so every save
+# in that indoor town cost 2 food. Such a map stands cleared now (MawMonsterRules::saveFoodCost, DEVIATIONS 206).
+# A dungeon with monsters still charges (rulesets/maw_save_food_refund.yml).
+#   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/dd25_save_free_in_town.yml --scenario-no-color
+id: xeen.dd25.save_free_in_town
+title: "DD-25 p1: under MAW Nightmare a save in Bosco's Hall (nothing to clear) costs no food"
+world: xeen
+mode: faithful
+tags: [xeen, rulesets, maw, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_dd25.blv
+      ruleset: {id: maw, difficulty: nightmare, progression: horizontal}
+      party:
+        gold: 0
+        food: 20
+        members:
+          - {name: Saver, class: Knight, level: 20, skills: [{name: Sword, level: 4, mastery: 1}], equipment: {}}
+  - advance_runtime: {seconds: 2, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  - assert:
+      food: 20
+  - save_game: dd25_town
+  - assert:
+      food: 20

@@ -341,6 +341,41 @@ constexpr std::array<uint16_t, FirstPersonViewModelView + 1> worldRenderViewOrde
 // p is in front where dot(normal, p) + w > 0. It is also the reflection passes' world clip plane.
 using ReflectionPlane = std::array<float, 4>;
 
+// A water capture also serves water whose level lies this near its plane, sloped water included: a river laid down
+// the land in steps has a level every 32, and the levels past the two captured ones drew the much darker flat sky,
+// a straight-edged dark patch at each seam (F78, Xeen D2/D4 rivers; MM6-MM8 maps with water at several levels).
+constexpr float WaterCaptureReach = 160.0f;
+
+// Whether the planar capture of the water at captureHeight serves water at surfaceHeight seen from cameraZ.
+inline bool waterCaptureServesLevel(float captureHeight, float surfaceHeight, float cameraZ)
+{
+    return cameraZ > surfaceHeight && std::abs(surfaceHeight - captureHeight) <= WaterCaptureReach;
+}
+
+// How much of a capture a pixel of the water it serves takes (D-210). The capture samples the mirrored world through
+// its own plane; water `offset` above or below that plane sees the sky about 2 * offset / distance radians off, the
+// banks close to right. The share is whole on the plane, falls as that angle grows (whole under the full angle, none
+// over the none angle) and reaches none at WaterCaptureReach, so water just served meets water just not without a
+// seam. water_surface.sh's waterCaptureShare() uses these literals.
+constexpr float WaterCaptureShareFullAngle = 0.02f;
+constexpr float WaterCaptureShareNoneAngle = 0.05f;
+constexpr float WaterCaptureShareFullOffset = 96.0f;
+constexpr float WaterCaptureShareNoneOffset = WaterCaptureReach;
+
+inline float waterShareSmoothstep(float start, float end, float value)
+{
+    const float t = std::clamp((value - start) / (end - start), 0.0f, 1.0f);
+    return t * t * (3.0f - 2.0f * t);
+}
+
+inline float waterCaptureShare(float surfaceZ, float planeZ, float distance)
+{
+    const float offset = std::abs(surfaceZ - planeZ);
+    const float angle = offset / std::max(distance, 1.0f);
+    return (1.0f - waterShareSmoothstep(WaterCaptureShareFullAngle, WaterCaptureShareNoneAngle, angle))
+        * (1.0f - waterShareSmoothstep(WaterCaptureShareFullOffset, WaterCaptureShareNoneOffset, offset));
+}
+
 inline ReflectionPlane waterReflectionPlane(float height)
 {
     return {0.0f, 0.0f, 1.0f, -height};

@@ -982,3 +982,31 @@ TEST_CASE("water movement ripples pause expire and clear immediately when disabl
     state.observe(0, {160, 0, 0}, true, 37);
     CHECK(state.ripples().empty());
 }
+
+TEST_CASE("a water capture serves the water levels near its plane, sloped water too, not far ones (F78)")
+{
+    // Xeen D2's brook steps down the land every 32: a capture at 1056 serves 896-1216 seen from above.
+    CHECK(waterCaptureServesLevel(1056.0f, 1056.0f, 1200.0f));
+    CHECK(waterCaptureServesLevel(1056.0f, 1024.0f, 1200.0f));
+    CHECK(waterCaptureServesLevel(1056.0f, 1056.0f + WaterCaptureReach, 1300.0f));
+    CHECK_FALSE(waterCaptureServesLevel(1056.0f, 1056.0f + WaterCaptureReach + 32.0f, 1400.0f));
+    CHECK_FALSE(waterCaptureServesLevel(1056.0f, 800.0f, 1200.0f));
+    // Never water the camera stands under.
+    CHECK_FALSE(waterCaptureServesLevel(1056.0f, 1120.0f, 1100.0f));
+}
+
+TEST_CASE("a water capture's share is whole on its plane and falls with the angle its plane's offset makes, to none at "
+    "the reach (D-210)")
+{
+    for (float distance : {0.0f, 300.0f, 1500.0f, 10000.0f})
+    {
+        CAPTURE(distance);
+        CHECK(waterCaptureShare(1056.0f, 1056.0f, distance) == doctest::Approx(1.0f));
+    }
+    // D4 p9: the river climbing toward the horizon, 160 over its capture about 1,500 away (about 12 degrees off).
+    CHECK(waterCaptureShare(1056.0f + 160.0f, 1056.0f, 1500.0f) == doctest::Approx(0.0f));
+    CHECK(waterCaptureShare(1056.0f - 32.0f, 1056.0f, 3000.0f) == doctest::Approx(1.0f));
+    // Far away the angle is small, and the reach still ends the share.
+    CHECK(waterCaptureShare(1056.0f + 160.0f, 1056.0f, 10000.0f) == doctest::Approx(0.0f));
+    CHECK(waterCaptureShare(1056.0f + 128.0f, 1056.0f, 10000.0f) == doctest::Approx(0.5f));
+}

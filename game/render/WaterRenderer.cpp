@@ -138,6 +138,7 @@ bool WaterRenderer::initialize(const Engine::AssetFileSystem &assets, std::vecto
     m_sunColor = bgfx::createUniform("u_waterSunColor", bgfx::UniformType::Vec4);
     m_skyColor = bgfx::createUniform("u_waterSkyColor", bgfx::UniformType::Vec4);
     m_reflectionMatrix = bgfx::createUniform("u_waterReflectionMatrix", bgfx::UniformType::Mat4);
+    m_reflectionPlane = bgfx::createUniform("u_waterReflectionPlane", bgfx::UniformType::Vec4);
 
     if (indoor)
     {
@@ -293,6 +294,7 @@ void WaterRenderer::prepare(const ViewFrustum &frustum, const bx::Vec3 &camera, 
 {
     m_camera = camera;
     m_reflectionCount = 0;
+    m_reflectionsEnabled = reflectionsEnabled;
     for (Surface &surface : m_surfaces)
     {
         // A surface not drawn last frame (outside the view) has no current answer: it counts as visible.
@@ -343,8 +345,8 @@ void WaterRenderer::prepare(const ViewFrustum &frustum, const bx::Vec3 &camera, 
     {
         return;
     }
-    // A fixed two-plane budget bounds work on maps with water at many elevations.
-    // Remaining surfaces use the sky response, just like sloped/nonplanar water.
+    // A fixed two-plane budget bounds work on maps with water at many elevations. Each capture serves the water within
+    // WaterCaptureReach of its plane; water farther from both uses the sky response.
     for (size_t index = 0; index < MaxWaterReflections; ++index)
     {
         Surface *pNearest = nullptr;
@@ -375,10 +377,10 @@ void WaterRenderer::prepare(const ViewFrustum &frustum, const bx::Vec3 &camera, 
         // The surfaces this capture serves: those of the nearest one's plane (indoors, of its sector too).
         const auto serves = [&](const Surface &surface)
         {
-            return surface.visible && surface.planar && surface.reflects && liquidReflects(surface.liquid)
-                && (surface.liquid == LiquidKind::Mirror) == mirror
+            return surface.visible && (surface.planar || !mirror) && surface.reflects
+                && liquidReflects(surface.liquid) && (surface.liquid == LiquidKind::Mirror) == mirror
                 && (mirror ? sameMirrorPlane(surface.plane, target.plane) && reflectsFrom(surface, camera)
-                    : surface.height == pNearest->height)
+                    : surface.reflection < 0 && waterCaptureServesLevel(pNearest->height, surface.height, camera.z))
                 && (reflectionSectorId >= 0 || surface.sectorId == target.sectorId);
         };
         if (sectorChanged)
@@ -631,6 +633,8 @@ void WaterRenderer::renderBillboard(uint16_t viewId, std::span<const WaterVertex
     bgfx::setUniform(m_sunColor, sunColor.data());
     bgfx::setUniform(m_skyColor, skyColor.data());
     bgfx::setUniform(m_reflectionMatrix, identity);
+    const std::array<float, 4> reflectionPlane = {0.0f, m_reflectionsEnabled ? 1.0f : 0.0f, 0.0f, 0.0f};
+    bgfx::setUniform(m_reflectionPlane, reflectionPlane.data());
     setFogUniforms();
     bgfx::setTexture(0, m_spriteSampler, sprite, BGFX_SAMPLER_U_CLAMP | BGFX_SAMPLER_V_CLAMP);
     bgfx::setTexture(1, m_normalSampler, m_normalTexture);
@@ -687,6 +691,14 @@ void WaterRenderer::submitSurface(Surface &surface, uint16_t viewId, float secon
     bgfx::setTransform(identity);
     bgfx::setUniform(m_reflectionMatrix, reflected
         ? m_reflections[size_t(surface.reflection)].viewProjection.data() : identity);
+    // x: the capture's plane height, y: 1 while water reflections are on (D-210, waterReflection in water_surface.sh:
+    // the capture fades out with its error off its plane, and outdoors the Enhanced sky stands in for a missing
+    // capture). A mirror's plane is not level: its capture is never faded (y 0).
+    const bool mirror = surface.liquid == LiquidKind::Mirror;
+    const std::array<float, 4> reflectionPlane = {
+        reflected && !mirror ? -m_reflections[size_t(surface.reflection)].plane[3] : 0.0f,
+        m_reflectionsEnabled && !mirror ? 1.0f : 0.0f, 0.0f, 0.0f};
+    bgfx::setUniform(m_reflectionPlane, reflectionPlane.data());
     bgfx::setTexture(0, m_spriteSampler, m_emptyReflection);
     bgfx::setTexture(1, m_normalSampler, m_normalTexture);
     bgfx::setTexture(2, m_reflectionSampler, reflected
@@ -802,7 +814,7 @@ void WaterRenderer::shutdown()
     for (bgfx::UniformHandle *pUniform : {&m_normalSampler, &m_liquidPatternSampler, &m_spriteSampler,
         &m_reflectionSampler,
         &m_coverageSampler, &m_seabedSampler, &m_seabedUniform, &m_seabedDepthUniform, &m_params, &m_rain,
-        &m_sunDirection, &m_sunColor, &m_skyColor, &m_reflectionMatrix,
+        &m_sunDirection, &m_sunColor, &m_skyColor, &m_reflectionMatrix, &m_reflectionPlane,
         &m_cameraPosition, &m_indoorLightPositions, &m_indoorLightColors, &m_indoorLightParams,
         &m_rippleRings, &m_rippleParams, &m_fogColor, &m_fogDistances})
     {

@@ -8461,6 +8461,22 @@ bool runPressInteract(
                 failure)
             : context.runtimeDriver->pressKeyboardInteract(failure);
 
+    // `expect: {kind: none}`: the keyboard's Use picks nothing here (a face an event hid, F82).
+    if (expectNode && expectNode.IsMap() && expectNode["kind"] && expectNode["kind"].IsScalar()
+        && expectNode["kind"].as<std::string>() == "none")
+    {
+        if (interaction.picked)
+        {
+            failures.push_back(stepLocation(step) + ": press_interact expected no target, picked "
+                + gameplayDebugTraceWorldHitSummary(interaction.hit));
+            return false;
+        }
+
+        scenarioLog(context, ScenarioLogColor::Green,
+            "INTERACT none step=" + std::to_string(step.stepIndex) + " (as expected)");
+        return true;
+    }
+
     if (usedActorlessEventTargetPick)
     {
         scenarioLog(

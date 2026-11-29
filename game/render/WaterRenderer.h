@@ -195,6 +195,9 @@ private:
     bgfx::UniformHandle m_sunColor = BGFX_INVALID_HANDLE;
     bgfx::UniformHandle m_skyColor = BGFX_INVALID_HANDLE;
     bgfx::UniformHandle m_reflectionMatrix = BGFX_INVALID_HANDLE;
+    bgfx::UniformHandle m_reflectionPlane = BGFX_INVALID_HANDLE;
+    // Whether the last prepare() had water reflections on (u_waterReflectionPlane's y).
+    bool m_reflectionsEnabled = false;
     bgfx::UniformHandle m_cameraPosition = BGFX_INVALID_HANDLE;
     IndoorFog m_indoorFog;
     bgfx::UniformHandle m_fogColor = BGFX_INVALID_HANDLE;

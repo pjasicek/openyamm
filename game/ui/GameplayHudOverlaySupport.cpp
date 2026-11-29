@@ -661,8 +661,7 @@ std::string GameplayHudOverlaySupport::formatRemainingDuration(float remainingSe
 bool GameplayHudOverlaySupport::tryPopulateItemInspectOverlayFromRenderedHudItems(
     GameplayScreenRuntime &context,
     int width,
-    int height,
-    bool requireOpaqueHitTest)
+    int height)
 {
     GameplayUiController::ItemInspectOverlayState &overlay = context.itemInspectOverlay();
     overlay = {};
@@ -697,7 +696,7 @@ bool GameplayHudOverlaySupport::tryPopulateItemInspectOverlayFromRenderedHudItem
             continue;
         }
 
-        if (requireOpaqueHitTest && !it->wholeAreaHits && !context.isOpaqueHudPixelAtPoint(*it, mouseX, mouseY))
+        if (!it->wholeAreaHits && !context.isOpaqueHudPixelAtPoint(*it, mouseX, mouseY))
         {
             continue;
         }

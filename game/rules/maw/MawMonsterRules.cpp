@@ -2406,13 +2406,14 @@ std::string MawMonsterRules::teleportBlockedText(bool townPortal) const
         : MonsterRules::teleportBlockedText(townPortal);
 }
 
-int MawMonsterRules::saveFoodCost(const std::string &mapFileName, bool indoor, bool enemiesNear) const
+int MawMonsterRules::saveFoodCost(
+    const std::string &mapFileName, bool indoor, bool enemiesNear, bool nothingToClear) const
 {
     std::string lowercaseMap = mapFileName;
     std::transform(lowercaseMap.begin(), lowercaseMap.end(), lowercaseMap.begin(),
                    [](unsigned char character) { return char(std::tolower(character)); });
 
-    if (!nightmareRules(m_rules.options()) || m_rules.clearedSinceRefill(lowercaseMap))
+    if (!nightmareRules(m_rules.options()) || nothingToClear || m_rules.clearedSinceRefill(lowercaseMap))
     {
         return 0;
     }

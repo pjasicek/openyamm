@@ -1,0 +1,514 @@
+# D-209: an Orc (11030; every walking outdoor actor collides with radius 40, OeNonFlyingActorRadius) walks at the
+# immortal party through D2's densest stand of decorations: a mushrm01
+# (radius 52 at (8928, -13280)) with a mushrm03 (52, at (8832, -13184)) and a tree61a (16, at (8896, -13376)) less than
+# 60 apart beside it (decider's census output/xeen_fb/p8_decider/census/gaps.py). The outdoor sweep skipped a decoration
+# the body started inside, and the first decoration in the sweep box that it missed ended the search, so walkers went
+# through such stands. Every 0.25 s for 30 s the orc stands at least 40 + each collider's radius - 2 from that
+# collider's axis; by 30 s it is within 400 of the party, past the stand. Fails on the 2026-11-27 04:56 game.
+#   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/outdoor_actor_d2_mushrooms.yml
+id: xeen.d209.outdoor_actor_d2_mushrooms
+title: "D-209: an outdoor walker gets past a stand of mushrooms without walking through them (xeen_d2.odm)"
+world: xeen
+mode: faithful
+tags: [xeen, ai, movement, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_d2.odm
+      party:
+        gold: 0
+        food: 20
+        members:
+          - {name: Brokk, class: Knight, level: 58, skills: [], equipment: {}}
+          - {name: Hild, class: Knight, level: 58, skills: [], equipment: {}}
+          - {name: Ivar, class: Knight, level: 58, skills: [], equipment: {}}
+          - {name: Sefa, class: Knight, level: 58, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 2}
+  - play_lua: {source: "close()"}
+  # Through the stand from the east.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: xeen_d2.odm, x: 8228, y: -13280, z: 1200, yaw: 0.0, pitch: 0.0}
+  - spawn_actor: {monster_id: 11030, x: 9528, y: -13260, z: 1200}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8928, y: -13280, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8832, y: -13184, min_distance: 90}}}
+  - assert: {actor_visible: {actor_index: last, far: {x: 8896, y: -13376, min_distance: 54}}}
+  - advance_runtime: {seconds: 0.25}
+  - assert: {actor_visible: {actor_index: last, near: {x: 8228, y: -13280, max_distance: 400}, report_state: true}}

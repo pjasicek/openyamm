@@ -192,7 +192,19 @@ void main()
             // Glossy tar reflects a little more of the sky head-on than water does.
             fresnel = (0.07 + 0.93 * fresnel) * tarGloss;
         }
-        vec3 reflected = waterReflection(v_worldPosition, normal.xy * 0.014, u_waterSkyColor.rgb);
+        // Without a capture (or off its plane, D-210) the water mirrors the sky. With reflections on under the
+        // Enhanced sky (u_skyFog[2].w, the sun glow exponent, is 0.5 or more only then) that is the sky pass's own
+        // gradient in the mirrored direction (no clouds), not the much darker flat WaterSky colour, so water a capture
+        // stops serving meets the served water without a dark seam (F78). Classic and reflections off keep the flat
+        // colour.
+        vec3 skyFallback = u_waterSkyColor.rgb;
+        if (u_waterReflectionPlane.y > 0.5 && u_skyFog[2].w > 0.0)
+        {
+            vec3 mirrored = reflect(-viewDirection, normal);
+            mirrored.z = max(mirrored.z, 0.0);
+            skyFallback = skyLinearToDisplay(skyGradientLinear(normalize(mirrored + vec3(0.0, 0.0, 0.0001))));
+        }
+        vec3 reflected = waterReflection(v_worldPosition, normal.xy * 0.014, skyFallback);
 
         // The material tint retains native colour without its repeating animated pattern.
         // Ambient light still dims the water body at night; waves come from the normal map.

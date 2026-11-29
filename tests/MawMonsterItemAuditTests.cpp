@@ -52,13 +52,13 @@ TEST_CASE("MAW keeps a map cleared only until its monsters refill; the reward st
     const ExperienceRules &experience = rules.gameRules().experience;
 
     // Before the clear: Nightmare saves cost food, no reset is offered.
-    CHECK_EQ(monsters.saveFoodCost("d08.blv", true, false), 2);
+    CHECK_EQ(monsters.saveFoodCost("d08.blv", true, false, false), 2);
     CHECK_FALSE(monsters.mapResetOffer("d08.blv").has_value());
 
     CHECK_FALSE(experience.rewardMapProgress(party, clearedDungeon("d08.blv")).empty());
     CHECK(rules.state().completedMaps.contains("d08.blv"));
     CHECK(rules.state().clearedSinceRefill.contains("d08.blv"));
-    CHECK_EQ(monsters.saveFoodCost("d08.blv", true, false), 0);
+    CHECK_EQ(monsters.saveFoodCost("d08.blv", true, false, false), 0);
     CHECK(monsters.mapResetOffer("d08.blv").has_value());
 
     // A reset (or a natural refill) brings the monsters back: not cleared, no second reset offer, saves cost again.
@@ -67,7 +67,7 @@ TEST_CASE("MAW keeps a map cleared only until its monsters refill; the reward st
     CHECK(rules.state().completedMaps.contains("d08.blv"));
     CHECK_FALSE(rules.state().clearedSinceRefill.contains("d08.blv"));
     CHECK_FALSE(monsters.mapResetOffer("d08.blv").has_value());
-    CHECK_EQ(monsters.saveFoodCost("d08.blv", true, false), 2);
+    CHECK_EQ(monsters.saveFoodCost("d08.blv", true, false, false), 2);
 
     // A load without a refill keeps the clear; a re-clear marks it again without a second reward.
     const int gold = party.gold();

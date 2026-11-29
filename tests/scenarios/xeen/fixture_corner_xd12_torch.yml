@@ -1,0 +1,93 @@
+# D-208: a Water Elemental (11710, radius 60) orbiting the party walks along an XD-12 wall into `wall_torch_037`, a
+# torch02 (radius 7, 12 off the wall at (384, 1932), 128 up). It walked in place between the torch and the wall for
+# 31 s (decider's probe output/xeen_fb/p7_d208/sc/o_xd12_a.yml).
+# The engine's answer (game/indoor/IndoorMovementController.cpp, roundColliderDetour): an actor whose slide along a
+# round collider leads into a wall too close to it for the body to pass goes round the collider's other side. The AI
+# picks its orbit side at random, so the Water Elemental is spawned 6 times; at 10, 20 and 30 s after each spawn it stands
+# more than its radius + the fixture's + 16 (83) from the fixture's axis. Fails on the 2026-11-27 02:41 game.
+#   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/fixture_corner_xd12_torch.yml --scenario-no-color
+id: xeen.d208.fixture_corner_xd12_torch
+title: "D-208: an actor walking along a wall does not stay held by a wall fixture (xeen_xd12.blv)"
+world: xeen
+mode: faithful
+tags: [xeen, ai, movement, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_xd12.blv
+      party:
+        gold: 0
+        food: 20
+        members:
+          - {name: Brokk, class: Knight, level: 58, skills: [], equipment: {}}
+          - {name: Hild, class: Knight, level: 58, skills: [], equipment: {}}
+          - {name: Ivar, class: Knight, level: 58, skills: [], equipment: {}}
+          - {name: Sefa, class: Knight, level: 58, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 2}
+  - play_lua: {source: "close()"}
+  # Attempt 1.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: xeen_xd12.blv, x: 1084, y: 2160, z: 0, yaw: -3.1285, pitch: 0.0}
+  - spawn_actor: {monster_id: 11710, x: 164, y: 2148, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}
+  # Attempt 2.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: xeen_xd12.blv, x: 1084, y: 2160, z: 0, yaw: -3.1285, pitch: 0.0}
+  - spawn_actor: {monster_id: 11710, x: 164, y: 2148, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}
+  # Attempt 3.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: xeen_xd12.blv, x: 1084, y: 2160, z: 0, yaw: -3.1285, pitch: 0.0}
+  - spawn_actor: {monster_id: 11710, x: 164, y: 2148, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}
+  # Attempt 4.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: xeen_xd12.blv, x: 1084, y: 2160, z: 0, yaw: -3.1285, pitch: 0.0}
+  - spawn_actor: {monster_id: 11710, x: 164, y: 2148, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}
+  # Attempt 5.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: xeen_xd12.blv, x: 1084, y: 2160, z: 0, yaw: -3.1285, pitch: 0.0}
+  - spawn_actor: {monster_id: 11710, x: 164, y: 2148, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}
+  # Attempt 6.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: xeen_xd12.blv, x: 1084, y: 2160, z: 0, yaw: -3.1285, pitch: 0.0}
+  - spawn_actor: {monster_id: 11710, x: 164, y: 2148, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: 384, y: 1932, min_distance: 83}, report_state: true}}

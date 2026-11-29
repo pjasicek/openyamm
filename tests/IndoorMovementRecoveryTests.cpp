@@ -1032,3 +1032,50 @@ TEST_CASE("a trigger plate sunk into the floor is stood on from every side; a ba
 }
 
 TEST_SUITE_END();
+
+namespace
+{
+// D-208: a walker pressed into the corner between a wall (x 0, facing +x) and a wall fixture's round collider (radius
+// 30, axis 12 off the wall at y 76.5, 128..168 up, a scon100 sconce) that its 60-radius, 202-high body touches.
+// Returns how far it got in ten 0.1 s steps of a move `degreesIntoWall` off the wall's line toward the fixture.
+float cornerEscapeDistance(float degreesIntoWall, bool actor)
+{
+    const IndoorMapData map = recoveryRoom();
+    std::optional<MapDeltaData> delta = MapDeltaData{};
+    std::optional<EventRuntimeState> events = EventRuntimeState{};
+    IndoorMovementController controller(map, &delta, &events);
+    const IndoorBodyDimensions body = {60.0f, 202.0f};
+    controller.setDecorationColliders({{.sourceIndex = 0, .sectorId = 1, .x = 12.0f, .y = 76.5f, .z = 128.0f,
+        .radius = 30.0f, .height = 40.0f}});
+    const IndoorMoveState start = controller.initializeStateFromEyePosition(60.5f, 0.0f, body.height, body);
+    REQUIRE(start.grounded);
+    REQUIRE_EQ(start.sectorId, 1);
+    const float angle = degreesIntoWall * 3.14159265f / 180.0f;
+    const float velocityX = -std::sin(angle) * 300.0f;
+    const float velocityY = std::cos(angle) * 300.0f;
+    IndoorMoveState state = start;
+
+    for (int step = 0; step < 10; ++step)
+    {
+        state = controller.resolveMove(state, body, velocityX, velocityY, false, 0.1f, nullptr,
+            actor ? std::optional<size_t>(0) : std::nullopt, !actor, nullptr, false, false, 420.0f, 1.0f, false,
+            actor, false, actor, actor, IndoorActorGravityPerSecond);
+        REQUIRE_GE(state.x, 59.0f);
+    }
+
+    return std::hypot(state.x - start.x, state.y - start.y);
+}
+}
+
+// D-208 (DD-26's Water Elemental against a sconce, DD-12's, XD-12's torches, a Cleric of the Sun at a shipped MM6
+// torch): the slide along the fixture led into the wall and the slide along the wall back into the fixture, and the
+// actor walked in place for good. An actor turns away from a decoration it meets (as in MM6-MM8) and walks out of the
+// corner; the party keeps its slide.
+TEST_CASE("an actor pressed into the corner of a wall and a wall fixture walks out of it")
+{
+    for (float degreesIntoWall : {35.0f, 45.0f, 60.0f, 75.0f, 85.0f})
+    {
+        CAPTURE(degreesIntoWall);
+        CHECK_GE(cornerEscapeDistance(degreesIntoWall, true), 32.0f);
+    }
+}

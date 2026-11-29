@@ -1,0 +1,71 @@
+# D-208: a Water Elemental (11710, body 202 high, radius 60) orbiting the party walks along DD-12's gallery wall into
+# the `gallery_w` scon100 sconce (radius 30, 12 off the wall at (-1280, 1012), 128 up). It walked in place between the
+# sconce and the wall for 40 s and more (decider's probe output/xeen_fb/p7_d208/sc/o_dd12_a.yml).
+# The engine's answer (game/indoor/IndoorMovementController.cpp, roundColliderDetour): an actor whose slide along a
+# round collider leads into a wall too close to it for the body to pass goes round the collider's other side. The AI
+# picks its orbit side at random, so the Water Elemental is spawned 4 times; at 10, 20 and 30 s after each spawn it stands
+# more than its radius + the fixture's + 16 (106) from the fixture's axis. Fails on the 2026-11-27 02:41 game.
+#   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/fixture_corner_dd12_sconce.yml --scenario-no-color
+id: xeen.d208.fixture_corner_dd12_sconce
+title: "D-208: an actor walking along a wall does not stay held by a wall fixture (xeen_dd12.blv)"
+world: xeen
+mode: faithful
+tags: [xeen, ai, movement, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_dd12.blv
+      party:
+        gold: 0
+        food: 20
+        members:
+          - {name: Brokk, class: Knight, level: 58, skills: [], equipment: {}}
+          - {name: Hild, class: Knight, level: 58, skills: [], equipment: {}}
+          - {name: Ivar, class: Knight, level: 58, skills: [], equipment: {}}
+          - {name: Sefa, class: Knight, level: 58, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 2}
+  - play_lua: {source: "close()"}
+  # Attempt 1.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: xeen_dd12.blv, x: 0, y: 784, z: 0, yaw: 3.1416, pitch: 0.0}
+  - spawn_actor: {monster_id: 11710, x: -1500, y: 784, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -1280, y: 1012, min_distance: 106}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -1280, y: 1012, min_distance: 106}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -1280, y: 1012, min_distance: 106}, report_state: true}}
+  # Attempt 2.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: xeen_dd12.blv, x: 0, y: 784, z: 0, yaw: 3.1416, pitch: 0.0}
+  - spawn_actor: {monster_id: 11710, x: -1500, y: 784, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -1280, y: 1012, min_distance: 106}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -1280, y: 1012, min_distance: 106}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -1280, y: 1012, min_distance: 106}, report_state: true}}
+  # Attempt 3.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: xeen_dd12.blv, x: 0, y: 784, z: 0, yaw: 3.1416, pitch: 0.0}
+  - spawn_actor: {monster_id: 11710, x: -1500, y: 784, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -1280, y: 1012, min_distance: 106}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -1280, y: 1012, min_distance: 106}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -1280, y: 1012, min_distance: 106}, report_state: true}}
+  # Attempt 4.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: xeen_dd12.blv, x: 0, y: 784, z: 0, yaw: 3.1416, pitch: 0.0}
+  - spawn_actor: {monster_id: 11710, x: -1500, y: 784, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -1280, y: 1012, min_distance: 106}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -1280, y: 1012, min_distance: 106}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -1280, y: 1012, min_distance: 106}, report_state: true}}

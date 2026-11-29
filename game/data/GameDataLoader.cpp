@@ -4149,6 +4149,7 @@ bool GameDataLoader::loadMergedBaseTables(const Engine::AssetFileSystem &assetFi
             "house_rules.txt",
             m_mergedHouseRuleTable,
             "House rules.txt")
+        && appendWorldHouseRuleRows(assetFileSystem)
         && loadBaseTable(
             "english/mm7_history.txt",
             m_mergedMm7HistoryTable,
@@ -5324,6 +5325,48 @@ bool GameDataLoader::appendWorldTableRows(
     }
 
     rows = std::move(composedRows);
+    return true;
+}
+
+bool GameDataLoader::appendWorldHouseRuleRows(const Engine::AssetFileSystem &assetFileSystem)
+{
+    const std::vector<WorldManifest> *pManifests = mountedWorldManifests(assetFileSystem);
+
+    if (pManifests == nullptr)
+    {
+        return false;
+    }
+
+    for (const WorldManifest &manifest : *pManifests)
+    {
+        for (const TableContributionDefinition &contribution : manifest.tableContributions)
+        {
+            if (contribution.table != "house_rules")
+            {
+                continue;
+            }
+
+            const ContentIdRangeDefinition *pIdRange = manifest.findIdRange(contribution.idDomain);
+            const std::string path = "worlds/" + manifest.id + "/" + contribution.path;
+            std::vector<std::vector<std::string>> rows;
+            std::string error = "must be mode append with a declared id range";
+
+            if (contribution.mode == TableContributionMode::Append && pIdRange != nullptr)
+            {
+                error = "cannot read " + path;
+
+                if (loadTextTableRows(assetFileSystem, path, rows)
+                    && m_mergedHouseRuleTable.appendWorldRows(rows, pIdRange->begin, pIdRange->end, error))
+                {
+                    continue;
+                }
+            }
+
+            std::cerr << "house_rules contribution of world '" << manifest.id << "': " << error << '\n';
+            return false;
+        }
+    }
+
     return true;
 }
 

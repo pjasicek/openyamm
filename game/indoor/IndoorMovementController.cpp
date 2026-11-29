@@ -36,6 +36,9 @@ constexpr float IndoorMovementSubstepDistance = 24.0f;
 constexpr int MaxIndoorMovementSubsteps = 64;
 constexpr float WallOverlapRecoveryMinVelocity = 480.0f;
 constexpr float BlockedWallMinimumUsefulResponseDistance = 0.25f;
+// How far along its slide round a decoration or sprite object an actor looks for the wall that slide would pin it to
+// (D-208), in combined radii of the body and the collider.
+constexpr float RoundColliderWallLookaheadRadii = 4.0f;
 constexpr uint8_t StuckAirborneRecoveryRetrySteps = 32;
 // At least the edge slack the floor sampler allows around a face's bounds (IndoorGeometryUtils' FloorSlack).
 constexpr float SupportFaceBoundsSlack = 16.0f;
@@ -3809,6 +3812,130 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
     }};
     size_t contactCount = 0;
 
+    // The nearest face a move of the body from moveState meets, of those the swept response answers.
+    const auto sweepResponseFaces =
+        [&](const IndoorMoveState &moveState, const bx::Vec3 &step) -> std::optional<IndoorSweptFaceHit>
+    {
+        const std::vector<const IndoorFaceGeometryData *> candidateFaces = collectSweptCollisionFaceCandidates(
+            vertices,
+            geometryCache,
+            moveState.x,
+            moveState.y,
+            moveState.footZ,
+            body,
+            step.x,
+            step.y,
+            step.z,
+            &collisionFaceMask,
+            &mechanismBlockingFaceMask,
+            moveState.sectorId >= 0 ? std::optional<int16_t>(moveState.sectorId) : std::nullopt,
+            moveState.eyeSectorId >= 0 ? std::optional<int16_t>(moveState.eyeSectorId) : std::nullopt);
+        std::vector<const IndoorFaceGeometryData *> responseFaceCandidates;
+        responseFaceCandidates.reserve(candidateFaces.size());
+
+        for (const IndoorFaceGeometryData *pFace : candidateFaces)
+        {
+            if (pFace == nullptr)
+            {
+                continue;
+            }
+
+            if ((pFace->kind == IndoorFaceKind::Wall && pFace->maxZ <= moveState.footZ + MaximumRise)
+                || indoorFaceIsOverSquatBodyHead(*pFace, body, moveState.footZ))
+            {
+                continue;
+            }
+
+            if (moveState.grounded
+                && pFace->faceIndex == moveState.supportFaceIndex
+                && (pFace->kind == IndoorFaceKind::Floor || indoorFaceIsSteepFloorCollisionSurface(*pFace)))
+            {
+                continue;
+            }
+
+            if (indoorBodyStartsInsideSteepFloorSweepRadius(*pFace, body, moveState.x, moveState.y, moveState.footZ))
+            {
+                continue;
+            }
+
+            responseFaceCandidates.push_back(pFace);
+        }
+
+        IndoorFaceSweepOptions sweepOptions = {};
+        sweepOptions.pCollisionFaceMask = &collisionFaceMask;
+        sweepOptions.pMechanismBlockingFaceMask = &mechanismBlockingFaceMask;
+        sweepOptions.includePortalFaces = false;
+        sweepOptions.pActorBarrierFaceMask = actorBarrierFaceMask();
+        return selectNearestIndoorFaceHit(
+            buildPrimitiveSweptBody(moveState.x, moveState.y, moveState.footZ, body),
+            movementDirection(step.x, step.y, step.z),
+            movementDistance(step.x, step.y, step.z),
+            responseFaceCandidates,
+            sweepOptions);
+    };
+
+    // D-208: an actor that met a decoration or sprite object (a round collider) and slides along it toward a wall that
+    // stands too close to the collider for the body to pass between them goes round the collider's other side, away
+    // from that wall, with the rest of its step. Its slide would end in the corner of the wall and the collider (a
+    // torch or sconce on the wall), and from there the slide along the wall led back into the collider: it walked in
+    // place for good while its way led on past the fixture (DD-12's sconce, XD-12's torch, a shipped MM6 torch). In
+    // MM6-MM8 an actor that meets a decoration turns away from it. Returns the step round the other side, if so.
+    const auto roundColliderDetour =
+        [&](const IndoorMoveState &moveState, const SweptCollisionHit &hit, const bx::Vec3 &slideStep,
+            float leftoverDistance) -> std::optional<bx::Vec3>
+    {
+        const std::vector<IndoorCylinderCollision> &colliders =
+            hit.type == SweptCollisionHitType::Decoration ? m_decorationColliders : m_spriteObjectColliders;
+
+        if (!sweptRequest.ignoredActorIndex.has_value() || hit.colliderIndex >= colliders.size())
+        {
+            return std::nullopt;
+        }
+
+        const bx::Vec3 slideDirection = normalizeVec({slideStep.x, slideStep.y, 0.0f});
+        const bx::Vec3 wanted = normalizeVec({stepX, stepY, 0.0f});
+
+        if (lengthVec(slideDirection) <= 0.0001f || lengthVec(wanted) <= 0.0001f)
+        {
+            return std::nullopt;
+        }
+
+        const IndoorCylinderCollision &collider = colliders[hit.colliderIndex];
+        const float combinedRadius = body.radius + collider.radius;
+        const std::optional<IndoorSweptFaceHit> wallHit = sweepResponseFaces(
+            moveState, scaleVec(slideDirection, combinedRadius * RoundColliderWallLookaheadRadii));
+
+        if (!wallHit || std::fabs(wallHit->normal.z) > 0.5f)
+        {
+            return std::nullopt;
+        }
+
+        bx::Vec3 wallNormal = normalizeVec({wallHit->normal.x, wallHit->normal.y, 0.0f});
+
+        if (dotVec({moveState.x - wallHit->point.x, moveState.y - wallHit->point.y, 0.0f}, wallNormal) < 0.0f)
+        {
+            wallNormal = scaleVec(wallNormal, -1.0f);
+        }
+
+        const bx::Vec3 toAxis = {collider.x - moveState.x, collider.y - moveState.y, 0.0f};
+        const bx::Vec3 wantedAlongWall = subtractVec(wanted, scaleVec(wallNormal, dotVec(wanted, wallNormal)));
+        const float colliderGapToWall =
+            dotVec({collider.x - wallHit->point.x, collider.y - wallHit->point.y, 0.0f}, wallNormal)
+            - collider.radius;
+
+        // Held only when the way leads into that wall and on along it past the collider, and the body cannot pass
+        // between the two. An actor whose way leads back along the wall slides off as before.
+        if (dotVec(wanted, wallNormal) >= 0.0f
+            || dotVec(wantedAlongWall, toAxis) <= 0.0f
+            || colliderGapToWall >= 2.0f * body.radius)
+        {
+            return std::nullopt;
+        }
+
+        const float detourDistance = leftoverDistance * SlideFactor;
+        return scaleVec(slideDirection, -detourDistance);
+    };
+
     const auto projectStepAfterFaceHit =
         [&](
             const bx::Vec3 &step,
@@ -3879,67 +4006,7 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
 
         const bx::Vec3 remainingDirection =
             movementDirection(remainingStep.x, remainingStep.y, remainingStep.z);
-        const std::vector<const IndoorFaceGeometryData *> candidateFaces = collectSweptCollisionFaceCandidates(
-            vertices,
-            geometryCache,
-            iterativeState.x,
-            iterativeState.y,
-            iterativeState.footZ,
-            body,
-            remainingStep.x,
-            remainingStep.y,
-            remainingStep.z,
-            &collisionFaceMask,
-            &mechanismBlockingFaceMask,
-            iterativeState.sectorId >= 0 ? std::optional<int16_t>(iterativeState.sectorId) : std::nullopt,
-            iterativeState.eyeSectorId >= 0 ? std::optional<int16_t>(iterativeState.eyeSectorId) : std::nullopt);
-        std::vector<const IndoorFaceGeometryData *> responseFaceCandidates;
-        responseFaceCandidates.reserve(candidateFaces.size());
-
-        for (const IndoorFaceGeometryData *pFace : candidateFaces)
-        {
-            if (pFace == nullptr)
-            {
-                continue;
-            }
-
-            if ((pFace->kind == IndoorFaceKind::Wall && pFace->maxZ <= iterativeState.footZ + MaximumRise)
-                || indoorFaceIsOverSquatBodyHead(*pFace, body, iterativeState.footZ))
-            {
-                continue;
-            }
-
-            if (iterativeState.grounded
-                && pFace->faceIndex == iterativeState.supportFaceIndex
-                && (pFace->kind == IndoorFaceKind::Floor || indoorFaceIsSteepFloorCollisionSurface(*pFace)))
-            {
-                continue;
-            }
-
-            if (indoorBodyStartsInsideSteepFloorSweepRadius(
-                    *pFace,
-                    body,
-                    iterativeState.x,
-                    iterativeState.y,
-                    iterativeState.footZ))
-            {
-                continue;
-            }
-
-            responseFaceCandidates.push_back(pFace);
-        }
-
-        IndoorFaceSweepOptions sweepOptions = {};
-        sweepOptions.pCollisionFaceMask = &collisionFaceMask;
-        sweepOptions.pMechanismBlockingFaceMask = &mechanismBlockingFaceMask;
-        sweepOptions.includePortalFaces = false;
-        sweepOptions.pActorBarrierFaceMask = actorBarrierFaceMask();
-        const std::optional<IndoorSweptFaceHit> faceHit = selectNearestIndoorFaceHit(
-            buildPrimitiveSweptBody(iterativeState.x, iterativeState.y, iterativeState.footZ, body),
-            remainingDirection,
-            remainingDistance,
-            responseFaceCandidates,
-            sweepOptions);
+        const std::optional<IndoorSweptFaceHit> faceHit = sweepResponseFaces(iterativeState, remainingStep);
         const std::optional<SweptCollisionHit> actorBodyHit =
             selectNearestActorBodyHit(iterativeState, remainingDirection, remainingDistance);
         const std::optional<SweptCollisionHit> decorationBodyHit =
@@ -4313,6 +4380,16 @@ IndoorMoveState IndoorMovementController::resolveMoveSingleStep(
                 lockVerticalStep(
                     steepFloorCollisionResponse(responseStep, pNearestHitGeometry),
                     pNearestHitGeometry);
+
+            if (nearestHit->type == SweptCollisionHitType::Decoration
+                || nearestHit->type == SweptCollisionHitType::SpriteObject)
+            {
+                if (const std::optional<bx::Vec3> detourStep =
+                        roundColliderDetour(iterativeState, *nearestHit, remainingStep, leftoverDistance))
+                {
+                    remainingStep = *detourStep;
+                }
+            }
         }
 
         // A slide against a second face must also respect the first contact.

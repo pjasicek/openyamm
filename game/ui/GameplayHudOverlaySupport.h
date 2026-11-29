@@ -31,11 +31,8 @@ public:
     // Time left on a buff or effect for popups: "1h 5m", "3m 20s", "45s", or "Constant".
     static std::string formatRemainingDuration(float remainingSeconds);
 
-    static bool tryPopulateItemInspectOverlayFromRenderedHudItems(
-        GameplayScreenRuntime &context,
-        int width,
-        int height,
-        bool requireOpaqueHitTest);
+    // The topmost rendered item whose picture is opaque under the pointer (wholeAreaHits: its whole rect).
+    static bool tryPopulateItemInspectOverlayFromRenderedHudItems(GameplayScreenRuntime &context, int width, int height);
     // A solo run's bar key under the held right button that holds a potion or scroll (the one it would use) or a
     // weapon (the equipped one it attacks with or swaps to).
     static bool tryPopulateItemInspectOverlayFromSoloBar(GameplayScreenRuntime &context, int width, int height);

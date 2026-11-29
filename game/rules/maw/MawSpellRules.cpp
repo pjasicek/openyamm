@@ -1842,7 +1842,9 @@ bool MawSpellRules::raiseDeadLiftsEradication(SkillMastery mastery) const
 
 float MawSpellRules::spiritLashRadius(SkillMastery mastery) const
 {
-    return mastery == SkillMastery::Master ? 384.0f : 768.0f;
+    // MAW raises only Master's reach, by half (the engine's 256 to 384, zzMaw-Spells.lua:1031), so on our 768 base
+    // Master reaches 1152; 384 made Master shorter than Expert (DD-06 p1).
+    return mastery == SkillMastery::Master ? 1152.0f : 768.0f;
 }
 
 bool MawSpellRules::sunrayWorksIndoors() const

@@ -503,18 +503,21 @@ TEST_CASE("MAW Nightmare rules: food for saving and no teleports near enemies")
 {
     RulesetOptions options;
     MawRules maw(options, MawMapLevels{});
-    CHECK_EQ(maw.gameRules().monsters.saveFoodCost("d08.blv", true, true), 0);
+    CHECK_EQ(maw.gameRules().monsters.saveFoodCost("d08.blv", true, true, false), 0);
     CHECK_FALSE(maw.gameRules().monsters.teleportBlockedNearEnemies());
 
     options.difficulty = RulesetDifficulty::Nightmare;
     MawRules nightmare(options, MawMapLevels{});
     const MonsterRules &rules = nightmare.gameRules().monsters;
     CHECK(rules.teleportBlockedNearEnemies());
-    CHECK_EQ(rules.saveFoodCost("D08.blv", true, false), 2);
-    CHECK_EQ(rules.saveFoodCost("d08.blv", true, true), 10);
-    CHECK_EQ(rules.saveFoodCost("out02.odm", false, false), 0);
-    CHECK_EQ(rules.saveFoodCost("out02.odm", false, true), 3);
+    CHECK_EQ(rules.saveFoodCost("D08.blv", true, false, false), 2);
+    CHECK_EQ(rules.saveFoodCost("d08.blv", true, true, false), 10);
+    CHECK_EQ(rules.saveFoodCost("out02.odm", false, false, false), 0);
+    CHECK_EQ(rules.saveFoodCost("out02.odm", false, true, false), 3);
+    // A map with no monster to clear (DD-25's dwarf hall: only villagers) stands cleared: saving there is free.
+    CHECK_EQ(rules.saveFoodCost("xeen_dd25.blv", true, false, true), 0);
+    CHECK_EQ(rules.saveFoodCost("xeen_dd25.blv", true, false, false), 2);
     // Free once cleared since the last refill (MON-3).
     nightmare.state().clearedSinceRefill.insert("d08.blv");
-    CHECK_EQ(rules.saveFoodCost("D08.blv", true, true), 0);
+    CHECK_EQ(rules.saveFoodCost("D08.blv", true, true, false), 0);
 }

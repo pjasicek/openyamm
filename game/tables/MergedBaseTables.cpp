@@ -2714,6 +2714,94 @@ bool MergedHouseRuleTable::loadFromRows(const std::vector<std::vector<std::strin
     return !m_sections.empty();
 }
 
+bool MergedHouseRuleTable::appendWorldRows(
+    const std::vector<std::vector<std::string>> &rows,
+    uint32_t firstId,
+    uint32_t lastId,
+    std::string &error)
+{
+    MergedHouseRuleSection *pCurrentSection = nullptr;
+    // The file's column header (its first row that is not a `#` comment, such as the generator's note) names no
+    // section.
+    bool headerSeen = false;
+
+    for (const std::vector<std::string> &row : rows)
+    {
+        const std::string firstCell = row.empty() ? "" : trimCopy(row[0]);
+        int32_t id = 0;
+
+        if (firstCell.empty() || firstCell.front() == '#')
+        {
+            continue;
+        }
+
+        if (!headerSeen)
+        {
+            headerSeen = true;
+            continue;
+        }
+
+        if (!parseSigned(firstCell, id))
+        {
+            pCurrentSection = nullptr;
+
+            for (MergedHouseRuleSection &section : m_sections)
+            {
+                if (section.name == firstCell)
+                {
+                    pCurrentSection = &section;
+                    break;
+                }
+            }
+
+            if (pCurrentSection == nullptr)
+            {
+                error = "unknown section '" + firstCell + "'";
+                return false;
+            }
+
+            continue;
+        }
+
+        if (pCurrentSection == nullptr)
+        {
+            error = "row " + firstCell + " stands under no section";
+            return false;
+        }
+
+        if (id < 0 || static_cast<uint32_t>(id) < firstId || static_cast<uint32_t>(id) > lastId)
+        {
+            error = "row " + firstCell + " of '" + pCurrentSection->name + "' is outside the world's id range";
+            return false;
+        }
+
+        for (const std::vector<int32_t> &existing : pCurrentSection->numericRows)
+        {
+            if (!existing.empty() && existing[0] == id)
+            {
+                error = "row " + firstCell + " of '" + pCurrentSection->name + "' is already taken";
+                return false;
+            }
+        }
+
+        std::vector<int32_t> values;
+
+        for (const std::string &cell : row)
+        {
+            int32_t value = 0;
+
+            if (parseSigned(cell, value))
+            {
+                values.push_back(value);
+            }
+        }
+
+        pCurrentSection->numericRows.push_back(std::move(values));
+    }
+
+    return true;
+}
+
 const std::vector<MergedHouseRuleSection> &MergedHouseRuleTable::sections() const
 {
     return m_sections;

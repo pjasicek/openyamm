@@ -424,17 +424,9 @@ void GameplayScreenController::updateSharedFrameState(
     }
 }
 
-bool GameplayScreenController::updateRenderedHudItemInspectOverlay(
-    GameplayScreenRuntime &context,
-    int width,
-    int height,
-    bool requireOpaqueHitTest)
+bool GameplayScreenController::updateRenderedHudItemInspectOverlay(GameplayScreenRuntime &context, int width, int height)
 {
-    return GameplayHudOverlaySupport::tryPopulateItemInspectOverlayFromRenderedHudItems(
-        context,
-        width,
-        height,
-        requireOpaqueHitTest);
+    return GameplayHudOverlaySupport::tryPopulateItemInspectOverlayFromRenderedHudItems(context, width, height);
 }
 
 bool GameplayScreenController::canUpdateStandardHudItemInspectOverlayFromMouse(
@@ -578,8 +570,7 @@ void GameplayScreenController::updateStandardHudItemInspectOverlayFromMouse(
     const GameplayInputFrame &input,
     int width,
     int height,
-    bool enabled,
-    bool requireOpaqueHitTest)
+    bool enabled)
 {
     GameplayUiController::ItemInspectOverlayState &overlay = context.itemInspectOverlay();
     overlay = {};
@@ -596,7 +587,7 @@ void GameplayScreenController::updateStandardHudItemInspectOverlayFromMouse(
         return;
     }
 
-    if (updateRenderedHudItemInspectOverlay(context, width, height, requireOpaqueHitTest)
+    if (updateRenderedHudItemInspectOverlay(context, width, height)
         || GameplayHudOverlaySupport::tryPopulateItemInspectOverlayFromSoloBar(context, width, height))
     {
         applySharedItemInspectSkillInteraction(context);
@@ -1594,8 +1585,7 @@ void GameplayScreenController::processStandardUiFrame(
         config.input.pInputFrame != nullptr ? *config.input.pInputFrame : GameplayInputFrame{},
         width,
         height,
-        updateHudItemInspectOverlay,
-        config.requireOpaqueHudItemInspectHit);
+        updateHudItemInspectOverlay);
     GameplayInputController::handleStandardUiHotkeys(context, config.hotkeys);
     handleStandardUiInput(context, config.input);
     renderStandardUi(context, width, height, config.render);

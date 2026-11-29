@@ -749,6 +749,14 @@ class MergedHouseRuleTable
 {
 public:
     bool loadFromRows(const std::vector<std::vector<std::string>> &rows);
+    // A world's own rows (tableContributions `house_rules`, the same layout as the engine file): each numeric row
+    // goes into the section titled above it, which the engine table must already have, keyed by an id in
+    // [firstId, lastId] that the section does not hold yet (a world shop's stock row, keyed by its house id).
+    bool appendWorldRows(
+        const std::vector<std::vector<std::string>> &rows,
+        uint32_t firstId,
+        uint32_t lastId,
+        std::string &error);
     const std::vector<MergedHouseRuleSection> &sections() const;
 
 private:

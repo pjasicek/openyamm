@@ -6,6 +6,7 @@
 #include "game/gameplay/GameplayActorService.h"
 #include "game/scene/IndoorSceneRuntime.h"
 
+#include <algorithm>
 #include <array>
 #include <filesystem>
 #include <vector>
@@ -478,4 +479,34 @@ TEST_CASE("indoor detection waits for the Goblinwatch doorway to open and preser
     fixture.advance(1);
     CHECK(scene.worldRuntime().mapActorAiState(0)->hasDetectedParty);
     CHECK_NE(scene.worldRuntime().mapDeltaData()->actors[0].attributes & uint32_t(EvtActorAttribute::Nearby), 0u);
+}
+
+TEST_CASE("indoor area spells reach an actor in sight in a room the party has not stood in")
+{
+    // Spirit Lash at the xeen_dd06 pin (2026-11-26): the actor stands in sector 1, 500 from the party in sector 2,
+    // across the open portal at X=0. The party has only ever stood in sector 2, so sector 1 is not among the visited
+    // sectors. Line of sight, not where the party has been, decides.
+    bool wall = false;
+    SUBCASE("in plain sight")
+    {
+        wall = false;
+    }
+    SUBCASE("behind a wall")
+    {
+        wall = true;
+    }
+    SectorDetectionFixture fixture(300, wall ? std::vector<DetectionWall>{{.x = -100}} : std::vector<DetectionWall>{},
+        {{-200, 0}});
+    IndoorWorldRuntime &world = fixture.pScene->worldRuntime();
+    REQUIRE_EQ(fixture.pScene->partyRuntime().movementState().sectorId, 2);
+    IndoorWorldRuntime::Snapshot snapshot = world.snapshot();
+    snapshot.activatedIndoorSectorMask.assign(4, 0);
+    world.restoreSnapshot(snapshot);
+    const std::vector<int16_t> visited = world.activatedIndoorSectorIds();
+    REQUIRE(std::find(visited.begin(), visited.end(), int16_t(1)) == visited.end());
+    REQUIRE_EQ(world.hasIndoorCombatLineOfSight({300, 0, 96}, 2, {-200, 0, 108.75f}, 1), !wall);
+
+    // Spirit Lash's query: centre at the party's feet + 64, from its body (feet + 96), radius 768, line of sight.
+    const std::vector<size_t> reached = world.collectMapActorIndicesWithinRadius(300, 0, 64, 768, true, 300, 0, 96);
+    CHECK_EQ(reached, wall ? std::vector<size_t>{} : std::vector<size_t>{0});
 }

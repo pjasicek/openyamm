@@ -4002,6 +4002,8 @@ void GameApplication::registerDebugConsoleCommands()
                 Party *pParty = m_gameSession.partyOfPlayer(LocalPlayer);
                 IGameplayWorldRuntime *pWorldRuntime = m_gameSession.activeWorldRuntime();
                 size_t filled = 0;
+                // The kinds on the shelves (the items' equip stats, in name order): what the shop sells.
+                std::set<std::string> kinds;
 
                 for (const InventoryItem &item : HouseServiceRuntime::ensureStock(
                          *pParty, m_gameDataLoader.getItemTable(), m_gameDataLoader.getStandardItemEnchantTable(),
@@ -4009,10 +4011,22 @@ void GameApplication::registerDebugConsoleCommands()
                          pWorldRuntime != nullptr ? pWorldRuntime->gameMinutes() : 0.0f, *stockMode))
                 {
                     filled += item.objectDescriptionId != 0 ? 1 : 0;
+
+                    if (const ItemDefinition *pItem = m_gameDataLoader.getItemTable().get(item.objectDescriptionId))
+                    {
+                        kinds.insert(pItem->equipStat);
+                    }
+                }
+
+                std::string kindList;
+
+                for (const std::string &kind : kinds)
+                {
+                    kindList += (kindList.empty() ? "" : ", ") + kind;
                 }
 
                 return commandResult(true, "stock of " + pHouseEntry->name + ": " + std::to_string(filled)
-                    + " things, the party has " + std::to_string(pParty->gold()) + " gold");
+                    + " things, the party has " + std::to_string(pParty->gold()) + " gold, kinds: " + kindList + ".");
             }
 
             // The dialogue the host keeps open for another player: what it shows, a choice by its place, or closing it.
@@ -15183,8 +15197,12 @@ SaveFoodCost GameApplication::saveFoodCost()
     const std::string &mapFileName = m_gameSession.currentMapFileName();
     // A BLV open to the sky (MM9's regions and cities) costs what an outdoor map does.
     const bool indoor = !pWorld->isOpenAirMap();
-    cost.food = party.rules().monsters.saveFoodCost(mapFileName, indoor, partyHasYellowAlert(*pWorld));
-    cost.foodWithEnemiesNear = party.rules().monsters.saveFoodCost(mapFileName, indoor, true);
+    MapKillProgress progress;
+    const bool nothingToClear =
+        pWorld->mapKillProgress(progress) && progress.countedMonsters == 0 && progress.hiddenMonsters == 0;
+    const MonsterRules &monsterRules = party.rules().monsters;
+    cost.food = monsterRules.saveFoodCost(mapFileName, indoor, partyHasYellowAlert(*pWorld), nothingToClear);
+    cost.foodWithEnemiesNear = monsterRules.saveFoodCost(mapFileName, indoor, true, nothingToClear);
     cost.carried = party.food();
     return cost;
 }

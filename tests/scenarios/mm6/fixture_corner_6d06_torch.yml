@@ -1,0 +1,137 @@
+# D-208 on a shipped MM6 map: a Cleric of the Sun (47, radius 60 indoors) orbiting the party walks along a 6d06 wall
+# into a 6torch01 (radius 8, 12 off the wall at (-152, -2296), 128 up). It walked in place between the torch and the
+# wall for 38 s (decider's probe output/xeen_fb/p7_d208/sc/o_6d06_b.yml).
+# The engine's answer (game/indoor/IndoorMovementController.cpp, roundColliderDetour): an actor whose slide along a
+# round collider leads into a wall too close to it for the body to pass goes round the collider's other side. The AI
+# picks its orbit side at random, so the Cleric is spawned 10 times; at 10, 20 and 30 s after each spawn it stands
+# more than its radius + the fixture's + 16 (84) from the fixture's axis. Fails on the 2026-11-27 02:41 game.
+#   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/mm6/fixture_corner_6d06_torch.yml --scenario-no-color
+id: mm6.d208.fixture_corner_6d06_torch
+title: "D-208: an actor walking along a wall does not stay held by a wall fixture (6d06.blv)"
+world: mm6
+mode: faithful
+tags: [mm6, ai, movement, regression]
+steps:
+  - new_game_flow:
+      start_map: 6d06.blv
+      party:
+        gold: 0
+        food: 20
+        members:
+          - {name: Brokk, class: Knight, level: 58, skills: [], equipment: {}}
+          - {name: Hild, class: Knight, level: 58, skills: [], equipment: {}}
+          - {name: Ivar, class: Knight, level: 58, skills: [], equipment: {}}
+          - {name: Sefa, class: Knight, level: 58, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 2}
+  - play_lua: {source: "close()"}
+  # Attempt 1.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: 6d06.blv, x: -852, y: -2064, z: 0, yaw: -0.013, pitch: 0.0}
+  - spawn_actor: {monster_id: 47, x: 68, y: -2076, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  # Attempt 2.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: 6d06.blv, x: -852, y: -2064, z: 0, yaw: -0.013, pitch: 0.0}
+  - spawn_actor: {monster_id: 47, x: 68, y: -2076, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  # Attempt 3.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: 6d06.blv, x: -852, y: -2064, z: 0, yaw: -0.013, pitch: 0.0}
+  - spawn_actor: {monster_id: 47, x: 68, y: -2076, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  # Attempt 4.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: 6d06.blv, x: -852, y: -2064, z: 0, yaw: -0.013, pitch: 0.0}
+  - spawn_actor: {monster_id: 47, x: 68, y: -2076, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  # Attempt 5.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: 6d06.blv, x: -852, y: -2064, z: 0, yaw: -0.013, pitch: 0.0}
+  - spawn_actor: {monster_id: 47, x: 68, y: -2076, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  # Attempt 6.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: 6d06.blv, x: -852, y: -2064, z: 0, yaw: -0.013, pitch: 0.0}
+  - spawn_actor: {monster_id: 47, x: 68, y: -2076, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  # Attempt 7.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: 6d06.blv, x: -852, y: -2064, z: 0, yaw: -0.013, pitch: 0.0}
+  - spawn_actor: {monster_id: 47, x: 68, y: -2076, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  # Attempt 8.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: 6d06.blv, x: -852, y: -2064, z: 0, yaw: -0.013, pitch: 0.0}
+  - spawn_actor: {monster_id: 47, x: 68, y: -2076, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  # Attempt 9.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: 6d06.blv, x: -852, y: -2064, z: 0, yaw: -0.013, pitch: 0.0}
+  - spawn_actor: {monster_id: 47, x: 68, y: -2076, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  # Attempt 10.
+  - play_lua: {source: "clear_hostiles(30000)"}
+  - advance_runtime: {seconds: 1}
+  - set_pose: {map: 6d06.blv, x: -852, y: -2064, z: 0, yaw: -0.013, pitch: 0.0}
+  - spawn_actor: {monster_id: 47, x: 68, y: -2076, z: 0}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}
+  - advance_runtime: {seconds: 10}
+  - assert: {actor_visible: {actor_index: last, far: {x: -152, y: -2296, min_distance: 84}, report_state: true}}

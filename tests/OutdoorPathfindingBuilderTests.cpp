@@ -8,6 +8,7 @@
 #include "game/pathfinding/PathPlanner.h"
 #include "tests/RegressionMapLoader.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <optional>
@@ -1489,6 +1490,205 @@ TEST_CASE("BModel-world cooked navigation merges marked coplanar triangle pairs"
     REQUIRE_EQ(result.pathMap.facets().size(), 1);
     CHECK_EQ(result.pathMap.facets()[0].vertices.size(), 4);
     CHECK(result.pathMap.floorAt({50.0f, 50.0f, 32.0f}).hasFloor);
+}
+
+namespace
+{
+// D-208 outdoors: a walker pressed into the corner between a BModel wall (x 0) and a wall fixture's round collider
+// (radius 30, axis 12 off the wall at y 77, 128..168 up) that its 60-radius, 202-high body touches. How far it gets in
+// one second of actor steps whose way leads `degreesIntoWall` off the wall's line toward the fixture, steered afresh
+// each step as the actor AI does; with or without the fixture.
+float outdoorCornerEscapeDistance(float degreesIntoWall, bool withFixture)
+{
+    OutdoorMapData mapData = makeOutdoorMapWithTerrain();
+    OutdoorBModel wall = {};
+    wall.name = "corner_wall";
+    wall.vertices = {{0, -512, 0}, {0, 512, 0}, {0, 512, 256}, {0, -512, 256}};
+    wall.faces = {makeOutdoorFace({0, 1, 2, 3}, OutdoorPolygonWall)};
+    mapData.bmodels.push_back(wall);
+    OpenYAMM::Game::OutdoorDecorationCollisionSet decorations = {};
+
+    if (withFixture)
+    {
+        OpenYAMM::Game::OutdoorDecorationCollision sconce = {};
+        sconce.radius = 30;
+        sconce.height = 40;
+        sconce.worldX = 12;
+        sconce.worldY = 77;
+        sconce.worldZ = 128;
+        sconce.name = "scon100";
+        decorations.colliders.push_back(sconce);
+    }
+
+    const OutdoorMovementController controller(mapData, std::nullopt, decorations, std::nullopt, std::nullopt);
+    const OpenYAMM::Game::OutdoorBodyDimensions body = {60.0f, 202.0f};
+    const OpenYAMM::Game::OutdoorMoveState start =
+        controller.initializeActorStateForBodyPreservingZ(60.5f, 0.0f, 1.0f, body.radius);
+    OpenYAMM::Game::OutdoorMoveState state = start;
+    const float angle = degreesIntoWall * 3.14159265f / 180.0f;
+
+    for (int step = 0; step < 128; ++step)
+    {
+        state = controller.resolveOutdoorActorMove(state, body, -std::sin(angle) * 300.0f, std::cos(angle) * 300.0f,
+            state.verticalVelocity, false, 1.0f / 128.0f);
+        REQUIRE_GE(state.x, 59.0f);
+    }
+
+    return std::hypot(state.x - start.x, state.y - start.y);
+}
+}
+
+// D-208 found the indoor sweep holding actors in the corner of a wall and a wall fixture. Since D-209 an outdoor
+// decoration stops a body that touches it as indoors, so the corner exists outdoors too; the actor goes round the
+// fixture's far side (slideIntoFixtureCorner, the outdoor roundColliderDetour) and gets as far as the wall alone lets
+// it. A body steered almost straight into the wall stops there either way.
+TEST_CASE("an outdoor actor walking into the corner of a wall and a wall fixture gets as far as without the fixture")
+{
+    for (float degreesIntoWall : {35.0f, 45.0f, 60.0f, 75.0f, 85.0f})
+    {
+        CAPTURE(degreesIntoWall);
+        const float withoutFixture = outdoorCornerEscapeDistance(degreesIntoWall, false);
+        CHECK_GE(outdoorCornerEscapeDistance(degreesIntoWall, true), std::min(32.0f, withoutFixture) - 1.0f);
+    }
+}
+
+
+namespace
+{
+// D-209: a lone round decoration (a tree trunk, radius 96, 400 high) at the origin on flat land.
+OpenYAMM::Game::OutdoorDecorationCollision makeTrunk(int x, int y, int16_t radius = 96)
+{
+    OpenYAMM::Game::OutdoorDecorationCollision trunk = {};
+    trunk.radius = radius;
+    trunk.height = 400;
+    trunk.worldX = x;
+    trunk.worldY = y;
+    trunk.worldZ = 0;
+    trunk.name = "6tree01";
+    return trunk;
+}
+
+float axisDistance(const OpenYAMM::Game::OutdoorMoveState &state, float x, float y)
+{
+    return std::hypot(state.x - x, state.y - y);
+}
+}
+
+// MM6-MM8 stop a body at a decoration (MM8 0x46e645 clamps the move at 0). The actor's sweep ends exactly at the
+// contact, so its next sweep starts a rounding hair inside; the outdoor sweep used to skip a collider it started
+// inside, and the walker went straight through the trunk (the Bandit on oute3, D-209).
+TEST_CASE("an outdoor actor walking at a decoration stops at it and goes round it")
+{
+    // Where the decider's probe stood: oute3's 6tree01, the Bandit walking south at it from 600 north.
+    constexpr float TrunkX = -10480.0f;
+    constexpr float TrunkY = -11168.0f;
+    OutdoorMapData mapData = makeOutdoorMapWithTerrain();
+    OpenYAMM::Game::OutdoorDecorationCollisionSet decorations = {};
+    decorations.colliders.push_back(makeTrunk(static_cast<int>(TrunkX), static_cast<int>(TrunkY)));
+    const OutdoorMovementController controller(mapData, std::nullopt, decorations, std::nullopt, std::nullopt);
+    const OpenYAMM::Game::OutdoorBodyDimensions body = {52.0f, 162.0f};
+
+    for (float offAxis : {0.5f, 40.0f})
+    {
+        CAPTURE(offAxis);
+        OpenYAMM::Game::OutdoorMoveState state =
+            controller.initializeActorStateForBodyPreservingZ(TrunkX + offAxis, TrunkY + 600.0f, 1.0f, body.radius);
+        float closest = 1.0e9f;
+
+        for (int step = 0; step < 60; ++step)
+        {
+            state = controller.resolveOutdoorActorMove(state, body, 0.0f, -300.0f, state.verticalVelocity, false, 0.1f);
+            closest = std::min(closest, axisDistance(state, TrunkX, TrunkY));
+        }
+
+        CHECK_GE(closest, 96.0f + 52.0f - 1.0f);
+
+        if (offAxis > 1.0f)
+        {
+            CHECK_LT(state.y, TrunkY - 300.0f);
+        }
+    }
+}
+
+// Inside a decoration (a rounding hair or a spawn inside it): a step toward its axis does not go deeper, a step away
+// or along is free, and nothing pushes the body out. For the actor sweep and the party's.
+TEST_CASE("a body inside a decoration may leave it but not go deeper")
+{
+    OutdoorMapData mapData = makeOutdoorMapWithTerrain();
+    OpenYAMM::Game::OutdoorDecorationCollisionSet decorations = {};
+    decorations.colliders.push_back(makeTrunk(0, 0));
+    const OutdoorMovementController controller(mapData, std::nullopt, decorations, std::nullopt, std::nullopt);
+    const OpenYAMM::Game::OutdoorBodyDimensions body = {52.0f, 162.0f};
+    const float speed = 200.0f;
+    const float deltaSeconds = 0.1f;
+    // Toward the axis, away from it, along it (the body starts at (100, 0)).
+    const std::vector<std::pair<float, float>> directions = {{-1.0f, 0.0f}, {1.0f, 0.0f}, {0.0f, 1.0f}};
+
+    for (bool party : {false, true})
+    {
+        CAPTURE(party);
+
+        for (size_t index = 0; index < directions.size(); ++index)
+        {
+            CAPTURE(index);
+            const float velocityX = directions[index].first * speed;
+            const float velocityY = directions[index].second * speed;
+            OpenYAMM::Game::OutdoorMoveState state = {};
+
+            if (party)
+            {
+                state = controller.initializeState(100.0f, 0.0f, 0.0f);
+                state = controller.resolveMove(state, velocityX, velocityY, 0.0f, false, false, false, false, false,
+                    512.0f, 0.0f, 4000.0f, deltaSeconds);
+            }
+            else
+            {
+                state = controller.initializeActorStateForBodyPreservingZ(100.0f, 0.0f, 1.0f, body.radius);
+                state = controller.resolveOutdoorActorMove(state, body, velocityX, velocityY, state.verticalVelocity,
+                    false, deltaSeconds);
+            }
+
+            const float moved = std::hypot(state.x - 100.0f, state.y);
+
+            if (index == 0)
+            {
+                CHECK_GE(axisDistance(state, 0.0f, 0.0f), 100.0f - 0.5f);
+            }
+            else if (index == 1)
+            {
+                CHECK_GT(axisDistance(state, 0.0f, 0.0f), 100.0f + 0.9f * speed * deltaSeconds);
+            }
+            else
+            {
+                CHECK_GE(moved, 0.9f * speed * deltaSeconds);
+            }
+        }
+    }
+}
+
+// The decoration sweep tested the decorations in its box one by one and stopped at the first it missed: one beside the
+// path (its box overlaps the sweep's, no hit) hid the one on the path behind it (D-209: D2's mushrooms).
+TEST_CASE("a decoration behind another in the sweep box still stops the body")
+{
+    OutdoorMapData mapData = makeOutdoorMapWithTerrain();
+    OpenYAMM::Game::OutdoorDecorationCollisionSet decorations = {};
+    decorations.colliders.push_back(makeTrunk(150, -30, 30));
+    decorations.colliders.push_back(makeTrunk(85, 85, 30));
+    const OutdoorMovementController controller(mapData, std::nullopt, decorations, std::nullopt, std::nullopt);
+    const OpenYAMM::Game::OutdoorBodyDimensions body = {52.0f, 162.0f};
+    // One 150-long step along the diagonal through the second decoration's axis.
+    const float velocity = 300.0f / std::sqrt(2.0f);
+
+    const OpenYAMM::Game::OutdoorMoveState actor = controller.resolveOutdoorActorMove(
+        controller.initializeActorStateForBodyPreservingZ(0.0f, 0.0f, 1.0f, body.radius), body, velocity, velocity,
+        0.0f, false, 0.5f);
+    // The actor goes round it within the step; it never gets inside.
+    CHECK_GE(axisDistance(actor, 85.0f, 85.0f), 30.0f + 52.0f - 1.0f);
+
+    const OpenYAMM::Game::OutdoorMoveState party = controller.resolveMove(controller.initializeState(0.0f, 0.0f, 0.0f),
+        velocity, velocity, 0.0f, false, false, false, false, false, 512.0f, 0.0f, 4000.0f, 0.5f);
+    CHECK_GE(axisDistance(party, 85.0f, 85.0f), 30.0f + 37.0f - 1.0f);
+    CHECK_LT(axisDistance(party, 0.0f, 0.0f), 60.0f);
 }
 
 TEST_SUITE_END();

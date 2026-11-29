@@ -28,6 +28,9 @@ constexpr float ActorGroundSnapDistance = 8.0f;
 constexpr float BModelEdgeSupportHeightSlack = 32.0f;
 constexpr float BModelEdgeSupportMoveSlack = 2.0f;
 constexpr float BModelEdgeSupportVelocitySlack = 1.0f;
+// How far along its slide round a decoration or sprite object an actor looks for the wall that slide would pin it to
+// (D-208), in combined radii of the body and the collider.
+constexpr float RoundColliderWallLookaheadRadii = 4.0f;
 constexpr float BModelGroundSupportRise = 128.0f;
 constexpr float SlopeSlideGravityMultiplier = 4.0f;
 // MM8 pulls the party down steep terrain with 8 x gravity (lea esi,[ecx+eax*8] at 0x474d03); GrayFace's ClimbBetter,
@@ -575,7 +578,18 @@ bool collideSphereWithCylinder(
     const float c = relativeX * relativeX + relativeY * relativeY - combinedRadius * combinedRadius;
     float candidateMoveDistance = 0.0f;
 
-    if (!findContactDistance(a, b, c, currentMoveDistance, candidateMoveDistance))
+    if (c <= 0.0f)
+    {
+        // Touching or inside (D-209, MM8's 0x46e645 clamps the move at 0): a move toward the axis is stopped where it
+        // starts, a move away or along is free, and nothing pushes the body out. A slide along the collider, projected
+        // from this contact's normal, leaves a rounding residue that may point inward; the tolerance keeps it a move
+        // along, as indoors (IndoorCollisionPrimitives, XD-14's kennel pit).
+        if (b >= -CollisionEpsilon * combinedRadius || currentMoveDistance <= 0.0f)
+        {
+            return false;
+        }
+    }
+    else if (!findContactDistance(a, b, c, currentMoveDistance, candidateMoveDistance))
     {
         return false;
     }
@@ -616,36 +630,6 @@ bool collideSphereWithCylinder(
 bool rangesOverlap(float minA, float maxA, float minB, float maxB)
 {
     return !(maxA < minB || minA > maxB);
-}
-
-bool sphereStartsInsideCylinderOverlap(
-    const bx::Vec3 &centerLo,
-    float cylinderRadius,
-    float cylinderHeight,
-    const bx::Vec3 &position,
-    float sphereRadius)
-{
-    const float combinedRadius = cylinderRadius + sphereRadius;
-
-    if (combinedRadius <= 0.0f)
-    {
-        return false;
-    }
-
-    const float deltaX = position.x - centerLo.x;
-    const float deltaY = position.y - centerLo.y;
-    const float distanceSquared = deltaX * deltaX + deltaY * deltaY;
-
-    if (distanceSquared >= combinedRadius * combinedRadius)
-    {
-        return false;
-    }
-
-    return rangesOverlap(
-        position.z - sphereRadius,
-        position.z + sphereRadius,
-        centerLo.z,
-        centerLo.z + cylinderHeight);
 }
 
 void resolveActorCylinderOverlaps(
@@ -969,11 +953,8 @@ void collideOutdoorWithDecorations(
             float moveDistance = collisionState.adjustedMoveDistance;
             bx::Vec3 collisionPoint = {0.0f, 0.0f, 0.0f};
 
-            if (sphereStartsInsideCylinderOverlap(centerLo, colliderRadius, colliderHeight, position, radius))
-            {
-                continue;
-            }
-
+            // A decoration the sweep misses, or meets no nearer than the best hit so far, leaves the rest of the
+            // decorations in the sweep box to test (D-209: a stand of mushrooms on D2, out03's stalagmites).
             if (!collideSphereWithCylinder(
                     centerLo,
                     colliderRadius,
@@ -985,12 +966,12 @@ void collideOutdoorWithDecorations(
                     moveDistance,
                     collisionPoint))
             {
-                return;
+                continue;
             }
 
             if (moveDistance <= AllowedCollisionOvershoot || moveDistance >= collisionState.adjustedMoveDistance)
             {
-                return;
+                continue;
             }
 
             const bx::Vec3 outward = vecNormalize(
@@ -1199,11 +1180,6 @@ void collideOutdoorWithSpriteObjects(
 
             float moveDistance = collisionState.adjustedMoveDistance;
             bx::Vec3 collisionPoint = {0.0f, 0.0f, 0.0f};
-
-            if (sphereStartsInsideCylinderOverlap(centerLo, colliderRadius, colliderHeight, position, radius))
-            {
-                return;
-            }
 
             if (!collideSphereWithCylinder(
                     centerLo,
@@ -3196,6 +3172,62 @@ OutdoorMoveState OutdoorMovementController::resolveOutdoorActorMove(
     collisionState.radiusHi = bodyRadius;
     collisionState.checkHi = bodyRadius * 2.0f <= bodyHeight;
 
+    // D-208, as indoors (IndoorMovementController's roundColliderDetour): an actor that met a decoration or sprite
+    // object and slides along it toward a BModel wall standing too close to the collider for the body to pass between
+    // them goes round the collider's other side instead. Its slide ended in the corner of the wall and the collider (a
+    // fixture on a wall), the slide along the wall led back into the collider, and it walked in place for good while
+    // its way led on past it. Whether the slide in `slideDirection` (horizontal, unit) is such a slide.
+    const auto slideIntoFixtureCorner =
+        [&](const bx::Vec3 &colliderCenter, float colliderRadius, const bx::Vec3 &slideDirection) -> bool
+    {
+        const bx::Vec3 wanted = vecNormalize({desiredVelocityX, desiredVelocityY, 0.0f});
+
+        if (vecLength(wanted) <= CollisionEpsilon)
+        {
+            return false;
+        }
+
+        CollisionState probe = {};
+        probe.radiusLo = collisionState.radiusLo;
+        probe.radiusHi = collisionState.radiusHi;
+        probe.checkHi = collisionState.checkHi;
+        probe.positionLo = vecAdd(actorPosition, bx::Vec3{0.0f, 0.0f, bodyRadius + 1.0f});
+        probe.positionHi = vecAdd(actorPosition, bx::Vec3{0.0f, 0.0f, bodyHeight - bodyRadius - 1.0f});
+        probe.positionHi.z = std::max(probe.positionHi.z, probe.positionLo.z);
+        probe.velocity = vecScale(slideDirection, (bodyRadius + colliderRadius) * RoundColliderWallLookaheadRadii);
+
+        if (prepareCollisionState(probe, 1.0f))
+        {
+            return false;
+        }
+
+        std::vector<size_t> probeFaceIndices;
+        collectFaceCandidates(probe.bboxMinX, probe.bboxMinY, probe.bboxMaxX, probe.bboxMaxY, probeFaceIndices);
+        collideOutdoorWithModels(probe, m_faces, &probeFaceIndices, bModelGround);
+
+        if (!probe.hit || probe.hit->kind != CollisionHit::Kind::Face || std::fabs(probe.hit->normal.z) > 0.5f)
+        {
+            return false;
+        }
+
+        bx::Vec3 wallNormal = vecNormalize({probe.hit->normal.x, probe.hit->normal.y, 0.0f});
+        const bx::Vec3 wallPoint = probe.hit->collisionPoint;
+
+        if (vecDot(vecSubtract(actorPosition, wallPoint), wallNormal) < 0.0f)
+        {
+            wallNormal = vecScale(wallNormal, -1.0f);
+        }
+
+        const bx::Vec3 toAxis = {colliderCenter.x - actorPosition.x, colliderCenter.y - actorPosition.y, 0.0f};
+        const bx::Vec3 wantedAlongWall = vecSubtract(wanted, vecScale(wallNormal, vecDot(wanted, wallNormal)));
+        const float colliderGapToWall =
+            vecDot({colliderCenter.x - wallPoint.x, colliderCenter.y - wallPoint.y, 0.0f}, wallNormal)
+            - colliderRadius;
+        return vecDot(wanted, wallNormal) < 0.0f
+            && vecDot(wantedAlongWall, toAxis) > 0.0f
+            && colliderGapToWall < 2.0f * bodyRadius;
+    };
+
     for (int attempt = 0; attempt < 100; ++attempt)
     {
         std::vector<size_t> candidateSpriteObjectIndices;
@@ -3284,6 +3316,7 @@ OutdoorMoveState OutdoorMovementController::resolveOutdoorActorMove(
             || hit.kind == CollisionHit::Kind::SpriteObject)
         {
             bx::Vec3 colliderCenter = {0.0f, 0.0f, 0.0f};
+            float colliderRadius = 0.0f;
 
             if (hit.kind == CollisionHit::Kind::Decoration)
             {
@@ -3298,6 +3331,7 @@ OutdoorMoveState OutdoorMovementController::resolveOutdoorActorMove(
                     static_cast<float>(m_decorationColliders[hit.colliderIndex].worldY),
                     static_cast<float>(m_decorationColliders[hit.colliderIndex].worldZ)
                 };
+                colliderRadius = m_decorationColliders[hit.colliderIndex].radius;
             }
             else if (hit.kind == CollisionHit::Kind::Actor)
             {
@@ -3331,6 +3365,7 @@ OutdoorMoveState OutdoorMovementController::resolveOutdoorActorMove(
                     static_cast<float>(m_spriteObjectColliders[hit.colliderIndex].worldY),
                     static_cast<float>(m_spriteObjectColliders[hit.colliderIndex].worldZ)
                 };
+                colliderRadius = m_spriteObjectColliders[hit.colliderIndex].radius;
             }
 
             const bx::Vec3 slidePlaneOrigin = collisionState.collisionPoint;
@@ -3363,8 +3398,46 @@ OutdoorMoveState OutdoorMovementController::resolveOutdoorActorMove(
             bx::Vec3 newDirection = vecSubtract(newDestination, collisionState.collisionPoint);
             newDirection.z = 0.0f;
             newDirection = vecNormalize(newDirection);
-            actorVelocity = vecScale(newDirection, vecDot(newDirection, actorVelocity));
-            actorVelocity = vecScale(actorVelocity, 0.89263916f);
+            const float horizontalSpeed = std::sqrt(actorVelocity.x * actorVelocity.x
+                + actorVelocity.y * actorVelocity.y);
+            // D-209: an actor goes round a decoration or sprite object along it at its own (damped) speed, as MM8
+            // keeps an actor's speed when it turns away from one; only the way it slides comes from the projection.
+            // Slowed to the projected part, a walker the AI aims near the collider's axis (a waypoint behind a
+            // trunk) crawled round it for seconds at a fifth of its speed. The floor keeps the step past the sweep's
+            // minimum move.
+            const float minimumSlideSpeed = std::min(horizontalSpeed, std::max(horizontalSpeed / 8.0f,
+                (CollisionMinMoveDistance + CollisionEpsilon) / std::max(deltaSeconds, 0.001f)));
+            const float slideSpeed = std::max(horizontalSpeed * 0.89263916f, minimumSlideSpeed);
+            const float projectedSpeed = vecDot(newDirection, actorVelocity) * 0.89263916f;
+
+            // Head-on: a projection slower than that floor (a trunk in the walker's path; the corner of a wall and a
+            // fixture, where the slide drifts to that point) gives no way to slide. The walker goes round on the side
+            // of its way the body already stands; within an eighth of the contact radius of that line, where the
+            // AI's own aim swings the side from step to step (it walked in place, a step either way), the actor's
+            // index decides.
+            if (std::fabs(projectedSpeed) < minimumSlideSpeed)
+            {
+                const bx::Vec3 tangent = {-slidePlaneNormal.y, slidePlaneNormal.x, 0.0f};
+                const bx::Vec3 wanted = vecNormalize({desiredVelocityX, desiredVelocityY, 0.0f});
+                const bx::Vec3 offset = {actorPosition.x - colliderCenter.x, actorPosition.y - colliderCenter.y, 0.0f};
+                const bx::Vec3 lateral = vecSubtract(offset, vecScale(wanted, vecDot(offset, wanted)));
+                const float side = vecLength(lateral) > vecLength(offset) / 8.0f ? vecDot(lateral, tangent)
+                    : (ignoredActorCollider && ignoredActorCollider->sourceIndex % 2 != 0 ? -1.0f : 1.0f);
+                newDirection = side < 0.0f ? vecScale(tangent, -1.0f) : tangent;
+            }
+            else if (projectedSpeed < 0.0f)
+            {
+                newDirection = vecScale(newDirection, -1.0f);
+            }
+
+            if (vecLength(newDirection) > CollisionEpsilon
+                && slideIntoFixtureCorner(colliderCenter, colliderRadius, newDirection))
+            {
+                actorVelocity = vecScale(newDirection, -slideSpeed);
+                continue;
+            }
+
+            actorVelocity = vecScale(newDirection, slideSpeed);
             continue;
         }
 

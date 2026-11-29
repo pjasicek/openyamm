@@ -289,8 +289,10 @@ public:
     virtual bool teleportBlockedNearEnemies() const;
     // What a Town Portal or Lloyd's Beacon refused that way says. Standard: "Can't teleport now".
     virtual std::string teleportBlockedText(bool townPortal) const;
-    // Food a manual save costs on this map (MAW from Nightmare). Standard: none.
-    virtual int saveFoodCost(const std::string &mapFileName, bool indoor, bool enemiesNear) const;
+    // Food a manual save costs on this map (MAW from Nightmare). Standard: none. nothingToClear: the map has no
+    // monster that counts for its clear, slain or alive (a town hall), so it stands cleared.
+    virtual int saveFoodCost(
+        const std::string &mapFileName, bool indoor, bool enemiesNear, bool nothingToClear) const;
     // What the rules do to the map's monsters and the party each frame of play (MAW: boss auras and regeneration).
     // Standard: nothing.
     virtual void updateMonsters(IGameplayWorldRuntime &world, float deltaSeconds) const;

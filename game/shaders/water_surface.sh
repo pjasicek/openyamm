@@ -3,6 +3,8 @@ SAMPLER2D(s_waterNormal, 1);
 SAMPLER2D(s_waterReflection, 2);
 uniform vec4 u_waterParams;
 uniform mat4 u_waterReflectionMatrix;
+// x: the capture's plane height, y: 1 while water reflections are on (0 for a mirror), zw 0 (WaterRenderer).
+uniform vec4 u_waterReflectionPlane;
 uniform vec4 u_cameraPosition;
 
 vec3 waveSample(vec2 uv, float scale, vec2 speed)
@@ -31,6 +33,20 @@ float waterFresnel(vec3 normal, vec3 viewDirection)
     return 0.02 + 0.98 * grazing * grazing * grazing * grazing * grazing;
 }
 
+// The capture's share of water off its plane (D-210): water `offset` from the plane sees the mirrored sky about
+// 2 * offset / distance off, so the share falls with that angle and ends at the capture's reach (WaterMath.h
+// waterCaptureShare: WaterCaptureShareFullAngle 0.02, NoneAngle 0.05, FullOffset 96, NoneOffset WaterCaptureReach 160).
+float waterCaptureShare(vec3 worldPosition)
+{
+    if (u_waterReflectionPlane.y < 0.5)
+    {
+        return 1.0;
+    }
+    float offset = abs(worldPosition.z - u_waterReflectionPlane.x);
+    float angle = offset / max(length(worldPosition - u_cameraPosition.xyz), 1.0);
+    return (1.0 - smoothstep(0.02, 0.05, angle)) * (1.0 - smoothstep(96.0, 160.0, offset));
+}
+
 // Callers bound normalized UV distortion to +/- 0.014, matching the capture/scissor margin.
 vec3 waterReflection(vec3 worldPosition, vec2 distortion, vec3 fallback)
 {
@@ -44,7 +60,8 @@ vec3 waterReflection(vec3 worldPosition, vec2 distortion, vec3 fallback)
         reflectionUv += distortion * vec2(1.0, u_waterParams.z) * u_waterParams.y;
         // Fade distortion at texture edges instead of dragging a clamped edge across the water.
         vec2 edge = min(reflectionUv, vec2_splat(1.0) - reflectionUv);
-        float reflectedCoverage = smoothstep(0.0, 0.02 * u_waterParams.y, min(edge.x, edge.y));
+        float reflectedCoverage = smoothstep(0.0, 0.02 * u_waterParams.y, min(edge.x, edge.y))
+            * waterCaptureShare(worldPosition);
         reflected = mix(reflected, texture2D(s_waterReflection, reflectionUv).rgb, reflectedCoverage);
     }
 

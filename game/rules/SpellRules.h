@@ -178,7 +178,8 @@ public:
     // Whether Sunray can be cast indoors, at any hour there (MAW: SP:1006); outdoors it still needs daylight.
     // Standard: no, outdoors only.
     virtual bool sunrayWorksIndoors() const;
-    // Spirit Lash's reach at this mastery. Standard: 768; MAW: 384 at Master (an engine patch, SP:1009-1014; SPL-13).
+    // Spirit Lash's reach at this mastery. Standard: 768; MAW: 1152 at Master, half as far again as the others (its
+    // engine patch raises Master's 256 to 384, SP:1009-1014; SPL-13).
     virtual float spiritLashRadius(SkillMastery mastery) const;
     // Whether Raise Dead at this mastery revives an eradicated member. Standard: yes; MAW: Grandmaster only, as the
     // engine below it (SP:250-260, SPL-15).

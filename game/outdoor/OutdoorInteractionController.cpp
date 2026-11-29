@@ -4519,17 +4519,27 @@ OutdoorGameView::InspectHit OutdoorInteractionController::pickKeyboardInteractio
             }
         }
 
+        // The faces' attributes as the map has them now (an event's SetFacetBit hides or shows a face), as the mouse
+        // pick reads them: a hidden face is never used from the keyboard (F82, 2026-11-27).
+        const MapDeltaData *pMapDeltaData =
+            view.m_pOutdoorWorldRuntime != nullptr ? view.m_pOutdoorWorldRuntime->mapDeltaData() : nullptr;
+        size_t flattenedFaceIndex = 0;
+
         for (size_t bModelIndex = 0; bModelIndex < outdoorMapData.bmodels.size(); ++bModelIndex)
         {
             const OutdoorBModel &bModel = outdoorMapData.bmodels[bModelIndex];
 
-            for (size_t faceIndex = 0; faceIndex < bModel.faces.size(); ++faceIndex)
+            for (size_t faceIndex = 0; faceIndex < bModel.faces.size(); ++faceIndex, ++flattenedFaceIndex)
             {
                 const OutdoorBModelFace &face = bModel.faces[faceIndex];
                 const uint16_t eventId =
                     runtimeEventIds[bModelIndex] != 0 ? runtimeEventIds[bModelIndex] : face.cogTriggeredNumber;
+                const uint32_t attributes =
+                    pMapDeltaData != nullptr && flattenedFaceIndex < pMapDeltaData->faceAttributes.size()
+                        ? pMapDeltaData->faceAttributes[flattenedFaceIndex]
+                        : face.attributes;
 
-                if (face.vertexIndices.size() >= 3 && outdoorFaceIsInteractionActivatable(face.attributes, eventId))
+                if (face.vertexIndices.size() >= 3 && outdoorFaceIsInteractionActivatable(attributes, eventId))
                 {
                     view.m_keyboardInteractionFaceCandidates.push_back({bModelIndex, faceIndex, eventId});
                 }

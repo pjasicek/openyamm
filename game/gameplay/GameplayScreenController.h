@@ -142,7 +142,6 @@ struct GameplayStandardUiFrameConfig
     GameplayStandardUiRenderConfig render = {};
     bool updateHudItemInspectOverlayFromMouse = false;
     bool blockHudItemInspectOverlayFromMouseUpdate = false;
-    bool requireOpaqueHudItemInspectHit = false;
 };
 
 struct GameplayStandardUiInputFrameConfig
@@ -161,11 +160,8 @@ public:
         float deltaSeconds,
         const GameplayScreenFrameUpdateConfig &config);
 
-    static bool updateRenderedHudItemInspectOverlay(
-        GameplayScreenRuntime &context,
-        int width,
-        int height,
-        bool requireOpaqueHitTest);
+    // The topmost rendered HUD item whose picture is opaque under the pointer (its whole rect if wholeAreaHits).
+    static bool updateRenderedHudItemInspectOverlay(GameplayScreenRuntime &context, int width, int height);
 
     static bool canUpdateStandardHudItemInspectOverlayFromMouse(
         GameplayScreenRuntime &context,
@@ -190,8 +186,7 @@ public:
         const GameplayInputFrame &input,
         int width,
         int height,
-        bool enabled,
-        bool requireOpaqueHitTest);
+        bool enabled);
 
     static void applySharedItemInspectSkillInteraction(
         GameplayScreenRuntime &context);

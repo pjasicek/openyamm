@@ -146,8 +146,10 @@ public:
         const std::string &targetMapFileName, bool sameMap, const std::string &moveSourceKind) const override;
     std::optional<std::string> mapTravelRefusal() const override;
     std::optional<std::string> lloydsBeaconRefusal() const override;
-    // 2 indoors, 10 with enemies near; outdoors 0, or 3 with enemies near; free on a completed map.
-    int saveFoodCost(const std::string &mapFileName, bool indoor, bool enemiesNear) const override;
+    // 2 indoors, 10 with enemies near; outdoors 0, or 3 with enemies near; free on a completed map and on one with
+    // nothing to clear (DD-25 p1: MAW's monster-less maps never complete, so Xeen's indoor towns charged for ever).
+    int saveFoodCost(
+        const std::string &mapFileName, bool indoor, bool enemiesNear, bool nothingToClear) const override;
 
 private:
     // makeBoss from the boss's base level (MawBossLevel): known where the monster's row and the map's levels are.

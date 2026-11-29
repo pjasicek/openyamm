@@ -18324,14 +18324,8 @@ std::vector<size_t> IndoorWorldRuntime::collectMapActorIndicesWithinRadius(
     for (size_t actorIndex = 0; actorIndex < pMapDeltaData->actors.size(); ++actorIndex)
     {
         const MapDeltaActor &actor = pMapDeltaData->actors[actorIndex];
-        const MapActorAiState *pAiState =
-            actorIndex < m_mapActorAiStates.size() ? &m_mapActorAiStates[actorIndex] : nullptr;
-
-        if (!indoorActorSectorActivated(actor, pAiState))
-        {
-            continue;
-        }
-
+        // Distance and line of sight decide, not where the party has stood: a monster in plain sight in a room the
+        // party has not entered is reached too (DD-06 p1, Spirit Lash; as outdoors and as targeted spells indoors).
         GameplayRuntimeActorState actorState = {};
 
         if (!actorRuntimeState(actorIndex, actorState)
