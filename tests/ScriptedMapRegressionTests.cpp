@@ -7792,7 +7792,8 @@ TEST_CASE("mm6 remaining mmmerge delta overlays port map event fixes")
         OpenYAMM::Game::Party noKeyParty = makeScriptedRegressionParty();
         OpenYAMM::Game::EventRuntimeState noKeyState = {};
         REQUIRE(eventRuntime.executeEventById(localEventProgram, std::nullopt, 16, noKeyState, &noKeyParty));
-        CHECK_EQ(noKeyState.mapVars[4], 1u);
+        // MMMerge's MapVar4 is OpenYAMM's MapVar(6) (GrayFace's map vars are OpenYAMM's minus 2).
+        CHECK_EQ(noKeyState.mapVars[6], 1u);
         CHECK(noKeyParty.campaign().hasQuestBit(1035));
         CHECK(noKeyParty.campaign().hasQuestBit(1223));
         REQUIRE_FALSE(noKeyState.openedChestIds.empty());
@@ -7802,7 +7803,7 @@ TEST_CASE("mm6 remaining mmmerge delta overlays port map event fixes")
         keyParty.grantItem(2107);
         OpenYAMM::Game::EventRuntimeState keyState = {};
         REQUIRE(eventRuntime.executeEventById(localEventProgram, std::nullopt, 16, keyState, &keyParty));
-        CHECK_EQ(keyState.mapVars[4], 1u);
+        CHECK_EQ(keyState.mapVars[6], 1u);
         CHECK(keyParty.campaign().hasQuestBit(1035));
         CHECK(keyParty.campaign().hasQuestBit(1223));
         REQUIRE_FALSE(keyState.openedChestIds.empty());
@@ -7884,7 +7885,7 @@ TEST_CASE("mm6 remaining mmmerge delta overlays port map event fixes")
         mapVarParty.member(0)->personality = 20;
 
         OpenYAMM::Game::EventRuntimeState mapVarState = {};
-        mapVarState.mapVars[7] = 1;
+        mapVarState.mapVars[9] = 1; // MMMerge's MapVar7
         REQUIRE(eventRuntime.executeEventById(localEventProgram, std::nullopt, 24, mapVarState, &mapVarParty));
         CHECK_EQ(mapVarParty.member(0)->personality, 25);
     }
@@ -7932,7 +7933,7 @@ TEST_CASE("mm6 remaining mmmerge delta overlays port map event fixes")
             nullptr,
             nullptr,
             23));
-        CHECK_EQ(runtimeState.mapVars[6], 1u);
+        CHECK_EQ(runtimeState.mapVars[8], 1u); // MMMerge's MapVar6, the answered password
     }
 
     {

@@ -1,4 +1,6 @@
 -- MMMerge map supplement: Castle Alamos password plate.
+-- MapVar(8) is the answered password (MMMerge's "MapVar6": GrayFace's map vars are OpenYAMM's minus 2); MapVar(6) is
+-- the fourth tree's, and reading it once switched the plate off.
 
 ReplaceMapEvent(69, nil, function(continueStep)
     if continueStep == 4 then
@@ -8,7 +10,7 @@ ReplaceMapEvent(69, nil, function(continueStep)
     end
 
     if continueStep == 23 then
-        SetValue(MapVar(6), 1)
+        SetValue(MapVar(8), 1)
         evt.StatusText("Ok!")
         return
     end
@@ -17,7 +19,7 @@ ReplaceMapEvent(69, nil, function(continueStep)
         return
     end
 
-    if IsAtLeast(MapVar(6), 1) then
+    if IsAtLeast(MapVar(8), 1) then
         return
     end
 

@@ -1,4 +1,5 @@
 -- MMMerge map supplement: Temple of the Moon evil altar.
+-- MapVar(9) is MMMerge's "MapVar7" (GrayFace's map vars are OpenYAMM's minus 2); MapVar(7) is Strange tree 21's.
 
 ReplaceMapEvent(24, "Evil Altar", function()
     if IsQBitSet(QBit(1047)) then -- 23 D13, Given when Altar is desecrated
@@ -19,7 +20,7 @@ ReplaceMapEvent(24, "Evil Altar", function()
     evt.StatusText("+5 Personality permanent to Druids and Clerics.")
 
     for playerIndex = 0, evt.GetPartyMemberCount() - 1 do
-        if PlayerClassMatches(playerIndex, {"Cleric", "Druid"}) or IsAtLeast(MapVar(7), 1) then
+        if PlayerClassMatches(playerIndex, {"Cleric", "Druid"}) or IsAtLeast(MapVar(9), 1) then
             evt.ForPlayer(playerIndex)
             AddValue(BasePersonality, 5)
         end
