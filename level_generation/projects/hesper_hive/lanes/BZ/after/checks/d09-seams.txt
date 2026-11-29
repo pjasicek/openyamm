@@ -1,0 +1,5 @@
+hh_d09.blv: FAIL 0, part-tile ends 0 (+0 allowed), mid-pattern joins 0 (+0 allowed); listed apart: courses cut at the ceiling/floor line 2, strips narrower than a module 0, organic cuts 591
+FAIL phase/special: 0
+run ends off the tile module, not on a structural line: 0
+   by room: 
+mid-pattern joins of patterned textures: 0

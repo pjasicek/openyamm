@@ -1,0 +1,2777 @@
+[
+ {
+  "map": "hh_d01",
+  "name": "bowl0",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   368,
+   6057,
+   -80
+  ],
+  "room": "room:crucible",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    286,
+    6097
+   ],
+   [
+    290,
+    6078
+   ],
+   [
+    335,
+    6024
+   ],
+   [
+    384,
+    6004
+   ],
+   [
+    427,
+    6014
+   ],
+   [
+    455,
+    6054
+   ],
+   [
+    446,
+    6079
+   ],
+   [
+    393,
+    6121
+   ],
+   [
+    291,
+    6103
+   ]
+  ],
+  "near": [],
+  "W": 1256,
+  "gap_small": 514,
+  "gap_big": 574,
+  "min_gap": 444,
+  "headroom": 733,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "bowl1",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -368,
+   6057,
+   -80
+  ],
+  "room": "room:crucible",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -450,
+    6097
+   ],
+   [
+    -446,
+    6078
+   ],
+   [
+    -401,
+    6024
+   ],
+   [
+    -352,
+    6004
+   ],
+   [
+    -309,
+    6014
+   ],
+   [
+    -281,
+    6054
+   ],
+   [
+    -290,
+    6079
+   ],
+   [
+    -343,
+    6121
+   ],
+   [
+    -445,
+    6103
+   ]
+  ],
+  "near": [],
+  "W": 1287,
+  "gap_small": 519,
+  "gap_big": 599,
+  "min_gap": 429,
+  "headroom": 733,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "bowl2",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -368,
+   5321,
+   -80
+  ],
+  "room": "room:crucible",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -450,
+    5361
+   ],
+   [
+    -446,
+    5342
+   ],
+   [
+    -401,
+    5288
+   ],
+   [
+    -352,
+    5268
+   ],
+   [
+    -309,
+    5278
+   ],
+   [
+    -281,
+    5318
+   ],
+   [
+    -290,
+    5343
+   ],
+   [
+    -343,
+    5385
+   ],
+   [
+    -445,
+    5367
+   ]
+  ],
+  "near": [],
+  "W": 1287,
+  "gap_small": 519,
+  "gap_big": 599,
+  "min_gap": 469,
+  "headroom": 733,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "bowl3",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   368,
+   5321,
+   -80
+  ],
+  "room": "room:crucible",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    286,
+    5361
+   ],
+   [
+    290,
+    5342
+   ],
+   [
+    335,
+    5288
+   ],
+   [
+    384,
+    5268
+   ],
+   [
+    427,
+    5278
+   ],
+   [
+    455,
+    5318
+   ],
+   [
+    446,
+    5343
+   ],
+   [
+    393,
+    5385
+   ],
+   [
+    291,
+    5367
+   ]
+  ],
+  "near": [],
+  "W": 1256,
+  "gap_small": 514,
+  "gap_big": 574,
+  "min_gap": 443,
+  "headroom": 733,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_fire_hoard",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   880,
+   5469,
+   -192
+  ],
+  "room": "room:crucible",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    798,
+    5509
+   ],
+   [
+    802,
+    5490
+   ],
+   [
+    847,
+    5436
+   ],
+   [
+    896,
+    5416
+   ],
+   [
+    939,
+    5426
+   ],
+   [
+    967,
+    5466
+   ],
+   [
+    958,
+    5491
+   ],
+   [
+    905,
+    5533
+   ],
+   [
+    803,
+    5515
+   ]
+  ],
+  "near": [
+   "doorway crucible/hoard (192 wide) 224",
+   "event face 4 (192 wide) 209",
+   "event face 4 (192 wide) 219"
+  ],
+  "W": 602,
+  "gap_small": 77,
+  "gap_big": 412,
+  "min_gap": 55,
+  "headroom": 713,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_fire_mouth_e",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   200,
+   260,
+   0
+  ],
+  "room": "room:mouth",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    118,
+    300
+   ],
+   [
+    122,
+    281
+   ],
+   [
+    167,
+    227
+   ],
+   [
+    216,
+    207
+   ],
+   [
+    259,
+    217
+   ],
+   [
+    287,
+    257
+   ],
+   [
+    278,
+    282
+   ],
+   [
+    225,
+    324
+   ],
+   [
+    123,
+    306
+   ]
+  ],
+  "near": [
+   "doorway mouth/ramp (192 wide) 209"
+  ],
+  "W": 487,
+  "gap_small": 80,
+  "gap_big": 238,
+  "min_gap": 43,
+  "headroom": 527,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_fire_mouth_w",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -200,
+   260,
+   0
+  ],
+  "room": "room:mouth",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -282,
+    300
+   ],
+   [
+    -278,
+    281
+   ],
+   [
+    -233,
+    227
+   ],
+   [
+    -184,
+    207
+   ],
+   [
+    -141,
+    217
+   ],
+   [
+    -113,
+    257
+   ],
+   [
+    -122,
+    282
+   ],
+   [
+    -175,
+    324
+   ],
+   [
+    -277,
+    306
+   ]
+  ],
+  "near": [
+   "doorway mouth/ramp (192 wide) 227"
+  ],
+  "W": 517,
+  "gap_small": 85,
+  "gap_big": 263,
+  "min_gap": 30,
+  "headroom": 527,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_fire_pens",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -800,
+   6060,
+   -192
+  ],
+  "room": "room:crucible",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -882,
+    6100
+   ],
+   [
+    -878,
+    6081
+   ],
+   [
+    -833,
+    6027
+   ],
+   [
+    -784,
+    6007
+   ],
+   [
+    -741,
+    6017
+   ],
+   [
+    -713,
+    6057
+   ],
+   [
+    -722,
+    6082
+   ],
+   [
+    -775,
+    6124
+   ],
+   [
+    -877,
+    6106
+   ]
+  ],
+  "near": [],
+  "W": 555,
+  "gap_small": 85,
+  "gap_big": 301,
+  "min_gap": 64,
+  "headroom": 722,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_fire_ramp_e",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   330,
+   1690,
+   -192
+  ],
+  "room": "room:warren",
+  "solid": "model",
+  "reasons": [],
+  "notes": [
+   "on the line from doorway ramp/warren (192 wide) to doorway warren/niche_se (224 wide) (a wide room: walked round)"
+  ],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    248,
+    1730
+   ],
+   [
+    252,
+    1711
+   ],
+   [
+    297,
+    1657
+   ],
+   [
+    346,
+    1637
+   ],
+   [
+    389,
+    1647
+   ],
+   [
+    417,
+    1687
+   ],
+   [
+    408,
+    1712
+   ],
+   [
+    355,
+    1754
+   ],
+   [
+    253,
+    1736
+   ]
+  ],
+  "near": [],
+  "W": 774,
+  "gap_small": 108,
+  "gap_big": 498,
+  "min_gap": 28,
+  "headroom": 396,
+  "travel": "doorway ramp/warren (192 wide) to doorway warren/niche_se (224 wide)",
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_fire_ramp_w",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -330,
+   1690,
+   -192
+  ],
+  "room": "room:warren",
+  "solid": "model",
+  "reasons": [],
+  "notes": [
+   "on the line from doorway ramp/warren (192 wide) to doorway warren/cooling (192 wide) (a wide room: walked round)"
+  ],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -412,
+    1730
+   ],
+   [
+    -408,
+    1711
+   ],
+   [
+    -363,
+    1657
+   ],
+   [
+    -314,
+    1637
+   ],
+   [
+    -271,
+    1647
+   ],
+   [
+    -243,
+    1687
+   ],
+   [
+    -252,
+    1712
+   ],
+   [
+    -305,
+    1754
+   ],
+   [
+    -407,
+    1736
+   ]
+  ],
+  "near": [],
+  "W": 805,
+  "gap_small": 112,
+  "gap_big": 523,
+  "min_gap": 51,
+  "headroom": 396,
+  "travel": "doorway ramp/warren (192 wide) to doorway warren/cooling (192 wide)",
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_fire_reliquary_n",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   1533,
+   5919,
+   -192
+  ],
+  "room": "room:hoard",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    1451,
+    5959
+   ],
+   [
+    1455,
+    5940
+   ],
+   [
+    1500,
+    5886
+   ],
+   [
+    1549,
+    5866
+   ],
+   [
+    1592,
+    5876
+   ],
+   [
+    1620,
+    5916
+   ],
+   [
+    1611,
+    5941
+   ],
+   [
+    1558,
+    5983
+   ],
+   [
+    1456,
+    5965
+   ]
+  ],
+  "near": [],
+  "W": 194,
+  "gap_small": -14,
+  "gap_big": 37,
+  "min_gap": -57,
+  "headroom": 450,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_fire_reliquary_s",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   1533,
+   5459,
+   -192
+  ],
+  "room": "room:hoard",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    1451,
+    5499
+   ],
+   [
+    1455,
+    5480
+   ],
+   [
+    1500,
+    5426
+   ],
+   [
+    1549,
+    5406
+   ],
+   [
+    1592,
+    5416
+   ],
+   [
+    1620,
+    5456
+   ],
+   [
+    1611,
+    5481
+   ],
+   [
+    1558,
+    5523
+   ],
+   [
+    1456,
+    5505
+   ]
+  ],
+  "near": [],
+  "W": 194,
+  "gap_small": -14,
+  "gap_big": 66,
+  "min_gap": -57,
+  "headroom": 450,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_fire_round_n",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -1473,
+   6019,
+   -192
+  ],
+  "room": "room:pens",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -1555,
+    6059
+   ],
+   [
+    -1551,
+    6040
+   ],
+   [
+    -1506,
+    5986
+   ],
+   [
+    -1457,
+    5966
+   ],
+   [
+    -1414,
+    5976
+   ],
+   [
+    -1386,
+    6016
+   ],
+   [
+    -1395,
+    6041
+   ],
+   [
+    -1448,
+    6083
+   ],
+   [
+    -1550,
+    6065
+   ]
+  ],
+  "near": [],
+  "W": 758,
+  "gap_small": 112,
+  "gap_big": 534,
+  "min_gap": 112,
+  "headroom": 457,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_fire_round_s",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -1473,
+   5359,
+   -192
+  ],
+  "room": "room:pens",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -1555,
+    5399
+   ],
+   [
+    -1551,
+    5380
+   ],
+   [
+    -1506,
+    5326
+   ],
+   [
+    -1457,
+    5306
+   ],
+   [
+    -1414,
+    5316
+   ],
+   [
+    -1386,
+    5356
+   ],
+   [
+    -1395,
+    5381
+   ],
+   [
+    -1448,
+    5423
+   ],
+   [
+    -1550,
+    5405
+   ]
+  ],
+  "near": [],
+  "W": 530,
+  "gap_small": 140,
+  "gap_big": 219,
+  "min_gap": 112,
+  "headroom": 457,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_fire_slag",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -2648,
+   5557,
+   -192
+  ],
+  "room": "room:slag",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -2730,
+    5597
+   ],
+   [
+    -2726,
+    5578
+   ],
+   [
+    -2681,
+    5524
+   ],
+   [
+    -2632,
+    5504
+   ],
+   [
+    -2589,
+    5514
+   ],
+   [
+    -2561,
+    5554
+   ],
+   [
+    -2570,
+    5579
+   ],
+   [
+    -2623,
+    5621
+   ],
+   [
+    -2725,
+    5603
+   ]
+  ],
+  "near": [],
+  "W": 62,
+  "gap_small": -60,
+  "gap_big": 6,
+  "min_gap": -91,
+  "headroom": 224,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine",
+  "moved": true
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_fire_vent_n_w",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -344,
+   6520,
+   -192
+  ],
+  "room": "room:crucible",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -426,
+    6560
+   ],
+   [
+    -422,
+    6541
+   ],
+   [
+    -377,
+    6487
+   ],
+   [
+    -328,
+    6467
+   ],
+   [
+    -285,
+    6477
+   ],
+   [
+    -257,
+    6517
+   ],
+   [
+    -266,
+    6542
+   ],
+   [
+    -319,
+    6584
+   ],
+   [
+    -421,
+    6566
+   ]
+  ],
+  "near": [],
+  "W": 572,
+  "gap_small": 83,
+  "gap_big": 372,
+  "min_gap": 58,
+  "headroom": 645,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_fire_warren_e",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   300,
+   2800,
+   -192
+  ],
+  "room": "room:warren",
+  "solid": "model",
+  "reasons": [],
+  "notes": [
+   "on the line from doorway warren/niche_e (224 wide) to doorway warren/span (192 wide) (a wide room: walked round)"
+  ],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    218,
+    2840
+   ],
+   [
+    222,
+    2821
+   ],
+   [
+    267,
+    2767
+   ],
+   [
+    316,
+    2747
+   ],
+   [
+    359,
+    2757
+   ],
+   [
+    387,
+    2797
+   ],
+   [
+    378,
+    2822
+   ],
+   [
+    325,
+    2864
+   ],
+   [
+    223,
+    2846
+   ]
+  ],
+  "near": [],
+  "W": 624,
+  "gap_small": 205,
+  "gap_big": 281,
+  "min_gap": 104,
+  "headroom": 421,
+  "travel": "doorway warren/niche_e (224 wide) to doorway warren/span (192 wide)",
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_fire_warren_se",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   400,
+   2528,
+   -192
+  ],
+  "room": "room:warren",
+  "solid": "model",
+  "reasons": [],
+  "notes": [
+   "on the line from doorway warren/cooling (192 wide) to doorway warren/niche_ne (224 wide) (a wide room: walked round)"
+  ],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    318,
+    2568
+   ],
+   [
+    322,
+    2549
+   ],
+   [
+    367,
+    2495
+   ],
+   [
+    416,
+    2475
+   ],
+   [
+    459,
+    2485
+   ],
+   [
+    487,
+    2525
+   ],
+   [
+    478,
+    2550
+   ],
+   [
+    425,
+    2592
+   ],
+   [
+    323,
+    2574
+   ]
+  ],
+  "near": [],
+  "W": 1012,
+  "gap_small": 169,
+  "gap_big": 722,
+  "min_gap": 169,
+  "headroom": 464,
+  "travel": "doorway warren/cooling (192 wide) to doorway warren/niche_ne (224 wide)",
+  "corridor": null,
+  "verdict": "fine",
+  "moved": true
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_fire_warren_sw",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -400,
+   2528,
+   -192
+  ],
+  "room": "room:warren",
+  "solid": "model",
+  "reasons": [
+   "crowds: in front of the doorway warren/niche_nw (224 wide)"
+  ],
+  "notes": [
+   "on the line from doorway warren/niche_e (224 wide) to doorway warren/niche_nw (224 wide) (a wide room: walked round)"
+  ],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -482,
+    2568
+   ],
+   [
+    -478,
+    2549
+   ],
+   [
+    -433,
+    2495
+   ],
+   [
+    -384,
+    2475
+   ],
+   [
+    -341,
+    2485
+   ],
+   [
+    -313,
+    2525
+   ],
+   [
+    -322,
+    2550
+   ],
+   [
+    -375,
+    2592
+   ],
+   [
+    -477,
+    2574
+   ]
+  ],
+  "near": [
+   "doorway warren/niche_nw (224 wide) 244"
+  ],
+  "W": 1036,
+  "gap_small": 189,
+  "gap_big": 732,
+  "min_gap": 189,
+  "headroom": 464,
+  "travel": "doorway warren/niche_e (224 wide) to doorway warren/niche_nw (224 wide)",
+  "corridor": null,
+  "verdict": "crowds",
+  "moved": true
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_fire_warren_w",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -300,
+   2800,
+   -192
+  ],
+  "room": "room:warren",
+  "solid": "model",
+  "reasons": [],
+  "notes": [
+   "on the line from doorway warren/cooling (192 wide) to doorway warren/span (192 wide) (a wide room: walked round)"
+  ],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -382,
+    2840
+   ],
+   [
+    -378,
+    2821
+   ],
+   [
+    -333,
+    2767
+   ],
+   [
+    -284,
+    2747
+   ],
+   [
+    -241,
+    2757
+   ],
+   [
+    -213,
+    2797
+   ],
+   [
+    -222,
+    2822
+   ],
+   [
+    -275,
+    2864
+   ],
+   [
+    -377,
+    2846
+   ]
+  ],
+  "near": [],
+  "W": 477,
+  "gap_small": 158,
+  "gap_big": 202,
+  "min_gap": 91,
+  "headroom": 421,
+  "travel": "doorway warren/cooling (192 wide) to doorway warren/span (192 wide)",
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_scoria_cool",
+  "decoration": "hh_hot_scoria",
+  "at": [
+   -1300,
+   2610,
+   -384
+  ],
+  "room": "sector None",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   406,
+   463
+  ],
+  "outline": [
+   [
+    -1487,
+    2504
+   ],
+   [
+    -1349,
+    2381
+   ],
+   [
+    -1276,
+    2427
+   ],
+   [
+    -1081,
+    2601
+   ],
+   [
+    -1123,
+    2712
+   ],
+   [
+    -1180,
+    2808
+   ],
+   [
+    -1235,
+    2844
+   ],
+   [
+    -1333,
+    2764
+   ],
+   [
+    -1382,
+    2723
+   ],
+   [
+    -1445,
+    2653
+   ],
+   [
+    -1455,
+    2638
+   ],
+   [
+    -1486,
+    2577
+   ]
+  ],
+  "near": [],
+  "W": 272,
+  "gap_small": -174,
+  "gap_big": 51,
+  "min_gap": -178,
+  "headroom": 640,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_scoria_span_e",
+  "decoration": "hh_hot_scoria",
+  "at": [
+   270,
+   4185,
+   -576
+  ],
+  "room": "sector None",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   436,
+   417
+  ],
+  "outline": [
+   [
+    53,
+    4273
+   ],
+   [
+    85,
+    4193
+   ],
+   [
+    223,
+    3971
+   ],
+   [
+    339,
+    3993
+   ],
+   [
+    444,
+    4033
+   ],
+   [
+    489,
+    4080
+   ],
+   [
+    427,
+    4190
+   ],
+   [
+    395,
+    4246
+   ],
+   [
+    338,
+    4320
+   ],
+   [
+    324,
+    4333
+   ],
+   [
+    269,
+    4374
+   ],
+   [
+    198,
+    4388
+   ]
+  ],
+  "near": [],
+  "W": 288,
+  "gap_small": -105,
+  "gap_big": -43,
+  "min_gap": -121,
+  "headroom": 896,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d01",
+  "name": "x_scoria_span_w",
+  "decoration": "hh_hot_scoria",
+  "at": [
+   -260,
+   3605,
+   -576
+  ],
+  "room": "sector None",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   396,
+   416
+  ],
+  "outline": [
+   [
+    -457,
+    3746
+   ],
+   [
+    -416,
+    3627
+   ],
+   [
+    -394,
+    3567
+   ],
+   [
+    -350,
+    3484
+   ],
+   [
+    -339,
+    3469
+   ],
+   [
+    -292,
+    3419
+   ],
+   [
+    -224,
+    3392
+   ],
+   [
+    -61,
+    3480
+   ],
+   [
+    -80,
+    3565
+   ],
+   [
+    -176,
+    3808
+   ],
+   [
+    -295,
+    3806
+   ],
+   [
+    -405,
+    3785
+   ]
+  ],
+  "near": [],
+  "W": 288,
+  "gap_small": -73,
+  "gap_big": -35,
+  "min_gap": -101,
+  "headroom": 896,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d02",
+  "name": "brazier",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -282,
+   -284,
+   0
+  ],
+  "room": "room:hall",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -364,
+    -244
+   ],
+   [
+    -360,
+    -263
+   ],
+   [
+    -315,
+    -317
+   ],
+   [
+    -266,
+    -337
+   ],
+   [
+    -223,
+    -327
+   ],
+   [
+    -195,
+    -287
+   ],
+   [
+    -204,
+    -262
+   ],
+   [
+    -257,
+    -220
+   ],
+   [
+    -359,
+    -238
+   ]
+  ],
+  "near": [],
+  "W": 599,
+  "gap_small": 167,
+  "gap_big": 294,
+  "min_gap": 16,
+  "headroom": 704,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d02",
+  "name": "fire_entry_e",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   250,
+   -870,
+   0
+  ],
+  "room": "room:entry",
+  "solid": "model",
+  "reasons": [
+   "crowds: in front of the doorway entry/feed (192 wide)",
+   "crowds: in front of the event face 8 (192 wide)",
+   "crowds: stands in the middle of a corridor 448 wide (gaps 165 and 166)",
+   "blocks: cuts the floor for a 56x198 monster body (no way round within 1280)"
+  ],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    168,
+    -830
+   ],
+   [
+    172,
+    -849
+   ],
+   [
+    217,
+    -903
+   ],
+   [
+    266,
+    -923
+   ],
+   [
+    309,
+    -913
+   ],
+   [
+    337,
+    -873
+   ],
+   [
+    328,
+    -848
+   ],
+   [
+    275,
+    -806
+   ],
+   [
+    173,
+    -824
+   ]
+  ],
+  "near": [
+   "doorway entry/feed (192 wide) 80",
+   "event face 8 (192 wide) 56",
+   "event face 8 (192 wide) 72"
+  ],
+  "W": 448,
+  "gap_small": 165,
+  "gap_big": 166,
+  "min_gap": 91,
+  "headroom": 384,
+  "travel": "doorway entry/feed (192 wide) to doorway entry/hall (256 wide)",
+  "corridor": "corridor 448",
+  "verdict": "blocks",
+  "moved": true
+ },
+ {
+  "map": "hh_d02",
+  "name": "fire_entry_w",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -500,
+   -1010,
+   0
+  ],
+  "room": "room:entry",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -582,
+    -970
+   ],
+   [
+    -578,
+    -989
+   ],
+   [
+    -533,
+    -1043
+   ],
+   [
+    -484,
+    -1063
+   ],
+   [
+    -441,
+    -1053
+   ],
+   [
+    -413,
+    -1013
+   ],
+   [
+    -422,
+    -988
+   ],
+   [
+    -475,
+    -946
+   ],
+   [
+    -577,
+    -964
+   ]
+  ],
+  "near": [],
+  "W": 346,
+  "gap_small": 49,
+  "gap_big": 136,
+  "min_gap": 22,
+  "headroom": 384,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d02",
+  "name": "fire_feed",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   1730,
+   -740,
+   0
+  ],
+  "room": "room:feed",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    1648,
+    -700
+   ],
+   [
+    1652,
+    -719
+   ],
+   [
+    1697,
+    -773
+   ],
+   [
+    1746,
+    -793
+   ],
+   [
+    1789,
+    -783
+   ],
+   [
+    1817,
+    -743
+   ],
+   [
+    1808,
+    -718
+   ],
+   [
+    1755,
+    -676
+   ],
+   [
+    1653,
+    -694
+   ]
+  ],
+  "near": [],
+  "W": 320,
+  "gap_small": 54,
+  "gap_big": 106,
+  "min_gap": 34,
+  "headroom": 320,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d02",
+  "name": "fire_gate_e",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   262,
+   2380,
+   288
+  ],
+  "room": "room:hall",
+  "solid": "model",
+  "reasons": [],
+  "notes": [
+   "closes a gap for a 56x198 monster body; a way round is close by"
+  ],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    180,
+    2420
+   ],
+   [
+    184,
+    2401
+   ],
+   [
+    229,
+    2347
+   ],
+   [
+    278,
+    2327
+   ],
+   [
+    321,
+    2337
+   ],
+   [
+    349,
+    2377
+   ],
+   [
+    340,
+    2402
+   ],
+   [
+    287,
+    2444
+   ],
+   [
+    185,
+    2426
+   ]
+  ],
+  "near": [],
+  "W": 658,
+  "gap_small": 124,
+  "gap_big": 420,
+  "min_gap": 115,
+  "headroom": 416,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d02",
+  "name": "fire_gate_w",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -262,
+   2380,
+   288
+  ],
+  "room": "room:hall",
+  "solid": "model",
+  "reasons": [],
+  "notes": [
+   "closes a gap for a 56x198 monster body; a way round is close by"
+  ],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -344,
+    2420
+   ],
+   [
+    -340,
+    2401
+   ],
+   [
+    -295,
+    2347
+   ],
+   [
+    -246,
+    2327
+   ],
+   [
+    -203,
+    2337
+   ],
+   [
+    -175,
+    2377
+   ],
+   [
+    -184,
+    2402
+   ],
+   [
+    -237,
+    2444
+   ],
+   [
+    -339,
+    2426
+   ]
+  ],
+  "near": [],
+  "W": 658,
+  "gap_small": 115,
+  "gap_big": 426,
+  "min_gap": 115,
+  "headroom": 416,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d02",
+  "name": "fire_hall_e0",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   294,
+   768,
+   0
+  ],
+  "room": "room:hall",
+  "solid": "model",
+  "reasons": [],
+  "notes": [
+   "on the line from doorway hall/cage_e1 (288 wide) to doorway hall/cage_e2 (288 wide) (a wide room: walked round)"
+  ],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    212,
+    808
+   ],
+   [
+    216,
+    789
+   ],
+   [
+    261,
+    735
+   ],
+   [
+    310,
+    715
+   ],
+   [
+    353,
+    725
+   ],
+   [
+    381,
+    765
+   ],
+   [
+    372,
+    790
+   ],
+   [
+    319,
+    832
+   ],
+   [
+    217,
+    814
+   ]
+  ],
+  "near": [
+   "doorway hall/cage_e1 (288 wide) 253",
+   "doorway hall/cage_e2 (288 wide) 244"
+  ],
+  "W": 768,
+  "gap_small": 3,
+  "gap_big": 596,
+  "min_gap": 3,
+  "headroom": 704,
+  "travel": "doorway hall/cage_e1 (288 wide) to doorway hall/cage_e2 (288 wide)",
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d02",
+  "name": "fire_hall_e1",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   254,
+   1384,
+   0
+  ],
+  "room": "room:hall",
+  "solid": "model",
+  "reasons": [],
+  "notes": [
+   "on the line from doorway hall/cage_e1 (288 wide) to doorway hall/cage_e3 (288 wide) (a wide room: walked round)"
+  ],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    172,
+    1424
+   ],
+   [
+    176,
+    1405
+   ],
+   [
+    221,
+    1351
+   ],
+   [
+    270,
+    1331
+   ],
+   [
+    313,
+    1341
+   ],
+   [
+    341,
+    1381
+   ],
+   [
+    332,
+    1406
+   ],
+   [
+    279,
+    1448
+   ],
+   [
+    177,
+    1430
+   ]
+  ],
+  "near": [
+   "doorway hall/cage_e3 (288 wide) 229"
+  ],
+  "W": 558,
+  "gap_small": 43,
+  "gap_big": 346,
+  "min_gap": 43,
+  "headroom": 4096,
+  "travel": "doorway hall/cage_e1 (288 wide) to doorway hall/cage_e3 (288 wide)",
+  "corridor": null,
+  "verdict": "fine",
+  "moved": true
+ },
+ {
+  "map": "hh_d02",
+  "name": "fire_hall_se",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   294,
+   192,
+   0
+  ],
+  "room": "room:hall",
+  "solid": "model",
+  "reasons": [],
+  "notes": [
+   "on the line from doorway hall/cage_e1 (288 wide) to doorway entry/hall (256 wide) (a wide room: walked round)"
+  ],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    212,
+    232
+   ],
+   [
+    216,
+    213
+   ],
+   [
+    261,
+    159
+   ],
+   [
+    310,
+    139
+   ],
+   [
+    353,
+    149
+   ],
+   [
+    381,
+    189
+   ],
+   [
+    372,
+    214
+   ],
+   [
+    319,
+    256
+   ],
+   [
+    217,
+    238
+   ]
+  ],
+  "near": [
+   "doorway hall/cage_e1 (288 wide) 244"
+  ],
+  "W": 598,
+  "gap_small": 3,
+  "gap_big": 426,
+  "min_gap": 3,
+  "headroom": 704,
+  "travel": "doorway hall/cage_e1 (288 wide) to doorway entry/hall (256 wide)",
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d02",
+  "name": "fire_hall_sw",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -294,
+   192,
+   0
+  ],
+  "room": "room:hall",
+  "solid": "model",
+  "reasons": [],
+  "notes": [
+   "on the line from doorway hall/cage_w1 (288 wide) to doorway entry/hall (256 wide) (a wide room: walked round)"
+  ],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -376,
+    232
+   ],
+   [
+    -372,
+    213
+   ],
+   [
+    -327,
+    159
+   ],
+   [
+    -278,
+    139
+   ],
+   [
+    -235,
+    149
+   ],
+   [
+    -207,
+    189
+   ],
+   [
+    -216,
+    214
+   ],
+   [
+    -269,
+    256
+   ],
+   [
+    -371,
+    238
+   ]
+  ],
+  "near": [
+   "doorway hall/cage_w1 (288 wide) 246"
+  ],
+  "W": 628,
+  "gap_small": 8,
+  "gap_big": 451,
+  "min_gap": 4,
+  "headroom": 704,
+  "travel": "doorway hall/cage_w1 (288 wide) to doorway entry/hall (256 wide)",
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d02",
+  "name": "fire_hall_w1",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -254,
+   1384,
+   0
+  ],
+  "room": "room:hall",
+  "solid": "model",
+  "reasons": [],
+  "notes": [
+   "on the line from doorway hall/cage_e1 (288 wide) to doorway hall/cage_w3 (288 wide) (a wide room: walked round)"
+  ],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -336,
+    1424
+   ],
+   [
+    -332,
+    1405
+   ],
+   [
+    -287,
+    1351
+   ],
+   [
+    -238,
+    1331
+   ],
+   [
+    -195,
+    1341
+   ],
+   [
+    -167,
+    1381
+   ],
+   [
+    -176,
+    1406
+   ],
+   [
+    -229,
+    1448
+   ],
+   [
+    -331,
+    1430
+   ]
+  ],
+  "near": [
+   "doorway hall/cage_w3 (288 wide) 219"
+  ],
+  "W": 588,
+  "gap_small": 48,
+  "gap_big": 371,
+  "min_gap": 44,
+  "headroom": 4096,
+  "travel": "doorway hall/cage_e1 (288 wide) to doorway hall/cage_w3 (288 wide)",
+  "corridor": null,
+  "verdict": "fine",
+  "moved": true
+ },
+ {
+  "map": "hh_d02",
+  "name": "fire_hall_w2",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -294,
+   1920,
+   0
+  ],
+  "room": "room:hall",
+  "solid": "model",
+  "reasons": [],
+  "notes": [
+   "on the line from doorway hall/cage_e1 (288 wide) to doorway hall/cage_w4 (288 wide) (a wide room: walked round)"
+  ],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -376,
+    1960
+   ],
+   [
+    -372,
+    1941
+   ],
+   [
+    -327,
+    1887
+   ],
+   [
+    -278,
+    1867
+   ],
+   [
+    -235,
+    1877
+   ],
+   [
+    -207,
+    1917
+   ],
+   [
+    -216,
+    1942
+   ],
+   [
+    -269,
+    1984
+   ],
+   [
+    -371,
+    1966
+   ]
+  ],
+  "near": [
+   "doorway hall/cage_w4 (288 wide) 246"
+  ],
+  "W": 768,
+  "gap_small": 8,
+  "gap_big": 591,
+  "min_gap": 4,
+  "headroom": 704,
+  "travel": "doorway hall/cage_e1 (288 wide) to doorway hall/cage_w4 (288 wide)",
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d02",
+  "name": "fire_pen_n",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   330,
+   3560,
+   0
+  ],
+  "room": "room:pen",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    248,
+    3600
+   ],
+   [
+    252,
+    3581
+   ],
+   [
+    297,
+    3527
+   ],
+   [
+    346,
+    3507
+   ],
+   [
+    389,
+    3517
+   ],
+   [
+    417,
+    3557
+   ],
+   [
+    408,
+    3582
+   ],
+   [
+    355,
+    3624
+   ],
+   [
+    253,
+    3606
+   ]
+  ],
+  "near": [],
+  "W": 311,
+  "gap_small": 81,
+  "gap_big": 114,
+  "min_gap": 67,
+  "headroom": 499,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d02",
+  "name": "fire_pen_s",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   330,
+   2800,
+   0
+  ],
+  "room": "room:pen",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    248,
+    2840
+   ],
+   [
+    252,
+    2821
+   ],
+   [
+    297,
+    2767
+   ],
+   [
+    346,
+    2747
+   ],
+   [
+    389,
+    2757
+   ],
+   [
+    417,
+    2797
+   ],
+   [
+    408,
+    2822
+   ],
+   [
+    355,
+    2864
+   ],
+   [
+    253,
+    2846
+   ]
+  ],
+  "near": [],
+  "W": 607,
+  "gap_small": 47,
+  "gap_big": 444,
+  "min_gap": 26,
+  "headroom": 469,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d02",
+  "name": "fire_quarters",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   862,
+   216,
+   288
+  ],
+  "room": "room:quarters",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    780,
+    256
+   ],
+   [
+    784,
+    237
+   ],
+   [
+    829,
+    183
+   ],
+   [
+    878,
+    163
+   ],
+   [
+    921,
+    173
+   ],
+   [
+    949,
+    213
+   ],
+   [
+    940,
+    238
+   ],
+   [
+    887,
+    280
+   ],
+   [
+    785,
+    262
+   ]
+  ],
+  "near": [
+   "doorway walk_e/quarters (160 wide) 146",
+   "event face 12 (160 wide) 161",
+   "event face 12 (160 wide) 151"
+  ],
+  "W": 383,
+  "gap_small": 83,
+  "gap_big": 128,
+  "min_gap": 33,
+  "headroom": 288,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine",
+  "moved": true
+ },
+ {
+  "map": "hh_d02",
+  "name": "fire_walk_e",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   590,
+   2480,
+   288
+  ],
+  "room": "room:walk_e",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    508,
+    2520
+   ],
+   [
+    512,
+    2501
+   ],
+   [
+    557,
+    2447
+   ],
+   [
+    606,
+    2427
+   ],
+   [
+    649,
+    2437
+   ],
+   [
+    677,
+    2477
+   ],
+   [
+    668,
+    2502
+   ],
+   [
+    615,
+    2544
+   ],
+   [
+    513,
+    2526
+   ]
+  ],
+  "near": [],
+  "W": 229,
+  "gap_small": 26,
+  "gap_big": 44,
+  "min_gap": -5,
+  "headroom": 416,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d02",
+  "name": "fire_walk_w",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   -590,
+   2480,
+   288
+  ],
+  "room": "room:walk_w",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    -672,
+    2520
+   ],
+   [
+    -668,
+    2501
+   ],
+   [
+    -623,
+    2447
+   ],
+   [
+    -574,
+    2427
+   ],
+   [
+    -531,
+    2437
+   ],
+   [
+    -503,
+    2477
+   ],
+   [
+    -512,
+    2502
+   ],
+   [
+    -565,
+    2544
+   ],
+   [
+    -667,
+    2526
+   ]
+  ],
+  "near": [],
+  "W": 229,
+  "gap_small": 42,
+  "gap_big": 69,
+  "min_gap": -5,
+  "headroom": 416,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine"
+ },
+ {
+  "map": "hh_d02",
+  "name": "x_fire_stash",
+  "decoration": "hh_horn_fire_bowl",
+  "at": [
+   1180,
+   960,
+   288
+  ],
+  "room": "room:stash",
+  "solid": "model",
+  "reasons": [],
+  "notes": [],
+  "footprint": [
+   169,
+   117
+  ],
+  "outline": [
+   [
+    1098,
+    1000
+   ],
+   [
+    1102,
+    981
+   ],
+   [
+    1147,
+    927
+   ],
+   [
+    1196,
+    907
+   ],
+   [
+    1239,
+    917
+   ],
+   [
+    1267,
+    957
+   ],
+   [
+    1258,
+    982
+   ],
+   [
+    1205,
+    1024
+   ],
+   [
+    1103,
+    1006
+   ]
+  ],
+  "near": [],
+  "W": 4124,
+  "gap_small": -54,
+  "gap_big": 4009,
+  "min_gap": -61,
+  "headroom": 4096,
+  "travel": null,
+  "corridor": null,
+  "verdict": "fine",
+  "moved": true
+ }
+]

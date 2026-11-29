@@ -1,0 +1,5 @@
+hh_d01: 1 placed actors match their collision cylinders
+hh_d02: 10 placed actors match their collision cylinders
+hh_d03: 3 placed actors match their collision cylinders
+hh_d05: 33 placed actors match their collision cylinders
+137 descriptor rows verified

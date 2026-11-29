@@ -1,0 +1,12 @@
+derived: hh_lantern_enter_d10_take
+
+kind: derived
+loop: false
+variants: 1
+ring:
+  hz: 78
+  mix: 0.13
+highpass_hz: 170
+lowpass_hz: 6600
+line: The storm over the Shelf is made here, on purpose. The third Ward Heart is at
+  the top. So is the lightning.

@@ -55,10 +55,12 @@ and the catacomb galleries (448 → 384).
 1. In through the Ziggurat Gate and the narthex to the nave. The Pyre-Gogs on the galleries and the South Loft shoot;
    the Twelve Steps are barred by the Pyre Gate. Text: "Four pyres stand cold in the chapels of the Hall. Light them
    and the altar stair will open."
-2. The four pyre chapels, in any order, each behind its own wing: **Wrath** (south-west, ground), **Pride** (south-east,
+2. **H-112 (lane DT, the user): two pyres, Wrath and Pride, open the gate; Hunger and Greed are optional chapels
+   whose pyres burn from the start (their keepers, guards and coffers stay).** The four pyre chapels, each behind its
+   own wing: **Wrath** (south-west, ground), **Pride** (south-east,
    galleries), **Hunger** (catacombs), **Greed** (cloister). Each keeper (a named elite and two guards) must die
    before its pyre takes fire. Every wing loops back into the Gallery Ring, so no wing is walked twice.
-3. Four pyres lit: the Pyre Gate sinks (shake, text). Up the Twelve Steps to Ward I: slice 1's fight unchanged (break
+3. Both pyres lit (H-112): the Pyre Gate sinks (shake, text). Up the Twelve Steps to Ward I: slice 1's fight unchanged (break
    the Heart through the cage, then kill the High Pyre); the apse door opens to the reliquary.
 4. The reliquary's north door: the Way of the Eaten down to the Harvest Antechamber and the Sanctum. The final fight.
 5. The Archive opens; the party learns Implants at the lectern. The Sanctum's side doors unbolt: the Harvesters' Walk
@@ -372,6 +374,10 @@ About 140 monsters when the map fills (about 40 spawn markers, 14 placed keepers
 clusters, two bosses), the density of Baa's late-game halls.
 
 ## The pyres and the Pyre Gate
+
+H-112 (lane DT, 2026-11-28): only Wrath (1) and Pride (2) are cold pyres with `evt:w_pyre_<k>`; `evt:w_gate` waits for
+those two (map vars 9 and 10). Hunger's and Greed's fire bowls and lights are on from the start, with no event. The
+text below is the original four-pyre design.
 
 - **Pyre k** (k = 1 Wrath, 2 Pride, 3 Hunger, 4 Greed): a cold horn brazier on the chapel's dais (K6 `hh_pyre_cold`)
   with the lit brazier (`hh_horn_fire_bowl` ×2) hidden in the same place and its light off. `evt:pyre_<k>` (click on

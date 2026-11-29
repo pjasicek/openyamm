@@ -65,6 +65,9 @@ qbits:
   # Lane KI3 (DECISIONS H-99): one-time grants that no Directive's done bit guards.
   pyre_crown: 120080       # the High Pyre's kill paid (once; a refilled High Pyre stays gone; H-102: no crown now)
   archive_vault: 120081    # the Mirror Carapace taken from the Archive spire's vault (Hesper.archiveVault)
+  # Lane VO: the once-bits of the two named kills that are no Directive's (Kennelmaster Vharg, the Swollen).
+  vharg_dead: 120082
+  swollen_dead: 120083
 
 # Lane O gives the Gate Mesa's Kreegan this monster group; the first kill that leaves none of it alive completes
 # Beachhead (hesper_common.lua), so the map needs no wiring of its own (Hesper.mesaCleared() also does it).
@@ -101,8 +104,8 @@ directives:
     when: {group_killed: 1, map: hh_kreegfall.odm}
     experience: 50000
     sets: [120050]
-    lantern: "Gate secured. Kreegan signatures: four regions, one brood. Nearest target: the crucible under the crater."
-    hint: The Gate Mesa, where the party landed.
+    lantern: "Gate secured. Four regions of Kreegan, one brood, and you. Start with the crucible in Ashgate."
+    hint: The Gate Mesa, where you landed.
   - key: crucible
     sound: hh_lantern_crucible
     name: Douse the Crucible
@@ -113,7 +116,7 @@ directives:
     experience: 100000
     items: [crucible_ember, crucible_ember, crucible_ember, crucible_ember]   # H-106: into her corpse
     sets: [120031]
-    lantern: "The Crucible Mother is dead and her vents are cold. Four embers survived her. Use them."
+    lantern: "The Crucible Mother is dead. Four of her embers survived, which is more than she did. Her hoard is open."
     hint: The Imp Crucible is the chimney in Ashgate, the war camp in the middle of Kreegfall.
   - key: kennels
     sound: hh_lantern_kennels
@@ -124,7 +127,7 @@ directives:
     when: {killed: [three_jaws]}
     experience: 100000
     sets: [120032]
-    lantern: "Three-Jaws is down. The packs on the roads have lost their alpha."
+    lantern: "Three-Jaws is dead. The packs on the roads have lost their alpha, and are now merely vicious."
     hint: The Kennels stand inside Ashgate's tusk palisade.
   - key: derelict
     sound: hh_lantern_derelict
@@ -135,7 +138,7 @@ directives:
     when: {called: armoury}
     experience: 100000
     items: [866]
-    lantern: "An Ancient armoury, mostly intact. Take the blaster. Its cell still holds."
+    lantern: "An Ancient armoury, mostly empty. One blaster is whole, and its cell still holds. Do point it away from me."
     hint: The Derelict hangs over the lip of the Rift, east of Ashgate.
   - key: ward1
     sound: hh_lantern_ward1
@@ -145,7 +148,7 @@ directives:
     text: "First Ward: break the Ward Heart in the Hall of Sins."
     when: {called: ward 1}
     experience: 150000
-    lantern: "Ward Heart I is broken. Two wards still hold the Crown's shield."
+    lantern: "Ward Heart I is broken. Far off, the Crown's shield flickers. It is not used to that."
     hint: The Hall of Sins is the temple with the red beam, north of Ashgate.
   - key: pods
     sound: hh_lantern_pods
@@ -156,21 +159,23 @@ directives:
     when: {pods: all}
     experience: 100000
     sets: [120051]
-    lantern: "Last pod burned. Kreegfall is purged and nothing new will hatch here."
+    lantern: "Last pod burned. Nothing new will hatch in Kreegfall. What has already hatched is still your problem."
     hint: The pods grow on the ash plain and in the Creepmire, six in each.
   # Lane K9 (design.py MAP directives): Ashgate's defenders (Kreegfall monster group 43) and its four brood tents;
   # the map's Lua calls Hesper.complete("raze") once both are gone; the camp's ichor stores and the Well of Fury open.
   - key: raze
+    sound: hh_lantern_raze
     name: Raze Ashgate
     done: 120007
     journal: 120207
     text: "Raze Ashgate: kill every defender of the war camp and burn its four brood tents."
     when: {called: raze}
     experience: 150000
-    lantern: "Ashgate burns. Its stores are open, and the Well of Fury in its square is yours."
+    lantern: "Ashgate burns. Its stores are open, and so is the Well of Fury. It will make you strong and very bad company."
     hint: Ashgate is the walled war camp in the middle of the lowlands. Burn the tents by hand.
   # Lane K10 for lane KD's dungeons (design.py MAP directives): D04, D06 and D07.
   - key: clutch
+    sound: hh_lantern_clutch
     name: Crack the Clutch
     done: 120008
     journal: 120208
@@ -181,9 +186,10 @@ directives:
     experience: 150000
     carried: chitin_graft      # H-99, H-106: D04's Brood Mother carries it (maps/d04 gen.py); D05's carries none
     sets: [120034]
-    lantern: "The Brood Mother is dead. Her clutch will not hatch again."
+    lantern: "The Brood Mother is dead. A few thousand Kreegan will now never be born. Her hoard is open."
     hint: The Spawning Pits lie below the Clutch Fields in the north-east.
   - key: gullet
+    sound: hh_lantern_gullet
     name: Cut out the Gullet
     done: 120009
     journal: 120209
@@ -192,9 +198,10 @@ directives:
     experience: 150000
     carried: reflex_mesh       # H-99, H-106: carried by the Gullet Maw (maps/d06 gen.py)
     sets: [120036]
-    lantern: "The Gullet Maw is dead. The throat has stopped breathing."
+    lantern: "The Gullet Maw is dead, and the Pylorus has gone slack. The throat has stopped breathing. You may start again."
     hint: Cut its four ganglia first; while one lives, the Maw's ward holds.
   - key: ward2
+    sound: hh_lantern_ward2
     name: Second Ward
     done: 120010
     journal: 120210
@@ -202,9 +209,10 @@ directives:
     when: {called: ward 2}
     experience: 200000
     sets: [120070]
-    lantern: "Ward Heart II is broken. One ward still holds the Crown's shield."
+    lantern: "Ward Heart II is broken. The Tyrant can be hurt now. He has never had to learn how."
     hint: The Ossuary lies in the Leviathan fossil's skull, on the Creep Ridge.
   - key: tyrant
+    sound: hh_lantern_tyrant
     name: The Ossuary Tyrant
     done: 120011
     journal: 120211
@@ -213,7 +221,7 @@ directives:
     experience: 150000
     carried: hunters_eye       # H-99, H-106: the first copy, carried by the Tyrant (maps/d07 gen.py)
     sets: [120037]
-    lantern: "The Ossuary Tyrant has fallen. The bone halls are quiet."
+    lantern: "The Ossuary Tyrant has joined his collection. The Tail Vault is open."
     hint: His ward falls with the Ward Heart.
   - key: ashjaw
     sound: hh_lantern_ashjaw
@@ -224,7 +232,7 @@ directives:
     text: "Marked: Ashjaw, an alpha hound, hunts Glassfall at night. Kill it."
     when: {killed: [ashjaw]}
     experience: 50000
-    lantern: "Ashjaw is dead. The nights in Glassfall will be quieter."
+    lantern: "Ashjaw is dead. Glassfall is still dark, still glass, and now a little quieter."
     hint: Ashjaw hunts the black glass forest after dark.
   # --- Map 1's way on, and map 2 (lane V-W; concept/map2/design.py DIRECTIVES; lanes/V-W.md "Ids"). Main Directives
   # 120012-120020 and 120026-120028, optional 120024-120025; journal lines 120200 + the done bit's last two digits.
@@ -239,18 +247,20 @@ directives:
     when: {area_cleared: [19456, 20480, 27648, 27648], map: hh_kreegfall.odm}
     experience: 150000
     sets: [120055]
-    lantern: "The Gap fort is broken. The jaw gate opens on the Brimstone Shelf."
+    lantern: "The Gap fort is broken, and the jaw gate is open. Beyond it, the Brimstone Shelf. It is worse."
     hint: The Gap fort holds the canyon in Kreegfall's north-east corner.
   - key: guns
+    sound: hh_lantern_guns
     name: Silence the Guns
     done: 120012
     journal: 120212
     text: "Silence the Guns: destroy the six siege turrets on the gun ridges."
     when: {group_killed: 60, map: hh_vharakesh.odm}
     experience: 150000
-    lantern: "The gun ridges are silent. The road to the Crown is open to walk."
+    lantern: "The gun ridges are silent. You may walk to the Crown now, instead of running."
     hint: The gun ridges are the caldera's south rim, over the road from the Shelf.
   - key: shelf_pods
+    sound: hh_lantern_shelf_pods
     name: "Burn the Pods: the Shelf"
     done: 120013
     journal: 120213
@@ -258,16 +268,17 @@ directives:
     when: {pods: shelf}
     experience: 150000
     sets: [120053]
-    lantern: "Last pod on the Shelf burned. The Brimstone Shelf is purged."
+    lantern: "The Shelf's last pod is ash. The Brimstone Shelf is purged. The hive is running out of places to grow."
     hint: The pods grow across the Shelf, from the Gap mouth to the coast.
   - key: ruins
+    sound: hh_lantern_ruins
     name: Purge the Ruins
     done: 120014
     journal: 120214
     text: "Purge the Ruins: destroy the Ruin Warden in the Ruins of the Eaten."
     when: {killed: [ruin_warden]}
     experience: 200000
-    lantern: "The Warden's core is cold. The Archive spire's vault is open, and a graft waits inside."
+    lantern: "The Warden's core is cold. The hive had grown into it, as it grows into everything of ours. The spire's vault is open."
     hint: The Ruins of the Eaten stand east of the arrival; the Warden keeps the Archive spire.
   - key: forge
     sound: hh_lantern_forge
@@ -279,7 +290,7 @@ directives:
     experience: 250000
     carried: ember_lattice   # H-99, H-106: carried by the Forgemaster (maps/d08); H-102: no Forgemaster's Maul
     sets: [120038]
-    lantern: "The Forgemaster is dead and his columns are dark. The Hellforge is cold."
+    lantern: "The Forgemaster is dead, and his forge-locks are open. The Hellforge is cold, perhaps for the first time."
     hint: The Hellforge is on the west cliff. Every living capacitor column heals him.
   - key: matriarch
     sound: hh_lantern_matriarch
@@ -291,7 +302,7 @@ directives:
     when: {killed: [cinder_matriarch]}
     experience: 250000
     sets: [120039]
-    lantern: "The Cinder Matriarch is dead. Her whelps will not fly over the Shelf again."
+    lantern: "The Cinder Matriarch is dead. I did not expect to say that. Her hoard lies open behind the crown ledge."
     hint: The Roost's mouth is in the Wyrm cliffs under the Ashen Heights.
   - key: ward3
     sound: hh_lantern_ward3
@@ -302,7 +313,7 @@ directives:
     when: {called: ward 3}
     experience: 300000
     sets: [120071]
-    lantern: "Ward Heart III is broken. The storm is breaking with it."
+    lantern: "Ward Heart III is broken, and the storm breaks with it. Listen. That is the Shelf without thunder."
     hint: The Storm Spire stands in the Burning Sea at the end of the rib causeway.
   - key: crown
     sound: hh_lantern_crown
@@ -313,7 +324,7 @@ directives:
     when: {called: crown}
     experience: 300000
     sets: [120054]
-    lantern: "All three wards are down. The Crown's shield is falling, and Hornholt is mustering."
+    lantern: "That was the last ward. The Crown's shield is falling, and Hornholt has noticed."
     hint: Ward I in the Hall of Sins, Ward II in the Ossuary, Ward III on the Storm Spire.
   - key: gate
     sound: hh_lantern_gate
@@ -324,7 +335,7 @@ directives:
     when: {killed: [gatekeeper]}
     experience: 300000
     sets: [120041]
-    lantern: "The Demon Gate is shut. Nothing more comes through."
+    lantern: "The Demon Gate is shut. Nothing more comes through; whatever waits on the other side can go on waiting."
     hint: The Demon Gate's yard is inside the caldera, on its west side.
   - key: court
     sound: hh_lantern_court
@@ -335,7 +346,7 @@ directives:
     when: {bits: [120045, 120046, 120047]}
     experience: 300000
     sets: [120042]
-    lantern: "The court is deposed. The Forsaken Palace has no masters left."
+    lantern: "Lord Xith is dead, and the court with him. I hope he was entertained. The treasury is open."
     hint: The Forsaken Palace is on the caldera's north rim.
   - key: hornholt
     sound: hh_lantern_hornholt
@@ -346,7 +357,7 @@ directives:
     when: {called: hornholt}
     experience: 400000
     sets: [120057]
-    lantern: "Hornholt burns. Its treasury is open, and the Hive Nectar in its square is yours."
+    lantern: "Hornholt burns. It was the hive's last city on Hesper. Its treasury and its Hive Nectar are yours."
     hint: Hornholt rings the crater inside the Crown.
   - key: ship
     sound: hh_lantern_ship
@@ -357,7 +368,7 @@ directives:
     when: {called: ship}
     experience: 400000
     sets: [120043]
-    lantern: "The reactor is dead. The Descent is open."
+    lantern: "The reactor is dead, and the ship with it. The Descent is open. She is down there."
     hint: The Hierarch guards the reactor at the ship's heart; his conduits are spread over its decks.
   - key: brood
     sound: hh_lantern_brood
@@ -368,9 +379,10 @@ directives:
     when: {called: brood}
     experience: 500000
     sets: [120060, 120044]
-    lantern: "Directive complete. The hive is silent. Hesper is yours to walk."
+    lantern: "The Queen is dead and the hive is silent. I have nothing left to report. I find I do not mind."
     hint: The Brood Throne lies below the crater, down the Descent.
   - key: vreth
+    sound: hh_lantern_vreth
     name: "Marked: Huntmaster Vreth"
     optional: true
     done: 120025
@@ -379,7 +391,7 @@ directives:
     when: {killed: [vreth]}
     experience: 150000
     carried: hunters_eye   # the second copy (H-99), carried by Vreth (maps/vharakesh gen.py CARRIES; H-106)
-    lantern: "Huntmaster Vreth is dead. The Blooding Ring is empty."
+    lantern: "Huntmaster Vreth is dead. He wanted a worthy hunt. He seems to have found one."
     hint: The Blooding Ring is in Hornholt's west quarter.
 
 # Kills that are not a Directive's condition but mark a dungeon cleared; the boss's implant is its scene item
@@ -390,43 +402,60 @@ kills:
     sound: hh_lantern_custodian
     sets: [120033]
     carried: 867   # the Blaster Rifle, carried by the Custodian (maps/d03 gen.py; H-106)
-    lantern: "The Custodian has stopped. Its rifle still holds a charge."
+    lantern: "The Custodian has stopped. It guarded this ship long after there was a ship worth guarding. Its rifle is yours."
   # DECISIONS H-57: d05_cleared (120035) is set by the Sin-Harvester's kill (lane KD, the Hall's L); the High Pyre's
   # entry keeps only its once-bit. Nothing reads 120035 as "Ward I is down": that is ward1 (120005), Hesper.wardDown(1)
   # in hesper_common.lua.
   - monster: high_pyre
     sound: hh_lantern_high_pyre
     sets: [120080]             # H-99: the kill hook runs in the global and the map scope; this bit pays the kill once
-    lantern: "The High Pyre is ash."
+    lantern: "The High Pyre has gone out. I did not know they could. His reliquary is open."
   - monster: sin_harvester
+    sound: hh_lantern_sin_harvester
     sets: [120035]
-    lantern: "The Sin-Harvester is dead. His Archive stands open."
+    lantern: "The Sin-Harvester is dead, and his borrowed limbs with him. The Archive stands open."
   # Lane V-W (map 2).
   - monster: conductor
+    sound: hh_lantern_conductor
     sets: [120040]
     carried: converter      # H-99, H-106: carried by the Conductor (maps/d10 gen.py)
-    lantern: "The Conductor is dead. His halls have gone quiet."
+    lantern: "The Conductor is dead. The Grounding Rod will take you down. I would not look at the drop."
   - monster: ssekh
+    sound: hh_lantern_ssekh
     sets: [120045]
-    lantern: "Lady Ssekh is dead."
+    lantern: "Lady Ssekh is dead. She wanted a little blood first, and never said whose. Two thrones are left."
   - monster: mraal
+    sound: hh_lantern_mraal
     sets: [120046]
     carried: adrenaline_gland   # H-99, H-106: carried by Mraal (maps/d12 gen.py LORD_CARRIES)
-    lantern: "Lord Mraal is dead."
+    lantern: "Lord Mraal never said a word. He has kept that up. One throne left."
   - monster: xith
     sets: [120047]
     carried: kinetic_coil   # H-99, H-106: carried by Xith (maps/d12 gen.py LORD_CARRIES)
-    lantern: "Lord Xith is dead."
+    # Lane VO: no line of its own; Depose the Court, completed by the same kill, speaks for him.
+    lantern: ""
   - monster: hierarch
+    sound: hh_lantern_hierarch
     sets: [120048]
     carried: siphoner   # H-99, H-106: carried by the Hierarch (maps/d13 gen.py)
-    lantern: "The Hierarch is dead. His reactor's cage is open: break the core."
+    lantern: "The Hierarch is dead. His ship is not, yet. The reactor's cage is open: break the core."
+  # Lane VO: two named bosses that complete nothing; the Lantern speaks at their deaths. `after`: seconds the line
+  # waits (the Swollen's burst text shows first).
+  - monster: vharg
+    sound: hh_lantern_vharg
+    sets: [120082]
+    lantern: "Kennelmaster Vharg is dead. The hounds do not seem to miss him."
+  - monster: the_swollen
+    sound: hh_lantern_swollen
+    sets: [120083]
+    after: 4.8
+    lantern: "The Swollen has burst. Most of it is now on you."
 
 lantern:
   npc: 6001
   name: The Lantern
   portrait: 6001
-  greeting: "The Lantern hums. \"Directives stand. Ask.\""
+  greeting: "The Lantern hums, as if it had been waiting. \"Ask.\""
   topics:
     # The texts below show only where the live text (hesper_common.lua) is not loaded: off Hesper.
     - {id: 50001, title: Directives, text: "The Lantern dims. \"Directives are issued on Hesper.\""}
@@ -435,12 +464,65 @@ lantern:
     - {id: 50004, title: Implants, text: "The Lantern dims. \"Grafts are read on Hesper.\""}
     # Lane V-W: the fifth and last topic (the engine shows five): the Crown, its wards, Hornholt and the Descent.
     - {id: 50005, title: The Crown, text: "The Lantern dims. \"The Crown is read on Hesper.\""}
-  arrival_sound: hh_lantern_arrival
   lines:
-    arrival: "Lantern online. This world is a Kreegan hive. Directives follow; each one pays the moment it is done."
     pod: "Pod destroyed. {count} of 12."
     shelf_pod: "Pod destroyed. {count} of 8 on the Shelf."
-    vharakesh_arrival: "The Brimstone Shelf. The red dome on the horizon is the Crown: three wards hold it. A gate beacon wakes here."
+  # Lane VO (lanes/VO/FINAL_SCRIPT.md): the Lantern's spoken lines beyond the Directives and kills, by key
+  # (Hesper.lantern(key)). The text is exactly what the clip says (build_world.py checks it against the voice jobs,
+  # level_generation/sounds/hh_vo/jobs.yml); the clip plays on the voice volume through the engine's voice queue.
+  #   arrival: the first landing on Hesper (the Gate Mesa, Kreegfall). return_first, return_a, return_b: back on
+  #   Hesper from another world (the first time, then a and b in turn); return_cleansed after End the Brood;
+  #   cleansed_sky: the first outdoor landing after End the Brood. leave, leave_cleansed: leaving Hesper (it plays as
+  #   the party arrives). vharakesh_arrival: the first landing on Vharakesh. pod_first: the first Kreegfall pod.
+  #   muster, radar: Hornholt (hesper_crown.lua). creep_beacon, relay: Kreegfall's two Ancient pylons (map Lua).
+  #   lectern: the Archive's lectern, the first time (after its narration).
+  voice:
+    arrival: {sound: hh_lantern_arrival, text: "Lantern online. Welcome to Hesper, a Kreegan hive. I am the only thing here that is glad to see you."}
+    return_first: {sound: hh_lantern_return_first, text: "Back on Hesper. The hive did not miss you. I did, somewhat."}
+    return_a: {sound: hh_lantern_return_a, text: "You are back. The hive has not improved while you were away."}
+    return_b: {sound: hh_lantern_return_b, text: "Hesper again. The hive has not forgiven you. It does not know how."}
+    return_cleansed: {sound: hh_lantern_return_cleansed, text: "Hesper is still quiet. I have been listening."}
+    cleansed_sky: {sound: hh_lantern_sky, text: "Look up. The sky has a colour again. I had no record of which one."}
+    leave: {sound: hh_lantern_leave, text: "Go home and rest. The hive will not."}
+    leave_cleansed: {sound: hh_lantern_leave_cleansed, text: "Go. I will mind the quiet."}
+    vharakesh_arrival: {sound: hh_lantern_vharakesh, text: "Vharakesh. The red dome is the Crown; it holds while any ward does. I have lit a beacon, for quick exits."}
+    pod_first: {sound: hh_lantern_pod_first, text: "One pod burned. The other eleven have noticed."}
+    muster: {sound: hh_lantern_muster, text: "Hornholt is mustering. Every defender of the city at once, which does at least save time."}
+    radar: {sound: hh_lantern_radar, text: "Hornholt is nearly empty. I have marked the last of them. They are not hiding well."}
+    creep_beacon: {sound: hh_lantern_creep_beacon, text: "This pylon was ours once. It still knows me. The beacon is awake: a second gate on the web."}
+    relay: {sound: hh_lantern_relay, text: "The relay is awake. It found your weakest point and improved it. It did not have to look far."}
+    lectern: {sound: hh_lantern_lectern, text: "Ancient grafts. The hive collected them, as it collects everything. Wear them better than it did."}
+  # Each dungeon's first entry, once a game, `after` seconds from the load: the map's own arrival text holds the
+  # status bar that long (its reading time, 12 characters a second, at least its seconds, plus half a second).
+  enter:
+    - {key: d01, after: 6.8, sound: hh_lantern_enter_d01,
+       text: "They pour imps here the way your smiths pour nails. Break the vents first. She does not run out."}
+    - {key: d02, after: 9.2, sound: hh_lantern_enter_d02,
+       text: "The hounds are fed here. Judging by the bones, they are fed well."}
+    - {key: d03, after: 8.2, sound: hh_lantern_enter_d03,
+       text: "An Ancient ship. My makers' work, half eaten. I would like the rest of it back."}
+    - {key: d04, after: 6.5, sound: hh_lantern_enter_d04,
+       text: "A nursery. Do not linger by the eggs; they take it as an invitation."}
+    - {key: d05, after: 8.1, sound: hh_lantern_enter_d05,
+       text: "A temple to four sins. The Kreegan were being modest; they have more. The first Ward Heart is at the altar."}
+    - {key: d06, after: 5.5, sound: hh_lantern_enter_d06,
+       text: "We are inside something alive, and it is hungry. Keep moving. Standing still is what food does."}
+    - {key: d07, after: 6.5, sound: hh_lantern_enter_d07,
+       text: "Something enormous died here. The Kreegan have been adding to it ever since. The second Ward Heart is at the far end."}
+    - {key: d08, after: 6.6, sound: hh_lantern_enter_d08,
+       text: "Their war-forge. Most of what has been shooting at you was made here. The rest is being made now."}
+    - {key: d09, after: 8.1, sound: hh_lantern_enter_d09,
+       text: "Hellwyrm Roost. Something enormous is breathing below. I would suggest quiet, but I have met you."}
+    - {key: d10, after: 8.1, sound: hh_lantern_enter_d10,
+       text: "The storm over the Shelf is made here, on purpose. The third Ward Heart is at the top. So is the lightning."}
+    - {key: d11, after: 7.8, sound: hh_lantern_enter_d11,
+       text: "A Kreegan gate. My makers built theirs to join worlds; this one exists to empty them."}
+    - {key: d12, after: 8.0, sound: hh_lantern_enter_d12,
+       text: "Their nobles keep court here: three lords, three thrones, no subjects left. They will be glad of visitors."}
+    - {key: d13, after: 5.5, sound: hh_lantern_enter_d13,
+       text: "The ship that brought the brood here. It ate a world, and it is still not full."}
+    - {key: d14, after: 5.5, sound: hh_lantern_enter_d14,
+       text: "This is the bottom of the hive. She knows you are coming. She has never needed to worry before."}
 
 regions:
   - {key: cinder, name: Kreegfall, purged: 120051, pods: 12}
@@ -451,7 +533,7 @@ regions:
 # Lane E's Web of Worlds table (lanes/E.md "Interfaces"), written as data_tables/web_of_worlds.yml.
 web_of_worlds:
   unlock_qbits: [784, 783, 228]
-  first_open: {qbit: 120061, message: "Gate network online. An active thread leads to Hesper.", sound: hh_lantern_wake}
+  first_open: {qbit: 120061, message: "Gate network online, what is left of it. One thread still holds. It leads to Hesper.", sound: hh_lantern_wake}
   locked_hint: "The gate web is silent. Finish the campaign of Enroth, Antagarich or Jadame to wake it."
   open_hint: "Travel between worlds through the Ancients' gates."
   known_worlds:

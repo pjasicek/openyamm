@@ -1,0 +1,11 @@
+derived: hh_lantern_tyrant_take
+
+kind: derived
+loop: false
+variants: 1
+ring:
+  hz: 78
+  mix: 0.13
+highpass_hz: 170
+lowpass_hz: 6600
+line: The Ossuary Tyrant has joined his collection. The Tail Vault is open.

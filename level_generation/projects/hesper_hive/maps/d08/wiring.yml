@@ -322,7 +322,6 @@ events:
           seconds: 1.5
       - lights_off: light:forge
       - lights_on: light:forge_embers
-      - text: The Forgemaster falls. The forge-lock on the vault falls open.
     notes: "Lane V-W's kill hook completes Bank the Forge, sets d08_cleared and pays the Kreegan weapon."
   - id: evt:hammers
     preset: switch

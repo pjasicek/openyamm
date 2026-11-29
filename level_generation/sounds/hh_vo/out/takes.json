@@ -1,0 +1,2862 @@
+{
+ "hh_lantern_wake": {
+  "line": "Gate network online, what is left of it. One thread still holds. It leads to Hesper.",
+  "trigger": "web.first_open",
+  "choice": "v3.wav",
+  "why": "v3.wav: 5.88 s, Whisper 0/0, pitch spread 2.2 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.89,
+    "small": 0,
+    "base": 0,
+    "heard": "Gate network online. What is left of it? One thread still holds. It leads to Hesper.",
+    "heard_base": "Gate network online. What is left of it? One thread still holds. It leads to Hesper.",
+    "pitch_spread": 2.45,
+    "median_hz": 172,
+    "rate": 2.72,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 5.96,
+    "small": 0,
+    "base": 0,
+    "heard": "Gate network online. What is left of it? One thread still holds. It leads to Hesper.",
+    "heard_base": "Gate network online. What is left of it? One thread still holds. It leads to Hesper.",
+    "pitch_spread": 2.56,
+    "median_hz": 172,
+    "rate": 2.68,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 5.88,
+    "small": 0,
+    "base": 0,
+    "heard": "Gate network online. What is left of it? One thread still holds. It leads to Hesper.",
+    "heard_base": "Gate network online. What is left of it? One thread still holds. It leads to Hesper.",
+    "pitch_spread": 2.2,
+    "median_hz": 184,
+    "rate": 2.72,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_ward3": {
+  "line": "Ward Heart III is broken, and the storm breaks with it. Listen. That is the Shelf without thunder.",
+  "trigger": "directive.ward3",
+  "choice": "v1.wav",
+  "why": "v1.wav: 6.43 s, Whisper 0/2, pitch spread 1.52 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 6.43,
+    "small": 0,
+    "base": 2,
+    "heard": "Ward Heart 3 is broken and the storm breaks with it. Listen, that is the shelf without thunder.",
+    "heard_base": "Wardhart III is broken and the storm breaks with it. Listen, that is the shelf without thunder.",
+    "pitch_spread": 1.52,
+    "median_hz": 170,
+    "rate": 2.8,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 6.46,
+    "small": 0,
+    "base": 0,
+    "heard": "Ward Heart 3 is broken and the storm breaks with it. Listen, that is the shelf without thunder.",
+    "heard_base": "Wardheart III is broken and the storm breaks with it. Listen, that is the shelf without thunder. // // // // // // // // // // // // // // // // // // // // //",
+    "pitch_spread": 1.9,
+    "median_hz": 176,
+    "rate": 2.78,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 6.37,
+    "small": 0,
+    "base": 2,
+    "heard": "Ward Heart 3 is broken and the storm breaks with it. Listen. That is the shelf without thunder.",
+    "heard_base": "Wardhart III is broken and the storm breaks with it. Listen, that is the shelf without thunder.",
+    "pitch_spread": 2.26,
+    "median_hz": 168,
+    "rate": 2.83,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_arrival": {
+  "line": "Lantern online. Welcome to Hesper, a Kreegan hive. I am the only thing here that is glad to see you.",
+  "trigger": "arrival.hesper",
+  "choice": "v2.wav",
+  "why": "v2.wav: 6.28 s, Whisper 0/0, pitch spread 2.92 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 6.21,
+    "small": 0,
+    "base": 0,
+    "heard": "Lantern Online, welcome to Hesper, a Kriegan hive. I am the only thing here that is glad to see you.",
+    "heard_base": "Lantern Online, welcome to Hesper, a Krigen Hive. I am the only thing here that is glad to see you.",
+    "pitch_spread": 3.21,
+    "median_hz": 186,
+    "rate": 3.22,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 6.28,
+    "small": 0,
+    "base": 0,
+    "heard": "Lantern Online. Welcome to Hesper, a Kriegan hive. I am the only thing here that is glad to see you.",
+    "heard_base": "Lantern Online. Welcome to Hesper, a Krigen Hive. I am the only thing here that is glad to see you. //",
+    "pitch_spread": 2.92,
+    "median_hz": 172,
+    "rate": 3.18,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 6.31,
+    "small": 0,
+    "base": 0,
+    "heard": "Lantern Online, welcome to Hesper, a Kriegan hive. I am the only thing here that is glad to see you.",
+    "heard_base": "Lantern Online. Welcome to Hesper, a Krigen Hive. I am the only thing here that is glad to see you.",
+    "pitch_spread": 3.03,
+    "median_hz": 176,
+    "rate": 3.17,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_return_first": {
+  "line": "Back on Hesper. The hive did not miss you. I did, somewhat.",
+  "trigger": "arrival.return (first)",
+  "choice": "v3.wav",
+  "why": "v3.wav: 3.54 s, Whisper 0/0, pitch spread 2.14 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 3.6,
+    "small": 0,
+    "base": 0,
+    "heard": "Back on Hesper. The Hive did not miss you. I did somewhat.",
+    "heard_base": "Back on Hesper, the hive did not miss you. I did somewhat.",
+    "pitch_spread": 3.04,
+    "median_hz": 203,
+    "rate": 3.33,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 3.59,
+    "small": 0,
+    "base": 0,
+    "heard": "Back on Hesper, the Hive did not miss you. I did somewhat.",
+    "heard_base": "Back on Hesper, the hive did not miss you. I did somewhat.",
+    "pitch_spread": 2.27,
+    "median_hz": 195,
+    "rate": 3.35,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 3.54,
+    "small": 0,
+    "base": 0,
+    "heard": "Back on Hesper, the hive did not miss you. I did somewhat.",
+    "heard_base": "Back on Hesper, the hive did not miss you. I did somewhat.",
+    "pitch_spread": 2.14,
+    "median_hz": 162,
+    "rate": 3.39,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_return_a": {
+  "line": "You are back. The hive has not improved while you were away.",
+  "trigger": "arrival.return (a)",
+  "choice": "v3.wav",
+  "why": "v3.wav: 2.8 s, Whisper 0/0, pitch spread 2.1 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 2.68,
+    "small": 0,
+    "base": 0,
+    "heard": "You are back. The hive has not improved while you were away.",
+    "heard_base": "You are back. The hive has not improved while you were away.",
+    "pitch_spread": 2.22,
+    "median_hz": 172,
+    "rate": 4.48,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 2.73,
+    "small": 0,
+    "base": 0,
+    "heard": "You are back. The hive has not improved while you were away.",
+    "heard_base": "You are back. The hive has not improved while you were away.",
+    "pitch_spread": 2.53,
+    "median_hz": 167,
+    "rate": 4.39,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 2.8,
+    "small": 0,
+    "base": 0,
+    "heard": "You are back. The hive has not improved while you were away.",
+    "heard_base": "You are back. The Hive has not improved while you were away.",
+    "pitch_spread": 2.1,
+    "median_hz": 169,
+    "rate": 4.29,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_return_b": {
+  "line": "Hesper again. The hive has not forgiven you. It does not know how.",
+  "trigger": "arrival.return (b)",
+  "choice": "v2.wav",
+  "why": "v2.wav: 4.27 s, Whisper 0/0, pitch spread 1.69 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.33,
+    "small": 0,
+    "base": 0,
+    "heard": "Hesper again. The Hive has not forgiven you. It does not know how.",
+    "heard_base": "Hesper again, the Hive has not forgiven you. It does not know how.",
+    "pitch_spread": 2.18,
+    "median_hz": 158,
+    "rate": 3.0,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.27,
+    "small": 0,
+    "base": 0,
+    "heard": "Hesper again. The Hive has not forgiven you. It does not know how.",
+    "heard_base": "Hesper again, the hive has not forgiven you. It does not know how.",
+    "pitch_spread": 1.69,
+    "median_hz": 172,
+    "rate": 3.04,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.06,
+    "small": 0,
+    "base": 0,
+    "heard": "Hesper again. The Hive has not forgiven you. It does not know how.",
+    "heard_base": "Hesper again. The Hive has not forgiven you. It does not know how.",
+    "pitch_spread": 1.89,
+    "median_hz": 176,
+    "rate": 3.2,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_return_cleansed": {
+  "line": "Hesper is still quiet. I have been listening.",
+  "trigger": "arrival.return_cleansed",
+  "choice": "v1.wav",
+  "why": "v1.wav: 2.18 s, Whisper 0/0, pitch spread 3.08 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 2.18,
+    "small": 0,
+    "base": 0,
+    "heard": "Hesper is still quiet. I have been listening.",
+    "heard_base": "Hesper is still quiet, I have been listening.",
+    "pitch_spread": 3.08,
+    "median_hz": 205,
+    "rate": 3.67,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 2.18,
+    "small": 0,
+    "base": 0,
+    "heard": "Hesper is still quiet. I have been listening.",
+    "heard_base": "Hesper is still quiet. I have been listening.",
+    "pitch_spread": 3.27,
+    "median_hz": 208,
+    "rate": 3.67,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 2.15,
+    "small": 0,
+    "base": 0,
+    "heard": "Hesper is still quiet. I have been listening.",
+    "heard_base": "Hesper is still quiet, I have been listening.",
+    "pitch_spread": 3.12,
+    "median_hz": 203,
+    "rate": 3.71,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_sky": {
+  "line": "Look up. The sky has a colour again. I had no record of which one.",
+  "trigger": "objective.cleansed_sky",
+  "choice": "v1.wav",
+  "why": "v1.wav: 3.71 s, Whisper 0/0, pitch spread 2.44 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 3.71,
+    "small": 0,
+    "base": 0,
+    "heard": "Look up, the sky has a color again. I had no record of which one.",
+    "heard_base": "Look up. The sky has a color again. I had no record of which one.",
+    "pitch_spread": 2.44,
+    "median_hz": 170,
+    "rate": 4.05,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 3.8,
+    "small": 0,
+    "base": 0,
+    "heard": "Look up, the sky has a color again. I had no record of which one.",
+    "heard_base": "Look up. The sky has a color again. I had no record of which one.",
+    "pitch_spread": 2.83,
+    "median_hz": 184,
+    "rate": 3.95,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 3.8,
+    "small": 0,
+    "base": 0,
+    "heard": "Look up, the sky has a color again. I had no record of which one.",
+    "heard_base": "Look up. The sky has a color again. I had no record of which one.",
+    "pitch_spread": 2.57,
+    "median_hz": 176,
+    "rate": 3.95,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_leave": {
+  "line": "Go home and rest. The hive will not.",
+  "trigger": "objective.leave_hesper",
+  "choice": "v3.wav",
+  "why": "v3.wav: 2.15 s, Whisper 0/0, pitch spread 1.55 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 2.07,
+    "small": 0,
+    "base": 1,
+    "heard": "Go home and rest. The hive will not.",
+    "heard_base": "Go home and rest. The high will not.",
+    "pitch_spread": 1.85,
+    "median_hz": 172,
+    "rate": 3.86,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 2.15,
+    "small": 0,
+    "base": 0,
+    "heard": "Go home and rest. The hive will not.",
+    "heard_base": "Go home and rest, the hive will not.",
+    "pitch_spread": 2.52,
+    "median_hz": 180,
+    "rate": 3.72,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 2.15,
+    "small": 0,
+    "base": 0,
+    "heard": "Go home and rest. The hive will not.",
+    "heard_base": "Go home and rest, the hive will not.",
+    "pitch_spread": 1.55,
+    "median_hz": 172,
+    "rate": 3.72,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_leave_cleansed": {
+  "line": "Go. I will mind the quiet.",
+  "trigger": "objective.leave_hesper_cleansed",
+  "choice": "v3.wav",
+  "why": "v3.wav: 1.34 s, Whisper 0/0, pitch spread 0.98 st (driest of 2 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 1.31,
+    "small": 0,
+    "base": 0,
+    "heard": "Go. I will mind the quiet.",
+    "heard_base": "Go, I will mind the quiet.",
+    "pitch_spread": 1.49,
+    "median_hz": 187,
+    "rate": 4.57,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 1.17,
+    "small": 0,
+    "base": 1,
+    "heard": "go. I will mind the quiet.",
+    "heard_base": "Go. I will mine the quiet.",
+    "pitch_spread": 1.6,
+    "median_hz": 158,
+    "rate": 5.12,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 1.34,
+    "small": 0,
+    "base": 0,
+    "heard": "Go. I will mind the quiet.",
+    "heard_base": "Go. I will mind the quiet.",
+    "pitch_spread": 0.98,
+    "median_hz": 182,
+    "rate": 4.49,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_vharakesh": {
+  "line": "Vharakesh. The red dome is the Crown; it holds while any ward does. I have lit a beacon, for quick exits.",
+  "trigger": "arrival.vharakesh",
+  "choice": "v3.wav",
+  "why": "v3.wav: 6.2 s, Whisper 0/0, pitch spread 2.1 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 6.39,
+    "small": 0,
+    "base": 0,
+    "heard": "Varakesh. The red dome is the crown. It holds while any ward does. I have lit a beacon for quick exits.",
+    "heard_base": "Varakesh. The red dome is the crown. It holds while any ward does. I have lit a beacon for quick exits.",
+    "pitch_spread": 2.22,
+    "median_hz": 188,
+    "rate": 3.29,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 6.27,
+    "small": 0,
+    "base": 0,
+    "heard": "Varakesh. The red dome is the crown. It holds while any ward does. I have lit a beacon for quick exits.",
+    "heard_base": "Varakesh. The red dome is the crown. It holds while any ward does. I have lit a beacon for quick exits.",
+    "pitch_spread": 2.26,
+    "median_hz": 180,
+    "rate": 3.35,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 6.2,
+    "small": 0,
+    "base": 0,
+    "heard": "Varakesh. The red dome is the crown. It holds while any ward does. I have lit a beacon for quick exits.",
+    "heard_base": "Varrakesh. The red dome is the crown. It holds while any ward does. I have lit a beacon for quick exits.",
+    "pitch_spread": 2.1,
+    "median_hz": 186,
+    "rate": 3.39,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_enter_d01": {
+  "line": "They pour imps here the way your smiths pour nails. Break the vents first. She does not run out.",
+  "trigger": "enter.d01",
+  "choice": "v2.wav",
+  "why": "v2.wav: 4.6 s, Whisper 0/0, pitch spread 1.77 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.78,
+    "small": 0,
+    "base": 0,
+    "heard": "They pour imps here the way your smiths pour nails. Break the vents first. She does not run out.",
+    "heard_base": "They pour imps here the way your smith's pour nails. Break the vents first. She does not run out.",
+    "pitch_spread": 2.17,
+    "median_hz": 182,
+    "rate": 3.97,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.6,
+    "small": 0,
+    "base": 0,
+    "heard": "They pour imps here the way your smiths pour nails. Break the vents first, she does not run out.",
+    "heard_base": "They pour imps here the way your smith's pour nails. Break the vents first. She does not run out.",
+    "pitch_spread": 1.77,
+    "median_hz": 176,
+    "rate": 4.13,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.87,
+    "small": 0,
+    "base": 0,
+    "heard": "They pour imps here the way your smiths pour nails. Break the vents first. She does not run out.",
+    "heard_base": "They pour imps here the way your smith's pour nails. Break the vents first. She does not run out.",
+    "pitch_spread": 1.79,
+    "median_hz": 194,
+    "rate": 3.9,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_enter_d02": {
+  "line": "The hounds are fed here. Judging by the bones, they are fed well.",
+  "trigger": "enter.d02",
+  "choice": "v2.wav",
+  "why": "v2.wav: 3.2 s, Whisper 0/0, pitch spread 1.78 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 3.03,
+    "small": 0,
+    "base": 0,
+    "heard": "The hounds are fed here, judging by the bones they are fed well.",
+    "heard_base": "The hounds are fed here, judging by the bones they are fed well.",
+    "pitch_spread": 2.21,
+    "median_hz": 195,
+    "rate": 4.28,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 3.2,
+    "small": 0,
+    "base": 0,
+    "heard": "The hounds are fed here. Judging by the bones, they are fed well.",
+    "heard_base": "The hounds are fed here, judging by the bones they are fed well.",
+    "pitch_spread": 1.78,
+    "median_hz": 195,
+    "rate": 4.07,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 2.97,
+    "small": 0,
+    "base": 0,
+    "heard": "The hounds are fed here. Judging by the bones, they are fed well.",
+    "heard_base": "The hounds are fed here, judging by the bones they are fed well.",
+    "pitch_spread": 2.41,
+    "median_hz": 179,
+    "rate": 4.38,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_enter_d03": {
+  "line": "An Ancient ship. My makers' work, half eaten. I would like the rest of it back.",
+  "trigger": "enter.d03",
+  "choice": "v3.wav",
+  "why": "v3.wav: 4.07 s, Whisper 0/0, pitch spread 1.06 st (driest of 2 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.13,
+    "small": 0,
+    "base": 0,
+    "heard": "An ancient ship, my maker's work half eaten. I would like the rest of it back.",
+    "heard_base": "An ancient ship, my maker's work half eaten. I would like the rest of it back.",
+    "pitch_spread": 1.81,
+    "median_hz": 182,
+    "rate": 3.88,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.26,
+    "small": 0,
+    "base": 24,
+    "heard": "An ancient ship. My maker's work, half eaten. I would like the rest of it back.",
+    "heard_base": "An ancient ship, my makers work half-eaten. I would like the rest of it back. I'd like to thank you for watching. I'd like to thank you for watching. I'd like to thank you for watching.",
+    "pitch_spread": 2.26,
+    "median_hz": 195,
+    "rate": 3.76,
+    "passed": false
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.07,
+    "small": 0,
+    "base": 0,
+    "heard": "An ancient ship, my maker's work half eaten. I would like the rest of it back.",
+    "heard_base": "An ancient ship, my maker's work half eaten, I would like the rest of it back.",
+    "pitch_spread": 1.06,
+    "median_hz": 180,
+    "rate": 3.93,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_enter_d04": {
+  "line": "A nursery. Do not linger by the eggs; they take it as an invitation.",
+  "trigger": "enter.d04",
+  "choice": "v1.wav",
+  "why": "v1.wav: 3.66 s, Whisper 0/0, pitch spread 2.19 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 3.66,
+    "small": 0,
+    "base": 0,
+    "heard": "A nursery. Do not linger by the eggs. They take it as an invitation.",
+    "heard_base": "A nursery. Do not linger by the eggs, they take it as an invitation.",
+    "pitch_spread": 2.19,
+    "median_hz": 167,
+    "rate": 3.82,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 3.89,
+    "small": 0,
+    "base": 0,
+    "heard": "A nursery. Do not linger by the eggs. They take it as an invitation.",
+    "heard_base": "A nursery. Do not linger by the eggs. They take it as an invitation.",
+    "pitch_spread": 2.51,
+    "median_hz": 170,
+    "rate": 3.6,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 3.64,
+    "small": 0,
+    "base": 0,
+    "heard": "A nursery. Do not linger by the eggs. They take it as an invitation.",
+    "heard_base": "A nursery, do not linger by the eggs, they take it as an invitation.",
+    "pitch_spread": 2.76,
+    "median_hz": 172,
+    "rate": 3.85,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_enter_d05": {
+  "line": "A temple to four sins. The Kreegan were being modest; they have more. The first Ward Heart is at the altar.",
+  "trigger": "enter.d05",
+  "choice": "v3.wav",
+  "why": "v3.wav: 6.35 s, Whisper 0/1, pitch spread 2.45 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 6.5,
+    "small": 0,
+    "base": 0,
+    "heard": "A temple to four sins. The Kriegan were being modest. They have more. The first ward heart is at the altar.",
+    "heard_base": "A temple to four sins. The Kriegen were being modest. They have more. The first ward heart is at the altar. // // // // // // // // // // // // // // // // // // // // //",
+    "pitch_spread": 2.7,
+    "median_hz": 172,
+    "rate": 3.23,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 6.67,
+    "small": 0,
+    "base": 1,
+    "heard": "A temple to four sins. The Kriegen were being modest. They have more. The first ward heart is at the altar.",
+    "heard_base": "A temple to four sins. The Kriegen were being modest. They have more. The first warred heart is at the altar.",
+    "pitch_spread": 2.78,
+    "median_hz": 170,
+    "rate": 3.15,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 6.35,
+    "small": 0,
+    "base": 1,
+    "heard": "A temple to four sins. The Kriegan were being modest. They have more. The first ward heart is at the altar.",
+    "heard_base": "A temple to four sins, the Kriegen were being modest. They have more. The first word heart is at the altar.",
+    "pitch_spread": 2.45,
+    "median_hz": 167,
+    "rate": 3.31,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_enter_d06": {
+  "line": "We are inside something alive, and it is hungry. Keep moving. Standing still is what food does.",
+  "trigger": "enter.d06",
+  "choice": "v1.wav",
+  "why": "v1.wav: 5.58 s, Whisper 0/0, pitch spread 2.14 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.58,
+    "small": 0,
+    "base": 0,
+    "heard": "We are inside something alive and it is hungry. Keep moving. Standing still is what food does.",
+    "heard_base": "We are inside something alive and it is hungry. Keep moving. Standing still is what food does.",
+    "pitch_spread": 2.14,
+    "median_hz": 166,
+    "rate": 3.05,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 5.86,
+    "small": 0,
+    "base": 0,
+    "heard": "We are inside something alive and it is hungry. Keep moving. Standing still is what food does.",
+    "heard_base": "We are inside something alive and it is hungry. Keep moving. Standing still is what food does.",
+    "pitch_spread": 2.33,
+    "median_hz": 175,
+    "rate": 2.9,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 5.64,
+    "small": 0,
+    "base": 0,
+    "heard": "We are inside something alive and it is hungry. Keep moving. Standing still is what food does.",
+    "heard_base": "We are inside something alive and it is hungry. Keep moving. Standing still is what food does.",
+    "pitch_spread": 2.63,
+    "median_hz": 186,
+    "rate": 3.01,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_enter_d07": {
+  "line": "Something enormous died here. The Kreegan have been adding to it ever since. The second Ward Heart is at the far end.",
+  "trigger": "enter.d07",
+  "choice": "v3.wav",
+  "why": "v3.wav: 6.51 s, Whisper 0/1, pitch spread 2.41 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 6.59,
+    "small": 0,
+    "base": 1,
+    "heard": "Something enormous died here. The kregan have been adding to it ever since. The second ward heart is at the far end.",
+    "heard_base": "Something enormous died here. The Krigen have been adding to it ever since. The second word heart is at the far end.",
+    "pitch_spread": 2.55,
+    "median_hz": 158,
+    "rate": 3.34,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 6.66,
+    "small": 0,
+    "base": 1,
+    "heard": "Something enormous died here. The Kriegan have been adding to it ever since. The second ward heart is at the far end.",
+    "heard_base": "Something enormous died here. The Kriegen have been adding to it ever since. The second word heart is at the far end.",
+    "pitch_spread": 2.79,
+    "median_hz": 168,
+    "rate": 3.3,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 6.51,
+    "small": 0,
+    "base": 1,
+    "heard": "Something enormous died here. The Kriegan have been adding to it ever since. The second ward heart is at the far end.",
+    "heard_base": "Something enormous died here. The Krigen have been adding to it ever since. The second word heart is at the far end. // //",
+    "pitch_spread": 2.41,
+    "median_hz": 176,
+    "rate": 3.38,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_enter_d08": {
+  "line": "Their war-forge. Most of what has been shooting at you was made here. The rest is being made now.",
+  "trigger": "enter.d08",
+  "choice": "v2.wav",
+  "why": "v2.wav: 5.17 s, Whisper 0/0, pitch spread 2.0 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.09,
+    "small": 0,
+    "base": 0,
+    "heard": "their war forge. Most of what has been shooting at you was made here. The rest is being made now.",
+    "heard_base": "their war forge. Most of what has been shooting at you was made here. The rest is being made now.",
+    "pitch_spread": 2.25,
+    "median_hz": 165,
+    "rate": 3.93,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 5.17,
+    "small": 0,
+    "base": 0,
+    "heard": "their war forge. Most of what has been shooting at you was made here. The rest is being made now.",
+    "heard_base": "their war forge. Most of what has been shooting at you was made here. The rest is being made now.",
+    "pitch_spread": 2.0,
+    "median_hz": 176,
+    "rate": 3.87,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 5.19,
+    "small": 0,
+    "base": 0,
+    "heard": "their war forge. Most of what has been shooting at you was made here. The rest is being made now.",
+    "heard_base": "Their war forge, most of what has been shooting at you was made here. The rest is being made now.",
+    "pitch_spread": 2.02,
+    "median_hz": 174,
+    "rate": 3.85,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_enter_d09": {
+  "line": "Hellwyrm Roost. Something enormous is breathing below. I would suggest quiet, but I have met you.",
+  "trigger": "enter.d09",
+  "choice": "v1.wav",
+  "why": "v1.wav: 5.83 s, Whisper 0/0, pitch spread 2.34 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.83,
+    "small": 0,
+    "base": 0,
+    "heard": "Hellworm roost, something enormous is breathing below. I would suggest quiet, but I have met you.",
+    "heard_base": "Hellworm roost, something enormous is breathing below. I would suggest quiet, but I have met you.",
+    "pitch_spread": 2.34,
+    "median_hz": 184,
+    "rate": 2.74,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 5.98,
+    "small": 0,
+    "base": 0,
+    "heard": "Hellworm roost, something enormous is breathing below. I would suggest quiet, but I have met you.",
+    "heard_base": "Hellworm roost, something enormous is breathing below. I would suggest quiet, but I have met you.",
+    "pitch_spread": 2.45,
+    "median_hz": 184,
+    "rate": 2.68,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 5.79,
+    "small": 0,
+    "base": 0,
+    "heard": "Hellworm roost, something enormous is breathing below. I would suggest quiet, but I have met you.",
+    "heard_base": "Hellworm roost, something enormous is breathing below. I would suggest quiet, but I have met you.",
+    "pitch_spread": 2.71,
+    "median_hz": 186,
+    "rate": 2.77,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_enter_d10": {
+  "line": "The storm over the Shelf is made here, on purpose. The third Ward Heart is at the top. So is the lightning.",
+  "trigger": "enter.d10",
+  "choice": "v2.wav",
+  "why": "v2.wav: 6.23 s, Whisper 0/0, pitch spread 2.31 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.95,
+    "small": 0,
+    "base": 0,
+    "heard": "The storm over the shelf is made here, on purpose. The third ward heart is at the top. So is the lightning.",
+    "heard_base": "The storm over the shelf is made here, on purpose. The third ward heart is at the top. So is the lightning.",
+    "pitch_spread": 2.36,
+    "median_hz": 178,
+    "rate": 3.7,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 6.23,
+    "small": 0,
+    "base": 0,
+    "heard": "The storm over the shelf is made here, on purpose. The third ward heart is at the top. So is the lightning.",
+    "heard_base": "The storm over the shelf is made here, on purpose. The third ward heart is at the top. So is the lightning.",
+    "pitch_spread": 2.31,
+    "median_hz": 184,
+    "rate": 3.53,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 6.23,
+    "small": 0,
+    "base": 0,
+    "heard": "The storm over the shelf is made here, on purpose. The third ward heart is at the top. So is the lightning.",
+    "heard_base": "The storm over the shelf is made here, on purpose. The third ward heart is at the top, so is the lightning.",
+    "pitch_spread": 2.79,
+    "median_hz": 184,
+    "rate": 3.53,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_enter_d11": {
+  "line": "A Kreegan gate. My makers built theirs to join worlds; this one exists to empty them.",
+  "trigger": "enter.d11",
+  "choice": "v3.wav",
+  "why": "v3.wav: 4.73 s, Whisper 0/2, pitch spread 2.64 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.8,
+    "small": 0,
+    "base": 0,
+    "heard": "A kregan gate. My makers built theirs to join worlds. This one exists to empty them.",
+    "heard_base": "A Kriegen Gate. My makers built theirs to join worlds. This one exists to empty them.",
+    "pitch_spread": 2.68,
+    "median_hz": 180,
+    "rate": 3.34,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.86,
+    "small": 0,
+    "base": 0,
+    "heard": "A kregan gate. My makers built theirs to join worlds. This one exists to empty them.",
+    "heard_base": "a Krigen Gate. My makers built theirs to join worlds. This one exists to empty them.",
+    "pitch_spread": 2.92,
+    "median_hz": 180,
+    "rate": 3.29,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.73,
+    "small": 0,
+    "base": 2,
+    "heard": "A kregan gate. My makers built theirs to join worlds. This one exists to empty them.",
+    "heard_base": "A Kriegengate. My makers built theirs to join worlds. This one exists to empty them.",
+    "pitch_spread": 2.64,
+    "median_hz": 167,
+    "rate": 3.39,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_enter_d12": {
+  "line": "Their nobles keep court here: three lords, three thrones, no subjects left. They will be glad of visitors.",
+  "trigger": "enter.d12",
+  "choice": "v1.wav",
+  "why": "v1.wav: 6.02 s, Whisper 0/0, pitch spread 2.19 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 6.02,
+    "small": 0,
+    "base": 0,
+    "heard": "Their nobles keep court here. Three lords, three thrones, no subjects left. They will be glad of visitors.",
+    "heard_base": "Their nobles keep court here. Three lords, three thrones, no subjects left. They will be glad of visitors.",
+    "pitch_spread": 2.19,
+    "median_hz": 193,
+    "rate": 2.99,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 5.82,
+    "small": 0,
+    "base": 0,
+    "heard": "Their nobles keep court here. Three lords, three thrones, no subjects left. They will be glad of visitors.",
+    "heard_base": "Their nobles keep court here, three lords, three thrones, no subjects left. They will be glad of visitors.",
+    "pitch_spread": 2.21,
+    "median_hz": 200,
+    "rate": 3.09,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 5.85,
+    "small": 0,
+    "base": 0,
+    "heard": "Their nobles keep court here. Three lords, three thrones, no subjects left. They will be glad of visitors.",
+    "heard_base": "their nobles keep court here. Three lords, three thrones, no subjects left. They will be glad of visitors.",
+    "pitch_spread": 2.57,
+    "median_hz": 193,
+    "rate": 3.08,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_enter_d13": {
+  "line": "The ship that brought the brood here. It ate a world, and it is still not full.",
+  "trigger": "enter.d13",
+  "choice": "v2.wav",
+  "why": "v2.wav: 3.98 s, Whisper 0/0, pitch spread 1.97 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.15,
+    "small": 0,
+    "base": 0,
+    "heard": "The ship that brought the brood here, it ate a world and it is still not full.",
+    "heard_base": "The ship that brought the brood here, it ate a world and it is still not full.",
+    "pitch_spread": 2.78,
+    "median_hz": 151,
+    "rate": 4.09,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 3.98,
+    "small": 0,
+    "base": 0,
+    "heard": "The ship that brought the brood here. It ate a world and it is still not full.",
+    "heard_base": "The ship that brought the brood here, it ate a world and it is still not full.",
+    "pitch_spread": 1.97,
+    "median_hz": 178,
+    "rate": 4.28,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 3.85,
+    "small": 0,
+    "base": 0,
+    "heard": "The ship that brought the brood here. It ate a world and it is still not full.",
+    "heard_base": "The ship that brought the brood here, it ate a world and it is still not full.",
+    "pitch_spread": 2.2,
+    "median_hz": 180,
+    "rate": 4.41,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_enter_d14": {
+  "line": "This is the bottom of the hive. She knows you are coming. She has never needed to worry before.",
+  "trigger": "enter.d14",
+  "choice": "v2.wav",
+  "why": "v2.wav: 4.8 s, Whisper 0/0, pitch spread 1.4 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.78,
+    "small": 0,
+    "base": 0,
+    "heard": "This is the bottom of the hive. She knows you are coming. She has never needed to worry before.",
+    "heard_base": "This is the bottom of the hive. She knows you are coming. She has never needed to worry before.",
+    "pitch_spread": 2.14,
+    "median_hz": 182,
+    "rate": 3.98,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.8,
+    "small": 0,
+    "base": 0,
+    "heard": "This is the bottom of the hive. She knows you are coming. She has never needed to worry before.",
+    "heard_base": "This is the bottom of the hive. She knows you are coming. She has never needed to worry before.",
+    "pitch_spread": 1.4,
+    "median_hz": 168,
+    "rate": 3.96,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.91,
+    "small": 0,
+    "base": 0,
+    "heard": "This is the bottom of the hive. She knows you are coming. She has never needed to worry before.",
+    "heard_base": "This is the bottom of the hive. She knows you are coming. She has never needed to worry before.",
+    "pitch_spread": 2.35,
+    "median_hz": 184,
+    "rate": 3.87,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_beachhead": {
+  "line": "Gate secured. Four regions of Kreegan, one brood, and you. Start with the crucible in Ashgate.",
+  "trigger": "directive.beachhead",
+  "choice": "v2.wav",
+  "why": "no take passed every check; the fewest word errors. v2.wav: 6.0 s, Whisper 1/3, pitch spread 2.38 st (driest of 1 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.88,
+    "small": 2,
+    "base": 4,
+    "heard": "Gates secured, four regions of Kriegen, one brood, and you. Start with the Crucible and Ashgate.",
+    "heard_base": "Gate secured, four regions of Cregan, one brood, and you. Start with a crucible and ash gate.",
+    "pitch_spread": 2.02,
+    "median_hz": 168,
+    "rate": 2.72,
+    "passed": false
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 6.0,
+    "small": 1,
+    "base": 3,
+    "heard": "Gates secured, four regions of Kriegan, one brood, and you. Start with the crucible in Ashgate.",
+    "heard_base": "Gates secured, four regions of Kriegen, one brood, and you. Start with a crucible and ashgate.",
+    "pitch_spread": 2.38,
+    "median_hz": 184,
+    "rate": 2.67,
+    "passed": false
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 6.31,
+    "small": 2,
+    "base": 3,
+    "heard": "Gates secured, four regions of Kriegan, one brood, and you. Start with a crucible in Ashgate.",
+    "heard_base": "Gates secured, four regions of Cregan, one brood, and you. Start with a crucible and ashgate.",
+    "pitch_spread": 2.5,
+    "median_hz": 184,
+    "rate": 2.53,
+    "passed": false
+   }
+  ]
+ },
+ "hh_lantern_crucible": {
+  "line": "The Crucible Mother is dead. Four of her embers survived, which is more than she did. Her hoard is open.",
+  "trigger": "directive.crucible",
+  "choice": "v3.wav",
+  "why": "v3.wav: 6.29 s, Whisper 0/1, pitch spread 2.67 st (driest of 1 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 6.12,
+    "small": 1,
+    "base": 1,
+    "heard": "The Crucible Mother is dead. Four of her embers survived, which is more than she did. Her horde is open.",
+    "heard_base": "The crucible mother is dead, four of her embers survived, which is more than she did. Her horde is open. //",
+    "pitch_spread": 2.94,
+    "median_hz": 174,
+    "rate": 3.27,
+    "passed": false
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 6.11,
+    "small": 1,
+    "base": 1,
+    "heard": "The crucible mother is dead. Four of her embers survived, which is more than she did. Her horde is open.",
+    "heard_base": "The crucible mother is dead. Four of her embers survived, which is more than she did. Her horde is open.",
+    "pitch_spread": 2.96,
+    "median_hz": 186,
+    "rate": 3.27,
+    "passed": false
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 6.29,
+    "small": 0,
+    "base": 1,
+    "heard": "The crucible mother is dead. Four of her embers survived, which is more than she did. Her hoard is open.",
+    "heard_base": "The crucible mother is dead, four of her embers survived, which is more than she did. Her horde is open.",
+    "pitch_spread": 2.67,
+    "median_hz": 163,
+    "rate": 3.18,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_kennels": {
+  "line": "Three-Jaws is dead. The packs on the roads have lost their alpha, and are now merely vicious.",
+  "trigger": "directive.kennels",
+  "choice": "v1.wav",
+  "why": "v1.wav: 4.86 s, Whisper 0/0, pitch spread 2.03 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.86,
+    "small": 0,
+    "base": 0,
+    "heard": "Three jaws is dead. The packs on the roads have lost their alpha and are now merely vicious.",
+    "heard_base": "Three jaws is dead. The packs on the roads have lost their alpha and are now merely vicious.",
+    "pitch_spread": 2.03,
+    "median_hz": 188,
+    "rate": 3.71,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.97,
+    "small": 0,
+    "base": 0,
+    "heard": "Three jaws is dead. The packs on the roads have lost their alpha and are now merely vicious.",
+    "heard_base": "Three jaws is dead. The packs on the roads have lost their alpha and are now merely vicious.",
+    "pitch_spread": 2.48,
+    "median_hz": 184,
+    "rate": 3.62,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.94,
+    "small": 0,
+    "base": 0,
+    "heard": "Three jaws is dead. The packs on the roads have lost their alpha and are now merely vicious.",
+    "heard_base": "Three jaws is dead. The packs on the roads have lost their alpha and are now merely vicious.",
+    "pitch_spread": 2.38,
+    "median_hz": 178,
+    "rate": 3.64,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_derelict": {
+  "line": "An Ancient armoury, mostly empty. One blaster is whole, and its cell still holds. Do point it away from me.",
+  "trigger": "directive.derelict",
+  "choice": "v2.wav",
+  "why": "v2.wav: 5.86 s, Whisper 0/0, pitch spread 1.91 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.89,
+    "small": 0,
+    "base": 0,
+    "heard": "An ancient armory, mostly empty. One blaster is whole and its cell still holds. Do point it away from me.",
+    "heard_base": "An ancient armory, mostly empty. One blaster is whole and its cell still holds. Do point it away from me.",
+    "pitch_spread": 2.01,
+    "median_hz": 185,
+    "rate": 3.4,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 5.86,
+    "small": 0,
+    "base": 0,
+    "heard": "An ancient armory, mostly empty. One blaster is whole and its cell still holds. Do point it away from me.",
+    "heard_base": "An ancient armory, mostly empty. One blaster is whole and its cell still holds. Do point it away from me.",
+    "pitch_spread": 1.91,
+    "median_hz": 180,
+    "rate": 3.41,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 5.92,
+    "small": 0,
+    "base": 0,
+    "heard": "An ancient armory, mostly empty. One blaster is whole and its cell still holds. Do point it away from me.",
+    "heard_base": "An ancient armory, mostly empty. One blaster is whole and its cell still holds. Do point it away from me.",
+    "pitch_spread": 2.06,
+    "median_hz": 186,
+    "rate": 3.38,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_ward1": {
+  "line": "Ward Heart I is broken. Far off, the Crown's shield flickers. It is not used to that.",
+  "trigger": "directive.ward1",
+  "choice": "v1.wav",
+  "why": "v1.wav: 5.17 s, Whisper 0/0, pitch spread 2.08 st (driest of 2 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.17,
+    "small": 0,
+    "base": 0,
+    "heard": "Wardheart 1 is broken. Far off, the crown's shield flickers. It is not used to that.",
+    "heard_base": "Wardheart 1 is broken. Far off the crown's shield flickers. It is not used to that.",
+    "pitch_spread": 2.08,
+    "median_hz": 174,
+    "rate": 3.29,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 5.07,
+    "small": 0,
+    "base": 0,
+    "heard": "Ward Heart 1 is broken. Far off, the crown's shield flickers. It is not used to that.",
+    "heard_base": "Ward Heart 1 is broken. Far off the crown's shield flickers. It is not used to that.",
+    "pitch_spread": 2.47,
+    "median_hz": 180,
+    "rate": 3.35,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.94,
+    "small": 1,
+    "base": 2,
+    "heard": "Ward Heart 1 is broken. Far off, the crown shield flickers. It is not used to that.",
+    "heard_base": "Wardhart 1 is broken. Far off the crown's shield flickers, it is not used to that.",
+    "pitch_spread": 2.19,
+    "median_hz": 184,
+    "rate": 3.44,
+    "passed": false
+   }
+  ]
+ },
+ "hh_lantern_pods": {
+  "line": "Last pod burned. Nothing new will hatch in Kreegfall. What has already hatched is still your problem.",
+  "trigger": "directive.pods",
+  "choice": "v3.wav",
+  "why": "v3.wav: 5.11 s, Whisper 1/1, pitch spread 2.29 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.24,
+    "small": 1,
+    "base": 1,
+    "heard": "Last pod burned. Nothing new will hatch in Kriegfall. What is already hatched is still your problem.",
+    "heard_base": "Last Pod burned. Nothing new will hatch in Kriegfall. What is already hatched is still your problem. // //",
+    "pitch_spread": 2.58,
+    "median_hz": 180,
+    "rate": 3.24,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 5.15,
+    "small": 1,
+    "base": 0,
+    "heard": "Last pod burned. Nothing new will hatch in Kriegfall. What is already hatched is still your problem.",
+    "heard_base": "Last pod burned, nothing new will hatch in Kriegfall. What has already hatched is still your problem. // //",
+    "pitch_spread": 2.86,
+    "median_hz": 178,
+    "rate": 3.3,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 5.11,
+    "small": 1,
+    "base": 1,
+    "heard": "Last pod burned, nothing new will hatch in Kriegfall. What is already hatched is still your problem.",
+    "heard_base": "Last pod burned. Nothing new will hatch in Kriegfall. What is already hatched is still your problem.",
+    "pitch_spread": 2.29,
+    "median_hz": 178,
+    "rate": 3.33,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_raze": {
+  "line": "Ashgate burns. Its stores are open, and so is the Well of Fury. It will make you strong and very bad company.",
+  "trigger": "directive.raze",
+  "choice": "v3.wav",
+  "why": "v3.wav: 6.5 s, Whisper 0/0, pitch spread 1.67 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 6.56,
+    "small": 0,
+    "base": 0,
+    "heard": "Ashgate Burns. Its stores are open and so is the Well of Fury. It will make you strong and very bad company.",
+    "heard_base": "Ashgate Burns. Its stores are open and so is the well of fury. It will make you strong and very bad company.",
+    "pitch_spread": 2.37,
+    "median_hz": 178,
+    "rate": 3.35,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 6.3,
+    "small": 0,
+    "base": 0,
+    "heard": "Ashgate Burns. Its stores are open and so is the Well of Fury. It will make you strong and very bad company.",
+    "heard_base": "Ashgate burns. Its stores are open and so is the well of fury. It will make you strong and very bad company. // // //",
+    "pitch_spread": 2.09,
+    "median_hz": 174,
+    "rate": 3.49,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 6.5,
+    "small": 0,
+    "base": 0,
+    "heard": "Ashgate Burns. Its stores are open, and so is the Well of Fury. It will make you strong and very bad company.",
+    "heard_base": "Ashgate Burns. Its stores are open and so is the well of fury. It will make you strong and very bad company.",
+    "pitch_spread": 1.67,
+    "median_hz": 186,
+    "rate": 3.38,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_clutch": {
+  "line": "The Brood Mother is dead. A few thousand Kreegan will now never be born. Her hoard is open.",
+  "trigger": "directive.clutch",
+  "choice": "v2.wav",
+  "why": "v2.wav: 5.06 s, Whisper 0/1, pitch spread 2.14 st (driest of 2 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.11,
+    "small": 0,
+    "base": 1,
+    "heard": "The brood mother is dead, a few thousand kregan will now never be born, her hoard is open.",
+    "heard_base": "The brood mother is dead. A few thousand kriegen will now never be born. Her horde is open. // //",
+    "pitch_spread": 2.58,
+    "median_hz": 160,
+    "rate": 3.53,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 5.06,
+    "small": 0,
+    "base": 1,
+    "heard": "The broodmother is dead. A few thousand kregan will now never be born. Her hoard is open.",
+    "heard_base": "The brood mother is dead. A few thousand kregan will now never be born. Her horde is open. // // // // // // // //",
+    "pitch_spread": 2.14,
+    "median_hz": 160,
+    "rate": 3.56,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 5.31,
+    "small": 1,
+    "base": 1,
+    "heard": "The brood mother is dead. A few thousand kregan will now never be born. Her horde is open.",
+    "heard_base": "The brood mother is dead. A few thousand kregan will now never be born. Her horde is open. // //",
+    "pitch_spread": 2.43,
+    "median_hz": 174,
+    "rate": 3.39,
+    "passed": false
+   }
+  ]
+ },
+ "hh_lantern_gullet": {
+  "line": "The Gullet Maw is dead, and the Pylorus has gone slack. The throat has stopped breathing. You may start again.",
+  "trigger": "directive.gullet",
+  "choice": "v3.wav",
+  "why": "v3.wav: 5.82 s, Whisper 0/0, pitch spread 2.25 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 6.16,
+    "small": 0,
+    "base": 0,
+    "heard": "The gullet maw is dead, and the pylorus has gone slack. The throat has stopped breathing. You may start again.",
+    "heard_base": "The gullet maw is dead, and the pylorus has gone slack. The throat has stopped breathing. You may start again.",
+    "pitch_spread": 2.54,
+    "median_hz": 178,
+    "rate": 3.25,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 6.04,
+    "small": 0,
+    "base": 0,
+    "heard": "The gullet maw is dead, and the pylorus has gone slack. The throat has stopped breathing. You may start again.",
+    "heard_base": "The gullet maw is dead, and the pylorus has gone slack. The throat has stopped breathing. You may start again.",
+    "pitch_spread": 2.28,
+    "median_hz": 170,
+    "rate": 3.31,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 5.82,
+    "small": 0,
+    "base": 0,
+    "heard": "The gullet maw is dead and the pylorus has gone slack. The throat has stopped breathing. You may start again.",
+    "heard_base": "The gullet maw is dead, and the pylorus has gone slack. The throat has stopped breathing. You may start again.",
+    "pitch_spread": 2.25,
+    "median_hz": 172,
+    "rate": 3.44,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_ward2": {
+  "line": "Ward Heart II is broken. The Tyrant can be hurt now. He has never had to learn how.",
+  "trigger": "directive.ward2",
+  "choice": "v3.wav",
+  "why": "v3.wav: 5.14 s, Whisper 0/2, pitch spread 2.35 st (driest of 2 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.79,
+    "small": 2,
+    "base": 2,
+    "heard": "Wardhart 2 is broken. The Tyrant can be hurt now. He has never had to learn how.",
+    "heard_base": "Wardhart 2 is broken. The tyrant can be hurt now. He has never had to learn how.",
+    "pitch_spread": 2.35,
+    "median_hz": 186,
+    "rate": 3.75,
+    "passed": false
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.96,
+    "small": 0,
+    "base": 2,
+    "heard": "Ward Heart 2 is broken. The tyrant can be hurt now. He has never had to learn how.",
+    "heard_base": "Wardhart II is broken. The tyrant can be hurt now. He has never had to learn how. // // // // // // // // // // // //",
+    "pitch_spread": 2.47,
+    "median_hz": 176,
+    "rate": 3.63,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 5.14,
+    "small": 0,
+    "base": 2,
+    "heard": "Ward Heart 2 is broken. The Tyrant can be hurt now. He has never had to learn how.",
+    "heard_base": "Wardhart 2 is broken. The tyrant can be hurt now. He has never had to learn how.",
+    "pitch_spread": 2.35,
+    "median_hz": 182,
+    "rate": 3.5,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_tyrant": {
+  "line": "The Ossuary Tyrant has joined his collection. The Tail Vault is open.",
+  "trigger": "directive.tyrant",
+  "choice": "v3.wav",
+  "why": "v3.wav: 3.83 s, Whisper 0/0, pitch spread 2.39 st (driest of 2 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 3.77,
+    "small": 0,
+    "base": 0,
+    "heard": "The ossuary tyrant has joined his collection. The tail vault is open.",
+    "heard_base": "The ossuary tyrant has joined his collection. The tail vault is open.",
+    "pitch_spread": 3.08,
+    "median_hz": 179,
+    "rate": 3.18,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 3.49,
+    "small": 0,
+    "base": 0,
+    "heard": "The ossuary tyrant has joined his collection. The tail vault is open.",
+    "heard_base": "The ossuary tyrant has joined his collection. The tail vault is open. // //",
+    "pitch_spread": 2.27,
+    "median_hz": 178,
+    "rate": 3.44,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 3.83,
+    "small": 0,
+    "base": 0,
+    "heard": "The ossuary tyrant has joined his collection. The tail vault is open.",
+    "heard_base": "The ossuary tyrant has joined his collection. The tail vault is open.",
+    "pitch_spread": 2.39,
+    "median_hz": 184,
+    "rate": 3.13,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_ashjaw": {
+  "line": "Ashjaw is dead. Glassfall is still dark, still glass, and now a little quieter.",
+  "trigger": "directive.ashjaw",
+  "choice": "v3.wav",
+  "why": "v3.wav: 4.48 s, Whisper 0/0, pitch spread 1.95 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.62,
+    "small": 0,
+    "base": 0,
+    "heard": "Ashjaw is dead. Glassfall is still dark, still glass, and now a little quieter.",
+    "heard_base": "Ash jaw is dead, glass fall is still dark, still glass, and now a little quieter.",
+    "pitch_spread": 2.33,
+    "median_hz": 180,
+    "rate": 3.03,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.46,
+    "small": 0,
+    "base": 0,
+    "heard": "Ashjaw is dead. Glassfall is still dark, still glass, and now a little quieter.",
+    "heard_base": "Ash jaw is dead, glass fall is still dark, still glass, and now a little quieter.",
+    "pitch_spread": 2.63,
+    "median_hz": 170,
+    "rate": 3.14,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.48,
+    "small": 0,
+    "base": 0,
+    "heard": "Ashjaw is dead. Glassfall is still dark, still glass, and now a little quieter.",
+    "heard_base": "Ash jaw is dead, glass fall is still dark, still glass, and now a little quieter.",
+    "pitch_spread": 1.95,
+    "median_hz": 170,
+    "rate": 3.13,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_gap": {
+  "line": "The Gap fort is broken, and the jaw gate is open. Beyond it, the Brimstone Shelf. It is worse.",
+  "trigger": "directive.gapfort",
+  "choice": "v3.wav",
+  "why": "v3.wav: 6.3 s, Whisper 0/0, pitch spread 1.88 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 6.02,
+    "small": 0,
+    "base": 0,
+    "heard": "The gap fort is broken and the jaw gate is open. Beyond it, the brimstone shelf. It is worse.",
+    "heard_base": "The gap fort is broken and the jawgate is open. Beyond it, the brimstone shelf. It is worse.",
+    "pitch_spread": 2.11,
+    "median_hz": 162,
+    "rate": 3.16,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 5.88,
+    "small": 0,
+    "base": 1,
+    "heard": "The gap fort is broken and the jaw gate is open. Beyond it, the brimstone shelf. It is worse.",
+    "heard_base": "The gap forward is broken and the jawgate is open. Beyond it, the brimstone shelf. It is worse.",
+    "pitch_spread": 2.27,
+    "median_hz": 168,
+    "rate": 3.23,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 6.3,
+    "small": 0,
+    "base": 0,
+    "heard": "The gap fort is broken and the jaw gate is open. Beyond it, the brimstone shelf. It is worse.",
+    "heard_base": "The gap fort is broken and the jawgate is open. Beyond it, the brimstone shelf. It is worse.",
+    "pitch_spread": 1.88,
+    "median_hz": 172,
+    "rate": 3.02,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_guns": {
+  "line": "The gun ridges are silent. You may walk to the Crown now, instead of running.",
+  "trigger": "directive.guns",
+  "choice": "v3.wav",
+  "why": "v3.wav: 3.7 s, Whisper 0/0, pitch spread 2.05 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 3.67,
+    "small": 0,
+    "base": 0,
+    "heard": "The gun ridges are silent. You may walk to the crown now instead of running.",
+    "heard_base": "The gun ridges are silent. You may walk to the crown now instead of running.",
+    "pitch_spread": 2.14,
+    "median_hz": 176,
+    "rate": 4.08,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 3.76,
+    "small": 0,
+    "base": 0,
+    "heard": "The gun ridges are silent. You may walk to the crown now instead of running.",
+    "heard_base": "The gun ridges are silent. You may walk to the crown now instead of running.",
+    "pitch_spread": 2.34,
+    "median_hz": 169,
+    "rate": 3.99,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 3.7,
+    "small": 0,
+    "base": 0,
+    "heard": "The gun ridges are silent. You may walk to the crown now instead of running.",
+    "heard_base": "The gun ridges are silent. You may walk to the crown now instead of running.",
+    "pitch_spread": 2.05,
+    "median_hz": 178,
+    "rate": 4.06,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_shelf_pods": {
+  "line": "The Shelf's last pod is ash. The Brimstone Shelf is purged. The hive is running out of places to grow.",
+  "trigger": "directive.shelf_pods",
+  "choice": "v1.wav",
+  "why": "v1.wav: 5.86 s, Whisper 0/0, pitch spread 2.13 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.86,
+    "small": 0,
+    "base": 0,
+    "heard": "The shelf's last pod is ash. The brimstone shelf is purged. The hive is running out of places to grow.",
+    "heard_base": "The shelf's last pod is ash. The brimstone shelf is purged. The hive is running out of places to grow.",
+    "pitch_spread": 2.13,
+    "median_hz": 200,
+    "rate": 3.41,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 5.96,
+    "small": 0,
+    "base": 0,
+    "heard": "The shelf's last pod is ash. The brimstone shelf is purged. The hive is running out of places to grow.",
+    "heard_base": "The shelf's last pod is ash. The brimstone shelf is purged. The hive is running out of places to grow.",
+    "pitch_spread": 2.57,
+    "median_hz": 182,
+    "rate": 3.35,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 5.63,
+    "small": 0,
+    "base": 0,
+    "heard": "The shelf's last pod is ash. The brimstone shelf is purged. The hive is running out of places to grow.",
+    "heard_base": "The shelf's last pod is ash, the brimstone shelf is purged, the hive is running out of places to grow.",
+    "pitch_spread": 2.35,
+    "median_hz": 200,
+    "rate": 3.55,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_ruins": {
+  "line": "The Warden's core is cold. The hive had grown into it, as it grows into everything of ours. The spire's vault is open.",
+  "trigger": "directive.ruins",
+  "choice": "v2.wav",
+  "why": "v2.wav: 6.96 s, Whisper 0/0, pitch spread 2.52 st (driest of 1 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 7.09,
+    "small": 0,
+    "base": 0,
+    "heard": "The warden's core is cold. The hive had grown into it as it grows into everything of ours. The spire's vault is open.",
+    "heard_base": "The warden's core is cold. The hive had grown into it as it grows into everything of ours. The spire's vault is open.",
+    "pitch_spread": 2.58,
+    "median_hz": 167,
+    "rate": 3.24,
+    "passed": false
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 6.96,
+    "small": 0,
+    "base": 0,
+    "heard": "The warden's core is cold. The hive had grown into it, as it grows into everything of ours. The spire's vault is open.",
+    "heard_base": "The warden's core is cold. The hive had grown into it as it grows into everything of ours. The spire's vault is open.",
+    "pitch_spread": 2.52,
+    "median_hz": 170,
+    "rate": 3.31,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 7.17,
+    "small": 0,
+    "base": 0,
+    "heard": "The warden's core is cold. The hive had grown into it, as it grows into everything of ours. The spire's vault is open.",
+    "heard_base": "The warden's core is cold. The hive had grown into it as it grows into everything of ours. The spire's vault is open.",
+    "pitch_spread": 2.66,
+    "median_hz": 165,
+    "rate": 3.21,
+    "passed": false
+   }
+  ]
+ },
+ "hh_lantern_forge": {
+  "line": "The Forgemaster is dead, and his forge-locks are open. The Hellforge is cold, perhaps for the first time.",
+  "trigger": "directive.forge",
+  "choice": "v2.wav",
+  "why": "v2.wav: 6.25 s, Whisper 0/0, pitch spread 2.04 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 6.07,
+    "small": 0,
+    "base": 0,
+    "heard": "The Forge Master is dead and his Forge Locks are open. The Hell Forge is cold, perhaps for the first time.",
+    "heard_base": "The Forgemaster is dead, and his Forge locks are open. The hell Forge is cold, perhaps for the first time.",
+    "pitch_spread": 2.48,
+    "median_hz": 175,
+    "rate": 3.13,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 6.25,
+    "small": 0,
+    "base": 0,
+    "heard": "The Forge Master is dead, and his Forge Locks are open. The Hell Forge is cold, perhaps for the first time.",
+    "heard_base": "The Forge Master is dead and his Forge locks are open. The hell Forge is cold, perhaps for the first time. //",
+    "pitch_spread": 2.04,
+    "median_hz": 178,
+    "rate": 3.04,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 6.08,
+    "small": 0,
+    "base": 0,
+    "heard": "The Forge Master is dead, and his Forge Locks are open. The Hell Forge is cold, perhaps for the first time.",
+    "heard_base": "The Forge Master is dead, and his Forge locks are open. The hell Forge is cold, perhaps for the first time.",
+    "pitch_spread": 2.54,
+    "median_hz": 178,
+    "rate": 3.12,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_matriarch": {
+  "line": "The Cinder Matriarch is dead. I did not expect to say that. Her hoard lies open behind the crown ledge.",
+  "trigger": "directive.matriarch",
+  "choice": "v1.wav",
+  "why": "v1.wav: 6.19 s, Whisper 1/1, pitch spread 2.56 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 6.19,
+    "small": 1,
+    "base": 1,
+    "heard": "The cinder matriarch is dead. I did not expect to say that. Her horde lies open behind the crown ledge.",
+    "heard_base": "The cinder matriarch is dead. I did not expect to say that. Her horde lies open behind the crown ledge. // // // // // // // // // // // // // // // // // // // // //",
+    "pitch_spread": 2.56,
+    "median_hz": 163,
+    "rate": 3.23,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 6.28,
+    "small": 1,
+    "base": 1,
+    "heard": "The cinder matriarch is dead. I did not expect to say that. Her horde lies open behind the crown ledge.",
+    "heard_base": "The cinder matriarch is dead. I did not expect to say that. Her horde lies open behind the crown ledge.",
+    "pitch_spread": 2.58,
+    "median_hz": 182,
+    "rate": 3.19,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 6.21,
+    "small": 1,
+    "base": 1,
+    "heard": "The cinder matriarch is dead. I did not expect to say that. Her horde lies open behind the crown ledge.",
+    "heard_base": "The cinder matriarch is dead. I did not expect to say that. Her horde lies open behind the crown ledge.",
+    "pitch_spread": 2.89,
+    "median_hz": 186,
+    "rate": 3.22,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_crown": {
+  "line": "That was the last ward. The Crown's shield is falling, and Hornholt has noticed.",
+  "trigger": "directive.crown",
+  "choice": "v2.wav",
+  "why": "v2.wav: 3.99 s, Whisper 0/0, pitch spread 2.52 st (driest of 2 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.06,
+    "small": 0,
+    "base": 0,
+    "heard": "That was the last ward. The crown's shield is falling and Hornhold has noticed.",
+    "heard_base": "That was the last ward. The crown's shield is falling and Hornholt has noticed.",
+    "pitch_spread": 2.53,
+    "median_hz": 176,
+    "rate": 3.45,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 3.99,
+    "small": 0,
+    "base": 0,
+    "heard": "That was the last ward. The crown's shield is falling and Hornholt has noticed.",
+    "heard_base": "That was the last ward. The crown's shield is falling and Hornholt has noticed.",
+    "pitch_spread": 2.52,
+    "median_hz": 180,
+    "rate": 3.51,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.04,
+    "small": 1,
+    "base": 1,
+    "heard": "That was the last ward. The crown shield is falling and Hornholt has noticed.",
+    "heard_base": "That was the last ward. The crown's shield is falling and Hornholt is noticed.",
+    "pitch_spread": 2.48,
+    "median_hz": 163,
+    "rate": 3.47,
+    "passed": false
+   }
+  ]
+ },
+ "hh_lantern_gate": {
+  "line": "The Demon Gate is shut. Nothing more comes through; whatever waits on the other side can go on waiting.",
+  "trigger": "directive.gate",
+  "choice": "v2.wav",
+  "why": "v2.wav: 5.76 s, Whisper 0/0, pitch spread 2.36 st (driest of 2 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.3,
+    "small": 0,
+    "base": 0,
+    "heard": "The demon gate is shut. Nothing more comes through. Whatever waits on the other side can go on waiting.",
+    "heard_base": "the demon gate is shut. Nothing more comes through. Whatever waits on the other side can go on waiting.",
+    "pitch_spread": 2.26,
+    "median_hz": 180,
+    "rate": 3.59,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 5.76,
+    "small": 0,
+    "base": 0,
+    "heard": "The demon gate is shut. Nothing more comes through. Whatever waits on the other side can go on waiting.",
+    "heard_base": "The demon gate is shut, nothing more comes through. Whatever waits on the other side can go on waiting.",
+    "pitch_spread": 2.36,
+    "median_hz": 162,
+    "rate": 3.3,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 5.49,
+    "small": 0,
+    "base": 0,
+    "heard": "The Demon Gate is shut, nothing more comes through, whatever waits on the other side can go on waiting.",
+    "heard_base": "The demon gate is shut, nothing more comes through, whatever waits on the other side can go on waiting.",
+    "pitch_spread": 2.44,
+    "median_hz": 170,
+    "rate": 3.46,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_court": {
+  "line": "Lord Xith is dead, and the court with him. I hope he was entertained. The treasury is open.",
+  "trigger": "directive.court (carries Xith)",
+  "choice": "v1.wav",
+  "why": "v1.wav: 4.78 s, Whisper 0/0, pitch spread 1.97 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.78,
+    "small": 0,
+    "base": 0,
+    "heard": "Lord Zith is dead and the court with him. I hope he was entertained. The treasury is open.",
+    "heard_base": "Lord Zith is dead and the court with him. I hope he was entertained. The treasury is open.",
+    "pitch_spread": 1.97,
+    "median_hz": 195,
+    "rate": 3.76,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.53,
+    "small": 0,
+    "base": 1,
+    "heard": "Lord Zith is dead and the court with him. I hope he was entertained. The treasury is open.",
+    "heard_base": "Lord Zith is dead in the court with him. I hope he was entertained. The treasury is open.",
+    "pitch_spread": 2.35,
+    "median_hz": 205,
+    "rate": 3.97,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.86,
+    "small": 0,
+    "base": 1,
+    "heard": "Lord Zith is dead and the court with him. I hope he was entertained. The treasury is open.",
+    "heard_base": "Lord Zith is dead in the court with him. I hope he was entertained. The treasury is open.",
+    "pitch_spread": 2.47,
+    "median_hz": 186,
+    "rate": 3.7,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_hornholt": {
+  "line": "Hornholt burns. It was the hive's last city on Hesper. Its treasury and its Hive Nectar are yours.",
+  "trigger": "directive.hornholt",
+  "choice": "v3.wav",
+  "why": "v3.wav: 5.79 s, Whisper 0/0, pitch spread 2.11 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.99,
+    "small": 0,
+    "base": 0,
+    "heard": "Hornholt Burns, it was the hive's last city on Hesper. Its treasury and its hive nectar are yours.",
+    "heard_base": "Hornholt burns. It was the hive's last city on Hesper. Its treasury and its hive nectar are yours.",
+    "pitch_spread": 3.25,
+    "median_hz": 172,
+    "rate": 3.01,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 6.23,
+    "small": 0,
+    "base": 0,
+    "heard": "Hornholt Burns, it was the hive's last city on Hesper. Its treasury and its hive nectar are yours.",
+    "heard_base": "Hornholt burns. It was the Hive's last city on Hesper. Its treasury and its Hive nectar are yours.",
+    "pitch_spread": 2.8,
+    "median_hz": 182,
+    "rate": 2.89,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 5.79,
+    "small": 0,
+    "base": 0,
+    "heard": "Hornholt Burns. It was the hive's last city on Hesper. Its treasury and its hive nectar are yours.",
+    "heard_base": "Hornholt burns. It was the hive's last city on Hesper. Its treasury and its hive nectar are yours.",
+    "pitch_spread": 2.11,
+    "median_hz": 177,
+    "rate": 3.11,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_ship": {
+  "line": "The reactor is dead, and the ship with it. The Descent is open. She is down there.",
+  "trigger": "directive.ship",
+  "choice": "v2.wav",
+  "why": "v2.wav: 4.29 s, Whisper 0/0, pitch spread 1.42 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.33,
+    "small": 0,
+    "base": 0,
+    "heard": "The reactor is dead and the ship with it. The descent is open. She is down there.",
+    "heard_base": "The reactor is dead and the ship with it. The descent is open. She is down there.",
+    "pitch_spread": 1.77,
+    "median_hz": 171,
+    "rate": 3.92,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.29,
+    "small": 0,
+    "base": 0,
+    "heard": "The reactor is dead and the ship with it. The descent is open. She is down there.",
+    "heard_base": "The reactor is dead and the ship with it. The descent is open. She is down there.",
+    "pitch_spread": 1.42,
+    "median_hz": 174,
+    "rate": 3.96,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.35,
+    "small": 0,
+    "base": 0,
+    "heard": "The reactor is dead and the ship with it. The descent is open. She is down there.",
+    "heard_base": "The reactor is dead and the ship with it. The descent is open. She is down there.",
+    "pitch_spread": 2.51,
+    "median_hz": 170,
+    "rate": 3.91,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_brood": {
+  "line": "The Queen is dead and the hive is silent. I have nothing left to report. I find I do not mind.",
+  "trigger": "directive.brood (finale; the Hive Queen)",
+  "choice": "v2.wav",
+  "why": "v2.wav: 6.1 s, Whisper 0/0, pitch spread 2.37 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 6.09,
+    "small": 0,
+    "base": 0,
+    "heard": "The queen is dead and the hive is silent. I have nothing left to report. I find I do not mind.",
+    "heard_base": "The queen is dead and the hive is silent. I have nothing left to report. I find I do not mind.",
+    "pitch_spread": 2.44,
+    "median_hz": 160,
+    "rate": 3.45,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 6.1,
+    "small": 0,
+    "base": 0,
+    "heard": "The queen is dead and the hive is silent. I have nothing left to report. I find I do not mind.",
+    "heard_base": "The queen is dead and the hive is silent. I have nothing left to report. I find I do not mind.",
+    "pitch_spread": 2.37,
+    "median_hz": 162,
+    "rate": 3.44,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 6.24,
+    "small": 0,
+    "base": 0,
+    "heard": "The queen is dead and the hive is silent. I have nothing left to report. I find I do not mind.",
+    "heard_base": "The queen is dead and the hive is silent. I have nothing left to report. I find I do not mind.",
+    "pitch_spread": 2.46,
+    "median_hz": 178,
+    "rate": 3.37,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_vreth": {
+  "line": "Huntmaster Vreth is dead. He wanted a worthy hunt. He seems to have found one.",
+  "trigger": "directive.vreth",
+  "choice": "v1.wav",
+  "why": "v1.wav: 4.36 s, Whisper 0/0, pitch spread 2.09 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.36,
+    "small": 0,
+    "base": 0,
+    "heard": "Huntmaster Vreth is dead. He wanted a worthy hunt. He seems to have found one.",
+    "heard_base": "Huntmaster of wreath is dead. He wanted a worthy hunt. He seems to have found one. // // // //",
+    "pitch_spread": 2.09,
+    "median_hz": 190,
+    "rate": 3.44,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.3,
+    "small": 0,
+    "base": 0,
+    "heard": "Hunt Master Vreth is dead. He wanted a worthy hunt. He seems to have found one.",
+    "heard_base": "Huntmaster Vreath is dead. He wanted a worthy hunt. He seems to have found one.",
+    "pitch_spread": 2.94,
+    "median_hz": 176,
+    "rate": 3.49,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.58,
+    "small": 0,
+    "base": 0,
+    "heard": "Huntmaster Vreth is dead. He wanted a worthy hunt. He seems to have found one.",
+    "heard_base": "Hunt master of wreath is dead. He wanted a worthy hunt. He seems to have found one.",
+    "pitch_spread": 2.12,
+    "median_hz": 186,
+    "rate": 3.28,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_custodian": {
+  "line": "The Custodian has stopped. It guarded this ship long after there was a ship worth guarding. Its rifle is yours.",
+  "trigger": "kill.custodian",
+  "choice": "v3.wav",
+  "why": "v3.wav: 6.15 s, Whisper 0/0, pitch spread 1.83 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 6.06,
+    "small": 0,
+    "base": 0,
+    "heard": "The Custodian has stopped. It guarded this ship long after there was a ship worth guarding. Its rifle is yours.",
+    "heard_base": "The custodian has stopped. It guarded this ship long after there was a ship worth guarding. Its rifle is yours.",
+    "pitch_spread": 2.65,
+    "median_hz": 168,
+    "rate": 3.3,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 6.1,
+    "small": 0,
+    "base": 0,
+    "heard": "The custodian has stopped. It guarded this ship long after there was a ship worth guarding. Its rifle is yours.",
+    "heard_base": "The custodian has stopped. It guarded this ship long after there was a ship worth guarding. Its rifle is yours. // // // // // // // // // // // // // // // // // // // // //",
+    "pitch_spread": 2.38,
+    "median_hz": 166,
+    "rate": 3.28,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 6.15,
+    "small": 0,
+    "base": 0,
+    "heard": "The custodian has stopped. It guarded this ship long after there was a ship worth guarding. Its rifle is yours.",
+    "heard_base": "The custodian has stopped. It guarded this ship long after there was a ship worth guarding. Its rifle is yours. // // // // // // // // // // // // // // // // // //",
+    "pitch_spread": 1.83,
+    "median_hz": 175,
+    "rate": 3.25,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_high_pyre": {
+  "line": "The High Pyre has gone out. I did not know they could. His reliquary is open.",
+  "trigger": "kill.high_pyre",
+  "choice": "v3.wav",
+  "why": "v3.wav: 4.1 s, Whisper 0/0, pitch spread 2.06 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.08,
+    "small": 0,
+    "base": 0,
+    "heard": "The high pyre has gone out. I did not know they could. His reliquary is open.",
+    "heard_base": "The high pyre has gone out, I did not know they could. His reliquary is open.",
+    "pitch_spread": 3.02,
+    "median_hz": 187,
+    "rate": 3.92,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.08,
+    "small": 0,
+    "base": 1,
+    "heard": "The high pyre has gone out. I did not know they could. His reliquary is open.",
+    "heard_base": "The high-pier has gone out. I did not know they could. His reliquary is open.",
+    "pitch_spread": 2.22,
+    "median_hz": 182,
+    "rate": 3.92,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.1,
+    "small": 0,
+    "base": 0,
+    "heard": "The high pyre has gone out, I did not know they could, his reliquary is open.",
+    "heard_base": "The high pyre has gone out. I did not know they could. His reliquary is open.",
+    "pitch_spread": 2.06,
+    "median_hz": 167,
+    "rate": 3.9,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_sin_harvester": {
+  "line": "The Sin-Harvester is dead, and his borrowed limbs with him. The Archive stands open.",
+  "trigger": "kill.sin_harvester",
+  "choice": "v3.wav",
+  "why": "v3.wav: 4.46 s, Whisper 1/1, pitch spread 1.91 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.31,
+    "small": 1,
+    "base": 1,
+    "heard": "The Sin Harvester is dead and is borrowed limbs with him. The archive stands open.",
+    "heard_base": "The sin-harvester is dead and is borrowed limbs with him. The archive stands open.",
+    "pitch_spread": 2.01,
+    "median_hz": 176,
+    "rate": 3.48,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.53,
+    "small": 1,
+    "base": 1,
+    "heard": "The sin harvester is dead and is borrowed limbs with him. The archive stands open.",
+    "heard_base": "The sin-harvester is dead and is borrowed limbs with him. The archive stands open.",
+    "pitch_spread": 2.17,
+    "median_hz": 176,
+    "rate": 3.31,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.46,
+    "small": 1,
+    "base": 1,
+    "heard": "The Sin Harvester is dead and is borrowed limbs with him. The archive stands open.",
+    "heard_base": "The sin-harvester is dead and is borrowed limbs with him. The archive stands open.",
+    "pitch_spread": 1.91,
+    "median_hz": 168,
+    "rate": 3.36,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_conductor": {
+  "line": "The Conductor is dead. The Grounding Rod will take you down. I would not look at the drop.",
+  "trigger": "kill.conductor",
+  "choice": "v3.wav",
+  "why": "v3.wav: 4.67 s, Whisper 0/0, pitch spread 2.08 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.75,
+    "small": 0,
+    "base": 0,
+    "heard": "The conductor is dead. The grounding rod will take you down. I would not look at the drop.",
+    "heard_base": "The conductor is dead. The grounding rod will take you down. I would not look at the drop. // // // // // // // // // // // // // // // // // // // // // //",
+    "pitch_spread": 2.2,
+    "median_hz": 180,
+    "rate": 3.79,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.51,
+    "small": 0,
+    "base": 0,
+    "heard": "The conductor is dead. The grounding rod will take you down. I would not look at the drop.",
+    "heard_base": "The conductor is dead, the grounding rod will take you down, I would not look at the drop.",
+    "pitch_spread": 2.2,
+    "median_hz": 180,
+    "rate": 3.99,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.67,
+    "small": 0,
+    "base": 0,
+    "heard": "The conductor is dead. The grounding rod will take you down. I would not look at the drop.",
+    "heard_base": "The conductor is dead. The grounding rod will take you down. I would not look at the drop.",
+    "pitch_spread": 2.08,
+    "median_hz": 180,
+    "rate": 3.86,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_ssekh": {
+  "line": "Lady Ssekh is dead. She wanted a little blood first, and never said whose. Two thrones are left.",
+  "trigger": "kill.ssekh",
+  "choice": "v2.wav",
+  "why": "v2.wav: 5.93 s, Whisper 0/1, pitch spread 2.39 st (driest of 2 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 6.18,
+    "small": 1,
+    "base": 1,
+    "heard": "Lady Shek is dead. She wanted a little blood first, and never said who's. Two thrones are left.",
+    "heard_base": "Lady Shek is dead. She wanted a little blood first and never said who's. Two thrones are left. // // //",
+    "pitch_spread": 3.09,
+    "median_hz": 180,
+    "rate": 2.91,
+    "passed": false
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 5.93,
+    "small": 0,
+    "base": 1,
+    "heard": "Lady Shek is dead. She wanted a little blood first and never said whose. Two thrones are left.",
+    "heard_base": "Lady Shek is dead. She wanted a little blood first and never said who's. Two thrones are left.",
+    "pitch_spread": 2.39,
+    "median_hz": 186,
+    "rate": 3.03,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 6.08,
+    "small": 0,
+    "base": 1,
+    "heard": "Lady Sec is dead. She wanted a little blood first, and never said whose. Two thrones are left.",
+    "heard_base": "Lady Sec is dead. She wanted a little blood first, and never said who's. Two thrones are left.",
+    "pitch_spread": 2.42,
+    "median_hz": 186,
+    "rate": 2.96,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_mraal": {
+  "line": "Lord Mraal never said a word. He has kept that up. One throne left.",
+  "trigger": "kill.mraal",
+  "choice": "v2.wav",
+  "why": "v2.wav: 4.04 s, Whisper 0/0, pitch spread 0.92 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.12,
+    "small": 0,
+    "base": 0,
+    "heard": "Lord Morrell never said a word. He has kept that up. One throne left.",
+    "heard_base": "Lord Morale never said a word. He has kept that up. One throne left.",
+    "pitch_spread": 1.87,
+    "median_hz": 193,
+    "rate": 3.4,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.04,
+    "small": 0,
+    "base": 0,
+    "heard": "Lord Morrell never said a word. He has kept that up, one throne left.",
+    "heard_base": "Lord Morale never said a word. He has kept that up. One throne left.",
+    "pitch_spread": 0.92,
+    "median_hz": 176,
+    "rate": 3.46,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.13,
+    "small": 0,
+    "base": 0,
+    "heard": "Lord Morrell never said a word. He has kept that up. One throne left.",
+    "heard_base": "Lord Morale never said a word. He has kept that up. One throne left.",
+    "pitch_spread": 1.98,
+    "median_hz": 186,
+    "rate": 3.39,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_hierarch": {
+  "line": "The Hierarch is dead. His ship is not, yet. The reactor's cage is open: break the core.",
+  "trigger": "kill.hierarch",
+  "choice": "v2.wav",
+  "why": "v2.wav: 5.02 s, Whisper 0/0, pitch spread 2.39 st (driest of 2 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.93,
+    "small": 0,
+    "base": 0,
+    "heard": "The Hierarch is dead. His ship is not yet. The reactor's cage is open. Break the core.",
+    "heard_base": "The hierarchy is dead, his ship is not yet. The reactor's cage is open, break the core.",
+    "pitch_spread": 2.45,
+    "median_hz": 176,
+    "rate": 3.45,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 5.02,
+    "small": 0,
+    "base": 0,
+    "heard": "The Hierarch is dead. His ship is not yet. The reactor's cage is open. Break the core.",
+    "heard_base": "The hierarchy is dead, his ship is not yet, the reactor's cage is open, break the core.",
+    "pitch_spread": 2.39,
+    "median_hz": 179,
+    "rate": 3.38,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 5.36,
+    "small": 0,
+    "base": 0,
+    "heard": "The Hierarch is dead. His ship is not yet. The reactor's cage is open. Break the core.",
+    "heard_base": "The hierarchy is dead, his ship is not yet, the reactor's cage is open, break the core.",
+    "pitch_spread": 2.55,
+    "median_hz": 184,
+    "rate": 3.17,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_vharg": {
+  "line": "Kennelmaster Vharg is dead. The hounds do not seem to miss him.",
+  "trigger": "kill.vharg",
+  "choice": "v1.wav",
+  "why": "v1.wav: 3.28 s, Whisper 0/2, pitch spread 2.96 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 3.28,
+    "small": 0,
+    "base": 2,
+    "heard": "Kennelmaster Varg is dead. The hounds do not seem to miss him.",
+    "heard_base": "Kennelmaster Vargas dead, the hounds do not seem to miss him.",
+    "pitch_spread": 2.96,
+    "median_hz": 181,
+    "rate": 3.66,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 3.09,
+    "small": 0,
+    "base": 2,
+    "heard": "Kennelmaster Varg is dead. The hounds do not seem to miss him.",
+    "heard_base": "Kennelmaster Vargas dead, the hounds do not seem to miss him.",
+    "pitch_spread": 2.99,
+    "median_hz": 203,
+    "rate": 3.88,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 3.31,
+    "small": 0,
+    "base": 2,
+    "heard": "Kennelmaster Varg is dead. The hounds do not seem to miss him.",
+    "heard_base": "Kennelmaster Vargas dead, the hounds do not seem to miss him.",
+    "pitch_spread": 3.59,
+    "median_hz": 188,
+    "rate": 3.63,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_swollen": {
+  "line": "The Swollen has burst. Most of it is now on you.",
+  "trigger": "kill.the_swollen (D07)",
+  "choice": "v1.wav",
+  "why": "v1.wav: 3.11 s, Whisper 0/0, pitch spread 2.18 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 3.11,
+    "small": 0,
+    "base": 0,
+    "heard": "The swollen has burst. Most of it is now on you.",
+    "heard_base": "The swollen has burst, most of it is now, on you.",
+    "pitch_spread": 2.18,
+    "median_hz": 184,
+    "rate": 3.53,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 2.95,
+    "small": 0,
+    "base": 0,
+    "heard": "The swollen has burst. Most of it is now on you.",
+    "heard_base": "The swollen has burst, most of it is now on you.",
+    "pitch_spread": 2.71,
+    "median_hz": 163,
+    "rate": 3.73,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 3.04,
+    "small": 0,
+    "base": 0,
+    "heard": "The swollen has burst. Most of it is now on you.",
+    "heard_base": "The swollen has burst, most of it is now, on you.",
+    "pitch_spread": 2.44,
+    "median_hz": 178,
+    "rate": 3.62,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_pod_first": {
+  "line": "One pod burned. The other eleven have noticed.",
+  "trigger": "new.pod_first (Kreegfall pod 1)",
+  "choice": "v1.wav",
+  "why": "v1.wav: 2.3 s, Whisper 1/1, pitch spread 1.68 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 2.3,
+    "small": 1,
+    "base": 1,
+    "heard": "One pod burned, the other 11 have noticed.",
+    "heard_base": "One pod burned, the other 11 have noticed.",
+    "pitch_spread": 1.68,
+    "median_hz": 203,
+    "rate": 3.48,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 2.34,
+    "small": 1,
+    "base": 1,
+    "heard": "One pod burned, the other 11 have noticed.",
+    "heard_base": "One pod burned, the other 11 have noticed.",
+    "pitch_spread": 2.43,
+    "median_hz": 193,
+    "rate": 3.42,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 2.23,
+    "small": 1,
+    "base": 1,
+    "heard": "One pod burned, the other 11 have noticed.",
+    "heard_base": "One pod burned, the other 11 have noticed.",
+    "pitch_spread": 2.4,
+    "median_hz": 213,
+    "rate": 3.58,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_muster": {
+  "line": "Hornholt is mustering. Every defender of the city at once, which does at least save time.",
+  "trigger": "objective.hornholt_muster",
+  "choice": "v1.wav",
+  "why": "v1.wav: 4.39 s, Whisper 0/0, pitch spread 2.14 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.39,
+    "small": 0,
+    "base": 0,
+    "heard": "Hornholt is mustering. Every defender of the city at once, which does at least save time.",
+    "heard_base": "Hornholt is mustering. Every defender of the city at once, which does at least save time.",
+    "pitch_spread": 2.14,
+    "median_hz": 195,
+    "rate": 3.64,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.41,
+    "small": 0,
+    "base": 0,
+    "heard": "Hornholt is mustering every defender of the city at once, which does at least save time.",
+    "heard_base": "Hornholt is mustering, every defender of the city at once, which does at least save time.",
+    "pitch_spread": 2.23,
+    "median_hz": 200,
+    "rate": 3.63,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.57,
+    "small": 0,
+    "base": 0,
+    "heard": "Hornholt is mustering, every defender of the city at once, which does at least save time.",
+    "heard_base": "Hornholt is mustering. Every defender of the city at once, which does at least save time. //",
+    "pitch_spread": 2.95,
+    "median_hz": 200,
+    "rate": 3.5,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_radar": {
+  "line": "Hornholt is nearly empty. I have marked the last of them. They are not hiding well.",
+  "trigger": "objective.hornholt_radar",
+  "choice": "v1.wav",
+  "why": "v1.wav: 4.11 s, Whisper 0/0, pitch spread 2.01 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.11,
+    "small": 0,
+    "base": 0,
+    "heard": "Hornholt is nearly empty. I have marked the last of them. They are not hiding well.",
+    "heard_base": "Hornholt is nearly empty. I have marked the last of them. They are not hiding well.",
+    "pitch_spread": 2.01,
+    "median_hz": 172,
+    "rate": 3.9,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.05,
+    "small": 0,
+    "base": 0,
+    "heard": "Hornholt is nearly empty. I have marked the last of them. They are not hiding well.",
+    "heard_base": "Hornholt is nearly empty. I have marked the last of them. They are not hiding well.",
+    "pitch_spread": 2.36,
+    "median_hz": 183,
+    "rate": 3.95,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.04,
+    "small": 0,
+    "base": 0,
+    "heard": "Hornholt is nearly empty. I have marked the last of them. They are not hiding well.",
+    "heard_base": "Hornholt is nearly empty. I have marked the last of them. They are not hiding well.",
+    "pitch_spread": 2.19,
+    "median_hz": 182,
+    "rate": 3.96,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_creep_beacon": {
+  "line": "This pylon was ours once. It still knows me. The beacon is awake: a second gate on the web.",
+  "trigger": "objective.creep_beacon_lit",
+  "choice": "v1.wav",
+  "why": "v1.wav: 5.77 s, Whisper 0/0, pitch spread 1.87 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.77,
+    "small": 0,
+    "base": 0,
+    "heard": "This pylon was ours once, it still knows me. The beacon is awake, a second gate on the web.",
+    "heard_base": "This pylon was ours once, it still knows me. The beacon is awake, a second gate on the web.",
+    "pitch_spread": 1.87,
+    "median_hz": 180,
+    "rate": 3.29,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 5.66,
+    "small": 0,
+    "base": 0,
+    "heard": "This pylon was ours once, it still knows me. The beacon is awake, a second gate on the web.",
+    "heard_base": "This pylon was ours once, it still knows me. The beacon is awake, a second gate on the web.",
+    "pitch_spread": 2.42,
+    "median_hz": 174,
+    "rate": 3.36,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 5.54,
+    "small": 0,
+    "base": 0,
+    "heard": "This pylon was ours once, it still knows me. The beacon is awake, a second gate on the web.",
+    "heard_base": "This pylon was ours once, it still knows me. The beacon is awake, a second gate on the web.",
+    "pitch_spread": 2.88,
+    "median_hz": 167,
+    "rate": 3.43,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_relay": {
+  "line": "The relay is awake. It found your weakest point and improved it. It did not have to look far.",
+  "trigger": "objective.relay",
+  "choice": "v2.wav",
+  "why": "v2.wav: 4.6 s, Whisper 0/0, pitch spread 2.11 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 4.56,
+    "small": 0,
+    "base": 0,
+    "heard": "The relay is awake. It found your weakest point and improved it. It did not have to look far.",
+    "heard_base": "The relay is awake, it found your weakest point and improved it, it did not have to look far.",
+    "pitch_spread": 2.98,
+    "median_hz": 188,
+    "rate": 4.17,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.6,
+    "small": 0,
+    "base": 0,
+    "heard": "The relay is awake. It found your weakest point and improved it. It did not have to look far.",
+    "heard_base": "The relay is awake, it found your weakest point and improved it. It did not have to look far.",
+    "pitch_spread": 2.11,
+    "median_hz": 186,
+    "rate": 4.13,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 4.51,
+    "small": 0,
+    "base": 0,
+    "heard": "The relay is awake. It found your weakest point and improved it. It did not have to look far.",
+    "heard_base": "The relay is awake, it found your weakest point and improved it, it did not have to look far.",
+    "pitch_spread": 2.43,
+    "median_hz": 198,
+    "rate": 4.21,
+    "passed": true
+   }
+  ]
+ },
+ "hh_lantern_lectern": {
+  "line": "Ancient grafts. The hive collected them, as it collects everything. Wear them better than it did.",
+  "trigger": "objective.lectern (D05, first use)",
+  "choice": "v2.wav",
+  "why": "v2.wav: 4.98 s, Whisper 1/1, pitch spread 1.77 st (driest of 3 unhurried passing takes of 3)",
+  "takes": [
+   {
+    "file": "v1.wav",
+    "seconds": 5.25,
+    "small": 1,
+    "base": 1,
+    "heard": "Ancient graphs. The hive collected them as it collects everything. Wear them better than it did.",
+    "heard_base": "Ancient graphs. The Hive collected them as it collects everything. Wear them better than it did.",
+    "pitch_spread": 2.06,
+    "median_hz": 165,
+    "rate": 3.05,
+    "passed": true
+   },
+   {
+    "file": "v2.wav",
+    "seconds": 4.98,
+    "small": 1,
+    "base": 1,
+    "heard": "Ancient graphs. The hive collected them as it collects everything. Wear them better than it did.",
+    "heard_base": "ancient graphs. The hive collected them as it collects everything, wear them better than it did.",
+    "pitch_spread": 1.77,
+    "median_hz": 182,
+    "rate": 3.22,
+    "passed": true
+   },
+   {
+    "file": "v3.wav",
+    "seconds": 5.13,
+    "small": 1,
+    "base": 1,
+    "heard": "Ancient graphs. The hive collected them as it collects everything. Wear them better than it did.",
+    "heard_base": "Ancient graphs, the hive collected them as it collects everything. Wear them better than it did.",
+    "pitch_spread": 1.8,
+    "median_hz": 182,
+    "rate": 3.12,
+    "passed": true
+   }
+  ]
+ }
+}

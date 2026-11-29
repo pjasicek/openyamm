@@ -337,11 +337,11 @@ decorations:
   - id: deco:x_fire_warren_se
     room: room:warren
     decoration: hh_horn_fire_bowl
-    at: [520, 2480]
+    at: [400, 2528]
   - id: deco:x_fire_warren_sw
     room: room:warren
     decoration: hh_horn_fire_bowl
-    at: [-520, 2480]
+    at: [-624, 2408]
   - id: deco:x_fire_warren_w
     room: room:warren
     decoration: hh_horn_fire_bowl

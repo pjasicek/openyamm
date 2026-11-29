@@ -733,11 +733,11 @@ decorations:
   - id: deco:fire_aisle_n3
     room: room:cathedral
     decoration: hh_horn_fire_bowl
-    at: [512, -3500]
+    at: [448, -3516]
   - id: deco:fire_aisle_s1
     room: room:cathedral
     decoration: hh_horn_fire_bowl
-    at: [-1024, -5360]
+    at: [-832, -5328]
   - id: deco:fire_aisle_s2
     room: room:cathedral
     decoration: hh_horn_fire_bowl
@@ -749,11 +749,11 @@ decorations:
   - id: deco:fire_atlas_n
     room: room:atlas
     decoration: hh_horn_fire_bowl
-    at: [-4180, -2090]
+    at: [-4132, -2338]
   - id: deco:fire_atlas_s
     room: room:atlas
     decoration: hh_horn_fire_bowl
-    at: [-3880, -3700]
+    at: [-4072, -3492]
   - id: deco:fire_brain_1
     room: room:brain
     decoration: hh_horn_fire_bowl
@@ -773,7 +773,7 @@ decorations:
   - id: deco:fire_gallery_e
     room: room:palate
     decoration: hh_horn_fire_bowl
-    at: [-2100, 620]
+    at: [-1988, 556]
   - id: deco:fire_gallery_w
     room: room:palate
     decoration: hh_horn_fire_bowl
@@ -781,11 +781,11 @@ decorations:
   - id: deco:fire_jaw_e
     room: room:nave
     decoration: hh_horn_fire_bowl
-    at: [-2950, -4262]
+    at: [-2990, -4174]
   - id: deco:fire_jaw_w
     room: room:nave
     decoration: hh_horn_fire_bowl
-    at: [-2950, -4600]
+    at: [-3270, -4584]
   - id: deco:fire_jaws_e
     room: room:jaws
     decoration: hh_horn_fire_bowl
@@ -837,11 +837,11 @@ decorations:
   - id: deco:fire_spine_e
     room: room:cathedral
     decoration: hh_horn_fire_bowl
-    at: [1430, -4280]
+    at: [1182, -4344]
   - id: deco:fire_spine_w
     room: room:cathedral
     decoration: hh_horn_fire_bowl
-    at: [-2200, -4280]
+    at: [-1952, -4344]
   - id: deco:fire_sternum_n
     room: room:sternum
     decoration: hh_horn_fire_bowl

@@ -103,7 +103,7 @@ steps:
       source: |
         assert(evt.GetMapActorMonsterId(7) == 10089 and not evt.IsMapActorDead(7), "D04's Brood Mother stands")
         assert(evt.KillMapActor(7), "killed the Brood Mother")
-  - advance_runtime: {seconds: 3}
+  - advance_runtime: {seconds: 16}   # lane VO: the Lantern speaks (after any line it is still saying), then names the implant
   # After a kill: the counts are the previous step's (the kill gives nothing; no cursor), one line names the implant.
   - &killed
     play_lua:
@@ -136,7 +136,7 @@ steps:
         end
         local names = {"Chitin Graft", "Reflex Mesh", "Hunter's Eye", "Ember Lattice", "Converter", "Kinetic Coil",
                        "Adrenaline Gland", "Siphoner", "Hunter's Eye"}
-        local line = "(Implant: " .. names[step + 1] .. ".)"
+        local line = "Implant: " .. names[step + 1] .. "."
         local first = lines:find(line, 1, true)
         assert(first, "the status line names the implant: " .. lines)
         assert(not lines:find(line, first + 1, true), "the implant's line once: " .. lines)
@@ -165,7 +165,7 @@ steps:
       source: |
         assert(evt.GetMapActorMonsterId(6) == 10129 and not evt.IsMapActorDead(6), "the Gullet Maw stands")
         assert(evt.KillMapActor(6), "killed the Gullet Maw")
-  - advance_runtime: {seconds: 3}
+  - advance_runtime: {seconds: 16}   # lane VO: the Lantern speaks (after any line it is still saying), then names the implant
   - *killed
   - combat_loot: {actor_index: 6, item_id: 11406}
   - *looted
@@ -179,7 +179,7 @@ steps:
       source: |
         assert(evt.GetMapActorMonsterId(5) == 10149 and not evt.IsMapActorDead(5), "the Ossuary Tyrant stands")
         assert(evt.KillMapActor(5), "killed the Ossuary Tyrant")
-  - advance_runtime: {seconds: 3}
+  - advance_runtime: {seconds: 16}   # lane VO: the Lantern speaks (after any line it is still saying), then names the implant
   - *killed
   - combat_loot: {actor_index: 5, item_id: 11407}
   - *looted
@@ -193,7 +193,7 @@ steps:
       source: |
         assert(evt.GetMapActorMonsterId(8) == 10169 and not evt.IsMapActorDead(8), "the Forgemaster stands")
         assert(evt.KillMapActor(8), "killed the Forgemaster")
-  - advance_runtime: {seconds: 3}
+  - advance_runtime: {seconds: 16}   # lane VO: the Lantern speaks (after any line it is still saying), then names the implant
   - *killed
   - combat_loot: {actor_index: 8, item_id: 11400}
   - *looted
@@ -207,7 +207,7 @@ steps:
       source: |
         assert(evt.GetMapActorMonsterId(2) == 10185 and not evt.IsMapActorDead(2), "the Conductor stands")
         assert(evt.KillMapActor(2), "killed the Conductor")
-  - advance_runtime: {seconds: 3}
+  - advance_runtime: {seconds: 16}   # lane VO: the Lantern speaks (after any line it is still saying), then names the implant
   - *killed
   - combat_loot: {actor_index: 2, item_id: 11408}
   - *looted
@@ -224,7 +224,7 @@ steps:
         evt.SetMonGroupBit(133, MonsterBits.Invisible, 0)
         assert(evt.GetMapActorMonsterId(30) == 10188 and not evt.IsMapActorDead(30), "Lord Xith stands")
         assert(evt.KillMapActor(30), "killed Lord Xith")
-  - advance_runtime: {seconds: 3}
+  - advance_runtime: {seconds: 16}   # lane VO: the Lantern speaks (after any line it is still saying), then names the implant
   - *killed
   - combat_loot: {actor_index: 30, item_id: 11412}
   - *looted
@@ -234,7 +234,7 @@ steps:
       source: |
         assert(evt.GetMapActorMonsterId(20) == 10187 and not evt.IsMapActorDead(20), "Lord Mraal stands")
         assert(evt.KillMapActor(20), "killed Lord Mraal")
-  - advance_runtime: {seconds: 3}
+  - advance_runtime: {seconds: 16}   # lane VO: the Lantern speaks (after any line it is still saying), then names the implant
   - *killed
   - combat_loot: {actor_index: 20, item_id: 11413}
   - *looted
@@ -248,7 +248,7 @@ steps:
       source: |
         assert(evt.GetMapActorMonsterId(43) == 10184 and not evt.IsMapActorDead(43), "the Hierarch stands")
         assert(evt.KillMapActor(43), "killed the Hierarch")
-  - advance_runtime: {seconds: 3}
+  - advance_runtime: {seconds: 16}   # lane VO: the Lantern speaks (after any line it is still saying), then names the implant
   - *killed
   - combat_loot: {actor_index: 43, item_id: 11410}
   - *looted
@@ -304,8 +304,8 @@ steps:
   - play_lua:
       source: |
         local lines = status()
-        assert(lines:find("The High Pyre is ash.", 1, true), "the High Pyre's line: " .. lines)
-        assert(select(2, lines:gsub("The High Pyre is ash%.", "")) == 1, "the High Pyre's line once: " .. lines)
+        assert(lines:find("The High Pyre has gone out.", 1, true), "the High Pyre's line: " .. lines)
+        assert(select(2, lines:gsub("The High Pyre has gone out%.", "")) == 1, "the High Pyre's line once: " .. lines)
   - assert: {qbit_set: [120080]}
   # A refilled High Pyre (a third one, after the bit): nothing again.
   - {spawn_actor: {monster_id: 10049, count: 2, near_party: true}}
@@ -330,7 +330,7 @@ steps:
       source: |
         assert(evt.GetMapActorMonsterId(204) == 10179 and not evt.IsMapActorDead(204), "Huntmaster Vreth stands")
   - damage_actor: {actor_index: 204, amount: 100000}
-  - advance_runtime: {seconds: 3}
+  - advance_runtime: {seconds: 20}   # lane VO: Vharakesh's arrival line, Vreth's line, then the implant's
   - assert: {qbit_set: [120025], actor_visible: {actor_index: 204, dead: true}}
   - *killed
   # No item_id: combat_loot stops early when the party already holds the expected item (the Tyrant's copy).

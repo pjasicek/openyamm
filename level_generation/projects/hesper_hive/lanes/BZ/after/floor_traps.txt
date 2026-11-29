@@ -1,0 +1,14 @@
+hh_d01: 425 floors, 66 reached from the start, 0 trap floors: 0 findings
+hh_d02: 450 floors, 172 reached from the start, 0 trap floors: 0 findings
+hh_d04: 678 floors, 268 reached from the start, 0 trap floors: 0 findings
+hh_d05: sentry: immobile actor 20 Pyre-Magog at -4176 1040 96, 96 over the floor below
+hh_d05: sentry: immobile actor 21 Pyre-Magog at -3536 1040 96, 96 over the floor below
+hh_d05: 2730 floors, 588 reached from the start, 0 trap floors: 0 findings
+hh_d07: 1660 floors, 484 reached from the start, 0 trap floors: 0 findings
+hh_d08: 1320 floors, 296 reached from the start, 0 trap floors: 0 findings
+hh_d09: 823 floors, 371 reached from the start, 0 trap floors: 0 findings
+hh_d11: 1584 floors, 336 reached from the start, 0 trap floors: 0 findings
+hh_d12: 1190 floors, 249 reached from the start, 0 trap floors: 0 findings
+hh_d13: 1845 floors, 486 reached from the start, 0 trap floors: 0 findings
+hh_d14: 1776 floors, 895 reached from the start, 0 trap floors: 0 findings
+11 maps: 0 findings

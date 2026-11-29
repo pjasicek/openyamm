@@ -1,0 +1,12 @@
+derived: hh_lantern_court_take
+
+kind: derived
+loop: false
+variants: 1
+ring:
+  hz: 78
+  mix: 0.13
+highpass_hz: 170
+lowpass_hz: 6600
+line: Lord Xith is dead, and the court with him. I hope he was entertained. The treasury
+  is open.

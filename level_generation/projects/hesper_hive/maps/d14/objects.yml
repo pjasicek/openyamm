@@ -669,14 +669,14 @@ lights:
     pulse: {intensity: [0.6, 1], frequency: 0.3}
   - id: light:r2_bowl2
     room: room:bore
-    at: [1700, -1952]
+    at: [1788, -1984]
     height: 150
     radius: 550
     color: [255, 130, 50]
     pulse: {intensity: [0.6, 1], frequency: 0.3}
   - id: light:r2_bowl3
     room: room:bore
-    at: [2406, -2700]
+    at: [2398, -2604]
     height: 150
     radius: 550
     color: [255, 130, 50]
@@ -1934,7 +1934,7 @@ decorations:
   - id: deco:fire_marrow1
     room: room:marrow
     decoration: hh_horn_fire_bowl
-    at: [5500, 1056]
+    at: [5708, 904]
   - id: deco:fire_marrow2
     room: room:marrow
     decoration: hh_horn_fire_bowl
@@ -1950,11 +1950,11 @@ decorations:
   - id: deco:fire_r2_2
     room: room:bore
     decoration: hh_horn_fire_bowl
-    at: [1700, -1952]
+    at: [1788, -1984]
   - id: deco:fire_r2_3
     room: room:bore
     decoration: hh_horn_fire_bowl
-    at: [2406, -2700]
+    at: [2398, -2604]
   - id: deco:fire_r2_4
     room: room:barracks
     decoration: hh_horn_fire_bowl
@@ -1962,7 +1962,7 @@ decorations:
   - id: deco:fire_shaft
     room: room:shaft_foot
     decoration: hh_horn_fire_bowl
-    at: [-800, -6150]
+    at: [-800, -6182]
   - id: deco:fire_shard_e
     room: room:shard
     decoration: hh_horn_fire_bowl

@@ -1,0 +1,12 @@
+derived: hh_lantern_enter_d09_take
+
+kind: derived
+loop: false
+variants: 1
+ring:
+  hz: 78
+  mix: 0.13
+highpass_hz: 170
+lowpass_hz: 6600
+line: Hellwyrm Roost. Something enormous is breathing below. I would suggest quiet,
+  but I have met you.

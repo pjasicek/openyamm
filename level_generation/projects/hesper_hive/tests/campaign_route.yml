@@ -1455,6 +1455,13 @@ steps:
 - assert_mechanism:
     id: 11
     state: closed
+- assert:
+    sprite_shown:
+    - 127
+    - 128
+    sprite_hidden:
+    - 129
+    - 130
 - set_pose:
     map: hh_d05.blv
     x: -3856
@@ -1475,6 +1482,11 @@ steps:
     state_dump_map_var:
       index: 9
       value: 1
+- advance_runtime:
+    seconds: 3
+- assert_mechanism:
+    id: 11
+    state: closed
 - set_pose:
     map: hh_d05.blv
     x: 4736
@@ -1494,46 +1506,6 @@ steps:
 - assert:
     state_dump_map_var:
       index: 10
-      value: 1
-- set_pose:
-    map: hh_d05.blv
-    x: -4000
-    y: 4380
-    z: -768
-    yaw: 1.570796
-    pitch: -0.25
-- clear_hostiles:
-    radius: 1500
-- advance_runtime:
-    seconds: 4
-- press_interact:
-    expect:
-      kind: event_target
-- advance_runtime:
-    seconds: 0.5
-- assert:
-    state_dump_map_var:
-      index: 11
-      value: 1
-- set_pose:
-    map: hh_d05.blv
-    x: 7070
-    y: 5216
-    z: 0
-    yaw: 0.0
-    pitch: -0.25
-- clear_hostiles:
-    radius: 1500
-- advance_runtime:
-    seconds: 4
-- press_interact:
-    expect:
-      kind: event_target
-- advance_runtime:
-    seconds: 0.5
-- assert:
-    state_dump_map_var:
-      index: 12
       value: 1
 - advance_runtime:
     seconds: 8
@@ -8671,7 +8643,7 @@ steps:
 - walk_to:
     x: 17152
     y: 19200
-    z: 1472
+    z: 1576
     z_tolerance: 900
     radius: 360
     timeout_seconds: 180
@@ -8679,7 +8651,7 @@ steps:
 - walk_to:
     x: 17408
     y: 18432
-    z: 1472
+    z: 1728
     z_tolerance: 900
     radius: 360
     timeout_seconds: 180
@@ -10740,7 +10712,7 @@ steps:
     map: hh_vharakesh.odm
     x: 18022
     y: 18432
-    z: 1550
+    z: 1736
     yaw: 0.0
     pitch: -0.12
 - save_game:

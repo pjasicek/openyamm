@@ -540,7 +540,9 @@ def objects():
     ff = 'hh_horn_fire_bowl'
     bright = 'hh_fire_bowl_bright'
     # Lane DZ (H-109): banquet_2 and guard_3 stand beside the Bower and Observatory Stair doors (they stood before
-    # them and held the Nobles' bodies back; tests/body_fit.py).
+    # them and held the Nobles' bodies back; tests/body_fit.py). Lane BZ (2026-11-28): the gallery bowls off the
+    # wing doors, ledge_2 off the Guard Stair, and the stair bowls (they stood on the flights) up beside the
+    # towers' doors (tests/deco_clearance.py).
     bowls = [('portico_s1', 'portico', [-400, -380], ff), ('portico_s2', 'portico', [400, -380], ff),
              ('portico_n1', 'portico', [-400, 150], ff), ('portico_n2', 'portico', [400, 150], ff),
              ('bridge_n', 'petitions', [-300, 2450], ff), ('bridge_n2', 'petitions', [300, 2450], ff),
@@ -551,22 +553,22 @@ def objects():
              ('dais_w', 'court', [-380, 5950], bright), ('dais_e', 'court', [380, 5950], bright),
              ('treasury_1', 'treasury', [-600, 6400], ff), ('treasury_2', 'treasury', [600, 6400], ff),
              ('vault', 'crown_vault', [400, 7700], ff),
-             ('wgal_1', 'west_gallery', [-2400, 3000], ff), ('wgal_2', 'west_gallery', [-1900, 3150], ff),
+             ('wgal_1', 'west_gallery', [-2208, 2968], ff), ('wgal_2', 'west_gallery', [-1900, 3150], ff),
              ('banquet_1', 'banquet', [-3900, 2500], ff), ('banquet_2', 'banquet', [-3060, 3790], ff),
              ('senes_1', 'seneschal', [-3200, 4050], ff), ('senes_2', 'seneschal', [-3200, 4720], ff),
              ('bower_1', 'ssekh', [-3450, 5200], ff), ('bower_2', 'ssekh', [-2400, 6050], ff),
              ('venom', 'venom', [-3720, 5800], ff),
-             ('egal_1', 'east_gallery', [2400, 3000], ff), ('egal_2', 'east_gallery', [1900, 3150], ff),
+             ('egal_1', 'east_gallery', [2208, 2968], ff), ('egal_2', 'east_gallery', [1900, 3150], ff),
              ('guard_1', 'guard_hall', [2750, 2500], ff), ('guard_2', 'guard_hall', [3950, 2500], ff),
              ('guard_3', 'guard_hall', [3060, 3790], ff), ('guard_4', 'guard_hall', [3950, 3780], ff),
              ('cham_1', 'chamberlain', [3200, 4050], ff), ('cham_2', 'chamberlain', [3200, 4720], ff),
              ('xith_1', 'xith', [2380, 5200], ff), ('xith_2', 'xith', [2380, 6050], ff),
              ('cistern', 'cistern', [-400, 3450], ff),
-             ('ledge_1', 'mraal_pit', [-100, 3420], ff), ('ledge_2', 'mraal_pit', [1730, 3420], ff),
+             ('ledge_1', 'mraal_pit', [-100, 3420], ff), ('ledge_2', 'mraal_pit', [1474, 3452], ff),
              ('ledge_3', 'mraal_pit', [-100, 4780], ff), ('ledge_4', 'mraal_pit', [1730, 4780], ff),
              ('oub_1', 'oubliette', [-900, 5000], ff), ('oub_2', 'oubliette', [900, 5000], ff),
              ('den_1', 'mraal_den', [150, 2700], ff), ('den_2', 'mraal_den', [1130, 2700], ff),
-             ('ssekh_stair', 'ssekh_stair', [-2920, 4480], ff), ('xith_stair', 'xith_stair', [2920, 4480], ff)]
+             ('ssekh_stair', 'ssekh', [-3100, 5150], ff), ('xith_stair', 'xith', [3100, 5150], ff)]
     decorations = [{'id': f'deco:fire_{k}', 'room': 'room:' + rm, 'at': at, 'decoration': d} for k, rm, at, d in bowls]
     # V-DL: the curved ribs (form()), the thrones' horns and crests, the bridge's fangs.
     decorations += [d for d in RIB_DECOS if d]
@@ -826,22 +828,19 @@ def wiring(casks, chests):
          'effects': [{'set': {'var': mv('duel'), 'value': 1}}, {'lights_on': flares},
                      {'shake': {'strength': 0.3, 'seconds': 0.6}}, {'lua': challenge}]},
     ]
-    texts = ['Lady Ssekh falls. The doors of the court grind open; two thrones are left.',
-             'Lord Mraal falls like a felled tower. The doors grind open; one throne is left.']
     for k, (key, group, _, name) in enumerate(LORDS):
         effects = [{'set': {'var': mv('duel'), 'value': 0}}, {'add': {'var': mv('stage'), 'value': 1}},
                    {'lights_off': flares}, {'shake': {'strength': 0.4, 'seconds': 1.0}}]
         if k < 2:
             ev.append({'id': f'evt:lord_{k + 1}_dead', 'preset': 'script', 'trigger': 'timer', 'every': 2,
                        'once': True, 'condition': {'kills': {'group': group}}, 'opens': ['door:great'],
-                       'effects': effects + [{'text': texts[k]}]})
+                       'effects': effects})   # lane VO: no text; the Lantern's Ssekh / Mraal line
         else:
             ev.append({'id': 'evt:court_deposed', 'preset': 'script', 'trigger': 'timer', 'every': 2, 'once': True,
                        'condition': {'all': [{'kills': {'group': g}} for _, g, _, _ in LORDS]},
                        'opens': ['door:great', 'door:screen'],
                        'effects': effects + [{'set': {'var': mv('deposed'), 'value': 1}},
-                                             {'shake': {'strength': 0.6, 'seconds': 1.2}},
-                                             {'text': 'The court is empty. Behind the thrones, the treasury opens.'}],
+                                             {'shake': {'strength': 0.6, 'seconds': 1.2}}],   # lane VO
                        'notes': "V-W's kill hooks pay each lord's arms and complete Depose the Court (d12_cleared)."})
     ev += [
         {'id': 'evt:treasury', 'preset': 'door', 'source': 'door:screen', 'title': 'Horn screen',

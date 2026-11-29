@@ -1,0 +1,12 @@
+Lady Ssekh is dead. She wanted a little blood first, <break time="0.2s" /> and never said whose. Two thrones are left.
+
+kind: tts
+loop: false
+variants: 3
+model: eleven_multilingual_v2
+voice_id: SAz9YHcvj6GT2YYXdXww
+voice_settings:
+  stability: 0.85
+  similarity_boost: 0.8
+line: Lady Ssekh is dead. She wanted a little blood first, and never said whose. Two
+  thrones are left.

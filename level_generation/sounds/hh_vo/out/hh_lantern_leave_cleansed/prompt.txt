@@ -1,0 +1,11 @@
+derived: hh_lantern_leave_cleansed_take
+
+kind: derived
+loop: false
+variants: 1
+ring:
+  hz: 78
+  mix: 0.13
+highpass_hz: 170
+lowpass_hz: 6600
+line: Go. I will mind the quiet.

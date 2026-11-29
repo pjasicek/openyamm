@@ -625,7 +625,7 @@ def objects():
          'facing': 250},
         {'id': 'deco:fire_overlook', 'room': 'room:roost', 'at': [-4700, -2220], 'floor_height': OVER_TOP,
          'decoration': 'hh_horn_fire_bowl'},
-        {'id': 'deco:egg_cache', 'room': 'room:bone_cache', 'at': [-6528, 4150], 'decoration': 'hh_hot_scoria'},
+        {'id': 'deco:egg_cache', 'room': 'room:bone_cache', 'at': [-6472, 4182], 'decoration': 'hh_hot_scoria'},
         {'id': 'deco:pool_black', 'room': 'room:seep', 'at': [-2350, -3200], 'decoration': 'hh_ichor_pool'},
     ]
     for k, at in enumerate(((-4650, -3050), (-3550, -3100), (-5850, -3050))):
@@ -640,9 +640,9 @@ def objects():
                             'decoration': 'hh_hot_scoria'})
     for key, c in NESTS.items():
         decorations.append({'id': f'deco:eggs_{key}', 'room': 'room:roost', 'at': list(c), 'decoration': 'hh_hot_scoria'})
-    bowls = [('camp_1', 'camp', [-1500, 0]), ('camp_2', 'camp', [-2500, 0]), ('camp_3', 'camp', [-1960, 760]),
-             ('watch_1', 'watch', [-2780, 1650]), ('watch_2', 'watch', [-1680, 1650]),
-             ('seep_fire', 'seep', [-2350, -3880]), ('watch_3', 'watch', [-2780, 1250]), ('watch_4', 'watch', [-1700, 1000]), ('watch_5', 'watch', [-2200, 1650]),
+    bowls = [('camp_1', 'camp', [-1692, 0]), ('camp_2', 'camp', [-2500, 0]), ('camp_3', 'camp', [-1792, 616]),
+             ('watch_1', 'watch', [-2732, 1466]), ('watch_2', 'watch', [-1680, 1650]),
+             ('seep_fire', 'seep', [-2350, -3880]), ('watch_3', 'watch', [-2780, 1250]), ('watch_4', 'watch', [-1708, 1320]), ('watch_5', 'watch', [-2200, 1650]),
              ('larder', 'larder', [-1440, 1420]),
              ('pens_1', 'pens', [-3200, 2980]), ('pens_2', 'pens', [-2120, 2980])]
     decorations += [{'id': f'deco:fire_{k}', 'room': 'room:' + rm, 'at': at, 'decoration': ff} for k, rm, at in bowls]

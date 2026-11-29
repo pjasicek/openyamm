@@ -1,0 +1,12 @@
+hh_d01: 1 actors, 10 spawn points, 13 decoration cylinders: 0 findings, 0 notes
+hh_d02: 10 actors, 4 spawn points, 7 decoration cylinders: 0 findings, 2 notes
+hh_d04: 17 actors, 8 spawn points, 7 decoration cylinders: 0 findings, 0 notes
+hh_d05: 33 actors, 42 spawn points, 29 decoration cylinders: 0 findings, 1 notes
+hh_d07: 6 actors, 17 spawn points, 14 decoration cylinders: 0 findings, 1 notes
+hh_d08: 25 actors, 19 spawn points, 13 decoration cylinders: 0 findings, 2 notes
+hh_d09: 15 actors, 16 spawn points, 20 decoration cylinders: 0 findings, 8 notes
+hh_d11: 40 actors, 11 spawn points, 15 decoration cylinders: 0 findings, 0 notes
+hh_d12: 31 actors, 14 spawn points, 20 decoration cylinders: 0 findings, 0 notes
+hh_d13: 87 actors, 31 spawn points, 32 decoration cylinders: 0 findings, 3 notes
+hh_d14: 60 actors, 37 spawn points, 28 decoration cylinders: 0 findings, 7 notes
+11 maps: 0 findings

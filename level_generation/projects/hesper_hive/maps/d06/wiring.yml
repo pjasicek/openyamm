@@ -206,7 +206,6 @@ events:
           var:
             map_var: in_stomach
           value: 0
-      - text: The Gullet Maw is dead. The Pylorus slackens.
     notes: Cut out the Gullet completes by itself on its death (lane W/K10 kill hook).
   - id: evt:nerve_e
     preset: door

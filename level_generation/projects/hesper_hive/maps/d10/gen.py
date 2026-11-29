@@ -890,7 +890,7 @@ def wiring(casks, chests):
          'effects': [{'lua': 'Hesper.wardBroken(3)'},
                      {'set': {'var': {'map_var': 'ward_down'}, 'value': 1}},
                      {'lua': kill_turrets},
-                     {'text': 'Ward III is broken. The coil goes dark, and outside the storm falters.'},
+                     # Lane VO: no text; the Lantern's Ground the Storm (or Break the Crown) line after the cinematic.
                      {'cinematic': {'id': 'cinematic:ward3_falls', 'then': 'evt:beam3_down'}}]},
         {'id': 'evt:beam3_down', 'preset': 'script', 'trigger': 'call', 'effects': beam_down},
         {'id': 'evt:ward3_spent', 'preset': 'script', 'trigger': 'load', 'condition': {'qbit': WARD3_BIT},
@@ -899,8 +899,7 @@ def wiring(casks, chests):
                      *beam_down]},
         {'id': 'evt:conductor_dead', 'preset': 'script', 'trigger': 'timer', 'every': 2, 'once': True,
          'condition': dead(90),
-         'effects': [{'set': {'var': {'map_var': 'in_crown'}, 'value': 0}},
-                     {'text': 'The Conductor falls. The Grounding Rod hums at the coil\'s foot.'}],
+         'effects': [{'set': {'var': {'map_var': 'in_crown'}, 'value': 0}}],   # lane VO: the Lantern speaks
          'notes': "The Conductor's kill hook (lane V-W) pays the Storm Coil and sets d10_cleared 120040."},
         {'id': 'evt:grounding_rod', 'preset': 'script', 'trigger': 'step', 'source': 'plate:rod',
          'condition': {'map_var': 'ward_down'},

@@ -1,0 +1,1389 @@
+# Written by gen_jobs.py (lane VO); edit lanes/VO/tools/script.py.
+schema: openyamm.elevenlabs.jobs.v1
+budget: 30000
+defaults:
+  variants: 1
+  formats:
+  - mp3_44100_192
+  - mp3_44100_128
+jobs:
+- id: hh_lantern_wake_take
+  kind: tts
+  group: Lantern takes
+  prompt: Gate network online, <break time="0.4s" /> what is left of it. One thread still holds. <break time="0.4s" /> It
+    leads to Hesper.
+  line: Gate network online, what is left of it. One thread still holds. It leads to Hesper.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: &id001
+    stability: 0.85
+    similarity_boost: 0.8
+- id: hh_lantern_wake
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_wake_take
+  group: Lantern voice
+  line: Gate network online, what is left of it. One thread still holds. It leads to Hesper.
+  sound_id: 60100
+  title: web.first_open
+  ring: &id002
+    hz: 78
+    mix: 0.13
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_arrival_take
+  kind: tts
+  group: Lantern takes
+  prompt: Lantern online. Welcome to Hesper, a Kreegan hive. <break time="0.4s" /> I am the only thing here that is glad to
+    see you.
+  line: Lantern online. Welcome to Hesper, a Kreegan hive. I am the only thing here that is glad to see you.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_arrival
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_arrival_take
+  group: Lantern voice
+  line: Lantern online. Welcome to Hesper, a Kreegan hive. I am the only thing here that is glad to see you.
+  sound_id: 60101
+  title: arrival.hesper
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_return_first_take
+  kind: tts
+  group: Lantern takes
+  prompt: Back on Hesper. The hive did not miss you. <break time="0.4s" /> I did, somewhat.
+  line: Back on Hesper. The hive did not miss you. I did, somewhat.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_return_first
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_return_first_take
+  group: Lantern voice
+  line: Back on Hesper. The hive did not miss you. I did, somewhat.
+  sound_id: 60400
+  title: arrival.return (first)
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_return_a_take
+  kind: tts
+  group: Lantern takes
+  prompt: You are back. The hive has not improved while you were away.
+  line: You are back. The hive has not improved while you were away.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_return_a
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_return_a_take
+  group: Lantern voice
+  line: You are back. The hive has not improved while you were away.
+  sound_id: 60401
+  title: arrival.return (a)
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_return_b_take
+  kind: tts
+  group: Lantern takes
+  prompt: Hesper again. The hive has not forgiven you. <break time="0.4s" /> It does not know how.
+  line: Hesper again. The hive has not forgiven you. It does not know how.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_return_b
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_return_b_take
+  group: Lantern voice
+  line: Hesper again. The hive has not forgiven you. It does not know how.
+  sound_id: 60402
+  title: arrival.return (b)
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_return_cleansed_take
+  kind: tts
+  group: Lantern takes
+  prompt: Hesper is still quiet. I have been listening.
+  line: Hesper is still quiet. I have been listening.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_return_cleansed
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_return_cleansed_take
+  group: Lantern voice
+  line: Hesper is still quiet. I have been listening.
+  sound_id: 60403
+  title: arrival.return_cleansed
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_sky_take
+  kind: tts
+  group: Lantern takes
+  prompt: Look up. <break time="0.4s" /> The sky has a colour again. I had no record of which one.
+  line: Look up. The sky has a colour again. I had no record of which one.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_sky
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_sky_take
+  group: Lantern voice
+  line: Look up. The sky has a colour again. I had no record of which one.
+  sound_id: 60406
+  title: objective.cleansed_sky
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_leave_take
+  kind: tts
+  group: Lantern takes
+  prompt: Go home and rest. <break time="0.3s" /> The hive will not.
+  line: Go home and rest. The hive will not.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_leave
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_leave_take
+  group: Lantern voice
+  line: Go home and rest. The hive will not.
+  sound_id: 60404
+  title: objective.leave_hesper
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_leave_cleansed_take
+  kind: tts
+  group: Lantern takes
+  prompt: Go. I will mind the quiet.
+  line: Go. I will mind the quiet.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_leave_cleansed
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_leave_cleansed_take
+  group: Lantern voice
+  line: Go. I will mind the quiet.
+  sound_id: 60405
+  title: objective.leave_hesper_cleansed
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_vharakesh_take
+  kind: tts
+  group: Lantern takes
+  prompt: Vharakesh. The red dome is the Crown; it holds while any ward does. I have lit a beacon, for quick exits.
+  line: Vharakesh. The red dome is the Crown; it holds while any ward does. I have lit a beacon, for quick exits.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_vharakesh
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_vharakesh_take
+  group: Lantern voice
+  line: Vharakesh. The red dome is the Crown; it holds while any ward does. I have lit a beacon, for quick exits.
+  sound_id: 60120
+  title: arrival.vharakesh
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_enter_d01_take
+  kind: tts
+  group: Lantern takes
+  prompt: They pour imps here the way your smiths pour nails. Break the vents first. She does not run out.
+  line: They pour imps here the way your smiths pour nails. Break the vents first. She does not run out.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_enter_d01
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_enter_d01_take
+  group: Lantern voice
+  line: They pour imps here the way your smiths pour nails. Break the vents first. She does not run out.
+  sound_id: 60410
+  title: enter.d01
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_enter_d02_take
+  kind: tts
+  group: Lantern takes
+  prompt: The hounds are fed here. Judging by the bones, they are fed well.
+  line: The hounds are fed here. Judging by the bones, they are fed well.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_enter_d02
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_enter_d02_take
+  group: Lantern voice
+  line: The hounds are fed here. Judging by the bones, they are fed well.
+  sound_id: 60411
+  title: enter.d02
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_enter_d03_take
+  kind: tts
+  group: Lantern takes
+  prompt: An Ancient ship. My makers' work, half eaten. I would like the rest of it back.
+  line: An Ancient ship. My makers' work, half eaten. I would like the rest of it back.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_enter_d03
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_enter_d03_take
+  group: Lantern voice
+  line: An Ancient ship. My makers' work, half eaten. I would like the rest of it back.
+  sound_id: 60412
+  title: enter.d03
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_enter_d04_take
+  kind: tts
+  group: Lantern takes
+  prompt: A nursery. Do not linger by the eggs; they take it as an invitation.
+  line: A nursery. Do not linger by the eggs; they take it as an invitation.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_enter_d04
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_enter_d04_take
+  group: Lantern voice
+  line: A nursery. Do not linger by the eggs; they take it as an invitation.
+  sound_id: 60413
+  title: enter.d04
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_enter_d05_take
+  kind: tts
+  group: Lantern takes
+  prompt: A temple to four sins. The Kreegan were being modest; they have more. The first Ward Heart is at the altar.
+  line: A temple to four sins. The Kreegan were being modest; they have more. The first Ward Heart is at the altar.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_enter_d05
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_enter_d05_take
+  group: Lantern voice
+  line: A temple to four sins. The Kreegan were being modest; they have more. The first Ward Heart is at the altar.
+  sound_id: 60414
+  title: enter.d05
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_enter_d06_take
+  kind: tts
+  group: Lantern takes
+  prompt: We are inside something alive, and it is hungry. Keep moving. Standing still is what food does.
+  line: We are inside something alive, and it is hungry. Keep moving. Standing still is what food does.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_enter_d06
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_enter_d06_take
+  group: Lantern voice
+  line: We are inside something alive, and it is hungry. Keep moving. Standing still is what food does.
+  sound_id: 60415
+  title: enter.d06
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_enter_d07_take
+  kind: tts
+  group: Lantern takes
+  prompt: Something enormous died here. The Kreegan have been adding to it ever since. The second Ward Heart is at the far
+    end.
+  line: Something enormous died here. The Kreegan have been adding to it ever since. The second Ward Heart is at the far end.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_enter_d07
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_enter_d07_take
+  group: Lantern voice
+  line: Something enormous died here. The Kreegan have been adding to it ever since. The second Ward Heart is at the far end.
+  sound_id: 60416
+  title: enter.d07
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_enter_d08_take
+  kind: tts
+  group: Lantern takes
+  prompt: Their war-forge. Most of what has been shooting at you was made here. The rest is being made now.
+  line: Their war-forge. Most of what has been shooting at you was made here. The rest is being made now.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_enter_d08
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_enter_d08_take
+  group: Lantern voice
+  line: Their war-forge. Most of what has been shooting at you was made here. The rest is being made now.
+  sound_id: 60417
+  title: enter.d08
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_enter_d09_take
+  kind: tts
+  group: Lantern takes
+  prompt: Hellwyrm Roost. Something enormous is breathing below. <break time="0.3s" /> I would suggest quiet, but I have met
+    you.
+  line: Hellwyrm Roost. Something enormous is breathing below. I would suggest quiet, but I have met you.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_enter_d09
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_enter_d09_take
+  group: Lantern voice
+  line: Hellwyrm Roost. Something enormous is breathing below. I would suggest quiet, but I have met you.
+  sound_id: 60418
+  title: enter.d09
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_enter_d10_take
+  kind: tts
+  group: Lantern takes
+  prompt: The storm over the Shelf is made here, on purpose. The third Ward Heart is at the top. <break time="0.4s" /> So
+    is the lightning.
+  line: The storm over the Shelf is made here, on purpose. The third Ward Heart is at the top. So is the lightning.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_enter_d10
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_enter_d10_take
+  group: Lantern voice
+  line: The storm over the Shelf is made here, on purpose. The third Ward Heart is at the top. So is the lightning.
+  sound_id: 60419
+  title: enter.d10
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_enter_d11_take
+  kind: tts
+  group: Lantern takes
+  prompt: A Kreegan gate. My makers built theirs to join worlds; this one exists to empty them.
+  line: A Kreegan gate. My makers built theirs to join worlds; this one exists to empty them.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_enter_d11
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_enter_d11_take
+  group: Lantern voice
+  line: A Kreegan gate. My makers built theirs to join worlds; this one exists to empty them.
+  sound_id: 60420
+  title: enter.d11
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_enter_d12_take
+  kind: tts
+  group: Lantern takes
+  prompt: 'Their nobles keep court here: three lords, three thrones, no subjects left. They will be glad of visitors.'
+  line: 'Their nobles keep court here: three lords, three thrones, no subjects left. They will be glad of visitors.'
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_enter_d12
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_enter_d12_take
+  group: Lantern voice
+  line: 'Their nobles keep court here: three lords, three thrones, no subjects left. They will be glad of visitors.'
+  sound_id: 60421
+  title: enter.d12
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_enter_d13_take
+  kind: tts
+  group: Lantern takes
+  prompt: The ship that brought the brood here. It ate a world, and it is still not full.
+  line: The ship that brought the brood here. It ate a world, and it is still not full.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_enter_d13
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_enter_d13_take
+  group: Lantern voice
+  line: The ship that brought the brood here. It ate a world, and it is still not full.
+  sound_id: 60422
+  title: enter.d13
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_enter_d14_take
+  kind: tts
+  group: Lantern takes
+  prompt: This is the bottom of the hive. <break time="0.3s" /> She knows you are coming. She has never needed to worry before.
+  line: This is the bottom of the hive. She knows you are coming. She has never needed to worry before.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_enter_d14
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_enter_d14_take
+  group: Lantern voice
+  line: This is the bottom of the hive. She knows you are coming. She has never needed to worry before.
+  sound_id: 60423
+  title: enter.d14
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_beachhead_take
+  kind: tts
+  group: Lantern takes
+  prompt: Gate secured. Four regions of Kreegan, one brood, <break time="0.3s" /> and you. Start with the crucible in Ashgate.
+  line: Gate secured. Four regions of Kreegan, one brood, and you. Start with the crucible in Ashgate.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_beachhead
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_beachhead_take
+  group: Lantern voice
+  line: Gate secured. Four regions of Kreegan, one brood, and you. Start with the crucible in Ashgate.
+  sound_id: 60102
+  title: directive.beachhead
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_crucible_take
+  kind: tts
+  group: Lantern takes
+  prompt: The Crucible Mother is dead. Four of her embers survived, <break time="0.3s" /> which is more than she did. Her
+    hoard is open.
+  line: The Crucible Mother is dead. Four of her embers survived, which is more than she did. Her hoard is open.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_crucible
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_crucible_take
+  group: Lantern voice
+  line: The Crucible Mother is dead. Four of her embers survived, which is more than she did. Her hoard is open.
+  sound_id: 60103
+  title: directive.crucible
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_kennels_take
+  kind: tts
+  group: Lantern takes
+  prompt: Three-Jaws is dead. The packs on the roads have lost their alpha, and are now merely vicious.
+  line: Three-Jaws is dead. The packs on the roads have lost their alpha, and are now merely vicious.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_kennels
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_kennels_take
+  group: Lantern voice
+  line: Three-Jaws is dead. The packs on the roads have lost their alpha, and are now merely vicious.
+  sound_id: 60104
+  title: directive.kennels
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_derelict_take
+  kind: tts
+  group: Lantern takes
+  prompt: An Ancient armoury, mostly empty. One blaster is whole, and its cell still holds. Do point it away from me.
+  line: An Ancient armoury, mostly empty. One blaster is whole, and its cell still holds. Do point it away from me.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_derelict
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_derelict_take
+  group: Lantern voice
+  line: An Ancient armoury, mostly empty. One blaster is whole, and its cell still holds. Do point it away from me.
+  sound_id: 60105
+  title: directive.derelict
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_ward1_take
+  kind: tts
+  group: Lantern takes
+  prompt: Ward Heart One is broken. Far off, the Crown's shield flickers. It is not used to that.
+  line: Ward Heart I is broken. Far off, the Crown's shield flickers. It is not used to that.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_ward1
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_ward1_take
+  group: Lantern voice
+  line: Ward Heart I is broken. Far off, the Crown's shield flickers. It is not used to that.
+  sound_id: 60106
+  title: directive.ward1
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_pods_take
+  kind: tts
+  group: Lantern takes
+  prompt: Last pod burned. Nothing new will hatch in Kreegfall. What has already hatched is still your problem.
+  line: Last pod burned. Nothing new will hatch in Kreegfall. What has already hatched is still your problem.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_pods
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_pods_take
+  group: Lantern voice
+  line: Last pod burned. Nothing new will hatch in Kreegfall. What has already hatched is still your problem.
+  sound_id: 60107
+  title: directive.pods
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_raze_take
+  kind: tts
+  group: Lantern takes
+  prompt: Ashgate burns. Its stores are open, and so is the Well of Fury. It will make you strong and very bad company.
+  line: Ashgate burns. Its stores are open, and so is the Well of Fury. It will make you strong and very bad company.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_raze
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_raze_take
+  group: Lantern voice
+  line: Ashgate burns. Its stores are open, and so is the Well of Fury. It will make you strong and very bad company.
+  sound_id: 60430
+  title: directive.raze
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_clutch_take
+  kind: tts
+  group: Lantern takes
+  prompt: The Brood Mother is dead. A few thousand Kreegan will now never be born. Her hoard is open.
+  line: The Brood Mother is dead. A few thousand Kreegan will now never be born. Her hoard is open.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_clutch
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_clutch_take
+  group: Lantern voice
+  line: The Brood Mother is dead. A few thousand Kreegan will now never be born. Her hoard is open.
+  sound_id: 60431
+  title: directive.clutch
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_gullet_take
+  kind: tts
+  group: Lantern takes
+  prompt: The Gullet Maw is dead, and the Pylorus has gone slack. The throat has stopped breathing. You may start again.
+  line: The Gullet Maw is dead, and the Pylorus has gone slack. The throat has stopped breathing. You may start again.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_gullet
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_gullet_take
+  group: Lantern voice
+  line: The Gullet Maw is dead, and the Pylorus has gone slack. The throat has stopped breathing. You may start again.
+  sound_id: 60432
+  title: directive.gullet
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_ward2_take
+  kind: tts
+  group: Lantern takes
+  prompt: Ward Heart Two is broken. The Tyrant can be hurt now. <break time="0.3s" /> He has never had to learn how.
+  line: Ward Heart II is broken. The Tyrant can be hurt now. He has never had to learn how.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_ward2
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_ward2_take
+  group: Lantern voice
+  line: Ward Heart II is broken. The Tyrant can be hurt now. He has never had to learn how.
+  sound_id: 60433
+  title: directive.ward2
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_tyrant_take
+  kind: tts
+  group: Lantern takes
+  prompt: The Ossuary Tyrant has joined his collection. The Tail Vault is open.
+  line: The Ossuary Tyrant has joined his collection. The Tail Vault is open.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_tyrant
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_tyrant_take
+  group: Lantern voice
+  line: The Ossuary Tyrant has joined his collection. The Tail Vault is open.
+  sound_id: 60434
+  title: directive.tyrant
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_ashjaw_take
+  kind: tts
+  group: Lantern takes
+  prompt: Ashjaw is dead. Glassfall is still dark, still glass, and now a little quieter.
+  line: Ashjaw is dead. Glassfall is still dark, still glass, and now a little quieter.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_ashjaw
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_ashjaw_take
+  group: Lantern voice
+  line: Ashjaw is dead. Glassfall is still dark, still glass, and now a little quieter.
+  sound_id: 60108
+  title: directive.ashjaw
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_gap_take
+  kind: tts
+  group: Lantern takes
+  prompt: The Gap fort is broken, and the jaw gate is open. Beyond it, the Brimstone Shelf. <break time="0.6s" /> It is worse.
+  line: The Gap fort is broken, and the jaw gate is open. Beyond it, the Brimstone Shelf. It is worse.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_gap
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_gap_take
+  group: Lantern voice
+  line: The Gap fort is broken, and the jaw gate is open. Beyond it, the Brimstone Shelf. It is worse.
+  sound_id: 60121
+  title: directive.gapfort
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_guns_take
+  kind: tts
+  group: Lantern takes
+  prompt: The gun ridges are silent. You may walk to the Crown now, instead of running.
+  line: The gun ridges are silent. You may walk to the Crown now, instead of running.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_guns
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_guns_take
+  group: Lantern voice
+  line: The gun ridges are silent. You may walk to the Crown now, instead of running.
+  sound_id: 60435
+  title: directive.guns
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_shelf_pods_take
+  kind: tts
+  group: Lantern takes
+  prompt: The Shelf's last pod is ash. The Brimstone Shelf is purged. The hive is running out of places to grow.
+  line: The Shelf's last pod is ash. The Brimstone Shelf is purged. The hive is running out of places to grow.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_shelf_pods
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_shelf_pods_take
+  group: Lantern voice
+  line: The Shelf's last pod is ash. The Brimstone Shelf is purged. The hive is running out of places to grow.
+  sound_id: 60436
+  title: directive.shelf_pods
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_ruins_take
+  kind: tts
+  group: Lantern takes
+  prompt: The Warden's core is cold. The hive had grown into it, as it grows into everything of ours. The spire's vault is
+    open.
+  line: The Warden's core is cold. The hive had grown into it, as it grows into everything of ours. The spire's vault is open.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_ruins
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_ruins_take
+  group: Lantern voice
+  line: The Warden's core is cold. The hive had grown into it, as it grows into everything of ours. The spire's vault is open.
+  sound_id: 60437
+  title: directive.ruins
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_forge_take
+  kind: tts
+  group: Lantern takes
+  prompt: The Forgemaster is dead, and his forge-locks are open. The Hellforge is cold, perhaps for the first time.
+  line: The Forgemaster is dead, and his forge-locks are open. The Hellforge is cold, perhaps for the first time.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_forge
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_forge_take
+  group: Lantern voice
+  line: The Forgemaster is dead, and his forge-locks are open. The Hellforge is cold, perhaps for the first time.
+  sound_id: 60122
+  title: directive.forge
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_matriarch_take
+  kind: tts
+  group: Lantern takes
+  prompt: The Cinder Matriarch is dead. <break time="0.3s" /> I did not expect to say that. Her hoard lies open behind the
+    crown ledge.
+  line: The Cinder Matriarch is dead. I did not expect to say that. Her hoard lies open behind the crown ledge.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_matriarch
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_matriarch_take
+  group: Lantern voice
+  line: The Cinder Matriarch is dead. I did not expect to say that. Her hoard lies open behind the crown ledge.
+  sound_id: 60123
+  title: directive.matriarch
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_ward3_take
+  kind: tts
+  group: Lantern takes
+  prompt: Ward Heart Three is broken, and the storm breaks with it. <break time="0.5s" /> Listen. <break time="0.5s" /> That
+    is the Shelf without thunder.
+  line: Ward Heart III is broken, and the storm breaks with it. Listen. That is the Shelf without thunder.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_ward3
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_ward3_take
+  group: Lantern voice
+  line: Ward Heart III is broken, and the storm breaks with it. Listen. That is the Shelf without thunder.
+  sound_id: 60124
+  title: directive.ward3
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_crown_take
+  kind: tts
+  group: Lantern takes
+  prompt: That was the last ward. The Crown's shield is falling, and Hornholt has noticed.
+  line: That was the last ward. The Crown's shield is falling, and Hornholt has noticed.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_crown
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_crown_take
+  group: Lantern voice
+  line: That was the last ward. The Crown's shield is falling, and Hornholt has noticed.
+  sound_id: 60125
+  title: directive.crown
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_gate_take
+  kind: tts
+  group: Lantern takes
+  prompt: The Demon Gate is shut. Nothing more comes through; whatever waits on the other side can go on waiting.
+  line: The Demon Gate is shut. Nothing more comes through; whatever waits on the other side can go on waiting.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_gate
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_gate_take
+  group: Lantern voice
+  line: The Demon Gate is shut. Nothing more comes through; whatever waits on the other side can go on waiting.
+  sound_id: 60126
+  title: directive.gate
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_court_take
+  kind: tts
+  group: Lantern takes
+  prompt: Lord Xith is dead, and the court with him. I hope he was entertained. The treasury is open.
+  line: Lord Xith is dead, and the court with him. I hope he was entertained. The treasury is open.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_court
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_court_take
+  group: Lantern voice
+  line: Lord Xith is dead, and the court with him. I hope he was entertained. The treasury is open.
+  sound_id: 60127
+  title: directive.court (carries Xith)
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_hornholt_take
+  kind: tts
+  group: Lantern takes
+  prompt: Hornholt burns. It was the hive's last city on Hesper. Its treasury and its Hive Nectar are yours.
+  line: Hornholt burns. It was the hive's last city on Hesper. Its treasury and its Hive Nectar are yours.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_hornholt
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_hornholt_take
+  group: Lantern voice
+  line: Hornholt burns. It was the hive's last city on Hesper. Its treasury and its Hive Nectar are yours.
+  sound_id: 60128
+  title: directive.hornholt
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_ship_take
+  kind: tts
+  group: Lantern takes
+  prompt: The reactor is dead, and the ship with it. The Descent is open. <break time="0.4s" /> She is down there.
+  line: The reactor is dead, and the ship with it. The Descent is open. She is down there.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_ship
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_ship_take
+  group: Lantern voice
+  line: The reactor is dead, and the ship with it. The Descent is open. She is down there.
+  sound_id: 60129
+  title: directive.ship
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_brood_take
+  kind: tts
+  group: Lantern takes
+  prompt: The Queen is dead and the hive is silent. <break time="0.7s" /> I have nothing left to report. <break time="0.3s"
+    /> I find I do not mind.
+  line: The Queen is dead and the hive is silent. I have nothing left to report. I find I do not mind.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_brood
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_brood_take
+  group: Lantern voice
+  line: The Queen is dead and the hive is silent. I have nothing left to report. I find I do not mind.
+  sound_id: 60130
+  title: directive.brood (finale; the Hive Queen)
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_vreth_take
+  kind: tts
+  group: Lantern takes
+  prompt: Huntmaster Vreth is dead. He wanted a worthy hunt. He seems to have found one.
+  line: Huntmaster Vreth is dead. He wanted a worthy hunt. He seems to have found one.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_vreth
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_vreth_take
+  group: Lantern voice
+  line: Huntmaster Vreth is dead. He wanted a worthy hunt. He seems to have found one.
+  sound_id: 60438
+  title: directive.vreth
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_custodian_take
+  kind: tts
+  group: Lantern takes
+  prompt: The Custodian has stopped. It guarded this ship long after there was a ship worth guarding. Its rifle is yours.
+  line: The Custodian has stopped. It guarded this ship long after there was a ship worth guarding. Its rifle is yours.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_custodian
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_custodian_take
+  group: Lantern voice
+  line: The Custodian has stopped. It guarded this ship long after there was a ship worth guarding. Its rifle is yours.
+  sound_id: 60109
+  title: kill.custodian
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_high_pyre_take
+  kind: tts
+  group: Lantern takes
+  prompt: The High Pyre has gone out. I did not know they could. His reliquary is open.
+  line: The High Pyre has gone out. I did not know they could. His reliquary is open.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_high_pyre
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_high_pyre_take
+  group: Lantern voice
+  line: The High Pyre has gone out. I did not know they could. His reliquary is open.
+  sound_id: 60110
+  title: kill.high_pyre
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_sin_harvester_take
+  kind: tts
+  group: Lantern takes
+  prompt: The Sin-Harvester is dead, and his borrowed limbs with him. The Archive stands open.
+  line: The Sin-Harvester is dead, and his borrowed limbs with him. The Archive stands open.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_sin_harvester
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_sin_harvester_take
+  group: Lantern voice
+  line: The Sin-Harvester is dead, and his borrowed limbs with him. The Archive stands open.
+  sound_id: 60440
+  title: kill.sin_harvester
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_conductor_take
+  kind: tts
+  group: Lantern takes
+  prompt: The Conductor is dead. The Grounding Rod will take you down. I would not look at the drop.
+  line: The Conductor is dead. The Grounding Rod will take you down. I would not look at the drop.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_conductor
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_conductor_take
+  group: Lantern voice
+  line: The Conductor is dead. The Grounding Rod will take you down. I would not look at the drop.
+  sound_id: 60441
+  title: kill.conductor
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_ssekh_take
+  kind: tts
+  group: Lantern takes
+  prompt: Lady Ssekh is dead. She wanted a little blood first, <break time="0.2s" /> and never said whose. Two thrones are
+    left.
+  line: Lady Ssekh is dead. She wanted a little blood first, and never said whose. Two thrones are left.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_ssekh
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_ssekh_take
+  group: Lantern voice
+  line: Lady Ssekh is dead. She wanted a little blood first, and never said whose. Two thrones are left.
+  sound_id: 60442
+  title: kill.ssekh
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_mraal_take
+  kind: tts
+  group: Lantern takes
+  prompt: Lord Mraal never said a word. <break time="0.4s" /> He has kept that up. One throne left.
+  line: Lord Mraal never said a word. He has kept that up. One throne left.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_mraal
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_mraal_take
+  group: Lantern voice
+  line: Lord Mraal never said a word. He has kept that up. One throne left.
+  sound_id: 60443
+  title: kill.mraal
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_hierarch_take
+  kind: tts
+  group: Lantern takes
+  prompt: 'The Hierarch is dead. His ship is not, yet. The reactor''s cage is open: break the core.'
+  line: 'The Hierarch is dead. His ship is not, yet. The reactor''s cage is open: break the core.'
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_hierarch
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_hierarch_take
+  group: Lantern voice
+  line: 'The Hierarch is dead. His ship is not, yet. The reactor''s cage is open: break the core.'
+  sound_id: 60444
+  title: kill.hierarch
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_vharg_take
+  kind: tts
+  group: Lantern takes
+  prompt: Kennelmaster Vharg is dead. The hounds do not seem to miss him.
+  line: Kennelmaster Vharg is dead. The hounds do not seem to miss him.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_vharg
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_vharg_take
+  group: Lantern voice
+  line: Kennelmaster Vharg is dead. The hounds do not seem to miss him.
+  sound_id: 60445
+  title: kill.vharg
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_swollen_take
+  kind: tts
+  group: Lantern takes
+  prompt: The Swollen has burst. Most of it is now <break time="0.2s" /> on you.
+  line: The Swollen has burst. Most of it is now on you.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_swollen
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_swollen_take
+  group: Lantern voice
+  line: The Swollen has burst. Most of it is now on you.
+  sound_id: 60446
+  title: kill.the_swollen (D07)
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_pod_first_take
+  kind: tts
+  group: Lantern takes
+  prompt: One pod burned. The other eleven have noticed.
+  line: One pod burned. The other eleven have noticed.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_pod_first
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_pod_first_take
+  group: Lantern voice
+  line: One pod burned. The other eleven have noticed.
+  sound_id: 60450
+  title: new.pod_first (Kreegfall pod 1)
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_muster_take
+  kind: tts
+  group: Lantern takes
+  prompt: Hornholt is mustering. Every defender of the city at once, which does at least save time.
+  line: Hornholt is mustering. Every defender of the city at once, which does at least save time.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_muster
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_muster_take
+  group: Lantern voice
+  line: Hornholt is mustering. Every defender of the city at once, which does at least save time.
+  sound_id: 60451
+  title: objective.hornholt_muster
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_radar_take
+  kind: tts
+  group: Lantern takes
+  prompt: Hornholt is nearly empty. I have marked the last of them. They are not hiding well.
+  line: Hornholt is nearly empty. I have marked the last of them. They are not hiding well.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_radar
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_radar_take
+  group: Lantern voice
+  line: Hornholt is nearly empty. I have marked the last of them. They are not hiding well.
+  sound_id: 60452
+  title: objective.hornholt_radar
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_creep_beacon_take
+  kind: tts
+  group: Lantern takes
+  prompt: 'This pylon was ours once. It still knows me. <break time="0.3s" /> The beacon is awake: a second gate on the web.'
+  line: 'This pylon was ours once. It still knows me. The beacon is awake: a second gate on the web.'
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_creep_beacon
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_creep_beacon_take
+  group: Lantern voice
+  line: 'This pylon was ours once. It still knows me. The beacon is awake: a second gate on the web.'
+  sound_id: 60453
+  title: objective.creep_beacon_lit
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_relay_take
+  kind: tts
+  group: Lantern takes
+  prompt: The relay is awake. It found your weakest point and improved it. It did not have to look far.
+  line: The relay is awake. It found your weakest point and improved it. It did not have to look far.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_relay
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_relay_take
+  group: Lantern voice
+  line: The relay is awake. It found your weakest point and improved it. It did not have to look far.
+  sound_id: 60454
+  title: objective.relay
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600
+- id: hh_lantern_lectern_take
+  kind: tts
+  group: Lantern takes
+  prompt: Ancient grafts. The hive collected them, as it collects everything. Wear them better than it did.
+  line: Ancient grafts. The hive collected them, as it collects everything. Wear them better than it did.
+  variants: 3
+  voice_id: SAz9YHcvj6GT2YYXdXww
+  model: eleven_multilingual_v2
+  voice_settings: *id001
+- id: hh_lantern_lectern
+  kind: derived
+  each: true
+  from:
+  - hh_lantern_lectern_take
+  group: Lantern voice
+  line: Ancient grafts. The hive collected them, as it collects everything. Wear them better than it did.
+  sound_id: 60455
+  title: objective.lectern (D05, first use)
+  ring: *id002
+  highpass_hz: 170
+  lowpass_hz: 6600

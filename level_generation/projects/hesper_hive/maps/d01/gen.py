@@ -381,13 +381,14 @@ def objects():
         y = round(CRU_C[1] + 520 * math.sin(math.radians(ang)))
         decorations.append({'id': f'deco:bowl{i}', 'room': 'room:crucible', 'at': [x, y],
                             'decoration': 'hh_horn_fire_bowl'})
+    # Lane BZ (2026-11-28): the warren's south bowls stand clear of the niche doorways (tests/deco_clearance.py).
     # Bowls flank the ramp in the mouth, the span opening in the warren, and the hoard seal and the pens in the
     # crucible; hot scoria smoulders in the lava (its light and embers rise from the pit).
     for key, room, at in (('mouth_w', 'room:mouth', [-200, 260]), ('mouth_e', 'room:mouth', [200, 260]),
                           ('warren_w', 'room:warren', [-300, WARREN_C[1] + 520]),
                           ('warren_e', 'room:warren', [300, WARREN_C[1] + 520]),
-                          ('warren_sw', 'room:warren', [-520, WARREN_C[1] + 200]),
-                          ('warren_se', 'room:warren', [520, WARREN_C[1] + 200]),
+                          ('warren_sw', 'room:warren', [-624, WARREN_C[1] + 128]),
+                          ('warren_se', 'room:warren', [400, WARREN_C[1] + 248]),
                           ('hoard', 'room:crucible', [880, CRU_C[1] - 220]),
                           ('pens', 'room:crucible', [-800, CRU_C[1] + 371]),
                           ('vent_n_w', 'room:crucible', [-344, CRU_C[1] + 831])):
@@ -480,8 +481,8 @@ def wiring():
          'sources': ['room:pens', 'room:hoard'], 'effects': [{'set': {'var': {'map_var': 'in_crucible'}, 'value': 0}}]},
         {'id': 'evt:mother_dead', 'preset': 'script', 'trigger': 'timer', 'every': 2, 'once': True,
          'condition': {'kills': {'group': 20}},
-         'effects': [{'lights_off': 'light:crucible'}, {'text': 'The Crucible Mother is dead. The seal on '
-                                                                'the hoard softens.'}],
+         # Lane VO: no text; the Lantern's Douse the Crucible line says it (the map text cut its subtitle).
+         'effects': [{'lights_off': 'light:crucible'}],
          'opens': ['door:hoard'],
          'notes': 'Directive "Douse the Crucible" completes by itself on her death (lane W kill hook).'},
     ]

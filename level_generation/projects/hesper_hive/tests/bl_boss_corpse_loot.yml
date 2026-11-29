@@ -40,7 +40,7 @@ steps:
       world_common: true
       source: |
         assert(evt.KillMapActor(7), "the Brood Mother killed")
-  - advance_runtime: {seconds: 3}
+  - advance_runtime: {seconds: 16}   # lane VO: the Lantern speaks (after any line it is still saying), then names the implant
   - assert: {qbit_set: [120008, 120034], actor_visible: {actor_index: 7, dead: true}}
   - play_lua:
       source: |
@@ -48,7 +48,7 @@ steps:
         log("BL D04 status: " .. lines)
         assert(held() == 0, "the kill puts nothing on the cursor: " .. held())
         assert(item_count(11401) == 0, "and nothing in the packs: the Graft is in her corpse (" .. pack_items() .. ")")
-        assert(lines:find("(Implant: Chitin Graft.)", 1, true), "the Lantern names the implant she holds: " .. lines)
+        assert(lines:find("Implant: Chitin Graft.", 1, true), "the Lantern names the implant she holds: " .. lines)
   - combat_loot: {actor_index: 7, item_id: 11401}
   - play_lua:
       source: |
@@ -63,7 +63,7 @@ steps:
       source: |
         assert(evt.GetMapActorMonsterId(0) == 10039, "actor 0 is the Crucible Mother")
         assert(evt.KillMapActor(0), "the Crucible Mother killed")
-  - advance_runtime: {seconds: 3}
+  - advance_runtime: {seconds: 16}   # lane VO: the Lantern speaks (after any line it is still saying), then names the implant
   - assert: {qbit_set: [120002, 120031], actor_visible: {actor_index: 0, dead: true}}
   - play_lua:
       source: |

@@ -1,0 +1,26 @@
+hh_d02.blv (hesper): 18 sectors, 0 bmodels, 3770 faces, 14 doors, 34 handlers, 14 bound events, 0 scene overlays, 1 scripts
+faces in one plane: 0 pairs, no original to match, 0 new
+warning event.unbound: the handler of event 64121 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64122 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64131 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64132 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64133 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64134 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64141 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64142 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64143 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64144 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64145 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64146 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64147 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+info texture.squashed: hh_ivory is squashed on 56 face(s); the worst, face 1379, lays 0.37 texels a unit across against 1 down
+info click.silent: event 14 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 15 (""): always, a click shows nothing (no text, nothing moves or is given)
+error script.problem: event 64101: evt.PlayVoiceLine is not a function of the game
+info state.never_read: map_var "hh_hook_hierarch_falter" is set by event 64142 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_matriarch_breath" is set by event 64147 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_matriarch_scream" is set by event 64145 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_queen_phase" is set by event 64143, 64144 but no handler of the map tests it
+info state.never_read: map_var "hh_lt_hit" is set by event 64101 but no handler of the map tests it
+info state.never_read: map_var "hh_lt_next" is set by event 64101 but no handler of the map tests it
+info state.never_read: map_var "hh_matriarch_screams" is set by event 64145 but no handler of the map tests it

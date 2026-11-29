@@ -246,7 +246,11 @@ function Hesper.hornholtMuster(anyMap)
         evt.SetMonGroupBit(group, MonsterBits.Invisible, 0)
     end
     evt.SetMapVar("hh_hornholt_mustered", 1)
-    Hesper.say(tr("Hornholt is mustering. Every defender of the hive city stands to arms."))
+    -- Lane VO: spoken once a game (a refill musters a razed city's garrison again, hidden, with no line).
+    if evt.GetGlobalVar("hh_vo_muster", 0) == 0 then
+        evt.SetGlobalVar("hh_vo_muster", 1)
+        Hesper.lantern("muster")
+    end
     return true
 end
 
@@ -282,7 +286,7 @@ function Hesper.hornholtCheck(anyMap)
         evt.SetMapVar("hh_hornholt_radar", 1)
         evt.CastSpell(12, 2, 4, 0, 0, 0, 0, 0, 0)
         evt.CastSpell(45, 2, 4, 0, 0, 0, 0, 0, 0)
-        Hesper.say(tr("The Lantern marks the last of Hornholt's defenders for you."))
+        Hesper.lantern("radar")
     end
     return false
 end
@@ -309,7 +313,7 @@ function Hesper.applyMap2State()
     end
     if not isSet(qbit("vharakesh_arrived")) then
         SetQBit(QBit(qbit("vharakesh_arrived")))
-        Hesper.say(data().lantern.lines.vharakesh_arrival, "hh_lantern_vharakesh")
+        Hesper.lantern("vharakesh_arrival")
     end
     if Hesper.crownBroken() then
         hook("crown")

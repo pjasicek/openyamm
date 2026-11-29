@@ -1,0 +1,12 @@
+derived: hh_lantern_gap_take
+
+kind: derived
+loop: false
+variants: 1
+ring:
+  hz: 78
+  mix: 0.13
+highpass_hz: 170
+lowpass_hz: 6600
+line: The Gap fort is broken, and the jaw gate is open. Beyond it, the Brimstone Shelf.
+  It is worse.

@@ -37,6 +37,7 @@ BROOD_GROUP = 59                       # the Black Ichor Pool's brood wave
 THRONE = (-300, 0)                     # the Hierarch's throne on the dais, facing west
 ORB = (256, 0)                         # the reactor
 CAGE_R = 320
+BALCONY_SILL, BALCONY_HEIGHT, BALCONY_HALF = 128, 320, 256   # the eight balconies over the atrium (512 wide)
 # Liquid floors (absolute z) the burn timer checks the party's feet against, per liquid.
 ICHOR_FLOORS = (-1568, -800, -32)
 BILE_FLOORS = (-800,)
@@ -203,7 +204,7 @@ def openings(rs):
             top = min(ra['ceiling'], rb['ceiling'])
         if b == 'atrium' and lk.kind == 'open':
             # A balcony: a 128 chitin lip as the parapet, open up to near the gallery's ceiling.
-            o.update(sill=128, height=min(320, top - floor - 128 - 32))
+            o.update(sill=BALCONY_SILL, height=min(BALCONY_HEIGHT, top - floor - BALCONY_SILL - 32))
         elif lk.width >= 512:
             o['height'] = min(448, top - floor - 32)
         elif lk.width >= 384:
@@ -277,6 +278,22 @@ def room_extras(by):
             (ax, ay), (bx, by_) = line
             for t in (0.5,):
                 plats += horn([q(ax + (bx - ax) * t + dx), q(ay + (by_ - ay) * t + dy)], height=220, base=36)
+
+    # Lane DT (the user, 2026-11-28: "one can jump into the center room without opening any doors but cant really
+    # effectively jump out"): the party reaches the Hierarch only through the throne irises, which open on the fourth
+    # conduit's death (PLAN.md), and the balconies' 128 lip was jumped (D05 found 224 the least that holds). Each of
+    # the eight balcony openings is closed by an unseen wall 16 inside its gallery, as wide as the opening and 32 past
+    # each jamb, up over the opening's head: sight lines, picks, missiles and spells pass invisible faces.
+    for key in ('gal_w1', 'gal_n1', 'gal_e1', 'gal_s1', 'gal_w2', 'gal_n2', 'gal_e2', 'gal_s2'):
+        side = key[4]
+        near = -P.GW[1][0] + 16                  # the gallery's side on the atrium at 1248: the blocker 1264-1280
+        far = near + 16
+        lo, hi = -BALCONY_HALF - 32, BALCONY_HALF + 32
+        outline = {'w': rect(-far, lo, -near, hi), 'e': rect(near, lo, far, hi),
+                   'n': rect(lo, near, hi, far), 's': rect(lo, -far, hi, -near)}[side]
+        by['room:' + key].setdefault('platforms', []).append(
+            {'outline': outline, 'rise': BALCONY_SILL + BALCONY_HEIGHT + 16, 'visible': False,
+             'notes': 'Lane DT: the balcony\'s unseen wall (no way into the atrium but the throne irises).'})
 
     # ---- the Shell Crack (painting d13_e): the tear to the sky, rubble mounds ----
     cr = by['room:crack']
@@ -725,7 +742,7 @@ def objects(rs):
         sac('walk_nw', 0, s, 220)
     spawn('walk_nw', 'walk_nw', [-2000, 2208], 1)
     bowl('gal_n1', [-380, 2260], 800)
-    bowl('gal_n1', [380, 2260], 800)
+    bowl('gal_n1', [348, 2260], 800)
     lights.append({'id': 'light:gal_n1_rail', 'room': 'room:gal_n1', 'at': [0, 1330], 'height': 60, 'radius': 750,
                    'color': FIRE})
     spawn('gal_n1', 'gal_n1', [0, 1900], 3)
@@ -781,8 +798,8 @@ def objects(rs):
     for s in (480, 1440, 2400):
         sac('walk_se', 2, s, 220)
     spawn('walk_se', 'walk_se', [2000, -2208], 3)
-    bowl('gal_s1', [-380, -2260], 500)
-    bowl('gal_s1', [380, -2260], 500)
+    bowl('gal_s1', [-380, -2292], 500)
+    bowl('gal_s1', [348, -2260], 500)
     spawn('gal_s1', 'gal_s1', [0, -1900], 1)
     for s in (480, 1440, 2400):
         sac('walk_sw', 2, s, 220)
@@ -1120,9 +1137,7 @@ def wiring(casks, chests, conduit_lights):
          'condition': dead(90), 'opens': ['door:regalia', 'mover:cage'],
          'effects': [{'set': {'var': {'map_var': 'in_heart'}, 'value': 0}},
                      {'breakable': 'destructible:reactor'},
-                     {'shake': {'strength': 0.8, 'seconds': 1.5}},
-                     {'text': "The Hierarch falls. Behind his throne, the reactor's cage unclenches. The ship's heart "
-                              "is bare."}]},
+                     {'shake': {'strength': 0.8, 'seconds': 1.5}}]},   # lane VO: the Lantern's Hierarch line
         {'id': 'evt:regalia_locked', 'preset': 'door', 'source': 'door:regalia', 'title': 'Iris',
          'condition': dead(90), 'action': 'open', 'locked_text': 'The iris answers only to the Hierarch.'},
         {'id': 'evt:root_locked', 'preset': 'door', 'source': 'door:reactor_root', 'title': 'Iris',

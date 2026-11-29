@@ -1,0 +1,61 @@
+hh_d13.blv (hesper): 66 sectors, 0 bmodels, 19787 faces, 100 doors, 129 handlers, 96 bound events, 0 scene overlays, 1 scripts
+faces in one plane: 0 pairs, no original to match, 0 new
+info event.unbound: the handler of event 91 ("hook:hierarch_falter") is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible; its number appears elsewhere in the script, so another handler may run it
+info event.unbound: the handler of event 103 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible; its number appears elsewhere in the script, so another handler may run it
+warning event.unbound: the handler of event 64121 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64122 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64131 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64132 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64133 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64134 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64141 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64142 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64143 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64144 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64145 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64146 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64147 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+info texture.squashed: hh_iris is squashed on 4 face(s); the worst, face 19573, lays 0.67 texels a unit across against 1.1 down
+warning thing.floating: decoration 8 (crack_shard_1, Ivory tusk) at [-1042, 2892, 1476] stands 1476 over the highest floor or top under it
+warning thing.floating: decoration 9 (crack_shard_10, Ivory tusk) at [-73, 3665, 1476] stands 1476 over the highest floor or top under it
+warning thing.floating: decoration 10 (crack_shard_11, Ivory tusk) at [-581, 3573, 1604] stands 1476 over the highest floor or top under it
+warning thing.floating: decoration 11 (crack_shard_12, Ivory tusk) at [-954, 3427, 1572] stands 1476 over the highest floor or top under it
+warning thing.floating: decoration 12 (crack_shard_2, Ivory tusk) at [-721, 2652, 1476] stands 1476 over the highest floor or top under it
+warning thing.floating: decoration 13 (crack_shard_3, Ivory tusk) at [-272, 2799, 1476] stands 1476 over the highest floor or top under it
+warning thing.floating: decoration 14 (crack_shard_4, Ivory tusk) at [110, 2671, 1476] stands 1476 over the highest floor or top under it
+warning thing.floating: decoration 15 (crack_shard_5, Ivory tusk) at [523, 2731, 1540] stands 1476 over the highest floor or top under it
+warning thing.floating: decoration 16 (crack_shard_6, Ivory tusk) at [1041, 2911, 1476] stands 1476 over the highest floor or top under it
+warning thing.floating: decoration 17 (crack_shard_7, Ivory tusk) at [913, 3322, 1540] stands 1476 over the highest floor or top under it
+warning thing.floating: decoration 18 (crack_shard_8, Ivory tusk) at [1045, 3691, 1444] stands 1476 over the highest floor or top under it
+warning thing.floating: decoration 19 (crack_shard_9, Ivory tusk) at [482, 3531, 1476] stands 1476 over the highest floor or top under it
+warning face.in_doorway: the opening of face 16939 (sectors 23 and 8, 512 wide, its middle at [1216, 0, 128]): walking out of it on the side of sector 23 the party's middle gets 11 from it at most, short of the 69 that clear its jambs: face 17040 (hh_chitpan, 0 to 464) stands across the way, too high to step over (50): an invisible wall, only a jump passes
+warning face.in_doorway: the opening of face 16940 (sectors 24 and 8, 512 wide, its middle at [1216, 0, -640]): walking out of it on the side of sector 24 the party's middle gets 11 from it at most, short of the 69 that clear its jambs: face 17045 (hh_chitpan, -768 to -304) stands across the way, too high to step over (50): an invisible wall, only a jump passes
+warning face.in_doorway: the opening of face 16941 (sectors 25 and 8, 512 wide, its middle at [0, 1216, 128]): walking out of it on the side of sector 25 the party's middle gets 11 from it at most, short of the 69 that clear its jambs: face 17047 (hh_chitpan, 0 to 464) stands across the way, too high to step over (50): an invisible wall, only a jump passes
+warning face.in_doorway: the opening of face 16945 (sectors 26 and 8, 512 wide, its middle at [0, 1216, -640]): walking out of it on the side of sector 26 the party's middle gets 11 from it at most, short of the 69 that clear its jambs: face 17052 (hh_chitpan, -768 to -304) stands across the way, too high to step over (50): an invisible wall, only a jump passes
+warning face.in_doorway: the opening of face 16947 (sectors 27 and 8, 512 wide, its middle at [0, -1216, 128]): walking out of it on the side of sector 27 the party's middle gets 11 from it at most, short of the 69 that clear its jambs: face 17059 (hh_chitpan, 0 to 464) stands across the way, too high to step over (50): an invisible wall, only a jump passes
+warning face.in_doorway: the opening of face 16951 (sectors 28 and 8, 512 wide, its middle at [0, -1216, -640]): walking out of it on the side of sector 28 the party's middle gets 11 from it at most, short of the 69 that clear its jambs: face 17064 (hh_chitpan, -768 to -304) stands across the way, too high to step over (50): an invisible wall, only a jump passes
+warning face.in_doorway: the opening of face 16953 (sectors 29 and 8, 512 wide, its middle at [-1216, 0, 128]): walking out of it on the side of sector 29 the party's middle gets 11 from it at most, short of the 69 that clear its jambs: face 17068 (hh_chitpan, 0 to 464) stands across the way, too high to step over (50): an invisible wall, only a jump passes
+warning face.in_doorway: the opening of face 16954 (sectors 30 and 8, 512 wide, its middle at [-1216, 0, -640]): walking out of it on the side of sector 30 the party's middle gets 11 from it at most, short of the 69 that clear its jambs: face 17073 (hh_chitpan, -768 to -304) stands across the way, too high to step over (50): an invisible wall, only a jump passes
+info click.silent: event 5 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 6 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 7 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 8 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 9 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 10 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 11 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 12 (""): always, a click shows nothing (no text, nothing moves or is given)
+warning ride.no_switch: door 1 carries the party on its top (face 19712), and where it starts and at the other end of its way none of the 10 clicked faces that move it (event 100 ...) is within 512 of a rider's eye on the deck and facing him (none faces the deck)
+error script.problem: event 103: evt.PlayVoiceLine is not a function of the game
+error script.problem: event 64101: evt.PlayVoiceLine is not a function of the game
+info state.never_read: map_var "hh_hook_hierarch_falter" is set by event 64142 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_matriarch_breath" is set by event 64147 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_matriarch_scream" is set by event 64145 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_queen_phase" is set by event 64143, 64144 but no handler of the map tests it
+info state.never_read: map_var "hh_lt_hit" is set by event 64101 but no handler of the map tests it
+info state.never_read: map_var "hh_lt_next" is set by event 64101 but no handler of the map tests it
+info state.never_read: map_var "hh_matriarch_screams" is set by event 64145 but no handler of the map tests it
+info state.never_read: map_var 10 is set by event 86 but no handler of the map tests it
+info state.never_read: map_var 11 is set by event 88 but no handler of the map tests it
+info state.never_read: map_var 24 is set by event 91 but no handler of the map tests it
+info state.never_read: map_var 4 is set by event 35, 36, 37, 38 but no handler of the map tests it
+info state.never_read: map_var 8 is set by event 89, 90 but no handler of the map tests it

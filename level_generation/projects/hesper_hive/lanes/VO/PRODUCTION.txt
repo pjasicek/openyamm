@@ -1,0 +1,36 @@
+## Production (lane VO, 2026-11-28)
+
+**Clips.** 65 voiced lines, three takes each (195 TTS requests, 7,764 ElevenLabs credits; `SPENDING.md` rows `VO`;
+ledger 32,443 of 50,000). The 22 earlier clips are remade under their names and ids (60100-60110, 60120-60130,
+including the two that said "Cinder Reach"); 43 new clips are 60400-60455. Delivery `level_generation/sounds/hh_vo/`
+(`gen_jobs.py` from `tools/script.py`, `pick.py`, `publish.py`); the Lantern jobs of `hh_slice1` and `hh_map2` are
+retired (their takes stay for the comparison). Chosen takes run 2.3-6.96 s. Finding: the earlier clips never had the
+78 Hz ring modulation (the tool applies `ring` on derived jobs only); every clip now has it.
+
+**Engine (small, both binaries rebuilt under `cmake_build.lock`).** `evt.PlayVoiceLine(text, sound[, seconds[,
+delay[, follows]]])` and `evt.VoiceLinesStarted()`; `game/gameplay/VoiceLineQueue`: one line at a time, the clip on
+the voice volume (PlaybackGroup::Speech), its subtitle on the status bar; no line starts over a cinematic or an open
+dialog; a delayed line is dropped if the party leaves its map; a following line (an implant's name) goes right after
+its line; lines queued on leaving a map play on the next. On-leave events get the destination
+(`evt.GetHookContext().destinationMapName`). Tests: `tests/VoiceLineQueueTests.cpp`. Co-op guests hear none of it
+(CO-222 in the open items; the earlier clips were not sent either).
+
+**Hooks.** First landing (arrival); each dungeon's first entry, once a game, after the map's arrival text
+(`lantern.enter`, `after` seconds); Vharakesh's first landing; leaving Hesper (played as the party arrives home) and
+the return (first, then a and b in turn; cleansed variants; the sky line on the first outdoor landing after End the
+Brood); kills of Kennelmaster Vharg and the Swollen (QBits 120082, 120083); every Directive and boss with a clip; the
+first Kreegfall pod; Hornholt's muster and radar (once a game); the creep beacon, the relay and the Archive lectern.
+
+**Fixes.** The 13 boss-death map texts and the Ward II / Ward III texts are gone from the maps (gen.py; only the Lua
+changed, the BLV/ODM and scenes are byte for byte the installed ones, so no re-bake); the last Ward speaks only the
+Crown line; Ward I-III lines wait for their cinematics; implant names and the relay's stat are their own line after
+the spoken one; Xith's kill is silent (the court line speaks for him). D03's rebuilt Lua also carries the Kreegfall
+exit height of the current sources (z 1093, was 1056).
+
+**Tests (build-hesper of 19:18, assets_dev).** `tests/vo_lantern_lines.yml` (first landing, a Directive and a boss
+kill in one event, D02's first entry after its arrival text and not again, leaving for New Sorpigal, the return:
+each line once, its text, a speech sound, no overlap) passes. Unit tests 3301 of 3302 (the one failure is the
+mm6 mmmerge overlay case, from other lanes' uncommitted mm6 map Lua). Hesper suite 90 of 91, `ki3_implant_sources`
+passing on its rerun after its waits were lengthened for the queued lines; both campaign routes pass; release
+scenarios 16 of 16; parity 24 of 27 identical (the 3 are the known Xeen inn drift). `stale_bakes` 0,
+`build.py --check` clean. Installed 18:51 (maps' Lua) and 19:09 (world), under `world_install.lock`.

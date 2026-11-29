@@ -77,7 +77,6 @@ events:
     once: true
     effects:
       - lights_off: light:crucible
-      - text: The Crucible Mother is dead. The seal on the hoard softens.
     notes: "Directive \"Douse the Crucible\" completes by itself on her death (lane W kill hook)."
   - id: evt:slag_door
     preset: door

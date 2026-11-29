@@ -1,0 +1,263 @@
+# Written by publish.py (lane VO); the picks are in picks.yml (pick.py).
+sounds:
+- name: hh_lantern_wake
+  id: 60100
+  file: out/hh_lantern_wake/hh_lantern_wake.wav
+  comment: 'The Lantern: web.first_open'
+- name: hh_lantern_arrival
+  id: 60101
+  file: out/hh_lantern_arrival/hh_lantern_arrival.wav
+  comment: 'The Lantern: arrival.hesper'
+- name: hh_lantern_return_first
+  id: 60400
+  file: out/hh_lantern_return_first/hh_lantern_return_first.wav
+  comment: 'The Lantern: arrival.return (first)'
+- name: hh_lantern_return_a
+  id: 60401
+  file: out/hh_lantern_return_a/hh_lantern_return_a.wav
+  comment: 'The Lantern: arrival.return (a)'
+- name: hh_lantern_return_b
+  id: 60402
+  file: out/hh_lantern_return_b/hh_lantern_return_b.wav
+  comment: 'The Lantern: arrival.return (b)'
+- name: hh_lantern_return_cleansed
+  id: 60403
+  file: out/hh_lantern_return_cleansed/hh_lantern_return_cleansed.wav
+  comment: 'The Lantern: arrival.return_cleansed'
+- name: hh_lantern_sky
+  id: 60406
+  file: out/hh_lantern_sky/hh_lantern_sky.wav
+  comment: 'The Lantern: objective.cleansed_sky'
+- name: hh_lantern_leave
+  id: 60404
+  file: out/hh_lantern_leave/hh_lantern_leave.wav
+  comment: 'The Lantern: objective.leave_hesper'
+- name: hh_lantern_leave_cleansed
+  id: 60405
+  file: out/hh_lantern_leave_cleansed/hh_lantern_leave_cleansed.wav
+  comment: 'The Lantern: objective.leave_hesper_cleansed'
+- name: hh_lantern_vharakesh
+  id: 60120
+  file: out/hh_lantern_vharakesh/hh_lantern_vharakesh.wav
+  comment: 'The Lantern: arrival.vharakesh'
+- name: hh_lantern_enter_d01
+  id: 60410
+  file: out/hh_lantern_enter_d01/hh_lantern_enter_d01.wav
+  comment: 'The Lantern: enter.d01'
+- name: hh_lantern_enter_d02
+  id: 60411
+  file: out/hh_lantern_enter_d02/hh_lantern_enter_d02.wav
+  comment: 'The Lantern: enter.d02'
+- name: hh_lantern_enter_d03
+  id: 60412
+  file: out/hh_lantern_enter_d03/hh_lantern_enter_d03.wav
+  comment: 'The Lantern: enter.d03'
+- name: hh_lantern_enter_d04
+  id: 60413
+  file: out/hh_lantern_enter_d04/hh_lantern_enter_d04.wav
+  comment: 'The Lantern: enter.d04'
+- name: hh_lantern_enter_d05
+  id: 60414
+  file: out/hh_lantern_enter_d05/hh_lantern_enter_d05.wav
+  comment: 'The Lantern: enter.d05'
+- name: hh_lantern_enter_d06
+  id: 60415
+  file: out/hh_lantern_enter_d06/hh_lantern_enter_d06.wav
+  comment: 'The Lantern: enter.d06'
+- name: hh_lantern_enter_d07
+  id: 60416
+  file: out/hh_lantern_enter_d07/hh_lantern_enter_d07.wav
+  comment: 'The Lantern: enter.d07'
+- name: hh_lantern_enter_d08
+  id: 60417
+  file: out/hh_lantern_enter_d08/hh_lantern_enter_d08.wav
+  comment: 'The Lantern: enter.d08'
+- name: hh_lantern_enter_d09
+  id: 60418
+  file: out/hh_lantern_enter_d09/hh_lantern_enter_d09.wav
+  comment: 'The Lantern: enter.d09'
+- name: hh_lantern_enter_d10
+  id: 60419
+  file: out/hh_lantern_enter_d10/hh_lantern_enter_d10.wav
+  comment: 'The Lantern: enter.d10'
+- name: hh_lantern_enter_d11
+  id: 60420
+  file: out/hh_lantern_enter_d11/hh_lantern_enter_d11.wav
+  comment: 'The Lantern: enter.d11'
+- name: hh_lantern_enter_d12
+  id: 60421
+  file: out/hh_lantern_enter_d12/hh_lantern_enter_d12.wav
+  comment: 'The Lantern: enter.d12'
+- name: hh_lantern_enter_d13
+  id: 60422
+  file: out/hh_lantern_enter_d13/hh_lantern_enter_d13.wav
+  comment: 'The Lantern: enter.d13'
+- name: hh_lantern_enter_d14
+  id: 60423
+  file: out/hh_lantern_enter_d14/hh_lantern_enter_d14.wav
+  comment: 'The Lantern: enter.d14'
+- name: hh_lantern_beachhead
+  id: 60102
+  file: out/hh_lantern_beachhead/hh_lantern_beachhead.wav
+  comment: 'The Lantern: directive.beachhead'
+- name: hh_lantern_crucible
+  id: 60103
+  file: out/hh_lantern_crucible/hh_lantern_crucible.wav
+  comment: 'The Lantern: directive.crucible'
+- name: hh_lantern_kennels
+  id: 60104
+  file: out/hh_lantern_kennels/hh_lantern_kennels.wav
+  comment: 'The Lantern: directive.kennels'
+- name: hh_lantern_derelict
+  id: 60105
+  file: out/hh_lantern_derelict/hh_lantern_derelict.wav
+  comment: 'The Lantern: directive.derelict'
+- name: hh_lantern_ward1
+  id: 60106
+  file: out/hh_lantern_ward1/hh_lantern_ward1.wav
+  comment: 'The Lantern: directive.ward1'
+- name: hh_lantern_pods
+  id: 60107
+  file: out/hh_lantern_pods/hh_lantern_pods.wav
+  comment: 'The Lantern: directive.pods'
+- name: hh_lantern_raze
+  id: 60430
+  file: out/hh_lantern_raze/hh_lantern_raze.wav
+  comment: 'The Lantern: directive.raze'
+- name: hh_lantern_clutch
+  id: 60431
+  file: out/hh_lantern_clutch/hh_lantern_clutch.wav
+  comment: 'The Lantern: directive.clutch'
+- name: hh_lantern_gullet
+  id: 60432
+  file: out/hh_lantern_gullet/hh_lantern_gullet.wav
+  comment: 'The Lantern: directive.gullet'
+- name: hh_lantern_ward2
+  id: 60433
+  file: out/hh_lantern_ward2/hh_lantern_ward2.wav
+  comment: 'The Lantern: directive.ward2'
+- name: hh_lantern_tyrant
+  id: 60434
+  file: out/hh_lantern_tyrant/hh_lantern_tyrant.wav
+  comment: 'The Lantern: directive.tyrant'
+- name: hh_lantern_ashjaw
+  id: 60108
+  file: out/hh_lantern_ashjaw/hh_lantern_ashjaw.wav
+  comment: 'The Lantern: directive.ashjaw'
+- name: hh_lantern_gap
+  id: 60121
+  file: out/hh_lantern_gap/hh_lantern_gap.wav
+  comment: 'The Lantern: directive.gapfort'
+- name: hh_lantern_guns
+  id: 60435
+  file: out/hh_lantern_guns/hh_lantern_guns.wav
+  comment: 'The Lantern: directive.guns'
+- name: hh_lantern_shelf_pods
+  id: 60436
+  file: out/hh_lantern_shelf_pods/hh_lantern_shelf_pods.wav
+  comment: 'The Lantern: directive.shelf_pods'
+- name: hh_lantern_ruins
+  id: 60437
+  file: out/hh_lantern_ruins/hh_lantern_ruins.wav
+  comment: 'The Lantern: directive.ruins'
+- name: hh_lantern_forge
+  id: 60122
+  file: out/hh_lantern_forge/hh_lantern_forge.wav
+  comment: 'The Lantern: directive.forge'
+- name: hh_lantern_matriarch
+  id: 60123
+  file: out/hh_lantern_matriarch/hh_lantern_matriarch.wav
+  comment: 'The Lantern: directive.matriarch'
+- name: hh_lantern_ward3
+  id: 60124
+  file: out/hh_lantern_ward3/hh_lantern_ward3.wav
+  comment: 'The Lantern: directive.ward3'
+- name: hh_lantern_crown
+  id: 60125
+  file: out/hh_lantern_crown/hh_lantern_crown.wav
+  comment: 'The Lantern: directive.crown'
+- name: hh_lantern_gate
+  id: 60126
+  file: out/hh_lantern_gate/hh_lantern_gate.wav
+  comment: 'The Lantern: directive.gate'
+- name: hh_lantern_court
+  id: 60127
+  file: out/hh_lantern_court/hh_lantern_court.wav
+  comment: 'The Lantern: directive.court (carries Xith)'
+- name: hh_lantern_hornholt
+  id: 60128
+  file: out/hh_lantern_hornholt/hh_lantern_hornholt.wav
+  comment: 'The Lantern: directive.hornholt'
+- name: hh_lantern_ship
+  id: 60129
+  file: out/hh_lantern_ship/hh_lantern_ship.wav
+  comment: 'The Lantern: directive.ship'
+- name: hh_lantern_brood
+  id: 60130
+  file: out/hh_lantern_brood/hh_lantern_brood.wav
+  comment: 'The Lantern: directive.brood (finale; the Hive Queen)'
+- name: hh_lantern_vreth
+  id: 60438
+  file: out/hh_lantern_vreth/hh_lantern_vreth.wav
+  comment: 'The Lantern: directive.vreth'
+- name: hh_lantern_custodian
+  id: 60109
+  file: out/hh_lantern_custodian/hh_lantern_custodian.wav
+  comment: 'The Lantern: kill.custodian'
+- name: hh_lantern_high_pyre
+  id: 60110
+  file: out/hh_lantern_high_pyre/hh_lantern_high_pyre.wav
+  comment: 'The Lantern: kill.high_pyre'
+- name: hh_lantern_sin_harvester
+  id: 60440
+  file: out/hh_lantern_sin_harvester/hh_lantern_sin_harvester.wav
+  comment: 'The Lantern: kill.sin_harvester'
+- name: hh_lantern_conductor
+  id: 60441
+  file: out/hh_lantern_conductor/hh_lantern_conductor.wav
+  comment: 'The Lantern: kill.conductor'
+- name: hh_lantern_ssekh
+  id: 60442
+  file: out/hh_lantern_ssekh/hh_lantern_ssekh.wav
+  comment: 'The Lantern: kill.ssekh'
+- name: hh_lantern_mraal
+  id: 60443
+  file: out/hh_lantern_mraal/hh_lantern_mraal.wav
+  comment: 'The Lantern: kill.mraal'
+- name: hh_lantern_hierarch
+  id: 60444
+  file: out/hh_lantern_hierarch/hh_lantern_hierarch.wav
+  comment: 'The Lantern: kill.hierarch'
+- name: hh_lantern_vharg
+  id: 60445
+  file: out/hh_lantern_vharg/hh_lantern_vharg.wav
+  comment: 'The Lantern: kill.vharg'
+- name: hh_lantern_swollen
+  id: 60446
+  file: out/hh_lantern_swollen/hh_lantern_swollen.wav
+  comment: 'The Lantern: kill.the_swollen (D07)'
+- name: hh_lantern_pod_first
+  id: 60450
+  file: out/hh_lantern_pod_first/hh_lantern_pod_first.wav
+  comment: 'The Lantern: new.pod_first (Kreegfall pod 1)'
+- name: hh_lantern_muster
+  id: 60451
+  file: out/hh_lantern_muster/hh_lantern_muster.wav
+  comment: 'The Lantern: objective.hornholt_muster'
+- name: hh_lantern_radar
+  id: 60452
+  file: out/hh_lantern_radar/hh_lantern_radar.wav
+  comment: 'The Lantern: objective.hornholt_radar'
+- name: hh_lantern_creep_beacon
+  id: 60453
+  file: out/hh_lantern_creep_beacon/hh_lantern_creep_beacon.wav
+  comment: 'The Lantern: objective.creep_beacon_lit'
+- name: hh_lantern_relay
+  id: 60454
+  file: out/hh_lantern_relay/hh_lantern_relay.wav
+  comment: 'The Lantern: objective.relay'
+- name: hh_lantern_lectern
+  id: 60455
+  file: out/hh_lantern_lectern/hh_lantern_lectern.wav
+  comment: 'The Lantern: objective.lectern (D05, first use)'
+music: []

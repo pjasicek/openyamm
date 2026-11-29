@@ -455,7 +455,6 @@ events:
       - shake:
           strength: 0.8
           seconds: 1.5
-      - text: "The Hierarch falls. Behind his throne, the reactor's cage unclenches. The ship's heart is bare."
   - id: evt:hierarch_falter
     preset: script
     trigger: call

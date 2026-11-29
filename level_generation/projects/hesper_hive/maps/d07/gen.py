@@ -639,11 +639,13 @@ def skull_face(pal, spans):
 
 def objects():
     ff = 'hh_horn_fire_bowl'
+    # Lane BZ (2026-11-28): the atlas, jaw, spine and gallery bowls moved off their doorways and stair heads
+    # (tests/deco_clearance.py).
     bowls = [('jaws_w', 'jaws', [-1180, -300]), ('jaws_e', 'jaws', [-1180, 300]),
              ('tooth', 'tooth_store', [-700, -1000]),
              ('brain_1', 'brain', [-3700, 330]), ('brain_2', 'brain', [-3700, -330]), ('brain_3', 'brain', [-4400, 0]),
-             ('atlas_n', 'atlas', [-4180, -2090]), ('atlas_s', 'atlas', [-3880, -3700]),
-             ('jaw_w', 'nave', [-2950, -4600]), ('jaw_e', 'nave', [-2950, -4262]),
+             ('atlas_n', 'atlas', [-4132, -2338]), ('atlas_s', 'atlas', [-4072, -3492]),
+             ('jaw_w', 'nave', [-3270, -4584]), ('jaw_e', 'nave', [-2990, -4174]),
              ('drowned', 'chapel_n1', [-800, -2830]), ('lever', 'chapel_n2', [990, -2830]),
              ('stone', 'chapel_s2', [990, -5580]),
              ('sternum_n', 'sternum', [1680, -4150]), ('sternum_s', 'sternum', [1680, -4712]),
@@ -658,6 +660,9 @@ def objects():
                             'decoration': ff})
         decorations.append({'id': f'deco:fire_aisle_s{k + 1}', 'room': 'room:cathedral', 'at': [x + 512, -5360],
                             'decoration': ff})
+    # Lane BZ (2026-11-28): two aisle bowls stood before the chapel and grotto doorways (tests/deco_clearance.py).
+    for bz in decorations:
+        bz['at'] = {'deco:fire_aisle_n3': [448, -3516], 'deco:fire_aisle_s1': [-832, -5328]}.get(bz['id'], bz['at'])
     # The Atlas's vertebra pads and the Run's vertebrae carry braziers, by turns left and right.
     for k, y in enumerate((-2400, -2900, -3400)):
         decorations.append({'id': f'deco:fire_pad_{k + 1}', 'room': 'room:atlas',
@@ -666,11 +671,11 @@ def objects():
         decorations.append({'id': f'deco:fire_vertebra_{k + 1}', 'room': 'room:run',
                             'at': [3470 if k % 2 == 0 else 3700, y], 'decoration': ff})
     # Cathedral: the spine's ends by the descent and the gate.
-    decorations += [{'id': 'deco:fire_spine_w', 'room': 'room:cathedral', 'at': [-2200, -4280], 'decoration': ff},
-                    {'id': 'deco:fire_spine_e', 'room': 'room:cathedral', 'at': [1430, -4280], 'decoration': ff}]
+    decorations += [{'id': 'deco:fire_spine_w', 'room': 'room:cathedral', 'at': [-1952, -4344], 'decoration': ff},
+                    {'id': 'deco:fire_spine_e', 'room': 'room:cathedral', 'at': [1182, -4344], 'decoration': ff}]
     # The palate's gallery bowls stand on the gallery (320).
     decorations += [{'id': 'deco:fire_gallery_w', 'room': 'room:palate', 'at': [-2800, 620], 'decoration': ff},
-                    {'id': 'deco:fire_gallery_e', 'room': 'room:palate', 'at': [-2100, 620], 'decoration': ff}]
+                    {'id': 'deco:fire_gallery_e', 'room': 'room:palate', 'at': [-1988, 556], 'decoration': ff}]
     decorations += [
         {'id': 'deco:skull_brain_n', 'room': 'room:brain', 'at': [-4031, 700], 'decoration': 'hh_beast_skull',
          'facing': 270},
@@ -905,8 +910,8 @@ def wiring(casks, chests):
          'notes': 'While the Ward stands two Gloamers rise every 15 s, by turns west and east of the bridges.'},
         {'id': 'evt:ward2_broken', 'preset': 'script', 'trigger': 'call',
          'condition': {'not': {'qbit': WARD2_BIT}},
+         # Lane VO: no text; the Lantern's Second Ward line plays after the cinematic.
          'effects': [{'lua': 'Hesper.wardBroken(2)'}, {'set': {'var': {'map_var': 'ward_down'}, 'value': 1}},
-                     {'text': "Ward II is broken. The Tyrant's bone armour dulls."},
                      {'cinematic': {'id': 'cinematic:ward2_falls', 'then': 'evt:beam2_down'}}]},
         {'id': 'evt:beam2_down', 'preset': 'script', 'trigger': 'call', 'effects': beam_down},
         {'id': 'evt:ward2_spent', 'preset': 'script', 'trigger': 'load', 'condition': {'qbit': WARD2_BIT},
@@ -914,8 +919,7 @@ def wiring(casks, chests):
                      *beam_down]},
         {'id': 'evt:tyrant_dead', 'preset': 'script', 'trigger': 'timer', 'every': 2, 'once': True,
          'condition': dead(71), 'opens': ['door:vault'],
-         'effects': [{'set': {'var': {'map_var': 'in_pelvis'}, 'value': 0}},
-                     {'text': 'The Ossuary Tyrant falls. The bone jaw of the Tail Vault grinds open.'}],
+         'effects': [{'set': {'var': {'map_var': 'in_pelvis'}, 'value': 0}}],   # lane VO: the Lantern speaks
          'notes': "The Tyrant's kill hook (lane W/K10) pays the Tyrant's Scythe and sets d07_cleared."},
         {'id': 'evt:black_pool', 'preset': 'script', 'source': 'deco:pool_black',
          'effects': [{'lua': f"Hesper.drinkFont('black_pool', {cog('deco:pool_black')}, 1, 74)"}],

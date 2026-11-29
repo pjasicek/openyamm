@@ -25,6 +25,8 @@ three decks (a ship-wide hunt) and the fight itself is a duel. Reward: Hierarch'
   reactor atrium (an octagon 2,432 across and 2,816 tall); four galleries on each deck look into it (the six
   balconies on decks 1 and 2, the two throne irises and the two sealed doors on deck 3). The party sees the Hierarch
   on his throne from the first gallery and reaches him only at the bottom.
+  H-113 (lane DT): each balcony's opening has an unseen wall (16 inside the gallery, 464 high), so no jump from a
+  balcony reaches the atrium; sight lines, picks and missiles pass it.
 - **Vertical moments:** the first balcony over the reactor (1,536 down); the Shell Crack open to the eclipsed sky; the
   two-deck Bio-forge; the Spawning Vats' sphincter that drops the party into the Brood Pit; the Descent ramp out of the
   ship's broken keel into raw rock.

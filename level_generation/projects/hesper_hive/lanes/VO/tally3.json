@@ -1,0 +1,137 @@
+{
+ "arrival.hesper": {
+  "n": 3,
+  "line": "Lantern online. Welcome to Hesper, a Kreegan hive. I am the only thing here that is glad to see you.",
+  "votes": [
+   "Lantern online. Welcome to Hesper, a Kreegan hive. I am the only thing here that is glad to see you.",
+   "Lantern online. Welcome to Hesper, a Kreegan hive. I am the only thing here that is glad to see you.",
+   "Lantern online. Welcome to Hesper, a Kreegan hive. I am the only thing here that is glad to see you."
+  ]
+ },
+ "arrival.return": {
+  "n": 2,
+  "line": "First return: Back on Hesper. The hive did not miss you. I did, somewhat. Later returns, alternating: (a) You are back. The hive has not improved while you were away. (b) Hesper again. The hive has not forgiven you. It does not know how.",
+  "votes": [
+   "Rotating, one per return: (1) Hesper again. The hive has not forgiven you. It does not know how. (2) Back on Hesper. The hive did not miss you. I did, somewhat. (3) You are back. The hive has not improved while you were away.",
+   "First return: Back on Hesper. The hive did not miss you. I did, somewhat. Later returns, alternating: (a) You are back. The hive has not improved while you were away. (b) Hesper again. The hive has not forgiven you. It does not know how.",
+   "First return: Back on Hesper. The hive did not miss you. I did, somewhat. Later returns, alternating: (a) You are back. The hive has not improved while you were away. (b) Hesper again. The hive has not forgiven you. It does not know how."
+  ]
+ },
+ "arrival.return_cleansed": {
+  "n": 3,
+  "line": "Hesper is still quiet. I have been listening.",
+  "votes": [
+   "Hesper is still quiet. I have been listening.",
+   "Hesper is still quiet. I have been listening.",
+   "Hesper is still quiet. I have been listening."
+  ]
+ },
+ "arrival.vharakesh": {
+  "n": 2,
+  "line": "Vharakesh. The red dome is the Crown; it holds while any ward does. I have lit a beacon, for quick exits.",
+  "votes": [
+   "Vharakesh. The red dome is the Crown; it holds while any ward does. I have lit a beacon, for quick exits.",
+   "Vharakesh. The red dome is the Crown; it holds while any ward does. Beacon lit, for hasty exits.",
+   "Vharakesh. The red dome is the Crown; it holds while any ward does. I have lit a beacon, for quick exits."
+  ]
+ },
+ "counter.pod_half": {
+  "n": 1,
+  "line": "cut (no line; pod_first is the one voiced pod)",
+  "votes": [
+   "cut (no line; pod_first is the one voiced pod)",
+   "cut (no line)",
+   "cut (the counter text stays unvoiced)"
+  ]
+ },
+ "dialog.directives_done": {
+  "n": 2,
+  "line": "Every Directive on this world is complete. I have nothing left to ask of you.",
+  "votes": [
+   "Every Directive on this world is complete. I have nothing left to ask of you.",
+   "Every Directive on this world is complete. I have nothing left to ask of you.",
+   "Every Directive on this world is complete. Hesper has nothing left to ask of you."
+  ]
+ },
+ "directive.clutch": {
+  "n": 2,
+  "line": "The Brood Mother is dead. A few thousand Kreegan will now never be born. Her hoard is open.",
+  "votes": [
+   "The Brood Mother is dead, and her hoard is unsealed. A few thousand Kreegan will now never be born.",
+   "The Brood Mother is dead. A few thousand Kreegan will now never be born. Her hoard is open.",
+   "The Brood Mother is dead. A few thousand Kreegan will now never be born. Her hoard is open."
+  ]
+ },
+ "directive.matriarch": {
+  "n": 1,
+  "line": "The Cinder Matriarch is dead. I did not expect to say that. Her hoard lies open behind the crown ledge.",
+  "votes": [
+   "The Cinder Matriarch is dead. I did not expect to say that. Her hoard lies open behind the crown ledge.",
+   "The Cinder Matriarch is dead. Nothing made you come here for her. I am glad you did.",
+   "The Cinder Matriarch is dead. I confess I had my doubts. Her whelps will not fly over the Shelf again."
+  ]
+ },
+ "directive.shelf_pods": {
+  "n": 2,
+  "line": "The Shelf's last pod is ash. The Brimstone Shelf is purged. The hive is running out of places to grow.",
+  "votes": [
+   "The Shelf's last pod is ash. The Brimstone Shelf is purged. The hive is running out of places to grow.",
+   "Last pod on the Shelf burned. The Brimstone Shelf is purged. The hive is running out of places to grow.",
+   "The Shelf's last pod is ash. The Brimstone Shelf is purged. The hive is running out of places to grow."
+  ]
+ },
+ "directive.ward2": {
+  "n": 3,
+  "line": "Ward Heart II is broken. The Tyrant can be hurt now. He has never had to learn how.",
+  "votes": [
+   "Ward Heart II is broken. The Tyrant can be hurt now. He has never had to learn how.",
+   "Ward Heart II is broken. The Tyrant can be hurt now. He has never had to learn how.",
+   "Ward Heart II is broken. The Tyrant can be hurt now. He has never had to learn how."
+  ]
+ },
+ "directive.ward3": {
+  "n": 3,
+  "line": "Ward Heart III is broken, and the storm breaks with it. Listen. That is the Shelf without thunder.",
+  "votes": [
+   "Ward Heart III is broken, and the storm breaks with it. Listen. That is the Shelf without thunder.",
+   "Ward Heart III is broken, and the storm breaks with it. Listen. That is the Shelf without thunder.",
+   "Ward Heart III is broken, and the storm breaks with it. Listen. That is the Shelf without thunder."
+  ]
+ },
+ "enter.d11": {
+  "n": 3,
+  "line": "A Kreegan gate. My makers built theirs to join worlds; this one exists to empty them.",
+  "votes": [
+   "A Kreegan gate. My makers built theirs to join worlds; this one exists to empty them.",
+   "A Kreegan gate. My makers built theirs to join worlds; this one exists to empty them.",
+   "A Kreegan gate. My makers built theirs to join worlds; this one exists to empty them."
+  ]
+ },
+ "hint.ruins": {
+  "n": 3,
+  "line": "Purge the Ruins: The Ruins of the Eaten stand east of the arrival; the Warden keeps the Archive spire.",
+  "votes": [
+   "Purge the Ruins: The Ruins of the Eaten stand east of the arrival; the Warden keeps the Archive spire.",
+   "Purge the Ruins: The Ruins of the Eaten stand east of the arrival; the Warden keeps the Archive spire.",
+   "Purge the Ruins: The Ruins of the Eaten stand east of the arrival; the Warden keeps the Archive spire."
+  ]
+ },
+ "kill.ssekh": {
+  "n": 2,
+  "line": "Lady Ssekh is dead. She wanted a little blood first, and never said whose. Two thrones are left.",
+  "votes": [
+   "Lady Ssekh is dead. She wanted a little blood first, and never said whose. Two thrones are left.",
+   "Lady Ssekh is dead. She did get a little blood first. Her own. Two thrones are left.",
+   "Lady Ssekh is dead. She wanted a little blood first, and never said whose. Two thrones are left."
+  ]
+ },
+ "objective.leave_hesper": {
+  "n": 3,
+  "line": "Go home and rest. The hive will not.\nGo. I will mind the quiet.",
+  "votes": [
+   "Go home and rest. The hive will not.\nGo. I will mind the quiet.",
+   "Go home and rest. The hive will not.\nGo. I will mind the quiet.",
+   "Go home and rest. The hive will not.\nGo. I will mind the quiet."
+  ]
+ }
+}

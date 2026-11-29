@@ -1,0 +1,12 @@
+derived: hh_lantern_hierarch_take
+
+kind: derived
+loop: false
+variants: 1
+ring:
+  hz: 78
+  mix: 0.13
+highpass_hz: 170
+lowpass_hz: 6600
+line: 'The Hierarch is dead. His ship is not, yet. The reactor''s cage is open: break
+  the core.'

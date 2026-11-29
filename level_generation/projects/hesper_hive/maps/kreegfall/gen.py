@@ -1431,7 +1431,7 @@ def structures():
                 'condition': {'not': {'qbit': 'creep_beacon'}},
                 'lua': ('if evt.CheckMonstersKilled(ActorKillCheck.Group, %d, 0, false) then '
                         'SetQBit(QBit(120052)); '
-                        'Hesper.say("The Lantern reaches into the pylon. The beacon wakes: a second gate on the web.") '
+                        'Hesper.lantern("creep_beacon") '
                         'else Hesper.say("Living creep chokes the pylon. Burn it away first.") end') % G_CREEP,
                 'notes': 'Web beacon 2 (lit_qbit 120052): lit once the creep round it (group 44) is dead.'})
     out.append({'id': 'thing:ancient_pylon', 'kind': 'obelisk', 'at': list(PYLON), 'height': 1100, 'sides': 8,
@@ -1464,7 +1464,8 @@ PYLON_LUA = '\n'.join([
     '  AddValue(pick[1], 5)',
     '  evt.ForPlayer(Players.Current)',
     '  evt.SetMapVar("pylon_restored", 1)',
-    '  Hesper.say(tr("The Lantern wakes the relay. +5 {stat} (permanent).", {stat = tr(pick[2])}))',
+    '  Hesper.lantern("relay")',
+    '  Hesper.sayAfter(tr("+5 {stat} (permanent).", {stat = tr(pick[2])}))',
     'end',
 ])
 

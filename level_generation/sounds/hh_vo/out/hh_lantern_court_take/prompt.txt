@@ -1,0 +1,12 @@
+Lord Xith is dead, and the court with him. I hope he was entertained. The treasury is open.
+
+kind: tts
+loop: false
+variants: 3
+model: eleven_multilingual_v2
+voice_id: SAz9YHcvj6GT2YYXdXww
+voice_settings:
+  stability: 0.85
+  similarity_boost: 0.8
+line: Lord Xith is dead, and the court with him. I hope he was entertained. The treasury
+  is open.

@@ -1,0 +1,103 @@
+hh_d12.blv (hesper): 25 sectors, 0 bmodels, 9637 faces, 18 doors, 65 handlers, 42 bound events, 0 scene overlays, 1 scripts
+faces in one plane: 72 pairs, no original to match, 72 new
+warning event.unbound: the handler of event 64121 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64122 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64131 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64132 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64133 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64134 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64141 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64142 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64143 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64144 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64145 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64146 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64147 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning geometry.coplanar: face 2283 (hh_ivory, sector 5) and face 2289 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 159 square units at [-273, 4913, 1860] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2283 (hh_ivory, sector 5) and face 2349 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 154 square units at [-100, 5013, 1860] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2284 (hh_ivory, sector 5) and face 2290 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 159 square units at [-273, 4913, 1900] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2284 (hh_ivory, sector 5) and face 2350 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 154 square units at [-100, 5013, 1900] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2289 (hh_ivory, sector 5) and face 2295 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 154 square units at [-373, 4740, 1860] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2290 (hh_ivory, sector 5) and face 2296 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 154 square units at [-373, 4740, 1900] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2295 (hh_ivory, sector 5) and face 2301 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 154 square units at [-373, 4540, 1860] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2296 (hh_ivory, sector 5) and face 2302 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 154 square units at [-373, 4540, 1900] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2301 (hh_ivory, sector 5) and face 2307 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 159 square units at [-273, 4367, 1860] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2302 (hh_ivory, sector 5) and face 2308 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 159 square units at [-273, 4367, 1900] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2307 (hh_ivory, sector 5) and face 2313 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 154 square units at [-100, 4267, 1860] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2308 (hh_ivory, sector 5) and face 2314 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 154 square units at [-100, 4267, 1900] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2313 (hh_ivory, sector 5) and face 2319 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 154 square units at [100, 4267, 1860] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2314 (hh_ivory, sector 5) and face 2320 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 154 square units at [100, 4267, 1900] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2319 (hh_ivory, sector 5) and face 2325 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 159 square units at [273, 4367, 1860] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2320 (hh_ivory, sector 5) and face 2326 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 159 square units at [273, 4367, 1900] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2325 (hh_ivory, sector 5) and face 2331 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 154 square units at [373, 4540, 1860] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2326 (hh_ivory, sector 5) and face 2332 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 154 square units at [373, 4540, 1900] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2331 (hh_ivory, sector 5) and face 2337 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 154 square units at [373, 4740, 1860] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2332 (hh_ivory, sector 5) and face 2338 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 154 square units at [373, 4740, 1900] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2337 (hh_ivory, sector 5) and face 2343 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 159 square units at [273, 4913, 1860] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2338 (hh_ivory, sector 5) and face 2344 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 159 square units at [273, 4913, 1900] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2343 (hh_ivory, sector 5) and face 2349 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 154 square units at [100, 5013, 1860] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2344 (hh_ivory, sector 5) and face 2350 (hh_ivory, sector 5) lie in one plane facing the same way and overlap by 154 square units at [100, 5013, 1900] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4031 (hh_ivory, sector 12) and face 4037 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 100 square units at [117, 4555, -320] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4031 (hh_ivory, sector 12) and face 4061 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 100 square units at [117, 3637, -320] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4032 (hh_ivory, sector 12) and face 4038 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 100 square units at [117, 4555, -300] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4032 (hh_ivory, sector 12) and face 4062 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 100 square units at [117, 3637, -300] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4043 (hh_ivory, sector 12) and face 4049 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 100 square units at [1515, 4555, -320] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4044 (hh_ivory, sector 12) and face 4050 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 100 square units at [1515, 4555, -300] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4049 (hh_ivory, sector 12) and face 4055 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 100 square units at [1515, 3637, -320] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4050 (hh_ivory, sector 12) and face 4056 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 100 square units at [1515, 3637, -300] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4191 (hh_ivory, sector 12) and face 4459 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 1312 square units at [112, 3621, -355] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4192 (hh_ivory, sector 12) and face 4460 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 1310 square units at [124, 3632, -355] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4193 (hh_ivory, sector 12) and face 4461 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 1310 square units at [112, 3644, -355] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4194 (hh_ivory, sector 12) and face 4462 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 1312 square units at [101, 3632, -355] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4195 (hh_ivory, sector 12) and face 4463 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 289 square units at [113, 3633, -326] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4196 (hh_ivory, sector 12) and face 4464 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 807 square units at [112, 3627, -291] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4197 (hh_ivory, sector 12) and face 4465 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 808 square units at [118, 3632, -291] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4198 (hh_ivory, sector 12) and face 4466 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 808 square units at [112, 3638, -291] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4199 (hh_ivory, sector 12) and face 4467 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 807 square units at [107, 3632, -291] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4200 (hh_ivory, sector 12) and face 4468 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 36 square units at [112, 3632, -256] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4234 (hh_ivory, sector 12) and face 4244 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 1312 square units at [112, 4549, -355] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4235 (hh_ivory, sector 12) and face 4245 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 1310 square units at [124, 4560, -355] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4236 (hh_ivory, sector 12) and face 4246 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 1310 square units at [112, 4571, -355] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4237 (hh_ivory, sector 12) and face 4247 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 1312 square units at [101, 4560, -355] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4238 (hh_ivory, sector 12) and face 4248 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 289 square units at [113, 4561, -326] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4239 (hh_ivory, sector 12) and face 4249 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 807 square units at [112, 4555, -291] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4240 (hh_ivory, sector 12) and face 4250 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 808 square units at [118, 4560, -291] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4241 (hh_ivory, sector 12) and face 4251 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 808 square units at [112, 4566, -291] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4242 (hh_ivory, sector 12) and face 4252 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 807 square units at [107, 4560, -291] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4243 (hh_ivory, sector 12) and face 4253 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 36 square units at [112, 4560, -256] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4320 (hh_ivory, sector 12) and face 4330 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 1312 square units at [1520, 4549, -355] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4321 (hh_ivory, sector 12) and face 4331 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 1310 square units at [1532, 4560, -355] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4322 (hh_ivory, sector 12) and face 4332 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 1310 square units at [1520, 4571, -355] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4323 (hh_ivory, sector 12) and face 4333 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 1312 square units at [1509, 4560, -355] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4324 (hh_ivory, sector 12) and face 4334 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 289 square units at [1521, 4561, -326] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4325 (hh_ivory, sector 12) and face 4335 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 807 square units at [1520, 4555, -291] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4326 (hh_ivory, sector 12) and face 4336 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 808 square units at [1526, 4560, -291] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4327 (hh_ivory, sector 12) and face 4337 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 808 square units at [1520, 4566, -291] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4328 (hh_ivory, sector 12) and face 4338 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 807 square units at [1515, 4560, -291] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4329 (hh_ivory, sector 12) and face 4339 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 36 square units at [1520, 4560, -256] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4373 (hh_ivory, sector 12) and face 4383 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 1312 square units at [1520, 3621, -355] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4374 (hh_ivory, sector 12) and face 4384 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 1310 square units at [1532, 3632, -355] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4375 (hh_ivory, sector 12) and face 4385 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 1310 square units at [1520, 3644, -355] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4376 (hh_ivory, sector 12) and face 4386 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 1312 square units at [1509, 3632, -355] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4377 (hh_ivory, sector 12) and face 4387 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 289 square units at [1521, 3633, -326] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4378 (hh_ivory, sector 12) and face 4388 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 807 square units at [1520, 3627, -291] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4379 (hh_ivory, sector 12) and face 4389 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 808 square units at [1526, 3632, -291] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4380 (hh_ivory, sector 12) and face 4390 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 808 square units at [1520, 3638, -291] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4381 (hh_ivory, sector 12) and face 4391 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 807 square units at [1515, 3632, -291] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 4382 (hh_ivory, sector 12) and face 4392 (hh_ivory, sector 12) lie in one plane facing the same way and overlap by 36 square units at [1520, 3632, -256] as the map starts: they flicker (z-fighting)
+info texture.squashed: hh_fleshvn is squashed on 6 face(s); the worst, face 2423, lays 32 texels a unit across against 0.38 down
+info texture.squashed: hh_ivory is squashed on 12 face(s); the worst, face 2412, lays 8 texels a unit across against 0.67 down
+info click.silent: event 4 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 5 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 6 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 7 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 42 ("Bolt button"): when map_var 10 >= 1, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 43 ("Bolt button"): when map_var 11 >= 1, a click shows nothing (no text, nothing moves or is given)
+error script.problem: event 64101: evt.PlayVoiceLine is not a function of the game
+info state.never_read: map_var "hh_hook_hierarch_falter" is set by event 64142 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_matriarch_breath" is set by event 64147 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_matriarch_scream" is set by event 64145 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_queen_phase" is set by event 64143, 64144 but no handler of the map tests it
+info state.never_read: map_var "hh_lt_hit" is set by event 64101 but no handler of the map tests it
+info state.never_read: map_var "hh_lt_next" is set by event 64101 but no handler of the map tests it
+info state.never_read: map_var "hh_matriarch_screams" is set by event 64145 but no handler of the map tests it

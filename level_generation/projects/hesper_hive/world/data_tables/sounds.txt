@@ -74,17 +74,6 @@ hh_finale_sting	60304	swap	0
 hh_roots_crack	60305	swap	0	
 hh_throne_rumble	60306	swap	0	
 hh_geyser_burst	60307	swap	0	
-hh_lantern_vharakesh	60120	swap	0	
-hh_lantern_gap	60121	swap	0	
-hh_lantern_forge	60122	swap	0	
-hh_lantern_matriarch	60123	swap	0	
-hh_lantern_ward3	60124	swap	0	
-hh_lantern_crown	60125	swap	0	
-hh_lantern_gate	60126	swap	0	
-hh_lantern_court	60127	swap	0	
-hh_lantern_hornholt	60128	swap	0	
-hh_lantern_ship	60129	swap	0	
-hh_lantern_brood	60130	swap	0	
 hh_cannon_wince	60270	swap	0	
 hh_cannon_fidget	60271	swap	0	
 hh_capacitor_attack	60272	swap	0	
@@ -118,14 +107,68 @@ hh_pod_attack	60040	swap	0
 hh_pod_death	60041	swap	0	
 hh_pod_wince	60042	swap	0	
 hh_pod_fidget	60043	swap	0	
-hh_lantern_wake	60100	swap	0	
-hh_lantern_arrival	60101	swap	0	
-hh_lantern_beachhead	60102	swap	0	
-hh_lantern_crucible	60103	swap	0	
-hh_lantern_kennels	60104	swap	0	
-hh_lantern_derelict	60105	swap	0	
-hh_lantern_ward1	60106	swap	0	
-hh_lantern_pods	60107	swap	0	
-hh_lantern_ashjaw	60108	swap	0	
-hh_lantern_custodian	60109	swap	0	
-hh_lantern_high_pyre	60110	swap	0	
+hh_lantern_wake	60100	swap	0	The Lantern: web.first_open
+hh_lantern_arrival	60101	swap	0	The Lantern: arrival.hesper
+hh_lantern_return_first	60400	swap	0	The Lantern: arrival.return (first)
+hh_lantern_return_a	60401	swap	0	The Lantern: arrival.return (a)
+hh_lantern_return_b	60402	swap	0	The Lantern: arrival.return (b)
+hh_lantern_return_cleansed	60403	swap	0	The Lantern: arrival.return_cleansed
+hh_lantern_sky	60406	swap	0	The Lantern: objective.cleansed_sky
+hh_lantern_leave	60404	swap	0	The Lantern: objective.leave_hesper
+hh_lantern_leave_cleansed	60405	swap	0	The Lantern: objective.leave_hesper_cleansed
+hh_lantern_vharakesh	60120	swap	0	The Lantern: arrival.vharakesh
+hh_lantern_enter_d01	60410	swap	0	The Lantern: enter.d01
+hh_lantern_enter_d02	60411	swap	0	The Lantern: enter.d02
+hh_lantern_enter_d03	60412	swap	0	The Lantern: enter.d03
+hh_lantern_enter_d04	60413	swap	0	The Lantern: enter.d04
+hh_lantern_enter_d05	60414	swap	0	The Lantern: enter.d05
+hh_lantern_enter_d06	60415	swap	0	The Lantern: enter.d06
+hh_lantern_enter_d07	60416	swap	0	The Lantern: enter.d07
+hh_lantern_enter_d08	60417	swap	0	The Lantern: enter.d08
+hh_lantern_enter_d09	60418	swap	0	The Lantern: enter.d09
+hh_lantern_enter_d10	60419	swap	0	The Lantern: enter.d10
+hh_lantern_enter_d11	60420	swap	0	The Lantern: enter.d11
+hh_lantern_enter_d12	60421	swap	0	The Lantern: enter.d12
+hh_lantern_enter_d13	60422	swap	0	The Lantern: enter.d13
+hh_lantern_enter_d14	60423	swap	0	The Lantern: enter.d14
+hh_lantern_beachhead	60102	swap	0	The Lantern: directive.beachhead
+hh_lantern_crucible	60103	swap	0	The Lantern: directive.crucible
+hh_lantern_kennels	60104	swap	0	The Lantern: directive.kennels
+hh_lantern_derelict	60105	swap	0	The Lantern: directive.derelict
+hh_lantern_ward1	60106	swap	0	The Lantern: directive.ward1
+hh_lantern_pods	60107	swap	0	The Lantern: directive.pods
+hh_lantern_raze	60430	swap	0	The Lantern: directive.raze
+hh_lantern_clutch	60431	swap	0	The Lantern: directive.clutch
+hh_lantern_gullet	60432	swap	0	The Lantern: directive.gullet
+hh_lantern_ward2	60433	swap	0	The Lantern: directive.ward2
+hh_lantern_tyrant	60434	swap	0	The Lantern: directive.tyrant
+hh_lantern_ashjaw	60108	swap	0	The Lantern: directive.ashjaw
+hh_lantern_gap	60121	swap	0	The Lantern: directive.gapfort
+hh_lantern_guns	60435	swap	0	The Lantern: directive.guns
+hh_lantern_shelf_pods	60436	swap	0	The Lantern: directive.shelf_pods
+hh_lantern_ruins	60437	swap	0	The Lantern: directive.ruins
+hh_lantern_forge	60122	swap	0	The Lantern: directive.forge
+hh_lantern_matriarch	60123	swap	0	The Lantern: directive.matriarch
+hh_lantern_ward3	60124	swap	0	The Lantern: directive.ward3
+hh_lantern_crown	60125	swap	0	The Lantern: directive.crown
+hh_lantern_gate	60126	swap	0	The Lantern: directive.gate
+hh_lantern_court	60127	swap	0	The Lantern: directive.court (carries Xith)
+hh_lantern_hornholt	60128	swap	0	The Lantern: directive.hornholt
+hh_lantern_ship	60129	swap	0	The Lantern: directive.ship
+hh_lantern_brood	60130	swap	0	The Lantern: directive.brood (finale; the Hive Queen)
+hh_lantern_vreth	60438	swap	0	The Lantern: directive.vreth
+hh_lantern_custodian	60109	swap	0	The Lantern: kill.custodian
+hh_lantern_high_pyre	60110	swap	0	The Lantern: kill.high_pyre
+hh_lantern_sin_harvester	60440	swap	0	The Lantern: kill.sin_harvester
+hh_lantern_conductor	60441	swap	0	The Lantern: kill.conductor
+hh_lantern_ssekh	60442	swap	0	The Lantern: kill.ssekh
+hh_lantern_mraal	60443	swap	0	The Lantern: kill.mraal
+hh_lantern_hierarch	60444	swap	0	The Lantern: kill.hierarch
+hh_lantern_vharg	60445	swap	0	The Lantern: kill.vharg
+hh_lantern_swollen	60446	swap	0	The Lantern: kill.the_swollen (D07)
+hh_lantern_pod_first	60450	swap	0	The Lantern: new.pod_first (Kreegfall pod 1)
+hh_lantern_muster	60451	swap	0	The Lantern: objective.hornholt_muster
+hh_lantern_radar	60452	swap	0	The Lantern: objective.hornholt_radar
+hh_lantern_creep_beacon	60453	swap	0	The Lantern: objective.creep_beacon_lit
+hh_lantern_relay	60454	swap	0	The Lantern: objective.relay
+hh_lantern_lectern	60455	swap	0	The Lantern: objective.lectern (D05, first use)

@@ -478,8 +478,7 @@ def wiring(casks):
         {'id': 'evt:maw_dead', 'preset': 'script', 'trigger': 'timer', 'every': 2, 'once': True,
          'condition': dead(60), 'opens': ['door:pylorus'],
          'effects': [{'shake': {'strength': 1.0, 'seconds': 2}}, {'lights_off': 'light:maw'},
-                     {'set': {'var': {'map_var': 'in_stomach'}, 'value': 0}},
-                     {'text': 'The Gullet Maw is dead. The Pylorus slackens.'}],
+                     {'set': {'var': {'map_var': 'in_stomach'}, 'value': 0}}],   # lane VO: the Lantern speaks
          'notes': 'Cut out the Gullet completes by itself on its death (lane W/K10 kill hook).'},
         {'id': 'evt:shield_gone', 'preset': 'script', 'trigger': 'timer', 'every': 2, 'once': True,
          'condition': {'all': [dead(61), dead(62), dead(63), dead(64), alive(60)]},

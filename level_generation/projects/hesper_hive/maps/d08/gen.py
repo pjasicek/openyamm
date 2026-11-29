@@ -630,36 +630,38 @@ def form(rs, ops):
 
 def objects():
     ff = 'hh_horn_fire_bowl'
+    # Lane BZ (2026-11-28): bowls and ore heaps off doorways, the racks, the slag chest and the conduit (its bowl
+    # now in the bay beyond, the conduit 256 wide); tests/deco_clearance.py.
     bowls = [('gate_w', 'gate', [-330, -110]), ('gate_e', 'gate', [330, -110]),
              ('ore_1', 'ore_hall', [-1200, -900]), ('ore_2', 'ore_hall', [1200, -900]),
              ('ore_3', 'ore_hall', [-300, -1560]), ('ore_4', 'ore_hall', [300, -1560]),
              ('store_1', 'ore_store', [1400, -950]), ('store_2', 'ore_store', [2650, -1550]),
-             ('armoury_1', 'armoury', [2450, -3750]), ('armoury_2', 'armoury', [3450, -5280]),
+             ('armoury_1', 'armoury', [2482, -3750]), ('armoury_2', 'armoury', [3402, -5240]),
              ('yard_1', 'yard', [-1430, -7500]), ('yard_2', 'yard', [1430, -7500]),
              ('yard_3', 'yard', [-1430, -8600]), ('yard_4', 'yard', [1430, -8600]),
              ('anvil_1', 'anvil', [-1250, -9200]), ('anvil_2', 'anvil', [1250, -9200]),
              ('soot', 'soot', [-3300, -1100]), ('armoury_mid', 'armoury', [2944, -4512]),
-             ('yard_5', 'yard', [-1450, -8050]), ('yard_6', 'yard', [1450, -8050]),
+             ('yard_5', 'yard', [-1450, -8050]), ('yard_6', 'yard', [1226, -8170]),
              ('cistern_1', 'cistern', [-5850, -7520]), ('cistern_2', 'cistern', [-5850, -8480]),
              ('vault', 'vault', [1250, -11140]), ('bellows', 'bellows', [-2050, -950]),
-             ('range', 'range', [1680, -8280]), ('conduit', 'conduit_n', [2880, -1180]),
+             ('range', 'range', [1680, -8280]), ('conduit', 'bay_n', [4100, -1400]),
              ('bay_n', 'bay_n', [4100, -1020]), ('bay_w', 'bay_w', [-3700, -4290]), ('bay_e', 'bay_e', [3700, -4290]),
              ('bay_s', 'bay_s', [-4100, -9620]), ('yard_7', 'yard', [-700, -7480]), ('yard_8', 'yard', [700, -7480]),
-             ('slag', 'slag_pits', [-3200, -7000]), ('armoury_n', 'armoury', [2500, -5280])]
+             ('slag', 'slag_pits', [-3200, -7224]), ('armoury_n', 'armoury', [2500, -5280])]
     decorations = [{'id': f'deco:fire_{k}', 'room': 'room:' + rm, 'at': at, 'decoration': ff} for k, rm, at in bowls]
     # Weapon racks (the Armoury's forge-locked racks; the Range's misfires; the vault's own rack).
     # Star-iron ore on the belts and in the store (glowing scoria).
     for k, (rm, at, fh) in enumerate((('ore_hall', [-800, -968], 48), ('ore_hall', [-560, -1512], 48),
-                                       ('ore_hall', [700, -968], 48), ('ore_hall', [880, -1512], 48),
-                                       ('ore_store', [1600, -1450], 0), ('ore_store', [2300, -1000], 0),
-                                       ('ore_store', [2000, -1450], 0), ('conveyor_e', [1700, -4368], -336))):
+                                       ('ore_hall', [700, -968], 48), ('ore_hall', [760, -1512], 48),
+                                       ('ore_store', [1780, -1500], 0), ('ore_store', [2300, -1000], 0),
+                                       ('ore_store', [2180, -1450], 0), ('conveyor_e', [1700, -4368], -336))):
         d = {'id': f'deco:ore_{k + 1}', 'room': 'room:' + rm, 'at': at, 'decoration': 'hh_hot_scoria'}
         if fh:
             d['floor_height'] = fh
         decorations.append(d)
     decorations += [
         {'id': 'deco:pool_black', 'room': 'room:cistern', 'at': [-5328, -8000], 'decoration': 'hh_pool_black'},
-        {'id': 'deco:scoria_slag', 'room': 'room:slag_pits', 'at': [-3300, -9300], 'decoration': 'hh_hot_scoria'},
+        {'id': 'deco:scoria_slag', 'room': 'room:slag_pits', 'at': [-3468, -9212], 'decoration': 'hh_hot_scoria'},
         {'id': 'deco:vent_bellows', 'room': 'room:bellows', 'at': [-2050, -1500], 'decoration': 'hh_imp_vent'},
     ]
     casks = [('soot', 'room:soot', [-3300, -1420], 'speed', None),
@@ -992,8 +994,7 @@ def wiring(casks, chests):
          'condition': dead(FM_GROUP), 'opens': ['door:vault'],
          'effects': [{'set': {'var': {'map_var': 'in_anvil'}, 'value': 0}},
                      {'shake': {'strength': 0.9, 'seconds': 1.5}},
-                     {'lights_off': 'light:forge'}, {'lights_on': 'light:forge_embers'},
-                     {'text': 'The Forgemaster falls. The forge-lock on the vault falls open.'}],
+                     {'lights_off': 'light:forge'}, {'lights_on': 'light:forge_embers'}],   # lane VO: the Lantern
          'notes': "Lane V-W's kill hook completes Bank the Forge, sets d08_cleared and pays the Kreegan weapon."},
         {'id': 'evt:forge_lift', 'preset': 'script', 'trigger': 'step', 'source': 'plate:forge_lift',
          'condition': dead(FM_GROUP),

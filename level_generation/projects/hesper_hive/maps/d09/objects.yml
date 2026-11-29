@@ -649,7 +649,7 @@ decorations:
   - id: deco:egg_cache
     room: room:bone_cache
     decoration: hh_hot_scoria
-    at: [-6528, 4150]
+    at: [-6472, 4182]
   - id: deco:eggs_1
     room: room:warrens
     decoration: hh_hot_scoria
@@ -673,7 +673,7 @@ decorations:
   - id: deco:fire_camp_1
     room: room:camp
     decoration: hh_horn_fire_bowl
-    at: [-1500, 0]
+    at: [-1692, 0]
   - id: deco:fire_camp_2
     room: room:camp
     decoration: hh_horn_fire_bowl
@@ -681,7 +681,7 @@ decorations:
   - id: deco:fire_camp_3
     room: room:camp
     decoration: hh_horn_fire_bowl
-    at: [-1960, 760]
+    at: [-1792, 616]
   - id: deco:fire_larder
     room: room:larder
     decoration: hh_horn_fire_bowl
@@ -706,7 +706,7 @@ decorations:
   - id: deco:fire_watch_1
     room: room:watch
     decoration: hh_horn_fire_bowl
-    at: [-2780, 1650]
+    at: [-2732, 1466]
   - id: deco:fire_watch_2
     room: room:watch
     decoration: hh_horn_fire_bowl
@@ -718,7 +718,7 @@ decorations:
   - id: deco:fire_watch_4
     room: room:watch
     decoration: hh_horn_fire_bowl
-    at: [-1700, 1000]
+    at: [-1708, 1320]
   - id: deco:fire_watch_5
     room: room:watch
     decoration: hh_horn_fire_bowl

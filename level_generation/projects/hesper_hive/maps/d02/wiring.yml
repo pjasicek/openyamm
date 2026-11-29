@@ -65,7 +65,7 @@ events:
     condition: {kills: {group: 32}}
     once: true
     effects:
-      - text: Three-Jaws is dead. The kennels are empty.
+      - lua: "-- the Lantern speaks (Empty the Kennels)"
     notes: Empty the Kennels completes by itself (lane W kill hook).
   - id: evt:lever
     preset: switch

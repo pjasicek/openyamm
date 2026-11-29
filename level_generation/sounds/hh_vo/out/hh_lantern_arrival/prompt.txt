@@ -1,0 +1,12 @@
+derived: hh_lantern_arrival_take
+
+kind: derived
+loop: false
+variants: 1
+ring:
+  hz: 78
+  mix: 0.13
+highpass_hz: 170
+lowpass_hz: 6600
+line: Lantern online. Welcome to Hesper, a Kreegan hive. I am the only thing here
+  that is glad to see you.

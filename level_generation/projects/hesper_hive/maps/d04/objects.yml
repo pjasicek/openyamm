@@ -437,15 +437,15 @@ decorations:
   - id: deco:fire_den
     room: room:den
     decoration: hh_horn_fire_bowl
-    at: [1800, 3420]
+    at: [1480, 3404]
   - id: deco:fire_exit_e
     room: room:canal
     decoration: hh_horn_fire_bowl
-    at: [200, -560]
+    at: [232, -560]
   - id: deco:fire_exit_w
     room: room:canal
     decoration: hh_horn_fire_bowl
-    at: [-200, -560]
+    at: [-232, -560]
   - id: deco:fire_hoard
     room: room:hoard
     decoration: hh_horn_fire_bowl
@@ -461,11 +461,11 @@ decorations:
   - id: deco:fire_ledge
     room: room:ledge_w
     decoration: hh_horn_fire_bowl
-    at: [-1040, 3420]
+    at: [-1296, 3452]
   - id: deco:fire_run
     room: room:run
     decoration: hh_horn_fire_bowl
-    at: [1720, 1880]
+    at: [1584, 1664]
   - id: deco:fire_terrace_e
     room: room:lesser_pit
     decoration: hh_horn_fire_bowl

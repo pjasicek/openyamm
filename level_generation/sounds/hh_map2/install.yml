@@ -200,39 +200,6 @@ sounds:
 - name: hh_geyser_burst
   id: 60307
   file: out/hh_geyser_burst/hh_geyser_burst.wav
-- name: hh_lantern_vharakesh
-  id: 60120
-  file: out/hh_lantern_vharakesh/hh_lantern_vharakesh.wav
-- name: hh_lantern_gap
-  id: 60121
-  file: out/hh_lantern_gap/hh_lantern_gap.wav
-- name: hh_lantern_forge
-  id: 60122
-  file: out/hh_lantern_forge/hh_lantern_forge.wav
-- name: hh_lantern_matriarch
-  id: 60123
-  file: out/hh_lantern_matriarch/hh_lantern_matriarch.wav
-- name: hh_lantern_ward3
-  id: 60124
-  file: out/hh_lantern_ward3/hh_lantern_ward3.wav
-- name: hh_lantern_crown
-  id: 60125
-  file: out/hh_lantern_crown/hh_lantern_crown.wav
-- name: hh_lantern_gate
-  id: 60126
-  file: out/hh_lantern_gate/hh_lantern_gate.wav
-- name: hh_lantern_court
-  id: 60127
-  file: out/hh_lantern_court/hh_lantern_court.wav
-- name: hh_lantern_hornholt
-  id: 60128
-  file: out/hh_lantern_hornholt/hh_lantern_hornholt.wav
-- name: hh_lantern_ship
-  id: 60129
-  file: out/hh_lantern_ship/hh_lantern_ship.wav
-- name: hh_lantern_brood
-  id: 60130
-  file: out/hh_lantern_brood/hh_lantern_brood.wav
 - name: hh_cannon_wince
   id: 60270
   file: out/hh_turret_wince/hh_turret_wince.wav

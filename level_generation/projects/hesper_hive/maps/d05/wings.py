@@ -41,6 +41,11 @@ PYRES = [
     ('hunger', 'hunger', 53, (-4000, 4640), 64, 'HH Gloamer C', 'Keeper of Hunger', 'HH Gloamer A', 4),
     ('greed', 'greed', 54, (7312, 5216), 64, 'HH Brood D', 'Keeper of Greed', 'HH Brood C', 2),
 ]
+# Lane DT (the user, 2026-11-28: "I would reduce it to just 2, 4 are like way too much and a chore"; DECISIONS H-112):
+# only the two pyres of the south wings, Wrath and Pride, open the Pyre Gate. Hunger (the catacombs) and Greed (the
+# cloister) stay as optional chapels with their keepers, guards and coffers; their pyres burn from the start (no
+# click, no map variable), and the Sanctum's side doors still lead into both wings after the Sin-Harvester.
+GATE_PYRES = ('wrath', 'pride')
 HARVESTER = 80
 BONE_PIT_GROUP = 55
 COURT_MOTHER = 60
@@ -433,26 +438,28 @@ def core_additions(by):
                                                                    ('n', (y1 - 40, y1 - 16)))])
 
 
-# Fire bowls of the wings (hh_horn_fire_bowl): each lights its own pool.
+# Fire bowls of the wings (hh_horn_fire_bowl): each lights its own pool. Lane BZ (2026-11-28): the ones that stood
+# before doorways, stair heads or a chest, or narrowed the ambulatories and the Pride gallery, moved clear
+# (tests/deco_clearance.py).
 BOWLS = [
     ('loft_w', 'south_loft', [-900, -380]), ('loft_e', 'south_loft', [900, -380]),
-    ('ambw_1', 'amb_w', [-2600, -1300]), ('ambw_2', 'amb_w', [-1600, -1130]),
+    ('ambw_1', 'amb_w', [-2600, -1300]), ('ambw_2', 'amb_w', [-1664, -1146]),
     ('pen_1', 'penitents', [-3760, -1700]), ('pen_2', 'penitents', [-3760, -1000]),
     ('pen_3', 'penitents', [-3760, -300]), ('pen_4', 'penitents', [-4380, 130]),
-    ('wrath_w', 'wrath', [-4100, 400]), ('wrath_e', 'wrath', [-3610, 400]),
-    ('outw_1', 'outer_w', [-1530, 1000]), ('outw_2', 'outer_w', [-1740, 2500]), ('outw_3', 'outer_w', [-1740, 4100]),
-    ('oute_1', 'outer_e', [1740, 1000]), ('oute_2', 'outer_e', [1740, 2500]), ('oute_3', 'outer_e', [1530, 4100]),
-    ('ambe_1', 'amb_e', [1600, -1130]), ('ambe_2', 'amb_e', [2600, -1300]),
-    ('trophy_1', 'trophy', [4300, -1600]), ('trophy_2', 'trophy', [5170, -1600]),
+    ('wrath_w', 'wrath', [-4132, 400]), ('wrath_e', 'wrath', [-3578, 400]),
+    ('outw_1', 'outer_w', [-1546, 1192]), ('outw_2', 'outer_w', [-1740, 2500]), ('outw_3', 'outer_w', [-1740, 4100]),
+    ('oute_1', 'outer_e', [1740, 1000]), ('oute_2', 'outer_e', [1740, 2500]), ('oute_3', 'outer_e', [1546, 3844]),
+    ('ambe_1', 'amb_e', [1600, -1130]), ('ambe_2', 'amb_e', [2664, -1300]),
+    ('trophy_1', 'trophy', [4300, -1600]), ('trophy_2', 'trophy', [5138, -1600]),
     ('trophy_3', 'trophy', [4300, -500]), ('trophy_4', 'trophy', [5170, -500]),
-    ('pride_w', 'pride', [4480, 140]), ('pride_e', 'pride', [4990, 140]),
-    ('prg_1', 'pride_gallery', [2400, 600]), ('prg_2', 'pride_gallery', [3600, 770]),
+    ('pride_w', 'pride', [4448, 140]), ('pride_e', 'pride', [5022, 140]),
+    ('prg_1', 'pride_gallery', [2528, 600]), ('prg_2', 'pride_gallery', [3600, 770]),
     ('catn_1', 'cat_n', [-5500, 6290]), ('catn_2', 'cat_n', [-4600, 6580]), ('catn_3', 'cat_n', [-3300, 6290]),
     ('catn_4', 'cat_n', [-2200, 6580]),
     ('catw_1', 'cat_w', [-5930, 3300]), ('catw_2', 'cat_w', [-5930, 5600]),
-    ('cats_1', 'cat_s', [-5300, 2700]), ('cats_2', 'cat_s', [-2900, 2990]),
+    ('cats_1', 'cat_s', [-5180, 2732]), ('cats_2', 'cat_s', [-2900, 2990]),
     ('cate_1', 'cat_e', [-2100, 3700]), ('cate_2', 'cat_e', [-2100, 5700]),
-    ('hunger_w', 'hunger', [-4220, 6060]), ('hunger_e', 'hunger', [-3780, 6060]),
+    ('hunger_w', 'hunger', [-4156, 5844]), ('hunger_e', 'hunger', [-3780, 5836]),
     ('pool_1', 'black_pool', [-5440, 4290]), ('pool_2', 'black_pool', [-4450, 4990]),
     ('pit', 'bone_pit', [-2560, 5240]), ('ash', 'ash_crypt', [-5020, 2080]),
     ('walkw', 'walk_w', [3120, 3800]), ('walke', 'walk_e', [6100, 6760]),
@@ -463,14 +470,14 @@ BOWLS = [
     ('ante_w', 'antechamber', [-660, 6400]), ('ante_e', 'antechamber', [660, 6400]),
     ('dais_w', 'sanctum', [-470, 8640]), ('dais_e', 'sanctum', [470, 8640]),
     ('sanctum_sw', 'sanctum', [-300, 7000]), ('sanctum_se', 'sanctum', [300, 7000]),
-    ('westdoor', 'west_door', [-1500, 7700]),
+    ('westdoor', 'west_door', [-1452, 7884]),
     ('hwalk_1', 'harvest_walk', [1500, 7700]), ('hwalk_2', 'harvest_walk', [3000, 7920]),
     ('hwalk_3', 'harvest_walk', [4020, 7200]),
     # Round 2: the chapels' dais corners, the bridge landings, the Bone Pit, the cloister walks.
     ('wrath_dw', 'wrath', [-4300, 1240]), ('wrath_de', 'wrath', [-3412, 1240]),
     ('pride_dw', 'pride', [4300, 984]), ('pride_de', 'pride', [5172, 984]),
     ('greed_ds', 'greed', [7160, 4760]), ('greed_dn', 'greed', [7160, 5672]),
-    ('landing_w', 'west_landing', [-1300, 4790]), ('landing_e', 'east_landing', [1300, 4790]),
+    ('landing_w', 'west_landing', [-1016, 4790]), ('landing_e', 'east_landing', [980, 4774]),
     ('pit_2', 'bone_pit', [-2560, 4300]), ('walkw_2', 'walk_w', [3120, 6760]), ('walke_2', 'walk_e', [6100, 3800]),
     ('walks_2', 'walk_s', [4300, 3790]), ('walkn_2', 'walk_n', [4300, 6770]),
 ]
@@ -526,14 +533,18 @@ def objects():
               for side, x in (('east', 1380), ('west', -1380))]
     monsters = []
     for key, rm, group, at, top, keeper, title, guard, guards in PYRES:
-        # The lit pyre: a fire bowl on the cold pyre's top, hidden until the keeper's group is dead and it is lit.
+        # The lit pyre: a fire bowl on the cold pyre's top, hidden until the keeper's group is dead and it is lit
+        # (the two optional chapels' pyres burn from the start: GATE_PYRES).
+        cold = key in GATE_PYRES
         decorations.append({'id': f'deco:w_pyre_{key}', 'room': 'room:' + rm, 'at': list(at), 'decoration': ff,
-                            'hidden': True})
+                            **({'hidden': True} if cold else {})})
         # The cold pyre's crust still smoulders: a low ember glow from its top before it is lit.
-        lights.append({'id': f'light:ember_{key}', 'room': 'room:' + rm, 'at': list(at), 'height': top + 110,
-                       'radius': 700, 'color': [230, 80, 30], 'pulse': {'intensity': [0.6, 0.9], 'frequency': 0.2}})
+        if cold:
+            lights.append({'id': f'light:ember_{key}', 'room': 'room:' + rm, 'at': list(at), 'height': top + 110,
+                           'radius': 700, 'color': [230, 80, 30],
+                           'pulse': {'intensity': [0.6, 0.9], 'frequency': 0.2}})
         lights.append({'id': f'light:pyre_{key}', 'room': 'room:' + rm, 'at': list(at), 'height': top + 200,
-                       'radius': 1000, 'color': [255, 120, 40], 'on': False,
+                       'radius': 1000, 'color': [255, 120, 40], **({'on': False} if cold else {}),
                        'pulse': {'intensity': [0.75, 1.0], 'frequency': 0.4}})
         monsters.append({'id': f'monster:w_keeper_{key}', 'room': 'room:' + rm,
                          'at': [at[0] + (-500 if key == 'greed' else 0), at[1] - (0 if key == 'greed' else 330)],
@@ -636,7 +647,7 @@ def objects():
     ]
     movers = [{'id': 'mover:pyre_gate', 'room': 'room:nave', 'at': [0, 3524], 'size': [768, 48], 'height': 1088,
                'travel': [0, 0, -1104], 'speed': 192, 'surface': CHITIN, 'top_surface': HORN,
-               'end_surface': GIRDER, 'notes': 'The Pyre Gate: sinks when the four pyres burn.'}]
+               'end_surface': GIRDER, 'notes': 'The Pyre Gate: sinks when the two pyres burn.'}]
     plates = [
         {'id': 'plate:court_s', 'room': 'room:court', 'outline': rect(3808, 4336, 5408, 4432)},
         {'id': 'plate:court_n', 'room': 'room:court', 'outline': rect(3680, 6112, 5536, 6224)},
@@ -663,17 +674,19 @@ def cog(key):
 
 def wiring():
     alive = lambda g: {'not': {'kills': {'group': g}}}  # noqa: E731
-    pyre_vars = [f'pyre_{key}' for key, *_ in PYRES]
+    pyre_vars = [f'pyre_{key}' for key in GATE_PYRES]
     count = ' + '.join(f'(IsAtLeast(MapVar("{v}"), 1) and 1 or 0)' for v in pyre_vars)
     ev = []
     for key, rm, group, at, top, keeper, title, *_ in PYRES:
+        if key not in GATE_PYRES:
+            continue
         ev.append({'id': f'evt:w_pyre_{key}', 'preset': 'script', 'source': f'platform:pyre_{key}',
                    'title': 'Cold pyre', 'condition': {'kills': {'group': group}},
                    'locked_text': f'The {title} still holds the pyre cold.',
                    'effects': [{'show': f'deco:w_pyre_{key}'}, {'lights_on': f'light:pyre_{key}'},
                                {'set': {'var': {'map_var': f'pyre_{key}'}, 'value': 1}},
                                {'lua': f'local n = {count}\n'
-                                       'if n < 4 then evt.StatusText(tr("{count} of four pyres burn.", {count = n})) end'}]})
+                                       'if n < 2 then evt.StatusText(tr("One pyre burns. The other is still cold.")) end'}]})
         # A lit pyre stays lit on re-entry.
         ev.append({'id': f'evt:w_pyre_{key}_lit', 'preset': 'script', 'trigger': 'load',
                    'condition': {'map_var': f'pyre_{key}'},
@@ -681,7 +694,7 @@ def wiring():
     ev.append({'id': 'evt:w_gate', 'preset': 'script', 'trigger': 'timer', 'every': 1, 'once': True,
                'condition': {'all': [{'map_var': v} for v in pyre_vars]}, 'opens': ['mover:pyre_gate'],
                'effects': [{'shake': {'strength': 1, 'seconds': 2}},
-                           {'text': 'The four pyres burn. The Pyre Gate sinks: break the heart in the rib cage to '
+                           {'text': 'Both pyres burn. The Pyre Gate sinks: break the heart in the rib cage to '
                                     'strip the High Pyre of its ward.'}]})
     # The Bone Pit: the tar burns (12 Body every 2 s) and three Gloamers rise from it.
     tar = ['plate:tar_2', 'plate:tar_3', 'plate:tar_4']
@@ -731,8 +744,8 @@ def wiring():
     ev.append({'id': 'evt:w_harvester_dead', 'preset': 'script', 'trigger': 'timer', 'every': 2, 'once': True,
                'condition': {'kills': {'group': HARVESTER}},
                'opens': ['door:w_archive', 'door:w_sanctum_w', 'door:w_sanctum_e'],
-               'effects': [{'lights_off': 'light:dais'},
-                           {'text': 'The Sin-Harvester falls. The Archive\'s iris opens; the side doors unbolt.'}]})
+               # Lane VO: no text; the Lantern's Sin-Harvester line says it.
+               'effects': [{'lights_off': 'light:dais'}]})
     dead = {'kills': {'group': HARVESTER}}
     for key, title, text in (('archive', 'Iris', 'The iris is sealed while the Sin-Harvester lives.'),
                              ('sanctum_w', 'Bolted door', 'Bolted from the far side.'),

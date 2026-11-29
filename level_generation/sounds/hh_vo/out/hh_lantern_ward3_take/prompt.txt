@@ -1,0 +1,12 @@
+Ward Heart Three is broken, and the storm breaks with it. <break time="0.5s" /> Listen. <break time="0.5s" /> That is the Shelf without thunder.
+
+kind: tts
+loop: false
+variants: 3
+model: eleven_multilingual_v2
+voice_id: SAz9YHcvj6GT2YYXdXww
+voice_settings:
+  stability: 0.85
+  similarity_boost: 0.8
+line: Ward Heart III is broken, and the storm breaks with it. Listen. That is the
+  Shelf without thunder.

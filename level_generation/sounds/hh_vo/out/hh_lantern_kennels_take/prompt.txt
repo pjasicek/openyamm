@@ -1,0 +1,12 @@
+Three-Jaws is dead. The packs on the roads have lost their alpha, and are now merely vicious.
+
+kind: tts
+loop: false
+variants: 3
+model: eleven_multilingual_v2
+voice_id: SAz9YHcvj6GT2YYXdXww
+voice_settings:
+  stability: 0.85
+  similarity_boost: 0.8
+line: Three-Jaws is dead. The packs on the roads have lost their alpha, and are now
+  merely vicious.

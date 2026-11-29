@@ -156,7 +156,6 @@ events:
       - shake:
           strength: 0.6
           seconds: 1.2
-      - text: "The court is empty. Behind the thrones, the treasury opens."
     notes: V-W's kill hooks pay each lord's arms and complete Depose the Court (d12_cleared).
   - id: evt:court_spent
     preset: script
@@ -301,7 +300,6 @@ events:
       - shake:
           strength: 0.4
           seconds: 1
-      - text: "Lady Ssekh falls. The doors of the court grind open; two thrones are left."
   - id: evt:lord_2_dead
     preset: script
     trigger: timer
@@ -322,7 +320,6 @@ events:
       - shake:
           strength: 0.4
           seconds: 1
-      - text: "Lord Mraal falls like a felled tower. The doors grind open; one throne is left."
   - id: evt:pit_wake
     preset: script
     source: plate:ledge

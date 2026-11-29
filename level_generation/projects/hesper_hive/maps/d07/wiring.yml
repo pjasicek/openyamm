@@ -227,7 +227,6 @@ events:
           var:
             map_var: in_pelvis
           value: 0
-      - text: The Ossuary Tyrant falls. The bone jaw of the Tail Vault grinds open.
     notes: The Tyrant's kill hook (lane W/K10) pays the Tyrant's Scythe and sets d07_cleared.
   - id: evt:vault
     preset: door
@@ -246,7 +245,6 @@ events:
           var:
             map_var: ward_down
           value: 1
-      - text: Ward II is broken. The Tyrant's bone armour dulls.
       - cinematic:
           id: cinematic:ward2_falls
           then: evt:beam2_down

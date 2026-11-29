@@ -981,7 +981,7 @@ decorations:
   - id: deco:fire_egal_1
     room: room:east_gallery
     decoration: hh_horn_fire_bowl
-    at: [2400, 3000]
+    at: [2208, 2968]
   - id: deco:fire_egal_2
     room: room:east_gallery
     decoration: hh_horn_fire_bowl
@@ -1009,7 +1009,7 @@ decorations:
   - id: deco:fire_ledge_2
     room: room:mraal_pit
     decoration: hh_horn_fire_bowl
-    at: [1730, 3420]
+    at: [1474, 3452]
   - id: deco:fire_ledge_3
     room: room:mraal_pit
     decoration: hh_horn_fire_bowl
@@ -1097,9 +1097,9 @@ decorations:
     decoration: hh_horn_fire_bowl
     at: [-3200, 4720]
   - id: deco:fire_ssekh_stair
-    room: room:ssekh_stair
+    room: room:ssekh
     decoration: hh_horn_fire_bowl
-    at: [-2920, 4480]
+    at: [-3100, 5150]
   - id: deco:fire_treasury_1
     room: room:treasury
     decoration: hh_horn_fire_bowl
@@ -1119,7 +1119,7 @@ decorations:
   - id: deco:fire_wgal_1
     room: room:west_gallery
     decoration: hh_horn_fire_bowl
-    at: [-2400, 3000]
+    at: [-2208, 2968]
   - id: deco:fire_wgal_2
     room: room:west_gallery
     decoration: hh_horn_fire_bowl
@@ -1133,9 +1133,9 @@ decorations:
     decoration: hh_horn_fire_bowl
     at: [2380, 6050]
   - id: deco:fire_xith_stair
-    room: room:xith_stair
+    room: room:xith
     decoration: hh_horn_fire_bowl
-    at: [2920, 4480]
+    at: [3100, 5150]
   - id: deco:pool_black
     room: room:cistern
     decoration: hh_ichor_pool

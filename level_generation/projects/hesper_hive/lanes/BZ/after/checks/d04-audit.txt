@@ -1,0 +1,40 @@
+hh_d04.blv (hesper): 21 sectors, 0 bmodels, 5192 faces, 7 doors, 57 handlers, 18 bound events, 0 scene overlays, 1 scripts
+faces in one plane: 10 pairs, no original to match, 10 new
+warning event.unbound: the handler of event 64121 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64122 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64131 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64132 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64133 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64134 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64141 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64142 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64143 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64144 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64145 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64146 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64147 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning geometry.coplanar: face 1077 (hh_chitfl, sector 9) and face 1327 (hh_chitfl, sector 9) lie in one plane facing the same way and overlap by 512 square units at [-224, 1440, -256] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 1077 (hh_chitfl, sector 9) and face 1344 (hh_chitfl, sector 9) lie in one plane facing the same way and overlap by 512 square units at [224, 1440, -256] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 1077 (hh_chitfl, sector 9) and face 1361 (hh_chitfl, sector 9) lie in one plane facing the same way and overlap by 512 square units at [-224, 2112, -256] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 1080 (hh_chitfl, sector 9) and face 1378 (hh_chitfl, sector 9) lie in one plane facing the same way and overlap by 512 square units at [224, 2112, -256] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 1184 (hh_chitpan, sector 9) and face 1302 (hh_chitfl, sector 9) lie in one plane facing the same way and overlap by 532 square units at [-689, 2196, -224] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 1185 (hh_chitpan, sector 9) and face 1302 (hh_chitfl, sector 9) lie in one plane facing the same way and overlap by 110 square units at [-688, 2215, -224] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2077 (hh_basraw, sector 12) and face 2236 (hh_basraw, sector 12) lie in one plane facing the same way and overlap by 7915 square units at [-581, 3356, -512] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2081 (hh_basraw, sector 12) and face 2272 (hh_basraw, sector 12) lie in one plane facing the same way and overlap by 7915 square units at [581, 3356, -512] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2814 (hh_ivory, sector 13) and face 3103 (hh_chitpan, sector 13) lie in one plane facing the same way and overlap by 903 square units at [-1156, 7076, 784] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 2914 (hh_ivory, sector 13) and face 3190 (hh_chitpan, sector 13) lie in one plane facing the same way and overlap by 903 square units at [1156, 7076, 784] as the map starts: they flicker (z-fighting)
+info texture.squashed: hh_bone is squashed on 48 face(s); the worst, face 3083, lays 5.34 texels a unit across against 0.41 down
+info texture.squashed: hh_ivory is squashed on 32 face(s); the worst, face 2785, lays 1 texels a unit across against 0.26 down
+warning face.in_doorway: the opening of face 4151 (sectors 19 and 5, 160 wide, its middle at [256, 250, -46]): walking out of it on the side of sector 19 the party's middle gets 43 from it at most, short of the 69 that clear its jambs: face 4020 (hh_chitpan, -256 to 16) stands across the way, too high to step over (50): an invisible wall, only a jump passes
+warning face.in_doorway: the opening of face 4152 (sectors 19 and 6, 160 wide, its middle at [256, 650, -146]): walking out of it on the side of sector 19 the party's middle gets 43 from it at most, short of the 69 that clear its jambs: face 4020 (hh_chitpan, -256 to 16) stands across the way, too high to step over (50): an invisible wall, only a jump passes
+warning face.in_doorway: the opening of face 4154 (sectors 19 and 8, 160 wide, its middle at [-256, 650, -146]): walking out of it on the side of sector 19 the party's middle gets -4 from it at most, short of the 69 that clear its jambs: face 4017 (hh_chitpan, -256 to 0) stands across the way, too high to step over (50): an invisible wall, only a jump passes
+info click.silent: event 5 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 6 (""): always, a click shows nothing (no text, nothing moves or is given)
+error script.problem: event 64101: evt.PlayVoiceLine is not a function of the game
+info state.never_read: map_var "hh_hook_hierarch_falter" is set by event 64142 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_matriarch_breath" is set by event 64147 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_matriarch_scream" is set by event 64145 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_queen_phase" is set by event 64143, 64144 but no handler of the map tests it
+info state.never_read: map_var "hh_lt_hit" is set by event 64101 but no handler of the map tests it
+info state.never_read: map_var "hh_lt_next" is set by event 64101 but no handler of the map tests it
+info state.never_read: map_var "hh_matriarch_screams" is set by event 64145 but no handler of the map tests it

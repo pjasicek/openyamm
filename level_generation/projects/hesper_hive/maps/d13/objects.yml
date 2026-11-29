@@ -569,7 +569,7 @@ lights:
     pulse: {intensity: [0.8, 1], frequency: 0.52}
   - id: light:fire_12
     room: room:gal_n1
-    at: [380, 2260]
+    at: [348, 2260]
     height: 120
     radius: 800
     color: [255, 120, 50]
@@ -618,7 +618,7 @@ lights:
     pulse: {intensity: [0.8, 1], frequency: 0.52}
   - id: light:fire_19
     room: room:gal_s1
-    at: [-380, -2260]
+    at: [-380, -2292]
     height: 120
     radius: 500
     color: [255, 120, 50]
@@ -632,7 +632,7 @@ lights:
     pulse: {intensity: [0.8, 1], frequency: 0.46}
   - id: light:fire_20
     room: room:gal_s1
-    at: [380, -2260]
+    at: [348, -2260]
     height: 120
     radius: 500
     color: [255, 120, 50]
@@ -2474,7 +2474,7 @@ decorations:
   - id: deco:fire_12
     room: room:gal_n1
     decoration: hh_horn_fire_bowl
-    at: [380, 2260]
+    at: [348, 2260]
   - id: deco:fire_13
     room: room:nav
     decoration: hh_horn_fire_bowl
@@ -2502,7 +2502,7 @@ decorations:
   - id: deco:fire_19
     room: room:gal_s1
     decoration: hh_horn_fire_bowl
-    at: [-380, -2260]
+    at: [-380, -2292]
   - id: deco:fire_2
     room: room:breach
     decoration: hh_horn_fire_bowl
@@ -2510,7 +2510,7 @@ decorations:
   - id: deco:fire_20
     room: room:gal_s1
     decoration: hh_horn_fire_bowl
-    at: [380, -2260]
+    at: [348, -2260]
   - id: deco:fire_21
     room: room:warrens_s
     decoration: hh_horn_fire_bowl

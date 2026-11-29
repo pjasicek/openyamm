@@ -1,0 +1,43 @@
+hh_d14.blv (hesper): 56 sectors, 0 bmodels, 13891 faces, 12 doors, 92 handlers, 51 bound events, 0 scene overlays, 1 scripts
+faces in one plane: 2 pairs, no original to match, 2 new
+info event.unbound: the handler of event 61 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible; its number appears elsewhere in the script, so another handler may run it
+warning event.unbound: the handler of event 76 ("hook:queen_phase") is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64121 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64122 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64131 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64132 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64133 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64134 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64141 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64142 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64143 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64144 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64145 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64146 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64147 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning geometry.coplanar: face 1837 (hh_wariron, sector 4) and face 1843 (hh_wariron, sector 4) lie in one plane facing the same way and overlap by 4096 square units at [2406, -1952, 760] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 1838 (hh_wariron, sector 4) and face 1844 (hh_wariron, sector 4) lie in one plane facing the same way and overlap by 4096 square units at [2406, -1952, 824] as the map starts: they flicker (z-fighting)
+info texture.squashed: hh_chitgir is squashed on 54 face(s); the worst, face 1980, lays 5.29 texels a unit across against 0.07 down
+info texture.squashed: hh_horn is squashed on 48 face(s); the worst, face 741, lays 2 texels a unit across against 0.19 down
+info texture.squashed: hh_ivory is squashed on 24 face(s); the worst, face 568, lays 1 texels a unit across against 0.07 down
+warning thing.floating: decoration 53 (nexus_root_2, Bone) at [900, 3400, -1536] stands 628 over the highest floor or top under it
+warning thing.floating: decoration 55 (nexus_root_4, Bone) at [1100, 4100, -1536] stands 320 over the highest floor or top under it
+warning thing.floating: decoration 56 (nexus_root_5, Bone) at [-500, 4450, -1536] stands 905 over the highest floor or top under it
+warning thing.floating: decoration 57 (nexus_root_6, Bone) at [500, 4450, -1536] stands 323 over the highest floor or top under it
+info click.silent: event 5 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 6 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 7 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 8 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 9 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 10 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 11 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 12 (""): always, a click shows nothing (no text, nothing moves or is given)
+error script.problem: event 61: evt.PlayVoiceLine is not a function of the game
+error script.problem: event 64101: evt.PlayVoiceLine is not a function of the game
+info state.never_read: map_var "hh_hook_hierarch_falter" is set by event 64142 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_matriarch_breath" is set by event 64147 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_matriarch_scream" is set by event 64145 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_queen_phase" is set by event 64143, 64144 but no handler of the map tests it
+info state.never_read: map_var "hh_lt_hit" is set by event 64101 but no handler of the map tests it
+info state.never_read: map_var "hh_lt_next" is set by event 64101 but no handler of the map tests it
+info state.never_read: map_var "hh_matriarch_screams" is set by event 64145 but no handler of the map tests it

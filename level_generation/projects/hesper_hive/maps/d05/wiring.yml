@@ -1,11 +1,11 @@
 format: 0
-variables: [pyre_wrath, pyre_pride, pyre_hunger, pyre_greed, on_tar, in_court, in_sanctum, cradle_1, cradle_2, cradle_3, cradle_4]
+variables: [pyre_wrath, pyre_pride, on_tar, in_court, in_sanctum, cradle_1, cradle_2, cradle_3, cradle_4]
 events:
   - id: evt:arrive
     preset: text
     trigger: load
     once: true
-    text: Four pyres stand cold in the chapels of the Hall. Light them and the altar stair will open.
+    text: "Two pyres stand cold, in the chapels of Wrath and Pride. Light them and the altar stair will open."
   - id: evt:beam_down
     preset: script
     trigger: call
@@ -80,7 +80,6 @@ events:
     condition: {kills: {group: 50}}
     opens: [door:relic]
     once: true
-    text: The reliquary seal parts.
   - id: evt:seal
     preset: door
     source: door:relic
@@ -241,14 +240,14 @@ events:
     preset: script
     trigger: timer
     every: 1
-    condition: {all: [{map_var: pyre_wrath}, {map_var: pyre_pride}, {map_var: pyre_hunger}, {map_var: pyre_greed}]}
+    condition: {all: [{map_var: pyre_wrath}, {map_var: pyre_pride}]}
     opens: [mover:pyre_gate]
     once: true
     effects:
       - shake:
           strength: 1
           seconds: 2
-      - text: "The four pyres burn. The Pyre Gate sinks: break the heart in the rib cage to strip the High Pyre of its ward."
+      - text: "Both pyres burn. The Pyre Gate sinks: break the heart in the rib cage to strip the High Pyre of its ward."
   - id: evt:w_graft_hook
     preset: script
     trigger: call
@@ -270,7 +269,6 @@ events:
     once: true
     effects:
       - lights_off: light:dais
-      - text: "The Sin-Harvester falls. The Archive's iris opens; the side doors unbolt."
   - id: evt:w_hatch_1
     preset: script
     trigger: timer
@@ -356,52 +354,6 @@ events:
     effects:
       - lua: "if Hesper.archiveTerminal then Hesper.archiveTerminal() else evt.StatusText(\"The lectern hums. Its cradle is lit, but nothing answers yet.\") end"
     notes: "TODO(K10/K4): Hesper.archiveTerminal() teaches Implants (H-38/H-41/H-51)."
-  - id: evt:w_pyre_greed
-    preset: script
-    source: platform:pyre_greed
-    title: Cold pyre
-    condition: {kills: {group: 54}}
-    locked_text: The Keeper of Greed still holds the pyre cold.
-    effects:
-      - show: deco:w_pyre_greed
-      - lights_on: light:pyre_greed
-      - set:
-          var:
-            map_var: pyre_greed
-          value: 1
-      - lua: |-
-          local n = (IsAtLeast(MapVar("pyre_wrath"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_pride"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_hunger"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_greed"), 1) and 1 or 0)
-          if n < 4 then evt.StatusText(tr("{count} of four pyres burn.", {count = n})) end
-  - id: evt:w_pyre_greed_lit
-    preset: script
-    trigger: load
-    condition: {map_var: pyre_greed}
-    effects:
-      - show: deco:w_pyre_greed
-      - lights_on: light:pyre_greed
-  - id: evt:w_pyre_hunger
-    preset: script
-    source: platform:pyre_hunger
-    title: Cold pyre
-    condition: {kills: {group: 53}}
-    locked_text: The Keeper of Hunger still holds the pyre cold.
-    effects:
-      - show: deco:w_pyre_hunger
-      - lights_on: light:pyre_hunger
-      - set:
-          var:
-            map_var: pyre_hunger
-          value: 1
-      - lua: |-
-          local n = (IsAtLeast(MapVar("pyre_wrath"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_pride"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_hunger"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_greed"), 1) and 1 or 0)
-          if n < 4 then evt.StatusText(tr("{count} of four pyres burn.", {count = n})) end
-  - id: evt:w_pyre_hunger_lit
-    preset: script
-    trigger: load
-    condition: {map_var: pyre_hunger}
-    effects:
-      - show: deco:w_pyre_hunger
-      - lights_on: light:pyre_hunger
   - id: evt:w_pyre_pride
     preset: script
     source: platform:pyre_pride
@@ -416,8 +368,8 @@ events:
             map_var: pyre_pride
           value: 1
       - lua: |-
-          local n = (IsAtLeast(MapVar("pyre_wrath"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_pride"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_hunger"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_greed"), 1) and 1 or 0)
-          if n < 4 then evt.StatusText(tr("{count} of four pyres burn.", {count = n})) end
+          local n = (IsAtLeast(MapVar("pyre_wrath"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_pride"), 1) and 1 or 0)
+          if n < 2 then evt.StatusText(tr("One pyre burns. The other is still cold.")) end
   - id: evt:w_pyre_pride_lit
     preset: script
     trigger: load
@@ -439,8 +391,8 @@ events:
             map_var: pyre_wrath
           value: 1
       - lua: |-
-          local n = (IsAtLeast(MapVar("pyre_wrath"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_pride"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_hunger"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_greed"), 1) and 1 or 0)
-          if n < 4 then evt.StatusText(tr("{count} of four pyres burn.", {count = n})) end
+          local n = (IsAtLeast(MapVar("pyre_wrath"), 1) and 1 or 0) + (IsAtLeast(MapVar("pyre_pride"), 1) and 1 or 0)
+          if n < 2 then evt.StatusText(tr("One pyre burns. The other is still cold.")) end
   - id: evt:w_pyre_wrath_lit
     preset: script
     trigger: load

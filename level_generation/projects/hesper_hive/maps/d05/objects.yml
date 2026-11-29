@@ -57,7 +57,7 @@ movers:
     surface: {texture: hh_chitpan, size: [256, 256]}
     top_surface: {texture: hh_horn, size: [128, 256]}
     end_surface: {texture: hh_chitgir, size: [256, 64]}
-    notes: "The Pyre Gate: sinks when the four pyres burn."
+    notes: "The Pyre Gate: sinks when the two pyres burn."
 plates:
   - id: plate:court_e
     room: room:court
@@ -152,20 +152,6 @@ lights:
     radius: 900
     color: [255, 70, 30]
     pulse: {intensity: [0.6, 1], frequency: 0.3}
-  - id: light:ember_greed
-    room: room:greed
-    at: [7312, 5216]
-    height: 174
-    radius: 700
-    color: [230, 80, 30]
-    pulse: {intensity: [0.6, 0.9], frequency: 0.2}
-  - id: light:ember_hunger
-    room: room:hunger
-    at: [-4000, 4640]
-    height: 174
-    radius: 700
-    color: [230, 80, 30]
-    pulse: {intensity: [0.6, 0.9], frequency: 0.2}
   - id: light:ember_pride
     room: room:pride
     at: [4736, 1136]
@@ -206,7 +192,6 @@ lights:
     radius: 1000
     color: [255, 120, 40]
     pulse: {intensity: [0.75, 1], frequency: 0.4}
-    on: false
   - id: light:pyre_hunger
     room: room:hunger
     at: [-4000, 4640]
@@ -214,7 +199,6 @@ lights:
     radius: 1000
     color: [255, 120, 40]
     pulse: {intensity: [0.75, 1], frequency: 0.4}
-    on: false
   - id: light:pyre_pride
     room: room:pride
     at: [4736, 1136]
@@ -820,7 +804,7 @@ decorations:
   - id: deco:fire_e3
     room: room:nave
     decoration: hh_horn_fire_bowl
-    at: [428, 2866]
+    at: [452, 2890]
   - id: deco:fire_w0
     room: room:nave
     decoration: hh_horn_fire_bowl
@@ -836,7 +820,7 @@ decorations:
   - id: deco:fire_w3
     room: room:nave
     decoration: hh_horn_fire_bowl
-    at: [-428, 2866]
+    at: [-452, 2890]
   - id: deco:heart
     room: room:altar
     decoration: hh_ward_heart
@@ -854,11 +838,11 @@ decorations:
   - id: deco:pyre_altar_se
     room: room:altar
     decoration: hh_horn_fire_bowl
-    at: [470, 4000]
+    at: [470, 4128]
   - id: deco:pyre_altar_sw
     room: room:altar
     decoration: hh_horn_fire_bowl
-    at: [-470, 4000]
+    at: [-470, 4128]
   - id: deco:pyre_apse_e
     room: room:apse
     decoration: hh_horn_fire_bowl
@@ -870,11 +854,11 @@ decorations:
   - id: deco:pyre_ash
     room: room:west_north_0
     decoration: hh_horn_fire_bowl
-    at: [-920, 2672]
+    at: [-888, 2896]
   - id: deco:pyre_cells
     room: room:east_north_0
     decoration: hh_horn_fire_bowl
-    at: [920, 2672]
+    at: [888, 2896]
   - id: deco:pyre_door_e
     room: room:narthex
     decoration: hh_horn_fire_bowl
@@ -886,11 +870,11 @@ decorations:
   - id: deco:pyre_embers
     room: room:west_south_0
     decoration: hh_horn_fire_bowl
-    at: [-920, 880]
+    at: [-888, 1104]
   - id: deco:pyre_fire_gallery
     room: room:west_north_1
     decoration: hh_horn_fire_bowl
-    at: [-910, 2672]
+    at: [-862, 2856]
   - id: deco:pyre_gate_e
     room: room:entry
     decoration: hh_horn_fire_bowl
@@ -918,11 +902,11 @@ decorations:
   - id: deco:pyre_offering
     room: room:east_north_1
     decoration: hh_horn_fire_bowl
-    at: [910, 2672]
+    at: [862, 2856]
   - id: deco:pyre_ossuary
     room: room:east_south_0
     decoration: hh_horn_fire_bowl
-    at: [920, 880]
+    at: [888, 1104]
   - id: deco:pyre_procession_e
     room: room:procession
     decoration: hh_horn_fire_bowl
@@ -938,11 +922,11 @@ decorations:
   - id: deco:pyre_relic_e
     room: room:reliquary
     decoration: hh_horn_fire_bowl
-    at: [220, 5880]
+    at: [228, 5560]
   - id: deco:pyre_relic_w
     room: room:reliquary
     decoration: hh_horn_fire_bowl
-    at: [-220, 5880]
+    at: [-228, 5560]
   - id: deco:pyre_upper_choir
     room: room:west_south_2
     decoration: hh_horn_fire_bowl
@@ -1018,7 +1002,7 @@ decorations:
   - id: deco:w_fire_ambe_2
     room: room:amb_e
     decoration: hh_horn_fire_bowl
-    at: [2600, -1300]
+    at: [2664, -1300]
   - id: deco:w_fire_ambw_1
     room: room:amb_w
     decoration: hh_horn_fire_bowl
@@ -1026,7 +1010,7 @@ decorations:
   - id: deco:w_fire_ambw_2
     room: room:amb_w
     decoration: hh_horn_fire_bowl
-    at: [-1600, -1130]
+    at: [-1664, -1146]
   - id: deco:w_fire_ante_e
     room: room:antechamber
     decoration: hh_horn_fire_bowl
@@ -1066,7 +1050,7 @@ decorations:
   - id: deco:w_fire_cats_1
     room: room:cat_s
     decoration: hh_horn_fire_bowl
-    at: [-5300, 2700]
+    at: [-5180, 2732]
   - id: deco:w_fire_cats_2
     room: room:cat_s
     decoration: hh_horn_fire_bowl
@@ -1122,11 +1106,11 @@ decorations:
   - id: deco:w_fire_hunger_e
     room: room:hunger
     decoration: hh_horn_fire_bowl
-    at: [-3780, 6060]
+    at: [-3780, 5836]
   - id: deco:w_fire_hunger_w
     room: room:hunger
     decoration: hh_horn_fire_bowl
-    at: [-4220, 6060]
+    at: [-4156, 5844]
   - id: deco:w_fire_hwalk_1
     room: room:harvest_walk
     decoration: hh_horn_fire_bowl
@@ -1142,11 +1126,11 @@ decorations:
   - id: deco:w_fire_landing_e
     room: room:east_landing
     decoration: hh_horn_fire_bowl
-    at: [1300, 4790]
+    at: [980, 4774]
   - id: deco:w_fire_landing_w
     room: room:west_landing
     decoration: hh_horn_fire_bowl
-    at: [-1300, 4790]
+    at: [-1016, 4790]
   - id: deco:w_fire_loft_e
     room: room:south_loft
     decoration: hh_horn_fire_bowl
@@ -1166,11 +1150,11 @@ decorations:
   - id: deco:w_fire_oute_3
     room: room:outer_e
     decoration: hh_horn_fire_bowl
-    at: [1530, 4100]
+    at: [1546, 3844]
   - id: deco:w_fire_outw_1
     room: room:outer_w
     decoration: hh_horn_fire_bowl
-    at: [-1530, 1000]
+    at: [-1546, 1192]
   - id: deco:w_fire_outw_2
     room: room:outer_w
     decoration: hh_horn_fire_bowl
@@ -1214,7 +1198,7 @@ decorations:
   - id: deco:w_fire_prg_1
     room: room:pride_gallery
     decoration: hh_horn_fire_bowl
-    at: [2400, 600]
+    at: [2528, 600]
   - id: deco:w_fire_prg_2
     room: room:pride_gallery
     decoration: hh_horn_fire_bowl
@@ -1230,11 +1214,11 @@ decorations:
   - id: deco:w_fire_pride_e
     room: room:pride
     decoration: hh_horn_fire_bowl
-    at: [4990, 140]
+    at: [5022, 140]
   - id: deco:w_fire_pride_w
     room: room:pride
     decoration: hh_horn_fire_bowl
-    at: [4480, 140]
+    at: [4448, 140]
   - id: deco:w_fire_sanctum_se
     room: room:sanctum
     decoration: hh_horn_fire_bowl
@@ -1250,7 +1234,7 @@ decorations:
   - id: deco:w_fire_trophy_2
     room: room:trophy
     decoration: hh_horn_fire_bowl
-    at: [5170, -1600]
+    at: [5138, -1600]
   - id: deco:w_fire_trophy_3
     room: room:trophy
     decoration: hh_horn_fire_bowl
@@ -1294,7 +1278,7 @@ decorations:
   - id: deco:w_fire_westdoor
     room: room:west_door
     decoration: hh_horn_fire_bowl
-    at: [-1500, 7700]
+    at: [-1452, 7884]
   - id: deco:w_fire_wrath_de
     room: room:wrath
     decoration: hh_horn_fire_bowl
@@ -1306,11 +1290,11 @@ decorations:
   - id: deco:w_fire_wrath_e
     room: room:wrath
     decoration: hh_horn_fire_bowl
-    at: [-3610, 400]
+    at: [-3578, 400]
   - id: deco:w_fire_wrath_w
     room: room:wrath
     decoration: hh_horn_fire_bowl
-    at: [-4100, 400]
+    at: [-4132, 400]
   - id: deco:w_fount
     room: room:court
     decoration: hh_hive_fount
@@ -1325,12 +1309,10 @@ decorations:
     room: room:greed
     decoration: hh_horn_fire_bowl
     at: [7312, 5216]
-    hidden: true
   - id: deco:w_pyre_hunger
     room: room:hunger
     decoration: hh_horn_fire_bowl
     at: [-4000, 4640]
-    hidden: true
   - id: deco:w_pyre_pride
     room: room:pride
     decoration: hh_horn_fire_bowl

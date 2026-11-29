@@ -1,0 +1,12 @@
+derived: hh_lantern_hornholt_take
+
+kind: derived
+loop: false
+variants: 1
+ring:
+  hz: 78
+  mix: 0.13
+highpass_hz: 170
+lowpass_hz: 6600
+line: Hornholt burns. It was the hive's last city on Hesper. Its treasury and its
+  Hive Nectar are yours.

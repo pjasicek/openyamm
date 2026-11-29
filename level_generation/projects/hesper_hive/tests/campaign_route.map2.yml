@@ -4937,7 +4937,7 @@ steps:
 - walk_to:
     x: 17152
     y: 19200
-    z: 1472
+    z: 1576
     z_tolerance: 900
     radius: 360
     timeout_seconds: 180
@@ -4945,7 +4945,7 @@ steps:
 - walk_to:
     x: 17408
     y: 18432
-    z: 1472
+    z: 1728
     z_tolerance: 900
     radius: 360
     timeout_seconds: 180
@@ -7006,7 +7006,7 @@ steps:
     map: hh_vharakesh.odm
     x: 18022
     y: 18432
-    z: 1550
+    z: 1736
     yaw: 0.0
     pitch: -0.12
 - save_game:

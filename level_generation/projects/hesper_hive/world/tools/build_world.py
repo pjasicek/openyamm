@@ -1123,8 +1123,18 @@ def build_directives(ctx):
             ctx.in_range('qbits', bit, where)
         kills.append({'monster': monsters[entry['monster']]['id'], 'sets': entry.get('sets') or [],
                       'items': reward_items, 'carried': resolve_carried(entry, items, where, True),
-                      'lantern': entry.get('lantern', ''), 'sound': entry.get('sound', '')})
+                      'lantern': entry.get('lantern', ''), 'sound': entry.get('sound', ''),
+                      'after': float(entry.get('after', 0))})
     lantern = source['lantern']
+    map_names = {m['key']: m['name'] for m in ctx.shared['maps']}
+    enter = []
+    for entry in lantern.get('enter') or []:
+        if entry['key'] not in map_names:
+            raise BuildError(f"directives.yml lantern enter {entry['key']}: no such map in maps.yml")
+        # `lantern`: the field tools/l10n.py extracts from hesper_data.lua.
+        enter.append({'key': entry['key'], 'map_name': map_names[entry['key']], 'lantern': entry['text'],
+                      'sound': entry['sound'], 'after': float(entry.get('after', 0))})
+    voice_seconds = check_lantern_voice(source, lantern)
     data = {
         'qbits': qbits,
         'directives': directives,
@@ -1135,7 +1145,10 @@ def build_directives(ctx):
                  'monsters': [monsters[key]['id'] for key in pod_keys(monsters)],
                  'qbits': list(range(qbits['pods_first'], qbits['pods_first'] + len(pod_keys(monsters))))},
         'lantern': {'npc': lantern['npc'], 'topics': lantern['topics'], 'lines': lantern['lines'],
-                    'arrival_sound': lantern['arrival_sound']},
+                    'voice': {key: {'sound': line['sound'], 'lantern': line['text']}
+                              for key, line in (lantern.get('voice') or {}).items()}, 'enter': enter},
+        # Lane VO: each Lantern clip's length in seconds (the voice queue holds the next line that long).
+        'voice_seconds': voice_seconds,
         'beachhead_group': source.get('beachhead_group', 1),
         # Lane V-W: Vharakesh's Shelf pods and Hornholt's brood hearts (one row and one QBit each, as the pods).
         'shelf_pods': {'map_name': next((m['name'] for m in ctx.shared['maps'] if m['key'] == 'vharakesh'), ''),
@@ -1170,6 +1183,45 @@ def build_directives(ctx):
              'source/monsters.yml', 'source/items.yml', 'source/maw_balance.yml'], comment='--')
     build_lantern(ctx, lantern)
     build_web(ctx, source.get('web_of_worlds'))
+
+
+VOICE_JOBS = REPO / 'level_generation/sounds/hh_vo/jobs.yml'
+
+
+def check_lantern_voice(source, lantern):
+    """Lane VO: every spoken Lantern line (a Directive's or kill's `sound`, lantern.voice, lantern.enter, the Web of
+    Worlds greeting) must show exactly the words its clip says (the voice job's `line`), and its clip must be
+    installed. Returns {sound: seconds} of the Lantern's clips, read from the installed WAV files."""
+    spoken = {job['id']: job['line'] for job in (load_yaml(VOICE_JOBS) or {}).get('jobs', [])
+              if job.get('kind') == 'derived'}
+    files = {}
+    for path, data in audio_installs():
+        for entry in data.get('sounds') or []:
+            files[entry['name']] = path.parent / entry['file']
+    pairs = [(f"directive {d['key']}", d.get('sound'), d.get('lantern')) for d in source['directives']]
+    pairs += [(f"kill {k['monster']}", k.get('sound'), k.get('lantern')) for k in source.get('kills') or []]
+    pairs += [(f'lantern voice {key}', v['sound'], v['text']) for key, v in (lantern.get('voice') or {}).items()]
+    pairs += [(f"lantern enter {e['key']}", e['sound'], e['text']) for e in lantern.get('enter') or []]
+    first_open = (source.get('web_of_worlds') or {}).get('first_open') or {}
+    pairs.append(('web_of_worlds first_open', first_open.get('sound'), first_open.get('message')))
+    seconds = {}
+    for where, sound, text in pairs:
+        if not sound:
+            continue
+        if sound not in files:
+            raise BuildError(f'directives.yml {where}: sound {sound} is not installed (no hh_*/install.yml row)')
+        if sound in spoken and spoken[sound] != text:
+            raise BuildError(f'directives.yml {where}: the text differs from what {sound} says '
+                             f'({VOICE_JOBS.name}: {spoken[sound]!r})')
+        rate, samples = wav_length(files[sound])
+        seconds[sound] = round(samples / rate, 2)
+    return dict(sorted(seconds.items()))
+
+
+def wav_length(path):
+    import wave
+    with wave.open(str(path), 'rb') as handle:
+        return handle.getframerate(), handle.getnframes()
 
 
 def implant_drops_data(ctx):

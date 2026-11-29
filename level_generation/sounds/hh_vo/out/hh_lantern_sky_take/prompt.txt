@@ -1,0 +1,11 @@
+Look up. <break time="0.4s" /> The sky has a colour again. I had no record of which one.
+
+kind: tts
+loop: false
+variants: 3
+model: eleven_multilingual_v2
+voice_id: SAz9YHcvj6GT2YYXdXww
+voice_settings:
+  stability: 0.85
+  similarity_boost: 0.8
+line: Look up. The sky has a colour again. I had no record of which one.

@@ -509,12 +509,13 @@ def wiring():
          'text': 'The Derelict: an Ancient ship the hive is eating. Its armoury is forward, past the junction.'},
         {'id': 'evt:exit', 'preset': 'exit', 'source': 'exit:door', 'title': 'Kreegfall'},
         {'id': 'evt:armoury', 'preset': 'script', 'trigger': 'step', 'source': 'room:armoury', 'once': True,
-         'effects': [{'text': 'The armoury. Most racks are empty, but one blaster is still whole.'}],
+         # Lane VO: no text; the Lantern's Strip the Derelict line describes the armoury.
          'lua': 'Hesper.armouryReached()',
          'notes': 'Directive "Strip the Derelict" (reach the armoury).'},
         {'id': 'evt:custodian_dead', 'preset': 'script', 'trigger': 'timer', 'every': 2, 'once': True,
          'condition': {'kills': {'group': 40}},
-         'effects': [{'text': 'The Custodian\'s light goes out.'}, {'lights_off': ['light:command_blue']}]},
+         # Lane VO: no text; the Lantern's line for the Custodian plays at its death.
+         'effects': [{'lights_off': ['light:command_blue']}]},
     ]
     for c in ('cryo', 'medbay', 'command', 'locker'):
         ev.append({'id': f'evt:chest_{c}', 'preset': 'chest', 'source': f'chest:{c}', 'title': 'Chest'})

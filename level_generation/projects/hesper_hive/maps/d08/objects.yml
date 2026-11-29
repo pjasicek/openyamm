@@ -222,14 +222,14 @@ lights:
     color: [255, 110, 40]
   - id: light:bowl_armoury_1
     room: room:armoury
-    at: [2450, -3750]
+    at: [2482, -3750]
     height: 96
     radius: 650
     color: [255, 70, 25]
     pulse: {intensity: [0.75, 1], frequency: 0.35}
   - id: light:bowl_armoury_2
     room: room:armoury
-    at: [3450, -5280]
+    at: [3402, -5240]
     height: 96
     radius: 650
     color: [255, 70, 25]
@@ -320,7 +320,7 @@ lights:
     pulse: {intensity: [0.75, 1], frequency: 0.35}
   - id: light:bowl_yard_6
     room: room:yard
-    at: [1450, -8050]
+    at: [1226, -8170]
     height: 96
     radius: 650
     color: [255, 70, 25]
@@ -1077,11 +1077,11 @@ decorations:
   - id: deco:fire_armoury_1
     room: room:armoury
     decoration: hh_horn_fire_bowl
-    at: [2450, -3750]
+    at: [2482, -3750]
   - id: deco:fire_armoury_2
     room: room:armoury
     decoration: hh_horn_fire_bowl
-    at: [3450, -5280]
+    at: [3402, -5240]
   - id: deco:fire_armoury_mid
     room: room:armoury
     decoration: hh_horn_fire_bowl
@@ -1119,9 +1119,9 @@ decorations:
     decoration: hh_horn_fire_bowl
     at: [-5850, -8480]
   - id: deco:fire_conduit
-    room: room:conduit_n
+    room: room:bay_n
     decoration: hh_horn_fire_bowl
-    at: [2880, -1180]
+    at: [4100, -1400]
   - id: deco:fire_gate_e
     room: room:gate
     decoration: hh_horn_fire_bowl
@@ -1153,7 +1153,7 @@ decorations:
   - id: deco:fire_slag
     room: room:slag_pits
     decoration: hh_horn_fire_bowl
-    at: [-3200, -7000]
+    at: [-3200, -7224]
   - id: deco:fire_soot
     room: room:soot
     decoration: hh_horn_fire_bowl
@@ -1193,7 +1193,7 @@ decorations:
   - id: deco:fire_yard_6
     room: room:yard
     decoration: hh_horn_fire_bowl
-    at: [1450, -8050]
+    at: [1226, -8170]
   - id: deco:fire_yard_7
     room: room:yard
     decoration: hh_horn_fire_bowl
@@ -1230,12 +1230,12 @@ decorations:
   - id: deco:ore_4
     room: room:ore_hall
     decoration: hh_hot_scoria
-    at: [880, -1512]
+    at: [760, -1512]
     floor_height: 48
   - id: deco:ore_5
     room: room:ore_store
     decoration: hh_hot_scoria
-    at: [1600, -1450]
+    at: [1780, -1500]
   - id: deco:ore_6
     room: room:ore_store
     decoration: hh_hot_scoria
@@ -1243,7 +1243,7 @@ decorations:
   - id: deco:ore_7
     room: room:ore_store
     decoration: hh_hot_scoria
-    at: [2000, -1450]
+    at: [2180, -1450]
   - id: deco:ore_8
     room: room:conveyor_e
     decoration: hh_hot_scoria
@@ -1326,7 +1326,7 @@ decorations:
   - id: deco:scoria_slag
     room: room:slag_pits
     decoration: hh_hot_scoria
-    at: [-3300, -9300]
+    at: [-3468, -9212]
   - id: deco:vent_bellows
     room: room:bellows
     decoration: hh_imp_vent

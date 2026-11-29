@@ -1,0 +1,12 @@
+The Custodian has stopped. It guarded this ship long after there was a ship worth guarding. Its rifle is yours.
+
+kind: tts
+loop: false
+variants: 3
+model: eleven_multilingual_v2
+voice_id: SAz9YHcvj6GT2YYXdXww
+voice_settings:
+  stability: 0.85
+  similarity_boost: 0.8
+line: The Custodian has stopped. It guarded this ship long after there was a ship
+  worth guarding. Its rifle is yours.

@@ -1,0 +1,390 @@
+# Lane DT (the user, 2026-11-28: "one can jump into the center room without opening any doors but cant
+# really effectively jump out"; DECISIONS H-113): each of the eight balconies over the atrium has an unseen
+# wall in its opening (maps/d13/gen.py), so the party reaches the Hierarch only through the throne irises,
+# which open on the fourth conduit's death and stay open. Before the fix the jumps below fell 768 or 1536
+# into the atrium. Written by hand from this script's output; run like a playtest.
+id: hesper_hive.dt_d13_balconies
+title: 'D13: no jump from a balcony reaches the Reactor Heart; the party enters and leaves by the throne irises'
+world: mm6
+mode: faithful
+steps:
+- new_game_flow:
+    start_map: hh_d13.blv
+- setup_shortcut:
+    kind: immortal
+    value: true
+- advance_runtime:
+    seconds: 1
+- note: 'gal_w1: a running jump at the balcony stays in the gallery (DT, H-113)'
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start:
+      map: hh_d13.blv
+      x: -1432
+      y: 0
+      z: 0
+      yaw_degrees: 0
+      pitch: 0
+    expect_stop:
+      map: hh_d13.blv
+      x: -1432
+      y: 0
+      z: 0
+      yaw_degrees: 0
+      pitch: 0
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1600
+- advance_runtime:
+    seconds: 2
+- assert:
+    party_position:
+      x: -1432
+      y: 0
+      radius: 260
+      z_min: -20
+      z_max: 260
+- note: 'gal_e1: a running jump at the balcony stays in the gallery (DT, H-113)'
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start:
+      map: hh_d13.blv
+      x: 1432
+      y: 0
+      z: 0
+      yaw_degrees: 180
+      pitch: 0
+    expect_stop:
+      map: hh_d13.blv
+      x: 1432
+      y: 0
+      z: 0
+      yaw_degrees: 180
+      pitch: 0
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1600
+- advance_runtime:
+    seconds: 2
+- assert:
+    party_position:
+      x: 1432
+      y: 0
+      radius: 260
+      z_min: -20
+      z_max: 260
+- note: 'gal_n1: a running jump at the balcony stays in the gallery (DT, H-113)'
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start:
+      map: hh_d13.blv
+      x: 0
+      y: 1432
+      z: 0
+      yaw_degrees: 270
+      pitch: 0
+    expect_stop:
+      map: hh_d13.blv
+      x: 0
+      y: 1432
+      z: 0
+      yaw_degrees: 270
+      pitch: 0
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1600
+- advance_runtime:
+    seconds: 2
+- assert:
+    party_position:
+      x: 0
+      y: 1432
+      radius: 260
+      z_min: -20
+      z_max: 260
+- note: 'gal_s1: a running jump at the balcony stays in the gallery (DT, H-113)'
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start:
+      map: hh_d13.blv
+      x: 0
+      y: -1432
+      z: 0
+      yaw_degrees: 90
+      pitch: 0
+    expect_stop:
+      map: hh_d13.blv
+      x: 0
+      y: -1432
+      z: 0
+      yaw_degrees: 90
+      pitch: 0
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1600
+- advance_runtime:
+    seconds: 2
+- assert:
+    party_position:
+      x: 0
+      y: -1432
+      radius: 260
+      z_min: -20
+      z_max: 260
+- note: 'gal_w2: a running jump at the balcony stays in the gallery (DT, H-113)'
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start:
+      map: hh_d13.blv
+      x: -1432
+      y: 0
+      z: -768
+      yaw_degrees: 0
+      pitch: 0
+    expect_stop:
+      map: hh_d13.blv
+      x: -1432
+      y: 0
+      z: -768
+      yaw_degrees: 0
+      pitch: 0
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1600
+- advance_runtime:
+    seconds: 2
+- assert:
+    party_position:
+      x: -1432
+      y: 0
+      radius: 260
+      z_min: -788
+      z_max: -508
+- note: 'gal_e2: a running jump at the balcony stays in the gallery (DT, H-113)'
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start:
+      map: hh_d13.blv
+      x: 1432
+      y: 0
+      z: -768
+      yaw_degrees: 180
+      pitch: 0
+    expect_stop:
+      map: hh_d13.blv
+      x: 1432
+      y: 0
+      z: -768
+      yaw_degrees: 180
+      pitch: 0
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1600
+- advance_runtime:
+    seconds: 2
+- assert:
+    party_position:
+      x: 1432
+      y: 0
+      radius: 260
+      z_min: -788
+      z_max: -508
+- note: 'gal_n2: a running jump at the balcony stays in the gallery (DT, H-113)'
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start:
+      map: hh_d13.blv
+      x: 0
+      y: 1432
+      z: -768
+      yaw_degrees: 270
+      pitch: 0
+    expect_stop:
+      map: hh_d13.blv
+      x: 0
+      y: 1432
+      z: -768
+      yaw_degrees: 270
+      pitch: 0
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1600
+- advance_runtime:
+    seconds: 2
+- assert:
+    party_position:
+      x: 0
+      y: 1432
+      radius: 260
+      z_min: -788
+      z_max: -508
+- note: 'gal_s2: a running jump at the balcony stays in the gallery (DT, H-113)'
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start:
+      map: hh_d13.blv
+      x: 0
+      y: -1432
+      z: -768
+      yaw_degrees: 90
+      pitch: 0
+    expect_stop:
+      map: hh_d13.blv
+      x: 0
+      y: -1432
+      z: -768
+      yaw_degrees: 90
+      pitch: 0
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1600
+- advance_runtime:
+    seconds: 2
+- assert:
+    party_position:
+      x: 0
+      y: -1432
+      radius: 260
+      z_min: -788
+      z_max: -508
+- play_lua:
+    source: if door_state(82) ~= "closed" or door_state(80) ~= "closed" then error("a throne iris is open with the conduits
+      alive") end
+- note: 'the four conduits die: both irises open'
+- set_pose:
+    map: hh_d13.blv
+    x: 2236
+    y: 3120
+    z: 0
+    yaw: 3.141593
+    pitch: 0
+- clear_hostiles:
+    radius: 700
+- advance_runtime:
+    seconds: 3
+- set_pose:
+    map: hh_d13.blv
+    x: 300
+    y: -3000
+    z: -768
+    yaw: 3.141593
+    pitch: 0
+- clear_hostiles:
+    radius: 700
+- advance_runtime:
+    seconds: 3
+- set_pose:
+    map: hh_d13.blv
+    x: -3780
+    y: 1680
+    z: -1536
+    yaw: 3.141593
+    pitch: 0
+- clear_hostiles:
+    radius: 700
+- advance_runtime:
+    seconds: 3
+- set_pose:
+    map: hh_d13.blv
+    x: 4380
+    y: -1680
+    z: -1536
+    yaw: 3.141593
+    pitch: 0
+- clear_hostiles:
+    radius: 700
+- advance_runtime:
+    seconds: 3
+- advance_runtime:
+    seconds: 4
+- play_lua:
+    source: 'if mapvar(4) ~= 4 then error("conduits: " .. mapvar(4)) end
+
+      if door_state(82) ~= "open" or door_state(80) ~= "open" then error("the throne irises did not open") end'
+- note: 'in the atrium, under the west balcony: a jump does not reach the balconies'
+- movement_segment:
+    input: forward
+    jump: true
+    seconds: 1.2
+    actor_collision: false
+    actor_ai: false
+    start:
+      map: hh_d13.blv
+      x: -1080
+      y: 420
+      z: -1536
+      yaw_degrees: 180
+      pitch: 0
+    expect_stop:
+      map: hh_d13.blv
+      x: -1180
+      y: 420
+      z: -1536
+      yaw_degrees: 180
+      pitch: 0
+    loose_tolerance: true
+    tolerance_xy: 1400
+    tolerance_z: 1600
+- advance_runtime:
+    seconds: 2
+- assert:
+    party_position:
+      x: -1100
+      y: 420
+      radius: 300
+      z_min: -1556
+      z_max: -1300
+- note: the way out is the West Throne Iris
+- set_pose:
+    map: hh_d13.blv
+    x: -1080
+    y: 0
+    z: -1536
+    yaw: 3.141593
+    pitch: 0
+- walk_to:
+    x: -1500
+    y: 0
+    z: -1536
+    radius: 96
+    timeout_seconds: 60
+    close_dialogs: true
+- assert:
+    party_position:
+      x: -1500
+      y: 0
+      radius: 160
+      z_min: -1556
+      z_max: -1400

@@ -328,21 +328,21 @@ def form(rs, ops):
 def objects():
     ff = 'hh_horn_fire_bowl'
     decorations = [
-        {'id': 'deco:fire_exit_w', 'room': 'room:canal', 'at': [-200, -560], 'decoration': ff},
-        {'id': 'deco:fire_exit_e', 'room': 'room:canal', 'at': [200, -560], 'decoration': ff},
+        {'id': 'deco:fire_exit_w', 'room': 'room:canal', 'at': [-232, -560], 'decoration': ff},
+        {'id': 'deco:fire_exit_e', 'room': 'room:canal', 'at': [232, -560], 'decoration': ff},
         {'id': 'deco:fire_canal_nw', 'room': 'room:canal', 'at': [-300, -90], 'decoration': ff},
         {'id': 'deco:fire_canal_ne', 'room': 'room:canal', 'at': [300, -90], 'decoration': ff},
         {'id': 'deco:fire_cells', 'room': 'room:cells', 'at': [-1000, 1900], 'decoration': ff},
-        {'id': 'deco:fire_ledge', 'room': 'room:ledge_w', 'at': [-1040, 3420], 'decoration': ff},
+        {'id': 'deco:fire_ledge', 'room': 'room:ledge_w', 'at': [-1296, 3452], 'decoration': ff},
         {'id': 'deco:fire_terrace_w', 'room': 'room:lesser_pit', 'at': [-780, 3300], 'decoration': ff},
         {'id': 'deco:fire_terrace_w2', 'room': 'room:lesser_pit', 'at': [-780, 3870], 'decoration': ff},
         {'id': 'deco:fire_terrace_e', 'room': 'room:lesser_pit', 'at': [780, 3300], 'decoration': ff},
         {'id': 'deco:fire_terrace_e2', 'room': 'room:lesser_pit', 'at': [780, 3870], 'decoration': ff},
-        {'id': 'deco:fire_den', 'room': 'room:den', 'at': [1800, 3420], 'decoration': ff},
+        {'id': 'deco:fire_den', 'room': 'room:den', 'at': [1480, 3404], 'decoration': ff},
         {'id': 'deco:fire_iris_w', 'room': 'room:gallery', 'at': [-230, 2540], 'decoration': ff},
         {'id': 'deco:fire_iris_e', 'room': 'room:gallery', 'at': [230, 2540], 'decoration': ff},
         {'id': 'deco:fire_vault', 'room': 'room:vault', 'at': [-2460, 1760], 'decoration': ff},
-        {'id': 'deco:fire_run', 'room': 'room:run', 'at': [1720, 1880], 'decoration': ff},
+        {'id': 'deco:fire_run', 'room': 'room:run', 'at': [1584, 1664], 'decoration': ff},
         {'id': 'deco:fire_dais_w', 'room': 'room:mother_pit', 'at': [-280, 7600], 'decoration': ff},
         {'id': 'deco:fire_dais_e', 'room': 'room:mother_pit', 'at': [280, 7600], 'decoration': ff},
         {'id': 'deco:fire_hoard', 'room': 'room:hoard', 'at': [-200, 8380], 'decoration': ff},
@@ -470,8 +470,7 @@ def wiring():
         {'id': 'evt:mother_dead', 'preset': 'script', 'trigger': 'timer', 'every': 2, 'once': True,
          'condition': {'kills': {'group': 40}}, 'opens': ['door:hoard'],
          'effects': [{'lights_off': 'light:pool'}, {'lights_on': 'light:pool_dim'},
-                     {'set': {'var': {'map_var': 'in_pit'}, 'value': 0}},
-                     {'text': 'The Brood Mother is dead. The seal over her hoard sags open.'}],
+                     {'set': {'var': {'map_var': 'in_pit'}, 'value': 0}}],   # lane VO: the Lantern speaks
          'notes': 'Crack the Clutch completes by itself on her death (lane W/K10 kill hook).'},
         # The Bone Bridge's channel burns: in it, 10 Body damage every 2 s.
         {'id': 'evt:acid_on', 'preset': 'script', 'trigger': 'step', 'source': 'plate:acid_w',

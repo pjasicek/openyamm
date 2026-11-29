@@ -301,7 +301,7 @@ decorations:
   - id: deco:fire_entry_e
     room: room:entry
     decoration: hh_horn_fire_bowl
-    at: [250, -1010]
+    at: [-246, -722]
   - id: deco:fire_entry_w
     room: room:entry
     decoration: hh_horn_fire_bowl
@@ -325,7 +325,7 @@ decorations:
   - id: deco:fire_hall_e1
     room: room:hall
     decoration: hh_horn_fire_bowl
-    at: [294, 1536]
+    at: [254, 1384]
   - id: deco:fire_hall_se
     room: room:hall
     decoration: hh_horn_fire_bowl
@@ -337,7 +337,7 @@ decorations:
   - id: deco:fire_hall_w1
     room: room:hall
     decoration: hh_horn_fire_bowl
-    at: [-294, 1536]
+    at: [-254, 1384]
   - id: deco:fire_hall_w2
     room: room:hall
     decoration: hh_horn_fire_bowl
@@ -353,7 +353,7 @@ decorations:
   - id: deco:fire_quarters
     room: room:quarters
     decoration: hh_horn_fire_bowl
-    at: [790, 560]
+    at: [862, 216]
   - id: deco:fire_walk_e
     room: room:walk_e
     decoration: hh_horn_fire_bowl

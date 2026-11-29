@@ -6,8 +6,6 @@ events:
     trigger: step
     lua: Hesper.armouryReached()
     once: true
-    effects:
-      - text: "The armoury. Most racks are empty, but one blaster is still whole."
     notes: "Directive \"Strip the Derelict\" (reach the armoury)."
   - id: evt:arrive
     preset: text
@@ -53,7 +51,6 @@ events:
     condition: {kills: {group: 40}}
     once: true
     effects:
-      - text: The Custodian's light goes out.
       - lights_off: [light:command_blue]
   - id: evt:exit
     preset: exit

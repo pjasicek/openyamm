@@ -83,41 +83,6 @@ sounds:
 - name: hh_pod_fidget
   id: 60043
   file: out/hh_pod_fidget/hh_pod_fidget.wav
-- name: hh_lantern_wake
-  id: 60100
-  file: out/hh_lantern_wake/hh_lantern_wake.wav
-- name: hh_lantern_arrival
-  id: 60101
-  file: out/hh_lantern_arrival/hh_lantern_arrival.wav
-- name: hh_lantern_beachhead
-  id: 60102
-  file: out/hh_lantern_beachhead/hh_lantern_beachhead.wav
-- name: hh_lantern_crucible
-  id: 60103
-  file: out/hh_lantern_crucible/hh_lantern_crucible.wav
-- name: hh_lantern_kennels
-  id: 60104
-  file: out/hh_lantern_kennels/hh_lantern_kennels.wav
-- name: hh_lantern_derelict
-  id: 60105
-  file: out/hh_lantern_derelict/hh_lantern_derelict.wav
-- name: hh_lantern_ward1
-  id: 60106
-  file: out/hh_lantern_ward1/hh_lantern_ward1.wav
-- name: hh_lantern_pods
-  id: 60107
-  file: out/hh_lantern_pods/hh_lantern_pods.wav
-- name: hh_lantern_ashjaw
-  id: 60108
-  file: out/hh_lantern_ashjaw/hh_lantern_ashjaw.wav
-- name: hh_lantern_custodian
-  id: 60109
-  file: out/hh_lantern_custodian/hh_lantern_custodian.wav
-- name: hh_lantern_high_pyre
-  id: 60110
-  # DECISIONS H-102: the first sentence only ("The High Pyre is ash."); the full line with "Take his crown." is
-  # out/hh_lantern_high_pyre/hh_lantern_high_pyre.wav, for when the relics come back.
-  file: out/hh_lantern_high_pyre/hh_lantern_high_pyre_h102.wav
 music:
 - track: 93001
   file: out/hh_music_cinder/hh_music_cinder.mp3

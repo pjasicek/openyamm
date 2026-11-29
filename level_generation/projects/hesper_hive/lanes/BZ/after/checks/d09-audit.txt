@@ -1,0 +1,41 @@
+hh_d09.blv (hesper): 24 sectors, 0 bmodels, 4476 faces, 5 doors, 61 handlers, 21 bound events, 0 scene overlays, 1 scripts
+faces in one plane: 5 pairs, no original to match, 5 new
+warning event.unbound: the handler of event 51 ("hook:matriarch_breath") is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 52 ("hook:matriarch_scream") is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64121 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64122 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64131 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64132 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64133 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64134 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64141 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64142 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64143 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64144 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64145 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64146 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning event.unbound: the handler of event 64147 is bound to no face or decoration and is not run on load, on leave, by a timer or by a destructible
+warning geometry.coplanar: face 1483 (hh_bone, sector 16) and face 1683 (hh_basraw, sector 16) lie in one plane facing the same way and overlap by 559104 square units at [-4864, -1760, -480] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 1485 (hh_bone, sector 16) and face 1490 (hh_bone, sector 16) lie in one plane facing the same way and overlap by 256 square units at [-4840, -1432, -16] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 1488 (hh_bone, sector 16) and face 1682 (hh_basraw, sector 16) lie in one plane facing the same way and overlap by 184704 square units at [-4737, -1408, -480] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 1493 (hh_bone, sector 16) and face 1685 (hh_basraw, sector 16) lie in one plane facing the same way and overlap by 131456 square units at [-5152, -2207, -480] as the map starts: they flicker (z-fighting)
+warning geometry.coplanar: face 1498 (hh_bone, sector 16) and face 1684 (hh_basraw, sector 16) lie in one plane facing the same way and overlap by 53248 square units at [-4912, -2112, -480] as the map starts: they flicker (z-fighting)
+warning geometry.eye_sector: standing on face 3983 (hh_obsflr, sector 3) at [-2016, 864, 44] (1 of its 2 points), the party's eye is in sector 23's space and the game draws from sector 3 after a step there (the sector it finds for the eye) and sector 3 when the party is put there (arrival, teleport): the walls round the eye are not drawn, the view is black. (The game finds the eye's sector by the nearest floor under it, a portal counting as a floor of each sector that has a hole in its floor, the lower sector number winning a tie: a walkable top in the plane of a floor hole, or under one within a party's height, is seen from the room below.) Make the top and what rises to it part of the room above, as the shipped maps do (the hole's edge where the top begins), or keep it a party's height under the hole
+info texture.squashed: hh_basraw is squashed on 38 face(s); the worst, face 416, lays 2 texels a unit across against 0.17 down
+info texture.squashed: hh_glascl is squashed on 42 face(s); the worst, face 1778, lays 4 texels a unit across against 0.13 down
+info click.silent: event 9 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 10 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 11 (""): always, a click shows nothing (no text, nothing moves or is given)
+info click.silent: event 12 (""): always, a click shows nothing (no text, nothing moves or is given)
+error script.problem: event 64101: evt.PlayVoiceLine is not a function of the game
+info state.never_read: map_var "hh_breath_hooks" is set by event 51 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_hierarch_falter" is set by event 64142 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_matriarch_breath" is set by event 64147 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_matriarch_scream" is set by event 64145 but no handler of the map tests it
+info state.never_read: map_var "hh_hook_queen_phase" is set by event 64143, 64144 but no handler of the map tests it
+info state.never_read: map_var "hh_lt_hit" is set by event 64101 but no handler of the map tests it
+info state.never_read: map_var "hh_lt_next" is set by event 64101 but no handler of the map tests it
+info state.never_read: map_var "hh_matriarch_screams" is set by event 64145 but no handler of the map tests it
+info state.never_read: map_var "hh_perch_n_fell" is set by event 42 but no handler of the map tests it
+info state.never_read: map_var "hh_perch_s_fell" is set by event 43 but no handler of the map tests it
+info state.never_read: map_var "hh_scream_hooks" is set by event 52 but no handler of the map tests it

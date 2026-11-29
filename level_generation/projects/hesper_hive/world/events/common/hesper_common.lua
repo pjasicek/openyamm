@@ -22,7 +22,10 @@
 --   Hesper.podsDestroyed()      how many Cinder Reach pods are gone (0-10); Hesper.podsBurned() all ten
 --   Hesper.podDestroyed(n)      whether Cinder pod n (1–10) has been burned
 --   Hesper.isDone(key)          whether a Directive is complete
---   Hesper.say(text, sound)     a Lantern line: status text, and its voice when lane AU's sound name is given
+--   Hesper.say(text, sound)     a Lantern line: status text, and its voice when a sound name is given (lane VO:
+--                               through the engine's voice queue, evt.PlayVoiceLine, so lines never overlap)
+--   Hesper.lantern(key)         the Lantern's line `key` of directives.yml lantern.voice, spoken
+--   Hesper.sayAfter(text)       a line of text that waits until the Lantern has finished speaking
 -- Boss deaths complete their Directives by monster id (the kill hook below): no map wiring.
 
 Hesper = Hesper or {}
@@ -51,9 +54,17 @@ function Hesper.callMapHook(name, arg)
     evt.CallMapHook(name)
 end
 
--- A status line held by its length (over 30 characters 2 seconds and one more for each 15, at most 6).
-function Hesper.say(text, sound)
+-- A status line held by its length (over 30 characters 2 seconds and one more for each 15, at most 6). With a sound
+-- (lane VO) it is the Lantern speaking: the engine's voice queue (evt.PlayVoiceLine) plays the clip on the voice
+-- volume with the line as its subtitle, after any line still playing and never over a cinematic; delaySeconds holds
+-- it back (a dungeon's first line waits for the map's own arrival text). The clip's length comes from the build
+-- (HesperData.voice_seconds).
+function Hesper.say(text, sound, delaySeconds)
     if text == nil or text == "" then
+        return
+    end
+    if sound ~= nil and sound ~= "" then
+        evt.PlayVoiceLine(text, sound, (data().voice_seconds or {})[sound] or 0, delaySeconds or 0)
         return
     end
     if #text <= 30 then
@@ -61,9 +72,26 @@ function Hesper.say(text, sound)
     else
         evt.StatusText(text, math.max(2, math.min(6, 2 + #text // 15)))
     end
-    if sound ~= nil and sound ~= "" then
-        evt.PlaySoundName(sound)
+end
+
+-- A line of text in the Lantern's turn, shown right after the line queued just before it has been spoken (an
+-- implant's name after the boss line, the relay's stat after its line). alone: no line of its own to follow; it waits
+-- delaySeconds and its turn.
+function Hesper.sayAfter(text, delaySeconds, alone)
+    if text ~= nil and text ~= "" then
+        evt.PlayVoiceLine(text, "", 0, delaySeconds or 0, not alone)
     end
+end
+
+-- The Lantern's line `key` (directives.yml lantern.voice: {text, sound}; HesperData names the text `lantern`), spoken.
+-- Returns false for an unknown key.
+function Hesper.lantern(key, delaySeconds)
+    local line = (data().lantern.voice or {})[key]
+    if line == nil then
+        return false
+    end
+    Hesper.say(tr(line.lantern), line.sound, delaySeconds)
+    return true
 end
 
 -- Implants (H-99) come identified, as the Archive lectern gives its four. With actorIndex (the boss whose death paid
@@ -104,18 +132,18 @@ local function carriedImplants(carried, implants)
     return implants
 end
 
--- A Lantern line with the implants a reward paid or a dead boss holds (H-99, H-106), one status line:
--- "<line> (Implant: Chitin Graft.)".
-local function withImplants(line, implants)
-    line = (line ~= nil and line ~= "") and tr(line) or nil
-    for _, name in ipairs(implants) do
-        if line == nil then
-            line = tr("Implant: {item}.", {item = tr(name)})
-        else
-            line = tr("{line} (Implant: {item}.)", {line = line, item = tr(name)})
-        end
+-- A Lantern line and the implants a reward paid or a dead boss holds (H-99, H-106): the line spoken, then each
+-- "Implant: Chitin Graft." as a line of its own (lane VO: the subtitle is the spoken words, nothing appended).
+-- delaySeconds holds the implant lines back when there is no spoken line, so a line another Directive of the same
+-- kill speaks goes first (Lord Xith: Depose the Court speaks for him).
+local function sayWithImplants(line, sound, implants, delaySeconds)
+    local spoken = line ~= nil and line ~= ""
+    if spoken then
+        Hesper.say(tr(line), sound, delaySeconds)
     end
-    return line
+    for _, name in ipairs(implants) do
+        Hesper.sayAfter(tr("Implant: {item}.", {item = tr(name)}), spoken and 0 or 0.5, not spoken)
+    end
 end
 
 function Hesper.isDone(key)
@@ -123,7 +151,7 @@ function Hesper.isDone(key)
     return directive ~= nil and isSet(directive.done)
 end
 
-function Hesper.complete(key, actorIndex)
+function Hesper.complete(key, actorIndex, quiet)
     local directive = findDirective(key)
     if directive == nil then
         evt.StatusText(tr("Unknown Hesper directive: {key}", {key = tostring(key)}))
@@ -135,7 +163,9 @@ function Hesper.complete(key, actorIndex)
     SetQBit(QBit(directive.done))
     local implants = carriedImplants(directive.carried,
                                      pay(directive.experience, directive.items, directive.sets, actorIndex))
-    Hesper.say(withImplants(directive.lantern, implants), directive.sound)
+    if not quiet then
+        sayWithImplants(directive.lantern, directive.sound, implants)
+    end
     -- Lane V-W: what a Directive opens beyond its bits (hesper_crown.lua: the Crown, the storm, the Archive vault).
     local after = (Hesper.AFTER or {})[key]
     if after ~= nil then
@@ -155,7 +185,12 @@ end
 
 function Hesper.wardBroken(number)
     if number == 1 or number == 2 or number == 3 then
-        local done = Hesper.complete("ward" .. tostring(number))
+        -- Lane VO: the last Ward of the three completes Break the Crown in the same event; only its line is spoken.
+        local last = true
+        for other = 1, 3 do
+            last = last and (other == number or Hesper.wardDown(other))
+        end
+        local done = Hesper.complete("ward" .. tostring(number), nil, last and Hesper.checkCrown ~= nil)
         -- Lane V-W: the third Ward down (in any order) breaks the Crown (hesper_crown.lua).
         if Hesper.checkCrown ~= nil then
             Hesper.checkCrown()
@@ -307,6 +342,8 @@ local function podKilled(monsterId)
             local count = Hesper.podsDestroyed()
             if count >= #pods.qbits then
                 Hesper.complete("pods")
+            elseif count == 1 and Hesper.lantern("pod_first") then
+                -- Lane VO: the one pod the Lantern speaks for; the rest are counters.
             else
                 local line = data().lantern.lines.pod or ""
                 Hesper.say(tr(line, {count = tostring(count)}))
@@ -332,7 +369,7 @@ local function bossKilled(monsterId, actorIndex)
         -- The first bit pays the entry once (build_world.py requires it): the hook runs in the global and map scope.
         if kill.monster == monsterId and not isSet((kill.sets or {})[1]) then
             local implants = carriedImplants(kill.carried, pay(0, kill.items, kill.sets, actorIndex))
-            Hesper.say(withImplants(kill.lantern, implants), kill.sound)
+            sayWithImplants(kill.lantern, kill.sound, implants, kill.after)
         end
     end
 end
@@ -441,7 +478,7 @@ local function openDirectivesText()
         end
     end
     if #lines == 0 then
-        return "Every Directive on this world is complete."
+        return tr("Every Directive on this world is complete. I have nothing left to ask of you.")
     end
     return tr("Open Directives.\n{list}", {list = table.concat(lines, "\n")})
 end
@@ -583,16 +620,62 @@ function Hesper.keepDead()
     end
 end
 
+-- The Lantern's arrival lines (lane VO) ------------------------------------------------------------------------------
+--
+-- On a Hesper map's load, at most one of: the first landing (lantern.voice arrival, in practice the Gate Mesa on
+-- Kreegfall); the first outdoor landing after End the Brood (cleansed_sky); a return from off Hesper (the on-leave
+-- hook set the global variable hh_vo_away when the party left for a map outside Hesper): return_first, then
+-- return_a and return_b in turn (hh_vo_returns counts them), return_cleansed after End the Brood. Then a dungeon's
+-- first entry (lantern.enter), once a game (hh_vo_enter_<key>), after the map's own arrival text (its `after`
+-- seconds). Global variables, not map ones: a refill resets a map's variables and its arrival text plays again.
+function Hesper.lanternArrival()
+    local mapName = evt.GetCurrentMapName()
+    local names = data().map_names or {}
+    local outdoor = mapName == names.kreegfall or mapName == names.vharakesh
+    local away = evt.GetGlobalVar("hh_vo_away", 0) == 1
+    evt.SetGlobalVar("hh_vo_away", 0)
+    if not isSet(data().qbits.arrived) then
+        SetQBit(QBit(data().qbits.arrived))
+        Hesper.lantern("arrival")
+    elseif isSet(data().qbits.cleansed) and outdoor and evt.GetGlobalVar("hh_vo_sky", 0) == 0 then
+        evt.SetGlobalVar("hh_vo_sky", 1)
+        Hesper.lantern("cleansed_sky")
+    elseif away and isSet(data().qbits.cleansed) then
+        Hesper.lantern("return_cleansed")
+    elseif away then
+        local returns = evt.GetGlobalVar("hh_vo_returns", 0)
+        evt.SetGlobalVar("hh_vo_returns", returns + 1)
+        Hesper.lantern(returns == 0 and "return_first" or (returns % 2 == 1 and "return_a" or "return_b"))
+    end
+    for _, entry in ipairs(data().lantern.enter or {}) do
+        local flag = "hh_vo_enter_" .. entry.key
+        if entry.map_name == mapName and evt.GetGlobalVar(flag, 0) == 0 then
+            evt.SetGlobalVar(flag, 1)
+            Hesper.say(tr(entry.lantern), entry.sound, entry.after)
+        end
+    end
+end
+
+-- The on-leave hook: the party leaves Hesper for a map outside it (any map not named hh_*; the engine gives the
+-- destination, evt.GetHookContext().destinationMapName). The Lantern's goodbye plays on the arriving map (the voice
+-- queue carries it over the load). Returns whether the party left Hesper.
+function Hesper.lanternLeaving(destination)
+    destination = string.lower(destination or "")
+    if destination == "" or string.sub(destination, 1, 3) == "hh_" then
+        return false
+    end
+    evt.SetGlobalVar("hh_vo_away", 1)
+    Hesper.lantern(isSet(data().qbits.cleansed) and "leave_cleansed" or "leave")
+    return true
+end
+
 local function arrive()
     if evt.GetCurrentMapName() == "The Derelict" then Hesper.separateSavedDerelictTurrets() end
     local lantern = data().lantern
     if not HasFollowerNpc(lantern.npc) then
         AddFollowerNpc(lantern.npc)
     end
-    if not isSet(data().qbits.arrived) then
-        SetQBit(QBit(data().qbits.arrived))
-        Hesper.say(lantern.lines.arrival, lantern.arrival_sound)
-    end
+    Hesper.lanternArrival()
     Hesper.meteorsOnLoad()
     -- Lane V-W: map 2's state on every load (skies, the Crown, Hornholt; hesper_crown.lua).
     if Hesper.map2OnLoad ~= nil then
@@ -630,6 +713,7 @@ function Hesper.registerHooks()
     RegisterMapOnLoadEvent(events.on_load, "Hesper arrival", arrive)
     RegisterMapOnLeaveEvent(events.on_leave, "The Lantern stays on Hesper", function()
         RemoveFollowerNpc(data().lantern.npc)
+        Hesper.lanternLeaving(evt.GetHookContext().destinationMapName)
     end)
     RegisterMonsterKilledHook(events.monster_killed, "Hesper Directives", onMonsterKilled)
     for tier, id in ipairs(events.bloat_burst) do
@@ -1216,8 +1300,11 @@ function Hesper.archiveTerminal()
         for _, key in ipairs(Hesper.ARCHIVE_IMPLANTS) do
             evt.GiveItem(data().items[key], {identified = true})
         end
-        Hesper.say(tr("The lectern wakes. Ancient grafts slide out of the cradles, and the knowledge of fitting them "
-            .. "burns into your minds. (Implants learned.)"))
+        local narration = tr("The lectern wakes. Ancient grafts slide out of the cradles, and the knowledge of fitting "
+            .. "them burns into your minds. (Implants learned.)")
+        Hesper.say(narration)
+        -- Lane VO: the Lantern after the narration has been read (the status bar's 12 characters a second).
+        Hesper.lantern("lectern", math.min(#narration / 12, 12) + 0.3)
     elseif taught > 0 then
         Hesper.say(tr("The lectern teaches the newcomers what it taught you. (Implants learned.)"))
     else

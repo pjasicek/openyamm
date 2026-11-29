@@ -711,7 +711,8 @@ def objects():
     light('slag_w', 'breach', (-380, -5800), 80, 400, [255, 120, 40])
     light('slag_e', 'breach', (420, -5760), 90, 400, [255, 120, 40])
     light('shaft_sky', 'shaft_foot', (-1152, -5952), 1400, 700, [255, 110, 80])
-    bowl('shaft', 'shaft_foot', (-800, -6150))
+    # Lane BZ (2026-11-28): shaft, marrow1 and the bore's r2 bowls off their doorways (tests/deco_clearance.py).
+    bowl('shaft', 'shaft_foot', (-800, -6182))
     for k, (x, y) in enumerate(((-1100, -5000), (1100, -5000), (-1100, -4500), (1100, -4500))):
         light(f'shard_seam{k + 1}', 'shard', (x, y), 96, 500, [255, 100, 40], 0.25)
     bowl('shard_w', 'shard', (-900, -4500)); bowl('shard_e', 'shard', (900, -5300))
@@ -782,7 +783,7 @@ def objects():
     light('creche', 'creche', (4224, 5600), 250, 400, SAC_C, 0.4)
     light('den1', 'den', (3800, 6656), 350, 500, SAC_C, 0.4)
     light('den2', 'den', (4650, 6656), 350, 500, SAC_C, 0.45)
-    bowl('marrow1', 'marrow', (5500, 1056)); bowl('marrow2', 'marrow', (6700, 1056))
+    bowl('marrow1', 'marrow', (5708, 904)); bowl('marrow2', 'marrow', (6700, 1056))
     light('marrow_seep1', 'marrow', (6112, 600), 200, 500, ICHOR_C, 0.3)
     light('marrow_seep2', 'marrow', (6112, 1600), 200, 500, ICHOR_C, 0.33)
     light('ossuary', 'ossuary', (6112, -224), 200, 350, [120, 170, 255])
@@ -826,7 +827,7 @@ def objects():
     # Round 2: more sources where the v14-1 tour was too dark (fire bowls of the diggers, glow sacs on the roots).
     # Round 10: the Shard Gallery keeps only its seams and two bowls (it read too bright for its darkness share).
     for k, (room, at) in enumerate((('dig_camp', (-2128, -4704)),
-                                    ('bore', (1700, -1952)), ('bore', (2406, -2700)), ('barracks', (-2128, -3400)))):
+                                    ('bore', (1788, -1984)), ('bore', (2398, -2604)), ('barracks', (-2128, -3400)))):
         bowl(f'r2_{k + 1}', room, at)
         light(f'r2_bowl{k + 1}', room, at, 150, 550, [255, 130, 50], 0.3)
     for k, (room, at, h) in enumerate((('basin', (0, -100), 300), ('basin', (500, 900), 300),

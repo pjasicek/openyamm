@@ -115,7 +115,6 @@ events:
           var:
             map_var: in_crown
           value: 0
-      - text: The Conductor falls. The Grounding Rod hums at the coil's foot.
     notes: The Conductor's kill hook (lane V-W) pays the Storm Coil and sets d10_cleared 120040.
   - id: evt:console
     preset: script
@@ -306,7 +305,6 @@ events:
           evt.KillMapActor(ActorIndex("monster:turret_c2"))
           evt.KillMapActor(ActorIndex("monster:turret_c3"))
           evt.KillMapActor(ActorIndex("monster:turret_c4"))
-      - text: "Ward III is broken. The coil goes dark, and outside the storm falters."
       - cinematic:
           id: cinematic:ward3_falls
           then: evt:beam3_down

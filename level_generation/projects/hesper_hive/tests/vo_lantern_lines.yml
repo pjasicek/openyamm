@@ -1,0 +1,315 @@
+# Lane VO: the Lantern's spoken lines through the engine's voice queue (evt.PlayVoiceLine). The first landing on
+# Kreegfall; a Directive (Empty the Kennels) and a boss kill (Kennelmaster Vharg) in one event, which must play one
+# after the other; a dungeon's first entry (D02), after the map's own arrival text and once only (a second entry is
+# silent); leaving Hesper (the goodbye plays on the home map) and the return (Back on Hesper). Each line must start
+# once, with its text as the subtitle, as a speech sound (the voice volume), and no line may start before the one
+# before it has ended (evt.VoiceLinesStarted: each line's start on the queue's clock and its length). Each check step
+# carries the same helpers (VO_check, VO_line), as a lua_event's program is its own.
+id: hesper.vo_lantern_lines
+title: The Lantern's lines play once each, on the voice volume, with their words, never over each other
+world: mm6
+mode: faithful
+tags: [hesper, vo]
+steps:
+  - new_game_flow:
+      start_map: hh_kreegfall.odm
+      party:
+        members:
+          - {name: Listener, class: Knight, level: 80, skills: [], equipment: {}}
+          - {name: Second, class: Cleric, level: 80, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 9}
+  - lua_event:
+      world_common: true
+      source: |
+        function VO_check(expected)
+          local lines = evt.VoiceLinesStarted()
+          local texts = {}
+          for i, line in ipairs(lines) do
+            texts[#texts + 1] = string.format("%.2f+%.2f %s [%s]", line.start, line.seconds, line.text, line.sound)
+            if i > 1 then
+              local before = lines[i - 1]
+              assert(line.start >= before.start + before.seconds,
+                "line " .. i .. " starts before line " .. (i - 1) .. " ends: " .. table.concat(texts, " | "))
+            end
+          end
+          print("VO lines: " .. table.concat(texts, " | "))
+          for _, want in ipairs(expected) do
+            local found = 0
+            for _, line in ipairs(lines) do
+              if line.sound == want.sound then
+                found = found + 1
+                assert(line.text == want.text, want.sound .. " shows '" .. line.text .. "', not '" .. want.text .. "'")
+                assert(line.speech, want.sound .. " is not a speech sound")
+                assert(line.seconds > 1 and line.seconds <= 7.05, want.sound .. " lasts " .. line.seconds .. " s")
+              end
+            end
+            assert(found == 1, want.sound .. " started " .. found .. " times: " .. table.concat(texts, " | "))
+          end
+          return lines
+        end
+        function VO_line(key)
+          local line = HesperData.lantern.voice[key]
+          return {sound = line.sound, text = line.lantern}
+        end
+        function VO_find(sound)
+          for _, line in ipairs(evt.VoiceLinesStarted()) do
+            if line.sound == sound then return line end
+          end
+          return nil
+        end
+        assert(IsQBitSet(QBit(120000)), "the first landing")
+        VO_check({VO_line("arrival")})
+  # A Directive and a boss kill in one event: the queue plays them in turn.
+  - spawn_actor: {monster_id: 10019, x: 1200, y: 0, z: 0, group: 91}
+  - lua_event:
+      world_common: true
+      source: |
+        assert(Hesper.complete("kennels"), "Empty the Kennels completes")
+  - damage_actor: {actor_index: last, amount: 200000}
+  - advance_runtime: {seconds: 14}
+  - lua_event:
+      world_common: true
+      source: |
+        function VO_check(expected)
+          local lines = evt.VoiceLinesStarted()
+          local texts = {}
+          for i, line in ipairs(lines) do
+            texts[#texts + 1] = string.format("%.2f+%.2f %s [%s]", line.start, line.seconds, line.text, line.sound)
+            if i > 1 then
+              local before = lines[i - 1]
+              assert(line.start >= before.start + before.seconds,
+                "line " .. i .. " starts before line " .. (i - 1) .. " ends: " .. table.concat(texts, " | "))
+            end
+          end
+          print("VO lines: " .. table.concat(texts, " | "))
+          for _, want in ipairs(expected) do
+            local found = 0
+            for _, line in ipairs(lines) do
+              if line.sound == want.sound then
+                found = found + 1
+                assert(line.text == want.text, want.sound .. " shows '" .. line.text .. "', not '" .. want.text .. "'")
+                assert(line.speech, want.sound .. " is not a speech sound")
+                assert(line.seconds > 1 and line.seconds <= 7.05, want.sound .. " lasts " .. line.seconds .. " s")
+              end
+            end
+            assert(found == 1, want.sound .. " started " .. found .. " times: " .. table.concat(texts, " | "))
+          end
+          return lines
+        end
+        function VO_line(key)
+          local line = HesperData.lantern.voice[key]
+          return {sound = line.sound, text = line.lantern}
+        end
+        function VO_find(sound)
+          for _, line in ipairs(evt.VoiceLinesStarted()) do
+            if line.sound == sound then return line end
+          end
+          return nil
+        end
+        local kennels, vharg
+        for _, d in ipairs(HesperData.directives) do if d.key == "kennels" then kennels = d end end
+        for _, k in ipairs(HesperData.kills) do if k.sound == "hh_lantern_vharg" then vharg = k end end
+        assert(IsQBitSet(QBit(120082)), "Kennelmaster Vharg's kill paid")
+        VO_check({VO_line("arrival"), {sound = kennels.sound, text = kennels.lantern},
+                  {sound = vharg.sound, text = vharg.lantern}})
+  # D02's first entry: the map's arrival text first, then the Lantern after its `after` seconds.
+  - load_map: {map: hh_d02.blv}
+  - advance_runtime: {seconds: 1}
+  - assert: {map: hh_d02.blv}
+  - lua_event:
+      world_common: true
+      source: |
+        function VO_check(expected)
+          local lines = evt.VoiceLinesStarted()
+          local texts = {}
+          for i, line in ipairs(lines) do
+            texts[#texts + 1] = string.format("%.2f+%.2f %s [%s]", line.start, line.seconds, line.text, line.sound)
+            if i > 1 then
+              local before = lines[i - 1]
+              assert(line.start >= before.start + before.seconds,
+                "line " .. i .. " starts before line " .. (i - 1) .. " ends: " .. table.concat(texts, " | "))
+            end
+          end
+          print("VO lines: " .. table.concat(texts, " | "))
+          for _, want in ipairs(expected) do
+            local found = 0
+            for _, line in ipairs(lines) do
+              if line.sound == want.sound then
+                found = found + 1
+                assert(line.text == want.text, want.sound .. " shows '" .. line.text .. "', not '" .. want.text .. "'")
+                assert(line.speech, want.sound .. " is not a speech sound")
+                assert(line.seconds > 1 and line.seconds <= 7.05, want.sound .. " lasts " .. line.seconds .. " s")
+              end
+            end
+            assert(found == 1, want.sound .. " started " .. found .. " times: " .. table.concat(texts, " | "))
+          end
+          return lines
+        end
+        function VO_line(key)
+          local line = HesperData.lantern.voice[key]
+          return {sound = line.sound, text = line.lantern}
+        end
+        function VO_find(sound)
+          for _, line in ipairs(evt.VoiceLinesStarted()) do
+            if line.sound == sound then return line end
+          end
+          return nil
+        end
+        VO_entered = evt.VoiceLinesStarted()
+        assert(#VO_entered == 0, "nothing speaks over D02's arrival text")
+  - advance_runtime: {seconds: 14}
+  - lua_event:
+      world_common: true
+      source: |
+        function VO_check(expected)
+          local lines = evt.VoiceLinesStarted()
+          local texts = {}
+          for i, line in ipairs(lines) do
+            texts[#texts + 1] = string.format("%.2f+%.2f %s [%s]", line.start, line.seconds, line.text, line.sound)
+            if i > 1 then
+              local before = lines[i - 1]
+              assert(line.start >= before.start + before.seconds,
+                "line " .. i .. " starts before line " .. (i - 1) .. " ends: " .. table.concat(texts, " | "))
+            end
+          end
+          print("VO lines: " .. table.concat(texts, " | "))
+          for _, want in ipairs(expected) do
+            local found = 0
+            for _, line in ipairs(lines) do
+              if line.sound == want.sound then
+                found = found + 1
+                assert(line.text == want.text, want.sound .. " shows '" .. line.text .. "', not '" .. want.text .. "'")
+                assert(line.speech, want.sound .. " is not a speech sound")
+                assert(line.seconds > 1 and line.seconds <= 7.05, want.sound .. " lasts " .. line.seconds .. " s")
+              end
+            end
+            assert(found == 1, want.sound .. " started " .. found .. " times: " .. table.concat(texts, " | "))
+          end
+          return lines
+        end
+        function VO_line(key)
+          local line = HesperData.lantern.voice[key]
+          return {sound = line.sound, text = line.lantern}
+        end
+        function VO_find(sound)
+          for _, line in ipairs(evt.VoiceLinesStarted()) do
+            if line.sound == sound then return line end
+          end
+          return nil
+        end
+        local entry
+        for _, e in ipairs(HesperData.lantern.enter) do if e.key == "d02" then entry = e end end
+        local lines = VO_check({{sound = entry.sound, text = entry.lantern}})
+        assert(#lines == 1, "one line on entering D02")
+        assert(evt.GetGlobalVar("hh_vo_enter_d02", 0) == 1, "the entry is remembered for the game")
+  # Leaving Hesper: the goodbye plays on the arriving map; then back on Kreegfall, the first return.
+  - lua_event:
+      source: |
+        evt.MoveToMap(-9216, -9216, 0, 0, 0, 0, 0, 0, "oute3.odm")
+  - advance_runtime: {seconds: 0.3, present_dialogs: true}
+  - select_topic: {match_label: OK}
+  - advance_runtime: {seconds: 2, follow_map_move: true}
+  - assert: {map: oute3.odm}
+  - advance_runtime: {seconds: 6}
+  - lua_event:
+      source: |
+        local lines = evt.VoiceLinesStarted()
+        assert(#lines == 1 and lines[1].sound == "hh_lantern_leave" and lines[1].speech,
+          "the goodbye on the home map: " .. tostring(lines[1] and lines[1].text))
+        assert(lines[1].text == "Go home and rest. The hive will not.", lines[1].text)
+        assert(evt.GetGlobalVar("hh_vo_away", 0) == 1, "Hesper knows the party left")
+  - lua_event:
+      source: |
+        evt.MoveToMap(512, -9216, 1152, 1024, 0, 0, 0, 0, "hh_kreegfall.odm")
+  - advance_runtime: {seconds: 2, follow_map_move: true}
+  - assert: {map: hh_kreegfall.odm}
+  - advance_runtime: {seconds: 7}
+  - lua_event:
+      world_common: true
+      source: |
+        function VO_check(expected)
+          local lines = evt.VoiceLinesStarted()
+          local texts = {}
+          for i, line in ipairs(lines) do
+            texts[#texts + 1] = string.format("%.2f+%.2f %s [%s]", line.start, line.seconds, line.text, line.sound)
+            if i > 1 then
+              local before = lines[i - 1]
+              assert(line.start >= before.start + before.seconds,
+                "line " .. i .. " starts before line " .. (i - 1) .. " ends: " .. table.concat(texts, " | "))
+            end
+          end
+          print("VO lines: " .. table.concat(texts, " | "))
+          for _, want in ipairs(expected) do
+            local found = 0
+            for _, line in ipairs(lines) do
+              if line.sound == want.sound then
+                found = found + 1
+                assert(line.text == want.text, want.sound .. " shows '" .. line.text .. "', not '" .. want.text .. "'")
+                assert(line.speech, want.sound .. " is not a speech sound")
+                assert(line.seconds > 1 and line.seconds <= 7.05, want.sound .. " lasts " .. line.seconds .. " s")
+              end
+            end
+            assert(found == 1, want.sound .. " started " .. found .. " times: " .. table.concat(texts, " | "))
+          end
+          return lines
+        end
+        function VO_line(key)
+          local line = HesperData.lantern.voice[key]
+          return {sound = line.sound, text = line.lantern}
+        end
+        function VO_find(sound)
+          for _, line in ipairs(evt.VoiceLinesStarted()) do
+            if line.sound == sound then return line end
+          end
+          return nil
+        end
+        local lines = VO_check({VO_line("return_first")})
+        assert(lines[#lines].sound == "hh_lantern_return_first", "the return is the last line on Kreegfall")
+        assert(evt.GetGlobalVar("hh_vo_away", 0) == 0 and evt.GetGlobalVar("hh_vo_returns", 0) == 1, "one return")
+  # D02 again: its entry line is not repeated.
+  - load_map: {map: hh_d02.blv}
+  - advance_runtime: {seconds: 1}
+  - advance_runtime: {seconds: 14}
+  - lua_event:
+      world_common: true
+      source: |
+        function VO_check(expected)
+          local lines = evt.VoiceLinesStarted()
+          local texts = {}
+          for i, line in ipairs(lines) do
+            texts[#texts + 1] = string.format("%.2f+%.2f %s [%s]", line.start, line.seconds, line.text, line.sound)
+            if i > 1 then
+              local before = lines[i - 1]
+              assert(line.start >= before.start + before.seconds,
+                "line " .. i .. " starts before line " .. (i - 1) .. " ends: " .. table.concat(texts, " | "))
+            end
+          end
+          print("VO lines: " .. table.concat(texts, " | "))
+          for _, want in ipairs(expected) do
+            local found = 0
+            for _, line in ipairs(lines) do
+              if line.sound == want.sound then
+                found = found + 1
+                assert(line.text == want.text, want.sound .. " shows '" .. line.text .. "', not '" .. want.text .. "'")
+                assert(line.speech, want.sound .. " is not a speech sound")
+                assert(line.seconds > 1 and line.seconds <= 7.05, want.sound .. " lasts " .. line.seconds .. " s")
+              end
+            end
+            assert(found == 1, want.sound .. " started " .. found .. " times: " .. table.concat(texts, " | "))
+          end
+          return lines
+        end
+        function VO_line(key)
+          local line = HesperData.lantern.voice[key]
+          return {sound = line.sound, text = line.lantern}
+        end
+        function VO_find(sound)
+          for _, line in ipairs(evt.VoiceLinesStarted()) do
+            if line.sound == sound then return line end
+          end
+          return nil
+        end
+        local entry
+        for _, e in ipairs(HesperData.lantern.enter) do if e.key == "d02" then entry = e end end
+        VO_check({{sound = entry.sound, text = entry.lantern}})   -- still the one start of the first visit

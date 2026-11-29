@@ -1,0 +1,12 @@
+derived: hh_lantern_matriarch_take
+
+kind: derived
+loop: false
+variants: 1
+ring:
+  hz: 78
+  mix: 0.13
+highpass_hz: 170
+lowpass_hz: 6600
+line: The Cinder Matriarch is dead. I did not expect to say that. Her hoard lies open
+  behind the crown ledge.

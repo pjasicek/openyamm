@@ -1,0 +1,12 @@
+The Gap fort is broken, and the jaw gate is open. Beyond it, the Brimstone Shelf. <break time="0.6s" /> It is worse.
+
+kind: tts
+loop: false
+variants: 3
+model: eleven_multilingual_v2
+voice_id: SAz9YHcvj6GT2YYXdXww
+voice_settings:
+  stability: 0.85
+  similarity_boost: 0.8
+line: The Gap fort is broken, and the jaw gate is open. Beyond it, the Brimstone Shelf.
+  It is worse.

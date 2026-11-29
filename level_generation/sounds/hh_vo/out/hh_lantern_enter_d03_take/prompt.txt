@@ -1,0 +1,11 @@
+An Ancient ship. My makers' work, half eaten. I would like the rest of it back.
+
+kind: tts
+loop: false
+variants: 3
+model: eleven_multilingual_v2
+voice_id: SAz9YHcvj6GT2YYXdXww
+voice_settings:
+  stability: 0.85
+  similarity_boost: 0.8
+line: An Ancient ship. My makers' work, half eaten. I would like the rest of it back.

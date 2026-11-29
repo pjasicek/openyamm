@@ -1,0 +1,11 @@
+derived: hh_lantern_swollen_take
+
+kind: derived
+loop: false
+variants: 1
+ring:
+  hz: 78
+  mix: 0.13
+highpass_hz: 170
+lowpass_hz: 6600
+line: The Swollen has burst. Most of it is now on you.

@@ -45,6 +45,13 @@ python3 "$REPO/level_generation/projects/hesper_hive/tests/floor_traps.py" --roo
 code=$?
 echo "tests_floor_traps exit $code" | tee -a "$summary"
 [ $code -eq 0 ] || status=1
+# Lane BZ (2026-11-28): no brazier, fire bowl, hot scoria or fount of a Hesper dungeon stands in or before a doorway,
+# a stair's end or a chest, or narrows a corridor below the party's or a route monster's width.
+python3 "$REPO/level_generation/projects/hesper_hive/tests/deco_clearance.py" --root "$ROOT" \
+  > "$OUT/tests_deco_clearance.log" 2>&1
+code=$?
+echo "tests_deco_clearance exit $code" | tee -a "$summary"
+[ $code -eq 0 ] || status=1
 for scenario in "$@"; do
   name="$(basename "$(dirname "$scenario")")_$(basename "$scenario" .yml)"
   run="$OUT/$name.$(date +%s)"

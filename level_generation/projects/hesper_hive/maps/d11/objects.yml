@@ -1090,7 +1090,7 @@ decorations:
   - id: deco:fire_guard_w
     room: room:guard_w
     decoration: hh_horn_fire_bowl
-    at: [-1300, 100]
+    at: [-1172, 100]
   - id: deco:fire_hold_e
     room: room:hold
     decoration: hh_horn_fire_bowl
@@ -1102,19 +1102,19 @@ decorations:
   - id: deco:fire_kennels_1
     room: room:kennels
     decoration: hh_horn_fire_bowl
-    at: [-1560, -280]
+    at: [-1560, -312]
   - id: deco:fire_kennels_2
     room: room:kennels
     decoration: hh_horn_fire_bowl
-    at: [-1560, 880]
+    at: [-1696, 664]
   - id: deco:fire_kennels_3
     room: room:kennels
     decoration: hh_horn_fire_bowl
-    at: [-2480, -280]
+    at: [-2256, -248]
   - id: deco:fire_kennels_4
     room: room:kennels
     decoration: hh_horn_fire_bowl
-    at: [-2480, 880]
+    at: [-2256, 848]
   - id: deco:fire_muster_1
     room: room:muster
     decoration: hh_horn_fire_bowl
@@ -1156,19 +1156,19 @@ decorations:
   - id: deco:fire_rampart_e1
     room: room:rampart_e
     decoration: hh_horn_fire_bowl
-    at: [2150, 3300]
+    at: [2126, 3588]
   - id: deco:fire_rampart_e2
     room: room:rampart_e
     decoration: hh_horn_fire_bowl
-    at: [2150, 4600]
+    at: [2126, 4024]
   - id: deco:fire_rampart_w1
     room: room:rampart_w
     decoration: hh_horn_fire_bowl
-    at: [-2150, 3300]
+    at: [-2126, 3588]
   - id: deco:fire_rampart_w2
     room: room:rampart_w
     decoration: hh_horn_fire_bowl
-    at: [-2150, 4600]
+    at: [-2134, 3960]
   - id: deco:fire_yard_e1
     room: room:yard
     decoration: hh_horn_fire_bowl

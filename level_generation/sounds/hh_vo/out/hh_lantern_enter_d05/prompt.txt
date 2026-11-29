@@ -1,0 +1,12 @@
+derived: hh_lantern_enter_d05_take
+
+kind: derived
+loop: false
+variants: 1
+ring:
+  hz: 78
+  mix: 0.13
+highpass_hz: 170
+lowpass_hz: 6600
+line: A temple to four sins. The Kreegan were being modest; they have more. The first
+  Ward Heart is at the altar.

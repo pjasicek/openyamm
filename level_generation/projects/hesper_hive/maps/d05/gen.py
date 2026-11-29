@@ -160,22 +160,24 @@ def architecture():
             'rooms': rs, 'openings': ops, 'themes': themes}
 
 
+# Lane BZ (2026-11-28): the ground chapels' pyres, the galleries' bowls, the altar's south pair and the
+# reliquary's pair moved off their arches, doorways and stair heads (tests/deco_clearance.py).
 # Fire bowls outside the nave (the nave's eight stand by its piers): the gate, narthex, procession, the four
 # ground chapels opposite their arches, the altar's corners, the apse and the reliquary.
 BOWLS = [('gate_w', 'entry', [-170, -1700]), ('gate_e', 'entry', [170, -1700]),
          ('narthex_w', 'narthex', [-940, -1380]), ('narthex_e', 'narthex', [940, -1380]),
          ('procession_w', 'procession', [-340, -480]), ('procession_e', 'procession', [340, -480]),
-         ('embers', 'west_south_0', [-920, 880]), ('ash', 'west_north_0', [-920, 2672]),
-         ('ossuary', 'east_south_0', [920, 880]), ('cells', 'east_north_0', [920, 2672]),
-         ('altar_sw', 'altar', [-470, 4000]), ('altar_se', 'altar', [470, 4000]),
+         ('embers', 'west_south_0', [-888, 1104]), ('ash', 'west_north_0', [-888, 2896]),
+         ('ossuary', 'east_south_0', [888, 1104]), ('cells', 'east_north_0', [888, 2896]),
+         ('altar_sw', 'altar', [-470, 4128]), ('altar_se', 'altar', [470, 4128]),
          ('door_w', 'narthex', [-330, -1060]), ('door_e', 'narthex', [330, -1060]),
-         ('fire_gallery', 'west_north_1', [-910, 2672]), ('lower_choir', 'west_south_1', [-910, 880]),
-         ('watch', 'east_south_1', [910, 880]), ('offering', 'east_north_1', [910, 2672]),
+         ('fire_gallery', 'west_north_1', [-862, 2856]), ('lower_choir', 'west_south_1', [-910, 880]),
+         ('watch', 'east_south_1', [910, 880]), ('offering', 'east_north_1', [862, 2856]),
          ('upper_choir', 'west_south_2', [-910, 880]), ('pyre_gallery', 'west_north_2', [-910, 2672]),
          ('upper_watch', 'east_south_2', [910, 880]), ('high_gallery', 'east_north_2', [910, 2672]),
          ('altar_nw', 'altar', [-470, 4440]), ('altar_ne', 'altar', [470, 4440]),  # clear of the Pyre Bridge (lane KD)
          ('apse_w', 'apse', [-470, 5250]), ('apse_e', 'apse', [470, 5250]),
-         ('relic_w', 'reliquary', [-220, 5880]), ('relic_e', 'reliquary', [220, 5880])]
+         ('relic_w', 'reliquary', [-228, 5560]), ('relic_e', 'reliquary', [228, 5560])]
 
 CHESTS = [('sacristy', 'west_north_0', [-880, 3090], 180, 2200), ('ossuary', 'east_south_0', [880, 440], 0, 800),
           ('choir', 'west_north_2', [-909, 3340], 180, 4800), ('relic', 'reliquary', [0, 5776], 180, 8000)]
@@ -198,6 +200,10 @@ def objects():
         for side, sign in [('w', -1), ('e', 1)]:
             decorations.append({'id': f'deco:fire_{side}{i}', 'room': 'room:nave',
                                 'at': [sign*428, y-206], 'decoration': 'hh_horn_fire_bowl'})
+    # Lane BZ (2026-11-28): the third pair stood before the north chapels' arches; a step out and north.
+    for bz in decorations:
+        if bz['id'] in ('deco:fire_w3', 'deco:fire_e3'):
+            bz['at'] = [452 if bz['id'].endswith('e3') else -452, 2890]
     for key, room_key, at in BOWLS:
         # `pyre_` sorts after the heart: the build numbers decorations by id, and the walking test names the cage,
         # the nave's bowls and the heart by BLV index 0-9.
@@ -237,7 +243,8 @@ def wiring():
     dead = {'kills': {'group': 50}}
     events = [
         {'id': 'evt:arrive', 'preset': 'text', 'trigger': 'load', 'once': True,
-         'text': 'Four pyres stand cold in the chapels of the Hall. Light them and the altar stair will open.'},
+         'text': 'Two pyres stand cold, in the chapels of Wrath and Pride. Light them and the altar stair will '
+                 'open.'},   # lane DT: two pyres, not four (H-112)
         {'id': 'evt:exit', 'preset': 'exit', 'source': 'exit:door', 'title': 'Cinder Reach'},
         {'id': 'evt:ward_broken', 'preset': 'script', 'trigger': 'call',
          'condition': {'not': {'qbit': WARD_BIT}}, 'effects': [{'lua':'Hesper.wardBroken(1)'},
@@ -248,7 +255,7 @@ def wiring():
         {'id': 'evt:seal', 'preset': 'door', 'source': 'door:relic', 'title':'Pyre seal',
          'condition': dead, 'action': 'open', 'locked_text':'The High Pyre holds the seal.'},
         {'id': 'evt:pyre_dead', 'preset':'switch', 'trigger':'timer','every':2, 'once':True,
-         'condition': dead, 'opens': ['door:relic'], 'text':'The reliquary seal parts.'},
+         'condition': dead, 'opens': ['door:relic']},   # lane VO: no text; the Lantern's High Pyre line
     ]
     for key, *_ in CHESTS:
         events.append({'id':'evt:chest_'+key, 'preset':'chest', 'source':'chest:'+key, 'title':'Chest'})

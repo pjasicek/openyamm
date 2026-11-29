@@ -13,33 +13,25 @@ steps:
       sprite_shown: [2, 9]
   - damage_actor: {actor_index: 0, amount: 100000, tier: spell, expect: refused}
   - assert: {actor_visible: {actor_index: 0, dead: false}}
-  # The four pyres (lane KD's L, H-55): the Pyre Gate bars the Twelve Steps until each chapel's keeper
-  # and his guards are dead and its pyre is lit.
+  # The two pyres (lane KD's L, H-55; lane DT, H-112: Wrath and Pride, no longer four): the Pyre Gate bars the
+  # Twelve Steps until each of the two chapels' keeper and his guards are dead and its pyre is lit. Hunger's and
+  # Greed's pyres (decorations 128 and 127) burn from the start.
   - assert_mechanism: {id: 11, state: closed}
+  - assert: {sprite_shown: [127, 128], sprite_hidden: [129, 130]}
   - set_pose: {map: hh_d05.blv, x: -3856, y: 1140, z: 0, yaw: 1.570796, pitch: -0.25}
   - clear_hostiles: {radius: 1500}
   - advance_runtime: {seconds: 4}
   - press_interact: {expect: {kind: event_target}}
   - advance_runtime: {seconds: 0.5}
   - assert: {state_dump_map_var: {index: 9, value: 1}}
+  - advance_runtime: {seconds: 3}
+  - assert_mechanism: {id: 11, state: closed}
   - set_pose: {map: hh_d05.blv, x: 4736, y: 850, z: 384, yaw: 1.570796, pitch: -0.25}
   - clear_hostiles: {radius: 1500}
   - advance_runtime: {seconds: 4}
   - press_interact: {expect: {kind: event_target}}
   - advance_runtime: {seconds: 0.5}
   - assert: {state_dump_map_var: {index: 10, value: 1}}
-  - set_pose: {map: hh_d05.blv, x: -4000, y: 4380, z: -768, yaw: 1.570796, pitch: -0.25}
-  - clear_hostiles: {radius: 1500}
-  - advance_runtime: {seconds: 4}
-  - press_interact: {expect: {kind: event_target}}
-  - advance_runtime: {seconds: 0.5}
-  - assert: {state_dump_map_var: {index: 11, value: 1}}
-  - set_pose: {map: hh_d05.blv, x: 7070, y: 5216, z: 0, yaw: 0.0, pitch: -0.25}
-  - clear_hostiles: {radius: 1500}
-  - advance_runtime: {seconds: 4}
-  - press_interact: {expect: {kind: event_target}}
-  - advance_runtime: {seconds: 0.5}
-  - assert: {state_dump_map_var: {index: 12, value: 1}}
   - advance_runtime: {seconds: 8}
   - assert_mechanism: {id: 11, state: open}
   - set_pose: {map: hh_d05.blv, x: 0, y: -1980, z: 0, yaw: 1.570796, pitch: 0}

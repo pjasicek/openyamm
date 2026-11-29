@@ -1,0 +1,12 @@
+derived: hh_lantern_conductor_take
+
+kind: derived
+loop: false
+variants: 1
+ring:
+  hz: 78
+  mix: 0.13
+highpass_hz: 170
+lowpass_hz: 6600
+line: The Conductor is dead. The Grounding Rod will take you down. I would not look
+  at the drop.

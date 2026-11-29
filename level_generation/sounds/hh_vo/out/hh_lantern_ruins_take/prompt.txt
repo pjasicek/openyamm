@@ -1,0 +1,12 @@
+The Warden's core is cold. The hive had grown into it, as it grows into everything of ours. The spire's vault is open.
+
+kind: tts
+loop: false
+variants: 3
+model: eleven_multilingual_v2
+voice_id: SAz9YHcvj6GT2YYXdXww
+voice_settings:
+  stability: 0.85
+  similarity_boost: 0.8
+line: The Warden's core is cold. The hive had grown into it, as it grows into everything
+  of ours. The spire's vault is open.

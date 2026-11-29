@@ -1,0 +1,12 @@
+Something enormous died here. The Kreegan have been adding to it ever since. The second Ward Heart is at the far end.
+
+kind: tts
+loop: false
+variants: 3
+model: eleven_multilingual_v2
+voice_id: SAz9YHcvj6GT2YYXdXww
+voice_settings:
+  stability: 0.85
+  similarity_boost: 0.8
+line: Something enormous died here. The Kreegan have been adding to it ever since.
+  The second Ward Heart is at the far end.

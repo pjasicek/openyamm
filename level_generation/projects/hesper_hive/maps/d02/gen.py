@@ -52,13 +52,15 @@ CROSSING = rect(-384, 1248, 384, 1376)
 
 
 # Fire bowls (decoration lights): between the cages, flanking the jaw gate, in the entry, side rooms and pen.
-BOWLS = [('hall_w1', 'room:hall', [-294, 1536]), ('hall_w2', 'room:hall', [-294, 1920]),
-         ('hall_e0', 'room:hall', [294, 768]), ('hall_e1', 'room:hall', [294, 1536]),
+# Lane BZ (2026-11-28): hall_w1/e1 stood in the third cages' doorways, entry_e before the feed door and
+# quarters before the stash door; moved clear (tests/deco_clearance.py).
+BOWLS = [('hall_w1', 'room:hall', [-254, 1384]), ('hall_w2', 'room:hall', [-294, 1920]),
+         ('hall_e0', 'room:hall', [294, 768]), ('hall_e1', 'room:hall', [254, 1384]),
          ('hall_sw', 'room:hall', [-294, 192]),
          ('hall_se', 'room:hall', [294, 192]),
          ('gate_w', 'room:hall', [-262, 2380]), ('gate_e', 'room:hall', [262, 2380]),
-         ('entry_w', 'room:entry', [-500, -1010]), ('entry_e', 'room:entry', [250, -1010]),
-         ('feed', 'room:feed', [1730, -740]), ('quarters', 'room:quarters', [790, 560]),
+         ('entry_w', 'room:entry', [-500, -1010]), ('entry_e', 'room:entry', [-246, -722]),
+         ('feed', 'room:feed', [1730, -740]), ('quarters', 'room:quarters', [862, 216]),
          ('pen_s', 'room:pen', [330, 2800]), ('pen_n', 'room:pen', [330, 3560]),
          ('walk_w', 'room:walk_w', [-590, 2480]), ('walk_e', 'room:walk_e', [590, 2480])]
 
@@ -357,7 +359,8 @@ def wiring():
          'text': 'The jaw gate grinds open. Three-Jaws comes out.'},
         {'id': 'evt:jaws_dead', 'preset': 'script', 'trigger': 'timer', 'every': 2, 'once': True,
          'condition': {'kills': {'group': 32}},
-         'effects': [{'text': 'Three-Jaws is dead. The kennels are empty.'}],
+         # Lane VO: no text; the Lantern's Empty the Kennels line says it.
+         'effects': [{'lua': '-- the Lantern speaks (Empty the Kennels)'}],
          'notes': 'Empty the Kennels completes by itself (lane W kill hook).'},
         {'id': 'evt:quarters_door', 'preset': 'door', 'source': 'door:quarters', 'title': 'Door'},
         {'id': 'evt:feed_door', 'preset': 'door', 'source': 'door:feed', 'title': 'Door'},

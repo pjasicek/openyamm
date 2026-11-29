@@ -1,0 +1,188 @@
+hh_d01: actor 0 Crucible Mother (10039) at 0 6249 -192, body 57x345: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d01: body 18x108 flying reaches 100% of the floor the party reaches
+hh_d01: body 19x115 flying reaches 100% of the floor the party reaches
+hh_d01: body 21x124 flying reaches 100% of the floor the party reaches
+hh_d01: body 52x186 reaches 89% of the floor the party reaches
+hh_d01: body 55x198 reaches 86% of the floor the party reaches
+hh_d01: body 57x345 reaches 6% of the floor the party reaches
+hh_d01: body 60x234 flying reaches 79% of the floor the party reaches
+hh_d01: 54618 floor points, 31 checks: 1 findings
+hh_d02: actor 9 Kennelmaster Vharg (10019) at 544 2244 288, body 72x281 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d02: body 42x110 reaches 97% of the floor the party reaches
+hh_d02: body 49x127 reaches 94% of the floor the party reaches
+hh_d02: body 52x186 reaches 87% of the floor the party reaches
+hh_d02: body 55x143 reaches 85% of the floor the party reaches
+hh_d02: body 55x198 reaches 84% of the floor the party reaches
+hh_d02: body 60x234 flying reaches 75% of the floor the party reaches
+hh_d02: body 72x281 flying reaches 3% of the floor the party reaches
+hh_d02: body 106x235 reaches 28% of the floor the party reaches
+hh_d02: 45486 floor points, 22 checks: 1 findings
+hh_d04: body 28x140 reaches 100% of the floor the party reaches
+hh_d04: body 30x151 reaches 100% of the floor the party reaches
+hh_d04: body 32x161 reaches 100% of the floor the party reaches
+hh_d04: body 40x45 reaches 99% of the floor the party reaches
+hh_d04: body 50x60 reaches 89% of the floor the party reaches
+hh_d04: body 60x65 reaches 79% of the floor the party reaches
+hh_d04: body 96x540 reaches 0% of the floor the party reaches
+hh_d04: 89330 floor points, 28 checks: 0 findings
+hh_d05: actor 27 The Brood Mother (10089) at 4608 5800 0, body 96x540: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d05: body 28x140 reaches 100% of the floor the party reaches
+hh_d05: body 30x151 reaches 100% of the floor the party reaches
+hh_d05: body 32x161 reaches 100% of the floor the party reaches
+hh_d05: body 34x164 reaches 100% of the floor the party reaches
+hh_d05: body 36x175 reaches 100% of the floor the party reaches
+hh_d05: body 39x189 reaches 99% of the floor the party reaches
+hh_d05: body 50x140 reaches 94% of the floor the party reaches
+hh_d05: body 52x186 reaches 89% of the floor the party reaches
+hh_d05: body 55x198 reaches 88% of the floor the party reaches
+hh_d05: body 60x234 flying reaches 85% of the floor the party reaches
+hh_d05: body 62x175 reaches 86% of the floor the party reaches
+hh_d05: body 64x248 reaches 83% of the floor the party reaches
+hh_d05: body 70x262 reaches 74% of the floor the party reaches
+hh_d05: body 72x201 reaches 78% of the floor the party reaches
+hh_d05: body 96x540 reaches 0% of the floor the party reaches
+hh_d05: 316497 floor points, 148 checks: 1 findings
+hh_d07: spawn 2 HH Kreegan at -4200 200 0, body 60x234 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d07: spawn 3 HH Bile Bloat at -4300 -300 0, body 70x190 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d07: spawn 3 HH Bile Bloat at -4300 -300 0, body 78x213 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d07: spawn 3 HH Bile Bloat at -4300 -300 0, body 88x238 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d07: spawn 6 HH Bile Bloat at -2192 1150 320, body 70x190 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d07: spawn 6 HH Bile Bloat at -2192 1150 320, body 78x213 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d07: spawn 6 HH Bile Bloat at -2192 1150 320, body 88x238 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d07: spawn 14 HH Kreegan at -1800 -400 0, body 60x234 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d07: spawn 15 HH Kreegan at -2700 -100 0, body 60x234 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d07: body 50x140 reaches 92% of the floor the party reaches
+hh_d07: body 52x186 reaches 88% of the floor the party reaches
+hh_d07: body 55x198 reaches 87% of the floor the party reaches
+hh_d07: body 60x232 reaches 15% of the floor the party reaches
+hh_d07: body 60x234 flying reaches 15% of the floor the party reaches
+hh_d07: body 62x175 reaches 17% of the floor the party reaches
+hh_d07: body 70x190 flying reaches 16% of the floor the party reaches
+hh_d07: body 72x201 reaches 16% of the floor the party reaches
+hh_d07: body 78x213 flying reaches 16% of the floor the party reaches
+hh_d07: body 88x238 flying reaches 12% of the floor the party reaches
+hh_d07: body 100x381 reaches 11% of the floor the party reaches
+hh_d07: body 175x475 flying reaches 7% of the floor the party reaches
+hh_d07: 186842 floor points, 57 checks: 9 findings
+hh_d08: actor 1 Bulwark (10192) at 0 -7950 -768, body 200x384: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d08: spawn 10 HH Kreegan II at 2560 -2700 -204, body 64x250 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d08: body 19x115 flying reaches 100% of the floor the party reaches
+hh_d08: body 21x124 flying reaches 100% of the floor the party reaches
+hh_d08: body 22x133 flying reaches 100% of the floor the party reaches
+hh_d08: body 39x189 reaches 99% of the floor the party reaches
+hh_d08: body 42x203 reaches 98% of the floor the party reaches
+hh_d08: body 55x143 reaches 91% of the floor the party reaches
+hh_d08: body 55x198 reaches 91% of the floor the party reaches
+hh_d08: body 58x220 reaches 90% of the floor the party reaches
+hh_d08: body 60x234 flying reaches 89% of the floor the party reaches
+hh_d08: body 62x230 reaches 88% of the floor the party reaches
+hh_d08: body 64x240 reaches 88% of the floor the party reaches
+hh_d08: body 64x250 flying reaches 86% of the floor the party reaches
+hh_d08: body 90x330 reaches 4% of the floor the party reaches
+hh_d08: body 200x384 reaches 0% of the floor the party reaches
+hh_d08: 202843 floor points, 73 checks: 2 findings
+hh_d09: actor 1 Elder Hellwyrm (10222) at -6400 3300 -256, body 220x500 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d09: actor 2 The Cinder Matriarch (10229) at -7360 600 -512, body 350x800 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d09: actor 3 Hellwyrm Drake (10221) at -4300 4750 -256, body 170x380 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d09: actor 4 Hellwyrm Drake (10221) at -2900 3500 -256, body 170x380 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d09: actor 5 Hellwyrm Drake (10221) at -2400 3500 -256, body 170x380 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d09: actor 7 Hellwyrm Drake (10221) at -4250 3950 -288, body 170x380 flying: does not fit where it stands
+hh_d09: spawn 0 HH Hellwyrm at -5600 3200 -256, body 120x240 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d09: spawn 0 HH Hellwyrm at -5600 3200 -256, body 170x380 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d09: spawn 0 HH Hellwyrm at -5600 3200 -256, body 220x500 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d09: spawn 7 HH Hellwyrm at -4300 900 -512, body 120x240 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d09: spawn 7 HH Hellwyrm at -4300 900 -512, body 170x380 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d09: spawn 7 HH Hellwyrm at -4300 900 -512, body 220x500 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d09: spawn 15 HH Hellwyrm at -4256 2300 -366, body 120x240 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d09: spawn 15 HH Hellwyrm at -4256 2300 -366, body 170x380 flying: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d09: spawn 15 HH Hellwyrm at -4256 2300 -366, body 220x500 flying: does not fit where it stands
+hh_d09: body 19x115 flying reaches 100% of the floor the party reaches
+hh_d09: body 21x124 flying reaches 100% of the floor the party reaches
+hh_d09: body 22x133 flying reaches 100% of the floor the party reaches
+hh_d09: body 42x203 reaches 99% of the floor the party reaches
+hh_d09: body 60x210 reaches 60% of the floor the party reaches
+hh_d09: body 62x220 reaches 59% of the floor the party reaches
+hh_d09: body 65x232 reaches 59% of the floor the party reaches
+hh_d09: body 120x240 flying reaches 1% of the floor the party reaches
+hh_d09: body 170x380 flying reaches 0% of the floor the party reaches
+hh_d09: body 220x500 flying reaches 0% of the floor the party reaches
+hh_d09: body 350x800 flying reaches 0% of the floor the party reaches
+hh_d09: 197161 floor points, 63 checks: 15 findings
+hh_d11: body 30x150 reaches 100% of the floor the party reaches
+hh_d11: body 39x189 reaches 99% of the floor the party reaches
+hh_d11: body 55x198 reaches 91% of the floor the party reaches
+hh_d11: body 58x220 reaches 90% of the floor the party reaches
+hh_d11: body 59x154 reaches 91% of the floor the party reaches
+hh_d11: body 60x210 reaches 90% of the floor the party reaches
+hh_d11: body 60x232 reaches 90% of the floor the party reaches
+hh_d11: body 60x234 flying reaches 90% of the floor the party reaches
+hh_d11: body 62x220 reaches 89% of the floor the party reaches
+hh_d11: body 62x230 reaches 89% of the floor the party reaches
+hh_d11: body 64x240 reaches 88% of the floor the party reaches
+hh_d11: body 64x250 flying reaches 88% of the floor the party reaches
+hh_d11: body 65x232 reaches 88% of the floor the party reaches
+hh_d11: body 70x276 reaches 77% of the floor the party reaches
+hh_d11: body 79x175 reaches 81% of the floor the party reaches
+hh_d11: body 88x238 flying reaches 76% of the floor the party reaches
+hh_d11: 192915 floor points, 63 checks: 0 findings
+hh_d12: actor 0 Crown Cerberus (10262) at 524 3942 -768, body 79x175: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d12: actor 1 Crown Cerberus (10262) at 1100 4300 -768, body 79x175: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d12: actor 20 Lord Mraal (10187) at 704 5640 192, body 72x276: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d12: body 55x198 reaches 90% of the floor the party reaches
+hh_d12: body 57x218 reaches 90% of the floor the party reaches
+hh_d12: body 58x220 reaches 89% of the floor the party reaches
+hh_d12: body 59x154 reaches 88% of the floor the party reaches
+hh_d12: body 60x210 reaches 88% of the floor the party reaches
+hh_d12: body 60x232 reaches 87% of the floor the party reaches
+hh_d12: body 60x234 flying reaches 87% of the floor the party reaches
+hh_d12: body 62x230 reaches 86% of the floor the party reaches
+hh_d12: body 62x236 reaches 86% of the floor the party reaches
+hh_d12: body 62x265 reaches 44% of the floor the party reaches
+hh_d12: body 64x240 reaches 86% of the floor the party reaches
+hh_d12: body 64x248 reaches 86% of the floor the party reaches
+hh_d12: body 64x250 flying reaches 86% of the floor the party reaches
+hh_d12: body 64x265 reaches 44% of the floor the party reaches
+hh_d12: body 66x251 reaches 86% of the floor the party reaches
+hh_d12: body 72x276 reaches 35% of the floor the party reaches
+hh_d12: body 79x175 reaches 72% of the floor the party reaches
+hh_d12: 175988 floor points, 73 checks: 3 findings
+hh_d13: actor 37 Bulwark (10192) at 3150 880 -768, body 200x384: cannot reach the party start (a passage on the way is too narrow or too low)
+hh_d13: actor 60 Root Bloat (10312) at 2876 250 -568, body 92x250 flying: does not fit where it stands
+hh_d13: actor 61 Root Bloat (10312) at 2276 250 -568, body 92x250 flying: does not fit where it stands
+hh_d13: actor 62 Root Bloat (10312) at -2276 250 -568, body 92x250 flying: does not fit where it stands
+hh_d13: actor 63 Root Bloat (10312) at -2876 250 -568, body 92x250 flying: does not fit where it stands
+hh_d13: body 30x150 reaches 100% of the floor the party reaches
+hh_d13: body 42x203 reaches 98% of the floor the party reaches
+hh_d13: body 57x218 reaches 91% of the floor the party reaches
+hh_d13: body 58x220 reaches 90% of the floor the party reaches
+hh_d13: body 60x210 reaches 90% of the floor the party reaches
+hh_d13: body 60x234 flying reaches 88% of the floor the party reaches
+hh_d13: body 62x220 reaches 89% of the floor the party reaches
+hh_d13: body 62x230 reaches 87% of the floor the party reaches
+hh_d13: body 62x236 reaches 87% of the floor the party reaches
+hh_d13: body 64x70 reaches 89% of the floor the party reaches
+hh_d13: body 64x240 reaches 86% of the floor the party reaches
+hh_d13: body 64x248 reaches 86% of the floor the party reaches
+hh_d13: body 64x250 flying reaches 87% of the floor the party reaches
+hh_d13: body 65x232 reaches 86% of the floor the party reaches
+hh_d13: body 66x251 reaches 86% of the floor the party reaches
+hh_d13: body 92x250 flying reaches 73% of the floor the party reaches
+hh_d13: body 120x520 reaches 1% of the floor the party reaches
+hh_d13: body 200x384 reaches 0% of the floor the party reaches
+hh_d13: 377140 floor points, 140 checks: 5 findings
+hh_d14: actor 6 Crown Harrower (10172) at 300 -5650 0, body 65x232: does not fit where it stands
+hh_d14: body 30x150 reaches 100% of the floor the party reaches
+hh_d14: body 50x60 reaches 97% of the floor the party reaches
+hh_d14: body 60x65 reaches 92% of the floor the party reaches
+hh_d14: body 60x210 reaches 92% of the floor the party reaches
+hh_d14: body 60x234 flying reaches 92% of the floor the party reaches
+hh_d14: body 62x220 reaches 92% of the floor the party reaches
+hh_d14: body 64x70 reaches 92% of the floor the party reaches
+hh_d14: body 64x240 reaches 92% of the floor the party reaches
+hh_d14: body 64x248 reaches 92% of the floor the party reaches
+hh_d14: body 64x250 flying reaches 92% of the floor the party reaches
+hh_d14: body 65x232 reaches 91% of the floor the party reaches
+hh_d14: body 72x201 reaches 88% of the floor the party reaches
+hh_d14: body 92x250 flying reaches 82% of the floor the party reaches
+hh_d14: 385298 floor points, 114 checks: 1 findings
+11 maps: 38 findings

@@ -1,0 +1,17 @@
+hh_d01: 23 light decorations: fine 22, crowds 1, blocks 0; route bodies ['56x198'], median doorway 224, 1 stairs
+hh_d02: 18 light decorations: fine 17, crowds 0, blocks 1; route bodies ['48x110', '56x198', '112x235'], median doorway 288, 0 stairs
+hh_d03: 0 light decorations: fine 0, crowds 0, blocks 0; route bodies ['40x60', '56x198'], median doorway 160, 0 stairs
+hh_d04: 18 light decorations: fine 18, crowds 0, blocks 0; route bodies ['40x45', '56x60', '64x65'], median doorway 224, 0 stairs
+hh_d05: 116 light decorations: fine 114, crowds 2, blocks 0; route bodies ['40x189', '56x198', '64x248', '72x262'], median doorway 256, 11 stairs
+hh_d06: 15 light decorations: fine 15, crowds 0, blocks 0; route bodies ['40x45', '56x60', '64x65'], median doorway 256, 2 stairs
+hh_d07: 39 light decorations: fine 39, crowds 0, blocks 0; route bodies ['56x198', '64x232', '72x201', '104x381'], median doorway 256, 2 stairs
+hh_d08: ore_4 (hh_hot_scoria) at [880, -1512, 48] in room:ore_hall: crowds: crowds: in front of the doorway ore_hall/ore_store (288 wide)
+hh_d08: ore_5 (hh_hot_scoria) at [1600, -1450, 0] in room:ore_store: crowds: crowds: in front of the doorway ore_hall/ore_store (288 wide)
+hh_d08: 43 light decorations: fine 40, crowds 3, blocks 0; route bodies ['40x189', '48x203', '56x198', '64x240', '96x330'], median doorway 256, 0 stairs
+hh_d09: 19 light decorations: fine 18, crowds 1, blocks 0; route bodies ['48x203', '64x220', '72x232'], median doorway 256, 0 stairs
+hh_d10: 20 light decorations: fine 20, crowds 0, blocks 0; route bodies ['40x60', '56x198', '64x240', '72x300'], median doorway 320, 0 stairs
+hh_d11: 31 light decorations: fine 31, crowds 0, blocks 0; route bodies ['40x189', '56x198', '64x240', '72x276', '80x175'], median doorway 256, 3 stairs
+hh_d12: 55 light decorations: fine 55, crowds 0, blocks 0; route bodies ['56x198', '64x265', '72x276', '80x175'], median doorway 256, 4 stairs
+hh_d13: 46 light decorations: fine 46, crowds 0, blocks 0; route bodies ['48x203', '64x248', '72x251'], median doorway 256, 2 stairs
+hh_d14: 22 light decorations: fine 22, crowds 0, blocks 0; route bodies ['56x60', '64x248', '72x232'], median doorway 320, 4 stairs
+14 maps, 465 light decorations: 2 crowd or block

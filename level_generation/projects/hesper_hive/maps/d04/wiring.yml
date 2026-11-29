@@ -295,7 +295,6 @@ events:
           var:
             map_var: in_pit
           value: 0
-      - text: The Brood Mother is dead. The seal over her hoard sags open.
     notes: Crack the Clutch completes by itself on her death (lane W/K10 kill hook).
   - id: evt:nest_enter
     preset: script

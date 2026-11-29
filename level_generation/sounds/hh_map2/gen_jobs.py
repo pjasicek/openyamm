@@ -35,7 +35,9 @@ def music(name, track, prompt, duration, rms, crossfade=4):
 
 
 def lantern(name, sid, text):
-    jobs.append({'id': name, 'kind': 'tts', 'group': 'Lantern voice', 'prompt': text, 'sound_id': sid, **LANTERN})
+    # Lane VO (2026-11-28): the Lantern's lines are remade in level_generation/sounds/hh_vo (same names and ids); the
+    # calls below stay as the record of the map-2 first takes, whose files remain in out/ and raw/.
+    return
 
 
 # --- Ambience beds (60200-60219) -------------------------------------------------------------------------------------
