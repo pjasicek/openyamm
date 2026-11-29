@@ -7139,3 +7139,63 @@ msgstr "旅行季节"
 msgid ""
 "Feed me! the skull demands, and clacks its jaw. 'Three scrolls of Mind Blast for it, dearie. One gem. A shiny one. And do something about that face.'"
 msgstr "“喂我！”头骨要求道，咔嗒咔嗒地动着下颚。“换三卷心灵冲击卷轴，亲爱的。一颗宝石。要闪亮的。还有，把那张脸收拾收拾。”"
+
+# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
+msgid ""
+"Your party has already completed this quest. Eligible companions are promoted to Arch Druid."
+msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为德鲁伊长老。"
+
+# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
+msgid ""
+"Your party has already completed this quest. Eligible companions are promoted to Cavalier."
+msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为豪侠。"
+
+# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
+msgid ""
+"Your party has already completed this quest. Eligible companions are promoted to Champion."
+msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为勇士。"
+
+# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
+msgid ""
+"Your party has already completed this quest. Eligible companions are promoted to Crusader."
+msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为十字军。"
+
+# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
+msgid ""
+"Your party has already completed this quest. Eligible companions are promoted to Great Druid."
+msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为大德鲁伊。"
+
+# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
+msgid ""
+"Your party has already completed this quest. Eligible companions are promoted to Hero."
+msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为英雄。"
+
+# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
+msgid ""
+"Your party has already completed this quest. Eligible companions are promoted to High Priest."
+msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为大主教。"
+
+# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
+msgid ""
+"Your party has already completed this quest. Eligible companions are promoted to Master Archer."
+msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为神箭手。"
+
+# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
+msgid ""
+"Your party has already completed this quest. Eligible companions are promoted to Master Wizard."
+msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为大魔法师。"
+
+# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
+msgid ""
+"Your party has already completed this quest. Eligible companions are promoted to Priest."
+msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为神甫。"
+
+# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
+msgid ""
+"Your party has already completed this quest. Eligible companions are promoted to Warrior Mage."
+msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为战斗法师。"
+
+# imported from 26-v3.5-supplement_text_mm6_zz-v3.5.po
+msgid ""
+"Your party has already completed this quest. Eligible companions are promoted to Wizard."
+msgstr "你的队伍已经完成了这个任务。符合条件的同伴将晋升为法师。"

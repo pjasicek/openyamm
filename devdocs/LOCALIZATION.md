@@ -632,6 +632,13 @@ Done (2026-11-07 and 08):
   internal MM9 titles). The zh-cn charset is regenerated. Names chosen with no earlier translation, for review: the
   implant sockets, the Archive of the Eaten, Lava Walk, Web of Worlds, and zh-cn's Marla, Rudd, River Pilot and Nystor's
   Mate.
+- The zh-cn translators' Hesper and 3.4-3.6 supplements (2026-11-29, branch `zh121` at `b561d1660d`:
+  `upstream-patch/24-v3.4-supplement`, `26-v3.5-supplement`, `27-hesper-zh`, `28-v3.6-supplement`; copies in the session
+  only): after `update zh-cn`, each file imported with `import po --replace`, oldest first. Hesper is in Chinese
+  (`hesper.po`, 798 of 806; the 8 left empty on purpose), plus 54 engine and Xeen texts of 3.4 (32 of them replacing
+  earlier wording), 12 MM6 texts of 3.5 and the 3.6 supplement (9 engine, 17 Xeen). Not taken by design: debug labels,
+  single letters, credits names, the encrypted easter egg. The charset is regenerated; `check` reports only the two
+  faces that never draw Chinese (combat numbers, language names).
 - Committed: the engine code in `176043355`, the packs (text, fonts, templates of all seven languages) in
   `e1d261a1b`. Not in git: `languages/*/text/mm9.po` and `templates/mm9.pot` (the MM9 world is gitignored and
   they stay with it). The dubbed `audio/` and `videos/` overlays of de, es, fr, pl and ru (about 700 MB from the

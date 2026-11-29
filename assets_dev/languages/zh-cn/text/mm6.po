@@ -507,7 +507,7 @@ msgstr "麻袋"
 msgid "You are not smart enough!"
 msgstr "你的智力还不够！"
 
-# imported from terms.mm6.po
+# imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/mm6/events/maps/6d09.lua:189 assets_dev/worlds/mm6/events/maps/6d09.lua:198 assets_dev/worlds/mm6/events/maps/6d09.lua:200
 #: assets_dev/worlds/mm6/events/maps/6d09.lua:202 assets_dev/worlds/mm6/events/maps/6d09.lua:204 assets_dev/worlds/mm6/events/maps/6d09.lua:206
 #: assets_dev/worlds/mm6/events/maps/6d09.lua:208 assets_dev/worlds/mm6/events/maps/6d09.lua:210 assets_dev/worlds/mm6/events/maps/6d09.lua:212
@@ -526,7 +526,7 @@ msgstr "你的智力还不够！"
 #: assets_dev/worlds/mm6/events/maps/6t4.lua:92 assets_dev/worlds/mm6/events/maps/sewer.lua:107 assets_dev/worlds/mm6/events/maps/sewer.lua:109
 #: assets_dev/worlds/mm6/events/maps/zddb08.lua:745 assets_dev/worlds/mm6/events/maps/zddb08.lua:747
 msgid "Cabinet"
-msgstr "橱柜"
+msgstr "柜子"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm6/events/maps/6d09.lua:240 assets_dev/worlds/mm6/events/maps/6d09.lua:242 assets_dev/worlds/mm6/events/maps/6d09.lua:245
@@ -626,12 +626,12 @@ msgid "You find nothing."
 msgstr "你什么也没找到。"
 
 # imported from packs (base v1.21)
-#: assets_dev/worlds/mm6/events/maps/6d13.lua:191 assets_dev/worlds/mm6/events/maps/6d13.lua:221 assets_dev/worlds/mm6/events/maps/6d13_mmmerge.lua:29
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:191 assets_dev/worlds/mm6/events/maps/6d13.lua:221 assets_dev/worlds/mm6/events/maps/6d13_mmmerge.lua:30
 msgid "Evil Altar"
 msgstr "邪恶祭坛"
 
 # imported from terms.mm6.po
-#: assets_dev/worlds/mm6/events/maps/6d13.lua:206 assets_dev/worlds/mm6/events/maps/6d13_mmmerge.lua:19
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:206 assets_dev/worlds/mm6/events/maps/6d13_mmmerge.lua:20
 msgid "+5 Personality permanent to Druids and Clerics."
 msgstr "德鲁伊与牧师的个性永久 +5。"
 
@@ -1305,7 +1305,7 @@ msgstr ""
 "第四个是从末尾数第八个，阿基巴德真是你的朋友！”"
 
 # imported from terms.mm6.po
-#: assets_dev/worlds/mm6/events/maps/cd1.lua:286 assets_dev/worlds/mm6/events/maps/cd1.lua:295 assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:6
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:286 assets_dev/worlds/mm6/events/maps/cd1.lua:295 assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:8
 msgid "Wrong!"
 msgstr "错了！"
 
@@ -1315,29 +1315,29 @@ msgid "\"Who told you!  Alright, you may pass!\""
 msgstr "“谁告诉你的！好吧，你可以通过了！”"
 
 # imported from packs (base v1.21)
-#: assets_dev/worlds/mm6/events/maps/cd1.lua:300 assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:12
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:300 assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:14
 msgid "Ok!"
 msgstr "好！"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm6/events/maps/cd1.lua:312 assets_dev/worlds/mm6/events/maps/cd1.lua:319 assets_dev/worlds/mm6/events/maps/cd1.lua:323
-#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:24
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:26
 msgid "Restricted area - Keep out."
 msgstr "禁区——禁止入内。"
 
 #: assets_dev/worlds/mm6/events/maps/cd1.lua:313 assets_dev/worlds/mm6/events/maps/cd1.lua:320 assets_dev/worlds/mm6/events/maps/cd1.lua:324
-#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:25
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:27
 msgid "JBARD"
 msgstr ""
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm6/events/maps/cd1.lua:313 assets_dev/worlds/mm6/events/maps/cd1.lua:320 assets_dev/worlds/mm6/events/maps/cd1.lua:324
-#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:25
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:27
 msgid "What's the password?"
 msgstr "密码是什么？"
 
 #: assets_dev/worlds/mm6/events/maps/cd1.lua:313 assets_dev/worlds/mm6/events/maps/cd1.lua:320 assets_dev/worlds/mm6/events/maps/cd1.lua:324
-#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:25
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:27
 msgid "jbard"
 msgstr ""
 

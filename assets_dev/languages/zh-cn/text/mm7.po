@@ -154,7 +154,7 @@ msgstr "喝一口"
 msgid "Leave the Walls of Mist"
 msgstr "离开迷雾之墙"
 
-# imported from terms.mm6.po
+# imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/mm7/events/maps/7d12.lua:160 assets_dev/worlds/mm7/events/maps/7d12.lua:162 assets_dev/worlds/mm7/events/maps/7d12.lua:172
 #: assets_dev/worlds/mm7/events/maps/7d12.lua:174 assets_dev/worlds/mm7/events/maps/7d18.lua:103 assets_dev/worlds/mm7/events/maps/7d18.lua:111
 #: assets_dev/worlds/mm7/events/maps/7d18.lua:113 assets_dev/worlds/mm7/events/maps/7d18.lua:121 assets_dev/worlds/mm7/events/maps/7d19.lua:239
@@ -181,7 +181,7 @@ msgstr "离开迷雾之墙"
 #: assets_dev/worlds/mm7/events/maps/7d37.lua:167 assets_dev/worlds/mm7/events/maps/7d37.lua:169 assets_dev/worlds/mm7/events/maps/7d37.lua:171
 #: assets_dev/worlds/mm7/events/maps/7d37.lua:173 assets_dev/worlds/mm7/events/maps/7d37.lua:175
 msgid "Cabinet"
-msgstr "橱柜"
+msgstr "柜子"
 
 # imported from terms.mm7.po
 #: assets_dev/worlds/mm7/events/maps/7d12.lua:347
