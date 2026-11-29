@@ -68,7 +68,7 @@ quests:
       - "From the Pyre Reliquary behind the Hall of Sins' altar, the Way of the Eaten leads north through the Harvest Antechamber to the Sanctum."
       - "In the Sanctum the Sin-Harvester turns on his dais: 'Four cradles, four captives, four new limbs for me.' The four Ancient cradles round the walls glow cold blue."
       - "Break the cradles (600 hit points each): 'The cradle shatters. Its captive slumps free.' At two thirds and one third of his health he grafts himself, and every cradle still intact then releases Brood."
-      - "Kill him: 'The Archive's iris opens; the side doors unbolt.' The two bolted side doors are now shortcuts to the catacombs and the cloister."
+      - "Kill him: the Archive's iris opens and the side doors unbolt ('The Sin-Harvester is dead, and his borrowed limbs with him. The Archive stands open.'). The two bolted side doors are now shortcuts to the catacombs and the cloister."
       - "Touch the Implant Lectern in the Archive of the Eaten: every member learns Implants. The first time it also gives the Neural Loom, Berserker's Seed, Kreegan Heart and Mana Gland."
     tips:
       - "His first graft blinks him away across the Sanctum; his second makes him faster for the rest of the fight. He never flinches."
@@ -104,7 +104,7 @@ quests:
     steps:
       - "The Grafted Custodian stands on the dais of the Derelict's Command Deck, at the far end of the ship beyond the Junction, with two Corrupted Drones."
       - "Its Light shield is fed by the drones: kill both and the shield breaks and stays down."
-      - "Then kill the Custodian and loot its corpse for its Blaster Rifle: 'Its rifle still holds a charge.'"
+      - "Then kill the Custodian and loot its corpse for its Blaster Rifle: 'The Custodian has stopped. It guarded this ship long after there was a ship worth guarding. Its rifle is yours.'"
     tips:
       - "Against a Light shield, blasters do full damage, weapons half and spells nothing. Take the Blaster from the armoury first (Strip the Derelict)."
       - "The Custodian and its drones are immune to mind, spirit and body magic. The Custodian never flinches."
@@ -118,7 +118,7 @@ quests:
   - quest: q120080
     requires: "First Ward: the High Pyre is immune while Ward Heart I stands."
     steps:
-      - "The High Pyre holds the Hall of Sins' altar at the top of the Twelve Steps, behind the Pyre Gate (light the four pyres first: see First Ward)."
+      - "The High Pyre holds the Hall of Sins' altar at the top of the Twelve Steps, behind the Pyre Gate (light the two pyres first: see First Ward)."
       - "Break Ward Heart I in its rib cage on the altar; until then nothing hurts him."
       - "Kill him: the seal of the Pyre Reliquary parts."
     tips:
@@ -136,7 +136,7 @@ quests:
     requires: "Ground the Storm: the Conductor is immune while Ward Heart III burns."
     steps:
       - "The Conductor stands on his dais at the north end of the Storm Spire's crown. Break Ward Heart III on the coil's tip first (Ground the Storm)."
-      - "Then kill him and his two Crown Lancers. The Converter implant lies in his corpse: 'His halls have gone quiet.'"
+      - "Then kill him and his two Crown Lancers. The Converter implant lies in his corpse: 'The Conductor is dead. The Grounding Rod will take you down. I would not look at the drop.'"
     tips:
       - "He is immune to fire, air and mind magic and casts Sparks; water, earth and weapons work."
       - "Until the Heart breaks, lightning strikes the crown's glowing rings: step off them."

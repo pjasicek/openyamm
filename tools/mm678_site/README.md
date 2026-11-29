@@ -12,7 +12,14 @@ list of hand-kept map points is generated; a quest without a written walkthrough
 tools/heavy.sh 16 python3 tools/mm678_site/build_site.py     # about 5 min the first time: storey plans of the dungeons
 python3 tools/mm678_site/build_site.py --skip-images         # about 30 s for the three books: reuses plans and images
 python3 tools/mm678_site/build_site.py --world mm7 --skip-images   # one book
+python3 tools/mm678_site/capture_monsters.py --world mm7 --jobs 3    # bestiary portraits (isolated game runs)
+python3 tools/mm678_site/capture_monsters.py --world mm7 --fliers --jobs 3   # re-shoot only the fliers
+python3 tools/mm678_site/capture_shots.py --world mm7 --jobs 2       # map arrival views
+python3 tools/mm678_site/build_site.py --world mm7 --skip-images   # picks up the portraits and shots
 ```
+
+A full capture of the three books is about 490 portraits and 190 arrival views (each game run through
+`tools/heavy.sh 6`).
 
 Writes `output/mm6_site`, `output/mm7_site` and `output/mm8_site` (plans cached in `output/<world>_site_work/plans`).
 Open `output/<world>_site/index.html` directly or serve the folder (`python3 -m http.server -d output/mm7_site`).
@@ -55,6 +62,21 @@ The three books are worlds on the MM9 guide's code, like the Xeen guide, not cop
   format, written to `story/BRIEF.md`, read in file-name order; `story/<world>/img/` holds their pictures (copied to
   `img/story/`). The build checks every quest, map, marker type and named point; a map's `focus` is a point name
   substring and `show` its marker types, so renaming a point means checking the entries that focus on it.
+- `capture_monsters.py`: one isolated game boot per bestiary monster in its continent's Arena pit (`zarena`, `7d05`,
+  `d42`: the same pit in each), an AI arena that clears the map and spawns the monster alone, not hostile, holding its
+  post; a one-shot tour from the front, distance and pitch from the larger of its collision size and its 3D model's
+  bounds (all three worlds' `actors.yml`, the book's own first). Fliers spawn at eye height and are shot at fourteen
+  pitches in quick succession; the portrait is the shot whose difference from the empty pit (one background tour per
+  world) lies wholly inside the crop, nearest its middle. A flier the sky colours hide (air and water elementals, wisps)
+  takes the shot nearest the aim a little above its spawn height. Health bars off, the HUD cropped away, the crosshair
+  painted out (the MM9 guide's helpers). Output in `output/<world>_site_monsters/`.
+- `capture_shots.py`: one isolated boot per map, the arrival view with the HUD off: an outdoor map's "Party Start"
+  entity, else the first `evt.MoveToMap` into the map (from an outdoor map first), turned to the longest clear view
+  indoors (every solid face cut at eye height counts as a wall, for the caves), stepped back in a small room; a dark
+  frame is lifted by a gamma curve (the capture as taken stays in `<map>/raw/`). The quest givers stand in houses, so
+  there are no person shots. Maps no script enters (the Arenas, MM6's Control Center, MM7's Strange Temple, MM8's
+  tutorial island) have none. Output in `output/<world>_site_shots/<map>/`; `site_config.yml`
+  `books.<world>.shot_exclude` and `monster_portrait_exclude` drop bad ones.
 - `faq/<world>/faq.yml`: the FAQ page's questions and answers, `[text](#route)` links; `faq/<world>/img/` their
   pictures (copied to `img/faq/`).
 
@@ -110,6 +132,5 @@ Data these books emit that `app.js` does not show yet:
   timers or kills set shows no step.
 - Spawn points place a family's group, not a tier: the bestiary counts a group under each of the family's tiers.
 - Shop stock is summarised (treasure levels, stocked weapon and armour types), not rolled.
-- No monster portraits or in-game shots yet (phase 4).
 - A lever's or button's number is its place in reading order, not a name the game shows.
 - MMMerge's cross-continent routes (a coach or boat to another continent) are left out of a book's schedules.

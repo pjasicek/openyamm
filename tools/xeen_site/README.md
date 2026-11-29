@@ -11,7 +11,7 @@ python3 tools/xeen_site/build_site.py               # about 70 s (plans of 69 in
 python3 tools/xeen_site/build_site.py --skip-images # about 10 s: reuses the map images and output/xeen_site_work/plans
 python3 tools/xeen_site/capture_monsters.py --jobs 2 [--missing]  # optional, about 90 min: bestiary portraits
 python3 tools/xeen_site/capture_shots.py --jobs 2    # optional, about 40 min: arrival views, outdoor quest givers
-tools/xeen_site/deploy.sh                            # publish to https://jasicek.net/openyamm/xeen-guide/
+tools/xeen_site/deploy.sh                            # publish the OpenYAMM Guide (https://jasicek.net/openyamm/guide/#xeen/)
 ```
 
 Open `output/xeen_site/index.html` directly or serve the folder (`python3 -m http.server -d output/xeen_site`).
@@ -68,8 +68,9 @@ were compared before and after (2026-11-21).
 - `capture_shots.py`: one boot per map: the arrival view and the people placed outdoors that give story quests or
   promote (`FAR_NPCS` sets a farther camera for people too big for the close-up: Leafpoint the Elder Tree). XD-20
   forbids saving and gets no shots (an isolated run cannot start there).
-- `deploy.sh`: rsync to the server's `~/xeen-guide-upload`, then `sudo -n rsync` into
-  `/var/www/html/openyamm/xeen-guide/` (beside `mm9-guide/` and `maw-guide/`, which it does not touch).
+- `deploy.sh`: since 2026-11-27 this guide is the Xeen book of the OpenYAMM Guide; it runs `tools/oy_guide/deploy.sh`,
+  which publishes the whole guide with this build to https://jasicek.net/openyamm/guide/. The old
+  https://jasicek.net/openyamm/xeen-guide/ redirects there, keeping its route.
 
 ## Sources
 

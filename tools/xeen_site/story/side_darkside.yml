@@ -82,15 +82,15 @@ quests:
       - "Dyson the puzzlemaster is at Public Storage in the middle of Castleview. Ask him about 'Quest': close the numbered chests from 1 to 9, and the lettered ones so they spell PITCHFORK."
       - "Two rows of nine chests stand in the yard south of his door, the numbered row to the west and the lettered row to the east. Use a chest to work its lid."
       - "Numbered row. The lids, west to east, read 3 7 1 9 5 2 8 4 6. Close them 1, 2, 3 ... 9: that is the 3rd, 6th, 1st, 8th, 5th, 9th, 2nd, 7th and 4th chest from the west. A chest out of turn 'will not shut' and all nine spring open again. The ninth lid drops 'with a satisfying clunk'."
-      - "Lettered row. Using a chest shows its letter ('A letter on the lid reads: ...'). West to east they are F T K P O C R I H. Close them P, I, T, C, H, F, O, R, K: the 4th, 8th, 2nd, 6th, 9th, 1st, 5th, 7th and 3rd from the west. The last lid ends with 'A pitchfork, spelled in chests.'"
+      - "Lettered row. Each chest is named for its letter, and using one reads it out ('A letter on the lid reads: P. The lid drops shut.'). West to east they are F T K P O C R I H. Close them P, I, T, C, H, F, O, R, K: the 4th, 8th, 2nd, 6th, 9th, 1st, 5th, 7th and 3rd from the west. The last lid ends with 'A pitchfork, spelled in chests.'"
       - "Return to Dyson and ask about 'Quest' again. With only one row done he pays nothing."
     tips:
-      - "The lettered row says nothing when a lid shuts in turn, and a wrong letter silently starts the row over. If the finishing line does not come, start again from P."
+      - "A wrong letter will not shut, and all nine lids spring open again: start again from P."
       - "Dyson also teaches Disarm Trap (Master)."
     reward: "2,000 XP for each member, 500 gold and two random items (treasure level 3)."
     points:
       - {map: xeen_d1, name: "A chest with a 1 on its lid"}
-      - {map: xeen_d1, name: "A chest with a letter on its lid"}
+      - {map: xeen_d1, name: "A chest with the letter P on its lid"}
     maps:
       - {map: xeen_d1, focus: "Dyson", caption: "Public Storage is in the middle of town; the two rows of chests are in the yard south of it."}
 
@@ -111,7 +111,7 @@ quests:
     reward: "3,000 XP for each member at Rooka's death. Valio's chest: 300 gold, an item (treasure level 2) and his diploma."
     points:
       - {map: xeen_dd01, name: "Rooka the Rat Queen"}
-      - {map: xeen_dd01, name: "Sluice lever"}
+      - {map: xeen_dd01, name: "Sluice"}
       - {map: xeen_dd01, name: "The chest beside Valio's bed"}
       - {map: xeen_d1, name: "Castleview Sewer"}
     maps:
@@ -237,7 +237,7 @@ quests:
       - "Talk to Princess Sheewana ('Home'). That frees her and gives the quest's experience. She goes home to Sharla's treehouse."
       - "Leave by the trunk door and go back to Sharla: pick 'Quest' and she pays according to the answer you gave."
     tips:
-      - "Optional, east of Shaalth's hall: the Book of Ascension in the Disciples' chapel gives the dial order. Set the West dial to 1, the North dial to 2 and the East dial to 3. Each dial starts at 1, and every 'Turn? Yes' adds one. Then pull the lever and drink the Crystal Water: the whole party becomes Disciples of Bark, and the Disciples' door to a treasure vault opens."
+      - "Optional, east of Shaalth's hall: the Book of Ascension in the Disciples' chapel gives the dial order. Set the West dial to 1, the North dial to 2 and the East dial to 3. Each dial starts at 1, and every Yes to 'Turn?' adds one. Then pull the lever and drink the Crystal Water: the whole party becomes Disciples of Bark, and the Disciples' door to a treasure vault opens."
       - "Don't drink the Dark Water or the Orc Shaman's tea. Both poison you."
       - "Robbery route: kill every sprite in the treehouse village to open the chest in Sharla's tree, which holds 2 Energy Disks. The village is hostile afterwards. Robbers get the chest's 2 disks and nothing from Sharla."
       - "The four fountains in the south-east corner of the temple give +5 to a resistance, once per character."
@@ -269,7 +269,7 @@ quests:
       - "Kramer's Caravans is on the east side of Castleview. Pick 'Quest'. He pays to be rid of the ogres, and adds a bounty if both their forts burn."
       - "Walk off Castleview Vale's east edge to Sprite Forest. Ogre Pass is in the north-east, with Graalg's west and east forts. Graalg stands between them and talks while you are at peace."
       - "Peace route: talk to Graalg and pick 'Bow low, slave!'. It makes him laugh and calls you friends. 'Gifts' does the same but costs 1,000 gold. Then pick 'Energy disks': he gives you two and lets the caravans pass. Do not pick 'Pharaoh's oath', which starts a fight at once."
-      - "War route: enter each fort through its gate. In the west fort, go through the blockhouse's double door to the fire pit at the north end of the hall. In the east fort, the pit is at the south end. At each pit the game asks 'You've found an Ogre fort, but the Ogres are out hunting. Burn?'. Answer Yes."
+      - "War route: enter each fort through its gate. In the west fort, go through the blockhouse's double door to the fire pit at the north end of the hall. In the east fort, the pit is at the south end. At each pit the game asks 'You've found an Ogre fort, but the Ogres are out hunting. Burn?'. Choose Yes."
       - "On the war route, also open Graalg's strongbox in the east fort. It holds 2 Energy Disks, but only if you have not made peace."
       - "Go back to Kramer and pick 'Quest'. If both forts burned, he also offers 'Promotion'. Pick it for the bounty and the promotion."
     tips:
@@ -343,7 +343,7 @@ quests:
       - "Click the guild gate a few steps away and choose OK in the entrance window. This takes you into the Wizard Quarter, a court with iron golems."
       - "Xenoc: go through the Mirage Guild's double doors west of the court, through the foyer and the hall of illusions, and up the Mirage stair to the gallery. At the gallery's west end, click the mirror: 'In the mirror, the blank wall behind you has a door in it.' Walk east through that blank wall into the Hall of Mirages and kill Xenoc (level 60)."
       - "Draw the bolt on the wall beside the bridge door, north-east of Xenoc's hall. The door opens. Cross the covered bridge east to the scrying room, on the upper floor of the Sorceress HQ's side."
-      - "A ward of light seals Morgana's door and draws on two lamps, one above and one below. Snuff the lamp in the scrying room ('Snuff it? Yes'). Then go down the HQ stair, through the Robing room door, and snuff the second lamp. 'The ward flickers and goes out.'"
+      - "A ward of light seals Morgana's door and draws on two lamps, one above and one below. Click the lamp in the scrying room and it goes out: 'You snuff the lamp. The ward thins, but holds.' Then go down the HQ stair, through the Robing room door, and click the second lamp: 'You snuff the lamp. The ward flickers and goes out.'"
       - "Go back up the stair into Morgana's sanctum in the north-east and kill Morgana (level 60) and her Grand Sorceresses."
       - "Leave by the guild gate, south of the court, and pick 'Quest' at Astra's."
     tips:

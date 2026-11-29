@@ -179,7 +179,7 @@ quests:
     steps:
       - "Nightshadow is in the east of Lifeforce Lagoon. Read the signboard by Count Draco's coffin on the square: 'If the dials are properly set, the count will definitely be upset. Open his coffin and bid him farewell; only then can you use the magic of the well.'"
       - "The sign at the dial walk, just north of the coffin, reads 'The Count wakes at nine and sleeps at nine.' The plinths hint at the same number ('A stitch in time', 'Lives of a cat'). All three sundials must show 9."
-      - "Click a sundial and answer Yes to 'Turn?' to move it on one hour. The west dial starts at 3 (turn it 6 times), the middle one at 6 (3 times) and the east one at 12 (9 times). Each turn shows the new hour."
+      - "Each click on a sundial moves it on one hour: 'You turn the sundial. It is set to 4.' The west dial starts at 3 (click it 6 times), the middle one at 6 (3 times) and the east one at 12 (9 times)."
       - "Click the coffin. With the dials right, the lid slides aside onto a stair; while a dial is wrong, the lid will not budge. Click the coffin again to go down into the Nightshadow Crypt."
       - "In the crypt, fight past the niches with their gnome vampires and the ossuary to the chapel, then take its stair down into the west catacomb. Follow Draco's gallery east to the vault stair."
       - "The iron door at the foot of the stair swings inward when you click it, and stays open. Count Draco and his household wait in the vault beyond. When Draco crumbles to dust, the quest is done."
@@ -550,9 +550,9 @@ quests:
       - "Go up the north river to the hills in the far north-west corner of the map, past the boulders that block the river. Click the cave mouth to enter the Ogre Lair."
       - "The log gate ahead is barred from the inside. Climb the midden crack in the west wall of the mouth instead, up through the bone den, and down the terrace steps east into the feast cave."
       - "Optional: go back south to the gate yard, lift the gate bar and open the log gate. That gives you a short way out."
-      - "Take the quarry ramp north of the feast cave up to the quarry, then the boulder chute east (it is trapped) down to the throwing ledge. Kill the Ogre Chieftain and his throwers there. His body holds the larder key."
+      - "Take the quarry ramp north of the feast cave up to the quarry, then the boulder chute east (it is trapped) down to the throwing ledge. Kill the Ogre Chieftain and his throwers there. His body holds the larder key. His death breaks the band: Captain Nystor will pay from here on."
       - "Optional: click the boulder rack on the ledge to tip the ogres' boulders into the river."
-      - "Go back to the Chieftain's seat at the west end of the feast cave, click it and answer 'Yes'. You break the lair. While the Chieftain lives the seat only tells you where he is."
+      - "Optional: go back to the Chieftain's seat at the west end of the feast cave and click it to break the lair (2,000 experience). While the Chieftain lives the seat only tells you where he is."
       - "Leave by the mouth and report to Nystor: 'Quest'."
     tips:
       - "The larder door beside the Chieftain's seat opens with his key. The lair's four chests hold 1,250 gold and items in all."
@@ -748,7 +748,7 @@ quests:
       - "Take the ramp in the north wall up to floor 2. Click the nest of black rock in the middle of the floor and lift out one egg. One is enough."
       - "On floor 2, the last climber's bones in the west dead end hold a note ('The eye of the Dragon holds the Elder Staff.') and a potion (+2 Endurance for the member who drinks it, once per character). The hatchery's bones in the east hold a note about the crystal balls."
       - "Go back down to Alister and ask about 'Quest'. He pays, drinks the egg and turns into a lizard."
-      - "Take the ramp in the east wall to floor 3. Read the Tome of Great Experience in the tome room in the north-west corner with each member. Then open the roof stair's door, climb to the hatch and answer Yes to 'Climb up through the hatch?'."
+      - "Take the ramp in the east wall to floor 3. Read the Tome of Great Experience in the tome room in the north-west corner with each member. Then open the roof stair's door, climb to the hatch and click it: you climb out onto the Dragon Clouds."
       - "On the Dragon Clouds, at the tower's foot in the north-east: read the four Ancient Books of the Dragon (their runes are IN, FI, NI, TY), then click the Eye of the Dragon in the dragon-head rock. To 'What is the secret of the Dragon?' answer INFINITY. The Eye gives you the Elder Staff."
     tips:
       - "A wrong answer to the Eye ('Die fools!') costs everyone about 70 hit points. You can answer again."
@@ -780,7 +780,7 @@ quests:
       - "With all twelve words lit, click the gate at the hall's north end. It pays the puzzle's reward and opens the way down to Sandro's halls."
       - "Open the ballroom's double doors and go through the west game room to the Shrines of Minor and Lesser Evil. Destroy both (Yes to 'Destroy?'). The Throne of the Dead in the middle hall holds Sandro's note. Destroy the Shrine of Great Evil in the east room."
       - "Take the bone stair north of the throne hall down to the gong hall. Ring all four gongs, then pull the lever. The iron shutter to the machine hall rises."
-      - "Optional: in the control room, beyond the machine hall to the west, type COMPUTER at the main terminal. Then click the Lord Xeen Machine in the machine hall and answer Yes to 'Lord Xeen Machine. Destroy?'."
+      - "Optional: in the control room, beyond the machine hall to the west, type COMPUTER at the main terminal. Then click the Lord Xeen Machine in the machine hall: a click destroys it."
     tips:
       - "Do not open the gong hall's chest before pulling the lever: it silences the gongs, and you have to ring all four again. Loot it afterwards."
       - "The Shrine of Ultimate Evil, in the east room beside the Great one, gives nothing. Destroying it costs everyone 70 Fire damage and throws you out onto Mount Firestone. The dungeon stays as it was, so leave it until last or leave it alone."

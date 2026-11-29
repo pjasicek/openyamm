@@ -48,7 +48,7 @@ chapters:
             steps:
               - "Walk off the Desert of Doom's west edge along the road (7 days) into the Forbidden Zone. The pod is a curved metal hull in the lava a little east and south of the map's centre. Click its hatch: the entrance window opens ('A strange craft of curved metal standing in cooled lava. Its hatch is open, as if it had been waiting.'); choose OK."
               - "From the airlock in the west, open the inner door onto the main deck (Floating Eyes and Terrible Eyes). Up the couch row to the north, the bridge's blast door says 'No power.'"
-              - "Go south down the stern slope to the engine room, where Lesser Fire Elementals guard the Main Power Console. Click the console and answer Yes to 'Activate?'. The lights come on and the bridge door unseals."
+              - "Go south down the stern slope to the engine room, where Lesser Fire Elementals guard the Main Power Console. Click the console and choose Yes when it asks 'Activate?'. The lights come on and the bridge door unseals."
               - "Go back north through the open blast door to the bridge. The two log computers on the west side and the five-page log on the east side tell Corak's story (optional reading)."
               - "Read the stasis console beside the field. It spells out the phrase: 'TO BOLDLY GO WHERE NO MAN HAS GONE BEFORE'. Click the stasis field round the alcove at the bridge's north end and type where no man has gone before."
               - "The field drops and Corak wakes. He must hide from Sheltem's senses and asks you for a Soul Box (journal and autonote). His 'Sheltem' topic explains that Xeen is drifting out of its orbit. Leave by the airlock: 'Do you wish to leave?', OK."
@@ -139,7 +139,7 @@ chapters:
               - "Go up through the Hall of Order's north blast doors and the stair hall to floor 2's south walk. The dial hall has a sundial in each corner bay. Each dial asks 'The sundial reads N. Turn?', and each Yes moves it on one hour. All four must read nine, Alamar's birth number. Earth Time (south-east) starts at 12: turn it 9 times. Air Time (north-east) starts at 6: 3 times. Fire Time (north-west) starts at 3: 6 times. Water Time (south-west) starts at 7: 2 times. At nine the status line says 'The dial clicks home at nine.' and a bridge slab rises."
               - "From the dial hall's west lip, walk east over the four slabs to the island in the middle. Click the gate and type Sheltem ('Access approved!'). Any other name gets 'Wrong!' and you can try again. Ride the lift beyond it up to the deck."
               - "The deck is laid with hatched plates that drop you to the chasm floor. Walk due west along the deck's middle line, which has no plates, to the Hall of Vengeance ('Come to ME!'). Go south through the antechamber to Command Central."
-              - "Step onto the dais plate before the throne and answer Yes to 'Open the Soul Box?'. Corak steps out to face Sheltem, the castle self-destructs, and you run with the Cube of Power. You come out at the castle gate (journal). Darkside's sun is whole again."
+              - "Step onto the dais plate before the throne and choose Yes when it asks 'Open the Soul Box?'. Corak steps out to face Sheltem, the castle self-destructs, and you run with the Cube of Power. You come out at the castle gate (journal). Darkside's sun is whole again."
             tips:
               - "If you fall through a plate: follow the cut south from the chasm floor to the sump. Pull its lever to open the door to the stair hall (the bones beside it hold 1,500 gold). Climb to the south walk, cross the slabs again, and press the lift's button: once to call it down, once to ride up."
               - "On entering, the journal notes the gate's rule."
@@ -188,16 +188,16 @@ chapters:
           - quest: m35
             requires: "The Lord Xeen cupie doll (Slick's Carnival) and the Xeen Slayer Sword."
             steps:
-              - "Castle Xeen, floor 1 ('the guard machines are already making more guards'). Four generators feed the field that bars the crown stair. Click a generator and type Yes to 'Destroy?' (blows and spells also break it). Demons, Devils, Screamers and Xeen's Guards fill the castle."
+              - "Castle Xeen, floor 1 ('the guard machines are already making more guards'). Four generators feed the field that bars the crown stair. A click on a generator destroys it (blows and spells also break it). Demons, Devils, Screamers and Xeen's Guards fill the castle."
               - "Go north through the great hall, then west through the west ward to the cold vault in the north-west: the Water Generator. Cross the stair hall east to the gravel vault in the north-east: the Earth Generator."
               - "From the east ward take the east gallery south to the south-east tower. Climb it to the top: the Air Generator. Go along the upper gallery west to the barrier hall in the middle. With three generators down the field still stands ('Four pylons feed it'), and each pylon's sign names its generator's room."
               - "Continue west along the upper gallery to the top of the south-west tower: the Fire Generator. The last pylon dies and the field across the crown stair collapses."
               - "Climb the crown stair, which leads south out of the barrier hall. In the aviary to the west at its top, kill Xeen's Pet (level 75, about 2,400 HP)."
               - "Before the throne doors, put the Xeen Slayer Sword in the main hand of your best melee fighter. Only melee blows with it hurt Lord Xeen. Other weapons, missiles and spells do nothing (the status line says 'Lord Xeen laughs. Only the Slayer Sword can touch him.'). Go north through the crown's hall to the throne doors. Lord Xeen sees you and comes down from his throne (level 85, 2,200 HP). Kill him with the sword. His treasury opens."
-              - "The Sixth Mirror behind the throne is sealed by his magic. Click the throne and answer Yes to 'Take it?': you take the Scepter of Temporal Distortion. The mirror shatters, and you stand on X9's causeway with the castle gone."
+              - "The Sixth Mirror behind the throne is sealed by his magic. Click the throne and choose Yes to its 'Take it?': you take the Scepter of Temporal Distortion. The mirror shatters, and you stand on X9's causeway with the castle gone."
               - "Walk off the castle cloud's west rim. You fall to Darzog's island in Lake Darzog (X2), and Medin's boat takes you ashore. Go to Castle Burlock and tell King Burlock in the throne room: his second 'Quest' topic (the first is the Sixth Mirror's). Afterwards his 'Lord Xeen' topic gives his after-word. He thanks you and sends you to find his brother on the other side."
             tips:
-              - "The two Guard Making Machines in the guard foundry, in the castle's north part below the throne room, keep stamping out Xeen's Guards. Click one and type Yes to destroy it. Destroying both opens the guard bays. This is optional."
+              - "The two Guard Making Machines in the guard foundry, in the castle's north part below the throne room, keep stamping out Xeen's Guards. A click destroys one. Destroying both opens the guard bays. This is optional."
               - "Lord Xeen's double has left the King's side. Reporting to the King gives no reward but closes the journal line."
             reward: "35,000 experience to each character, Xeen's Scepter and the award 'Defeated Lord Xeen'."
             maps:

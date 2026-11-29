@@ -10,14 +10,14 @@ pages:
     sections:
       - h: The Web of Worlds
         body:
-          - "Finish the main story of Enroth, Antagarich or Jadame. The next Town Portal you cast opens with a new tab, the Web of Worlds: \"Gate network online. An active thread leads to Hesper.\" The tab is a star chart of the worlds the Ancients' gates join: Enroth (Enroth, Antagarich and Jadame), Xeen, Chedian and Hesper."
+          - "Finish the main story of Enroth, Antagarich or Jadame. The next Town Portal you cast opens with a new tab, the Web of Worlds: \"Gate network online, what is left of it. One thread still holds. It leads to Hesper.\" The tab is a star chart of the worlds the Ancients' gates join: Enroth (Enroth, Antagarich and Jadame), Xeen, Chedian and Hesper."
           - "Pick Hesper on the chart. Its card lists the planet's state (regions purged, dungeons cleared, Directives done) and its lit gate beacons; the first lit beacon is chosen for you. Travel lands the party at that beacon. Town Portal's usual cost and skill rules apply."
-          - "The first landing is always on the Gate Mesa, the stone ring in the south-west corner of [Kreegfall](#map-hh_kreegfall). Three more beacons light up as you go (table below)."
+          - "The first landing is always on the Gate Mesa, before the Ancient Gate's ring of bone in the south-west corner of [Kreegfall](#map-hh_kreegfall). Three more beacons light up as you go (table below)."
       - h: Beacons
         table: beacons
       - h: The Lantern
         body:
-          - "On the first landing an Ancient construct, the Lantern, joins the party as a follower. It says each Directive's line as you complete it, and its topics answer on any Hesper map: Directives (the open ones, each with a hint where to go), Planet status (each region's purge and its pods), Implants (how your grafts grow), The Crown (the wards, Hornholt and the Descent) and Signal (a second, fainter world further out on the web)."
+          - "On the first landing an Ancient construct, the Lantern, joins the party as a follower. It speaks aloud: a line as you complete each Directive or kill a named boss, a word on your first visit to each dungeon, and a greeting when you come back to Hesper. Its topics answer on any Hesper map: Directives (the open ones, each with a hint where to go), Planet status (each region's purge and its pods), Implants (how your grafts grow), The Crown (the wards, Hornholt and the Descent) and Signal (a second, fainter world further out on the web)."
           - "A Directive completes the moment its condition is met, wherever you are; its experience goes to every member and its items into your packs at once. Nobody else on Hesper gives quests: there are no towns, shops, temples or teachers. Bring potions, scrolls and a healer."
       - h: What level to arrive at
         body:

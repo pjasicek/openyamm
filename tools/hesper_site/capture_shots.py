@@ -47,6 +47,10 @@ ENTRANCE_SKIP = {"hh_kreegfall": {"d07"}, "hh_vharakesh": {"d13", "d14"}}
 # monsters in view stay.
 HIDE_ACTORS = {"hh_d04", "hh_d11", "hh_d13"}
 EYE_LIFT = 120.0       # outdoors the tour stands at the given z: a little above the arrival keeps the eye clear
+# Landmarks behind the arrival view (the Ancient Gate stands west of the Gate Mesa's arrival, which faces east): the
+# camera steps AHEAD units forward from the arrival and turns round. The file is named by the landmark's point id in
+# output/hesper_site/data/guide.js, so the guide shows it on that point.
+LANDMARK_BEHIND = {"hh_kreegfall": {"The Ancient Gate": 500.0}}
 
 
 def _load(name: str, path: Path):
@@ -92,7 +96,24 @@ def shots_for(map_id: str, file_name: str, landmarks: bool) -> list[tuple[str, l
             facing = entry.get("facing", 0) / YAW_UNITS * 2 * math.pi
             camera = [x + math.cos(facing) * back, y + math.sin(facing) * back, z + EYE_LIFT]
             shots.append((f"entrance-{dungeon}", camera, (facing + math.pi) % (2 * math.pi), -0.12))
+    if landmarks:
+        for landmark, ahead in LANDMARK_BEHIND.get(map_id, {}).items():
+            point = landmark_point(map_id, landmark)
+            if point:
+                camera = [position[0] + math.cos(yaw) * ahead, position[1] + math.sin(yaw) * ahead, position[2]]
+                shots.append((point, camera, (yaw + math.pi) % (2 * math.pi), 0.06))
     return shots
+
+
+def landmark_point(map_id: str, name: str) -> str | None:
+    """The point id the built guide gives a landmark of the map (None before the first build)."""
+    if not monsters.GUIDE_JS.exists():
+        return None
+    text = monsters.GUIDE_JS.read_text()
+    for map_data in json.loads(text[text.index("{"):text.rindex("}") + 1])["maps"]:
+        if map_data["id"] == map_id:
+            return next((p["id"] for p in map_data["pois"] if p.get("n") == name), None)
+    return None
 
 
 def capture(map_id: str, landmarks: bool) -> tuple[str, str]:

@@ -12,7 +12,9 @@ python3 tools/maw_site/build_site.py                 # writes output/maw_site
 ```
 
 Open `output/maw_site/index.html` directly or serve the folder (`python3 -m http.server -d output/maw_site`).
-Public copy: https://jasicek.net/openyamm/maw-guide/, updated with `tools/maw_site/deploy.sh`.
+Public copy: the MAW book of the OpenYAMM Guide, https://jasicek.net/openyamm/guide/#maw/ (since 2026-11-27; the old
+https://jasicek.net/openyamm/maw-guide/ redirects there, keeping its route), published by `tools/maw_site/deploy.sh`
+(`tools/oy_guide/deploy.sh`).
 
 ## Layout
 
@@ -27,7 +29,7 @@ Public copy: https://jasicek.net/openyamm/maw-guide/, updated with `tools/maw_si
 | `promotions.yml` | Hand-kept: each line's promotion quests on Enroth, Antagarich and Jadame (giver, house, map, task, path, whether MAW counts it). Chedian's and Xeen's come from their guides' data. |
 | `content/*.html` | Hand-kept prose sections, one fragment per section (see below); `content/img/` holds their screenshots and the class icons. `content/RECAPTURE.md` lists screenshots that are stale or missing. |
 | `web/` | `page.html`, `style.css`, `app.js` (no libraries). Hash routes: `#start`, `#locations`, `#continent-<id>`, `#map-<map>`, `#map-<map>-<poi>`, `#teachers`, `#classes`, `#class-<id>`, `#promotions`, `#progression`, `#crafting`, `#tips`, `#combat`, `#loot`, `#spells`, `#deviations`; `#<section>/<heading id>` jumps within a prose section. `app.js` is also the MAW book of the OpenYAMM Guide (`OYGuideApps.maw`, see `tools/oy_guide/README.md`); its components' styles are repeated there, scoped to the book, in `tools/oy_guide/web/shell.css`. |
-| `deploy.sh` | Publishes `output/maw_site` to the server, like the MM9 guide's. |
+| `deploy.sh` | Publishes the whole OpenYAMM Guide with this build (`tools/oy_guide/deploy.sh`). |
 
 ## Map data
 

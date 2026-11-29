@@ -69,7 +69,7 @@ chapters:
             steps:
               - "Ebenezer's Tent stands in the camp at the Newcastle site, with the Camp Shrine just east of it and the stair into the ruined keep to the north. Enter the tent and choose Ebenezer."
               - "Ask 'Newcastle': he offers the land, rubble and wood golems included, for twelve thousand gold."
-              - "With 12,000 gold in your purse, ask 'Quest' (buying the deed). You get the Deed to Newcastle. Ask 'Newcastle' again: he sends you to Emerson, the King's engineer at Castle Burlock."
+              - "With 12,000 gold in your purse, ask 'Buy the deed (12,000 gold)'. You get the Deed to Newcastle. Ask 'Newcastle' again: he sends you to Emerson, the King's engineer at Castle Burlock."
               - "This is stage 0 of Newcastle: you own a ruin. Emerson builds walls (stage 1), a keep (stage 2) and later a dungeon (stage 3, Act IV) for 5 King's Megacredits each."
             tips:
               - "Twelve thousand gold is a lot at this point. To raise it, do Rivercity's side quests first: Captain Nystor's Ogre Boulders (1,500 gold), Danulf's Faery Wand (1,500), Medin's Lake Beasts (2,000) and the Robbers' Den, which leaves it 13,700-16,600 gold before the deed. Gold kept in Rivercity's bank must be withdrawn first: Ebenezer takes only what you carry."

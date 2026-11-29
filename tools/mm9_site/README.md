@@ -22,8 +22,9 @@ exposes `OYGuideApps.world(data, env)`, which the guide's shell mounts per book;
 `here()`/`goTo()`/`replaceHash()`, never `location.hash` directly.
 
 Open `output/mm9_site/index.html` directly or serve the folder (`python3 -m http.server -d output/mm9_site`).
-Public copy: https://jasicek.net/openyamm/mm9-guide/, updated with `tools/mm9_site/deploy.sh` (rsync to the server, then
-sudo into `/var/www/html/openyamm/mm9-guide/`, beside the MAW guide).
+Public copy: the MM9 book of the OpenYAMM Guide, https://jasicek.net/openyamm/guide/#mm9/ (since 2026-11-27; the old
+https://jasicek.net/openyamm/mm9-guide/ redirects there, keeping its route). `tools/mm9_site/deploy.sh` publishes the
+whole guide with this build (`tools/oy_guide/deploy.sh`).
 
 ## Files
 

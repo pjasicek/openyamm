@@ -74,7 +74,7 @@ chapters:
             reward: "4,000 XP and 1,500 gold from Nadia."
             points:
               - {map: xeen_d1, name: "Nadia"}
-              - {map: xeen_dd01, name: "Sluice lever"}
+              - {map: xeen_dd01, name: "Sluice"}
               - {map: xeen_dd01, name: "Heap of shiny things"}
             maps:
               - map: xeen_dd01

@@ -197,7 +197,7 @@ def house_table() -> dict[int, dict]:
 LUA_START = re.compile(r'^RegisterEvent\((\d+),\s*(?:"((?:[^"\\]|\\.)*)"|nil)', re.M)
 TAG_RE = re.compile(r"^-- evt:(\S+)\s*$")
 MOVE_RE = re.compile(r'evt\.MoveToMap\(([^"]*?)"([^"]+\.(?:blv|odm))"', re.I)
-TEXT_RE = re.compile(r'evt\.(?:StatusText|SimpleMessage|SetMessage)\("((?:[^"\\]|\\.)*)"')
+TEXT_RE = re.compile(r'evt\.(?:StatusText|SimpleMessage|SetMessage)\((?:tr\()?"((?:[^"\\]|\\.)*)"')  # tr(): D-159's dials
 HOOK_RE = re.compile(r'XeenQuests\.hook\("([^"]+)"\)')
 
 

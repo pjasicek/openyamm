@@ -72,6 +72,8 @@ books:
     stages_of:
       1140: [1515, 1516, 1517, 1518, 1519, 1520, 1521, 1522, 1523]
     skip_quests: []
+    # capture_shots.py arrival views that show nothing of the map (a cave side or flat wall close up, a void, open sky)
+    shot_exclude: [oracle-arrival]
     # Who or what starts a quest that no placed person gives, and the conditions of routes and lessons, in words.
     giver_text:
       1105: "Sulman's letter, in the party's pack from the start"
@@ -142,6 +144,9 @@ books:
       - {id: 6, name: "VI: The Dark Path", quests: [663, 634, 635, 636, 637, 639, 640, 643]}
     stages_of: {}
     skip_quests: [757]
+    # capture_shots.py arrival views that show nothing of the map (a cave side or flat wall close up, a void, open sky)
+    shot_exclude: [7d06-arrival, 7d21-arrival, 7d22-arrival, 7d35-arrival, mdt09-arrival, mdt14-arrival,
+                   7out15-arrival]
     paths: {707: Light, 699: Dark}  # side quests only one path offers (the quest's `path`)
     giver_text:
       513: "Lord Markham's contest on Emerald Island: in the journal from the start"
@@ -210,6 +215,9 @@ books:
     stages_of:
       70: [72]
     skip_quests: []
+    # capture_shots.py arrival views that show nothing of the map (a cave side or flat wall close up, a void, open sky)
+    shot_exclude: [d08-arrival, d15-arrival, d23-arrival, d24-arrival, d34-arrival, d36-arrival, d39-arrival,
+                   d41-arrival, d47-arrival, eleme-arrival, pbp-arrival]
     giver_text:
       85: In the journal from the start
     gate_text:

@@ -5,13 +5,13 @@
 chapters:
 - id: 1
   title: "I: Landfall"
-  intro: "Town Portal's Web of Worlds lands the party on the Gate Mesa, the Ancient ring in Kreegfall's south-west corner. The Lantern joins you there and every Directive appears in the journal at once; the first one is to clear the mesa."
+  intro: "Town Portal's Web of Worlds lands the party on the Gate Mesa in Kreegfall's south-west corner, before the Ancient Gate. The Lantern joins you there and every Directive appears in the journal at once; the first one is to clear the mesa."
   sections:
   - title: "The Gate Mesa"
     quests:
     - quest: q120001
       steps:
-      - "Finish the main story of Enroth, Antagarich or Jadame, then cast Town Portal: it opens on a new Web of Worlds tab. Pick Hesper on the star chart and travel. The party lands on the Gate Mesa, the pale stone ring in the south-west corner of Kreegfall."
+      - "Finish the main story of Enroth, Antagarich or Jadame, then cast Town Portal: it opens on a new Web of Worlds tab. Pick Hesper on the star chart and travel. The party lands on the Gate Mesa in the south-west corner of Kreegfall, before the Ancient Gate: a tall ring of ivory bone round a crackling blue vortex."
       - "The Lantern, an Ancient construct, joins the party as a follower and speaks. Every Directive is now in the journal; talk to the Lantern any time for its topics (Directives lists each open one with a hint where to go)."
       - "Kill every Kreegan on the mesa. Beachhead completes the moment the last one dies, wherever it fell."
       - "Before you leave the mesa: the Ancient relay just north of it gives the active character +5 to their lowest stat, once, while the Lantern is in the party, and the Ember Font north-east of the mesa heals the party once a day."
@@ -64,9 +64,10 @@ chapters:
       - "The Imp Crucible's door is the crucible chimney inside Ashgate (Enter the Imp Crucible). Raze the camp first or fight past it."
       - "Go down the Slag Ramp through the Nest Warren, where Cinderlings nest in the wall niches, and cross the Span, the narrow bridge over the lava, into the Crucible."
       - "Once you are in the Crucible, each of its three imp vents spits out a Cinderling every 14 seconds while the Crucible Mother lives. Break the vents first (400 hit points each): 'The vent caves in and its fire dies.'"
-      - "Kill the Crucible Mother. Douse the Crucible completes, and four Crucible Embers lie in her corpse: loot them. The chitin seal of her Brood Hoard opens ('The seal on the hoard softens')."
+      - "Kill the Crucible Mother. Douse the Crucible completes, and four Crucible Embers lie in her corpse: loot them. The chitin seal of her Brood Hoard opens. The Lantern: 'The Crucible Mother is dead. Four of her embers survived, which is more than she did. Her hoard is open.'"
       tips:
       - "The Crucible Mother detonates: she glows and charges for about three seconds, then explodes for twice her melee hit over a wide circle round her, every 20 seconds. Step well back while she glows."
+      - "Cinderlings fly: they cross the lava and the Span freely and come at you from above."
       - "A Crucible Ember adds 15 to all seven permanent stats of one character: pick it up and right-click it over a character's portrait."
       reward: "100,000 experience to each member; 4 Crucible Embers."
       maps:
@@ -116,7 +117,7 @@ chapters:
       steps:
       - "Take the road east from Ashgate to the Derelict on the Rift's lip (Enter the Derelict)."
       - "Walk the Spine Corridor north to the Junction. The Burst Armoury is off the Junction to the west."
-      - "Step into the armoury: 'Most racks are empty, but one blaster is still whole.' Strip the Derelict completes and a Blaster goes into your packs."
+      - "Step into the armoury. Strip the Derelict completes and a Blaster goes into your packs: 'An Ancient armoury, mostly empty. One blaster is whole, and its cell still holds. Do point it away from me.'"
       - "The Command Deck beyond the Junction holds the Grafted Custodian, an optional boss (see The Grafted Custodian under Optional and bosses)."
       tips:
       - "Give the Blaster to someone with the Blaster skill: it is the best weapon against the Custodian's shield and the Derelict's machines, which are immune to mind, spirit and body magic."
@@ -158,19 +159,20 @@ chapters:
         caption: "The twelve spawning pods across Kreegfall."
 - id: 3
   title: "III: The Hall of Sins"
-  intro: "The Hall of Sins, the temple under the red beam north of Ashgate, is Kreegfall's great dungeon: four pyre chapels, Ward Heart I at the altar, the Sin-Harvester at its north end and the Archive of the Eaten behind him, where the party learns the Implants skill. Plan for well over an hour."
+  intro: "The Hall of Sins, the temple under the red beam north of Ashgate, is Kreegfall's great dungeon: four sin chapels, two of whose pyres open the altar, Ward Heart I at the altar, the Sin-Harvester at its north end and the Archive of the Eaten behind him, where the party learns the Implants skill. Plan for well over an hour."
   sections:
   - title: "The Hall of Sins"
     intro: "Enter by the Ziggurat Gate under the red beam, north of Ashgate (Enter the Hall of Sins)."
     quests:
     - quest: q120005
       steps:
-      - "In the Nave of the First Ward the Twelve Steps to the altar are barred by the Pyre Gate: 'Four pyres stand cold in the chapels of the Hall. Light them and the altar stair will open.'"
-      - "Light the four cold pyres, in any order. Each chapel's keeper and its two guards must die before you can click the pyre: the Keeper of Wrath (a Pyre Zealot) in the Chapel of Wrath, south-west wing; the Keeper of Pride (an Overseer) in the Chapel of Pride, south-east wing up on the galleries; the Keeper of Hunger (a Gloamer Brood-Host) in the Chapel of Hunger, down the Charnel Stair in the catacombs (north-west); the Keeper of Greed in the Chapel of Greed beside the Brood Cloister (north-east)."
-      - "With four pyres burning the Pyre Gate sinks. Climb the Twelve Steps to the altar."
+      - "In the Nave of the First Ward the Twelve Steps to the altar are barred by the Pyre Gate: 'Two pyres stand cold, in the chapels of Wrath and Pride. Light them and the altar stair will open.'"
+      - "Light the two cold pyres, in either order. Each chapel's keeper and its two guards must die before you can click the pyre: the Keeper of Wrath (a Pyre Zealot) in the Chapel of Wrath, south-west wing; the Keeper of Pride (an Overseer) in the Chapel of Pride, south-east wing up on the galleries. After the first: 'One pyre burns. The other is still cold.'"
+      - "With both pyres burning the Pyre Gate sinks ('Both pyres burn. The Pyre Gate sinks: break the heart in the rib cage to strip the High Pyre of its ward.'). Climb the Twelve Steps to the altar."
       - "Break Ward Heart I in its rib cage on the altar; missiles through the cage work. First Ward completes and the High Pyre, immune while the Heart stood, can now be hurt."
       - "Kill the High Pyre (an optional boss with its own entry): the seal of the Pyre Reliquary behind the apse parts. Its north door leads on to the Sin-Harvester and the Archive of the Eaten."
       tips:
+      - "The Chapels of Hunger (down the Charnel Stair in the catacombs, north-west) and of Greed (beside the Brood Cloister, north-east) are optional: their pyres already burn, but their keepers (the Keeper of Hunger is a Gloamer Brood-Host), guards and coffers are still there."
       - "Every wing loops back into the gallery ring at the nave, so no wing is walked twice."
       - "The catacombs hold the Black Ichor Pool (Hive Sight for two hours, but it calls up a pack of brood); the Hall's Ember Font heals the party once a day."
       - "Bile Bloats burst into a poison cloud when they die: kill them at range."
@@ -182,7 +184,7 @@ chapters:
         - exit
         - lever
         focus: "Ward Heart I"
-        caption: "Ward Heart I on the altar with the High Pyre, the Pyre seal and the four cold pyres (one per chapel, on several levels: switch floors above the map)."
+        caption: "Ward Heart I on the altar with the High Pyre, the Pyre seal and the two cold pyres of Wrath and Pride (on different levels: switch floors above the map)."
       - map: hh_kreegfall
         focus: "Enter the Hall of Sins"
         caption: "The Hall of Sins under the red beam, north of Ashgate."
@@ -308,7 +310,7 @@ chapters:
     - quest: q120019
       steps:
       - "Take the canyon in Kreegfall's north-east corner, between the Creep Ridge and the Rift, up to the Gap fort. Its jaw gate is shut: 'The jaw gate of the Brimstone Gap is shut and fused with brimstone. The fort's garrison holds it.'"
-      - "Kill every Kreegan in the fort and on its walls. Break the Gap Fort completes when none is left alive there: 'The jaw gate opens on the Brimstone Shelf.'"
+      - "Kill every Kreegan in the fort and on its walls. Break the Gap Fort completes when none is left alive there: 'The Gap fort is broken, and the jaw gate is open. Beyond it, the Brimstone Shelf. It is worse.'"
       - "Click the jaw gate to cross to Vharakesh. You arrive at the Gap mouth in Vharakesh's south-west corner; that first landing lights the Gap mouth's beacon for Town Portal, and the Gap mouth's exit takes you back to Kreegfall."
       tips:
       - "Vharakesh's monsters start around level 100. Finish Kreegfall's Directives first; the Directives there do not need anything from Vharakesh."
@@ -328,7 +330,7 @@ chapters:
   intro: "Vharakesh's Brimstone Shelf, from the Gap mouth in the south-west to the Burning Sea in the south-east. A storm rages over it until Ward III breaks, and the red dome of the Crown Shield covers the caldera in the north-east. The campaign route burns the Shelf's pods, clears the Hellforge, purges the Ruins and then climbs the Storm Spire."
   sections:
   - title: "The Gap mouth and the Shelf"
-    intro: "'The Brimstone Shelf. The red dome on the horizon is the Crown: three wards hold it.' The relay post by the Gap mouth has the Shelf Font, which heals the party and restores its spell points once a day."
+    intro: "On the first landing the Lantern: 'Vharakesh. The red dome is the Crown; it holds while any ward does. I have lit a beacon, for quick exits.' The relay post by the Gap mouth has the Shelf Font, which heals the party and restores its spell points once a day."
     quests:
     - quest: q120013
       steps:
@@ -382,7 +384,7 @@ chapters:
       tips:
       - "The Forgemaster charges (a wind-up, a dash and a knockback, every 9 seconds) and detonates (about three seconds of glow, then a blast round him, every 25 seconds). Step away when he glows."
       - "Capacitor columns are not Kreegan: fire and air spells hurt them fully."
-      - "One of the forge's chests (Chest L6 5) always holds a Blaster Cannon."
+      - "One of the forge's chests (Chest L6 5) always holds a Blaster Cannon. Its plasma burst blasts every monster round the impact and never harms the party."
       reward: "250,000 experience to each member; Ember Lattice (implant)."
       maps:
       - map: hh_d08
@@ -443,7 +445,7 @@ chapters:
     - quest: q120012
       steps:
       - "Six siege turrets stand in a row along the gun ridges, either side of the south pass. They never move, and their shells burst where they land."
-      - "Destroy all six (1,300 hit points each). Silence the Guns completes: 'The gun ridges are silent. The road to the Crown is open to walk.'"
+      - "Destroy all six (1,300 hit points each). Silence the Guns completes: 'The gun ridges are silent. You may walk to the Crown now, instead of running.'"
       tips:
       - "Siege turrets are immune to fire and mind magic."
       - "Destroyed turrets stay destroyed when Vharakesh refills."
@@ -559,7 +561,7 @@ chapters:
       - "At the far end of the Bridge of Fangs a Pit Tyrant lowers his horns. Beyond it the Hall of Petitions leads to the court."
       - "The Great Doors of the court are bolted: 'Two buttons draw the bolts.' Push both bolt buttons, the west one in the Seneschal's Study and the east one in the Chamberlain's Office, each guarded by a Court Noble ('a bolt of the Great Doors draws back, 2 of 2')."
       - "In the court, step onto the star of gilt bone in the mirror floor to challenge the court. The doors lock while a lord fights, and the lords come one at a time: Lady Ssekh, then Lord Mraal, then Lord Xith. Between duels the doors open again so you can rest or leave."
-      - "Mraal and Xith each leave an implant in their corpse (loot it). The third death completes Depose the Court: 'The court is empty. Behind the thrones, the treasury opens.'"
+      - "Mraal and Xith each leave an implant in their corpse (loot it). The third death completes Depose the Court: 'Lord Xith is dead, and the court with him. I hope he was entertained. The treasury is open.'"
       tips:
       - "Each lord wears an energy shield: spells do nothing to it, weapons and blasters wear it down, Kreegan energy weapons fastest. When a shield breaks, the lord blinks a short way across the court."
       - "Ssekh frenzies under a third of her health; Mraal charges and knocks you back; Xith's shots home onto their target, so hiding does not help."
@@ -588,10 +590,11 @@ chapters:
       requires: "Break the Crown (the ship lies inside the caldera)."
       steps:
       - "From the West Gallery you first see the Hierarch on his throne before the reactor. His shield holds while any of the four throne conduits lives, and the two throne irises into the Reactor Heart stay clenched until all four are dead."
-      - "Hunt the conduits, in any order: Conduit I off the Shell Crack on the Hull Deck (north), Conduit II under the Trophy Hold on the Organ Deck, Conduit III in the Spore Hold (north-west) and Conduit IV in the Incubator Hold (south-east), both on the Keel Deck. Each death: 'A throne conduit tears loose. (3 of 4)'. The fourth opens both throne irises."
+      - "Hunt the conduits, in any order: Conduit I off the Shell Crack on the Hull Deck (north), Conduit II under the Trophy Hold on the Organ Deck, Conduit III in the Spore Hold (north-west) and Conduit IV in the Incubator Hold (south-east), both on the Keel Deck. Each death: 'A throne conduit tears loose. The Hierarch's cables flicker. (3 of 4)'. The fourth opens both throne irises."
       - "Kill the Hierarch (see The Hierarch under Optional and bosses). His death opens the reactor's horn cage and the Regalia Vault."
       - "Break the reactor's core. Kill the Ship completes: 'Under the Reactor Root, the ship's keel splits open: the Descent.' The shaft to the Brood Throne in the crater outside unseals too."
       tips:
+      - "The Reactor Heart is entered only through the throne irises: the galleries' balconies look down on it, but you cannot jump in from them."
       - "Throne conduits are not Kreegan: fire and air spells hurt them fully."
       - "The causeways to the throne cross pits of burning ichor; bile and tar elsewhere in the ship burn too."
       - "The Feeding Font on the Organ Deck heals the party once a day; the Black Ichor Pool is in the Ichor Bladder. The Sinew Lift's button takes you back up toward the entrance."
