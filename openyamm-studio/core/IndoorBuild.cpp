@@ -824,7 +824,8 @@ std::string writeSceneText(
 
         // A leaf that folds (`fold: true`): only its free edge moves, as the shipped maps' sliding doors are made.
         // The compiler moves every vertex of a mechanism's node; the free edge is the one farthest in the closing
-        // direction in the drawn (shut) pose, and the other vertices leave the record and stay at the jamb.
+        // direction in the drawn (shut) pose, with the end face drawn 2 inside it (LeafInset in IndoorLowering), and
+        // the other vertices leave the record and stay at the jamb.
         for (const LoweredDoor &loweredDoor : lowered.doors)
         {
             if (!loweredDoor.fold || (loweredDoor.doorId != static_cast<int>(door.doorId)
@@ -854,8 +855,8 @@ std::string writeSceneText(
 
             for (size_t index = 0; index < door.vertexIds.size(); ++index)
             {
-                // Half a unit of slack, in the direction's 16.16 scale.
-                if (along(door.vertexIds[index]) >= farthest - 32768)
+                // Two and a half units of slack, in the direction's 16.16 scale: the edge and its inset end face.
+                if (along(door.vertexIds[index]) >= farthest - 163840)
                 {
                     vertexIds.push_back(door.vertexIds[index]);
                     xOffsets.push_back(door.xOffsets[index]);
@@ -2965,6 +2966,8 @@ bool buildProject(const Project &project, const BuildOptions &options, BuildResu
     result.entities = map.entities.size();
     result.events = lowered.events.size();
     result.chests = lowered.chests.size();
+    result.contactFaces = lowered.contactFaces;
+    result.contactFaceArea = lowered.contactFaceArea;
 
     // The named arrivals in the game's units (a facing of 2048 a turn).
     const auto arrivalOf = [](const std::string &name, const LoweredStart &start)

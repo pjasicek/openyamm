@@ -6932,7 +6932,7 @@
           "required": [
             "count"
           ],
-          "description": "Piers against the walls: `count` on each wall named, evenly spaced, `width` wide, standing `depth` out and `height` high at the wall (the walls' height when left out), each top sloping down to the front by its depth. Upright walls only.",
+          "description": "Piers against the walls: `count` on each wall named, evenly spaced, `width` wide, standing `depth` out and `height` high at the wall (the walls' height when left out), each top sloping down to the front by its depth, or to `front`. Upright walls only.",
           "properties": {
             "count": {
               "type": "integer",
@@ -6959,6 +6959,12 @@
               "type": "number",
               "minimum": 0,
               "description": "Its height at the wall over the part's floor (the walls' height when left out).",
+              "x-unit": "map"
+            },
+            "front": {
+              "type": "number",
+              "minimum": -256,
+              "description": "The front's height over the part's floor, -256 to `height` (left out: `height` less `depth`, a 45-degree top); with it `height` may be under `depth`. Under the ground the top meets the ground short of the front and the pier ends there: a root running gently into the ground (D2's great tree).",
               "x-unit": "map"
             },
             "walls": {
@@ -8199,7 +8205,7 @@
                 "type": "string"
               },
               "minItems": 1,
-              "description": "The answers that count as right, matched without regard to case: [Yes, Y]."
+              "description": "The answers that count as right, matched without regard to case: [Yes, Y]. Answers that only say yes (Yes, Y, OK, Aye ...) are asked with Yes and No buttons instead of a typed answer, No as any other answer."
             },
             "message": {
               "type": "string",

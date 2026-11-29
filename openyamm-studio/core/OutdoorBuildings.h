@@ -87,13 +87,16 @@ struct OutdoorRoofPlan
 };
 
 // Buttresses on a part's walls: `count` piers on each wall named, evenly spaced, standing `depth` out and `height`
-// high at the wall, their tops sloping down to the front by `depth` (a tapered top).
+// high at the wall, their tops sloping down to the front by `depth` (a tapered top), or to `front` over the floor.
 struct OutdoorButtressPlan
 {
     int count = 0;
     double width = 64.0;
     double depth = 64.0;
     double height = 0.0;
+    // `front` (P7 2026-11-27, RQ-3): the front's height over the floor, -256 to `height`; none: `height - depth`.
+    // Under the ground's foot the top meets the ground short of the front, and the pier ends there.
+    std::optional<double> front;
     std::vector<bool> walls;
 };
 

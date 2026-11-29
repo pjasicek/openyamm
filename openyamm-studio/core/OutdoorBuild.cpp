@@ -3004,9 +3004,18 @@ bool buildOutdoorProject(const Project &project, const BuildOptions &options, Bu
 
     const std::map<std::string, double> drawnReach =
         decorationDrawnReach(options.assetRoot, lowered.world, lowered.mapStem, placedNames);
+    // With the event a click on each runs and the number events change it by: the scatter keeps further from a
+    // decoration that is clicked (P7 2026-11-27, D6 p2: a rock took the crosshair from the archers' campfire).
+    std::vector<OutdoorPlacedDecoration> placed = things.decorations;
+
+    for (size_t index = 0; index < placed.size(); ++index)
+    {
+        placed[index].event = index < things.decorationEvents.size() ? things.decorationEvents[index] : 0;
+        placed[index].number = index < things.decorationNumbers.size() ? things.decorationNumbers[index] : 0;
+    }
 
     if (!placeOutdoorThings(project, lowered, decorationTable, places, result.issues, result.warnings,
-            things.covered, things.decorations, drawnReach))
+            things.covered, placed, drawnReach))
     {
         return false;
     }

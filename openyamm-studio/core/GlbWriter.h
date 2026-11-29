@@ -35,6 +35,9 @@ struct GlbFace
     // wall where the lowering knows it (room:hall/walls/3); empty where it is not stamped yet. Not written into the
     // file; the view mesh carries it.
     std::string owner;
+    // An upright side or the underside of a solid block that may lie flush on another solid (D-213): the lowering
+    // drops it where opposite faces of its plane wholly cover it (dropCoveredContactFaces). Not written into the file.
+    bool solidContact = false;
 };
 
 struct GlbNode

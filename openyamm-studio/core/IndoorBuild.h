@@ -67,6 +67,9 @@ struct BuildResult
     size_t entities = 0;
     size_t events = 0;
     size_t chests = 0;
+    // The block faces wholly covered by others of their plane that were not built (D-213), and their area.
+    size_t contactFaces = 0;
+    double contactFaceArea = 0.0;
     bool lockChanged = false;
     // What the build was made from (written into build.json, and by `oymap install` into <stem>.studio.yml): the
     // project's source revision and the hash of the lock the build wrote or used.

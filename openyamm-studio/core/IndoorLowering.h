@@ -608,6 +608,10 @@ struct LoweredIndoorMap
     size_t firstActor = 0;
     // Lowered by lowerOverlayProject: the wiring may name the base map's events and cinematics by their lock ids.
     bool overlay = false;
+    // The upright sides and undersides of solid blocks not built because opposite faces of their plane wholly cover
+    // them (dropCoveredContactFaces, D-213): how many, and their area in square units.
+    size_t contactFaces = 0;
+    double contactFaceArea = 0.0;
 };
 
 struct LoweringTables;
@@ -652,6 +656,10 @@ struct LoweringOptions
     // the base map's actors and spawn points have (wiring may name them in `kills`, `show_actors`, `hide_actors`).
     size_t overlayFirstActor = 0;
     std::set<int> overlayBaseGroups;
+    // Textures (lower case) taken as cut-outs (bars, grates: a face shows the space behind it through them) besides
+    // those whose cooked or x2 picture in the asset root or the mount has transparent texels: a block's face such a
+    // face covers is still built (dropCoveredContactFaces, D-213).
+    std::set<std::string> seeThroughTextures;
 };
 
 // The asset tables as the lowering looks names up in them: each table's rows parsed once, and the decoration lookups
@@ -708,6 +716,20 @@ bool groundItemObjectOf(
 // The degrees of a facing word (objects.schema.json $defs/facing): a compass side (n, e, ne, north ...) or a number
 // (0 east, 90 north); none for anything else.
 std::optional<double> facingWordDegrees(const YAML::Node &node);
+
+// Whether an accepted answer of a wiring's `question` only says yes ("Yes", "y", "OK", "aye" ...; any case).
+bool isYesAnswer(const std::string &answer);
+
+// The Lua line that asks a `question` (indoor wiring, outdoor sketch) of the handler `eventId` (a number or the
+// handler's `eventId` variable): Yes and No buttons (AskChoiceWithAnswerSteps) when every answer is a yes-form, so
+// that the game asks no needless riddle, else the typed question (AskQuestion). Either way the handler runs again at
+// `rightStep` for a right answer (Yes) and at `wrongStep` for any other (No); Escape runs nothing.
+std::string questionCall(
+    const std::string &eventId,
+    int wrongStep,
+    int rightStep,
+    const std::string &ask,
+    const std::vector<std::string> &answers);
 
 // Lowers an indoor project to the indoor compiler's inputs. Problems are reported as issues with the file and path
 // they come from; the result is usable only when no issue was added.

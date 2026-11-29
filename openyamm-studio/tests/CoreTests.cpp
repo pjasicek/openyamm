@@ -8085,8 +8085,8 @@ TEST_CASE("a leaf folds against its jamb, moves part of its way, passes its othe
     CHECK(issueText(buildMoving(rooms, doorObjects("kind: slide_left"), DoorWiring).rooms)
         .find("would stand inside room:c") != std::string::npos);
 
-    // Folding, it needs no room: only the free edge (y 192, the south side of the doorway) is in the record, and
-    // open it stands 4 short of the north jamb (y 320).
+    // Folding, it needs no room: only the free edge (y 192, the south side of the doorway) and its end face, drawn 2
+    // inside it, are in the record, and open the edge stands 4 short of the north jamb (y 320).
     const BuiltMoving fold = buildMoving(rooms, doorObjects("kind: slide_left, fold: true"), DoorWiring);
     INFO(issueText(fold.rooms));
     REQUIRE(fold.rooms.built);
@@ -8097,7 +8097,7 @@ TEST_CASE("a leaf folds against its jamb, moves part of its way, passes its othe
 
     for (const YAML::Node &y : fold.door(1)["y_offsets"])
     {
-        CHECK(y.as<int>() == 316);
+        CHECK((y.as<int>() == 316 || y.as<int>() == 318));
     }
 
     // The leaf's corners at the jamb are no part of the record: they stay.
@@ -8810,8 +8810,9 @@ TEST_CASE("a decoration is clicked, an event runs on leaving the map, effects ch
     CHECK(wrongAt > ask.find("evt.StatusText(\"Not now.\")"));
     CHECK(wrongAt < ask.find("evt.SetMessage(\"Open it?\")"));
     CHECK(ask.find("evt.SetMessage(\"Open it?\")") != std::string::npos);
-    CHECK(ask.find("evt.AskQuestion(" + std::to_string(askId) + ", 1, 0, 2, \"Open (Yes/No)?\", {\"Yes\", \"Y\"})")
-        != std::string::npos);
+    // (Answers that only say yes: Yes and No buttons, the No button continuing at the wrong answer's step.)
+    CHECK(ask.find("evt.AskChoiceWithAnswerSteps(" + std::to_string(askId) + ", 1, \"Open (Yes/No)?\", "
+        "{{Answer = \"Yes\", Step = 2}, {Answer = \"No\", Step = 1}})") != std::string::npos);
     CHECK(built.lua.find("[" + std::to_string(askId) + "] = {") != std::string::npos);
 
     // The flow follows the answers: a path for each step it is continued at.
@@ -8858,6 +8859,72 @@ TEST_CASE("a decoration is clicked, an event runs on leaving the map, effects ch
         .find("answers") != std::string::npos);
     CHECK(refused("  - {id: evt:l, preset: text, trigger: leave, source: door:ab, text: Bye}\n")
         .find("a leave event runs by itself") != std::string::npos);
+}
+
+TEST_CASE("a question whose answers only say yes is asked with Yes and No buttons; a password stays typed")
+{
+    // The words that say yes, in any case and with blanks round them; anything else is an answer to type.
+    for (const char *pYes : {"Yes", "y", "Y", "OK", "okay", " Aye ", "yeah"})
+    {
+        CHECK(isYesAnswer(pYes));
+    }
+
+    for (const char *pOther : {"No", "Rosebud", "3", "", "yes please"})
+    {
+        CHECK_FALSE(isYesAnswer(pOther));
+    }
+
+    CHECK(questionCall("eventId", 1, 2, "Drink?", {"OK", "Aye"})
+        == "evt.AskChoiceWithAnswerSteps(eventId, 1, \"Drink?\", {{Answer = \"Yes\", Step = 2}, "
+           "{Answer = \"No\", Step = 1}})");
+    // One answer to type among the yes-forms keeps the question typed.
+    CHECK(questionCall("7", 1, 2, "Yes, or the word?", {"Yes", "Rosebud"})
+        == "evt.AskQuestion(7, 1, 0, 2, \"Yes, or the word?\", {\"Yes\", \"Rosebud\"})");
+
+    // As a wiring's questions build: the lamp's Yes or No with buttons, the door's password typed, both continuing
+    // the handler at step 2 for the right answer and at step 1 for any other.
+    const std::string rooms =
+        "rooms:\n"
+        "  - id: room:a\n"
+        "    outline: [[0, 0], [1024, 0], [1024, 512], [0, 512]]\n"
+        "    floor: 0\n"
+        "    ceiling: 384\n"
+        "    platforms:\n"
+        "      - {id: platform:lamp, at: [256, 256], size: [128, 128], rise: 64}\n"
+        "      - {id: platform:door, at: [768, 256], size: [128, 128], rise: 64}\n";
+    const std::string objects = "format: 0\nstart: {room: room:a, at: [100, 100]}\n";
+    const std::string wiring =
+        "format: 0\nevents:\n"
+        "  - {id: evt:lamp, preset: script, source: platform:lamp, effects: [{text: Snuffed.}],\n"
+        "     question: {ask: \"Snuff it?\", answers: [Yes, Y, yes, y], wrong_text: You leave it lit.}}\n"
+        "  - {id: evt:door, preset: script, source: platform:door, effects: [{text: The door opens.}],\n"
+        "     question: {ask: \"Password?\", answers: [Rosebud, rosebud], wrong_text: Wrong.}}\n";
+    const BuiltPlaced built = buildPlaced(rooms, objects, {}, CardText, wiring);
+    INFO(issueText(built));
+    REQUIRE(built.built);
+    INFO(built.lua);
+    const auto bodyOf = [&built](const std::string &id)
+    {
+        const size_t at = built.lua.find("-- " + id + "\n");
+        return at == std::string::npos ? std::string() : built.lua.substr(at, built.lua.find("\nend", at) - at);
+    };
+    const auto handler = [&built](const std::string &id)
+    {
+        const size_t at = built.lua.find("-- " + id + "\n");
+        return at == std::string::npos ? -1 : std::stoi(built.lua.substr(built.lua.find("RegisterEvent(", at) + 14));
+    };
+
+    const std::string lamp = bodyOf("evt:lamp");
+    CHECK(lamp.find("evt.AskChoiceWithAnswerSteps(" + std::to_string(handler("evt:lamp")) + ", 1, \"Snuff it?\", "
+        "{{Answer = \"Yes\", Step = 2}, {Answer = \"No\", Step = 1}})") != std::string::npos);
+    CHECK(lamp.find("AskQuestion") == std::string::npos);
+    CHECK(lamp.find("if continueStep == 2 then") != std::string::npos);
+    CHECK(lamp.find("You leave it lit.") != std::string::npos);
+
+    const std::string door = bodyOf("evt:door");
+    CHECK(door.find("evt.AskQuestion(" + std::to_string(handler("evt:door")) + ", 1, 0, 2, \"Password?\", "
+        "{\"Rosebud\", \"rosebud\"})") != std::string::npos);
+    CHECK(door.find("AskChoiceWithAnswerSteps") == std::string::npos);
 }
 
 TEST_CASE("floor points on a rock island's corners do not count the island's inside, and a path takes 64 points")
@@ -10093,9 +10160,9 @@ TEST_CASE("DD-13: a door in a hole of a floor is a trapdoor that turns down abou
     REQUIRE(down.doors.size() == 1);
     const YAML::Node rotation = down.door(1)["mover"]["rotation"];
     REQUIRE(rotation.IsMap());
-    // The hinge line along the west side at the leaf's underside (16 under the floor); the axis turns the free east
-    // side down; the same way for whoever opens it.
-    CHECK(rotation["pivot"][0].as<double>() == doctest::Approx(160.0));
+    // The hinge line along the west side, 2 inside the hole, at the leaf's underside (16 under the floor); the axis
+    // turns the free east side down; the same way for whoever opens it.
+    CHECK(rotation["pivot"][0].as<double>() == doctest::Approx(162.0));
     CHECK(rotation["pivot"][1].as<double>() == doctest::Approx(384.0));
     CHECK(rotation["pivot"][2].as<double>() == doctest::Approx(240.0));
     CHECK(rotation["axis"][0].as<double>() == doctest::Approx(0.0));
@@ -10123,7 +10190,7 @@ TEST_CASE("DD-13: a door in a hole of a floor is a trapdoor that turns down abou
     INFO(issueText(up.rooms));
     REQUIRE(up.rooms.built);
     const YAML::Node upRotation = up.door(1)["mover"]["rotation"];
-    CHECK(upRotation["pivot"][0].as<double>() == doctest::Approx(352.0));
+    CHECK(upRotation["pivot"][0].as<double>() == doctest::Approx(350.0));
     CHECK(upRotation["pivot"][2].as<double>() == doctest::Approx(256.0));
     CHECK(upRotation["axis"][1].as<double>() == doctest::Approx(-1.0));
     CHECK(upRotation["open_degrees"].as<double>() == doctest::Approx(-90.0));
@@ -10132,6 +10199,272 @@ TEST_CASE("DD-13: a door in a hole of a floor is a trapdoor that turns down abou
     CHECK(issueText(trapdoor("hinge: west, travel: 64").rooms).find("for doors in walls") != std::string::npos);
     CHECK(issueText(trapdoor("hinge: west, thickness: 48").rooms).find("only 32 thick") != std::string::npos);
     CHECK(issueText(trapdoor("hinge: west, swing: 170").rooms).find("1 to 120 degrees") != std::string::npos);
+}
+
+namespace
+{
+using FacePoints = std::vector<std::array<double, 3>>;
+
+std::array<double, 3> unitNormal(const FacePoints &points)
+{
+    std::array<double, 3> normal = {0.0, 0.0, 0.0};
+
+    for (size_t index = 0; index < points.size(); ++index)
+    {
+        const std::array<double, 3> &current = points[index];
+        const std::array<double, 3> &next = points[(index + 1) % points.size()];
+        normal[0] += (current[1] - next[1]) * (current[2] + next[2]);
+        normal[1] += (current[2] - next[2]) * (current[0] + next[0]);
+        normal[2] += (current[0] - next[0]) * (current[1] + next[1]);
+    }
+
+    const double length = std::sqrt(normal[0] * normal[0] + normal[1] * normal[1] + normal[2] * normal[2]);
+
+    for (double &component : normal)
+    {
+        component = length > 1.0e-9 ? component / length : 0.0;
+    }
+
+    return normal;
+}
+
+double dot3(const std::array<double, 3> &first, const std::array<double, 3> &second)
+{
+    return first[0] * second[0] + first[1] * second[1] + first[2] * second[2];
+}
+
+// Whether two faces lie in one plane (within a unit, facing the same way or back to back) and cover more than 4
+// square units of it together (faces that only touch along an edge do not).
+bool sharePlane(const FacePoints &first, const FacePoints &second)
+{
+    const std::array<double, 3> normal = unitNormal(first);
+
+    if (std::abs(dot3(normal, unitNormal(second))) < 0.9999)
+    {
+        return false;
+    }
+
+    for (const std::pair<const FacePoints *, const FacePoints *> faces :
+        {std::pair{&first, &second}, std::pair{&second, &first}})
+    {
+        const std::array<double, 3> planeNormal = unitNormal(*faces.first);
+        const double plane = dot3(planeNormal, (*faces.first)[0]);
+
+        for (const std::array<double, 3> &point : *faces.second)
+        {
+            if (std::abs(dot3(planeNormal, point) - plane) > 1.0)
+            {
+                return false;
+            }
+        }
+    }
+
+    return OpenYAMM::Studio::projectedOverlapArea(first, second, normal) > 4.0;
+}
+
+// A door leaf's faces in one plane with a drawn face of the map (its doorway's sill, lintel and jambs among them, or
+// a shaft's walls) or with a face of another leaf: shut, and open as the game poses it (a rotating leaf swung each
+// way it may open, a sliding one at its stored open place). One line for each.
+std::vector<std::string> leafPlaneClashes(const BuiltMoving &built)
+{
+    const OpenYAMM::Game::IndoorMapData &map = built.rooms.map;
+    const uint32_t undrawn = OpenYAMM::Game::faceAttributeBit(OpenYAMM::Game::FaceAttribute::IsPortal)
+        | OpenYAMM::Game::faceAttributeBit(OpenYAMM::Game::FaceAttribute::Invisible);
+    std::set<size_t> leafFaces;
+
+    for (const YAML::Node &door : built.doors)
+    {
+        for (const YAML::Node &faceId : door["face_ids"])
+        {
+            leafFaces.insert(faceId.as<size_t>());
+        }
+    }
+
+    const auto shutPoints = [&map](size_t faceId)
+    {
+        FacePoints points;
+
+        for (const uint16_t vertex : map.faces[faceId].vertexIndices)
+        {
+            points.push_back({double(map.vertices[vertex].x), double(map.vertices[vertex].y),
+                double(map.vertices[vertex].z)});
+        }
+
+        return points;
+    };
+    std::vector<FacePoints> drawn;
+
+    for (size_t faceId = 0; faceId < map.faces.size(); ++faceId)
+    {
+        const OpenYAMM::Game::IndoorFace &face = map.faces[faceId];
+
+        if (!leafFaces.contains(faceId) && !face.isPortal && (face.attributes & undrawn) == 0)
+        {
+            drawn.push_back(shutPoints(faceId));
+        }
+    }
+
+    // Poses: shut (0), open (1), and open the other way (-1) for a leaf that swings away from whoever opens it.
+    std::vector<std::string> clashes;
+
+    for (const int pose : {0, 1, -1})
+    {
+        // Each leaf's faces in this pose.
+        std::vector<std::vector<FacePoints>> leaves;
+
+        for (const YAML::Node &door : built.doors)
+        {
+            const YAML::Node mover = door["mover"];
+            const YAML::Node rotation = mover ? mover["rotation"] : YAML::Node();
+            std::map<size_t, std::array<double, 3>> openPlaces;
+
+            for (size_t index = 0; !rotation && index < door["vertex_ids"].size(); ++index)
+            {
+                openPlaces[door["vertex_ids"][index].as<size_t>()] = {door["x_offsets"][index].as<double>(),
+                    door["y_offsets"][index].as<double>(), door["z_offsets"][index].as<double>()};
+            }
+
+            std::vector<FacePoints> faces;
+
+            for (const YAML::Node &faceIdNode : door["face_ids"])
+            {
+                const size_t faceId = faceIdNode.as<size_t>();
+                FacePoints points = shutPoints(faceId);
+
+                for (size_t corner = 0; pose != 0 && corner < points.size(); ++corner)
+                {
+                    std::array<double, 3> &point = points[corner];
+
+                    if (!rotation)
+                    {
+                        const auto open = openPlaces.find(map.faces[faceId].vertexIndices[corner]);
+                        point = open != openPlaces.end() ? open->second : point;
+                        continue;
+                    }
+
+                    // Turned right-handed about the axis through the pivot (Rodrigues), as the game turns it.
+                    const bool away = rotation["open_away"].as<bool>();
+                    const double degrees = rotation["open_degrees"].as<double>() * (pose < 0 && away ? -1.0 : 1.0);
+                    const double radians = degrees * std::numbers::pi / 180.0;
+                    const std::array<double, 3> pivot = {rotation["pivot"][0].as<double>(),
+                        rotation["pivot"][1].as<double>(), rotation["pivot"][2].as<double>()};
+                    const std::array<double, 3> k = {rotation["axis"][0].as<double>(),
+                        rotation["axis"][1].as<double>(), rotation["axis"][2].as<double>()};
+                    const std::array<double, 3> p = {point[0] - pivot[0], point[1] - pivot[1], point[2] - pivot[2]};
+                    const std::array<double, 3> cross = {k[1] * p[2] - k[2] * p[1], k[2] * p[0] - k[0] * p[2],
+                        k[0] * p[1] - k[1] * p[0]};
+                    const double along = dot3(k, p) * (1.0 - std::cos(radians));
+
+                    for (size_t axis = 0; axis < 3; ++axis)
+                    {
+                        point[axis] = pivot[axis] + p[axis] * std::cos(radians) + cross[axis] * std::sin(radians)
+                            + k[axis] * along;
+                    }
+                }
+
+                faces.push_back(points);
+            }
+
+            leaves.push_back(faces);
+        }
+
+        const auto say = [&clashes, pose](size_t leaf, const FacePoints &face, const std::string &what)
+        {
+            std::string line = (pose == 0 ? "shut" : pose > 0 ? "open" : "open the other way") + std::string(": leaf ")
+                + std::to_string(leaf) + " face at";
+
+            for (const std::array<double, 3> &point : face)
+            {
+                line += " [" + std::to_string(int(std::lround(point[0]))) + ", "
+                    + std::to_string(int(std::lround(point[1]))) + ", " + std::to_string(int(std::lround(point[2])))
+                    + "]";
+            }
+
+            clashes.push_back(line + " lies on " + what);
+        };
+
+        for (size_t leaf = 0; leaf < leaves.size(); ++leaf)
+        {
+            for (const FacePoints &face : leaves[leaf])
+            {
+                for (const FacePoints &other : drawn)
+                {
+                    if (sharePlane(face, other))
+                    {
+                        say(leaf, face, "a face of the map");
+                    }
+                }
+
+                for (size_t otherLeaf = leaf + 1; otherLeaf < leaves.size(); ++otherLeaf)
+                {
+                    for (const FacePoints &other : leaves[otherLeaf])
+                    {
+                        if (sharePlane(face, other))
+                        {
+                            say(leaf, face, "a face of leaf " + std::to_string(otherLeaf));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    return clashes;
+}
+}
+
+TEST_CASE("F83: no face of a door leaf lies in the plane of its doorway, its shaft or the other leaf, shut or open")
+{
+    // The ends of a leaf (and its top or underside, a trapdoor's sides) are drawn 2 inside it, and a trapdoor turns
+    // about a line 2 inside its hole: the game draws both sides of every face, so a leaf's end on its jamb or on the
+    // other leaf's end, its underside on the sill and a trapdoor's sides down its shaft's walls flickered through
+    // bars and as they swung (DD-12's cage gates and gate pairs, DD-13's trapdoor, 2026-11-27).
+    const auto clashesOf = [](const BuiltMoving &built)
+    {
+        std::string text;
+
+        for (const std::string &line : leafPlaneClashes(built))
+        {
+            text += line + "\n";
+        }
+
+        return text;
+    };
+
+    for (const char *pFields : {"kind: hinged, leaves: 2, surface: {texture: t1door, size: [64, 192]}",
+             "kind: hinged", "kind: hinged, hinge: right", "kind: slide_left", "kind: slide_right, leaves: 2",
+             "kind: slide_up, tile: true", "kind: slide_down, tile: true", "kind: slide_up, leaves: 2",
+             "kind: slide_left, fold: true", "kind: slide_up, fold: true"})
+    {
+        INFO(pFields);
+        const BuiltMoving built = buildMoving(DoorRooms, doorObjects(pFields), DoorWiring);
+        INFO(issueText(built.rooms));
+        REQUIRE(built.rooms.built);
+        REQUIRE(built.doors.size() >= 1);
+        CHECK(clashesOf(built) == "");
+    }
+
+    // A trapdoor in a floor 128 thick (Graalg's hole on DD-13): its hole's sides go down 112 under the leaf. Turned
+    // down about the hole's edge its underside would lie on the side under the hinge, and its two sides across the
+    // hinge stay in the planes of the hole's sides all the way.
+    const std::string rooms =
+        "rooms:\n"
+        "  - {id: room:a, outline: [[0, 0], [1024, 0], [1024, 768], [0, 768]], floor: 256, ceiling: 640}\n"
+        "  - {id: room:b, outline: [[64, 64], [448, 64], [448, 704], [64, 704]], floor: -64, ceiling: 128}\n"
+        "openings:\n"
+        "  - {id: open:hole, from: room:a, to: room:b, in: floor, at: [256, 384], size: [192, 256]}\n";
+
+    for (const char *pFields : {"hinge: west", "hinge: east, swing: -90", "hinge: north, swing: 60"})
+    {
+        INFO(pFields);
+        const BuiltMoving built = buildMoving(rooms, "format: 0\nstart: {room: room:a, at: [512, 64]}\ndoors:\n"
+            "  - {id: door:trap, opening: open:hole, " + std::string(pFields) + "}\n",
+            "format: 0\nevents:\n  - {id: evt:trap, preset: door, source: door:trap}\n");
+        INFO(issueText(built.rooms));
+        REQUIRE(built.rooms.built);
+        REQUIRE(built.doors.size() == 1);
+        CHECK(clashesOf(built) == "");
+    }
 }
 
 TEST_CASE("FD-01: a mover with `turn` is the scene's rotating mover, its parts with it, and stays in its room")

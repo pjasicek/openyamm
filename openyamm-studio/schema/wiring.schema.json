@@ -79,7 +79,7 @@
                 "minLength": 1
               },
               "answers": {
-                "description": "The answers that count as right (the game compares them without regard to case).",
+                "description": "The answers that count as right (the game compares them without regard to case). Answers that only say yes (Yes, Y, OK, Aye ...) are asked with Yes and No buttons instead of a typed answer, No as any other answer.",
                 "type": "array",
                 "minItems": 1,
                 "items": {

@@ -3522,6 +3522,56 @@ TEST_CASE("F73: scatter keeps clear of the sketch's placed decorations, by their
     }
 }
 
+TEST_CASE("P7: scatter keeps a clicked decoration's whole radius, its own and 48 more clear, so the click reaches it")
+{
+    // D6 p2: a rock scattered 83 from the archers' campfire (its click: food and the ring) took the crosshair. A
+    // clicked decoration (an event, or a number events change it by) keeps the scatter by both radii and 48; the
+    // others as before, by both radii times 0.6.
+    const std::string table = "#\tInternalName\tHint\tType\tRadius\n1\tnothing\t\t0\t0\n"
+        "464\ttree12\ttree\t0\t16\n600\tcampfire\tfire\t0\t40\n601\tlog\tlog\t0\t40\n602\tlamp\tlamp\t0\t0\n";
+    const Project project = buildingProject("      - {building: building:home, at: [40, 40], facing: s}\n",
+        "scatter:\n  - {decoration: tree12, count: 1200, spacing: 0.1, "
+        "polygon: [[75, 75], [85, 75], [85, 85], [75, 85]]}\n");
+    LoweredOutdoorMap lowered;
+    std::vector<ProjectIssue> issues;
+    REQUIRE(lowerOutdoorProject(project, lowered, issues));
+    std::vector<OutdoorPlacedDecoration> placed(4);
+    const std::array<std::array<double, 2>, 4> cells = {{{77.0, 77.0}, {83.0, 83.0}, {77.0, 83.0}, {83.0, 77.0}}};
+    const std::array<const char *, 4> names = {"campfire", "log", "lamp", "campfire"};
+
+    for (size_t index = 0; index < placed.size(); ++index)
+    {
+        placed[index].name = names[index];
+        placed[index].x = static_cast<int>((cells[index][0] - 64.0) * 512.0);
+        placed[index].y = static_cast<int>((64.0 - cells[index][1]) * 512.0);
+    }
+
+    // The fire and the lamp are clicked; the log is not; the second fire only changes by a number (shown later).
+    placed[0].event = 7;
+    placed[2].event = 8;
+    placed[3].number = 3;
+    const auto nearest = [&](const OutdoorPlaces &places, size_t which)
+    {
+        double closest = 1.0e9;
+
+        for (const OutdoorPlacedDecoration &decoration : places.decorations)
+        {
+            closest = std::min(closest, std::hypot(decoration.x - placed[which].x, decoration.y - placed[which].y));
+        }
+
+        return closest;
+    };
+    OutdoorPlaces kept;
+    std::vector<std::string> warnings;
+    REQUIRE(placeOutdoorThings(project, lowered, table, kept, issues, warnings, {}, placed, {}));
+    CHECK(nearest(kept, 0) >= 40.0 + 16.0 + 48.0);
+    CHECK(nearest(kept, 2) >= 0.0 + 16.0 + 48.0);
+    CHECK(nearest(kept, 3) >= 40.0 + 16.0 + 48.0);
+    // The log keeps only (40 + 16) * 0.6: the dense scatter comes nearer to it than to the fire.
+    CHECK(nearest(kept, 1) >= (40.0 + 16.0) * 0.6);
+    CHECK(nearest(kept, 1) < 40.0 + 16.0 + 48.0);
+}
+
 TEST_CASE("scatter in clumps stands round a few middles; steep ground takes only what says so; roads meet thin")
 {
     const std::string table = "#\tInternalName\tHint\n1\tnothing\t\n377\trock17\trock\n464\ttree12\ttree\n";
@@ -8301,6 +8351,46 @@ TEST_CASE("O-D: a battered part leans in with its bays, its door upright at the 
     CHECK(facesWith(buttressed, "t06a01").size() == 8);
     CHECK(facesBetween(buttressed, "t06a01", 640 + 320 - 96, 640 + 320) == 2);
 
+    // RQ-3 (D2 p3, the great tree's roots): a `front` 32 under the floor, 192 high at the wall and 360 out: the top
+    // falls 224 over 360 (normal z 0.85, walkable; without `front` the top is 45 degrees, normal z 0.7071, just too
+    // steep), meets the ground short of the front and ends there: two sides and the top each, no front face.
+    // (No foundation: the foot is the floor.)
+    const Game::OutdoorBModel rooted = raisedPlot("door: none, foundation: 0, textures: {buttress: t06a01}, parts: "
+        "[{size: [512, 512], wall_height: 384, buttresses: {count: 2, width: 64, depth: 360, height: 192, front: -32, "
+        "walls: [s]}}]");
+    size_t tops = 0;
+
+    for (const Game::OutdoorBModelFace *pFace : facesWith(rooted, "t06a01"))
+    {
+        const std::array<double, 3> normal = faceNormal(rooted, *pFace);
+        CHECK(heightsOf(rooted, *pFace)[0] >= 640);
+        CHECK(heightsOf(rooted, *pFace)[1] <= 640 + 192);
+
+        if (normal[2] > 0.1)
+        {
+            ++tops;
+            CHECK(normal[2] == doctest::Approx(360.0 / std::sqrt(360.0 * 360.0 + 224.0 * 224.0)).epsilon(0.01));
+            CHECK(normal[2] > 0.70767);
+        }
+    }
+
+    CHECK(tops == 2);
+    CHECK(facesWith(rooted, "t06a01").size() == 6);
+    // A front over the floor keeps its front face; `front` up to the height (a level top).
+    const Game::OutdoorBModel stepped = raisedPlot("door: none, textures: {buttress: t06a01}, parts: [{size: "
+        "[512, 512], wall_height: 384, buttresses: {count: 1, depth: 128, height: 96, front: 96, walls: [s]}}]");
+    CHECK(facesWith(stepped, "t06a01").size() == 4);
+    CHECK(facesBetween(stepped, "t06a01", 640 + 96, 640 + 96) == 1);
+    // Without `front` the height must be over the depth; `front` reaches -256 to the height.
+    CHECK(anyIssue(buildingIssues("door: none, parts: [{size: [512, 512], buttresses: {count: 1, depth: 360, "
+        "height: 192}}]"), "buttresses are"));
+    CHECK(anyIssue(buildingIssues("door: none, parts: [{size: [512, 512], buttresses: {count: 1, height: 192, "
+        "front: 200}}]"), "buttresses are"));
+    CHECK(anyIssue(buildingIssues("door: none, parts: [{size: [512, 512], buttresses: {count: 1, height: 192, "
+        "front: -300}}]"), "buttresses are"));
+    CHECK_FALSE(anyIssue(buildingIssues("door: none, parts: [{size: [512, 512], wall_height: 384, buttresses: "
+        "{count: 1, depth: 360, height: 192, front: -32}}]"), "buttresses are"));
+
     CHECK(anyIssue(buildingIssues("door: none, parts: [{size: [512, 512], batter: 64, taper: 0.8}]"),
         "a battered part"));
     CHECK(anyIssue(buildingIssues("door: none, parts: [{size: [512, 512], batter: 300}]"), "past the middle"));
@@ -10377,6 +10467,52 @@ TEST_CASE("S8d: a bridge's kerbs of their own width; arches of their own spans")
     CHECK(anyIssue(wide, "`spans` is each opening's width"));
 }
 
+TEST_CASE("RQ-2: a bridge's kerbs and rope bars are closed at both ends, unless an end post covers them")
+{
+    // D4's jetties, ferry and skiff (p5, p6, p7, p12, "missing texture"): the kerbs had outer, inner and top faces
+    // but no ends, so each end of the bridge showed two open boxes.
+    std::vector<ProjectIssue> issues;
+    IdsLock ids;
+    const OutdoorThings things = thingsOf("structures:\n"
+        "  - {id: thing:hump, kind: bridge, line: [[20, 90], [28, 90]], width: 384, kerb: 64, rise: 128}\n"
+        "  - {id: thing:bent, kind: bridge, line: [[20, 100], [24, 100], [24, 104]], width: 256, kerb: 48, "
+        "railing: rope, height: 900}\n"
+        "  - {id: thing:posts, kind: bridge, line: [[20, 110], [28, 110]], width: 256, kerb: 48, railing: rope, "
+        "railing_height: 144, towers: [96, 96, 352]}\n", issues, ids);
+    REQUIRE(issues.empty());
+    // The faces lying in an end's plane (x or y at `at`), facing out along `out`, over the deck's end.
+    const auto endFaces = [](const Game::OutdoorBModel &model, int axis, int at, double out)
+    {
+        size_t count = 0;
+
+        for (const Game::OutdoorBModelFace &face : model.faces)
+        {
+            const bool inPlane = std::all_of(face.vertexIndices.begin(), face.vertexIndices.end(),
+                [&](uint16_t index)
+            {
+                return std::abs((axis == 0 ? model.vertices[index].x : model.vertices[index].y) - at) <= 1;
+            });
+            count += inPlane && faceNormal(model, face)[axis] * out > 0.99 ? 1 : 0;
+        }
+
+        return count;
+    };
+    const Game::OutdoorBModel *pHump = modelNamed(things, "thing:hump");
+    const Game::OutdoorBModel *pBent = modelNamed(things, "thing:bent");
+    const Game::OutdoorBModel *pPosts = modelNamed(things, "thing:posts");
+    REQUIRE((pHump && pBent && pPosts));
+    // The deck's end and both kerbs' ends at each end of the humped bridge (built in pieces).
+    CHECK(endFaces(*pHump, 0, (20 - 64) * 512, -1.0) == 3);
+    CHECK(endFaces(*pHump, 0, (28 - 64) * 512, 1.0) == 3);
+    // A bent pier with rope bars: the deck, the kerbs and the bars at its start (west) and its end (south).
+    CHECK(endFaces(*pBent, 0, (20 - 64) * 512, -1.0) == 5);
+    CHECK(endFaces(*pBent, 1, (64 - 104) * 512, -1.0) == 5);
+    // End posts 96 across standing on the deck's edges cover the kerbs (32 wide) and the bars (48 thick, 144 up):
+    // only the deck's end lies in each end's plane facing out.
+    CHECK(endFaces(*pPosts, 0, (20 - 64) * 512, -1.0) == 1);
+    CHECK(endFaces(*pPosts, 0, (28 - 64) * 512, 1.0) == 1);
+}
+
 TEST_CASE("S8d: signpost arms between the compass's ways; diagonal arms, a gable door, chamfered deck posts clear")
 {
     std::vector<ProjectIssue> issues;
@@ -11159,7 +11295,9 @@ TEST_CASE("outdoor player bits, a question before the click's work, and things s
     // The bit tested and set for the member who clicks; the question asked after the lock, the work on the answer.
     const size_t lock = lua.find("IsPlayerBitSet(PlayerBit(11280))");
     const size_t right = lua.find("if continueStep == 2 then");
-    const size_t ask = lua.find("evt.AskQuestion(eventId, 1, 0, 2, \"Drink (Yes/No)?\", {\"Yes\", \"Y\"})");
+    // (Yes and No buttons: the answers only say yes.)
+    const size_t ask = lua.find("evt.AskChoiceWithAnswerSteps(eventId, 1, \"Drink (Yes/No)?\", "
+        "{{Answer = \"Yes\", Step = 2}, {Answer = \"No\", Step = 1}})");
     REQUIRE(lock != std::string::npos);
     REQUIRE(right != std::string::npos);
     REQUIRE(ask != std::string::npos);
@@ -11930,4 +12068,68 @@ TEST_CASE("D-170: a gate's leaves make no end faces against the gate's cheeks or
     CHECK(ends(things.models[1]) == 0);
     CHECK(ends(things.models[2]) == 0);
     CHECK(ends(things.models[3]) == 2);
+}
+
+TEST_CASE("walls.foot_gap: a wall on a slope across it stands on the lowest land under its whole footprint")
+{
+    // X1's `wall_run_5` (2026-11-27): a thick battered wall, its top following the land, along a hillside that
+    // falls 512 a cell to the south. Its foot lay 64 under the land along its line, so the south face's battered
+    // foot stood up to 154 over the meadow. Both faces' feet, the batter drawn out under the land included, now
+    // reach under the land, whether the top follows the land or is level.
+    for (const char *pTop : {", top: follow", ""})
+    {
+        CAPTURE(pTop);
+        LoweredOutdoorMap lowered;
+        const OutdoorThings things = thingsOnLand(std::string("structures:\n  - {id: thing:wall, kind: wall, "
+            "line: [[50, 50], [53, 50]], height: 512, thickness: 384, batter: 128, batter_height: 320") + pTop
+            + "}\n", lowered, [](LoweredOutdoorMap &land)
+        {
+            for (int y = 51; y <= 53; ++y)
+            {
+                for (int x = 44; x <= 59; ++x)
+                {
+                    land.samples[static_cast<size_t>(y) * outdoorNodeCount() + x] = 4;
+                }
+            }
+        });
+        REQUIRE(things.models.size() == 1);
+        const Game::OutdoorBModel &wall = things.models[0];
+        size_t feet = 0;
+        double worst = -1.0e9;
+
+        for (const Game::OutdoorBModelFace &face : wall.faces)
+        {
+            // The faces of the foot: the long sides reaching under the land along the line (640).
+            const std::array<double, 3> normal = faceNormal(wall, face);
+            int bottom = 1 << 30;
+
+            for (const uint16_t index : face.vertexIndices)
+            {
+                bottom = std::min(bottom, wall.vertices[index].z);
+            }
+
+            if (std::abs(normal[1]) < 0.5 || std::abs(normal[2]) > 0.7 || bottom >= 640)
+            {
+                continue;
+            }
+
+            ++feet;
+
+            for (const uint16_t index : face.vertexIndices)
+            {
+                const Game::OutdoorBModelVertex &vertex = wall.vertices[index];
+
+                if (vertex.z == bottom)
+                {
+                    const double x = vertex.x;
+                    const double y = vertex.y;
+                    const double land = lowered.groundRangeUnder({{x, y}, {x + 1.0, y}, {x, y + 1.0}})[0];
+                    worst = std::max(worst, vertex.z - land);
+                }
+            }
+        }
+
+        CHECK(feet >= 2);
+        CHECK(worst <= 0.0);
+    }
 }

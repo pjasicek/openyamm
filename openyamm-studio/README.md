@@ -170,7 +170,8 @@ there). `oymap build` makes a classic ODM with its scene and script:
   The numbers events name things by are kept in ids.lock.yml `cogs`. As indoors (Xeen, 2026-11-20): `{player_bit:
   n}` as a condition and an effect (`clear_player_bit`), the bit of the member who clicks; `question: {ask, answers,
   message, wrong_text, wrong_effects}` asked after `once` and the lock, the rest running on a right answer, the
-  `wrong_effects` (effect words, as indoors) on any other; and in any of the
+  `wrong_effects` (effect words, as indoors) on any other (answers that only say yes: Yes and No buttons, as
+  indoors); and in any of the
   handler's Lua `ShowThing("thing:x")` / `HideThing("thing:x")`, written as the calls `{show}` and `{hide}` write
   (statements), so a Lua branch changes what is drawn at once. A world without kits of its own (Xeen) may name any
   shipped world's texture, as the game mounts them all.
@@ -450,7 +451,9 @@ in `examples/shapes_gallery`):
   records do; effects `show_actors`, `hide_actors`, `set_texture: {of, to}`, `passable`, `solid`, `show`, `hide`
   (faces of a door, or of a platform or wall panel with an `id`, by a cog number the lock keeps); wiring `side` (a
   door's event for one side of its leaf; a second event for the other side); `question` (an answer the handler
-  reads; `wrong_effects`, effect words run on a wrong answer, since 2026-11-20); `trigger: leave`; a decoration as an event's source; `once` on doors, texts, teleports and scripts. A
+  reads; `wrong_effects`, effect words run on a wrong answer, since 2026-11-20; since 2026-11-27 a question whose
+  `answers` only say yes (Yes, Y, OK, Aye ..., any case) is asked with Yes and No buttons, AskChoiceWithAnswerSteps,
+  No running the wrong answer's branch, so that no typed "yes" is a riddle; any other answer keeps it typed); `trigger: leave`; a decoration as an event's source; `once` on doors, texts, teleports and scripts. A
   surface may leave out `size` for a liquid; a chest's `items` refuses a roll written as a negative number;
   `ids.lock.yml` forgets removed ids; a `path` takes 64 points. `solve` and `audit --reach`: a kill test waits until
   its monsters are reached, steps onto and off a ramp's end, ladders, sectors too low to stand in are niches;
@@ -821,6 +824,20 @@ studio writes what they read since S8a, below).
   so it swings through its doorway: it is built as a rotating mover (`kind: rotating`, `extra_rooms`) whose faces are
   listed in the opening's two rooms, and is drawn while either room is seen (XD-05's gate leaves vanished when the yard
   was seen alone through a window). `tools/xeen/check_door_leaves.py` `leaf.swing_room` checks it.
+- **Leaf ends inside the leaf** (2026-11-27, F83): a door leaf's upright ends, its top or underside and a trapdoor's
+  four sides are drawn 2 inside the leaf (its front and back keep the doorway's size), and a trapdoor turns about a
+  line 2 inside its hole, so no closing face lies in the plane of a jamb, the sill, the lintel, a hole's side or the
+  other leaf's meeting end, shut or open (the game draws both sides of every face: DD-12's cage gates flickered
+  through their bars, DD-13's trapdoor down its hole's sides). A folding leaf's free edge takes its inset end along.
+- **Covered block faces are not built** (2026-11-27, D-213; `core/ContactFaces.cpp`): an upright side or the underside
+  of a static, solid block (a level, platform, flight step, pillar, beam, post or prop box) that opposite faces of its
+  own plane wholly cover is left out: a level's edge on its room's wall, the shared edge of two side-by-side levels, a
+  flight's head against the level it climbs to, a platform's underside on a level or platform top. Partly covered
+  faces stay, and so do tops, the room's shell, moving parts, unseen, passable, hidden or event-changed blocks, chests
+  of a kind, and any face covered only by a portal or by a moving, unseen, passable, event-changed, translucent,
+  liquid or cut-out face. The build prints `contact faces not built: N (A sq units)` (`--json`:
+  `contact_faces_not_built`, `contact_face_area`). Face numbers change, so a rebuilt map's saved state resets as for
+  any rebuild.
 - **Touch events** (wiring `touch: true` on a clicked event whose source is a door, wall panel, platform, switch or
   exit): the source's faces also run the event when the party walks into them, once per contact (leaning on it does
   not run it again; `once: true` for one time only). Xeen's mirages (XD-10, D-4): `{preset: door, source:
@@ -1256,6 +1273,27 @@ level across its width").
   <thing>` where a bed lowers a node by more than 64 within a cell of a building's plot or of a portal, fountain,
   well, obelisk, stone ring, trilithon or arch (X3's Newcastle stair under the mirror's dais). A warning: end the road
   at the thing's edge or give it `bed`.
+
+## Xeen pins round P7 (2026-11-27)
+
+Unit cases: "RQ-2: a bridge's kerbs and rope bars are closed at both ends ...", the buttress case in "O-D: a battered
+part ...", "P7: scatter keeps a clicked decoration's whole radius ..." (`tests/OutdoorTests.cpp`); the door-leaf and
+question cases are in their own entries ("Leaf ends inside the leaf"; wiring `question`).
+
+- **Bridge kerb ends** (`core/OutdoorThings.cpp raiseBridge`): each kerb has an end face at both ends of the bridge,
+  over the deck's end, looking out along the line, and a `railing: rope` bar has end caps; an end post (`towers`)
+  that covers a kerb's or a bar's end (its near side lies in the deck's end plane) leaves that end out. Before, every
+  kerbed bridge showed two open kerb boxes at each end (D4's jetties and ferry, "missing texture").
+- **Buttress `front`** (`core/OutdoorBuildings.cpp raiseButtresses`): the front's height over the part's floor, -256
+  to `height` (left out: `height` less `depth`, the 45-degree top as before, which is just too steep to walk:
+  normal z 0.7071 under the game's 0.70767). With `front` the height may be under the depth; a front at or under the
+  ground's foot ends the pier where its top meets the foot, with no front face: a root running gently into the
+  ground (D2's great tree, p3 "an invisible wall": `{depth: 360, height: 192, front: -32}` is a top of normal z 0.85).
+- **Scatter round a clicked decoration** (`core/OutdoorPlaces.cpp`): a placed decoration with a click event or a
+  number events change it by keeps the scatter off its whole radius (the larger of its drawn reach and its table
+  radius), the scattered one's table radius and 48 more (`ClickGap`, as `tools/xeen/check_click_clear.py`
+  `click.crowded`); other placed decorations as before, both radii times 0.6. D6 p2: a rock 83 from the archers'
+  campfire took the crosshair.
 
 ## The hosted page (S5c)
 

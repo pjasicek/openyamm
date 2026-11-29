@@ -1780,6 +1780,8 @@ int runBuild(const std::vector<std::string> &rawArguments)
             writer.field("entities", static_cast<uint64_t>(result.entities));
             writer.field("events", static_cast<uint64_t>(result.events));
             writer.field("chests", static_cast<uint64_t>(result.chests));
+            writer.field("contact_faces_not_built", static_cast<uint64_t>(result.contactFaces));
+            writer.field("contact_face_area", static_cast<int64_t>(std::llround(result.contactFaceArea)));
         }
 
         writer.endObject();
@@ -1852,6 +1854,10 @@ int runBuild(const std::vector<std::string> &rawArguments)
         return 0;
     }
 
+    // D-213: the block faces other faces of their plane wholly cover, left out (before the summary, which stays the
+    // last line).
+    std::cout << "contact faces not built: " << result.contactFaces << " ("
+              << static_cast<long long>(std::llround(result.contactFaceArea)) << " sq units)\n";
     std::cout << (options.dryRun ? "would build " : "built ") << result.mapFile << ": " << result.sectors - 1
               << " rooms, " << result.faces << " faces, " << result.portals << " portals, " << result.doors
               << " doors, " << result.lights << " lights, " << result.spawns << " spawns, " << result.events

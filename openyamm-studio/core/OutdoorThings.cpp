@@ -1716,7 +1716,72 @@ private:
             wayOut(line.front(), line[1]), lowest, top, thickness);
         const bool endCovered = !closed && batter <= 0.0 && !follow && wallEndCovered(node, line.back(),
             wayOut(line.back(), line[line.size() - 2]), lowest, top, thickness);
-        const double foot = lowest - 64.0;
+        // walls.foot_gap (X1's `wall_run_5`, 2026-11-27): the lowest land under a stretch's whole footprint from
+        // `from` to `to` along it, every 64 along and across, for a foot at `base`: a thick wall on a slope across
+        // it meets land far under its line's, and a battered face's foot lies out past its side where the foot is
+        // under the line's land (the face's plane runs on down from there).
+        const auto lowestUnder = [&](size_t index, double from, double to, double base)
+        {
+            const size_t next = (index + 1) % line.size();
+            const double length = std::max(lengthOf(line[index], line[next]), 1.0e-9);
+            const int steps = std::max(1, static_cast<int>(std::ceil((to - from) / 64.0 - 1.0e-9)));
+            double land = 1.0e18;
+
+            for (int step = 0; step <= steps; ++step)
+            {
+                const double share = (from + (to - from) * step / steps) / length;
+                const auto at = [share](const Point2 &a, const Point2 &b)
+                {
+                    return Point2{a[0] + (b[0] - a[0]) * share, a[1] + (b[1] - a[1]) * share};
+                };
+                const Point2 r = at(right[index], right[next]);
+                const Point2 l = at(left[index], left[next]);
+                const double width = std::max(lengthOf(r, l), 1.0e-9);
+                const double in = batter > 0.0
+                    ? batter * std::min((base - landAt(at(line[index], line[next]))) / batterHeight, 1.0) : 0.0;
+                const Point2 rFoot = {r[0] + (l[0] - r[0]) * in / width, r[1] + (l[1] - r[1]) * in / width};
+                const Point2 lFoot = {l[0] + (r[0] - l[0]) * in / width, l[1] + (r[1] - l[1]) * in / width};
+                const int across = std::max(2, static_cast<int>(std::ceil(lengthOf(rFoot, lFoot) / 64.0)));
+
+                for (int point = 0; point <= across; ++point)
+                {
+                    const double part = static_cast<double>(point) / across;
+                    land = std::min(land, landAt({rFoot[0] + (lFoot[0] - rFoot[0]) * part,
+                        rFoot[1] + (lFoot[1] - rFoot[1]) * part}));
+                }
+            }
+
+            return land;
+        };
+        // A foot 64 under that land; lowering it draws a battered foot out further, so again until it holds.
+        const auto settled = [](double base, const auto &landUnder)
+        {
+            for (int round = 0; round < 8; ++round)
+            {
+                const double under = landUnder(base) - 64.0;
+
+                if (under > base - 0.5)
+                {
+                    break;
+                }
+
+                base = under;
+            }
+
+            return base;
+        };
+        const double foot = settled(lowest - 64.0, [&](double base)
+        {
+            double land = 1.0e18;
+
+            for (size_t index = 0; index < stretches; ++index)
+            {
+                land = std::min(land, lowestUnder(index, 0.0, lengthOf(line[index], line[(index + 1) % line.size()]),
+                    base));
+            }
+
+            return land;
+        });
         // Batch O-H: `passage_along`: a way through the wall along its line from end to end, its floor at `floor`
         // (map units), `width` across, `height` to a flat ceiling (Erathia's Fort Riverstride: the road at 1088 east
         // to west through the block over the river's gate).
@@ -1906,7 +1971,12 @@ private:
                     // lintel over an arch has no underside of its own, the arch's soffits close it: it is known by
                     // its low over the foot, else it filled the arched gate from the land up, Burlock's village wall
                     // on Xeen's X4, Discord 2026-11-24).
-                    const double base = follow && low <= foot + 0.5 ? std::min(ground(a), ground(b)) - 64.0 : low;
+                    const double base = follow && low <= foot + 0.5
+                        ? settled(std::min(ground(a), ground(b)) - 64.0, [&](double z)
+                        {
+                            return lowestUnder(index, a, b, z);
+                        })
+                        : low;
                     const auto knee = [&](double along)
                     {
                         return std::min(batter > 0.0 ? ground(along) + batterHeight : topAt(along), topAt(along));
@@ -2759,6 +2829,10 @@ private:
             return;
         }
 
+        // An end post stands centred on the deck's edge with its near side in the deck's end plane: a kerb's or a
+        // rope's end it covers gets no end face, which would lie back to back with the post's side.
+        const bool kerbInTowers = towers[0] > 0.0 && towers[1] * 0.5 >= kerbWidth && towers[2] >= kerb;
+        const bool ropeInTowers = towers[0] > 0.0 && towers[1] >= rope && towers[2] >= railingHeight;
         std::vector<Point2> left;
         std::vector<Point2> right;
         sidesOf(line, false, width * 0.5, left, right);
@@ -2899,6 +2973,22 @@ private:
                             {outward[0], outward[1], 0.0}, sideTexture);
                         addFacing(builder, {low(innerTop0), low(innerTop1), innerTop1, innerTop0},
                             {-outward[0], -outward[1], 0.0}, sideTexture);
+
+                        // The bar's end caps at the bridge's two ends (RQ-2, as the kerbs'), unless an end post
+                        // (`towers`, its near side in the deck's end plane) covers them.
+                        const Point2 way = {line[index + 1][0] - line[index][0], line[index + 1][1] - line[index][1]};
+
+                        if (!ropeInTowers && index == 0 && pieceIndex == 0)
+                        {
+                            addFacing(builder, {outerTop0, innerTop0, low(innerTop0), low(outerTop0)},
+                                {-way[0], -way[1], 0.0}, sideTexture);
+                        }
+
+                        if (!ropeInTowers && index + 2 == line.size() && pieceIndex + 1 == pieces)
+                        {
+                            addFacing(builder, {outerTop1, innerTop1, low(innerTop1), low(outerTop1)},
+                                {way[0], way[1], 0.0}, sideTexture);
+                        }
                     }
                 }
 
@@ -2933,6 +3023,27 @@ private:
                         builder.addSurface(outerFace, sideTexture, m_event);
                         builder.addSurface(innerFace, sideTexture, m_event);
                         builder.addSurface(topFace, sideTexture, m_event);
+
+                        // The kerb's end at each end of the bridge, over the deck's end face, looking out along the
+                        // line (P7 2026-11-27, RQ-2: D4's jetties and ferry showed open kerb boxes, read as missing
+                        // textures; a walkway's kerbs always had theirs).
+                        for (const bool atEnd : {false, true})
+                        {
+                            if (kerbInTowers || (atEnd ? index + 2 != line.size() || pieceIndex + 1 != pieces
+                                                       : index != 0 || pieceIndex != 0))
+                            {
+                                continue;
+                            }
+
+                            const double share = atEnd ? to : from;
+                            const double z = atEnd ? z1 : z0;
+                            const Point2 &head = atEnd ? line.back() : line.front();
+                            const Point2 &before = atEnd ? line[line.size() - 2] : line[1];
+                            const double run = std::max(lengthOf(before, head), 1.0e-9);
+                            builder.addSurface(outdoorFacing({edge(share, 0.0, z), edge(share, inset, z),
+                                edge(share, inset, z + kerb), edge(share, 0.0, z + kerb)},
+                                {(head[0] - before[0]) / run, (head[1] - before[1]) / run, 0.0}), sideTexture, m_event);
+                        }
                     }
                 }
             }

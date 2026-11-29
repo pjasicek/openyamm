@@ -1222,7 +1222,8 @@ std::string OutdoorEventWords::expandThingCalls(const std::string &lua, const st
 }
 
 // A `question` before what the handler does (as an indoor wiring's): the lines after `once` and the lock run only on
-// one of the `answers`; the game runs the handler again with the step AskQuestion names for the answer.
+// one of the `answers`; the game runs the handler again with the step AskQuestion names for the answer. Answers that
+// are all yes-forms are asked with Yes and No buttons instead (questionCall).
 void OutdoorEventWords::ask(const YAML::Node &question, const std::string &path, std::vector<std::string> &body)
 {
     const std::string asked = question.IsMap() ? textOf(question, "ask") : std::string();
@@ -1238,12 +1239,12 @@ void OutdoorEventWords::ask(const YAML::Node &question, const std::string &path,
 
     constexpr int WrongStep = 1;
     constexpr int RightStep = 2;
-    std::string answerList;
+    std::vector<std::string> answerWords;
 
     for (size_t index = 0; index < answers.size(); ++index)
     {
         noteRead(answers[index]);
-        answerList += (answerList.empty() ? "" : ", ") + luaQuote(answers[index].Scalar());
+        answerWords.push_back(answers[index].Scalar());
     }
 
     const size_t actionStart = std::min(m_actionStart, body.size());
@@ -1274,8 +1275,7 @@ void OutdoorEventWords::ask(const YAML::Node &question, const std::string &path,
         lines.push_back("evt.SetMessage(" + luaQuote(message) + ")");
     }
 
-    lines.push_back("evt.AskQuestion(eventId, " + std::to_string(WrongStep) + ", 0, " + std::to_string(RightStep)
-        + ", " + luaQuote(asked) + ", {" + answerList + "})");
+    lines.push_back(questionCall("eventId", WrongStep, RightStep, asked, answerWords));
     body = std::move(lines);
 }
 

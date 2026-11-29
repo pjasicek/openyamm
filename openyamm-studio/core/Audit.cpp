@@ -5,6 +5,7 @@
 #include "core/Coplanar.h"
 #include "core/Compare.h"
 #include "core/EyeSector.h"
+#include "core/IndoorLowering.h"
 #include "core/Looks.h"
 #include "core/Metrics.h"
 #include "core/OutdoorInteractive.h"
@@ -3917,8 +3918,8 @@ std::vector<AuditFinding> auditQuestions(const LoadedMap &map, const std::string
                 std::transform(lower.begin(), lower.end(), lower.begin(),
                     [](unsigned char character) { return static_cast<char>(std::tolower(character)); });
 
-                // A yes or no needs no clue.
-                if (lower.size() > 1 && lower != "yes" && lower != "no")
+                // A yes or no needs no clue (a question of yes-forms alone is asked with buttons: questionCall).
+                if (lower.size() > 1 && !isYesAnswer(lower) && lower != "no")
                 {
                     handler.answers.push_back(lower);
                 }

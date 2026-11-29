@@ -184,15 +184,21 @@ struct ScatterOptions
 // How much of a placed decoration's radius and a scattered one's must lie between their middles (F73, X7 p7: a dead
 // tree's trunk out of a boulder; tools/xeen/town_fit_check.py `decorations.through` judges by the same share).
 constexpr double ClearShare = 0.6;
+// A placed decoration that is clicked (a click event, or a number events change it by) keeps the scatter off its
+// whole radius, the scattered one's and this much more (map units), so the crosshair finds it from every side (P7
+// 2026-11-27, D6 p2: a rock 83 from the archers' campfire took the click; tools/xeen/check_click_clear.py
+// `click.crowded` judges by the same gap over their table radii).
+constexpr double ClickGap = 48.0;
 // The largest placed decoration (map units from its middle) kept clear of as a disc (the check's limit too).
 constexpr double MaxClearReach = 384.0;
 
 class Placer
 {
 public:
-    // `clear`: the sketch's placed decorations, [x, y, radius] in cells.
+    // `clear`: the sketch's placed decorations, [x, y, radius, gap] in cells: a gap of 0 or more for one that is
+    // clicked (kept clear by both radii and the gap), negative for the others (by both radii times ClearShare).
     Placer(const LoweredOutdoorMap &lowered, const std::vector<std::array<double, 4>> &keepOff,
-        const std::vector<std::array<double, 3>> &clear = {})
+        const std::vector<std::array<double, 4>> &clear = {})
         : m_lowered(lowered)
         , m_keepOff(keepOff)
         , m_clear(clear)
@@ -290,7 +296,8 @@ public:
     }
 
     // Whether a scattered decoration of radius `radius` (cells) at a place keeps clear of the placed decorations:
-    // (their radius + its) * ClearShare from each one's middle. Negative: anything goes.
+    // (their radius + its) * ClearShare from each one's middle, their radius + its + the gap from a clicked one's.
+    // Negative: anything goes.
     bool clearOfPlaced(double x, double y, double radius) const
     {
         if (radius < 0.0)
@@ -298,9 +305,10 @@ public:
             return true;
         }
 
-        return std::none_of(m_clear.begin(), m_clear.end(), [x, y, radius](const std::array<double, 3> &placed)
+        return std::none_of(m_clear.begin(), m_clear.end(), [x, y, radius](const std::array<double, 4> &placed)
         {
-            return oy::hypot(placed[0] - x, placed[1] - y) < (placed[2] + radius) * ClearShare;
+            const double apart = oy::hypot(placed[0] - x, placed[1] - y);
+            return placed[3] >= 0.0 ? apart < placed[2] + radius + placed[3] : apart < (placed[2] + radius) * ClearShare;
         });
     }
 
@@ -413,7 +421,7 @@ public:
 private:
     const LoweredOutdoorMap &m_lowered;
     const std::vector<std::array<double, 4>> m_keepOff;
-    const std::vector<std::array<double, 3>> m_clear;
+    const std::vector<std::array<double, 4>> m_clear;
     std::vector<uint8_t> m_blocked;
     std::vector<uint8_t> m_steep;
 };
@@ -722,20 +730,24 @@ bool placeOutdoorThings(
 
     // The sketch's placed decorations the scatter keeps clear of, in cells: each by its model's drawn reach (Xeen's
     // basalt boulders: 170 in the table, drawn 269), else its table radius. Only round pieces, up to MaxClearReach:
-    // a hull piece, a Sphinx or a great tree's crown is long or open, not a disc to keep out of.
-    std::vector<std::array<double, 3>> clear;
+    // a hull piece, a Sphinx or a great tree's crown is long or open, not a disc to keep out of. A clicked one by
+    // the larger of its drawn reach and its table radius, with ClickGap to spare, whatever its radius.
+    std::vector<std::array<double, 4>> clear;
 
     for (const OutdoorPlacedDecoration &decoration : placed)
     {
         const std::map<std::string, double>::const_iterator table = tableRadii.find(decoration.name);
         const std::map<std::string, double>::const_iterator drawn = drawnReach.find(decoration.name);
-        const double radius = drawn != drawnReach.end() ? drawn->second
-            : table == tableRadii.end() ? 0.0 : table->second;
+        const double tableRadius = table == tableRadii.end() ? 0.0 : table->second;
+        const bool clicked = decoration.event != 0 || decoration.number != 0;
+        const double radius = drawn == drawnReach.end() ? tableRadius
+            : clicked ? std::max(drawn->second, tableRadius) : drawn->second;
 
-        if (radius > 0.0 && radius <= MaxClearReach)
+        if ((radius > 0.0 || clicked) && radius <= MaxClearReach)
         {
             clear.push_back({decoration.x / OutdoorCellSize + sideCells() / 2,
-                sideCells() / 2 - decoration.y / OutdoorCellSize, radius / OutdoorCellSize});
+                sideCells() / 2 - decoration.y / OutdoorCellSize, radius / OutdoorCellSize,
+                clicked ? ClickGap / OutdoorCellSize : -1.0});
         }
     }
 

@@ -26,8 +26,8 @@ namespace
 {
 using Point2d = std::array<double, 2>;
 
-constexpr double PlaneDistance = 1.0;
-constexpr double NormalAgreement = 0.9999996;
+constexpr double PlaneDistance = CoplanarPlaneDistance;
+constexpr double NormalAgreement = CoplanarNormalAgreement;
 constexpr double LeastArea = 8.0;
 constexpr double LeastWidth = 1.5;
 
@@ -389,10 +389,10 @@ std::string named(const std::map<int, std::string> &names, int number, const std
 }
 }
 
-double projectedOverlapArea(
-    const std::vector<std::array<double, 3>> &first,
-    const std::vector<std::array<double, 3>> &second,
-    const std::array<double, 3> &normal)
+namespace
+{
+// The axis a plane of `normal` is projected along (its normal's largest part).
+int projectionAxis(const std::array<double, 3> &normal)
 {
     int dropped = 0;
 
@@ -404,27 +404,43 @@ double projectedOverlapArea(
         }
     }
 
+    return dropped;
+}
+
+// A polygon projected along that axis, counter-clockwise.
+std::vector<Point2d> projectedPolygon(const std::vector<std::array<double, 3>> &points, int dropped)
+{
     const int u = dropped == 0 ? 1 : 0;
     const int v = dropped == 2 ? 1 : 2;
-    const auto flat = [u, v](const std::vector<std::array<double, 3>> &points)
+    std::vector<Point2d> polygon;
+
+    for (const std::array<double, 3> &point : points)
     {
-        std::vector<Point2d> polygon;
+        polygon.push_back({point[u], point[v]});
+    }
 
-        for (const std::array<double, 3> &point : points)
-        {
-            polygon.push_back({point[u], point[v]});
-        }
+    if (signedArea(polygon) < 0.0)
+    {
+        std::reverse(polygon.begin(), polygon.end());
+    }
 
-        if (signedArea(polygon) < 0.0)
-        {
-            std::reverse(polygon.begin(), polygon.end());
-        }
+    return polygon;
+}
+}
 
-        return polygon;
-    };
+bool projectedPolygonConvex(const std::vector<std::array<double, 3>> &points, const std::array<double, 3> &normal)
+{
+    return points.size() >= 3 && convex(projectedPolygon(points, projectionAxis(normal)));
+}
 
-    std::vector<Point2d> subject = flat(first);
-    std::vector<Point2d> clip = flat(second);
+double projectedOverlapArea(
+    const std::vector<std::array<double, 3>> &first,
+    const std::vector<std::array<double, 3>> &second,
+    const std::array<double, 3> &normal)
+{
+    const int dropped = projectionAxis(normal);
+    std::vector<Point2d> subject = projectedPolygon(first, dropped);
+    std::vector<Point2d> clip = projectedPolygon(second, dropped);
 
     if (subject.size() < 3 || clip.size() < 3 || std::abs(normal[dropped]) < 1.0e-6)
     {

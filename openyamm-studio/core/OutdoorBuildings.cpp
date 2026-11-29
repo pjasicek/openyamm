@@ -1195,20 +1195,33 @@ private:
         {
             OutdoorButtressPlan &plan = part.buttresses;
             double count = 0.0;
+            double front = 0.0;
+            const bool hasFront = childOf(buttresses, "front").IsDefined();
             const bool readable = buttresses.IsMap() && numberOf(buttresses, "count", count)
                 && (!childOf(buttresses, "width").IsDefined() || numberOf(buttresses, "width", plan.width))
                 && (!childOf(buttresses, "depth").IsDefined() || numberOf(buttresses, "depth", plan.depth))
-                && (!childOf(buttresses, "height").IsDefined() || numberOf(buttresses, "height", plan.height));
+                && (!childOf(buttresses, "height").IsDefined() || numberOf(buttresses, "height", plan.height))
+                && (!hasFront || numberOf(buttresses, "front", front));
             plan.count = static_cast<int>(count);
+            // RQ-3 (D2 p3): `front`, the front's height over the floor; the height itself may then be under the depth
+            // (a root running gently into the ground). Without it the top falls by the depth (1:1, 45 degrees).
+            const double height = plan.height > 0.0 ? plan.height : part.wallHeight;
+
+            if (hasFront)
+            {
+                plan.front = front;
+            }
 
             if (!readable || count < 1.0 || count > 16.0 || count != std::floor(count) || plan.width < 16.0
                 || plan.width > 512.0 || plan.depth < 16.0 || plan.depth > 512.0 || plan.height < 0.0
-                || plan.height > part.wallHeight || (plan.height > 0.0 && plan.height <= plan.depth))
+                || plan.height > part.wallHeight || (!hasFront && plan.height > 0.0 && plan.height <= plan.depth)
+                || (hasFront && (front < -256.0 || front > height)))
             {
                 add(at + ".buttresses", "buttresses are {count (1 to 16 on each wall named), width (16 to 512; 64), "
                     "depth (how far they stand out, 16 to 512; 64), height (at the wall, more than their depth and "
-                    "up to the walls' height; left out: the walls' height), walls (all when left out)}: each top "
-                    "slopes down to the front by its depth");
+                    "up to the walls' height; left out: the walls' height), front (the front's height over the "
+                    "floor, -256 to the height; then the height may be under the depth), walls (all when left out)}: "
+                    "each top slopes down to the front by its depth, or to `front`");
                 plan.count = 0;
             }
             else if (part.posts > 0.0 || part.taper != 1.0)
@@ -4246,7 +4259,12 @@ private:
             const std::array<double, 3> out = {along[1], -along[0], 0.0};
             const double foot = groundFoot();
             const double back = m_floor + plan.height;
-            const double front = back - plan.depth;
+            const double drawnFront = plan.front.has_value() ? m_floor + *plan.front : back - plan.depth;
+            // A front at or under the foot (`front` under the floor, RQ-3): the top meets the foot short of the
+            // front, and the pier ends there in an edge, with no front face.
+            const bool buried = drawnFront <= foot + 0.5;
+            const double depth = buried ? plan.depth * (back - foot) / std::max(back - drawnFront, 1.0) : plan.depth;
+            const double front = buried ? foot : drawnFront;
 
             for (int index = 0; index < plan.count; ++index)
             {
@@ -4255,14 +4273,26 @@ private:
                 const double to = std::min(length, middle + plan.width * 0.5);
                 const Point2 wallFrom = onWall(wall, from);
                 const Point2 wallTo = onWall(wall, to);
-                const Point2 frontFrom = onWall(wall, from, -plan.depth);
-                const Point2 frontTo = onWall(wall, to, -plan.depth);
-                surface(facing({at(frontFrom, foot), at(frontTo, foot), at(frontTo, front), at(frontFrom, front)}, out),
-                    stone, m_nameEvent);
-                surface(facing({at(wallFrom, foot), at(frontFrom, foot), at(frontFrom, front), at(wallFrom, back)},
-                    {-along[0], -along[1], 0.0}), stone, m_nameEvent);
-                surface(facing({at(frontTo, foot), at(wallTo, foot), at(wallTo, back), at(frontTo, front)}, along),
-                    stone, m_nameEvent);
+                const Point2 frontFrom = onWall(wall, from, -depth);
+                const Point2 frontTo = onWall(wall, to, -depth);
+
+                if (buried)
+                {
+                    surface(facing({at(wallFrom, foot), at(frontFrom, foot), at(wallFrom, back)},
+                        {-along[0], -along[1], 0.0}), stone, m_nameEvent);
+                    surface(facing({at(frontTo, foot), at(wallTo, foot), at(wallTo, back)}, along), stone,
+                        m_nameEvent);
+                }
+                else
+                {
+                    surface(facing({at(frontFrom, foot), at(frontTo, foot), at(frontTo, front), at(frontFrom, front)},
+                        out), stone, m_nameEvent);
+                    surface(facing({at(wallFrom, foot), at(frontFrom, foot), at(frontFrom, front), at(wallFrom, back)},
+                        {-along[0], -along[1], 0.0}), stone, m_nameEvent);
+                    surface(facing({at(frontTo, foot), at(wallTo, foot), at(wallTo, back), at(frontTo, front)}, along),
+                        stone, m_nameEvent);
+                }
+
                 surface(facing({at(wallFrom, back), at(wallTo, back), at(frontTo, front), at(frontFrom, front)},
                     {0.0, 0.0, 1.0}), stone, m_nameEvent);
             }

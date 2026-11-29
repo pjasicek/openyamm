@@ -1,6 +1,7 @@
 #include "core/IndoorLowering.h"
 
 #include "core/ChestKinds.h"
+#include "core/ContactFaces.h"
 #include "core/OutdoorDecorationCollision.h"
 #include "core/CoreMath.h"
 #include "core/Polygon.h"
@@ -34,6 +35,12 @@ constexpr double StretchRatio = 1.6;
 constexpr double StretchDensity = 3.0;
 // A switch plate, an exit face, a covering wall panel and other panels stand this far in front of their wall.
 constexpr double PanelOffset = 2.0;
+// A door leaf's closing faces (its upright ends, its top or underside, a trapdoor's sides) are drawn this far inside
+// the leaf, and a trapdoor turns about a line this far inside its hole: shut or open, none of them then lies in the
+// plane of the doorway's sill, lintel or jamb, of a shaft's wall or of the other leaf's meeting end, where the game
+// (which draws both sides of every face) shows them flickering through bars and as they swing (F83, 2026-11-27:
+// DD-12's cage gates, DD-13's trapdoor). The front and back stay the doorway's size, so shut nothing changes to see.
+constexpr double LeafInset = 2.0;
 // The BLV entity flag of a decoration that is not there until an event shows it (MM LEVEL_DECORATION_INVISIBLE).
 constexpr uint16_t DecorationStartsHidden = 0x0020;
 constexpr double MaximumWallThickness = 512.0;
@@ -12098,7 +12105,7 @@ private:
             // A leaf that slides sideways stops at the jamb: 2 further into the wall (the eighth merge) or 2 short of
             // it (tried on 2026-11-13, as the shipped maps' folding leaves stop) the game finds no way through the open
             // doorway (Castle Darkmoor's stair door; the Lincoln's door 26). Its trailing end, which then lies in the
-            // jamb's plane, is drawn 2 inside the leaf instead (addLeafEnd), so it does not flicker with the jamb.
+            // jamb's plane, is drawn 2 inside the leaf instead (LeafInset), so it does not flicker with the jamb.
             const double overtravel = sideways ? 0.0 : 2.0;
             const double moved = travel.value_or(fold ? std::max(1.0, extent - 4.0) : extent + overtravel);
             (sideways ? leaf.shiftAlong : leaf.shiftUp) = ways[index] * moved;
@@ -13418,6 +13425,7 @@ private:
     // work, effects, Lua) runs only when the answer is one of `answers`; a wrong answer shows `wrong_text`, if any,
     // and runs `wrong_effects` (the event's effect words: a trap's damage, a quest hook's Lua).
     // As the shipped scripts do it: the game runs the handler again with the step AskQuestion names for the answer.
+    // A question whose answers are all yes-forms is asked with Yes and No buttons instead (questionCall).
     bool lowerQuestion(const YAML::Node &question, const std::string &path, size_t actionStart, LoweredEvent &event)
     {
         const std::string ask = question.IsMap() ? textOr(question, "ask", "") : "";
@@ -13434,11 +13442,11 @@ private:
 
         constexpr int WrongStep = 1;
         constexpr int RightStep = 2;
-        std::string answerList;
+        std::vector<std::string> answerWords;
 
         for (const YAML::Node &answer : answers)
         {
-            answerList += (answerList.empty() ? "" : ", ") + luaQuote(answer.Scalar());
+            answerWords.push_back(answer.Scalar());
         }
 
         std::vector<std::string> body = {"if continueStep == " + std::to_string(RightStep) + " then"};
@@ -13471,8 +13479,7 @@ private:
             body.push_back("evt.SetMessage(" + luaQuote(message) + ")");
         }
 
-        body.push_back("evt.AskQuestion(" + std::to_string(event.eventId) + ", " + std::to_string(WrongStep) + ", 0, "
-            + std::to_string(RightStep) + ", " + luaQuote(ask) + ", {" + answerList + "})");
+        body.push_back(questionCall(std::to_string(event.eventId), WrongStep, RightStep, ask, answerWords));
         event.body = body;
         event.continues = true;
         return true;
@@ -18793,7 +18800,10 @@ private:
         };
         addLevel(surface, top, true);
         addLevel(backSurface, bottom, false);
-        const std::array<Vec2, 4> footprint = {{{minX, minY}, {maxX, minY}, {maxX, maxY}, {minX, maxY}}};
+        // The four sides LeafInset inside the leaf: shut they would lie on the hole's sides, and the two across the
+        // hinge stay in those planes, down the shaft's walls, all the way as the leaf turns (DD-13, F83).
+        const std::array<Vec2, 4> footprint = {{{minX + LeafInset, minY + LeafInset}, {maxX - LeafInset,
+            minY + LeafInset}, {maxX - LeafInset, maxY - LeafInset}, {minX + LeafInset, maxY - LeafInset}}};
 
         for (size_t side = 0; side < 4; ++side)
         {
@@ -18816,8 +18826,13 @@ private:
         const Vec2 outward = hinge == "west" ? Vec2{-1.0, 0.0} : hinge == "east" ? Vec2{1.0, 0.0}
             : hinge == "south" ? Vec2{0.0, -1.0} : Vec2{0.0, 1.0};
         const double swing = numberOr(doorNode, "swing", 90.0);
-        const double pivotX = outward.x < 0.0 ? minX : outward.x > 0.0 ? maxX : (minX + maxX) / 2.0;
-        const double pivotY = outward.y < 0.0 ? minY : outward.y > 0.0 ? maxY : (minY + maxY) / 2.0;
+        // The hinge line LeafInset inside the hole: about the hole's very edge the face it runs along (the underside
+        // turning down, the top turning up) would come to lie in the plane of the hole's side at a right angle,
+        // over the floor's edge under a thinner leaf or a shaft's wall.
+        const double pivotX = outward.x < 0.0 ? minX + LeafInset : outward.x > 0.0 ? maxX - LeafInset
+            : (minX + maxX) / 2.0;
+        const double pivotY = outward.y < 0.0 ? minY + LeafInset : outward.y > 0.0 ? maxY - LeafInset
+            : (minY + maxY) / 2.0;
         door.pivot = {pivotX, pivotY, swing > 0.0 ? bottom : top};
         door.axis = {outward.y, -outward.x, 0.0};
         door.openDegrees = swing;
@@ -22389,6 +22404,20 @@ private:
 
             GlbNode node;
             node.name = box.nodeName;
+            // D-213: the upright sides and the underside of a static, solid block may lie flush on another solid;
+            // tagged, they are dropped at the end of the lowering where opposite faces of their plane wholly cover
+            // them (dropCoveredContactFaces). Not those of a block that is not drawn or not solid, hidden at the
+            // start, changed by an event (a cog), a plate or a moving part (a chest of a kind is laid apart, below),
+            // and never a top.
+            const bool mayLieFlush = !box.unseen && !box.passable && !box.startsHidden && !box.plate && box.cog <= 0
+                && box.nodeName.rfind("MECH_", 0) != 0;
+            const auto tagContact = [mayLieFlush, &node](size_t from)
+            {
+                for (size_t index = from; mayLieFlush && index < node.faces.size(); ++index)
+                {
+                    node.faces[index].solidContact = true;
+                }
+            };
             const double standing = box.bottom.value_or(baseFloorAt(room, box.centre.x, box.centre.y));
             const double top = box.toCeiling ? room.ceiling : box.top.value_or(standing + box.size[2]);
             double bottom = standing;
@@ -22548,18 +22577,23 @@ private:
                         texels.push_back({along / sideSurface.scale, (tall - point.z) / sideSurface.scale});
                     }
 
+                    const size_t sideFrom = node.faces.size();
                     addFace(node, sideSurface, points, texels, {frame.outward.x, frame.outward.y, 0.0});
+                    tagContact(sideFrom);
                     continue;
                 }
 
                 // The box is solid: its faces look outward.
+                const size_t sideFrom = node.faces.size();
                 addWallRectangle(
                     node, sideSurface, frame, 0.0, frame.length, bottom, top, 0.0,
                     {frame.outward.x, frame.outward.y, 0.0}, top);
+                tagContact(sideFrom);
             }
 
             if (box.hasBottom)
             {
+                const size_t undersideFrom = node.faces.size();
                 std::vector<Vec3> underside;
 
                 for (size_t index = 0; index < footprint.size(); ++index)
@@ -22598,6 +22632,8 @@ private:
                         node, undersideSurface, underside, false,
                         box.bottomEnd.has_value() || !box.bottomHeights.empty(), &underside);
                 }
+
+                tagContact(undersideFrom);
             }
 
             // A block of the room's shell goes into the room's own node.
@@ -22837,56 +22873,65 @@ private:
                     leafNode.name = leaf.nodeName;
                     addLeafSide(leafNode, m_doorDrawings[doorIndex], true, frame, opening, leaf, near);
                     addLeafSide(leafNode, m_doorDrawings[doorIndex], false, frame, opening, leaf, far);
-                    // An upright end of the leaf at `s`, and a level side of it at `height`.
-                    const auto addEnd = [&](double s, bool atLow)
-                    {
-                        addLeafEnd(leafNode, s, atLow, leaf.bottom, leaf.top);
-                    };
-                    const auto addLevel = [&](double height, bool up)
-                    {
-                        addLeafLevel(leafNode, leaf.low, leaf.high, height, up);
-                    };
+                    // Which of its upright ends (at its low and high end), its top and its underside the leaf shows.
+                    bool endAtLow = false;
+                    bool endAtHigh = false;
+                    bool showsTop = false;
+                    bool showsUnderside = false;
 
                     if (door.hinged)
                     {
                         // A leaf of a hinged pair swings: both its upright ends and its top show.
-                        addEnd(leaf.low, true);
-                        addEnd(leaf.high, false);
-                        addLevel(leaf.top, true);
+                        endAtLow = true;
+                        endAtHigh = true;
+                        showsTop = true;
                     }
                     else if (std::abs(leaf.shiftAlong) > Epsilon)
                     {
                         // A leaf that folds shows only its free end: the other stays against the jamb.
-                        // A whole leaf that slides into the wall as far as the jamb ends with its trailing end in the
-                        // jamb's plane, facing the same way: that end is drawn 2 inside the leaf, behind the jamb.
-                        const bool toJamb = !leaf.fold && std::abs(leaf.shiftAlong) >= leaf.high - leaf.low - 0.5;
-
-                        for (const bool atLow : {true, false})
-                        {
-                            if (!leaf.fold || atLow == (leaf.shiftAlong > 0.0))
-                            {
-                                const bool trailing = toJamb && atLow == (leaf.shiftAlong > 0.0);
-                                addEnd(atLow ? leaf.low + (trailing ? 2.0 : 0.0) : leaf.high - (trailing ? 2.0 : 0.0),
-                                    atLow);
-                            }
-                        }
-
+                        endAtLow = !leaf.fold || leaf.shiftAlong > 0.0;
+                        endAtHigh = !leaf.fold || leaf.shiftAlong < 0.0;
                         // Of two halves that pass each other the lower shows its top and the upper its underside.
-                        if (leaf.passes)
-                        {
-                            const bool lower = leaf.top < opening.top - Epsilon;
-                            addLevel(lower ? leaf.top : leaf.bottom, lower);
-                        }
+                        const bool lower = leaf.top < opening.top - Epsilon;
+                        showsTop = leaf.passes && lower;
+                        showsUnderside = leaf.passes && !lower;
                     }
                     else
                     {
                         // The half that sinks shows its top, the half that rises its underside.
-                        addLevel(leaf.shiftUp < 0.0 ? leaf.top : leaf.bottom, leaf.shiftUp < 0.0);
+                        showsTop = leaf.shiftUp < 0.0;
+                        showsUnderside = !showsTop;
 
                         if (leaf.passes)
                         {
                             const bool left = leaf.low > opening.fromLow + Epsilon;
-                            addEnd(left ? leaf.low : leaf.high, left);
+                            endAtLow = left;
+                            endAtHigh = !left;
+                        }
+                    }
+
+                    // Each LeafInset inside the leaf, meeting the others there: the leaf's own ends and level sides
+                    // lie in the planes of the jambs, the sill, the lintel or the other leaf's end (shut on the sill
+                    // and against the jambs, slid open to a jamb, swung with the top still in the lintel's plane).
+                    // The compiler's free edge of a folding leaf takes its inset faces along (IndoorBuild).
+                    const double low = leaf.low + (endAtLow ? LeafInset : 0.0);
+                    const double high = leaf.high - (endAtHigh ? LeafInset : 0.0);
+                    const double bottom = leaf.bottom + (showsUnderside ? LeafInset : 0.0);
+                    const double top = leaf.top - (showsTop ? LeafInset : 0.0);
+
+                    for (const bool atLow : {true, false})
+                    {
+                        if (atLow ? endAtLow : endAtHigh)
+                        {
+                            addLeafEnd(leafNode, atLow ? low : high, atLow, bottom, top);
+                        }
+                    }
+
+                    for (const bool up : {true, false})
+                    {
+                        if (up ? showsTop : showsUnderside)
+                        {
+                            addLeafLevel(leafNode, low, high, up ? top : bottom, up);
                         }
                     }
 
@@ -22916,15 +22961,19 @@ private:
             {
                 // A leaf that swings shows its edges and its top: close the slab. The hinge stands at the side of
                 // the doorway named by `hinge`, seen from the opening's `from` room (the wall runs right to left
-                // seen from inside, so the left side is the far end of the hole).
+                // seen from inside, so the left side is the far end of the hole). The ends and the top are drawn
+                // LeafInset inside the leaf, out of the jambs' and the lintel's planes, shut and swung.
                 const bool hingeLeft = textOr(doorNode, "hinge", "left") == "left";
+                const double low = opening.fromLow + LeafInset;
+                const double high = opening.fromHigh - LeafInset;
+                const double top = opening.top - LeafInset;
 
                 for (const bool atLow : {true, false})
                 {
-                    addLeafEnd(node, atLow ? opening.fromLow : opening.fromHigh, atLow, opening.bottom, opening.top);
+                    addLeafEnd(node, atLow ? low : high, atLow, opening.bottom, top);
                 }
 
-                addLeafLevel(node, opening.fromLow, opening.fromHigh, opening.top, true);
+                addLeafLevel(node, low, high, top, true);
                 LoweredDoor &hingedDoor = m_lowered.doors[doorIndex];
                 const Vec3 pivot =
                     frame.point(hingeLeft ? opening.fromHigh : opening.fromLow, (near + far) / 2.0, opening.bottom);
@@ -23924,6 +23973,46 @@ bool lowerIndoorProject(
         return false;
     }
 
+    // D-213: the tagged block faces that opposite faces of their plane wholly cover are not built. The textures a
+    // cover must not wear: the cut-outs (the options' and those whose picture in the mount or the asset root has
+    // transparent texels) and the world's liquids.
+    std::set<std::string> textures;
+
+    for (const GlbNode &node : lowered.nodes)
+    {
+        for (const GlbFace &face : node.faces)
+        {
+            std::string texture = face.material;
+            std::transform(texture.begin(), texture.end(), texture.begin(), [](unsigned char letter)
+            {
+                return static_cast<char>(std::tolower(letter));
+            });
+            textures.insert(texture);
+        }
+    }
+
+    std::vector<std::filesystem::path> textureRoots;
+
+    for (const std::filesystem::path &root : {options.mountRoot, options.assetRoot})
+    {
+        if (!root.empty())
+        {
+            textureRoots.push_back(root);
+        }
+    }
+
+    std::set<std::string> seeThrough = seeThroughTexturesIn(textureRoots, textures);
+    seeThrough.insert(options.seeThroughTextures.begin(), options.seeThroughTextures.end());
+    const LiquidTextures liquids =
+        readLiquidTextures(options.liquidTableText, textOr(project.document("project.yml"), "world", ""));
+    const ContactFaceDrop dropped = dropCoveredContactFaces(lowered.nodes, lowered.metadata,
+        [&seeThrough, &liquids](const std::string &texture)
+        {
+            return seeThrough.contains(texture) || liquids.matches(texture);
+        });
+    lowered.contactFaces = dropped.faces;
+    lowered.contactFaceArea = dropped.area;
+
     // The lock keeps the numbers of ids the project no longer has (S5_BROWSER_EDITOR.md 2.4.1): an undo that brings a
     // removed door back finds its number. Only `oymap lock prune` drops them (retiredLockEntries).
     return true;
@@ -24097,6 +24186,50 @@ LiquidTextures readLiquidTextures(const std::string &tableText, const std::strin
     }
 
     return liquids;
+}
+
+bool isYesAnswer(const std::string &answer)
+{
+    const size_t first = answer.find_first_not_of(" \t");
+    const size_t last = answer.find_last_not_of(" \t");
+    std::string word = first == std::string::npos ? std::string() : answer.substr(first, last - first + 1);
+    std::transform(word.begin(), word.end(), word.begin(),
+        [](unsigned char character) { return static_cast<char>(std::tolower(character)); });
+
+    for (const char *pYes : {"yes", "y", "ok", "okay", "aye", "yea", "yeah", "yep", "sure"})
+    {
+        if (word == pYes)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+std::string questionCall(
+    const std::string &eventId,
+    int wrongStep,
+    int rightStep,
+    const std::string &ask,
+    const std::vector<std::string> &answers)
+{
+    if (!answers.empty() && std::all_of(answers.begin(), answers.end(), isYesAnswer))
+    {
+        return "evt.AskChoiceWithAnswerSteps(" + eventId + ", " + std::to_string(wrongStep) + ", " + luaQuote(ask)
+            + ", {{Answer = \"Yes\", Step = " + std::to_string(rightStep) + "}, {Answer = \"No\", Step = "
+            + std::to_string(wrongStep) + "}})";
+    }
+
+    std::string answerList;
+
+    for (const std::string &answer : answers)
+    {
+        answerList += (answerList.empty() ? "" : ", ") + luaQuote(answer);
+    }
+
+    return "evt.AskQuestion(" + eventId + ", " + std::to_string(wrongStep) + ", 0, " + std::to_string(rightStep)
+        + ", " + luaQuote(ask) + ", {" + answerList + "})";
 }
 
 std::optional<double> facingWordDegrees(const YAML::Node &node)

@@ -33,6 +33,11 @@ struct CoplanarPair
     bool asOriginal = false;
 };
 
+// Two faces lie in one plane when their planes are within this many units and their normals agree to this cosine
+// (about a twentieth of a degree).
+constexpr double CoplanarPlaneDistance = 1.0;
+constexpr double CoplanarNormalAgreement = 0.9999996;
+
 // Every such pair of the map, in the start pose, the poses between and the moved pose. Faces that are portals or
 // invisible are not drawn and not looked at. Two planes are one when their normals agree within about a twentieth of
 // a degree and they lie within one unit of each other; an overlap counts when it is at least 8 square units and on
@@ -45,6 +50,10 @@ double projectedOverlapArea(
     const std::vector<std::array<double, 3>> &first,
     const std::vector<std::array<double, 3>> &second,
     const std::array<double, 3> &normal);
+
+// Whether a flat polygon is convex seen along `normal`, projected as projectedOverlapArea projects it (whose overlap
+// holds when at least one of its two polygons is convex).
+bool projectedPolygonConvex(const std::vector<std::array<double, 3>> &points, const std::array<double, 3> &normal);
 
 // Where a pair of faces in one plane lies and of what it is, to be found again in another map: the two textures
 // (lower case, in order), the plane's normal and the overlap's middle.
