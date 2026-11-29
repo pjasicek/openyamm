@@ -95,15 +95,16 @@ def world_sound(name: str) -> str:
     return f"{folder.capitalize()}/{name.rsplit('/', 1)[-1]}"
 
 
-def linear_mover(properties: dict) -> dict | None:
+def linear_mover(properties: dict, rule: dict) -> dict | None:
     """The scene `mover` block of an MM9 linear Door (no rotation): MM9 closes it CloseWaitTime seconds after it opened,
     unless it is Sticky (the rotating doors' rule, rotation.rotating_mover); a closing leaf reverses on a body with
-    ReopenOnContact, else waits for it to leave."""
+    ReopenOnContact, else waits for it to leave, unless the rule's `bodies` says otherwise (a trap's beam that shoves
+    the party off its perch: `bodies: push`, the Training Hall's Pushers)."""
     wait = float(properties.get("CloseWaitTime", 0.0) or 0.0)
     if wait <= 0.0 or properties.get("Sticky"):
         return None
-    return {"easing": "linear", "bodies": "reverse" if properties.get("ReopenOnContact") else "hold", "carry": False,
-            "auto_close_seconds": wait}
+    bodies = rule.get("bodies", "reverse" if properties.get("ReopenOnContact") else "hold")
+    return {"easing": "linear", "bodies": bodies, "carry": False, "auto_close_seconds": wait}
 
 
 def spin_block(properties: dict, pivot_native, vector_native) -> dict | None:
@@ -378,7 +379,7 @@ def build_movers(source, plan: dict, package, rooms, stats: Counter, mover_event
                 if shut_pose:
                     open_direction = -open_direction
                 # a door that starts open (MM9 StartOpen, or authored apart) stays open until it is shut once
-                linear = linear_mover(properties) if not (shut_pose or start_open(rule, properties)) else None
+                linear = linear_mover(properties, rule) if not (shut_pose or start_open(rule, properties)) else None
             if locks_itself(source, members):
                 # it locks itself as it opens, and MM9 never closes a locked door: no auto-close (locks_itself)
                 if spin is not None:

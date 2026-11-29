@@ -7227,7 +7227,7 @@
     ],
     "mover": {
      "easing": "linear",
-     "bodies": "hold",
+     "bodies": "push",
      "carry": false,
      "auto_close_seconds": 2.0
     },
@@ -7321,7 +7321,7 @@
     ],
     "mover": {
      "easing": "linear",
-     "bodies": "hold",
+     "bodies": "push",
      "carry": false,
      "auto_close_seconds": 2.0
     },
@@ -7415,7 +7415,7 @@
     ],
     "mover": {
      "easing": "linear",
-     "bodies": "hold",
+     "bodies": "push",
      "carry": false,
      "auto_close_seconds": 2.0
     },

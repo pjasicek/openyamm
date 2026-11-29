@@ -1,0 +1,24 @@
+# The Training Hall's pole room: the three sliding beams (Pusher0-2, doors 16 to 18, looped by timer 402) sweep the
+# party off the fixed beams (level_generation/projects/mm9r_traininghall/README.md, "The pole room"). Discord,
+# 2026-11-27: they stopped at the party and waited (the scene's `mover.bodies: hold`, the converter's default for a
+# linear MM9 Door without ReopenOnContact) instead of pushing it off. Pusher0 slides from x 696 to 363 over the beam at
+# y 2520, z 1229, which ends at x 363 over the water (z 370).
+#   ./build/game/openyamm --headless-run-scenario tests/scenarios/mm9/traininghall_pushers_push.yml --scenario-no-color
+id: mm9.traininghall_pushers_push
+title: "MM9 Training Hall: a sliding beam of the pole room pushes the party along its beam and off the end"
+world: mm9
+mode: faithful
+tags: [mm9, movers, regression]
+steps:
+  - load_map: {map: traininghall.blv}
+  # The timer's count set so that Pusher0 is shut now and comes out 5.25 seconds later.
+  - lua_event: {source: 'evt.SetMapVar("PushTick", 32)'}
+  - advance_runtime: {seconds: 4.0}
+  - assert: {mechanism: {id: 16, state: closed}}
+  - set_pose: {map: traininghall.blv, x: 530, y: 2520, z: 1229, yaw_degrees: 90, pitch: 0}
+  - advance_runtime: {seconds: 0.2}
+  - assert: {party_position: {x: 530, y: 2520, radius: 8, z_min: 1220, z_max: 1240}}
+  - advance_runtime: {seconds: 5.6}
+  - assert:
+      mechanism: {id: 16, state: open}
+      party_position: {x: 330, y: 2520, radius: 150, z_max: 900}

@@ -84,10 +84,12 @@ models:
   InvisibleBrush0: static              # Firethrough.dtx: the range's counters (collision only)
   InvisibleBrush1: static
   InvisibleBrush2: static              # the blocker in front of the front door
-  # --- the pole room: three beams slide to and fro for ever (MM9 Door Looping: 130-150 LT at 40, 2-3 s waits)
-  Pusher0: {group: Pusher0, motion: dat, click: false}
-  Pusher1: {group: Pusher1, motion: dat, click: false}
-  Pusher2: {group: Pusher2, motion: dat, click: false}
+  # --- the pole room: three beams slide to and fro for ever (MM9 Door Looping: 130-150 LT at 40, 2-3 s waits) and
+  # shove whoever stands on a pole into the water (bodies: push; with the linear doors' "hold" a beam stopped at the
+  # party and never pushed, Discord 2026-11-27)
+  Pusher0: {group: Pusher0, motion: dat, click: false, bodies: push}
+  Pusher1: {group: Pusher1, motion: dat, click: false, bodies: push}
+  Pusher2: {group: Pusher2, motion: dat, click: false, bodies: push}
   # --- double doors: the lobby's side doors and the ghouls' door to the pole room
   RotatingDoor0: {group: LobbyDoorE, motion: rotate, doorway: true, portal: doorportal0}
   RotatingDoor2: {group: LobbyDoorE, motion: rotate, doorway: true, portal: doorportal0}

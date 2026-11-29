@@ -15,3 +15,11 @@ Moved from the root `AGENTS.md` on 2026-11-24 (unchanged). The root keeps a one-
   for the scene files the converters write (`<stem>.scene.yml`, `.blv`; a region's scratch scene lacks the `terrain`
   block, which its convert.py adds only when installing). The hand-written MM9 Lua is
   `worlds/mm9/events/common/mm9_common.lua` and `worlds/mm9/behaviors/*.lua`: edit those directly.
+- Install a built file by writing a temporary file beside the old one and renaming it over it
+  (`review_root.install_file`, or `os.replace`), never with `cp` or by writing into the file: the files of
+  `assets_dev` and of the review roots are hard-linked into each other and into many snapshot roots under `output/`
+  (`stat -c %h <file>` shows hundreds of links), and a write into the file changes every one of them (2026-11-28: a
+  `cp` of a rebuilt scene changed it in 225 roots and had to be undone). A scene change also makes the map's
+  lighting bake stale by its recorded hash, whatever changed: run `tools/lighting/stale_bakes.py --check`, and for a
+  map lit by MM9's lightmaps run `mm9r_common/lightmap_transfer.py <project>` again (seconds) and install its
+  `.lighting` the same way.
