@@ -45,7 +45,6 @@ RegisterEvent(5, nil, function()
     evt.SetDoorState(1, DoorAction.Open)
     SetValue(MapVar(2), 1)
     evt.SetLight(40002, 0)
-    evt.StatusText("The Crucible Mother is dead. The seal on the hoard softens.", 5)
 end, nil)
 
 -- evt:vent_n_broken

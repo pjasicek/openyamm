@@ -306,7 +306,6 @@ RegisterEvent(35, nil, function()
     evt.CameraShake(0.9, 1.5)
     evt.SetLight(40017, 0)
     evt.SetLight(18, 1)
-    evt.StatusText("The Forgemaster falls. The forge-lock on the vault falls open.", 6)
 end, nil)
 
 -- evt:hammers

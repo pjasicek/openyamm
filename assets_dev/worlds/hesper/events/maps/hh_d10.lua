@@ -141,7 +141,6 @@ RegisterEvent(19, nil, function()
     end
     SetValue(MapVar(3), 1)
     SetValue(MapVar(4), 0)
-    evt.StatusText("The Conductor falls. The Grounding Rod hums at the coil's foot.", 6)
 end, nil)
 
 -- evt:console
@@ -291,7 +290,6 @@ RegisterEvent(31, nil, function()
     evt.KillMapActor(12)
     evt.KillMapActor(13)
     evt.KillMapActor(14)
-    evt.StatusText("Ward III is broken. The coil goes dark, and outside the storm falters.", 6)
     evt.PlayCinematic("ward3_falls", 4)
 end, nil)
 

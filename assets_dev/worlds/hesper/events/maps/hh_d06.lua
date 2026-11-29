@@ -225,7 +225,6 @@ RegisterEvent(29, nil, function()
     evt.CameraShake(1, 2)
     evt.SetLight(40012, 0)
     SetValue(MapVar(3), 0)
-    evt.StatusText("The Gullet Maw is dead. The Pylorus slackens.", 5)
 end, nil)
 
 -- evt:nerve_e

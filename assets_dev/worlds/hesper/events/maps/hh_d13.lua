@@ -573,7 +573,6 @@ RegisterEvent(90, nil, function()
     SetValue(MapVar(8), 0)
     evt.SetDestructibleDamage(1, true)
     evt.CameraShake(0.8, 1.5)
-    evt.StatusText("The Hierarch falls. Behind his throne, the reactor's cage unclenches. The ship's heart is bare.", 6)
 end, nil)
 
 -- evt:hierarch_falter

@@ -71,7 +71,7 @@ RegisterEvent(10, nil, function()
         return
     end
     SetValue(MapVar(2), 1)
-    evt.StatusText("Three-Jaws is dead. The kennels are empty.", 4)
+    -- the Lantern speaks (Empty the Kennels)
 end, nil)
 
 -- evt:lever

@@ -218,7 +218,6 @@ RegisterEvent(31, nil, function()
     evt.SetDoorState(9, DoorAction.Open)
     SetValue(MapVar(10), 1)
     SetValue(MapVar(3), 0)
-    evt.StatusText("The Ossuary Tyrant falls. The bone jaw of the Tail Vault grinds open.", 6)
 end, nil)
 
 -- evt:vault
@@ -238,7 +237,6 @@ RegisterEvent(33, nil, function()
     end
     Hesper.wardBroken(2)
     SetValue(MapVar(8), 1)
-    evt.StatusText("Ward II is broken. The Tyrant's bone armour dulls.", 5)
     evt.PlayCinematic("ward2_falls", 3)
 end, nil)
 

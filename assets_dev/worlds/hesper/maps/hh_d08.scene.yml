@@ -1096,13 +1096,13 @@ pulsing_lights:
     radius: [450, 450, 0.45, 0]
     start_on: true
   - key: 40044
-    position: [2450, -3750, -288]
+    position: [2482, -3750, -288]
     color: [255, 70, 25]
     intensity: [0.75, 1, 0.35, 0]
     radius: [650, 650, 0.35, 0]
     start_on: true
   - key: 40045
-    position: [3450, -5280, -288]
+    position: [3402, -5240, -288]
     color: [255, 70, 25]
     intensity: [0.75, 1, 0.35, 0]
     radius: [650, 650, 0.35, 0]
@@ -1180,7 +1180,7 @@ pulsing_lights:
     radius: [650, 650, 0.35, 0]
     start_on: true
   - key: 40052
-    position: [1450, -8050, -672]
+    position: [1226, -8170, -672]
     color: [255, 70, 25]
     intensity: [0.75, 1, 0.35, 0]
     radius: [650, 650, 0.35, 0]

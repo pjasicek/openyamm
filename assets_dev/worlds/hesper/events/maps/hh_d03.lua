@@ -9,7 +9,6 @@ RegisterEvent(1, nil, function()
         return
     end
     SetValue(MapVar(0), 1)
-    evt.StatusText("The armoury. Most racks are empty, but one blaster is still whole.", 6)
     Hesper.armouryReached()
 end, nil)
 
@@ -46,13 +45,12 @@ RegisterEvent(6, nil, function()
         return
     end
     SetValue(MapVar(2), 1)
-    evt.StatusText("The Custodian's light goes out.", 4)
     evt.SetLight(11, 0)
 end, nil)
 
 -- evt:exit
 RegisterEvent(7, "Kreegfall", function()
-    evt.MoveToMap(21504, -6144, 1056, 1024, 0, 0, 0, 0, "hh_kreegfall.odm")
+    evt.MoveToMap(21504, -6144, 1093, 1024, 0, 0, 0, 0, "hh_kreegfall.odm")
 end, "Kreegfall")
 
 -- evt:cask_cryo

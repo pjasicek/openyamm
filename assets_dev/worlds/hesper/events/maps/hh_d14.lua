@@ -35,7 +35,7 @@ RegisterEvent(2, nil, function()
         return
     end
     evt.StatusText("The root contracts around you and hauls you up through the crust.", 6)
-    evt.MoveToMap(17408, 18432, 1504, 1024, 0, 0, 0, 0, "hh_vharakesh.odm")
+    evt.MoveToMap(17408, 18432, 1632, 1024, 0, 0, 0, 0, "hh_vharakesh.odm")
 end, nil)
 
 -- evt:black_pool
@@ -231,7 +231,7 @@ end, nil)
 
 -- evt:exit_crater
 RegisterEvent(37, "The crater", function()
-    evt.MoveToMap(17408, 18432, 1504, 1024, 0, 0, 0, 0, "hh_vharakesh.odm")
+    evt.MoveToMap(17408, 18432, 1632, 1024, 0, 0, 0, 0, "hh_vharakesh.odm")
 end, "The crater")
 
 -- evt:exit_d13

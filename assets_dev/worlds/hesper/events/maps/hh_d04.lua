@@ -309,7 +309,6 @@ RegisterEvent(33, nil, function()
     evt.SetLight(40014, 0)
     evt.SetLight(15, 1)
     SetValue(MapVar(10), 0)
-    evt.StatusText("The Brood Mother is dead. The seal over her hoard sags open.", 6)
 end, nil)
 
 -- evt:nest_enter

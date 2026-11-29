@@ -2521,13 +2521,13 @@ pulsing_lights:
     radius: [550, 550, 0.3, 0]
     start_on: true
   - key: 40108
-    position: [1700, -1952, -234]
+    position: [1788, -1984, -234]
     color: [255, 130, 50]
     intensity: [0.6, 1, 0.3, 0]
     radius: [550, 550, 0.3, 0]
     start_on: true
   - key: 40109
-    position: [2406, -2700, -234]
+    position: [2398, -2604, -234]
     color: [255, 130, 50]
     intensity: [0.6, 1, 0.3, 0]
     radius: [550, 550, 0.3, 0]

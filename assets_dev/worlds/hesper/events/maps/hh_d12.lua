@@ -168,7 +168,6 @@ RegisterEvent(24, nil, function()
     evt.CameraShake(0.4, 1)
     SetValue(MapVar(3), 1)
     evt.CameraShake(0.6, 1.2)
-    evt.StatusText("The court is empty. Behind the thrones, the treasury opens.", 5)
 end, nil)
 
 -- evt:court_spent
@@ -327,7 +326,6 @@ RegisterEvent(44, nil, function()
     evt.SetLight(40014, 0)
     evt.SetLight(40015, 0)
     evt.CameraShake(0.4, 1)
-    evt.StatusText("Lady Ssekh falls. The doors of the court grind open; two thrones are left.", 6)
 end, nil)
 
 -- evt:lord_2_dead
@@ -347,7 +345,6 @@ RegisterEvent(45, nil, function()
     evt.SetLight(40014, 0)
     evt.SetLight(40015, 0)
     evt.CameraShake(0.4, 1)
-    evt.StatusText("Lord Mraal falls like a felled tower. The doors grind open; one throne is left.", 6)
 end, nil)
 
 -- evt:pit_wake

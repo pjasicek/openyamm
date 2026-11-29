@@ -79,7 +79,7 @@ RegisterEvent(25, "Ancient beacon", function()
     if not (not (IsQBitSet(QBit(120052)))) then
         return
     end
-    if evt.CheckMonstersKilled(ActorKillCheck.Group, 44, 0, false) then SetQBit(QBit(120052)); Hesper.say("The Lantern reaches into the pylon. The beacon wakes: a second gate on the web.") else Hesper.say("Living creep chokes the pylon. Burn it away first.") end
+    if evt.CheckMonstersKilled(ActorKillCheck.Group, 44, 0, false) then SetQBit(QBit(120052)); Hesper.lantern("creep_beacon") else Hesper.say("Living creep chokes the pylon. Burn it away first.") end
 end, "Ancient beacon")
 
 -- evt:thing:ancient_pylon
@@ -100,7 +100,8 @@ RegisterEvent(26, "Ancient relay", function()
       AddValue(pick[1], 5)
       evt.ForPlayer(Players.Current)
       evt.SetMapVar("pylon_restored", 1)
-      Hesper.say(tr("The Lantern wakes the relay. +5 {stat} (permanent).", {stat = tr(pick[2])}))
+      Hesper.lantern("relay")
+      Hesper.sayAfter(tr("+5 {stat} (permanent).", {stat = tr(pick[2])}))
     end
 end, "Ancient relay")
 
