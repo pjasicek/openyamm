@@ -10208,8 +10208,34 @@ bool GameDataLoader::loadSelectedMap(
                     resolvedLuaPath,
                     activeScenarioRoot())
                 + contentModTopicsLua(m_contentTopicLines, m_contentHandIns);
+            // The common scripts of the worlds that serve every map's global scripts (world.yml globalCommon), after
+            // the map's own world's.
+            std::optional<std::string> globalCommonLuaSource = worldCommonLuaSource;
+
+            if (const std::vector<WorldManifest> *pWorlds = mountedWorldManifests(assetFileSystem))
+            {
+                for (const WorldManifest &world : *pWorlds)
+                {
+                    if (!world.globalCommon || world.id == normalizeWorldId(selectedMap->worldId))
+                    {
+                        continue;
+                    }
+
+                    std::string resolvedCommonPath;
+
+                    if (const std::optional<std::string> commonSource = readExistingTexts(
+                            assetFileSystem,
+                            buildLuaWorldCommonPathCandidates(assetFileSystem, world.id),
+                            resolvedCommonPath))
+                    {
+                        globalCommonLuaSource = globalCommonLuaSource.value_or("") + "\n\n" + *commonSource;
+                        resolvedLuaPath += " + " + resolvedCommonPath;
+                    }
+                }
+            }
+
             const std::string combinedLuaSource =
-                prependLuaSupport(supportLuaSource, worldCommonLuaSource, globalLuaSource);
+                prependLuaSupport(supportLuaSource, globalCommonLuaSource, globalLuaSource);
             // Content mods' global scripts (mod Lua API), each in its mod's environment after the game's.
             std::vector<std::string> modScriptProblems;
             const std::vector<ModLuaChunk> modChunks =
