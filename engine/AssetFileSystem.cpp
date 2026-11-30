@@ -635,6 +635,21 @@ bool AssetFileSystem::initialize(
         }
     }
 
+    m_packlessActiveWorldMount.clear();
+
+    if (packagedAssetRoot && !androidApkAssetRoot)
+    {
+        const std::string activeMount = packageMountFolder(m_activeWorldId);
+        const bool activeWorldPacked = std::any_of(m_searchMounts.begin(), m_searchMounts.end(),
+            [&activeMount](const SearchMount &mount)
+            { return mount.archive && !mount.languagePack && mount.packageMountPoint == activeMount; });
+
+        if (!activeWorldPacked)
+        {
+            m_packlessActiveWorldMount = activeMount;
+        }
+    }
+
     if (!loadIconPackagePolicy())
     {
         shutdown();
@@ -2293,6 +2308,11 @@ std::vector<std::string> AssetFileSystem::resolveVirtualPathCandidates(const std
     {
         if (!packageQualified)
         {
+            if (!m_packlessActiveWorldMount.empty())
+            {
+                appendCandidate(m_packlessActiveWorldMount + "/" + candidate);
+            }
+
             // Once per package, in mount precedence; a package's content packs share its root. A language's packs,
             // mounted in front of all others, would put their package first (an MM7 game read MM8's world.yml).
             for (const SearchMount &mount : m_searchMounts)

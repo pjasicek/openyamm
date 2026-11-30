@@ -218,6 +218,9 @@ private:
     std::filesystem::path m_basePath;
     std::filesystem::path m_developmentRoot;
     std::string m_activeWorldId;
+    // A release whose active world no content pack holds (a world a mod brings): its unqualified requests search
+    // the world's own folder first, as an installed world's packs are searched first.
+    std::string m_packlessActiveWorldMount;
     AssetScaleTier m_assetScaleTier;
     AssetScaleProfile m_assetScaleProfile;
     InstalledContentOptions m_installedContentOptions;
