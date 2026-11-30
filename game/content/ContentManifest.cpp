@@ -803,6 +803,17 @@ bool parseManifestRoot(const YAML::Node &root, WorldManifest &manifest, std::str
         manifest.groundGoldByItemTier = groundGoldNode.as<bool>();
     }
 
+    if (const YAML::Node globalCommonNode = root["globalCommon"])
+    {
+        if (!globalCommonNode.IsScalar())
+        {
+            errorMessage = "world.yml globalCommon must be true or false";
+            return false;
+        }
+
+        manifest.globalCommon = globalCommonNode.as<bool>();
+    }
+
     if (const YAML::Node openAirNode = root["openAirMaps"])
     {
         if (!openAirNode.IsSequence())

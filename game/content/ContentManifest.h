@@ -299,6 +299,11 @@ struct WorldManifest
     // whose markers are raised to the level that gives exactly the map's item tiers, so their gold came a tier too rich
     // (the user, 2026-11-09); default false.
     bool groundGoldByItemTier = false;
+    // world.yml globalCommon: true runs the world's common scripts (events/common) before the global scripts on every
+    // map, whichever world it belongs to, not only on its own maps: a world whose people or events also live on
+    // another world's maps (Amber Island's cider buyer in Steadwick, its MM7 Arena exit). Only definitions belong in
+    // such scripts, since they run on every map. Default false.
+    bool globalCommon = false;
     // world.yml openAirMaps: this world's BLV maps that lie open to the sky (lowercase file names). Their spells follow
     // the outdoor rules: Meteor Shower, Starburst, Death Blossom, Sunray and Armageddon work there, Inferno and
     // Prismatic Light do not (MapStatsEntry::openAir, IGameplayWorldRuntime::isOpenAirMap). MM9, whose regions and
