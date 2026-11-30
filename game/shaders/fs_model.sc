@@ -154,6 +154,11 @@ void modelPointLight(vec4 positionRadius, vec4 colorIntensity, vec3 worldPositio
     vec3 delta = positionRadius.xyz - worldPosition;
     float radius = max(positionRadius.w, 0.0001);
     float attenuation = max(1.0 - dot(delta, delta) / (radius * radius), 0.0);
+    // A light grid cell also lists lights that end short of this point.
+    if (attenuation <= 0.0)
+    {
+        return;
+    }
     // "point" is a reserved word in the HLSL front end the Metal shader build goes through.
     vec3 pointLight = colorIntensity.rgb * colorIntensity.w * attenuation * attenuation;
     if (specularOnly)
@@ -342,11 +347,14 @@ void main()
         return;
     }
     vec3 shaded = color.rgb;
+    // An emitting surface's draw into the bloom glow view (u_modelGlow, at the end) writes only its emission: none
+    // of the lighting below reaches it.
+    bool emissionGlow = u_modelGlow.x > 0.0 && u_modelGlow.y <= 0.0;
     if (contour)
     {
         shaded *= u_modelOutline.x * clamp(u_modelLighting[2].rgb * u_modelLighting[2].w * v_color0.rgb, 0.0, 1.0);
     }
-    else if (u_modelMaterial[1].z < 0.5 && u_modelLighting[1].w > 1.5)
+    else if (!emissionGlow && u_modelMaterial[1].z < 0.5 && u_modelLighting[1].w > 1.5)
     {
         // MM9's fixed-function model lighting (indoor scene model_lighting, devdocs/INDOOR_MODEL_LIGHTING.md): the
         // display texel times min(1, light), light = the ambient (MM9's ambient and ModelAdd in the placement or
@@ -362,9 +370,11 @@ void main()
         float pointScale = u_modelLighting[0].w;
         if (lightGridMode() > 0.5)
         {
-            vec2 range = lightGridCellRange(v_worldPosition);
+            vec3 range = lightGridCellRange(v_worldPosition);
             int first = int(range.x + 0.5);
             int count = int(range.y + 0.5);
+            vec4 entries = vec4_splat(0.0);
+            int entriesTexel = -1;
             for (int i = 0; i < LIGHT_GRID_MAX_CELL_LIGHTS; ++i)
             {
                 if (i >= count)
@@ -372,7 +382,7 @@ void main()
                     break;
                 }
                 // No room test: MM9 lights its models without occlusion.
-                int index = lightGridLightIndex(first + i);
+                int index = lightGridLightIndex(first + i, entries, entriesTexel);
                 vec4 positionRadius;
                 vec4 colorIntensity;
                 lightGridLight(index, positionRadius, colorIntensity);
@@ -394,7 +404,7 @@ void main()
         }
         shaded = modelDecodeSrgb(modelEncodeSrgb(color.rgb) * clamp(level, 0.0, 1.0));
     }
-    else if (u_modelMaterial[1].z < 0.5)
+    else if (!emissionGlow && u_modelMaterial[1].z < 0.5)
     {
         vec3 normal = modelNormalize(v_worldNormal);
         // Alpha-tested decoration leaves (MODEL_PREPASSED, shaded after their depth prepass) skip the normal map and,
@@ -503,18 +513,22 @@ void main()
         // A matte surface in highlight-only mode takes nothing from the lights: skip the loop.
         if (lightGridMode() > 0.5 && !(gridSpecularOnly && specularScale <= 0.0))
         {
-            vec2 range = lightGridCellRange(v_worldPosition);
+            vec3 range = lightGridCellRange(v_worldPosition);
             int first = int(range.x + 0.5);
             int count = int(range.y + 0.5);
+            vec4 entries = vec4_splat(0.0);
+            int entriesTexel = -1;
+            // Indoors only the lights that reach the model's room through portals (v_sector, -1: any, as outdoors,
+            // where a light's reach is not read).
+            bool sectored = !(v_sector < -0.5);
             for (int i = 0; i < LIGHT_GRID_MAX_CELL_LIGHTS; ++i)
             {
                 if (i >= count)
                 {
                     break;
                 }
-                int index = lightGridLightIndex(first + i);
-                // Indoors only the lights that reach the model's room through portals (v_sector, -1: any).
-                if (!lightGridReaches(index, lightGridLightSource(index), vec2(v_sector, -1.0)))
+                int index = lightGridLightIndex(first + i, entries, entriesTexel);
+                if (sectored && !lightGridReaches(index, lightGridLightSource(index), vec2(v_sector, -1.0)))
                 {
                     continue;
                 }

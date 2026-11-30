@@ -2,6 +2,7 @@
 
 All integers and IEEE float32 values are little endian. Magic remains `OYMLIT1\0`; versions 3, 4 and 5 are
 accepted. Version 4 adds explicit model sunlight data; version 5 adds direct-only surface illumination.
+A bake's lamps (decoration lights that never change) are a file of their own beside it: [Lamps](#lamps-maplamps).
 File lengths/section offsets/counts, geometry
 hash, face identities, finite values, page references, page dimensions, paired dimensions and dependency
 paths are validated before use. Trailing data is rejected.
@@ -94,3 +95,52 @@ For an installed version-4 bake, use `bake_outdoor.py --sun-direct-only <install
 recipe profile, or `bake_all_outdoors.py --sun-direct-only --install`. Migration preserves the existing page,
 face/vertex and model/sprite probe bytes, validates every installed dependency, and adds producer provenance.
 Atlas placement or dimension mismatches reject migration instead of silently misaligning the new contribution.
+
+## Lamps (`<map>.lamps`)
+
+The lights of the decorations that never change, summed for the terrain and the buildings, which then take them
+from these pages instead of looping over them as dynamic lights (`tools/lighting/bake_lamps.py`). The file lies
+beside `<map>.lighting` and over its lightmap pages. It is separate so that the bake keeps its bytes, the map's files
+stay within the repository's size limit, and the lamps can be renewed in seconds. A map without the file has no
+lamps.
+
+| Offset | Type | Meaning |
+| --- | --- | --- |
+| 0 | 8 bytes | Magic `OYMLMP1\0` |
+| 8 | u32 | Version: 1 |
+| 12 | u32 | Header bytes: 40 |
+| 16 | u64 | FNV-1a of the native ODM bytes, as in the bake's header |
+| 24 | u64 | Byte length of the `<map>.lighting` the pages lie over |
+| 32 | u32 | Page pair count: half the bake's page count |
+| 36 | u32 | Lamp count |
+
+The game uses the file only with the bake of that geometry hash, length and pair count; lamps of other lighting are
+left unused (with a log line), and all the map's decoration lights are then dynamic. After the header:
+
+1. Per pair: width u32, height u32, light byte count u32, direction byte count u32, then the two payloads (the same
+   RLE as the bake's pages). All four values are zero for a pair no lamp reaches.
+   - A lamp page lies over the sun page of its pair (the same lightmap coordinates) in no more texels: the
+     terrain's page keeps its size, a building page has half as many each way, since the light is smooth.
+   - Light payload: BGRM, decoded `RGB * M * 4` like the sun pages. It is the sum the shaders made of those lights
+     while they were dynamic: each light's surface light times `(1 - d^2 / r^2)^2`, with no surface angle and no
+     shadows, capped at 2 (the shaders' cap on the point lights' sum). The runtime adds it at full strength at any
+     hour (the sun and sky pages fade with the day), fading it out with the distance from the camera where the
+     light grid faded those lights out.
+   - Direction payload: B, G, R = z, y, x of a unit vector as `v * 0.5 + 0.5`, toward the lamp that shows in a
+     surface there (the lamps weighted by light over squared distance); A = the share of the light that comes from
+     about that way. A glossy surface gives its highlight that share of the light from that direction; a face with
+     material maps relights that share for its detailed normal. An unlit texel stores (128, 128, 128, 0).
+2. Per lamp 32 bytes: decoration entity index u32, light centre XYZ, radius, and RGB of the surface light at the
+   centre (seven float32).
+3. Dependency count u32, then per dependency the bake's record (path length u32, FNV-1a u64, path): the
+   `<map>.lighting` itself, the map, its scene file and the decoration and sprite tables. `stale_bakes.py` checks
+   them; the game does not.
+
+The runtime emits the light of a listed decoration for objects only: creatures and models still take it live,
+flicker included. It checks every lamp against the decoration's light at load. While any listed decoration is
+hidden, or when a lamp no longer matches (a decoration moved or its light changed since), the pages are not used and
+all of them are dynamic lights again; `render baked_lamps off` does the same for profiling.
+
+Left out of the lamps, to stay dynamic lights: a decoration that starts hidden or that the map's script hides or
+changes (the `changing_models` of `bake_decorations.py`), and a light of fewer than four terrain lamp texels of
+radius, whose pool would blur.

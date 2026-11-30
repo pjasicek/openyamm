@@ -20,6 +20,7 @@ class OutdoorRenderer
 {
 public:
     static void destroySunReceiverResources(OutdoorGameView &view);
+    static void destroyLocalLightResources(OutdoorGameView &view);
     static bool initializeWorldRenderResources(
         OutdoorGameView &view,
         const OutdoorMapData &outdoorMapData,
@@ -161,6 +162,9 @@ private:
     static void bindBakedSunShadows(OutdoorGameView &view, uint32_t sunPageIndex);
     // The bake's direct-only sun page for a sun page index (decoded on first use); invalid for pre-v5 bakes.
     static bgfx::TextureHandle bakedSunDirectTexture(OutdoorGameView &view, uint32_t sunPageIndex);
+    // Binds a sun/sky pair's lamp light (the bake's <map>.lamps) for a baked surface's draw at the shader's stage
+    // for it: the pair's page while the surfaces show the bake's lamps (m_bakedLampsShown), else black.
+    static void bindBakedLocalLight(OutdoorGameView &view, uint32_t sunPageIndex, uint8_t stage);
     static void ensureSunShadowPrograms(OutdoorGameView &view);
     // The alpha-to-coverage variants of the grass and foliage-prepass programs, loaded the first time anti-aliasing is
     // on; returns whether this frame's world target takes alpha to coverage.

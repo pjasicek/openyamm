@@ -292,31 +292,36 @@ void surfacePointLights(vec3 position, SurfacePoint material, vec3 faceNormal, v
 {
     diffuse = vec3_splat(0.0);
     specular = vec3_splat(0.0);
-    vec2 range = lightGridCellRange(position);
+    vec3 range = lightGridCellRange(position);
     int first = int(range.x + 0.5);
-    int count = int(range.y + 0.5);
+    int count = int(range.z + 0.5);
+    vec4 entries = vec4_splat(0.0);
+    int entriesTexel = -1;
+    // Outdoors (no sectors) every light reaches: its reach is not read.
+    bool sectored = !(sectors.x < -0.5 && sectors.y < -0.5);
     for (int i = 0; i < LIGHT_GRID_MAX_CELL_LIGHTS; ++i)
     {
         if (i >= count)
         {
             break;
         }
-        int index = lightGridLightIndex(first + i);
-        vec3 source = lightGridLightSource(index);
-        if (source.y < 0.5)
-        {
-            break;
-        }
-        if (!lightGridReaches(index, source, sectors))
+        int index = lightGridLightIndex(first + i, entries, entriesTexel);
+        if (sectored && !lightGridReaches(index, lightGridLightSource(index), sectors))
         {
             continue;
         }
         vec4 positionRadius;
         vec4 colorIntensity;
         lightGridLight(index, positionRadius, colorIntensity);
+        float attenuation = lightGridAttenuation(positionRadius, position);
+        // A cell also lists lights that end short of this point.
+        if (attenuation <= 0.0)
+        {
+            continue;
+        }
         vec3 toLight = positionRadius.xyz - position;
         vec3 direction = toLight * inversesqrt(max(dot(toLight, toLight), 0.0001));
-        vec3 light = colorIntensity.rgb * (colorIntensity.a * lightGridAttenuation(positionRadius, position));
+        vec3 light = colorIntensity.rgb * (colorIntensity.a * attenuation);
         float flatResponse = 1.0;
         if (facing)
         {

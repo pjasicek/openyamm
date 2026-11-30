@@ -161,7 +161,12 @@ Rebuild the HTML page from the retained native photographs and installed audio w
 
 `build.py --models --maps cinder d01 d02 d03 d05` rebuilds the package, cooks the local source models and
 installs the Studio maps. Rebuild the minimap with `maps/cinder/tools/minimap.py` and the five lightmaps with
-`maps/bake.py cinder d01 d02 d03 d05` from the Hesper project. The staged desktop model check covers 35 monster
+`maps/bake.py cinder d01 d02 d03 d05` from the Hesper project. An outdoor bake has the map's lamps beside it
+(`<map>.lamps`: the lights of the decorations that never change, so the ground and the buildings do not pay for them
+as dynamic lights). A bake ends with them; after moving or changing a lit decoration, `maps/bake.py --lamps-only
+<map>` renews them in seconds
+([Lamps](../../tools/lighting/baked_outdoors/README.md#lamps-decoration-lights-beside-the-bake)).
+The staged desktop model check covers 35 monster
 bindings, 23 decoration rows and four drops. The [kit sheet](../../output/hesper_hive/M/kit-review.jpg) shows the
 architecture, spawning pods, loot containers and crystal. The [measured layouts](../../level_generation/props/hh_kit_claude/README.md)
 cover the original 19 kit models and the two articulated chests.

@@ -158,3 +158,55 @@ TEST_CASE("outdoor lighting runtime keeps spread sectorless projectile clusters 
     CHECK(rightSample[0] > 0.0f);
     CHECK(farSample[0] == doctest::Approx(0.0f));
 }
+
+TEST_CASE("outdoor lighting runtime rebuilt for other lights matches a new one")
+{
+    std::vector<WorldFxLightEmitter> first;
+    std::vector<WorldFxLightEmitter> second;
+    for (uint32_t index = 0; index < 40; ++index)
+    {
+        WorldFxLightEmitter light = makeLight(-9000.0f + index * 700.0f, 3000.0f - index * 450.0f, 96.0f,
+            300.0f + index * 60.0f, makeAbgr(255, 140, 50));
+        light.kind = RenderLightKind::Decoration;
+        first.push_back(light);
+        light.x += 5200.0f;
+        light.y = -light.y;
+        light.radius *= 0.6f;
+        second.push_back(light);
+    }
+    // One beyond the cells: every query still tests it.
+    WorldFxLightEmitter outlying = makeLight(200000.0f, 0.0f, 96.0f, 900.0f, makeAbgr(40, 255, 40));
+    outlying.kind = RenderLightKind::Decoration;
+    second.push_back(outlying);
+
+    OutdoorLightingRuntime rebuilt;
+    rebuilt.build(first);
+    const uint64_t firstRevision = rebuilt.revision();
+    rebuilt.build(second);
+    CHECK(rebuilt.revision() != firstRevision);
+    OutdoorLightingRuntime fresh;
+    fresh.build(second);
+    CHECK_EQ(rebuilt.gridLights().size(), second.size());
+
+    for (int32_t y = -16000; y <= 16000; y += 1600)
+    {
+        for (int32_t x = -12000; x <= 22000; x += 850)
+        {
+            const bx::Vec3 point = {float(x), float(y), 80.0f};
+            const std::array<float, 3> expected = fresh.sampleLightingRgb(point);
+            const std::array<float, 3> sampled = rebuilt.sampleLightingRgb(point);
+            CHECK(sampled == expected);
+
+            const OutdoorLightSelectionBounds bounds = {{point.x - 200.0f, point.y - 200.0f, 0.0f},
+                {point.x + 200.0f, point.y + 200.0f, 200.0f}, true};
+            const OutdoorSelectedFxLights selected = rebuilt.selectForBounds(point, bounds);
+            const OutdoorSelectedFxLights expectedSelection = fresh.selectForBounds(point, bounds);
+            CHECK_EQ(selected.lightCount, expectedSelection.lightCount);
+            CHECK(selected.positions == expectedSelection.positions);
+        }
+    }
+
+    CHECK(rebuilt.sampleLightingRgb({200100.0f, 50.0f, 96.0f})[1] > 0.5f);
+    const OutdoorLightSelectionBounds outlyingBounds = {{199900.0f, -100.0f, 0.0f}, {200100.0f, 100.0f, 200.0f}, true};
+    CHECK_EQ(rebuilt.selectForBounds({200000.0f, 0.0f, 96.0f}, outlyingBounds).lightCount, 1u);
+}

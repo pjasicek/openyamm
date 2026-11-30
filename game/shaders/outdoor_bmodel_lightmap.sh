@@ -11,6 +11,8 @@ SAMPLER2D(s_texColor, 0);
 #endif
 SAMPLER2D(s_texLightmap, 1);
 #if BAKED_SOURCES
+SAMPLER2DARRAY(s_texBakedLocal, 4);
+#define BAKED_LOCAL_LIGHT 1
 #include "outdoor_baked_lighting.sh"
 #endif
 
@@ -70,10 +72,11 @@ float getFogAlpha(float dist)
     return 1.0 - safeSmoothstep(u_fogDistances.y, u_fogDistances.z, dist);
 }
 
-vec3 getFxLighting(vec3 worldPosition)
+// bakedLights: the bake's lamps at the point (bakedLocalLight), part of the point lights' sum.
+vec3 getFxLighting(vec3 worldPosition, vec3 bakedLights)
 {
 #if BAKED_SOURCES
-    vec3 lighting = vec3_splat(0.0);
+    vec3 lighting = bakedLights;
 #else
     vec3 lighting = vec3(u_fxLightParams.y, u_fxLightParams.y, u_fxLightParams.y);
 #endif
@@ -181,7 +184,16 @@ vec3 surfaceBakedColor(vec3 displayColor, SurfacePoint material, vec3 faceNormal
     }
     else
     {
-        pointDiffuse = getFxLighting(worldPosition);
+        pointDiffuse = getFxLighting(worldPosition, vec3_splat(0.0));
+    }
+    vec3 lamps = bakedLocalLight(lightmapUv, distance);
+    if (lamps.r + lamps.g + lamps.b > 0.0)
+    {
+        // As surfacePointLights takes one lamp: relit for the detailed normal, with its highlight; the share of the
+        // light that comes from all round keeps the flat face's.
+        vec4 toLamps = bakedLocalLightDirection(lightmapUv);
+        pointDiffuse += lamps * mix(1.0, surfaceRelight(normal, faceNormal, toLamps.xyz), toLamps.w);
+        pointSpecular += lamps * (toLamps.w * surfaceSpecular(normal, view, toLamps.xyz, roughness, f0));
     }
 
     vec3 color = diffuseAlbedo * min(irradiance + pointDiffuse, vec3_splat(4.0));
@@ -274,7 +286,8 @@ void main()
         vec3 staticLighting = bakedShadowedSourceLighting(texture2D(s_texLightmap, v_lightmapUv),
             texture2D(s_texBakedSky, v_lightmapUv), v_lightmapUv, v_worldPosition);
         litTextureColor = vec4(bakedSurfaceColor(textureColor.rgb,
-            staticLighting + getFxLighting(v_worldPosition)), textureColor.a);
+            staticLighting + getFxLighting(v_worldPosition, bakedLocalLight(v_lightmapUv,
+                length(v_worldPosition - u_cameraPosition.xyz)))), textureColor.a);
         litTextureColor.rgb = applyWetness(litTextureColor.rgb, v_worldPosition);
 #if SURFACE_GLOW_ONLY
         litTextureColor.rgb = surfaceGlowOnlyColor(litTextureColor.rgb, textureColor.rgb,
@@ -285,7 +298,7 @@ void main()
     vec3 staticLighting = texture2D(s_texLightmap, v_lightmapUv).rgb * v_color0.rgb;
     textureColor.rgb = mix(textureColor.rgb, u_fogColor.rgb, u_fogDensities.z);
     vec4 litTextureColor = vec4(
-        textureColor.rgb * staticLighting * getFxLighting(v_worldPosition),
+        textureColor.rgb * staticLighting * getFxLighting(v_worldPosition, vec3_splat(0.0)),
         textureColor.a);
     litTextureColor.rgb = applyWetness(litTextureColor.rgb, v_worldPosition);
 #endif

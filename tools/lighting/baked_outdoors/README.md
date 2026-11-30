@@ -2,7 +2,8 @@
 
 The ClassicOdm renderer loads version-3/4/5 `.lighting` sidecars. All 42 installed MM6/MM7/MM8 outdoor bakes
 are version 5, retaining the original surface/sprite illumination and adding explicit model sun probes
-and direct-only receiver pages for animated mesh shadows. See [the binary contract](FORMAT.md).
+and direct-only receiver pages for animated mesh shadows. Hesper's three outdoor bakes also have their lamps
+beside them ([Lamps](#lamps-decoration-lights-beside-the-bake)). See [the binary contract](FORMAT.md).
 This retains native geometry, textures, collision,
 events and animated sprites. See [the implementation plan](../../../docs/BAKED_OUTDOOR_LIGHTING_IMPLEMENTATION.md)
 and [validation status](STATUS.md) for completed checks and remaining acceptance work.
@@ -53,6 +54,33 @@ texels (a native BMP of the same name wins), a decoration with only a `pending` 
 arguments the producer resolves exactly as before (checked against every installed MM bake's dependency list,
 2026-10-22). Hesper's wrapper is `level_generation/projects/hesper_stage/bake.sh`; its bakes go to
 `output/hesper_stage/bakes`, never `assets_dev`.
+
+### Lamps: decoration lights beside the bake
+
+A map with hundreds of large decoration lights pays for them on every lit pixel while they are dynamic lights:
+Hesper's outdoor maps place 220 to 380 lights of about 2,000 units of radius and ran at half New Sorpigal's frame
+rate (2026-11-30). `bake_lamps.py` sums the lights of the decorations that never change into pages laid over the
+bake's sun/sky pairs, in `<map>.lamps` beside `<map>.lighting` ([FORMAT.md](FORMAT.md#lamps-maplamps)). The terrain
+and the buildings then take them from the lightmap; creatures and models still take them live.
+
+- The baked light is the sum the shaders made of those lights, at the mean of their flicker: the ground keeps its
+  look, without the flicker. Highlights and relief come from one stored direction per texel.
+- It runs after the bake, with system Python, in seconds, and leaves the bake as it is:
+
+  ```sh
+  tools/lighting/bake_lamps.py --installed assets_dev/worlds/<world>/maps/<map>.lighting --output /tmp/lamps
+  ```
+
+  Install the `<map>.lamps` it writes beside the bake (a new file, then a rename). Hesper's wrapper does both:
+  `level_generation/projects/hesper_hive/maps/bake.py --lamps-only kreegfall vharakesh cinder` (a full bake of an
+  outdoor map there ends with it).
+- The lights come from the game (`openyamm --headless-export-decoration-lights <map> <file>`), so the build given
+  with `--game-binary` must have that export.
+- Renew the lamps after baking the map again (they lie over that bake's pages), and after moving a lit decoration
+  or changing its radius or colour in the decoration table. `stale_bakes.py` lists lamps older than their sources;
+  until they are renewed the game logs the mismatch and runs the lamps as dynamic lights.
+- A map's lamps file is a quarter of its bake at most (Vharakesh 25 MB, Kreegfall 5 MB, Cinder Reach 1 MB).
+- `render baked_lamps off` in the console runs them as dynamic lights again, to compare.
 
 ## Authoring choices
 

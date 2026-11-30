@@ -81,6 +81,28 @@ std::vector<uint32_t> OutdoorLightingData::decodeDirectSunPage(uint32_t sunPageI
     return pixels;
 }
 
+bool OutdoorLightingData::decodeLocalLightPage(uint32_t sunPageIndex, std::vector<uint32_t> &light,
+    std::vector<uint32_t> &direction) const
+{
+    light.clear();
+    direction.clear();
+    if (sunPageIndex % 2 != 0 || sunPageIndex / 2 >= localLightPages.size())
+    {
+        return false;
+    }
+    const LocalLightPage &page = localLightPages[sunPageIndex / 2];
+    const size_t pixelCount = size_t(page.width) * page.height;
+    if (pixelCount == 0
+        || !BakedLightingFormat::decodeRle(page.lightRle, 0, page.lightRle.size(), pixelCount, &light)
+        || !BakedLightingFormat::decodeRle(page.directionRle, 0, page.directionRle.size(), pixelCount, &direction))
+    {
+        light.clear();
+        direction.clear();
+        return false;
+    }
+    return true;
+}
+
 namespace
 {
 uint64_t probeCellKey(int32_t x, int32_t y)
@@ -674,5 +696,159 @@ std::optional<OutdoorLightingData> OutdoorLightingDataLoader::loadFromBytes(
 
     result.indexProbes();
     return result;
+}
+
+bool OutdoorLightingDataLoader::loadLamps(
+    const std::vector<uint8_t> &lampBytes,
+    size_t lightingByteCount,
+    OutdoorLightingData &lightingData,
+    std::string &errorMessage) const
+{
+    constexpr std::array<uint8_t, 8> LampMagic = {'O', 'Y', 'M', 'L', 'M', 'P', '1', 0};
+    constexpr uint32_t LampHeaderSize = 40;
+    constexpr size_t LampRecordSize = 32;
+    lightingData.localLightPages.clear();
+    lightingData.bakedLamps.clear();
+    lightingData.bakedLampRadius = 0.0f;
+
+    if (lampBytes.size() < LampHeaderSize || !std::equal(LampMagic.begin(), LampMagic.end(), lampBytes.begin())
+        || readU32(lampBytes, 8) != 1 || readU32(lampBytes, 12) != LampHeaderSize)
+    {
+        errorMessage = "invalid outdoor lamp data header";
+        return false;
+    }
+
+    const size_t pairCount = lightingData.atlasPages.size() / 2;
+    const uint32_t lampCount = readU32(lampBytes, 36);
+
+    // The pages lie over one bake's sun/sky pairs: that bake's geometry, length and pairs.
+    if (!lightingData.hasBakedSources() || readU64(lampBytes, 16) != lightingData.geometryHash
+        || readU64(lampBytes, 24) != lightingByteCount || readU32(lampBytes, 32) != pairCount)
+    {
+        errorMessage = "outdoor lamp data was baked for other lighting";
+        return false;
+    }
+
+    std::vector<OutdoorLightingData::LocalLightPage> pages(pairCount);
+    size_t cursor = LampHeaderSize;
+
+    for (size_t pageIndex = 0; pageIndex < pairCount; ++pageIndex)
+    {
+        if (lampBytes.size() - cursor < 16)
+        {
+            errorMessage = "truncated outdoor lamp page";
+            return false;
+        }
+
+        OutdoorLightingData::LocalLightPage &page = pages[pageIndex];
+        page.width = readU32(lampBytes, cursor);
+        page.height = readU32(lampBytes, cursor + 4);
+        const uint32_t lightBytes = readU32(lampBytes, cursor + 8);
+        const uint32_t directionBytes = readU32(lampBytes, cursor + 12);
+        cursor += 16;
+
+        if (page.width == 0 && page.height == 0 && lightBytes == 0 && directionBytes == 0)
+        {
+            continue;
+        }
+
+        const OutdoorLightmapAtlasPage &sunPage = lightingData.atlasPages[pageIndex * 2];
+        const size_t pixelCount = size_t(page.width) * page.height;
+
+        if (page.width == 0 || page.width > sunPage.width || page.height == 0 || page.height > sunPage.height
+            || lightBytes == 0 || directionBytes == 0 || lightBytes > lampBytes.size() - cursor
+            || directionBytes > lampBytes.size() - cursor - lightBytes
+            || !BakedLightingFormat::decodeRle(lampBytes, cursor, lightBytes, pixelCount, nullptr)
+            || !BakedLightingFormat::decodeRle(lampBytes, cursor + lightBytes, directionBytes, pixelCount, nullptr))
+        {
+            errorMessage = "invalid outdoor lamp page dimensions or compression";
+            return false;
+        }
+
+        page.lightRle.assign(lampBytes.begin() + cursor, lampBytes.begin() + cursor + lightBytes);
+        cursor += lightBytes;
+        page.directionRle.assign(lampBytes.begin() + cursor, lampBytes.begin() + cursor + directionBytes);
+        cursor += directionBytes;
+    }
+
+    if (lampCount > (lampBytes.size() - cursor) / LampRecordSize)
+    {
+        errorMessage = "invalid outdoor lamp count";
+        return false;
+    }
+
+    std::vector<OutdoorLightingData::BakedLamp> lamps;
+    lamps.reserve(lampCount);
+    float radius = 0.0f;
+
+    for (uint32_t lampIndex = 0; lampIndex < lampCount; ++lampIndex)
+    {
+        OutdoorLightingData::BakedLamp lamp;
+        lamp.decorationEntity = readU32(lampBytes, cursor);
+
+        for (size_t axis = 0; axis < 3; ++axis)
+        {
+            lamp.position[axis] = readFloat(lampBytes, cursor + 4 + axis * 4);
+            lamp.light[axis] = readFloat(lampBytes, cursor + 20 + axis * 4);
+        }
+
+        lamp.radius = readFloat(lampBytes, cursor + 16);
+        cursor += LampRecordSize;
+        const auto finite = [](float value) { return std::isfinite(value) && std::abs(value) < 10000000.0f; };
+
+        if (!std::all_of(lamp.position.begin(), lamp.position.end(), finite) || !finite(lamp.radius)
+            || lamp.radius <= 0.0f || !std::all_of(lamp.light.begin(), lamp.light.end(),
+                [](float value) { return std::isfinite(value) && value >= 0.0f && value <= 4.0f; }))
+        {
+            errorMessage = "invalid outdoor lamp";
+            return false;
+        }
+
+        lamps.push_back(lamp);
+        radius += lamp.radius / float(lampCount);
+    }
+
+    // The sources the lamps were baked from follow (for tools/lighting/stale_bakes.py): validated, not kept.
+    if (lampBytes.size() - cursor < 4)
+    {
+        errorMessage = "truncated outdoor lamp dependencies";
+        return false;
+    }
+
+    const uint32_t dependencyCount = readU32(lampBytes, cursor);
+    cursor += 4;
+
+    for (uint32_t index = 0; index < dependencyCount; ++index)
+    {
+        if (lampBytes.size() - cursor < 12)
+        {
+            errorMessage = "truncated outdoor lamp dependency";
+            return false;
+        }
+
+        const uint32_t length = readU32(lampBytes, cursor);
+        cursor += 12;
+
+        if (length == 0 || length > 1024 || length > lampBytes.size() - cursor
+            || !BakedLightingFormat::validDependencyPath(
+                std::string(reinterpret_cast<const char *>(lampBytes.data() + cursor), length)))
+        {
+            errorMessage = "invalid outdoor lamp dependency path";
+            return false;
+        }
+
+        cursor += length;
+    }
+
+    if (cursor != lampBytes.size())
+    {
+        errorMessage = "invalid outdoor lamp data payload";
+        return false;
+    }
+
+    lightingData.localLightPages = std::move(pages);
+    lightingData.bakedLamps = std::move(lamps);
+    lightingData.bakedLampRadius = radius;
+    return true;
 }
 }

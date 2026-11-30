@@ -258,6 +258,9 @@ struct GameSettings
     WeatherQuality weatherQuality = WeatherQuality::High;
     LightGridQuality lightGrid = LightGridQuality::High;
     bool lightGridEnabled = true; // Profiling switch (`render light_grid`); not in the INI.
+    // Profiling switch (`render baked_lamps`): off, the lamps of an outdoor bake are dynamic lights again; not in
+    // the INI.
+    bool bakedLampsEnabled = true;
     // Rain rings on water (with the water shader) and darker, glossier surfaces while wet.
     bool rainRipples = true;
     bool wetSurfaces = true;

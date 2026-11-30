@@ -87,7 +87,7 @@ LightGridData buildLightGrid(const LightGridConfig &config, const std::vector<Li
     // The view depth of a point is its clip w: the projection's w row, scaled per unit of view-space distance.
     const float depthScale = std::sqrt(pProjectionMatrix[3] * pProjectionMatrix[3]
         + pProjectionMatrix[7] * pProjectionMatrix[7] + pProjectionMatrix[11] * pProjectionMatrix[11]);
-    const float fadeStart = config.farDistance * 0.85f;
+    const float fadeStart = config.fadeStartDistance();
 
     struct Candidate
     {
@@ -95,6 +95,8 @@ LightGridData buildLightGrid(const LightGridConfig &config, const std::vector<Li
         float importance = 0.0f;
         float fade = 1.0f;
         std::array<int32_t, 6> range = {};   // tile x, y and slice: min, max
+        std::array<float, 3> viewCentre = {};
+        float centreDepth = 0.0f;
     };
     std::vector<Candidate> candidates;
     candidates.reserve(lights.size());
@@ -126,6 +128,8 @@ LightGridData buildLightGrid(const LightGridConfig &config, const std::vector<Li
         candidate.light = index;
         candidate.importance = light.radius * light.intensity / std::max(distance, 64.0f);
         candidate.fade = fade;
+        candidate.viewCentre = {viewCentre[0], viewCentre[1], viewCentre[2]};
+        candidate.centreDepth = centreDepth;
         // Screen bounds from the eight corners of the sphere's view-space box; one behind the near plane, or close to
         // the camera plane, takes the whole screen.
         bool fullScreen = false;
@@ -174,8 +178,28 @@ LightGridData buildLightGrid(const LightGridConfig &config, const std::vector<Li
         candidates.resize(config.maxLights);
     }
 
+    // A large light spans many slices, and in most of them it is narrower than its whole sphere: each slice takes
+    // only the tiles of the sphere's part between the slice's depths (a box as wide as the sphere is there). This
+    // needs the view depth to be the clip w of a perspective projection along the view z axis; any other projection
+    // keeps the whole sphere's tiles in every slice.
+    const bool sliceTiles = pProjectionMatrix[3] == 0.0f && pProjectionMatrix[7] == 0.0f
+        && pProjectionMatrix[15] == 0.0f && pProjectionMatrix[11] != 0.0f;
+    std::vector<float> sliceDepths(size_t(config.slices) + 1);
+    for (size_t slice = 0; slice < sliceDepths.size(); ++slice)
+    {
+        sliceDepths[slice] = config.nearDistance
+            * std::exp(logDepthRange(config) * float(slice) / float(config.slices));
+    }
+    // The shader finds a fragment's slice with its own rounding: the slices overlap by this share of their depths.
+    constexpr float SliceDepthMargin = 0.001f;
+    const std::array<float, 2> tileScale = {
+        (std::abs(pProjectionMatrix[0]) + std::abs(pProjectionMatrix[4])),
+        (std::abs(pProjectionMatrix[1]) + std::abs(pProjectionMatrix[5]))};
+
     std::vector<uint16_t> cellLights(size_t(cellCount) * config.cellCap);
     std::vector<uint16_t> cellCounts(cellCount, 0);
+    // Dynamic lights come first in every cell (the sort above), so a count tells the shader where they end.
+    std::vector<uint16_t> cellDynamicCounts(cellCount, 0);
     for (uint32_t slot = 0; slot < candidates.size(); ++slot)
     {
         const Candidate &candidate = candidates[slot];
@@ -196,11 +220,50 @@ LightGridData buildLightGrid(const LightGridConfig &config, const std::vector<Li
         {
             pTexel[12 + entry] = float(light.reach[entry]);
         }
+        const float depthRadius = light.radius * depthScale;
         for (int32_t slice = candidate.range[4]; slice <= candidate.range[5]; ++slice)
         {
-            for (int32_t tileY = candidate.range[2]; tileY <= candidate.range[3]; ++tileY)
+            std::array<int32_t, 4> tiles = {candidate.range[0], candidate.range[1], candidate.range[2],
+                candidate.range[3]};
+            // The first slice also holds everything nearer than the grid, the last everything farther.
+            const float sliceNear = std::max(candidate.centreDepth - depthRadius,
+                slice == 0 ? 0.0f : sliceDepths[size_t(slice)] * (1.0f - SliceDepthMargin));
+            const float sliceFar = slice + 1 == int32_t(config.slices) ? candidate.centreDepth + depthRadius
+                : std::min(candidate.centreDepth + depthRadius,
+                    sliceDepths[size_t(slice) + 1] * (1.0f + SliceDepthMargin));
+            // A part that comes close to the camera plane keeps the whole sphere's tiles (the whole screen).
+            if (sliceTiles && sliceNear > config.nearDistance * 0.5f && sliceFar >= sliceNear)
             {
-                for (int32_t tileX = candidate.range[0]; tileX <= candidate.range[1]; ++tileX)
+                const float offset = (std::clamp(candidate.centreDepth, sliceNear, sliceFar) - candidate.centreDepth)
+                    / depthScale;
+                const float extent = std::sqrt(std::max(light.radius * light.radius - offset * offset, 0.0f));
+                std::array<float, 4> ndc = {1.0f, 1.0f, -1.0f, -1.0f};   // min x, min y, max x, max y
+                for (const float depth : {sliceNear, sliceFar})
+                {
+                    const float viewZ = depth / pProjectionMatrix[11];
+                    const float clipX = candidate.viewCentre[0] * pProjectionMatrix[0]
+                        + candidate.viewCentre[1] * pProjectionMatrix[4] + viewZ * pProjectionMatrix[8]
+                        + pProjectionMatrix[12];
+                    const float clipY = candidate.viewCentre[0] * pProjectionMatrix[1]
+                        + candidate.viewCentre[1] * pProjectionMatrix[5] + viewZ * pProjectionMatrix[9]
+                        + pProjectionMatrix[13];
+                    ndc[0] = std::min(ndc[0], (clipX - extent * tileScale[0]) / depth);
+                    ndc[1] = std::min(ndc[1], (clipY - extent * tileScale[1]) / depth);
+                    ndc[2] = std::max(ndc[2], (clipX + extent * tileScale[0]) / depth);
+                    ndc[3] = std::max(ndc[3], (clipY + extent * tileScale[1]) / depth);
+                }
+                if (ndc[2] < -1.0f || ndc[0] > 1.0f || ndc[3] < -1.0f || ndc[1] > 1.0f)
+                {
+                    continue;
+                }
+                tiles = {std::max(tiles[0], tileForNdc(ndc[0], config.tilesX)),
+                    std::min(tiles[1], tileForNdc(ndc[2], config.tilesX)),
+                    std::max(tiles[2], tileForNdc(ndc[1], config.tilesY)),
+                    std::min(tiles[3], tileForNdc(ndc[3], config.tilesY))};
+            }
+            for (int32_t tileY = tiles[2]; tileY <= tiles[3]; ++tileY)
+            {
+                for (int32_t tileX = tiles[0]; tileX <= tiles[1]; ++tileX)
                 {
                     const uint32_t cell = (uint32_t(slice) * config.tilesY + uint32_t(tileY)) * config.tilesX
                         + uint32_t(tileX);
@@ -210,6 +273,7 @@ LightGridData buildLightGrid(const LightGridConfig &config, const std::vector<Li
                         continue;
                     }
                     cellLights[size_t(cell) * config.cellCap + cellCounts[cell]++] = uint16_t(slot);
+                    cellDynamicCounts[cell] += light.dynamic ? 1 : 0;
                 }
             }
         }
@@ -233,6 +297,7 @@ LightGridData buildLightGrid(const LightGridConfig &config, const std::vector<Li
         const uint32_t count = cellCounts[cell];
         data.cellTexels[size_t(cell) * 4 + 0] = float(offset);
         data.cellTexels[size_t(cell) * 4 + 1] = float(count);
+        data.cellTexels[size_t(cell) * 4 + 2] = float(cellDynamicCounts[cell]);
         for (uint32_t entry = 0; entry < count; ++entry)
         {
             data.indexTexels[offset + entry] = float(cellLights[size_t(cell) * config.cellCap + entry]);

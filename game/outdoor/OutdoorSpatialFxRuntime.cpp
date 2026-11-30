@@ -9,6 +9,8 @@
 #include "game/outdoor/OutdoorGameView.h"
 #include "game/outdoor/OutdoorGeometryUtils.h"
 #include "game/outdoor/OutdoorInteractionController.h"
+#include "game/outdoor/OutdoorLightingData.h"
+#include "game/outdoor/OutdoorLightingRuntime.h"
 #include "game/outdoor/OutdoorWorldRuntime.h"
 #include "game/tables/SpriteTables.h"
 
@@ -129,10 +131,11 @@ float decorationPulseFrequencyScale(const DecorationEntry &decoration)
     return 1.0f;
 }
 
+// elapsedTime: none for the mean of the flicker or pulse over time (each of its waves at its middle).
 void applyDecorationLightPulse(
     const DecorationEntry &decoration,
     uint64_t emitterKey,
-    float elapsedTime,
+    std::optional<float> elapsedTime,
     float &radius,
     uint8_t &alpha)
 {
@@ -148,24 +151,28 @@ void applyDecorationLightPulse(
         ^ static_cast<uint32_t>(emitterKey >> 32)
         ^ 0x9e3779b9u) * 6.28318530718f;
     const float speedScale = decorationPulseFrequencyScale(decoration);
-    const float pulseTime = elapsedTime * speedScale;
+    const float pulseTime = elapsedTime.value_or(0.0f) * speedScale;
+    const auto wave = [&elapsedTime](float angle)
+    {
+        return elapsedTime ? std::sin(angle) : 0.0f;
+    };
 
     float radiusScale = 1.0f;
     float alphaScale = 1.0f;
 
     if (style == DecorationLightPulseStyle::FireFlicker)
     {
-        const float flickerA = std::sin(pulseTime * 4.6f + phase);
-        const float flickerB = std::sin(pulseTime * 7.4f + phase * 1.37f);
-        const float flickerC = std::sin(pulseTime * 2.2f + phase * 0.71f);
+        const float flickerA = wave(pulseTime * 4.6f + phase);
+        const float flickerB = wave(pulseTime * 7.4f + phase * 1.37f);
+        const float flickerC = wave(pulseTime * 2.2f + phase * 0.71f);
         const float combined = 0.5f + 0.5f * (0.62f * flickerA + 0.16f * flickerB + 0.22f * flickerC);
         radiusScale = 0.96f + 0.08f * combined;
         alphaScale = 0.84f + 0.16f * combined;
     }
     else if (style == DecorationLightPulseStyle::MagicPulse)
     {
-        const float baseWave = 0.5f + 0.5f * std::sin(pulseTime * 2.0f + phase);
-        const float accentWave = 0.5f + 0.5f * std::sin(pulseTime * 4.1f + phase * 1.31f);
+        const float baseWave = 0.5f + 0.5f * wave(pulseTime * 2.0f + phase);
+        const float accentWave = 0.5f + 0.5f * wave(pulseTime * 4.1f + phase * 1.31f);
         const float combined = 0.72f * baseWave + 0.28f * accentWave;
         radiusScale = 0.94f + 0.18f * combined;
         alphaScale = 0.84f + 0.22f * combined;
@@ -180,8 +187,85 @@ void applyDecorationLightPulse(
 
 }
 
+std::optional<WorldFxLightEmitter> OutdoorSpatialFxRuntime::decorationLightEmitter(
+    const DecorationBillboardSet &billboardSet, const DecorationBillboard &billboard,
+    std::optional<float> elapsedSeconds)
+{
+    const DecorationEntry *pDecoration = billboardSet.decorationTable.get(billboard.decorationId);
+
+    if (pDecoration == nullptr)
+    {
+        return std::nullopt;
+    }
+
+    const SpriteFrameEntry *pFrame = billboardSet.spriteFrameTable.getFrame(billboard.spriteId, 0);
+    float radius = 0.0f;
+
+    if (pDecoration->lightRadius > 0)
+    {
+        radius = static_cast<float>(pDecoration->lightRadius);
+    }
+
+    if (pFrame != nullptr && pFrame->glowRadius > 0)
+    {
+        radius = std::max(radius, static_cast<float>(pFrame->glowRadius));
+    }
+
+    // OpenYAMM tuning: double legacy-style decoration light reach so static emitters read outdoors.
+    radius *= 2.0f;
+
+    if (radius <= 0.0f)
+    {
+        return std::nullopt;
+    }
+
+    uint8_t red = 255;
+    uint8_t green = 255;
+    uint8_t blue = 255;
+
+    if (pDecoration->lightRed != 0 || pDecoration->lightGreen != 0 || pDecoration->lightBlue != 0)
+    {
+        red = static_cast<uint8_t>(pDecoration->lightRed);
+        green = static_cast<uint8_t>(pDecoration->lightGreen);
+        blue = static_cast<uint8_t>(pDecoration->lightBlue);
+    }
+
+    uint8_t alpha = 208;
+    const uint64_t emitterKey = makeDecorationEmitterKey(billboard);
+    applyDecorationLightPulse(*pDecoration, emitterKey, elapsedSeconds, radius, alpha);
+
+    WorldFxLightEmitter emitter = {};
+    emitter.x = static_cast<float>(billboard.x);
+    emitter.y = static_cast<float>(billboard.y);
+    emitter.z = decorationEmitterSpawnZ(billboard);
+    emitter.radius = radius;
+    emitter.colorAbgr = makeAbgr(red, green, blue, alpha);
+    emitter.kind = RenderLightKind::Decoration;
+    emitter.stableId = static_cast<uint32_t>(emitterKey);
+    return emitter;
+}
+
+bool OutdoorSpatialFxRuntime::bakedLampMatches(const WorldFxLightEmitter &steadyLight,
+    const std::array<float, 3> &position, float radius, const std::array<float, 3> &light)
+{
+    const std::array<float, 3> steady = OutdoorLightingRuntime::surfaceLight(steadyLight);
+    constexpr float PositionTolerance = 0.5f;
+    constexpr float LightTolerance = 0.002f;
+    return std::abs(steadyLight.x - position[0]) <= PositionTolerance
+        && std::abs(steadyLight.y - position[1]) <= PositionTolerance
+        && std::abs(steadyLight.z - position[2]) <= PositionTolerance
+        && std::abs(steadyLight.radius - radius) <= PositionTolerance
+        && std::abs(steady[0] - light[0]) <= LightTolerance
+        && std::abs(steady[1] - light[1]) <= LightTolerance
+        && std::abs(steady[2] - light[2]) <= LightTolerance;
+}
+
 void OutdoorSpatialFxRuntime::reset()
 {
+    m_pBakedLampSource = nullptr;
+    m_bakedLampByEntity.clear();
+    m_bakedLampsStale = false;
+    m_bakedLampsHiddenLogged = false;
     m_emitterCooldownBySourceKey.clear();
     m_emitterSequenceBySourceKey.clear();
     m_spatialRefreshAccumulatorSeconds = 0.0f;
@@ -363,12 +447,86 @@ void OutdoorSpatialFxRuntime::syncActorSpatialFx(OutdoorGameView &view)
     }
 }
 
+void OutdoorSpatialFxRuntime::syncBakedLamps(OutdoorGameView &view)
+{
+    const DecorationBillboardSet &billboardSet = *view.m_outdoorDecorationBillboardSet;
+    const OutdoorLightingData *pLighting = view.m_gameSettings.lightmaps && view.m_gameSettings.bakedLampsEnabled
+        && view.m_pOutdoorMapData && view.m_pOutdoorMapData->lightingData
+        && !view.m_pOutdoorMapData->lightingData->bakedLamps.empty()
+        ? &*view.m_pOutdoorMapData->lightingData : nullptr;
+
+    if (pLighting != m_pBakedLampSource)
+    {
+        m_pBakedLampSource = pLighting;
+        m_bakedLampByEntity.clear();
+        m_bakedLampsStale = false;
+        m_bakedLampsHiddenLogged = false;
+
+        if (pLighting != nullptr)
+        {
+            std::unordered_map<size_t, const DecorationBillboard *> billboardByEntity;
+
+            for (const DecorationBillboard &billboard : billboardSet.billboards)
+            {
+                billboardByEntity[billboard.entityIndex] = &billboard;
+                m_bakedLampByEntity.resize(std::max(m_bakedLampByEntity.size(), billboard.entityIndex + 1), 0);
+            }
+
+            for (const OutdoorLightingData::BakedLamp &lamp : pLighting->bakedLamps)
+            {
+                const auto found = billboardByEntity.find(lamp.decorationEntity);
+                const std::optional<WorldFxLightEmitter> steady = found != billboardByEntity.end()
+                    ? decorationLightEmitter(billboardSet, *found->second, std::nullopt) : std::nullopt;
+
+                if (!steady || !bakedLampMatches(*steady, lamp.position, lamp.radius, lamp.light))
+                {
+                    std::cerr << "Outdoor lighting: the bake's lamp of decoration " << lamp.decorationEntity
+                              << " is not that decoration's light any more; its lamps stay live until a rebake\n";
+                    m_bakedLampsStale = true;
+                    break;
+                }
+
+                m_bakedLampByEntity[lamp.decorationEntity] = 1;
+            }
+        }
+    }
+
+    bool shown = pLighting != nullptr && !m_bakedLampsStale;
+
+    if (shown)
+    {
+        for (const DecorationBillboard &billboard : billboardSet.billboards)
+        {
+            if (m_bakedLampByEntity[billboard.entityIndex] != 0
+                && OutdoorInteractionController::isDecorationEntityHidden(view, billboard.entityIndex))
+            {
+                // The bake leaves out the decorations the map's script hides; one hidden some other way would keep
+                // its baked light on the ground.
+                if (!m_bakedLampsHiddenLogged)
+                {
+                    std::cerr << "Outdoor lighting: decoration " << billboard.entityIndex
+                              << " of the bake's lamps is hidden; the lamps are live while it is\n";
+                    m_bakedLampsHiddenLogged = true;
+                }
+
+                shown = false;
+                break;
+            }
+        }
+    }
+
+    view.m_bakedLampsShown = shown;
+}
+
 void OutdoorSpatialFxRuntime::syncDecorationEmitters(OutdoorGameView &view)
 {
     if (!view.m_outdoorDecorationBillboardSet.has_value())
     {
+        view.m_bakedLampsShown = false;
         return;
     }
+
+    syncBakedLamps(view);
 
     const DecorationBillboardSet &billboardSet = *view.m_outdoorDecorationBillboardSet;
     for (const DecorationBillboard &billboard : billboardSet.billboards)
@@ -378,64 +536,23 @@ void OutdoorSpatialFxRuntime::syncDecorationEmitters(OutdoorGameView &view)
             continue;
         }
 
-        const DecorationEntry *pDecoration = billboardSet.decorationTable.get(billboard.decorationId);
-
-        if (pDecoration == nullptr)
+        if (billboardSet.decorationTable.get(billboard.decorationId) == nullptr)
         {
             continue;
         }
 
-        const SpriteFrameEntry *pFrame = billboardSet.spriteFrameTable.getFrame(billboard.spriteId, 0);
-
-        float lightEmitterRadius = 0.0f;
-
-        if (pDecoration->lightRadius > 0)
-        {
-            lightEmitterRadius = static_cast<float>(pDecoration->lightRadius);
-        }
-
-        if (pFrame != nullptr && pFrame->glowRadius > 0)
-        {
-            lightEmitterRadius = std::max(lightEmitterRadius, static_cast<float>(pFrame->glowRadius));
-        }
-
-        // OpenYAMM tuning: double legacy-style decoration light reach so static emitters read outdoors.
-        lightEmitterRadius *= 2.0f;
-
         const float lightX = static_cast<float>(billboard.x);
         const float lightY = static_cast<float>(billboard.y);
         const float lightZ = decorationEmitterSpawnZ(billboard);
-        if (lightEmitterRadius > 0.0f)
+
+        if (const std::optional<WorldFxLightEmitter> light =
+                decorationLightEmitter(billboardSet, billboard, view.m_elapsedTime))
         {
-            uint8_t lightRed = 255;
-            uint8_t lightGreen = 255;
-            uint8_t lightBlue = 255;
-
-            if (pDecoration->lightRed != 0 || pDecoration->lightGreen != 0 || pDecoration->lightBlue != 0)
-            {
-                lightRed = static_cast<uint8_t>(pDecoration->lightRed);
-                lightGreen = static_cast<uint8_t>(pDecoration->lightGreen);
-                lightBlue = static_cast<uint8_t>(pDecoration->lightBlue);
-            }
-
-            uint8_t lightAlpha = 208;
-            const uint64_t emitterKey = makeDecorationEmitterKey(billboard);
-            applyDecorationLightPulse(
-                *pDecoration,
-                emitterKey,
-                view.m_elapsedTime,
-                lightEmitterRadius,
-                lightAlpha);
-            const uint32_t lightEmitterColorAbgr = makeAbgr(lightRed, lightGreen, lightBlue, lightAlpha);
-            addLightEmitter(
-                view,
-                lightX,
-                lightY,
-                lightZ,
-                lightEmitterRadius,
-                lightEmitterColorAbgr,
-                RenderLightKind::Decoration,
-                static_cast<uint32_t>(emitterKey));
+            // A lamp of the bake lights the surfaces from their lightmaps: only objects take it as a light
+            // (RenderLightKind::Static, as the bake's authored lights).
+            const bool baked = view.m_bakedLampsShown && m_bakedLampByEntity[billboard.entityIndex] != 0;
+            addLightEmitter(view, light->x, light->y, light->z, light->radius, light->colorAbgr,
+                baked ? RenderLightKind::Static : RenderLightKind::Decoration, light->stableId);
         }
 
         const uint64_t emitterKey = makeDecorationEmitterKey(billboard);

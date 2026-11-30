@@ -47,6 +47,12 @@ struct LightGridConfig
     float nearDistance = 8.0f;
     float farDistance = 4096.0f;
 
+    // Where a light starts to fade out, by the distance of its nearest point; it is gone at farDistance.
+    float fadeStartDistance() const
+    {
+        return farDistance * 0.85f;
+    }
+
     static LightGridConfig high(float farDistance);
     static LightGridConfig low(float farDistance);
 };
@@ -79,7 +85,8 @@ struct LightGridData
     // RGBA per texel: position.xyz, radius; colour.rgb, intensity (with the distance fade); sector, dynamic, reach
     // count, 0; then the reach sectors.
     std::vector<float> lightTexels;
-    // RGBA per cell, cell = (slice × tilesY + tileY) × tilesX + tileX: offset, count, 0, 0.
+    // RGBA per cell, cell = (slice × tilesY + tileY) × tilesX + tileX: offset, count, how many of them (the first
+    // ones) are dynamic, 0.
     std::vector<float> cellTexels;
     // 4 light indices per RGBA texel.
     std::vector<float> indexTexels;

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""List the lighting bakes (outdoor ODM and indoor BLV) that are older than a file they were baked from, and rewrite
-the note of them (<assets>/STALE_LIGHTING_BAKES.txt) to match: every stale bake with its changed sources, no note when
-none is stale. The game loads bakes without checking their sources (an indoor bake of other geometry it ignores); run
-this before a release or a commit and re-bake what it lists (bake_outdoor.py / bake_all_outdoors.py; indoor maps:
-bake_indoor.py).
+"""List the lighting bakes (outdoor ODM and indoor BLV, and an outdoor bake's lamps) that are older than a file they
+were baked from, and rewrite the note of them (<assets>/STALE_LIGHTING_BAKES.txt) to match: every stale bake with its
+changed sources, no note when none is stale. The game loads bakes without checking their sources (an indoor bake of
+other geometry it ignores); run this before a release or a commit and re-bake what it lists (bake_outdoor.py /
+bake_all_outdoors.py; indoor maps: bake_indoor.py; a <map>.lamps: bake_lamps.py, after its bake).
 Exit status 1 while any bake is stale. Usage: stale_bakes.py [--assets assets_dev] [--check]"""
 import argparse
 import json
@@ -54,6 +54,13 @@ def stale_bakes(assets):
                    if source_hash(dependency_file(assets, name), cache) != expected]
         if changed:
             stale[str(lighting.relative_to(assets))] = changed
+    # A bake's lamps (bake_lamps.py), which also follow that bake.
+    for lamps in sorted((assets / 'worlds').glob('*/maps/*.lamps')):
+        from bake_lamps import lamp_dependencies
+        changed = [name for name, expected in lamp_dependencies(lamps)
+                   if source_hash(dependency_file(assets, name), cache) != expected]
+        if changed:
+            stale[str(lamps.relative_to(assets))] = changed
     CACHE.parent.mkdir(exist_ok=True)
     CACHE.write_text(json.dumps(cache))
     return stale

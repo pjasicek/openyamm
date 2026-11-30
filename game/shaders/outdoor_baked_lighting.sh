@@ -6,6 +6,41 @@ uniform vec4 u_bakedLighting[2];
 SAMPLER2D(s_texBakedSunDirect, 5);
 #endif
 
+// BAKED_LOCAL_LIGHT: the surface also takes the bake's lamps (<map>.lamps): decoration lights that never change,
+// summed for the surface into one more page laid over each sun/sky pair and added at full strength at every hour
+// (the sun and sky pages fade with the day). The including shader declares s_texBakedLocal at its free stage.
+// Layer 0: the lamps' light with no surface angle, as the dynamic lights' sum it stands in for (RGBM4); layer 1: the
+// direction toward the lamp that shows in a surface there (rgb, xyz * 0.5 + 0.5) and the share of the light that
+// comes from about that way (a).
+#ifndef BAKED_LOCAL_LIGHT
+#define BAKED_LOCAL_LIGHT 0
+#endif
+#if BAKED_LOCAL_LIGHT
+// x: 1 while the map's lamp pages are bound; y, z: the camera distances between which the lamps fade out, as they
+// did while they were dynamic lights of the light grid. The pages have one level, so they are sampled as they come
+// (also behind the conditions below).
+uniform vec4 u_bakedLocal;
+
+vec3 bakedLocalLight(vec2 uv, float cameraDistance)
+{
+    float reach = 1.0 - smoothstep(u_bakedLocal.y, u_bakedLocal.z, cameraDistance);
+    if (u_bakedLocal.x < 0.5 || reach <= 0.0)
+    {
+        return vec3_splat(0.0);
+    }
+    vec4 light = texture2DArray(s_texBakedLocal, vec3(uv, 0.0));
+    return light.rgb * (light.a * 4.0 * reach);
+}
+
+// xyz: toward the lamps; w: how much of their light comes from there (0: from all round).
+vec4 bakedLocalLightDirection(vec2 uv)
+{
+    vec4 direction = texture2DArray(s_texBakedLocal, vec3(uv, 1.0));
+    vec3 toward = direction.xyz * 2.0 - 1.0;
+    return vec4(toward * inversesqrt(max(dot(toward, toward), 0.0001)), direction.a);
+}
+#endif
+
 vec3 bakedSourceLighting(vec4 sun, vec4 sky)
 {
     return sun.rgb * (sun.a * 4.0) * u_bakedLighting[0].rgb

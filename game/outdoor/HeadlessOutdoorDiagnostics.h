@@ -66,6 +66,14 @@ public:
         const std::string &mapFileName,
         const std::filesystem::path &outputPath
     ) const;
+    // Writes the light of every outdoor decoration that gives one off, as the game makes it and at the mean of its
+    // flicker, for the lighting bake: the decoration entity, the key the map's script changes it by, whether it
+    // starts hidden, the light's centre and radius and what it adds to a surface at its centre.
+    int runExportDecorationLights(
+        const std::filesystem::path &basePath,
+        const std::string &mapFileName,
+        const std::filesystem::path &outputPath
+    ) const;
     int runVerifyOutdoorWorldItemFloor(
         const std::filesystem::path &basePath,
         const std::string &mapFileName

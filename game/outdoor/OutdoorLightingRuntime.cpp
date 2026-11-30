@@ -17,6 +17,9 @@ constexpr float OutdoorFxLightingScale = 1.6f;
 constexpr float OutdoorFxClusterCellSize = 768.0f;
 constexpr float MaxOutdoorFxClusterRadius = 960.0f;
 constexpr float OutdoorLargeLightRadius = 8192.0f;
+// The cells cover at most this many to each side of the origin (131072 units, twice the largest map's half side); a
+// light reaching further out is tested by every query instead.
+constexpr float OutdoorFxLightGridCellLimit = 256.0f;
 
 float redChannel(uint32_t colorAbgr)
 {
@@ -67,12 +70,6 @@ float outdoorDistanceSquared(const bx::Vec3 &left, const bx::Vec3 &right)
 int32_t outdoorFxLightGridCell(float value)
 {
     return static_cast<int32_t>(std::floor(value / OutdoorFxLightGridCellSize));
-}
-
-uint64_t outdoorFxLightGridKey(int32_t cellX, int32_t cellY)
-{
-    return (static_cast<uint64_t>(static_cast<uint32_t>(cellX)) << 32)
-        | static_cast<uint64_t>(static_cast<uint32_t>(cellY));
 }
 
 bool outdoorLightTouchesBounds(const WorldFxLightEmitter &light, const OutdoorLightSelectionBounds &bounds)
@@ -211,11 +208,16 @@ void appendUniqueCandidate(
 void OutdoorLightingRuntime::reset()
 {
     m_lights.clear();
-    m_lightIndicesByCell.clear();
+    m_gridLights.clear();
+    m_cellCountX = 0;
+    m_cellCountY = 0;
+    m_cellOffsets.clear();
+    m_cellLightIndices.clear();
     m_globalLightIndices.clear();
     m_sourceLightCount = 0;
     m_clusteredInputLightCount = 0;
     m_outputClusterLightCount = 0;
+    ++m_revision;
 }
 
 void OutdoorLightingRuntime::build(const WorldFxSystem &worldFxSystem, uint32_t clusterThreshold)
@@ -234,6 +236,36 @@ void OutdoorLightingRuntime::build(const std::vector<WorldFxLightEmitter> &light
         clusterThreshold,
         m_clusteredInputLightCount,
         m_outputClusterLightCount);
+    m_gridLights.reserve(m_lights.size());
+
+    for (const WorldFxLightEmitter &light : m_lights)
+    {
+        const float intensity = emitterUniformIntensity(light);
+
+        if (light.radius <= 1.0f || intensity <= 0.01f)
+        {
+            continue;
+        }
+
+        Engine::LightGridLight gridLight;
+        gridLight.position = {light.x, light.y, light.z};
+        gridLight.radius = light.radius;
+        gridLight.color = {redChannel(light.colorAbgr), greenChannel(light.colorAbgr), blueChannel(light.colorAbgr)};
+        gridLight.intensity = intensity * OutdoorFxLightingScale;
+        gridLight.dynamic = light.kind != RenderLightKind::Static;
+        m_gridLights.push_back(gridLight);
+    }
+
+    indexLights();
+}
+
+void OutdoorLightingRuntime::indexLights()
+{
+    m_cellRanges.clear();
+    int32_t minCellX = 0;
+    int32_t maxCellX = 0;
+    int32_t minCellY = 0;
+    int32_t maxCellY = 0;
 
     for (size_t lightIndex = 0; lightIndex < m_lights.size(); ++lightIndex)
     {
@@ -244,27 +276,110 @@ void OutdoorLightingRuntime::build(const std::vector<WorldFxLightEmitter> &light
             continue;
         }
 
-        if (light.radius > OutdoorLargeLightRadius)
+        const float effectiveRadius = light.radius + OutdoorLocalFxLightSelectionPadding;
+        const float reachCells = (std::max(std::abs(light.x), std::abs(light.y)) + effectiveRadius)
+            / OutdoorFxLightGridCellSize;
+
+        // The comparison is false for a position that is not a number, which then stays out of the cells too.
+        if (light.radius > OutdoorLargeLightRadius || !(reachCells < OutdoorFxLightGridCellLimit))
         {
             m_globalLightIndices.push_back(static_cast<uint32_t>(lightIndex));
             continue;
         }
 
-        const float effectiveRadius = light.radius + OutdoorLocalFxLightSelectionPadding;
-        const int32_t minCellX = outdoorFxLightGridCell(light.x - effectiveRadius);
-        const int32_t maxCellX = outdoorFxLightGridCell(light.x + effectiveRadius);
-        const int32_t minCellY = outdoorFxLightGridCell(light.y - effectiveRadius);
-        const int32_t maxCellY = outdoorFxLightGridCell(light.y + effectiveRadius);
+        CellRange range = {};
+        range.lightIndex = static_cast<uint32_t>(lightIndex);
+        range.minCellX = outdoorFxLightGridCell(light.x - effectiveRadius);
+        range.maxCellX = outdoorFxLightGridCell(light.x + effectiveRadius);
+        range.minCellY = outdoorFxLightGridCell(light.y - effectiveRadius);
+        range.maxCellY = outdoorFxLightGridCell(light.y + effectiveRadius);
 
-        for (int32_t cellY = minCellY; cellY <= maxCellY; ++cellY)
+        if (m_cellRanges.empty())
         {
-            for (int32_t cellX = minCellX; cellX <= maxCellX; ++cellX)
+            minCellX = range.minCellX;
+            maxCellX = range.maxCellX;
+            minCellY = range.minCellY;
+            maxCellY = range.maxCellY;
+        }
+        else
+        {
+            minCellX = std::min(minCellX, range.minCellX);
+            maxCellX = std::max(maxCellX, range.maxCellX);
+            minCellY = std::min(minCellY, range.minCellY);
+            maxCellY = std::max(maxCellY, range.maxCellY);
+        }
+
+        m_cellRanges.push_back(range);
+    }
+
+    if (m_cellRanges.empty())
+    {
+        return;
+    }
+
+    m_cellMinX = minCellX;
+    m_cellMinY = minCellY;
+    m_cellCountX = maxCellX - minCellX + 1;
+    m_cellCountY = maxCellY - minCellY + 1;
+    const size_t cellCount = static_cast<size_t>(m_cellCountX) * static_cast<size_t>(m_cellCountY);
+
+    // Count each cell's lights one entry ahead, turn the counts into the cells' first entries, fill the entries
+    // while moving each cell's offset to its end, then shift the offsets back by one cell.
+    m_cellOffsets.assign(cellCount + 1, 0);
+
+    for (const CellRange &range : m_cellRanges)
+    {
+        for (int32_t cellY = range.minCellY; cellY <= range.maxCellY; ++cellY)
+        {
+            const size_t row = static_cast<size_t>(cellY - m_cellMinY) * static_cast<size_t>(m_cellCountX);
+
+            for (int32_t cellX = range.minCellX; cellX <= range.maxCellX; ++cellX)
             {
-                m_lightIndicesByCell[outdoorFxLightGridKey(cellX, cellY)].push_back(
-                    static_cast<uint32_t>(lightIndex));
+                ++m_cellOffsets[row + static_cast<size_t>(cellX - m_cellMinX) + 1];
             }
         }
     }
+
+    for (size_t cell = 0; cell < cellCount; ++cell)
+    {
+        m_cellOffsets[cell + 1] += m_cellOffsets[cell];
+    }
+
+    m_cellLightIndices.resize(m_cellOffsets[cellCount]);
+
+    for (const CellRange &range : m_cellRanges)
+    {
+        for (int32_t cellY = range.minCellY; cellY <= range.maxCellY; ++cellY)
+        {
+            const size_t row = static_cast<size_t>(cellY - m_cellMinY) * static_cast<size_t>(m_cellCountX);
+
+            for (int32_t cellX = range.minCellX; cellX <= range.maxCellX; ++cellX)
+            {
+                m_cellLightIndices[m_cellOffsets[row + static_cast<size_t>(cellX - m_cellMinX)]++] = range.lightIndex;
+            }
+        }
+    }
+
+    for (size_t cell = cellCount; cell > 0; --cell)
+    {
+        m_cellOffsets[cell] = m_cellOffsets[cell - 1];
+    }
+
+    m_cellOffsets[0] = 0;
+}
+
+std::span<const uint32_t> OutdoorLightingRuntime::cellLights(int32_t cellX, int32_t cellY) const
+{
+    const int32_t column = cellX - m_cellMinX;
+    const int32_t row = cellY - m_cellMinY;
+
+    if (column < 0 || column >= m_cellCountX || row < 0 || row >= m_cellCountY)
+    {
+        return {};
+    }
+
+    const size_t cell = static_cast<size_t>(row) * static_cast<size_t>(m_cellCountX) + static_cast<size_t>(column);
+    return {m_cellLightIndices.data() + m_cellOffsets[cell], m_cellOffsets[cell + 1] - m_cellOffsets[cell]};
 }
 
 OutdoorSelectedFxLights OutdoorLightingRuntime::selectForBounds(
@@ -356,28 +471,6 @@ OutdoorSelectedFxLights OutdoorLightingRuntime::ambientOnlyLights()
     return result;
 }
 
-std::vector<Engine::LightGridLight> OutdoorLightingRuntime::gridLights() const
-{
-    std::vector<Engine::LightGridLight> lights;
-    lights.reserve(m_lights.size());
-    for (const WorldFxLightEmitter &light : m_lights)
-    {
-        const float intensity = emitterUniformIntensity(light);
-        if (light.radius <= 1.0f || intensity <= 0.01f)
-        {
-            continue;
-        }
-        Engine::LightGridLight gridLight;
-        gridLight.position = {light.x, light.y, light.z};
-        gridLight.radius = light.radius;
-        gridLight.color = {redChannel(light.colorAbgr), greenChannel(light.colorAbgr), blueChannel(light.colorAbgr)};
-        gridLight.intensity = intensity * OutdoorFxLightingScale;
-        gridLight.dynamic = light.kind != RenderLightKind::Static;
-        lights.push_back(gridLight);
-    }
-    return lights;
-}
-
 std::array<float, 3> OutdoorLightingRuntime::sampleLightingRgb(const bx::Vec3 &position) const
 {
     std::array<float, 3> rgb = {0.0f, 0.0f, 0.0f};
@@ -420,13 +513,13 @@ std::array<float, 3> OutdoorLightingRuntime::sampleLightingRgb(const bx::Vec3 &p
         sampleLight(lightIndex);
     }
 
-    const int32_t cellX = outdoorFxLightGridCell(position.x);
-    const int32_t cellY = outdoorFxLightGridCell(position.y);
-    const auto iterator = m_lightIndicesByCell.find(outdoorFxLightGridKey(cellX, cellY));
+    // Only a position inside the cells is turned into one: no cell number exists for one far outside the map.
+    const float cellX = std::floor(position.x / OutdoorFxLightGridCellSize);
+    const float cellY = std::floor(position.y / OutdoorFxLightGridCellSize);
 
-    if (iterator != m_lightIndicesByCell.end())
+    if (std::abs(cellX) <= OutdoorFxLightGridCellLimit && std::abs(cellY) <= OutdoorFxLightGridCellLimit)
     {
-        for (uint32_t lightIndex : iterator->second)
+        for (uint32_t lightIndex : cellLights(static_cast<int32_t>(cellX), static_cast<int32_t>(cellY)))
         {
             sampleLight(lightIndex);
         }
@@ -459,6 +552,13 @@ float OutdoorLightingRuntime::emitterUniformIntensity(const WorldFxLightEmitter 
         alphaChannel(light.colorAbgr) * std::max(light.intensity, 0.0f),
         0.0f,
         OutdoorMaxUniformFxLightIntensity);
+}
+
+std::array<float, 3> OutdoorLightingRuntime::surfaceLight(const WorldFxLightEmitter &light)
+{
+    const float strength = emitterUniformIntensity(light) * OutdoorFxLightingScale;
+    return {redChannel(light.colorAbgr) * strength, greenChannel(light.colorAbgr) * strength,
+        blueChannel(light.colorAbgr) * strength};
 }
 
 std::vector<uint32_t> OutdoorLightingRuntime::lightCandidatesForBounds(
@@ -499,18 +599,17 @@ std::vector<uint32_t> OutdoorLightingRuntime::lightCandidatesForBounds(
         appendUniqueCandidate(candidates, seen, lightIndex);
     }
 
-    for (int32_t cellY = minCellY; cellY <= maxCellY; ++cellY)
+    // Cells outside the indexed ones hold no lights.
+    const int32_t firstCellX = std::max(minCellX, m_cellMinX);
+    const int32_t lastCellX = std::min(maxCellX, m_cellMinX + m_cellCountX - 1);
+    const int32_t firstCellY = std::max(minCellY, m_cellMinY);
+    const int32_t lastCellY = std::min(maxCellY, m_cellMinY + m_cellCountY - 1);
+
+    for (int32_t cellY = firstCellY; cellY <= lastCellY; ++cellY)
     {
-        for (int32_t cellX = minCellX; cellX <= maxCellX; ++cellX)
+        for (int32_t cellX = firstCellX; cellX <= lastCellX; ++cellX)
         {
-            const auto iterator = m_lightIndicesByCell.find(outdoorFxLightGridKey(cellX, cellY));
-
-            if (iterator == m_lightIndicesByCell.end())
-            {
-                continue;
-            }
-
-            for (uint32_t lightIndex : iterator->second)
+            for (uint32_t lightIndex : cellLights(cellX, cellY))
             {
                 appendUniqueCandidate(candidates, seen, lightIndex);
             }

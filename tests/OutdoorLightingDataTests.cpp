@@ -503,3 +503,133 @@ TEST_CASE("outdoor lighting v5 validates direct-only pages and decodes them only
         CHECK_FALSE(loader.loadFromBytes(bytes, geometry, mapData, error));
     }
 }
+
+TEST_CASE("outdoor lamps lie over the pages of the bake they were made for")
+{
+    const std::vector<uint8_t> geometry = {1, 2, 3};
+    const OpenYAMM::Game::OutdoorMapData mapData = makeMapData();
+    OpenYAMM::Game::OutdoorLightingDataLoader loader;
+    std::string error;
+    std::vector<uint8_t> bytes = makeBakedLightingBytes(geometry);
+    std::optional<OpenYAMM::Game::OutdoorLightingData> data = loader.loadFromBytes(bytes, geometry, mapData, error);
+    REQUIRE_MESSAGE(data, error);
+
+    // The bake's one sun/sky pair: a light texel and a direction texel; two lamps; one source.
+    const std::array<uint8_t, 8> magic = {'O', 'Y', 'M', 'L', 'M', 'P', '1', 0};
+    std::vector<uint8_t> lamps(magic.begin(), magic.end());
+    appendU32(lamps, 1);
+    appendU32(lamps, 40);
+    appendU64(lamps, fnv1a64(geometry));
+    appendU64(lamps, bytes.size());
+    appendU32(lamps, 1);
+    appendU32(lamps, 2);
+    const size_t pageOffset = lamps.size();
+    appendU32(lamps, 1);
+    appendU32(lamps, 1);
+    appendU32(lamps, 5);
+    appendU32(lamps, 5);
+    lamps.push_back(0x80);
+    appendU32(lamps, 0x80402010);
+    lamps.push_back(0x00);
+    appendU32(lamps, 0xc0ff8080);
+    const size_t lampsOffset = lamps.size();
+    for (uint32_t entity : {7u, 9u})
+    {
+        appendU32(lamps, entity);
+        for (float value : {100.0f, 200.0f, 300.0f, float(entity) * 1000.0f, 1.2f, 0.4f, 0.1f})
+        {
+            appendFloat(lamps, value);
+        }
+    }
+    const size_t dependenciesOffset = lamps.size();
+    const std::string source = "worlds/mm6/maps/fixture.lighting";
+    appendU32(lamps, 1);
+    appendU32(lamps, uint32_t(source.size()));
+    appendU64(lamps, 42);
+    lamps.insert(lamps.end(), source.begin(), source.end());
+
+    REQUIRE_MESSAGE(loader.loadLamps(lamps, bytes.size(), *data, error), error);
+    REQUIRE(data->localLightPages.size() == 1);
+    REQUIRE(data->bakedLamps.size() == 2);
+    CHECK(data->bakedLamps[1].decorationEntity == 9);
+    CHECK(data->bakedLamps[1].position[2] == doctest::Approx(300.0f));
+    CHECK(data->bakedLamps[1].radius == doctest::Approx(9000.0f));
+    CHECK(data->bakedLamps[1].light[0] == doctest::Approx(1.2f));
+    CHECK(data->bakedLampRadius == doctest::Approx(8000.0f));
+    std::vector<uint32_t> light;
+    std::vector<uint32_t> direction;
+    REQUIRE(data->decodeLocalLightPage(0, light, direction));
+    CHECK(light == std::vector<uint32_t>{0x80402010});
+    CHECK(direction == std::vector<uint32_t>{0xc0ff8080});
+    CHECK_FALSE(data->decodeLocalLightPage(1, light, direction));
+    CHECK_FALSE(data->decodeLocalLightPage(2, light, direction));
+
+    const auto rejected = [&](const std::vector<uint8_t> &changed)
+    {
+        // A file that is not used leaves the bake without lamps.
+        return !loader.loadLamps(changed, bytes.size(), *data, error) && data->bakedLamps.empty()
+            && data->localLightPages.empty();
+    };
+    SUBCASE("a pair no lamp reaches has no page")
+    {
+        lamps.erase(lamps.begin() + pageOffset, lamps.begin() + lampsOffset);
+        std::vector<uint8_t> none(16, 0);
+        lamps.insert(lamps.begin() + pageOffset, none.begin(), none.end());
+        REQUIRE_MESSAGE(loader.loadLamps(lamps, bytes.size(), *data, error), error);
+        CHECK(data->localLightPages[0].width == 0);
+        CHECK_FALSE(data->decodeLocalLightPage(0, light, direction));
+        CHECK(data->bakedLamps.size() == 2);
+    }
+    SUBCASE("lamps of a bake of another length are not used")
+    {
+        CHECK_FALSE(loader.loadLamps(lamps, bytes.size() + 1, *data, error));
+        CHECK(error.find("other lighting") != std::string::npos);
+        CHECK(data->bakedLamps.empty());
+    }
+    SUBCASE("lamps of other geometry are not used")
+    {
+        setU32(lamps, 16, 0);
+        CHECK(rejected(lamps));
+    }
+    SUBCASE("the pairs must be the bake's")
+    {
+        setU32(lamps, 32, 2);
+        CHECK(rejected(lamps));
+    }
+    SUBCASE("a lamp page is no larger than its sun page")
+    {
+        setU32(lamps, pageOffset, 2);
+        CHECK(rejected(lamps));
+    }
+    SUBCASE("compressed spans cannot exceed the declared page")
+    {
+        lamps[pageOffset + 16] = 0x81;
+        CHECK(rejected(lamps));
+    }
+    SUBCASE("a lamp count beyond the file is rejected")
+    {
+        setU32(lamps, 36, 300);
+        CHECK(rejected(lamps));
+    }
+    SUBCASE("a lamp without a radius is rejected")
+    {
+        setU32(lamps, lampsOffset + 16, 0);
+        CHECK(rejected(lamps));
+    }
+    SUBCASE("a source path cannot escape a package")
+    {
+        lamps[dependenciesOffset + 16 + 7] = '.';
+        lamps[dependenciesOffset + 16 + 8] = '.';
+        CHECK(rejected(lamps));
+    }
+    SUBCASE("unexpected trailing payload is rejected")
+    {
+        lamps.push_back(0);
+        CHECK(rejected(lamps));
+    }
+    SUBCASE("a later version is not read as this one")
+    {
+        setU32(lamps, 8, 2);
+        CHECK(rejected(lamps));
+    }
+}

@@ -2613,6 +2613,8 @@ bool OutdoorGameView::initialize(
             m_bakedSkySamplerHandle = bgfx::createUniform("s_texBakedSky", bgfx::UniformType::Sampler);
             m_bakedSunDirectSamplerHandle = bgfx::createUniform("s_texBakedSunDirect", bgfx::UniformType::Sampler);
             m_bakedLightingUniformHandle = bgfx::createUniform("u_bakedLighting", bgfx::UniformType::Vec4, 2);
+            m_bakedLocalSamplerHandle = bgfx::createUniform("s_texBakedLocal", bgfx::UniformType::Sampler);
+            m_bakedLocalUniformHandle = bgfx::createUniform("u_bakedLocal", bgfx::UniformType::Vec4);
             m_bakedTerrainBoundsUniformHandle = bgfx::createUniform("u_bakedTerrainBounds", bgfx::UniformType::Vec4);
             m_surfaceNormalSamplerHandle = bgfx::createUniform("s_surfaceNormal", bgfx::UniformType::Sampler);
             m_surfaceDetailSamplerHandle = bgfx::createUniform("s_surfaceDetail", bgfx::UniformType::Sampler);
@@ -2695,7 +2697,8 @@ bool OutdoorGameView::initialize(
         || (m_gameSettings.lightmaps && m_pOutdoorMapData->lightingData
             && m_pOutdoorMapData->lightingData->hasBakedSources()
             && (!bgfx::isValid(m_bakedSkySamplerHandle) || !bgfx::isValid(m_bakedSunDirectSamplerHandle)
-                || !bgfx::isValid(m_bakedLightingUniformHandle)
+                || !bgfx::isValid(m_bakedLightingUniformHandle) || !bgfx::isValid(m_bakedLocalSamplerHandle)
+                || !bgfx::isValid(m_bakedLocalUniformHandle)
                 || !bgfx::isValid(m_bakedTerrainBoundsUniformHandle))))
     {
         std::cerr << "OutdoorGameView failed to create bgfx resources.\n";
@@ -3296,11 +3299,15 @@ void OutdoorGameView::shutdown()
     m_decorationModelProbes.clear();
     m_decorationModelProbeSampled.clear();
     m_pDecorationModelProbeSource = nullptr;
+    m_decorationModelPointLights.clear();
+    m_terrainBushPointLights.clear();
     m_decorationModelsInitializationAttempted = false;
     m_outdoorSpatialFxRuntime.reset();
     m_outdoorLightingRuntime.reset();
     m_bakedProbeCache.clear();
     m_outdoorBModelLightingRuntime.reset();
+    m_outdoorBModelLightsSeparate = false;
+    m_bakedLampsShown = false;
     m_cachedOutdoorDynamicLightEmitters.clear();
     m_pCachedOutdoorLightingData = nullptr;
     m_outdoorLightingRuntimesInitialized = false;
@@ -3344,6 +3351,8 @@ void OutdoorGameView::shutdown()
         m_bloodSplatTextureHandle = BGFX_INVALID_HANDLE;
         m_bmodelLightmapTextureHandles.clear();
         m_directSunTextureHandles.clear();
+        m_localLightTextureHandles.clear();
+        m_localLightBlackTextureHandle = BGFX_INVALID_HANDLE;
         m_bmodelWhiteLightmapTextureHandle = BGFX_INVALID_HANDLE;
         m_terrainTextureSamplerHandle = BGFX_INVALID_HANDLE;
         m_hudTintUniformHandle = BGFX_INVALID_HANDLE;
@@ -3351,6 +3360,8 @@ void OutdoorGameView::shutdown()
         m_bakedSkySamplerHandle = BGFX_INVALID_HANDLE;
         m_bakedSunDirectSamplerHandle = BGFX_INVALID_HANDLE;
         m_bakedLightingUniformHandle = BGFX_INVALID_HANDLE;
+        m_bakedLocalSamplerHandle = BGFX_INVALID_HANDLE;
+        m_bakedLocalUniformHandle = BGFX_INVALID_HANDLE;
         m_bakedTerrainBoundsUniformHandle = BGFX_INVALID_HANDLE;
         m_outdoorBillboardAmbientUniformHandle = BGFX_INVALID_HANDLE;
         m_outdoorBillboardOverrideColorUniformHandle = BGFX_INVALID_HANDLE;
@@ -3388,7 +3399,8 @@ void OutdoorGameView::shutdown()
         m_bmodelWorldRenderRevision = std::numeric_limits<uint64_t>::max();
 
         m_texturedBModelBatches.clear();
-        m_hasTranslucentBModelBatches = false;
+        m_texturedBModelBatchRanges.clear();
+        m_translucentBModelBatches.clear();
         OutdoorBillboardRenderer::invalidateRenderAssets(*this);
         OutdoorRenderer::invalidateSkyResources(*this);
         screenRuntime.releaseHudGpuResources(false);
@@ -3478,6 +3490,7 @@ void OutdoorGameView::shutdown()
     }
 
     OutdoorRenderer::destroySunReceiverResources(*this);
+    OutdoorRenderer::destroyLocalLightResources(*this);
     for (bgfx::TextureHandle textureHandle : m_bmodelLightmapTextureHandles)
     {
         if (bgfx::isValid(textureHandle))
@@ -3512,8 +3525,9 @@ void OutdoorGameView::shutdown()
     }
 
     for (bgfx::UniformHandle *pHandle :
-        {&m_bakedSkySamplerHandle, &m_bakedSunDirectSamplerHandle,
-            &m_bakedLightingUniformHandle, &m_bakedTerrainBoundsUniformHandle, &m_surfaceNormalSamplerHandle,
+        {&m_bakedSkySamplerHandle, &m_bakedSunDirectSamplerHandle, &m_bakedLocalSamplerHandle,
+            &m_bakedLightingUniformHandle, &m_bakedLocalUniformHandle, &m_bakedTerrainBoundsUniformHandle,
+            &m_surfaceNormalSamplerHandle,
             &m_surfaceDetailSamplerHandle, &m_surfaceMaterialUniformHandle, &m_surfaceSunUniformHandle})
     {
         if (bgfx::isValid(*pHandle))
@@ -3693,7 +3707,8 @@ void OutdoorGameView::shutdown()
     }
     m_bmodelTextureArrays.clear();
     m_texturedBModelBatches.clear();
-    m_hasTranslucentBModelBatches = false;
+    m_texturedBModelBatchRanges.clear();
+    m_translucentBModelBatches.clear();
     m_bmodelTextureAnimations.clear();
     for (ResolvedBModelDrawGroup &group : m_resolvedBModelDrawGroups)
     {

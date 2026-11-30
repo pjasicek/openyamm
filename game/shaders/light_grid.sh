@@ -24,9 +24,10 @@ vec4 lightGridTexel(int texel, float firstRow)
     return texelFetch(s_lightGrid, ivec2(texel - row * LIGHT_GRID_TEXTURE_WIDTH, int(firstRow) + row), 0);
 }
 
-// The (offset, count) of the cell a world-space point falls in, from its clip position under the view's u_viewProj
-// (the same rule the CPU bins with: tile from NDC x/y, slice from clip w).
-vec2 lightGridCellRange(vec3 worldPosition)
+// The cell a world-space point falls in, from its clip position under the view's u_viewProj (the same rule the CPU
+// bins with: tile from NDC x/y, slice from clip w). x: the offset of its first index entry; y: its lights; z: how
+// many of them are dynamic (torch, spell, effect), which come first.
+vec3 lightGridCellRange(vec3 worldPosition)
 {
     vec4 clip = mul(u_viewProj, vec4(worldPosition, 1.0));
     float depth = max(clip.w, u_lightGrid[1].x);
@@ -36,13 +37,19 @@ vec2 lightGridCellRange(vec3 worldPosition)
     float slice = clamp(floor(log(depth / u_lightGrid[1].x) / u_lightGrid[1].y * u_lightGrid[0].z), 0.0,
         u_lightGrid[0].z - 1.0);
     int cell = int(slice * u_lightGrid[0].y * u_lightGrid[0].x + tileY * u_lightGrid[0].x + tileX);
-    return lightGridTexel(cell, u_lightGrid[0].w).xy;
+    return lightGridTexel(cell, u_lightGrid[0].w).xyz;
 }
 
-int lightGridLightIndex(int entry)
+// The light of an index entry. Four entries share a texel: a loop over a cell keeps the texel (entries) and its
+// number (entriesTexel, -1 before the first entry) between its entries, so each texel is fetched once.
+int lightGridLightIndex(int entry, inout vec4 entries, inout int entriesTexel)
 {
     int texel = entry / 4;
-    vec4 entries = lightGridTexel(texel, u_lightGrid[2].x);
+    if (texel != entriesTexel)
+    {
+        entries = lightGridTexel(texel, u_lightGrid[2].x);
+        entriesTexel = texel;
+    }
     int component = entry - texel * 4;
     float value = component == 0 ? entries.x : (component == 1 ? entries.y : (component == 2 ? entries.z : entries.w));
     return int(value + 0.5);
@@ -55,8 +62,8 @@ void lightGridLight(int index, out vec4 positionRadius, out vec4 colorIntensity)
     colorIntensity = lightGridTexel(index * LIGHT_GRID_TEXELS_PER_LIGHT + 1, 0.0);
 }
 
-// x: the light's indoor sector (-1: none); y: 1 for a dynamic light (torch, spell, effect), 0 for a static one;
-// z: how many sectors it reaches (0: everywhere).
+// x: the light's indoor sector (-1: none); y: 1 for a dynamic light (torch, spell, effect), 0 for a static one (a
+// cell's dynamic lights are its first lightGridCellRange().z entries); z: how many sectors it reaches (0: everywhere).
 vec3 lightGridLightSource(int index)
 {
     return lightGridTexel(index * LIGHT_GRID_TEXELS_PER_LIGHT + 2, 0.0).xyz;
@@ -103,21 +110,18 @@ float lightGridAttenuation(vec4 positionRadius, vec3 worldPosition)
 vec3 lightGridDynamicLighting(vec3 worldPosition)
 {
     vec3 lighting = vec3_splat(0.0);
-    vec2 range = lightGridCellRange(worldPosition);
+    vec3 range = lightGridCellRange(worldPosition);
     int first = int(range.x + 0.5);
-    int count = int(range.y + 0.5);
+    int count = int(range.z + 0.5);
+    vec4 entries = vec4_splat(0.0);
+    int entriesTexel = -1;
     for (int i = 0; i < LIGHT_GRID_MAX_CELL_LIGHTS; ++i)
     {
         if (i >= count)
         {
             break;
         }
-        int index = lightGridLightIndex(first + i);
-        // Dynamic lights are binned first, so the first static one ends them.
-        if (lightGridLightSource(index).y < 0.5)
-        {
-            break;
-        }
+        int index = lightGridLightIndex(first + i, entries, entriesTexel);
         vec4 positionRadius;
         vec4 colorIntensity;
         lightGridLight(index, positionRadius, colorIntensity);

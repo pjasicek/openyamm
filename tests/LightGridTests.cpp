@@ -181,3 +181,87 @@ TEST_CASE("light grid keeps the far cells of many large lights near the camera")
     REQUIRE(farCell >= 0);
     CHECK_EQ(cellLights(data, farCell).size(), 20u);
 }
+
+TEST_CASE("light grid counts the dynamic lights at the head of a cell")
+{
+    const TestView view = testView();
+    const LightGridConfig config = LightGridConfig::high(4096.0f);
+    std::vector<LightGridLight> lights = {light(0.0f, 600.0f, 0.0f, 200.0f, 10.0f), light(0.0f, 600.0f, 0.0f, 200.0f)};
+    for (int index = 0; index < 3; ++index)
+    {
+        LightGridLight torch = light(0.0f, 600.0f, 0.0f, 100.0f, 0.5f);
+        torch.dynamic = true;
+        lights.push_back(torch);
+    }
+    const LightGridData data = buildLightGrid(config, lights, view.view, view.projection, view.camera);
+    const int32_t cell = lightGridCellForPoint(config, view.view, view.projection, {0.0f, 600.0f, 0.0f});
+    REQUIRE(cell >= 0);
+    const std::vector<uint32_t> found = cellLights(data, cell);
+    REQUIRE_EQ(found.size(), size_t(5));
+    CHECK_EQ(data.cellTexels[size_t(cell) * 4 + 2], doctest::Approx(3.0f));
+    for (size_t entry = 0; entry < found.size(); ++entry)
+    {
+        CHECK_EQ(data.lightTexels[size_t(found[entry]) * LightGridTexelsPerLight * 4 + 9],
+            doctest::Approx(entry < 3 ? 1.0f : 0.0f));
+    }
+}
+
+TEST_CASE("light grid lists a light in every cell its sphere reaches")
+{
+    const TestView view = testView();
+    const LightGridConfig config = LightGridConfig::high(8192.0f);
+    // Small and large lights ahead, to the sides, around the camera and partly behind it.
+    const std::vector<LightGridLight> lights = {light(0.0f, 2000.0f, 0.0f, 1000.0f),
+        light(900.0f, 700.0f, 100.0f, 64.0f), light(-2500.0f, 3000.0f, 400.0f, 2500.0f),
+        light(150.0f, 60.0f, -40.0f, 2200.0f),
+        light(3000.0f, 5000.0f, -600.0f, 3200.0f), light(-400.0f, -300.0f, 0.0f, 1500.0f),
+        light(0.0f, 6000.0f, 1500.0f, 1800.0f), light(60.0f, 300.0f, 10.0f, 300.0f)};
+    const LightGridData data = buildLightGrid(config, lights, view.view, view.projection, view.camera);
+    REQUIRE_EQ(data.stats.overflowEntries, 0u);
+    uint32_t state = 12345u;
+    const auto random = [&state]()
+    {
+        state = state * 1664525u + 1013904223u;
+        return float(state >> 8) / float(1u << 24) * 2.0f - 1.0f;
+    };
+    uint32_t checked = 0;
+    for (uint32_t slot = 0; slot < data.lightCount; ++slot)
+    {
+        const float *pTexel = data.lightTexels.data() + size_t(slot) * LightGridTexelsPerLight * 4;
+        for (int sample = 0; sample < 4000; ++sample)
+        {
+            const std::array<float, 3> offset = {random(), random(), random()};
+            if (offset[0] * offset[0] + offset[1] * offset[1] + offset[2] * offset[2] > 0.998f)
+            {
+                continue;
+            }
+            const std::array<float, 3> point = {pTexel[0] + offset[0] * pTexel[3], pTexel[1] + offset[1] * pTexel[3],
+                pTexel[2] + offset[2] * pTexel[3]};
+            const int32_t cell = lightGridCellForPoint(config, view.view, view.projection, point);
+            if (cell < 0)
+            {
+                continue;
+            }
+            const std::vector<uint32_t> found = cellLights(data, cell);
+            CHECK(std::find(found.begin(), found.end(), slot) != found.end());
+            ++checked;
+        }
+    }
+    CHECK(checked > 2000u);
+}
+
+TEST_CASE("light grid keeps a large light out of the tiles it does not reach at a slice's depth")
+{
+    const TestView view = testView();
+    const LightGridConfig config = LightGridConfig::high(4096.0f);
+    const LightGridData data = buildLightGrid(config, {light(0.0f, 2000.0f, 0.0f, 1000.0f)}, view.view,
+        view.projection, view.camera);
+    REQUIRE_EQ(data.lightCount, 1u);
+    // In the sphere's depths and within its width, but where the sphere has narrowed toward its far end.
+    const int32_t beside = lightGridCellForPoint(config, view.view, view.projection, {1250.0f, 2900.0f, 0.0f});
+    REQUIRE(beside >= 0);
+    CHECK(cellLights(data, beside).empty());
+    const int32_t inside = lightGridCellForPoint(config, view.view, view.projection, {200.0f, 2900.0f, 0.0f});
+    REQUIRE(inside >= 0);
+    CHECK_EQ(cellLights(data, inside).size(), 1u);
+}

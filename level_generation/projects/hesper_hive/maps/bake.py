@@ -15,10 +15,13 @@ OUT = REPO / 'output/hesper_hive'
 # Lane V-O: HESPER_BAKE_ROOT bakes a staged root (the map and its bake then go into the root together).
 # Since lane HR (2026-11-27) the world package is assets_dev's (output/hesper_hive/root links it).
 ROOT = Path(os.environ.get('HESPER_BAKE_ROOT') or REPO / 'assets_dev')
+# The game that exports the decoration placements and lights (HESPER_BAKE_GAME: another build's).
+GAME = Path(os.environ.get('HESPER_BAKE_GAME') or REPO / 'build-hesper/game/openyamm')
 sys.path.insert(0, str(PROJECT / 'art/tools'))
 from hh_faces import RUNTIME_NAMES
 from hh_sky import SUN_AZIMUTH, SUN_ELEVATION, VHAR_AZIMUTH, VHAR_ELEVATION
 
+OUTDOOR = ('cinder', 'kreegfall', 'vharakesh')
 INDOOR_BOUNCE = 1.0
 INDOOR_AMBIENT = 0.5
 # Lava lights the rooms round it from below (an area light per lava face, baked in the emitter passes; the liquid
@@ -86,9 +89,34 @@ def prepare_sources():
             link.symlink_to(folder, target_is_directory=True)
 
 
+def install(work, stem, suffixes=('.lighting', '.bake.json')):
+    for suffix in suffixes:
+        target = ROOT/'worlds/hesper/maps'/(stem+suffix)
+        # The comparison roots hard-link their snapshots of the installed files.
+        temporary = target.with_name(target.name + '.tmp')
+        shutil.copy2(work/(stem+suffix), temporary)
+        temporary.replace(target)
+
+
+def bake_lamps(dungeon):
+    """Writes an outdoor map's lamps (<map>.lamps: the lights of the decorations that never change, summed into the
+    lightmap pages so the ground and the buildings do not pay for them as dynamic lights) beside its installed bake:
+    seconds, and the bake itself stays as it is (tools/lighting/bake_lamps.py). After the bake, and again whenever
+    a lit decoration moved or its light changed."""
+    stem = 'hh_' + dungeon
+    work = OUT / ('K9/bake' if dungeon == 'kreegfall' else 'V-O/bake' if dungeon == 'vharakesh' else 'O/bake') \
+        / dungeon / 'lamps'
+    with (OUT / 'locks' / (stem+'.lock')).open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        subprocess.run([PROJECT/'tools/slot.sh', '8', sys.executable, REPO/'tools/lighting/bake_lamps.py',
+                        '--installed', ROOT/'worlds/hesper/maps'/(stem+'.lighting'), '--output', work,
+                        '--assets', ROOT, '--game-binary', GAME], check=True, cwd=REPO)
+        install(work, stem, ('.lamps',))
+
+
 def bake(dungeon):
     stem = 'hh_' + dungeon
-    outdoor = dungeon in ('cinder', 'kreegfall', 'vharakesh')
+    outdoor = dungeon in OUTDOOR
     work = OUT / ('K9/bake' if dungeon == 'kreegfall' else 'V-O/bake' if dungeon == 'vharakesh'
                   else 'O/bake' if outdoor else 'D/bake') / dungeon
     work.mkdir(parents=True, exist_ok=True)
@@ -122,23 +150,29 @@ def bake(dungeon):
         subprocess.run([PROJECT/'tools/slot.sh', '16', 'blender', '--background', '--factory-startup', '--threads', '8',
                         '--python-exit-code', '1', '--python', REPO/'tools/lighting'/producer, '--',
                         '--profile', work/'profile.yml', '--output', work, '--assets', ROOT,
-                        '--game-binary', REPO/'build-hesper/game/openyamm'], check=True, cwd=REPO)
-        for suffix in ('.lighting', '.bake.json'):
-            target = ROOT/'worlds/hesper/maps'/(stem+suffix)
-            # The comparison roots hard-link their snapshots of the installed files.
-            temporary = target.with_name(target.name + '.tmp')
-            shutil.copy2(work/(stem+suffix), temporary)
-            temporary.replace(target)
+                        '--game-binary', GAME], check=True, cwd=REPO)
+        install(work, stem)
+    if outdoor:
+        # The lamps lie over the bake's pages: a new bake needs them anew (2026-11-30: a map's 200-380 lamps ran
+        # as dynamic lights at half New Sorpigal's frame rate).
+        bake_lamps(dungeon)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('maps', nargs='+', choices=['cinder', 'kreegfall', 'vharakesh', 'd01', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07',
                                                          'd08', 'd09', 'd10', 'd11', 'd12', 'd13', 'd14'])
-    maps = parser.parse_args().maps
+    parser.add_argument('--lamps-only', action='store_true',
+                        help='outdoor maps: renew the lamps of the installed bake instead of baking again')
+    arguments = parser.parse_args()
     (OUT / 'locks').mkdir(parents=True, exist_ok=True)
+    if arguments.lamps_only and not set(arguments.maps) <= set(OUTDOOR):
+        parser.error('--lamps-only takes outdoor maps: ' + ', '.join(OUTDOOR))
     with (OUT / 'locks/lighting-sources.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         prepare_sources()
-    for key in maps:
-        bake(key)
+    for key in arguments.maps:
+        if arguments.lamps_only:
+            bake_lamps(key)
+        else:
+            bake(key)

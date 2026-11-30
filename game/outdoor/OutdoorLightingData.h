@@ -68,6 +68,34 @@ struct OutdoorLightingData
     std::vector<OutdoorLightmapAtlasPage> atlasPages;
     // v5: one direct-only sun page per sun/sky pair. Keep it compressed until a mesh-shadow receiver needs it.
     std::vector<std::vector<uint8_t>> directSunPagesRle;
+    // The lamps of the bake, from its <map>.lamps beside it (OutdoorLightingDataLoader::loadLamps; none without
+    // one): the lights of the decorations that never change, summed for the surfaces so that terrain and buildings
+    // take them from their lightmaps instead of looping over them as dynamic lights.
+    // One page per sun/sky pair laid over that pair (the same lightmap coordinates, in no more texels: the light is
+    // smooth), or none (width 0) where no lamp reaches. light: their summed undirected light (BGRM, as the sun
+    // pages); direction: toward the lamp that shows in a surface there (xyz * 0.5 + 0.5 in rgb) and the share of
+    // the light that comes from about that way (a). Compressed until the pages are drawn.
+    struct LocalLightPage
+    {
+        uint32_t width = 0;
+        uint32_t height = 0;
+        std::vector<uint8_t> lightRle;
+        std::vector<uint8_t> directionRle;
+    };
+    std::vector<LocalLightPage> localLightPages;
+    // A decoration light that never changes, baked into localLightPages at its steady strength. light: what it adds
+    // to a surface at its centre, falling off as (1 - d^2 / r^2)^2.
+    struct BakedLamp
+    {
+        uint32_t decorationEntity = 0;
+        std::array<float, 3> position = {};
+        float radius = 0.0f;
+        std::array<float, 3> light = {};
+    };
+    std::vector<BakedLamp> bakedLamps;
+    // Their mean radius: how far beyond a light's centre its light reached while the lamps were dynamic lights
+    // fading out with distance.
+    float bakedLampRadius = 0.0f;
     std::vector<std::vector<OutdoorBModelFaceLighting>> facesByBModel;
     std::vector<OutdoorAuthoredLight> authoredLights;
     bool bakedSourcePages = false;
@@ -99,6 +127,9 @@ struct OutdoorLightingData
     }
     void indexProbes();
     std::vector<uint32_t> decodeDirectSunPage(uint32_t sunPageIndex) const;
+    // The two layers of a pair's local light page, each empty without one.
+    bool decodeLocalLightPage(uint32_t sunPageIndex, std::vector<uint32_t> &light,
+        std::vector<uint32_t> &direction) const;
     std::optional<Probe> sampleProbe(
         const std::array<float, 3> &position,
         const std::function<bool(const std::array<float, 3> &)> &visible) const;
@@ -115,6 +146,14 @@ public:
         const std::vector<uint8_t> &lightingBytes,
         const std::vector<uint8_t> &geometryBytes,
         const OutdoorMapData &outdoorMapData,
+        std::string &errorMessage) const;
+    // Adds a bake's lamps (the bytes of its <map>.lamps, tools/lighting/baked_outdoors/FORMAT.md) to its lighting
+    // data, lightingByteCount bytes long. False with an error, and no lamps, for a file that is invalid or was baked
+    // for other lighting (the lamps are then dynamic lights like any other).
+    bool loadLamps(
+        const std::vector<uint8_t> &lampBytes,
+        size_t lightingByteCount,
+        OutdoorLightingData &lightingData,
         std::string &errorMessage) const;
 };
 }

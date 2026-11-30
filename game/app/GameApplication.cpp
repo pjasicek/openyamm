@@ -6636,6 +6636,7 @@ void GameApplication::registerDebugConsoleCommands()
                 {"ao", &m_settings.ambientOcclusion}, {"grading", &m_settings.cinematicGrading},
                 {"model_lods", &m_settings.modelLods}, {"lightmaps", &m_settings.lightmaps},
                 {"creature_outlines", &m_settings.creatureOutlines}, {"light_grid", &m_settings.lightGridEnabled},
+                {"baked_lamps", &m_settings.bakedLampsEnabled},
                 {"surface_materials", &m_settings.surfaceMaterials}, {"surface_parallax", &m_settings.surfaceParallax},
                 {"surface_reflections", &m_settings.surfaceReflections},
                 {"freeze", &m_renderFreezeWorld}, {"hud", &m_renderHud}, {"undrawn", &m_renderUndrawnFrames}};

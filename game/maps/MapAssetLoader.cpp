@@ -4776,6 +4776,24 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                         assetInfo.outdoorMapData->lightmapBrightnessScale);
                 }
 
+                // The bake's lamps, when it has any: a file for other lighting leaves them dynamic lights.
+                const std::string lampDataFileName =
+                    lightingDataFileName->substr(0, lightingDataFileName->size() - 9) + ".lamps";
+
+                if (const std::optional<std::string> lampDataPath =
+                        findAssetPath(assetFileSystem, map.worldId, lampDataFileName))
+                {
+                    const std::optional<std::vector<uint8_t>> lampDataBytes =
+                        assetFileSystem.readBinaryFile(*lampDataPath);
+
+                    if (!lampDataBytes || !lightingDataLoader.loadLamps(
+                            *lampDataBytes, lightingDataBytes->size(), *lightingData, lightingError))
+                    {
+                        std::cerr << "Outdoor lamps of " << map.fileName << " are not used: "
+                                  << (lampDataBytes ? lightingError : "the file cannot be read") << '\n';
+                    }
+                }
+
                 assetInfo.lightingDataPath = *lightingDataPath;
                 assetInfo.lightingDataSize = lightingDataBytes->size();
                 assetInfo.outdoorMapData->lightingData = std::move(*lightingData);

@@ -38,7 +38,8 @@ def load(path):
     for line in open(path, errors='replace'):
         if not line.strip():
             continue
-        if not line[0].isspace():
+        # perf 7 indents the thread id line with a space; a frame line starts with a tab and an address.
+        if not line[0].isspace() or line.strip().isdigit():
             stack = []
             samples[line.split()[0]].append(stack)
             continue

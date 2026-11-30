@@ -20,7 +20,8 @@ SDL_AUDIODRIVER=dummy ./tools/run_game.sh --isolated case_a --world mm6 --save s
 (SDL_AUDIODRIVER=dummy ./tools/run_game.sh --isolated case_a_prof --world mm6 --save saves/a.oysav \
   --warmup 5 --seconds 13 --visible > /dev/null 2>&1 &)
 sleep 14
-perf record -F 1500 --call-graph dwarf,16384 -p "$(pgrep -x openyamm | head -1)" -o /tmp/a.data -- sleep 5
+perf record -e cycles:u -F 1500 --call-graph dwarf,16384 --user-callchains \
+  -p "$(pgrep -x openyamm | head -1)" -o /tmp/a.data -- sleep 5
 sleep 8
 
 # 3. Text, then the summary. Never leave out --no-inline.
@@ -39,6 +40,10 @@ Rules that cost an hour when ignored (2026-11-15):
   `tools/perf_stacks.py`.
 - **`--call-graph dwarf`, not `-g`.** The build has no frame pointers, so `-g` stacks end in `[unknown]` after one
   frame. Without call stacks at all (`perf record -F 2000 -p PID`), self time per function still works.
+- **`-e cycles:u --user-callchains` with `perf_event_paranoid=2`** (kernel 7, 2026-11-30). A call graph also asks
+  for kernel call chains unless told otherwise, and perf then answers "Failure to open any events for recording";
+  a flat `perf record -e cycles:u -p PID` works without the second flag. A fresh boot has the value at 4:
+  `./tools/profile_game.sh --enable-user-perf` first.
 - **Which thread is the limit.** Thread 0 in the tool's list is normally bgfx's render thread (GL driver, uniform
   commits, one entry per draw), thread 1 the main thread. In `[FramePerf]`, `avg_bgfx_frame_us` well above 50 means
   the main thread waits for the render thread: cut draws and uniform work, not game code. A run at half the

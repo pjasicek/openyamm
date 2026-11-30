@@ -1,6 +1,7 @@
 #include "game/maps/DecorationModelSet.h"
 #include "game/data/ActorNameResolver.h"
 #include "game/outdoor/HeadlessOutdoorDiagnostics.h"
+#include "game/gameplay/InteractiveDecorationRules.h"
 #include "game/StringUtils.h"
 
 #include "engine/AssetFileSystem.h"
@@ -27,6 +28,8 @@
 #include "game/app/GameSession.h"
 #include "game/app/ProfilingControl.h"
 #include "game/outdoor/OutdoorInteractionController.h"
+#include "game/outdoor/OutdoorLightingRuntime.h"
+#include "game/outdoor/OutdoorSpatialFxRuntime.h"
 #include "game/outdoor/OutdoorMechanismRuntime.h"
 #include "game/gameplay/HouseInteraction.h"
 #include "game/gameplay/HouseServiceRuntime.h"
@@ -4578,6 +4581,66 @@ int HeadlessGameplayDiagnostics::runExportDecorationModels(
         return 1;
     }
     std::cout << "Exported " << models.groups().size() << " decoration models to " << outputPath << '\n';
+    return 0;
+}
+
+int HeadlessGameplayDiagnostics::runExportDecorationLights(
+    const std::filesystem::path &basePath,
+    const std::string &mapFileName,
+    const std::filesystem::path &outputPath
+) const
+{
+    Engine::AssetFileSystem assetFileSystem;
+    if (!assetFileSystem.initialize(basePath, m_config.assetRoot, m_config.assetScaleTier, m_config.assetScaleProfile,
+            m_config.activeWorldId))
+    {
+        std::cerr << "Decoration light export failed: could not initialize asset file system\n";
+        return 1;
+    }
+    GameDataLoader gameDataLoader;
+    // Without the baked lighting this export feeds (it may be stale while a bake is due).
+    if (!gameDataLoader.loadCommonForGameplay(assetFileSystem)
+        || !gameDataLoader.loadMapByFileNameForDecorationPlacements(assetFileSystem, mapFileName))
+    {
+        std::cerr << "Decoration light export failed: could not load map \"" << mapFileName << "\"\n";
+        return 1;
+    }
+    const std::optional<MapAssetInfo> &map = gameDataLoader.getSelectedMap();
+    if (!map || !map->outdoorMapData || !map->outdoorDecorationBillboardSet)
+    {
+        std::cerr << "Decoration light export failed: not an outdoor map with decorations\n";
+        return 1;
+    }
+    const DecorationBillboardSet &decorations = *map->outdoorDecorationBillboardSet;
+    std::ofstream out(outputPath);
+    out << std::setprecision(9);
+    out << "{\"map\": \"" << map->outdoorMapData->fileName << "\", \"lights\": [";
+    size_t count = 0;
+    for (const DecorationBillboard &billboard : decorations.billboards)
+    {
+        const std::optional<WorldFxLightEmitter> light =
+            OutdoorSpatialFxRuntime::decorationLightEmitter(decorations, billboard, std::nullopt);
+        if (!light || light->radius <= 1.0f || OutdoorLightingRuntime::emitterUniformIntensity(*light) <= 0.01f)
+        {
+            continue;
+        }
+        const std::array<float, 3> surfaceLight = OutdoorLightingRuntime::surfaceLight(*light);
+        const bool hidden = billboard.entityIndex < map->outdoorMapData->entities.size()
+            && (map->outdoorMapData->entities[billboard.entityIndex].aiAttributes & LevelDecorationInvisible) != 0;
+        out << (count++ == 0 ? "" : ",") << "\n {\"entity\": " << billboard.entityIndex
+            << ", \"name\": \"" << billboard.name << "\", \"script_key\": " << billboard.spriteOverrideKey()
+            << ", \"hidden\": " << (hidden ? "true" : "false")
+            << ", \"position\": [" << light->x << ", " << light->y << ", " << light->z
+            << "], \"radius\": " << light->radius
+            << ", \"light\": [" << surfaceLight[0] << ", " << surfaceLight[1] << ", " << surfaceLight[2] << "]}";
+    }
+    out << "\n]}\n";
+    if (!out)
+    {
+        std::cerr << "Decoration light export failed: cannot write " << outputPath << '\n';
+        return 1;
+    }
+    std::cout << "Exported " << count << " decoration lights to " << outputPath << '\n';
     return 0;
 }
 

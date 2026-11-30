@@ -87,6 +87,7 @@ void printUsage(std::ostream &stream, const char *pProgram)
            << "  --headless-dump-outdoor-navigation <map>\n"
            << "  --headless-check-indoor-reachability <map.blv> <pairs.yml> <output.yml>\n"
            << "  --headless-export-decoration-models <map> <output-directory>\n"
+           << "  --headless-export-decoration-lights <map> <output-file>\n"
            << "  --headless-export-indoor-bake-scene <map.blv> <output.json>\n"
            << "  --headless-verify-outdoor-world-item-floor <map>\n"
            << "  --headless-verify-outdoor-save-roundtrip <map> <chest-event-id> <mechanism-event-id>\n"
@@ -651,6 +652,12 @@ int runGame(int argc, char **argv, OpenYAMM::Engine::LogFile &logFile)
     {
         OpenYAMM::Game::HeadlessGameplayDiagnostics diagnostics(config);
         return diagnostics.runExportDecorationModels(argv[0], arguments[1], arguments[2]);
+    }
+
+    if (arguments.size() == 3 && arguments[0] == "--headless-export-decoration-lights")
+    {
+        OpenYAMM::Game::HeadlessGameplayDiagnostics diagnostics(config);
+        return diagnostics.runExportDecorationLights(argv[0], arguments[1], arguments[2]);
     }
 
     if (arguments.size() == 3 && arguments[0] == "--headless-export-indoor-bake-scene")

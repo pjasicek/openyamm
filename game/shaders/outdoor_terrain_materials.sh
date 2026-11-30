@@ -33,7 +33,9 @@ uniform vec4 u_terrainGrid;
 
 #if BAKED_SOURCES
 SAMPLER2D(s_texLightmap, 2);
+SAMPLER2DARRAY(s_texBakedLocal, 7);
 uniform vec4 u_bakedTerrainBounds;
+#define BAKED_LOCAL_LIGHT 1
 #include "outdoor_baked_lighting.sh"
 #if !SUN_SHADOWS
 SAMPLER2D(s_texBakedSunDirect, 5);
@@ -77,36 +79,38 @@ float terrainSpecular(vec3 normal, vec3 toCamera, vec3 toLight, float roughness)
     return distribution * visibility * fresnel * nl;
 }
 
-// The specular light (linear) of the grid's dynamic lights at the point.
-vec3 terrainPointSpecular(vec3 position, vec3 normal, vec3 toCamera, float roughness)
+// The grid's dynamic lights at the point in one pass over its cell: their undirected light
+// (lightGridDynamicLighting) and, on glossy ground, their specular light (linear).
+vec3 terrainPointLights(vec3 position, vec3 normal, vec3 toCamera, float roughness, bool glossy, out vec3 specular)
 {
-    vec3 specular = vec3_splat(0.0);
-    if (lightGridMode() < 0.5)
-    {
-        return specular;
-    }
-    vec2 range = lightGridCellRange(position);
+    vec3 lighting = vec3_splat(0.0);
+    specular = vec3_splat(0.0);
+    vec3 range = lightGridCellRange(position);
     int first = int(range.x + 0.5);
-    int count = int(range.y + 0.5);
+    int count = int(range.z + 0.5);
+    vec4 entries = vec4_splat(0.0);
+    int entriesTexel = -1;
     for (int i = 0; i < LIGHT_GRID_MAX_CELL_LIGHTS; ++i)
     {
         if (i >= count)
         {
             break;
         }
-        int index = lightGridLightIndex(first + i);
-        if (lightGridLightSource(index).y < 0.5)
-        {
-            break;
-        }
+        int index = lightGridLightIndex(first + i, entries, entriesTexel);
         vec4 positionRadius;
         vec4 colorIntensity;
         lightGridLight(index, positionRadius, colorIntensity);
-        vec3 toLight = positionRadius.xyz - position;
-        specular += colorIntensity.rgb * (colorIntensity.a * lightGridAttenuation(positionRadius, position)
-            * terrainSpecular(normal, toCamera, normalize(toLight), roughness));
+        float attenuation = lightGridAttenuation(positionRadius, position);
+        lighting += colorIntensity.rgb * (colorIntensity.a * attenuation);
+        // A cell also lists lights that end short of this point.
+        if (glossy && attenuation > 0.0)
+        {
+            vec3 toLight = positionRadius.xyz - position;
+            specular += colorIntensity.rgb * (colorIntensity.a * attenuation
+                * terrainSpecular(normal, toCamera, normalize(toLight), roughness));
+        }
     }
-    return specular;
+    return lighting;
 }
 
 // Wet sand along the waterline and caustics in the shallows; shore is the signed waterline distance.
@@ -245,9 +249,11 @@ void main()
     bool glossy = specularStrength > 0.0;
     vec3 toCamera = normalize(u_cameraPosition.xyz - position);
     vec3 specular = vec3_splat(0.0);
-    if (glossy)
+    vec3 gridLighting = vec3_splat(0.0);
+    if (lightGridMode() > 0.5)
     {
-        specular = terrainPointSpecular(position, specularNormal, toCamera, specularRoughness) * specularStrength;
+        gridLighting = terrainPointLights(position, specularNormal, toCamera, specularRoughness, glossy, specular);
+        specular *= specularStrength;
     }
 #if BAKED_SOURCES
     vec2 bakedUv = (position.xy - u_bakedTerrainBounds.xy) / u_bakedTerrainBounds.zw;
@@ -285,9 +291,19 @@ void main()
     vec3 sunLight = (totalSun - directSun) * occlusion + directSun * relight * visibility;
     vec3 skyLight = skySample.rgb * (skySample.a * 4.0) * occlusion * skyFacing;
     vec3 lighting = sunLight * u_bakedLighting[0].rgb + skyLight * u_bakedLighting[1].rgb;
-    vec3 litColor = bakedSurfaceColor(albedo, lighting + getFxLighting(position, 0.0));
+    // The bake's lamps are part of the point lights' sum, as while they were dynamic lights.
+    vec3 lamps = bakedLocalLight(bakedUv, length(position - u_cameraPosition.xyz));
+    vec3 litColor = bakedSurfaceColor(albedo, lighting
+        + min(getFxLightingWithGrid(position, 0.0, gridLighting) + lamps, vec3_splat(2.0)));
     if (glossy)
     {
+        if (lamps.r + lamps.g + lamps.b > 0.0)
+        {
+            // Their highlight from where most of their light comes from, as strong as that share of it.
+            vec4 toLamps = bakedLocalLightDirection(bakedUv);
+            specular += lamps * (toLamps.w * specularStrength
+                * terrainSpecular(specularNormal, toCamera, toLamps.xyz, specularRoughness));
+        }
         // The bake's direct sun on the native facet, as the sun's light with its shadows (so shadowed ground does not
         // glint), relit for the detailed normal by the highlight.
         vec3 toSun = normalize(u_terrainMaterialLight.xyz);
@@ -299,8 +315,8 @@ void main()
         litColor = pow(pow(max(litColor, vec3_splat(0.0)), vec3_splat(2.2)) + specular, vec3_splat(1.0 / 2.2));
     }
 #else
-    vec3 litColor = albedo * getFxLighting(position, outdoorSunlight(normalize(mix(shadingNormal, geometricNormal,
-        plain)))) * occlusion;
+    vec3 litColor = albedo * getFxLightingWithGrid(position, outdoorSunlight(normalize(mix(shadingNormal,
+        geometricNormal, plain))), gridLighting) * occlusion;
     if (glossy)
     {
         // The sun at the ambient level's complement: the unbaked terrain's sun term (outdoorSunlight).

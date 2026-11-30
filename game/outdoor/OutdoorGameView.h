@@ -307,6 +307,15 @@ private:
     };
 
 
+    // The point light of a static model placement (OutdoorLightingRuntime::sampleLightingRgb at its centre), kept
+    // while the lights and the centre stay the same.
+    struct PlacementPointLight
+    {
+        uint64_t lightingRevision = std::numeric_limits<uint64_t>::max();
+        std::array<float, 3> center = {};
+        std::array<float, 3> light = {};
+    };
+
     struct TexturedBModelBatch
     {
         std::vector<TexturedTerrainVertex> vertices;
@@ -721,7 +730,13 @@ private:
     OutdoorLightingRuntime m_outdoorLightingRuntime;
     // Fixed geometry only. Time weights and runtime point lights are applied after this cached lookup.
     std::map<std::array<float, 3>, std::optional<OutdoorLightingData::Probe>> m_bakedProbeCache;
+    // The lights no lightmap holds, built only while m_outdoorLightingRuntime also holds baked ones (a bake's
+    // authored lights and lamps).
     OutdoorLightingRuntime m_outdoorBModelLightingRuntime;
+    bool m_outdoorBModelLightsSeparate = false;
+    // Whether the surfaces show the bake's lamps from their lightmaps now (OutdoorSpatialFxRuntime::syncBakedLamps,
+    // which then emits those decorations' lights for objects only); otherwise they are dynamic lights like any other.
+    bool m_bakedLampsShown = false;
     std::vector<WorldFxLightEmitter> m_cachedOutdoorDynamicLightEmitters;
     const OutdoorLightingData *m_pCachedOutdoorLightingData = nullptr;
     bool m_outdoorLightingRuntimesInitialized = false;
@@ -818,6 +833,11 @@ private:
     bgfx::TextureHandle m_bloodSplatTextureHandle;
     std::vector<bgfx::TextureHandle> m_bmodelLightmapTextureHandles;
     std::vector<bgfx::TextureHandle> m_directSunTextureHandles;
+    // A bake's lamps (<map>.lamps): the lamps' light of each sun/sky pair (two layers: light, direction), made
+    // when first drawn; m_localLightBlackTextureHandle stands in for a pair no lamp reaches and while the lamps
+    // are live.
+    std::vector<bgfx::TextureHandle> m_localLightTextureHandles;
+    bgfx::TextureHandle m_localLightBlackTextureHandle = BGFX_INVALID_HANDLE;
     bgfx::TextureHandle m_bmodelWhiteLightmapTextureHandle;
     bgfx::UniformHandle m_terrainTextureSamplerHandle;
     bgfx::UniformHandle m_hudTintUniformHandle = BGFX_INVALID_HANDLE;
@@ -825,6 +845,8 @@ private:
     bgfx::UniformHandle m_bakedSkySamplerHandle = BGFX_INVALID_HANDLE;
     bgfx::UniformHandle m_bakedSunDirectSamplerHandle = BGFX_INVALID_HANDLE;
     bgfx::UniformHandle m_bakedLightingUniformHandle = BGFX_INVALID_HANDLE;
+    bgfx::UniformHandle m_bakedLocalSamplerHandle = BGFX_INVALID_HANDLE;
+    bgfx::UniformHandle m_bakedLocalUniformHandle = BGFX_INVALID_HANDLE;
     bgfx::UniformHandle m_bakedTerrainBoundsUniformHandle = BGFX_INVALID_HANDLE;
     bgfx::UniformHandle m_outdoorBillboardAmbientUniformHandle;
     bgfx::UniformHandle m_outdoorBillboardOverrideColorUniformHandle;
@@ -854,8 +876,11 @@ private:
     uint32_t m_entityMarkerVertexCount;
     uint32_t m_spawnMarkerVertexCount;
     std::vector<TexturedBModelBatch> m_texturedBModelBatches;
-    // A batch has `translucent` (a classic map's scene `translucent_faces`): the BModels draw a second pass.
-    bool m_hasTranslucentBModelBatches = false;
+    // Each bmodel's batches (first, count): a frame looks only at those of a moving or destructible bmodel.
+    std::vector<std::pair<size_t, size_t>> m_texturedBModelBatchRanges;
+    // The batches with `translucent` (a classic map's scene `translucent_faces`): with any, the BModels draw a
+    // second pass.
+    std::vector<size_t> m_translucentBModelBatches;
     std::vector<BModelTextureAnimationHandle> m_bmodelTextureAnimations;
     // Textures an event swapped in (evt.SetTexture) that could not be loaded; not tried again.
     std::unordered_set<std::string> m_missingSwapTextureNames;
@@ -898,6 +923,9 @@ private:
     std::vector<std::optional<OutdoorLightingData::Probe>> m_decorationModelProbes;
     std::vector<uint8_t> m_decorationModelProbeSampled;
     const void *m_pDecorationModelProbeSource = nullptr;
+    // Per group and placement of the decoration models and of the terrain bushes.
+    std::vector<std::vector<PlacementPointLight>> m_decorationModelPointLights;
+    std::vector<std::vector<PlacementPointLight>> m_terrainBushPointLights;
     bool m_decorationModelsInitializationAttempted = false;
     CinematicGrading *m_pPostProcessing = nullptr;
     std::array<float, OutdoorFxUniformLightCount * 4> m_cachedOutdoorFxLightPositions = {};

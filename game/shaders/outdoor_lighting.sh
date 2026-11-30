@@ -47,7 +47,9 @@ float getFogAlpha(float dist)
     return 1.0 - safeSmoothstep(u_fogDistances.y, u_fogDistances.z, dist);
 }
 
-vec3 getFxLighting(vec3 worldPosition, float sunlight)
+// gridLighting: lightGridDynamicLighting at the point, for a surface that takes the grid's lights (a shader that also
+// takes their highlights adds both up in one pass over the cell); used only with a grid bound.
+vec3 getFxLightingWithGrid(vec3 worldPosition, float sunlight, vec3 gridLighting)
 {
     // Only base illumination receives sunlight; local spell/torch contributions retain their full strength.
 #if BAKED_SOURCES
@@ -75,7 +77,7 @@ vec3 getFxLighting(vec3 worldPosition, float sunlight)
     // draw's own list.
     if (lightGridMode() > 0.5)
     {
-        lighting += lightGridDynamicLighting(worldPosition);
+        lighting += gridLighting;
     }
     bool listLights = lightGridMode() < 0.5;
 #else
@@ -99,4 +101,16 @@ vec3 getFxLighting(vec3 worldPosition, float sunlight)
     }
 
     return clamp(lighting, vec3(0.0, 0.0, 0.0), vec3(2.0, 2.0, 2.0));
+}
+
+vec3 getFxLighting(vec3 worldPosition, float sunlight)
+{
+    vec3 gridLighting = vec3_splat(0.0);
+#if OUTDOOR_LIGHT_GRID
+    if (lightGridMode() > 0.5)
+    {
+        gridLighting = lightGridDynamicLighting(worldPosition);
+    }
+#endif
+    return getFxLightingWithGrid(worldPosition, sunlight, gridLighting);
 }

@@ -142,23 +142,19 @@ vec3 getIndoorLighting(vec3 worldPosition, vec3 normal, vec3 vertexLighting, vec
     if (u_indoorFaceGrid.x > 0.5)
     {
         // The view's light grid: the dynamic lights that reach the face's sectors through portals.
-        vec2 range = lightGridCellRange(worldPosition);
+        vec3 range = lightGridCellRange(worldPosition);
         int first = int(range.x + 0.5);
-        int count = int(range.y + 0.5);
+        int count = int(range.z + 0.5);
+        vec4 entries = vec4_splat(0.0);
+        int entriesTexel = -1;
         for (int i = 0; i < LIGHT_GRID_MAX_CELL_LIGHTS; ++i)
         {
             if (i >= count)
             {
                 break;
             }
-            int index = lightGridLightIndex(first + i);
-            vec3 source = lightGridLightSource(index);
-            // Dynamic lights are binned first, so the first static one ends them.
-            if (source.y < 0.5)
-            {
-                break;
-            }
-            if (!lightGridReaches(index, source, faceInfo.xy))
+            int index = lightGridLightIndex(first + i, entries, entriesTexel);
+            if (!lightGridReaches(index, lightGridLightSource(index), faceInfo.xy))
             {
                 continue;
             }
