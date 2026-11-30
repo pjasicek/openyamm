@@ -233,6 +233,10 @@ public:
     const ObjectTable &getObjectTable() const;
     const SpellTable &getSpellTable() const;
     const ItemTable &getItemTable() const;
+    // The world whose MM6-MM8 rules a world follows: the game its world.yml sourceGame names, else the world itself.
+    std::string ruleWorldId(const std::string &worldId) const;
+    // The mounted worlds that play as one of MM6-MM8, with that game, by world id (ruleWorldId).
+    const std::unordered_map<std::string, std::string> &ruleWorldIds() const;
     const std::unordered_map<std::string, uint32_t> &getLoadedContentPackageSchemas() const;
     const StandardItemEnchantTable &getStandardItemEnchantTable() const;
     const SpecialItemEnchantTable &getSpecialItemEnchantTable() const;
@@ -575,6 +579,9 @@ private:
     // The continents of the mods' new maps that have no bolster_maps row of their own: their world's (map id to
     // continent; checkContentBolsterMaps).
     std::unordered_map<uint32_t, uint32_t> m_contentMapWorldContinents;
+    // The mounted worlds that play as one of MM6-MM8 (world.yml sourceGame naming that game, not the world itself),
+    // by world id: their houses, skies and items follow that game's rules (ruleWorldId).
+    std::unordered_map<std::string, std::string> m_ruleWorldIds;
     std::vector<NamedModManifest> m_namedMods;
     std::vector<ContentModManifest> m_contentMods;
     std::map<std::string, ContentModTableProvenance> m_contentModProvenance;

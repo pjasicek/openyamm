@@ -26,6 +26,7 @@ void GameDataRepository::clear()
     m_rulesetGuideUrl.clear();
     m_rulesetWorlds.clear();
     m_spellbookClassSchoolsOnly = false;
+    m_ruleWorldIds.clear();
     m_pMapStats = nullptr;
     m_pMonsterTable = nullptr;
     m_pMonsterProjectileTable = nullptr;
@@ -175,6 +176,7 @@ void GameDataRepository::bind(const GameDataLoader &loader)
     m_rulesetGuideUrl = loader.activeRuleset().guideUrl;
     m_rulesetWorlds = loader.activeRuleset().worlds;
     m_spellbookClassSchoolsOnly = loader.layersShowClassSchoolsOnly();
+    m_ruleWorldIds = loader.ruleWorldIds();
     m_pMergedReagentSettingTable = &loader.getMergedReagentSettingTable();
     m_pMergedComplexItemPictureTable = &loader.getMergedComplexItemPictureTable();
     m_pMergedTeacherTopicTable = &loader.getMergedTeacherTopicTable();
@@ -546,8 +548,16 @@ const std::string &GameDataRepository::rulesetGuideUrl() const
 
 bool GameDataRepository::rulesetSupportsWorld(const std::string &worldId) const
 {
-    return m_rulesetWorlds.empty() || std::find(m_rulesetWorlds.begin(), m_rulesetWorlds.end(), worldId)
-        != m_rulesetWorlds.end();
+    const std::string ruleWorld = ruleWorldId(worldId);
+    return m_rulesetWorlds.empty()
+        || std::find(m_rulesetWorlds.begin(), m_rulesetWorlds.end(), worldId) != m_rulesetWorlds.end()
+        || std::find(m_rulesetWorlds.begin(), m_rulesetWorlds.end(), ruleWorld) != m_rulesetWorlds.end();
+}
+
+std::string GameDataRepository::ruleWorldId(const std::string &worldId) const
+{
+    const auto found = m_ruleWorldIds.find(worldId);
+    return found != m_ruleWorldIds.end() ? found->second : worldId;
 }
 
 bool GameDataRepository::spellbookShowsClassSchoolsOnly() const
