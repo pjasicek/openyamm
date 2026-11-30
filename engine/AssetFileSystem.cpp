@@ -738,6 +738,33 @@ bool AssetFileSystem::initialize(
         }
     }
 
+    m_packlessWorldMounts.clear();
+
+    if (packagedAssetRoot && !androidApkAssetRoot)
+    {
+        for (const SearchMount &mount : m_searchMounts)
+        {
+            const std::string &package = mount.packageMountPoint;
+
+            if (mount.archive || !package.starts_with("worlds/") || package.find('/', 7) != std::string::npos
+                || package == m_packlessActiveWorldMount
+                || std::find(m_packlessWorldMounts.begin(), m_packlessWorldMounts.end(), package)
+                    != m_packlessWorldMounts.end())
+            {
+                continue;
+            }
+
+            const bool packed = std::any_of(m_searchMounts.begin(), m_searchMounts.end(),
+                [&package](const SearchMount &other)
+                { return other.archive && !other.languagePack && other.packageMountPoint == package; });
+
+            if (!packed)
+            {
+                m_packlessWorldMounts.push_back(package);
+            }
+        }
+    }
+
     if (!loadIconPackagePolicy())
     {
         shutdown();
@@ -2430,6 +2457,11 @@ std::vector<std::string> AssetFileSystem::resolveVirtualPathCandidates(const std
                     appendCandidate(
                         mount.packageMountPoint.empty() ? candidate : mount.packageMountPoint + "/" + candidate);
                 }
+            }
+
+            for (const std::string &packlessMount : m_packlessWorldMounts)
+            {
+                appendCandidate(packlessMount + "/" + candidate);
             }
         }
         appendCandidate(candidate);
