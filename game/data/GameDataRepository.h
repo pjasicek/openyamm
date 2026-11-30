@@ -44,6 +44,7 @@
 #include "game/tables/TransitionTable.h"
 
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 namespace OpenYAMM::Game
@@ -129,6 +130,8 @@ public:
     bool rulesetSupportsWorld(const std::string &worldId) const;
     // Whether each member's spellbook shows only its class's schools (a layer's `spellbook.class_schools_only`).
     bool spellbookShowsClassSchoolsOnly() const;
+    // The world whose MM6-MM8 rules a world follows (GameDataLoader::ruleWorldId).
+    std::string ruleWorldId(const std::string &worldId) const;
     // Null unless the MAW ruleset is active.
     const MawMapLevels *mawMapLevels() const;
     const MawItemData *mawItemData() const;
@@ -210,6 +213,7 @@ private:
     std::string m_rulesetGuideUrl;
     std::vector<std::string> m_rulesetWorlds;
     bool m_spellbookClassSchoolsOnly = false;
+    std::unordered_map<std::string, std::string> m_ruleWorldIds;
     const MergedReagentSettingTable *m_pMergedReagentSettingTable = nullptr;
     const MergedComplexItemPictureTable *m_pMergedComplexItemPictureTable = nullptr;
     const MergedTeacherTopicTable *m_pMergedTeacherTopicTable = nullptr;
