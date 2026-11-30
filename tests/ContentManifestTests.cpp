@@ -95,6 +95,7 @@ TEST_CASE("content manifests parse mounted world definition")
         "actorCombat:\n"
         "  meleeVerticalReach: 0.5\n"
         "tavernHirelings: false\n"
+        "globalCommon: true\n"
         "streetNpcs: false\n"
         "streetNpcGroupNews: false\n"
         "music:\n"
@@ -145,6 +146,9 @@ TEST_CASE("content manifests parse mounted world definition")
         CHECK_EQ(world.actorAwareness.mm9ProvokeRadius, 256.0f);
         CHECK_EQ(world.actorCombat.meleeVerticalReach, 0.5f);
         CHECK_FALSE(world.tavernHirelings);
+        // Its common scripts run on every map (its NPCs may stand on other worlds' maps); off by default.
+        CHECK(world.globalCommon);
+        CHECK_FALSE(OpenYAMM::Game::WorldManifest{}.globalCommon);
         CHECK_FALSE(world.streetNpcs);
         CHECK_FALSE(world.streetNpcGroupNews);
         CHECK_EQ(world.music.repeatGapSeconds, 10.0f);
