@@ -547,6 +547,12 @@ TEST_CASE("AssetFileSystem makes a world only a named mod brings the active worl
         // A packed world stays first for its own unqualified requests; the mod's world is reached by its package path.
         CHECK(fs.readTextFile("world.yml") == std::optional<std::string>("id: mm7"));
         CHECK(fs.readTextFile("worlds/island/world.yml") == std::optional<std::string>("id: island"));
+        // Not active, it still answers what no pack holds, after the packs (its global scripts reach MM7's maps).
+        CHECK(fs.readTextFile("maps/cave.blv") == std::optional<std::string>("island-map"));
+        CHECK(fs.readTextFile("maps/7d28.blv") == std::optional<std::string>("game-mm7-map"));
+        const std::vector<std::string> maps = fs.enumerate("maps");
+        CHECK(std::find(maps.begin(), maps.end(), "cave.blv") != maps.end());
+        CHECK(std::find(maps.begin(), maps.end(), "7d28.blv") != maps.end());
 
         // Active, the mod's world answers its unqualified requests before the packed worlds (no packs of its own put
         // it first), and the packs still give the rest.
