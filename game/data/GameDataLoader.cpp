@@ -4449,6 +4449,17 @@ bool GameDataLoader::loadPotionEffects(const Engine::AssetFileSystem &assetFileS
     return true;
 }
 
+std::string GameDataLoader::ruleWorldId(const std::string &worldId) const
+{
+    const auto found = m_ruleWorldIds.find(normalizeWorldId(worldId));
+    return found != m_ruleWorldIds.end() ? found->second : worldId;
+}
+
+const std::unordered_map<std::string, std::string> &GameDataLoader::ruleWorldIds() const
+{
+    return m_ruleWorldIds;
+}
+
 bool GameDataLoader::applyMergedRuntimeTables()
 {
     if (!m_classSkillTable.applyRaceSkillOverrides(m_mergedRaceSkillTable))
@@ -4485,7 +4496,7 @@ bool GameDataLoader::applyMergedRuntimeTables()
         return false;
     }
 
-    m_houseTable.applyMapWorlds(m_mapStats);
+    m_houseTable.applyMapWorlds(m_mapStats, [this](const std::string &worldId) { return ruleWorldId(worldId); });
     m_itemTable.applyPotionSettings(m_mergedPotionSettingTable);
 
     if (!m_mapStats.applyMergedOutdoorTravels(m_mergedOutdoorTravelTable))
@@ -5126,6 +5137,21 @@ bool GameDataLoader::loadItemTable(const Engine::AssetFileSystem &assetFileSyste
 
     m_itemTable.setChestArtifactsOnlyWorlds(std::move(chestArtifactsOnlyWorlds));
     m_itemTable.setGroundGoldByItemTierWorlds(std::move(groundGoldByItemTierWorlds));
+
+    // A world that plays as one of MM6-MM8 (world.yml sourceGame: Amber Island's mm7, a world of its own built on that
+    // game) takes the game's item gates, and its houses and skies follow the game (ruleWorldId).
+    m_ruleWorldIds.clear();
+
+    for (const WorldManifest &manifest : mountedWorlds)
+    {
+        const std::string game = normalizeWorldId(manifest.sourceGame);
+
+        if (game != manifest.id && (game == "mm6" || game == "mm7" || game == "mm8"))
+        {
+            m_ruleWorldIds[manifest.id] = game;
+            m_itemTable.shareWorldGates(manifest.id, game);
+        }
+    }
 
     // The worlds a world borrows from (world.yml dependencies naming mounted worlds) lend it their loot pools.
     std::unordered_map<std::string, std::vector<std::string>> worldDependencies;
@@ -6295,7 +6321,7 @@ void GameDataLoader::applyMergedContinentSettingsToSelectedMap(const Engine::Ass
                 return cachedNameIt->second;
             }
 
-            const std::string resolvedName = resolveMergedSkyTextureName(*m_knownSkyNames, m_activeWorldId, textureName);
+            const std::string resolvedName = resolveMergedSkyTextureName(*m_knownSkyNames, ruleWorldId(m_activeWorldId), textureName);
             m_resolvedMergedSkyTextureNameByKey[cacheKey] = resolvedName;
             return resolvedName;
         };

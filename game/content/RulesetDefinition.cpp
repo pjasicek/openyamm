@@ -399,9 +399,10 @@ bool RulesetDefinition::isStandard() const
     return id == StandardRulesetId;
 }
 
-bool RulesetDefinition::supportsWorld(const std::string &worldId) const
+bool RulesetDefinition::supportsWorld(const std::string &worldId, const std::string &ruleWorldId) const
 {
-    return worlds.empty() || std::find(worlds.begin(), worlds.end(), worldId) != worlds.end();
+    return worlds.empty() || std::find(worlds.begin(), worlds.end(), worldId) != worlds.end()
+        || (!ruleWorldId.empty() && std::find(worlds.begin(), worlds.end(), ruleWorldId) != worlds.end());
 }
 
 RulesetOptions RulesetDefinition::defaultOptions() const

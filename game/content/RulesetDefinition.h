@@ -98,7 +98,9 @@ struct RulesetDefinition
     std::vector<std::string> worlds;
 
     bool isStandard() const;
-    bool supportsWorld(const std::string &worldId) const;
+    // Whether it plays in a world (its `worlds`; every world when it names none). A world that plays as one of
+    // MM6-MM8 (world.yml sourceGame: GameDataLoader::ruleWorldId) is played wherever that game is.
+    bool supportsWorld(const std::string &worldId, const std::string &ruleWorldId = {}) const;
     RulesetOptions defaultOptions() const;
     // Whether these options are among the choices and agree with the chosen challenge mode (preferences are always
     // allowed).

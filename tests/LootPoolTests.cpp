@@ -10,6 +10,7 @@
 
 #include <doctest/doctest.h>
 
+#include <algorithm>
 #include <filesystem>
 #include <random>
 #include <set>
@@ -212,6 +213,24 @@ TEST_CASE("a world whose items join the merged base (world.yml lootPool: engine)
     // The merged base's sword is stocked again; the mod's own sword, outside that pool, is not.
     CHECK(ItemGenerator::shopPoolAllows(*table.get(1), pools));
     CHECK_FALSE(ItemGenerator::shopPoolAllows(*table.get(9), pools));
+}
+
+TEST_CASE("a world that plays as MM7 (world.yml sourceGame: mm7) takes the items MM7's world gate admits")
+{
+    ItemTable table = loadTable({});
+    table.shareWorldGates("Island", "MM7");
+    const auto has = [&table](uint32_t id, const std::string &world)
+    {
+        const std::vector<std::string> &worlds = table.get(id)->worldIds;
+        return std::count(worlds.begin(), worlds.end(), world);
+    };
+    CHECK(has(5, "mm7") == 1);
+    CHECK(has(5, "island") == 1);
+    CHECK(has(6, "island") == 0);
+    CHECK(has(4, "island") == 0);
+    // Shared once, however often the loader runs.
+    table.shareWorldGates("island", "mm7");
+    CHECK(has(5, "island") == 1);
 }
 
 TEST_CASE("an artifact or relic rolls only in its own world")
