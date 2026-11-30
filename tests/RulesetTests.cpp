@@ -400,6 +400,10 @@ TEST_CASE("a ruleset plays in the worlds it lists, or in every world")
     REQUIRE_MESSAGE(limited.has_value(), error);
     CHECK(limited->supportsWorld("mm8"));
     CHECK_FALSE(limited->supportsWorld("mm9"));
+    // A world that plays as one of the listed games (world.yml sourceGame) plays under the ruleset too.
+    CHECK(limited->supportsWorld("island", "mm7"));
+    CHECK_FALSE(limited->supportsWorld("island"));
+    CHECK_FALSE(limited->supportsWorld("island", "mm9"));
     CHECK(OpenYAMM::Game::standardRulesetDefinition().supportsWorld("mm9"));
     // MAW's four continents, Jadame, Antagarich, Enroth and Chedian (devdocs/maw/MM9_SUPPORT.md), and the World of
     // Xeen (devdocs/maw/XEEN_SUPPORT.md).

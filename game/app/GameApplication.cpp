@@ -16041,7 +16041,7 @@ bool GameApplication::loadSaveData(GameSaveData &loadedData, bool initializeView
             return fail(error, false);
         }
 
-        if (!saveRuleset->supportsWorld(pSaveMap->worldId))
+        if (!saveRuleset->supportsWorld(pSaveMap->worldId, m_gameDataLoader.ruleWorldId(pSaveMap->worldId)))
         {
             return fail("the " + saveRuleset->name + " ruleset does not play in world " + pSaveMap->worldId, false);
         }

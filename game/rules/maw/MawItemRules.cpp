@@ -2961,11 +2961,11 @@ std::optional<int> MawItemRules::shopRerollCost(const Party &, const HouseEntry 
 
     // MMMerge's continents: Jadame (MM8) 1, Antagarich (MM7) 2, Enroth (MM6) 3; MAW's Chedian (MM9) 5 and the World
     // of Xeen 6 (its Darkside's 7 shares the bank).
-    const uint32_t continent = house.worldId == "mm7" ? 2
-        : house.worldId == "mm6"                       ? 3
-        : house.worldId == "mm9"                       ? 5
-        : house.worldId == "xeen"                      ? 6
-                                                       : 1;
+    const uint32_t continent = house.ruleWorldId == "mm7" ? 2
+        : house.ruleWorldId == "mm6"                       ? 3
+        : house.ruleWorldId == "mm9"                       ? 5
+        : house.ruleWorldId == "xeen"                      ? 6
+                                                           : 1;
     const MawGameState &state = m_rules.state();
     const double ownLevel = state.levelOn(continent);
     const double partyLevel = state.totalLevel() - std::min(ownLevel / 2, 54.0);

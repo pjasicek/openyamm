@@ -174,6 +174,9 @@ struct HouseEntry
     std::string canonicalId;
     // World (mm6, mm7, mm8, ...) of the house's map; generated stock follows its item world gates.
     std::string worldId;
+    // The world whose MM6-MM8 rules the house follows (guild kinds, MAW's continent): its map's world, or the game
+    // that world plays as (world.yml sourceGame; Amber Island's houses are Antagarich's).
+    std::string ruleWorldId;
     uint32_t sourceVendorId = 0;
     uint32_t sourceServiceId = 0;
     VendorStockProfile vendorStockProfile = VendorStockProfile::None;
@@ -232,7 +235,8 @@ public:
     bool applyHouseExits(const MergedHouseExitTable &houseExits, const MapStats &mapStats);
     // A solo run's extra shop stock (data_tables/solo_shop_stock.yml) onto its houses.
     bool loadSoloStockYaml(const std::string &text, std::string &errorMessage);
-    void applyMapWorlds(const MapStats &mapStats);
+    void applyMapWorlds(const MapStats &mapStats,
+        const std::function<std::string(const std::string &)> &ruleWorldOf = {});
     std::optional<std::string> getName(uint32_t houseId) const;
     const HouseEntry *get(uint32_t houseId) const;
     // Answers whether the party has a QBit, for the houses whose price an objective switches (HouseEntry::priceQBit).

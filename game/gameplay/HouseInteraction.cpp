@@ -408,8 +408,8 @@ std::optional<uint32_t> magicGuildMembershipType(const HouseEntry &houseEntry)
     }};
     constexpr uint32_t LightGuildType = 12;
     constexpr uint32_t DarkGuildType = 13;
-    const bool antagarich = houseEntry.worldId == "mm7";
-    const bool enroth = houseEntry.worldId == "mm6";
+    const bool antagarich = houseEntry.ruleWorldId == "mm7";
+    const bool enroth = houseEntry.ruleWorldId == "mm6";
 
     if (!antagarich && !enroth)
     {
