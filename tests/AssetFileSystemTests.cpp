@@ -524,6 +524,50 @@ TEST_CASE("AssetFileSystem mounts named mods over the packs in their order, behi
     std::filesystem::remove_all(temporaryRoot);
 }
 
+TEST_CASE("AssetFileSystem makes a world only a named mod brings the active world of a release")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path temporaryRoot = makeTemporaryRoot();
+    const std::filesystem::path assetRoot = temporaryRoot / "assets";
+    const std::filesystem::path modsRoot = temporaryRoot / "mods";
+    writeZipFile(assetRoot / "packs/engine.core.zip", {{"data_tables/spells.txt", "game-spells"}});
+    writeZipFile(assetRoot / "packs/mm6.core.zip", {{"world.yml", "id: mm6"}, {"maps/d01.blv", "game-map"}});
+    writeZipFile(assetRoot / "packs/mm7.core.zip", {{"world.yml", "id: mm7"}, {"maps/7d28.blv", "game-mm7-map"}});
+    writeCorePackIndex(assetRoot, {"engine", "mm6", "mm7"});
+    const AssetScaleProfile profile = createUniformAssetScaleProfile(AssetScaleTier::X1);
+
+    writeTextFile(modsRoot / "island" / "mod.yml", "format: 1\nid: island\nname: Island\nversion: 1\n");
+    writeTextFile(modsRoot / "island" / "worlds" / "island" / "world.yml", "id: island");
+    writeTextFile(modsRoot / "island" / "worlds" / "island" / "maps" / "cave.blv", "island-map");
+    writeTextFile(modsRoot / "enabled.yml", "format: 1\nenabled: [island]\n");
+    InstalledContentOptions options;
+    options.modsRoot = modsRoot;
+
+    {
+        AssetFileSystem fs;
+        REQUIRE(fs.initialize(temporaryRoot, assetRoot, AssetScaleTier::X1, profile, "mm7", options));
+        REQUIRE(fs.setNamedMods({"island"}));
+        // A packed world stays first for its own unqualified requests; the mod's world is reached by its package path.
+        CHECK(fs.readTextFile("world.yml") == std::optional<std::string>("id: mm7"));
+        CHECK(fs.readTextFile("worlds/island/world.yml") == std::optional<std::string>("id: island"));
+
+        // Active, the mod's world answers its unqualified requests before the packed worlds (no packs of its own put
+        // it first), and the packs still give the rest.
+        REQUIRE(fs.switchActiveWorld("island"));
+        CHECK(fs.readTextFile("world.yml") == std::optional<std::string>("id: island"));
+        CHECK(fs.readTextFile("maps/cave.blv") == std::optional<std::string>("island-map"));
+        CHECK(fs.readTextFile("Data/games/cave.blv") == std::optional<std::string>("island-map"));
+        CHECK(fs.readTextFile("maps/7d28.blv") == std::optional<std::string>("game-mm7-map"));
+        CHECK(fs.readTextFile("data_tables/spells.txt") == std::optional<std::string>("game-spells"));
+
+        // Back on a packed world, its own files come first again.
+        REQUIRE(fs.switchActiveWorld("mm6"));
+        CHECK(fs.readTextFile("world.yml") == std::optional<std::string>("id: mm6"));
+    }
+
+    std::filesystem::remove_all(temporaryRoot);
+}
+
 TEST_CASE("AssetFileSystem reads an extra development mount in front of a development root")
 {
     using namespace OpenYAMM::Engine;
