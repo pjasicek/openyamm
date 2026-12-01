@@ -38,9 +38,14 @@ fi
 source "$studio/tests/calibration_projects.sh"
 failed=0
 
-# The slice, and the test map with one of every room feature and moving part.
+# The slice, and the test map with one of every room feature and moving part. The gallery places monsters, items and
+# decorations of the game's tables, so it builds only against an asset root with worlds (the fixture root has none).
 for project in "$studio/examples/gatehouse_cellars" "$studio/examples/shapes_gallery"; do
     name="$(basename "$project")"
+    if [ "$name" = shapes_gallery ] && [ ! -d "$assets/worlds" ]; then
+        echo "build $name: skipped, no asset root with worlds at $assets"
+        continue
+    fi
     "$native" build "$project" --assets "$assets" --out "$work/native_$name" >/dev/null
     "${wasm[@]}" build "$project" --assets "$assets" --out "$work/wasm_$name" >/dev/null
     diff -r "$work/native_$name" "$work/wasm_$name"
