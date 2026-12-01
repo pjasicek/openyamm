@@ -219,6 +219,8 @@ as a fifth world, Supreme from any four"; scenario `tests/scenarios/xeen/maw_new
   5.375), with its own dice, MAW's mean armour of its slot at that rung and the slot's reference armour, at strength
   1.10, 1.15 for the Diamond Plate (MM9's figures): `[4.75, 3, 0, 0, 0, 1.1]`, `[5.375, 0, 0, 25, 30, 1.1]`,
   `[5.375, 3, 1, 0, 0, 1.1]`, `[6, 0, 0, 59, 60, 1.15]` (`GEM_GEAR` in `xeen_balance.py`, `item_bases.yml`).
+- **The armour ladder** (Xeen U-20, 2026-12-01; 12600-12699): each piece has the slot, skill and AC of its `like`
+  engine item and takes that item's MAW base unchanged (`xeen_balance.py` reads `source/items.yml` `armour`).
 - **Artifacts and relics** keep their table values and fixed effects, as MAW's own and MM9's; the Slayer Sword (value
   0, NoDrop) is untouched.
 - **Shops**: Xeen's houses are MM6-MM8 house types (`house_data` rows 4001+), so MAW's shop rules apply as on MM6-MM8;

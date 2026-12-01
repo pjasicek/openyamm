@@ -8,3 +8,33 @@ Id	Item id	Notes		X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y	X	Y
 21	12520	Roxanne's Tiara	x	78	12	67	29	74	44	62	22	62	47														
 25	12521	Queen Kalindra's Crown	x	78	9	69	28	74	44	62	22	61	47														
 52	12529	Dead Paladin's Armour		23	73	37	93	31	104	0	88	35	113														
+12600	12600	Wooden Armor		56	78	55	88	40	109	34	94	40	109	0	0												
+12601	12601	Wooden Helmet		82	23	68	38	0	0	66	34	67	61	0	0												
+12602	12602	Wooden Boots		39	251	63	256	0	0	43	290	51	284	0	0												
+12603	12603	Sheet Metal Chainmail		53	78	56	89	40	112	33	93	43	109	0	0												
+12604	12604	Sheet Metal Helmet		84	23	71	41	0	0	59	42	65	62	0	0												
+12605	12605	Sheet Metal Boots		34	251	64	254	0	0	44	281	51	276	0	0												
+12606	12606	Bronze Chainmail		66	83	64	97	51	119	50	98	55	114	0	0												
+12607	12607	Bronze Helmet		84	21	73	41	0	0	68	38	72	66	0	0												
+12608	12608	Bronze Boots		38	255	66	255	0	0	42	300	48	281	0	0												
+12609	12609	Wanderer's Leather Vest		62	79	62	98	48	115	43	95	47	113	0	0												
+12610	12610	Wanderer's Leather Helmet		78	11	68	27	0	0	63	26	67	49	0	0												
+12611	12611	Wanderer's Leather Boots		35	251	71	260	0	0	45	296	51	287	0	0												
+12612	12612	Glass Leather Armor		63	79	58	91	42	110	40	94	45	106	0	0												
+12613	12613	Glass Leather Helmet		57	4	53	24	0	0	48	27	49	45	0	0												
+12614	12614	Glass Leather Boots		36	252	69	257	0	0	44	294	51	279	0	0												
+12615	12615	Coral Leather Armor		55	79	55	93	36	115	34	91	38	112	0	0												
+12616	12616	Coral Leather Helmet		83	10	71	30	0	0	66	27	71	50	0	0												
+12617	12617	Coral Leather Boots		36	252	64	256	0	0	46	300	54	278	0	0												
+12618	12618	Crystalwoven Leather Armor		48	73	56	92	34	112	29	90	34	110	0	0												
+12619	12619	Crystalwoven Leather Cap		70	17	62	27	0	0	57	35	64	63	0	0												
+12620	12620	Crystalwoven Leather Boots		38	253	63	256	0	0	46	290	52	269	0	0												
+12621	12621	Sandstrider Chainmail		59	80	57	90	40	115	39	97	46	112	0	0												
+12622	12622	Sandstrider Helmet		66	17	61	36	0	0	46	35	50	56	0	0												
+12623	12623	Sandstrider Boots		42	252	64	254	0	0	44	296	51	284	0	0												
+12624	12624	Pearlscale Leather Armor		47	78	58	87	42	107	38	93	46	107	0	0												
+12625	12625	Pearlscale Leather Hat		68	18	56	34	0	0	53	39	54	65	0	0												
+12626	12626	Pearlscale Leather Boots		41	250	71	258	0	0	46	302	53	277	0	0												
+12627	12627	Frostbound Chainmail		40	69	43	91	31	115	20	89	32	111	0	0												
+12628	12628	Frostbound Helmet		79	13	65	32	0	0	55	28	65	52	0	0												
+12629	12629	Frostbound Boots		36	254	64	253	0	0	45	283	51	275	0	0												

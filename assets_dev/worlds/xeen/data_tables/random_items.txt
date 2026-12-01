@@ -100,3 +100,33 @@ Random Item Generation By Treasure Level 1 - 6
 12997	item210	0	0	0	0	0	3	Dragon Breath
 12998	item210	0	0	0	0	0	3	Armageddon
 12999	item209	0	0	0	0	0	1	Souldrinker
+12600	xeen_item_12600	14	13	0	0	0	0	Wooden Armor
+12601	xeen_item_12601	3	1	0	0	0	0	Wooden Helmet
+12602	xeen_item_12602	2	3	2	1	0	0	Wooden Boots
+12603	xeen_item_12603	3	8	10	0	0	0	Sheet Metal Chainmail
+12604	xeen_item_12604	3	1	0	0	0	0	Sheet Metal Helmet
+12605	xeen_item_12605	2	3	2	1	0	0	Sheet Metal Boots
+12606	xeen_item_12606	3	8	10	0	0	0	Bronze Chainmail
+12607	xeen_item_12607	2	3	1	0	0	0	Bronze Helmet
+12608	xeen_item_12608	2	3	2	1	0	0	Bronze Boots
+12609	xeen_item_12609	0	12	15	12	0	0	Wanderer's Leather Vest
+12610	xeen_item_12610	2	3	1	0	0	0	Wanderer's Leather Helmet
+12611	xeen_item_12611	0	2	3	2	1	0	Wanderer's Leather Boots
+12612	xeen_item_12612	0	12	15	12	0	0	Glass Leather Armor
+12613	xeen_item_12613	2	3	1	0	0	0	Glass Leather Helmet
+12614	xeen_item_12614	0	2	3	2	1	0	Glass Leather Boots
+12615	xeen_item_12615	0	0	12	15	12	0	Coral Leather Armor
+12616	xeen_item_12616	2	3	1	0	0	0	Coral Leather Helmet
+12617	xeen_item_12617	0	2	3	2	1	0	Coral Leather Boots
+12618	xeen_item_12618	0	0	12	15	12	0	Crystalwoven Leather Armor
+12619	xeen_item_12619	2	3	1	0	0	0	Crystalwoven Leather Cap
+12620	xeen_item_12620	0	2	3	2	1	0	Crystalwoven Leather Boots
+12621	xeen_item_12621	0	5	11	5	0	0	Sandstrider Chainmail
+12622	xeen_item_12622	2	3	1	0	0	0	Sandstrider Helmet
+12623	xeen_item_12623	0	2	3	2	1	0	Sandstrider Boots
+12624	xeen_item_12624	0	0	0	12	15	13	Pearlscale Leather Armor
+12625	xeen_item_12625	0	2	3	2	0	0	Pearlscale Leather Hat
+12626	xeen_item_12626	0	2	3	2	1	0	Pearlscale Leather Boots
+12627	xeen_item_12627	0	0	5	11	5	0	Frostbound Chainmail
+12628	xeen_item_12628	0	2	3	2	0	0	Frostbound Helmet
+12629	xeen_item_12629	0	2	3	2	1	0	Frostbound Boots

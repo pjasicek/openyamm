@@ -1,0 +1,27 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected game-model paint and material-mask orthographic atlas\nPrimary request: Correct Image 4, using Image 1 as the absolute pixel-registration, silhouette, gap, scale, and layout authority. Images 2 and 3 remain material/detail and palette references. Output one transparent 3:4 PNG.\n\nThe previous result clearly failed because colored speckles and paint escaped outside the guide silhouettes, and the material mask gained thin dark outlines/linework and blended noisy edges. Remove all such escaped pixels, speckles, outlines, linework, edge debris, and noise.\n\nABSOLUTE INVARIANTS:\nRetain Image 1's exact 3×4 grid and the exact five object silhouettes in rows 1–2 and their exact repeated silhouettes in rows 3–4. Preserve every transparent hole and opening. Do not shift, rescale, rotate, redraw, crop, simplify, or alter any object. Do not paint even one pixel outside the Image 1 silhouettes. Column 3 of row 2 and column 3 of row 4 stay fully transparent.\n\nROWS 1–2 PAINT:\nKeep the corrected Pearlscale Leather Hat albedo: brown leather tricorn, pearl-white subtly iridescent brim scales, small pale shells and pearl ornament, ragged muted-red cloth ribbon. Unlit base color only. No lighting, cast shadows, ambient occlusion, hot highlights, reflections, glow, halo, sparkles, aura, ground, outlines, text, or exterior color fringes.\n\nROWS 3–4 MATERIAL MASK:\nFill every silhouette pixel with only hard-edged flat pure colors and no internal line art:\n#FF0000 red: metal trim, chain, metallic parts.\n#00FF00 green: all leather/hide/suede.\n#0000FF blue: cloth ribbons and cords.\n#000000 black: all pearl-white iridescent scales, shells, pearl ornaments, gemstone/crystal/glass/enamel.\n#FFFF00 yellow: any remaining matte non-metal solid.\nThere must be no shading, texture, gradients, thin black drawing lines, highlights, shadows, blended colors, or speckles. Boundaries between material regions may be hard and clean. Every nontransparent mask pixel is exactly one of those five RGB colors. All pixels outside the exact guide silhouettes are alpha 0.\n\nConstraints: exact guide silhouettes and clean alpha are the highest priority; no new elements; one atlas only.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "240e0af39169cd679241f0976de4ce955e2e319e722e1a6eb656f467a0755a5b"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "756ca24cf8b55c89eb09bca365bbc1d68d5dd1690b1e7e93a87788417dd91633"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "351e515478866d74b998a32ec0841778336c0bfc094bd5e1561495475a0be82a"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a23105-9faa-7c53-8ebb-09d50ebf62bb/exec-e8d83984-75bb-4708-8aa9-a4b165c685c3.png",
+      "sha256": "ac7d9f0b3dd657e2965b227edd5acb43093855b7ad69d23cd86b9cccd05318f7"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a23105-9faa-7c53-8ebb-09d50ebf62bb/exec-b6153961-833a-40cd-8852-03f39d43b634.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12625/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

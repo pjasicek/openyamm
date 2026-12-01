@@ -27,6 +27,37 @@ with their own icons until A2's reskin lands. Rerun after the Meshy installs (`r
 shots of the seven, HUD off; `review/ingame_meshy7/game.log`): no placeholder at all, the seven stand on their feet or
 plinths beside the bell, the chalice and the raven.
 
+**Armour ladder, sets 1-10 (2026-12-01, DECISIONS U-20): 30 designs built, installed and bound** (x12600-x12629,
+one per item; `classify.py` reads `tools/xeen/armour_art.yml` read only, `source: armour_contrib`). The
+contributor's HD originals (`assets_source/worlds/xeen/armour_contrib/`) are the design paintings and masters; the
+x2 icons are only the paint brief's colour reference. Every model 0 inverted closed parts and no open parts.
+- **Body armour (10), route `relief`:** the engine's accepted icon relief (`items_claude/scripts/build_icon_relief.py`,
+  template `armour`: plate, concave back, dome 0.22, rolled 3 degrees) by `scripts/build_relief.py`: outline from the
+  original resampled to the x2 icon's 206 px, base colour the original at 4x (1024 canvas, colours pushed outward),
+  808-1,157 triangles, length 120.5 (the icon rule x 1.3, as the engine and MM9 armour). Review
+  `review/final_armour_relief.png`.
+- **Helms and boots (20), route `meshy`:** no Codex master (the originals are already HD three-quarter paintings on
+  transparent backgrounds): `meshy_masters.py armour` centres each on a square canvas as `00_three_quarter.png`, then
+  Meshy Smart Topology untextured, 20 x 5 = **100 credits, no retry** (approved cap 150; receipts in
+  `meshy/creature_3d_progress.json`, lease limit 185 with lane S's 35). Every shape right first time (clay
+  `review/plain_armour_meshy.png`). `stand_meshy.py` with `settle` (new) rests each on its stable convex-hull face
+  nearest to facing down instead of Meshy's lowest point: the tricorn (x12625, 34 degrees) lies on brim and ribbon
+  instead of floating on the ribbon, the turban 28, the Wanderer's hood 18, others 0-8; the Frostbound fur hat
+  (x12628, 41, `settle_limit: 45`) lies back on its fur rather than standing on the veil's point and tassels. Lengths:
+  the icon width x 0.9 (48-65). 2,412-3,087 triangles. Paint + mask bake with the family's classes (helm, boots), 20
+  Codex paintings first try; one corrective repaint each (v2 briefs `CODEX_BRIEF_paint_v2.md`) for x12613 (Codex
+  painted the gaps between the glass shards black), x12628 (front view off its guide, lapis band faint), x12610 and
+  x12616 (front off its guide; v1 kept winning registration, so their fronts come from the side views). Review
+  `review/final_armour_meshy_a.png`, `_b.png`, `review/final_armour_meshy_fix.png`.
+- In game (X1 Vertigo Meadows, `scripts/ingame_check.py --armour`, all 30 dropped; `review/ingame_armour/0*.png`,
+  `review/ingame_armour/game.log`): no placeholder, no load error; helms and boots stand, body armour lies flat.
+- Cycles review renders of x12613 (and slightly x12628) show black facets on Meshy's thin overlapping shard and fur
+  slabs; the baked base colour has none, the normals agree with the winding, and in game the hat shows none: a
+  render-only artefact.
+- Writes into `assets_dev/worlds/xeen/world_items/items.yml` and `ledger.json` now go through a temporary file and a
+  rename (`install_xeen.py`, `tools/item_model_shapes.py`): the files are hard-linked into output snapshots, and the
+  first install of this pass wrote through to 109 snapshot copies (restored to HEAD).
+
 ## Routes (routes.tsv, classification.json)
 
 64 icons, one design each (`x<file suffix>`); the seven base icons (katana, scimitar, flamberge, naginata, glaive,
@@ -36,8 +67,9 @@ great axe, flail) serve every tier of their weapon.
 |---|---:|---|
 | blender | 32 | `build_xeen.py`: `auto_weapon` from the icon silhouette (wand, whistle, emerald handle), `rock` (10: stones, rocks, melon, tribble, scarab), `outline_slab` (3: sigil, golem stone, root), sphere, disc, book, amulet, upright vessels (jar, bell), custom builders (coin, crystals, widget, magnifying glass, two soul boxes, cube, two bridles, scepter) |
 | reuse | 2 | Ligono's Skull -> `engine/world_items/models/item_skull.glb`, Golden Dragon Statuette -> `item_statuet5.glb` (the engine bindings' lengths) |
-| meshy | 7 | Sculptural, lane S's (below): Meshy Smart Topology shapes stood up by `stand_meshy.py`, then the same paint + mask bake |
+| meshy | 27 | Sculptural, lane S's 7 (below), and the armour ladder's 20 helms and boots: Meshy Smart Topology shapes stood up by `stand_meshy.py`, then the same paint + mask bake |
 | dropped | 23 | Not quest items (scope change above): built and painted, not installed or bound |
+| relief | 10 | Armour ladder body armour: engine icon relief from the HD original (`build_relief.py`) |
 
 Binding length: the icon's longest opaque side in logical pixels x 0.9 (MM9's rule); the standing items (jar, bell,
 the Meshy statuettes and dolls) take the icon's width, so they stand about as tall as the icon shows them.
@@ -86,11 +118,15 @@ this project's paint + mask bake). `scripts/meshy_masters.py` (lane S's) writes 
 3. `python3 -I scripts/pipeline.py [<design>...]`: prep (guides), paint brief, Codex paint (4 sessions at once,
    `xitem.py codex`), registration, bake, `review/final/<d>_*.png`. At most two Blender processes (PREP_PARALLEL 2).
    Image-filter fallbacks: `python3 -I scripts/xitem.py neutral-brief <d>` then rerun, last `icon_paint.py`.
+   Armour ladder (more sets later: add them to `classify.py` ARMOUR and rerun step 1): body armour
+   `python3 -I scripts/build_relief.py [<d>...]`; helms and boots `python3 -I scripts/meshy_masters.py armour`,
+   `meshy_masters.py request <d>...`, Meshy as in the playbook (project `meshy/`, identity `xeen:quest-items`),
+   then `stand_meshy.py` and step 3.
 4. `SHEET_CELL=220 python3 -I scripts/sheet.py <out.png> final <d>...` (icon, painting, three renders per design).
 5. `python3 scripts/install_xeen.py <d>...` (winding check, `tools/install_model.py --world-items --world xeen`,
    ledger.json, then the bindings file with the reuse lines and `tools/item_model_shapes.py`);
    `--bindings` rewrites the bindings only.
-6. In game: `scripts/ingame_check.py` (its docstring has the commands).
+6. In game: `scripts/ingame_check.py` (its docstring has the commands; `--armour` for the armour ladder).
 
 ## Known compromises
 

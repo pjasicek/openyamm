@@ -1,0 +1,24 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrective pass for a transparent 3D game-model paint/material-mask atlas.\n\nImage roles:\n- Image 1 is the immutable alpha, silhouette, geometry, layout, position, and scale authority.\n- Image 2 is the rejected first paint attempt. Its painted upper half is a useful appearance reference, but its lower half is invalid because green color spilled outside the silhouettes.\n- Image 3 is the approved HD boot design/material/detail reference.\n- Image 4 is the original icon color reference; magenta is background and must not appear.\n\nCorrect only the failure while recreating the requested final atlas: produce ONE transparent 3:4 PNG with the exact 3-column by 4-row atlas layout of Image 1. The output alpha must match Image 1: every pixel outside Image 1's five object silhouettes in each repeated half must be fully transparent. Do not retain, create, feather, spray, bleed, halo, or scatter ANY colored pixels outside those silhouettes. Preserve every transparent hole and opening from Image 1. Keep column 3 of row 2 and column 3 of row 4 wholly empty and transparent.\n\nDo not redraw, move, resize, enlarge, redesign, crop, rotate, or change any silhouette, opening, position, or view. The same five views remain FRONT, BACK, LEFT / RIGHT, TOP, empty.\n\nRows 1-2 PAINT: paint only inside Image 1 silhouettes with unlit base color for Wanderer's Leather Boots: warm patched brown leather, ragged layered leather fringe, stitched patches, braided cords, bone beads/toggles, dark brown-black soles. Match Images 2-4 for appearance. No lighting, cast shadows, ambient occlusion, reflections, hot highlights, glow, aura, outlines, text, ground, or background.\n\nRows 3-4 MATERIAL MASK: fill only inside the exact repeated silhouettes from Image 1 with hard-edged, flat category colors. Leather panels, straps, hide, suede, and soles = pure #00FF00. Braided cords, laces, and ribbons = pure #0000FF. Bone toggles/beads/horn = pure #FFFF00. Actual metal fittings only = pure #FF0000. Every silhouette pixel gets exactly one category. Inside these mask silhouettes use only the four exact RGB colors, with no shading, texture, gradients, highlights, outlines, dark edging, or blended colors. Outside the silhouettes and within their holes use alpha 0.\n\nCritical correction: the material mask must look like clean solid-color cutouts precisely clipped by Image 1's silhouette alpha, never like paint sprayed around the boots. Preserve the exact layout and return transparent PNG at the nearest supported 3:4 size.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "bf82073fc786a6bdf283f5fb862e17569fbc83c768994d912d53a7585fcb9257"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a230fe-8de7-7260-a089-c88481d7c2c1/exec-2944001f-5677-4b39-8d7b-658985f85aee.png",
+      "sha256": "94fa2dd6540f37e740c1629ffccd3622200cf11a7567fc50b7f7aa248b1bc2f2"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "2a5146c8421439450a7fcef4e6a8c3e81048b3036bd34b47378ec7de0cda3ad4"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "1acf44f44bbcc97b6196f255f2825ff246920fc864d577e3c51f2de4d20e85b0"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a230fe-8de7-7260-a089-c88481d7c2c1/exec-2d3db885-91ed-4a2f-951b-76305eb84f10.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12611/paint_mask_raw_v1.png",
+  "size": [1086, 1448]
+}

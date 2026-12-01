@@ -1,0 +1,24 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected 3D game-item paint and material-mask orthographic atlas\n\nCORRECT ONLY THE FAILED REGISTRATION AND ALPHA OF IMAGE 2. Image 1 (paint_mask_guide.png) is the absolute immutable pixel-space stencil and layout authority. Image 2 is the first paint attempt; retain its approved Frostbound Helmet colors and material concept only, but discard all of its geometry drift, enlarged fur, mask spray, speckles, halos, and colored pixels beyond the stencil.\n\nHARD REQUIREMENT: output the exact 1536x2048 / 3:4 layout of Image 1. In all ten occupied cells, the nontransparent pixels must be confined exactly to Image 1's existing grey silhouette at the same position, same size, same outline, same internal transparent openings, and same orthographic view. Do not infer or regenerate silhouettes. Treat each guide silhouette as a strict clipping mask. Every pixel outside those guide silhouettes must have alpha 0. No paint spray, fringe, speckle, color, outline, shadow, or aura outside them. Keep column 3 of row 2 and column 3 of row 4 fully alpha-transparent.\n\nROWS 1-2 PAINT: Apply unlit albedo color inside the exact five top guide silhouettes only: layered white-grey fur; prominent deep lapis-blue brow band with aged-gold metal edging and fittings; blue central gem; grey steel chain-mail veil; brown leather ear flaps, seams, straps and tassels. Images 3 and 4 are detail/color references. No lighting, cast shadows, ambient occlusion, reflections, hot highlights, glow, or text. Do not alter guide geometry or gaps.\n\nROWS 3-4 MATERIAL MASK: Apply categories inside the exact five bottom guide silhouettes only. Use absolutely flat, exact colors with hard boundaries: #FF0000 metal including chain mail and gold fittings; #00FF00 leather and fur; #0000FF cloth/lining/cord/ribbon; #000000 gemstone/crystal/glass/enamel; #FFFF00 matte non-metal solid. No shading, texture, gradients, antialias blends, or intermediate colors inside. Every stencil pixel gets exactly one category. Every non-stencil pixel is transparent.\n\nThe main correction is strict stencil clipping and exact alignment to Image 1. Do not create a new helmet shape.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "f32461b940b59b7084887b7bdd14e8da1f866f20ad677629844b78f912469498"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "633387d355a14f7ab17eb16de094b8cd83b3a6fe4d49c2c4abdaea6de8686f76"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "aa8a8abf46e2dce9256f56431a15f0a56465b75bc4384e08ee8003b6f1b107bf"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a23112-d689-7511-9d33-a1091df891ff/exec-4495135f-dd58-4169-9a37-95a7016b7f17.png",
+  "output": "paint_mask_raw_v2.png",
+  "output_sha256": "8d5bf39f5631c447a083951e11040a2eef3f8c47998950f9326ac3ca89dc440f",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

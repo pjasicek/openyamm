@@ -38,3 +38,4 @@ x12368:   # Speed Doll: Meshy's shard hair becomes a cap (stand_meshy.py), paint
     Speed Doll: a stuffed cloth carnival-prize toy: shaggy ginger-orange yarn hair (the whole lumpy cap on the head,
     painted as thick yarn strands), a cream felt face, a green felt tunic with a thin brown belt, cream felt arms and
     legs, brown felt boots with little white felt wings
+x12628: {settle_limit: 45}   # Frostbound Helmet: lies back on its fur rather than standing on the veil's point and tassels

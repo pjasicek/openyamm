@@ -1,0 +1,28 @@
+{
+  "prompt": "Correct the first generated atlas using paint_mask_guide.png as the absolute pixel-boundary and layout authority. Preserve the 3-column by 4-row atlas, all ten occupied silhouettes, their positions, sizes, gaps, openings, and the two empty cells. Rows 1-2: paint unlit Frostbound Boots with deep-blue lapis plates, gold metal edging, grey chain mail, thick white-grey fur, brown leather, and dark soles, following design_reference.png and icon_x8.png; no lighting, shadows, ambient occlusion, reflections, glow, effects, ground, added outline, or text. Rows 3-4: fill the repeated silhouettes with exact flat colors only: #FF0000 for all metal, #00FF00 for leather, padding, hide, suede, fur, and soles, #0000FF for cloth/lining/cord/ribbon, and #FFFF00 for matte solid wood/bone/horn/stone/paper/parchment/wax. No other visible RGB colors, shading, texture, gradients, outlines, semitransparent haze, or antialiased blends in the lower mask. Everything transparent in the guide must remain transparent; paint only inside the source silhouettes.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "8170200c817235afe82714aaac860b4903beb50dcbcdd9470b06b551de849ef0"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "6fcbdc3d25de550cfa62e647d53e6170a0f653a0c58f1c2f356c115f61568cae"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "9990991d7a377cfed26530d13f04140696111426fb092698d7b7e687f0b5a251"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a23107-175d-77d2-af84-6b46f9d6bfde/exec-ef56b726-e8fb-42c0-9b36-0931aa42a42f.png",
+      "sha256": "d2a4060d6d0cb4d32116d71dc5b171258f58cd2ff771b41d5a26e6288c4165b8",
+      "role": "first generation supplied to the one corrective regeneration"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a23107-175d-77d2-af84-6b46f9d6bfde/exec-426e6e79-de12-49fb-bbcf-af035c5b61c1.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12629/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

@@ -154,7 +154,8 @@ cheapest way to keep a strong Xeen flavour; gem payment is required engine work 
 ### 4.2 Items
 
 **The user's decision of 2026-11-20 (DECISIONS U-1):** no new equipment items. Random loot and shops use the MM6–MM8
-engine items only (the world adds no random_items rows). Artifacts and relics, the tiara copy and the gemsmith gear
+engine items, plus (since 2026-12-01, U-20 and D-242) the contributed armour ladder: Xeen-only armour, helms and boots
+12600-12699 with art of their own and random_items weights of their own, sold in Xeen's shops. Artifacts and relics, the tiara copy and the gemsmith gear
 reuse MM6–MM8 item skins: each row's `like` is an engine artifact, relic or special item of the same slot and skill
 where one fits, whose picture, paper-doll art and ground model it wears, with its Xeen name, id, effects and a
 description adapted from the borrowed item's. Only quest items get generated icons and ground models.
@@ -164,7 +165,7 @@ the existing enchant tables without engine work (research §3.2). Use it as:
 
 | Xeen idea | In this world |
 | --- | --- |
-| Material ladder (wooden … obsidian) | not used: no new bases (U-1). The MM tiers of the engine items carry the progression |
+| Material ladder (wooden … obsidian) | the contributed armour ladder (U-20, 2026-12-01): 22 sets of Xeen-only armour, helm and boots (12600-12665, later cloaks and belts), beside the engine items; weapons stay engine items (U-1) |
 | Elemental prefixes | `of Fire / Flame / Infernos`, `of Sparks / Lightning / Thunderbolts`, `of Cold / Frost / Ice`, `of Poison / Venom / Acid` by tier; armour resistances |
 | Attribute prefixes | the standard `of Might`, `of Thought` … enchants |
 | Slayers (Dragon Slayer, Undead Eater) | `Dragon Slaying`, `Undead Slaying`. Golem Smasher, Bug Zapper and Beast Bopper need a new monster-type tag (optional engine work) |

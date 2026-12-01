@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrective edit of a transparent 3D game-model paint/material-mask atlas\nPrimary request: Correct Image 1 using Image 2 as the absolute geometry, silhouette, alpha, layout, position, and scale authority. Keep the painted top half appearance from Image 1 where it lies inside Image 2's exact silhouettes, but remove every stray painted pixel outside the guide silhouettes. Restore the exact Image 2 outlines, openings, gaps, and transparent empty space. Do not redraw, reshape, move, enlarge, shrink, or redesign the boots.\nCritical correction for rows 3-4: remove all red/green speckles, halos, fringes, brush spill, and noise outside the exact Image 2 silhouettes. Inside each lower-half silhouette, replace all shading, texture, outlines, edge noise, gradients, and blended colors with hard flat regions containing only exact RGB #FF0000 metal and exact RGB #00FF00 leather. Use #0000FF only if actual cloth exists and #FFFF00 only if actual matte non-metal solid exists. Every nontransparent lower-half pixel must be exactly one of those four pure colors. Preserve transparent boot openings and model gaps exactly as Image 2. Boundaries between material regions may be hard pixel edges; no antialias blends.\nLayout: exact 1536x2048 3:4 sheet, same three columns by four rows and same five repeated views as Image 2. Column 3 of row 2 and row 4 stays fully transparent.\nReference roles: Image 1 is the first generated paint attempt to clean; Image 2 is the strict geometry/alpha/layout authority; Image 3 supplies approved bronze/leather details; Image 4 supplies color reference only and its magenta must never appear.\nConstraints: transparent PNG; paint only pixels that belong to Image 2's grey objects; exact clean alpha elsewhere; no object or layout changes.\nAvoid: any colored pixel outside guide silhouettes, color fringes, glow, halo, speckles, noise, outlines, text, labels, background, magenta, lighting, cast shadows, ambient occlusion, reflections, hot highlights, extra objects.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "7ffbad6e9f1a3d371c6c785bdcea8fd470cdd6b0ec0ef2092364993dc89234d6"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "f9b47b77a64fb0f350031cb5ce72a609a0cfb5c72ee7474cbdd26d029de04f9d"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "05b2b2aa8555e4b93dffb3cfdfd70e16fe7cfa62f76dbbef47336cf8a0e6f425"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a230fd-c113-7062-a502-b09b58c523b7/exec-32b0a726-e24b-4959-baa6-1b81b44b9478.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

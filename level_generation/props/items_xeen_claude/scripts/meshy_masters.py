@@ -4,7 +4,12 @@ HD painting keyed and trimmed: the design authority) and CODEX_BRIEF.md (one thr
 the 3D ground item playbook's step 3). Then `python3 -I scripts/xitem.py codex meshy/<d>/references_hd/CODEX_BRIEF.md`.
 Step 4 (after the masters are reviewed): `request` writes meshy/requests/<design>_st_v1.json, an untextured Smart
 Topology job (5 credits) from the master with its alpha made binary (00_three_quarter_meshy.png).
+The contributed armour ladder's helms and boots (route meshy, `source: armour_contrib` in classification.json,
+2026-12-01) need no Codex master: the contributor's originals are already HD three-quarter paintings on a transparent
+background. `armour` writes each one's design_painting.png and 00_three_quarter.png (the original trimmed, centred on
+a square transparent canvas with a 9 % margin), the Smart Topology input; `request` then works as for the seven.
 Usage: python3 -I scripts/meshy_masters.py [<design> ...]            (no designs: all seven)
+       python3 -I scripts/meshy_masters.py armour [<design> ...]     (no designs: every armour helm and boots)
        python3 -I scripts/meshy_masters.py request [<design> ...]"""
 import json
 import os
@@ -117,7 +122,30 @@ def request(design):
     print(os.path.relpath(path, REPO))
 
 
+def armour(design):
+    entry = json.load(open(os.path.join(HERE, 'designs.json')))[design]
+    folder = os.path.join(HERE, 'meshy', design, 'references_hd')
+    os.makedirs(folder, exist_ok=True)
+    original = Image.open(entry['painting']).convert('RGBA')
+    original = original.crop(original.getchannel('A').point(lambda alpha: 255 if alpha > 8 else 0).getbbox())
+    side = int(max(original.size) * 1.18)
+    canvas = Image.new('RGBA', (side, side))
+    canvas.alpha_composite(original, ((side - original.width) // 2, (side - original.height) // 2))
+    canvas.save(os.path.join(folder, 'design_painting.png'))
+    canvas.save(os.path.join(folder, '00_three_quarter.png'))
+    print(os.path.relpath(folder, REPO), canvas.size)
+
+
+def armour_designs():
+    classification = json.load(open(os.path.join(HERE, 'classification.json')))
+    return [d for d, e in classification.items() if e.get('source') == 'armour_contrib' and e['route'] == 'meshy']
+
+
 def main():
+    if sys.argv[1:2] == ['armour']:
+        for design in sys.argv[2:] or armour_designs():
+            armour(design)
+        return
     if sys.argv[1:2] == ['request']:
         for design in sys.argv[2:] or list(DESIGNS):
             request(design)

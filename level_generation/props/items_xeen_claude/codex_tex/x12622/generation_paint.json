@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected transparent 1536x2048 game-asset paint/material-mask atlas\nEdit target: Image 1 is the failed first atlas. Image 2 is the authoritative immutable paint_mask_guide.png. Images 3 and 4 are appearance references only.\nCorrect only the failed atlas's alpha boundaries and registration by strictly clipping all content to the exact nontransparent grey silhouettes of Image 2. Remove every colored speck, fringe, halo, smear, and stray pixel outside those exact silhouettes. Restore full transparency everywhere Image 2 is transparent, including every hole/opening and the empty third cell of rows 2 and 4. Keep each object at Image 2's exact position, size, contour and orthographic shape.\nRows 1-2 PAINT: retain the Sandstrider appearance—dark iron nasal helmet, grey steel chain mail, sand-yellow ochre ragged hood and mantle, muted red sun and border stripes, restrained bronze/copper details—but no paint may extend outside Image 2's grey pixels. Unlit base colors only: no lighting, cast shadows, AO, highlights, reflections, glow, ground, outline, or text.\nRows 3-4 MATERIAL MASK: inside the same exact five guide silhouettes, use hard-edged flat pure colors only: metal #FF0000, leather/fur #00FF00, cloth #0000FF, gemstone/glass/enamel/liquid #000000, matte wood/bone/horn/stone/paper/wax #FFFF00. In this item, helmet, nasal guard, chain mail, and metal trim are red; hood, mantle, cords, symbols, and stripes are blue; genuinely leather parts only are green. No shading, texture, gradients, dark seam lines, antialias blends, or any colors other than those five within the masks.\nCritical invariant: Image 2's alpha silhouette is an exact immutable clipping mask. Do not invent, redraw, expand, soften, or reinterpret its boundary. Output transparent PNG at 3:4 aspect ratio.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "32a33652a0698e0e3dffa08a0de9f0f20bf425562bf8da1ebac211a0a772c16d"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "ae1d7808a71bd759ac3c70db75f7e526e22bc11630e0341b4aad3f124113c855"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "de7b26634bca3e336f6636f4a6e297da8dab40537cc57d794d55404e7f8ff0e8"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a23103-173b-78f0-81ab-4d8dbb01d7f0/exec-b8f2ce32-8f60-4bb2-9cc7-afaf77f83a3c.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

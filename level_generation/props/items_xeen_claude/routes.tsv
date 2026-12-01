@@ -63,3 +63,33 @@ xglaive	xeen_item_glaive	halberd	Glaive	12640 12641 12642 12643	dropped
 xgreat_axe	xeen_item_great_axe	axe2h	Great Axe	12650 12651 12652 12653	dropped	
 xflail	xeen_item_flail	flail	Flail	12660 12661 12662 12663	dropped	
 x12400	xeen_item_12400	book	Eerie's Guide to Cloudside	12400	blender	book_generic
+x12600	xeen_item_12600	armor	Wooden Armor	12600	relief	relief
+x12601	xeen_item_12601	helm	Wooden Helmet	12601	meshy	
+x12602	xeen_item_12602	boots	Wooden Boots	12602	meshy	
+x12603	xeen_item_12603	armor	Sheet Metal Chainmail	12603	relief	relief
+x12604	xeen_item_12604	helm	Sheet Metal Helmet	12604	meshy	
+x12605	xeen_item_12605	boots	Sheet Metal Boots	12605	meshy	
+x12606	xeen_item_12606	armor	Bronze Chainmail	12606	relief	relief
+x12607	xeen_item_12607	helm	Bronze Helmet	12607	meshy	
+x12608	xeen_item_12608	boots	Bronze Boots	12608	meshy	
+x12609	xeen_item_12609	armor	Wanderer's Leather Vest	12609	relief	relief
+x12610	xeen_item_12610	helm	Wanderer's Leather Helmet	12610	meshy	
+x12611	xeen_item_12611	boots	Wanderer's Leather Boots	12611	meshy	
+x12612	xeen_item_12612	armor	Glass Leather Armor	12612	relief	relief
+x12613	xeen_item_12613	helm	Glass Leather Helmet	12613	meshy	
+x12614	xeen_item_12614	boots	Glass Leather Boots	12614	meshy	
+x12615	xeen_item_12615	armor	Coral Leather Armor	12615	relief	relief
+x12616	xeen_item_12616	helm	Coral Leather Helmet	12616	meshy	
+x12617	xeen_item_12617	boots	Coral Leather Boots	12617	meshy	
+x12618	xeen_item_12618	armor	Crystalwoven Leather Armor	12618	relief	relief
+x12619	xeen_item_12619	helm	Crystalwoven Leather Cap	12619	meshy	
+x12620	xeen_item_12620	boots	Crystalwoven Leather Boots	12620	meshy	
+x12621	xeen_item_12621	armor	Sandstrider Chainmail	12621	relief	relief
+x12622	xeen_item_12622	helm	Sandstrider Helmet	12622	meshy	
+x12623	xeen_item_12623	boots	Sandstrider Boots	12623	meshy	
+x12624	xeen_item_12624	armor	Pearlscale Leather Armor	12624	relief	relief
+x12625	xeen_item_12625	helm	Pearlscale Leather Hat	12625	meshy	
+x12626	xeen_item_12626	boots	Pearlscale Leather Boots	12626	meshy	
+x12627	xeen_item_12627	armor	Frostbound Chainmail	12627	relief	relief
+x12628	xeen_item_12628	helm	Frostbound Helmet	12628	meshy	
+x12629	xeen_item_12629	boots	Frostbound Boots	12629	meshy	

@@ -5,7 +5,9 @@ applied last). Copied from level_generation/props/items_mm9_claude/scripts/desig
 Family defaults: the material classes Codex may paint in the mask (material_masks.py) and the interior material of
 surfaces no view sees. Every design is built in Blender (`geometry: procedural`, scripts/build_xeen.py writes
 work/procedural/<design>.glb), except route meshy (lane S's statuettes and dolls: `geometry: meshy_st`, the Meshy Smart
-Topology shape stood up by scripts/stand_meshy.py into the same file).
+Topology shape stood up by scripts/stand_meshy.py into the same file). The contributed armour ladder
+(classify.py, `source: armour_contrib`): helms and boots are route meshy with their family's mask classes and budget,
+body armour route relief (`geometry: relief`, scripts/build_relief.py; no paint or bake).
 Usage: python3 -I scripts/designs.py"""
 import json
 from pathlib import Path
@@ -13,12 +15,13 @@ from pathlib import Path
 import yaml
 
 HERE = Path(__file__).resolve().parents[1]
+REPO = HERE.parents[2]
 ICON_PROJECT = HERE.parents[1] / 'ui/xeen_item_icons'
 # family: (mask classes, unseen material, triangle budget, rest)
 FAMILIES = {
     'armor': (['metal', 'leather', 'cloth', 'gem'], 'leather', 3000, 'pca_front'),
-    'helm': (['metal', 'leather', 'cloth', 'gem', 'horn'], 'leather', 2400, None),
-    'boots': (['metal', 'leather', 'cloth', 'horn'], 'leather', 3000, None),
+    'helm': (['metal', 'leather', 'cloth', 'gem', 'horn'], 'leather', 3000, None),
+    'boots': (['metal', 'leather', 'cloth', 'horn'], 'leather', 3500, None),
     'gauntlets': (['metal', 'leather', 'cloth', 'gem'], 'leather', 2200, 'pca_front'),
     'shield': (['metal', 'leather', 'horn', 'gem'], 'horn', 1200, None),
     'ring': (['metal', 'gem'], 'metal', 800, None),
@@ -42,21 +45,28 @@ def main():
     overrides = (yaml.safe_load(overrides_path.read_text()) or {}) if overrides_path.exists() else {}
     designs = {}
     for key, entry in classification.items():
-        if entry['route'] not in ('blender', 'meshy'):
+        if entry['route'] not in ('blender', 'meshy', 'relief'):
             continue   # reuse (an engine model) and dropped designs are not built here
         meshy = entry['route'] == 'meshy'
-        classes, unseen, budget, _ = MESHY if meshy else FAMILIES.get(entry['family'], WEAPON)
+        armour = entry.get('source') == 'armour_contrib'
+        root = REPO if armour else ICON_PROJECT
+        classes, unseen, budget, _ = FAMILIES[entry['family']] if armour else MESHY if meshy else \
+            FAMILIES.get(entry['family'], WEAPON)
         record = {
             'title': entry['name'], 'family': entry['family'], 'route': entry['route'], 'items': entry['items'],
-            'icon_path': str(ICON_PROJECT / entry['icon_file']), 'painting': str(ICON_PROJECT / entry['master']),
+            'icon_path': str(root / entry['icon_file']), 'painting': str(root / entry['master']),
             'icon': entry['icon'], 'builder': 'stand_meshy' if meshy else entry['builder'],
             'identity': entry['description'], 'materials': entry['description'],
             'material_classes': classes, 'unseen_material': unseen, 'normal': 1.0,
             'length': entry['length'],
         }
-        if meshy:
+        if entry['route'] == 'relief':
+            record['geometry'] = 'relief'
+        elif meshy:
             # Smart Topology at about 3,000 triangles; prep reduces only what is well over the budget.
             record.update({'geometry': 'meshy_st', 'tris': budget, 'smooth_angle': 40})
+            if armour:
+                record['settle'] = True   # stand_meshy.py: rests on its stable hull face, not Meshy's lowest point
         else:
             # Built to its own budget in build_xeen.py: prep must not reduce it.
             record['geometry'] = 'procedural'

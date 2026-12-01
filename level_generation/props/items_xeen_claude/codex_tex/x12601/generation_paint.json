@@ -1,0 +1,26 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game 3D-model paint and material-mask orthographic atlas\nPrimary request: Paint Image 1 in place, changing only the grey helmet pixels. Preserve Image 1's exact 1536x2048 3:4 atlas layout, cell positions, object sizes, viewpoints, silhouettes, outlines, gaps, openings, and transparency. Do not redraw, reshape, move, enlarge, crop, or redesign any object.\nInput images: Image 1 is the edit target and immutable geometry/layout guide (three columns by four 512x512 cells; rows 1-2 and rows 3-4 repeat FRONT, BACK, LEFT / RIGHT, TOP, empty). Image 2 is the approved material/detail design reference. Image 3 is the original game color reference; its magenta is background and must not appear.\nRows 1-2 — PAINT: replace grey surfaces only with unlit base color for a Wooden Helmet: rounded vertical honey-colored wooden planks, tan rope and rope knots, riveted dark brown leather rim band and straps, ragged cream canvas side hangings, dark brown leather inner lining. Follow Image 2's material assignments, wood facets/grain, leather detail, rope construction, engravings and inner swirls, adapted exactly to every supplied orthographic view. Colors should follow Images 2 and 3. No directional lighting, cast shadows, ambient occlusion, hot highlights, reflections, glow, aura, or added outline.\nRows 3-4 — MATERIAL MASK: retain the exact same five lower silhouettes and fill every silhouette pixel with hard-edged FLAT pure material colors only: #00FF00 for every leather surface and hide; #0000FF for every cloth/canvas surface and every rope/cord; #FFFF00 for every wood surface; #FF0000 only for any visible metal rivet or metal fitting; #000000 only for gemstone/crystal/glass/enamel/liquid-through-glass. No shading, texture, gradients, outlines, antialiased color blends, or any other colors inside the lower silhouettes. Assign every lower-silhouette pixel exactly one category.\nTransparency: genuinely transparent outside the supplied silhouettes and through every existing gap/opening. Column 3 of row 2 and column 3 of row 4 remain completely empty and transparent.\nConstraints: exact registration to Image 1 is the highest priority. Paint only existing nontransparent grey object pixels. Preserve all transparent pixels. No ground, text, labels, borders, shadows, or extra objects.",
+  "correction_prompt": "Use case: precise-object-edit\nAsset type: corrected game 3D-model paint and material-mask orthographic atlas\nPrimary request: Correct Image 1 only where needed in rows 3-4, the lower material-mask half. Keep the entire upper painted half pixel-positioned and visually unchanged. Preserve the exact 3-column by 4-row atlas layout, object scale, locations, viewpoints, silhouettes, gaps, openings, and transparent background established by Image 2.\nInput images: Image 1 is the generated atlas to correct. Image 2 is the immutable original geometry/layout and silhouette guide. Image 3 is the approved material reference.\nCorrection: remove every fuzzy spray, fringe, scribble, halo, stray pixel, internal sketch line, texture, shaded edge, gradient, and blended color from the lower material masks. Each lower object must be a clean hard-edged silhouette matching Image 2 exactly. Every pixel inside each lower silhouette must be exactly one flat pure category color: #FFFF00 wood; #00FF00 leather/hide; #0000FF cloth/canvas and rope/cord; #FF0000 visible metal rivets/fittings; #000000 gemstone/crystal/glass/enamel/liquid-through-glass only. Use no other colors in rows 3-4. Keep all original gaps and openings transparent, and everything outside the lower silhouettes genuinely transparent. Keep column 3 of row 4 empty and transparent.\nCritical invariants: do not modify, redraw, move, resize, relight, or restyle rows 1-2. Do not change atlas registration. No outlines or antialias blends in the mask. No text, ground, borders, shadows, or extra objects.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "c427b9ea57426865d6b74777927bf23f209c433a23caba23b5731e3adde19de1"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "684aeaf8ca129561bfe82420eb86e5cbe5f76c9e993cb4aa61d8a9647297ec2c"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "8be41a5936030e7801184c627804891f09a14e8701b7c83febed20d79f8e732a"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a230fa-f053-7f90-a16b-8d2df9132788/exec-32b1bbbc-79e2-4927-b011-ba270d25b465.png",
+  "output": "paint_mask_raw_v1.png",
+  "output_sha256": "3d191f4943e504aee7b1dad6c9302d3ae79525654fa254275d93fff463da8881",
+  "postprocess": "Lower-half RGB snapped without dithering to the five required material colors; alpha restored from paint_mask_guide.png resized to output dimensions.",
+  "size": [
+    1086,
+    1448
+  ]
+}

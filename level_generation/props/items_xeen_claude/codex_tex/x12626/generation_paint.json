@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected game-model paint and material-mask orthographic view atlas\nPrimary request: Correct Image 1 to comply exactly with the silhouette/layout guide in Image 2. Image 1 is the current painted atlas. Image 2 is the immutable 1536x2048 guide. Images 3 and 4 remain only design and color references.\n\nOne targeted correction is essential: remove ALL colored spill, speckles, halos, fuzz, and paint outside the exact gray silhouettes of Image 2, especially the green contamination surrounding the lower-half material-mask views. Outside Image 2's silhouettes, alpha must be exactly zero. Restore every internal gap/opening from Image 2 to full transparency. Do not change object positions, scale, outlines, pose, view order, or empty cells.\n\nKeep the upper-half painted boots as close to Image 1 as possible, but clip them exactly to the upper guide silhouettes. They are unlit base color: brown weathered leather, pearl-white subtly iridescent scale plates, muted deep-red ribbons, cream shell charms and pearl beads, dark soles, warm brass/bronze fittings. No directional lighting, cast shadows, ambient occlusion, hot highlights, reflections, glow, ground, outlines, or text.\n\nRebuild the lower-half masks strictly within the repeated guide silhouettes. Each interior pixel must be one—and only one—of these exact flat colors, with no shading, texture, gradients, outlines, semi-transparent interior paint, or color noise:\n#FF0000 red = all metal fittings, eyelets, buckles, edging.\n#00FF00 green = all leather/hide/suede, dark soles, and pearl-scale plates as leather construction.\n#0000FF blue = cloth, cords, ribbons.\n#FFFF00 yellow = shell charms, pearl beads, and other matte non-metal solids.\nHard material boundaries only. Anti-alias only by alpha at the silhouette edge if unavoidable; never introduce intermediate RGB colors inside.\n\nCanvas/layout constraints: one transparent 3:4 PNG, preferably exactly 1536x2048. Same three columns by four rows as Image 2. Column 3 of row 2 and column 3 of row 4 remain completely empty and transparent. No additions, redesign, cropping, movement, or resizing.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "5c5d5e7a90af34d19e3a92901bed45e899e85b944645819aa85e4d7be4461373"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "9897c352343ff76d14257736c6f4402ac41a40dac98caf4b6beb70d7f2b95d76"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "fd88d74d75c70d89c2de9a85da4d51012b5f6df497ba9ae77c0c3b3a356f103a"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a23105-ac08-76a2-a1e2-0ec794a2f109/exec-4b223941-e1b4-443f-bb30-4b31b5c853ba.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12626/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

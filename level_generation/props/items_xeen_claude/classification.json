@@ -916,5 +916,485 @@
   "master": "items/xeen_item_12400/paint_a.png",
   "icon_file": "items/xeen_item_12400/icon_a_x2.png",
   "description": "Eerie's Guide to Cloudside: a small closed travel guidebook bound in green cloth, a gold-tooled map of a flat world with a cliff edge on its cover"
+ },
+ "x12600": {
+  "icon": "xeen_item_12600",
+  "name": "Wooden Armor",
+  "family": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12600
+  ],
+  "length": 120.5,
+  "source": "armour_contrib",
+  "set": 1,
+  "master": "assets_source/worlds/xeen/armour_contrib/01_wooden/item700 - high res.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12600.png",
+  "description": "Wooden Armor: a sleeveless cuirass of vertical honey-coloured wooden planks with knots and grain, bound with thick tan rope knots, a high brown leather collar, a brown leather belt with an iron buckle, ragged cream canvas fringe at the shoulders and hem"
+ },
+ "x12601": {
+  "icon": "xeen_item_12601",
+  "name": "Wooden Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12601
+  ],
+  "length": 57.1,
+  "source": "armour_contrib",
+  "set": 1,
+  "master": "assets_source/worlds/xeen/armour_contrib/01_wooden/item701 - high res.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12601.png",
+  "description": "Wooden Helmet: a rounded helmet of vertical honey-coloured wooden planks tied with tan rope knots, a riveted brown leather band round the rim, a face opening, ragged cream canvas hanging at the sides, dark brown leather lining inside"
+ },
+ "x12602": {
+  "icon": "xeen_item_12602",
+  "name": "Wooden Boots",
+  "family": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12602
+  ],
+  "length": 61.2,
+  "source": "armour_contrib",
+  "set": 1,
+  "master": "assets_source/worlds/xeen/armour_contrib/01_wooden/item702 - high res.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12602.png",
+  "description": "Wooden Boots: a pair of boots: red-brown suede leather feet and cuffs, the shins clad in vertical honey-coloured wooden planks tied with tan rope, ragged cream canvas tufts, dark soles"
+ },
+ "x12603": {
+  "icon": "xeen_item_12603",
+  "name": "Sheet Metal Chainmail",
+  "family": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12603
+  ],
+  "length": 120.5,
+  "source": "armour_contrib",
+  "set": 2,
+  "master": "assets_source/worlds/xeen/armour_contrib/02_sheet_metal/item703 - high res.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12603.png",
+  "description": "Sheet Metal Chainmail: a short-sleeved coat of battered, dented rusty-brown sheet-metal plates riveted over grey iron chain mail, a brown leather belt with an iron buckle"
+ },
+ "x12604": {
+  "icon": "xeen_item_12604",
+  "name": "Sheet Metal Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12604
+  ],
+  "length": 48.1,
+  "source": "armour_contrib",
+  "set": 2,
+  "master": "assets_source/worlds/xeen/armour_contrib/02_sheet_metal/item705.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12604.png",
+  "description": "Sheet Metal Helmet: a helmet of overlapping dented rusty-brown sheet-metal plates with rivets and a stitched leather seam, a T-shaped face opening, a grey iron chain-mail curtain round the neck"
+ },
+ "x12605": {
+  "icon": "xeen_item_12605",
+  "name": "Sheet Metal Boots",
+  "family": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12605
+  ],
+  "length": 56.2,
+  "source": "armour_contrib",
+  "set": 2,
+  "master": "assets_source/worlds/xeen/armour_contrib/02_sheet_metal/item706.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12605.png",
+  "description": "Sheet Metal Boots: a pair of brown leather boots reinforced with rusty riveted sheet-metal plates on the toes and shins, grey chain-mail panels, leather straps with iron buckles, dark soles"
+ },
+ "x12606": {
+  "icon": "xeen_item_12606",
+  "name": "Bronze Chainmail",
+  "family": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12606
+  ],
+  "length": 120.5,
+  "source": "armour_contrib",
+  "set": 3,
+  "master": "assets_source/worlds/xeen/armour_contrib/03_bronze/item707.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12606.png",
+  "description": "Bronze Chainmail: a sleeveless cuirass of rows of overlapping riveted bronze plates, brown leather side straps with bronze buckles, a grey iron chain-mail collar and hem"
+ },
+ "x12607": {
+  "icon": "xeen_item_12607",
+  "name": "Bronze Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12607
+  ],
+  "length": 53.6,
+  "source": "armour_contrib",
+  "set": 3,
+  "master": "assets_source/worlds/xeen/armour_contrib/03_bronze/item708.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12607.png",
+  "description": "Bronze Helmet: a rounded bronze dome helmet with riveted bronze bands, a bronze brim, long bronze cheek and neck plates, dark leather lining inside"
+ },
+ "x12608": {
+  "icon": "xeen_item_12608",
+  "name": "Bronze Boots",
+  "family": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12608
+  ],
+  "length": 63.5,
+  "source": "armour_contrib",
+  "set": 3,
+  "master": "assets_source/worlds/xeen/armour_contrib/03_bronze/item709.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12608.png",
+  "description": "Bronze Boots: a pair of leather boots covered in horizontal riveted bronze bands, bronze toe caps, thick dark studded soles"
+ },
+ "x12609": {
+  "icon": "xeen_item_12609",
+  "name": "Wanderer's Leather Vest",
+  "family": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12609
+  ],
+  "length": 120.5,
+  "source": "armour_contrib",
+  "set": 4,
+  "master": "assets_source/worlds/xeen/armour_contrib/04_wanderers/item710.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12609.png",
+  "description": "Wanderer's Leather Vest: a sleeveless vest of overlapping ragged reddish-brown weathered leather scales and patches, stitched seams, front lacing with cream bone toggles"
+ },
+ "x12610": {
+  "icon": "xeen_item_12610",
+  "name": "Wanderer's Leather Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12610
+  ],
+  "length": 53.6,
+  "source": "armour_contrib",
+  "set": 4,
+  "master": "assets_source/worlds/xeen/armour_contrib/04_wanderers/item711.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12610.png",
+  "description": "Wanderer's Leather Helmet: a brown leather hood-helmet with a pointed tip and a short brim, stitched leather patches, a cream bone toggle ornament, ragged leather flaps over the neck"
+ },
+ "x12611": {
+  "icon": "xeen_item_12611",
+  "name": "Wanderer's Leather Boots",
+  "family": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12611
+  ],
+  "length": 59.0,
+  "source": "armour_contrib",
+  "set": 4,
+  "master": "assets_source/worlds/xeen/armour_contrib/04_wanderers/item712.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12611.png",
+  "description": "Wanderer's Leather Boots: a pair of tall patched brown leather boots with braided cords, ragged leather fringe flaps, stitched patches, bone beads, dark soles"
+ },
+ "x12612": {
+  "icon": "xeen_item_12612",
+  "name": "Glass Leather Armor",
+  "family": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12612
+  ],
+  "length": 120.5,
+  "source": "armour_contrib",
+  "set": 5,
+  "master": "assets_source/worlds/xeen/armour_contrib/05_glass_leather/item713.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12612.png",
+  "description": "Glass Leather Armor: a sleeveless olive-green leather vest covered in iridescent teal and green glass-shard plates, criss-cross brown cord lacing, a leather belt with a buckle"
+ },
+ "x12613": {
+  "icon": "xeen_item_12613",
+  "name": "Glass Leather Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12613
+  ],
+  "length": 63.9,
+  "source": "armour_contrib",
+  "set": 5,
+  "master": "assets_source/worlds/xeen/armour_contrib/05_glass_leather/item714.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12613.png",
+  "description": "Glass Leather Helmet: a conical wide hood of olive-green leather covered with iridescent teal-green glass shards bound by brown cords, small hanging crystal chimes at the rim, ragged green hood flaps"
+ },
+ "x12614": {
+  "icon": "xeen_item_12614",
+  "name": "Glass Leather Boots",
+  "family": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12614
+  ],
+  "length": 53.6,
+  "source": "armour_contrib",
+  "set": 5,
+  "master": "assets_source/worlds/xeen/armour_contrib/05_glass_leather/item715.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12614.png",
+  "description": "Glass Leather Boots: a pair of tall olive-green leather boots with iridescent teal-green glass shard plates, cord lacing and small crystal charms, dark soles"
+ },
+ "x12615": {
+  "icon": "xeen_item_12615",
+  "name": "Coral Leather Armor",
+  "family": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12615
+  ],
+  "length": 120.5,
+  "source": "armour_contrib",
+  "set": 6,
+  "master": "assets_source/worlds/xeen/armour_contrib/06_coral/item716.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12615.png",
+  "description": "Coral Leather Armor: a short-sleeved tunic of red-orange coral-textured leather with overlapping coral plates, a red coral branch at the shoulder, small shells, an iridescent pearl, a rope belt"
+ },
+ "x12616": {
+  "icon": "xeen_item_12616",
+  "name": "Coral Leather Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12616
+  ],
+  "length": 51.3,
+  "source": "armour_contrib",
+  "set": 6,
+  "master": "assets_source/worlds/xeen/armour_contrib/06_coral/item717.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12616.png",
+  "description": "Coral Leather Helmet: a red coral-textured leather helm with a face opening, a pearl jewel on the brow, a red coral branch, shells and green seaweed on top, pitted coral cheek plates"
+ },
+ "x12617": {
+  "icon": "xeen_item_12617",
+  "name": "Coral Leather Boots",
+  "family": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12617
+  ],
+  "length": 58.5,
+  "source": "armour_contrib",
+  "set": 6,
+  "master": "assets_source/worlds/xeen/armour_contrib/06_coral/item718.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12617.png",
+  "description": "Coral Leather Boots: a pair of red coral-textured leather boots with criss-cross rope bindings, coral branches, shells, a hanging pearl charm, a seaweed tuft at one cuff"
+ },
+ "x12618": {
+  "icon": "xeen_item_12618",
+  "name": "Crystalwoven Leather Armor",
+  "family": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12618
+  ],
+  "length": 120.5,
+  "source": "armour_contrib",
+  "set": 7,
+  "master": "assets_source/worlds/xeen/armour_contrib/07_crystalwoven/item719.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12618.png",
+  "description": "Crystalwoven Leather Armor: a short-sleeved purple leather tunic covered with jagged lilac-purple crystal shards, a brown leather belt"
+ },
+ "x12619": {
+  "icon": "xeen_item_12619",
+  "name": "Crystalwoven Leather Cap",
+  "family": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12619
+  ],
+  "length": 63.9,
+  "source": "armour_contrib",
+  "set": 7,
+  "master": "assets_source/worlds/xeen/armour_contrib/07_crystalwoven/item720.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12619.png",
+  "description": "Crystalwoven Leather Cap: a rounded purple leather cap like a turban, ragged lilac crystal shards, a wrapped purple leather band, a pink-purple crystal jewel on the front"
+ },
+ "x12620": {
+  "icon": "xeen_item_12620",
+  "name": "Crystalwoven Leather Boots",
+  "family": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12620
+  ],
+  "length": 50.9,
+  "source": "armour_contrib",
+  "set": 7,
+  "master": "assets_source/worlds/xeen/armour_contrib/07_crystalwoven/item721.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12620.png",
+  "description": "Crystalwoven Leather Boots: a pair of purple leather boots covered with jagged lilac crystal shards, criss-cross brown cord lacing, mauve leather feet, dark soles"
+ },
+ "x12621": {
+  "icon": "xeen_item_12621",
+  "name": "Sandstrider Chainmail",
+  "family": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12621
+  ],
+  "length": 120.5,
+  "source": "armour_contrib",
+  "set": 8,
+  "master": "assets_source/worlds/xeen/armour_contrib/08_sandstrider/item722.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12621.png",
+  "description": "Sandstrider Chainmail: a short-sleeved iron chain-mail shirt with brown leather shoulder plates, a sun-bleached sand-yellow cloth scarf with a faded red sun pattern draped over one shoulder, a gold sun pendant, a brown leather belt"
+ },
+ "x12622": {
+  "icon": "xeen_item_12622",
+  "name": "Sandstrider Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12622
+  ],
+  "length": 53.6,
+  "source": "armour_contrib",
+  "set": 8,
+  "master": "assets_source/worlds/xeen/armour_contrib/08_sandstrider/item723.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12622.png",
+  "description": "Sandstrider Helmet: an iron helmet with a nasal guard and a grey chain-mail face veil, under a sand-yellow cloth hood with a red sun symbol and a ragged cloth mantle round the shoulders"
+ },
+ "x12623": {
+  "icon": "xeen_item_12623",
+  "name": "Sandstrider Boots",
+  "family": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12623
+  ],
+  "length": 59.0,
+  "source": "armour_contrib",
+  "set": 8,
+  "master": "assets_source/worlds/xeen/armour_contrib/08_sandstrider/item724.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12623.png",
+  "description": "Sandstrider Boots: a pair of thick brown leather boots with iron toe caps, wrapped sand-yellow cloth with red stripes and tassels, a small gold sun charm, dark soles"
+ },
+ "x12624": {
+  "icon": "xeen_item_12624",
+  "name": "Pearlscale Leather Armor",
+  "family": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12624
+  ],
+  "length": 120.5,
+  "source": "armour_contrib",
+  "set": 9,
+  "master": "assets_source/worlds/xeen/armour_contrib/09_pearlscale/item725.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12624.png",
+  "description": "Pearlscale Leather Armor: a short-sleeved brown leather tunic with layers of overlapping pearl-white iridescent scales, front lacing, a brown leather belt, pearl beads"
+ },
+ "x12625": {
+  "icon": "xeen_item_12625",
+  "name": "Pearlscale Leather Hat",
+  "family": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12625
+  ],
+  "length": 64.8,
+  "source": "armour_contrib",
+  "set": 9,
+  "master": "assets_source/worlds/xeen/armour_contrib/09_pearlscale/item726.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12625.png",
+  "description": "Pearlscale Leather Hat: a brown leather tricorn hat, pearl-white iridescent scales on the brim, small shells, a ragged red ribbon hanging at the back"
+ },
+ "x12626": {
+  "icon": "xeen_item_12626",
+  "name": "Pearlscale Leather Boots",
+  "family": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12626
+  ],
+  "length": 60.3,
+  "source": "armour_contrib",
+  "set": 9,
+  "master": "assets_source/worlds/xeen/armour_contrib/09_pearlscale/item727.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12626.png",
+  "description": "Pearlscale Leather Boots: a pair of brown leather lace-up boots with pearl-white scale plates on the shins, red ribbon ties, small shell charms, dark soles"
+ },
+ "x12627": {
+  "icon": "xeen_item_12627",
+  "name": "Frostbound Chainmail",
+  "family": "armor",
+  "route": "relief",
+  "builder": "relief",
+  "items": [
+   12627
+  ],
+  "length": 120.5,
+  "source": "armour_contrib",
+  "set": 10,
+  "master": "assets_source/worlds/xeen/armour_contrib/10_frostbound/item725.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12627.png",
+  "description": "Frostbound Chainmail: a short-sleeved iron chain-mail coat with deep-blue lapis-lazuli plates edged in gold at the shoulders and skirt, a thick white-grey fur collar and trim, brown leather straps, a blue gem brooch"
+ },
+ "x12628": {
+  "icon": "xeen_item_12628",
+  "name": "Frostbound Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12628
+  ],
+  "length": 48.6,
+  "source": "armour_contrib",
+  "set": 10,
+  "master": "assets_source/worlds/xeen/armour_contrib/10_frostbound/item726.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12628.png",
+  "description": "Frostbound Helmet: a thick white-grey fur hat with a lapis-blue and gold brow band, a grey chain-mail veil and leather ear flaps with tassels"
+ },
+ "x12629": {
+  "icon": "xeen_item_12629",
+  "name": "Frostbound Boots",
+  "family": "boots",
+  "route": "meshy",
+  "builder": "",
+  "items": [
+   12629
+  ],
+  "length": 57.1,
+  "source": "armour_contrib",
+  "set": 10,
+  "master": "assets_source/worlds/xeen/armour_contrib/10_frostbound/item727.png",
+  "icon_file": "assets_dev/worlds/xeen/icons_x2/xeen_item_12629.png",
+  "description": "Frostbound Boots: a pair of boots with deep-blue gold-edged lapis plates on the shins and feet, grey chain mail, thick white-grey fur cuffs, brown leather straps, dark soles"
  }
 }

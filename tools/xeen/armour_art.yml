@@ -1,0 +1,51 @@
+# The contributed Xeen armour ladder's art (DECISIONS U-20): which original file is which item's inventory icon and
+# paper-doll layers. tools/xeen/armour_art.py turns these into worlds/xeen/icons_x2/xeen_item_<id>*.png and the doll
+# offsets in worlds/xeen/source/item_dolls.yml; tools/xeen/gen_items.py reads both through source/items.yml `armour`.
+#
+# Originals, unchanged as delivered: assets_source/worlds/xeen/armour_contrib/<folder>/. Doll layers are full 350x756
+# canvases (2x the 175x378 doll panel) named <doll><suffix>.png: armour v1-v5 with the no-weapon pose v1a-v5a (a set
+# that has no `a` file wears its v file in both poses), helm and boots v1, v2, v4, v5 (doll type 2, the minotaur,
+# wears neither). Ids: set n's armour 12600 + 3 (n - 1), its helm + 1, its boots + 2.
+schema: xeen.armourArt.v1
+source_root: assets_source/worlds/xeen/armour_contrib
+sets:
+  - {n: 1, folder: 01_wooden,
+     armor: {icon: "item700 - high res.png", doll: xeenwooden},
+     helm: {icon: "item701 - high res.png", doll: xeenwoodenhelm},
+     boots: {icon: "item702 - high res.png", doll: xeenwoodenboots}}
+  - {n: 2, folder: 02_sheet_metal,
+     armor: {icon: "item703 - high res.png", doll: xeensheetmetalmail},
+     helm: {icon: item705.png, doll: xeensheetmetalhelmet},
+     boots: {icon: item706.png, doll: xeensheetmetalboots}}
+  - {n: 3, folder: 03_bronze,
+     armor: {icon: item707.png, doll: xeenbronzechainmail},
+     helm: {icon: item708.png, doll: xeenbronzehelmet},
+     boots: {icon: item709.png, doll: xeenbronzeboots}}
+  - {n: 4, folder: 04_wanderers,
+     armor: {icon: item710.png, doll: xeenwanderervest},
+     helm: {icon: item711.png, doll: xeenwandererhelmet},
+     boots: {icon: item712.png, doll: xeenwandererboots}}
+  - {n: 5, folder: 05_glass_leather,
+     armor: {icon: item713.png, doll: xeenleatherglass},
+     helm: {icon: item714.png, doll: xeenleatherhelmet},
+     boots: {icon: item715.png, doll: xeenleatherboots}}
+  - {n: 6, folder: 06_coral,
+     armor: {icon: item716.png, doll: xeencoralleather},
+     helm: {icon: item717.png, doll: xeencoralhelmet},
+     boots: {icon: item718.png, doll: xeencoralboots}}
+  - {n: 7, folder: 07_crystalwoven,
+     armor: {icon: item719.png, doll: xeencrystalwovenarmor},
+     helm: {icon: item720.png, doll: xeencrystalwovencap},
+     boots: {icon: item721.png, doll: xeencrystalwovenboots}}
+  - {n: 8, folder: 08_sandstrider,
+     armor: {icon: item722.png, doll: xeendeserterarmor},
+     helm: {icon: item723.png, doll: xeendeserterhelmet},
+     boots: {icon: item724.png, doll: xeendeserterboots}}
+  - {n: 9, folder: 09_pearlscale,
+     armor: {icon: item725.png, doll: xeenpearlarmor},
+     helm: {icon: item726.png, doll: xeenpearlhat},
+     boots: {icon: item727.png, doll: xeenpearlboots}}
+  - {n: 10, folder: 10_frostbound,
+     armor: {icon: item725.png, doll: itemlapisarmor},
+     helm: {icon: item726.png, doll: itemlapiscap},
+     boots: {icon: item727.png, doll: itemlapisboots}}

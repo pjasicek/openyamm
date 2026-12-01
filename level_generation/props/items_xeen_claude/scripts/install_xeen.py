@@ -4,7 +4,8 @@ Per design: the winding check (0 inverted closed parts), then tools/install_mode
 assets_source/worlds/xeen/world_items/models/item_xeen_<suffix>.glb, cooked runtime copy in assets_dev) and its line in
 ledger.json. Then assets_dev/worlds/xeen/world_items/items.yml is rewritten from the ledger plus the reuse designs of
 classification.json (an installed engine model, its engine binding's length): one binding per xeen_item_* icon, and
-tools/item_model_shapes.py fills the bounds. Route meshy designs (lane S's statuettes and dolls) install the same way.
+tools/item_model_shapes.py fills the bounds. Route meshy designs (lane S's statuettes and dolls, the armour ladder's
+helms and boots) install the same way; route relief (the armour ladder's body armour) from work/relief/ (build_relief.py).
 Usage: python3 scripts/install_xeen.py <design> [...]    (without -I: the installer and cook import sibling modules)
        python3 scripts/install_xeen.py --bindings        (rewrite the bindings from the ledger only)"""
 import hashlib
@@ -37,8 +38,22 @@ def sha256(path):
         return hashlib.sha256(stream.read()).hexdigest()
 
 
+def write_new(path, text):
+    """A new file renamed over the old one: assets_dev and this project's files are hard-linked into output
+    snapshots, which an in-place write would change too."""
+    temporary = path + '.tmp'
+    with open(temporary, 'w') as handle:
+        handle.write(text)
+    os.replace(temporary, path)
+
+
+def write_ledger(path, ledger):
+    write_new(path, json.dumps(ledger, indent=1, sort_keys=True) + '\n')
+
+
 def install(design, ledger):
-    export = os.path.join(HERE, 'work', 'codex_tex', f'{design}_export.glb')
+    folder = 'relief' if DESIGNS[design]['route'] == 'relief' else 'codex_tex'
+    export = os.path.join(HERE, 'work', folder, f'{design}_export.glb')
     check = subprocess.run([sys.executable, WINDING, export], capture_output=True, text=True)
     print(check.stdout.strip())
     if check.returncode != 0 or 'inverted closed parts: 0' not in check.stdout:
@@ -71,8 +86,7 @@ def write_bindings(ledger):
         title = CLASSIFICATION[design]['name']
         lines.append(f"  - {{icon: {entry['icon']}, model: {entry['model']}, length: {entry['length']}}}   # {title}\n")
     os.makedirs(os.path.dirname(BINDINGS), exist_ok=True)
-    with open(BINDINGS, 'w') as handle:
-        handle.write(HEADER + ''.join(lines))
+    write_new(BINDINGS, HEADER + ''.join(lines))
     subprocess.run([sys.executable, os.path.join(REPO, 'tools', 'item_model_shapes.py'), '--bindings', BINDINGS],
                    check=True, cwd=REPO)
     print(len(lines), 'bindings in', os.path.relpath(BINDINGS, REPO))
@@ -84,13 +98,9 @@ def main():
     designs = [] if sys.argv[1:] == ['--bindings'] else sys.argv[1:]
     for design in designs:
         install(design, ledger)
-        with open(ledger_path, 'w') as handle:
-            json.dump(ledger, handle, indent=1, sort_keys=True)
-            handle.write('\n')
+        write_ledger(ledger_path, ledger)
     write_bindings(ledger)
-    with open(ledger_path, 'w') as handle:
-        json.dump(ledger, handle, indent=1, sort_keys=True)
-        handle.write('\n')
+    write_ledger(ledger_path, ledger)
 
 
 if __name__ == '__main__':

@@ -5,3 +5,33 @@ bases:
   12541: [5.375, 0, 0, 25, 30, 1.1]  # Emerald Leather; tier 5, Leather
   12542: [5.375, 3, 1, 0, 0, 1.1]  # Sapphire Staff; tier 5, Staff 2H
   12543: [6, 0, 0, 59, 60, 1.15]  # Diamond Plate; tier 6, Plate
+  12600: [1, 0, 0, 9, 30]  # Wooden Armor; MAW base of 868 Crude Leather Armor
+  12601: [1, 0, 0, 1, 13]  # Wooden Helmet; MAW base of 891 Horned Helm
+  12602: [1, 0, 0, 1, 13]  # Wooden Boots; MAW base of 1717 Old Leather Boots
+  12603: [1, 0, 0, 12, 48]  # Sheet Metal Chainmail; MAW base of 89 Rusty Mail Vest
+  12604: [1, 0, 0, 1, 13]  # Sheet Metal Helmet; MAW base of 891 Horned Helm
+  12605: [1, 0, 0, 1, 13]  # Sheet Metal Boots; MAW base of 1717 Old Leather Boots
+  12606: [1, 0, 0, 12, 46]  # Bronze Chainmail; MAW base of 873 Disheveled Chain Mail
+  12607: [1, 0, 0, 2, 15]  # Bronze Helmet; MAW base of 1691 Wooden Helm
+  12608: [1, 0, 0, 2, 15]  # Bronze Boots; MAW base of 917 Leather Boots
+  12609: [2.25, 0, 0, 10, 28]  # Wanderer's Leather Vest; MAW base of 1669 Reinforced Leather
+  12610: [1, 0, 0, 3, 14]  # Wanderer's Leather Helmet; MAW base of 109 Helm
+  12611: [1, 0, 0, 3, 14]  # Wanderer's Leather Boots; MAW base of 132 Walking Boots
+  12612: [2.25, 0, 0, 10, 28]  # Glass Leather Armor; MAW base of 1669 Reinforced Leather
+  12613: [1, 0, 0, 3, 14]  # Glass Leather Helmet; MAW base of 109 Helm
+  12614: [1, 0, 0, 3, 14]  # Glass Leather Boots; MAW base of 132 Walking Boots
+  12615: [3.5, 0, 0, 13, 28]  # Coral Leather Armor; MAW base of 1670 Enchanted Leather
+  12616: [2.25, 0, 0, 4, 13]  # Coral Leather Helmet; MAW base of 892 Conscript's Helm
+  12617: [2.25, 0, 0, 4, 14]  # Coral Leather Boots; MAW base of 133 Hardened Leather Boots
+  12618: [3.5, 0, 0, 13, 28]  # Crystalwoven Leather Armor; MAW base of 1670 Enchanted Leather
+  12619: [2.25, 0, 0, 4, 13]  # Crystalwoven Leather Cap; MAW base of 892 Conscript's Helm
+  12620: [2.25, 0, 0, 4, 14]  # Crystalwoven Leather Boots; MAW base of 133 Hardened Leather Boots
+  12621: [2.25, 0, 0, 18, 46]  # Sandstrider Chainmail; MAW base of 874 Quality Steel Chain Mail
+  12622: [2.25, 0, 0, 4, 13]  # Sandstrider Helmet; MAW base of 892 Conscript's Helm
+  12623: [2.25, 0, 0, 4, 14]  # Sandstrider Boots; MAW base of 133 Hardened Leather Boots
+  12624: [4.75, 0, 0, 19, 28]  # Pearlscale Leather Armor; MAW base of 1671 Dragon Leather
+  12625: [2.25, 0, 0, 5, 15]  # Pearlscale Leather Hat; MAW base of 1692 Steel Helm
+  12626: [2.25, 0, 0, 5, 15]  # Pearlscale Leather Boots; MAW base of 918 Steel Plated Boots
+  12627: [3.5, 0, 0, 26, 44]  # Frostbound Chainmail; MAW base of 1675 Noble Chain Mail
+  12628: [2.25, 0, 0, 5, 15]  # Frostbound Helmet; MAW base of 1692 Steel Helm
+  12629: [2.25, 0, 0, 5, 15]  # Frostbound Boots; MAW base of 918 Steel Plated Boots

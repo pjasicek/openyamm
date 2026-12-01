@@ -1,0 +1,24 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game 3D-model paint and material-mask view atlas\nPrimary request: Correct ONLY the material-mask half (rows 3-4) of Image 1. Preserve rows 1-2 exactly as painted in Image 1. Use Image 2 as the exact locked geometry/layout/alpha guide for all twelve cells. Images 3-4 remain material/detail and color references.\nMandatory correction for rows 3-4: remove every stray pixel outside the five helmet silhouettes. Inside each helmet silhouette, replace all shading, texture, gradients, highlights, shadows, dark outlines, linework, antialias color blends, and intermediate colors with perfectly uniform FLAT exact palette fills. Metal surfaces and metal rivets are solid pure #FF0000. Leather lining/padding is solid pure #00FF00. No other material is visibly present, so do not use blue, black, or yellow. Boundaries between red metal and green leather are hard and clean. Every pixel of each silhouette is assigned exactly red or green; every pixel outside is transparent.\nGeometry invariants: same transparent 3:4 canvas, same 3-column by 4-row grid, exact object position, size, outline, orientation, gaps, and openings from Image 2. Never redraw, reshape, move, resize, crop, rotate, enlarge, simplify, or redesign. The empty cell at column 3 row 4 remains fully transparent. Preserve all transparent openings.\nRows 1-2 invariants: preserve Image 1's five bronze painted orthographic helmet views and its empty cell exactly, with no change.\nAvoid everywhere: backdrop, lighting additions, cast shadows, glow, halo, aura, ground, text, labels, borders, new objects, or pixels in empty cells.",
+  "inputs": [
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a230fd-8225-7d01-a2dc-78c8f0a303b7/exec-cc95db4a-5aba-461b-81f5-b753bd1bb140.png",
+      "sha256": "03bd7faeec868d4d355d9733c32eb41a8894f6257d54a8a8971629bb59da2993"
+    },
+    {
+      "path": "level_generation/props/items_xeen_claude/codex_tex/x12607/paint_mask_guide.png",
+      "sha256": "e64dbd5b1a709ea8aed960e8c7e7a9b597f0c5a999685cd7aa43253e836d9649"
+    },
+    {
+      "path": "level_generation/props/items_xeen_claude/codex_tex/x12607/design_reference.png",
+      "sha256": "fc58f2eaece5d5977a6cc0e8a8cec166ee84fc42ece9fd1f25f870782fe5f863"
+    },
+    {
+      "path": "level_generation/props/items_xeen_claude/codex_tex/x12607/icon_x8.png",
+      "sha256": "9d99d7711488a5dc7dacd077d38a0c33ce9e1e0fc007e451997ec9182f16b43d"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a230fd-8225-7d01-a2dc-78c8f0a303b7/exec-9cb5bd74-4ed2-4f48-be8d-2a8bdd56ced5.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12607/paint_mask_raw_v1.png",
+  "size": [1086, 1448]
+}

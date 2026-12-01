@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected 3D game-model paint and material-mask view atlas\nPrimary request: Correct Image 1 only. Image 2 is the immutable alpha, silhouette, geometry, and 3x4 layout authority. Remove every red, blue, green, yellow, orange, or other stray/speckled pixel outside Image 2's five object silhouettes in each half. The final alpha must match Image 2 exactly: fully transparent everywhere Image 2 is transparent, including all gaps, holes, cell margins, and the empty third cell of rows 2 and 4. Keep each object at Image 2's exact position, size, outline, and orientation.\nInput images: Image 1 is the failed first paint/mask pass to clean; Image 2 is the exact 1536x2048 guide and sole geometry/alpha authority; Image 3 is the approved material/detail reference; Image 4 is the palette reference, with magenta treated only as background.\nRows 1-2 PAINT: Keep the good wooden-boots painting from Image 1 inside the exact Image 2 silhouettes: red-brown suede leather feet and cuffs, vertical honey-colored wood planks, tan rope, ragged cream canvas, dark soles. Unlit base colors only.\nRows 3-4 MATERIAL MASK: Keep only flat pure #FF0000 metal, #00FF00 leather/suede/fur, #0000FF cloth/canvas/cord/rope, and #FFFF00 wood and matte non-metal solid. Every opaque interior pixel is exactly one of those four RGB values. No texture, shading, gradients, outlines, mixed colors, or antialiased color fringes in the material-mask half.\nConstraints: This is a cleanup correction, not a redesign. Preserve the 3:4 canvas and 3 columns by 4 rows. Do not redraw, enlarge, shrink, move, crop, rotate, or change any silhouette. Do not fill the transparent background. Do not add any marks beyond Image 2's alpha.\nAvoid: all off-silhouette speckles and color contamination; ground; backdrop; shadows; glow; labels; text; borders; extra objects; magenta.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "09252458fa37fc98b4aca9b1f173532bb5a6a399ca76b61a293e19595617a7e3"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "678e112b72715faa51a9267f723fcaed49e00007dbbdd5a354e14e48251a0a79"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "07b5b5f064eb9c8f43bb2a14fa44f0b572a8238508aa74c20dfc5c81ed8aab30"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a230fa-f04f-7b53-bbde-65e35c3be0b5/exec-ed888761-e31d-4176-96c0-335f7d6bc263.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12602/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

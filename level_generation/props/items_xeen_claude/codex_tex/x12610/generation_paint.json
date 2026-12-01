@@ -1,0 +1,24 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected game paint/material-mask atlas\nPrimary request: Correct the previous generated atlas. The previous output is the edit target for its painted upper five views, but it has a severe lower-half error: green material-mask paint spills across the transparent background. Remove ALL green or colored spill outside the exact five lower silhouettes. Image 2, paint_mask_guide.png, is the immutable geometry and alpha authority for every cell. The final alpha silhouette in all ten occupied cells must exactly equal the grey objects in Image 2, with each object in exactly the same position, size, outline, gaps, and openings. Preserve the upper five painted helmet views from Image 1 only within Image 2's upper silhouettes.\nInput images: Image 1 = previous generated atlas/edit target; Image 2 = original paint_mask_guide.png immutable silhouette/layout authority; Image 3 = approved design/material reference; Image 4 = original color reference, ignore magenta background.\nCanvas/layout: transparent 1536x2048 3:4, 3 columns by 4 rows of 512 cells. Occupied cells match the guide: row 1 three views; row 2 first two views and third cell empty; row 3 three mask views; row 4 first two mask views and third cell empty.\nUpper rows PAINT: keep the prior brown leather helmet painting contained strictly inside each exact guide silhouette. Unlit base colors only: medium brown main leather, darker ragged neck flaps, tan stitched patches, golden-brown stitching, cream bone toggle. No lighting, shadows, ambient occlusion, highlights, reflections, outlines, or background.\nLower rows MATERIAL MASK: fill only each exact guide silhouette with flat pure colors. Nearly all leather geometry = pure green #00FF00. Bone toggle ornament = pure yellow #FFFF00. Use pure red #FF0000 only for actually modeled metal, pure blue #0000FF only for visible cloth, and pure black #000000 only for gems/glass/enamel. Every silhouette pixel must be exactly one listed pure RGB color; no shading, texture, gradients, outlines, fringes, speckles, soft edges, or antialiased color blends inside.\nCritical correction: outside each guide silhouette alpha must be exactly zero and visually fully transparent. Preserve all guide holes/openings as transparent. There must be no broad green field, green haze, colored noise, red edge halo, glow, or any colored pixel outside a silhouette. Empty cells remain completely transparent.\nConstraints: exact guide silhouettes, exact positions, exact scale, no object redraw or redesign, no moved views, no missing views, no text, labels, watermark, ground, aura, or background.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "e53875f8a12eb96025e2e56b6fb009a7098be6022098ae6e9017a260ff3baa1b"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "17607a470db0b7feb431fd6cd02c269b5b72a5a70d98a7ba03bd5e74b2373abd"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "1ecb1a3c5b580067328e62f739751dc03cfd3e6944ad0639960bba9444af3964"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a23112-d69a-7491-b7ff-0f496f65949b/exec-f84fa5aa-489b-4d80-a234-5243fd213136.png",
+      "sha256": "9a11aa876da93114608add8ab213ce3a92959ea3d220696a231105e891935c15"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a23112-d69a-7491-b7ff-0f496f65949b/exec-3c739c66-e208-4d8a-b0ba-427ffb2804bb.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12610/paint_mask_raw_v2.png",
+  "size": [1086, 1448]
+}

@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected 3:4 game-item paint and material-mask orthographic atlas\nPrimary request: Correct Image 1 only. Image 1 has the intended boot painting and mask assignments, but severe red/green/blue speckling and color clouds leaked outside the objects. Remove every leaked pixel outside the exact model silhouettes defined by Image 2. Restore genuine full transparency outside those silhouettes and in every original opening and gap.\n\nInput roles:\n- Image 1: correction target, retain its painted Sandstrider Boots appearance and mask material assignments.\n- Image 2: immutable geometry, silhouette, placement, size, opening, gap, and atlas-layout authority. Match its five upper and five lower object outlines exactly pixel-for-pixel as closely as possible.\n- Image 3: approved material/detail reference.\n- Image 4: palette reference; ignore its magenta background.\n\nExact invariants:\n- Canvas remains 3:4, same three-column by four-row layout as Image 2.\n- Do not redraw, enlarge, shrink, move, rotate, crop, duplicate, omit, or redesign any boot view.\n- Rows 1-2 remain the unlit brown leather / dark iron / sand-yellow cloth with muted red stripes / gold charm painting already established, with no lighting, cast shadows, ambient occlusion, reflections, glow, or outlines.\n- Rows 3-4 retain only hard flat #FF0000 metal, #00FF00 leather, #0000FF cloth, and #FFFF00 matte-other if present, with no shading, texture, gradients, antialias color blends, dark outlines, or any other internal mask color.\n- Every lower silhouette pixel gets exactly one category, but every pixel outside the exact lower silhouettes is fully transparent.\n- Column 3 of row 2 and column 3 of row 4 are completely empty and transparent.\n- No text, labels, borders, ground, aura, sparkles, watermark, or stray pixels anywhere.\nThe correction is specifically an alpha-boundary cleanup against Image 2. Preserve the design while erasing all content beyond Image 2's exact silhouettes.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "bd083d3743f8a258dce3f9599c1cac443e2f17a08fc2d9bc15b224b0eda05f31"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "0c1def4fd86e62d0316aba011283e02828d1cc6c74a1c8567630157021dd5e14"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "ab72a63d8052c959813877b998dbe2d5d7c8d6a540c9d3f5df1d009716d27d6c"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a23104-8339-76a1-b7cb-e1c1b6d98140/exec-6f625d1d-c19a-4aa8-a7a6-ce8016face25.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12623/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

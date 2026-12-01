@@ -140,7 +140,11 @@ def main():
         print('all bounds current')
         return 0
     if written:
-        args.bindings.write_text(''.join(lines))
+        # A new file renamed over the old one: assets_dev files are hard-linked into output snapshots, which an
+        # in-place write would change too.
+        temporary = args.bindings.with_name(args.bindings.name + '.tmp')
+        temporary.write_text(''.join(lines))
+        temporary.replace(args.bindings)
     print(f'{written} bindings updated')
     return 0
 

@@ -1,0 +1,20 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected 3D game-model paint and material-mask orthographic atlas\nPrimary request: Correct Image 1, using Image 2 as the absolute geometry, silhouette, position, size, opening, and layout authority. Images 3 and 4 remain appearance references.\n\nKeep the painted five views in rows 1–2 from Image 1, but align their alpha edges and every gap/opening exactly to Image 2. Preserve their unlit rusty-brown sheet metal, brown leather seams/straps, and grey iron chain mail. No lighting, cast shadows, ambient occlusion, hot highlights, reflections, glow, halo, or background.\n\nREPLACE rows 3–4 completely with a strict flat material segmentation mask built from the repeated silhouettes in Image 2:\n- exact #FF0000 red: all metal, including helmet plates, rivets, and every chain-mail link/area\n- exact #00FF00 green: only leather seams, leather edging, leather straps, and leather stitching/cord\n- exact #0000FF blue only if genuine cloth exists\n- exact #000000 black only if genuine gemstone/glass/enamel exists\n- exact #FFFF00 yellow only if genuine matte non-metal solid exists\nThere is no shading, lighting, texture, detail pattern, contour line, outline, edge line, gradient, or internal antialias blend in the mask. Adjacent material regions meet directly as solid pure-color shapes. Each pixel inside each original silhouette is exactly one listed RGB color. Every pixel outside silhouettes and in all original holes/openings is alpha-transparent. Remove every stray red/green/black pixel outside the guide silhouettes. Do not depict chain-link holes in the mask: the entire chain-mail surface silhouette is solid pure red except guide-defined openings.\n\nImmutable layout: exact 3 columns × 4 rows on transparent 3:4 canvas. Five views in rows 1–2 and the same five views in rows 3–4. Row 2 column 3 and row 4 column 3 remain completely empty and transparent. Never redraw, shift, resize, enlarge, crop, rotate, or redesign any view. No text or watermark.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "132507cccb9e53713f09f685cf9586fb065184d90605ddf7a676e925a25b5c6d"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "875ed1146972ea9f088b1f567cf1c18e38229e06061ddc975cf910d108dd8db1"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "58988d600567457f197bc36abdcf04633bfdf77d1e910ca64907f0d841ae15b3"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a230fa-f053-7662-aa84-b34e24c713a4/exec-95a8cf3c-8ab6-401b-baed-3c9c6f6ea72d.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [1086, 1448]
+}

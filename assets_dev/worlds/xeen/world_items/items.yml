@@ -46,3 +46,33 @@ items:
   - {icon: xeen_item_12373, model: worlds/xeen/world_items/models/item_xeen_12373.glb, length: 28.8, bounds: [-14.4, -14.4, 0, 14.4, 14.4, 45]}   # Chime of Opening
   - {icon: xeen_item_12400, model: worlds/xeen/world_items/models/item_xeen_12400.glb, length: 52.2, bounds: [-21.5, -26.1, 0, 21.5, 26.1, 10.2]}   # Eerie's Guide to Cloudside
   - {icon: xeen_item_12523, model: worlds/xeen/world_items/models/item_xeen_12523.glb, length: 43.2, bounds: [-7, -21.6, 0, 7, 21.6, 2.1]}   # Barok's Pendant
+  - {icon: xeen_item_12600, model: worlds/xeen/world_items/models/item_xeen_12600.glb, length: 120.5, bounds: [-44.1, -60.2, 0, 44.1, 60.2, 10.7]}   # Wooden Armor
+  - {icon: xeen_item_12601, model: worlds/xeen/world_items/models/item_xeen_12601.glb, length: 57.1, bounds: [-28.6, -27.8, 0, 28.6, 27.8, 56.9]}   # Wooden Helmet
+  - {icon: xeen_item_12602, model: worlds/xeen/world_items/models/item_xeen_12602.glb, length: 61.2, bounds: [-30.6, -28.4, 0, 30.6, 28.4, 53.6]}   # Wooden Boots
+  - {icon: xeen_item_12603, model: worlds/xeen/world_items/models/item_xeen_12603.glb, length: 120.5, bounds: [-44.9, -60.2, 0, 44.9, 60.2, 10.9]}   # Sheet Metal Chainmail
+  - {icon: xeen_item_12604, model: worlds/xeen/world_items/models/item_xeen_12604.glb, length: 48.1, bounds: [-24.1, -23.4, 0, 24.1, 23.4, 56.5]}   # Sheet Metal Helmet
+  - {icon: xeen_item_12605, model: worlds/xeen/world_items/models/item_xeen_12605.glb, length: 56.2, bounds: [-28.1, -24.6, 0, 28.1, 24.6, 57.7]}   # Sheet Metal Boots
+  - {icon: xeen_item_12606, model: worlds/xeen/world_items/models/item_xeen_12606.glb, length: 120.5, bounds: [-44, -60.2, 0, 44, 60.2, 13.3]}   # Bronze Chainmail
+  - {icon: xeen_item_12607, model: worlds/xeen/world_items/models/item_xeen_12607.glb, length: 53.6, bounds: [-25.4, -26.8, 0, 25.4, 26.8, 56]}   # Bronze Helmet
+  - {icon: xeen_item_12608, model: worlds/xeen/world_items/models/item_xeen_12608.glb, length: 63.5, bounds: [-31.8, -28.4, 0, 31.8, 28.4, 58.5]}   # Bronze Boots
+  - {icon: xeen_item_12609, model: worlds/xeen/world_items/models/item_xeen_12609.glb, length: 120.5, bounds: [-44.7, -60.2, 0, 44.7, 60.2, 12.9]}   # Wanderer's Leather Vest
+  - {icon: xeen_item_12610, model: worlds/xeen/world_items/models/item_xeen_12610.glb, length: 53.6, bounds: [-21.3, -26.8, 0, 21.3, 26.8, 48.7]}   # Wanderer's Leather Helmet
+  - {icon: xeen_item_12611, model: worlds/xeen/world_items/models/item_xeen_12611.glb, length: 59.0, bounds: [-29.5, -25.5, 0, 29.5, 25.5, 59.8]}   # Wanderer's Leather Boots
+  - {icon: xeen_item_12612, model: worlds/xeen/world_items/models/item_xeen_12612.glb, length: 120.5, bounds: [-42.4, -60.2, 0, 42.4, 60.2, 12]}   # Glass Leather Armor
+  - {icon: xeen_item_12613, model: worlds/xeen/world_items/models/item_xeen_12613.glb, length: 63.9, bounds: [-31.9, -26.1, 0, 31.9, 26.1, 61.9]}   # Glass Leather Helmet
+  - {icon: xeen_item_12614, model: worlds/xeen/world_items/models/item_xeen_12614.glb, length: 53.6, bounds: [-26.8, -21.5, 0, 26.8, 21.5, 57.7]}   # Glass Leather Boots
+  - {icon: xeen_item_12615, model: worlds/xeen/world_items/models/item_xeen_12615.glb, length: 120.5, bounds: [-47.4, -60.2, 0, 47.4, 60.2, 12]}   # Coral Leather Armor
+  - {icon: xeen_item_12616, model: worlds/xeen/world_items/models/item_xeen_12616.glb, length: 51.3, bounds: [-25.6, -23, 0, 25.6, 23, 57.7]}   # Coral Leather Helmet
+  - {icon: xeen_item_12617, model: worlds/xeen/world_items/models/item_xeen_12617.glb, length: 58.5, bounds: [-29.2, -23.4, 0, 29.2, 23.4, 55.1]}   # Coral Leather Boots
+  - {icon: xeen_item_12618, model: worlds/xeen/world_items/models/item_xeen_12618.glb, length: 120.5, bounds: [-47.4, -60.2, 0, 47.4, 60.2, 10.5]}   # Crystalwoven Leather Armor
+  - {icon: xeen_item_12619, model: worlds/xeen/world_items/models/item_xeen_12619.glb, length: 63.9, bounds: [-30.5, -32, 0, 30.5, 32, 49.9]}   # Crystalwoven Leather Cap
+  - {icon: xeen_item_12620, model: worlds/xeen/world_items/models/item_xeen_12620.glb, length: 50.9, bounds: [-22.1, -25.4, 0, 22.1, 25.4, 58.3]}   # Crystalwoven Leather Boots
+  - {icon: xeen_item_12621, model: worlds/xeen/world_items/models/item_xeen_12621.glb, length: 120.5, bounds: [-57.9, -60.2, 0, 57.9, 60.2, 13.4]}   # Sandstrider Chainmail
+  - {icon: xeen_item_12622, model: worlds/xeen/world_items/models/item_xeen_12622.glb, length: 53.6, bounds: [-26.8, -24.7, 0, 26.8, 24.7, 58.7]}   # Sandstrider Helmet
+  - {icon: xeen_item_12623, model: worlds/xeen/world_items/models/item_xeen_12623.glb, length: 59.0, bounds: [-29.5, -26, 0, 29.5, 26, 59]}   # Sandstrider Boots
+  - {icon: xeen_item_12624, model: worlds/xeen/world_items/models/item_xeen_12624.glb, length: 120.5, bounds: [-44.1, -60.2, 0, 44.1, 60.2, 10.1]}   # Pearlscale Leather Armor
+  - {icon: xeen_item_12625, model: worlds/xeen/world_items/models/item_xeen_12625.glb, length: 64.8, bounds: [-32.4, -32.2, 0, 32.4, 32.2, 49.9]}   # Pearlscale Leather Hat
+  - {icon: xeen_item_12626, model: worlds/xeen/world_items/models/item_xeen_12626.glb, length: 60.3, bounds: [-30.2, -29.1, 0, 30.2, 29.1, 63]}   # Pearlscale Leather Boots
+  - {icon: xeen_item_12627, model: worlds/xeen/world_items/models/item_xeen_12627.glb, length: 120.5, bounds: [-46.2, -60.2, 0, 46.2, 60.2, 11.1]}   # Frostbound Chainmail
+  - {icon: xeen_item_12628, model: worlds/xeen/world_items/models/item_xeen_12628.glb, length: 48.6, bounds: [-22.7, -24.3, 0, 22.7, 24.3, 46.2]}   # Frostbound Helmet
+  - {icon: xeen_item_12629, model: worlds/xeen/world_items/models/item_xeen_12629.glb, length: 57.1, bounds: [-28.6, -22.2, 0, 28.6, 22.2, 59.1]}   # Frostbound Boots

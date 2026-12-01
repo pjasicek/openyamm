@@ -23,6 +23,7 @@ This tool
 
 import argparse
 import csv
+import os
 import re
 import statistics
 import sys
@@ -40,7 +41,8 @@ PROMOTIONS = MAW / "data/promotions.yml"
 QBITS = (110000, 119999)
 # MAW's four new class lines (Seraphim, Death Knight, Shaman, Elementalist: content/character_selection.yml).
 MAW_NEW_CLASSES = [53, 56, 59, 62]
-# Xeen's ordinary gear (U-1: no new equipment but the gem gear); artifacts and relics keep their table values.
+# Xeen's ordinary gear (U-1: no new equipment but the gem gear and the armour ladder, U-20, whose pieces take their
+# like-items' bases in item_bases_text); artifacts and relics keep their table values.
 # Each piece: its tier (source/items.yml `crafted.*.tier`, Xeen's normalized MM6-MM8 tier) and its strength, MM9's
 # figures for its strongest pieces: 1.10, 1.15 at the top tier (D-84 MX-6).
 GEM_GEAR = {12540: (4, 1.10), 12541: (5, 1.10), 12542: (5, 1.10), 12543: (6, 1.15)}
@@ -333,6 +335,20 @@ def item_bases_text(version):
             what = slot_name
         lines.append(f"  {item_id}: [{', '.join(f'{value:g}' for value in base)}]  # {item['Name']}; tier {tier}, "
                      f"{what}")
+    # The armour ladder (Xeen U-20): each piece has the slot, skill and AC of its `like` engine item, so it takes that
+    # item's MAW base as it is.
+    armour = yaml.safe_load((WORLD / "source/items.yml").read_text()).get("armour") or {}
+    for key, spec in sorted(armour.items(), key=lambda entry: entry[1]["id"]):
+        item_id, like = spec["id"], spec["like"]
+        if item_id not in items:
+            errors.append(f"armour {key} {item_id} is no Xeen item (run tools/xeen/build_world.py)")
+            continue
+        if like not in bases:
+            errors.append(f"armour {key} {item_id}: its like-item {like} has no MAW base")
+            continue
+        base = list(bases[like])
+        lines.append(f"  {item_id}: [{', '.join(f'{value:g}' for value in base)}]  # {spec['name']}; MAW base of "
+                     f"{like} {engine[like]['Name']}")
     return "\n".join(lines) + "\n", errors
 
 
@@ -467,7 +483,11 @@ def main():
             fail([f"{path.relative_to(ROOT)} is stale: run tools/maw/xeen_balance.py" for path in stale])
     else:
         for path in stale:
-            path.write_text(derived[path])
+            # A new file renamed over the old one: assets_dev files share their inode with hard-linked output roots.
+            temporary = path.with_name(f".{path.name}.tmp")
+            temporary.write_text(derived[path])
+            os.chmod(temporary, 0o664)
+            os.replace(temporary, path)
             print(f"wrote {path.relative_to(ROOT)}")
     if args.review:
         args.review.write_text(review_text(balance, world_maps, registry, monsters))

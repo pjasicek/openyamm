@@ -1028,5 +1028,796 @@
   "length": 52.2,
   "geometry": "procedural",
   "smooth_angle": 35
+ },
+ "x12600": {
+  "title": "Wooden Armor",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12600
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12600.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/01_wooden/item700 - high res.png",
+  "icon": "xeen_item_12600",
+  "builder": "relief",
+  "identity": "Wooden Armor: a sleeveless cuirass of vertical honey-coloured wooden planks with knots and grain, bound with thick tan rope knots, a high brown leather collar, a brown leather belt with an iron buckle, ragged cream canvas fringe at the shoulders and hem",
+  "materials": "Wooden Armor: a sleeveless cuirass of vertical honey-coloured wooden planks with knots and grain, bound with thick tan rope knots, a high brown leather collar, a brown leather belt with an iron buckle, ragged cream canvas fringe at the shoulders and hem",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief"
+ },
+ "x12601": {
+  "title": "Wooden Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   12601
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12601.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/01_wooden/item701 - high res.png",
+  "icon": "xeen_item_12601",
+  "builder": "stand_meshy",
+  "identity": "Wooden Helmet: a rounded helmet of vertical honey-coloured wooden planks tied with tan rope knots, a riveted brown leather band round the rim, a face opening, ragged cream canvas hanging at the sides, dark brown leather lining inside",
+  "materials": "Wooden Helmet: a rounded helmet of vertical honey-coloured wooden planks tied with tan rope knots, a riveted brown leather band round the rim, a face opening, ragged cream canvas hanging at the sides, dark brown leather lining inside",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 57.1,
+  "geometry": "meshy_st",
+  "tris": 3000,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12602": {
+  "title": "Wooden Boots",
+  "family": "boots",
+  "route": "meshy",
+  "items": [
+   12602
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12602.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/01_wooden/item702 - high res.png",
+  "icon": "xeen_item_12602",
+  "builder": "stand_meshy",
+  "identity": "Wooden Boots: a pair of boots: red-brown suede leather feet and cuffs, the shins clad in vertical honey-coloured wooden planks tied with tan rope, ragged cream canvas tufts, dark soles",
+  "materials": "Wooden Boots: a pair of boots: red-brown suede leather feet and cuffs, the shins clad in vertical honey-coloured wooden planks tied with tan rope, ragged cream canvas tufts, dark soles",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 61.2,
+  "geometry": "meshy_st",
+  "tris": 3500,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12603": {
+  "title": "Sheet Metal Chainmail",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12603
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12603.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/02_sheet_metal/item703 - high res.png",
+  "icon": "xeen_item_12603",
+  "builder": "relief",
+  "identity": "Sheet Metal Chainmail: a short-sleeved coat of battered, dented rusty-brown sheet-metal plates riveted over grey iron chain mail, a brown leather belt with an iron buckle",
+  "materials": "Sheet Metal Chainmail: a short-sleeved coat of battered, dented rusty-brown sheet-metal plates riveted over grey iron chain mail, a brown leather belt with an iron buckle",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief"
+ },
+ "x12604": {
+  "title": "Sheet Metal Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   12604
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12604.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/02_sheet_metal/item705.png",
+  "icon": "xeen_item_12604",
+  "builder": "stand_meshy",
+  "identity": "Sheet Metal Helmet: a helmet of overlapping dented rusty-brown sheet-metal plates with rivets and a stitched leather seam, a T-shaped face opening, a grey iron chain-mail curtain round the neck",
+  "materials": "Sheet Metal Helmet: a helmet of overlapping dented rusty-brown sheet-metal plates with rivets and a stitched leather seam, a T-shaped face opening, a grey iron chain-mail curtain round the neck",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 48.1,
+  "geometry": "meshy_st",
+  "tris": 3000,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12605": {
+  "title": "Sheet Metal Boots",
+  "family": "boots",
+  "route": "meshy",
+  "items": [
+   12605
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12605.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/02_sheet_metal/item706.png",
+  "icon": "xeen_item_12605",
+  "builder": "stand_meshy",
+  "identity": "Sheet Metal Boots: a pair of brown leather boots reinforced with rusty riveted sheet-metal plates on the toes and shins, grey chain-mail panels, leather straps with iron buckles, dark soles",
+  "materials": "Sheet Metal Boots: a pair of brown leather boots reinforced with rusty riveted sheet-metal plates on the toes and shins, grey chain-mail panels, leather straps with iron buckles, dark soles",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 56.2,
+  "geometry": "meshy_st",
+  "tris": 3500,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12606": {
+  "title": "Bronze Chainmail",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12606
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12606.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/03_bronze/item707.png",
+  "icon": "xeen_item_12606",
+  "builder": "relief",
+  "identity": "Bronze Chainmail: a sleeveless cuirass of rows of overlapping riveted bronze plates, brown leather side straps with bronze buckles, a grey iron chain-mail collar and hem",
+  "materials": "Bronze Chainmail: a sleeveless cuirass of rows of overlapping riveted bronze plates, brown leather side straps with bronze buckles, a grey iron chain-mail collar and hem",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief"
+ },
+ "x12607": {
+  "title": "Bronze Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   12607
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12607.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/03_bronze/item708.png",
+  "icon": "xeen_item_12607",
+  "builder": "stand_meshy",
+  "identity": "Bronze Helmet: a rounded bronze dome helmet with riveted bronze bands, a bronze brim, long bronze cheek and neck plates, dark leather lining inside",
+  "materials": "Bronze Helmet: a rounded bronze dome helmet with riveted bronze bands, a bronze brim, long bronze cheek and neck plates, dark leather lining inside",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 53.6,
+  "geometry": "meshy_st",
+  "tris": 3000,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12608": {
+  "title": "Bronze Boots",
+  "family": "boots",
+  "route": "meshy",
+  "items": [
+   12608
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12608.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/03_bronze/item709.png",
+  "icon": "xeen_item_12608",
+  "builder": "stand_meshy",
+  "identity": "Bronze Boots: a pair of leather boots covered in horizontal riveted bronze bands, bronze toe caps, thick dark studded soles",
+  "materials": "Bronze Boots: a pair of leather boots covered in horizontal riveted bronze bands, bronze toe caps, thick dark studded soles",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 63.5,
+  "geometry": "meshy_st",
+  "tris": 3500,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12609": {
+  "title": "Wanderer's Leather Vest",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12609
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12609.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/04_wanderers/item710.png",
+  "icon": "xeen_item_12609",
+  "builder": "relief",
+  "identity": "Wanderer's Leather Vest: a sleeveless vest of overlapping ragged reddish-brown weathered leather scales and patches, stitched seams, front lacing with cream bone toggles",
+  "materials": "Wanderer's Leather Vest: a sleeveless vest of overlapping ragged reddish-brown weathered leather scales and patches, stitched seams, front lacing with cream bone toggles",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief"
+ },
+ "x12610": {
+  "title": "Wanderer's Leather Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   12610
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12610.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/04_wanderers/item711.png",
+  "icon": "xeen_item_12610",
+  "builder": "stand_meshy",
+  "identity": "Wanderer's Leather Helmet: a brown leather hood-helmet with a pointed tip and a short brim, stitched leather patches, a cream bone toggle ornament, ragged leather flaps over the neck",
+  "materials": "Wanderer's Leather Helmet: a brown leather hood-helmet with a pointed tip and a short brim, stitched leather patches, a cream bone toggle ornament, ragged leather flaps over the neck",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 53.6,
+  "geometry": "meshy_st",
+  "tris": 3000,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12611": {
+  "title": "Wanderer's Leather Boots",
+  "family": "boots",
+  "route": "meshy",
+  "items": [
+   12611
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12611.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/04_wanderers/item712.png",
+  "icon": "xeen_item_12611",
+  "builder": "stand_meshy",
+  "identity": "Wanderer's Leather Boots: a pair of tall patched brown leather boots with braided cords, ragged leather fringe flaps, stitched patches, bone beads, dark soles",
+  "materials": "Wanderer's Leather Boots: a pair of tall patched brown leather boots with braided cords, ragged leather fringe flaps, stitched patches, bone beads, dark soles",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 59.0,
+  "geometry": "meshy_st",
+  "tris": 3500,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12612": {
+  "title": "Glass Leather Armor",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12612
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12612.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/05_glass_leather/item713.png",
+  "icon": "xeen_item_12612",
+  "builder": "relief",
+  "identity": "Glass Leather Armor: a sleeveless olive-green leather vest covered in iridescent teal and green glass-shard plates, criss-cross brown cord lacing, a leather belt with a buckle",
+  "materials": "Glass Leather Armor: a sleeveless olive-green leather vest covered in iridescent teal and green glass-shard plates, criss-cross brown cord lacing, a leather belt with a buckle",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief"
+ },
+ "x12613": {
+  "title": "Glass Leather Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   12613
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12613.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/05_glass_leather/item714.png",
+  "icon": "xeen_item_12613",
+  "builder": "stand_meshy",
+  "identity": "Glass Leather Helmet: a conical wide hood of olive-green leather covered with iridescent teal-green glass shards bound by brown cords, small hanging crystal chimes at the rim, ragged green hood flaps",
+  "materials": "Glass Leather Helmet: a conical wide hood of olive-green leather covered with iridescent teal-green glass shards bound by brown cords, small hanging crystal chimes at the rim, ragged green hood flaps",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 63.9,
+  "geometry": "meshy_st",
+  "tris": 3000,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12614": {
+  "title": "Glass Leather Boots",
+  "family": "boots",
+  "route": "meshy",
+  "items": [
+   12614
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12614.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/05_glass_leather/item715.png",
+  "icon": "xeen_item_12614",
+  "builder": "stand_meshy",
+  "identity": "Glass Leather Boots: a pair of tall olive-green leather boots with iridescent teal-green glass shard plates, cord lacing and small crystal charms, dark soles",
+  "materials": "Glass Leather Boots: a pair of tall olive-green leather boots with iridescent teal-green glass shard plates, cord lacing and small crystal charms, dark soles",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 53.6,
+  "geometry": "meshy_st",
+  "tris": 3500,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12615": {
+  "title": "Coral Leather Armor",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12615
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12615.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/06_coral/item716.png",
+  "icon": "xeen_item_12615",
+  "builder": "relief",
+  "identity": "Coral Leather Armor: a short-sleeved tunic of red-orange coral-textured leather with overlapping coral plates, a red coral branch at the shoulder, small shells, an iridescent pearl, a rope belt",
+  "materials": "Coral Leather Armor: a short-sleeved tunic of red-orange coral-textured leather with overlapping coral plates, a red coral branch at the shoulder, small shells, an iridescent pearl, a rope belt",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief"
+ },
+ "x12616": {
+  "title": "Coral Leather Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   12616
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12616.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/06_coral/item717.png",
+  "icon": "xeen_item_12616",
+  "builder": "stand_meshy",
+  "identity": "Coral Leather Helmet: a red coral-textured leather helm with a face opening, a pearl jewel on the brow, a red coral branch, shells and green seaweed on top, pitted coral cheek plates",
+  "materials": "Coral Leather Helmet: a red coral-textured leather helm with a face opening, a pearl jewel on the brow, a red coral branch, shells and green seaweed on top, pitted coral cheek plates",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 51.3,
+  "geometry": "meshy_st",
+  "tris": 3000,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12617": {
+  "title": "Coral Leather Boots",
+  "family": "boots",
+  "route": "meshy",
+  "items": [
+   12617
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12617.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/06_coral/item718.png",
+  "icon": "xeen_item_12617",
+  "builder": "stand_meshy",
+  "identity": "Coral Leather Boots: a pair of red coral-textured leather boots with criss-cross rope bindings, coral branches, shells, a hanging pearl charm, a seaweed tuft at one cuff",
+  "materials": "Coral Leather Boots: a pair of red coral-textured leather boots with criss-cross rope bindings, coral branches, shells, a hanging pearl charm, a seaweed tuft at one cuff",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 58.5,
+  "geometry": "meshy_st",
+  "tris": 3500,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12618": {
+  "title": "Crystalwoven Leather Armor",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12618
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12618.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/07_crystalwoven/item719.png",
+  "icon": "xeen_item_12618",
+  "builder": "relief",
+  "identity": "Crystalwoven Leather Armor: a short-sleeved purple leather tunic covered with jagged lilac-purple crystal shards, a brown leather belt",
+  "materials": "Crystalwoven Leather Armor: a short-sleeved purple leather tunic covered with jagged lilac-purple crystal shards, a brown leather belt",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief"
+ },
+ "x12619": {
+  "title": "Crystalwoven Leather Cap",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   12619
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12619.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/07_crystalwoven/item720.png",
+  "icon": "xeen_item_12619",
+  "builder": "stand_meshy",
+  "identity": "Crystalwoven Leather Cap: a rounded purple leather cap like a turban, ragged lilac crystal shards, a wrapped purple leather band, a pink-purple crystal jewel on the front",
+  "materials": "Crystalwoven Leather Cap: a rounded purple leather cap like a turban, ragged lilac crystal shards, a wrapped purple leather band, a pink-purple crystal jewel on the front",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 63.9,
+  "geometry": "meshy_st",
+  "tris": 3000,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12620": {
+  "title": "Crystalwoven Leather Boots",
+  "family": "boots",
+  "route": "meshy",
+  "items": [
+   12620
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12620.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/07_crystalwoven/item721.png",
+  "icon": "xeen_item_12620",
+  "builder": "stand_meshy",
+  "identity": "Crystalwoven Leather Boots: a pair of purple leather boots covered with jagged lilac crystal shards, criss-cross brown cord lacing, mauve leather feet, dark soles",
+  "materials": "Crystalwoven Leather Boots: a pair of purple leather boots covered with jagged lilac crystal shards, criss-cross brown cord lacing, mauve leather feet, dark soles",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 50.9,
+  "geometry": "meshy_st",
+  "tris": 3500,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12621": {
+  "title": "Sandstrider Chainmail",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12621
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12621.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/08_sandstrider/item722.png",
+  "icon": "xeen_item_12621",
+  "builder": "relief",
+  "identity": "Sandstrider Chainmail: a short-sleeved iron chain-mail shirt with brown leather shoulder plates, a sun-bleached sand-yellow cloth scarf with a faded red sun pattern draped over one shoulder, a gold sun pendant, a brown leather belt",
+  "materials": "Sandstrider Chainmail: a short-sleeved iron chain-mail shirt with brown leather shoulder plates, a sun-bleached sand-yellow cloth scarf with a faded red sun pattern draped over one shoulder, a gold sun pendant, a brown leather belt",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief"
+ },
+ "x12622": {
+  "title": "Sandstrider Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   12622
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12622.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/08_sandstrider/item723.png",
+  "icon": "xeen_item_12622",
+  "builder": "stand_meshy",
+  "identity": "Sandstrider Helmet: an iron helmet with a nasal guard and a grey chain-mail face veil, under a sand-yellow cloth hood with a red sun symbol and a ragged cloth mantle round the shoulders",
+  "materials": "Sandstrider Helmet: an iron helmet with a nasal guard and a grey chain-mail face veil, under a sand-yellow cloth hood with a red sun symbol and a ragged cloth mantle round the shoulders",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 53.6,
+  "geometry": "meshy_st",
+  "tris": 3000,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12623": {
+  "title": "Sandstrider Boots",
+  "family": "boots",
+  "route": "meshy",
+  "items": [
+   12623
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12623.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/08_sandstrider/item724.png",
+  "icon": "xeen_item_12623",
+  "builder": "stand_meshy",
+  "identity": "Sandstrider Boots: a pair of thick brown leather boots with iron toe caps, wrapped sand-yellow cloth with red stripes and tassels, a small gold sun charm, dark soles",
+  "materials": "Sandstrider Boots: a pair of thick brown leather boots with iron toe caps, wrapped sand-yellow cloth with red stripes and tassels, a small gold sun charm, dark soles",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 59.0,
+  "geometry": "meshy_st",
+  "tris": 3500,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12624": {
+  "title": "Pearlscale Leather Armor",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12624
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12624.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/09_pearlscale/item725.png",
+  "icon": "xeen_item_12624",
+  "builder": "relief",
+  "identity": "Pearlscale Leather Armor: a short-sleeved brown leather tunic with layers of overlapping pearl-white iridescent scales, front lacing, a brown leather belt, pearl beads",
+  "materials": "Pearlscale Leather Armor: a short-sleeved brown leather tunic with layers of overlapping pearl-white iridescent scales, front lacing, a brown leather belt, pearl beads",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief"
+ },
+ "x12625": {
+  "title": "Pearlscale Leather Hat",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   12625
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12625.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/09_pearlscale/item726.png",
+  "icon": "xeen_item_12625",
+  "builder": "stand_meshy",
+  "identity": "Pearlscale Leather Hat: a brown leather tricorn hat, pearl-white iridescent scales on the brim, small shells, a ragged red ribbon hanging at the back",
+  "materials": "Pearlscale Leather Hat: a brown leather tricorn hat, pearl-white iridescent scales on the brim, small shells, a ragged red ribbon hanging at the back",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 64.8,
+  "geometry": "meshy_st",
+  "tris": 3000,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12626": {
+  "title": "Pearlscale Leather Boots",
+  "family": "boots",
+  "route": "meshy",
+  "items": [
+   12626
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12626.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/09_pearlscale/item727.png",
+  "icon": "xeen_item_12626",
+  "builder": "stand_meshy",
+  "identity": "Pearlscale Leather Boots: a pair of brown leather lace-up boots with pearl-white scale plates on the shins, red ribbon ties, small shell charms, dark soles",
+  "materials": "Pearlscale Leather Boots: a pair of brown leather lace-up boots with pearl-white scale plates on the shins, red ribbon ties, small shell charms, dark soles",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 60.3,
+  "geometry": "meshy_st",
+  "tris": 3500,
+  "smooth_angle": 40,
+  "settle": true
+ },
+ "x12627": {
+  "title": "Frostbound Chainmail",
+  "family": "armor",
+  "route": "relief",
+  "items": [
+   12627
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12627.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/10_frostbound/item725.png",
+  "icon": "xeen_item_12627",
+  "builder": "relief",
+  "identity": "Frostbound Chainmail: a short-sleeved iron chain-mail coat with deep-blue lapis-lazuli plates edged in gold at the shoulders and skirt, a thick white-grey fur collar and trim, brown leather straps, a blue gem brooch",
+  "materials": "Frostbound Chainmail: a short-sleeved iron chain-mail coat with deep-blue lapis-lazuli plates edged in gold at the shoulders and skirt, a thick white-grey fur collar and trim, brown leather straps, a blue gem brooch",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 120.5,
+  "geometry": "relief"
+ },
+ "x12628": {
+  "title": "Frostbound Helmet",
+  "family": "helm",
+  "route": "meshy",
+  "items": [
+   12628
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12628.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/10_frostbound/item726.png",
+  "icon": "xeen_item_12628",
+  "builder": "stand_meshy",
+  "identity": "Frostbound Helmet: a thick white-grey fur hat with a lapis-blue and gold brow band, a grey chain-mail veil and leather ear flaps with tassels",
+  "materials": "Frostbound Helmet: a thick white-grey fur hat with a lapis-blue and gold brow band, a grey chain-mail veil and leather ear flaps with tassels",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "gem",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 48.6,
+  "geometry": "meshy_st",
+  "tris": 3000,
+  "smooth_angle": 40,
+  "settle": true,
+  "settle_limit": 45
+ },
+ "x12629": {
+  "title": "Frostbound Boots",
+  "family": "boots",
+  "route": "meshy",
+  "items": [
+   12629
+  ],
+  "icon_path": "/home/pjasicek/github/OpenYAMM/assets_dev/worlds/xeen/icons_x2/xeen_item_12629.png",
+  "painting": "/home/pjasicek/github/OpenYAMM/assets_source/worlds/xeen/armour_contrib/10_frostbound/item727.png",
+  "icon": "xeen_item_12629",
+  "builder": "stand_meshy",
+  "identity": "Frostbound Boots: a pair of boots with deep-blue gold-edged lapis plates on the shins and feet, grey chain mail, thick white-grey fur cuffs, brown leather straps, dark soles",
+  "materials": "Frostbound Boots: a pair of boots with deep-blue gold-edged lapis plates on the shins and feet, grey chain mail, thick white-grey fur cuffs, brown leather straps, dark soles",
+  "material_classes": [
+   "metal",
+   "leather",
+   "cloth",
+   "horn"
+  ],
+  "unseen_material": "leather",
+  "normal": 1.0,
+  "length": 57.1,
+  "geometry": "meshy_st",
+  "tris": 3500,
+  "smooth_angle": 40,
+  "settle": true
  }
 }

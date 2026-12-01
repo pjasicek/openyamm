@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: game 3D texture-painting guide atlas with base-color views and material-ID masks.\n\nInput images: design_reference.png is the approved HD appearance, material, ornament, and detail reference; icon_x8.png is the original game-icon color reference only and its magenta is background; paint_mask_guide.png is the edit target and absolute geometry/layout authority. Preserve the transparent 1536x2048 canvas, 3 columns by 4 rows of 512x512 cells, and every object's exact position, scale, viewpoint, silhouette, outline, internal opening, and gap. Paint only the existing grey boot geometry. Do not redraw, reshape, move, enlarge, shrink, rotate, crop, duplicate, or redesign any object.\n\nRows 1-2 PAINT: replace grey only with unlit base color matching the references: coral-red textured leather boot bodies and soles; tan criss-cross rope bindings; red coral branches; pale shells/barnacles; a hanging pearl charm with its small chain; olive seaweed tuft; iridescent shell-like layered panels with subtle coral-red, rose, pale cyan, and violet variation. Carry approved facets, engravings, inner swirls, and ornament onto every orthographic view consistently. Base color only: no directional lighting, cast shadows, ambient occlusion, reflections, hot highlights, glow, aura, or ground shadow.\n\nRows 3-4 MATERIAL MASK: keep the same five silhouettes and every transparent hole exactly, but fill all silhouette pixels with flat pure material-ID colors only: #FF0000 red for every metal part, including charm chain and fittings; #00FF00 green for leather body, leather sole, straps, hide, suede, and padding; #0000FF blue for cloth, cord/rope binding, ribbon, lining, and hair-like/seaweed tuft; #FFFF00 yellow for coral branches, shells/barnacles, pearl, bone/horn/stone-like ornaments, and other matte non-metal solids. Every pixel inside each lower silhouette must be exactly one of those four values. No grey, black, white, gradients, shading, texture, outlines, edge colors, or blended/antialiased colors inside the masks. Nothing outside silhouettes. Rows 1-2 and rows 3-4 contain the same five views in precisely the guide positions. Keep all gaps, boot openings, and accessory spaces transparent. Column 3 of row 2 and column 3 of row 4 remain empty and transparent. Entire background genuine alpha. No text, labels, borders, grid, watermark, extra objects, sparkles, or magenta. Output one portrait 3:4 PNG atlas.\n\nCorrective pass: remove every colored, grey, black, painted, speckled, smeared, halo, fringe, or stray pixel outside the exact object silhouettes shown in paint_mask_guide.png and make all such pixels alpha-transparent. Preserve guide geometry exactly. Upper rows retain coral-leather base-color painting but remove illumination and every pixel beyond silhouettes. Lower rows retain assignments but use only exact #FF0000, #00FF00, #0000FF, or #FFFF00 pixels, with no gradients, shading, texture, outlines, antialias blends, or contamination. No background, grid, text, labels, watermark, extra objects, or magenta.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "23c198990c969c2945070a0bb87962635e3696e5b0ee9281f4c233e7d6ce1ca6"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "46337c824738ac118ac5dbfec287ccd8c0bf64107eef7e51d6a128109b046577"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "fe6d052f5012787eb9812f04be82c1820872826baad4019963aa3378deb2e649"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a23101-b351-7e53-98b7-b54da864d06b/exec-d3581fa8-2b67-4d34-a241-d6273fc955f0.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": [
+    1086,
+    1448
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrective cleanup of a 1536x2048 transparent game-asset paint/material-mask atlas\nPrimary request: Correct Image 1 while preserving its exact 3-column by 4-row layout, upper painted views, and every object's position and size. Image 2 is the absolute geometry and transparency authority. The clear defect to fix is colored speckling, halos, crumbs, and stray pixels outside the lower material-mask silhouettes. Remove all such artifacts completely.\nUpper half (rows 1-2): preserve Image 1's painted Crystalwoven Leather Boots, but clip every painted pixel strictly to the exact grey silhouettes from Image 2 and preserve every hole/opening from Image 2 as transparent.\nLower half (rows 3-4): rebuild as a clean categorical material mask strictly inside the exact duplicated silhouettes from Image 2. Use only #00FF00 pure green for all leather, #0000FF pure blue for cords/lacing, #FFFF00 pure yellow for crystal shards and matte solid outsole/tread. Use #FF0000 only for actual metal, and there is no evident metal here. Each interior pixel must be exactly one of those pure colors: no shading, texture, gradients, outlines, semitransparent internal colors, or dark detail lines. Outside the guide silhouettes and in their gaps/openings must be RGBA transparent with alpha 0. No green/blue/yellow/red pixel may exist outside a silhouette.\nComposition: exact Image 2 registration and 1536x2048 3:4 canvas. Column 3 of rows 2 and 4 remains entirely transparent.\nConstraints: Treat Image 2 as a hard stencil. Do not redraw, move, enlarge, shrink, crop, rotate, or redesign any view. No text, no ground, no added objects.\nAvoid: any colored speckling, residue, halo, glow, edge crumbs, or paint outside silhouettes; mask shading; mask textures; mask outlines; background.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "13b153926d4116b63624a4ec97917c6481041d40a74c11b1f071aa8ac107df3f"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "e16ba47ddf3f807c9f74a4e91c01ef2ca478520cf7b7280d06909af4bd20b2f2"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "993a616ccca3d8650fadb6c46716143057cc1f66ff2a54d0129f1c806b9476d0"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a23102-fdd0-7d32-9400-2f8790a8fce1/exec-e42db3a8-2494-4c19-b4c2-62ad133ca03e.png",
+      "role": "first-pass corrective input",
+      "sha256": "46b84daca7a14bb51acba4200a04252a516606b7153221dd75cbae6b46323ca9"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a23102-fdd0-7d32-9400-2f8790a8fce1/exec-bac1805d-89d4-42fb-9742-62f55fe37e30.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12620/paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

@@ -6,8 +6,10 @@
 # ctx.shared['items']); ids never move once used. The built maps' provisional ids 12001-12299 stay where they are.
 #
 # Ranges: 12000-12299 the maps' own items (in each built map's block), 12300-12499 story and side-quest items,
-# 12500-12599 artifacts and relics (12540-12549 the gemsmith gear), 12901-12999 the spellbooks. The world adds no
-# equipment bases: random loot and shops use the MM6-MM8 engine items (the user, 2026-11-20, DECISIONS U-1).
+# 12500-12599 artifacts and relics (12540-12549 the gemsmith gear), 12600-12699 the armour ladder, 12901-12999 the
+# spellbooks. The world adds no equipment bases (the user, 2026-11-20, DECISIONS U-1) except the contributed armour
+# ladder (`armour`, U-20, 2026-12-01): Xeen-only armour, helms and boots with art of their own, rolled and sold in
+# Xeen beside the MM6-MM8 engine items.
 #
 # Fields: id, key (the map), name, like, icon (quest items and books only: the icon file; default the like-item's),
 # value, notes (the description), readable (`a3`: a readable letter, note or book whose text A3 writes, gen_quests
@@ -18,6 +20,9 @@
 # are that item's; such a row has no icon of its own (gen_items refuses one). The description is the borrowed item's,
 # adapted to Xeen, with an "(Effects: ...)" tail. A worn item (armour, helm, belt, cloak, boots) uses an engine picture
 # that has doll files; gen_items copies that picture's doll offsets.
+# `armour` rows: id, name, like (engine item of the same slot, skill and AC), damage / bonus (Mod1 / Mod2), value,
+# tier (normalized tier), weights (random_items, treasure levels 1-6), notes; flags World:xeen (`shop: false` adds
+# NoShop). Icon xeen_item_<id> and doll offsets come from tools/xeen/armour_art.py.
 # `books` are readable items sold in shops (A4 stocks them): Readable|NoRandom|World:xeen. `crafted` are named items an
 # NPC makes on demand (the Q-D7 gemsmiths): NoRandom|NoShop|World:xeen, `tier` their normalized tier.
 schema: xeen.items.v1
@@ -320,3 +325,107 @@ sets:
   elder: {name: Elder weapons, pieces: 6, effects: {all_resistances: 10}}
   seasons: {name: The Four Seasons, pieces: 4,
             effects: {might: 10, intellect: 10, personality: 10, endurance: 10, speed: 10, accuracy: 10, luck: 10}}
+
+armour:
+  # The contributed armour ladder (DECISIONS U-20; values, weights, tiers and shops D-242). Art: tools/xeen/armour_art.py.
+  # AC = damage (Mod1, the slot's engine base) + bonus (Mod2); `like` the engine item of the same slot, skill and AC.
+  # Set 1
+  wooden_armor:
+    {id: 12600, name: "Wooden Armor", like: 868, damage: 3, bonus: 0, value: 100, tier: 1, weights: [14, 13, 0, 0, 0, 0],
+     notes: "Fashioned from hardened wood and reinforced with leather straps, this armor offers modest protection without the burden of heavy metal plates. Though crude in appearance, it has saved many an adventurer from an untimely end at the hands of goblins and other lesser creatures."}
+  wooden_helmet:
+    {id: 12601, name: "Wooden Helmet", like: 891, damage: 1, bonus: 0, value: 10, tier: 1, weights: [3, 1, 0, 0, 0, 0],
+     notes: "Carved from sturdy timber and bound with strips of leather, this helmet provides basic protection against blows to the head. While unlikely to withstand a powerful strike, it is certainly preferable to facing an angry orc bareheaded."}
+  wooden_boots:
+    {id: 12602, name: "Wooden Boots", like: 1717, damage: 1, bonus: 0, value: 10, tier: 2, weights: [2, 3, 2, 1, 0, 0],
+     notes: "These crude boots combine hardened wooden plates with worn leather, offering protection against rough terrain and careless sword swings. Their constant creaking may betray an adventurer's approach, but at least the splinters stay on the outside."}
+  # Set 2
+  sheet_metal_chainmail:
+    {id: 12603, name: "Sheet Metal Chainmail", like: 89, damage: 6, bonus: 0, value: 300, tier: 2, weights: [3, 8, 10, 0, 0, 0],
+     notes: "Forged from scraps of battered sheet metal and reinforced with crude iron links, this armor offers more protection than its appearance might suggest. Though heavy, noisy, and far from comfortable, it remains a popular choice among mercenaries who value survival over elegance."}
+  sheet_metal_helmet:
+    {id: 12604, name: "Sheet Metal Helmet", like: 891, damage: 1, bonus: 0, value: 10, tier: 1, weights: [3, 1, 0, 0, 0, 0],
+     notes: "This battered helmet is assembled from overlapping sheets of scrap metal, with a curtain of iron rings protecting the neck and face. Its many dents suggest a long history of combat, though whether its previous owners survived remains a matter of speculation."}
+  sheet_metal_boots:
+    {id: 12605, name: "Sheet Metal Boots", like: 1717, damage: 1, bonus: 0, value: 10, tier: 2, weights: [2, 3, 2, 1, 0, 0],
+     notes: "Reinforced with rusted metal plates and crude chain links, these heavy boots offer reasonable protection against blades, rocks, and the occasional goblin bite. Their thunderous footsteps make stealth nearly impossible, but few enemies would mistake their wearer for an unarmed traveler."}
+  # Set 3
+  bronze_chainmail:
+    {id: 12606, name: "Bronze Chainmail", like: 873, damage: 6, bonus: 1, value: 350, tier: 2, weights: [3, 8, 10, 0, 0, 0],
+     notes: "Crafted from overlapping bronze scales fastened together with a network of iron chainmail, this armor provides dependable protection against the weapons of common brigands and lesser monsters. Though bronze is softer than iron, its resistance to corrosion makes it a favored choice among adventurers who spend more time exploring damp dungeons than visiting blacksmiths."}
+  bronze_helmet:
+    {id: 12607, name: "Bronze Helmet", like: 1691, damage: 1, bonus: 1, value: 60, tier: 2, weights: [2, 3, 1, 0, 0, 0],
+     notes: "This sturdy helmet features a reinforced bronze dome and overlapping plates designed to protect the sides of the head and neck. Its battered surface bears the marks of countless blows, proving that even a dented helmet is preferable to a cracked skull."}
+  bronze_boots:
+    {id: 12608, name: "Bronze Boots", like: 917, damage: 1, bonus: 1, value: 50, tier: 2, weights: [2, 3, 2, 1, 0, 0],
+     notes: "These heavy leather boots are reinforced with bronze plates and thick metal toe caps, offering reliable protection against sharp rocks and wandering blades. Experienced adventurers claim they are particularly useful when kicking down doors, though most locksmiths strongly disagree."}
+  # Set 4
+  wanderers_leather_vest:
+    {id: 12609, name: "Wanderer's Leather Vest", like: 1669, damage: 3, bonus: 5, value: 350, tier: 3, weights: [0, 12, 15, 12, 0, 0],
+     notes: "Fashioned from overlapping pieces of weathered leather and bound together with sturdy cords, this vest has clearly seen more roads than workshops. Its numerous patches and crude repairs suggest a long life of adventure, though whether they speak of experience or poor judgment is anyone's guess."}
+  wanderers_leather_helmet:
+    {id: 12610, name: "Wanderer's Leather Helmet", like: 109, damage: 1, bonus: 2, value: 110, tier: 2, weights: [2, 3, 1, 0, 0, 0],
+     notes: "Made from hardened leather scraps and reinforced with whatever materials its owner could find, this humble helmet offers modest protection against the dangers of the open road. The small bone ornament is said to bring good fortune, although its previous owner apparently had little use for it."}
+  wanderers_leather_boots:
+    {id: 12611, name: "Wanderer's Leather Boots", like: 132, damage: 1, bonus: 2, value: 80, tier: 3, weights: [0, 2, 3, 2, 1, 0],
+     notes: "These well-worn boots have carried countless travelers across muddy roads, rocky hills, and forgotten ruins. Held together by leather patches, braided cords, and sheer determination, they may not survive another thousand miles, but neither might their wearer."}
+  # Set 5
+  glass_leather_armor:
+    {id: 12612, name: "Glass Leather Armor", like: 1669, damage: 3, bonus: 5, value: 350, tier: 3, weights: [0, 12, 15, 12, 0, 0],
+     notes: "Fashioned from enchanted glass shards bound to weathered leather with sturdy cords, this unusual armor combines the flexibility of hide with the mysterious properties of crystalline glass. Though seemingly fragile, its shimmering plates are remarkably resilient, leading some scholars to believe that the secrets of its construction have been lost for centuries."}
+  glass_leather_helmet:
+    {id: 12613, name: "Glass Leather Helmet", like: 109, damage: 1, bonus: 2, value: 110, tier: 2, weights: [2, 3, 1, 0, 0, 0],
+     notes: "This peculiar hood is reinforced with overlapping fragments of enchanted glass, each reflecting light in strange, iridescent patterns. The delicate chimes produced by its crystal ornaments are said to ward off evil spirits, although most adventurers find them considerably more effective at attracting unwanted attention."}
+  glass_leather_boots:
+    {id: 12614, name: "Glass Leather Boots", like: 132, damage: 1, bonus: 2, value: 80, tier: 3, weights: [0, 2, 3, 2, 1, 0],
+     notes: "These finely crafted boots feature translucent glass plates secured over supple leather, offering an unusual balance of protection and mobility. Their shimmering surfaces catch even the faintest light, making them a favorite among wandering mystics and a poor choice for anyone hoping to sneak past a sleeping dragon."}
+  # Set 6
+  coral_leather_armor:
+    {id: 12615, name: "Coral Leather Armor", like: 1670, damage: 3, bonus: 9, value: 500, tier: 4, weights: [0, 0, 12, 15, 12, 0],
+     notes: "Fashioned from overlapping coral plates and the hides of strange sea creatures, this unusual armor is a common sight among coastal adventurers. The coral retains a faint trace of its natural magic, offering slightly better protection than ordinary leather, though hardly enough to withstand a determined sword thrust."}
+  coral_leather_helmet:
+    {id: 12616, name: "Coral Leather Helmet", like: 892, damage: 1, bonus: 3, value: 160, tier: 2, weights: [2, 3, 1, 0, 0, 0],
+     notes: "Decorated with fragments of red coral and small seashells, this peculiar helmet is believed to have originated from the coastal villages of Xeen. Its coral plates possess a faint protective enchantment, although most seasoned warriors would still prefer a sturdy iron helmet."}
+  coral_leather_boots:
+    {id: 12617, name: "Coral Leather Boots", like: 133, damage: 1, bonus: 3, value: 100, tier: 3, weights: [0, 2, 3, 2, 1, 0],
+     notes: "These colorful boots are reinforced with thin coral plates and adorned with shells and dried seaweed. A lingering trace of ocean magic strengthens the otherwise fragile material, providing modest protection against the hazards of an adventurer's travels."}
+  # Set 7
+  crystalwoven_leather_armor:
+    {id: 12618, name: "Crystalwoven Leather Armor", like: 1670, damage: 3, bonus: 9, value: 500, tier: 4, weights: [0, 0, 12, 15, 12, 0],
+     notes: "Fashioned from layers of hardened leather interwoven with fragments of shimmering crystal, this unusual armor is commonly associated with wanderers of the Fairy Forest. The delicate-looking shards offer surprising protection, although their tendency to catch the sunlight makes hiding among the trees rather difficult."}
+  crystalwoven_leather_cap:
+    {id: 12619, name: "Crystalwoven Leather Cap", like: 892, damage: 1, bonus: 3, value: 160, tier: 2, weights: [2, 3, 1, 0, 0, 0],
+     notes: "This weathered leather cap is adorned with thin crystal fragments said to originate from the depths of the Fairy Forest. Some travelers believe the crystals help ward off mischievous fairies, while others suspect they merely give the little creatures something shiny to steal."}
+  crystalwoven_leather_boots:
+    {id: 12620, name: "Crystalwoven Leather Boots", like: 133, damage: 1, bonus: 3, value: 100, tier: 3, weights: [0, 2, 3, 2, 1, 0],
+     notes: "Reinforced with jagged crystal shards and bound together with sturdy cords, these boots offer protection against the tangled roots and thorny undergrowth of the Fairy Forest. Their faintly shimmering surfaces are quite beautiful, though they make a poor choice for anyone hoping to sneak past the forest's inhabitants."}
+  # Set 8
+  sandstrider_chainmail:
+    {id: 12621, name: "Sandstrider Chainmail", like: 874, damage: 6, bonus: 8, value: 700, tier: 3, weights: [0, 5, 11, 5, 0, 0],
+     notes: "Worn by desert wanderers and caravan guards, this iron chainmail is wrapped in sun-bleached cloth to shield its wearer from the scorching heat and drifting sands. Though its rusty links have seen better days, it remains a trusted companion on the long roads across the desert."}
+  sandstrider_helmet:
+    {id: 12622, name: "Sandstrider Helmet", like: 892, damage: 1, bonus: 3, value: 160, tier: 2, weights: [2, 3, 1, 0, 0, 0],
+     notes: "This iron helmet is concealed beneath a weathered hood, offering protection from both enemy blades and the merciless desert sun. The golden sun pendant is a common good-luck charm among travelers, though it does little to discourage hungry desert creatures."}
+  sandstrider_boots:
+    {id: 12623, name: "Sandstrider Boots", like: 133, damage: 1, bonus: 3, value: 100, tier: 3, weights: [0, 2, 3, 2, 1, 0],
+     notes: "Built from thick leather and reinforced with iron, these boots are designed to endure the unforgiving terrain of the desert. Their worn soles have crossed countless dunes, and the little sun charm is said to guide lost travelers home before the sands swallow their tracks."}
+  # Set 9
+  pearlscale_leather_armor:
+    {id: 12624, name: "Pearlscale Leather Armor", like: 1671, damage: 3, bonus: 13, value: 750, tier: 5, weights: [0, 0, 0, 12, 15, 13],
+     notes: "Crafted from sturdy leather and reinforced with overlapping layers of polished pearl scales, this unusual armor is a common sight among Rivercity's merchants and river travelers. Its shimmering surface is said to bring good fortune, although most experienced adventurers would gladly trade a little luck for a thicker layer of protection."}
+  pearlscale_leather_hat:
+    {id: 12625, name: "Pearlscale Leather Hat", like: 1692, damage: 1, bonus: 4, value: 210, tier: 3, weights: [0, 2, 3, 2, 0, 0],
+     notes: "Decorated with shimmering pearl scales and small river shells, this broad hat is particularly fashionable among Rivercity's more adventurous merchants. While it offers reasonable protection against the elements, its greatest achievement is making even the poorest fisherman look like a wealthy sea captain."}
+  pearlscale_leather_boots:
+    {id: 12626, name: "Pearlscale Leather Boots", like: 918, damage: 1, bonus: 4, value: 175, tier: 3, weights: [0, 2, 3, 2, 1, 0],
+     notes: "These sturdy leather boots are adorned with pearl scales and seashell charms, a tradition said to have originated among the riverfolk of Rivercity. They provide excellent footing on slippery riverbanks, though their owners are advised to remove them before swimming, unless they wish to explore the riverbed permanently."}
+  # Set 10
+  frostbound_chainmail:
+    {id: 12627, name: "Frostbound Chainmail", like: 1675, damage: 6, bonus: 14, value: 1000, tier: 4, weights: [0, 0, 5, 11, 5, 0],
+     notes: "Forged from iron links and reinforced with plates of deep-blue lapis lazuli, this heavy chainmail is lined with thick fur to withstand the bitter cold around Winterkill. Local hunters claim the fur comes from slain Snow Beasts, although few are willing to explain how they managed to kill one."}
+  frostbound_helmet:
+    {id: 12628, name: "Frostbound Helmet", like: 1692, damage: 1, bonus: 4, value: 210, tier: 3, weights: [0, 2, 3, 2, 0, 0],
+     notes: "Decorated with lapis lazuli and lined with the thick fur of northern beasts, this helmet keeps its wearer remarkably warm even in the fiercest winter storms. The chainmail veil provides additional protection against icy winds, flying arrows, and unwanted conversations with strangers."}
+  frostbound_boots:
+    {id: 12629, name: "Frostbound Boots", like: 918, damage: 1, bonus: 4, value: 175, tier: 3, weights: [0, 2, 3, 2, 1, 0],
+     notes: "These heavy boots combine iron chainmail, reinforced leather, and thick animal fur to protect against the frozen wilderness surrounding Winterkill. Their sturdy soles provide excellent footing on snow and ice, though they do little to help an adventurer outrun whatever made those enormous footprints."}

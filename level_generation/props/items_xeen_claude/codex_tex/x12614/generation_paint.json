@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected 3D model paint and material-mask orthographic atlas\nInput roles: Image 1 is the authoritative geometry/layout/alpha guide and must define every silhouette exactly. Image 2 is the approved design/material reference. Image 3 is the color reference; ignore its magenta background. Image 4 is the first attempted atlas; retain its useful painted appearance but correct its boundary failures.\nPrimary correction: Produce the same transparent 3:4, 3-column by 4-row atlas defined by Image 1. Paint strictly inside Image 1's existing opaque pixels. The alpha channel must match Image 1: every pixel transparent in Image 1 must remain fully transparent. Absolutely remove all red, green, blue, or yellow fringe, haze, speckle, dust, glow, scattered pixels, and paint outside the guide silhouettes. Do not expand or soften any silhouette. Keep positions, scales, outlines, gaps, openings, views, and empty cells exactly as Image 1.\nRows 1-2 PAINT: unlit base color only for tall olive-green leather boots with iridescent teal-green glass shard plates, tan cord lacing, small crystal charms, and dark soles. Follow Image 2's facets, engravings, scrollwork, and palette. No lighting, cast shadows, ambient occlusion, reflections, hot highlights, glow, ground, outline, or text.\nRows 3-4 MATERIAL MASK: the exact duplicated five silhouettes from Image 1, each opaque pixel assigned one and only one perfectly flat RGB color: metal #FF0000; leather/hide/suede/padding/fur #00FF00; cloth/cord/ribbon/lining #0000FF; glass/crystal and other matte non-metal solids #FFFF00. Leather bodies and straps green, cord lacing blue, glass plates and crystal charms yellow, metal fittings red. No shading, texture, gradients, outlines, semitransparency, blurred edges, or mixed colors. Outside the guide's opaque silhouettes is alpha 0. Keep cell 3 of row 2 and cell 3 of row 4 entirely transparent.\nCritical invariant: Image 1's geometry and alpha silhouette are authoritative; change colors only, never shape or placement.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "7d99c5b71fb48ebfebef41a25578f5b601130328e6cbc73314a5a0eb494056e0"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "e831ecfd86420ea941f8aa637af8071f501d322334c92eb5444029544228cc78"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "0283b11d7889549791dca409f0b65f030d181ed76146727b67f6dbc7a134bbb8"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a23100-36fd-7080-a16a-6e7cf55a4f6e/exec-f768e4eb-31d9-4b4b-b6fd-23cd8c93b812.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

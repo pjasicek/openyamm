@@ -9,6 +9,10 @@ triangulated. Writes work/procedural/<d>.glb, which codex_texture.py prep unwrap
 the engine's back-face culling would hole): the shards are removed and the scalp they covered gets one solid lumpy cap
 instead (the head's faces under the shards, subdivided once, pushed out to where the shards were with noise,
 closed by an inner copy just under the scalp and a rim), which the paint carries as yarn.
+`settle` (the armour ladder's helms and boots, designs.py): the item rests as it would fall on flat ground, not on its
+lowest point as Meshy stood it: of the convex hull's faces that hold the surface's centroid above them (stable), the
+one closest to facing down becomes the floor, so a tricorn whose ribbon hangs below the brim lies on brim and ribbon
+instead of floating on the ribbon's tip. Tilts over 35 degrees (`settle_limit`) are refused (the item stays as worn).
 Usage: blender --background --python stand_meshy.py -- <design> [...]"""
 import json
 import math
@@ -116,6 +120,39 @@ def hair_cap(bm, cap, height):
     return len(shard_faces), len(distance)
 
 
+def settle(bm, limit=35.0):
+    """Rotates bm so it rests on its stable convex-hull face nearest to facing down; returns the tilt in degrees."""
+    area = sum(face.calc_area() for face in bm.faces)
+    centroid = sum((face.calc_center_median() * face.calc_area() for face in bm.faces), Vector()) / area
+    hull = bmesh.new()
+    for v in bm.verts:
+        hull.verts.new(v.co)
+    result = bmesh.ops.convex_hull(hull, input=hull.verts[:])
+    for geom in result['geom_interior'] + result['geom_unused']:
+        if isinstance(geom, bmesh.types.BMVert) and geom.is_valid:
+            hull.verts.remove(geom)
+    hull.normal_update()
+    best = None
+    for face in hull.faces:
+        normal = face.normal
+        corners = [v.co for v in face.verts]
+        # Stable: the centroid's projection along the normal falls inside the face (every edge keeps it inside).
+        point = centroid - normal * (centroid - corners[0]).dot(normal)
+        inside = all((b - a).cross(point - a).dot(normal) >= -1e-6 for a, b in zip(corners, corners[1:] + corners[:1]))
+        if not inside:
+            continue
+        angle = math.degrees(normal.angle(Vector((0, 0, -1))))
+        if best is None or angle < best[0]:
+            best = (angle, normal.copy())
+    hull.free()
+    if best is None or best[0] < 0.5 or best[0] > limit:
+        return 0.0 if best is None or best[0] < 0.5 else -best[0]
+    rotation = best[1].rotation_difference(Vector((0, 0, -1))).to_matrix()
+    for v in bm.verts:
+        v.co = rotation @ v.co
+    return best[0]
+
+
 def stand(design):
     entry = DESIGNS[design]
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -148,6 +185,7 @@ def stand(design):
                 flipped += len(island)
     loose = [v for v in bm.verts if not v.link_faces]
     bmesh.ops.delete(bm, geom=loose, context='VERTS')
+    tilt = settle(bm, entry.get('settle_limit', 35.0)) if entry.get('settle') else 0.0
     points = [v.co for v in bm.verts]
     lo = Vector([min(p[i] for p in points) for i in range(3)])
     hi = Vector([max(p[i] for p in points) for i in range(3)])
@@ -177,7 +215,7 @@ def stand(design):
     os.makedirs(PROCEDURAL, exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=os.path.join(PROCEDURAL, f'{design}.glb'), export_format='GLB',
                               use_selection=False, export_apply=True)
-    report = {'triangles': len(mesh.loop_triangles), 'size': [round(v, 1) for v in size],
+    report = {'triangles': len(mesh.loop_triangles), 'size': [round(v, 1) for v in size], 'settle_tilt': round(tilt, 1),
               'removed_shard_faces': removed, 'flipped_faces': flipped}
     print('STOOD', design, json.dumps(report))
     return report

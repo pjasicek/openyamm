@@ -486,5 +486,365 @@
   "model": "worlds/xeen/world_items/models/item_xeen_12523.glb",
   "route": "blender",
   "sha256": "b49ee2b8a0ea42c1a71019d34059693327590ae1b9e7c23a870a33cb2d3b31fe"
+ },
+ "x12600": {
+  "builder": "relief",
+  "export": "level_generation/props/items_xeen_claude/work/relief/x12600_export.glb",
+  "icon": "xeen_item_12600",
+  "items": [
+   12600
+  ],
+  "length": 120.5,
+  "model": "worlds/xeen/world_items/models/item_xeen_12600.glb",
+  "route": "relief",
+  "sha256": "5c1b6972ca93f0a2339e9a38e6183269cf53d3893d2fb953a87b2c91b44410f6"
+ },
+ "x12601": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12601_export.glb",
+  "icon": "xeen_item_12601",
+  "items": [
+   12601
+  ],
+  "length": 57.1,
+  "model": "worlds/xeen/world_items/models/item_xeen_12601.glb",
+  "route": "meshy",
+  "sha256": "af96bae65f1ae280201b3b56b232d8324ee9ce2a1d9dfc0af9612998ef182844"
+ },
+ "x12602": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12602_export.glb",
+  "icon": "xeen_item_12602",
+  "items": [
+   12602
+  ],
+  "length": 61.2,
+  "model": "worlds/xeen/world_items/models/item_xeen_12602.glb",
+  "route": "meshy",
+  "sha256": "fe54e8f2e0ecde00b41701833916e028b88b053711854f260e08280a6e305b2b"
+ },
+ "x12603": {
+  "builder": "relief",
+  "export": "level_generation/props/items_xeen_claude/work/relief/x12603_export.glb",
+  "icon": "xeen_item_12603",
+  "items": [
+   12603
+  ],
+  "length": 120.5,
+  "model": "worlds/xeen/world_items/models/item_xeen_12603.glb",
+  "route": "relief",
+  "sha256": "ceeb84cec37ee765ac900f33e00be326ba382c14920078f7f5bef673e5b5c47e"
+ },
+ "x12604": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12604_export.glb",
+  "icon": "xeen_item_12604",
+  "items": [
+   12604
+  ],
+  "length": 48.1,
+  "model": "worlds/xeen/world_items/models/item_xeen_12604.glb",
+  "route": "meshy",
+  "sha256": "973d36257b3f3aefbb31f0635e36a3cb175c0a4fcfd8ec0588d7d528f258c567"
+ },
+ "x12605": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12605_export.glb",
+  "icon": "xeen_item_12605",
+  "items": [
+   12605
+  ],
+  "length": 56.2,
+  "model": "worlds/xeen/world_items/models/item_xeen_12605.glb",
+  "route": "meshy",
+  "sha256": "304c767a22d7aa9dad6c8cb78ff6b6ac1135944bc0b9bae6e895094a77633e15"
+ },
+ "x12606": {
+  "builder": "relief",
+  "export": "level_generation/props/items_xeen_claude/work/relief/x12606_export.glb",
+  "icon": "xeen_item_12606",
+  "items": [
+   12606
+  ],
+  "length": 120.5,
+  "model": "worlds/xeen/world_items/models/item_xeen_12606.glb",
+  "route": "relief",
+  "sha256": "8f8e223fddd92e4d3442fc5438b95685b1ebff14ebfb033ef29dd1bafa0de71e"
+ },
+ "x12607": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12607_export.glb",
+  "icon": "xeen_item_12607",
+  "items": [
+   12607
+  ],
+  "length": 53.6,
+  "model": "worlds/xeen/world_items/models/item_xeen_12607.glb",
+  "route": "meshy",
+  "sha256": "46c76e253cf2af81b0a19d1ba58fb9b18e9bcd447897ad919fc8808e1ad88aeb"
+ },
+ "x12608": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12608_export.glb",
+  "icon": "xeen_item_12608",
+  "items": [
+   12608
+  ],
+  "length": 63.5,
+  "model": "worlds/xeen/world_items/models/item_xeen_12608.glb",
+  "route": "meshy",
+  "sha256": "f6990c5f0c91b576df53cc5b4848c5814edd63769306bde0dd6a88f93a8a1586"
+ },
+ "x12609": {
+  "builder": "relief",
+  "export": "level_generation/props/items_xeen_claude/work/relief/x12609_export.glb",
+  "icon": "xeen_item_12609",
+  "items": [
+   12609
+  ],
+  "length": 120.5,
+  "model": "worlds/xeen/world_items/models/item_xeen_12609.glb",
+  "route": "relief",
+  "sha256": "2ce59918c4c711f7c685e9f3fa34edc21efbd3a6510598a5955ed4121ffb1947"
+ },
+ "x12610": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12610_export.glb",
+  "icon": "xeen_item_12610",
+  "items": [
+   12610
+  ],
+  "length": 53.6,
+  "model": "worlds/xeen/world_items/models/item_xeen_12610.glb",
+  "route": "meshy",
+  "sha256": "7c9fe6d6c567e4b8e2ba2f1e7525c6e83cec29946acbce06aa157b2def26a892"
+ },
+ "x12611": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12611_export.glb",
+  "icon": "xeen_item_12611",
+  "items": [
+   12611
+  ],
+  "length": 59.0,
+  "model": "worlds/xeen/world_items/models/item_xeen_12611.glb",
+  "route": "meshy",
+  "sha256": "e9f48620291f0493414366ebc2543300d29b9200362e96aaf66acb905cfab4a7"
+ },
+ "x12612": {
+  "builder": "relief",
+  "export": "level_generation/props/items_xeen_claude/work/relief/x12612_export.glb",
+  "icon": "xeen_item_12612",
+  "items": [
+   12612
+  ],
+  "length": 120.5,
+  "model": "worlds/xeen/world_items/models/item_xeen_12612.glb",
+  "route": "relief",
+  "sha256": "97b92cd8169d923c996602d9cc147464d394d35a146ea24ef6453fbb7bb7e45a"
+ },
+ "x12613": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12613_export.glb",
+  "icon": "xeen_item_12613",
+  "items": [
+   12613
+  ],
+  "length": 63.9,
+  "model": "worlds/xeen/world_items/models/item_xeen_12613.glb",
+  "route": "meshy",
+  "sha256": "befce1b3885687e3a67a14e6921c0be705a08ef9bbeb8867ffe1c9e4b1de4f4d"
+ },
+ "x12614": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12614_export.glb",
+  "icon": "xeen_item_12614",
+  "items": [
+   12614
+  ],
+  "length": 53.6,
+  "model": "worlds/xeen/world_items/models/item_xeen_12614.glb",
+  "route": "meshy",
+  "sha256": "2b57fbf61a7b16afa22b58c190f0aa4089de8dabd19edb9f1c21a7d77c522685"
+ },
+ "x12615": {
+  "builder": "relief",
+  "export": "level_generation/props/items_xeen_claude/work/relief/x12615_export.glb",
+  "icon": "xeen_item_12615",
+  "items": [
+   12615
+  ],
+  "length": 120.5,
+  "model": "worlds/xeen/world_items/models/item_xeen_12615.glb",
+  "route": "relief",
+  "sha256": "40db3f872b29c96aa5b6b893410ca6fccd03a8bdbbe605962b515d686ed41b6b"
+ },
+ "x12616": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12616_export.glb",
+  "icon": "xeen_item_12616",
+  "items": [
+   12616
+  ],
+  "length": 51.3,
+  "model": "worlds/xeen/world_items/models/item_xeen_12616.glb",
+  "route": "meshy",
+  "sha256": "f149f0edcddc4b53f020ce5908215135a1ce28f125a4300453a70ea8b97c63a8"
+ },
+ "x12617": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12617_export.glb",
+  "icon": "xeen_item_12617",
+  "items": [
+   12617
+  ],
+  "length": 58.5,
+  "model": "worlds/xeen/world_items/models/item_xeen_12617.glb",
+  "route": "meshy",
+  "sha256": "0ccbaf4e045aefaa78334ef8b37f6986c19fc543b967c118c23b8a47e3e3abad"
+ },
+ "x12618": {
+  "builder": "relief",
+  "export": "level_generation/props/items_xeen_claude/work/relief/x12618_export.glb",
+  "icon": "xeen_item_12618",
+  "items": [
+   12618
+  ],
+  "length": 120.5,
+  "model": "worlds/xeen/world_items/models/item_xeen_12618.glb",
+  "route": "relief",
+  "sha256": "880c341079fdbc0cc9b422d630a7cdbe84bf645aa45bc29cc8656a1a390007c3"
+ },
+ "x12619": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12619_export.glb",
+  "icon": "xeen_item_12619",
+  "items": [
+   12619
+  ],
+  "length": 63.9,
+  "model": "worlds/xeen/world_items/models/item_xeen_12619.glb",
+  "route": "meshy",
+  "sha256": "61856d0c11d04b00c194b6730e30a84175785ec483410ba6ec116a20646af66b"
+ },
+ "x12620": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12620_export.glb",
+  "icon": "xeen_item_12620",
+  "items": [
+   12620
+  ],
+  "length": 50.9,
+  "model": "worlds/xeen/world_items/models/item_xeen_12620.glb",
+  "route": "meshy",
+  "sha256": "ee7b4258a9c21238437f1890a9cb9d3ad800323f5ccab90cdb4bffde7f69276f"
+ },
+ "x12621": {
+  "builder": "relief",
+  "export": "level_generation/props/items_xeen_claude/work/relief/x12621_export.glb",
+  "icon": "xeen_item_12621",
+  "items": [
+   12621
+  ],
+  "length": 120.5,
+  "model": "worlds/xeen/world_items/models/item_xeen_12621.glb",
+  "route": "relief",
+  "sha256": "513e8dae0128eaa9c6df05fb39e74ae2f9c562c46d206615610db39dd66c9dde"
+ },
+ "x12622": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12622_export.glb",
+  "icon": "xeen_item_12622",
+  "items": [
+   12622
+  ],
+  "length": 53.6,
+  "model": "worlds/xeen/world_items/models/item_xeen_12622.glb",
+  "route": "meshy",
+  "sha256": "58c63f9bdb9921e5bf9aee56007d56e9792aedccbe934fa038b4241c51cd3610"
+ },
+ "x12623": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12623_export.glb",
+  "icon": "xeen_item_12623",
+  "items": [
+   12623
+  ],
+  "length": 59.0,
+  "model": "worlds/xeen/world_items/models/item_xeen_12623.glb",
+  "route": "meshy",
+  "sha256": "a526699d6b2d6121dd2d20da6c09f2d9ce0095ed65577628ec503ff5c7456b8c"
+ },
+ "x12624": {
+  "builder": "relief",
+  "export": "level_generation/props/items_xeen_claude/work/relief/x12624_export.glb",
+  "icon": "xeen_item_12624",
+  "items": [
+   12624
+  ],
+  "length": 120.5,
+  "model": "worlds/xeen/world_items/models/item_xeen_12624.glb",
+  "route": "relief",
+  "sha256": "9f99a86d6a218ed48962e193bcc7e2a729abdcc5fdd2c9d195dea78876be7cec"
+ },
+ "x12625": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12625_export.glb",
+  "icon": "xeen_item_12625",
+  "items": [
+   12625
+  ],
+  "length": 64.8,
+  "model": "worlds/xeen/world_items/models/item_xeen_12625.glb",
+  "route": "meshy",
+  "sha256": "d82d25dd8433f3dc597d79e88be51917b41eaffba8862df8ae79226c80f6bb5d"
+ },
+ "x12626": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12626_export.glb",
+  "icon": "xeen_item_12626",
+  "items": [
+   12626
+  ],
+  "length": 60.3,
+  "model": "worlds/xeen/world_items/models/item_xeen_12626.glb",
+  "route": "meshy",
+  "sha256": "a4dad24586efd48b711b6fe66c81394b4650f5a7e0df2a9e08109646973da4b6"
+ },
+ "x12627": {
+  "builder": "relief",
+  "export": "level_generation/props/items_xeen_claude/work/relief/x12627_export.glb",
+  "icon": "xeen_item_12627",
+  "items": [
+   12627
+  ],
+  "length": 120.5,
+  "model": "worlds/xeen/world_items/models/item_xeen_12627.glb",
+  "route": "relief",
+  "sha256": "cf41f561fca96432bde982ac650a281838140e1629cca836a8e0c02a56492c0e"
+ },
+ "x12628": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12628_export.glb",
+  "icon": "xeen_item_12628",
+  "items": [
+   12628
+  ],
+  "length": 48.6,
+  "model": "worlds/xeen/world_items/models/item_xeen_12628.glb",
+  "route": "meshy",
+  "sha256": "52f18ebf1a1a1d1efb0435230fdf65c5b406b71de799b64a1754d21ebb397660"
+ },
+ "x12629": {
+  "builder": "stand_meshy",
+  "export": "level_generation/props/items_xeen_claude/work/codex_tex/x12629_export.glb",
+  "icon": "xeen_item_12629",
+  "items": [
+   12629
+  ],
+  "length": 57.1,
+  "model": "worlds/xeen/world_items/models/item_xeen_12629.glb",
+  "route": "meshy",
+  "sha256": "1709c3beb7a8752eec85eb6dbeb092457990d76933708cecb46971f774e77921"
  }
 }

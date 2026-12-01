@@ -1,0 +1,23 @@
+{
+  "prompt": "Use case: precise-object-edit\nAsset type: corrected game-ready paint and material-mask orthographic view atlas\nPrimary request: Correct the immediately previous generated atlas using paint_mask_guide.png as the absolute silhouette and layout authority. Make exactly one targeted correction: remove every red, green, yellow, or blue speck, fringe, halo, smear, and stray pixel outside the guide silhouettes in rows 3-4, and remove any stray paint pixels outside the guide silhouettes in rows 1-2. Keep the same 3:4 transparent canvas, same 3-column by 4-row grid, same exact object positions, sizes, silhouettes, openings, gaps, views, and empty cells. Do not redraw, reshape, move, enlarge, crop, rotate, or redesign anything.\n\nRows 1-2 remain the previous clean unlit paint: brown leather, rusty riveted sheet-metal plates, grey chain mail, leather straps, iron buckles, dark soles, guided by design_reference.png and icon_x8.png. No lighting, cast shadows, ambient occlusion, highlights, reflections, glow, ground, added outline, or text.\n\nRows 3-4 must be exact clean masks clipped strictly to the authoritative grey guide silhouettes:\n- #FF0000 pure red: all metal, rivets, chain mail, and buckles.\n- #00FF00 pure green: all leather, hide, straps, padding, boot body, and leather sole components.\n- #0000FF pure blue: cloth, lining, or cord only if present.\n- #FFFF00 pure yellow: matte non-metal solids only if present.\nInside each mask silhouette use only these exact flat colors, with no gradients, shading, texture, semi-transparent color, blended colors, soft overspray, or colored edge halos. Every mask silhouette pixel gets exactly one listed color. Outside the silhouettes is alpha 0, perfectly transparent.\n\nKeep boot interiors, holes, openings, all gaps, and all space between objects transparent exactly as in paint_mask_guide.png. Column 3 of row 2 and column 3 of row 4 remain completely empty and transparent. No magenta. The previous output's colored speckling and fringes outside silhouettes must be completely absent.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "d5233618ab25dbc6337d8fd15d755ca763f313c3910a6ce0ddb520e347b6ef0d"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "dda3ebd1f79bf6c3514a7db21fff5d139f3fbf68123909a2672f98debed2581d"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "699ba8974d4e0e7dc6711e7c6049cf8306ddea676f1522b63680eebbf9d268fc"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a230fa-f058-7330-a45f-8fc78c16931a/exec-48f14945-c46e-4fec-80c8-d225ed690880.png",
+  "output": "paint_mask_raw_v1.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}

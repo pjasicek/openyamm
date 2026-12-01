@@ -1,0 +1,20 @@
+{
+  "prompt": "Correct the previous generated atlas using paint_mask_guide.png as the sole immutable geometry, silhouette, position, size, alpha, and layout authority. Transparent 3:4 PNG with the exact three-column by four-row atlas: FRONT, BACK, LEFT / RIGHT, TOP, empty repeated for paint and material-mask halves. Paint rows: unlit olive-green leather hood and flaps, iridescent teal-green glass shards, brown cords, teal crystal chimes, and restrained fasteners, following design_reference.png and icon_x8.png; all spaces beneath and between shards are olive leather, with no black, lighting, shadows, highlights, reflections, glow, outlines, or spill. Mask rows: exact guide silhouettes filled only with flat #FF0000 metal, #00FF00 leather, #0000FF cloth and cords, #000000 glass and crystals, and #FFFF00 matte non-metal solids; no shading, texture, gradients, blended interior colors, or pixels outside the silhouettes. Preserve every guide opening as transparent, keep both empty cells transparent, and do not shift, resize, redraw, crop, rotate, reinterpret, or extend any object. Remove all edge spill, halos, residue, background, ground, text, watermark, magenta, and extra objects.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "7f17499b762f3c207c2e91420d5450a59f4e549ac9a11a6b92545f1637e7a74f"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "965e43f91e4a3420ebc7e49e620b3c90d9fc3f5c78b81e682ef16938eb489a1e"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "80816361cc3f0d70f081353ca1be97ee473482455109d7a061bb3a9930e28cce"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a23112-d689-7af3-b0b5-288cf508292d/exec-248ced6a-dd5a-402a-85e3-cdfac7b805f5.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12613/paint_mask_raw_v2.png",
+  "size": [1086, 1448]
+}

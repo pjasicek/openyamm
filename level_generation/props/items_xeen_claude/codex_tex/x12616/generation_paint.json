@@ -1,0 +1,28 @@
+{
+  "prompt": "Correct the current generated atlas so it exactly follows paint_mask_guide.png: preserve the painted Coral Leather Helmet appearance in rows 1-2, but clip every object to the guide's exact position, scale, silhouette, holes, openings, and transparency. Delete every speck, fringe, glow, halo, stray pixel, color cloud, and painted pixel outside the guide silhouettes. Keep the 1536x2048 three-column by four-row layout, with column 3 of rows 2 and 4 fully transparent. Rows 1-2 use unlit base color matching design_reference.png and icon_x8.png: reddish coral-textured leather, warm ochre metal edging and fittings, iridescent pearl brow jewel, red coral branch, cream/tan shells, olive-green seaweed, and pitted coral cheek plates; no directional lighting, cast shadows, ambient occlusion, hot highlights, reflections, glow, outlines, background, or effects. Rebuild rows 3-4 as hard flat material masks inside the repeated guide silhouettes using only #FF0000 for metal, #00FF00 for leather/hide, #0000FF for cloth/lining/cord/ribbon/hair/seaweed, #000000 for pearl/gem/glass/enamel, and #FFFF00 for matte non-metal solids including coral branches, shells, bone/horn/stone-like ornaments, and pitted coral cheek plates. Every silhouette pixel gets one category color at full opacity; outside pixels and guide openings remain fully transparent. No shading, texture, gradients, outlines, soft brush noise, speckles, partial opacity, unlisted colors, text, labels, borders, ground, or extra objects.",
+  "inputs": [
+    {
+      "path": "paint_mask_guide.png",
+      "sha256": "5ea16d4caf154302c4edfb485e8d2628d02ebb5e4adee3ccc50b2318fe0cedc4"
+    },
+    {
+      "path": "design_reference.png",
+      "sha256": "bd8dd47e83dba5036983d50d5bd1dc4716c3b28990e12e9b283651ae0c0d217f"
+    },
+    {
+      "path": "icon_x8.png",
+      "sha256": "fef3cede901539c53562626df6b1c27bff17cc804302c5052ff536f68575c465"
+    },
+    {
+      "path": "/home/pjasicek/.codex/generated_images/01a23112-d689-78e3-9b47-78d1f5b85532/exec-dd7e83ed-eec8-4592-91a4-4a4554bc5921.png",
+      "sha256": "df13fa35662d537be0b30930dcdafd19e9376b759c631000a480a235c8b7be44",
+      "role": "first generation supplied to the permitted corrective regeneration"
+    }
+  ],
+  "original_output_path": "/home/pjasicek/.codex/generated_images/01a23112-d689-78e3-9b47-78d1f5b85532/exec-e0a8395b-d864-4382-8928-ae3643cae928.png",
+  "output": "level_generation/props/items_xeen_claude/codex_tex/x12616/paint_mask_raw_v2.png",
+  "size": {
+    "width": 1086,
+    "height": 1448
+  }
+}
