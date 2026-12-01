@@ -1,0 +1,348 @@
+format: 1
+counter: 45
+pins:
+  - id: pin:p1
+    text: "is this floating intended?"
+    source: game
+    world: xeen
+    map: xeen_d7.blv
+    pose:
+      position: [11239.956, 3196.881, 1408]
+      yaw_radians: 3.566
+      pitch_degrees: -5.171
+      heading_yaw_units: 1162
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-27T19:55:03
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-195503-xeen_d7.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "It was meant to float, but 64 over the cloud read as a fault beside a porch and door that stand on it. The capstone now stands on a low gilt foot in its cloud, with no gap."
+        created: 2026-11-30T14:38:32
+        revision: c65d53cbdf7f01296df964e775c4e89d
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r1.png, .oymap/pins/pictures/p1-r1-2.png, .oymap/pins/pictures/p1-r1-3.png]
+  - id: pin:p2
+    text: not reachable
+    source: game
+    world: xeen
+    map: xeen_d7.blv
+    pose:
+      position: [8039.243, 3840.366, 1408]
+      yaw_radians: 2.744
+      pitch_degrees: -64.343
+      heading_yaw_units: 894
+    picture: .oymap/pins/pictures/p2.png
+    author: user
+    created: 2026-11-27T19:56:25
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-195625-xeen_d7.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "These Cloud Dragons were placed beside their road, over the void, so they hung at the safety floor far below. Both dragon groups now stand on their roads (the east causeway and the lake road), within reach, and every flyer of the Skyroads is leashed to 1,536 from its post (D-217). Still open, sent to the engine: a leashed flyer can sink under its road while it chases a party standing lower."
+        created: 2026-11-30T14:38:30
+        revision: c65d53cbdf7f01296df964e775c4e89d
+        status: resolved
+        pictures: [.oymap/pins/pictures/p2-r1.png, .oymap/pins/pictures/p2-r1-2.png]
+  - id: pin:p3
+    text: maybe put this more to the left
+    source: game
+    world: xeen
+    map: xeen_d7.blv
+    pose:
+      position: [15102.379, -4326.637, 896]
+      yaw_radians: 2.352
+      pitch_degrees: -5.349
+      heading_yaw_units: 767
+    picture: .oymap/pins/pictures/p3.png
+    author: user
+    created: 2026-11-27T19:59:25
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-195925-xeen_d7.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "The Sky Lake's board stood in front of the scarab stalls; it now stands at the left end of their row. It is blank on purpose so far (the Skyroads' boards show their words when you point at them); whether to letter them is with the designers."
+        created: 2026-11-30T14:38:32
+        revision: c65d53cbdf7f01296df964e775c4e89d
+        status: resolved
+        pictures: [.oymap/pins/pictures/p3-r1.png, .oymap/pins/pictures/p3-r1-2.png, .oymap/pins/pictures/p3-r1-3.png]
+  - id: pin:p4
+    text: the golem is not reachable
+    source: game
+    world: xeen
+    map: xeen_d7.blv
+    pose:
+      position: [28014.184, -10876.246, 938.177]
+      yaw_radians: 3.975
+      pitch_degrees: -39.305
+      heading_yaw_units: 1295
+    picture: .oymap/pins/pictures/p4.png
+    author: user
+    created: 2026-11-27T20:01:19
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-200119-xeen_d7.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "The golems of six road groups stood on the map's unseen safety floor 7,000 under the Skyroads: each group's place was taken on the ring's line, and that road runs up to 277 beside it, so one golem stood past the road's edge. Every golem now stands on its road, either side of the paved band; a check (check_open_air.py) fails any monster with no floor under it."
+        created: 2026-11-30T14:38:29
+        revision: c65d53cbdf7f01296df964e775c4e89d
+        status: resolved
+        pictures: [.oymap/pins/pictures/p4-r1.png, .oymap/pins/pictures/p4-r1-2.png]
+  - id: pin:p5
+    text: the golem is not reachable
+    source: game
+    world: xeen
+    map: xeen_d7.blv
+    pose:
+      position: [28035.557, -13273.805, 850.541]
+      yaw_radians: 4.208
+      pitch_degrees: -88.731
+      heading_yaw_units: 1372
+    picture: .oymap/pins/pictures/p5.png
+    author: user
+    created: 2026-11-27T20:01:50
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-200150-xeen_d7.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "The golems of six road groups stood on the map's unseen safety floor 7,000 under the Skyroads: each group's place was taken on the ring's line, and that road runs up to 277 beside it, so one golem stood past the road's edge. Every golem now stands on its road, either side of the paved band; a check (check_open_air.py) fails any monster with no floor under it."
+        created: 2026-11-30T14:38:29
+        revision: c65d53cbdf7f01296df964e775c4e89d
+        status: resolved
+        pictures: [.oymap/pins/pictures/p5-r1.png, .oymap/pins/pictures/p5-r1-2.png]
+  - id: pin:p6
+    text: z-fighting
+    source: game
+    world: xeen
+    map: xeen_d7.blv
+    pose:
+      position: [6655.369, -19290.43, 768]
+      yaw_radians: 5.666
+      pitch_degrees: -41.084
+      heading_yaw_units: 1847
+    picture: .oymap/pins/pictures/p6.png
+    author: user
+    created: 2026-11-27T20:04:08
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-200408-xeen_d7.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "The barge's gangway sill lay in the plane of the gangplank's top and showed through it as a gilt wedge. The sill is lower now, inside the plank, on all four merchants' barges; a new check (check_model_faces.py) looks for parts of a model lying in one plane."
+        created: 2026-11-30T14:38:31
+        revision: c65d53cbdf7f01296df964e775c4e89d
+        status: resolved
+        pictures: [.oymap/pins/pictures/p6-r1.png, .oymap/pins/pictures/p6-r1-2.png]
+  - id: pin:p7
+    text: the golem is not reachable
+    source: game
+    world: xeen
+    map: xeen_d7.blv
+    pose:
+      position: [-20705.977, -18225.693, 776]
+      yaw_radians: 3.266
+      pitch_degrees: -57.405
+      heading_yaw_units: 1064
+    picture: .oymap/pins/pictures/p7.png
+    author: user
+    created: 2026-11-27T20:08:03
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-200803-xeen_d7.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "The golems of six road groups stood on the map's unseen safety floor 7,000 under the Skyroads: each group's place was taken on the ring's line, and that road runs up to 277 beside it, so one golem stood past the road's edge. Every golem now stands on its road, either side of the paved band; a check (check_open_air.py) fails any monster with no floor under it."
+        created: 2026-11-30T14:38:30
+        revision: c65d53cbdf7f01296df964e775c4e89d
+        status: resolved
+        pictures: [.oymap/pins/pictures/p7-r1.png]
+  - id: pin:p8
+    text: z-fighting
+    source: game
+    world: xeen
+    map: xeen_d7.blv
+    pose:
+      position: [-27537.199, -19300.094, 768]
+      yaw_radians: 5.43
+      pitch_degrees: -25.227
+      heading_yaw_units: 1770
+    picture: .oymap/pins/pictures/p8.png
+    author: user
+    created: 2026-11-27T20:08:38
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-200838-xeen_d7.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "The Rest Stop's hut stood with a wall across Castle Kalindra's roof hatch; it now stands on the south side of the corner, clear of both hatches, and the hatch plates are metal all round (their pale rim showed dark-red joints). No two faces in one plane were found at this spot, on 3.5's map or now."
+        created: 2026-11-30T14:38:31
+        revision: c65d53cbdf7f01296df964e775c4e89d
+        status: resolved
+        pictures: [.oymap/pins/pictures/p8-r1.png, .oymap/pins/pictures/p8-r1-2.png, .oymap/pins/pictures/p8-r1-3.png]
+  - id: pin:p9
+    text: the golem is not reachable
+    source: game
+    world: xeen
+    map: xeen_d7.blv
+    pose:
+      position: [-21062.74, 18206.768, 1263.052]
+      yaw_radians: 3.211
+      pitch_degrees: -78.134
+      heading_yaw_units: 1047
+    picture: .oymap/pins/pictures/p9.png
+    author: user
+    created: 2026-11-27T20:12:05
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-201205-xeen_d7.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "The golems of six road groups stood on the map's unseen safety floor 7,000 under the Skyroads: each group's place was taken on the ring's line, and that road runs up to 277 beside it, so one golem stood past the road's edge. Every golem now stands on its road, either side of the paved band; a check (check_open_air.py) fails any monster with no floor under it."
+        created: 2026-11-30T14:38:30
+        revision: c65d53cbdf7f01296df964e775c4e89d
+        status: resolved
+        pictures: [.oymap/pins/pictures/p9-r1.png, .oymap/pins/pictures/p9-r1-2.png]
+  - id: pin:p10
+    text: dragons are not reachable
+    source: game
+    world: xeen
+    map: xeen_d7.blv
+    pose:
+      position: [-6109.469, 18104.32, 1288]
+      yaw_radians: 5.468
+      pitch_degrees: -20.045
+      heading_yaw_units: 1782
+    picture: .oymap/pins/pictures/p10.png
+    author: user
+    created: 2026-11-27T20:13:44
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-201344-xeen_d7.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "These Cloud Dragons were placed beside their road, over the void, so they hung at the safety floor far below. Both dragon groups now stand on their roads (the east causeway and the lake road), within reach, and every flyer of the Skyroads is leashed to 1,536 from its post (D-217). Still open, sent to the engine: a leashed flyer can sink under its road while it chases a party standing lower."
+        created: 2026-11-30T14:38:31
+        revision: c65d53cbdf7f01296df964e775c4e89d
+        status: resolved
+        pictures: [.oymap/pins/pictures/p10-r1.png, .oymap/pins/pictures/p10-r1-2.png]
+  - id: pin:p11
+    text: the golem is not reachable
+    source: game
+    world: xeen
+    map: xeen_d7.blv
+    pose:
+      position: [24548.58, 18376.807, 1286.208]
+      yaw_radians: 3.2
+      pitch_degrees: -77.284
+      heading_yaw_units: 1043
+    picture: .oymap/pins/pictures/p11.png
+    author: user
+    created: 2026-11-27T20:17:53
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-201753-xeen_d7.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "The golems of six road groups stood on the map's unseen safety floor 7,000 under the Skyroads: each group's place was taken on the ring's line, and that road runs up to 277 beside it, so one golem stood past the road's edge. Every golem now stands on its road, either side of the paved band; a check (check_open_air.py) fails any monster with no floor under it."
+        created: 2026-11-30T14:38:30
+        revision: c65d53cbdf7f01296df964e775c4e89d
+        status: resolved
+        pictures: [.oymap/pins/pictures/p11-r1.png]
+  - id: pin:p12
+    text: the golem is not reachable
+    source: game
+    world: xeen
+    map: xeen_d7.blv
+    pose:
+      position: [25084.699, 18486.258, 1288]
+      yaw_radians: 5.165
+      pitch_degrees: -45.648
+      heading_yaw_units: 1684
+    picture: .oymap/pins/pictures/p12.png
+    author: user
+    created: 2026-11-27T20:17:59
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-201759-xeen_d7.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "The golems of six road groups stood on the map's unseen safety floor 7,000 under the Skyroads: each group's place was taken on the ring's line, and that road runs up to 277 beside it, so one golem stood past the road's edge. Every golem now stands on its road, either side of the paved band; a check (check_open_air.py) fails any monster with no floor under it."
+        created: 2026-11-30T14:38:30
+        revision: c65d53cbdf7f01296df964e775c4e89d
+        status: resolved
+        pictures: [.oymap/pins/pictures/p12-r1.png]
+  - id: pin:p13
+    text: z-fighting
+    source: game
+    world: xeen
+    map: xeen_d7.blv
+    pose:
+      position: [29257.58, 4615.867, 1152]
+      yaw_radians: 5.223
+      pitch_degrees: -35.902
+      heading_yaw_units: 1702
+    picture: .oymap/pins/pictures/p13.png
+    author: user
+    created: 2026-11-27T20:25:38
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-202538-xeen_d7.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "The barge's gangway sill lay in the plane of the gangplank's top and showed through it as a gilt wedge. The sill is lower now, inside the plank, on all four merchants' barges; a new check (check_model_faces.py) looks for parts of a model lying in one plane."
+        created: 2026-11-30T14:38:31
+        revision: c65d53cbdf7f01296df964e775c4e89d
+        status: resolved
+        pictures: [.oymap/pins/pictures/p13-r1.png]
+  - id: pin:p14
+    text: the exit from earth dungeon is too close to the border
+    source: game
+    world: xeen
+    map: xeen_d7.blv
+    pose:
+      position: [27228.908, -17562.133, 768]
+      yaw_radians: 5.545
+      pitch_degrees: -4.784
+      heading_yaw_units: 1807
+    picture: .oymap/pins/pictures/p14.png
+    author: user
+    created: 2026-11-28T19:52:56
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261128-195256-xeen_d7.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "The four returns from the planes stood 64 to 480 from the cloud's edge. Each now arrives 1,050 or more from it, between the corner's two roads; a check holds every arrival of the open-air maps 512 or more from the void."
+        created: 2026-11-30T14:38:32
+        revision: c65d53cbdf7f01296df964e775c4e89d
+        status: resolved
+        pictures: [.oymap/pins/pictures/p14-r1.png, .oymap/pins/pictures/p14-r1-2.png]
+  - id: pin:p15
+    text: the exit from earth dungeon is too close to the border
+    source: game
+    world: xeen
+    map: xeen_d7.blv
+    pose:
+      position: [27402.986, 17767.971, 1280]
+      yaw_radians: 0.733
+      pitch_degrees: -6.022
+      heading_yaw_units: 239
+    picture: .oymap/pins/pictures/p15.png
+    author: user
+    created: 2026-11-28T19:59:31
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261128-195931-xeen_d7.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "The four returns from the planes stood 64 to 480 from the cloud's edge. Each now arrives 1,050 or more from it, between the corner's two roads; a check holds every arrival of the open-air maps 512 or more from the void."
+        created: 2026-11-30T14:38:32
+        revision: c65d53cbdf7f01296df964e775c4e89d
+        status: resolved
+        pictures: [.oymap/pins/pictures/p15-r1.png]

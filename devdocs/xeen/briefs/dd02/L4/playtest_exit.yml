@@ -1,6 +1,6 @@
 # The front door out of Ellinger's Tower (DD-02) onto D1 (lane A8, 2026-11-20). From the map's start just inside the
 # door, the exit window (leave Ellinger's Tower?), OK: the party stands on D1 (Castleview Vale, A6) at A6's return
-# point for the tower door (D1 event 102, thing:ellinger_tower, its face at 3285, 9321): (2560, 9216, 1152), facing
+# point for the tower door (D1 event 102, thing:ellinger_tower, its face at 3285, 9321): (3072, 9216, 1152), facing
 # east, and walks off. Run with --world xeen --map xeen_dd02.blv (output/studio_cal/dd02/four.sh).
 id: xeen.dd02.l4.exit_d1
 title: Ellinger's Tower (DD-02 L4), out by the front door to D1
@@ -27,7 +27,8 @@ steps:
   - advance_runtime: {seconds: 1.5, follow_map_move: true}
   - assert: {map: xeen_d1.odm}
   - play_lua: {source: "log('arrival ' .. status())"}
-  - assert: {party_position: {x: 2560, y: 9216, radius: 128, z_min: 1120, z_max: 1190}}
-  # Off the doorstep, north along the tower's west side.
-  - walk_to: {x: 2560, y: 9700, z: 1152, z_tolerance: 250, radius: 160, timeout_seconds: 30}
+  - assert: {party_position: {x: 3072, y: 9216, radius: 128, z_min: 1120, z_max: 1190}}
+  # Off the doorstep, south down the lane between the jail and the tower toward the street (Castleview's
+  # townsfolk walk this lane: a greeting on the way is closed).
+  - walk_to: {x: 3072, y: 8448, z: 1152, z_tolerance: 250, radius: 200, timeout_seconds: 40, close_dialogs: true}
   - assert: {map: xeen_d1.odm}

@@ -13,7 +13,10 @@ events:
             map_var: alister_hidden
           value: 1
       - show: deco:lizard
-    notes: "The paying talk sets 118147 (A3's q-f1 topic 'Dragon egg'); the second after it closes he is hidden and the lizard shown in the same visit (D-57 Q27)."
+      - lua: "evt.SpawnWorldEffect(\"mm9:smoke\", -1040, -768, 0, 0.8)"
+      - lua: "evt.PlaySoundName(\"xeen_phase_shift\", -1040, -768, 64)"
+      - lua: "XeenQuests.hook(\"q-f1.alister_changed\")"
+    notes: "The paying talk sets 118147 (A3's q-f1 topic 'Dragon egg'); the second after it closes he is hidden and the lizard shown in the same visit (D-57 Q27), and the status line says what happened (A3's q-f1.alister_changed; the player's pin FD-04 p1 \"he was exchanged with a lizard\", 2026-11-30)."
   - id: evt:alister_gone_load
     preset: script
     trigger: load
@@ -840,6 +843,13 @@ events:
     else_effects:
       - lua: "if IsQBitSet(QBit(118144)) then evt.StatusText(\"The lever is down.\") else evt.SimpleMessage(\"The lever won't budge.\\nA voice booms: Ring the four gongs and then pull the lever. Touch any treasure and you'll have to start over!\") end"
     notes: "aazex123:1-3: before the four gongs 'The lever won't budge.' and the voice (one window); after them it raises the shutter for good (118144, D-43 one-way)."
+  - id: evt:lizard
+    preset: script
+    source: deco:lizard
+    title: Alister
+    effects:
+      - lua: "XeenQuests.hook(\"q-f1.lizard\")"
+    notes: "The lizard Alister became answers a click (A3's q-f1.lizard; FD-04 p1, 2026-11-30)."
   - id: evt:machine
     preset: script
     source: platform:machine
@@ -953,7 +963,7 @@ events:
     effects:
       - lua: "XeenQuests.hook(\"q-f2.shrine_great\")"
       - lua: "evt.PlaySoundName(\"6stone door0101\", 1952, 6650, -1632)"
-    notes: "The Shrine of Great Evil broken (the question, a blow or a spell): A3's q-f2.shrine_great (its experience once)."
+    notes: "The Shrine of Great Evil broken (the click, a blow or a spell): A3's q-f2.shrine_great (its experience once)."
   - id: evt:shrine_lesser
     preset: script
     source: platform:shrine_lesser
@@ -970,7 +980,7 @@ events:
     effects:
       - lua: "XeenQuests.hook(\"q-f2.shrine_lesser\")"
       - lua: "evt.PlaySoundName(\"6stone door0101\", -1952, 6650, -1632)"
-    notes: "The Shrine of Lesser Evil broken (the question, a blow or a spell): A3's q-f2.shrine_lesser (its experience once)."
+    notes: "The Shrine of Lesser Evil broken (the click, a blow or a spell): A3's q-f2.shrine_lesser (its experience once)."
   - id: evt:shrine_minor
     preset: script
     source: platform:shrine_minor
@@ -987,18 +997,18 @@ events:
     effects:
       - lua: "XeenQuests.hook(\"q-f2.shrine_minor\")"
       - lua: "evt.PlaySoundName(\"6stone door0101\", -1952, 7300, -1632)"
-    notes: "The Shrine of Minor Evil broken (the question, a blow or a spell): A3's q-f2.shrine_minor (its experience once)."
+    notes: "The Shrine of Minor Evil broken (the click, a blow or a spell): A3's q-f2.shrine_minor (its experience once)."
   - id: evt:shrine_ultimate
     preset: script
     source: platform:shrine_ultimate
-    question: {ask: "Destroy (Yes/No)?", answers: [Yes, Y], message: "Shrine of Ultimate Evil. The walls seem to lean on it, and dust runs from the ceiling. Destroy?"}
+    question: {ask: "Destroy (Yes/No)?", answers: [Yes, Y], message: "Shrine of Ultimate Evil. The walls seem to lean on it, and dust runs from the ceiling. Whoever breaks it will be thrown out of the dungeon. Destroy?"}
     title: Shrine of Ultimate Evil
     condition: {all: [{not: {destroyed: destructible:shrine_ultimate}}, {not: {qbit: ultimate_broken}}]}
     effects:
       - destroy: destructible:shrine_ultimate
     else_effects:
       - text: The shrine lies broken.
-    notes: "aazex122:11 with A3's tell (D-57 Q26): a real choice (D-121 keeps it); Yes breaks it (its on_destroyed does the rest); blows and spells too."
+    notes: "aazex122:11 with A3's tell (D-57 Q26): a real choice (D-121 keeps it); Yes breaks it, nothing else does, and the question says what follows (FD-04 p2) (its on_destroyed does the rest)."
   - id: evt:shrine_ultimate_down
     preset: script
     trigger: call
@@ -1009,7 +1019,7 @@ events:
           strength: 2
           seconds: 3
       - leave: exit:x7_gate
-    notes: "The Shrine of Ultimate Evil broken (the question, a blow or a spell): A3's q-f2.shrine_ultimate (Fire damage about 20 %, the source's line, 118148), the camera shake, and out through X7's gate at once, no window (D-57 Q26, D-63 13)."
+    notes: "The Shrine of Ultimate Evil broken (its question's Yes): A3's q-f2.shrine_ultimate (Fire damage about 20 %, the source's line, 118148), the camera shake, and out through X7's gate at once, no window (D-57 Q26, D-63 13)."
   - id: evt:shrine_ultimate_load
     preset: script
     trigger: load

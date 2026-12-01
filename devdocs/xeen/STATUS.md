@@ -2,6 +2,31 @@
 
 > **Start here (2026-11-21 ~17:00):** the third orchestrator stopped at usage limits; the fourth starts from [HANDOFF_ORCHESTRATOR4.md](HANDOFF_ORCHESTRATOR4.md).
 
+**2026-12-01 ~12:30 (orchestrator, record `ORCHESTRATOR_SESSION4.md`, last entries): the second look at the round's
+calls for the user (D-225–D-241, `reviews/DECIDER_BRIEF_20261201.md`, work `reviews/SECOND_LOOK_WORK_20261201.md`).**
+Ten calls kept; changed and built: Alamar in `xahulldk` (D6, contrast 23→32, D6's haze is the rest), D7's ten board
+texts lettered (`common/letter_boards.py`) and its parapet slot closed, `doorway.pinched` warning (6 sites at their
+maps' next rebuild), the 22 dungeon arrival offsets recorded (`check_arrivals_outdoor.yml`, `common/outdoor_arrival.py`),
+the RQ-4 / D-241 land-shade states (**shared**: bake sidecar `<map>.landshade`, the game swaps the land shade when an
+event hides a group; MM6–MM8 and Hesper unchanged until their next bake). Game release 5 (2026-12-01 09:46:33; unit
+3316/3316); D1, D2, D3, D5, D6, X3, X4, X5, X6, X7 re-baked; D6, D7 rebuilt. regressions.sh 123/123; main story 52/52
+normal and `--reload`, promotions 41/41, side quests 71/71. Open: things an event shows (hidden at load) cast no
+shade (older limit); D1's Kalindra stages not captured. Nothing committed.
+
+**2026-11-30 ~18:30 (orchestrator, record `ORCHESTRATOR_SESSION4.md`, last section): the player's sixth and last pin
+archive (49 pins, F87–F96, `reviews/PLAYER_FEEDBACK_20261130.md`): 46 resolved; DD-17 p2/p3 and FD-04 p3 open (not
+reproduced, need the player's save).** Decisions D-214–D-224. Binaries from HEAD: game and oymap 16:18:59 (release 4;
+unit 3314/3314, studio 571/571). **Shared behaviour changes (every world):** no first-person arms in cinematics; quest
+gifts by id arrive identified; the view follows a lift ridden in turn-based mode; a party's own area spell no longer
+borrows a map monster's identity (standard numbers unchanged; MAW: caster's dice, falloff to 0 at 512, DEVIATIONS
+175); MAW offers no reset of story-empty dungeons and says why (DEVIATIONS 209); leashed flyers keep their height band
+(no MM6–MM9 monster is leashed); co-op ProtocolVersion 25. Rebuilt and installed: D1, D4–D7, X1, X2, X4–X9, P1–P4,
+XD-02, XD-03, XD-07, XD-11, XD-17, XD-19, DD-02, DD-04, DD-15–DD-17, DD-22, FD-01–FD-04. `regressions.sh` 121 PASS
+0 FAIL; main story 52/52 and promotions 41/41 normal and `--reload`, side quests 71/71. Open: the round summary's
+list (DD-08 stair heads, P1 scree tops (D-240: kept, noted), engine items RQ-2/RQ-4/RQ-5 (D-240: RQ-5 an MM6-MM8
+survey only), leash-edge flip, DD-24 slope stall), l10n at
+release, the user's look at the design calls listed there. Nothing committed.
+
 **2026-11-27 ~12:40 (orchestrator, record `ORCHESTRATOR_SESSION4.md`): a player's fifth pin archive (62 pins, F78–F86,
 `reviews/PLAYER_FEEDBACK_20261127.md`): 59 resolved, DD-09 p1/p3/p4 open with replies; then every open item.** Decisions
 D-201–D-213. Binaries: game 10:49:48 (unit 3280/3280; `openyamm.prev_fb7`), oymap 11:45:42 (studio 565/565;

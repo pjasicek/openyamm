@@ -1,0 +1,26 @@
+format: 1
+counter: 4
+pins:
+  - id: pin:p1
+    text: i am stuck here
+    source: game
+    world: xeen
+    map: xeen_fd03.blv
+    pose:
+      position: [555, -1545.599, 2249.298]
+      yaw_radians: 1.25
+      pitch_degrees: -78.212
+      heading_yaw_units: 408
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-28T15:20:47
+    status: resolved
+    claimed_by: agent:xeen-fb8-dungeon-b
+    from: 20261128-152047-xeen_fd03.yml
+    replies:
+      - author: agent:xeen-fb8-dungeon-b
+        text: "The raised slab stood 64 off the stairwell bay's east wall: the party's centre walked out over the gap, the body did not fit down it, and it hung 55 under the slab with no way back (reproduced: walking and jumping only slid it along the slot). fd03/gen.py: the four slabs are 568 x 536 and stand 8 off the bay's east and outer walls, the flights and top steps 32 off the outer wall; rebuilt, baked, 6 of 6 playtests with the new playtest_edges.yml (walks into both walls from the raised slab and the top step and stands). New gate tools/xeen/check_slots.py (slot.wedge): FD-03 7 -> 0."
+        created: 2026-11-30T14:28:49
+        revision: cf0766864543d57a3c590153a141513e
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r1.png, .oymap/pins/pictures/p1-r1-2.png]

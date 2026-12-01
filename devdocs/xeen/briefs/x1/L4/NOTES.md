@@ -4,6 +4,18 @@ Xeen's starting outdoor map, a new map with no original, built from `devdocs/xee
 sketch), WORLD_DESIGN.md 5.1, QUESTS.md Act I and PLAN_YAML_NEEDS.md section 3. Built and played in MM7's world as
 a stand-in (`world: mm7`), as XD-01 to XD-05 are. Map file `xeen_x1.odm`, map_stats row 9130.
 
+## 2026-11-30 (xeen-fb8-outdoor2): D-214 Reflector, D-219 mouths
+
+Rebuilt and installed with its bake 15:44: walk, hostility and the six extra scenarios pass; audit 0 errors.
+- **D-214 (X1 p32):** `thing:water_reflector` is the kit's Reflector (`tools/xeen/kit_pieces.py reflector` in
+  `gen.py`): cold `xcdwater`, lit `xcorewater` after m37.water (111743), `thing:water_reflector_glow`, the bed's
+  `sound:reflector_hum`, `evt:reflector_state`; models `reflector_*.gltf` beside this L4. Walk: set m36.started,
+  click, assert the bit and the glow. `check_reflectors.py` 0.
+- **D-219:** the mine's mouth 448 x 384 (was 352 high), the three nodes behind the mine's and the orc caves' fronts at
+  their floors (`MOUTH_NODES` in `heights.nodes`; the land rose 78 and 87 in their throats,
+  now 22 and 14); the shoulder rocks moved beside the wider rock; the Clan King's shaft head 384 x 384 (was 192 high,
+  its lid's back 448).
+
 ## Tenth session (2026-11-20, A5): texture fit (merge point 16)
 
 - The base course (`foundation` 128) fell back to the wall texture, so the plaster kit's half-timber panel `hhm2b2` (a

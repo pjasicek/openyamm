@@ -304,3 +304,18 @@ pictures: output/studio_cal/a8_s29/shots/fd01_chests.jpg (all four on the floor 
   the sink unchanged) and the east and west ones are 300 long, 2 short of the long sheets. Findings 8 -> 0; audit 0/0,
   drops as before (the stasis vault), monster fit 0, playtests 8 of 8; installed, baked. Pictures
   `output/xeen_fb/p7_fb7_dungeon/a/fd01/before|after/`.
+
+## Feedback round 2026-11-30 (agent:xeen-fb8-dungeon-b, for A8)
+
+- **FD-01 p1 "you can see through" (resolved, engine).** Not a map fault: the lift cage ridden in turn-based mode left
+  the view in the sector the ride began in (`IndoorPartyRuntime::translatePartyPosition` moved the party without
+  looking its sectors up again), so the lift head drew as plain sky at the pin's pose (z 8 is the cage's top at the
+  head). Fixed in the game of 2026-11-30 14:20:33 (request `output/xeen_fb/p10_dungeon/handoff/
+  ENGINE_REQUEST_fd01_lift_turn_based.md`); before `output/xeen_fb/p10_dungeon/b/fd01/ride2/01-tb-up-head.png`, after
+  `b/fd01/after_ride2/01-tb-up-head.png`, sheet `b/fd01/p1_before_after.jpg`. No generator change for it.
+- **D-215: the four chests are MM6's Ancient chest** (`dress.py` `LOCKER = {'kind': 'ch5'}`; were MM8's `gt002`):
+  every room of the depths is a machine room (`tools/xeen/check_chest_kinds.py` 0 errors). Capture
+  `output/xeen_fb/p10_dungeon/b/fd01/ch5/sheet.jpg`: the orange chest reads clearly against the dark teal.
+- Rebuilt with the oymap of 13:36 and installed 13:55, baked straight after (default profile), MAW reserve rerun
+  (34 of 34). Audit 0 errors / 0 warnings, check_faces 0, monster fit 0, check_slots 0, playtests 8 of 8 from the
+  stage; check_drops 1 as before (the stasis vault, by design: its centre moved with the chest's new top face).

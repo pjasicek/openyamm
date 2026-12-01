@@ -151,6 +151,10 @@ heights:
       unit: 32
       rows: [[26, 26]]
       notes: "D-95: the xd25_stair's sunken approach, 224 under the land; its ramp rises south to row 82."
+    - at: [45, 41]
+      unit: 32
+      rows: [[57, 57, 57], [57, 57, 57]]
+      notes: "D-219: XD-26's throat at the mouth's floor."
 water:
   bodies:
     - id: water:falls_pool
@@ -1926,6 +1930,7 @@ structures:
     at: [46, 41]
     size: [640, 1024]
     textures: {door: 7solid01, shell: cwb1}
+    floor: 1824
     title: The Gargoyle Eyrie
     into: {map: xeen_xd26.blv, at: [1344, -1000, 0], facing: 512, screen: {text: 5026}}
     hint: Gargoyle Eyrie

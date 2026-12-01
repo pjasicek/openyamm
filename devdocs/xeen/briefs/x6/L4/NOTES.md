@@ -9,6 +9,14 @@ output/studio_cal/a5/install_baked.sh xeen_x6 devdocs/xeen/briefs/x6/L4 output/s
 output/studio_cal/x6/present/bake_profile.json`; the minimap with `output/studio_cal/x6/present/redo.sh minimap`. The
 doors and arrivals are in [DOORS.md](DOORS.md).
 
+## 2026-11-30 (xeen-fb8-outdoor2): D-214 Reflector
+
+Rebuilt and installed with its bake 15:45: walk, hostility and the three extra scenarios pass; audit 0 errors.
+The obelisk on the rock spit is the kit's Reflector (`tools/xeen/kit_pieces.py reflector`, `places.reflector_pieces()`):
+cold `xcdair`, lit `xcoreair` after m37.air (111740), `thing:air_reflector_glow`, the bed's `sound:reflector_hum`,
+`evt:reflector_state`; models `reflector_*.gltf` beside this L4. Walk: set m36.started, click, assert the bit and the
+glow. `check_reflectors.py` 0.
+
 ## State
 
 **Eighteenth session (2026-11-21, 06:10-): FD-02 open.** A7's FD-02 installed, so `places.dungeon_way('fd02', ...)`

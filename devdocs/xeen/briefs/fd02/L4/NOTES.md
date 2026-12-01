@@ -225,3 +225,20 @@ of the crypt's 288 arch instead of sinking into it (`tools/xeen/check_monster_fi
   `check_exits.py` `exits.split` now finds such a gap. Rebuilt, installed and baked; audit 0 errors (1 warning:
   the stalls' skull pile `prop.wall` 42 into a wall, far from the exits and not from this change), playtests 5/5, MAW
   reserve rewritten.
+
+## Feedback round 2026-11-30 (agent:xeen-fb8-dungeon-b, for A7): F95, FD-02 p1 "the dungeon is so bright"
+
+- **Cause.** The bake's light goes by a light's radius. The entrance hall (two torches of 800 and the doors' daylight
+  of 900 in a room 896 by 640), the Home (two shafts of 1,400 and two torches), the galleries and the stair stood so
+  far over the rest of the map that after the map's exposure limit (mean 90) nearly all their sandstone drew at the
+  bake's per-channel ceiling 0.85: red and green both capped, its blue under it, so 191/162/106 sandstone drew
+  216/216/85, plain yellow with no shading (the Home 54 % of its lit area, the hall 39 %).
+- **Fix.** `gen.py`: `EYE_R` 640 (was 1,400), `DOORS_R` 480 (was 900), `TORCH_R` by room (520 in the entrance hall,
+  the Home and the stair, 560 in the galleries; 800 elsewhere as before). Profile
+  `tools/lighting/baked_indoors/profiles/xeen_fd02.yml` `rendered_limit.mean` 80 (was 90: with textures this bright
+  a pool at twice the mean is already at the ceiling). Result: `tools/xeen/check_bake_glare.py` 1.2 % blown on the
+  map, no room over 5 % (limit 15 %).
+- Pictures: before `output/xeen_fb/p10_dungeon/b/fd02/before/sheet.jpg`, after `b/fd02/after/sheet.jpg` (nine poses),
+  the pin `b/fd02/p1_before_after.jpg`.
+- Rebuilt, installed and baked 2026-11-30 (afternoon): audit 0 errors (1 kept warning, the crypt's skull pile),
+  check_faces 0, check_drops 0, monster fit 0, check_slots 0, playtests 5 of 5 from the stage, MAW reserve 26 of 26.

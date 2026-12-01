@@ -155,6 +155,8 @@ cogs:
   switch:vein_sorting: 5
   switch:vein_sw: 6
 map_vars:
+  east_cart_out: 20
+  hoist_up: 21
   hoist_used: 1
   once.arrive: 17
   once.brake: 10
@@ -168,6 +170,7 @@ map_vars:
   once.vein_sorting: 7
   once.vein_sw: 8
   once.winch: 9
+  trestle_out: 22
   turntable_east: 0
   vein_flooded_mined: 11
   vein_rich_mined: 12

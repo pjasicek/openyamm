@@ -882,3 +882,12 @@ lines above are history); installed with its bake; every playtest 4 of 4 from `a
 ## Door pictures (2026-11-22, lane A7 twenty-seventh session)
 
 F12(b), the orchestrator's decision (plank-strip leaves titled Door show a door picture of the family): the three two-leaf plank doors (bemvwal strips: armoury, sentry, tower) show the mines' stone door cvdor1 on each leaf, the back stair's hinged door too; the two 'Plank door' titles are 'Door'. L4 objects.yml and wiring.yml by hand. Installed with the bake; build warnings and audit as before; tests 4 of 4.
+
+## The cage's line follows its way (2026-11-30, agent:xeen-fb8-dungeon2)
+
+Rule `lift.toggle_text` (`tools/xeen/check_wiring_rules.py`, from DD-17's lift): `evt:cage` (a click on the escape
+shaft's cage toggles it) said "... the cage creaks up the shaft." also when it sent the cage down. Edited in this L4
+(the source; `output/xeen_fb/p10_dungeon2/tools/lift_lines.py`, then `oymap fmt`): the map variable `cage_up`, set by
+the two call levers (0 below, 1 above) and flipped by the cage's click, which says the existing "The counterweight
+drops past you in the dark and the cage creaks up the shaft." or "The cage comes down the shaft." by the way it goes.
+Rebuilt, installed and baked, MAW reserve rerun (numbers in the feedback file's Results).

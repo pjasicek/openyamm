@@ -126,3 +126,19 @@ mostly hidden under the lip from the terrace, and the ink rises out of the water
   `faces.coplanar`), so it was undone. Faces 474/481, 634/641, 674/681, 729/732, 850/858, 1022/1025, 1170/1177,
   1430/1437, 1460/1467, 1470/1477, 1480/1487, 1510/1517.
 - Audit 0, 8 of 8 playtests; installed (no bake profile). Captures `output/xeen_fb/p7_fb7_dungeon/b/p4/before|after/`.
+
+## Slot traps and the Tide Pool's rocks (agent xeen-fb8-outdoor2-slots, 2026-11-30; F89)
+
+- **`slope.low_lip`** (`tools/xeen/check_slopes.py`, at (4530, -211)): the Tide Pool's nine rocks were blocks tapered
+  to an 80 x 150 top, each side a steep face (normal z 0.3-0.46) with its foot in the reef's floor: the party stepped
+  onto it and walked on under it, inside the rock (walk probe toward pool_rock6: its centre stopped 78 from the rock's
+  middle, 30 into the slope). `gen.py tide_pool()`: upright sides, the top rock (`gwspotwl`) as the sides, since a
+  coral top on upright sides read as the garden's floor from above; the random draws unchanged. After: the party stops
+  at the side (108 from the middle). The nine now read as one rough rock rim round the pool.
+- **`slot.wedge`**: the six pending sites (and the one the 14:51 build showed) were the foot ledge (z -312) running on
+  under the flights' steps and the colonnades' columns, each a solid from the sea bed: `check_slots.py` now skips a
+  top's edge inside a solid (`enclosed()`). 0 on this map.
+- Installed 16:09:47 (stage `output/studio_cal/p4/b_155611`): audit 0 errors 0 warnings, 9 of 9 playtests from the
+  stage (the flyers' judge 0 of 400 samples outside D-217's band), drops as installed, monster fit 0, open air 0,
+  `check_slopes.py` 0, `check_slots.py` 0; MAW reserve rewritten (25 of 25). Captures
+  `output/xeen_fb/p10_outdoor2/sl/shots/p4_pool_before_after2.jpg` (before | after, HUD off).

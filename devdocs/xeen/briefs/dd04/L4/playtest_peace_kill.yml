@@ -1,0 +1,96 @@
+# Playtest of the Gremlin Court (DD-04, L4): a peace made and Gettlewaithe killed afterwards (DD-04 p2, 2026-11-30:
+# "it says the chair is empty, but i cannot loot the chest"). Q-D1 never pays both the Mayor's gift and the treasury
+# (the same three Energy Disks): the treasury opens whenever Gettlewaithe is dead and the gift is not paid, peace or
+# no peace. First the one state that stays shut (dead, the gift paid): the throne and the chest both say that the
+# treasury went to the Mayor, never "The throne is occupied." Then the player's state (peace, dead, no gift yet): the
+# throne points at the treasury and the treasury opens with q-d1.throne's line, the 3 disks and throne_searched.
+# Run with --world xeen --map xeen_dd04.blv. Actor 0 is Gettlewaithe; event 5 the treasury, 22 the throne.
+id: xeen.dd04.l4.peace_kill
+title: The Gremlin Court (DD-04 L4), peace first, then Gettlewaithe killed, the treasury
+world: xeen
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: xeen_dd04.blv
+      party:
+        gold: 0
+        food: 20
+        members:
+          - {name: Brokk, class: Knight, level: 20, skills: [], equipment: {}}
+          - {name: Hild, class: Cleric, level: 20, skills: [], equipment: {}}
+          - {name: Ivar, class: Archer, level: 20, skills: [], equipment: {}}
+          - {name: Sefa, class: Sorcerer, level: 20, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal, value: true}
+  - advance_runtime: {seconds: 3, present_dialogs: true}
+  - play_lua: {source: "close()"}
+  # The peace as the three rounds leave it (round1, court_hostile, guards_beaten, court_peace, court_won), and the
+  # gift already handed over by Snarfblad (done, gift_paid).
+  - lua_event: {source: "for _, b in ipairs({113023, 113024, 113025, 113026, 113021, 113022, 113029}) do SetQBit(QBit(b)) end"}
+  - console: {line: tp 0 4700 2}
+  - advance_runtime: {seconds: 1.0}
+  # While he lives the treasury refuses with the hook's line.
+  - play_lua: {source: "status(); click(5); wait(1)"}
+  - play_lua:
+      source: |
+        local s = tostring(status())
+        if not string.find(s, [[The throne is occupied.]], 1, true) then error("alive: " .. s) end
+        if take_chest() then error("the treasury opened while Gettlewaithe lives") end
+        close()
+  - damage_actor: {actor_index: 0, amount: 100000}
+  - advance_runtime: {seconds: 3}
+  - play_lua:
+      source: |
+        status()
+        if not qbit(113027) then error("gettlewaithe_slain not set") end
+  - clear_hostiles: {radius: 2500}
+  - advance_runtime: {seconds: 3, present_dialogs: true}
+  - play_lua: {source: "close()"}
+  - walk_to: {x: 208, y: 5330, z: 2, z_tolerance: 40, radius: 48, timeout_seconds: 30, close_dialogs: true}
+  # Dead, the gift paid: the throne and the treasury say where the treasury went; the chest stays shut.
+  - play_lua: {source: "status()"}
+  - execute_event: {id: 22}
+  - play_lua:
+      source: |
+        local s = tostring(status())
+        if not string.find(s, [[The royal treasury is bare]], 1, true) then error("throne, gift paid: " .. s) end
+        if string.find(s, [[stands beside it]], 1, true) then error("the throne still points at the treasury: " .. s) end
+  - play_lua: {source: "close(); click(5); wait(1)"}
+  - play_lua:
+      source: |
+        local s = tostring(status())
+        if not string.find(s, [[The royal treasury is bare]], 1, true) then error("chest, gift paid: " .. s) end
+        if string.find(s, [[occupied]], 1, true) then error("the dead king's throne is called occupied: " .. s) end
+        if take_chest() then error("the treasury opened after the gift was paid") end
+        close()
+        if qbit(113028) then error("throne_searched set by a refusal") end
+  # The player's state: the peace made, Gettlewaithe dead, the gift not collected. The throne points at the treasury
+  # and the treasury opens.
+  - lua_event: {source: "ClearQBit(QBit(113029))"}
+  - execute_event: {id: 22}
+  - play_lua:
+      source: |
+        local s = tostring(status())
+        if not string.find(s, [[The royal treasury stands beside it.]], 1, true) then error("throne: " .. s) end
+  - play_lua: {source: "close(); click(5); wait(1)"}
+  - play_lua:
+      source: |
+        local s = tostring(status())
+        if not string.find(s, [[You find 3 Energy Disks under the late Gettlewaithe's throne.]], 1, true) then error("status line: " .. s) end
+  - play_lua:
+      source: |
+        close(); wait(0.5)
+        if not take_chest() then click(5); wait(1); if not take_chest() then error("the treasury did not open") end end
+        close()
+        if held() ~= 0 then stow() end
+        if item_count(12334) ~= 3 then error("Energy Disks: " .. tostring(item_count(12334))) end
+        if not qbit(113028) then error("throne_searched not set") end
+  # Afterwards the throne gives the hook's else_text, and a reload keeps it all.
+  - execute_event: {id: 22}
+  - play_lua:
+      source: |
+        local s = tostring(status())
+        if not string.find(s, [[Under the throne: crumbs]], 1, true) then error("status line: " .. s) end
+  - play_lua: {source: "close()"}
+  - reload: {}
+  - assert: {actor_visible: {actor_index: 0, dead: true}}
+  - play_lua: {source: "if not qbit(113027) or not qbit(113028) or not qbit(113026) then error('a bit was lost over the reload') end"}

@@ -69,28 +69,31 @@ monsters:
   - id: monster:arena_east_1
     room: room:crater
     monster: 11621
-    at: [1632, 2816]
+    at: [1354, 2970]
     floor_height: 256
     facing: 0
     hostile: true
     group: 5
+    leash: 1536
     notes: "pop:arena_east: 3 Fire Elemental (62)."
   - id: monster:arena_east_2
     room: room:crater
     monster: 11621
-    at: [1296, 3010]
+    at: [1018, 3164]
     floor_height: 256
     facing: 0
     hostile: true
     group: 5
+    leash: 1536
   - id: monster:arena_east_3
     room: room:crater
     monster: 11621
-    at: [1296, 2622]
+    at: [1018, 2776]
     floor_height: 256
     facing: 0
     hostile: true
     group: 5
+    leash: 1536
   - id: monster:guardian_1
     room: room:crater
     monster: 11623
@@ -99,6 +102,7 @@ monsters:
     facing: 270
     hostile: true
     group: 60
+    leash: 1536
     hidden: true
     notes: "Sleeper's Guardian of Fire (75): the test's hidden group 60 in the pit, shown by evt:test (D-58 C3)."
   - id: monster:guardian_2
@@ -109,6 +113,7 @@ monsters:
     facing: 270
     hostile: true
     group: 60
+    leash: 1536
     hidden: true
     notes: "Fire Blower (70): the test's hidden group 60 in the pit, shown by evt:test (D-58 C3)."
   - id: monster:guardian_3
@@ -119,6 +124,7 @@ monsters:
     facing: 270
     hostile: true
     group: 60
+    leash: 1536
     hidden: true
     notes: "Fire Blower (70): the test's hidden group 60 in the pit, shown by evt:test (D-58 C3)."
   - id: monster:islet_lesser_1
@@ -129,6 +135,7 @@ monsters:
     facing: 0
     hostile: true
     group: 10
+    leash: 1536
     notes: "pop:islet_lesser: 3 Lesser Fire Elemental (55)."
   - id: monster:islet_lesser_2
     room: room:crater
@@ -138,6 +145,7 @@ monsters:
     facing: 0
     hostile: true
     group: 10
+    leash: 1536
   - id: monster:islet_lesser_3
     room: room:crater
     monster: 11620
@@ -146,6 +154,7 @@ monsters:
     facing: 0
     hostile: true
     group: 10
+    leash: 1536
   - id: monster:shelf_elementals_1
     room: room:crater
     monster: 11621
@@ -154,6 +163,7 @@ monsters:
     facing: 0
     hostile: true
     group: 8
+    leash: 1536
     notes: "pop:shelf_elementals: 3 Fire Elemental (62)."
   - id: monster:shelf_elementals_2
     room: room:crater
@@ -163,6 +173,7 @@ monsters:
     facing: 0
     hostile: true
     group: 8
+    leash: 1536
   - id: monster:shelf_elementals_3
     room: room:crater
     monster: 11621
@@ -171,6 +182,7 @@ monsters:
     facing: 0
     hostile: true
     group: 8
+    leash: 1536
   - id: monster:shelf_greater_1
     room: room:crater
     monster: 11622
@@ -179,6 +191,7 @@ monsters:
     facing: 0
     hostile: true
     group: 9
+    leash: 1536
     notes: "pop:shelf_greater: 2 Fire Blower (70)."
   - id: monster:shelf_greater_2
     room: room:crater
@@ -188,6 +201,7 @@ monsters:
     facing: 0
     hostile: true
     group: 9
+    leash: 1536
   - id: monster:spires_elementals_1
     room: room:crater
     monster: 11621
@@ -196,6 +210,7 @@ monsters:
     facing: 0
     hostile: true
     group: 4
+    leash: 1536
     notes: "pop:spires_elementals: 3 Fire Elemental (62)."
   - id: monster:spires_elementals_2
     room: room:crater
@@ -205,6 +220,7 @@ monsters:
     facing: 0
     hostile: true
     group: 4
+    leash: 1536
   - id: monster:spires_elementals_3
     room: room:crater
     monster: 11621
@@ -213,6 +229,7 @@ monsters:
     facing: 0
     hostile: true
     group: 4
+    leash: 1536
   - id: monster:spires_golems_1
     room: room:crater
     monster: 11593
@@ -246,6 +263,7 @@ monsters:
     facing: 0
     hostile: true
     group: 3
+    leash: 1536
     notes: "pop:spires_lesser: 3 Lesser Fire Elemental (55)."
   - id: monster:spires_lesser_2
     room: room:crater
@@ -255,6 +273,7 @@ monsters:
     facing: 0
     hostile: true
     group: 3
+    leash: 1536
   - id: monster:spires_lesser_3
     room: room:crater
     monster: 11620
@@ -263,6 +282,7 @@ monsters:
     facing: 0
     hostile: true
     group: 3
+    leash: 1536
   - id: monster:statue_lesser_1
     room: room:crater
     monster: 11620
@@ -271,6 +291,7 @@ monsters:
     facing: 0
     hostile: true
     group: 1
+    leash: 1536
     notes: "pop:statue_lesser: 2 Lesser Fire Elemental (55)."
   - id: monster:statue_lesser_2
     room: room:crater
@@ -280,6 +301,7 @@ monsters:
     facing: 0
     hostile: true
     group: 1
+    leash: 1536
   - id: monster:vents_golems_1
     room: room:crater
     monster: 11593
@@ -305,6 +327,7 @@ monsters:
     facing: 0
     hostile: true
     group: 6
+    leash: 1536
     notes: "pop:vents_lesser: 3 Lesser Fire Elemental (55)."
   - id: monster:vents_lesser_2
     room: room:crater
@@ -314,6 +337,7 @@ monsters:
     facing: 0
     hostile: true
     group: 6
+    leash: 1536
   - id: monster:vents_lesser_3
     room: room:crater
     monster: 11620
@@ -322,6 +346,7 @@ monsters:
     facing: 0
     hostile: true
     group: 6
+    leash: 1536
 items:
   - id: item:camp_potion1
     room: room:crater

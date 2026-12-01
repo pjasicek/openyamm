@@ -1,6 +1,6 @@
 # The question's third answer (DD-02, lane A8, 2026-11-20): "Um, I... I just don't know." puts the party out of the
 # tower: m17.question_wrong ("Begone!") and a direct move onto D1 at the tower door's return point (A6's, D1 event
-# 102: 2560, 9216, 1152, facing east); question_passed stays clear and the door stays shut for the next try. Run with
+# 102: 3072, 9216, 1152, facing east); question_passed stays clear and the door stays shut for the next try. Run with
 # --world xeen --map xeen_dd02.blv (output/studio_cal/dd02/four.sh).
 id: xeen.dd02.l4.question_wrong
 title: Ellinger's Tower (DD-02 L4), "I just don't know" puts the party out on D1
@@ -27,5 +27,5 @@ steps:
   - answer_input: {text: "Leave the tower"}
   - advance_runtime: {seconds: 1.5, follow_map_move: true}
   - assert: {map: xeen_d1.odm}
-  - assert: {party_position: {x: 2560, y: 9216, radius: 128, z_min: 1120, z_max: 1190}}
+  - assert: {party_position: {x: 3072, y: 9216, radius: 128, z_min: 1120, z_max: 1190}}
   - play_lua: {source: "if qbit(111340) then error('question_passed set by answer 3') end"}

@@ -26,7 +26,7 @@ neighbours:
   - id: exit:d1_tower
     to: xeen_d1.odm
     kind: door
-    arrival: [2560, 9216, 1152]
+    arrival: [3072, 9216, 1152]
     arrival_hint: "On D1 inside Castleview's walls, in front of Ellinger's Tower's door (thing:ellinger_tower): A6's return point, facing east toward the tower."
     direction: 0
     notes: "D1 installed (A6). The tower door's face stands at (3285, 9321); the party lands at A6's return point 725 west of it, facing east. D1's door into this map (A6's door:dd02) lands at this map's start: (-1216, 640, 0), facing east (0)."

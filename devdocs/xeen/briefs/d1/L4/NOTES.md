@@ -521,3 +521,32 @@ Rebuilt on merge point 41 (chests as chest kinds, ground heights, scatter), inst
   daily, hostility and the extras d1_ramp, d1_dreyfus_tower_steps, d1_hull_edge pass; second regen identical. The sketch
   changed only by those `upper_walls` rows and `windows` values
   (`output/xeen_fb/p9_outdoor2/tools/sketch_only_windows.py`).
+
+## DD-02's return point out of the jail; the mended rope bridge over the water (agent xeen-fb8-outdoor-odm, 2026-11-30; F90, pin p8; run files output/xeen_fb/p10_outdoor/odm/d1/)
+
+- **p8, "when you leave Ellingers Tower you spawn inside the jail".** Cause: `entrance:dd02_tower` stood 1.9 cells west
+  of the tower's middle, (69, 46) once the generator rounds its points, 64 east of the jail's east wall; F49
+  (2026-11-24) moved `building:cv_jail` half a cell east (off the smithy's back wall) over it: the point lay 192 inside
+  the jail's body (x 1,600 to 2,752, y 9,024 to 9,664). Nothing looked at arrival points against buildings, and DD-02's
+  generator spelled the same point by its numbers. Fix: `d1/gen.py` the point at `[ELLINGER_C[0] - 1.2, ELLINGER_C[1]]`,
+  (70, 46) = (3072, 9216, 1152): in the lane between the jail and the tower, 320 from the jail's wall and 166 before
+  the tower's door, facing it as before. `dd02/gen.py` reads the point by its name from the installed D1
+  (`d1_named_arrival`) and refuses when the name is gone; DD-02 was rebuilt after D1 (its NOTES).
+  `d1/gen_walk.py`: the walk's jump before the tower door and its expected return use the new point.
+- **Check (new):** `tools/xeen/check_arrivals_outdoor.py`: `arrival.inside`, `arrival.in_wall` on every named arrival
+  and every move onto each outdoor map. D1: 22 arrivals, 0 errors (was 1). One `arrival.off_name` warning stays:
+  DD-01's hatch exit lands at (1024, 3072), 512 from `entrance:dd01_hatch` (1536, 3072): a clear landing, but the two
+  spell one point twice.
+- **The mended rope bridge** (`thing:rope_bridge`, shown by `evt:sabotage`): `rise` -24 (was -96). Its deck sagged to
+  816 to 846 over the Vale Water at 832: 34,816 sq units lay in the water's plane and flickered (`check_faces.py`
+  `faces.on_land`, found only now that the check looks at faces an event shows). It hangs 40 to 90 over the water.
+- **Kept (`tools/xeen/check_faces.yml`):** `thing:kalindra_1` back to back with the ghost stages 3 and 4 after
+  `evt:kalindra_1` (8 pairs): the same shared wall planes as the kept `kalindra_1_ghost` line (D-30's stage pieces).
+- D-219: D1 has no mouth of that rule (DD-10A's adit, DD-04's burrow and DD-01's outfall are `doorway`s: doors by
+  D-189); `door_check.py` `mouths.*` 0 lines on D1.
+- Installed with its bake 14:32:43; two builds identical; stage: gate (faces 41 kept, town_fit 0), audit 0 errors,
+  door 0, reach 0, daily, hostility, walk, `d1_ramp`, `d1_dreyfus_tower_steps`, `d1_hull_edge` pass; installed checks 0
+  (door, wall, faces, wild, fit, d85 with its kept groups), second regen identical. After DD-02's install the walk
+  test (rewritten by `gen_walk.py`: into DD-02 and out at the new point) passes from `assets_dev`. Pictures:
+  `output/xeen_fb/p10_outdoor/odm/after/pair_d1.jpg` (original, before, after), `after/d1_sheet.jpg` (the arrival's
+  views, the lane from above, the mended bridge); before: `before/d1_sheet.jpg`.

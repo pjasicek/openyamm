@@ -1,0 +1,31 @@
+format: 1
+counter: 5
+pins:
+  - id: pin:p1
+    text: you can see through
+    source: game
+    world: xeen
+    map: xeen_fd01.blv
+    pose:
+      position: [-1262.871, 3878.413, 8]
+      yaw_radians: 0.171
+      pitch_degrees: -0.53
+      heading_yaw_units: 56
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-27T22:39:00
+    status: resolved
+    claimed_by: agent:xeen-fb8-dungeon-b
+    from: 20261127-223900-xeen_fd01.yml
+    replies:
+      - author: agent:xeen-fb8-dungeon-b
+        text: "Reproduced exactly (the attached picture is today's game): the lift cage ridden up in turn-based mode. The map is whole; the engine keeps drawing from the lift foot's sector because a mover's carry (IndoorPartyRuntime::translatePartyPosition) does not look the party's sectors up again and turn-based mode gives a standing party no movement step. Every lift whose two ends lie in different sectors does it (20 on 7 Xeen maps). An exact engine request is with the orchestrator (output/xeen_fb/p10_dungeon/handoff/ENGINE_REQUEST_fd01_lift_turn_based.md); the pin stays open until that build. Until then: leave turn-based mode before riding a lift, or step off it."
+        created: 2026-11-30T14:28:37
+        revision: ab907ca49f8e473a44457dc5aa543e8e
+        pictures: [.oymap/pins/pictures/p1-r1.png]
+      - author: agent:xeen-fb8-dungeon-b
+        text: "Engine, not the map: riding the lift in turn-based mode left the view in the sector the ride began in (a mover's carry moved the party without looking its sectors up again, and turn-based mode gives a standing party no movement step), so the lift head drew as plain sky. Fixed in the game released 2026-11-30 14:20:33 (the carry looks the sectors up again; every world, 20 lifts on 7 Xeen maps). The same ride now draws the lift head (first picture: up in turn-based mode, the pin's pose) and the lift foot (second: down in turn-based mode). No map change for this pin; FD-01 was rebuilt in this round only for D-215's Ancient chests."
+        created: 2026-11-30T14:31:05
+        revision: ab907ca49f8e473a44457dc5aa543e8e
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r2.png, .oymap/pins/pictures/p1-r2-2.png]

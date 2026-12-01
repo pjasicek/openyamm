@@ -659,3 +659,15 @@ Scripts and logs `output/xeen_rimmap_a/` (`build.sh x2`, `install.sh x2`, `tests
   danulf_ring, lake_dragons, lake_dragons_leash, hostility and the extras q-c17, x2_fall_damage pass; second regen
   identical. The sketch changed only by those `upper_walls` rows and `windows` values
   (`output/xeen_fb/p9_outdoor2/tools/sketch_only_windows.py`).
+
+## D-219: the Ogre Lair's throat level with its floor (agent xeen-fb8-outdoor2-mouths, 2026-11-30; run files output/xeen_fb/p10_outdoor2/odm/x2/)
+
+- `door_check.py mouths.choked`: the land rose 245 over the floor (1,216) inside `thing:ogre_lair`'s throat: the
+  bluff's node beside the front (22, 30) stood at 1,728 and the row behind it at 1,888 / 1,664 / 1,280. gen.py: a
+  `heights.nodes` block lays the front row and the row behind it (y 30 and 29, x 22 to 24) at the floor; the studio
+  then lifts (22, 29) and (24, 29) to 1,280 beside the shell. Measured after: 16. The bluff west of the mouth now
+  falls to the floor in one cell (a cut bank); the west skull pile (`lair_dress_5`) sinks 84 to its rim (64 before).
+- Rebuilt (two builds identical), installed with its bake 16:03:37. Stage: audit 0 errors (16 warnings, none new),
+  door 0, fit, faces, reach, props 0; playtest, danulf_ring, hostility, lake_dragons, lake_dragons_leash and the
+  extras q-c17, x2_fall_damage pass (7 of 7); second regen identical; stale_bakes 0. Captures:
+  `output/xeen_fb/p10_outdoor2/mouths/shots/x2_before.jpg`, `x2_stage.jpg`.

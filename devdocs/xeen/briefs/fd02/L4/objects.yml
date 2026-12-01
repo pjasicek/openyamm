@@ -215,7 +215,7 @@ lights:
     room: room:breast
     at: [-120, 0]
     height: 300
-    radius: 900
+    radius: 480
     color: [255, 236, 200]
     brightness: 18
     notes: Daylight round the leaves.
@@ -223,7 +223,7 @@ lights:
     room: room:home
     at: [-600, 3392]
     height: 480
-    radius: 1400
+    radius: 640
     color: [255, 236, 200]
     brightness: 30
     notes: Daylight through the north eye.
@@ -231,7 +231,7 @@ lights:
     room: room:home
     at: [-600, 3008]
     height: 480
-    radius: 1400
+    radius: 640
     color: [255, 236, 200]
     brightness: 30
     notes: Daylight through the south eye.
@@ -239,13 +239,13 @@ lights:
     room: room:breast
     at: [-500, 308]
     height: 256
-    radius: 800
+    radius: 520
     color: [235, 170, 100]
   - id: light:torch_02
     room: room:breast
     at: [-500, -308]
     height: 256
-    radius: 800
+    radius: 520
     color: [235, 170, 100]
   - id: light:torch_03
     room: room:hall
@@ -311,42 +311,42 @@ lights:
     room: room:name_stair
     at: [-1524, 800]
     height: 256
-    radius: 800
+    radius: 520
     color: [235, 170, 100]
   - id: light:torch_14
     room: room:name_stair
     at: [-1164, 2300]
     floor_height: 768
     height: 256
-    radius: 800
+    radius: 520
     color: [235, 170, 100]
   - id: light:torch_15
     room: room:home
     at: [-1780, 2900]
     floor_height: 768
     height: 256
-    radius: 800
+    radius: 520
     color: [235, 170, 100]
   - id: light:torch_16
     room: room:home
     at: [-1780, 3500]
     floor_height: 768
     height: 256
-    radius: 800
+    radius: 520
     color: [235, 170, 100]
   - id: light:torch_17
     room: room:gallery_n
     at: [-780, 4000]
     floor_height: 768
     height: 256
-    radius: 800
+    radius: 560
     color: [235, 170, 100]
   - id: light:torch_18
     room: room:gallery_s
     at: [-1012, 2400]
     floor_height: 768
     height: 256
-    radius: 800
+    radius: 560
     color: [235, 170, 100]
   - id: light:torch_19
     room: room:crypt

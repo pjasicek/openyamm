@@ -30,7 +30,8 @@ climbing 1,024 over 3,520 (16 degrees) from the boulder store to the trophy gall
   chest** opens at peace. **The law stone:** A3's `q-d16.law_stone`. **The threshold at war:** A3's
   `q-d16.war_threshold` (once per war, `war_announced` 113324) on the first step into the threshold.
 - **Giant scale (D-47 Q26):** A2's giant rows are about 300 tall: the 128 x 256 crack keeps them out (playtest), the
-  448- and 512-high doors let them through (playtest).
+  448- and 512-high doors let them through (playtest). The People all throw rocks (D-221), so the crack is a refuge
+  from clubs, not from rocks; its two mouths are `REFUGES` lines of `check_monster_fit.py`.
 
 ## Count and rest
 
@@ -104,3 +105,21 @@ None (118090-118099 unused): A3's Q-D16 bits carry every state.
 ## D-104 dungeon campfires (2026-11-26, agent:xeen-fb5-dungeon2)
 
 `deco:hearth_fire`, `deco:trench_fire_1`, `deco:trench_fire_2`: the outdoor campfire's event (food 1-3 once, a small ring for a character with Perception), `once: true`, added by `level_generation/projects/xeen/common/campfires.py` (regen.py runs it after gen.py). Fixtures without a click: `deco:brazier_e`, `deco:brazier_w`. Rebuilt, audit 0 errors, every playtest passing from the stage, installed and baked, MAW reserve rerun.
+
+## The player's pin p1 "they cannot attack me" and D-221 (2026-11-30, agent:xeen-fb8-dungeon)
+
+- The pin ([2458, 4453, 823]) is the party inside the little ones' crack, a Giant pressed into its upper mouth. The
+  crack is the refuge D-47 Q26 built (128 x 256, the People about 300 tall); Giant 11084 and Elder Giant 11085 had no
+  ranged attack, so a party in it killed the hall untouched.
+- `tools/xeen/check_monster_fit.py` had passed the map because it skipped monsters that stand friendly at load; it
+  counts them now (60 `fit.stuck` here: 30 bodies, the crack's two mouths; nothing new on any other map).
+- Tried and not installed: the crack at 160 x 384 (stage `output/studio_cal/dd24/b_140527/stage`): fit 0, but a Giant
+  spawned at the mouth or inside the crack moves about 100 along its first leg in 25 s and stops
+  (`output/xeen_fb/p10_dungeon/me/repro/dd24_crack_*.yml`; the cause is not found, D-221 leaves it as an engine
+  question of its own). The generator and the project are the approved crack (`regen.py --check dd24` identical).
+- **D-221 (decider): the crack stays, the People throw.** Giant and Elder Giant got the Cyclops's rock
+  (`attack2: [Phys, curve, Rock, 25]`, rows 11084/11085, the engine and data agent). `check_monster_fit.py` has
+  `REFUGES` (this map's two mouths): a body stuck at a refuge is kept only if it hits at range, a melee-only body is
+  `fit.refuge_melee`. DD-24: 0 stuck, 60 kept. `playtest_crack.yml` ends with a Giant in the trophy gallery throwing
+  at a party at the crack's upper corner (`ai_trace` `attack_ranged`). No rebuild, no bake: the map's files did not
+  change.

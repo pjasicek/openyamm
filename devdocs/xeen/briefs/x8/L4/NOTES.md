@@ -292,3 +292,18 @@ dressing warning:
 
 - `rail_posts()`: each rope bridge's two rails are tied at both ends to a post on the island (8 bridges, 32 posts;
   `tools/xeen/check_beam_ends.py` 32 errors to 0). D-181: the two offering statues are `7dec55`, not `sta1a`.
+
+## D-217 and F89 (2026-11-30, agent xeen-fb8-outdoor2-blv)
+
+Installed 15:32 (no bake; MAW reserve rewritten, 60 of 60). Built with `regen.py --build x8`, which also writes
+`playtest_flyers.yml` (58 flyers, 25 groups). Audit 0 errors (3 `prop.squeeze` warnings on the nests' bones, as
+before); playtests 7 of 7; `check_open_air.py` 0 (58 `flyer.unleashed` before); `check_slopes.py` 0, its two pending
+lines removed; `regen.py --check x8` identical.
+- Every placed flyer leashed 1,536 (`gen_objects.py`, `pieces.leash_flyers`).
+- The golem heights' cloud lumps 1 and 2: sides of 96 run under 104 and 136 of rise (normal z 0.68, 0.58) were steep
+  tops coming out of the cloud (`slope.low_lip`). Each lump now has its own run (160, 192, 96): sides no steeper than
+  normal z 0.8, walked over. Picture `output/xeen_fb/p10_outdoor2/blv/sheet_sky_after.jpg`.
+- `playtest_flyers.yml` is not yet a regression playtest (RQ-1): run to the end with its end-of-group asserts
+  softened, the judge has 4,640 samples of 58 flyers, 10 outside D-217's band, all by height only (161 to 501 under
+  their post's floor: Harpies of group 15, Flying Feet of group 23, Guardians of groups 21 and 22, a Harpy Hag of
+  group 14); every flyer within 704 of a floor and 1,596 of its post.

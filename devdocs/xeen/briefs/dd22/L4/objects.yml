@@ -246,7 +246,7 @@ chests:
   - id: chest:brig
     room: room:brig
     at: [-832, -464]
-    kind: gt002
+    kind: ch5
     facing: e
     treasure_level: 6
     random_items: 3
@@ -255,7 +255,7 @@ chests:
   - id: chest:couch
     room: room:bridge
     at: [0, 880]
-    kind: gt002
+    kind: ch5
     facing: w
     treasure_level: 6
     random_items: 3
@@ -264,7 +264,7 @@ chests:
   - id: chest:stores
     room: room:stores
     at: [-640, 400]
-    kind: gt002
+    kind: ch5
     facing: w
     treasure_level: 6
     random_items: 3

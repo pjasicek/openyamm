@@ -32,6 +32,7 @@ events:
   evt:name:thing:saul_hut: 15
   evt:name:thing:shrine_energy_house: 16
   evt:name:thing:southern_sphinx: 13
+  evt:reflector_state: 89
   evt:rim_fall: 88
   evt:studio_peaceful_groups: 87
   evt:studio_relations: 86
@@ -97,6 +98,8 @@ containers:
   chest:thing:serai_strongbox: 2
   chest:thing:wagon_strongbox: 0
 cogs:
+  cog:thing:air_reflector:xcdair: 7
+  cog:thing:air_reflector_glow: 30000
   cog:thing:yard_gate_inner: 2
   cog:thing:yard_gate_inner_n: 5
   cog:thing:yard_gate_inner_s: 6
@@ -118,4 +121,5 @@ sounds:
   sound:bed_desert_7: 11
   sound:bed_desert_8: 12
   sound:bed_desert_9: 13
+  sound:reflector_hum: 14
   sound:sandfalls: 1

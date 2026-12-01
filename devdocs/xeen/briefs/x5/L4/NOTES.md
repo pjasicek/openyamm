@@ -4,6 +4,16 @@ Built from the approved L1 mock-up (`../L1`, board `level_generation/xeen_art/ph
 decider's changes D-6.1, D-6.3, D-6.5 and D-4 (`devdocs/xeen/DECISIONS.md`). Map file `xeen_x5.odm`, map_stats 9103,
 `world: xeen`, `continent: 6`, music 47, treasure 3, lock 6 / trap 3. Q-C6's qbits are A3's (112121-112127).
 
+## 2026-11-30 (xeen-fb8-outdoor2): D-214 Reflector, D-219 mouths
+
+Rebuilt and installed with its bake 15:47: walk, hostility, Randon and the two extra scenarios pass; audit 0 errors.
+- **D-214:** the bronze portal is replaced by the kit's Reflector (`tools/xeen/kit_pieces.py reflector`): cold
+  `xcdearth`, lit `xcoreearth` after m37.earth (111742), `thing:earth_reflector_glow`, the bed's `sound:reflector_hum`,
+  `evt:reflector_state`; models `reflector_*.gltf` beside this L4. The south lip's scatter rocks keep 320 clear round
+  its plinth (two lines, x 25-38.6 and 41.4-108). Walk: set m36.started, click, assert the bit and the glow.
+- **D-219:** XD-10's north mouth's two throat nodes at its floor (1,408; it was choked 56); the Troll Warren's mouth
+  384 x 384 (was 320 high), its crest kept at 456 so XD-23's chimney arrival still lands on the crown.
+
 ## How it is written
 
 Every project file of L2-L4 is written by `output/studio_cal/x5/tools/gen.py` (L1 stays the approved mock-up; L2 and

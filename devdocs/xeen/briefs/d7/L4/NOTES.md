@@ -233,3 +233,69 @@ The same corner joints stand on every house; the probe calls these few open, as 
 Audit 0 errors (1 warning, the installed map's `geometry.coplanar` at (-27,912, -11,295)); playtests 11 of 11 on the
 first stage, 3 of 3 (walk, doors, Megadragon) on the final one (only the architrave put back); installed (no bake
 profile). Captures `output/xeen_fb/p7_fb7_dungeon/b/d7/before|after/`.
+
+## A player's pins, sixth archive (agent xeen-fb8-outdoor, 2026-11-30; installed 14:12)
+
+`devdocs/xeen/reviews/PLAYER_FEEDBACK_20261130.md` (F87, F88, F90, F91) and D-217.
+
+- **Posts (F87, D-217; p2, p4, p5, p7, p9-p12).** Ten monsters stood on the safety floor at -6,000: Map Studio stands a
+  post on the highest floor under it, and these had none but the room's own. Six golems: `gen_objects.monsters()` took
+  each road group's middle on the ring's line, while six roads (n1, n5, e1, e3, s1, s5) run 213-277 beside it, so the
+  golem on that side stood 60-110 past the road's edge. Four Cloud Dragons: the group "over the east causeway" lay 534
+  north of it, the lake road's group was spread as an island group. Now a road group is strung along its road's own
+  line (walkers 224 either side of the band, flyers on the middle), the two dragon groups are road groups
+  (`d7_design.py`), and the generator stops on a post with no cloud or road under it or a walker within 128 of the void
+  (`check()` used to print "NOT ON A CLOUD" and go on). Flyers carry `leash: 1536` (D-217); the golems stay
+  `immobile` (D-1.2).
+- **Arrivals (F90; p14, p15).** The planes' returns stood 64 to 480 from the void (the Earth Corner's 35 inside its
+  rim: `snap_onto_clouds` leaves a `return` where it is). Now 1,056-1,120 from it, between each corner's two roads
+  (`d7_design.py`). DD-02's and DD-03's roof arrivals (not live) moved 768 and 864 in; DD-03's had lain under the
+  Rest Stop's roof and Map Studio stood it on the roof (z 1,176).
+- **The Water Corner's hut (F88, p8).** It stood with a side wall across DD-03's hatch plate. `hut_place()` now takes
+  the first of `HUT_SPOTS` clear of hatch plates and arrivals (`hut_faults`); the Water Corner's hut stands south of the
+  corner's middle, (-28672, -20352), the other three where they were. The hatch plates are metal all round: the
+  ashlar rim showed its tile joints as dark-red slits every 128. No pair of faces in one plane was found at the pin on
+  3.5's map or this one (the same geometry), and two captures 3 units apart show no flicker.
+- **The sky-barges (F88; p6, p13).** S's model, `level_generation/decorations/xeen_skybarge_claude/scripts/build.py`:
+  the gangway's sill (the bulwark cut down to z 4) lay in the plane of the gangplank's top (z 4) and showed through it
+  as a gilt wedge. `GANGWAY_SILL` 1.0; the four barges rebuilt and installed (`tools/install_model.py`); new check
+  `tools/xeen/check_model_faces.py`.
+- **The capstone (F91, p1).** It stood 64 over its cloud while its porch and door stood on it. It stands on an
+  upright gilt foot (`d7/gen.py capstone()`, `platform:capstone_foot`): the foot runs from 8 in the cloud (4 under the
+  porch's foot, so the undersides are not in one plane) to `CAP_FOOT` 64 over it, the capstone on top where it was.
+  The foot reads as its plinth and keeps the party off the sloping faces (`check_slopes.py` `slope.low_lip`,
+  `reach.rim`); kept by D-229 (2026-12-01).
+- **The Sky Lake's board (F91, p3).** From between Dorion's and Rahib's stalls to the row's south-west end,
+  (13716, -4292). It was blank by D-58's D-7 then; lettered since D-228 (below).
+
+Checks: audit 0 errors (1 warning, the old `geometry.coplanar` at (-27,912, -11,295)); `check_faces` 2 kept;
+`check_open_air.py` 0 errors of D7's own (the planes' returns until P1-P4 are rebuilt); `check_arrivals` 0 errors;
+playtests 11 of 11; MAW reserve 59 of 59. **`playtest_flyers.yml` (D-217) fails**: the east causeway's Cloud Dragons,
+posts and leashes right, sink 400 under their posts' floor once the party stands 6,000 away on a lower cloud, and one
+passes 2,108 from its post in the chase (`common/gen_flyers_test.py --judge`). D-217's rule 5: a request to A1.
+Captures `output/xeen_fb/p10_outdoor/before/d7/`, `after/d7_stage/` (`sheet_a.jpg`, `sheet_b.jpg`, `sheet_c.jpg`).
+
+## Slot traps (agent xeen-fb8-outdoor2-slots, 2026-11-30; F89, `tools/xeen/check_slots.py`)
+
+- Not rebuilt. Of the five pending `slot.wedge` sites at the temple's roof (z 3,088) four are no slots under the
+  check's widening rule (the gap widens past 80 along the wall); the fifth, the parapet walk (48 wide) 56 off
+  the gable roof, is kept in `check_slots.yml`: from all 18 named arrivals, walking, climbing, drops and jumps of 120
+  reach no floor over 1,920 (`output/xeen_fb/p10_outdoor2/sl/d7_reach2.py`, `d7_jumps.py`). Only the Jump spell
+  (about 396 up) could climb the columns' capitals and cornice to it (an over-estimate that ignores walls).
+
+## Lettered boards, the parapet slot closed (agent W2 xeen-sl-d7, 2026-12-01; D-228, D-234, D-229; installed 08:34)
+
+- **D-228 (D-58's D-7 amended).** The 13 boards' fronts carry their words: ten faces lettered on P5's blank `xp5brd`
+  by `level_generation/projects/xeen/common/letter_boards.py` (table `d7`; P5's script moved there, its eleven faces
+  reproduced pixel for pixel): `xd7sky`, `xd7joe` (three boards), `xd7spd2`, `xd7spd3`, `xd7dngr` (two), `xd7lake`,
+  `xd7zfir`, `xd7zair`, `xd7zear`, `xd7zwat`. `gen.py` `BOARD_FACES` maps each board's words to its face
+  (`board_front()` stops the generator on words without one); backs (`xp5brd`), legs, places and hover titles
+  unchanged. Registered in `source/textures.yml` ("map D7; ..."), cooked. Faces 51 -> 61 (no class cap); world
+  new textures +10.
+- **D-234.** The temple's pediment runs back to `door[1] - 16`, 8 short of the parapet's outer face (was 56):
+  `check_slots.py` finds no slot on D7 and its kept line is deleted. Seen from the court the temple is unchanged.
+- Checks: audit 0 errors (the old `geometry.coplanar` warning); `check_faces` 2 kept; drops as installed;
+  monster fit 0; `check_open_air.py` 0 errors, 5 kept; `check_slopes.py` 0; `check_slots.py` 69 maps 0 open;
+  playtests 12 of 12 from the stage, flyers judge 0 of 1,680 samples outside the band; MAW reserve 59 of 59;
+  `regen.py --check` identical for D7 and P1-P4; no bake (open air; `stale_bakes --check` 0).
+  Captures `output/xeen_fb/p11_w2/shots/d7_sheet.jpg` (before | after), `d7_installed_sheet.jpg`.

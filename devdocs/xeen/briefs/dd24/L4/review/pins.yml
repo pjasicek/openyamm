@@ -1,0 +1,26 @@
+format: 1
+counter: 3
+pins:
+  - id: pin:p1
+    text: they cannot attack me
+    source: game
+    world: xeen
+    map: xeen_dd24.blv
+    pose:
+      position: [2458, 4452.711, 823.29]
+      yaw_radians: 3.095
+      pitch_degrees: 3.953
+      heading_yaw_units: 1009
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-27T14:09:47
+    status: resolved
+    claimed_by: agent:xeen-fb8-dungeon
+    from: 20261127-140947-xeen_dd24.yml
+    replies:
+      - author: agent:xeen-fb8-dungeon
+        text: "You stood in the little ones' crack, which is built too low for the People on purpose (a refuge), and only the Cyclopes could throw at you: Giants and Elder Giants had clubs only, so the hall died from inside the crack. Decision D-221: the crack stays, and the Giant and the Elder Giant now throw rocks like the Cyclops (rows 11084 and 11085). The crack is a refuge from clubs, not from rocks: the pictures are your pose at war, a boulder on its way. The check that should have seen this (check_monster_fit.py) skipped monsters that are friendly when the map loads; it counts them now, and a monster held at a refuge's mouth must be able to hit at range or the check fails (fit.refuge_melee). No map rebuild; tables of 2026-11-30 14:21."
+        created: 2026-11-30T14:24:33
+        revision: 138828620573fbfffbb187d7061e4aa0
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r1.png, .oymap/pins/pictures/p1-r1-2.png]

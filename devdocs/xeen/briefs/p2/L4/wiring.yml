@@ -30,7 +30,7 @@ events:
     condition: {qbit: m38_air}
     locked_text: The dais is dark and still.
     effects:
-      - lua: "evt.MoveToMap(27456, 17728, 1286, 1280, 0, 0, 0, 1, \"xeen_d7.blv\")"
+      - lua: "evt.MoveToMap(27936, 18208, 1280, 1280, 0, 0, 0, 1, \"xeen_d7.blv\")"
     notes: "D-58 C5: the dais after the sleeper, to D7's entrance:p2_return (A3's m38.dais_air)."
   - id: evt:dais_disc
     preset: script
@@ -39,7 +39,7 @@ events:
     condition: {qbit: m38_air}
     locked_text: The dais is dark and still.
     effects:
-      - lua: "evt.MoveToMap(27456, 17728, 1286, 1280, 0, 0, 0, 1, \"xeen_d7.blv\")"
+      - lua: "evt.MoveToMap(27936, 18208, 1280, 1280, 0, 0, 0, 1, \"xeen_d7.blv\")"
     notes: evt:dais clicked on S's decoration over it.
   - id: evt:dais_hide
     preset: script
@@ -218,12 +218,12 @@ events:
     source: platform:way_up
     title: The updraft
     effects:
-      - lua: "evt.MoveToMap(27456, 17728, 1286, 1280, 0, 0, 0, 1, \"xeen_d7.blv\")"
+      - lua: "evt.MoveToMap(27936, 18208, 1280, 1280, 0, 0, 0, 1, \"xeen_d7.blv\")"
     notes: "D-58 C5: the way up, always open, to D7's entrance:p2_return; A3's m38.way_up_air is its question."
   - id: evt:way_up_column
     preset: script
     source: deco:way_up
     title: The updraft
     effects:
-      - lua: "evt.MoveToMap(27456, 17728, 1286, 1280, 0, 0, 0, 1, \"xeen_d7.blv\")"
+      - lua: "evt.MoveToMap(27936, 18208, 1280, 1280, 0, 0, 0, 1, \"xeen_d7.blv\")"
     notes: evt:way_up clicked on S's decoration over it.

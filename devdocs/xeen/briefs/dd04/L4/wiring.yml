@@ -39,8 +39,13 @@ events:
     effects:
       - lua: "if not IsQBitSet(QBit(113028)) then XeenQuests.hook(\"q-d1.throne\") end"
     else_effects:
-      - lua: "XeenQuests.hook(\"q-d1.throne\")"
-    notes: "q-d1.throne: opens after Gettlewaithe's death (gettlewaithe_slain) and never after a peace; its fail text otherwise. The first opening runs the hook (throne_searched, its line); the chest holds the 3 Energy Disks (map_gives) and the hoard."
+      - lua: |-
+          if IsQBitSet(QBit(113027)) then
+              evt.StatusText("The royal treasury is bare: what it held went to the Mayor with the gremlins' apology.", 6)
+          else
+              XeenQuests.hook("q-d1.throne")
+          end
+    notes: "q-d1.throne: opens after Gettlewaithe's death (gettlewaithe_slain), peace or no peace, unless Snarfblad already paid the gift (gift_paid: the same three disks); while he lives the hook's fail text, dead with the gift paid the map's line (the treasury went to the Mayor). The first opening runs the hook (throne_searched, its line); the chest holds the 3 Energy Disks (map_gives) and the hoard."
   - id: evt:court_roused
     preset: script
     trigger: timer
@@ -64,6 +69,8 @@ events:
       if IsQBitSet(QBit(113027)) then
           if IsQBitSet(QBit(113028)) then
               XeenQuests.hook("q-d1.throne")
+          elseif IsQBitSet(QBit(113029)) then
+              evt.StatusText("The throne of chairs is empty. The royal treasury is bare: what it held went to the Mayor with the gremlins' apology.", 6)
           else
               evt.StatusText("The throne of chairs is empty. The royal treasury stands beside it.", 4)
           end
@@ -161,6 +168,8 @@ events:
       if IsQBitSet(QBit(113027)) then
           if IsQBitSet(QBit(113028)) then
               XeenQuests.hook("q-d1.throne")
+          elseif IsQBitSet(QBit(113029)) then
+              evt.StatusText("The throne of chairs is empty. The royal treasury is bare: what it held went to the Mayor with the gremlins' apology.", 6)
           else
               evt.StatusText("The throne of chairs is empty. The royal treasury stands beside it.", 4)
           end

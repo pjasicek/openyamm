@@ -1,5 +1,5 @@
 format: 0
-variables: [turntable_east, hoist_used, vein_sorting_mined, vein_flooded_mined, vein_rim_mined, vein_se_mined, vein_sw_mined, vein_rich_mined]
+variables: [turntable_east, hoist_used, vein_sorting_mined, vein_flooded_mined, vein_rim_mined, vein_se_mined, vein_sw_mined, vein_rich_mined, east_cart_out, hoist_up, trestle_out]
 events:
   - id: evt:arrive
     preset: script
@@ -146,7 +146,15 @@ events:
     condition: {map_var: turntable_east}
     locked_text: The points at the Turntable are set for the trestle.
     toggles: [mover:east_cart, door:gate_east, door:gate_landing]
-    text: The cart splashes off down the drowned line.
+    effects:
+      - lua: |-
+          if IsAtLeast(MapVar(east_cart_out), 1) then
+              SetValue(MapVar(east_cart_out), 0)
+              evt.StatusText("The cart rumbles along the east line.")
+          else
+              SetValue(MapVar(east_cart_out), 1)
+              evt.StatusText("The cart splashes off down the drowned line.")
+          end
   - id: evt:east_landing
     preset: switch
     source: switch:east_landing
@@ -154,6 +162,8 @@ events:
     condition: {map_var: turntable_east}
     locked_text: The points at the Turntable are set for the trestle.
     toggles: [mover:east_cart, door:gate_east, door:gate_landing]
+    effects:
+      - lua: "if IsAtLeast(MapVar(east_cart_out), 1) then SetValue(MapVar(east_cart_out), 0) else SetValue(MapVar(east_cart_out), 1) end"
     text: The cart rumbles along the east line.
   - id: evt:east_ride_landing
     preset: switch
@@ -162,6 +172,8 @@ events:
     condition: {map_var: turntable_east}
     locked_text: The points at the Turntable are set for the trestle.
     toggles: [mover:east_cart, door:gate_east, door:gate_landing]
+    effects:
+      - lua: "if IsAtLeast(MapVar(east_cart_out), 1) then SetValue(MapVar(east_cart_out), 0) else SetValue(MapVar(east_cart_out), 1) end"
     text: The cart rumbles along the east line.
     notes: "The riders' lever at the landing's stop (pass 3: every lever used from a cart faces its deck and is within reach at that stop)."
   - id: evt:east_ride_turntable
@@ -171,7 +183,15 @@ events:
     condition: {map_var: turntable_east}
     locked_text: The points at the Turntable are set for the trestle.
     toggles: [mover:east_cart, door:gate_east, door:gate_landing]
-    text: The cart splashes off down the drowned line.
+    effects:
+      - lua: |-
+          if IsAtLeast(MapVar(east_cart_out), 1) then
+              SetValue(MapVar(east_cart_out), 0)
+              evt.StatusText("The cart rumbles along the east line.")
+          else
+              SetValue(MapVar(east_cart_out), 1)
+              evt.StatusText("The cart splashes off down the drowned line.")
+          end
     notes: The riders' lever at the Turntable's stop.
   - id: evt:east_turntable
     preset: switch
@@ -180,6 +200,8 @@ events:
     condition: {map_var: turntable_east}
     locked_text: The points at the Turntable are set for the trestle.
     toggles: [mover:east_cart, door:gate_east, door:gate_landing]
+    effects:
+      - lua: "if IsAtLeast(MapVar(east_cart_out), 1) then SetValue(MapVar(east_cart_out), 0) else SetValue(MapVar(east_cart_out), 1) end"
     text: The cart rumbles along the east line.
   - id: evt:exit_deep
     preset: exit
@@ -213,13 +235,23 @@ events:
     title: Hoist cage
     toggles: [mover:hoist, door:hoist_gate]
     sets: {map_var: hoist_used}
-    text: The cage jerks and rides up the shaft on its creaking cable.
+    effects:
+      - lua: |-
+          if IsAtLeast(MapVar(hoist_up), 1) then
+              SetValue(MapVar(hoist_up), 0)
+              evt.StatusText("The cage jerks and sinks down the shaft.")
+          else
+              SetValue(MapVar(hoist_up), 1)
+              evt.StatusText("The cage jerks and rides up the shaft on its creaking cable.")
+          end
   - id: evt:hoist_floor
     preset: switch
     source: switch:hoist_floor
     title: Hoist lever
     toggles: [mover:hoist, door:hoist_gate]
     sets: {map_var: hoist_used}
+    effects:
+      - lua: "if IsAtLeast(MapVar(hoist_up), 1) then SetValue(MapVar(hoist_up), 0) else SetValue(MapVar(hoist_up), 1) end"
     text: The hoist cable sings.
     notes: "Beside the cage's foot, within reach from inside the cage: it sends the cage up (with whoever stands in it) or calls it down, and takes the hoist's brake off for the rim's lever (pass 3: it refused until the cage had been clicked, and told a rider to 'work its lever')."
   - id: evt:hoist_ride_rim
@@ -228,7 +260,15 @@ events:
     title: Hoist lever
     toggles: [mover:hoist, door:hoist_gate]
     sets: {map_var: hoist_used}
-    text: The cage jerks and sinks down the shaft.
+    effects:
+      - lua: |-
+          if IsAtLeast(MapVar(hoist_up), 1) then
+              SetValue(MapVar(hoist_up), 0)
+              evt.StatusText("The cage jerks and sinks down the shaft.")
+          else
+              SetValue(MapVar(hoist_up), 1)
+              evt.StatusText("The cage jerks and rides up the shaft on its creaking cable.")
+          end
     notes: "The riders' lever at the rim stop (pass 3: a lever used while riding faces the deck and is in reach at that stop)."
   - id: evt:hoist_rim
     preset: switch
@@ -236,6 +276,8 @@ events:
     title: Hoist lever
     condition: {map_var: hoist_used}
     toggles: [mover:hoist, door:hoist_gate]
+    effects:
+      - lua: "if IsAtLeast(MapVar(hoist_up), 1) then SetValue(MapVar(hoist_up), 0) else SetValue(MapVar(hoist_up), 1) end"
     else_effects:
       - message: "The bell rings far below; nobody answers. The cage waits on the stope floor, braked: work it once from the floor and its brake comes off."
     text: The hoist cable sings.
@@ -357,7 +399,15 @@ events:
     condition: {not: {map_var: turntable_east}}
     locked_text: The points at the Turntable are set for the east line.
     toggles: [mover:trestle_car, door:gate_station, door:gate_turntable]
-    text: The car rolls out over the chasm.
+    effects:
+      - lua: |-
+          if IsAtLeast(MapVar(trestle_out), 1) then
+              SetValue(MapVar(trestle_out), 0)
+              evt.StatusText("The car rolls back up the trestle.")
+          else
+              SetValue(MapVar(trestle_out), 1)
+              evt.StatusText("The car rolls out over the chasm.")
+          end
   - id: evt:trestle_ride_station
     preset: switch
     source: switch:trestle_ride_station
@@ -365,7 +415,15 @@ events:
     condition: {not: {map_var: turntable_east}}
     locked_text: The points at the Turntable are set for the east line.
     toggles: [mover:trestle_car, door:gate_station, door:gate_turntable]
-    text: The car rolls out over the chasm.
+    effects:
+      - lua: |-
+          if IsAtLeast(MapVar(trestle_out), 1) then
+              SetValue(MapVar(trestle_out), 0)
+              evt.StatusText("The car rolls back up the trestle.")
+          else
+              SetValue(MapVar(trestle_out), 1)
+              evt.StatusText("The car rolls out over the chasm.")
+          end
     notes: "The riders' lever at the Top Station's stop (pass 3, the user: 'how am I supposed to press that lever while being on the moving platform? the lever is from the other side')."
   - id: evt:trestle_ride_turntable
     preset: switch
@@ -374,7 +432,15 @@ events:
     condition: {not: {map_var: turntable_east}}
     locked_text: The points at the Turntable are set for the east line.
     toggles: [mover:trestle_car, door:gate_station, door:gate_turntable]
-    text: The car rolls back up the trestle.
+    effects:
+      - lua: |-
+          if IsAtLeast(MapVar(trestle_out), 1) then
+              SetValue(MapVar(trestle_out), 0)
+              evt.StatusText("The car rolls back up the trestle.")
+          else
+              SetValue(MapVar(trestle_out), 1)
+              evt.StatusText("The car rolls out over the chasm.")
+          end
     notes: The riders' lever at the Turntable's stop.
   - id: evt:trestle_station
     preset: switch
@@ -383,6 +449,8 @@ events:
     condition: {not: {map_var: turntable_east}}
     locked_text: The points at the Turntable are set for the east line.
     toggles: [mover:trestle_car, door:gate_station, door:gate_turntable]
+    effects:
+      - lua: "if IsAtLeast(MapVar(trestle_out), 1) then SetValue(MapVar(trestle_out), 0) else SetValue(MapVar(trestle_out), 1) end"
     text: The car rumbles along the trestle.
   - id: evt:trestle_turntable
     preset: switch
@@ -391,6 +459,8 @@ events:
     condition: {not: {map_var: turntable_east}}
     locked_text: The points at the Turntable are set for the east line.
     toggles: [mover:trestle_car, door:gate_station, door:gate_turntable]
+    effects:
+      - lua: "if IsAtLeast(MapVar(trestle_out), 1) then SetValue(MapVar(trestle_out), 0) else SetValue(MapVar(trestle_out), 1) end"
     text: The car rumbles along the trestle.
   - id: evt:vein_flooded
     preset: switch

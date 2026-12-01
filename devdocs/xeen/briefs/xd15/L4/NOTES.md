@@ -134,3 +134,10 @@ None. The braziers stand between the columns, off the walking lines; the vases a
 - `xcycle.sh`: build warnings 0, audit 0 errors, 1 warning (the `question.answer` above). Installed with bake
   (01:58:20), stale bakes 0. From `assets_dev`, 4 of 4 each: `playtest` 94, `playtest_drop` 111, `playtest_hostility`
   26, `playtest_exit` 14 (`output/studio_cal/a7/s15_xd15_four.out`).
+
+## Feedback round 2026-11-30 (agent:xeen-fb8-dungeon-b): the bake's mean limit 80 (no rebuild)
+
+`tools/xeen/check_bake_glare.py` (F95, FD-02 p1's kind) found one corridor over the limit (23 % of its lit area at the
+bake's ceiling with the sandstone's hue lost). Profile `tools/lighting/baked_indoors/profiles/xeen_xd15.yml`
+`rendered_limit.mean` 80 (was 90), re-baked from the installed map under the map's lock and the bake lock: 0.0 % blown
+on the map. Before `output/xeen_fb/p10_dungeon/b/glare/before2/xeen_xd15/`, after `b/glare/after/xeen_xd15/`.

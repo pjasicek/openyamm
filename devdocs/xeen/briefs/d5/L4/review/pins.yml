@@ -1,5 +1,5 @@
 format: 1
-counter: 6
+counter: 9
 pins:
   - id: pin:p1
     text: make it clickable
@@ -67,3 +67,26 @@ pins:
         revision: e951f4d2493cedc2f5b11ce3fddbb67b
         status: resolved
         pictures: [.oymap/pins/pictures/p3-r1.png]
+  - id: pin:p4
+    text: door is missing ground
+    source: game
+    world: xeen
+    map: xeen_d5.odm
+    pose:
+      position: [11442.856, 10116.285, 2689]
+      yaw_radians: 1.753
+      pitch_degrees: -0.457
+      heading_yaw_units: 571
+    picture: .oymap/pins/pictures/p4.png
+    author: user
+    created: 2026-11-27T14:06:57
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-140657-xeen_d5.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "The Giants' Hall doors now stand on the hold's floor at the foot of the hillside: the ground runs level under the frame and up to the sill, with the hill rising behind and beside it."
+        created: 2026-11-30T14:05:26
+        revision: 316d35665ce8db5fb2c38753a759ee8e
+        status: resolved
+        pictures: [.oymap/pins/pictures/p4-r1.png]

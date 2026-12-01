@@ -130,3 +130,18 @@ None (Corak's talk and his index are merge point 22's `npc` and `ActorIndex`).
 ## Rebuild for the studio's door leaves (2026-11-27, agent:xeen-fb6-dungeon2)
 
 Two rooms in one plane (F83, faces 11 -> 0): the service crawlway's ceiling at `CRAWL_CEILING` (MID - 32) under the gun deck's floor, its lamps 32 lower, the floor hatch a 32-deep shaft. Door picture a2c classed `door: tile` in `engine/models/texture_classes.yml` (it tiles across the 256 folding doors; the audit's doors.tiled had refused it as `single`). The three yes-only questions are Yes/No buttons (studio item 5). Rebuilt with oymap 02:38:41 (door leaves 2 inside their frames), every playtest passing, audit 0 errors, installed, baked, MAW reserve.
+
+## D-215 chests, DD-16 p1 and p2 (2026-11-30, agent:xeen-fb8-dungeon-a)
+
+- **p1 (D-215).** `chest:locker` and `chest:stores` are MM6's Ancient chest (`kind: ch5` in `gen.py`; size, event and
+  loot unchanged). `tools/xeen/check_chest_kinds.py`: both rooms 100 % machine walls, 0 errors. In the game the chest
+  is a strong orange against the pod's dark bronze: it reads as the Ancients' locker at once and is the brightest thing
+  in either room (`output/xeen_fb/p10_dungeon/a/after/dd16/01-p1.png`, `02-p1_room.png`, `04-stores_room.png`); kept
+  as MM6 shipped it.
+- **p2 "make it clickable".** On 3.5 the Main Power Console asked a typed "Activate (Yes/No)?"; since the rebuild of
+  2026-11-27 the studio compiles a Yes question to two buttons (`a/after/dd16/p2_question.png`), the Phaser and Photon
+  controls too. Nothing to change here; `tools/xeen/check_wiring_rules.py` `ask.typed` now refuses a typed Yes/No in
+  any Xeen map's Lua (0 today; 3.5's DD-16 gives 3).
+- Checks: regen (objects.yml only), audit 0 errors (3 warnings, as before), check_drops 0, monster fit 0, door leaves
+  clean, slots 0, faces 0; playtests 3 of 3 from the stage (walk, exit, hostility); installed 14:04:29 and baked 14:04:35, MAW reserve
+  unchanged (none), stale bakes 0.

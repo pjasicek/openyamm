@@ -299,3 +299,50 @@ playtests were regenerated. Fit 0, audit 0 errors, playtests 9 of 9, installed a
 `deco:fountain` (sta1a) `facing: 180`, toward the gong hall's doorway (it faced the east wall 224 away; found by the new
 `tools/xeen/check_deco_facing.py`, which afterwards dropped sta1a as round). Playtests 9/9, installed, baked. The
 ledge-shot error at the machine's lip is still the one on HEAD.
+
+## FD-04 p2, p3 (2026-11-30, agent:xeen-fb8-dungeon-a)
+
+- **p2 "after destroying, i got telport out, also make it clickable".** The throw out of the dungeon is the Shrine of
+  Ultimate Evil's own effect (D-57 Q26, kept as a real choice by D-121). Two faults round it: on 3.5 its question was
+  typed ("Destroy (Yes/No)?"; two buttons since 2026-11-27), and the shrine was an ordinary destructible (hp 200), so a
+  Fireball at the Power Liches beside it broke it and threw the party out with no question at all (checked:
+  `evt.DamageDestructible` on the old map lands the party on X7). `gen.py`: `destructible:shrine_ultimate` is
+  `trigger_only: true` (only the question's Yes breaks it), and the question says what follows: "Shrine of Ultimate
+  Evil. The walls seem to lean on it, and dust runs from the ceiling. Whoever breaks it will be thrown out of the
+  dungeon. Destroy?" The three lesser shrines and the Lord Xeen Machine still break at a click, a blow or a spell
+  (D-121: quest goals). `gen_tests.py`: `playtest_shrine.yml` strikes the Ultimate shrine for 5,000 first (it stands,
+  118148 clear, the party stays) and reads the new sentence. New rule `ask.blow` in
+  `tools/xeen/check_wiring_rules.py` (a destructible behind a Yes/No must be `trigger_only`; this was the only site of
+  79 destructibles on 9 maps).
+- **p3 "there seems to be an invisible wall" (not reproduced, pin left open with a reply).** The picture shows the
+  lever pulled and the shutter up, in turn-based mode (its Attack stage). With today's game, on 3.5's map and on
+  today's: the party walks through from the pin's pose and along both jambs in real time and in its turn-based
+  movement stage, a Fire Bolt and a Fireball hit a monster beyond the doorway (real time and turn-based), the
+  crosshair names it, an Autobot and a Doom Knight walk out to the party, robots killed in the opening leave no
+  collider, and no invisible solid face exists on the map (probes: `output/xeen_fb/p10_dungeon/a/probe/fd04_*.yml`).
+  3.5's own game does not load today's tables, so its engine could not be tried. New `playtest_shutter.yml`
+  (`gen_tests.py`): the lever in turn-based mode, a shot, the party's walk on three lines, a walker.
+- D-215: no chest of this map stands in a machine room (`check_chest_kinds.py`: 5 chests, 0 errors).
+- Checks: regen (objects.yml, wiring.yml, the two playtests), audit 0 errors (131 warnings, as before), check_drops 0,
+  monster fit 0, door leaves clean, slots 0, faces 1 kept (the machine on its plinth; the two stair-head lines left
+  `check_faces.yml`), playtests 10 of 10 (9 from the stage, `playtest_shutter.yml` from `assets_dev`); installed 13:59:19 and
+  baked 13:59:42, MAW reserve unchanged, stale bakes 0. `check_ledge_shots`: the one error at the machine's lip is the old one.
+  Pictures: `output/xeen_fb/p10_dungeon/a/after/fd04/`.
+
+## Alister's change said aloud (2026-11-30, agent:xeen-fb8-dungeon, at the engine agent's request for FD-04 p1)
+
+"he was exchanged with a lizard" is D-57 Q27 working as designed; what the player lacked was a word. `gen.py`:
+`evt:alister_gone` (the timer of the same visit) ends with A3's `q-f1.alister_changed` ("Alister drinks, shrinks out
+of his robes, and is a small green lizard."), and the new clicked `evt:lizard` on `deco:lizard` (title "Alister", so
+the hover names him) runs `q-f1.lizard`. `gen_tests.py` `playtest_alister.yml` checks both lines. The event's number
+comes from a build before the test writer can name it (a first `a8_rebuild.sh` with nothing installed, then the
+pipeline). Second rebuild of the day (the first, 13:59, was sub-agent -a's for p2): regen, record, audit 0 errors,
+check_drops 0, monster fit 0, slots 0, chest kinds 0, faces 0 open, playtests 10 of 10 from the stage, installed
+14:32, baked 14:33, MAW reserve rerun. Pictures `output/xeen_fb/p10_dungeon/me/after/fd04/`.
+
+**D-224 (the same day):** the wording and the hover name stand as built; `evt:alister_gone` also spawns a smoke puff
+(`evt.SpawnWorldEffect("mm9:smoke", -1040, -768, 0, 0.8)`) and plays `xeen_phase_shift` at his spot before the hook
+(DD-21's Sandro precedent). Third rebuild: audit 0 errors, the checks as above, playtests 10 of 10 from the stage,
+installed 14:41, baked 14:42, `playtest_alister.yml` again from `assets_dev`. The pin FD-04 p1 is resolved with
+`output/xeen_fb/p10_dungeon/me/after/fd04_change/02-change.png` (the lizard, the status line, the smoke over it).
+

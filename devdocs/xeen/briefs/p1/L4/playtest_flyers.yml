@@ -1,0 +1,3524 @@
+# Flyers stay near the floors (D-217): leashed, never far out over the void, never under their floor.
+# Written by level_generation/projects/xeen/common/gen_flyers_test.py from the build; run with --world xeen --map xeen_p1.blv.
+id: xeen.p1.l4.flyers
+title: 'xeen_p1: its 22 placed flyers in 8 groups keep near the floors with the party 1500 away and 6000 away (D-217)'
+world: xeen
+mode: faithful
+steps:
+- new_game_flow:
+    start_map: xeen_p1.blv
+    party:
+      gold: 0
+      food: 20
+      members:
+      - name: Brokk
+        class: Knight
+        level: 55
+        skills: []
+        equipment: {}
+      - name: Hild
+        class: Cleric
+        level: 55
+        skills: []
+        equipment: {}
+      - name: Ivar
+        class: Archer
+        level: 55
+        skills: []
+        equipment: {}
+      - name: Sefa
+        class: Sorcerer
+        level: 55
+        skills: []
+        equipment: {}
+- setup_shortcut:
+    kind: immortal
+    value: true
+- play_lua:
+    source: wait(2); close()
+- assert:
+    map: xeen_p1.blv
+- note: 'Group 1: 2 Lesser Fire Elemental (leash 1536). The party stands 1500 from them for 40 s; each second every one of
+    them lives and reports its place.'
+- set_pose:
+    map: xeen_p1.blv
+    x: 2796
+    y: -2906
+    z: -32
+    yaw_degrees: 179
+    pitch: 0
+- advance_runtime:
+    seconds: 1.0
+- &id001
+  assert:
+    actor_visible:
+      actor_index: 23
+      dead: false
+      report_state: true
+- &id002
+  assert:
+    actor_visible:
+      actor_index: 24
+      dead: false
+      report_state: true
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- note: '6000 or more away for 40 s: they come back to their posts (each within 1792 of its own at the end).'
+- set_pose:
+    map: xeen_p1.blv
+    x: -4384
+    y: 1408
+    z: 136
+    yaw_degrees: 0
+    pitch: 0
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- advance_runtime:
+    seconds: 1.0
+- *id001
+- *id002
+- assert:
+    actor_visible:
+      actor_index: 23
+      dead: false
+      near:
+        x: 1408
+        y: -2867
+        max_distance: 1792
+        min_z: -60
+- assert:
+    actor_visible:
+      actor_index: 24
+      dead: false
+      near:
+        x: 1184
+        y: -2944
+        max_distance: 1792
+        min_z: -64
+- note: 'Group 3: 3 Lesser Fire Elemental (leash 1536). The party stands 1500 from them for 40 s; each second every one of
+    them lives and reports its place.'
+- set_pose:
+    map: xeen_p1.blv
+    x: 5852
+    y: 1408
+    z: -32
+    yaw_degrees: 180
+    pitch: 0
+- advance_runtime:
+    seconds: 1.0
+- &id003
+  assert:
+    actor_visible:
+      actor_index: 20
+      dead: false
+      report_state: true
+- &id004
+  assert:
+    actor_visible:
+      actor_index: 21
+      dead: false
+      report_state: true
+- &id005
+  assert:
+    actor_visible:
+      actor_index: 22
+      dead: false
+      report_state: true
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- note: '6000 or more away for 40 s: they come back to their posts (each within 1792 of its own at the end).'
+- set_pose:
+    map: xeen_p1.blv
+    x: -4000
+    y: -128
+    z: 136
+    yaw_degrees: 0
+    pitch: 0
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- advance_runtime:
+    seconds: 1.0
+- *id003
+- *id004
+- *id005
+- assert:
+    actor_visible:
+      actor_index: 20
+      dead: false
+      near:
+        x: 4576
+        y: 1408
+        max_distance: 1792
+        min_z: 0
+- assert:
+    actor_visible:
+      actor_index: 21
+      dead: false
+      near:
+        x: 4240
+        y: 1602
+        max_distance: 1792
+        min_z: 0
+- assert:
+    actor_visible:
+      actor_index: 22
+      dead: false
+      near:
+        x: 4240
+        y: 1214
+        max_distance: 1792
+        min_z: 0
+- note: 'Group 4: 3 Fire Elemental (leash 1536). The party stands 1500 from them for 40 s; each second every one of them lives
+    and reports its place.'
+- set_pose:
+    map: xeen_p1.blv
+    x: 5084
+    y: 1792
+    z: 136
+    yaw_degrees: 180
+    pitch: 0
+- advance_runtime:
+    seconds: 1.0
+- &id006
+  assert:
+    actor_visible:
+      actor_index: 14
+      dead: false
+      report_state: true
+- &id007
+  assert:
+    actor_visible:
+      actor_index: 15
+      dead: false
+      report_state: true
+- &id008
+  assert:
+    actor_visible:
+      actor_index: 16
+      dead: false
+      report_state: true
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- note: '6000 or more away for 40 s: they come back to their posts (each within 1792 of its own at the end).'
+- set_pose:
+    map: xeen_p1.blv
+    x: -4000
+    y: -128
+    z: 136
+    yaw_degrees: 0
+    pitch: 0
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- advance_runtime:
+    seconds: 1.0
+- *id006
+- *id007
+- *id008
+- assert:
+    actor_visible:
+      actor_index: 14
+      dead: false
+      near:
+        x: 3808
+        y: 1792
+        max_distance: 1792
+        min_z: 0
+- assert:
+    actor_visible:
+      actor_index: 15
+      dead: false
+      near:
+        x: 3472
+        y: 1986
+        max_distance: 1792
+        min_z: 0
+- assert:
+    actor_visible:
+      actor_index: 16
+      dead: false
+      near:
+        x: 3472
+        y: 1598
+        max_distance: 1792
+        min_z: 0
+- note: 'Group 5: 3 Fire Elemental (leash 1536). The party stands 1500 from them for 40 s; each second every one of them lives
+    and reports its place.'
+- set_pose:
+    map: xeen_p1.blv
+    x: 2630
+    y: 2970
+    z: -32
+    yaw_degrees: 180
+    pitch: 0
+- advance_runtime:
+    seconds: 1.0
+- &id009
+  assert:
+    actor_visible:
+      actor_index: 0
+      dead: false
+      report_state: true
+- &id010
+  assert:
+    actor_visible:
+      actor_index: 1
+      dead: false
+      report_state: true
+- &id011
+  assert:
+    actor_visible:
+      actor_index: 2
+      dead: false
+      report_state: true
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- note: '6000 or more away for 40 s: they come back to their posts (each within 1792 of its own at the end).'
+- set_pose:
+    map: xeen_p1.blv
+    x: 3776
+    y: -3904
+    z: 8
+    yaw_degrees: 0
+    pitch: 0
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- advance_runtime:
+    seconds: 1.0
+- *id009
+- *id010
+- *id011
+- assert:
+    actor_visible:
+      actor_index: 0
+      dead: false
+      near:
+        x: 1354
+        y: 2970
+        max_distance: 1792
+        min_z: 128
+- assert:
+    actor_visible:
+      actor_index: 1
+      dead: false
+      near:
+        x: 1018
+        y: 3164
+        max_distance: 1792
+        min_z: 128
+- assert:
+    actor_visible:
+      actor_index: 2
+      dead: false
+      near:
+        x: 1018
+        y: 2776
+        max_distance: 1792
+        min_z: 128
+- note: 'Group 6: 3 Lesser Fire Elemental (leash 1536). The party stands 1500 from them for 40 s; each second every one of
+    them lives and reports its place.'
+- set_pose:
+    map: xeen_p1.blv
+    x: -1700
+    y: -3328
+    z: 36
+    yaw_degrees: 180
+    pitch: 0
+- advance_runtime:
+    seconds: 1.0
+- &id012
+  assert:
+    actor_visible:
+      actor_index: 27
+      dead: false
+      report_state: true
+- &id013
+  assert:
+    actor_visible:
+      actor_index: 28
+      dead: false
+      report_state: true
+- &id014
+  assert:
+    actor_visible:
+      actor_index: 29
+      dead: false
+      report_state: true
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- note: '6000 or more away for 40 s: they come back to their posts (each within 1792 of its own at the end).'
+- set_pose:
+    map: xeen_p1.blv
+    x: 3776
+    y: -3904
+    z: 8
+    yaw_degrees: 0
+    pitch: 0
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- advance_runtime:
+    seconds: 1.0
+- *id012
+- *id013
+- *id014
+- assert:
+    actor_visible:
+      actor_index: 27
+      dead: false
+      near:
+        x: -2976
+        y: -3328
+        max_distance: 1792
+        min_z: -128
+- assert:
+    actor_visible:
+      actor_index: 28
+      dead: false
+      near:
+        x: -3312
+        y: -3134
+        max_distance: 1792
+        min_z: -128
+- assert:
+    actor_visible:
+      actor_index: 29
+      dead: false
+      near:
+        x: -3312
+        y: -3522
+        max_distance: 1792
+        min_z: -128
+- note: 'Group 8: 3 Fire Elemental (leash 1536). The party stands 1500 from them for 40 s; each second every one of them lives
+    and reports its place.'
+- set_pose:
+    map: xeen_p1.blv
+    x: -3108
+    y: 1408
+    z: 148
+    yaw_degrees: 180
+    pitch: 0
+- advance_runtime:
+    seconds: 1.0
+- &id015
+  assert:
+    actor_visible:
+      actor_index: 9
+      dead: false
+      report_state: true
+- &id016
+  assert:
+    actor_visible:
+      actor_index: 10
+      dead: false
+      report_state: true
+- &id017
+  assert:
+    actor_visible:
+      actor_index: 11
+      dead: false
+      report_state: true
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- note: '6000 or more away for 40 s: they come back to their posts (each within 1792 of its own at the end).'
+- set_pose:
+    map: xeen_p1.blv
+    x: 1354
+    y: 2970
+    z: 264
+    yaw_degrees: 0
+    pitch: 0
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- advance_runtime:
+    seconds: 1.0
+- *id015
+- *id016
+- *id017
+- assert:
+    actor_visible:
+      actor_index: 9
+      dead: false
+      near:
+        x: -4384
+        y: 1408
+        max_distance: 1792
+        min_z: 0
+- assert:
+    actor_visible:
+      actor_index: 10
+      dead: false
+      near:
+        x: -4720
+        y: 1602
+        max_distance: 1792
+        min_z: 0
+- assert:
+    actor_visible:
+      actor_index: 11
+      dead: false
+      near:
+        x: -4720
+        y: 1214
+        max_distance: 1792
+        min_z: 0
+- note: 'Group 9: 2 Fire Blower (leash 1536). The party stands 1500 from them for 40 s; each second every one of them lives
+    and reports its place.'
+- set_pose:
+    map: xeen_p1.blv
+    x: -2724
+    y: -128
+    z: -32
+    yaw_degrees: 180
+    pitch: 0
+- advance_runtime:
+    seconds: 1.0
+- &id018
+  assert:
+    actor_visible:
+      actor_index: 12
+      dead: false
+      report_state: true
+- &id019
+  assert:
+    actor_visible:
+      actor_index: 13
+      dead: false
+      report_state: true
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- note: '6000 or more away for 40 s: they come back to their posts (each within 1792 of its own at the end).'
+- set_pose:
+    map: xeen_p1.blv
+    x: 1408
+    y: -2867
+    z: 76
+    yaw_degrees: 0
+    pitch: 0
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- advance_runtime:
+    seconds: 1.0
+- *id018
+- *id019
+- assert:
+    actor_visible:
+      actor_index: 12
+      dead: false
+      near:
+        x: -4000
+        y: -128
+        max_distance: 1792
+        min_z: 0
+- assert:
+    actor_visible:
+      actor_index: 13
+      dead: false
+      near:
+        x: -4448
+        y: -128
+        max_distance: 1792
+        min_z: 0
+- note: 'Group 10: 3 Lesser Fire Elemental (leash 1536). The party stands 1500 from them for 40 s; each second every one of
+    them lives and reports its place.'
+- set_pose:
+    map: xeen_p1.blv
+    x: 860
+    y: 128
+    z: -32
+    yaw_degrees: 180
+    pitch: 0
+- advance_runtime:
+    seconds: 1.0
+- &id020
+  assert:
+    actor_visible:
+      actor_index: 6
+      dead: false
+      report_state: true
+- &id021
+  assert:
+    actor_visible:
+      actor_index: 7
+      dead: false
+      report_state: true
+- &id022
+  assert:
+    actor_visible:
+      actor_index: 8
+      dead: false
+      report_state: true
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- note: '6000 or more away for 40 s: they come back to their posts (each within 1792 of its own at the end).'
+- set_pose:
+    map: xeen_p1.blv
+    x: 5360
+    y: 128
+    z: -32
+    yaw_degrees: 0
+    pitch: 0
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- advance_runtime:
+    seconds: 1.0
+- *id020
+- *id021
+- *id022
+- assert:
+    actor_visible:
+      actor_index: 6
+      dead: false
+      near:
+        x: -416
+        y: 128
+        max_distance: 1792
+        min_z: -32
+- assert:
+    actor_visible:
+      actor_index: 7
+      dead: false
+      near:
+        x: -752
+        y: 322
+        max_distance: 1792
+        min_z: -32
+- assert:
+    actor_visible:
+      actor_index: 8
+      dead: false
+      near:
+        x: -752
+        y: -66
+        max_distance: 1792
+        min_z: -32

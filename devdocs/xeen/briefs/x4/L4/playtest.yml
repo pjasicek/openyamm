@@ -1062,7 +1062,7 @@ steps:
     map: xeen_x4.odm
     x: -9216
     y: 10547
-    z: 1754
+    z: 1702
     yaw: 0.0
     pitch: 0.0
 - advance_runtime:

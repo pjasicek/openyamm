@@ -274,12 +274,12 @@ lights:
   - id: light:quarters_1
     room: room:quarters
     at: [1280, 192]
-    radius: 844
+    radius: 560
     color: [220, 180, 130]
   - id: light:reagents_1
     room: room:reagents
     at: [-1728, -1600]
-    radius: 800
+    radius: 640
     color: [220, 180, 130]
   - id: light:still_1
     room: room:still

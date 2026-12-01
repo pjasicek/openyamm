@@ -212,6 +212,7 @@ map_vars:
   bolt_fire: 4
   bolt_water: 5
   in_visit: 14
+  lift_up: 15
   slab_air: 6
   slab_earth: 7
   slab_fire: 8

@@ -105,6 +105,7 @@ monsters:
     facing: 0
     hostile: true
     group: 15
+    leash: 1536
   - id: monster:explorers_rock_harpy_2
     room: room:air
     monster: 11520
@@ -112,6 +113,7 @@ monsters:
     facing: 180
     hostile: true
     group: 15
+    leash: 1536
   - id: monster:golem_heights_feet_1
     room: room:air
     monster: 11600
@@ -119,6 +121,7 @@ monsters:
     facing: 45
     hostile: true
     group: 23
+    leash: 1536
   - id: monster:golem_heights_feet_2
     room: room:air
     monster: 11600
@@ -126,6 +129,7 @@ monsters:
     facing: 0
     hostile: true
     group: 23
+    leash: 1536
   - id: monster:golem_heights_feet_3
     room: room:air
     monster: 11600
@@ -133,6 +137,7 @@ monsters:
     facing: 315
     hostile: true
     group: 23
+    leash: 1536
   - id: monster:golem_heights_feet_4
     room: room:air
     monster: 11600
@@ -140,6 +145,7 @@ monsters:
     facing: 135
     hostile: true
     group: 23
+    leash: 1536
   - id: monster:golem_heights_feet_5
     room: room:air
     monster: 11600
@@ -147,6 +153,7 @@ monsters:
     facing: 90
     hostile: true
     group: 23
+    leash: 1536
   - id: monster:golem_heights_feet_6
     room: room:air
     monster: 11600
@@ -154,6 +161,7 @@ monsters:
     facing: 315
     hostile: true
     group: 23
+    leash: 1536
   - id: monster:golem_heights_guardian_1
     room: room:air
     monster: 11601
@@ -161,6 +169,7 @@ monsters:
     facing: 315
     hostile: true
     group: 23
+    leash: 1536
   - id: monster:half_way_harpy_1
     room: room:air
     monster: 11520
@@ -168,6 +177,7 @@ monsters:
     facing: 45
     hostile: true
     group: 17
+    leash: 1536
   - id: monster:half_way_harpy_2
     room: room:air
     monster: 11520
@@ -175,6 +185,7 @@ monsters:
     facing: 180
     hostile: true
     group: 17
+    leash: 1536
   - id: monster:lantern_cloud_feet_1
     room: room:air
     monster: 11600
@@ -182,6 +193,7 @@ monsters:
     facing: 135
     hostile: true
     group: 25
+    leash: 1536
   - id: monster:lantern_cloud_guardian_1
     room: room:air
     monster: 11601
@@ -189,6 +201,7 @@ monsters:
     facing: 45
     hostile: true
     group: 25
+    leash: 1536
   - id: monster:lantern_cloud_guardian_2
     room: room:air
     monster: 11601
@@ -196,6 +209,7 @@ monsters:
     facing: 225
     hostile: true
     group: 25
+    leash: 1536
   - id: monster:lantern_cloud_guardian_3
     room: room:air
     monster: 11601
@@ -203,6 +217,7 @@ monsters:
     facing: 225
     hostile: true
     group: 25
+    leash: 1536
   - id: monster:lantern_cloud_guardian_4
     room: room:air
     monster: 11601
@@ -210,6 +225,7 @@ monsters:
     facing: 315
     hostile: true
     group: 25
+    leash: 1536
   - id: monster:nest_spires_hag_1
     room: room:air
     monster: 11521
@@ -217,6 +233,7 @@ monsters:
     facing: 135
     hostile: true
     group: 12
+    leash: 1536
   - id: monster:nest_spires_hag_2
     room: room:air
     monster: 11521
@@ -224,6 +241,7 @@ monsters:
     facing: 270
     hostile: true
     group: 12
+    leash: 1536
   - id: monster:nest_spires_hag_3
     room: room:air
     monster: 11521
@@ -231,6 +249,7 @@ monsters:
     facing: 315
     hostile: true
     group: 13
+    leash: 1536
   - id: monster:nest_spires_hag_4
     room: room:air
     monster: 11521
@@ -238,6 +257,7 @@ monsters:
     facing: 315
     hostile: true
     group: 13
+    leash: 1536
   - id: monster:nest_spires_hag_5
     room: room:air
     monster: 11521
@@ -245,6 +265,7 @@ monsters:
     facing: 270
     hostile: true
     group: 13
+    leash: 1536
   - id: monster:nest_spires_harpy_1
     room: room:air
     monster: 11520
@@ -252,6 +273,7 @@ monsters:
     facing: 0
     hostile: true
     group: 12
+    leash: 1536
   - id: monster:nest_spires_harpy_2
     room: room:air
     monster: 11520
@@ -259,6 +281,7 @@ monsters:
     facing: 315
     hostile: true
     group: 13
+    leash: 1536
   - id: monster:observatory_isle_feet_1
     room: room:air
     monster: 11600
@@ -266,6 +289,7 @@ monsters:
     facing: 45
     hostile: true
     group: 21
+    leash: 1536
   - id: monster:observatory_isle_feet_2
     room: room:air
     monster: 11600
@@ -273,6 +297,7 @@ monsters:
     facing: 315
     hostile: true
     group: 21
+    leash: 1536
   - id: monster:observatory_isle_guardian_1
     room: room:air
     monster: 11601
@@ -280,6 +305,7 @@ monsters:
     facing: 0
     hostile: true
     group: 21
+    leash: 1536
   - id: monster:observatory_isle_guardian_2
     room: room:air
     monster: 11601
@@ -287,6 +313,7 @@ monsters:
     facing: 225
     hostile: true
     group: 21
+    leash: 1536
   - id: monster:observatory_isle_guardian_3
     room: room:air
     monster: 11601
@@ -294,6 +321,7 @@ monsters:
     facing: 135
     hostile: true
     group: 21
+    leash: 1536
   - id: monster:observatory_isle_guardian_4
     room: room:air
     monster: 11601
@@ -301,6 +329,7 @@ monsters:
     facing: 135
     hostile: true
     group: 22
+    leash: 1536
   - id: monster:observatory_isle_guardian_5
     room: room:air
     monster: 11601
@@ -308,6 +337,7 @@ monsters:
     facing: 90
     hostile: true
     group: 22
+    leash: 1536
   - id: monster:offering_terrace_hag_1
     room: room:air
     monster: 11521
@@ -315,6 +345,7 @@ monsters:
     facing: 0
     hostile: true
     group: 11
+    leash: 1536
   - id: monster:offering_terrace_hag_2
     room: room:air
     monster: 11521
@@ -322,6 +353,7 @@ monsters:
     facing: 45
     hostile: true
     group: 11
+    leash: 1536
   - id: monster:offering_terrace_hag_3
     room: room:air
     monster: 11521
@@ -329,6 +361,7 @@ monsters:
     facing: 135
     hostile: true
     group: 11
+    leash: 1536
   - id: monster:offering_terrace_harpy_1
     room: room:air
     monster: 11520
@@ -336,6 +369,7 @@ monsters:
     facing: 135
     hostile: true
     group: 11
+    leash: 1536
   - id: monster:offering_terrace_harpy_2
     room: room:air
     monster: 11520
@@ -343,6 +377,7 @@ monsters:
     facing: 90
     hostile: true
     group: 11
+    leash: 1536
   - id: monster:queens_eyrie_hag_1
     room: room:air
     monster: 11521
@@ -350,6 +385,7 @@ monsters:
     facing: 135
     hostile: true
     group: 14
+    leash: 1536
   - id: monster:queens_eyrie_hag_2
     room: room:air
     monster: 11521
@@ -357,6 +393,7 @@ monsters:
     facing: 270
     hostile: true
     group: 14
+    leash: 1536
   - id: monster:queens_eyrie_hag_3
     room: room:air
     monster: 11521
@@ -364,6 +401,7 @@ monsters:
     facing: 45
     hostile: true
     group: 14
+    leash: 1536
   - id: monster:queens_eyrie_hag_4
     room: room:air
     monster: 11521
@@ -371,6 +409,7 @@ monsters:
     facing: 315
     hostile: true
     group: 14
+    leash: 1536
   - id: monster:queens_eyrie_hag_5
     room: room:air
     monster: 11521
@@ -378,6 +417,7 @@ monsters:
     facing: 135
     hostile: true
     group: 14
+    leash: 1536
   - id: monster:queens_eyrie_queen_1
     room: room:air
     monster: 11522
@@ -385,6 +425,7 @@ monsters:
     facing: 315
     hostile: true
     group: 14
+    leash: 1536
     notes: "The Harpy Queen (24) on her great nest, her court of Hags round her."
   - id: monster:rhyme_garden_feet_1
     room: room:air
@@ -393,6 +434,7 @@ monsters:
     facing: 180
     hostile: true
     group: 24
+    leash: 1536
   - id: monster:rhyme_garden_feet_2
     room: room:air
     monster: 11600
@@ -400,6 +442,7 @@ monsters:
     facing: 225
     hostile: true
     group: 24
+    leash: 1536
   - id: monster:rhyme_garden_guardian_1
     room: room:air
     monster: 11601
@@ -407,6 +450,7 @@ monsters:
     facing: 270
     hostile: true
     group: 24
+    leash: 1536
   - id: monster:rhyme_garden_guardian_2
     room: room:air
     monster: 11601
@@ -414,6 +458,7 @@ monsters:
     facing: 90
     hostile: true
     group: 24
+    leash: 1536
   - id: monster:rhyme_garden_guardian_3
     room: room:air
     monster: 11601
@@ -421,6 +466,7 @@ monsters:
     facing: 90
     hostile: true
     group: 24
+    leash: 1536
   - id: monster:stair_landing_feet_1
     room: room:air
     monster: 11600
@@ -428,6 +474,7 @@ monsters:
     facing: 45
     hostile: true
     group: 20
+    leash: 1536
   - id: monster:stair_landing_feet_2
     room: room:air
     monster: 11600
@@ -435,6 +482,7 @@ monsters:
     facing: 45
     hostile: true
     group: 20
+    leash: 1536
   - id: monster:stair_landing_feet_3
     room: room:air
     monster: 11600
@@ -442,6 +490,7 @@ monsters:
     facing: 270
     hostile: true
     group: 20
+    leash: 1536
   - id: monster:stair_landing_feet_4
     room: room:air
     monster: 11600
@@ -449,6 +498,7 @@ monsters:
     facing: 270
     hostile: true
     group: 20
+    leash: 1536
   - id: monster:stair_landing_guardian_1
     room: room:air
     monster: 11601
@@ -456,6 +506,7 @@ monsters:
     facing: 45
     hostile: true
     group: 20
+    leash: 1536
   - id: monster:witch_landing_hag_1
     room: room:air
     monster: 11521
@@ -463,6 +514,7 @@ monsters:
     facing: 90
     hostile: true
     group: 10
+    leash: 1536
   - id: monster:witch_landing_harpy_1
     room: room:air
     monster: 11520
@@ -470,6 +522,7 @@ monsters:
     facing: 135
     hostile: true
     group: 10
+    leash: 1536
   - id: monster:witch_landing_harpy_2
     room: room:air
     monster: 11520
@@ -477,6 +530,7 @@ monsters:
     facing: 225
     hostile: true
     group: 10
+    leash: 1536
   - id: monster:witch_landing_harpy_3
     room: room:air
     monster: 11520
@@ -484,6 +538,7 @@ monsters:
     facing: 270
     hostile: true
     group: 10
+    leash: 1536
   - id: monster:witch_perch_hag_1
     room: room:air
     monster: 11521
@@ -491,6 +546,7 @@ monsters:
     facing: 315
     hostile: true
     group: 16
+    leash: 1536
   - id: monster:witch_perch_hag_2
     room: room:air
     monster: 11521
@@ -498,6 +554,7 @@ monsters:
     facing: 270
     hostile: true
     group: 16
+    leash: 1536
   - id: monster:witch_perch_harpy_1
     room: room:air
     monster: 11520
@@ -505,6 +562,7 @@ monsters:
     facing: 270
     hostile: true
     group: 16
+    leash: 1536
 decorations:
   - id: deco:explorer_statue
     room: room:air

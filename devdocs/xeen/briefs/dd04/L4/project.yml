@@ -34,6 +34,7 @@ qbits:
   court_peace: 113026
   court_won: 113021
   gettlewaithe_slain: 113027
+  gift_paid: 113029
   guards_beaten: 113025
   throne_searched: 113028
 items:

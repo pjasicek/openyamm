@@ -296,3 +296,43 @@ dd17_barracks.jpg (the barracks chest from another side; a robot stood in the fi
   from assets_dev (`output/xeen_fixups/dd17/c030228`). Backup of the generator `output/xeen_fixups/dd17/dress.py.before`.
 
 - F83 (2026-11-27, check_stairs, sub-agent `xeen-fb6-dungeon2-a`, `geo.py`): the stair hall's flight is solid (no `open_below`: the closed tunnel under it) and on y -2784 (was -2864), its north cheek 32 off the north wall (was a lane 112 wide); foot x, head and rise unchanged; playtest.yml's (48, -2864) -> (1296, -2864) line stays on the steps.
+
+## The player's pins p1-p3 and D-215 (2026-11-30, agent:xeen-fb8-dungeon)
+
+- **p1 "clipping and change texture appropriate for the scene"** (the screen room, [-1375, 2722, 1280]): `chest:screen`
+  stood at [-1120, 2272] (generator units), in the west console's side, and that console's south end reached 35 into
+  the hatch room's doorway. `geo.py`: the console 110 north ([-1152, 2510]: 108 clear of the doorway);
+  `dress.py`: the chest by the north wall west of the north console ([-1000, 2760], `facing: w`: its long back to
+  the wall, its front south). The four consoles' sides are `MACHINE` (`swor2`, as FD-01's and DD-22's consoles) instead
+  of the pale `trekscrn` tiled at twice its size, which read as a maze picture on a block; tops and ends stay
+  `swgirder`. New rule `chest.sunk` in `tools/xeen/check_chest_kinds.py` (another solid's face through a chest's box):
+  this chest was the world's only one.
+- **D-215:** all seven chests are MM6's Ancient chest (`kind: ch5`, `dress.py chests()`): every room of the castle is
+  a machine room (`check_chest_kinds.py`: 7 of 7, 100 % machine walls each).
+- **p2, p3 "you get stuck here"** (the lift core [1997.6, -299, 640]; the trapdoor `lift:trap_t6`, the party at
+  z 1216.058 inside the plate's hole): not reproduced in real time (walking round the core with the lift down and up,
+  the lift lowered onto the party, each trapdoor sprung by walking and by standing, the open hole afterwards: the party
+  always ends on a floor it can leave; scenarios `output/xeen_fb/p10_dungeon/me/repro/dd17_*.yml`). In turn-based mode
+  a ride on `lift:core` leaves the view black (`output/xeen_fb/p10_dungeon/me/tb/lift/01-tb-lift-up.png`): the engine
+  fault of FD-01 p1 (a mover carries the party without looking its sector up again;
+  `output/xeen_fb/p10_dungeon/handoff/ENGINE_REQUEST_fd01_lift_turn_based.md`, with `lift:core` and the six trapdoors
+  among its sites). The fix is in the game of 2026-11-30 14:20: the same ride draws the lift head
+  (`output/xeen_fb/p10_dungeon/me/tb/lift_r2/01-tb-lift-up.png`). Walking onto `lift:trap_t6` in the turn-based
+  movement stage springs it and drops the party to the chasm floor on the old and the new game alike
+  (`me/repro/dd17_trap_tbwalk.yml`), so the stuck spot itself was never reproduced. No map change; both pins are
+  answered and left open (a save made at the spot would show the mover's state).
+- Rebuilt with oymap 13:36:56 (regen, record), audit 0 errors (a first try with the chest `facing: s` gave
+  `chest.facing`), check_drops 0, monster fit 0, faces 0 open, playtests 7 of 7 from the stage, installed and baked,
+  MAW reserve rerun. Pictures: before `output/xeen_fb/p10_dungeon/before/dd17/`, after
+  `output/xeen_fb/p10_dungeon/me/after/dd17/`.
+
+## The lift's line follows its way (2026-11-30, agent:xeen-fb8-dungeon2)
+
+Both lift buttons toggle `lift:core`, so the low one calls the lift down when it stands at the deck, and it said "The
+lift rises toward the deck." then too. `dress.py`: the map variable `lift_up` (kept and refilled with the lift's
+door state) is flipped by both buttons, and each says "The lift rises toward the deck." or "The lift sinks to the
+dial floor." by the way the lift goes (`LIFT_UP`, `LIFT_DOWN`; the same two lines, so their translations hold).
+`tests.py`: the main playtest checks the line of the ride up, then calls the lift down with the low button
+("sinks") and up again with the high one ("rises"). Rule `lift.toggle_text` in `tools/xeen/check_wiring_rules.py`
+(also XD-02's and XD-03's movers, the only other sites). Rebuilt, audit 0 errors, 7 of 7 playtests from the stage,
+installed and baked, MAW reserve rerun.

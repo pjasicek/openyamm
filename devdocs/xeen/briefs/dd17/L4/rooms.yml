@@ -188,7 +188,7 @@ rooms:
     ceiling: 1856
     theme: theme:command
     platforms:
-      - {at: [-2496, -4736], size: [512, 64], rise: 128, surface: {texture: trekscrn, size: [128, 64], scale: 2}, end_surface: {texture: swgirder, size: [64, 64], fit: false}, top_surface: {texture: swgirder, size: [64, 64]}, notes: A console of screens.}
+      - {at: [-2496, -4736], size: [512, 64], rise: 128, surface: {texture: swor2, size: [256, 256], fit: false}, end_surface: {texture: swgirder, size: [64, 64], fit: false}, top_surface: {texture: swgirder, size: [64, 64]}, notes: A console of screens.}
   - id: room:command_apse
     name: "Command Central, the throne apse"
     outline: [[-4000, -4496], [-3328, -4496], [-3328, -3488], [-4000, -3488]]
@@ -208,7 +208,7 @@ rooms:
     ceiling: 1856
     theme: theme:command
     platforms:
-      - {at: [-992, -4000], size: [64, 512], rise: 128, surface: {texture: trekscrn, size: [128, 64], scale: 2}, end_surface: {texture: swgirder, size: [64, 64], fit: false}, top_surface: {texture: swgirder, size: [64, 64]}, notes: A console of screens.}
+      - {at: [-992, -4000], size: [64, 512], rise: 128, surface: {texture: swor2, size: [256, 256], fit: false}, end_surface: {texture: swgirder, size: [64, 64], fit: false}, top_surface: {texture: swgirder, size: [64, 64]}, notes: A console of screens.}
   - id: room:deck
     name: Command deck
     outline: [[-1584, -2416], [1504, -2416], [1504, 2416], [-1584, 2416]]
@@ -294,8 +294,8 @@ rooms:
     ceiling: 1728
     theme: theme:command
     platforms:
-      - {id: platform:console_screen, at: [-880, 3584], size: [512, 64], rise: 128, surface: {texture: trekscrn, size: [128, 64], scale: 2}, end_surface: {texture: swgirder, size: [64, 64], fit: false}, top_surface: {texture: swgirder, size: [64, 64]}, notes: "A console of screens against the north wall, showing the Forbidden Zone."}
-      - {at: [-1504, 3120], size: [64, 512], rise: 128, surface: {texture: trekscrn, size: [128, 64], scale: 2}, end_surface: {texture: swgirder, size: [64, 64], fit: false}, top_surface: {texture: swgirder, size: [64, 64]}, notes: A console of screens.}
+      - {id: platform:console_screen, at: [-880, 3584], size: [512, 64], rise: 128, surface: {texture: swor2, size: [256, 256], fit: false}, end_surface: {texture: swgirder, size: [64, 64], fit: false}, top_surface: {texture: swgirder, size: [64, 64]}, notes: "A console of screens against the north wall, showing the Forbidden Zone."}
+      - {at: [-1504, 3264], size: [64, 512], rise: 128, surface: {texture: swor2, size: [256, 256], fit: false}, end_surface: {texture: swgirder, size: [64, 64], fit: false}, top_surface: {texture: swgirder, size: [64, 64]}, notes: A console of screens.}
   - id: room:hall_order
     name: Hall of Order
     outline: [[-2000, -4240], [2000, -4240], [2000, -3408], [-2000, -3408]]

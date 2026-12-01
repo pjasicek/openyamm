@@ -1,0 +1,103 @@
+format: 1
+counter: 14
+pins:
+  - id: pin:p1
+    text: clipping and change texture appropriate for the scene
+    source: game
+    world: xeen
+    map: xeen_dd17.blv
+    pose:
+      position: [-1375.284, 2722.329, 1280]
+      yaw_radians: 1.867
+      pitch_degrees: -20.896
+      heading_yaw_units: 609
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-27T20:37:05
+    status: resolved
+    claimed_by: agent:xeen-fb8-dungeon
+    from: 20261127-203705-xeen_dd17.yml
+    replies:
+      - author: agent:xeen-fb8-dungeon
+        text: "The chest stood in the west console's side, and the console reached into the hatch room's doorway. The console is 110 north of its old place, the chest stands by the north wall with its back to it, and it is now the Ancients' chest (MM6's ch5, D-215) like every chest of the castle. The consoles' sides are the room's machine panel (swor2) instead of the pale console picture tiled along the block. New check: tools/xeen/check_chest_kinds.py (chest.sunk, chest.machine_wood), in regressions.sh. Rebuilt, installed and baked 2026-11-30 14:09."
+        created: 2026-11-30T14:13:40
+        revision: 3ff755821c9a804ed18d76b2b5d48121
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r1.png, .oymap/pins/pictures/p1-r1-2.png]
+  - id: pin:p2
+    text: you get stuck here
+    source: game
+    world: xeen
+    map: xeen_dd17.blv
+    pose:
+      position: [1997.594, -299, 640]
+      yaw_radians: 1.437
+      pitch_degrees: 11.9
+      heading_yaw_units: 469
+    picture: .oymap/pins/pictures/p2.png
+    author: user
+    created: 2026-11-27T20:45:58
+    status: claimed
+    claimed_by: agent:xeen-fb8-dungeon
+    from: 20261127-204558-xeen_dd17.yml
+    replies:
+      - author: agent:xeen-fb8-dungeon
+        text: "Not reproduced in real time on the current game: walking round the lift core with the lift down and up, the lift lowered onto the party, each trapdoor sprung by walking and by standing, and the open hole afterwards all leave the party on a floor it can walk off (scenarios output/xeen_fb/p10_dungeon/me/repro/dd17_*.yml). In turn-based mode a ride on the lift leaves the view black (output/xeen_fb/p10_dungeon/me/tb/lift/01-tb-lift-up.png): a mover carries the party without looking its sector up again, the engine fault found on FD-01 p1 (request output/xeen_fb/p10_dungeon/handoff/ENGINE_REQUEST_fd01_lift_turn_based.md; this lift and the six trapdoors are among its sites). No map change; open until that fix is in a build and this spot is tried again in turn-based mode."
+        created: 2026-11-30T14:13:40
+        revision: 3ff755821c9a804ed18d76b2b5d48121
+        pictures: [.oymap/pins/pictures/p2-r1.png]
+      - author: agent:xeen-fb8-dungeon
+        text: "The engine fix is in the game of 2026-11-30 14:20 (a mover that carries the party looks its sector up again): the lift ride in turn-based mode draws the lift head now (picture; it was black). Walking onto this trapdoor in the turn-based movement stage springs it and drops the party to the chasm floor on the old and the new game alike (output/xeen_fb/p10_dungeon/me/repro/dd17_trap_tbwalk.yml), so the stuck spot itself is still not reproduced. Left open: if it happens again, a save made at the spot would show the mover's state."
+        created: 2026-11-30T14:24:33
+        revision: 3ff755821c9a804ed18d76b2b5d48121
+        pictures: [.oymap/pins/pictures/p2-r2.png]
+  - id: pin:p3
+    text: you get stuck here
+    source: game
+    world: xeen
+    map: xeen_dd17.blv
+    pose:
+      position: [627, 1723, 1216.058]
+      yaw_radians: 3.822
+      pitch_degrees: -40.62
+      heading_yaw_units: 1246
+    picture: .oymap/pins/pictures/p3.png
+    author: user
+    created: 2026-11-27T20:46:20
+    status: claimed
+    claimed_by: agent:xeen-fb8-dungeon
+    from: 20261127-204620-xeen_dd17.yml
+    replies:
+      - author: agent:xeen-fb8-dungeon
+        text: "Not reproduced in real time on the current game: walking round the lift core with the lift down and up, the lift lowered onto the party, each trapdoor sprung by walking and by standing, and the open hole afterwards all leave the party on a floor it can walk off (scenarios output/xeen_fb/p10_dungeon/me/repro/dd17_*.yml). In turn-based mode a ride on the lift leaves the view black (output/xeen_fb/p10_dungeon/me/tb/lift/01-tb-lift-up.png): a mover carries the party without looking its sector up again, the engine fault found on FD-01 p1 (request output/xeen_fb/p10_dungeon/handoff/ENGINE_REQUEST_fd01_lift_turn_based.md; this lift and the six trapdoors are among its sites). No map change; open until that fix is in a build and this spot is tried again in turn-based mode."
+        created: 2026-11-30T14:13:41
+        revision: 3ff755821c9a804ed18d76b2b5d48121
+        pictures: [.oymap/pins/pictures/p3-r1.png]
+      - author: agent:xeen-fb8-dungeon
+        text: "The engine fix is in the game of 2026-11-30 14:20 (a mover that carries the party looks its sector up again): the lift ride in turn-based mode draws the lift head now (picture; it was black). Walking onto this trapdoor in the turn-based movement stage springs it and drops the party to the chasm floor on the old and the new game alike (output/xeen_fb/p10_dungeon/me/repro/dd17_trap_tbwalk.yml), so the stuck spot itself is still not reproduced. Left open: if it happens again, a save made at the spot would show the mover's state."
+        created: 2026-11-30T14:24:34
+        revision: 3ff755821c9a804ed18d76b2b5d48121
+        pictures: [.oymap/pins/pictures/p3-r2.png]
+  - id: pin:p4
+    text: remove in this cutscene your staff maybe
+    source: game
+    world: xeen
+    map: xeen_dd17.blv
+    pose:
+      position: [-2871.408, -3934.112, 1280]
+      yaw_radians: 3.246
+      pitch_degrees: -6.408
+      heading_yaw_units: 1058
+    picture: .oymap/pins/pictures/p4.png
+    author: user
+    created: 2026-11-27T21:55:22
+    status: resolved
+    claimed_by: agent:xeen-fb8-engine
+    from: 20261127-215522-xeen_dd17.yml
+    replies:
+      - author: agent:xeen-fb8-engine
+        text: "Engine (every world): a cinematic that takes the view no longer draws the solo arms and what they hold (GameplayScreenRuntime::firstPersonArmsShown); they rise back into view when it ends. Game released 2026-11-30 14:20. Before: output/xeen_fb/p10_engine/shots/dd17_p4_before/01-cinematic.png."
+        created: 2026-11-30T14:20:55
+        revision: 3ff755821c9a804ed18d76b2b5d48121
+        status: resolved
+        pictures: [.oymap/pins/pictures/p4-r1.png]

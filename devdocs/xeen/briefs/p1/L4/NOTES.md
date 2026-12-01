@@ -121,3 +121,57 @@ gables, out of reach); 9/9 playtests; installed, MAW reserve.
   slope's end (faces 633, 96..260) lies inside `_b`'s side (641, -32..260), each pointing into the other piece, so no
   camera sees the shared part. Overlapping the pieces would leave one top a fraction over the other (a real z-fight).
 - Audit 0, 9 of 9 playtests; installed (no bake profile). Captures `output/xeen_fb/p7_fb7_dungeon/b/p1/before|after/`.
+
+## The skirts' and scree's upright feet, flyer leashes (agent xeen-fb8-outdoor-blv, 2026-11-30; F89, D-217)
+
+- **P1 p1 "you get stuck here"** (-3314.8, 161.5, -40). The crust skirts (`apron()`, feet 4-20 over the lava) and the
+  batter's scree feet (`batter()`, 8-18) are steep tops (normal z 0.47-0.70, the studio's facet type 4). The party's
+  slope rule (`IndoorSlopeRule::Party`) never takes a steep face as the floor under its feet and steps through a wall
+  no higher than 50: it walked on in the lava under the top, inside the piece, until the crust came down on its head,
+  and could not back out. Walk probes on the map of 11-27: from (-3150, 161) at heading 180 the party ended at
+  (-3313, 150, -40), 33 inside the skirt; from the pin headings 180-315 moved it 0. "The party slides back into the
+  lava" (the look pass's note) was never true of the party: it climbs any slope (re_mm8/PARTY_SLOPE_CLIMBING.md).
+- **Fix.** `LIP = 56`: `edge_runs()` gives a raised shelf's skirt an upright foot 60-76 over the lava (never over the
+  top less 8) and keeps its slope above it (runs from 20); the scree feet stand 64-74 and their fronts come in toward
+  the wall so the slope stays. A foot over a step is a wall (probes with test wedges: a 56, 64 or 80 foot stops the
+  party 37 before it; 0, 16 and 40 let it under or up). Floor-0 banks keep their walkable skirts. 108 pieces changed
+  (60 skirts, 48 scree feet); nothing else moved (the generator's random draws are the same).
+- **Checks.** `tools/xeen/check_slopes.py` `slope.low_lip` 108 -> 0, `reach.rim` 6 -> 0 (the scree was climbed to
+  639). `tests/scenarios/xeen/p1_skirt_walk.yml`: from (-3150, 100) at heading 160 the party stops at (-3272, 204), in
+  the open lava (before: (-3311, 294), under the skirt). From the Glass Shelf's edge it walks down the skirt and off
+  its foot into the lava, and on.
+- **The rule (D-240, 2026-12-01).** The feet are the standing rule, not a stopgap until an engine change (RQ-5 is now
+  an MM6-MM8 survey only): a steep top (normal z 0.1-0.7077) on a walked floor stands on an upright foot of at least
+  56, or reaches the floor as a walkable slope; `check_slopes.py` `slope.low_lip` holds it. A later change must not
+  strip the feet for an engine rule.
+- **The walkable scree tops, kept unflagged (D-240).** Some of the scree pieces' tops are walkable, their low edge
+  50-130 over the lava on a 62-74 foot, climbing to 140-695 over it (about 16 of them past 300). The party reaches
+  them only by jumping out of the burning lava over the foot; they end at most half-way up rim walls 1,400-2,800
+  high, lead nowhere, and the Sleeper's Hall stays shut (its walls 2,376 over its floor; `playtest_bypass.yml`).
+  `reach.rim` stays a walking rule (counting jumps would flag every jumpable ledge in the world for no player harm).
+- **D-217.** `PC.leash_flyers(monsters)`: the 25 fire elementals (rows 11620-11623 fly) carry `leash: 1536`; the Lava
+  Golems walk. `playtest_flyers.yml` (xeen-fb8-outdoor's writer) passes; its judge names three Fire Elementals of
+  group 5 that sink 227-231 under their post's floor with the party 6,000 away (86 of 1,760 samples; D-217 rule 5,
+  the engine's: a flyer's height moves only toward a target). `check_open_air.py` 0 errors.
+- **D7's return.** `PC.RETURN` (the playtests' expected place on D7) is read from the installed `xeen_d7.studio.yml`
+  now, as `d7_return_lua()`: the way up and the dais move to `entrance:p1_return` (-27904, 18176, 1280), facing 1792.
+- Installed 14:33:41 (oymap 13:36:56, game 13:45:41): audit 0 errors 0 warnings, 10 of 10 playtests from the stage,
+  drops 0 pockets, monster fit 0, MAW reserve rewritten (30 of 30), `xeen_balance --check` 82 maps. Captures
+  `output/xeen_fb/p10_outdoor/blv/shots/p1_before_stage.jpg` (before | after), `shots/p1_after/`.
+
+## Slot traps (agent xeen-fb8-outdoor2-slots, 2026-11-30; F89, `tools/xeen/check_slots.py`)
+
+- Not rebuilt. The open site at batter35 (1,726, 5,978; new with the scree's upright feet) is a wedge between two
+  scree pieces at a rim corner that widens past 80 along the wall: the check now reads such an end as open (walk
+  probe: off the top the party slides to the wide part, drops to the lava and walks out). Kept in `check_slots.yml`
+  with walk probes (`output/xeen_fb/p10_outdoor2/sl/probes/`): the bridge's end against the gate's sill wall (a wedge
+  0-68 wide; sunk 40-53 under the deck the party still walks back east or north, or jumps out) and the way up's vent
+  disc by the rim wall (a crescent; the party walks back onto the disc, or out of the lava north or west).
+  `check_slopes.py`: 0 (`reach.rim` 0).
+
+## 2026-11-30 (xeen-fb8-outdoor2): D-217 on release 4
+
+The east Crucible elementals (`pop:arena_east`) spread from the ring's middle (`gen.py MOVE_GROUP`, (1130, 2970)): one
+stood on the ring's rim 4 over the glass, under its post, and the flyers' judge failed on it. Rebuilt and installed
+16:30 (oymap 16:18:59): 10 of 10 playtests, `playtest_flyers.yml` judged 0 of 1,760 samples outside D-217's band;
+audit 0, open_air 0, slopes 0, slots 0.

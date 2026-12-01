@@ -134,6 +134,7 @@ events:
   evt:name:thing:witch_tower: 61
   evt:part:thing:pyramid/p: 103
   evt:part:thing:shrine_poison/s: 104
+  evt:reflector_state: 286
   evt:rim_fall: 279
   evt:studio_peaceful_groups: 276
   evt:studio_relations: 213
@@ -301,6 +302,9 @@ containers:
   chest:thing:watchtower_chest: 13
   chest:thing:west_camp_crate: 6
   chest:thing:west_road_crate: 7
+cogs:
+  cog:thing:water_reflector:xcdwater: 1
+  cog:thing:water_reflector_glow: 30000
 map_vars:
   ability_drunk: 2
   barrel_key_taken: 1
@@ -340,3 +344,4 @@ sounds:
   sound:bed_night_6: 18
   sound:bed_night_7: 19
   sound:bed_night_8: 20
+  sound:reflector_hum: 21

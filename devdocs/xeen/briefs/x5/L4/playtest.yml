@@ -985,6 +985,20 @@ steps:
       if not string.find(s, "cold and silent", 1, true) then error("status line: " .. s) end
 
       if qbit(111742) then error("the Reflector set its bit before M36") end'
+- lua_event:
+    source: SetQBit(QBit(111720))
+- note: 'D-214: after M36''s start the Earth Reflector''s click sets m37.earth and shows its glow'
+- execute_event:
+    id: 119
+- advance_runtime:
+    seconds: 0.5
+- play_lua:
+    source: 'close(); wait(0.3)
+
+      if not qbit(111742) then error("the Reflector did not set its bit") end'
+- assert:
+    sprite_shown:
+    - 30009
 - note: The forest track east of the fork (by teleport)
 - set_pose:
     map: xeen_x5.odm

@@ -8,17 +8,17 @@ arrivals:
   - {entrance: entrance:olympus_dock, room: room:air, at: [-640, 3200], facing: n, notes: "Lucio's celestial boats from Castleview's and Sandcaster's jetties and Lakeside's dock (D-5.3, routes 424-426, after m30.done): the jetty's town end, facing into town. The boats only sail up. m31.arrival on the first landing."}
   - {entrance: entrance:olympus_square, room: room:air, at: [-4608, 6400], facing: n, notes: "The Darkside mirrors (Olympus' 4807 once touched) and Town Portal: by the mirror."}
   - {entrance: entrance:d1_rope, room: room:air, at: [-24768, -6624], facing: e, notes: "D1's Dark Grove rope (m30.grove_rope, D-23): the top of the rope, facing east down the inner road. 'Pull up the rope?' here goes back down to D1's rope foot."}
-  - {entrance: entrance:p1_return, room: room:air, at: [-27456, 17728], facing: 315, notes: "P1's way out after the sleeper (corners.yml): by the Fire Corner's Rest Stop."}
-  - {entrance: entrance:p2_return, room: room:air, at: [27456, 17728], facing: 225, notes: "P2's way out (corners.yml): by the Air Corner's Rest Stop."}
-  - {entrance: entrance:p3_return, room: room:air, at: [27136, -17408], facing: 135, notes: "P3's way out (corners.yml): by the Earth Corner's Rest Stop."}
-  - {entrance: entrance:p4_return, room: room:air, at: [-27456, -17728], facing: 45, notes: "P4's way out (corners.yml): by the Water Corner's Rest Stop."}
+  - {entrance: entrance:p1_return, room: room:air, at: [-27904, 18176], facing: 315, notes: "P1's way out after the sleeper (corners.yml): by the Fire Corner's Rest Stop."}
+  - {entrance: entrance:p2_return, room: room:air, at: [27936, 18208], facing: 225, notes: "P2's way out (corners.yml): by the Air Corner's Rest Stop."}
+  - {entrance: entrance:p3_return, room: room:air, at: [27904, -18176], facing: 135, notes: "P3's way out (corners.yml): by the Earth Corner's Rest Stop."}
+  - {entrance: entrance:p4_return, room: room:air, at: [-27904, -18176], facing: 45, notes: "P4's way out (corners.yml): by the Water Corner's Rest Stop."}
   - {entrance: entrance:dd08_roof, room: room:air, at: [5632, 15104], facing: n, notes: "DD-08 Northern Tower's roof stair (A8), one way up."}
   - {entrance: entrance:dd06_roof, room: room:air, at: [5632, -14848], facing: s, notes: "DD-06 Southern Tower's roof stair (A7), one way up."}
   - {entrance: entrance:dd07_roof, room: room:air, at: [27136, -6144], facing: w, notes: "DD-07 Eastern Tower's roof (A7), one way up."}
   - {entrance: entrance:dd14_roof, room: room:air, at: [25088, 14624], facing: 45, notes: "DD-14 Castle Blackfang's roost trapdoor (A8), one way up."}
   - {entrance: entrance:dd05_roof, room: room:air, at: [-27136, -5120], facing: e, notes: "DD-05 Western Tower's roof (A8), one way up."}
-  - {entrance: entrance:dd02_roof, room: room:air, at: [-27136, -18432], facing: 45, notes: "DD-02 Ellinger's Tower's top floor (A8), one way up."}
-  - {entrance: entrance:dd03_roof, room: room:air, at: [-27072, -19744], facing: 45, notes: "DD-03 Castle Kalindra's third floor (A8; stage 4), one way up."}
+  - {entrance: entrance:dd02_roof, room: room:air, at: [-27392, -18496], facing: 45, notes: "DD-02 Ellinger's Tower's top floor (A8), one way up."}
+  - {entrance: entrance:dd03_roof, room: room:air, at: [-27456, -19360], facing: 45, notes: "DD-03 Castle Kalindra's third floor (A8; stage 4), one way up."}
   - {entrance: entrance:dd15_sky, room: room:air, at: [11424, 2560], facing: w, notes: "DD-15 Great Pyramid's sky door (A8), both ways after m30.done."}
   - {entrance: entrance:dd17_roof, room: room:air, at: [-18688, 8448], facing: w, notes: "DD-17 Castle Alamar's roof hatch (A8): down with the Megadragon's key (Q-D26); up from Alamar's top floor once it is open."}
   - {entrance: entrance:dd26_stair, room: room:air, at: [-8704, 8192], facing: e, notes: "DD-26 Olympus Sewer (A8, Q-D28): its stair under the marble grate."}
@@ -89,7 +89,7 @@ monsters:
   - id: monster:air_road_golems_1
     room: room:air
     monster: 11594
-    at: [22295, 18646]
+    at: [22284, 18902]
     facing: 0
     hostile: true
     group: 16
@@ -97,7 +97,7 @@ monsters:
   - id: monster:air_road_golems_2
     room: room:air
     monster: 11594
-    at: [22761, 18218]
+    at: [22750, 18473]
     facing: 90
     hostile: true
     group: 16
@@ -197,42 +197,47 @@ monsters:
   - id: monster:cap_dragons_1
     room: room:air
     monster: 11650
-    at: [4312, 5511]
+    at: [3961, 4415]
     facing: 90
     hostile: true
     group: 18
+    leash: 1536
   - id: monster:cap_dragons_2
     room: room:air
     monster: 11650
-    at: [4608, 4768]
+    at: [4449, 4258]
     facing: 45
     hostile: true
     group: 18
+    leash: 1536
   - id: monster:cap_dragons_3
     room: room:air
     monster: 11650
-    at: [4904, 4025]
+    at: [4936, 4101]
     facing: 135
     hostile: true
     group: 18
+    leash: 1536
   - id: monster:cap_dragons_b_1
     room: room:air
     monster: 11650
-    at: [13458, -635]
+    at: [12821, -753]
     facing: 45
     hostile: true
     group: 19
+    leash: 1536
   - id: monster:cap_dragons_b_2
     room: room:air
     monster: 11650
-    at: [12654, -1413]
+    at: [13310, -1277]
     facing: 0
     hostile: true
     group: 19
+    leash: 1536
   - id: monster:earth_road_golems_1
     room: room:air
     monster: 11592
-    at: [28372, -11448]
+    at: [28607, -11439]
     facing: 45
     hostile: true
     group: 24
@@ -240,7 +245,7 @@ monsters:
   - id: monster:earth_road_golems_2
     room: room:air
     monster: 11592
-    at: [27936, -11785]
+    at: [28172, -11776]
     facing: 45
     hostile: true
     group: 24
@@ -248,7 +253,7 @@ monsters:
   - id: monster:earth_road_golems_3
     room: room:air
     monster: 11592
-    at: [28396, -12087]
+    at: [28632, -12078]
     facing: 270
     hostile: true
     group: 24
@@ -256,7 +261,7 @@ monsters:
   - id: monster:earth_south_golems_1
     room: room:air
     monster: 11592
-    at: [21718, -18665]
+    at: [21710, -18878]
     facing: 225
     hostile: true
     group: 25
@@ -264,7 +269,7 @@ monsters:
   - id: monster:earth_south_golems_2
     room: room:air
     monster: 11592
-    at: [21290, -18199]
+    at: [21281, -18412]
     facing: 90
     hostile: true
     group: 25
@@ -272,28 +277,31 @@ monsters:
   - id: monster:east_dragons_1
     room: room:air
     monster: 11650
-    at: [-21235, -4977]
+    at: [-21248, -4922]
     facing: 315
     hostile: true
     group: 20
+    leash: 1536
   - id: monster:east_dragons_2
     room: room:air
     monster: 11650
-    at: [-20736, -4864]
+    at: [-20749, -4809]
     facing: 270
     hostile: true
     group: 20
+    leash: 1536
   - id: monster:east_dragons_3
     room: room:air
     monster: 11650
-    at: [-20237, -4751]
+    at: [-20249, -4695]
     facing: 225
     hostile: true
     group: 20
+    leash: 1536
   - id: monster:east_road_golems_1
     room: room:air
     monster: 11594
-    at: [28396, 13111]
+    at: [28671, 13101]
     facing: 90
     hostile: true
     group: 17
@@ -301,7 +309,7 @@ monsters:
   - id: monster:east_road_golems_2
     room: room:air
     monster: 11594
-    at: [27936, 12809]
+    at: [28211, 12798]
     facing: 45
     hostile: true
     group: 17
@@ -309,7 +317,7 @@ monsters:
   - id: monster:east_road_golems_3
     room: room:air
     monster: 11594
-    at: [28372, 12472]
+    at: [28647, 12461]
     facing: 180
     hostile: true
     group: 17
@@ -317,7 +325,7 @@ monsters:
   - id: monster:fire_road_golems_1
     room: room:air
     monster: 11592
-    at: [-22582, 18669]
+    at: [-22572, 18914]
     facing: 315
     hostile: true
     group: 21
@@ -325,7 +333,7 @@ monsters:
   - id: monster:fire_road_golems_2
     room: room:air
     monster: 11592
-    at: [-22281, 18208]
+    at: [-22271, 18453]
     facing: 225
     hostile: true
     group: 21
@@ -333,7 +341,7 @@ monsters:
   - id: monster:fire_road_golems_3
     room: room:air
     monster: 11592
-    at: [-21943, 18642]
+    at: [-21933, 18887]
     facing: 180
     hostile: true
     group: 21
@@ -341,7 +349,7 @@ monsters:
   - id: monster:launch_golems_1
     room: room:air
     monster: 11594
-    at: [-11646, 687]
+    at: [-11659, 700]
     facing: 0
     hostile: true
     group: 15
@@ -349,7 +357,7 @@ monsters:
   - id: monster:launch_golems_2
     room: room:air
     monster: 11594
-    at: [-11100, 615]
+    at: [-11114, 627]
     facing: 270
     hostile: true
     group: 15
@@ -357,7 +365,7 @@ monsters:
   - id: monster:launch_golems_3
     room: room:air
     monster: 11594
-    at: [-11209, 1155]
+    at: [-11222, 1167]
     facing: 0
     hostile: true
     group: 15
@@ -369,6 +377,7 @@ monsters:
     facing: 135
     hostile: true
     group: 12
+    leash: 1536
   - id: monster:lookout_griffins_2
     room: room:air
     monster: 11562
@@ -376,6 +385,7 @@ monsters:
     facing: 0
     hostile: true
     group: 12
+    leash: 1536
   - id: monster:megadragon
     room: room:air
     monster: 11654
@@ -436,24 +446,27 @@ monsters:
   - id: monster:rope_griffins_1
     room: room:air
     monster: 11562
-    at: [-27188, -2554]
+    at: [-27163, -2551]
     facing: 270
     hostile: true
     group: 14
+    leash: 1536
   - id: monster:rope_griffins_2
     room: room:air
     monster: 11562
-    at: [-27264, -2048]
+    at: [-27239, -2044]
     facing: 0
     hostile: true
     group: 14
+    leash: 1536
   - id: monster:rope_griffins_3
     room: room:air
     monster: 11562
-    at: [-27340, -1542]
+    at: [-27315, -1538]
     facing: 45
     hostile: true
     group: 14
+    leash: 1536
   - id: monster:south_griffins_1
     room: room:air
     monster: 11562
@@ -461,6 +474,7 @@ monsters:
     facing: 270
     hostile: true
     group: 13
+    leash: 1536
   - id: monster:south_griffins_2
     room: room:air
     monster: 11562
@@ -468,6 +482,7 @@ monsters:
     facing: 45
     hostile: true
     group: 13
+    leash: 1536
   - id: monster:steam_road_golems_1
     room: room:air
     monster: 11592
@@ -499,6 +514,7 @@ monsters:
     facing: 90
     hostile: true
     group: 10
+    leash: 1536
   - id: monster:watch_griffins_2
     room: room:air
     monster: 11562
@@ -506,6 +522,7 @@ monsters:
     facing: 270
     hostile: true
     group: 10
+    leash: 1536
   - id: monster:watch_griffins_3
     room: room:air
     monster: 11562
@@ -513,6 +530,7 @@ monsters:
     facing: 0
     hostile: true
     group: 10
+    leash: 1536
   - id: monster:watch_griffins_b_1
     room: room:air
     monster: 11562
@@ -520,6 +538,7 @@ monsters:
     facing: 45
     hostile: true
     group: 11
+    leash: 1536
   - id: monster:watch_griffins_b_2
     room: room:air
     monster: 11562
@@ -527,10 +546,11 @@ monsters:
     facing: 225
     hostile: true
     group: 11
+    leash: 1536
   - id: monster:water_road_golems_1
     room: room:air
     monster: 11592
-    at: [-22807, -18646]
+    at: [-22795, -18923]
     facing: 315
     hostile: true
     group: 28
@@ -538,7 +558,7 @@ monsters:
   - id: monster:water_road_golems_2
     room: room:air
     monster: 11592
-    at: [-23273, -18218]
+    at: [-23262, -18494]
     facing: 45
     hostile: true
     group: 28
@@ -695,15 +715,15 @@ decorations:
   - id: deco:hut_water_bench_1
     room: room:air
     decoration: xeen_bench
-    at: [-27349, -20218]
+    at: [-28840, -20542]
     floor_height: 768
-    facing: 141
+    facing: 90
   - id: deco:hut_water_bench_2
     room: room:air
     decoration: xeen_bench
-    at: [-27139, -19956]
+    at: [-28504, -20542]
     floor_height: 768
-    facing: 141
+    facing: 90
   - id: deco:lamp_angry
     room: room:air
     decoration: xeen_genielamp

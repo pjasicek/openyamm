@@ -414,7 +414,7 @@ chests:
   - id: chest:assembly
     room: room:assembly
     at: [-5216, 5072]
-    kind: gt002
+    kind: ch5
     facing: w
     treasure_level: 6
     random_items: 3
@@ -423,7 +423,7 @@ chests:
   - id: chest:pyramid
     room: room:pyramid
     at: [-6736, 320]
-    kind: gt002
+    kind: ch5
     facing: s
     treasure_level: 6
     random_items: 3
@@ -432,7 +432,7 @@ chests:
   - id: chest:stasis
     room: room:stasis
     at: [96, 4720]
-    kind: gt002
+    kind: ch5
     facing: w
     treasure_level: 6
     random_items: 4
@@ -441,7 +441,7 @@ chests:
   - id: chest:warden
     room: room:warden
     at: [-1872, 2816]
-    kind: gt002
+    kind: ch5
     facing: s
     treasure_level: 6
     random_items: 3

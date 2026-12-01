@@ -199,3 +199,21 @@ A2's rows had landed when the build started (2026-11-21, about 03:40): map_stats
 ## Rebuild for the studio's door leaves (2026-11-27, agent:xeen-fb6-dungeon2)
 
 F83 (faces 4 -> 0): `mover:slab3` bottom -120, height 118 (it reached 2 under L1's stairwell ceiling and lay in its inner wall); the roof stair's flight starts at -544 (160 of floor before the foot, check_stairs 0; treads 28). Rebuilt with oymap 02:38:41 (door leaves 2 inside their frames), every playtest passing, audit 0 errors, installed, baked, MAW reserve.
+
+## Feedback round 2026-11-30 (agent:xeen-fb8-dungeon-b, for A7): F89, FD-03 p1 "i am stuck here"
+
+- **Cause.** Each slab (512 wide) stood 64 off its stairwell bay's east wall (the bay is 576 wide). The party's centre
+  (radius 37) walks out over such a gap, the body does not fit down it, and it hangs 55 under the slab's top: more than
+  a step, so no way back, and too narrow to fall through. Reproduced at the pin (walking and jumping only slide the
+  party along the slot: `output/xeen_fb/p10_dungeon/b/fd03/repro/pin.yml`, `slot.yml`). The flights and top steps
+  stood 48 off the outer wall, the same kind (a party set 55 down beside a top step could not leave).
+- **Fix.** `gen.py`: `SLAB_AT_S` (300, -1772) and `SLAB_SIZE` [568, 536]: the four slabs (slab1, slab2, riser3, slab3)
+  stand 8 off the bay's east wall and the outer wall; `TOP_S` and `FLIGHT_S` 16 further out: flights and top steps 32
+  off the outer wall (the dungeons' stair rule). `gen_tests.py`: the flight's walk points follow (y -1904, the top
+  step's target its middle with radius 40), new `playtest_edges.yml` (with the last slab raised, walk into the east
+  and outer walls from the slab and from the top step: the party stands at the wall on the slab's level).
+- **Check.** New `tools/xeen/check_slots.py` (`slot.wedge`): FD-03 7 -> 0; gate in `tools/xeen/regressions.sh`.
+- Pictures: before `output/xeen_fb/p10_dungeon/b/fd03/before2/sheet.jpg`, after `b/fd03/after/sheet.jpg`, both with the
+  player's `b/fd03/p1_before_after.jpg`.
+- Rebuilt, installed and baked 14:13: audit 0 errors / 0 warnings, check_faces 0, check_drops 0, monster fit 0,
+  playtests 6 of 6 from the stage, MAW reserve 45 of 45.

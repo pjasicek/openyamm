@@ -279,3 +279,66 @@ Rebuilt on merge point 41, installed with its bake 01:11: the gate's whole `swdo
 - Installed with its bake 10:07:04; installed checks 0 (door, wall, faces, wild, fit, d85, reach), second regen
   identical. Stage: audit 0 errors, door 0, fit 0, faces 0, reach 0; walk, hostility, `d6_ambrose_flight`,
   `hooks_d5_d6`, `d5_d6_pin_clicks` pass; two builds identical.
+
+## The ruin's floors, the adit's throat, Alamar in hull plating (agent xeen-fb8-outdoor-odm, 2026-11-30; pins p6, p7, p8; D-215, D-216, D-219; run files output/xeen_fb/p10_outdoor/odm/d6/)
+
+- **p8, "The ruin of Castle Alamar": the black floor (F88).** Cause: the outdoor lighting is baked once, from the load
+  state (the whole castle), and `bake_outdoor.py` lets every face visible at load shade the land: the land under the
+  roofed gatehouse, keep and towers is baked black, and the roofless ruin shown by `evt:alamar_ruin` let it show. Fix
+  (`d6/gen.py` `ruin_floor`): a plate floor (`gn_mtl03`, `kind: platform`, hidden, in the ruin's ids) inside each
+  ruined piece: `thing:alamar_ruin_floor_gate`, `_keep`, `_nw`, `_ne`, `_sw`, `_se`; 12 over the mesa (4 over the
+  sills of the walls' gaps) and 8 in under the walls' inner faces (in the plane of the inner faces, or level with the
+  sills, the floor flickered with them: the stage gate found 255 pairs on the first try). The whole castle's baked
+  shade on the land round the ruin stays (a darker ring round the keep): the bake REQUEST of the round's report.
+- **The ruin's curtain wall is 112 thick** (was 128): its sides lay in the planes of the ruined gatehouse's wall joints
+  where its ends run into the gatehouse (2 pairs of faces in one plane, 24,064 sq units each: a flicker in the ruin
+  that `check_faces.py` never saw, since it skipped faces hidden at load).
+- **p7 and D-219, the adit.** The crag's terrace (slope 2) raised row 97, the ledge's last row, to 3,136: the slope ran
+  through the adit's throat (280 over its floor at the dark face) and the two boarded mines stood half-way up it,
+  their sills 448 over the ledge. `LEDGE_RUN` (a terrace of the sketch only, after the crag): row 97 at 2,688 from x 42
+  to 50, so the ledge runs to the crag's face (896 up to row 98). The adit: `floor: 2688`, `mouth: {width: 512,
+  height: 448, depth: 256}`; `thing:adit_frame`: posts 448 high, their inner faces 576 apart, the lintel on them, their
+  backs 8 inside the shell's front. `door_check.py` `mouths.small` and `mouths.choked`: 0 on D6 (were 2).
+- **The boarded mines** stand on the ledge (`town_fit_check doors.no_ground` 0, was 2): same cause as the adit.
+- **p6 and D-216, "the mirage".** `ALAMAR_TEX` wall, posts and gable and the curtain wall's `wall` are `xahull` (were
+  `swll4dk`); `square_tower`: the top storey is roofed and the crown stands `CROWN_BACK` 128 in on every side (keep
+  1,280, towers 512). Measured at the pin's pose (mean luma, sky minus wall; the same sky, 163, in both captures):
+  the keep 34.4 before and 29.9 after, the curtain wall 29.4 before and 24.1 after: xahull is the lighter picture, so
+  the castle reads a little paler in the haze than before, and the curtain wall falls just under D-216's 25. The
+  silhouette steps in and the whole castle matches its ruin. Said to the orchestrator (DECIDE).
+- **D-215:** `thing:ancient_locker` is `chest_kind: ch5` (MM6's Ancient chest).
+- **D-220:** nothing here: D6's `atmosphere.yml` says `weather: {}` and `ash: 40`; the rain column is A2's map row.
+- **Kept (`tools/xeen/check_faces.yml`, `staged.shade`):** the archers' three tents: burned (the standard's click,
+  `evt:archers_burned`) each leaves the soft black square of its baked shade, which reads as its scorch mark
+  (`output/xeen_fb/p10_outdoor/odm/before/d6_sheet_c.jpg`). Scorch patches (platforms) were tried and dropped: on the
+  camp's uneven land their tops lay on the ground (`faces.on_land`).
+- Sheltem's pod: its hatch stands 92 over the crater floor on the pod's skirt, a level step the party climbs: not a
+  `doors.no_ground` (that rule is ground falling away from a sill, or a sill over the party's step of 128).
+- Installed with its bake 14:24:58; two builds identical; stage: gate (faces 6 kept, town_fit 0), audit 0 errors, door
+  0, reach 0, daily, hostility, walk, `d6_ambrose_flight`, `hooks_d5_d6`, `d5_d6_pin_clicks` pass; installed checks 0
+  (door, wall, faces, wild, fit, d85), second regen identical. Pictures: `output/xeen_fb/p10_outdoor/odm/after/pair_d6.jpg`
+  (original, before, after for p6, p7, p8), `after/d6_sheet_a.jpg`, `after/d6_sheet_b.jpg`; before:
+  `before/d6_sheet_a.jpg`, `_b.jpg`, `_c.jpg`.
+
+## D-227 and D-238: Alamar's darker hull, the bake without the hidden models' shade (agent W1 xeen-sl-bake, 2026-12-01; run files output/xeen_fb/p11_w1/)
+
+- **D-227.** `ALAMAR_HULL = 'xahulldk'` in `d6/gen.py` on the castle's walls, posts, gables, crowns (towers, keep,
+  gatehouse) and curtain wall; panels, trim, roofs, the ruin, the pods' bands unchanged. `xahulldk` is `xahull` at
+  45 % of its value (`level_generation/projects/xeen/common/hull_tone.py --check`; mean luma 36 at x2, xahull 80).
+  At the p6 pose, `weather clear` (crop tower x 335-475 y 150-330, sky x 520-800 y 90-240 of the 1600 x 900 shot):
+  sky minus tower 23.2 before, 30.3 at 55 %, 31.9 at 45 %: short of D-227's 35, and the decision stops at 0.45. D6's
+  haze lifts the dark plates to a grey at that range; near (`d6_castle_south`) the hull is near-black teal and the
+  lit `xaenergy` panels read.
+- **D-238 (RQ-4).** `bake_profile.json` has `event_hidden_land_shadows: false`: the faces of every cog an event hides
+  (the whole castle, the gate leaves, the fields, the archers' tents; cogs 7-14, 25, 27-31) cast no shadow on the
+  land. The archers' burned camp leaves no black squares (its three `staged.shade` lines are gone), and the land inside
+  the ruin is lit as open ground. The cost: while the castle stands it casts no shadow on the mesa either
+  (`d6_castle_nw` in `output/xeen_fb/p11_w1/shots/xeen_d6_sheet3.jpg`).
+- **D-241 (2026-12-01, replaces D-238's key).** The key is retired: the castle, the gate leaves and the tents cast at
+  load again, and the bake writes `xeen_d6.landshade` with three land-shade states (Alamar 7-14 + 25, the gate 27 + 28,
+  the camp 29-31) that the game lays over the land once their faces are hidden: the castle shades the mesa while it
+  stands, the ruin and the struck camp are lit (`output/xeen_fb/p11_w4/shots/xeen_d6_sheet.jpg`).
+- Rebuilt (regen: only the sketch's texture names changed), stage: `check_faces` (staged lines only, then kept),
+  `door_check` 0, `wall_check` 0, playtest, daily, hostility pass; installed with its bake 08:43 and baked again at 08:47
+  for the 45 % texture; installed: audit 0 errors, door, town_fit, wall, foot-gap, reach, arrivals pass,
+  `stale_bakes.py` 0.

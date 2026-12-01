@@ -2199,7 +2199,7 @@ steps:
 - note: Before Ellinger's Tower's door with Nadia's key (by teleport)
 - set_pose:
     map: xeen_d1.odm
-    x: 2714
+    x: 3072
     y: 9267
     z: 1152
     yaw: 0.0
@@ -2249,7 +2249,7 @@ steps:
     map: xeen_d1.odm
 - assert:
     party_position:
-      x: 2560
+      x: 3072
       y: 9216
       radius: 128
       z_min: 1092

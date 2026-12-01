@@ -1,5 +1,5 @@
 format: 0
-variables: [gate_bar_a, gate_bar_b, alarm_rung, sentry_alert, sentry_count, kings_wrath, in_gutter, history_read]
+variables: [gate_bar_a, gate_bar_b, alarm_rung, sentry_alert, sentry_count, kings_wrath, in_gutter, history_read, cage_up]
 events:
   - id: evt:arrive
     preset: text
@@ -22,7 +22,15 @@ events:
     condition: {qbit: escape_shaft_open}
     locked_text: "The cage will not move: its counterweight is chained fast. The chain's lever must be near, in the King's hoard."
     toggles: [mover:cage]
-    text: The counterweight drops past you in the dark and the cage creaks up the shaft.
+    effects:
+      - lua: |-
+          if IsAtLeast(MapVar(cage_up), 1) then
+              SetValue(MapVar(cage_up), 0)
+              evt.StatusText("The cage comes down the shaft.")
+          else
+              SetValue(MapVar(cage_up), 1)
+              evt.StatusText("The counterweight drops past you in the dark and the cage creaks up the shaft.")
+          end
   - id: evt:cage_call
     preset: switch
     source: switch:cage_call
@@ -30,6 +38,11 @@ events:
     condition: {qbit: escape_shaft_open}
     locked_text: "A bell rings far above, but the cage does not come: its counterweight is chained fast."
     closes: [mover:cage]
+    effects:
+      - set:
+          var:
+            map_var: cage_up
+          value: 0
     text: The cage comes down the shaft.
   - id: evt:cage_call_top
     preset: switch
@@ -38,6 +51,11 @@ events:
     condition: {qbit: escape_shaft_open}
     locked_text: "A bell rings far above, but the cage does not come: its counterweight is chained fast."
     opens: [mover:cage]
+    effects:
+      - set:
+          var:
+            map_var: cage_up
+          value: 1
     text: The cage comes up the shaft.
   - id: evt:chest_armoury
     preset: chest

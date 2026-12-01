@@ -431,3 +431,29 @@ identity" block (before: `output/studio_cal/a8_s29/before/dd02/`; the generator 
   `dd02_tour_after.yml`: the same shots, the walk's and closet's moved to their new rooms).
 - Left: the stairs are still straight switchbacks (2.2's "straight stairs"); the floors 0-2 rooms are not on the
   octagon (the review asks only floors 3-4).
+
+## The way out lands on D1's named arrival (agent xeen-fb8-outdoor-odm for A8, 2026-11-30; F90, D1 pin p8)
+
+- The player left the tower and stood inside Castleview's jail: D1's jail had been moved half a cell east (F49,
+  2026-11-24) over the return point (2560, 9216, 1152), which this map's generator spelled by its numbers.
+- `level_generation/projects/xeen/dd02/gen.py`: `D1_ARRIVAL` and `D1_FACING` are read from the installed D1's
+  `entrance:dd02_tower` (`d1_named_arrival`, from `assets_dev/worlds/xeen/maps/xeen_d1.studio.yml`); the generator
+  stops when D1 names no such arrival. Since D1's rebuild of 2026-11-30 the point is **(3072, 9216, 1152), facing east
+  (0)**: the lane between the jail and the tower, before the tower's door. Rebuild D1 before this map when that point
+  moves.
+- The L4 changed in two lines only: `project.yml` (`exit:d1_tower` `arrival`) and `wiring.yml` (the question's
+  "Leave the tower" move). `playtest_exit.yml` and `playtest_b.yml` expect the new point; `playtest_exit.yml` walks off
+  south down the lane (`close_dialogs: true`: Castleview's townsfolk walk there and greet).
+- Stage (from `assets_dev` with the new D1 + the stage): audit 0 errors and 0 warnings, `check_faces` 0, `check_drops`
+  0 pockets, `check_monster_fit` 0, `check_exits` 0 errors, the four playtests pass. Installed 14:38:44, baked 14:39:01
+  (`a8_bake.sh`), `xeen_pack_reserve.py xeen_dd02` 51 of 51, `xeen_balance.py --check` 0, `check_arrivals.py` 0,
+  `stale_bakes --check` 0, second regen identical. Run files `output/xeen_fb/p10_outdoor/odm/dd02/`.
+- `tools/xeen/check_arrivals_outdoor.py` (new) fails on any move from a dungeon that lands inside a building or in a
+  wall on an outdoor map, and lists (`arrival.off_name`) a dungeon whose move is not on the map's named arrival for it.
+
+## D-239: the arrival reader is shared (2026-12-01, agent xeen-sl-gates)
+
+- `d1_named_arrival` left `dd02/gen.py` for `level_generation/projects/xeen/common/outdoor_arrival.py`
+  (`named_arrival(stem, name, offset)`), which every dungeon uses for its way out at its next rebuild.
+  `regen.py --check dd02` identical; no rebuild. `check_arrivals_outdoor.py`'s `arrival.off_name` is an error now
+  except for the 22 returns recorded in `tools/xeen/check_arrivals_outdoor.yml` (DD-02 has none: it lands on its name).

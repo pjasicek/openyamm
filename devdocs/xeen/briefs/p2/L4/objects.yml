@@ -40,6 +40,7 @@ monsters:
     facing: 0
     hostile: true
     group: 9
+    leash: 1536
     notes: "pop:arena_approach: 3 Lesser Air Elemental (55)."
   - id: monster:arena_approach_2
     room: room:air
@@ -49,6 +50,7 @@ monsters:
     facing: 0
     hostile: true
     group: 9
+    leash: 1536
   - id: monster:arena_approach_3
     room: room:air
     monster: 11624
@@ -57,6 +59,7 @@ monsters:
     facing: 0
     hostile: true
     group: 9
+    leash: 1536
   - id: monster:arena_rim_1
     room: room:air
     monster: 11700
@@ -65,6 +68,7 @@ monsters:
     facing: 0
     hostile: true
     group: 10
+    leash: 1536
     notes: "pop:arena_rim: 3 Air Elemental (62)."
   - id: monster:arena_rim_2
     room: room:air
@@ -74,6 +78,7 @@ monsters:
     facing: 0
     hostile: true
     group: 10
+    leash: 1536
   - id: monster:arena_rim_3
     room: room:air
     monster: 11700
@@ -82,6 +87,7 @@ monsters:
     facing: 0
     hostile: true
     group: 10
+    leash: 1536
   - id: monster:guardian_1
     room: room:air
     monster: 11702
@@ -90,6 +96,7 @@ monsters:
     facing: 180
     hostile: true
     group: 60
+    leash: 1536
     hidden: true
     notes: "Sleeper's Guardian of Air (75): the test's hidden group 60 in the eye, shown by evt:test (D-58 C3)."
   - id: monster:guardian_2
@@ -100,6 +107,7 @@ monsters:
     facing: 180
     hostile: true
     group: 60
+    leash: 1536
     hidden: true
     notes: "Whirlwind (70): the test's hidden group 60 in the eye, shown by evt:test (D-58 C3)."
   - id: monster:guardian_3
@@ -110,6 +118,7 @@ monsters:
     facing: 180
     hostile: true
     group: 60
+    leash: 1536
     hidden: true
     notes: "Whirlwind (70): the test's hidden group 60 in the eye, shown by evt:test (D-58 C3)."
   - id: monster:kite_elementals_1
@@ -120,6 +129,7 @@ monsters:
     facing: 0
     hostile: true
     group: 6
+    leash: 1536
     notes: "pop:kite_elementals: 3 Air Elemental (62)."
   - id: monster:kite_elementals_2
     room: room:air
@@ -129,6 +139,7 @@ monsters:
     facing: 0
     hostile: true
     group: 6
+    leash: 1536
   - id: monster:kite_elementals_3
     room: room:air
     monster: 11700
@@ -137,6 +148,7 @@ monsters:
     facing: 0
     hostile: true
     group: 6
+    leash: 1536
   - id: monster:kite_greater_1
     room: room:air
     monster: 11701
@@ -145,6 +157,7 @@ monsters:
     facing: 0
     hostile: true
     group: 8
+    leash: 1536
     notes: "pop:kite_greater: 3 Whirlwind (70)."
   - id: monster:kite_greater_2
     room: room:air
@@ -154,6 +167,7 @@ monsters:
     facing: 0
     hostile: true
     group: 8
+    leash: 1536
   - id: monster:kite_greater_3
     room: room:air
     monster: 11701
@@ -162,6 +176,7 @@ monsters:
     facing: 0
     hostile: true
     group: 8
+    leash: 1536
   - id: monster:kite_south_1
     room: room:air
     monster: 11624
@@ -170,6 +185,7 @@ monsters:
     facing: 0
     hostile: true
     group: 7
+    leash: 1536
     notes: "pop:kite_south: 2 Lesser Air Elemental (55)."
   - id: monster:kite_south_2
     room: room:air
@@ -179,6 +195,7 @@ monsters:
     facing: 0
     hostile: true
     group: 7
+    leash: 1536
   - id: monster:statue_east_1
     room: room:air
     monster: 11624
@@ -187,6 +204,7 @@ monsters:
     facing: 0
     hostile: true
     group: 2
+    leash: 1536
     notes: "pop:statue_east: 3 Lesser Air Elemental (55)."
   - id: monster:statue_east_2
     room: room:air
@@ -196,6 +214,7 @@ monsters:
     facing: 0
     hostile: true
     group: 2
+    leash: 1536
   - id: monster:statue_east_3
     room: room:air
     monster: 11624
@@ -204,6 +223,7 @@ monsters:
     facing: 0
     hostile: true
     group: 2
+    leash: 1536
   - id: monster:statue_west_1
     room: room:air
     monster: 11624
@@ -212,6 +232,7 @@ monsters:
     facing: 0
     hostile: true
     group: 1
+    leash: 1536
     notes: "pop:statue_west: 2 Lesser Air Elemental (55)."
   - id: monster:statue_west_2
     room: room:air
@@ -221,6 +242,7 @@ monsters:
     facing: 0
     hostile: true
     group: 1
+    leash: 1536
   - id: monster:stones_elementals_1
     room: room:air
     monster: 11700
@@ -229,6 +251,7 @@ monsters:
     facing: 0
     hostile: true
     group: 3
+    leash: 1536
     notes: "pop:stones_elementals: 3 Air Elemental (62)."
   - id: monster:stones_elementals_2
     room: room:air
@@ -238,6 +261,7 @@ monsters:
     facing: 0
     hostile: true
     group: 3
+    leash: 1536
   - id: monster:stones_elementals_3
     room: room:air
     monster: 11700
@@ -246,6 +270,7 @@ monsters:
     facing: 0
     hostile: true
     group: 3
+    leash: 1536
   - id: monster:stones_lip_1
     room: room:air
     monster: 11624
@@ -254,6 +279,7 @@ monsters:
     facing: 0
     hostile: true
     group: 5
+    leash: 1536
     notes: "pop:stones_lip: 2 Lesser Air Elemental (55)."
   - id: monster:stones_lip_2
     room: room:air
@@ -263,6 +289,7 @@ monsters:
     facing: 0
     hostile: true
     group: 5
+    leash: 1536
   - id: monster:stones_north_1
     room: room:air
     monster: 11624
@@ -271,6 +298,7 @@ monsters:
     facing: 0
     hostile: true
     group: 4
+    leash: 1536
     notes: "pop:stones_north: 3 Lesser Air Elemental (55)."
   - id: monster:stones_north_2
     room: room:air
@@ -280,6 +308,7 @@ monsters:
     facing: 0
     hostile: true
     group: 4
+    leash: 1536
   - id: monster:stones_north_3
     room: room:air
     monster: 11624
@@ -288,6 +317,7 @@ monsters:
     facing: 0
     hostile: true
     group: 4
+    leash: 1536
 items:
   - id: item:basket_potion1
     room: room:air

@@ -61,6 +61,7 @@ monsters:
     facing: 0
     hostile: true
     group: 27
+    leash: 1536
   - id: monster:aviary_griffins_2
     room: room:air
     monster: 11562
@@ -68,6 +69,7 @@ monsters:
     facing: 0
     hostile: true
     group: 27
+    leash: 1536
   - id: monster:aviary_griffins_3
     room: room:air
     monster: 11562
@@ -75,27 +77,31 @@ monsters:
     facing: 180
     hostile: true
     group: 27
+    leash: 1536
   - id: monster:aviary_griffins_b_1
     room: room:air
     monster: 11562
-    at: [13249, 14795]
+    at: [13249, 14411]
     facing: 90
     hostile: true
     group: 28
+    leash: 1536
   - id: monster:aviary_griffins_b_2
     room: room:air
     monster: 11562
-    at: [13321, 15162]
+    at: [13321, 14778]
     facing: 180
     hostile: true
     group: 28
+    leash: 1536
   - id: monster:aviary_griffins_b_3
     room: room:air
     monster: 11562
-    at: [12960, 15031]
+    at: [12960, 14647]
     facing: 0
     hostile: true
     group: 28
+    leash: 1536
   - id: monster:aviary_rocs_1
     room: room:air
     monster: 11561
@@ -103,6 +109,7 @@ monsters:
     facing: 315
     hostile: true
     group: 25
+    leash: 1536
   - id: monster:aviary_rocs_2
     room: room:air
     monster: 11561
@@ -110,6 +117,7 @@ monsters:
     facing: 135
     hostile: true
     group: 25
+    leash: 1536
   - id: monster:aviary_rocs_3
     room: room:air
     monster: 11561
@@ -117,6 +125,7 @@ monsters:
     facing: 270
     hostile: true
     group: 25
+    leash: 1536
   - id: monster:aviary_rocs_b_1
     room: room:air
     monster: 11561
@@ -124,6 +133,7 @@ monsters:
     facing: 135
     hostile: true
     group: 26
+    leash: 1536
   - id: monster:aviary_rocs_b_2
     room: room:air
     monster: 11561
@@ -131,6 +141,7 @@ monsters:
     facing: 45
     hostile: true
     group: 26
+    leash: 1536
   - id: monster:aviary_rocs_b_3
     room: room:air
     monster: 11561
@@ -138,6 +149,7 @@ monsters:
     facing: 90
     hostile: true
     group: 26
+    leash: 1536
   - id: monster:back_lot_golems_1
     room: room:air
     monster: 11592
@@ -169,6 +181,7 @@ monsters:
     facing: 45
     hostile: true
     group: 22
+    leash: 1536
   - id: monster:east_pillar_rocs_2
     room: room:air
     monster: 11561
@@ -176,6 +189,7 @@ monsters:
     facing: 0
     hostile: true
     group: 22
+    leash: 1536
   - id: monster:east_statue_rocs_1
     room: room:air
     monster: 11561
@@ -183,6 +197,7 @@ monsters:
     facing: 45
     hostile: true
     group: 15
+    leash: 1536
   - id: monster:east_statue_rocs_2
     room: room:air
     monster: 11561
@@ -190,6 +205,7 @@ monsters:
     facing: 270
     hostile: true
     group: 15
+    leash: 1536
   - id: monster:gate_golems_1
     room: room:air
     monster: 11592
@@ -221,6 +237,7 @@ monsters:
     facing: 45
     hostile: true
     group: 24
+    leash: 1536
   - id: monster:horn_rocs_2
     room: room:air
     monster: 11561
@@ -228,6 +245,7 @@ monsters:
     facing: 90
     hostile: true
     group: 24
+    leash: 1536
   - id: monster:horn_rocs_3
     room: room:air
     monster: 11561
@@ -235,6 +253,7 @@ monsters:
     facing: 0
     hostile: true
     group: 24
+    leash: 1536
   - id: monster:isle_rocs_1
     room: room:air
     monster: 11561
@@ -242,6 +261,7 @@ monsters:
     facing: 0
     hostile: true
     group: 19
+    leash: 1536
   - id: monster:isle_rocs_2
     room: room:air
     monster: 11561
@@ -249,6 +269,7 @@ monsters:
     facing: 135
     hostile: true
     group: 19
+    leash: 1536
   - id: monster:ledge_rocs_1
     room: room:air
     monster: 11561
@@ -256,6 +277,7 @@ monsters:
     facing: 135
     hostile: true
     group: 23
+    leash: 1536
   - id: monster:ledge_rocs_2
     room: room:air
     monster: 11561
@@ -263,6 +285,7 @@ monsters:
     facing: 135
     hostile: true
     group: 23
+    leash: 1536
   - id: monster:pillar_rocs_1
     room: room:air
     monster: 11561
@@ -270,6 +293,7 @@ monsters:
     facing: 45
     hostile: true
     group: 16
+    leash: 1536
   - id: monster:pillar_rocs_2
     room: room:air
     monster: 11561
@@ -277,6 +301,7 @@ monsters:
     facing: 180
     hostile: true
     group: 16
+    leash: 1536
   - id: monster:se_rocs_1
     room: room:air
     monster: 11561
@@ -284,6 +309,7 @@ monsters:
     facing: 45
     hostile: true
     group: 12
+    leash: 1536
   - id: monster:se_rocs_2
     room: room:air
     monster: 11561
@@ -291,6 +317,7 @@ monsters:
     facing: 225
     hostile: true
     group: 12
+    leash: 1536
   - id: monster:se_rocs_3
     room: room:air
     monster: 11561
@@ -298,6 +325,7 @@ monsters:
     facing: 0
     hostile: true
     group: 12
+    leash: 1536
   - id: monster:se_rocs_b_1
     room: room:air
     monster: 11561
@@ -305,6 +333,7 @@ monsters:
     facing: 90
     hostile: true
     group: 13
+    leash: 1536
   - id: monster:se_rocs_b_2
     room: room:air
     monster: 11561
@@ -312,6 +341,7 @@ monsters:
     facing: 315
     hostile: true
     group: 13
+    leash: 1536
   - id: monster:se_rocs_b_3
     room: room:air
     monster: 11561
@@ -319,6 +349,7 @@ monsters:
     facing: 270
     hostile: true
     group: 13
+    leash: 1536
   - id: monster:shelf_rocs_1
     room: room:air
     monster: 11561
@@ -326,6 +357,7 @@ monsters:
     facing: 135
     hostile: true
     group: 18
+    leash: 1536
   - id: monster:shelf_rocs_2
     room: room:air
     monster: 11561
@@ -333,6 +365,7 @@ monsters:
     facing: 270
     hostile: true
     group: 18
+    leash: 1536
   - id: monster:slick
     room: room:air
     monster: 11914
@@ -349,6 +382,7 @@ monsters:
     facing: 135
     hostile: true
     group: 17
+    leash: 1536
   - id: monster:spine_rocs_2
     room: room:air
     monster: 11561
@@ -356,6 +390,7 @@ monsters:
     facing: 270
     hostile: true
     group: 17
+    leash: 1536
   - id: monster:spine_rocs_3
     room: room:air
     monster: 11561
@@ -363,6 +398,7 @@ monsters:
     facing: 45
     hostile: true
     group: 17
+    leash: 1536
   - id: monster:sw_rocs_1
     room: room:air
     monster: 11561
@@ -370,6 +406,7 @@ monsters:
     facing: 225
     hostile: true
     group: 10
+    leash: 1536
   - id: monster:sw_rocs_2
     room: room:air
     monster: 11561
@@ -377,6 +414,7 @@ monsters:
     facing: 180
     hostile: true
     group: 10
+    leash: 1536
   - id: monster:sw_rocs_3
     room: room:air
     monster: 11561
@@ -384,6 +422,7 @@ monsters:
     facing: 90
     hostile: true
     group: 10
+    leash: 1536
   - id: monster:sw_rocs_b_1
     room: room:air
     monster: 11561
@@ -391,6 +430,7 @@ monsters:
     facing: 0
     hostile: true
     group: 11
+    leash: 1536
   - id: monster:sw_rocs_b_2
     room: room:air
     monster: 11561
@@ -398,6 +438,7 @@ monsters:
     facing: 225
     hostile: true
     group: 11
+    leash: 1536
   - id: monster:sw_rocs_b_3
     room: room:air
     monster: 11561
@@ -405,6 +446,7 @@ monsters:
     facing: 315
     hostile: true
     group: 11
+    leash: 1536
   - id: monster:west_statue_rocs_1
     room: room:air
     monster: 11561
@@ -412,6 +454,7 @@ monsters:
     facing: 135
     hostile: true
     group: 14
+    leash: 1536
   - id: monster:west_statue_rocs_2
     room: room:air
     monster: 11561
@@ -419,6 +462,7 @@ monsters:
     facing: 0
     hostile: true
     group: 14
+    leash: 1536
 decorations:
   - id: deco:aviary_bones_1
     room: room:air

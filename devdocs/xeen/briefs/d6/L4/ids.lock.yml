@@ -85,6 +85,12 @@ events:
   evt:studio_relations: 133
   evt:thing:alamar_field_e: 72
   evt:thing:alamar_field_w: 71
+  evt:thing:alamar_ruin_floor_gate: 141
+  evt:thing:alamar_ruin_floor_keep: 140
+  evt:thing:alamar_ruin_floor_ne: 137
+  evt:thing:alamar_ruin_floor_nw: 136
+  evt:thing:alamar_ruin_floor_se: 139
+  evt:thing:alamar_ruin_floor_sw: 138
   evt:thing:alamar_ruin_wall_n: 67
   evt:thing:alamar_ruin_wall_ring: 125
   evt:thing:alamar_ruin_wall_s: 69
@@ -94,6 +100,9 @@ events:
   evt:thing:ambrose_fire: 84
   evt:thing:ancient_locker: 101
   evt:thing:archer_fire: 92
+  evt:thing:archer_scorch_1: 142
+  evt:thing:archer_scorch_2: 143
+  evt:thing:archer_scorch_3: 144
   evt:thing:archers_chest: 93
   evt:thing:archers_standard: 94
   evt:thing:cinder_smoke: 118
@@ -147,6 +156,12 @@ cogs:
   cog:thing:alamar_field_w: 13
   cog:thing:alamar_gatehouse: 12
   cog:thing:alamar_keep: 11
+  cog:thing:alamar_ruin_floor_gate: 40
+  cog:thing:alamar_ruin_floor_keep: 39
+  cog:thing:alamar_ruin_floor_ne: 36
+  cog:thing:alamar_ruin_floor_nw: 35
+  cog:thing:alamar_ruin_floor_se: 38
+  cog:thing:alamar_ruin_floor_sw: 37
   cog:thing:alamar_ruin_gatehouse: 22
   cog:thing:alamar_ruin_keep: 21
   cog:thing:alamar_ruin_tower_ne: 18
@@ -163,6 +178,9 @@ cogs:
   cog:thing:alamar_wall_n: 5
   cog:thing:alamar_wall_ring: 25
   cog:thing:alamar_wall_s: 6
+  cog:thing:archer_scorch_1: 32
+  cog:thing:archer_scorch_2: 33
+  cog:thing:archer_scorch_3: 34
   cog:thing:archer_tent_1: 29
   cog:thing:archer_tent_2: 30
   cog:thing:archer_tent_3: 31

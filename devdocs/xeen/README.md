@@ -19,6 +19,7 @@ in v3.0 (2026-11-22) as "Xeen (alpha)".
 | [CHANGES_FOR_BUILT_MAPS.md](CHANGES_FOR_BUILT_MAPS.md) | What the built X1 and XD-01 to XD-05 must change after the decisions of 2026-11-14 |
 | `reviews/` | The three design reviews of 2026-11-13 (scale and density, story and atmosphere, combat and progression) |
 | [MONSTERS_AND_ITEMS.md](MONSTERS_AND_ITEMS.md) | Conversion rules, 66 monster families with models to reuse or make, density targets, treasure levels, gems, new item bases, artifacts, training caps |
+| [MODEL_REMAKE_PLAN.md](MODEL_REMAKE_PLAN.md) | Audit of every monster body against the Xeen originals (2026-11-30): new models, rebinds, skins, order of work |
 | `briefs/` | Map Studio briefs for the new maps. Act I dungeons XD-01 to XD-05 at L1 (`briefs/xd0N/L1/`, provisional ids: qbits 110010–110052, items 12001–12033, map_stats 9131–9135) |
 | [PLAN_YAML_NEEDS.md](PLAN_YAML_NEEDS.md) | What the map plans must express, sent to Map Studio so both use one `plan.yml` format |
 | [PRODUCTION.md](PRODUCTION.md) | World package and id ranges, engine work E1–E9, content routes, the mock-up stages MU-1 to MU-7, phases, the lean variant, risks |

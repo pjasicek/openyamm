@@ -1606,7 +1606,7 @@ exits:
     notes: "The hatch's ladder under the open sky, up onto the Dragon Clouds (X9). The black exit picture (F12) is one flat black, fitted to the hatch's 192 by 320 (uneven: no picture to squash)."
 destructibles:
   - {id: destructible:machine, of: platform:machine, hp: 600, material: metal, on_destroyed: evt:machine_down, notes: "The Lord Xeen Machine's engine: the question breaks it, blows and spells too (D-47 Q8)."}
-  - {id: destructible:shrine_great, of: platform:shrine_great, hp: 200, material: stone, on_destroyed: evt:shrine_great_down, notes: "The Shrine of Great Evil: the question breaks it, blows and spells too."}
-  - {id: destructible:shrine_lesser, of: platform:shrine_lesser, hp: 200, material: stone, on_destroyed: evt:shrine_lesser_down, notes: "The Shrine of Lesser Evil: the question breaks it, blows and spells too."}
-  - {id: destructible:shrine_minor, of: platform:shrine_minor, hp: 200, material: stone, on_destroyed: evt:shrine_minor_down, notes: "The Shrine of Minor Evil: the question breaks it, blows and spells too."}
-  - {id: destructible:shrine_ultimate, of: platform:shrine_ultimate, hp: 200, material: stone, on_destroyed: evt:shrine_ultimate_down, notes: "The Shrine of Ultimate Evil: the question breaks it, blows and spells too."}
+  - {id: destructible:shrine_great, of: platform:shrine_great, hp: 200, material: stone, on_destroyed: evt:shrine_great_down, notes: "The Shrine of Great Evil: the click breaks it, blows and spells too."}
+  - {id: destructible:shrine_lesser, of: platform:shrine_lesser, hp: 200, material: stone, on_destroyed: evt:shrine_lesser_down, notes: "The Shrine of Lesser Evil: the click breaks it, blows and spells too."}
+  - {id: destructible:shrine_minor, of: platform:shrine_minor, hp: 200, material: stone, on_destroyed: evt:shrine_minor_down, notes: "The Shrine of Minor Evil: the click breaks it, blows and spells too."}
+  - {id: destructible:shrine_ultimate, of: platform:shrine_ultimate, hp: 200, trigger_only: true, material: stone, on_destroyed: evt:shrine_ultimate_down, notes: "The Shrine of Ultimate Evil: only its question breaks it (trigger_only: no blow or spell makes the choice)."}

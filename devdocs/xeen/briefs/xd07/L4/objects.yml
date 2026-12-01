@@ -226,13 +226,13 @@ lights:
     room: room:west_gallery
     at: [-4992, 4352]
     height: 384
-    radius: 1000
+    radius: 720
     color: [255, 200, 140]
   - id: light:west_tower_base
     room: room:west_tower_base
     at: [-2304, 2304]
     height: 576
-    radius: 1000
+    radius: 800
     color: [255, 200, 140]
 switches:
   - id: switch:cage_lever

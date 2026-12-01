@@ -226,3 +226,21 @@ Rebuilt on merge point 41, installed with its bake 01:28. Rows 5036, 5047, 5052,
 - Installed with its bake 10:03:45; installed checks 0 (door, wall, faces, wild, fit, d85, reach), second regen
   identical. Stage: audit 0 errors, door 0, fit 0, faces 0, reach 0; walk, hostility, `hooks_d5_d6`,
   `d5_d6_pin_clicks` pass; builds b2 and b3 identical (b1 differed in one scattered hull rock, as on earlier runs).
+
+## The Giants' Hall doors on the hold's floor (agent xeen-fb8-outdoor-odm, 2026-11-30; F91, pin p4 "door is missing ground"; run files output/xeen_fb/p10_outdoor/odm/d5/)
+
+- Cause: the hold's shelf ended at row 42.6 and the doors' front stood at row 42.46, on the slope from row 43 (2,688)
+  to row 42 (3,104). Map Studio sets a doorway's sill at the land under its `at` and its foot 64 under that: the sill
+  stood at 2,938 (250 over the hold's floor), the hood's cheeks ended 67 over the slope and the ground fell 100 away
+  from the sill within 96.
+- Fix (`d5/gen.py` `DOORS_NOTCH`): a terrace of the sketch only, `[84.9, 41.9]` to `[87.1, 42.6]` at `HOLD_H` with
+  slope 0: the three nodes of row 42 under the frame (x 85 to 87) take the hold's height, so the doors stand on the
+  shelf at the hillside's foot (sill 2,688) and the hill rises behind and beside the frame (row 41 stays 3,488, the
+  frame's top 3,264 under it at its back). Not in `TERRACES`: the land function's grid sample at (86, 42) would pull
+  the whole hillside down.
+- Checks (new, `tools/xeen/town_fit_check.py`): `doorways.foot_gap` (a doorway's frame or hood foot more than 24 over
+  the land) and `doors.no_ground` (the ground before a door falling away under its sill). 3 lines on the old map, 0 now.
+- Installed with its bake 14:02:43; two builds identical, stage: gate 0, audit 0 errors, door 0, reach 0, walk,
+  hostility, `hooks_d5_d6`, `d5_d6_pin_clicks` pass; installed checks 0 (door, wall, faces, wild, fit, d85), second
+  regen identical. Pictures: `output/xeen_fb/p10_outdoor/odm/after/pair_d5.jpg` (original, before, after) and
+  `after/d5_sheet.jpg`.

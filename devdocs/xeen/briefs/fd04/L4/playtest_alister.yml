@@ -139,14 +139,18 @@ steps:
       actor_index: 0
       hidden: false
 - play_lua:
-    source: close(); close(); wait(0.3); close(); wait(2); if not qbit(118147) then error('alister_gone 118147 not set') end;
-      if has_item(12375) then error('the egg was not taken') end
+    source: 'status(); close(); close(); wait(0.3); close(); wait(2); if not qbit(118147) then error(''alister_gone 118147
+      not set'') end; if has_item(12375) then error(''the egg was not taken'') end; local line = status(); if not string.find(line,
+      ''small green lizard'', 1, true) then error(''no line for his change: '' .. line) end'
 - assert:
     actor_visible:
       actor_index: 0
       hidden: true
 - assert:
     sprite_shown: *id001
+- play_lua:
+    source: 'status(); click(107); wait(0.8); local line = status(); if not string.find(line, ''It was Alister'', 1, true)
+      then error(''the lizard said: '' .. line) end'
 - play_lua:
     source: close(); wait(1); close()
 - reload: {}

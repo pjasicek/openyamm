@@ -261,3 +261,35 @@ is unchanged (no rebuild). Closes the review's rows 26 and 32.
 - Regenerated (F5/F11's meadow `ground.grass`; F12's black throat exit 7solid01, kept) and built on MP41; the way to
   XD-16 now shows the entrance window (test step added). The well's lines are status lines (A3): playtest checks status or
   window. Stage 4/4, installed 01:2x (no bake for XD-17).
+
+## F91 and D-218 (2026-11-30, agent xeen-fb8-outdoor2-blv, finishing -blv2's work)
+
+Pins p1-p4 (`review/pins.yml`), resolved with after pictures. Installed 15:25 (no bake for XD-17; terrain weights
+written with the map). Build 1,594 faces, 3 rooms; audit `--reach --solve` 0 errors 0 warnings; playtests 4 of 4;
+`check_slopes.py` 0 (`reach.rim` 0), `check_open_air.py` 0, `check_faces.py` clean, `check_drops.py` 0 pockets,
+`check_monster_fit.py` 0; `regen.py --check xd17` identical.
+- **Roofs (p1, p2):** each gable roof was one 6-corner `top_heights` block that the studio folded into a valley. Now
+  `roof()`: one ridge block per house (long sides the slopes, ends the gables) in the towns' kit materials
+  (`classic_kit.py`: shingle `xvshgl`, thatch `xvthat`, slate kept; gables `xvbeam` or the house's stone); the Earth
+  temple's turf roof two low `top_slope` wedges.
+- **Well (p3):** the meadow's tufts grew through the basin's water. The well stands on a gravel round (`WELL_ROUND`
+  480, road picture, 4 high); the basin sits on it (`base: 4`).
+- **Riser (p4, D-218):** 34 rock blocks along `G.FOOT`, 640 to 848 high (max(640, a quarter of the crest), steps of
+  16 plus a jitter), backs buried where the cliff stands 1.25 times their top; not on the two bluffs' fronts; a 160
+  sill across the fall's cut (`FALL_GAP` 352 each side). Bare-rock aprons (4 high) before them keep the ground's grass
+  stripes off their faces. The travel pyramid stands on an upright foot (`PYR_FOOT` 144).
+  - A floor point under each block's middle (-blv2's first form) took the valley to 225 floor points (limit 192), and
+    raised `levels` were refused ("a level stands in a level part of an uneven floor"). Now no floor points are added:
+    `floor_under()` computes the floor under each block's middle as the studio triangulates the cliff between the
+    foot ring and the mid ring (shorter diagonal of each quad), and `rise` is the top less that height. Floor points
+    190, as before.
+  - `RISER_SIDE_CLEAR` 0 (was 2): the 2-wide strip of cliff floor between a riser and a bluff's side let the climb
+    past. `SILL_BACK` 0 (was 16): the strip before the sill did the same.
+  - `tools/xeen/check_slopes.py` fix: an edge join back up onto a face from the floor beside it is not taken where
+    that face lies inside a solid by its edge (the cliff floor running on under the riser). Over the 69 BLVs the
+    change alters findings only on XD-17. `oymap probe` from the aprons at both bluff corners, the fall and the north
+    foot: blocked by the riser.
+- Boulder 1 moved 40 off the riser (it reached 29 into it: `prop.wall`).
+- Pictures: `output/xeen_fb/p10_outdoor2/blv/pair_xd17_after.jpg` (pin | after), `sheet_after.jpg` (pins, riser,
+  fall, well, pyramid, roofs), `sheet_houses.jpg` (all houses from the stage).
+- Exceptions: none new. The south bluff's rib tops still show jagged against the sky (older open item).

@@ -270,3 +270,12 @@ output/studio_cal/a8_s29/shots/dd15_chests.jpg (all four on the floor against a 
   gone; left: the lift gate's bottom on its sill under the cut-out bars, the throne's and the seat's bottoms on the
   dais, the tomb doors' meeting edges: none shows in captures, `output/xeen_fb/p7_dungeon/b/dd15/faces/`).
   Installed and baked, 4 of 4, audit 0 errors; pictures `output/xeen_fb/p7_dungeon/b/dd15/{before,after_baked}/`.
+
+## D-215 Ancient chest in the sun cell (2026-11-30, agent:xeen-fb8-dungeon)
+
+`dress.py` `chest:sun` takes `kind: ch5`: the Cell of the sun is the pyramid's one machine room with a chest
+(`swll4dk` walls, 100 % by `tools/xeen/check_chest_kinds.py`); the other four chests stand in stone rooms and keep
+MM7's `7gt002` (D-215 decides room by room). Rebuilt with oymap 13:36:56 (regen, record), audit 0 errors, check_drops
+0, monster fit 0, faces 0 open (the throne's two kept lines in `tools/xeen/check_faces.yml` matched nothing after
+the rebuild and are deleted, D-213), playtests 4 of 4 from the stage, installed 14:01 and baked 14:03, MAW reserve rerun (70 of
+70). Pictures: `output/xeen_fb/p10_dungeon/me/after/dd15/01-sun_ch5_a.png`, `02-sun_ch5_b.png`.

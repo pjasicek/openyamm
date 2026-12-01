@@ -392,7 +392,7 @@ points:
   - {id: entrance:queens_gate, at: [51, 64], facing: ne}
   - {id: entrance:dd01_hatch, at: [67, 58], facing: e}
   - {id: entrance:dd01_outfall, at: [80, 48], facing: e}
-  - {id: entrance:dd02_tower, at: [69, 46], facing: e}
+  - {id: entrance:dd02_tower, at: [70, 46], facing: e}
   - {id: entrance:dd03_gate, at: [45, 70], facing: w}
   - {id: entrance:dd04_burrow, at: [68, 42], facing: s}
   - {id: entrance:dd05_rope, at: [31, 31], facing: n}
@@ -2141,7 +2141,7 @@ structures:
     kind: bridge
     line: [[78.6, 43], [83.4, 43]]
     width: 256
-    rise: -96
+    rise: -24
     kerb_invisible: 352
     piers: 0
     textures: {deck: 7trimda}

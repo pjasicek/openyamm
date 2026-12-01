@@ -1196,13 +1196,13 @@ heights:
     - {at: [56, 25], h: 3104}
     - {at: [56, 26], h: 3040}
     - {at: [56, 28], h: 3040}
-    - {at: [56, 29], h: 2624}
+    - {at: [56, 29], h: 2144}
     - {at: [56, 30], h: 2144}
     - {at: [57, 25], h: 3136}
     - {at: [57, 26], h: 3072}
     - {at: [57, 27], h: 3200}
     - {at: [57, 28], h: 3104}
-    - {at: [57, 29], h: 2656}
+    - {at: [57, 29], h: 2144}
     - {at: [57, 30], h: 2144}
     - {at: [58, 25], h: 3072}
     - {at: [58, 26], h: 3072}
@@ -1224,9 +1224,9 @@ heights:
     - {at: [66, 45], h: 2240}
     - {at: [66, 46], h: 2240}
     - {at: [67, 43], h: 2400}
-    - {at: [67, 44], h: 2528}
-    - {at: [67, 45], h: 2464}
-    - {at: [67, 46], h: 2400}
+    - {at: [67, 44], h: 2240}
+    - {at: [67, 45], h: 2240}
+    - {at: [67, 46], h: 2240}
     - {at: [67, 47], h: 2304}
     - {at: [68, 42], h: 2240}
     - {at: [68, 43], h: 2528}
@@ -1249,9 +1249,9 @@ heights:
     - {at: [73, 47], h: 2496}
     - {at: [73, 48], h: 2496}
     - {at: [74, 46], h: 2752}
-    - {at: [74, 47], h: 2848}
-    - {at: [74, 48], h: 2656}
-    - {at: [74, 49], h: 2592}
+    - {at: [74, 47], h: 2496}
+    - {at: [74, 48], h: 2496}
+    - {at: [74, 49], h: 2496}
     - {at: [74, 50], h: 2528}
     - {at: [75, 45], h: 2816}
     - {at: [75, 46], h: 3040}
@@ -1449,6 +1449,15 @@ heights:
       slope: 0
     - polygon: [[38.6, 63.8], [41.6, 63.8], [41.6, 66.2], [38.6, 66.2]]
       height: 1800
+      slope: 0
+    - polygon: [[65.9, 43.9], [67.1, 43.9], [67.1, 46.1], [65.9, 46.1]]
+      height: 2250
+      slope: 0
+    - polygon: [[72.9, 46.9], [74.1, 46.9], [74.1, 49.1], [72.9, 49.1]]
+      height: 2500
+      slope: 0
+    - polygon: [[55.4, 28.9], [57.6, 28.9], [57.6, 30.1], [55.4, 30.1]]
+      height: 2150
       slope: 0
     - polygon: [[59.98, 40.98], [61.02, 40.98], [61.02, 41.02], [59.98, 41.02]]
       height: 1888
@@ -2543,19 +2552,49 @@ structures:
     kind: decoration
     at: [33.4, 45.6]
     decoration: 7rock08
-  - id: thing:fire_reflector
-    kind: obelisk
+  - id: thing:fire_reflector_plinth
+    kind: model
     at: [101.2, 26.6]
-    height: 384
-    sides: 8
+    same_event_as: thing:fire_reflector
+    raise: -64
+    from: {glb: reflector_plinth.gltf, up: z}
+    textures: {hull: xahull}
+    notes: "D-214: the plinth, 320 square, 64 over the land (and 64 into it)."
+  - id: thing:fire_reflector
+    kind: model
+    at: [101.2, 26.6]
+    raise: 64
+    from: {glb: reflector_column.gltf, up: z}
+    textures: {panel: xcdfire}
     title: Fire Reflector
+    condition: {lua: "XeenQuests.hook(\"m37.reflector_fire\") or IsQBitSet(QBit(111741))"}
     effects:
-      - lua: "XeenQuests.hook(\"m37.reflector_fire\")"
-    notes: "Original line: xeen/aaze0021:0; M37 after M36 (A3's m37.reflector_fire)."
+      - set_texture:
+          of: thing:fire_reflector
+          from: xcdfire
+          to: xcorefire
+      - show: thing:fire_reflector_glow
+      - lua: "evt.SetMapVar(\"AmbientSound13\", 1)"
+    notes: "D-214: the column, one whole fire panel on each side (cold xcdfire, on xcorefire). A click runs A3's hook (its line on the status line: before M36 its fail text, then once its experience, then its else text); with m37.fire (111741) set the panels light, the glow shows and the hum plays. Original line: xeen/aaze0021:0 (\"Reflector. Activate?\"); M37 after M36 (A3's m37.reflector_fire)."
+  - id: thing:fire_reflector_cap
+    kind: model
+    at: [101.2, 26.6]
+    same_event_as: thing:fire_reflector
+    raise: 448
+    from: {glb: reflector_cap.gltf, up: z}
+    textures: {hull: xahull}
+    notes: "D-214: the cap, 224 square and 32 thick."
+  - id: thing:fire_reflector_glow
+    kind: decoration
+    at: [101.2, 26.6]
+    raise: 256
+    decoration: xeen_reflector_fire
+    hidden: true
+    notes: "D-214: the element's light (decoration row xeen_reflector_fire: no picture, a light only), shown when the Reflector is on."
   - id: thing:xd16_mouth
     kind: cave_mouth
-    at: [66.5, 45]
-    size: [512, 512]
+    at: [67, 45]
+    size: [512, 1024]
     turn: 90
     textures: {door: 7solid01, shell: vlcwl1lg}
     floor: 2250
@@ -2587,7 +2626,7 @@ structures:
   - id: thing:xd17_cleft
     kind: cave_mouth
     at: [74, 48]
-    size: [384, 1024]
+    size: [512, 1024]
     turn: 90
     textures: {door: 7solid01, shell: vlcwl3a}
     floor: 2500
@@ -2595,7 +2634,7 @@ structures:
     into: {map: xeen_xd17.blv, arrival: entrance:x7_cleft, screen: {text: 5017}}
     condition: {lua: "XeenQuests.hook(\"xd17.cleft\")"}
     notes: "XD-17 Shangri-La's back gate (D-40 question 3): A3's xd17.cleft (fail text: the rockfall), then sealed until XD-17 is installed and names entrance:x7_cleft; the rock shows open or closed by cleft_open (evt:cleft_state)."
-    mouth: {width: 256, height: 480, depth: 384, sides: 2, rim: 64}
+    mouth: {width: 384, height: 480, depth: 384, sides: 2, rim: 64}
     roughness: 0.8
     seed: 17
   - id: thing:cleft_fall_1
@@ -2621,7 +2660,7 @@ structures:
   - id: thing:xd18_mouth
     kind: cave_mouth
     at: [56.5, 29]
-    size: [896, 1024]
+    size: [768, 1024]
     turn: 0
     textures: {door: 7solid01, shell: vlcwl1lg}
     floor: 2150
@@ -2629,7 +2668,7 @@ structures:
     into: {map: xeen_xd18.blv, arrival: entrance:x7_mouth, screen: {text: 5018}}
     hint: Dragon Cave
     notes: "XD-18 Dragon Cave (A7, phase 6; Q-C25): \"The Dragon Cave smells pretty bad. Are you sure you wish to enter?\" (xeen/aaze0017:0); the tax office inside its mouth; sealed until XD-18 exists."
-    mouth: {width: 768, height: 640, depth: 256, rim: 64}
+    mouth: {width: 640, height: 640, depth: 256, rim: 64}
     roughness: 0.7
     seed: 18
   - id: thing:xd18_bones_1
@@ -3041,7 +3080,7 @@ structures:
     kind: decoration
     at: [72.441, 44.623]
     turn: 60
-    raise: -25
+    raise: -28
     decoration: xeen_basalt2
   - id: thing:basalt_flats_9
     kind: decoration
@@ -4158,6 +4197,7 @@ sounds:
   - {id: sound:bed_volcano_3, at: [80, 42], sound: xeen_amb_volcano, radius: 11000, inner_radius: 4500, volume: 0.4, pan: false}
   - {id: sound:bed_volcano_4, at: [102, 42], sound: xeen_amb_volcano, radius: 11000, inner_radius: 4500, volume: 0.4, pan: false}
   - {id: sound:lavafalls, at: [73.5, 29], sound: xeen_lavafall_loop, radius: 4500, inner_radius: 1800, volume: 0.6, loop: true}
+  - {id: sound:reflector_hum, at: [101.2, 26.6], sound: humming, radius: 1536, inner_radius: 384, volume: 0.4, on: false}
 events:
   - id: evt:daily
     trigger: daily
@@ -4184,6 +4224,19 @@ events:
       - hide: [thing:cleft_fall_1, thing:cleft_fall_2, thing:cleft_fall_3]
       - show: [thing:cleft_spoil_1, thing:cleft_spoil_2]
     notes: "D-40 question 3: the cleft's two states (xd17.cleft_open 116140): the fallen rock in it, or cleared to its sides."
+  - id: evt:reflector_state
+    trigger: load
+    condition: {lua: IsQBitSet(QBit(111741))}
+    else_effects:
+      - lua: "evt.SetMapVar(\"AmbientSound13\", 2)"
+    effects:
+      - set_texture:
+          of: thing:fire_reflector
+          from: xcdfire
+          to: xcorefire
+      - show: thing:fire_reflector_glow
+      - lua: "evt.SetMapVar(\"AmbientSound13\", 1)"
+    notes: "D-214: the Fire Reflector Reflector's state on every load: on (m37.fire) its lit panels, its glow and its hum; cold, the hum off."
   - id: evt:rim_fall
     trigger: timer
     every: 1

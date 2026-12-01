@@ -149,7 +149,7 @@ heights:
     - polygon: [[39, 101], [41, 101], [41, 104], [39, 104]]
       height: 2080
       slope: 1
-      notes: level land under The Earth Reflector (common/level_pads.py)
+      notes: level land under Earth Reflector (common/level_pads.py)
     - polygon: [[81, 44], [82, 44], [82, 45], [81, 45]]
       height: 1568
       slope: 1
@@ -200,6 +200,10 @@ heights:
         - [34, 47, 47, 47, 47, 47, 34]
         - [28, 34, 36, 36, 36, 34, 28]
       notes: "Darkstone's black rock in the ice: its top at 1,500 (x 53-57, y 58-63), sheer to the ice (800)."
+    - at: [96, 43]
+      unit: 32
+      rows: [[44, 44]]
+      notes: "D-219: XD-10's north mouth's throat"
   peaks:
     - {polygon: [[97, 73], [105, 73], [105, 79], [97, 79]], count: 5, height: [1450, 1800], radius: [1.5, 2.5], profile: cone, spacing: 2, seed: 3, notes: "The Golem Rocks: a knot of grey stone behind the face."}
     - {polygon: [[80, 67], [85, 67], [86, 102], [82, 102]], count: 9, height: [2900, 3400], radius: [1.5, 2.5], profile: cone, spacing: 3, seed: 5, notes: The spur's crest broken into tops (D-6.1).}
@@ -799,8 +803,12 @@ scatter:
     line: [[24.6, 20], [24.6, 103.4]]
   - id: scatter:lip_rocks
     decoration: 6rock03
-    count: 30
-    line: [[25, 103.4], [108, 103.4]]
+    count: 5
+    line: [[25, 103.4], [38.6, 103.4]]
+  - id: scatter:lip_rocks
+    decoration: 6rock03
+    count: 25
+    line: [[41.4, 103.4], [108, 103.4]]
   - id: scatter:sea_stacks
     decoration: rock26
     count: 14
@@ -1545,7 +1553,8 @@ structures:
       - lua: "evt.StatusText(\"You drag the frozen hides aside.\", 5)"
     hint: Troll Warren
     notes: "XD-23 Troll Warren (A7, D-25): the hides dragged aside, into XD-23's start (0, -256, 0) facing south. Its mouth exit lands at (768, -14595, 1210) N, its chimney on the mound's crown at (768, -15616, 1631) S, both by explicit points (A7)."
-    mouth: {width: 384, height: 320, depth: 75}
+    crest: 456
+    mouth: {width: 384, height: 384, depth: 75}
     roughness: 0.8
     seed: 23
     free: true
@@ -1717,17 +1726,45 @@ structures:
           var: SP
           value: 200
       - text: "+200 Spell points"
-  - id: thing:earth_reflector
-    kind: portal
+  - id: thing:earth_reflector_plinth
+    kind: model
     at: [40, 102.6]
-    turn: 0
-    radius: 256
-    sides: 16
-    textures: {membrane: {texture: xngong5}}
-    title: The Earth Reflector
+    same_event_as: thing:earth_reflector
+    raise: -64
+    from: {glb: reflector_plinth.gltf, up: z}
+    textures: {hull: xahull}
+    notes: "D-214: the plinth, 320 square, 64 over the land (and 64 into it)."
+  - id: thing:earth_reflector
+    kind: model
+    at: [40, 102.6]
+    raise: 64
+    from: {glb: reflector_column.gltf, up: z}
+    textures: {panel: xcdearth}
+    title: Earth Reflector
+    condition: {lua: "XeenQuests.hook(\"m37.reflector_earth\") or IsQBitSet(QBit(111742))"}
     effects:
-      - lua: "XeenQuests.hook(\"m37.reflector_earth\")"
-    notes: "M37: A3 m37.reflector_earth (requires m36.started, sets m37.earth once)."
+      - set_texture:
+          of: thing:earth_reflector
+          from: xcdearth
+          to: xcoreearth
+      - show: thing:earth_reflector_glow
+      - lua: "evt.SetMapVar(\"AmbientSound21\", 1)"
+    notes: "D-214: the column, one whole earth panel on each side (cold xcdearth, on xcoreearth). A click runs A3's hook (its line on the status line: before M36 its fail text, then once its experience, then its else text); with m37.earth (111742) set the panels light, the glow shows and the hum plays. M37: A3 m37.reflector_earth (requires m36.started, sets m37.earth once)."
+  - id: thing:earth_reflector_cap
+    kind: model
+    at: [40, 102.6]
+    same_event_as: thing:earth_reflector
+    raise: 448
+    from: {glb: reflector_cap.gltf, up: z}
+    textures: {hull: xahull}
+    notes: "D-214: the cap, 224 square and 32 thick."
+  - id: thing:earth_reflector_glow
+    kind: decoration
+    at: [40, 102.6]
+    raise: 256
+    decoration: xeen_reflector_earth
+    hidden: true
+    notes: "D-214: the element's light (decoration row xeen_reflector_earth: no picture, a light only), shown when the Reflector is on."
   - id: thing:sign_lagoon
     kind: sign
     at: [98.8, 59]
@@ -2451,6 +2488,7 @@ sounds:
   - {id: sound:bed_tundra_7, at: [53, 71.5], sound: xeen_amb_tundra, radius: 15000, inner_radius: 6000, volume: 0.4, pan: false}
   - {id: sound:bed_tundra_8, at: [81, 71.5], sound: xeen_amb_tundra, radius: 15000, inner_radius: 6000, volume: 0.4, pan: false}
   - {id: sound:bed_tundra_9, at: [39, 95.5], sound: xeen_amb_tundra, radius: 15000, inner_radius: 6000, volume: 0.4, pan: false}
+  - {id: sound:reflector_hum, at: [40, 102.6], sound: humming, radius: 1536, inner_radius: 384, volume: 0.4, on: false}
 relations:
   - {of: [451, 452, 453], toward: party, relation: friendly}
   - {of: [517, 518, 519], toward: party, relation: friendly}
@@ -2527,6 +2565,19 @@ events:
       - show: thing:outpost_char_4
       - show: thing:outpost_char_5
     notes: "Q-C16: the outpost stays burnt (A6 s27)."
+  - id: evt:reflector_state
+    trigger: load
+    condition: {lua: IsQBitSet(QBit(111742))}
+    else_effects:
+      - lua: "evt.SetMapVar(\"AmbientSound21\", 2)"
+    effects:
+      - set_texture:
+          of: thing:earth_reflector
+          from: xcdearth
+          to: xcoreearth
+      - show: thing:earth_reflector_glow
+      - lua: "evt.SetMapVar(\"AmbientSound21\", 1)"
+    notes: "D-214: the Earth Reflector Reflector's state on every load: on (m37.earth) its lit panels, its glow and its hum; cold, the hum off."
   - id: evt:rim_fall
     trigger: timer
     every: 1

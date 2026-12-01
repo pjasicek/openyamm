@@ -1602,7 +1602,7 @@ decorations:
   - id: deco:quarters_brazier
     room: room:quarters
     decoration: flamb00
-    at: [3456, -1760]
+    at: [3424, -1472]
   - id: deco:sconce_01
     room: room:gate
     decoration: scon100

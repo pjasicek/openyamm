@@ -83,8 +83,8 @@ doors:
 movers:
   - id: mover:riser3
     room: room:l3_stair
-    at: [272, -1760]
-    size: [512, 512]
+    at: [300, -1772]
+    size: [568, 536]
     bottom: 0
     height: 128
     travel: [0, 0, 320]
@@ -94,8 +94,8 @@ movers:
     notes: "L3's riser: the dais, raised 320 by the first of the twin gongs (118122 or 118123): half height 448."
   - id: mover:slab1
     room: room:l1_stair
-    at: [272, -1760]
-    size: [512, 512]
+    at: [300, -1772]
+    size: [568, 536]
     bottom: 0
     height: 128
     travel: [0, 0, 640]
@@ -105,8 +105,8 @@ movers:
     notes: "L1's slab: a dais 128 high on the stairwell's floor; the L1 gong (118120) raises it 640, flush with L2."
   - id: mover:slab2
     room: room:l2_stair
-    at: [-272, 1760]
-    size: [512, 512]
+    at: [-300, 1772]
+    size: [568, 536]
     bottom: 0
     height: 128
     travel: [0, 0, 640]
@@ -116,8 +116,8 @@ movers:
     notes: "L2's slab (north): raised by the L2 gong (118121)."
   - id: mover:slab3
     room: room:l3_stair
-    at: [272, -1760]
-    size: [512, 512]
+    at: [300, -1772]
+    size: [568, 536]
     bottom: -120
     height: 118
     travel: [0, 0, 770]

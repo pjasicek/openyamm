@@ -394,6 +394,10 @@ heights:
       height: 1312
       slope: 1
       notes: The Last Water's fountain on the oasis bank.
+    - polygon: [[84.9, 41.9], [87.1, 41.9], [87.1, 42.6], [84.9, 42.6]]
+      height: 2688
+      slope: 0
+      notes: The hold's floor under the great doors' frame and hood (F91).
     - polygon: [[70, 93], [73, 93], [73, 96], [70, 96]]
       height: 1312
       slope: 1

@@ -1,0 +1,26 @@
+format: 1
+counter: 4
+pins:
+  - id: pin:p1
+    text: the dungeon is so bright
+    source: game
+    world: xeen
+    map: xeen_fd02.blv
+    pose:
+      position: [-256, 0, 0]
+      yaw_radians: 3.1
+      pitch_degrees: -18.011
+      heading_yaw_units: 1010
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-28T14:50:02
+    status: resolved
+    claimed_by: agent:xeen-fb8-dungeon-b
+    from: 20261128-145002-xeen_fd02.yml
+    replies:
+      - author: agent:xeen-fb8-dungeon-b
+        text: "The entrance hall, the Home, both galleries and the stair drew plain yellow: their lights were too large for the rooms, so after the map's exposure limit nearly all their sandstone sat at the bake's ceiling (red and green both capped). fd02/gen.py now sizes lights to their rooms (the eyes' daylight 1400 -> 640, the doors' 900 -> 480, torches 800 -> 520-560 in those rooms) and the profile's mean limit is 80; rebuilt, baked, 5 of 5 playtests. New gate tools/xeen/check_bake_glare.py (bake.blown): FD-02's worst rooms 54 % and 39 % -> 4 % and 2 %."
+        created: 2026-11-30T14:28:49
+        revision: c34036de9732e2f2d5abe3dc53f4f4df
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r1.png, .oymap/pins/pictures/p1-r1-2.png]

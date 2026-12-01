@@ -95,3 +95,24 @@ MAW-only pedestal; the Seers Zephyra (X4) and Madame Oorla (D1); three new scena
   on maps with more than 30 monsters (`ceil((n - 30) / 150)`, C-tier); Xeen's authored boss rows never become MAW
   bosses (§3). A decider kept MAW's rule (option a); if more players ask, option b (Xeen's unscripted authored bosses
   as MAW bosses) is this lane's.
+
+## Log: 2026-11-30, agent `xeen-fb8-engine` (XD-23 p2: no reset of a dungeon its story holds empty)
+
+- `balance.yml` version 4: new map key `story_empty: [quest bits]` on `xeen_xd22.blv` (112082) and `xeen_xd23.blv`
+  (112301); `item_bases.yml` rewritten for the version line. MAW offers no reset of such a map once the party has the
+  bits (`MawMapLevels::storyEmptied`, `MawMonsterRules::mapResetOffer`; DEVIATIONS 209; XEEN_SUPPORT.md section 3).
+- `tools/maw/xeen_balance.py`: `story_emptied()` reads every installed dungeon's load events and scene (a load event
+  with a plain quest-bit condition whose `hide_actors` cover every hostile actor group) and `--check` fails when
+  `story_empty` and the maps disagree; the check is a gate in `tools/xeen/regressions.sh` now (it also fails on a stale
+  pack reserve, so run `xeen_pack_reserve.py` after an indoor rebuild as before).
+- Open (DECIDE in `reviews/PLAYER_FEEDBACK_20261130.md`): whether a reset should bring the monsters back there instead;
+  and the party's own blasts under MAW being sized by the map's actor 1 (XD-23 p3).
+
+## Log: 2026-11-30, agent `xeen-fb8-engine2` (D-222, D-223 released)
+
+- DEVIATIONS 175 (the party's own area spells on the party) closed except in co-op, as D-222 wrote it: MAW stage
+  "party-blast", `PartyBlastFacts`; DEVIATIONS 209's last sentence and Spec column as D-223 wrote them; XEEN_SUPPORT.md
+  "Resets" and the own-blast paragraph. Released in the game of 2026-11-30 16:01:38. Measured: the same Fireball costs
+  a level-154 solo Sekhem 36-65 HP on XD-01, XD-23 and FD-04 alike (was 4-6, 18-27, 258-370);
+  `tests/scenarios/xeen/own_blast_every_map_maw.yml`.
+- Release 4 (16:18:59) changes nothing of MAW: RQ-1 (leashed flyers) is shared AI, no MAW rule.

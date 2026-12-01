@@ -1,5 +1,5 @@
 format: 1
-counter: 10
+counter: 19
 pins:
   - id: pin:p1
     text: make the opening for ever building the same
@@ -109,3 +109,72 @@ pins:
         revision: 883988908b8f7cca5fa7c614577dc845
         status: resolved
         pictures: [.oymap/pins/pictures/p5-r1.png]
+  - id: pin:p6
+    text: the mirage looks strange
+    source: game
+    world: xeen
+    map: xeen_d6.odm
+    pose:
+      position: [1796.085, 9305.172, 1729.051]
+      yaw_radians: 2.219
+      pitch_degrees: 0.579
+      heading_yaw_units: 723
+    picture: .oymap/pins/pictures/p6.png
+    author: user
+    created: 2026-11-27T13:25:12
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-132512-xeen_d6.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "There is no mirage: it is Castle Alamar itself, far off in the Zone's haze. Its walls are now the Ancients' teal hull plating, as its ruin's, and each tower's top steps in."
+        created: 2026-11-30T14:28:12
+        revision: 6ed25da40821271e64df99d1b9833d39
+        status: resolved
+        pictures: [.oymap/pins/pictures/p6-r1.png]
+  - id: pin:p7
+    text: make it a bit bigger
+    source: game
+    world: xeen
+    map: xeen_d6.odm
+    pose:
+      position: [-9296.044, -16044.831, 2684.635]
+      yaw_radians: 4.84
+      pitch_degrees: -6.985
+      heading_yaw_units: 1578
+    picture: .oymap/pins/pictures/p7.png
+    author: user
+    created: 2026-11-27T17:54:33
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-175433-xeen_d6.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "The adit was choked by the slope running through its mouth, not small: the ledge now runs to the crag's face, the mouth is 512 wide and 448 high with its timber frame round it, and the two boarded mines beside it stand on the ledge."
+        created: 2026-11-30T14:28:12
+        revision: 6ed25da40821271e64df99d1b9833d39
+        status: resolved
+        pictures: [.oymap/pins/pictures/p7-r1.png]
+  - id: pin:p8
+    text: z-fighting
+    source: game
+    world: xeen
+    map: xeen_d6.odm
+    pose:
+      position: [-6154.695, 6020.952, 2305]
+      yaw_radians: 1.143
+      pitch_degrees: -5.578
+      heading_yaw_units: 372
+    picture: .oymap/pins/pictures/p8.png
+    author: user
+    created: 2026-11-27T21:55:55
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-215555-xeen_d6.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "The ruin of Castle Alamar keeps its floor: plate floors lie inside the broken gatehouse, the keep and the four towers, so the black ground is gone; the ruined curtain wall no longer flickers where it meets the gatehouse."
+        created: 2026-11-30T14:28:12
+        revision: 6ed25da40821271e64df99d1b9833d39
+        status: resolved
+        pictures: [.oymap/pins/pictures/p8-r1.png]

@@ -2,6 +2,9 @@
 # 448-high door passes one. At war (113321): the party stands halfway up the crack; a Giant and a Cyclops in the boulder
 # store go for it and stay out of the crack. Then the party in the larder with its door open: a Giant from the longhall
 # comes through the door to it.
+# D-221 (2026-11-30, the player's pin DD-24 p1 "they cannot attack me"): the crack is a refuge from clubs, not from
+# rocks. The last steps: the party at the crack's upper corner, in sight of the trophy gallery's mouth; a Giant there
+# throws at it (its row's attack 2, the Cyclops's rock).
 id: xeen.dd24.l4.crack
 title: "Giants' Hall (DD-24): the crack keeps giants out, the doors let them through"
 world: xeen
@@ -40,3 +43,11 @@ steps:
   - spawn_actor: {monster_id: 11084, x: -700, y: 1344, z: 0}
   - advance_runtime: {seconds: 15}
   - assert: {actor_count: {monster_id: 11084, near: [-1500, 1344, 450], min: 1}}
+  # the crack is a refuge from clubs, not from rocks (D-221)
+  - set_pose: {map: xeen_dd24.blv, x: 2440, y: 4452, z: 830, yaw_degrees: 177, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "close()"}
+  - spawn_actor: {monster_id: 11084, x: 1400, y: 4480, z: 1024}
+  - console: {line: "arena trace on"}
+  - advance_runtime: {seconds: 30}
+  - assert: {ai_trace: {actor_index: last, decision: attack_ranged, min_count: 1}}

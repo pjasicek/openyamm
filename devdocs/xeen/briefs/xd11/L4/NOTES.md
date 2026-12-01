@@ -446,3 +446,12 @@ The room-filling beds `sound:tower_bed` take `pan: false` (D-48); the point soun
   stairway's east wall and 128 of each side wall, the roof's wall over the stair and its 128 end); `piece.free` 2 -> 0.
 - Installed and baked 2026-11-26; audit 0 errors / 27 warnings (as before); 5/5 playtests from the stage; checks 0.
   Captures `output/xeen_fb/p5_dungeon/f76/after/xd11b/` (before: `output/xeen_fb/p5_dungeon/before/xd11/`).
+
+## F95 over-lit room (2026-11-30, agent:xeen-fb8-dungeon2)
+
+The lights' rule (`dress.py`: 0.55 of the room's long side, at least 800) is too much for the narrow rooms: the
+Sorceresses' quarters (1,536 by 640) drew 17 % of its planks (hwr1wall) at the bake's ceiling, lime yellow
+(`tools/xeen/check_bake_glare.py` `bake.blown`, pending since FD-02 p1), the reagent store (640 by 896) 15 %.
+`dress.py` `ROOM_LIGHT_R`: the quarters 560, the store 640. After: both under 1 %, the map 2.4 % (was 2.8 %).
+Rebuilt, audit 0 errors / 27 warnings (as before), 5 of 5 playtests from the stage, installed and baked, MAW reserve
+rerun. Captures `output/xeen_fb/p10_dungeon2/shots/xd11_e1_sheet.jpg` (before and after).

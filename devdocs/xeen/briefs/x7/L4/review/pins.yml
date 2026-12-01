@@ -1,5 +1,5 @@
 format: 1
-counter: 27
+counter: 35
 pins:
   - id: pin:p1
     text: "the map needs more goblin, and more than 2 in a group"
@@ -175,3 +175,49 @@ pins:
         revision: 31aedbed79bf6bab9b6a53435f0eb7ab
         status: resolved
         pictures: [.oymap/pins/pictures/p7-r2.png]
+  - id: pin:p8
+    text: "rain in a vulcano?"
+    source: game
+    world: xeen
+    map: xeen_x7.odm
+    pose:
+      position: [-9683.445, 15317.363, 1699.771]
+      yaw_radians: 3.741
+      pitch_degrees: -6.641
+      heading_yaw_units: 1219
+    picture: .oymap/pins/pictures/p8.png
+    author: user
+    created: 2026-11-27T22:55:17
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor2
+    from: 20261127-225517-xeen_x7.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor2
+        text: "D-220: Mount Firestone never rains or snows; it has ash fall on 50 % of days instead (source/map_rows.yml X7 rain: false, the engine agent's rows; x7/gen.py atmosphere ash 50). Rebuilt and baked 2026-11-30 15:42. The picture is the pin's pose with ash falling (weather forced to ash for the shot); tests/scenarios/xeen/weather_no_rain_volcano.yml checks a year of X7's weather has no rain."
+        created: 2026-11-30T15:48:37
+        revision: e7e19d1627002d381e430c61e6f4ce2e
+        status: resolved
+        pictures: [.oymap/pins/pictures/p8-r1.png]
+  - id: pin:p9
+    text: maybe place a fire fountain here
+    source: game
+    world: xeen
+    map: xeen_x7.odm
+    pose:
+      position: [19084.316, 18863.285, 2913]
+      yaw_radians: 1.742
+      pitch_degrees: -5.114
+      heading_yaw_units: 568
+    picture: .oymap/pins/pictures/p9.png
+    author: user
+    created: 2026-11-28T20:19:09
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor2
+    from: 20261128-201909-xeen_x7.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor2
+        text: "D-214: the Fire Reflector is now the Ancients' machine shared by all four Reflectors (tools/xeen/kit_pieces.py reflector): a column of hull metal on a plinth under a cap, each side one whole fire core panel. Cold before m37.fire it shows a darkened panel (xcdfire); the click after M36 lights it (xcorefire), shows the fire glow light and starts the hum, and a load event keeps it lit. Not a fountain, so it is not mistaken for Xeen's stat fountains. Pictures: cold, then lit."
+        created: 2026-11-30T15:48:37
+        revision: e7e19d1627002d381e430c61e6f4ce2e
+        status: resolved
+        pictures: [.oymap/pins/pictures/p9-r1.png, .oymap/pins/pictures/p9-r1-2.png]

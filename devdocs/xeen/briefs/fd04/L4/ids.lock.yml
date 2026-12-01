@@ -109,6 +109,7 @@ events:
   evt:gongs_reset: 66
   evt:hatch: 67
   evt:lever: 68
+  evt:lizard: 107
   evt:machine: 69
   evt:machine_down: 70
   evt:machine_load: 71

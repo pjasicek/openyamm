@@ -1,0 +1,26 @@
+format: 1
+counter: 3
+pins:
+  - id: pin:p1
+    text: stuck
+    source: game
+    world: xeen
+    map: xeen_p3.blv
+    pose:
+      position: [-2575.619, -698.786, -1024]
+      yaw_radians: 5.434
+      pitch_degrees: -11.514
+      heading_yaw_units: 1771
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-28T19:57:35
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261128-195735-xeen_p3.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "The rock wedges at the foot of the terraces and walls stood only a step over the scree, so the party walked in under them, into the rock. Their feet are upright now, too high to step through: the party stops in front of every wedge, and the petrified tree's root is solid too."
+        created: 2026-11-30T14:38:52
+        revision: 284c74b4c18b055feeadd6668fd2ad73
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r1.png]

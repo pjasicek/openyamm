@@ -1,0 +1,136 @@
+# Playtest of F89 (FD-03, L4; written by level_generation/projects/xeen/fd03/gen_tests.py): with the last slab
+# raised, walk into the bay's east wall and the outer wall from the slab and from the top step: the party
+# stands at the wall on the slab's level each time and walks away (tools/xeen/check_slots.py, slot.wedge).
+id: xeen.fd03.l4.edges
+title: Darkstone Tower (FD-03 L4), the raised slab and the top step hold the party at their walls
+world: xeen
+mode: faithful
+steps:
+- new_game_flow:
+    start_map: xeen_fd03.blv
+    party:
+      gold: 0
+      food: 20
+      members:
+      - name: Brokk
+        class: Knight
+        level: 61
+        skills: []
+        equipment: {}
+      - name: Hild
+        class: Cleric
+        level: 61
+        skills: []
+        equipment: {}
+      - name: Ivar
+        class: Archer
+        level: 61
+        skills: []
+        equipment: {}
+      - name: Sefa
+        class: Sorcerer
+        level: 61
+        skills: []
+        equipment: {}
+- assert:
+    map: xeen_fd03.blv
+- setup_shortcut:
+    kind: immortal
+    value: true
+- play_lua:
+    source: wait(2); close()
+- clear_hostiles:
+    radius: 9000
+- console:
+    line: lua evt.SetDoorState(14, DoorAction.Open)
+- play_lua:
+    source: 'wait(9); if door_state(14) ~= ''open'' then error(''slab3 not up: '' .. door_state(14)) end'
+- movement_segment:
+    input: forward
+    seconds: 3.0
+    actor_collision: true
+    actor_ai: false
+    start: &id001
+      map: xeen_fd03.blv
+      x: 400
+      y: -1560
+      z: 2304
+      yaw_degrees: 0
+      pitch: 0
+    expect_stop: *id001
+    loose_tolerance: true
+    tolerance_xy: 40000
+    tolerance_z: 8000
+- advance_runtime:
+    seconds: 1.0
+- play_lua:
+    source: 'log(''at the wall: '' .. party())'
+- assert:
+    party_position:
+      x: 555
+      y: -1560
+      radius: 64
+      z_min: 2296
+      z_max: 2312
+- movement_segment:
+    input: forward
+    seconds: 3.0
+    actor_collision: true
+    actor_ai: false
+    start: &id002
+      map: xeen_fd03.blv
+      x: 300
+      y: -1900
+      z: 2304
+      yaw_degrees: 270
+      pitch: 0
+    expect_stop: *id002
+    loose_tolerance: true
+    tolerance_xy: 40000
+    tolerance_z: 8000
+- advance_runtime:
+    seconds: 1.0
+- play_lua:
+    source: 'log(''at the wall: '' .. party())'
+- assert:
+    party_position:
+      x: 300
+      y: -2011
+      radius: 64
+      z_min: 2296
+      z_max: 2312
+- movement_segment:
+    input: forward
+    seconds: 3.0
+    actor_collision: true
+    actor_ai: false
+    start: &id003
+      map: xeen_fd03.blv
+      x: -48
+      y: -1904
+      z: 2304
+      yaw_degrees: 270
+      pitch: 0
+    expect_stop: *id003
+    loose_tolerance: true
+    tolerance_xy: 40000
+    tolerance_z: 8000
+- advance_runtime:
+    seconds: 1.0
+- play_lua:
+    source: 'log(''at the wall: '' .. party())'
+- assert:
+    party_position:
+      x: -48
+      y: -2011
+      radius: 64
+      z_min: 2296
+      z_max: 2312
+- walk_to:
+    x: 272
+    y: -1300
+    z: 2304
+    radius: 64
+    timeout_seconds: 60
+    close_dialogs: true
+    z_tolerance: 24

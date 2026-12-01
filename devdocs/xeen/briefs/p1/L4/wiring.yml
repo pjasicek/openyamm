@@ -24,7 +24,7 @@ events:
     condition: {qbit: m38_fire}
     locked_text: The dais is dark and still.
     effects:
-      - lua: "evt.MoveToMap(-27456, 17728, 1280, 1792, 0, 0, 0, 1, \"xeen_d7.blv\")"
+      - lua: "evt.MoveToMap(-27904, 18176, 1280, 1792, 0, 0, 0, 1, \"xeen_d7.blv\")"
     notes: "D-58 C5: the dais after the sleeper, to D7's entrance:p1_return (A3's m38.dais_fire)."
   - id: evt:dais_disc
     preset: script
@@ -33,7 +33,7 @@ events:
     condition: {qbit: m38_fire}
     locked_text: The dais is dark and still.
     effects:
-      - lua: "evt.MoveToMap(-27456, 17728, 1280, 1792, 0, 0, 0, 1, \"xeen_d7.blv\")"
+      - lua: "evt.MoveToMap(-27904, 18176, 1280, 1792, 0, 0, 0, 1, \"xeen_d7.blv\")"
     notes: evt:dais clicked on S's decoration over it.
   - id: evt:dais_hide
     preset: script
@@ -161,12 +161,12 @@ events:
     source: exit:way_up
     title: The heat column
     effects:
-      - lua: "evt.MoveToMap(-27456, 17728, 1280, 1792, 0, 0, 0, 1, \"xeen_d7.blv\")"
+      - lua: "evt.MoveToMap(-27904, 18176, 1280, 1792, 0, 0, 0, 1, \"xeen_d7.blv\")"
     notes: "D-58 C5: the way up to D7's entrance:p1_return; A3's m38.way_up_fire is its question."
   - id: evt:way_up_column
     preset: script
     source: deco:way_up
     title: The heat column
     effects:
-      - lua: "evt.MoveToMap(-27456, 17728, 1280, 1792, 0, 0, 0, 1, \"xeen_d7.blv\")"
+      - lua: "evt.MoveToMap(-27904, 18176, 1280, 1792, 0, 0, 0, 1, \"xeen_d7.blv\")"
     notes: evt:way_up clicked on S's decoration over it.

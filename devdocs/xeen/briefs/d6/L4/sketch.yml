@@ -189,6 +189,10 @@ heights:
       height: 1696
       slope: 2
       notes: "The border pass (edge_d5_d6.json's 1,700)."
+    - polygon: [[42, 96.9], [50, 96.9], [50, 97.1], [42, 97.1]]
+      height: 2688
+      slope: 0
+      notes: "The ledge runs to the crag's face: the adit's throat and the boarded mines' sills on the ledge (D-219)."
     - polygon: [[35, 39], [37, 39], [37, 41], [35, 41]]
       height: 1536
       slope: 1
@@ -743,13 +747,13 @@ structures:
     line: [[49.75, 51.5], [45.5, 51.5], [45.5, 40.5], [56.5, 40.5], [56.5, 51.5], [52.25, 51.5]]
     height: 768
     thickness: 128
-    textures: {top: gn_mtl03, wall: swll4dk}
+    textures: {top: gn_mtl03, wall: xahulldk}
     title: Castle Alamar
   - id: thing:alamar_ruin_wall_ring
     kind: wall
     line: [[49.75, 51.5], [45.5, 51.5], [45.5, 40.5], [56.5, 40.5], [56.5, 51.5], [52.25, 51.5]]
     height: 384
-    thickness: 128
+    thickness: 112
     textures: {top: xahullbn, wall: xahullbn}
     title: The ruin of Castle Alamar
     hidden: true
@@ -758,7 +762,7 @@ structures:
     at: [44.625, 39.625]
     size: [1.75, 1.75]
     kit: grey
-    textures: {band: gn_mtl03, door: swdoora, gable: swll4dk, post_left: swll4dk, post_right: swll4dk, ridge: gn_mtl03, roof: gn_mtl03, trim: gn_mtl03, wall: swll4dk, window: xaenergy}
+    textures: {band: gn_mtl03, door: swdoora, gable: xahulldk, post_left: xahulldk, post_right: xahulldk, ridge: gn_mtl03, roof: gn_mtl03, trim: gn_mtl03, wall: xahulldk, window: xaenergy}
     parts:
       - {id: storey_1, at: [64, 64], size: [768, 768], wall_height: 256, walls: {e: [wall, wall, window, wall, wall, wall], n: [wall, wall, window, wall, wall, wall], s: [wall, wall, window, wall, wall, wall], w: [wall, wall, window, wall, wall, wall]}, roof: none}
       - {id: storey_2, at: [64, 64], size: [768, 768], bottom: 256, wall_height: 256, walls: {e: [wall, wall, wall, window, wall, wall], n: [wall, wall, wall, window, wall, wall], s: [wall, wall, wall, window, wall, wall], w: [wall, wall, wall, window, wall, wall]}, roof: none}
@@ -766,8 +770,8 @@ structures:
       - {id: storey_4, at: [64, 64], size: [768, 768], bottom: 768, wall_height: 256, walls: {e: [wall, wall, wall, window, wall, wall], n: [wall, wall, wall, window, wall, wall], s: [wall, wall, wall, window, wall, wall], w: [wall, wall, wall, window, wall, wall]}, roof: none}
       - {id: storey_5, at: [64, 64], size: [768, 768], bottom: 1024, wall_height: 256, walls: {e: [wall, wall, window, wall, wall, wall], n: [wall, wall, window, wall, wall, wall], s: [wall, wall, window, wall, wall, wall], w: [wall, wall, window, wall, wall, wall]}, roof: none}
       - {id: storey_6, at: [64, 64], size: [768, 768], bottom: 1280, wall_height: 256, walls: {e: [wall, wall, wall, window, wall, wall], n: [wall, wall, wall, window, wall, wall], s: [wall, wall, wall, window, wall, wall], w: [wall, wall, wall, window, wall, wall]}, roof: none}
-      - {id: storey_7, at: [64, 64], size: [768, 768], bottom: 1536, wall_height: 256, walls: {e: [wall, wall, window, wall, wall, wall], n: [wall, wall, window, wall, wall, wall], s: [wall, wall, window, wall, wall, wall], w: [wall, wall, window, wall, wall, wall]}, roof: none}
-      - {id: crown, at: [64, 64], size: [768, 768], bottom: 1792, textures: {roof: gn_mtl03, wall: xahull}, wall_height: 256, windows: none, roof: flat}
+      - {id: storey_7, at: [64, 64], size: [768, 768], bottom: 1536, wall_height: 256, walls: {e: [wall, wall, window, wall, wall, wall], n: [wall, wall, window, wall, wall, wall], s: [wall, wall, window, wall, wall, wall], w: [wall, wall, window, wall, wall, wall]}, roof: flat}
+      - {id: crown, at: [192, 192], size: [512, 512], bottom: 1792, textures: {roof: gn_mtl03, wall: xahulldk}, wall_height: 256, windows: none, roof: flat}
     floor: 2304
     door: none
     title: Castle Alamar
@@ -788,12 +792,20 @@ structures:
       gaps: 0.3
       thickness: 64
       seed: 26
+  - id: thing:alamar_ruin_floor_nw
+    kind: platform
+    at: [45.5, 40.5]
+    size: [656, 656]
+    height: 12
+    textures: {top: gn_mtl03, wall: xahullbn}
+    title: The ruin of Castle Alamar
+    hidden: true
   - id: thing:alamar_tower_ne
     kind: building
     at: [55.625, 39.625]
     size: [1.75, 1.75]
     kit: grey
-    textures: {band: gn_mtl03, door: swdoora, gable: swll4dk, post_left: swll4dk, post_right: swll4dk, ridge: gn_mtl03, roof: gn_mtl03, trim: gn_mtl03, wall: swll4dk, window: xaenergy}
+    textures: {band: gn_mtl03, door: swdoora, gable: xahulldk, post_left: xahulldk, post_right: xahulldk, ridge: gn_mtl03, roof: gn_mtl03, trim: gn_mtl03, wall: xahulldk, window: xaenergy}
     parts:
       - {id: storey_1, at: [64, 64], size: [768, 768], wall_height: 256, walls: {e: [wall, wall, window, wall, wall, wall], n: [wall, wall, window, wall, wall, wall], s: [wall, wall, window, wall, wall, wall], w: [wall, wall, window, wall, wall, wall]}, roof: none}
       - {id: storey_2, at: [64, 64], size: [768, 768], bottom: 256, wall_height: 256, walls: {e: [wall, wall, wall, window, wall, wall], n: [wall, wall, wall, window, wall, wall], s: [wall, wall, wall, window, wall, wall], w: [wall, wall, wall, window, wall, wall]}, roof: none}
@@ -801,8 +813,8 @@ structures:
       - {id: storey_4, at: [64, 64], size: [768, 768], bottom: 768, wall_height: 256, walls: {e: [wall, wall, wall, window, wall, wall], n: [wall, wall, wall, window, wall, wall], s: [wall, wall, wall, window, wall, wall], w: [wall, wall, wall, window, wall, wall]}, roof: none}
       - {id: storey_5, at: [64, 64], size: [768, 768], bottom: 1024, wall_height: 256, walls: {e: [wall, wall, window, wall, wall, wall], n: [wall, wall, window, wall, wall, wall], s: [wall, wall, window, wall, wall, wall], w: [wall, wall, window, wall, wall, wall]}, roof: none}
       - {id: storey_6, at: [64, 64], size: [768, 768], bottom: 1280, wall_height: 256, walls: {e: [wall, wall, wall, window, wall, wall], n: [wall, wall, wall, window, wall, wall], s: [wall, wall, wall, window, wall, wall], w: [wall, wall, wall, window, wall, wall]}, roof: none}
-      - {id: storey_7, at: [64, 64], size: [768, 768], bottom: 1536, wall_height: 256, walls: {e: [wall, wall, window, wall, wall, wall], n: [wall, wall, window, wall, wall, wall], s: [wall, wall, window, wall, wall, wall], w: [wall, wall, window, wall, wall, wall]}, roof: none}
-      - {id: crown, at: [64, 64], size: [768, 768], bottom: 1792, textures: {roof: gn_mtl03, wall: xahull}, wall_height: 256, windows: none, roof: flat}
+      - {id: storey_7, at: [64, 64], size: [768, 768], bottom: 1536, wall_height: 256, walls: {e: [wall, wall, window, wall, wall, wall], n: [wall, wall, window, wall, wall, wall], s: [wall, wall, window, wall, wall, wall], w: [wall, wall, window, wall, wall, wall]}, roof: flat}
+      - {id: crown, at: [192, 192], size: [512, 512], bottom: 1792, textures: {roof: gn_mtl03, wall: xahulldk}, wall_height: 256, windows: none, roof: flat}
     floor: 2304
     foundation: 512
     door: none
@@ -825,12 +837,20 @@ structures:
       gaps: 0.3
       thickness: 64
       seed: 26
+  - id: thing:alamar_ruin_floor_ne
+    kind: platform
+    at: [56.5, 40.5]
+    size: [656, 656]
+    height: 12
+    textures: {top: gn_mtl03, wall: xahullbn}
+    title: The ruin of Castle Alamar
+    hidden: true
   - id: thing:alamar_tower_sw
     kind: building
     at: [44.625, 50.625]
     size: [1.75, 1.75]
     kit: grey
-    textures: {band: gn_mtl03, door: swdoora, gable: swll4dk, post_left: swll4dk, post_right: swll4dk, ridge: gn_mtl03, roof: gn_mtl03, trim: gn_mtl03, wall: swll4dk, window: xaenergy}
+    textures: {band: gn_mtl03, door: swdoora, gable: xahulldk, post_left: xahulldk, post_right: xahulldk, ridge: gn_mtl03, roof: gn_mtl03, trim: gn_mtl03, wall: xahulldk, window: xaenergy}
     parts:
       - {id: storey_1, at: [64, 64], size: [768, 768], wall_height: 256, walls: {e: [wall, wall, window, wall, wall, wall], n: [wall, wall, window, wall, wall, wall], s: [wall, wall, window, wall, wall, wall], w: [wall, wall, window, wall, wall, wall]}, roof: none}
       - {id: storey_2, at: [64, 64], size: [768, 768], bottom: 256, wall_height: 256, walls: {e: [wall, wall, wall, window, wall, wall], n: [wall, wall, wall, window, wall, wall], s: [wall, wall, wall, window, wall, wall], w: [wall, wall, wall, window, wall, wall]}, roof: none}
@@ -838,8 +858,8 @@ structures:
       - {id: storey_4, at: [64, 64], size: [768, 768], bottom: 768, wall_height: 256, walls: {e: [wall, wall, wall, window, wall, wall], n: [wall, wall, wall, window, wall, wall], s: [wall, wall, wall, window, wall, wall], w: [wall, wall, wall, window, wall, wall]}, roof: none}
       - {id: storey_5, at: [64, 64], size: [768, 768], bottom: 1024, wall_height: 256, walls: {e: [wall, wall, window, wall, wall, wall], n: [wall, wall, window, wall, wall, wall], s: [wall, wall, window, wall, wall, wall], w: [wall, wall, window, wall, wall, wall]}, roof: none}
       - {id: storey_6, at: [64, 64], size: [768, 768], bottom: 1280, wall_height: 256, walls: {e: [wall, wall, wall, window, wall, wall], n: [wall, wall, wall, window, wall, wall], s: [wall, wall, wall, window, wall, wall], w: [wall, wall, wall, window, wall, wall]}, roof: none}
-      - {id: storey_7, at: [64, 64], size: [768, 768], bottom: 1536, wall_height: 256, walls: {e: [wall, wall, window, wall, wall, wall], n: [wall, wall, window, wall, wall, wall], s: [wall, wall, window, wall, wall, wall], w: [wall, wall, window, wall, wall, wall]}, roof: none}
-      - {id: crown, at: [64, 64], size: [768, 768], bottom: 1792, textures: {roof: gn_mtl03, wall: xahull}, wall_height: 256, windows: none, roof: flat}
+      - {id: storey_7, at: [64, 64], size: [768, 768], bottom: 1536, wall_height: 256, walls: {e: [wall, wall, window, wall, wall, wall], n: [wall, wall, window, wall, wall, wall], s: [wall, wall, window, wall, wall, wall], w: [wall, wall, window, wall, wall, wall]}, roof: flat}
+      - {id: crown, at: [192, 192], size: [512, 512], bottom: 1792, textures: {roof: gn_mtl03, wall: xahulldk}, wall_height: 256, windows: none, roof: flat}
     floor: 2304
     door: none
     title: Castle Alamar
@@ -860,12 +880,20 @@ structures:
       gaps: 0.3
       thickness: 64
       seed: 26
+  - id: thing:alamar_ruin_floor_sw
+    kind: platform
+    at: [45.5, 51.5]
+    size: [656, 656]
+    height: 12
+    textures: {top: gn_mtl03, wall: xahullbn}
+    title: The ruin of Castle Alamar
+    hidden: true
   - id: thing:alamar_tower_se
     kind: building
     at: [55.625, 50.625]
     size: [1.75, 1.75]
     kit: grey
-    textures: {band: gn_mtl03, door: swdoora, gable: swll4dk, post_left: swll4dk, post_right: swll4dk, ridge: gn_mtl03, roof: gn_mtl03, trim: gn_mtl03, wall: swll4dk, window: xaenergy}
+    textures: {band: gn_mtl03, door: swdoora, gable: xahulldk, post_left: xahulldk, post_right: xahulldk, ridge: gn_mtl03, roof: gn_mtl03, trim: gn_mtl03, wall: xahulldk, window: xaenergy}
     parts:
       - {id: storey_1, at: [64, 64], size: [768, 768], wall_height: 256, walls: {e: [wall, wall, window, wall, wall, wall], n: [wall, wall, window, wall, wall, wall], s: [wall, wall, window, wall, wall, wall], w: [wall, wall, window, wall, wall, wall]}, roof: none}
       - {id: storey_2, at: [64, 64], size: [768, 768], bottom: 256, wall_height: 256, walls: {e: [wall, wall, wall, window, wall, wall], n: [wall, wall, wall, window, wall, wall], s: [wall, wall, wall, window, wall, wall], w: [wall, wall, wall, window, wall, wall]}, roof: none}
@@ -873,8 +901,8 @@ structures:
       - {id: storey_4, at: [64, 64], size: [768, 768], bottom: 768, wall_height: 256, walls: {e: [wall, wall, wall, window, wall, wall], n: [wall, wall, wall, window, wall, wall], s: [wall, wall, wall, window, wall, wall], w: [wall, wall, wall, window, wall, wall]}, roof: none}
       - {id: storey_5, at: [64, 64], size: [768, 768], bottom: 1024, wall_height: 256, walls: {e: [wall, wall, window, wall, wall, wall], n: [wall, wall, window, wall, wall, wall], s: [wall, wall, window, wall, wall, wall], w: [wall, wall, window, wall, wall, wall]}, roof: none}
       - {id: storey_6, at: [64, 64], size: [768, 768], bottom: 1280, wall_height: 256, walls: {e: [wall, wall, wall, window, wall, wall], n: [wall, wall, wall, window, wall, wall], s: [wall, wall, wall, window, wall, wall], w: [wall, wall, wall, window, wall, wall]}, roof: none}
-      - {id: storey_7, at: [64, 64], size: [768, 768], bottom: 1536, wall_height: 256, walls: {e: [wall, wall, window, wall, wall, wall], n: [wall, wall, window, wall, wall, wall], s: [wall, wall, window, wall, wall, wall], w: [wall, wall, window, wall, wall, wall]}, roof: none}
-      - {id: crown, at: [64, 64], size: [768, 768], bottom: 1792, textures: {roof: gn_mtl03, wall: xahull}, wall_height: 256, windows: none, roof: flat}
+      - {id: storey_7, at: [64, 64], size: [768, 768], bottom: 1536, wall_height: 256, walls: {e: [wall, wall, window, wall, wall, wall], n: [wall, wall, window, wall, wall, wall], s: [wall, wall, window, wall, wall, wall], w: [wall, wall, window, wall, wall, wall]}, roof: flat}
+      - {id: crown, at: [192, 192], size: [512, 512], bottom: 1792, textures: {roof: gn_mtl03, wall: xahulldk}, wall_height: 256, windows: none, roof: flat}
     floor: 2304
     door: none
     title: Castle Alamar
@@ -895,12 +923,20 @@ structures:
       gaps: 0.3
       thickness: 64
       seed: 26
+  - id: thing:alamar_ruin_floor_se
+    kind: platform
+    at: [56.5, 51.5]
+    size: [656, 656]
+    height: 12
+    textures: {top: gn_mtl03, wall: xahullbn}
+    title: The ruin of Castle Alamar
+    hidden: true
   - id: thing:alamar_keep
     kind: building
     at: [49.375, 43.875]
     size: [3.25, 3.25]
     kit: grey
-    textures: {band: gn_mtl03, door: swdoora, gable: swll4dk, post_left: swll4dk, post_right: swll4dk, ridge: gn_mtl03, roof: gn_mtl03, trim: gn_mtl03, wall: swll4dk, window: xaenergy}
+    textures: {band: gn_mtl03, door: swdoora, gable: xahulldk, post_left: xahulldk, post_right: xahulldk, ridge: gn_mtl03, roof: gn_mtl03, trim: gn_mtl03, wall: xahulldk, window: xaenergy}
     parts:
       - {id: storey_1, at: [64, 64], size: [1536, 1536], wall_height: 256, walls: {e: [wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall, wall], n: [wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall, wall], s: [wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall, wall], w: [wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall, wall]}, roof: none}
       - {id: storey_2, at: [64, 64], size: [1536, 1536], bottom: 256, wall_height: 256, walls: {e: [wall, wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall], n: [wall, wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall], s: [wall, wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall], w: [wall, wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall]}, roof: none}
@@ -910,8 +946,8 @@ structures:
       - {id: storey_6, at: [64, 64], size: [1536, 1536], bottom: 1280, wall_height: 256, walls: {e: [wall, wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall], n: [wall, wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall], s: [wall, wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall], w: [wall, wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall]}, roof: none}
       - {id: storey_7, at: [64, 64], size: [1536, 1536], bottom: 1536, wall_height: 256, walls: {e: [wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall, wall], n: [wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall, wall], s: [wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall, wall], w: [wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall, wall]}, roof: none}
       - {id: storey_8, at: [64, 64], size: [1536, 1536], bottom: 1792, wall_height: 256, walls: {e: [wall, wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall], n: [wall, wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall], s: [wall, wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall], w: [wall, wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall]}, roof: none}
-      - {id: storey_9, at: [64, 64], size: [1536, 1536], bottom: 2048, wall_height: 256, walls: {e: [wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall, wall], n: [wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall, wall], s: [wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall, wall], w: [wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall, wall]}, roof: none}
-      - {id: crown, at: [64, 64], size: [1536, 1536], bottom: 2304, textures: {roof: gn_mtl03, wall: xahull}, wall_height: 256, windows: none, roof: flat}
+      - {id: storey_9, at: [64, 64], size: [1536, 1536], bottom: 2048, wall_height: 256, walls: {e: [wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall, wall], n: [wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall, wall], s: [wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall, wall], w: [wall, wall, wall, wall, wall, window, wall, wall, wall, wall, wall, wall]}, roof: flat}
+      - {id: crown, at: [192, 192], size: [1280, 1280], bottom: 2304, textures: {roof: gn_mtl03, wall: xahulldk}, wall_height: 256, windows: none, roof: flat}
     floor: 2304
     door: none
     title: Castle Alamar
@@ -932,16 +968,24 @@ structures:
       gaps: 0.3
       thickness: 64
       seed: 22
+  - id: thing:alamar_ruin_floor_keep
+    kind: platform
+    at: [51, 45.5]
+    size: [1424, 1424]
+    height: 12
+    textures: {top: gn_mtl03, wall: xahullbn}
+    title: The ruin of Castle Alamar
+    hidden: true
   - id: thing:alamar_gatehouse
     kind: building
     at: [49.5, 50.5]
     size: [3, 3]
     kit: grey
-    textures: {band: gn_mtl03, door: swdoora, gable: swll4dk, post_left: swll4dk, post_right: swll4dk, ridge: gn_mtl03, roof: gn_mtl03, trim: gn_mtl03, wall: swll4dk, window: xaenergy}
+    textures: {band: gn_mtl03, door: swdoora, gable: xahulldk, post_left: xahulldk, post_right: xahulldk, ridge: gn_mtl03, roof: gn_mtl03, trim: gn_mtl03, wall: xahulldk, window: xaenergy}
     facing: s
     parts:
       - {id: gate, at: [64, 64], size: [1408, 1408], wall_height: 768, walls: {s: [[wall, 448], [door, 512], [wall, 448]]}, windows: none, roof: none, door_height: 448}
-      - {id: crown, at: [64, 64], size: [1408, 1408], bottom: 768, textures: {roof: gn_mtl03, wall: xahull}, wall_height: 256, windows: none, roof: flat}
+      - {id: crown, at: [64, 64], size: [1408, 1408], bottom: 768, textures: {roof: gn_mtl03, wall: xahulldk}, wall_height: 256, windows: none, roof: flat}
     floor: 2304
     door:
       leaves: 2
@@ -968,6 +1012,14 @@ structures:
       gaps: 0.45
       thickness: 96
       seed: 9
+  - id: thing:alamar_ruin_floor_gate
+    kind: platform
+    at: [51, 52]
+    size: [1232, 1232]
+    height: 12
+    textures: {top: gn_mtl03, wall: xahullbn}
+    title: The ruin of Castle Alamar
+    hidden: true
   - id: thing:fd01_stair
     kind: hatch
     at: [51, 52]
@@ -1487,20 +1539,21 @@ structures:
     size: [640, 1024]
     turn: 180
     textures: {shell: vlcwl1lg}
+    floor: 2688
     title: A mine adit
     into: {map: xeen_dd10c.blv, arrival: entrance:d6_adit, screen: {text: 5040}}
     hint: A mine adit
-    mouth: {rim: 64}
+    mouth: {width: 512, height: 448, depth: 256, rim: 64}
   - id: thing:adit_frame
     kind: building
-    at: [45.25, 95.9]
+    at: [45.25, 95.6953125]
     size: [1.5, 0.5]
     kit: grey
     textures: {post_left: t06a10, post_right: t06a10, roof: t06a10, trim: t06a10, wall: t06a10}
     parts:
-      - {id: post_w, at: [96, 96], size: [64, 64], wall_height: 384, windows: none, roof: flat}
-      - {id: post_e, at: [608, 96], size: [64, 64], wall_height: 384, windows: none, roof: flat}
-      - {id: lintel, at: [64, 96], size: [640, 64], bottom: 384, wall_height: 64, windows: none, roof: flat}
+      - {id: post_w, at: [32, 96], size: [64, 64], wall_height: 448, windows: none, roof: flat}
+      - {id: post_e, at: [672, 96], size: [64, 64], wall_height: 448, windows: none, roof: flat}
+      - {id: lintel, at: [32, 96], size: [704, 64], bottom: 448, wall_height: 64, windows: none, roof: flat}
     floor: 2688
     door: none
     title: A mine adit
@@ -1588,6 +1641,7 @@ structures:
     kind: chest
     at: [88, 44]
     title: An Ancient locker
+    chest_kind: ch5
     chest: {level: 5, random_items: 3}
   - id: thing:pilgrim_cart
     kind: chest
@@ -2407,11 +2461,17 @@ events:
       - hide: thing:alamar_field_e
       - show: thing:alamar_ruin_wall_ring
       - show: thing:alamar_ruin_tower_nw
+      - show: thing:alamar_ruin_floor_nw
       - show: thing:alamar_ruin_tower_ne
+      - show: thing:alamar_ruin_floor_ne
       - show: thing:alamar_ruin_tower_sw
+      - show: thing:alamar_ruin_floor_sw
       - show: thing:alamar_ruin_tower_se
+      - show: thing:alamar_ruin_floor_se
       - show: thing:alamar_ruin_keep
+      - show: thing:alamar_ruin_floor_keep
       - show: thing:alamar_ruin_gatehouse
+      - show: thing:alamar_ruin_floor_gate
       - show: thing:fd01_stair
     notes: "set:alamar: the whole castle until m33.done, then the ruin (xahullbn, fallen towers, dark fields) with FD-01's stair in the broken gatehouse's floor."
   - id: evt:alamar_hum

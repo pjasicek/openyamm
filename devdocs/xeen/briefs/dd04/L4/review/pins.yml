@@ -1,0 +1,49 @@
+format: 1
+counter: 8
+pins:
+  - id: pin:p1
+    text: z-fighting
+    source: game
+    world: xeen
+    map: xeen_dd04.blv
+    pose:
+      position: [-108.379, 2032.146, 0]
+      yaw_radians: 1.199
+      pitch_degrees: 30.871
+      heading_yaw_units: 391
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-27T13:31:17
+    status: resolved
+    claimed_by: agent:xeen-fb8-dungeon-a
+    from: 20261127-133117-xeen_dd04.yml
+    replies:
+      - author: agent:xeen-fb8-dungeon-a
+        text: "Fixed by the map of 2026-11-27 (your 3.5 had the older one). The stripes were two rooms' walls in one plane: the burrow's north wall above its opening and the Hall of pranks' south wall, both at y 2304 with no thickness (3.5's map still shows them with today's game: output/xeen_fb/p10_dungeon/a/shots/dd04_v35/p1_zoom.png). The burrow now ends 32 short of the hall (a 32-deep arch); check_faces finds 0 such pairs on this map and its gate allows none. Rebuilt again today for p2; the pose is clean."
+        created: 2026-11-30T14:14:24
+        revision: 79b56787c0ff3f4224d977a42d766f49
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r1.png]
+  - id: pin:p2
+    text: "it says the chair is empty, but i cannot loot the chest"
+    source: game
+    world: xeen
+    map: xeen_dd04.blv
+    pose:
+      position: [50.451, 5343.136, 2]
+      yaw_radians: 1.604
+      pitch_degrees: -17.705
+      heading_yaw_units: 523
+    picture: .oymap/pins/pictures/p2.png
+    author: user
+    created: 2026-11-27T13:40:17
+    status: resolved
+    claimed_by: agent:xeen-fb8-dungeon-a
+    from: 20261127-134017-xeen_dd04.yml
+    replies:
+      - author: agent:xeen-fb8-dungeon-a
+        text: "The treasury opened only if no peace had been made, so after a peace and Gettlewaithe's death the throne sent you to a chest that stayed shut (and it still answered that the throne was occupied). Now it opens whenever Gettlewaithe is dead, unless Mayor Snarfblad already handed you his gift (the same three Energy Disks: never both); in that one case the throne and the chest say the treasury went to the Mayor. Snarfblad's gift goes once the treasury is taken. New playtest_peace_kill.yml; tools/xeen/check_chest_refusals.py looks at every conditional chest of the dungeons (18)."
+        created: 2026-11-30T14:14:24
+        revision: 79b56787c0ff3f4224d977a42d766f49
+        status: resolved
+        pictures: [.oymap/pins/pictures/p2-r1.png, .oymap/pins/pictures/p2-r1-2.png]

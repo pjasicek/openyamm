@@ -1,5 +1,5 @@
 format: 1
-counter: 95
+counter: 99
 pins:
   - id: pin:p1
     text: npc stuck
@@ -692,3 +692,26 @@ pins:
         created: 2026-11-25T08:39:36
         revision: 508eb8d6650a0a68f5dde24c7c333e92
         status: resolved
+  - id: pin:p32
+    text: maybe plave a fountain here
+    source: game
+    world: xeen
+    map: xeen_x1.odm
+    pose:
+      position: [19375.822, -16811.93, 1025]
+      yaw_radians: 1.344
+      pitch_degrees: -5.346
+      heading_yaw_units: 438
+    picture: .oymap/pins/pictures/p32.png
+    author: user
+    created: 2026-11-28T20:16:46
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor2
+    from: 20261128-201646-xeen_x1.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor2
+        text: "D-214: no fountain (it would read as one of Xeen's stat fountains); the Water Reflector is now the Ancients' machine shared by all four Reflectors (tools/xeen/kit_pieces.py reflector): a hull-metal column on a plinth under a cap, each side one whole water core panel. Dark (xcdwater) before m37.water; after M36 the click lights the panels (xcorewater), shows a blue glow light and starts the hum, and a load event keeps it lit. Its text no longer names a creek. Pictures: cold, then lit."
+        created: 2026-11-30T15:50:06
+        revision: 568c84fa1ba245885c210de87edf7a2e
+        status: resolved
+        pictures: [.oymap/pins/pictures/p32-r1.png, .oymap/pins/pictures/p32-r1-2.png]

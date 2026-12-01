@@ -69,6 +69,7 @@ events:
   evt:part:thing:shrine_cold/s: 64
   evt:part:thing:south_gong/plate: 50
   evt:randon_load: 153
+  evt:reflector_state: 156
   evt:rim_fall: 155
   evt:studio_peaceful_groups: 151
   evt:studio_relations: 146
@@ -166,6 +167,8 @@ containers:
   chest:thing:outpost_chest: 7
   chest:thing:trapper_chest: 5
 cogs:
+  cog:thing:earth_reflector:xcdearth: 3
+  cog:thing:earth_reflector_glow: 30009
   cog:thing:outpost_bones_1: 30006
   cog:thing:outpost_bones_2: 30007
   cog:thing:outpost_bones_3: 30008
@@ -222,3 +225,4 @@ sounds:
   sound:bed_tundra_7: 13
   sound:bed_tundra_8: 14
   sound:bed_tundra_9: 15
+  sound:reflector_hum: 21

@@ -71,12 +71,25 @@ steps:
       line: '' .. s) end'
 - play_lua:
     source: close(); wait(0.5); close(); if not qbit(114043) then error('shrine_minor 114043 not set') end
+- lua_event:
+    source: if evt.DamageDestructible(5, 5000) then error('a blow damaged the Ultimate shrine') end
+- advance_runtime:
+    seconds: 1.5
+    follow_map_move: true
+- assert:
+    map: xeen_fd04.blv
+- play_lua:
+    source: if qbit(118148) then error('a blow broke the Ultimate shrine') end
 - play_lua:
     source: click(84); wait(0.5)
 - assert:
     dialog:
       active: true
       text_contains: walls seem to lean
+- assert:
+    dialog:
+      active: true
+      text_contains: thrown out of the dungeon
 - answer_input:
     text: 'No'
 - advance_runtime:

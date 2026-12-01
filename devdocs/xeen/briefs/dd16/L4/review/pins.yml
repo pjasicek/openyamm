@@ -1,0 +1,49 @@
+format: 1
+counter: 8
+pins:
+  - id: pin:p1
+    text: maybe change the skin of the chest to a more futuristic look
+    source: game
+    world: xeen
+    map: xeen_dd16.blv
+    pose:
+      position: [923.314, 94.09, 0]
+      yaw_radians: 0.606
+      pitch_degrees: -34.873
+      heading_yaw_units: 197
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-27T19:29:15
+    status: resolved
+    claimed_by: agent:xeen-fb8-dungeon-a
+    from: 20261127-192915-xeen_dd16.yml
+    replies:
+      - author: agent:xeen-fb8-dungeon-a
+        text: "D-215: a chest in a machine room is MM6's Ancient chest (kind ch5, the Control Center's orange locker with the red button). Both chests of the pod changed (the weapons locker here and the engine room's stores); tools/xeen/check_chest_kinds.py keeps it on every map."
+        created: 2026-11-30T14:14:24
+        revision: 786c5c528c540481738ab247e5e17928
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r1.png, .oymap/pins/pictures/p1-r1-2.png]
+  - id: pin:p2
+    text: make it clickable
+    source: game
+    world: xeen
+    map: xeen_dd16.blv
+    pose:
+      position: [-450.964, -1911.642, -384]
+      yaw_radians: 1.284
+      pitch_degrees: -8.806
+      heading_yaw_units: 418
+    picture: .oymap/pins/pictures/p2.png
+    author: user
+    created: 2026-11-27T19:29:47
+    status: resolved
+    claimed_by: agent:xeen-fb8-dungeon-a
+    from: 20261127-192947-xeen_dd16.yml
+    replies:
+      - author: agent:xeen-fb8-dungeon-a
+        text: "On 3.5 the Main Power Console asked a typed question (\"Activate (Yes/No)?\", you had to type Yes). Since the maps of 2026-11-27 it is two buttons, Yes and No (the same for the Phaser and Photon controls). tools/xeen/check_wiring_rules.py has a new rule ask.typed: no typed Yes/No is left in any Xeen map (0 of 82), and none may come back."
+        created: 2026-11-30T14:14:24
+        revision: 786c5c528c540481738ab247e5e17928
+        status: resolved
+        pictures: [.oymap/pins/pictures/p2-r1.png]

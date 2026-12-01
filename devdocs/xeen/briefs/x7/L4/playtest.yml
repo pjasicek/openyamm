@@ -1348,10 +1348,28 @@ steps:
     source: local s = status(); local w = close(); wait(0.3); if s == '' and not w then error('no text shown') end
 - play_lua:
     source: if qbit(111741) then error("the Reflector set its bit before M36") end
+- lua_event:
+    source: SetQBit(QBit(111720))
+- note: 'D-214: after M36''s start the click lights the Fire Reflector (A3''s hook, then the lit panels, the glow and the
+    hum)'
+- execute_event:
+    id: 37
+- advance_runtime:
+    seconds: 0.5
+- play_lua:
+    source: local s = status(); local w = close(); wait(0.3); if s == '' and not w then error('no text shown') end
+- play_lua:
+    source: if not qbit(111741) then error("the Reflector did not set its bit") end
+- assert:
+    sprite_shown:
+    - 30014
 - load_map:
     map: xeen_x7.odm
 - advance_runtime:
     seconds: 1.0
+- assert:
+    sprite_shown:
+    - 30014
 - note: After a reload the outpost stays burnt (evt:outpost_state)
 - set_pose:
     map: xeen_x7.odm

@@ -95,3 +95,33 @@ audit is 0 errors, 0 warnings. MAW reserve rewritten, `xeen_balance.py --check` 
   probe sees an open side only through the blocks' missing bottoms. Overlapping the steps would put their ends in one
   plane (`faces.coplanar`, as on P4).
 - Audit 0, 7 of 7 playtests; installed (no bake profile). Captures `output/xeen_fb/p7_fb7_dungeon/b/p3/before|after/`.
+
+## The talus' upright feet, the tree root (agent xeen-fb8-outdoor-blv, 2026-11-30; F89, D-217)
+
+- **P3 p1 "stuck"** (-2575.6, -698.8, -1024). The talus wedges (`talus()`, `terrace_talus()`, feet 6-18 over the
+  scree) are steep tops (normal z 0.56-0.70, facet type 4). The party's slope rule (`IndoorSlopeRule::Party`) never
+  takes a steep face as the floor under its feet and steps through a wall no higher than 50: it walked on over the
+  scree under the wedge, inside the rock, to the terrace's wall. Walk probes on the map of 11-27: from (-2400, -500)
+  at heading 227 the party ended at (-2669, -797, -1024), 37 from the terrace's side under the wedge; from the pin it
+  moved 63-236 inside the wedge and came out only northward. "The party slides back" was never true of the party: it
+  climbs any slope.
+- **Fix.** `LIP = 56`: every wedge's foot stands upright, 62-74 over the scree (a wall), and `pull_fronts()` brings
+  its front in toward the wall so the top keeps its slope (a top flattened to a walkable piece beside a steep one was
+  the same fault again). 103 wedges changed, each inside its old footprint; the random draws are the same. The
+  petrified tree's root (`pillars()`): its long sides flared 85 over 168, which the studio builds as a steep floor
+  (a rise of 2 for each unit of run or less; the party walked under it from the Pillar Field): the flare is at most
+  72 a side now, so all four sides are walls.
+- **Checks.** `tools/xeen/check_slopes.py` `slope.low_lip` 104 -> 0, `reach.rim` 0.
+  `tests/scenarios/xeen/p3_talus_walk.yml`: from (-2400, -500) at heading 227 the party stops at (-2452, -716), in
+  front of the wedge. Off the statue's terrace it lands on the wedge's top, stands and walks off its foot.
+- **The rule (D-240, 2026-12-01).** The feet are the standing rule, not a stopgap until an engine change (RQ-5 is now
+  an MM6-MM8 survey only): a steep top (normal z 0.1-0.7077) on a walked floor stands on an upright foot of at least
+  56, or reaches the floor as a walkable slope; `check_slopes.py` `slope.low_lip` holds it. A later change must not
+  strip the feet for an engine rule.
+- **D-217.** No earth row flies (11720-11722, 11626): `PC.leash_flyers(monsters)` leashes none; no flyers' playtest.
+  `check_open_air.py` 0 errors.
+- **D7's return.** `PC.RETURN` is read from the installed `xeen_d7.studio.yml`: the way up and the dais move to
+  `entrance:p3_return` (27904, -18176, 768), facing 768.
+- Installed 14:36:23 (oymap 13:36:56, game 13:45:41): audit 0 errors 0 warnings, 7 of 7 playtests from the stage,
+  drops 0 pockets, monster fit 0, MAW reserve rewritten (30 of 30). Captures
+  `output/xeen_fb/p10_outdoor/blv/shots/p3_before_stage.jpg` (before | after), `shots/p3_after/`.

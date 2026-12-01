@@ -138,6 +138,10 @@ heights:
         - [32, 32, 32, 32, 32, 32]
         - [32, 32, 32, 32, 32, 32]
       notes: "The south terrace behind the quay wall's east run, over the pier's land."
+    - at: [22, 29]
+      unit: 32
+      rows: [[38, 38, 38], [38, 38, 38]]
+      notes: "D-219: the Ogre Lair's throat at the mouth's floor."
 water:
   bodies:
     - id: water:lake
@@ -1985,7 +1989,7 @@ structures:
   - id: thing:lair_dress_5
     kind: decoration
     at: [21.95, 30.15]
-    raise: -64
+    raise: -84
     decoration: sklplrev
   - id: thing:lair_dress_6
     kind: decoration

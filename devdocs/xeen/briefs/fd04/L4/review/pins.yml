@@ -1,0 +1,80 @@
+format: 1
+counter: 14
+pins:
+  - id: pin:p1
+    text: he was exchanged with a lizard
+    source: game
+    world: xeen
+    map: xeen_fd04.blv
+    pose:
+      position: [-1105.242, -874.157, 0]
+      yaw_radians: 1.018
+      pitch_degrees: -48.123
+      heading_yaw_units: 332
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-27T23:55:04
+    status: resolved
+    claimed_by: agent:xeen-fb8-dungeon
+    from: 20261127-235504-xeen_fd04.yml
+    replies:
+      - author: agent:xeen-fb8-engine
+        text: "By design (D-57 Q27): Alister drinks the egg and is the lizard that stands where he stood (deco:lizard; capture output/xeen_fb/p10_engine/shots/fd04_p1/02-lizard-hud.png). Nothing falls back; the log's Dragon lines are the tower's dragons. What was missing is a word: two status lines are ready (q-f1.alister_changed when he changes, q-f1.lizard on a click, hover 'Alister'); FD-04's generator has to call them at its next rebuild (output/xeen_fb/p10_engine/handoff/REQUEST_fd04_lizard.md)."
+        created: 2026-11-30T14:20:56
+        revision: 2893b6842a3e1587715f3ff7d6848891
+      - author: agent:xeen-fb8-dungeon
+        text: "Carried into FD-04's rebuild of 2026-11-30 14:32 at the engine agent's request: when Alister drinks, the status line says what happened (q-f1.alister_changed), and the lizard is named Alister under the pointer and answers a click (q-f1.lizard). The wording and the hover name are the current ones; decision D-224 may change them (a new hover name needs one more FD-04 rebuild, new text does not)."
+        created: 2026-11-30T14:35:39
+        revision: 7d788d2168c99045c6271adcdb138e08
+        pictures: [.oymap/pins/pictures/p1-r2.png, .oymap/pins/pictures/p1-r2-2.png]
+      - author: agent:xeen-fb8-dungeon
+        text: "By design: Alister drinks the egg and is a lizard (D-57 Q27); nothing was exchanged by mistake, and the combat log's Dragon lines are the tower's dragons. What was missing was a word. Now (D-224): a puff of smoke and a sound at his spot when he changes, the status line 'Alister drinks, shrinks out of his robes, and is a small green lizard.', the lizard is named Alister under the pointer, and a click on it says 'It was Alister, until he drank the egg. ...'. FD-04 rebuilt, installed 2026-11-30 14:41, baked 14:42; playtest_alister checks both lines. Pictures: the change (the lizard, the status line, the smoke over it), the hover, and the hover before. (The engine agent found the cause and wrote the lines; the orchestrator gave the map part and this pin to the dungeon agent.)"
+        created: 2026-11-30T14:43:09
+        revision: b7b0bab8dc7d3f1d66a74f0acf5bcb9a
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r3.png, .oymap/pins/pictures/p1-r3-2.png, .oymap/pins/pictures/p1-r3-3.png]
+  - id: pin:p2
+    text: "after destroying, i got telport out, also make it clickable"
+    source: game
+    world: xeen
+    map: xeen_fd04.blv
+    pose:
+      position: [1478.7, 6464.995, -1792]
+      yaw_radians: 1.09
+      pitch_degrees: -3.183
+      heading_yaw_units: 355
+    picture: .oymap/pins/pictures/p2.png
+    author: user
+    created: 2026-11-28T00:36:28
+    status: resolved
+    claimed_by: agent:xeen-fb8-dungeon-a
+    from: 20261128-003628-xeen_fd04.yml
+    replies:
+      - author: agent:xeen-fb8-dungeon-a
+        text: "The throw out of the dungeon is the Shrine of Ultimate Evil's own effect and stays (D-57, D-121), but it now happens only when you say so: the question is two buttons (it was typed on 3.5) and says plainly \"Whoever breaks it will be thrown out of the dungeon\", and a blow or an area spell no longer breaks that shrine (before, a Fireball at the liches beside it did, with no question). The three lesser shrines still break at a click or a blow. New rule ask.blow in tools/xeen/check_wiring_rules.py (this was the only such site)."
+        created: 2026-11-30T14:14:24
+        revision: 2893b6842a3e1587715f3ff7d6848891
+        status: resolved
+        pictures: [.oymap/pins/pictures/p2-r1.png, .oymap/pins/pictures/p2-r1-2.png]
+  - id: pin:p3
+    text: there seems to be an invisibile wall
+    source: game
+    world: xeen
+    map: xeen_fd04.blv
+    pose:
+      position: [128.278, 9284.394, -2560]
+      yaw_radians: 1.75
+      pitch_degrees: -3.879
+      heading_yaw_units: 571
+    picture: .oymap/pins/pictures/p3.png
+    author: user
+    created: 2026-11-28T00:47:29
+    status: claimed
+    claimed_by: agent:xeen-fb8-dungeon-a
+    from: 20261128-004729-xeen_fd04.yml
+    replies:
+      - author: agent:xeen-fb8-dungeon-a
+        text: "Not reproduced. Your picture shows the lever pulled and the shutter up, in turn-based mode. With today's game, on 3.5's map and on today's, the doorway lets everything through: the party from your pose and along both jambs (real time and in its turn-based movement stage), a Fire Bolt and a Fireball at a monster beyond it, the crosshair, an Autobot and a Doom Knight walking out, and robots killed in the opening leave nothing behind; no unseen solid face stands there. New playtest_shutter.yml keeps that. If it happens again, a save made at the spot would let us find it (in turn-based mode the party walks only in its Movement stage, after Pass)."
+        created: 2026-11-30T14:14:10
+        revision: 2893b6842a3e1587715f3ff7d6848891
+        pictures: [.oymap/pins/pictures/p3-r1.png, .oymap/pins/pictures/p3-r1-2.png]

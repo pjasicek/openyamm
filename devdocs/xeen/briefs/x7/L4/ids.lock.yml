@@ -16,6 +16,7 @@ events:
   evt:outpost_state: 63
   evt:part:thing:idol_demon/body: 7
   evt:part:thing:idol_devil/body: 9
+  evt:reflector_state: 74
   evt:rim_fall: 72
   evt:thing:black_bridge: 35
   evt:thing:boundary_stone: 28
@@ -87,6 +88,8 @@ cogs:
   cog:thing:cleft_fall_3: 30002
   cog:thing:cleft_spoil_1: 30003
   cog:thing:cleft_spoil_2: 30004
+  cog:thing:fire_reflector:xcdfire: 4
+  cog:thing:fire_reflector_glow: 30014
   cog:thing:outpost_bones_1: 30006
   cog:thing:outpost_bones_2: 30007
   cog:thing:outpost_bones_3: 30008
@@ -117,3 +120,4 @@ sounds:
   sound:bed_volcano_3: 11
   sound:bed_volcano_4: 12
   sound:lavafalls: 1
+  sound:reflector_hum: 13

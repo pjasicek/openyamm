@@ -211,17 +211,17 @@ steps:
     clear_hostiles: 1500
 - walk_to:
     x: -920
-    y: -1888
+    y: -1904
     z: 0
     radius: 64
     timeout_seconds: 60
     close_dialogs: true
     z_tolerance: 24
 - walk_to:
-    x: -50
-    y: -1888
+    x: -48
+    y: -1904
     z: 768
-    radius: 64
+    radius: 40
     timeout_seconds: 90
     close_dialogs: true
     clear_hostiles: 1500
@@ -302,17 +302,17 @@ steps:
     clear_hostiles: 1500
 - walk_to:
     x: 920
-    y: 1888
+    y: 1904
     z: 768
     radius: 64
     timeout_seconds: 60
     close_dialogs: true
     z_tolerance: 24
 - walk_to:
-    x: 50
-    y: 1888
+    x: 48
+    y: 1904
     z: 1536
-    radius: 64
+    radius: 40
     timeout_seconds: 90
     close_dialogs: true
     clear_hostiles: 1500
@@ -409,17 +409,17 @@ steps:
     clear_hostiles: 1500
 - walk_to:
     x: -920
-    y: -1888
+    y: -1904
     z: 1536
     radius: 64
     timeout_seconds: 60
     close_dialogs: true
     z_tolerance: 24
 - walk_to:
-    x: -50
-    y: -1888
+    x: -48
+    y: -1904
     z: 2304
-    radius: 64
+    radius: 40
     timeout_seconds: 90
     close_dialogs: true
     clear_hostiles: 1500

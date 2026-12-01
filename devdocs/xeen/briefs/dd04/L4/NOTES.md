@@ -302,3 +302,26 @@ X
 ## Rebuild for the studio's door leaves (2026-11-27, agent:xeen-fb6-dungeon2)
 
 Two rooms' walls in one plane (F83, faces 3 -> 2): `room:burrow`'s north corners at y 2272 (were 2304, on the Hall of pranks' south wall); the opening is a 32-deep arch. The 2 left are the court's own throne floor. Rebuilt with oymap 02:38:41 (door leaves 2 inside their frames), every playtest passing, audit 0 errors, installed, baked, MAW reserve.
+
+## DD-04 p1, p2 (2026-11-30, agent:xeen-fb8-dungeon-a)
+
+- **p2 "it says the chair is empty, but i cannot loot the chest".** The treasury (`chest:throne`) opened only without
+  a peace (`q-d1.throne` required `gettlewaithe_slain` and not `court_peace`). Gettlewaithe talks through his throne, so
+  he is not on the unkillable list, and a party that made the peace and then killed him was sent to the chest by the
+  throne ("The royal treasury stands beside it.") and refused by it with "The throne is occupied." Now (A3's
+  `source/quests/q-d1.yml`, regenerated with `build_world.py --only gen_quests`): the hook requires his death and
+  `gift_paid` 113029 clear, and Snarfblad's gift topic also wants `throne_searched` clear, so it is still never both
+  (the same three Energy Disks). `gen.py`: `TREASURY_GONE`, `THRONE` (dead with the gift paid: "The throne of chairs is
+  empty. The royal treasury is bare: what it held went to the Mayor with the gremlins' apology."), `CHEST_SHUT` (the
+  chest's refusal: that line once he is dead, the hook's fail text while he lives). New `playtest_peace_kill.yml`
+  (hand-written: the gift paid and then the kill: both lines, the chest shut; then without the gift: the chest opens,
+  3 disks, `throne_searched`, a reload). New gate `tools/xeen/check_chest_refusals.py` (`chest.silent`,
+  `chest.shut_for_good`; 18 conditional chests in the dungeons, DD-13's strongbox kept with its reason).
+- **p1 "z-fighting".** Already fixed by the 2026-11-27 rebuild (the burrow's north corners at y 2272: its wall strip and
+  the Hall of pranks' south wall no longer share the plane y 2304). 3.5's map still shows the hatched strip with
+  today's game (`output/xeen_fb/p10_dungeon/a/shots/dd04_v35/p1_zoom.png`); today's does not
+  (`a/after/dd04/01-p1.png`). check_faces: 0 findings now, so the two throne lines left `tools/xeen/check_faces.yml`.
+- Checks: regen (only the chest's notes, the two Lua blocks and `gift_paid` in project.yml differ), audit 0 errors
+  (1 warning, as before), check_drops 0, monster fit 0, door leaves clean, slots 0, chest kinds 0, faces 0; playtests
+  5 of 5 from the stage (walk, kill, peace_kill, exit, hostility); installed 14:03:18 and baked 14:03:48, MAW reserve unchanged,
+  stale bakes 0. Pictures: `output/xeen_fb/p10_dungeon/a/after/dd04/`.

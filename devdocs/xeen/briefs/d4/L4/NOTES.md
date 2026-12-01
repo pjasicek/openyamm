@@ -302,3 +302,14 @@ Rebuilt on merge point 41, installed with its bake 01:20. F16: the sewer shaft a
   daily, hostility and the extras d4_same_map_ferry, d4_skerry_water_walk, d4_octopods_shore pass; second regen
   identical. The sketch changed only by those `upper_walls` rows and `windows` values
   (`output/xeen_fb/p9_outdoor2/tools/sketch_only_windows.py`).
+
+## D-219: DD-23's throat level with its floor (agent xeen-fb8-outdoor2-mouths, 2026-11-30; run files output/xeen_fb/p10_outdoor2/odm/d4/)
+
+- `door_check.py mouths.choked`: the land rose 80 over the floor (2,784) inside `thing:dd23_lair`'s throat: the
+  crag's nodes behind the front (row 39: 2,816 / 2,912 / 2,912) stayed, the shell buried in them. gen.py: the mouth
+  says `floor: LAIR_FLOOR` (2,784, the land the studio took before) and a `heights.nodes` block lays row 39, x 44 to
+  46, at the floor. Measured after: 13. The footprint stays 640 (house_doors.py buries every mouth to its rim).
+- Rebuilt (two builds identical), installed with its bake 15:56:40. Stage: audit 0 errors (15 warnings, none new),
+  door 0, fit, faces, reach, props 0; playtest, daily, hostility and the extras d4_same_map_ferry,
+  d4_skerry_water_walk, d4_octopods_shore pass (6 of 6); second regen identical; stale_bakes 0. Captures from 1,024
+  in front at eye height: `output/xeen_fb/p10_outdoor2/mouths/shots/d4_before.jpg`, `d4_stage.jpg`.

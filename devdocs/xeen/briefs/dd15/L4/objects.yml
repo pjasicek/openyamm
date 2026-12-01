@@ -694,10 +694,11 @@ chests:
   - id: chest:sun
     room: room:cell_a
     at: [-2432, -336]
+    kind: ch5
     treasure_level: 5
     random_items: 3
     gold: 1500
-    notes: The sun cell's chest.
+    notes: "The sun cell's chest (the Ancients' kind, ch5)."
   - id: chest:tomb_w
     room: room:tomb_w
     at: [-2432, -1696]

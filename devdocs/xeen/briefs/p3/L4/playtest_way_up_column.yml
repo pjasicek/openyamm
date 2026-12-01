@@ -54,6 +54,6 @@ steps:
     map: xeen_d7.blv
 - assert:
     party_position:
-      x: 27136
-      y: -17408
+      x: 27904
+      y: -18176
       radius: 256

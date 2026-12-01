@@ -28,28 +28,29 @@ follows the curve that nearly every row of `monster_data.txt` follows:
 66 families, each A/B/C like MM6–MM8 (Goblin / Goblin Shaman / Goblin King). Levels are the A/B/C levels; named bosses
 after the semicolon. "Reuse" names an installed model to recolour into tiers (the colour-tier route of
 `level_generation/creatures/CLAUDE_CREATURE_TEXTURES.md`); "New" needs a new 3D creature. A split family shares its
-parent's model with other colour tiers. The first stat rows (HP, AC, damage, XP, resistances, comparables) are in
+parent's model with other colour tiers. **The bodies as built, and which ones to remake, rebind or reskin, are in
+[MODEL_REMAKE_PLAN.md](MODEL_REMAKE_PLAN.md) (2026-11-30), which wins over the Model column below.** The first stat rows (HP, AC, damage, XP, resistances, comparables) are in
 `research/XEEN_SYSTEMS.md` §2.2; where a level below differs, this file wins.
 
 | Family | A / B / C (levels) | Where | Model |
 | --- | --- | --- | --- |
 | Goblins (Cloudside) | Goblin 4 / Gremlin 6 / Gremlin Guard 10 | Witch Tower, X1 | Reuse `mm6_gob2` |
 | Gremlins (Darkside) | Gremlin 14 / Gremlin Saboteur 18 / Gremlin Guard 22; Gettlewaithe 24 | D1, Gremlin Court | Reuse `mm6_gob2` |
-| Orcs | Orc 5 / Orc Archer 7 / Orc Guard 10; Drum-Master 12 | X1, Orc Caves, X7 south | Reuse an MM9 half-orc or **new** tusked orc |
-| Orc warband | Orc Elite 16 / Orc Shaman 20 / Orc Captain 26; Shaalth 30 | Temple of Bark | as Orcs |
+| Orcs | Orc 5 / Orc Archer 7 / Orc Guard 10; Drum-Master 12 | X1, Orc Caves, X7 south | **New** `xeen_orc` (N2) with spear, sword, staff, shield and skull-helm attachments |
+| Orc warband | Orc Elite 16 / Orc Shaman 20 / Orc Captain 26; Shaalth 30 | Temple of Bark | `xeen_orc`; Elite as the Orc Guard (D40), Shaman and Shaalth as D43 |
 | Mad dwarves | Mad Dwarf 7 / Clan Sergeant 10 / Clan Guard 12; Clan King 18 | Dwarf mines | Reuse `mm6_dwa1` |
 | Ogres | 18 / 22 / 30; Graalg | X2 (crossings only), X4, D2 | Reuse `mm6_ogr` |
 | Trolls | 18 / 28 / 38 (Ice Troll tier); Hobstadt 42 | X5, Troll Holes | Reuse MM7/MM8 trolls |
-| Giants and cyclopes | Cyclops 36 / Giant 50 / Elder Giant 62 | X5 corner, D5 | Reuse MM8 cyclops, MM9 giant |
+| Giants and cyclopes | Cyclops 36 / Giant 50 / Elder Giant 62 | X5 corner, D5 | Cyclops: MM8 cyclops; Giants: **new** `xeen_giant` (N5) |
 | Minotaurs and gorgons | 38 / 45 / 55 | Lost Souls | Reuse MM8 minotaur (gorgon = bronze tier) |
 | Barbarians | Barbarian 14 / Sardaj Warrior 20 / Barbarian Chief 28; Yog | X5, D1, X6 | Reuse `mm6_bar1` |
 | Outlaws | Rogue 12 / Thief 18 / Master Thief 30 | Rivercity, Southern Tower | Reuse `mm6_thf` |
-| Ninjas | 22 / 30 / 40 | Ninja Pagoda | Reuse a monk tier, or **new** |
-| Evil rangers | 8 / 12 / 18 | X2 camps | Reuse `mm6_arc1` |
+| Ninjas | 22 / 30 / 40 | Ninja Pagoda | **New** `xeen_ninja` (N6) with a sword attachment |
+| Evil rangers | 8 / 12 / 18 | X2 camps | **New** `xeen_archer` (N1), a male bowman with the hood on B and C; Barbarian Archer D/E stay on `xeen_arc1` |
 | Burlock knights | Jouster 14 / Yang Knight 20 / Knight Captain 26; King's Guard 40 (Castle Burlock only), Captain Yang | X4, Castle Burlock, Rivercity | Reuse `mm6_kni`, `mm6_gua` |
 | Dark knights | Slayer 45 / Death 55 / Doom Knight 75 | Northern Tower | Reuse `mm6_kni` (black/red tiers) |
 | Witches | Wicked Witch 10 / Witch 14 / Head Witch row 20 | Witch Tower | **New** (pointed-hat witch) or MM9 hag |
-| Coven | Witch 32 / Coven Witch 40 / Coven Mother 50 | Lakeside | as Witches |
+| Coven | Witch 32 / Coven Witch 40 / Coven Mother 50 | Lakeside | `xeen_witch` skins `xcov_a-c` (image 63) |
 | Sorceresses | 30 / 40 / 55; Morgana | Rivercity, Sandcaster | **New** female caster |
 | Wizards | 36 / 45 / 60; Valio, Darzog 55 (+clones), Xenoc 60 | X6, Darzog's Tower, Sandcaster | Reuse `mm6_sor1` |
 | Floating mages | Mystic 45 / Magic 55 / Mega Mage 70 | Eastern Tower | Reuse MM7 hovering warlock |
@@ -58,7 +59,7 @@ parent's model with other colour tiers. The first stat rows (HP, AC, damage, XP,
 | Madmen | Insane Beggar 4 / Mad Fool 8 | Rivercity, Castle Burlock | Reuse peasants |
 | Skeletons | 6 / 12 / 16 | X1 dead forest, Yak | Reuse `mm6_ske` |
 | Rotting dead | Zombie 8 / Ghoul 12 / Grave Ghoul 18 (Mummy 30 joins the Pyramid mummies' A tier as Tomb Mummy) | X1, X3, Tomb | Reuse MM7 zombie, MM9 mummy |
-| Spirits | Polter-Fool 18 / Tomb Guard 26 / Tomb Terror 40 (Ghost Rider) | Winterkill, Tomb | Reuse `mm6_gst`, MM9 ghost |
+| Spirits | Polter-Fool 18 / Tomb Guard 26 / Tomb Terror 40 (Ghost Rider) | Winterkill, Tomb | Polter-Fool and Ghost Rider `mm6_gst`; Tomb Guard and Tomb Terror `xeen_m242` (MM7 hooded ghost) |
 | Pyramid mummies | Tomb Mummy 42 / Pyramid Guard 52 / Royal Mummy 65; Ghost Mummy 62 and Phase Mummy 72 (tiers D, E, D-57) | Great Pyramid, Southern Sphinx | `xeen_mummy` (Xeen copy, D-44) with new tiers |
 | Liches | 35 / 50 / 65; Sandro 65; Power Lich and Skeletal Lich as ordinary tiers D and E (D-57) | Necropolis, Kalindra dungeon, finale | Reuse `mm6_lch` with own skins (no MM9) |
 | Vampires | Gnome Vampire 32 / Vampire 40 / Vampire Lord 50; Count Draco 45, Count Blackfang 70 | Nightshadow, Blackfang | Reuse MM8/MM9 vampires |
@@ -67,12 +68,12 @@ parent's model with other colour tiers. The first stat rows (HP, AC, damage, XP,
 | Spiders | 5 / 10 / 14 | Mines | Reuse `mm6_spi1` |
 | Arachnoids | Arachnoid 14 / Arachnoid Hunter 18 / Arachnoid Queen 24 | D1 Dark Grove | Reuse `mm6_spi1` |
 | Swarms | Doom Bug 2 / Insect Swarm 4 / Stingers 6 | Vertigo, Witch Tower | **New** swarm (particle cloud) |
-| Hornets | Hell Hornet 35 / Hornet Swarm 42 / Hornet Queen 50 | D3 Aging Forest | as Swarms |
+| Hornets | Hell Hornet 35 / Hornet Swarm 42 / Hornet Queen 50 | D3 Aging Forest | **New** `xeen_hornet` (N7) |
 | Giant crawlers | Scorpion 16 / Electrapede 20 / Lava Roach 26 | X6, D1 | **New** (one arthropod rig, three meshes) |
 | Mantis ants | Mantis Ant 22 / Mantis Warrior 30 / Mantis Queen 38 | D3 | as Giant crawlers |
 | Oozes | Slime 2 / Breeder Slime 4 / Sewer Slug 6 | Vertigo, sewers | Reuse `mm6_ooz` |
 | Rats | Sewer Rat 3 / Rooka 6 / Sewer Stalker 9 | Vertigo, Castleview sewers | Reuse `mm6_rat` |
-| Sewer stalkers | Rooka 18 / Sewer Stalker 25 / Stalker Matriarch 35 | Sandcaster, Necropolis sewers | Reuse `mm6_rat` |
+| Sewer stalkers | Rooka 18 / Sewer Stalker 25 / Stalker Matriarch 35 | Sandcaster, Necropolis sewers | Rooka: ratman; Sewer Stalker and Matriarch: `xeen_toad` skins `xstk_b/c` |
 | Wolves and cats | Dark Wolf 16 / Sabertooth 22 / Snow Beast 28 | D2, X5 | Reuse MM8/MM9 wolf, MM9 bigfoot; **new** sabertooth |
 | Werewolves | 20 / 30 / 40 | Castle Basenji | Reuse `mm6_wwf` |
 | Burrowers | Tiger Mole 6 / Rock Mole 9 / Tunnel Mole 12 | Mines | **New** (mole) |
@@ -83,18 +84,18 @@ parent's model with other colour tiers. The first stat rows (HP, AC, damage, XP,
 | Serpents | Giant Snake 5 / Viper 8 / Constrictor 12 | X1 | Reuse `mm6_cob` |
 | Cobras | Guardian Asp 30 / Killer Cobra 38 / King Cobra 45 | Asp, D3 | Reuse `mm6_cob` |
 | Snake men | 16 / 20 / 26 | Asp Undercroft | Reuse MM8 serpentmen |
-| Great lizards | Iguanasaurus 42 / Great Iguanasaurus 50 / Ancient Iguanasaurus 55 | D5 | Reuse MM6 lizard |
+| Great lizards | Iguanasaurus 42 / Great Iguanasaurus 50 / Ancient Iguanasaurus 55 | D5 | `xeen_basilisk` (Xeen copy of the MM9 basilisk) |
 | Harpies | 14 / 18 / 24 | X8 | Reuse `mm6_hrp` |
 | Sprites | Medusa Sprite 10 / Killer Sprite 14 / Sprite Queen 18; Sharla | X2, D2 | **New** small winged fey |
 | Gargoyles | 16 / 22 / 28 (Cloudside); Magic Mountain tiers 30 / 38 / 45 | X4, D4 | Reuse `mm6_gar` |
-| Great birds | Vulture Roc 30 / Roc 38 / Griffin 48 | X9, D4, D5, D6 | Reuse MM7 roc and griffin |
+| Great birds | Vulture Roc 30 / Roc 38 / Griffin 48 | X9, D4, D5, D6 | `xeen_m390` (MM7 roc) with Xeen tiers; Griffin `xeen_m258` (MM7 griffin) |
 | Eyes | Floating 40 / Terrible 50 / Gamma Gazer 65 | D6 | Reuse `mm6_bh`, MM9 eye |
 | Material golems | Wood 18 / Stone 26 / Iron 40; Diamond 50; Onyx Sentry 62, Onyx Warden 72 (D-57); Onyx 85 | Golem Dungeon, Newcastle, Darkstone | Reuse MM7 golem with material skins |
-| Elemental golems | Sand 22 / Water 28 / Cloud 50; Lava 55, Sky 75 | X6, Cave of Illusion, sky maps | Reuse MM7 golem with an elemental shader |
+| Elemental golems | Sand 22 / Water 28 / Cloud 50; Lava 55, Sky 75 | X6, Cave of Illusion, sky maps | Sand and Lava: MM7 golem; Water, Cloud and Sky: `xeen_m504` (earth elemental body) |
 | Magic constructs | Flying Feet 18 / Guardian 24 / Carnage Hand 35; Xeen's Guard 60 | Tower of High Magic, Darzog, Castle Xeen | **New**: the most Xeen-specific monsters |
-| Robots | Patrol 50 / Annihilator 62 / Autobot 75 | Castle Alamar, Alamar Depths (FD-01), Dungeon of Death (FD-04) | Reuse `mm6_rob1` |
+| Robots | Patrol 50 / Annihilator 62 / Autobot 75 | Castle Alamar, Alamar Depths (FD-01), Dungeon of Death (FD-04) | Patrol and Autobot: `mm6_rob1`; Annihilator: **new** `xeen_annihilator` (N3) |
 | Elementals | Lesser X Elemental 55 / X Elemental 62 / the source's names on the 70s (Fire Blower, Whirlwind, Earth Blaster, Tidal Terror) / Sleeper's Guardian of X 75; one family of rows per element (D-58) | Planes, D6 | Reuse MM6 air, MM7 water and earth elementals with tier skins (D-47, D-58) |
-| Demons | Demon 42 / Devil 50 / Screamer 58; Barkman 60, Lord Xeen 85 | Volcano Cave, Castle Xeen, Temple of Bark | Reuse MM6 demons, MM9 greater demon |
+| Demons | Demon 42 / Devil 50 / Screamer 58; Barkman 60, Lord Xeen 85 | Volcano Cave, Castle Xeen, Temple of Bark | Demon and Devil: **new** `xeen_demonhead` (N4); Screamer `xeen_m438`; Barkman and Lord Xeen `xeen_demon` |
 | Clouds dragons | Water 60 / Acid 66 / Fire 75; Frost 85, Xeen's Pet 75, Dragon King 110 | X2 lake, X7, Dragon Cave | Reuse `mm6_cdr1`; the Dragon King on `xeen_cdr1` with his own skin (D-57) |
 | Darkside dragons | Cloud 70 / Green 80 / Phase 90; Energy Dragon and **Megadragon 125** as named rows | D7, Great Pyramid | Reuse MM8 dragon |
 | Hydras | 45 / 55 / 65 | X7 | Reuse `mm6_hyd` |

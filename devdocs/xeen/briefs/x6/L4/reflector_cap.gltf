@@ -1,0 +1,96 @@
+{
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 24,
+   "max": [
+    112.0,
+    112.0,
+    32
+   ],
+   "min": [
+    -112.0,
+    -112.0,
+    0.0
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 24,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5123,
+   "count": 36,
+   "type": "SCALAR"
+  }
+ ],
+ "asset": {
+  "generator": "tools/xeen/kit_pieces.py reflector (D-214)",
+  "version": "2.0"
+ },
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 288,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 192,
+   "byteOffset": 288,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 72,
+   "byteOffset": 480,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 552,
+   "uri": "data:application/octet-stream;base64,AADgwgAA4MIAAAAAAADgQgAA4MIAAAAAAADgQgAA4MIAAABCAADgwgAA4MIAAABCAADgQgAA4MIAAAAAAADgQgAA4EIAAAAAAADgQgAA4EIAAABCAADgQgAA4MIAAABCAADgQgAA4EIAAAAAAADgwgAA4EIAAAAAAADgwgAA4EIAAABCAADgQgAA4EIAAABCAADgwgAA4EIAAAAAAADgwgAA4MIAAAAAAADgwgAA4MIAAABCAADgwgAA4EIAAABCAADgwgAA4MIAAABCAADgQgAA4MIAAABCAADgQgAA4EIAAABCAADgwgAA4EIAAABCAADgwgAA4EIAAAAAAADgQgAA4EIAAAAAAADgQgAA4MIAAAAAAADgwgAA4MIAAAAAAAAAAAAAAD4AAGA/AAAAPgAAYD8AAAAAAAAAAAAAAAAAAAAAAAAAPgAAYD8AAAA+AABgPwAAAAAAAAAAAAAAAAAAAAAAAAA+AABgPwAAAD4AAGA/AAAAAAAAAAAAAAAAAAAAAAAAAD4AAGA/AAAAPgAAYD8AAAAAAAAAAAAAAAAAAAAAAABgPwAAYD8AAGA/AABgPwAAAAAAAAAAAAAAAAAAAAAAAAAAAABgPwAAAAAAAGA/AABgPwAAAAAAAGA/AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"
+  }
+ ],
+ "materials": [
+  {
+   "name": "hull"
+  }
+ ],
+ "meshes": [
+  {
+   "name": "reflector",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "TEXCOORD_0": 1
+     },
+     "indices": 2,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "reflector"
+  }
+ ],
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ]
+}

@@ -93,9 +93,9 @@ rooms:
     ceiling: 1408
     theme: theme:rubble
     platforms:
-      - {id: platform:top1, rise: 768, surface: {texture: gtrlwal1, size: [128, 256], scale: 2}, outline: [[-112, -2000], [16, -2000], [16, -1776], [-112, -1776]], top_surface: {texture: gcav1flr, size: [256, 256]}, notes: "The flight's top step (768): its plate gives the voice's line before the gong."}
+      - {id: platform:top1, rise: 768, surface: {texture: gtrlwal1, size: [128, 256], scale: 2}, outline: [[-112, -2016], [16, -2016], [16, -1792], [-112, -1792]], top_surface: {texture: gcav1flr, size: [256, 256]}, notes: "The flight's top step (768): its plate gives the voice's line before the gong."}
     flights:
-      - {from: [-832, -1888], to: [-112, -1888], width: 224, steps: 24, notes: 24 steps of 32 up the outer wall to the top step.}
+      - {from: [-832, -1904], to: [-112, -1904], width: 224, steps: 24, notes: 24 steps of 32 up the outer wall to the top step.}
     ambient: 12
     notes: "A stairwell open from L1's floor to L2's ceiling: the flight up the outer wall, the top step, and beside it the gap where the landing belongs: the slab, a dais 128 high until the L1 gong raises it 640."
   - id: room:l1_west
@@ -181,9 +181,9 @@ rooms:
     ceiling: 2176
     theme: theme:rubble
     platforms:
-      - {id: platform:top2, rise: 768, surface: {texture: gtrlwal1, size: [128, 256], scale: 2}, outline: [[-16, 1776], [112, 1776], [112, 2000], [-16, 2000]], top_surface: {texture: gcav1flr, size: [256, 256]}, notes: "The flight's top step (768): its plate gives the voice's line before the gong."}
+      - {id: platform:top2, rise: 768, surface: {texture: gtrlwal1, size: [128, 256], scale: 2}, outline: [[-16, 1792], [112, 1792], [112, 2016], [-16, 2016]], top_surface: {texture: gcav1flr, size: [256, 256]}, notes: "The flight's top step (768): its plate gives the voice's line before the gong."}
     flights:
-      - {from: [832, 1888], to: [112, 1888], width: 224, steps: 24, notes: 24 steps of 32 up the outer wall to the top step.}
+      - {from: [832, 1904], to: [112, 1904], width: 224, steps: 24, notes: 24 steps of 32 up the outer wall to the top step.}
     ambient: 12
     notes: "The same stairwell on the north side, its slab sunk until the L2 gong."
   - id: room:l2_west
@@ -282,9 +282,9 @@ rooms:
     ceiling: 2944
     theme: theme:rubble
     platforms:
-      - {id: platform:top3, rise: 768, surface: {texture: gtrlwal1, size: [128, 256], scale: 2}, outline: [[-112, -2000], [16, -2000], [16, -1776], [-112, -1776]], top_surface: {texture: gcav1flr, size: [256, 256]}, notes: "The flight's top step (768): its plate gives the voice's line before the gong."}
+      - {id: platform:top3, rise: 768, surface: {texture: gtrlwal1, size: [128, 256], scale: 2}, outline: [[-112, -2016], [16, -2016], [16, -1792], [-112, -1792]], top_surface: {texture: gcav1flr, size: [256, 256]}, notes: "The flight's top step (768): its plate gives the voice's line before the gong."}
     flights:
-      - {from: [-832, -1888], to: [-112, -1888], width: 224, steps: 24, notes: 24 steps of 32 up the outer wall to the top step.}
+      - {from: [-832, -1904], to: [-112, -1904], width: 224, steps: 24, notes: 24 steps of 32 up the outer wall to the top step.}
     ambient: 12
     notes: "The last stairwell: the ground in two stages (a riser raised 320 by the first gong, the slab raised to the top by the second)."
   - id: room:l3_west

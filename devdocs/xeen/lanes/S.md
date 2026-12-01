@@ -973,3 +973,72 @@ Meshy lane total: 330 (session 7: armadillo 10 more (20 in all), guard 15, octop
   `level_generation/decorations/xeen_mermaid_claude/` (dec94's recipe, MPFB2 CC0, Blender 5.2 via `blender52.sh`: MPFB
   is installed for 5.2 only); LOD 4,695 / 2,210 / 721 / 396; installed. D4's `gen.py` uses it (turn -173); D4 waits for
   its follow-up rebuild. New `tools/xeen/deco_figures.py` (+ yml), 0 on the world. 0 Meshy (total 330).
+
+## Log: 2026-11-30, agent `xeen-fb8-engine` (D-214: the Reflectors' lights, acting for this lane)
+
+- Rows 4071-4074 `xeen_reflector_fire`, `_air`, `_earth`, `_water` in `worlds/xeen/models/decoration_data.txt`: hint
+  "Reflector", radius 0, height 0, LightRadius 320 (the engine doubles an outdoor decoration's light), colours 255,120,40
+  / 180,130,255 / 150,230,70 / 80,180,255. No model and no binding: sprite stubs 27071-27074 in
+  `rendering/sprite_frame_data_world_decorations.yml` with texture `null` (as the engine's `outlight1`), so nothing is
+  drawn and only the light shows; a hidden one gives none. The outdoor maps place one per Reflector, hidden until
+  `m37.<element>`. Next free row 4075, sprite 27075.
+
+## Log: 2026-12-01, the model remake run (MODEL_REMAKE_PLAN.md §8)
+
+- Eight agents started on [MODEL_REMAKE_PLAN.md](../MODEL_REMAKE_PLAN.md) at the user's request:
+  - `xr-rebind-a`: R1–R6.
+  - `xr-rebind-b`: R7–R10, T1, T2.
+  - `xn-archer`, `xn-orc`, `xn-annihilator`, `xn-demonhead`, `xn-giant`, `xn-ninja`: N1–N6.
+  - N7 is queued for the first free agent.
+- Their brief is `level_generation/creatures/xeen_model_audit_20261130/REMAKE_BRIEF.md`.
+- Locks for this run:
+  - `output/xeen_locks/bindings.lock` around every edit of `actors.yml` and `source/monsters.yml`.
+  - `output/xeen_model_remake/heavyslot.sh`: three heavy-job slots.
+- The results go into the plan's §8 progress table and into this log as each agent reports.
+- 2026-12-01 `xr-rebind-a` done: R1–R6 (README `level_generation/creatures/xeen_tiers_claude/remake_a/README.md`).
+  - 342 descriptors on 89 models, 0 refused.
+  - `add_region.py`: fixed the LOD0 mask resize that dropped `exclude_channels`; new `include_channels` option.
+  - `floor_audit.py` now reads the world's descriptor table, so Xeen `scale_reference` rows no longer crash it.
+  - `xeen_m476` `xtrl_a` (the old Ice Troll skin) is unused.
+- 2026-12-01 `xr-rebind-b` done: R7–R10, T1 and T2 (README `xeen_tiers_claude/remake_b/README.md`).
+  - The Mad Dwarf's cloak is not done: it needs a cape attachment.
+  - `capture_monsters.py` now skips overlay scenes that have no `initial_state`.
+  - `compare_sheets.py` now looks up the picture each monster draws (`xeen_monster_images.json`) instead of its index.
+- 2026-12-01 `xn-demonhead` done: N4 `xeen_demonhead.glb`, used by Demon A and B (README `level_generation/creatures/xeen_demonhead_claude/README.md`).
+  - 15 Meshy credits.
+  - Rows A and B now fly.
+- 2026-12-01 `xn-annihilator` done: N3 `xeen_annihilator.glb`, used by Robot B (README `level_generation/creatures/xeen_annihilator_claude/README.md`).
+  - 15 Meshy credits.
+  - Row 11611 now has `fly: N`.
+- 2026-12-01 `xn-hornet` done: N7 `xeen_hornet.glb`, used by Hornet A–C (README `level_generation/creatures/xeen_hornet_claude/README.md`).
+  - 15 Meshy credits.
+  - `xeen_m556` (the MM8 wasp warrior) is no longer used by any binding.
+- 2026-12-01 `xr-rebind-c` done: R11, T3, T4 and the Mad Dwarf cloak; R12 checked and kept (README `xeen_tiers_claude/remake_c/README.md`).
+  - `add_region.py` has a new `material_prefixes` option, and a fourth region now comes from an opaque alpha channel.
+- 2026-12-01 `xn-ninja` done: N6, used by Ninjas A–D and the Clan Master (README `level_generation/creatures/xeen_ninja_claude/README.md`).
+  - 20 Meshy credits.
+  - Shared tools changed: `retarget_mixamo.py` gained a mirror option; `g6_contacts.py` and `elbow_clear.py` gained a ray-parity confirmation.
+  - `xeen_mnk1` is no longer used by any binding.
+- 2026-12-01 `xn-archer` done: N1 `xeen_archer.glb` for Evil rangers A–C (README `level_generation/creatures/xeen_archer_claude/README.md`). 30 Meshy credits. Barbarian Archer D/E stay on `xeen_arc1`.
+- 2026-12-01 `xn-orc` done: N2 `xeen_orc.glb` for the orcs, the warband, the Drum-Master and Shaalth (README `level_generation/creatures/xeen_orc_claude/README.md`).
+  - 25 Meshy credits.
+  - `xeen_m246` and `xeen_gob2`'s `xgob_e` skin are no longer used by any binding.
+- 2026-12-01 `xn-giant` done: N5 `xeen_giant.glb` for Giant B/C/E/F (README `level_generation/creatures/xeen_giant_claude/README.md`).
+  - 20 Meshy credits.
+  - Ogres not moved (`review/ogre_option.png`).
+- Run total: 145 Meshy credits.
+- 2026-12-01 `xr-rebind-d` done: D-243's zero-credit work (README `xeen_tiers_claude/remake_d/README.md`).
+  - Row heights for placed actors are held for each map's rebuild (`remake_d/bindings/held/`).
+  - A2 and A5 take the Water Dragon split at X2's next rebuild (README §4).
+  - Retired sources are in `assets_legacy/xeen_models_retired_20261201/`.
+- 2026-12-01 `xn-rider` done: Ghost Rider on `xeen_kni_ghost` (README `level_generation/creatures/xeen_rider_claude/README.md`).
+  - The mounted knight failed the DD-03 corridor gate, so this is D-243's fallback.
+  - 0 Meshy credits.
+- 2026-12-01 `xn-annihilator` wall fix: a narrow pose at rest, at scale 125. The wide pose can return with radius ~106 at the next FD-01, DD-17 and DD-22 rebuilds.
+- 2026-12-01 `xr-rebind-c` polish: baked cloth cloak on `xeen_dwa1_cloaked.glb` and cape on `xeen_ske_a.glb` (README `remake_c/README.md`).
+- 2026-12-01 `xn-archer` polish: cape attachments on B and C, the bowstring kept in every LOD, a shorter post-release hold (README `xeen_archer_claude/README.md`).
+- 2026-12-01 `xn-beholderbat` done: N8 `xeen_beholderbat.glb` for Night Bat C, hand-built with 0 Meshy credits (README `level_generation/creatures/xeen_beholderbat_claude/README.md`).
+- 2026-12-01 `xn-ogre` done: N10 `xeen_ogre.glb` for Clouds Ogre A–C and the Chieftain (README `level_generation/creatures/xeen_ogre_claude/README.md`). 20 Meshy credits.
+- 2026-12-01 `xn-jester` done: N11 `xeen_jester.glb` for the Mad Fool (opaque) and the Polter-Fool (see-through) (README `level_generation/creatures/xeen_jester_claude/README.md`).
+  - 20 Meshy credits.
+- Round 2 total: 40 Meshy credits. Run total: 185.

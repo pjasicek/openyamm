@@ -1809,6 +1809,21 @@ steps:
       if qbit(111743) then error("the reflector set its bit before M36") end'
 - advance_runtime:
     seconds: 0.3
+- note: 'D-214: after M36''s start the Water Reflector''s click sets m37.water and shows its glow'
+- lua_event:
+    source: SetQBit(QBit(111720))
+- play_lua:
+    source: click(79); wait(0.5)
+- advance_runtime:
+    seconds: 0.3
+    present_dialogs: true
+- play_lua:
+    source: 'close(); wait(0.3)
+
+      if not qbit(111743) then error("the reflector did not set its bit") end'
+- assert:
+    sprite_shown:
+    - 30000
 - walk_to:
     x: -23552
     y: 9216

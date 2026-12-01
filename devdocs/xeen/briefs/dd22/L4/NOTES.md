@@ -220,3 +220,12 @@ Rebuilt on oymap merge point 42 (2026-11-22 ~02:27): the generator reproduced th
 the installed map (its three chests are already the 7gt002 kind; the fitted tops stand on the floor), nothing to
 install; audit 0/0, check_exits 0, check_drops 0. Chest pictures: output/studio_cal/a8_s29/shots/dd22_chests.jpg and
 dd22_couch.jpg (all on the floor or the couch's dais).
+
+## D-215 Ancient chests (2026-11-30, agent:xeen-fb8-dungeon)
+
+`dress.py` `LOCKER = {'kind': 'ch5'}` (was MM8's `gt002`): the three lockers (`chest:stores`, `chest:brig`,
+`chest:couch`) are MM6's Ancient chest, as every chest in a machine room of Xeen (D-215,
+`tools/xeen/check_chest_kinds.py`: 3 of 3 `ch5`, each room 100 % machine walls). Rebuilt with oymap 13:36:56 (regen,
+record), audit 0 errors, check_drops 0, monster fit 0, faces 0 open, playtests 4 of 4 from the stage, installed and
+baked 13:59, MAW reserve rerun (20 of 20), open sky, arrivals, ledge shots, exits as before. Picture:
+`output/xeen_fb/p10_dungeon/me/after/dd22/02-couch_ch5.png` (the orange chest on the bridge's red floor).

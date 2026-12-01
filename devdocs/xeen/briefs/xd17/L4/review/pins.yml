@@ -1,0 +1,99 @@
+format: 1
+counter: 17
+pins:
+  - id: pin:p1
+    text: the roofs look strange
+    source: game
+    world: xeen
+    map: xeen_xd17.blv
+    pose:
+      position: [-1015.36, 3381.324, 256]
+      yaw_radians: 4.114
+      pitch_degrees: 0.53
+      heading_yaw_units: 1341
+    picture: .oymap/pins/pictures/p1.png
+    author: user
+    created: 2026-11-27T22:44:07
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor2-blv
+    from: 20261127-224407-xeen_xd17.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor2-blv
+        text: "F91: each gable roof was one block with six top corners, which the studio folded into a valley between two peaked ends with pale stucco gables. Now a ridge block per house (xd17/gen.py roof(): the long sides are the slopes, laid as walls; the ends are the gables), in the towns' kit materials (shingle xvshgl, thatch xvthat, slate kept; gables boarded in xvbeam or the house's stone); the Earth temple's turf roof two low wedges. The roofs can no longer be seen from above either (D-218's riser, p4). Installed 2026-11-30 15:25."
+        created: 2026-11-30T15:26:33
+        revision: feb8942575eb8dd2b19acf77b7e07cfe
+        status: resolved
+        pictures: [.oymap/pins/pictures/p1-r1.png]
+  - id: pin:p2
+    text: the roofs look strange
+    source: game
+    world: xeen
+    map: xeen_xd17.blv
+    pose:
+      position: [-723.216, 3238.65, 256]
+      yaw_radians: 5.411
+      pitch_degrees: 2.232
+      heading_yaw_units: 1764
+    picture: .oymap/pins/pictures/p2.png
+    author: user
+    created: 2026-11-27T22:44:12
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor2-blv
+    from: 20261127-224412-xeen_xd17.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor2-blv
+        text: "F91: each gable roof was one block with six top corners, which the studio folded into a valley between two peaked ends with pale stucco gables. Now a ridge block per house (xd17/gen.py roof(): the long sides are the slopes, laid as walls; the ends are the gables), in the towns' kit materials (shingle xvshgl, thatch xvthat, slate kept; gables boarded in xvbeam or the house's stone); the Earth temple's turf roof two low wedges. The roofs can no longer be seen from above either (D-218's riser, p4). Installed 2026-11-30 15:25."
+        created: 2026-11-30T15:26:33
+        revision: feb8942575eb8dd2b19acf77b7e07cfe
+        status: resolved
+        pictures: [.oymap/pins/pictures/p2-r1.png]
+  - id: pin:p3
+    text: there is weed in the well
+    source: game
+    world: xeen
+    map: xeen_xd17.blv
+    pose:
+      position: [178.105, 246.432, 0]
+      yaw_radians: 4.08
+      pitch_degrees: -17.415
+      heading_yaw_units: 1330
+    picture: .oymap/pins/pictures/p3.png
+    author: user
+    created: 2026-11-27T22:45:23
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor2-blv
+    from: 20261127-224523-xeen_xd17.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor2-blv
+        text: "F91: the 'weed' was the engine's meadow grass: the grass floor ran on under the well's basin, so tall tufts stood up through its water. The well now stands on a gravel round 480 across (the ground's road picture, 4 high, as the lanes' slabs), which keeps the grass a tuft's reach from the brim (xd17/gen.py WELL_ROUND). Installed 2026-11-30 15:25."
+        created: 2026-11-30T15:26:33
+        revision: feb8942575eb8dd2b19acf77b7e07cfe
+        status: resolved
+        pictures: [.oymap/pins/pictures/p3-r1.png, .oymap/pins/pictures/p3-r1-2.png]
+  - id: pin:p4
+    text: "maybe block, that you can't come up here"
+    source: game
+    world: xeen
+    map: xeen_xd17.blv
+    pose:
+      position: [5733.815, 6645.729, 3264.026]
+      yaw_radians: 4.971
+      pitch_degrees: -30.951
+      heading_yaw_units: 1620
+    picture: .oymap/pins/pictures/p4.png
+    author: user
+    created: 2026-11-27T22:48:27
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor2-blv
+    from: 20261127-224827-xeen_xd17.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor2-blv
+        text: "D-218: the cliffs (normal z about 0.6) were floor the party climbs to the crest. Now an upright rock riser stands along the foot ring, 640 to 830 high (max(640, a quarter of the crest), its top a broken line of ledges), the slope above unchanged; at the fall a 160 sill (over a jump), the bluffs' fronts kept; bare-rock aprons at its foot keep the grass stripes off it. tools/xeen/check_slopes.py reach.rim 0 on XD-17 (it found the two bluff-corner slivers and the strip before the fall's sill, both closed). This picture is taken from the old climb pose, which is no longer reachable. Installed 2026-11-30 15:25."
+        created: 2026-11-30T15:26:33
+        revision: feb8942575eb8dd2b19acf77b7e07cfe
+        status: resolved
+        pictures: [.oymap/pins/pictures/p4-r1.png, .oymap/pins/pictures/p4-r1-2.png, .oymap/pins/pictures/p4-r1-3.png]
+      - author: agent:xeen-fb8-outdoor2-blv
+        text: "Correction: the riser's stretches are 640 to 848 high."
+        created: 2026-11-30T15:26:42
+        revision: feb8942575eb8dd2b19acf77b7e07cfe

@@ -30,7 +30,7 @@ events:
     condition: {qbit: m38_water}
     locked_text: The dais is dark and still.
     effects:
-      - lua: "evt.MoveToMap(-27456, -17728, 768, 256, 0, 0, 0, 1, \"xeen_d7.blv\")"
+      - lua: "evt.MoveToMap(-27904, -18176, 768, 256, 0, 0, 0, 1, \"xeen_d7.blv\")"
     notes: "D-58 C5: the dais after the sleeper, to D7's entrance:p4_return (A3's m38.dais_water)."
   - id: evt:dais_disc
     preset: script
@@ -39,7 +39,7 @@ events:
     condition: {qbit: m38_water}
     locked_text: The dais is dark and still.
     effects:
-      - lua: "evt.MoveToMap(-27456, -17728, 768, 256, 0, 0, 0, 1, \"xeen_d7.blv\")"
+      - lua: "evt.MoveToMap(-27904, -18176, 768, 256, 0, 0, 0, 1, \"xeen_d7.blv\")"
     notes: evt:dais clicked on S's decoration over it.
   - id: evt:dais_hide
     preset: script
@@ -173,5 +173,5 @@ events:
     source: platform:way_up
     title: The waterspout
     effects:
-      - lua: "evt.MoveToMap(-27456, -17728, 768, 256, 0, 0, 0, 1, \"xeen_d7.blv\")"
+      - lua: "evt.MoveToMap(-27904, -18176, 768, 256, 0, 0, 0, 1, \"xeen_d7.blv\")"
     notes: "D-58 C5: the way up, always open, to D7's entrance:p4_return; A3's m38.way_up_water is its question."

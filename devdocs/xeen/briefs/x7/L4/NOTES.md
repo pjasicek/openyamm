@@ -10,6 +10,21 @@ output/studio_cal/x7/present/bake_profile.json`; the minimap with `output/studio
 Walk and hostility: `tools/gen_walk.py <L4> <build> <root>`, `tools/gen_hostility_x7.py`, then `walk.sh <scenario>
 <log> [root]`; tours `tour.sh <name> [root]` (`tools/gen_tour.py`, `TOUR_ONLY=a,b`).
 
+## 2026-11-30 (xeen-fb8-outdoor2): D-214 Reflector, D-220 ash, D-219 mouths
+
+Rebuilt and installed with its bake 15:42 (oymap 13:36:56; game 14:20:33): walk, hostility, `x7_edges`,
+`x7_orc_outpost_burn` pass; audit 0 errors, 0 warnings; door_check 0 (mouths at 8, 8, 0 over their floors).
+- **D-214 (X7 p9):** `thing:fire_reflector` is the kit's Reflector (`tools/xeen/kit_pieces.py reflector`, called from
+  `places.reflector_pieces()`): plinth, column and cap from `reflector_*.gltf` beside this L4 (written by the kit), the
+  column's panels `xcdfire` cold, `xcorefire` after m37.fire (111741); `thing:fire_reflector_glow`
+  (`xeen_reflector_fire`, hidden) and the bed's `sound:reflector_hum` (AmbientSound13) switched by the click and by
+  `evt:reflector_state` on load. The walk sets m36.started, clicks, and asserts the bit and the glow (also after its
+  reload). `tools/xeen/check_reflectors.py` 0.
+- **D-220 (X7 p8):** atmosphere `ash: 50` (was 40); the map row's `rain: false` is A2's (`source/map_rows.yml`).
+- **D-219:** XD-16's mouth 1,024 deep (at +0.5 x, front unchanged), XD-17's cleft 384 wide, XD-18's mouth 640 wide
+  (was 768); the nodes behind each front at the floor (`land.MOUTH_PADS`). They were
+  choked 256, 154 and 320 (`door_check.py` MOUTHS_LATER, removed).
+
 ## State
 
 - **F10 (2026-11-21, the user: "ultra empty, no mobs in radius" at (12816, -9160)).** The south slopes' middle and

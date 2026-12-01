@@ -1,5 +1,5 @@
 format: 1
-counter: 23
+counter: 29
 pins:
   - id: pin:p1
     text: z-fighting
@@ -167,3 +167,49 @@ pins:
         revision: 48a610752d0e3587888b3ef3168f2ab4
         status: resolved
         pictures: [.oymap/pins/pictures/p7-r1.png]
+  - id: pin:p8
+    text: when you leave Ellingers Tower you spawn inside the jail
+    source: game
+    world: xeen
+    map: xeen_d1.odm
+    pose:
+      position: [2560, 9216, 1153]
+      yaw_radians: 2.727
+      pitch_degrees: -12.539
+      heading_yaw_units: 889
+    picture: .oymap/pins/pictures/p8.png
+    author: user
+    created: 2026-11-27T13:53:33
+    status: resolved
+    claimed_by: agent:xeen-fb8-outdoor
+    from: 20261127-135333-xeen_d1.yml
+    replies:
+      - author: agent:xeen-fb8-outdoor
+        text: "Leaving Ellinger's Tower you now stand in the lane between the jail and the tower, before the tower's door: the jail had been moved over the old return point. A new check looks at every arrival of every outdoor map for this."
+        created: 2026-11-30T14:40:20
+        revision: a3d6c4e12e0070134b661e88f3bb8253
+        status: resolved
+        pictures: [.oymap/pins/pictures/p8-r1.png]
+  - id: pin:p9
+    text: ruby is missing
+    source: game
+    world: xeen
+    map: xeen_d1.odm
+    pose:
+      position: [-16243.411, 19701.307, 1601]
+      yaw_radians: 1.66
+      pitch_degrees: -4.588
+      heading_yaw_units: 541
+    picture: .oymap/pins/pictures/p9.png
+    author: user
+    created: 2026-11-27T20:28:32
+    status: resolved
+    claimed_by: agent:xeen-fb8-engine
+    from: 20261127-202832-xeen_d1.yml
+    replies:
+      - author: agent:xeen-fb8-engine
+        text: "Linus's trade gave a blue, unidentified 'Broadsword' (before: output/xeen_fb/p10_engine/ruby/shots_trade/02_after_quest.png): the engine un-identified every item an event gives. Fixed for every world: a quest's fixed gift arrives identified and is named in the status line (the picture: 'You found something (Ruby Broadsword)!'). Rocks, veins, gems, the house and the art were checked under MAW solo and are right; nothing else is missing at the pose. Game released 2026-11-30 14:20."
+        created: 2026-11-30T14:20:55
+        revision: c95193adefb447cd0b524f8c7a033302
+        status: resolved
+        pictures: [.oymap/pins/pictures/p9-r1.png]

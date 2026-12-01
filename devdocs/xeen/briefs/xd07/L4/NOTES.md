@@ -309,3 +309,12 @@ engine files; the same build audited with `--assets assets_dev` has 0 errors.
 ## D-104 dungeon campfires (2026-11-26, agent:xeen-fb5-dungeon2)
 
 `deco:hearth_fire`: the outdoor campfire's event (food 1-3 once, a small ring for a character with Perception), `once: true`, added by `level_generation/projects/xeen/common/campfires.py` (regen.py runs it after gen.py). Rebuilt, audit 0 errors, every playtest passing from the stage, installed and baked, MAW reserve rerun.
+
+## F95 over-lit room (2026-11-30, agent:xeen-fb8-dungeon2)
+
+The west tower's foot (one light of 1,000 in a room 1,024 square and 640 high) drew 35 % of its white ashlar (hcwall)
+at the bake's ceiling, plain yellow (`tools/xeen/check_bake_glare.py` `bake.blown`, pending since FD-02 p1), the west
+gallery 14 %. `gen.py` `radius_of`: the foot's light 800, the gallery's 720 (as `fd02/gen.py` sizes its rooms' lights);
+profile unchanged (mean 90). After: the foot 1 %, the gallery 6 %, the map 0.7 % blown (was 1.6 %). Rebuilt, audit 0
+errors / 7 warnings, 4 of 4 playtests from the stage, installed and baked, MAW reserve rerun. Captures
+`output/xeen_fb/p10_dungeon2/shots/xd07_e2_sheet.jpg` (before and after, the foot), `xd07_e1_sheet.jpg` (the gallery).

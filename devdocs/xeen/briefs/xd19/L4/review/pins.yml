@@ -1,5 +1,5 @@
 format: 1
-counter: 3
+counter: 9
 pins:
   - id: pin:p1
     text: Fire Elemental have no loot
@@ -24,3 +24,49 @@ pins:
         revision: c0dd451c30ce77ba99f8fcf5b646c6e2
         status: resolved
         pictures: [.oymap/pins/pictures/p1-r1.png]
+  - id: pin:p2
+    text: "why is the lighter standing there?"
+    source: game
+    world: xeen
+    map: xeen_xd19.blv
+    pose:
+      position: [3873.197, -1733.311, 1280]
+      yaw_radians: 3.149
+      pitch_degrees: -9.193
+      heading_yaw_units: 1026
+    picture: .oymap/pins/pictures/p2.png
+    author: user
+    created: 2026-11-28T14:12:35
+    status: resolved
+    claimed_by: agent:xeen-fb8-dungeon
+    from: 20261128-141235-xeen_xd19.yml
+    replies:
+      - author: agent:xeen-fb8-dungeon
+        text: "The brazier stood 96 inside the middle of the Demons' quarters' only door. It now stands by the wall, 288 north of the door's middle. The audit's door rule covers containers only; new check tools/xeen/check_doorway_clear.py (a blocking floor decoration that leaves under 128 on both sides of a doorway), in regressions.sh: this brazier was the only one on the 69 indoor maps. Rebuilt, installed and baked 2026-11-30 14:10."
+        created: 2026-11-30T14:13:40
+        revision: 58ab9f17590a0cc63710d662e6b66d36
+        status: resolved
+        pictures: [.oymap/pins/pictures/p2-r1.png, .oymap/pins/pictures/p2-r1-2.png]
+  - id: pin:p3
+    text: remove the weapon in the cutscene
+    source: game
+    world: xeen
+    map: xeen_xd19.blv
+    pose:
+      position: [-71.234, 3623.025, 1984]
+      yaw_radians: 1.214
+      pitch_degrees: -13.68
+      heading_yaw_units: 396
+    picture: .oymap/pins/pictures/p3.png
+    author: user
+    created: 2026-11-28T14:16:18
+    status: resolved
+    claimed_by: agent:xeen-fb8-engine
+    from: 20261128-141618-xeen_xd19.yml
+    replies:
+      - author: agent:xeen-fb8-engine
+        text: "Engine (every world): a cinematic that takes the view no longer draws the solo arms and what they hold; the same fix as DD-17 p4. Game released 2026-11-30 14:20. Before: output/xeen_fb/p10_engine/shots/xd19_p3_before/01-cinematic.png."
+        created: 2026-11-30T14:20:55
+        revision: 58ab9f17590a0cc63710d662e6b66d36
+        status: resolved
+        pictures: [.oymap/pins/pictures/p3-r1.png]

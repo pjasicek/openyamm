@@ -1147,3 +1147,17 @@ standing in the gateway (sliding movers ignore bodies; studio request), and the 
 The three bunk niches' openings (`open:bunk_niche_1`-`3`, rooms.yml) 160 -> 192 high, the niches' full height: the Clan
 Guard (h 181) presses into a 160-high frame when it chases the party into the bunk cut (F75). `check_monster_fit.py`
 3 stuck -> 0. Audit 0 errors, `check_drops` 0, playtests 3 of 3 from the stage, installed and baked.
+
+## Mover lines follow their way (2026-11-30, agent:xeen-fb8-dungeon2)
+
+Rule `lift.toggle_text` (`tools/xeen/check_wiring_rules.py`, from DD-17's lift): an event that toggles a mover says
+one way on every use. Five here: the hoist cage's click ("rides up" also when it sent the cage down) and the rim
+riders' lever ("sinks down" also when it called the cage up), the trestle car's click, its station riders' lever and
+its Turntable riders' lever, the east cart's click and its Turntable riders' lever. Edited in this L4 (the source; by
+`output/xeen_fb/p10_dungeon2/tools/lift_lines.py`, then `oymap fmt`): map variables `hoist_up`, `trestle_out`,
+`east_cart_out` kept by every event that moves their mover (the neutral lines, "The hoist cable sings.", "The car
+rumbles along the trestle.", stay and only flip the variable); the events above say their mover's two existing lines
+by the way it goes (hoist: "rides up the shaft ..." / "sinks down the shaft."; trestle: "rolls out over the chasm." /
+"rolls back up the trestle."; east cart: "splashes off down the drowned line." / "rumbles along the east line.").
+No new string. Rebuilt, audit 0 errors / 9 warnings, 3 of 3 playtests from the stage, installed and baked, MAW reserve
+rerun.

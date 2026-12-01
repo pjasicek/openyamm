@@ -337,3 +337,15 @@ per face, and the leaves' and the target's ends are laid at their size.
   into the walls would put its top in the walls' top plane (or open a slit under the frieze), so it stays.
 - Audit 0 errors (the 5 warnings are the installed map's: path markers, the Eye's question); 8 of 8 playtests;
   installed (no bake profile). Captures `output/xeen_fb/p7_fb7_dungeon/b/x9/before|after/`.
+
+## D-217 (2026-11-30, agent xeen-fb8-outdoor2-blv)
+
+Installed 15:37 (no bake; MAW reserve rewritten, 51 of 51). Built with `regen.py --build x9` (`playtest_flyers.yml`:
+44 flyers, 17 groups). Audit 0 errors (warnings as before: three sunk path markers, the Eye's two answers); playtests
+8 of 8; `check_open_air.py` 0 (44 `flyer.unleashed` and one `flyer.high` before); `check_slopes.py` 0;
+`regen.py --check x9` identical.
+- Every placed flyer leashed 1,536 (`gen_objects.py`, `pieces.leash_flyers`).
+- `pop:aviary_griffins_b` (`design.py`) off (-256, 1152), was (-256, 1536): one griffin stood on `aviary_spur_4`'s
+  side, 1,312 over the aviary floor.
+- `playtest_flyers.yml` waits on RQ-1: run to the end with softened end-of-group asserts, 3,520 samples of 44 flyers,
+  19 outside the band, all one Griffin of group 27 (252 under its post's floor; 1,575 from its post).

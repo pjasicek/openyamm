@@ -1,5 +1,5 @@
 format: 0
-variables: [visit, sump_open, sump_find, bolt_fire, bolt_air, bolt_water, bolt_earth, statue1_heard, statue2_heard, statue3_heard, in_visit]
+variables: [visit, sump_open, sump_find, bolt_fire, bolt_air, bolt_water, bolt_earth, statue1_heard, statue2_heard, statue3_heard, in_visit, lift_up]
 events:
   - id: evt:after_sheltem
     preset: script
@@ -563,11 +563,18 @@ events:
     condition: {qbit: m33_gate_open}
     toggles: [lift:core]
     effects:
-      - text: The lift sinks to the dial floor.
-      - lua: "evt.PlaySoundName(\"xeen_lift\", 1600, 0, 900)"
+      - lua: |-
+          if IsAtLeast(MapVar(lift_up), 1) then
+              SetValue(MapVar(lift_up), 0)
+              evt.StatusText("The lift sinks to the dial floor.")
+          else
+              SetValue(MapVar(lift_up), 1)
+              evt.StatusText("The lift rises toward the deck.")
+          end
+          evt.PlaySoundName("xeen_lift", 1600, 0, 900)
     else_effects:
       - text: "Access to the upper floor is denied!"
-    notes: "The lift runs only once gate_open 111661 is set; before, from either end: 'Access to the upper floor is denied!' (aaze0050:0)."
+    notes: "The lift runs only once gate_open 111661 is set; before, from either end: 'Access to the upper floor is denied!' (aaze0050:0). Its line by the way it goes (lift_up)."
   - id: evt:lift_low
     preset: switch
     source: switch:lift_low
@@ -575,11 +582,18 @@ events:
     condition: {qbit: m33_gate_open}
     toggles: [lift:core]
     effects:
-      - text: The lift rises toward the deck.
-      - lua: "evt.PlaySoundName(\"xeen_lift\", 1600, 0, 900)"
+      - lua: |-
+          if IsAtLeast(MapVar(lift_up), 1) then
+              SetValue(MapVar(lift_up), 0)
+              evt.StatusText("The lift sinks to the dial floor.")
+          else
+              SetValue(MapVar(lift_up), 1)
+              evt.StatusText("The lift rises toward the deck.")
+          end
+          evt.PlaySoundName("xeen_lift", 1600, 0, 900)
     else_effects:
       - text: "Access to the upper floor is denied!"
-    notes: "The lift runs only once gate_open 111661 is set; before, from either end: 'Access to the upper floor is denied!' (aaze0050:0)."
+    notes: "The lift runs only once gate_open 111661 is set; before, from either end: 'Access to the upper floor is denied!' (aaze0050:0). Its line by the way it goes (lift_up)."
   - id: evt:maint_air
     preset: switch
     source: door:maint_air

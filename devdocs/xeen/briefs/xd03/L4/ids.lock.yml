@@ -137,6 +137,7 @@ cogs:
   switch:shaft_lever: 5
 map_vars:
   alarm_rung: 8
+  cage_up: 24
   gate_bar_a: 6
   gate_bar_b: 7
   history_read: 13

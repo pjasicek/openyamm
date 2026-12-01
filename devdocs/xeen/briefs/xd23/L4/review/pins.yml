@@ -1,5 +1,5 @@
 format: 1
-counter: 7
+counter: 16
 pins:
   - id: pin:p1
     text: i had problem to click on this
@@ -32,3 +32,57 @@ pins:
         revision: 251d0d4df7a7f9dc402c1b013cf09bd9
         status: resolved
         pictures: [.oymap/pins/pictures/p1-r3.png]
+  - id: pin:p2
+    text: "if you reset this dungeon, no monsters respawn"
+    source: game
+    world: xeen
+    map: xeen_xd23.blv
+    pose:
+      position: [1304.385, -5833.47, -1047.923]
+      yaw_radians: 2.867
+      pitch_degrees: -9.835
+      heading_yaw_units: 934
+    picture: .oymap/pins/pictures/p2.png
+    author: user
+    created: 2026-11-28T12:42:57
+    status: resolved
+    claimed_by: agent:xeen-fb8-engine
+    from: 20261128-124257-xeen_xd23.yml
+    replies:
+      - author: agent:xeen-fb8-engine
+        text: "Cause: the warren's own load event hides every troll once it is burnt (q-c15.lair_burnt, D-25 Q5), so MAW's reset refilled the map and the event hid everything again (the picture: Cleared 0 / 0, reproduced). MAW now offers no reset of a dungeon its story holds empty (the Troll Warren burnt, the Ninja Pagoda at peace; DEVIATIONS 209; tests/scenarios/xeen/xd23_no_reset_when_burnt.yml). Whether a reset should instead bring the trolls back is with the decider. Game released 2026-11-30 14:20."
+        created: 2026-11-30T14:20:55
+        revision: 251d0d4df7a7f9dc402c1b013cf09bd9
+        status: resolved
+        pictures: [.oymap/pins/pictures/p2-r1.png]
+      - author: agent:xeen-fb8-engine2
+        text: "D-223 kept the rule (no reset of a dungeon its story holds empty: the burn's own line says the trolls will not come back) and now says why: the entrance window and the Journal's Progress tab read 'No foe will come back here after what happened. This dungeon cannot be reset.' (no Reset action; picture). Game released 2026-11-30 16:01."
+        created: 2026-11-30T16:01:47
+        revision: 251d0d4df7a7f9dc402c1b013cf09bd9
+        pictures: [.oymap/pins/pictures/p2-r2.png]
+  - id: pin:p3
+    text: "the higher the dungen, the selfharm gets from eg Firball"
+    source: game
+    world: xeen
+    map: xeen_xd23.blv
+    pose:
+      position: [0, -256, 0]
+      yaw_radians: 4.841
+      pitch_degrees: -1.613
+      heading_yaw_units: 1578
+    picture: .oymap/pins/pictures/p3.png
+    author: user
+    created: 2026-11-28T12:52:50
+    status: resolved
+    claimed_by: agent:xeen-fb8-engine2
+    from: 20261128-125250-xeen_xd23.yml
+    replies:
+      - author: agent:xeen-fb8-engine
+        text: "Facts (nothing changed, the decider rules): the player is right. A party spell's own blast is recorded with the source id casterIndex + 1, which the combat controller resolves as the map's actor 1; MAW then sizes the damage as that monster's spell at its MAW level, so it grows with the map: Fireball at 300 from a level-154 solo Sekhem costs 4-6 hit points in XD-01, 18-27 in XD-23, 258-370 in FD-04 (96-124 on the standard rules everywhere). Detail and options: reviews/PLAYER_FEEDBACK_20261130.md, the engine agent's section; measurements output/xeen_fb/p10_engine/selfharm/."
+        created: 2026-11-30T14:20:56
+        revision: 251d0d4df7a7f9dc402c1b013cf09bd9
+      - author: agent:xeen-fb8-engine2
+        text: "Fixed (D-222), game released 2026-11-30 16:01. A party's own blast no longer takes the map's actor 1 as its source on any ruleset (no borrowed special attack, Pain Reflection or name; the log names the spell). Under MAW it is MAW's own friendly-fire rule: the caster's dice, one roll per skill point, x max(1 - distance/512, 0), mitigated at the caster's own level, with nothing of the map in it. Same cast as before (solo Sekhem 154, Fireball skill 30, the blast 283 from the party): HP lost 36-65 on XD-01, XD-23 and FD-04 alike (was 4-6, 18-27, 258-370); 476 away 8-10; past 512 nothing. Standard numbers unchanged. Test: tests/scenarios/xeen/own_blast_every_map_maw.yml in regressions.sh."
+        created: 2026-11-30T16:01:47
+        revision: 251d0d4df7a7f9dc402c1b013cf09bd9
+        status: resolved

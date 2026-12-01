@@ -162,7 +162,7 @@ chests:
     random_items: 2
     gold: 600
     items: [energy_disk, energy_disk, energy_disk]
-    notes: "The royal treasury beside the throne: the map's hoard (one level up) and the 3 Energy Disks of q-d1.throne's map_gives; it opens only after Gettlewaithe's death, never after a peace."
+    notes: "The royal treasury beside the throne: the map's hoard (one level up) and the 3 Energy Disks of q-d1.throne's map_gives; it opens after Gettlewaithe's death unless the Mayor's gift was paid."
 monsters:
   - id: monster:c00_gettlewaithe
     room: room:court

@@ -357,3 +357,17 @@ with its bake 15:35 (`--sources output/studio_cal/x4/present/srcroot`); minimap 
   errors in all, warnings unchanged), door, fit, faces, reach, props 0; playtest, daily, hostility and the extras
   x4_hull_edge, x4_burlock_gates, x4_castle_ramp pass; second regen identical. The sketch changed only by those
   `upper_walls` rows and `windows` values (`output/xeen_fb/p9_outdoor2/tools/sketch_only_windows.py`).
+
+## D-219: the Gargoyle Eyrie's throat level with its floor (agent xeen-fb8-outdoor2-mouths, 2026-11-30; run files output/xeen_fb/p10_outdoor2/odm/x4/)
+
+- `door_check.py mouths.choked`: the land rose 178 over the floor (1,824) inside `thing:xd26_eyrie`'s throat: the
+  peak's row behind the front (row 41: 2,240 x 3) stayed, the shell buried in it. places.py: `EYRIE_AT`,
+  `EYRIE_FLOOR` (1,824, the land the studio took before; the mouth now says `floor`) and `EYRIE_NODES`, which gen.py
+  adds to `heights.nodes`: the front row and the row behind it (y 42 and 41, x 45 to 47) at the floor; the studio
+  lifts (45, 41) and (47, 41) to 1,888 beside the shell. Measured after: 22. The mouth sits in a short groove in the
+  slope. `eyrie_bones_3`'s level pad would now cut 416 at (45, 42), so it is left out and the pile sinks 35 to its rim.
+  The walk's arrival before the mouth stands 52 lower (gen_walk).
+- Rebuilt (two builds identical), installed with its bake 16:14:10. Stage: audit 0 errors (8 warnings, none new),
+  door 0, fit, faces, reach, props 0 errors; playtest, daily, hostility and the extras x4_hull_edge,
+  x4_burlock_gates, x4_castle_ramp pass (6 of 6); second regen identical; stale_bakes 0. Captures:
+  `output/xeen_fb/p10_outdoor2/mouths/shots/x4_before.jpg`, `x4_stage.jpg`.

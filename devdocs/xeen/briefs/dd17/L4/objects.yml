@@ -848,6 +848,7 @@ chests:
   - id: chest:barracks
     room: room:barracks
     at: [-4704, -4736]
+    kind: ch5
     facing: e
     treasure_level: 5
     random_items: 2
@@ -856,6 +857,7 @@ chests:
   - id: chest:hoard
     room: room:vault
     at: [-4368, -2336]
+    kind: ch5
     facing: e
     treasure_level: 6
     random_items: 3
@@ -864,6 +866,7 @@ chests:
   - id: chest:post
     room: room:gazer_post
     at: [4864, 0]
+    kind: ch5
     facing: w
     treasure_level: 5
     random_items: 2
@@ -872,6 +875,7 @@ chests:
   - id: chest:robot_bay
     room: room:robot_bay
     at: [752, 3536]
+    kind: ch5
     facing: s
     treasure_level: 5
     random_items: 2
@@ -879,14 +883,17 @@ chests:
     notes: At the robot bay's back wall.
   - id: chest:screen
     room: room:gazer_watch
-    at: [-1456, 2960]
+    at: [-1296, 3584]
+    kind: ch5
+    facing: w
     treasure_level: 5
     random_items: 2
     gold: 3000
-    notes: Under the screens.
+    notes: "By the north wall, beside the screens' console."
   - id: chest:store
     room: room:store_ne
     at: [2752, -4944]
+    kind: ch5
     facing: n
     treasure_level: 5
     random_items: 2
@@ -895,6 +902,7 @@ chests:
   - id: chest:watch
     room: room:watch_se
     at: [4704, -4736]
+    kind: ch5
     treasure_level: 5
     random_items: 2
     gold: 2500

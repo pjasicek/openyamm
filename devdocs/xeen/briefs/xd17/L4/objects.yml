@@ -68,7 +68,7 @@ decorations:
   - id: deco:boulder_1
     room: room:valley
     decoration: 6rock02
-    at: [4864, -4096]
+    at: [4840, -4060]
     notes: A boulder fallen from the cliff.
   - id: deco:boulder_2
     room: room:valley

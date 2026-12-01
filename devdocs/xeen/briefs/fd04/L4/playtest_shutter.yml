@@ -1,0 +1,201 @@
+# The iron shutter's doorway (FD-04 p3, 2026-11-30; written by output/studio_cal/fd04/tools/gen_tests.py):
+# raised by the lever in turn-based mode, it passes a Fire Bolt, the party in its movement stage (the pin's
+# line and both jambs) and, in real time, a Doom Knight walking out to the party.
+id: xeen.fd04.l4.shutter
+title: 'Dragon Tower (FD-04 L4): the raised shutter''s doorway in turn-based mode'
+world: xeen
+mode: faithful
+steps:
+- new_game_flow:
+    start_map: xeen_fd04.blv
+    party:
+      gold: 0
+      food: 20
+      members:
+      - name: Brokk
+        class: Knight
+        level: 63
+        skills: []
+        equipment: {}
+      - name: Hild
+        class: Cleric
+        level: 63
+        skills: []
+        equipment: {}
+      - name: Ivar
+        class: Archer
+        level: 63
+        skills: []
+        equipment: {}
+      - name: Sefa
+        class: Sorcerer
+        level: 63
+        skills: []
+        equipment: {}
+- assert:
+    map: xeen_fd04.blv
+- setup_shortcut:
+    kind: immortal
+    value: true
+- play_lua:
+    source: wait(2); close()
+- console:
+    line: tp 0 9100 -2560
+- advance_runtime:
+    seconds: 1.0
+- play_lua:
+    source: close(); wait(0.3); close()
+- clear_hostiles:
+    radius: 6000
+- press_action:
+    action: combat
+- advance_runtime:
+    seconds: 0.5
+- assert:
+    turn_based:
+      active: true
+- play_lua:
+    source: 'click(58); wait(0.5); click(60); wait(0.5); click(62); wait(0.5); click(64); wait(0.5); click(68); wait(7); if
+      door_state(9) ~= ''open'' then error(''the shutter is not up: '' .. door_state(9)) end'
+- set_pose:
+    map: xeen_fd04.blv
+    x: 0
+    y: 9284
+    z: -2560
+    yaw: 1.5708
+    pitch: 0.0
+- spawn_actor:
+    monster_id: 11612
+    x: 0
+    y: 10432
+    z: -2560
+- console:
+    line: actor immobile last on
+- advance_runtime:
+    seconds: 0.5
+- cast_spell:
+    member_index: 3
+    spell_id: 2
+    skill: 10
+    mastery: 3
+    actor_index: 61
+- turn_based_turns:
+    count: 2
+    max_seconds: 40
+- assert:
+    actor_count:
+      monster_id: 11612
+      hurt: true
+      min: 1
+- movement_segment:
+    input: forward
+    seconds: 3.0
+    actor_collision: true
+    actor_ai: false
+    start:
+      map: xeen_fd04.blv
+      x: 128.3
+      y: 9284.4
+      z: -2560
+      yaw_degrees: 100.27
+      pitch: 0
+    expect_stop:
+      map: xeen_fd04.blv
+      x: 0
+      y: 10400
+      z: -2560
+      yaw_degrees: 100.27
+      pitch: 0
+    loose_tolerance: true
+    tolerance_xy: 40000
+    tolerance_z: 8000
+- &id001
+  assert:
+    party_position:
+      x: 0
+      y: 11200
+      radius: 1150
+      z_min: -2568
+      z_max: -2500
+- turn_based_turns:
+    count: 1
+    max_seconds: 40
+- movement_segment:
+    input: forward
+    seconds: 3.0
+    actor_collision: true
+    actor_ai: false
+    start:
+      map: xeen_fd04.blv
+      x: -150
+      y: 9500
+      z: -2560
+      yaw_degrees: 90
+      pitch: 0
+    expect_stop:
+      map: xeen_fd04.blv
+      x: -150
+      y: 10400
+      z: -2560
+      yaw_degrees: 90
+      pitch: 0
+    loose_tolerance: true
+    tolerance_xy: 40000
+    tolerance_z: 8000
+- *id001
+- turn_based_turns:
+    count: 1
+    max_seconds: 40
+- movement_segment:
+    input: forward
+    seconds: 3.0
+    actor_collision: true
+    actor_ai: false
+    start:
+      map: xeen_fd04.blv
+      x: 150
+      y: 9500
+      z: -2560
+      yaw_degrees: 90
+      pitch: 0
+    expect_stop:
+      map: xeen_fd04.blv
+      x: 150
+      y: 10400
+      z: -2560
+      yaw_degrees: 90
+      pitch: 0
+    loose_tolerance: true
+    tolerance_xy: 40000
+    tolerance_z: 8000
+- *id001
+- press_action:
+    action: combat
+- advance_runtime:
+    seconds: 0.5
+- assert:
+    turn_based:
+      active: false
+- set_pose:
+    map: xeen_fd04.blv
+    x: 0
+    y: 9284
+    z: -2560
+    yaw: 1.5708
+    pitch: 0.0
+- spawn_actor:
+    monster_id: 11152
+    x: 200
+    y: 10600
+    z: -2560
+- advance_runtime:
+    seconds: 25
+- assert:
+    actor_visible:
+      actor_index: 62
+      monster_id: 11152
+      near:
+        x: 0
+        y: 9284
+        max_distance: 500
+      report_state: true

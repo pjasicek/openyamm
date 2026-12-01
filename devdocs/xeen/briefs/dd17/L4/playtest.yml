@@ -666,12 +666,16 @@ steps:
     clear_hostiles: 3000
     close_dialogs: true
 - play_lua:
-    source: click(62); wait(4)
+    source: status(); click(62); wait(4)
 - advance_runtime:
     seconds: 2
 - play_lua:
     source: if not (door_state(1) == 'open') then error('the lift did not rise' .. ' / ' .. status() .. ' / doors ' .. door_state(1)
       .. ' ' .. door_state(21) .. ' / ' .. party()) end
+- play_lua:
+    source: if not (string.find(status(), 'The lift rises toward the deck.', 1, true)) then error("the low button's ride up
+      did not say it rises" .. ' / ' .. status() .. ' / doors ' .. door_state(1) .. ' ' .. door_state(21) .. ' / ' .. party())
+      end
 - assert:
     party_position:
       x: 2080
@@ -679,6 +683,26 @@ steps:
       radius: 160
       z_min: 1264
       z_max: 1296
+- walk_to:
+    x: 1408
+    y: 0
+    z: 1280
+    radius: 64
+    timeout_seconds: 40
+    clear_hostiles: 3000
+    close_dialogs: true
+- play_lua:
+    source: status(); click(62); wait(3)
+- play_lua:
+    source: if not (door_state(1) == 'closed' and string.find(status(), 'The lift sinks to the dial floor.', 1, true)) then
+      error('the low button called the lift down without saying it sinks' .. ' / ' .. status() .. ' / doors ' .. door_state(1)
+      .. ' ' .. door_state(21) .. ' / ' .. party()) end
+- play_lua:
+    source: status(); click(61); wait(3)
+- play_lua:
+    source: if not (door_state(1) == 'open' and string.find(status(), 'The lift rises toward the deck.', 1, true)) then error('the
+      high button called the lift up without saying it rises' .. ' / ' .. status() .. ' / doors ' .. door_state(1) .. ' '
+      .. door_state(21) .. ' / ' .. party()) end
 - walk_to:
     x: 1408
     y: 0

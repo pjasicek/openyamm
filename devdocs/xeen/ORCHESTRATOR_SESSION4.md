@@ -846,3 +846,119 @@ DD-19 p2.
   identity on installed maps is not required (only kept, invisible findings dropped); asked it to prune the 40 kept
   lines that match nothing anywhere (31 wait for rebuilds). Added test_check_faces.py to regressions.sh (exit 0).
 - Final end check: regressions.sh 93 PASS 0 FAIL after the D-213 oymap and the check_faces fix (output/xeen_fb/p8_final/regressions2.log). STATUS.md entry written. Follow-up round closed.
+
+## A player's sixth and last pin archive (2026-11-30)
+
+`pins_inbox_yamm_5.7z` (the user: "last pins for xeen"): 49 pins, all new (2026-11-27 13:25 to 11-28 20:19, all made
+on 3.5), on D1, D5, D6, D7 (15), X1, X7, P1, P3, XD-17, XD-19, XD-23, DD-04, DD-16, DD-17, DD-24, FD-01–FD-04; filed
+with `oymap pins import --project <map>/L4` one map at a time. Families F87–F96 in
+[reviews/PLAYER_FEEDBACK_20261130.md](reviews/PLAYER_FEEDBACK_20261130.md) (with the round's agent rules); originals,
+contact sheets, `pins.txt` and `ids.txt` in `output/xeen_fb/p10_20261130/`. Run by a new orchestrator session (the
+fourth orchestrator's session is gone; this one started from AGENT_GUIDE.md and this Log).
+- `build-xeen` binaries (game 11-27 10:49, oymap 11-27 11:45) are older than HEAD (3.6, Hesper's Map Studio commits,
+  the lamp bake e5d1cd00ce): the engine agent rebuilds both from HEAD first and writes
+  `output/xeen_fb/p10_engine/GAME_RELEASED` and `OYMAP_RELEASED`; no map is built before the second exists.
+- Decider brief [reviews/DECIDER_BRIEF_20261130.md](reviews/DECIDER_BRIEF_20261130.md): D-214 Reflectors, D-215
+  machine-map chests, D-216 D6 mirage, D-217 flyers over the void, D-218 Shangri-La's rim, D-219 mine mouths, D-220
+  X7 weather (one decider → `reviews/D214_D220_DECISION.md`).
+- Fix agents: `xeen-fb8-outdoor` (ODM maps and the open-air BLVs D7, P1, P3, XD-17; 29 pins), `xeen-fb8-dungeon`
+  (14 pins), `xeen-fb8-engine` (6 pins, the only C++ builder). Scratch `output/xeen_fb/p10_<agent>/`.
+- Engine agent released the HEAD binaries: oymap 13:36:56, game 13:45:41 (old ones kept as `.prev_p10`).
+- Decider D-214 to D-220 done (`reviews/D214_D220_DECISION.md`, rows in DECISIONS.md; no panel needed). D-214: one
+  Ancient column for all four Reflectors, dark off and lit on, no fountain (75 %, the least certain: the player asked
+  for fountains, Xeen has about 30 stat fountains). D-215: MM6's Ancient chest kind ch5 in machine rooms. D-216: the
+  "mirage" is Castle Alamar in the haze, its walls go to xahull. D-217: posts on reachable floors, flyers leashed
+  1,536 over the void. D-218: an upright riser blocks Shangri-La's rim, `reach.rim`. D-219: entered mouths at least
+  384 x 384, D6's adit unchoked. D-220: X7 ash without rain, D6 no rain, open-air BLVs no precipitation.
+  Relayed: outdoor (D-214 maps and kit, D-216, D-217, D-218, D-219, X7's rebuild, D6's locker), dungeon (D-215; adds
+  DD-22 and DD-15), engine/data (D-214 light rows 4071-4074 and text, marker `p10_engine/D214_ROWS_READY`; D-220 rows
+  and the gen_maps check). The outdoor list grows to X1, X5, X6, X7, D1, D2, D5, D6, D7, P1, P3, XD-17 and the
+  flyer rule on X8, X9, P2, P4, P5.
+- xeen-fb8-dungeon REQUEST relayed to the engine agent: FD-01 p1 is an engine fault (a mover's carry leaves the
+  party's sector ids stale; in turn-based mode nothing refreshes them, so after a lift ride only sky draws); spec
+  `output/xeen_fb/p10_dungeon/handoff/ENGINE_REQUEST_fd01_lift_turn_based.md`; 20 lifts on 7 Xeen maps; may also
+  explain DD-17 p2/p3 (being tested in turn-based mode).
+- xeen-fb8-dungeon on DD-24 p1: `check_monster_fit` skipped monsters friendly at load (fixed: counts them; only
+  DD-24 gains findings); the crack is D-47 Q26's deliberate refuge and Giants/Elder Giants are melee only, so the hall
+  is a free kill. Decider D-221 started (`reviews/DECIDER_BRIEF_20261130b.md`): rock throw for the giants (the
+  agent's recommendation), a crack the People can enter (a Giant still stalls on its slope: engine look), or decline.
+- Decider D-221 done (`reviews/D221_DECISION.md`, 80 %): Giant 11084 and Elder Giant 11085 get the Cyclops's rock
+  throw; the crack stays (a refuge from clubs, not rocks); `check_monster_fit.py` keeps the two mouths as refuges only
+  for bodies with a missile attack (`fit.refuge_melee` otherwise); playtest_crack step, D5 playtests, Q-D16 war
+  segments to rerun. Wild giants 11081/11082 unchanged (the user's call). Relayed: engine/data (rows, A2/A3), dungeon
+  (check, playtest, NOTES), outdoor (D5 playtests).
+- xeen-fb8-engine done: game release 2 14:20:33 (unit 3310/3310; release 1 kept as openyamm.prev_p10r2), oymap
+  13:36:56 unchanged. Fixed: F94 cinematic arms (every world), XD-23 p2 (MAW offers no reset of story-empty dungeons,
+  DEVIATIONS 209), D1 p9 (event gifts by id arrive identified; 60 % that this is the player's "ruby"), FD-01 lift sector
+  in turn-based mode. D-214 rows 4071-4074, D-220 rain rows and gen_maps check, D-221 rock rows in. regressions.sh 99
+  PASS 4 FAIL (map gates the map agents hold: DD-24 fit, X7 mouths, town_fit 2, X5/X7 staged.shade). Open: XD-23 p3
+  (MAW sizes the party's own blast by map actor 1's level: FD-04 258-370 HP vs 96-124 standard) → decider D-222;
+  XD-23 p2's choice → D-223; FD-04 p1 (D-57's lizard, hooks to wire) → D-224 (brief DECIDER_BRIEF_20261130c.md).
+  Relayed to dungeon: FD-04 hooks, retest DD-17 p2/p3, run fit with REFUGES. Orchestrator owes: l10n extract at
+  release (three new lines); `outdoor_actor_d2_mushrooms.yml` flaky once (473 vs 400).
+- Decider D-222 to D-224 done (`reviews/D222_D224_DECISION.md`, 85 % each). D-222: a party blast's source id was read
+  as map actor 1 on every ruleset (special attack, boss affixes, Pain Reflection, log name; MAW damage by its level):
+  the hit carries the source kind, a Party hit has no actor; MAW's own rule = caster's dice x max(1 - d/512, 0) at the
+  caster's level; standard numbers unchanged; DEVIATIONS 175. D-223: keep no reset of story-empty dungeons; MAW tells
+  the player why (entrance window line, Progress tab). D-224: FD-04 already wired (hover "Alister", status lines);
+  add a smoke puff and sound at his spot, rebuild FD-04. Relayed: engine (D-222, D-223, release 3), dungeon (D-224).
+- xeen-fb8-dungeon done: 12 of its pins resolved (with FD-04 p1), DD-17 p2/p3 and FD-04 p3 answered, not reproduced
+  (need a player save). Rebuilt/installed/baked FD-01, DD-22, DD-15, DD-04, DD-16, DD-17, XD-19, FD-03, FD-02, FD-04
+  (x3); XD-15 re-baked. New gates: check_doorway_clear, chest.sunk, check_chest_kinds (17 chests ch5), check_bake_glare,
+  check_slots, check_chest_refusals, two check_wiring_rules rules; check_monster_fit REFUGES (DD-24 0 stuck, 63 kept).
+  check_slots fails on P1 (outdoor's; relayed with the 14 pending on D7/P1/P4). Its DECIDEs taken as the cheaper
+  option (MM7 a2*/a3* in D-215's family, ch5 orange kept, DD-04 treasury after the king's death unless the gift was
+  paid, FD-02/XD-15 bake mean 80). Open: XD-07 and XD-11 over-lit rooms, DD-17's low lift button says "rises" both
+  ways, story segments through the rebuilt maps not rerun; A1 requests (oymap export of a staged BLV takes the
+  installed doors; audit door rules for every blocking floor decoration; flamb00 read as hung; optional DD-24 slope
+  stall) wait for the engine agent's release 3.
+- ~15:10 the user's Fable limit ran out: the outdoor agent (and its sub-agents -blv2, -slots) and the engine agent
+  were told to stop at a clean checkpoint and then ended on the limit. Both left hand-offs (outdoor: "State at the
+  stop" in its Results section; engine: `p10_engine/HANDOFF_release3.md`). No map half-installed; -blv2's background
+  holder of `xeen_xd17.lock` was released by touching its release file (XD-17 was only staged). Follow-ups on Opus:
+  xeen-fb8-engine2 (release 3 = D-222/D-223, then RQ-1 flyer height band and the Map Studio requests as release 4),
+  xeen-fb8-outdoor2 (XD-17, X8/X9, slot traps, D-214 Reflectors, D-220 X7, regressions lines). xeen-fb8-dungeon2
+  (Opus) runs on.
+- Outdoor agent's results before the stop: 24 of its 29 pins resolved; D1, D5, D6, DD-02 (baked), D7, P1-P4
+  installed; D7's ten unreachable monsters were posts with no floor under them (check_open_air.py); new gates
+  check_model_faces, check_arrivals_outdoor, check_slopes, staged.shade. Its DECIDE list (D7's blank boards, the
+  capstone's foot, arrival.edge 512, xahull reads paler on D6, staged.shade kept lines, arrival.off_name, P1/P3 feet)
+  waits for the round's close.
+- xeen-fb8-dungeon2 done: XD-07 and XD-11 over-lit rooms fixed and baked (glare gate 0); lift and mover text follows
+  the direction (DD-17, XD-02, XD-03; rule `lift.toggle_text`, 8 sites); main story 52/52 from a new game (segments
+  47-95 updated for D1's arrival, the Water Reflector's line, D7's returns); side quests through the maps 7/7;
+  promotions 21 (X5 pagoda door hits the name face) and 35 (DD-08 stairs) fail on 11-27 maps → xeen-fb8-promo
+  (Opus) started; an X5 fix goes to xeen-fb8-outdoor2 as a request.
+- xeen-fb8-promo done: promotions 41/41 normal and --reload (1,442 reloads); all failures were stale test steps
+  (21/25 X5 pagoda pose, 35/37 DD-08 walk without z_tolerance, 89 DD-21 culvert fight, 95 DD-19 lamps without the
+  question), no map built. Open for the close: DD-08's wall-stair heads 2 short of the drill-hall doorway (the path
+  map does not cross; players step over) and rerunning 21/25 after X5's rebuild.
+- xeen-fb8-engine2 done: release 3 16:01:38 (D-222 own blast, D-223 reset line; co-op ProtocolVersion 25, 98/98 both
+  ways; MM6-MM8 standard own-blast damage unchanged; XD-23 p3 resolved) and release 4 16:18:59 game + oymap (RQ-1
+  flyer height band and leash pull-back, shared AI, no MM6-MM9 actor leashed; seven Map Studio requests, studio
+  571/571). Unit 3314/3314; regressions 114 PASS 1 FAIL (D4 door_check mouths.choked, map gate). Relayed to outdoor2:
+  flyer playtests D7/P2/P4 into regressions, P1's post 4 under its floor, D4's mouth. Orchestrator owes: l10n extract
+  ("No foe will come back here after what happened. This dungeon cannot be reset.", "An explosion" and the round's
+  other lines); 2.1 GB of studio copies in p10_engine/studio/{odm,blv} to delete. Open for later (NEXT): leashed
+  ranged actor flips stand/pursue at its leash edge, RQ-2, RQ-4, RQ-5 (large), DD-24 slope stall,
+  maw_solo_multishot_carnage_no_flinch step 17 (fails on release 2 too, unowned).
+- xeen-fb8-outdoor2 done: regressions.sh 121 PASS, 0 FAIL on release 4. Installed and baked X7, X1, X6, X5, D4, X2,
+  P4, X4, P1, XD-17, X8, X9 (15:25-16:30): D-214 Reflectors (kit `reflector()`, gltf parts, xcd* panels,
+  check_reflectors), D-220 X7 ash, D-219 mouths (MOUTHS_LATER empty), XD-17 pins p1-p4, X8/X9 leashes, slot traps 0
+  open (5 kept), flyer judges D7/P1/P2/P4/X8/X9 pass. Its DECIDE: check_slots rules loosened (D7 parapet, P1 bridge
+  end and vent kept on probes), 14 walkable P1 scree tops 65-74 over lava unflagged, XD-17 riser as computed rock
+  blocks, X8 cloud lumps walkable, X2/X4 skull piles sunk 84/35 kept. Story sets were last run before these rebuilds:
+  xeen-fb8-final (Opus) runs main, promotions and side quests, normal and --reload.
+- xeen-fb8-final done: on release 4 and the final maps main story 52/52 normal and --reload (4,409 reloads),
+  promotions 41/41 both, side quests 71/71 normal; three test steps updated (q-d28 status line, segment 45 walk with
+  plan: false, segment 85's clear 6,000 against X5's Giant in --reload). Low-priority: DD-01's path-map route from
+  (-261, 500) to the hatch loops. Round closed: summary at the top of Results in PLAYER_FEEDBACK_20261130.md, STATUS.md
+  entry written. Nothing staged or committed.
+
+- 2026-12-01: the user sent the calls flagged for their look to three deciders (Opus, read-only): brief `reviews/DECIDER_BRIEF_20261201.md`, parts R (looks, D-225 to D-229), G (play, D-230 to D-233), K (gates, D-234 to D-240); outputs `D225_D229_DECISION.md`, `D230_D233_DECISION.md`, `D234_D240_DECISION.md`.
+- 2026-12-01: the three second-look deciders answered (D-225 to D-240, rows in DECISIONS.md). Changed: D-227 (Alamar xahulldk), D-228 (D7 boards lettered), D-235 (doorway.pinched warning), D-238 (RQ-4 in bake_outdoor.py, six re-bakes), D-239 (arrival offsets recorded), D-240 (feet are the rule, RQ-5 a survey). Kept: the other ten; D-230 measured on release 4 (52 runs). Nothing built; the lanes wait for the user.
+- 2026-12-01: the user: "then go ahead if deciders decided". Work brief `reviews/SECOND_LOOK_WORK_20261201.md`; agents (Opus) W1 xeen-sl-bake (D-238 RQ-4, D-227 D6, re-bakes D2 D5 X3 X5 X7, D-225 families), W2 xeen-sl-d7 (D-228 boards, D-234 parapet, D-229/D-240 notes), W3 xeen-sl-gates (D-235, D-239, D-226, D-236 wording).
+- 2026-12-01: W3 done (gates), W2 done (D7 rebuilt 08:34:20, boards lettered, parapet closed), W1 done (RQ-4 as a profile key on the 13 Xeen profiles; out02 bit-identical; D6 rebuilt with xahulldk, contrast 23.2 -> 31.9 at value 0.45, under 35, stopped per D-227; D2 D5 D6 X3 X5 X7 re-baked; 13 staged.shade lines gone). D-100 row amended (D-236). W1 DECIDE 1-2 (opt-in key; hidden cogs lose land shadow while standing: D2 forts, Alamar) sent to a decider (D-241); DECIDE 3 (31.9 < 35) accepted as D-227 wrote it. Final regressions wait for D-241.
+- 2026-12-01: D-241 answered (row in DECISIONS.md): opt-in kept for now; a second land-shade state per hide group (bake sidecar + runtime composition at hide), then Xeen re-bakes and the key retired. Agent W4 xeen-sl-shade (Opus) started on it with release 5 and the whole regressions.sh.
+- 2026-12-01: W4 done: release 5 (09:46:33, D-241 land-shade states, `<map>.landshade` sidecar, key retired), D1 D2 D3 D5 D6 X3 X4 X5 X6 X7 re-baked with states, regressions.sh 123 PASS 0 FAIL, MM6-MM8 terrain pixel-identical r4 vs r5; W4 DECIDE 1-5 (groups per statement run, cluster cap 4, threshold 0.01/8192/margin 1, renderer also picks states, Hesper wrapper installs states) taken as the cheaper-to-undo, accepted. xeen-sl-final (Opus) runs main (normal, --reload), promotions, side quests on release 5.
+- 2026-12-01 ~12:20: xeen-sl-final done on release 5: main 52/52 normal and --reload (4,409 reloads), promotions 41/41, side quests 71/71; no steps changed, no faults. Second look closed; STATUS.md top entry. Nothing staged or committed.

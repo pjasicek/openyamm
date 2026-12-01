@@ -255,3 +255,16 @@ them: the nave's pillars (were the gold strip gnectr2v, read as glowing tubes; n
 
 Xeen's Pet (487 high, radius 238) leashed 320 so it stops 64 clear of the 256-high openings round its hall instead of
 sinking into the nearest (640 from its post; `tools/xeen/check_monster_fit.py`: 3 stuck -> 0).
+
+## The player's pin p2: the quarters' brazier (2026-11-30, agent:xeen-fb8-dungeon)
+
+"why is the lighter standing there?" ([3873, -1733, 1280]): `quarters_brazier` (`flamb00`, a standing torch, collision
+radius 30) stood at the middle of the Demons' quarters' west wall, 96 inside, which is the middle of the room's only
+door (`upper_e_quarters`, 192 wide): 106 free to each jamb. `gen.py`: 64 off the wall, 288 north of the door's middle
+(162 clear of its jamb). The audit holds the door rule for containers only and needs two openings for a walking line,
+so a set piece in a dead-end room's door passed: new `tools/xeen/check_doorway_clear.py` (`doorway.blocked`: a
+blocking floor decoration in a doorway's span that leaves under 128 on both sides, to the jambs or to its room's
+walls), in `regressions.sh`; this brazier was the world's only one. D-215: no chest of Castle Xeen stands in a
+machine room (`check_chest_kinds.py`), none changed. Rebuilt with oymap 13:36:56 (regen, record), audit 0 errors,
+check_drops 0, monster fit 0, faces 0 open, playtests 4 of 4 from the stage, installed and baked, MAW reserve rerun.
+Pictures: before `output/xeen_fb/p10_dungeon/before/xd19/01-p2.png`, after `output/xeen_fb/p10_dungeon/me/after/xd19/`.

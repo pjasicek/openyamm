@@ -1959,15 +1959,45 @@ structures:
     kind: decoration
     at: [96.6, 57.9]
     decoration: 7rock08
-  - id: thing:air_reflector
-    kind: obelisk
+  - id: thing:air_reflector_plinth
+    kind: model
     at: [26.4, 26.4]
-    height: 384
-    sides: 8
+    same_event_as: thing:air_reflector
+    raise: -64
+    from: {glb: reflector_plinth.gltf, up: z}
+    textures: {hull: xahull}
+    notes: "D-214: the plinth, 320 square, 64 over the land (and 64 into it)."
+  - id: thing:air_reflector
+    kind: model
+    at: [26.4, 26.4]
+    raise: 64
+    from: {glb: reflector_column.gltf, up: z}
+    textures: {panel: xcdair}
     title: Air Reflector
+    condition: {lua: "XeenQuests.hook(\"m37.reflector_air\") or IsQBitSet(QBit(111740))"}
     effects:
-      - lua: "XeenQuests.hook(\"m37.reflector_air\")"
-    notes: "Original line: xeen/aaze0001:17 (\"Reflector. Activate?\"); M37 after M36 (A3)."
+      - set_texture:
+          of: thing:air_reflector
+          from: xcdair
+          to: xcoreair
+      - show: thing:air_reflector_glow
+      - lua: "evt.SetMapVar(\"AmbientSound14\", 1)"
+    notes: "D-214: the column, one whole air panel on each side (cold xcdair, on xcoreair). A click runs A3's hook (its line on the status line: before M36 its fail text, then once its experience, then its else text); with m37.air (111740) set the panels light, the glow shows and the hum plays. Original line: xeen/aaze0001:17 (\"Reflector. Activate?\"); M37 after M36 (A3)."
+  - id: thing:air_reflector_cap
+    kind: model
+    at: [26.4, 26.4]
+    same_event_as: thing:air_reflector
+    raise: 448
+    from: {glb: reflector_cap.gltf, up: z}
+    textures: {hull: xahull}
+    notes: "D-214: the cap, 224 square and 32 thick."
+  - id: thing:air_reflector_glow
+    kind: decoration
+    at: [26.4, 26.4]
+    raise: 256
+    decoration: xeen_reflector_air
+    hidden: true
+    notes: "D-214: the element's light (decoration row xeen_reflector_air: no picture, a light only), shown when the Reflector is on."
   - id: thing:swallowed_wagon
     kind: tent
     at: [93, 31.4]
@@ -2835,6 +2865,7 @@ sounds:
   - {id: sound:bed_desert_7, at: [27, 73.5], sound: xeen_amb_desert, radius: 15000, inner_radius: 6000, volume: 0.4, pan: false}
   - {id: sound:bed_desert_8, at: [55, 73.5], sound: xeen_amb_desert, radius: 15000, inner_radius: 6000, volume: 0.4, pan: false}
   - {id: sound:bed_desert_9, at: [83, 73.5], sound: xeen_amb_desert, radius: 15000, inner_radius: 6000, volume: 0.4, pan: false}
+  - {id: sound:reflector_hum, at: [26.4, 26.4], sound: humming, radius: 1536, inner_radius: 384, volume: 0.4, on: false}
   - {id: sound:sandfalls, at: [28.5, 84], sound: xeen_sandfall_loop, radius: 4500, inner_radius: 1800, volume: 0.6, loop: true}
 relations:
   - {of: [370, 379, 577], toward: party, relation: friendly}
@@ -2855,6 +2886,19 @@ events:
       - hide: thing:yard_gate_inner_n
       - hide: thing:yard_gate_inner_s
     notes: "D-8.1: once opened from the desert side the yard gate stays open (x6.warzone_gate, 116100)."
+  - id: evt:reflector_state
+    trigger: load
+    condition: {lua: IsQBitSet(QBit(111740))}
+    else_effects:
+      - lua: "evt.SetMapVar(\"AmbientSound14\", 2)"
+    effects:
+      - set_texture:
+          of: thing:air_reflector
+          from: xcdair
+          to: xcoreair
+      - show: thing:air_reflector_glow
+      - lua: "evt.SetMapVar(\"AmbientSound14\", 1)"
+    notes: "D-214: the Air Reflector Reflector's state on every load: on (m37.air) its lit panels, its glow and its hum; cold, the hum off."
   - id: evt:rim_fall
     trigger: timer
     every: 1

@@ -125,6 +125,14 @@ heights:
       rows:
         - [18, 11, 11, 18]
       notes: "D-95: the culvert's sunken approach, 224 under the land; its ramp rises south to row 56. D-170: the bank beside it at 576, under the revetments' tops (592)."
+    - at: [43, 31]
+      unit: 32
+      rows: [[37, 37, 37]]
+      notes: "D-219: the mine mouth's throat"
+    - at: [81, 30]
+      unit: 32
+      rows: [[43, 43, 43]]
+      notes: "D-219: the orc caves' throat"
 water:
   bodies:
     - id: water:delta
@@ -2219,14 +2227,14 @@ structures:
     title: Enter Red Dwarf Mines
     into: {map: xeen_xd02.blv, at: [14376, 3392, 0], facing: 1024, screen: {text: 5002}}
     hint: Red Dwarf Mines
-    mouth: {width: 448, height: 352, depth: 75, rim: 64}
+    mouth: {width: 448, height: 384, depth: 75, rim: 64}
     roughness: 0.6
     seed: 3
   - id: thing:shaft_head
     kind: hatch
     at: [62, 28]
     size: [1024, 1024]
-    height: 256
+    height: 448
     textures: {door: 7solid01, shell: cnb}
     floor: 1472
     title: The Clan King's shaft
@@ -2235,7 +2243,7 @@ structures:
     else_effects:
       - lua: "evt.SimpleMessage(\"An iron hatch over a shaft, barred from below. Dwarf-work: the Clan King's escape shaft. It can only be opened from the Deep Mine, under the Red Dwarf Mines north-west of here.\")"
     hint: The Clan King's shaft
-    mouth: {width: 384, height: 192, depth: 45}
+    mouth: {width: 384, height: 384, depth: 45}
     form: wedge
   - id: thing:witch_tower_door
     kind: doorway
@@ -2391,22 +2399,22 @@ structures:
     decoration: dec06
   - id: thing:way_in_dress_10
     kind: decoration
-    at: [42.5, 31.2]
+    at: [41.5, 31.2]
     raise: -21
     decoration: rock10
   - id: thing:way_in_dress_11
     kind: decoration
-    at: [45.5, 31]
-    raise: -26
+    at: [46.5, 30.7]
+    raise: -20
     decoration: rock12
   - id: thing:way_in_dress_12
     kind: decoration
-    at: [42.8, 30.3]
+    at: [41.4, 30.3]
     raise: -32
     decoration: 7rock04
   - id: thing:way_in_dress_13
     kind: decoration
-    at: [45.2, 30.2]
+    at: [46.6, 30.1]
     raise: -22
     decoration: rock26
   - id: thing:way_in_dress_14
@@ -2415,12 +2423,12 @@ structures:
     decoration: 7rock09
   - id: thing:way_in_dress_15
     kind: decoration
-    at: [41.8, 31.6]
+    at: [41.8, 31.75]
     raise: -28
     decoration: 7rock05
   - id: thing:way_in_dress_16
     kind: decoration
-    at: [46.3, 31.3]
+    at: [46.6, 31.4]
     raise: -27
     decoration: rock10
   - id: thing:way_in_dress_17
@@ -2475,22 +2483,21 @@ structures:
     decoration: corpse04
   - id: thing:way_in_dress_28
     kind: decoration
-    at: [80.4, 30.1]
-    raise: -47
+    at: [79.5, 30.1]
+    raise: -39
     decoration: 7rock08
   - id: thing:way_in_dress_29
     kind: decoration
-    at: [83.6, 30.2]
-    raise: -46
+    at: [84.5, 30.2]
+    raise: -41
     decoration: rock12
   - id: thing:way_in_dress_30
     kind: decoration
-    at: [82.2, 29]
-    raise: -27
+    at: [82.4, 28.5]
     decoration: 7rock04
   - id: thing:way_in_dress_31
     kind: decoration
-    at: [79.8, 30.9]
+    at: [79.4, 30.9]
     raise: -28
     decoration: rock26
   - id: thing:way_in_dress_32
@@ -2694,14 +2701,45 @@ structures:
       - {id: s, at: [256, 256], size: [512, 512], posts: 48, textures: {door: xvsdoor, gable: xvswall, post_left: xvswall, post_right: xvswall, ridge: xvridge, roof: xvshgl, trim: xvbeam, wall: xvswall, window: xvswall}, wall_height: 320, roof: hip, roof_pitch: 40, title: Shrine of Poison}
     door: none
     title: Shrine of Poison
-  - id: thing:water_reflector
-    kind: obelisk
+  - id: thing:water_reflector_plinth
+    kind: model
     at: [102, 96]
-    height: 384
-    sides: 8
+    same_event_as: thing:water_reflector
+    raise: -64
+    from: {glb: reflector_plinth.gltf, up: z}
+    textures: {hull: xahull}
+    notes: "D-214: the plinth, 320 square, 64 over the land (and 64 into it)."
+  - id: thing:water_reflector
+    kind: model
+    at: [102, 96]
+    raise: 64
+    from: {glb: reflector_column.gltf, up: z}
+    textures: {panel: xcdwater}
     title: Water Reflector
+    condition: {lua: "XeenQuests.hook(\"m37.reflector_water\") or IsQBitSet(QBit(111743))"}
     effects:
-      - lua: "XeenQuests.hook(\"m37.reflector_water\")"
+      - set_texture:
+          of: thing:water_reflector
+          from: xcdwater
+          to: xcorewater
+      - show: thing:water_reflector_glow
+      - lua: "evt.SetMapVar(\"AmbientSound21\", 1)"
+    notes: "D-214: the column, one whole water panel on each side (cold xcdwater, on xcorewater). A click runs A3's hook (its line on the status line: before M36 its fail text, then once its experience, then its else text); with m37.water (111743) set the panels light, the glow shows and the hum plays."
+  - id: thing:water_reflector_cap
+    kind: model
+    at: [102, 96]
+    same_event_as: thing:water_reflector
+    raise: 448
+    from: {glb: reflector_cap.gltf, up: z}
+    textures: {hull: xahull}
+    notes: "D-214: the cap, 224 square and 32 thick."
+  - id: thing:water_reflector_glow
+    kind: decoration
+    at: [102, 96]
+    raise: 256
+    decoration: xeen_reflector_water
+    hidden: true
+    notes: "D-214: the element's light (decoration row xeen_reflector_water: no picture, a light only), shown when the Reflector is on."
   - id: thing:orothin_1
     kind: decoration
     at: [65, 67]
@@ -3879,6 +3917,7 @@ sounds:
   - {id: sound:bed_night_6, at: [97, 49], sound: xeen_amb_night, radius: 15000, inner_radius: 6000, volume: 0.3, night_only: true, pan: false}
   - {id: sound:bed_night_7, at: [27, 73.5], sound: xeen_amb_night, radius: 15000, inner_radius: 6000, volume: 0.3, night_only: true, pan: false}
   - {id: sound:bed_night_8, at: [55, 73.5], sound: xeen_amb_night, radius: 15000, inner_radius: 6000, volume: 0.3, night_only: true, pan: false}
+  - {id: sound:reflector_hum, at: [102, 96], sound: humming, radius: 1536, inner_radius: 384, volume: 0.4, on: false}
 relations:
   - {of: [350, 354, 368, 371], toward: party, relation: friendly}
 events:
@@ -3905,6 +3944,19 @@ events:
       - lua: "XeenQuests.hook(\"m1.opening\")"
     once: true
     notes: "Hook m1.opening (A3, QUESTS M1; CHANGES X1-9): Crodo's dreams and Gunther's request; once."
+  - id: evt:reflector_state
+    trigger: load
+    condition: {lua: IsQBitSet(QBit(111743))}
+    else_effects:
+      - lua: "evt.SetMapVar(\"AmbientSound21\", 2)"
+    effects:
+      - set_texture:
+          of: thing:water_reflector
+          from: xcdwater
+          to: xcorewater
+      - show: thing:water_reflector_glow
+      - lua: "evt.SetMapVar(\"AmbientSound21\", 1)"
+    notes: "D-214: the Water Reflector Reflector's state on every load: on (m37.water) its lit panels, its glow and its hum; cold, the hum off."
   - id: evt:rim_fall
     trigger: timer
     every: 1
