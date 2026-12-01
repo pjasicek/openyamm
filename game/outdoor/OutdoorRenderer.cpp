@@ -1171,6 +1171,65 @@ bgfx::TextureHandle OutdoorRenderer::bakedSunDirectTexture(OutdoorGameView &view
     return handle;
 }
 
+void OutdoorRenderer::syncLandShadePages(OutdoorGameView &view)
+{
+    if (view.m_pOutdoorWorldRuntime != nullptr)
+    {
+        view.m_pOutdoorWorldRuntime->updateLandShade();
+    }
+
+    if (view.m_pOutdoorMapData == nullptr || !view.m_pOutdoorMapData->lightingData
+        || view.m_landShadeRevision == view.m_pOutdoorMapData->lightingData->landShadeRevision)
+    {
+        return;
+    }
+
+    const OutdoorLightingData &lighting = *view.m_pOutdoorMapData->lightingData;
+    view.m_landShadeRevision = lighting.landShadeRevision;
+    view.m_bakedProbeCache.clear();
+    view.m_modelProbeCache.clear();
+    view.m_pDecorationModelProbeSource = nullptr;
+    view.m_pEyeProbeData = nullptr;
+    view.m_terrainBushes.probeSource() = nullptr;
+    const uint32_t page = lighting.terrainPageIndex;
+    std::vector<uint32_t> sun;
+    std::vector<uint32_t> sky;
+    std::vector<uint32_t> direct;
+
+    if (page + 1 >= view.m_bmodelLightmapTextureHandles.size() || !lighting.composeLandShadePages(sun, sky, direct))
+    {
+        return;
+    }
+
+    const OutdoorLightmapAtlasPage &atlasPage = lighting.atlasPages[page];
+    const auto replace = [&](bgfx::TextureHandle &handle, const std::vector<uint32_t> &pixels)
+    {
+        if (bgfx::isValid(handle))
+        {
+            bgfx::destroy(handle);
+        }
+        handle = createBgraTexture2D(uint16_t(atlasPage.width), uint16_t(atlasPage.height),
+            reinterpret_cast<const uint8_t *>(pixels.data()), uint32_t(pixels.size() * sizeof(uint32_t)),
+            TextureFilterProfile::Lightmap, BGFX_SAMPLER_U_CLAMP | BGFX_SAMPLER_V_CLAMP);
+        if (!bgfx::isValid(handle))
+        {
+            throw std::runtime_error("Cannot allocate a land-shade terrain page");
+        }
+    };
+    replace(view.m_bmodelLightmapTextureHandles[page], sun);
+    replace(view.m_bmodelLightmapTextureHandles[page + 1], sky);
+
+    if (!direct.empty())
+    {
+        if (view.m_directSunTextureHandles.empty())
+        {
+            const bgfx::TextureHandle invalid = BGFX_INVALID_HANDLE;
+            view.m_directSunTextureHandles.resize(lighting.directSunPagesRle.size(), invalid);
+        }
+        replace(view.m_directSunTextureHandles.at(page / 2), direct);
+    }
+}
+
 void OutdoorRenderer::ensureSunShadowPrograms(OutdoorGameView &view)
 {
     if (!bgfx::isValid(view.m_outdoorTexturedFogShadowProgramHandle))
@@ -3864,6 +3923,8 @@ bool OutdoorRenderer::initializeWorldRenderResources(
             }
             view.m_bmodelLightmapTextureHandles.push_back(textureHandle);
         }
+        // The pages as baked: the land-shade states, if any, follow at the next frame (syncLandShadePages).
+        view.m_landShadeRevision = 0;
 
         constexpr uint32_t WhitePixel = 0xffffffff;
         view.m_bmodelWhiteLightmapTextureHandle = createBgraTexture2D(
@@ -4968,6 +5029,7 @@ void OutdoorRenderer::renderWorldPasses(OutdoorGameView &view, uint16_t viewWidt
     view.m_modelRenderer.setGlowView(glowView);
     view.m_worldFxRenderResources.setGlowView(glowView);
     view.m_skyCameraPosition = {cameraPosition.x, cameraPosition.y, cameraPosition.z};
+    syncLandShadePages(view);
     updateWeather(view, pAtmosphereState);
     updateEnhancedSky(view, pAtmosphereState);
     const uint16_t transparentView = view.m_pPostProcessing != nullptr

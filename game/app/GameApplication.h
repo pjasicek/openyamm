@@ -429,6 +429,8 @@ private:
     // nothing shown yet).
     FirstPersonViewModel m_dragonViewModel;
     std::optional<bool> m_dragonViewModelShown;
+    // The arms were left out of the last frame for a cinematic: they start afresh when it ends.
+    bool m_viewModelHeldBack = false;
     GameDataLoader m_gameDataLoader;
     GameDataRepository m_gameDataRepository;
     WorldManifest m_activeWorldManifest;

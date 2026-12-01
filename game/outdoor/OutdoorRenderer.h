@@ -162,6 +162,9 @@ private:
     static void bindBakedSunShadows(OutdoorGameView &view, uint32_t sunPageIndex);
     // The bake's direct-only sun page for a sun page index (decoded on first use); invalid for pre-v5 bakes.
     static bgfx::TextureHandle bakedSunDirectTexture(OutdoorGameView &view, uint32_t sunPageIndex);
+    // Re-creates the terrain's sun, sky and direct-sun pages from the bake's land-shade states (D-241) when their
+    // selection changed, and drops the probe samples cached from the swapped probes.
+    static void syncLandShadePages(OutdoorGameView &view);
     // Binds a sun/sky pair's lamp light (the bake's <map>.lamps) for a baked surface's draw at the shader's stage
     // for it: the pair's page while the surfaces show the bake's lamps (m_bakedLampsShown), else black.
     static void bindBakedLocalLight(OutdoorGameView &view, uint32_t sunPageIndex, uint8_t stage);

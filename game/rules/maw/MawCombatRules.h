@@ -66,6 +66,10 @@ public:
     bool weaponKindMultiplierApplies() const override;
     bool addsWeaponElementalDamage() const override;
     std::optional<int> worldSpellDamage(const CharacterSpellCast &cast) const override;
+    // MAW's friendly fire (Damage.lua:1607-1621, COMBAT_SPEC §7.4): a party spell that catches a party deals the
+    // caster's dice (mawCasterSpellDice; the table's own for a spell MAW does not roll), one roll per skill point of
+    // the cast, mitigated at the caster's base level. The "party-blast" stage rolls it where the blast lands.
+    std::optional<PartyBlastFacts> partyBlastFacts(const CharacterSpellCast &cast) const override;
     bool usesPartyHitEffects() const override;
     bool callerHalvesWeakMissile(CharacterAttackMode mode) const override;
     bool monsterShieldHalvesPartyMissile(uint32_t spellId) const override;
@@ -177,6 +181,9 @@ private:
         const SpecialItemEnchantTable *pSpecialTable,
         CombatDamageType type,
         int partyCount) const;
+    // A hit of `damage` on the member after their armour or resistances (calcMawDamage), measured against
+    // attackerLevel, with a dimension map's affixes on armour and resistance and legendaries 18 and 22.
+    int mitigatedDamage(const CharacterDamageHit &hit, double damage, double attackerLevel) const;
     // A Death Knight's or Assassin's damage spell: a share of a weapon blow.
     double classSpellDamage(
         const CharacterSpellCast &cast, const MawClassSpell &spell, const MawDraws &draws, bool &critical,

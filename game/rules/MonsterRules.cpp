@@ -279,6 +279,11 @@ std::optional<std::string> MonsterRules::mapResetOffer(const std::string &) cons
     return std::nullopt;
 }
 
+std::optional<std::string> MonsterRules::mapResetRefusal(const std::string &) const
+{
+    return std::nullopt;
+}
+
 void MonsterRules::resetMap(const std::string &) const
 {
 }

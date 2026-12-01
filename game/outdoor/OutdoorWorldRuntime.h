@@ -748,6 +748,7 @@ public:
     int mapId() const;
     const std::string &mapName() const override;
     const MonsterTable *monsterTable() const override;
+    const SpellTable *spellTable() const override;
     const MergedBolsterMonsterTable *mergedBolsterMonsterTable() const override;
     GameplayWorldPoint chooseBountyHuntSpawnPoint(uint32_t seed) const override;
     bool isIndoorMap() const override;
@@ -1183,6 +1184,10 @@ public:
     int turnBasedActorRecoveryTicks(size_t actorIndex) const override;
     void setActorAttackCooldownSeconds(size_t actorIndex, float seconds) override;
     void updateWorld(float deltaSeconds) override;
+    // The bake's land-shade states (D-241) of the hide groups whose faces are all hidden now, chosen again when
+    // the map's face flags change (OutdoorLightingData::selectLandShade);
+    // by the world's update and by the renderer, which draws while a tour or the console holds the world still.
+    void updateLandShade();
     void renderWorld(
         int width,
         int height,
@@ -1427,6 +1432,8 @@ public:
         uint8_t chainCount = 0;
         float chainShare = 0.0f;
         float chainRadius = 0.0f;
+        // A party spell's blast on a party (ProjectileState::partyBlast).
+        std::optional<PartyBlastFacts> partyBlast;
     };
 
     struct PartyProjectileRequest
@@ -1969,6 +1976,7 @@ private:
     std::vector<bool> m_hiddenDecorationEntities;
     // MonsterRelationAddOns::revision() last applied to the actors; UINT64_MAX after a load.
     uint64_t m_appliedRelationRevision = UINT64_MAX;
+    uint64_t m_landShadeSurfaceRevision = UINT64_MAX;
     // Each conditional faction's relation to the party when the rules were last applied (by its relation monster id):
     // a switch resets only the factions whose relation changed (A8: a struck Gettlewaithe stays hostile when another
     // faction's rule switches). Empty after a load, when every conditional faction takes its rule.

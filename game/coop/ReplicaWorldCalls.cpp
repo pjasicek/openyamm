@@ -143,6 +143,45 @@ bool saneDamage(int damage)
     return damage >= 0 && damage <= MaximumDamage;
 }
 
+void writeOptionalPartyBlast(Engine::ByteWriter &writer, const std::optional<PartyBlastFacts> &blast)
+{
+    const PartyBlastFacts facts = blast.value_or(PartyBlastFacts{});
+    writer.boolean(blast.has_value());
+    writer.i32(facts.diceMin);
+    writer.i32(facts.diceMax);
+    writer.i32(facts.add);
+    writer.u32(facts.rolls);
+    writer.i32(facts.casterBaseLevel);
+}
+
+// Facts no cast gives (dice out of order, more rolls than any skill has points, numbers past any damage) fail the
+// reader: the host rolls them for every party the blast reaches.
+std::optional<PartyBlastFacts> readOptionalPartyBlast(Engine::ByteReader &reader)
+{
+    constexpr uint32_t MaximumRolls = 1000;
+    const bool present = reader.boolean();
+    PartyBlastFacts facts;
+    facts.diceMin = reader.i32();
+    facts.diceMax = reader.i32();
+    facts.add = reader.i32();
+    facts.rolls = reader.u32();
+    facts.casterBaseLevel = reader.i32();
+
+    if (!present)
+    {
+        return std::nullopt;
+    }
+
+    if (!saneDamage(facts.diceMin) || !saneDamage(facts.diceMax) || facts.diceMin > facts.diceMax
+        || !saneDamage(facts.add) || facts.rolls > MaximumRolls || !saneDamage(facts.casterBaseLevel))
+    {
+        reader.fail();
+        return std::nullopt;
+    }
+
+    return facts;
+}
+
 // Whether the acting party stands near enough to the monster for a blow of its own.
 bool actorInBlowReach(const IGameplayWorldRuntime &worldRuntime, size_t actorIndex)
 {
@@ -279,6 +318,7 @@ std::vector<uint8_t> spellProjectile(const GameplayPartySpellProjectileRequest &
     writer.u8(request.chainCount);
     writer.f32(request.chainShare);
     writer.f32(request.chainRadius);
+    writeOptionalPartyBlast(writer, request.partyBlast);
     return writer.take();
 }
 
@@ -548,6 +588,7 @@ bool execute(IGameplayWorldRuntime &worldRuntime, std::span<const uint8_t> call)
             request.chainCount = reader.u8();
             request.chainShare = readFinite(reader);
             request.chainRadius = readFinite(reader);
+            request.partyBlast = readOptionalPartyBlast(reader);
 
             if (!reader.ok() || !saneDamage(request.damage) || !finitePoint(source) || !finitePoint(target)
                 || (request.targetActorIndex && *request.targetActorIndex >= actorCount))

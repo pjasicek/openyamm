@@ -21,21 +21,18 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-void forceEventGrantedItemIdentificationState(InventoryItem &item, const ItemTable &itemTable)
-{
-    const ItemDefinition *pItemDefinition = itemTable.get(item.objectDescriptionId);
-
-    if (pItemDefinition != nullptr && ItemRuntime::requiresIdentification(*pItemDefinition))
-    {
-        item.identified = false;
-    }
-}
-
+// An identified gift is named for what it is (a quest's reward); one still to identify by its kind.
 std::string eventGrantedItemStatusName(const InventoryItem &item, const ItemTable &itemTable)
 {
     const ItemDefinition *pItemDefinition = itemTable.get(item.objectDescriptionId);
 
-    return pItemDefinition != nullptr ? ItemRuntime::foundItemName(*pItemDefinition) : "item";
+    if (pItemDefinition == nullptr)
+    {
+        return "item";
+    }
+
+    return item.identified && !pItemDefinition->name.empty()
+        ? Engine::localize(pItemDefinition->name) : ItemRuntime::foundItemName(*pItemDefinition);
 }
 
 void notifyEventGrantedItemReceived(
@@ -263,8 +260,7 @@ void GameplayHeldItemController::applyGrantedEventItemsToHeldInventory(
             continue;
         }
 
-        forceEventGrantedItemIdentificationState(item, itemTable);
-
+        // Each keeps the state it was made with: a script's `identified` option, a rolled item's own.
         if (!receiveGrantedItem(item))
         {
             waitingItems.push_back(std::move(item));
@@ -281,7 +277,6 @@ void GameplayHeldItemController::applyGrantedEventItemsToHeldInventory(
         InventoryItem item = ItemGenerator::makeInventoryItem(itemId, itemTable, ItemGenerationMode::Generic);
         // A fixed item that an event gives comes identified, as in the originals (OY-182).
         item.identified = true;
-        forceEventGrantedItemIdentificationState(item, itemTable);
 
         if (!receiveGrantedItem(item))
         {

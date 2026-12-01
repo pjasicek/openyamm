@@ -26,6 +26,7 @@ from bake_geometry import (TERRAIN_CELL_TRIANGLES, face_basis, fnv, pack_lightma
                            rle_bgra, terrain_triangles_on_floors)
 from bake_assets import (bake_texture_paths, dependency_file, dependency_name, liquid_face_colours,
                          texture_logical_scale)
+import land_shade
 
 sys.path.insert(0, str(ROOT / 'util'))
 from map_export import parse_odm_file
@@ -162,6 +163,9 @@ def main():
         profile['decoration_shadows'] = args.decoration_shadows
     if not isinstance(profile.get('decoration_shadows', False), bool):
         raise ValueError('decoration_shadows must be a boolean')
+    if 'event_hidden_land_shadows' in profile:
+        raise ValueError('event_hidden_land_shadows is retired (D-241): the faces an event hides cast at load and '
+                         'their groups bake land-shade states; remove the key from the profile')
     world, map_name = profile['world'], profile['map']
     source = assets / 'worlds' / world / 'maps' / map_name
     native = parse_odm_file(source)['payload']
@@ -201,6 +205,16 @@ def main():
     if profile.get('decoration_shadows', False):
         recipe_data['decoration_helper_sha256'] = hashlib.sha256(
             Path(__file__).with_name('bake_decorations.py').read_bytes()).hexdigest()
+    # D-241, land-shade states: every face that stands at load casts in the base pages, as before RQ-4. The cogs one run
+    # of the map's script hides together (land_shade.hide_groups) bake the terrain page and the probes again without
+    # them; what changes goes into <map>.landshade, which the game lays over the base while their faces are hidden.
+    # The recipe records the groups (tools/xeen/check_faces.py reads them for staged.shade).
+    standing_cogs = {face['cog_number'] for model in native['bmodels'] for face in model['faces']
+                     if face['cog_number'] and not face['attributes'] & 0x2000}
+    hide_groups = [] if retained_path else land_shade.hide_groups(
+        land_shade.script_hide_runs(assets, world, map_name), standing_cogs)
+    if hide_groups:
+        recipe_data['land_shade_groups'] = [list(cogs) for cogs in hide_groups]
     if retained is not None:
         recipe_data = dict(installed_recipe)
         stage = 'sun_direct' if args.sun_direct_only else 'model_probe'
@@ -284,6 +298,7 @@ def main():
     records = []
     charts = []
     groups = {}
+    page_cogs = {}
     # A face that exactly repeats another (the same texture on the same corners, as Harmondale's two coincident bell
     # towers, OY-231) is charted once: both copies would shade each other black. The copy shares the chart.
     charted_faces = {}
@@ -320,7 +335,7 @@ def main():
             tex_uv = [((u+face['texture_delta_u'])/tw, 1-(v+face['texture_delta_v'])/th)
                       for u,v in zip(face['texture_us'],face['texture_vs'])]
             charts.append({'record': record, 'points': points, 'coords': coords, 'lo': lo, 'span': span,
-                           'size': (w, h), 'material_uvs': tex_uv, 'material': mat})
+                           'size': (w, h), 'material_uvs': tex_uv, 'material': mat, 'cog': face['cog_number']})
 
     placements, building_dimensions = pack_lightmap_charts(
         [chart['size'] for chart in charts], page_size)
@@ -332,6 +347,7 @@ def main():
         chart['record'].update(page=2+pi*2, uvs=light_uv)
         groups.setdefault(pi, []).append(
             (chart['points'], chart['material_uvs'], light_uv, chart['material']))
+        page_cogs.setdefault(pi, []).append(chart['cog'])
     for record, corners, (charted, charted_corners) in duplicate_faces:
         # The charted face's lightmap coordinates at each of the copy's corners, whatever order it lists them in.
         uv_at = dict(zip(charted_corners, charted['uvs']))
@@ -413,8 +429,9 @@ def main():
         floor_terrain.visible_transmission = False
         companions['terrain'].append(floor_terrain)
     print('TERRAIN TRIANGLES ON FLOORS', len(floor_entries), flush=True)
-    objects.extend(make_mesh('buildings_'+str(pi), groups[pi], building_dimensions[pi])
-                   for pi in range(len(building_dimensions)))
+    page_objects = [make_mesh('buildings_'+str(pi), groups[pi], building_dimensions[pi])
+                    for pi in range(len(building_dimensions))]
+    objects.extend(page_objects)
     decoration_objects = []
     model_casters = []
     decoration_report = None
@@ -560,11 +577,9 @@ def main():
     stats['terrain_triangles_on_floors'] = sorted(on_floors)
     if decoration_report is not None:
         stats['decoration_shadows'] = decoration_report
-    for obj, (width, height) in objects:
-        if args.model_probes_only and obj.name != 'probes':
-            continue
-        if args.sun_direct_only and obj.name == 'probes':
-            continue
+    def bake_terms(obj, width, height, terms, receive, keep_raw=True):
+        """Bakes the object with its companions into a float image once per term; receive(term, pixels, seconds).
+        keep_raw: the raw pages go into the output as <object>_<term>.npy, for tracing."""
         target = bpy.data.images.new(obj.name, width=width, height=height, float_buffer=True)
         baked = [obj] + companions.get(obj.name, [])
         for mat in {mat for member in baked for mat in member.data.materials}:
@@ -580,11 +595,6 @@ def main():
         scene.render.bake.use_pass_direct = True
         scene.render.bake.use_pass_indirect = True
         scene.render.bake.margin = 0 if obj.name == 'probes' else 3
-        terms = ['sun', 'sky'] if retained is None else []
-        if obj.name == 'probes':
-            terms += ['sun_direct', 'sun_indirect']
-        elif not args.model_probes_only:
-            terms += ['sun_direct']
         for term in terms:
             for caster in decoration_objects + model_casters:
                 caster.hide_render = not term.startswith('sun')
@@ -595,27 +605,143 @@ def main():
             start = time.monotonic()
             bpy.ops.object.bake(type='DIFFUSE')
             pixels = np.array(target.pixels[:], dtype=np.float32).reshape(height,width,4)
-            np.save(out / (obj.name+'_'+term+'.npy'), pixels)
-            if obj.name.startswith('buildings_') and term in ('sun', 'sky'):
-                building_light[obj.name] = building_light.get(obj.name, 0) + pixels[:, :, :3].sum(axis=2)
+            if keep_raw:
+                np.save(out / (obj.name+'_'+term+'.npy'), pixels)
             if profile.get('clamp_rgbm'):
-                # Opt-in for review bakes: clamp outliers instead of failing; the raw .npy above keeps them for
-                # tracing, and the count goes into the stats.
+                # Opt-in for review bakes: clamp outliers instead of failing; the raw .npy keeps them for tracing,
+                # and the count goes into the stats.
                 over = int((pixels[:, :, :3] > 4).any(axis=2).sum())
                 if over:
                     stats.setdefault('clamped', []).append({'object': obj.name, 'term': term, 'texels': over})
                     pixels[:, :, :3] = np.minimum(pixels[:, :, :3], 4)
+            receive(term, pixels, time.monotonic()-start)
+        bpy.data.images.remove(target)
+
+    def bake_land_shade_states():
+        """D-241: the terrain page and the probes baked again without each hide group (and every combination of the
+        groups whose patches overlap); the patches of land_shade.py, ready for <map>.landshade."""
+        grid = land_shade.TerrainGrid(terrain_side, terrain_size)
+        terrain_object, probe_receiver = objects[0][0], probe_object[0]
+        response = profile['sun_energy'] / math.pi * toward_sun.z
+        base_pages = base_terrain
+
+        def probe_table(values):
+            visibility = np.clip(values['sun_direct'].mean(axis=1) / response, 0, 1)
+            return np.concatenate([values['sun'], values['sky'], values['sun_indirect'], visibility[:, None]], axis=1)
+        base_table = probe_table(base_probes)
+
+        def bake_state(cogs):
+            # The pages holding the group's faces give way to copies without them while the terrain and probes bake.
+            swapped = []
+            for pi, (page, _) in enumerate(page_objects):
+                if not cogs & set(page_cogs.get(pi, [])):
+                    continue
+                kept = [entry for entry, cog in zip(groups[pi], page_cogs[pi]) if cog not in cogs]
+                swapped.append((page, make_mesh(page.name + '_state', kept, building_dimensions[pi])[0] if kept else None))
+                page.hide_render = True
+            terrain, probes = {}, {}
+            started = time.monotonic()
+            bake_terms(terrain_object, terrain_size, terrain_size, ['sun', 'sky', 'sun_direct'],
+                       lambda term, pixels, seconds: terrain.__setitem__(term, pixels), keep_raw=False)
+            bake_terms(probe_receiver, probe_size, probe_size, ['sun', 'sky', 'sun_direct', 'sun_indirect'],
+                       lambda term, pixels, seconds: probes.__setitem__(
+                           term, np.array([pixels[y, x, :3] for y, x in probe_texels])), keep_raw=False)
+            for page, copy in swapped:
+                page.hide_render = False
+                if copy is not None:
+                    mesh = copy.data
+                    bpy.data.objects.remove(copy, do_unlink=True)
+                    bpy.data.meshes.remove(mesh)
+            return terrain, probe_table(probes), time.monotonic() - started
+
+        def state(members, terrain, table, rect):
+            entry = {'groups': members, 'rect': rect}
+            for term, key in (('sun', 'sun'), ('sky', 'sky'), ('sun_direct', 'direct')):
+                entry[key] = land_shade.patch(rgbm(terrain[term]), terrain_size, rect)
+            moved = np.abs(table - base_table).max(axis=1) > land_shade.PROBE_THRESHOLD
+            entry['probes'] = [(int(index), [float(value) for value in table[index]]) for index in np.nonzero(moved)[0]
+                               if grid.contains(rect, *probe_positions[index][:2])]
+            return entry
+
+        faces, windows = [], []
+        for cogs in hide_groups:
+            ids, xs, ys, flat = [], [], [], 0
+            for model in native['bmodels']:
+                for face in model['faces']:
+                    if face['cog_number'] in cogs and not face['attributes'] & 0x2000:
+                        ids.append(flat)
+                        xs += [model['vertices'][i]['x'] for i in face['vertex_indices']]
+                        ys += [model['vertices'][i]['y'] for i in face['vertex_indices']]
+                    flat += 1
+            faces.append(ids)
+            windows.append(grid.window((min(xs), min(ys), max(xs), max(ys))) if xs else None)
+        states, singles, report = [], [], {'threshold': land_shade.THRESHOLD, 'reach': land_shade.REACH,
+                                           'groups': [], 'states': []}
+        for index, cogs in enumerate(hide_groups):
+            rect = None
+            if windows[index] is not None:
+                terrain, table, seconds = bake_state(set(cogs))
+                rect = land_shade.changed_rect(base_pages, terrain, windows[index])
+                if rect is not None:
+                    states.append(state([index], terrain, table, rect))
+            singles.append(rect)
+            report['groups'].append({'cogs': list(cogs), 'faces': len(faces[index]), 'rect': rect})
+            print('LAND SHADE GROUP', list(cogs), len(faces[index]), 'faces, patch', rect, flush=True)
+        clusters = land_shade.clusters(singles)
+        for cluster in clusters:
+            # Another cluster's patches (and every group's own) stay clear of this one's combined states.
+            others = [rect for index, rect in enumerate(singles) if rect is not None and index not in cluster]
+            others += [entry['rect'] for entry in states if len(entry['groups']) > 1]
+            inner = land_shade.union_rect(singles[i] for i in cluster)
+            others += [land_shade.union_rect(singles[i] for i in other) for other in clusters if other != cluster]
+            for members in land_shade.combined_states(cluster, hide_groups):
+                terrain, table, seconds = bake_state(set().union(*(hide_groups[i] for i in members)))
+                window = tuple(f(windows[i][axis] for i in members) for axis, f in enumerate((min, min, max, max)))
+                rect = land_shade.union_rect([land_shade.changed_rect(base_pages, terrain, window)]
+                                             + [singles[i] for i in members])
+                rect = land_shade.keep_clear(rect, inner, others)
+                states.append(state(members, terrain, table, rect))
+                print('LAND SHADE GROUPS', [list(hide_groups[i]) for i in members], 'patch', rect, flush=True)
+        land_shade.check_states(states, hide_groups)
+        report['states'] = [{'groups': entry['groups'], 'rect': entry['rect'], 'probes': len(entry['probes'])}
+                            for entry in states]
+        stats['land_shade'] = report
+        stats['land_shade_groups'] = [(list(cogs), ids) for cogs, ids in zip(hide_groups, faces)]
+        return states
+
+    # The base pages and probes, kept for the land-shade states.
+    base_terrain = {}
+    base_probes = {}
+    for obj, (width, height) in objects:
+        if args.model_probes_only and obj.name != 'probes':
+            continue
+        if args.sun_direct_only and obj.name == 'probes':
+            continue
+        terms = ['sun', 'sky'] if retained is None else []
+        if obj.name == 'probes':
+            terms += ['sun_direct', 'sun_indirect']
+        elif not args.model_probes_only:
+            terms += ['sun_direct']
+        def receive(term, pixels, seconds):
+            if obj.name.startswith('buildings_') and term in ('sun', 'sky'):
+                building_light[obj.name] = building_light.get(obj.name, 0) + pixels[:, :, :3].sum(axis=2)
             payload = rgbm(pixels)
             if obj.name == 'probes':
                 probe_values[term] = np.array([pixels[y,x,:3] for y,x in probe_texels])
+                base_probes[term] = probe_values[term]
             elif term == 'sun_direct':
                 direct_pages.append((width,height,rle_bgra(payload)))
             else:
                 pages.append((width,height,rle_bgra(payload)))
-            stats['bakes'].append({'object':obj.name,'term':term,'seconds':time.monotonic()-start,
+            if obj.name == 'terrain':
+                base_terrain[term] = pixels
+            stats['bakes'].append({'object':obj.name,'term':term,'seconds':seconds,
                                    'max':float(pixels[:,:,:3].max())})
             print('BAKED', stats['bakes'][-1], flush=True)
-        bpy.data.images.remove(target)
+        bake_terms(obj, width, height, terms, receive)
+    land_states = []
+    if hide_groups and retained is None:
+        land_states = bake_land_shade_states()
     # Floors over a flat terrain triangle must not bake black there. A few dark texels can be real (a floor under
     # a roof); most of a floor black is the coinciding-terrain fault coming back.
     if building_light:
@@ -753,6 +879,15 @@ def main():
         struct.pack_into('<I', header, 8, 5)
         prefix = header+page_records+faces+vertices+payloads
     output.write_bytes(prefix+extension)
+    # The land-shade states beside the bake, tied to its bytes (FORMAT.md, "Land-shade states").
+    land_shade_path = out / (source.stem+'.landshade')
+    land_shade_path.unlink(missing_ok=True)
+    if land_states:
+        land_shade_path.write_bytes(land_shade.land_shade_file(
+            fnv(source.read_bytes()), fnv(output.read_bytes()), terrain_size, stats.pop('land_shade_groups'),
+            land_states))
+        stats['land_shade']['bytes'] = land_shade_path.stat().st_size
+    stats.pop('land_shade_groups', None)
     stats['model_sun_direction'] = list(toward_sun)
     stats['model_direct_response'] = direct_response
     stats['model_visibility_range'] = [float(visibility.min()), float(visibility.max())]

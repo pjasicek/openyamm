@@ -1,0 +1,70 @@
+# Pin D1 p9 (2026-11-27, MAW solo, "ruby is missing"): Linus took five ruby rocks and two gems and handed over a blue,
+# unidentified "Broadsword": GameplayHeldItemController's forceEventGrantedItemIdentificationState un-identified every
+# item an event gives that needs identifying, after OY-182's `identified = true`. A fixed item an event gives arrives
+# identified (the originals; OY-182): the Ruby Broadsword (12540) and Simon's Emerald Leather (12541) here.
+# Needs the play_lua helper item_identified(item_id) (proposed with the fix: true when the party carries or holds the
+# item and none of them is unidentified); until it exists the step fails on the unknown function.
+#   build-xeen/game/openyamm --headless-run-scenario <this file> --scenario-no-color
+id: xeen.q-d7.gem_gear_identified
+title: "Q-D7 under MAW solo: the gemsmiths' gear arrives identified (Ruby Broadsword, Emerald Leather)"
+world: xeen
+mode: faithful
+tags: [xeen, rulesets, maw, solo, items, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_d1.odm
+      ruleset: "maw:solo"
+      party:
+        gold: 500
+        food: 20
+        members:
+          - {name: Gryz, class: Shaman, level: 138, skills: [], equipment: {}}
+  - setup_shortcut: {kind: immortal}
+  - assert: {map: xeen_d1.odm}
+  - advance_runtime: {seconds: 4, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  - grant_item: {item_id: 12357, count: 5, member_index: 0}
+  - grant_item: {item_id: 12358, count: 5, member_index: 0}
+  - grant_item: {item_id: 177, count: 6, member_index: 0}
+  - play_lua:
+      source: |
+        for _ = 1, 3 do if held() ~= 0 then stow() end end
+        if item_count(12357) ~= 5 or item_count(12358) ~= 5 or item_count(177) ~= 6 then
+          error("granted: ruby " .. item_count(12357) .. " emerald " .. item_count(12358) .. " gems " .. item_count(177))
+        end
+  # Linus's Ruby Works (house 4495).
+  - set_pose: {map: xeen_d1.odm, x: -16275, y: 19764, z: 1600, yaw: 1.5708, pitch: 0.0}
+  - advance_runtime: {seconds: 0.5}
+  - clear_hostiles: {radius: 3000}
+  - press_interact: {expect: {kind: event_target}}
+  - assert: {dialog: {active: true, source_id: 4945}}
+  - select_topic: {action_id: 44351, match_label: "Quest"}
+  - assert: {dialog: {text_contains: "Five ruby rocks and two gems. Give me an hour. There. Ruby. Mind the edge."}}
+  - play_lua:
+      source: |
+        if held() ~= 12540 then error("no Ruby Broadsword on the cursor: " .. held()) end
+        if not item_identified(12540) then error("the Ruby Broadsword on the cursor is unidentified") end
+  - press_action: {action: cancel_dialog}
+  - play_lua:
+      source: |
+        for _ = 1, 3 do if not close() then break end end
+        for _ = 1, 3 do if held() ~= 0 then stow() end end
+        if item_count(12357) ~= 0 then error("Linus left " .. item_count(12357) .. " ruby rocks") end
+        if item_count(177) ~= 4 then error("Linus took " .. (6 - item_count(177)) .. " gems, not 2") end
+        if item_count(12540) ~= 1 then error("no Ruby Broadsword (12540): " .. item_count(12540)) end
+        if not item_identified(12540) then error("the Ruby Broadsword in the pack is unidentified") end
+  # Simon's Emerald Works (house 4496).
+  - set_pose: {map: xeen_d1.odm, x: -14739, y: 19764, z: 1600, yaw: 1.5708, pitch: 0.0}
+  - advance_runtime: {seconds: 0.5}
+  - press_interact: {expect: {kind: event_target}}
+  - assert: {dialog: {active: true, source_id: 4946}}
+  - select_topic: {action_id: 44352, match_label: "Quest"}
+  - assert: {dialog: {text_contains: "Five emerald rocks and four gems."}}
+  - press_action: {action: cancel_dialog}
+  - play_lua:
+      source: |
+        for _ = 1, 3 do if not close() then break end end
+        for _ = 1, 3 do if held() ~= 0 then stow() end end
+        if item_count(12358) ~= 0 or item_count(177) ~= 0 then error("Simon left rocks or gems") end
+        if item_count(12541) ~= 1 then error("no Emerald Leather (12541): " .. item_count(12541)) end
+        if not item_identified(12541) then error("the Emerald Leather is unidentified") end

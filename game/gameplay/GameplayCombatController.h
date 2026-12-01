@@ -1,6 +1,7 @@
 #pragma once
 
 #include "game/gameplay/GameMechanics.h"
+#include "game/gameplay/GameplayProjectileService.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
 #include "game/gameplay/PlayerId.h"
 #include "game/party/Party.h"
@@ -55,6 +56,14 @@ public:
         float firedDistance = -1.0f;
         // A monster's death blast (MM8's Special "explode"), not a detonate modifier's charge: MAW cuts it.
         bool deathBlast = false;
+        // Who sent the missile that reached a party (PartyProjectileImpact). Only an Actor's sourceId is a map actor:
+        // a Party's is its caster's slot + 1 and an Event's a sentinel, and neither has a monster behind its hit.
+        GameplayProjectileService::ProjectileState::SourceKind sourceKind =
+            GameplayProjectileService::ProjectileState::SourceKind::Actor;
+        // A party's own missile: what its caster's rules noted for its blast on a party (ProjectileState::partyBlast),
+        // and how far the struck party's feet were from the blast point (0 for the missile's own hit).
+        std::optional<PartyBlastFacts> partyBlast;
+        float blastDistance = 0.0f;
     };
 
     struct PendingCombatEventContext
@@ -139,6 +148,15 @@ public:
         CombatDamageType damageType,
         GameplayActorAttackAbility ability,
         float firedDistance = -1.0f);
+    // A missile's hit on a party (affectsAllParty false: the member it struck) or its blast reaching one, with the
+    // missile's source kind and what it carries for the hit. blastDistance: from the struck party's feet to the blast
+    // point.
+    void recordPartyProjectileImpact(
+        const GameplayProjectileService::ProjectileState &projectile,
+        int damage,
+        bool affectsAllParty,
+        GameplayActorAttackAbility ability,
+        float blastDistance = 0.0f);
     // A monster's blast reaching the whole party, as its Attack 1: its death blast (deathBlast) or a detonate
     // modifier's.
     void recordMonsterBlastImpact(uint32_t sourceId, int damage, CombatDamageType damageType, bool deathBlast);

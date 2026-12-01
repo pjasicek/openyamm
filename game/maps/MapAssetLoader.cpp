@@ -4794,6 +4794,24 @@ std::optional<MapAssetInfo> MapAssetLoader::load(
                     }
                 }
 
+                // The bake's land-shade states, when it has any: a file for other lighting leaves the base shade.
+                const std::string landShadeFileName =
+                    lightingDataFileName->substr(0, lightingDataFileName->size() - 9) + ".landshade";
+
+                if (const std::optional<std::string> landShadePath =
+                        findAssetPath(assetFileSystem, map.worldId, landShadeFileName))
+                {
+                    const std::optional<std::vector<uint8_t>> landShadeBytes =
+                        assetFileSystem.readBinaryFile(*landShadePath);
+
+                    if (!landShadeBytes || !lightingDataLoader.loadLandShade(
+                            *landShadeBytes, *lightingDataBytes, *lightingData, lightingError))
+                    {
+                        std::cerr << "Outdoor land-shade states of " << map.fileName << " are not used: "
+                                  << (landShadeBytes ? lightingError : "the file cannot be read") << '\n';
+                    }
+                }
+
                 assetInfo.lightingDataPath = *lightingDataPath;
                 assetInfo.lightingDataSize = lightingDataBytes->size();
                 assetInfo.outdoorMapData->lightingData = std::move(*lightingData);

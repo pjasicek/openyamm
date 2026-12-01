@@ -1,0 +1,34 @@
+# A mover's carry in turn-based mode on a shipped MM6 map (the check that goes with Xeen's FD-01 p1, 2026-11-30): the
+# Temple of Tsantsa's pit floor (6t3.blv, door 19: x 1920..2176, y -384..-72, from z -496 up 496 to the floor round
+# it; lever event 23). The party stands still on it in turn-based mode, so only the carry moves it
+# (IndoorPartyRuntime::translatePartyPosition, which now also looks the eye's sector up); it arrives at the top with
+# the view drawn from the sector its eye stands in, and rides down again the same way.
+#   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/mm6/tsantsa_pit_floor_turn_based.yml --scenario-no-color
+id: mm6.tsantsa.pit_floor_turn_based
+title: "MM6: the Temple of Tsantsa's pit floor carries a party standing on it in turn-based mode"
+world: mm6
+mode: faithful
+tags: [mm6, movers, turn_based, regression]
+steps:
+  - new_game_flow:
+      start_map: 6t3.blv
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 2, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  - set_pose: {map: 6t3.blv, x: 2050, y: -230, z: -496, yaw: 0, pitch: 0}
+  - advance_runtime: {seconds: 1}
+  - clear_hostiles: {radius: 30000}
+  - assert:
+      party_position: {x: 2050, y: -230, radius: 64, z_min: -500, z_max: -490, eye_sector_current: true}
+  - press_action: combat
+  - assert:
+      turn_based: {active: true}
+  - play_lua: {source: "click(23)"}
+  - advance_runtime: {seconds: 9}
+  - assert:
+      turn_based: {active: true}
+      party_position: {x: 2050, y: -230, radius: 64, z_min: -4, z_max: 4, eye_sector_current: true}
+  - play_lua: {source: "click(23)"}
+  - advance_runtime: {seconds: 9}
+  - assert:
+      party_position: {x: 2050, y: -230, radius: 64, z_min: -500, z_max: -490, eye_sector_current: true}

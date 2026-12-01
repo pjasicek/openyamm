@@ -262,6 +262,9 @@ public:
         std::string &failure);
     bool setPose(const ScenarioPose &pose, std::string &failure);
     ScenarioPose currentPose() const;
+    // Indoors: whether the sector the view is drawn from (the party's eye sector) is the one its eye stands in now.
+    // None outdoors or where the eye is in no sector.
+    std::optional<bool> partyEyeSectorCurrent() const;
     bool simulateMovementSegment(
         const ScenarioMovementCommand &command,
         ScenarioMovementResult &result,
@@ -298,6 +301,7 @@ public:
     bool answerHouseBankInput(const std::string &text, std::string &failure);
     // The item on the cursor (0: none).
     uint32_t heldCursorItemId();
+    std::optional<InventoryItem> heldCursorItem();
     // The status line the hover shows for what is under the crosshair (empty: none), with the crosshair's reach.
     std::string centerHoverStatusText();
     // The open chest's Take All: false when no chest is open.
@@ -523,6 +527,8 @@ public:
     EventRuntimeState *eventRuntimeState();
     const EventRuntimeState *eventRuntimeState() const;
     const IGameplayWorldRuntime *worldRuntime() const;
+    // The baked lighting of the outdoor map the party is on, as the world runtime holds it now; null indoors.
+    const OutdoorLightingData *outdoorLightingData();
     // The music track the map plays for the party where it stands: its world.yml music area's or the map's own.
     int musicTrack() const;
     // The status lines shown since the last call (" | " between them), over steps, map moves and walks: the lines the

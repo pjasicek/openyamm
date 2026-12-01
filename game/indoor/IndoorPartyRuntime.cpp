@@ -198,6 +198,20 @@ void IndoorPartyRuntime::translatePartyPosition(float deltaX, float deltaY, floa
     m_movementState.landedThisFrame = false;
     m_movementState.fallStartZ = m_movementState.footZ;
     m_movementState.fallDistance = 0.0f;
+
+    // A lift deck rising through a floor hole takes the eye into the room above. The view is drawn from the eye's
+    // sector, and a party standing still in turn-based mode (or under a screenshot tour's hold) gets no movement
+    // step to look it up: here, as a step does. In mid-travel between two rooms' bounds the last one stays.
+    if (const std::optional<int16_t> eyeSector = eyeSectorHere())
+    {
+        m_movementState.eyeSectorId = *eyeSector;
+    }
+}
+
+std::optional<int16_t> IndoorPartyRuntime::eyeSectorHere() const
+{
+    const IndoorBodyDimensions body = {};
+    return m_movementController.eyeSectorOfBody(m_movementState.x, m_movementState.y, m_movementState.footZ, body);
 }
 
 void IndoorPartyRuntime::pushPartyPosition(float deltaX, float deltaY, float deltaZ)

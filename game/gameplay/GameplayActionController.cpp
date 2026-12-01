@@ -438,6 +438,32 @@ GameplayActionController::WorldPoint dragonBreathSourcePoint(
     return source;
 }
 
+// What the dragon's rules note for its breath's blast on a party (CombatRules::partyBlastFacts), as a cast spell's.
+std::optional<PartyBlastFacts> dragonBreathBlastFacts(
+    const Party &party,
+    const Character &attacker,
+    const SpellTable *pSpellTable,
+    const CharacterAttackResult &attack)
+{
+    const SpellEntry *pSpell = pSpellTable != nullptr ? pSpellTable->findById(attack.spellId) : nullptr;
+
+    if (pSpell == nullptr)
+    {
+        return std::nullopt;
+    }
+
+    CharacterSpellCast cast = {};
+    cast.pCaster = &attacker;
+    cast.pItemTable = party.itemTable();
+    cast.pStandardItemEnchantTable = party.standardItemEnchantTable();
+    cast.pSpecialItemEnchantTable = party.specialItemEnchantTable();
+    cast.pSpell = pSpell;
+    cast.mastery = static_cast<SkillMastery>(attack.skillMastery);
+    cast.skillLevel = attack.skillLevel;
+    cast.partyCount = int(std::max<size_t>(1, party.members().size()));
+    return party.rules().combat.partyBlastFacts(cast);
+}
+
 CharacterAttackMode choosePartyAttackMode(
     const CharacterAttackProfile &profile,
     bool targetInMeleeRange,
@@ -2059,6 +2085,7 @@ GameplayActionController::PartyAttackExecutionResult GameplayActionController::e
                             config.pRuntime != nullptr && config.pRuntime->turnBasedCombatRuntime().active(),
                         .targetActorIndex = result.targetActorIndex,
                         .critical = attack.criticalDamage,
+                        .partyBlast = dragonBreathBlastFacts(party, *pAttacker, config.pSpellTable, attack),
                     });
 
                 // A solo dragon's view kicks up as the breath leaves its mouth.

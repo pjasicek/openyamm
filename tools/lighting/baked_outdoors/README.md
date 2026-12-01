@@ -55,6 +55,34 @@ arguments the producer resolves exactly as before (checked against every install
 2026-10-22). Hesper's wrapper is `level_generation/projects/hesper_stage/bake.sh`; its bakes go to
 `output/hesper_stage/bakes`, never `assets_dev`.
 
+### Faces an event hides: land-shade states
+
+Every BModel face that stands at load casts its shadow in the bake, as it always did. A face that an event of the
+map's script hides later (`evt.SetFacetBit(<cog>, FacetBits.Invisible, 1)` in `<map>.lua` or its `<map>_mmmerge.lua`;
+a cog held in a variable is not read) would leave that shadow on the land after it is gone: a struck tent's black
+square, a burned fort's black pits. So the bake (D-241, 2026-12-01) also bakes the terrain page and the probes again
+without each hide group and writes what changes into `<map>.landshade` beside `<map>.lighting`
+([FORMAT.md](FORMAT.md#land-shade-states-maplandshade)); the game lays a group's state over the land while all its
+faces are hidden.
+
+- A hide group is the cogs one straight run of the script's statements hides together (`land_shade.hide_groups`:
+  cogs hidden in exactly the same runs, only those whose faces stand at load). Faces hidden at load are not charted
+  and never cast.
+- A state's patch is the rectangle of terrain texels whose sun, sky or direct-sun light moves by more than 0.01 on
+  average over 3 x 3 texels, within 8,192 units of the group's faces, and the probes over it that change
+  (`land_shade.py`). Groups whose patches overlap bake every combination of their states (at most four groups in one
+  cluster, else the bake stops and names them); the game never adds two states over one texel. A combined state's
+  patch also takes the land that only the groups together shaded, up to the edge of another cluster's patches.
+- Cost: one terrain and probe bake per state (D2's two forts, 2026-12-01: three states, about 30 s each); the file is
+  a few MB. The game composes the terrain pages once per change (a fire, a finale), not per frame; a map without the
+  file draws as before, and Map Studio shows the load state.
+- The recipe records the groups (`land_shade_groups`; `tools/xeen/check_faces.py` reads them for `staged.shade`).
+  The scripts stay out of the dependencies, so a script that hides a new cog needs a re-bake by hand. The base pages
+  are the bytes a bake without states makes: MM6-MM8 and Hesper adopt the states at their next bake (out02: Escaton's
+  Crystal keeps its shade until the end and loses it after), with no change before it.
+- `bake_all_outdoors.py --install` and Hesper's `bake.py` install the file with the bake (and remove an old one when
+  the new bake has none); `stale_bakes.py` lists a `.landshade` that lies over other lighting bytes.
+
 ### Lamps: decoration lights beside the bake
 
 A map with hundreds of large decoration lights pays for them on every lit pixel while they are dynamic lights:

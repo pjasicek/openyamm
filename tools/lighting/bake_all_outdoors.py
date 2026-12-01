@@ -128,6 +128,12 @@ def main():
             if args.install:
                 for path in pair:
                     shutil.copy2(path, source.parent / path.name)
+                # D-241: the land-shade states lie over these bytes; a bake without them leaves none behind.
+                states = map_output / f'{source.stem}.landshade'
+                if states.is_file():
+                    shutil.copy2(states, source.parent / states.name)
+                else:
+                    source.with_suffix('.landshade').unlink(missing_ok=True)
             result['status'] = 'installed' if args.install else 'generated'
             print(f'  {result["status"]}: {label}', flush=True)
         except (OSError, RuntimeError) as error:

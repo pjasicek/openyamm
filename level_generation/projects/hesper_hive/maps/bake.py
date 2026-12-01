@@ -152,6 +152,12 @@ def bake(dungeon):
                         '--profile', work/'profile.yml', '--output', work, '--assets', ROOT,
                         '--game-binary', GAME], check=True, cwd=REPO)
         install(work, stem)
+        if outdoor:
+            # D-241: the land-shade states come with the bake (none when the script hides no face that stands).
+            if (work / (stem+'.landshade')).exists():
+                install(work, stem, ('.landshade',))
+            else:
+                (ROOT/'worlds/hesper/maps'/(stem+'.landshade')).unlink(missing_ok=True)
     if outdoor:
         # The lamps lie over the bake's pages: a new bake needs them anew (2026-11-30: a map's 200-380 lamps ran
         # as dynamic lights at half New Sorpigal's frame rate).

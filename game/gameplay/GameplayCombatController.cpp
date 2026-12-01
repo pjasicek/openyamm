@@ -85,6 +85,25 @@ std::optional<GameplayCombatActorInfo> resolveActor(
     return context.pWorldRuntime->combatActorInfoById(actorId);
 }
 
+// A party's own missile or its blast reaching a party: its source id is its caster's slot + 1, never a map actor's
+// index (D-222).
+bool partySourced(const GameplayCombatController::CombatEvent &event)
+{
+    return event.type == GameplayCombatController::CombatEventType::PartyProjectileImpact
+        && event.sourceKind == GameplayProjectileService::ProjectileState::SourceKind::Party;
+}
+
+// The monster behind a hit on a party: only a monster's blow or missile has one. A party's missile and an event's
+// have none, whatever map actor's index their source id happens to equal.
+std::optional<GameplayCombatActorInfo> resolveSourceActor(
+    const GameplayCombatController::PendingCombatEventContext &context,
+    const GameplayCombatController::CombatEvent &event)
+{
+    return event.sourceKind == GameplayProjectileService::ProjectileState::SourceKind::Actor
+        ? resolveActor(context, event.sourceId)
+        : std::nullopt;
+}
+
 const char *boolText(bool value)
 {
     return value ? "true" : "false";
@@ -153,9 +172,22 @@ const char *characterAttackModeName(CharacterAttackMode mode)
     return "unknown";
 }
 
+const char *projectileSourceKindName(GameplayProjectileService::ProjectileState::SourceKind kind)
+{
+    switch (kind)
+    {
+        case GameplayProjectileService::ProjectileState::SourceKind::Actor: return "actor";
+        case GameplayProjectileService::ProjectileState::SourceKind::Event: return "event";
+        case GameplayProjectileService::ProjectileState::SourceKind::Party: return "party";
+    }
+
+    return "unknown";
+}
+
 void appendCombatEventSummary(std::ostream &out, const GameplayCombatController::CombatEvent &event)
 {
     out << " event_type=" << combatEventTypeName(event.type)
+        << " source_kind=" << projectileSourceKindName(event.sourceKind)
         << " source_id=" << event.sourceId
         << " source_party_member_index=" << event.sourcePartyMemberIndex
         << " target_actor_id=" << event.targetActorId
@@ -167,6 +199,17 @@ void appendCombatEventSummary(std::ostream &out, const GameplayCombatController:
         << " affects_all_party=" << boolText(event.affectsAllParty)
         << " event_hit=" << boolText(event.hit)
         << " event_killed=" << boolText(event.killed);
+
+    if (partySourced(event))
+    {
+        out << " blast_distance=" << event.blastDistance;
+
+        if (event.partyBlast)
+        {
+            out << " party_blast=" << event.partyBlast->diceMin << "-" << event.partyBlast->diceMax << "+"
+                << event.partyBlast->add << "x" << event.partyBlast->rolls << "@" << event.partyBlast->casterBaseLevel;
+        }
+    }
 }
 
 void appendActorSummary(std::ostream &out, const std::optional<GameplayCombatActorInfo> &actor)
@@ -333,19 +376,44 @@ CombatLog *recordingCombatLog()
 }
 
 // A spell's English name, the statistics' identity; "a spell" where no spell table is at hand.
-std::string englishSpellName(GameplayScreenRuntime *pRuntime, int spellId)
+std::string englishSpellName(const SpellTable *pSpells, int spellId)
 {
-    const SpellTable *pSpells = pRuntime != nullptr ? pRuntime->spellTable() : nullptr;
     const SpellEntry *pSpell = pSpells != nullptr ? pSpells->findById(spellId) : nullptr;
     return pSpell != nullptr && !pSpell->name.empty() ? pSpell->name : "a spell";
 }
 
-// A spell's name for the combat log, as the player reads it.
-std::string combatLogSpellName(GameplayScreenRuntime *pRuntime, int spellId)
+std::string englishSpellName(GameplayScreenRuntime *pRuntime, int spellId)
 {
-    const SpellTable *pSpells = pRuntime != nullptr ? pRuntime->spellTable() : nullptr;
+    return englishSpellName(pRuntime != nullptr ? pRuntime->spellTable() : nullptr, spellId);
+}
+
+// A spell's name for the combat log, as the player reads it.
+std::string combatLogSpellName(const SpellTable *pSpells, int spellId)
+{
     const SpellEntry *pSpell = pSpells != nullptr ? pSpells->findById(spellId) : nullptr;
     return pSpell != nullptr && !pSpell->name.empty() ? Engine::localize(pSpell->name, "spell") : Engine::tr("a spell");
+}
+
+std::string combatLogSpellName(GameplayScreenRuntime *pRuntime, int spellId)
+{
+    return combatLogSpellName(pRuntime != nullptr ? pRuntime->spellTable() : nullptr, spellId);
+}
+
+// The spell table at hand for a hit: the screen's, or the world's where the hit is worked out without a screen (a
+// co-op host's game for a guest's party).
+const SpellTable *contextSpellTable(const GameplayCombatController::PendingCombatEventContext &context)
+{
+    const SpellTable *pSpells = context.pRuntime != nullptr ? context.pRuntime->spellTable() : nullptr;
+    return pSpells != nullptr || context.pWorldRuntime == nullptr ? pSpells : context.pWorldRuntime->spellTable();
+}
+
+// What a party's own missile is called where a monster's hit names the monster: its spell, the way a trap names
+// itself ("chest trap"); an arrow's blast is an explosion. English for the statistics (the cause of a death).
+std::string ownMissileCause(
+    const GameplayCombatController::PendingCombatEventContext &context,
+    const GameplayCombatController::CombatEvent &event)
+{
+    return event.spellId > 0 ? englishSpellName(contextSpellTable(context), event.spellId) : "explosion";
 }
 
 // A monster's name as the player reads it; the actor keeps its English name for statistics and lookups.
@@ -447,7 +515,7 @@ std::string monsterMissileToken(
         return {};
     }
 
-    const std::optional<GameplayCombatActorInfo> source = resolveActor(context, event.sourceId);
+    const std::optional<GameplayCombatActorInfo> source = resolveSourceActor(context, event);
     const MonsterTable::MonsterStatsEntry *pStats =
         source ? pMonsterTable->findStatsById(source->monsterId) : nullptr;
 
@@ -650,9 +718,16 @@ int adjustedIncomingDamageForMember(
         ? context.pRuntime->standardItemEnchantTable() : context.party.standardItemEnchantTable();
     hit.pSpecialItemEnchantTable = context.pRuntime != nullptr
         ? context.pRuntime->specialItemEnchantTable() : context.party.specialItemEnchantTable();
-    hit.monsterAttack = true;
+    // A party's own missile is no monster's attack: it skips the stages that are for those and takes the rules'
+    // own-blast stage where they have one.
+    const bool partyMissile = partySourced(event);
+    hit.monsterAttack = !partyMissile;
     hit.physicalProjectile = isPhysicalProjectile;
-    hit.missile = event.type == GameplayCombatController::CombatEventType::PartyProjectileImpact;
+    hit.missile =
+        event.type == GameplayCombatController::CombatEventType::PartyProjectileImpact && !partyMissile;
+    hit.partyMissile = partyMissile;
+    hit.partyBlast = event.partyBlast;
+    hit.blastDistance = event.blastDistance;
     hit.firedFromDistance = event.firedDistance;
     hit.attackerLevel = sourceActor ? sourceActor->monsterLevel : 0;
     hit.attackerFacts = sourceActor ? sourceActor->rulesetFacts : ActorRulesetFacts{};
@@ -1291,7 +1366,9 @@ void applyPainReflection(
     size_t memberIndex,
     int damage)
 {
-    if (context.pWorldRuntime == nullptr || damage <= 0)
+    // Only a monster's hit is sent back: nobody stands behind a party's own missile or an event's.
+    if (context.pWorldRuntime == nullptr || damage <= 0
+        || event.sourceKind != GameplayProjectileService::ProjectileState::SourceKind::Actor)
     {
         return;
     }
@@ -1698,12 +1775,25 @@ void logMonsterHit(
 
     CombatLogEntry entry;
     entry.kind = CombatLogKind::Taken;
-    entry.attacker = sourceActor && !sourceActor->displayName.empty() ? displayedActorName(sourceActor->displayName)
-                                                                      : Engine::tr("A monster");
-    entry.verb = event.type == GameplayCombatController::CombatEventType::MonsterMeleeImpact ? "hits"
-        : event.spellId > 0                                                                    ? "casts"
-                                                                                               : "shoots";
-    entry.spell = event.spellId > 0 ? combatLogSpellName(context.pRuntime, event.spellId) : std::string();
+
+    if (partySourced(event))
+    {
+        // The party's own blast has no attacker but the spell: "Fireball hits Lys 91".
+        entry.attacker = event.spellId > 0 ? combatLogSpellName(contextSpellTable(context), event.spellId)
+                                           : Engine::tr("An explosion");
+        entry.verb = "hits";
+    }
+    else
+    {
+        entry.attacker = sourceActor && !sourceActor->displayName.empty()
+            ? displayedActorName(sourceActor->displayName)
+            : Engine::tr("A monster");
+        entry.verb = event.type == GameplayCombatController::CombatEventType::MonsterMeleeImpact ? "hits"
+            : event.spellId > 0                                                                    ? "casts"
+                                                                                                   : "shoots";
+        entry.spell = event.spellId > 0 ? combatLogSpellName(context.pRuntime, event.spellId) : std::string();
+    }
+
     entry.target = pMember->name;
     entry.amount = damage;
     entry.killed = pMember->conditions.test(size_t(CharacterCondition::Dead))
@@ -1941,7 +2031,13 @@ void GameplayCombatController::handlePendingCombatEvents(
 
         uint32_t sourceAttackPreferences = 0;
 
-        const std::optional<GameplayCombatActorInfo> sourceActor = resolveActor(context, event.sourceId);
+        // A party's own missile has no monster behind it: no attack preferences, hit roll, evasion, cover, special
+        // attack, hit effects or reflection, and its name is the spell's.
+        const bool ownMissile = partySourced(event);
+        const std::optional<GameplayCombatActorInfo> sourceActor = resolveSourceActor(context, event);
+        const std::string damageCause = sourceActor ? sourceActor->displayName
+            : ownMissile                           ? ownMissileCause(context, event)
+                                                   : std::string();
         if (sourceActor)
         {
             sourceAttackPreferences = sourceActor->attackPreferences;
@@ -2105,7 +2201,7 @@ void GameplayCombatController::handlePendingCombatEvents(
         // owned by the wearer (the reflected-damage path, which co-op relays), at the damage it would have dealt.
         if (event.type == CombatEventType::PartyProjectileImpact && !event.affectsAllParty && pTargetMember != nullptr
             && targetMemberIndex && pTargetMember->reflectPercent > 0.0f && context.pWorldRuntime != nullptr
-            && event.damage > 0 && event.spellId == 0)
+            && event.damage > 0 && event.spellId == 0 && !ownMissile)
         {
             std::mt19937 reflectRng = buildMonsterAttackRng(event, 0x7ef1ec7u, animationTicks(context.pRuntime));
 
@@ -2161,7 +2257,7 @@ void GameplayCombatController::handlePendingCombatEvents(
                     continue;
                 }
 
-                if (characterEvadesMonsterImpact(context, *pMember, event, sourceActor, memberIndex))
+                if (!ownMissile && characterEvadesMonsterImpact(context, *pMember, event, sourceActor, memberIndex))
                 {
                     GAMEPLAY_COMBAT_TRACE_BLOCK(
                     {
@@ -2187,8 +2283,7 @@ void GameplayCombatController::handlePendingCombatEvents(
                     ? adjustedIncomingDamageForMember(
                         context, event, sourceActor, *pMember, memberIndex, isPhysicalProjectile, shieldedDamage)
                     : 0;
-                context.party.setIncomingDamageSource(
-                    monsterHitKind(event), sourceActor ? sourceActor->displayName : std::string());
+                context.party.setIncomingDamageSource(monsterHitKind(event), damageCause);
                 const bool applied = context.party.applyDamageToMember(memberIndex, adjustedDamage, "", true);
                 damagedParty = applied || damagedParty;
 
@@ -2221,7 +2316,7 @@ void GameplayCombatController::handlePendingCombatEvents(
         else
         {
             const bool evaded =
-                pTargetMember != nullptr && targetMemberIndex
+                !ownMissile && pTargetMember != nullptr && targetMemberIndex
                     ? characterEvadesMonsterImpact(context, *pTargetMember, event, sourceActor, *targetMemberIndex)
                     : false;
 
@@ -2281,8 +2376,7 @@ void GameplayCombatController::handlePendingCombatEvents(
 
             if (targetMemberIndex && !evaded)
             {
-                context.party.setIncomingDamageSource(
-                    monsterHitKind(event), sourceActor ? sourceActor->displayName : std::string());
+                context.party.setIncomingDamageSource(monsterHitKind(event), damageCause);
             }
 
             damagedParty = targetMemberIndex
@@ -2490,6 +2584,28 @@ void GameplayCombatController::recordPartyProjectileImpact(
     queueCombatEvent(
         buildPartyProjectileImpactEvent(sourceId, damage, attackBonus, spellId, affectsAllParty, damageType, ability));
     m_pendingCombatEvents.back().firedDistance = firedDistance;
+}
+
+void GameplayCombatController::recordPartyProjectileImpact(
+    const GameplayProjectileService::ProjectileState &projectile,
+    int damage,
+    bool affectsAllParty,
+    GameplayActorAttackAbility ability,
+    float blastDistance)
+{
+    recordPartyProjectileImpact(
+        projectile.sourceId,
+        damage,
+        projectile.attackBonus,
+        projectile.spellId,
+        affectsAllParty,
+        projectile.damageType,
+        ability,
+        projectile.firedDistance);
+    CombatEvent &event = m_pendingCombatEvents.back();
+    event.sourceKind = projectile.sourceKind;
+    event.partyBlast = projectile.partyBlast;
+    event.blastDistance = blastDistance;
 }
 
 void GameplayCombatController::recordMonsterBlastImpact(

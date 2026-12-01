@@ -3,6 +3,8 @@
 All integers and IEEE float32 values are little endian. Magic remains `OYMLIT1\0`; versions 3, 4 and 5 are
 accepted. Version 4 adds explicit model sunlight data; version 5 adds direct-only surface illumination.
 A bake's lamps (decoration lights that never change) are a file of their own beside it: [Lamps](#lamps-maplamps).
+Its land-shade states (the land without the faces an event hides) are another:
+[Land-shade states](#land-shade-states-maplandshade).
 File lengths/section offsets/counts, geometry
 hash, face identities, finite values, page references, page dimensions, paired dimensions and dependency
 paths are validated before use. Trailing data is rejected.
@@ -144,3 +146,39 @@ all of them are dynamic lights again; `render baked_lamps off` does the same for
 Left out of the lamps, to stay dynamic lights: a decoration that starts hidden or that the map's script hides or
 changes (the `changing_models` of `bake_decorations.py`), and a light of fewer than four terrain lamp texels of
 radius, whose pool would blur.
+
+## Land-shade states (`<map>.landshade`)
+
+The terrain page and the probes baked again with the faces of one or more hide groups left out (D-241;
+`tools/lighting/land_shade.py`, written by `bake_outdoor.py` with its bake). The game lays a state over the bake's
+terrain sun, sky and direct-sun pages and probes while all faces of its groups are hidden; a map without the file
+keeps the base. The README's "Faces an event hides" says how the groups and patches are found.
+
+| Offset | Type | Meaning |
+| --- | --- | --- |
+| 0 | 8 bytes | Magic `OYMLSH1\0` |
+| 8 | u32 | Version: 1 |
+| 12 | u32 | Header bytes: 48 |
+| 16 | u64 | FNV-1a of the native ODM bytes, as in the bake's header |
+| 24 | u64 | FNV-1a of the whole `<map>.lighting` the states lie over |
+| 32, 36 | u32 each | Terrain page width and height |
+| 40 | u32 | Group count |
+| 44 | u32 | State count |
+
+The game uses the file only with the bake of that geometry, those bytes and that terrain page size; states of other
+lighting are left unused (with a log line). After the header:
+
+1. Per group: cog count u32, face count u32 (at least one), the cogs (u32 each; for tools), then the flattened face
+   indices (u32 each, the map delta's order) of the group's faces that stand at load. The group is applied while all
+   of those faces are hidden.
+2. Per state: group count u32 (at least one) and the group indices (u32 each, distinct); the patch rectangle x, y,
+   width, height (u32 each, inside the terrain page, rows from the north edge as the page's rows); the byte counts of
+   the sun, sky and direct-sun patches (u32 each), then the three patches (the same RLE as the bake's pages, exactly
+   width x height texels); probe count u32, then per probe 44 bytes: the bake's probe index u32, sun RGB, sky RGB,
+   indirect-sun RGB and direct-sun visibility (ten float32, in the ranges of the bake's probes).
+3. Nothing follows.
+
+The game lays, of the states whose groups are all applied, those that no other such state contains. Two states whose
+rectangles overlap must have a state of both their groups together (the loader checks it), so overlapping states are
+never laid together: the sum would be wrong where both groups shaded one texel.
+

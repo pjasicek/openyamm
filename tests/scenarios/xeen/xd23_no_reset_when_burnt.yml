@@ -1,0 +1,42 @@
+# Pin XD-23 p2 (2026-11-28, MAW solo, "if you reset this dungeon, no monsters respawn"; the HUD read "Cleared 0 / 0").
+# The Troll Warren's load event hides every troll once the lair is burnt (q-c15.lair_burnt 112301, D-25 Q5), so the
+# reset MAW offered at its mouth ("brings every monster back 20 levels stronger") refilled the map and the load event
+# hid everything again. MAW offers no reset of a dungeon its story holds empty (DEVIATIONS 209:
+# rulesets/maw/worlds/xeen/balance.yml `story_empty`, MawMapLevels::storyEmptied): the cleared warren is offered at
+# X5's mouth (event 109) while unburnt, and not once it is burnt: the entrance window then says why (D-223: "No foe
+# will come back here after what happened. This dungeon cannot be reset.", MonsterRules::mapResetRefusal). The same
+# rule holds the Ninja Pagoda (XD-22) after q-c4.done; tools/maw/xeen_balance.py --check keeps the list equal to the
+# maps' load events.
+#   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/xd23_no_reset_when_burnt.yml --scenario-no-color
+id: xeen.xd23.no_reset_when_burnt
+title: "XD-23 p2: MAW offers a reset of the cleared Troll Warren, and none once it is burnt"
+world: xeen
+mode: faithful
+tags: [xeen, rulesets, maw, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_xd23.blv
+      ruleset: {id: maw, difficulty: maw, progression: free}
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 3, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  - damage_actor: {all: true, amount: 100000000}
+  - advance_runtime: {seconds: 2}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  - assert:
+      ruleset: {id: maw, map_cleared: true}
+  # Cleared and unburnt: the mouth on Winterkill offers the reset.
+  - load_map: {map: xeen_x5.odm}
+  - advance_runtime: {seconds: 2, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end; clear_hostiles(30000); click(109)"}
+  - assert:
+      dialog: {active: true, action_label_present: "Reset"}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  # Burnt: its trolls stay hidden on every load, so there is nothing a reset could bring back.
+  - setup_shortcut: {kind: set_qbit, id: 112301, value: true}
+  - advance_runtime: {seconds: 1}
+  - play_lua: {source: "click(109)"}
+  - assert:
+      dialog: {active: true, action_label_present: "OK", action_label_absent: "Reset",
+               text_contains: "This dungeon cannot be reset"}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}

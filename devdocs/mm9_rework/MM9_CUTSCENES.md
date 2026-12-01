@@ -205,6 +205,8 @@ Shared gameplay code, indoors and outdoors (`game/gameplay/CinematicRuntime.{h,c
   view in for the render: `IndoorRenderer::render`, `OutdoorGameView::render`; portal visibility, culling and the
   open sky follow it), the party gets an input frame with nothing held (no movement, look, attack, hotkeys, menu),
   and the gameplay HUD is replaced by the letterbox, fade and subtitle overlay (`GameSession::renderCinematicOverlay`).
+  A solo run's first-person arms and weapon are not drawn either (`GameplayScreenRuntime::firstPersonArmsShown`; they
+  rise back into view when it ends); an ambient cinematic keeps the party's view, its HUD and its arms.
   The world keeps running (actors, timers, doors, projectiles), as in MM9.
 - **Pace**: cues are timed against real-time audio (voice lines, sound ends), so fast mode (Double Speed) and the
   turn-based speeds do not apply while a cinematic takes the view: the whole frame runs at 1x

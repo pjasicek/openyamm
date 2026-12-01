@@ -571,6 +571,7 @@ GameplayProjectileService::ProjectileSpawnResult GameplayProjectileService::spaw
         projectile.chainRadius = request.chainRadius;
         projectile.hitCredit = request.hitCredit;
         projectile.quietBlast = request.quietBlast;
+        projectile.partyBlast = request.partyBlast;
         projectile.useActorHitChance = request.useActorHitChance;
         projectile.turnBasedPendingAction = request.turnBasedPendingAction;
         projectile.lifetimeTicks = request.definition.lifetimeTicks;
@@ -668,6 +669,7 @@ GameplayProjectileService::ProjectileSpawnResult GameplayProjectileService::spaw
     projectile.chainRadius = request.chainRadius;
     projectile.hitCredit = request.hitCredit;
     projectile.quietBlast = request.quietBlast;
+    projectile.partyBlast = request.partyBlast;
     projectile.useActorHitChance = request.useActorHitChance;
     projectile.turnBasedPendingAction = request.turnBasedPendingAction;
     projectile.sectorId = request.sectorId;
@@ -1262,6 +1264,7 @@ std::optional<GameplayProjectileService::ProjectileSpawnRequest> GameplayProject
     request.blastMaximumDamage = projectile.blastMaximumDamage;
     request.critical = projectile.critical;
     request.quietBlast = projectile.quietBlast;
+    request.partyBlast = projectile.partyBlast;
     request.sourceX = struck.preciseX;
     request.sourceY = struck.preciseY;
     request.sourceZ = fromZ;
@@ -1321,6 +1324,7 @@ GameplayProjectileService::buildDeathBlossomFalloutSpawnRequests(
         request.attackBonus = projectile.attackBonus;
         request.damageType = projectile.damageType;
         request.critical = projectile.critical;
+        request.partyBlast = projectile.partyBlast;
         request.sourceX = x;
         request.sourceY = y;
         request.sourceZ = z + DeathBlossomFalloutSourceHeightOffset;
@@ -2277,6 +2281,13 @@ bool GameplayProjectileService::areaImpactReachesParty(
         impact.y,
         impact.z,
         impactRadius);
+}
+
+float GameplayProjectileService::blastDistanceToParty(
+    const GameplayWorldPoint &partyFeet,
+    const GameplayWorldPoint &impact)
+{
+    return std::hypot(impact.x - partyFeet.x, impact.y - partyFeet.y, impact.z - partyFeet.z);
 }
 
 GameplayWorldPoint GameplayProjectileService::partyPositionAtStep(

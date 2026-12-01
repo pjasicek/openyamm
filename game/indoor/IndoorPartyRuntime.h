@@ -62,6 +62,9 @@ public:
     void invalidateRuntimeGeometryCache();
 
     const IndoorMoveState &movementState() const;
+    // The sector the party's eye stands in where it is now, looked up afresh; movementState().eyeSectorId is the one
+    // the view is drawn from and must follow it. None outside every room.
+    std::optional<int16_t> eyeSectorHere() const;
     // Fly Up/Fly Down while on a ladder: +1, -1 or 0 (devdocs/INDOOR_ROTATING_MOVERS_AND_LADDERS.md, "Ladders").
     void setLadderVerticalInput(int verticalInput);
     bool climbingLadder() const;

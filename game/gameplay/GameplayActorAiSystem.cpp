@@ -55,6 +55,12 @@ constexpr uint32_t IdleStandChancePercent = 25u;
 constexpr float TacticPostArrivalRadius = 48.0f;
 constexpr float TacticPostReturnStepSeconds = 0.5f;
 constexpr float TacticBackOffSeconds = 0.4f;
+// A leashed flyer (D-217 rule 5): its height band around its post, and how near its post's height counts as there.
+constexpr float PostFlightBandBelow = 128.0f;
+constexpr float PostFlightBandAbove = 1024.0f;
+constexpr float TacticPostArrivalHeight = 16.0f;
+// A post's leash draws a body that ended out past it back in, at full speed this far out (keepStepOnLeash).
+constexpr float LeashPullDistance = 128.0f;
 // A traverse eases out of its turn: within traverse rate x this of its goal it closes the rest exponentially.
 constexpr float TacticTraverseEaseSeconds = 0.1f;
 // Skirmishers (ActorTacticsFacts::skirmish): MM9's BaseMelee and BaseEvade scripts
@@ -2092,10 +2098,12 @@ ActorMovementCommit buildActiveMovementCommit(
     ActorMovementCommit result = {};
     const GameplayWorldPoint movementTargetPosition = actorMovementTargetPosition(actor);
     const float verticalTargetDelta = movementTargetPosition.z - actor.world.targetZ;
+    // A leashed flyer climbing or sinking to its post's height (AI_HoldPost) moves too.
     const bool flyingVerticalMove =
         actor.stats.canFly
         && !mm9Rooted(actor)
-        && std::abs(verticalTargetDelta) > 8.0f;
+        && (std::abs(verticalTargetDelta) > 8.0f
+            || (actor.tactics.postLeashRadius > 0.0f && std::abs(update.movementIntent.desiredMoveZ) > 0.001f));
 
     result.resetCrowdSteering = !preserveCrowdSteering;
     result.applyMovement =
@@ -8987,17 +8995,38 @@ void AI_HoldPost(ActorAiCommandContext &ai, float actionSeconds)
     const float deltaHomeX = actor.movement.homePosition.x - actor.movement.position.x;
     const float deltaHomeY = actor.movement.homePosition.y - actor.movement.position.y;
     const float distanceToHome = length2d(deltaHomeX, deltaHomeY);
+    // A leashed flyer goes back to its post's height as well (D-217 rule 5), on its way and once over its post.
+    const float deltaHomeZ = actor.stats.canFly && !mm9Rooted(actor) && actor.tactics.postLeashRadius > 0.0f
+            && std::abs(actor.movement.homePosition.z - actor.movement.position.z) > TacticPostArrivalHeight
+        ? actor.movement.homePosition.z - actor.movement.position.z
+        : 0.0f;
+    const float distanceToHome3d = std::sqrt(distanceToHome * distanceToHome + deltaHomeZ * deltaHomeZ);
 
     if (actor.movement.movementAllowed && actor.movement.effectiveMoveSpeed > 0.0f
-        && distanceToHome > TacticPostArrivalRadius)
+        && (distanceToHome > TacticPostArrivalRadius || deltaHomeZ != 0.0f))
     {
-        const float directionX = deltaHomeX / distanceToHome;
-        const float directionY = deltaHomeY / distanceToHome;
-        ai.faceYaw(std::atan2(directionY, directionX));
-        ai.setActionSeconds(std::min(TacticPostReturnStepSeconds, distanceToHome / actor.movement.effectiveMoveSpeed));
+        const float directionX = distanceToHome > TacticPostArrivalRadius ? deltaHomeX / distanceToHome : 0.0f;
+        const float directionY = distanceToHome > TacticPostArrivalRadius ? deltaHomeY / distanceToHome : 0.0f;
+        const float levelShare = distanceToHome > TacticPostArrivalRadius ? distanceToHome / distanceToHome3d : 0.0f;
+
+        if (directionX != 0.0f || directionY != 0.0f)
+        {
+            ai.faceYaw(std::atan2(directionY, directionX));
+        }
+
+        ai.setActionSeconds(
+            std::min(TacticPostReturnStepSeconds, distanceToHome3d / actor.movement.effectiveMoveSpeed));
         ai.setIdleDecisionSeconds(0.0f);
         ai.decide(ActorAiDecisionKind::ReturnHome, actor.movement.patrolTarget ? "patrol" : "post");
         AI_RandomMove(ai, directionX, directionY);
+
+        if (deltaHomeZ != 0.0f)
+        {
+            ai.setDesiredMovement(directionX * levelShare, directionY * levelShare);
+            ai.update().movementIntent.desiredMoveZ =
+                levelShare > 0.0f ? deltaHomeZ / distanceToHome3d : (deltaHomeZ > 0.0f ? 1.0f : -1.0f);
+        }
+
         return;
     }
 
@@ -9580,10 +9609,32 @@ void appendActorUpdate(ActorAiFrameResult &result, const ActorAiUpdate &update)
 // A post's leash travels with the step to the world (keepStepOnLeash), which steers last; a script's walk is free of it.
 void attachPostLeash(const ActorAiFacts &actor, ActorAiUpdate &update)
 {
-    if (actor.tactics.holdPost && actor.tactics.postLeashRadius > 0.0f && !actor.movement.scriptedMoveTarget)
+    if (!actor.tactics.holdPost || actor.tactics.postLeashRadius <= 0.0f || actor.movement.scriptedMoveTarget)
     {
-        update.movementIntent.leashRadius = actor.tactics.postLeashRadius;
-        update.movementIntent.leashHome = actor.movement.homePosition;
+        return;
+    }
+
+    update.movementIntent.leashRadius = actor.tactics.postLeashRadius;
+    update.movementIntent.leashHome = actor.movement.homePosition;
+
+    // A leashed flyer out of its height band (a sink after a low target, a push) heads straight back into it whatever
+    // it is doing (D-217 rule 5); the world keeps each step it takes inside the band (keepFlightInBand).
+    const float footZ = actor.movement.position.z;
+    const float homeZ = actor.movement.homePosition.z;
+
+    if (!actor.stats.canFly || mm9Rooted(actor) || !actor.movement.movementAllowed || isDeadOrDying(actor)
+        || actor.movement.effectiveMoveSpeed <= 0.0f
+        || (footZ >= homeZ - PostFlightBandBelow && footZ <= homeZ + PostFlightBandAbove))
+    {
+        return;
+    }
+
+    update.movementIntent.applyMovement = true;
+    update.movementIntent.desiredMoveZ = footZ < homeZ ? 1.0f : -1.0f;
+
+    if (update.movementIntent.moveSpeed <= 0.0f)
+    {
+        update.movementIntent.moveSpeed = actor.movement.effectiveMoveSpeed;
     }
 }
 
@@ -9710,12 +9761,49 @@ void keepStepOnLeash(float leashRadius, const GameplayWorldPoint &home, float po
     const float fromHomeSquared = fromHomeX * fromHomeX + fromHomeY * fromHomeY;
     const float outward = fromHomeX * directionX + fromHomeY * directionY;
 
-    if (fromHomeSquared < leashRadius * leashRadius || outward <= 0.0f)
+    if (fromHomeSquared < leashRadius * leashRadius)
     {
         return;
     }
 
-    directionX -= fromHomeX * outward / fromHomeSquared;
-    directionY -= fromHomeY * outward / fromHomeSquared;
+    if (outward > 0.0f)
+    {
+        directionX -= fromHomeX * outward / fromHomeSquared;
+        directionY -= fromHomeY * outward / fromHomeSquared;
+    }
+
+    // Out past the leash: at least this much of the step leads back in.
+    const float fromHome = std::sqrt(fromHomeSquared);
+    const float pull = std::min((fromHome - leashRadius) / LeashPullDistance, 1.0f);
+    const float inward = -(directionX * fromHomeX + directionY * fromHomeY) / fromHome;
+
+    if (inward >= pull)
+    {
+        return;
+    }
+
+    directionX -= fromHomeX / fromHome * (pull - inward);
+    directionY -= fromHomeY / fromHome * (pull - inward);
+    const float length = std::hypot(directionX, directionY);
+
+    if (length > 1.0f)
+    {
+        directionX /= length;
+        directionY /= length;
+    }
+}
+
+float keepFlightInBand(float leashRadius, const GameplayWorldPoint &home, float footZ, float stepLength,
+    float desiredMoveZ)
+{
+    if (leashRadius <= 0.0f || stepLength <= 0.0f)
+    {
+        return desiredMoveZ;
+    }
+
+    // The shares of a full step that end at the band's floor and ceiling: positive below it, negative above it.
+    const float toLow = (home.z - PostFlightBandBelow - footZ) / stepLength;
+    const float toHigh = (home.z + PostFlightBandAbove - footZ) / stepLength;
+    return std::clamp(desiredMoveZ, std::min(toLow, 1.0f), std::max(toHigh, -1.0f));
 }
 }

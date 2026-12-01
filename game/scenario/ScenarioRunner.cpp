@@ -4433,6 +4433,7 @@ bool runWalkTo(
 // lets the world run; status() returns the status lines shown since its last call, in this step or an earlier one (a
 // walk_to's step plate, a move within the map), " | " between them; qbit(id),
 // has_item(item_id) and mapvar(name) read the state; held() is the item on the cursor (0: none), item_count(item_id) the packs' count of it and pack_items() every pack item ("id x count"), discard(item_id) drops one from the packs (a player making room), door_state(id) is a door's state (as seen);
+// item_identified(item_id) is true when the party carries or holds the item and no copy of it is unidentified;
 // take_chest() presses the open chest's Take All and close() Escape
 // (false when nothing was open); log(text) prints; pose(x, y, z, yaw, pitch) stands the party there looking that way,
 // interact() presses the interact key (returns whether something was used and the map event it ran) and
@@ -4740,6 +4741,43 @@ int scenarioPlayItemCount(lua_State *pLuaState)
     return 1;
 }
 
+// item_identified(item_id): the party carries or holds the item and no copy of it is unidentified.
+int scenarioPlayItemIdentified(lua_State *pLuaState)
+{
+    ScenarioPlayContext &play = scenarioPlayContext(pLuaState);
+    const Party *pParty = play.pContext->runtimeDriver->party();
+    const uint32_t itemId = uint32_t(luaL_checkinteger(pLuaState, 1));
+    bool found = false;
+    bool identified = true;
+    const auto see = [&found, &identified, itemId](const InventoryItem &item)
+    {
+        if (item.objectDescriptionId == itemId)
+        {
+            found = true;
+            identified = identified && item.identified;
+        }
+    };
+
+    if (pParty != nullptr)
+    {
+        for (const Character &member : pParty->members())
+        {
+            for (const InventoryItem &item : member.inventory)
+            {
+                see(item);
+            }
+        }
+    }
+
+    if (const std::optional<InventoryItem> held = play.pContext->runtimeDriver->heldCursorItem())
+    {
+        see(*held);
+    }
+
+    lua_pushboolean(pLuaState, found && identified);
+    return 1;
+}
+
 int scenarioPlayPackItems(lua_State *pLuaState)
 {
     ScenarioPlayContext &play = scenarioPlayContext(pLuaState);
@@ -4974,11 +5012,12 @@ bool runPlayLua(
     luaL_requiref(pLuaState, LUA_TABLIBNAME, luaopen_table, 1);
     luaL_requiref(pLuaState, LUA_MATHLIBNAME, luaopen_math, 1);
     lua_settop(pLuaState, 0);
-    const std::array<std::pair<const char *, lua_CFunction>, 31> functions = {{
+    const std::array<std::pair<const char *, lua_CFunction>, 32> functions = {{
         {"clear_hostiles", scenarioPlayClearHostiles}, {"party", scenarioPlayParty}, {"held", scenarioPlayHeld},
         {"hover", scenarioPlayHover},
         {"stow", scenarioPlayStow}, {"take", scenarioPlayTake}, {"conditions", scenarioPlayConditions},
-        {"item_count", scenarioPlayItemCount}, {"pack_items", scenarioPlayPackItems},
+        {"item_count", scenarioPlayItemCount}, {"item_identified", scenarioPlayItemIdentified},
+        {"pack_items", scenarioPlayPackItems},
         {"classes", scenarioPlayClasses}, {"experience", scenarioPlayExperience}, {"gold", scenarioPlayGold},
         {"remember", scenarioPlayRemember}, {"recall", scenarioPlayRecall},
         {"discard", scenarioPlayDiscard}, {"door_state", scenarioPlayDoorState},
@@ -6579,6 +6618,91 @@ bool assertLight(
     }
 
     return true;
+}
+
+// assert land_shade: {x, y, states, direct_min, direct_max, sun_min, sun_max, report}: the outdoor terrain's baked light
+// at a world point as the map draws it now, the bake's land-shade states (D-241) laid over its base: the brightest
+// channel of the direct-sun and sun pages at the nearest terrain texel (linear light, as baked). states: how many
+// land-shade states lie over the base. The map needs land-shade states.
+bool assertLandShade(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures)
+{
+    const YAML::Node node = step.payload["land_shade"];
+
+    if (!node)
+    {
+        return true;
+    }
+
+    if (!node.IsMap() || !node["x"] || !node["y"] || !ensureRuntimeDriver(context, failures))
+    {
+        failures.push_back(stepLocation(step) + ": land_shade needs {x, y} and an active runtime");
+        return false;
+    }
+
+    const OutdoorLightingData *pLighting = context.runtimeDriver->outdoorLightingData();
+    std::vector<uint32_t> sun;
+    std::vector<uint32_t> sky;
+    std::vector<uint32_t> direct;
+
+    if (pLighting == nullptr || !pLighting->composeLandShadePages(sun, sky, direct) || direct.empty())
+    {
+        failures.push_back(stepLocation(step) + ": land_shade needs an outdoor map with land-shade states");
+        return false;
+    }
+
+    const OutdoorLightmapAtlasPage &page = pLighting->atlasPages[pLighting->terrainPageIndex];
+    const std::array<float, 4> &bounds = pLighting->terrainBounds;
+    const auto texelIndex = [&](float value, float first, float extent, uint32_t size)
+    {
+        const long index = std::lround((value - first) / extent * float(size - 1));
+        return size_t(std::clamp(index, 0L, long(size) - 1));
+    };
+    const size_t texel = texelIndex(node["y"].as<float>(), bounds[1], bounds[3], page.height) * page.width
+        + texelIndex(node["x"].as<float>(), bounds[0], bounds[2], page.width);
+    // A BGRM texel's brightest channel: RGB * M * 4, the bytes normalized.
+    const auto light = [](uint32_t bgrm)
+    {
+        const uint32_t brightest = std::max({bgrm & 0xffu, (bgrm >> 8) & 0xffu, (bgrm >> 16) & 0xffu});
+        return float(brightest) * float(bgrm >> 24) * 4.0f / (255.0f * 255.0f);
+    };
+    const float directLight = light(direct[texel]);
+    const float sunLight = light(sun[texel]);
+    const size_t states = pLighting->landShadeSelection.size();
+
+    if (node["report"].as<bool>(false))
+    {
+        std::ostringstream message;
+        message << "LAND_SHADE x=" << node["x"].as<float>() << " y=" << node["y"].as<float>() << " states=" << states
+                << " direct=" << directLight << " sun=" << sunLight << " sky=" << light(sky[texel]);
+        scenarioLog(context, ScenarioLogColor::Default, message.str());
+    }
+
+    bool success = true;
+    const auto check = [&](const char *pKey, float value, bool minimum)
+    {
+        if (node[pKey] && (minimum ? value < node[pKey].as<float>() : value > node[pKey].as<float>()))
+        {
+            failures.push_back(stepLocation(step) + ": land_shade " + pKey + " " + node[pKey].as<std::string>()
+                + ", the land has " + std::to_string(value));
+            success = false;
+        }
+    };
+    check("direct_min", directLight, true);
+    check("direct_max", directLight, false);
+    check("sun_min", sunLight, true);
+    check("sun_max", sunLight, false);
+
+    if (node["states"] && states != node["states"].as<size_t>())
+    {
+        failures.push_back(stepLocation(step) + ": land_shade expected " + node["states"].as<std::string>()
+            + " states laid, found " + std::to_string(states));
+        success = false;
+    }
+
+    return success;
 }
 
 // assert scripted_fog: {active, near, far}: the map script's fog (evt.SetFog / evt.ClearFog); near and far within a
@@ -11925,6 +12049,8 @@ bool assertChestView(
 // party_position: {x, y, radius, z_min, z_max, facing, facing_within}: the party stands within `radius` (default 64)
 // of (x, y), its feet between z_min and z_max when given, and with `facing` (the game's direction units, 0 east, 512
 // north, 2048 a full turn, as an arrival's facing) it faces within `facing_within` (default 64) of it.
+// eye_sector_current: true (indoors): the sector the view is drawn from is the one the party's eye stands in (a lift
+// ridden into another room took the eye's sector along).
 bool assertPartyPosition(
     ScenarioExecutionContext &context,
     const ScenarioStep &step,
@@ -11959,9 +12085,11 @@ bool assertPartyPosition(
         facingRight = std::min(apart, 2048.0f - apart) <= node["facing_within"].as<float>(64.0f);
     }
 
+    const bool eyeSectorRight = !node["eye_sector_current"] || !node["eye_sector_current"].as<bool>()
+        || context.runtimeDriver->partyEyeSectorCurrent().value_or(false);
     const bool inside = dx * dx + dy * dy <= radius * radius
         && (!node["z_min"] || pose.z >= node["z_min"].as<float>())
-        && (!node["z_max"] || pose.z <= node["z_max"].as<float>()) && facingRight;
+        && (!node["z_max"] || pose.z <= node["z_max"].as<float>()) && facingRight && eyeSectorRight;
     const std::string actual =
         "(" + std::to_string(pose.x) + ", " + std::to_string(pose.y) + ", " + std::to_string(pose.z) + ") facing "
         + std::to_string(int(std::lround(facingUnits)));
@@ -11977,7 +12105,8 @@ bool assertPartyPosition(
     {
         failures.push_back(stepLocation(step) + ": party at " + actual + ", expected within "
             + std::to_string(radius) + " of (" + node["x"].as<std::string>() + ", " + node["y"].as<std::string>()
-            + ")" + (node["facing"] ? " facing " + node["facing"].as<std::string>() : std::string()));
+            + ")" + (node["facing"] ? " facing " + node["facing"].as<std::string>() : std::string())
+            + (eyeSectorRight ? "" : "; the view is drawn from another sector than the one the eye stands in"));
         return false;
     }
 
@@ -12732,6 +12861,7 @@ bool runAssert(
     success = assertImplantsShown(context, step, failures) && success;
     success = assertDimensionDoor(context, step, failures) && success;
     success = assertLight(context, step, failures) && success;
+    success = assertLandShade(context, step, failures) && success;
     success = assertDecorationClip(context, step, failures) && success;
     success = assertScriptedFog(context, step, failures) && success;
     success = assertCharges(context, step, failures) && success;

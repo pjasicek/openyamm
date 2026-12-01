@@ -5,8 +5,10 @@ assets_dev/engine/rulesets/maw/worlds/xeen/balance.yml is the only file edited b
 This tool
   - checks it against Xeen's maps, monsters and quest bits: every Xeen map listed with a band in order, madness
     levels, natives naming Xeen families, story bands on Xeen quest bits, exclusions naming Xeen monsters, and the
-    `xeen` columns of rulesets/maw/data/promotions.yml naming Xeen quest bits; and that every pack reserve
-    (tools/maw/xeen_pack_reserve.py) was placed against the installed scene;
+    `xeen` columns of rulesets/maw/data/promotions.yml naming Xeen quest bits; that every pack reserve
+    (tools/maw/xeen_pack_reserve.py) was placed against the installed scene; and that `story_empty` names exactly
+    the dungeons whose own load events hide every hostile monster once their quest bits are set (MAW offers no
+    reset of those: it would bring nothing back);
   - writes beside it item_bases.yml (MAW bases of Xeen's ordinary gear: the gem gear on the base of the MM6-MM8 item
     whose picture it wears) and new_game_continents.yml (Xeen's new-game card with MAW's four new class lines, which
     ruleset.yml puts in place of the world's own card);
@@ -193,6 +195,58 @@ def quest_bits():
     return {int(value): name for name, value in re.findall(r'\["([^"]+)"\] = (\d+)', text)}
 
 
+def hostile_rows():
+    """The Xeen monster rows whose faction is not the party's friend (worlds/xeen/relations.yml)."""
+    relations = yaml.safe_load((WORLD / "relations.yml").read_text())
+    friendly = {entry["from"] for entry in relations.get("relations") or []
+                if entry.get("to") == "party" and entry.get("relation") == "friendly"}
+    rows = set()
+    for name, faction in (relations.get("factions") or {}).items():
+        for part in faction.get("monsters") or []:
+            first, _, last = str(part).partition("-")
+            if name not in friendly:
+                rows.update(range(int(first), int(last or first) + 1))
+    return rows
+
+
+def story_emptied():
+    """The installed dungeons whose load events hide every hostile actor group once some quest bits are set (a burnt
+    lair, a clan at peace: `trigger: load` events with a qbit condition and `hide_actors`), with those bits. Read
+    from the installed map Lua and scenes. A refill of such a map brings nothing back, so `story_empty` in balance.yml
+    must name it with the same bits (MawMapLevels::storyEmptied; a player's pin in the Troll Warren, 2026-11-30)."""
+    hostile = hostile_rows()
+    emptied = {}
+    for lua in sorted((WORLD / "events/maps").glob("xeen_*.lua")):
+        scene = WORLD / "maps" / (lua.stem + ".scene.yml")
+        if not (WORLD / "maps" / (lua.stem + ".blv")).exists() or not scene.exists():
+            continue
+        text = lua.read_text()
+        on_load = re.search(r"onLoad = \{([^}]*)\}", text)
+        load_ids = {int(value) for value in re.findall(r"\d+", on_load.group(1))} if on_load else set()
+        hidden, bits = set(), set()
+        for event in re.finditer(r"RegisterEvent\((\d+),[^\n]*\n(.*?)\nend,", text, re.S):
+            groups = {int(value) for value in
+                      re.findall(r"evt\.SetMonGroupBit\((\d+), MonsterBits\.Invisible, 1\)", event.group(2))}
+            condition = re.match(r"\s*if not \((.*)\) then\s*\n\s*return", event.group(2))
+            # Only a plain "these quest bits are set" condition empties a map for good.
+            if int(event.group(1)) not in load_ids or not groups or not condition or not re.fullmatch(
+                    r"\(*IsQBitSet\(QBit\(\d+\)\)\)*(?: and \(*IsQBitSet\(QBit\(\d+\)\)\)*)*", condition.group(1)):
+                continue
+            hidden |= groups
+            bits |= {int(value) for value in re.findall(r"QBit\((\d+)\)", condition.group(1))}
+        if not hidden:
+            continue
+        hostile_groups = set()
+        for actor in scene.read_text().split("- actor_index:")[1:]:
+            row = re.search(r"^\s+monster_info_id: (\d+)", actor, re.M)
+            group = re.search(r"^\s+group: (\d+)", actor, re.M)
+            if row and group and int(row.group(1)) in hostile:
+                hostile_groups.add(int(group.group(1)))
+        if hostile_groups and hostile_groups <= hidden:
+            emptied[lua.stem + ".blv"] = sorted(bits)
+    return emptied
+
+
 def excluded(exclusions, monster_id, monster):
     for value in exclusions:
         text = str(value)
@@ -234,6 +288,16 @@ def check(balance, world_maps, monsters):
         for value in entry.get("completion_exclude") or []:
             if not any(excluded([value], monster_id, monster) for monster_id, monster in monsters.items()):
                 errors.append(f"{name}: completion_exclude {value!r} names no Xeen monster")
+        for bit in entry.get("story_empty") or []:
+            if not QBITS[0] <= bit <= QBITS[1] or bit not in bits:
+                errors.append(f"{name}: story_empty qbit {bit} is no Xeen quest bit")
+    emptied = story_emptied()
+    for name in sorted(set(emptied) | {name for name, entry in maps.items() if entry.get("story_empty")}):
+        declared = sorted(maps.get(name, {}).get("story_empty") or [])
+        if declared != emptied.get(name, []):
+            errors.append(f"{name}: story_empty {declared or 'missing'}, but its load events hide every hostile monster "
+                          f"under {emptied.get(name) or 'no quest bits'}: state the same bits (MAW offers no reset of a "
+                          "dungeon that would come back empty)")
     errors += reserve_errors()
     promotions = yaml.safe_load(PROMOTIONS.read_text())["kinds"]
     for kind, entry in promotions.items():

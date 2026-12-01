@@ -3161,12 +3161,19 @@ TEST_CASE("D-54: a post's leash travels with every step and holds the step the w
     using OpenYAMM::Game::keepStepOnLeash;
     const OpenYAMM::Game::GameplayWorldPoint home = {1000.0f, 1000.0f, 0.0f};
 
-    // Beyond the leash: the outward part goes, a sideways part stays (it slides along the circle).
+    // Beyond the leash: the outward part goes, a sideways part stays (it slides along the circle), and a step that
+    // went out anyway (a push, a slide along a wall) is drawn back in, harder the further out it is (RQ-1).
     float directionX = 0.6f;
     float directionY = 0.8f;
     keepStepOnLeash(1024.0f, home, 1000.0f + 1100.0f, 1000.0f, directionX, directionY);
-    CHECK(directionX == doctest::Approx(0.0f));
+    CHECK(directionX == doctest::Approx(-76.0f / 128.0f));
     CHECK(directionY == doctest::Approx(0.8f));
+    directionX = 0.0f;
+    directionY = 1.0f;
+    keepStepOnLeash(1024.0f, home, 1000.0f + 1024.0f + 512.0f, 1000.0f, directionX, directionY);
+    CHECK(directionX < -0.7f);
+    CHECK(std::hypot(directionX, directionY) == doctest::Approx(1.0f));
+    directionY = 0.8f;
 
     // Straight out: it stands.
     directionX = 1.0f;
@@ -3184,6 +3191,74 @@ TEST_CASE("D-54: a post's leash travels with every step and holds the step the w
     CHECK(directionX == doctest::Approx(1.0f));
     keepStepOnLeash(0.0f, home, 1000.0f + 5000.0f, 1000.0f, directionX, directionY);
     CHECK(directionX == doctest::Approx(1.0f));
+}
+
+TEST_CASE("RQ-1: a leashed flyer keeps to its post's height band and goes home at its post's height (D-217)")
+{
+    using OpenYAMM::Game::keepFlightInBand;
+    const OpenYAMM::Game::GameplayWorldPoint home = {0.0f, 0.0f, 1000.0f};
+
+    // In the band (post z - 128 to + 1,024) a climb or a sink is kept, but no step ends under or over it.
+    CHECK(keepFlightInBand(1536.0f, home, 1500.0f, 4.0f, -1.0f) == doctest::Approx(-1.0f));
+    CHECK(keepFlightInBand(1536.0f, home, 1500.0f, 4.0f, 1.0f) == doctest::Approx(1.0f));
+    CHECK(keepFlightInBand(1536.0f, home, 874.0f, 4.0f, -1.0f) == doctest::Approx(-0.5f));
+    CHECK(keepFlightInBand(1536.0f, home, 872.0f, 4.0f, -1.0f) == doctest::Approx(0.0f));
+    CHECK(keepFlightInBand(1536.0f, home, 2022.0f, 4.0f, 1.0f) == doctest::Approx(0.5f));
+    // Outside it the flyer heads back at full speed, whatever it wanted.
+    CHECK(keepFlightInBand(1536.0f, home, 600.0f, 4.0f, -1.0f) == doctest::Approx(1.0f));
+    CHECK(keepFlightInBand(1536.0f, home, 600.0f, 4.0f, 0.0f) == doctest::Approx(1.0f));
+    CHECK(keepFlightInBand(1536.0f, home, 2400.0f, 4.0f, 0.3f) == doctest::Approx(-1.0f));
+    // Without a leash nothing changes.
+    CHECK(keepFlightInBand(0.0f, home, 600.0f, 4.0f, -1.0f) == doctest::Approx(-1.0f));
+
+    // A leashed flyer standing under its band (it sank there after a target) climbs back, with or without a target.
+    ActorAiFacts actor = makeTacticRangedActor(0.0f, 0.0f, 0.0f);
+    actor.target = {};
+    actor.status.hostileToParty = false;
+    actor.status.hasDetectedParty = false;
+    actor.stats.canFly = true;
+    actor.tactics.holdPost = true;
+    actor.tactics.postLeashRadius = 1536.0f;
+    actor.movement.homePosition = home;
+    actor.movement.position = {0.0f, 0.0f, 600.0f};
+    actor.movement.distanceToParty = 6000.0f;
+    actor.runtime.motionState = ActorAiMotionState::Standing;
+    const OpenYAMM::Game::ActorAiUpdate climbing = updateOne(actor);
+    CHECK(climbing.movementIntent.applyMovement);
+    CHECK(climbing.movementIntent.desiredMoveZ == doctest::Approx(1.0f));
+    CHECK(climbing.movementIntent.desiredMoveX == doctest::Approx(0.0f));
+
+    // At its post in plan but under it: it goes back to its post's height.
+    actor.movement.position = {0.0f, 0.0f, 950.0f};
+    const OpenYAMM::Game::ActorAiUpdate rising = updateOne(actor);
+    CHECK(rising.movementIntent.applyMovement);
+    CHECK(rising.movementIntent.desiredMoveZ > 0.9f);
+
+    // On its way home it climbs or sinks toward its post's height as it goes.
+    actor.movement.position = {-800.0f, 0.0f, 1600.0f};
+    const OpenYAMM::Game::ActorAiUpdate returning = updateOne(actor);
+    CHECK(returning.movementIntent.applyMovement);
+    CHECK(returning.movementIntent.desiredMoveX > 0.7f);
+    CHECK(returning.movementIntent.desiredMoveZ < -0.5f);
+    CHECK(std::hypot(returning.movementIntent.desiredMoveX, returning.movementIntent.desiredMoveZ)
+        == doctest::Approx(1.0f));
+
+    // Home and at its height: it stands.
+    actor.movement.position = home;
+    actor.runtime.yawRadians = 0.0f;
+    CHECK_FALSE(updateOne(actor).movementIntent.applyMovement);
+
+    // A walker, or a flyer without a leash, is unchanged: no climb back.
+    ActorAiFacts walker = actor;
+    walker.stats.canFly = false;
+    walker.movement.position = {0.0f, 0.0f, 600.0f};
+    CHECK(updateOne(walker).movementIntent.desiredMoveZ == doctest::Approx(0.0f));
+    ActorAiFacts free = actor;
+    free.tactics.holdPost = false;
+    free.tactics.postLeashRadius = 0.0f;
+    free.movement.wanderRadius = 0.0f;
+    free.movement.position = {0.0f, 0.0f, 600.0f};
+    CHECK(updateOne(free).movementIntent.desiredMoveZ == doctest::Approx(0.0f));
 }
 
 TEST_CASE("actor tactics ease a traverse onto its target instead of stopping dead")

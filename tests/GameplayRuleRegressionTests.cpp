@@ -8,6 +8,7 @@
 #include "game/events/EventRuntime.h"
 #include "game/events/EventDialogContent.h"
 #include "game/gameplay/GameplayActionController.h"
+#include "game/gameplay/CombatLog.h"
 #include "game/gameplay/GameplayCombatController.h"
 #include "game/gameplay/CorpseLootRuntime.h"
 #include "game/gameplay/GameMechanics.h"
@@ -4093,6 +4094,112 @@ TEST_CASE("Pain Reflection reflects monster projectile damage from party member"
     CHECK_EQ(world.reflectedDamageRequests.front().sourcePartyMemberIndex, 0u);
 }
 
+TEST_CASE("a party's own blast takes no map actor as its source")
+{
+    // D-222 (Xeen XD-23 p3): a party missile's source id is its caster's slot + 1, never a map actor's index. Map actor
+    // 1 here is a monster whose hit always paralyses; the caster is under Pain Reflection.
+    constexpr uint32_t ActorId = 1;
+    constexpr int Damage = 40;
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+
+    struct BlastTestWorldRuntime : PainReflectionTestWorldRuntime
+    {
+        const OpenYAMM::Game::SpellTable *pSpells = nullptr;
+
+        const OpenYAMM::Game::SpellTable *spellTable() const override
+        {
+            return pSpells;
+        }
+    };
+
+    const OpenYAMM::Game::SpellEntry *pFireball =
+        gameData.spellTable.findById(OpenYAMM::Game::spellIdValue(OpenYAMM::Game::SpellId::Fireball));
+    REQUIRE(pFireball != nullptr);
+
+    // The indoor world records a party spell's blast as Attack 1, the outdoor one as Spell 1.
+    for (const OpenYAMM::Game::GameplayActorAttackAbility ability :
+        {OpenYAMM::Game::GameplayActorAttackAbility::Attack1, OpenYAMM::Game::GameplayActorAttackAbility::Spell1})
+    {
+        CAPTURE(int(ability));
+        OpenYAMM::Game::Party party = makeMonsterSpecialAttackTestParty();
+        party.applyCharacterBuff(
+            0,
+            OpenYAMM::Game::CharacterBuffId::PainReflection,
+            60.0f,
+            Damage,
+            OpenYAMM::Game::spellIdValue(OpenYAMM::Game::SpellId::PainReflection),
+            Damage,
+            OpenYAMM::Game::SkillMastery::Expert,
+            0);
+
+        BlastTestWorldRuntime world = {};
+        world.pSpells = &gameData.spellTable;
+        world.actorInfo = OpenYAMM::Game::GameplayCombatActorInfo{
+            .actorId = ActorId,
+            .monsterLevel = 100,
+            .attackBonus = 1000,
+            .specialAttackKind = OpenYAMM::Game::MonsterSpecialAttackKind::Paralyze,
+            .specialAttackLevel = 1,
+            .displayName = "Borrowed Monster",
+        };
+        world.actorInfo->spell1Condition = OpenYAMM::Game::MonsterSpecialAttackKind::Paralyze;
+        world.actorInfo->spellConditionChance = 1.0f;
+
+        OpenYAMM::Game::GameplayProjectileService::ProjectileState fireball = {};
+        fireball.sourceKind = OpenYAMM::Game::GameplayProjectileService::ProjectileState::SourceKind::Party;
+        fireball.sourceId = 1;
+        fireball.sourcePartyMemberIndex = 0;
+        fireball.spellId = pFireball->id;
+        fireball.damage = Damage;
+        fireball.damageType = OpenYAMM::Game::CombatDamageType::Fire;
+
+        OpenYAMM::Game::CombatLog log;
+        log.setRecording(true);
+        OpenYAMM::Game::bindCombatLog(&log);
+        OpenYAMM::Game::GameplayCombatController controller = {};
+        controller.recordPartyProjectileImpact(fireball, Damage, true, ability, 100.0f);
+        OpenYAMM::Game::GameplayCombatController::PendingCombatEventContext context{party, &world, nullptr};
+        controller.handleAndClearPendingCombatEvents(context);
+        OpenYAMM::Game::bindCombatLog(nullptr);
+
+        // Its rolled damage through Standard resistance (the member has none), at any distance inside the blast.
+        const OpenYAMM::Game::Character *pMember = party.member(0);
+        REQUIRE(pMember != nullptr);
+        CHECK_EQ(pMember->health, 100 - Damage);
+        // Nothing of the monster: no condition, no reflection onto it, and the log names the spell.
+        CHECK_FALSE(pMember->conditions.test(static_cast<size_t>(OpenYAMM::Game::CharacterCondition::Paralyzed)));
+        CHECK(world.reflectedDamageRequests.empty());
+        REQUIRE_EQ(log.entries().size(), 1u);
+        CHECK(log.entries()[0].kind == OpenYAMM::Game::CombatLogKind::Taken);
+        CHECK_EQ(log.entries()[0].attacker, pFireball->name);
+        CHECK_EQ(log.entries()[0].target, "Ariel");
+        CHECK_EQ(log.entries()[0].amount, Damage);
+    }
+
+    // A monster's missile with the same id still has its monster behind it.
+    OpenYAMM::Game::Party party = makeMonsterSpecialAttackTestParty();
+    PainReflectionTestWorldRuntime world = {};
+    world.actorInfo = OpenYAMM::Game::GameplayCombatActorInfo{
+        .actorId = ActorId,
+        .monsterLevel = 100,
+        .attackBonus = 1000,
+        .specialAttackKind = OpenYAMM::Game::MonsterSpecialAttackKind::Paralyze,
+        .specialAttackLevel = 1,
+        .displayName = "Paralyzing Archer",
+    };
+    OpenYAMM::Game::GameplayProjectileService::ProjectileState arrow = {};
+    arrow.sourceKind = OpenYAMM::Game::GameplayProjectileService::ProjectileState::SourceKind::Actor;
+    arrow.sourceId = ActorId;
+    arrow.attackBonus = 1000;
+    arrow.damage = 1;
+    OpenYAMM::Game::GameplayCombatController controller = {};
+    controller.recordPartyProjectileImpact(arrow, 1, false, OpenYAMM::Game::GameplayActorAttackAbility::Attack1);
+    OpenYAMM::Game::GameplayCombatController::PendingCombatEventContext context{party, &world, nullptr};
+    controller.handleAndClearPendingCombatEvents(context);
+    REQUIRE(party.member(0) != nullptr);
+    CHECK(party.member(0)->conditions.test(static_cast<size_t>(OpenYAMM::Game::CharacterCondition::Paralyzed)));
+}
+
 TEST_CASE("Protection from Magic blocks regular monster condition special attacks")
 {
     constexpr uint32_t ActorId = 79;
@@ -7188,6 +7295,68 @@ TEST_CASE("indoor lava support applies recurring burning damage")
 
     CHECK_EQ(partyRuntime.party().burningDamageTicks(), 1u);
     CHECK_GE(partyRuntime.party().totalHealth(), levitatingHealth);
+}
+
+TEST_CASE("a mover's carry takes the party's eye into the room it rides into")
+{
+    // A lift cage ridden up through a floor hole in turn-based mode (Xeen FD-01, a player's pin of 2026-11-30): the
+    // party stands still, so no movement step looks its sectors up, and the view was drawn from the shaft's foot.
+    OpenYAMM::Game::IndoorMapData mapData = {};
+    mapData.vertices = {
+        {-512, -512, 0}, {512, -512, 0}, {512, 512, 0}, {-512, 512, 0},
+        {-512, -512, 512}, {512, -512, 512}, {512, 512, 512}, {-512, 512, 512},
+    };
+
+    OpenYAMM::Game::IndoorFace shaftFloor = {};
+    shaftFloor.vertexIndices = {0, 1, 2, 3};
+    shaftFloor.facetType = 3;
+    shaftFloor.roomNumber = 1;
+    OpenYAMM::Game::IndoorFace headFloor = {};
+    headFloor.vertexIndices = {4, 5, 6, 7};
+    headFloor.facetType = 3;
+    headFloor.roomNumber = 2;
+    mapData.faces = {shaftFloor, headFloor};
+
+    const auto room = [](int16_t minZ, int16_t maxZ, uint16_t floorFace)
+    {
+        OpenYAMM::Game::IndoorSector sector = {};
+        sector.floorCount = 1;
+        sector.faceCount = 1;
+        sector.nonBspFaceCount = 1;
+        sector.minX = -512;
+        sector.maxX = 512;
+        sector.minY = -512;
+        sector.maxY = 512;
+        sector.minZ = minZ;
+        sector.maxZ = maxZ;
+        sector.floorFaceIds = {floorFace};
+        sector.faceIds = {floorFace};
+        sector.nonBspFaceIds = {floorFace};
+        return sector;
+    };
+    mapData.sectors = {OpenYAMM::Game::IndoorSector{}, room(0, 512, 0), room(512, 1024, 1)};
+
+    std::optional<OpenYAMM::Game::MapDeltaData> mapDeltaData = OpenYAMM::Game::MapDeltaData{};
+    std::optional<OpenYAMM::Game::EventRuntimeState> eventRuntimeState = OpenYAMM::Game::EventRuntimeState{};
+    OpenYAMM::Game::IndoorMovementController movementController(mapData, &mapDeltaData, &eventRuntimeState);
+    OpenYAMM::Game::ItemTable itemTable = {};
+    OpenYAMM::Game::IndoorPartyRuntime partyRuntime(std::move(movementController), itemTable);
+    partyRuntime.initializeEyePosition(0.0f, 0.0f, 160.0f, true);
+    REQUIRE(partyRuntime.movementState().grounded);
+    REQUIRE_EQ(partyRuntime.movementState().eyeSectorId, 1);
+
+    // The whole ride at once, and nothing else: no update of the party follows a carry in turn-based mode.
+    partyRuntime.translatePartyPosition(0.0f, 0.0f, 512.0f);
+    REQUIRE_EQ(partyRuntime.eyeSectorHere(), std::optional<int16_t>(2));
+    CHECK_EQ(partyRuntime.movementState().eyeSectorId, 2);
+    CHECK(partyRuntime.movementState().grounded);
+
+    // Between two rooms' bounds the eye is in no sector: the last one stays.
+    partyRuntime.translatePartyPosition(0.0f, 0.0f, 2000.0f);
+    REQUIRE_FALSE(partyRuntime.eyeSectorHere().has_value());
+    CHECK_EQ(partyRuntime.movementState().eyeSectorId, 2);
+    partyRuntime.translatePartyPosition(0.0f, 0.0f, -2512.0f);
+    CHECK_EQ(partyRuntime.movementState().eyeSectorId, 1);
 }
 
 TEST_CASE("indoor party runtime applies fall damage after airborne landing")

@@ -3,6 +3,7 @@
 #include "game/gameplay/GameMechanics.h"
 #include "game/rules/ActorRulesetFacts.h"
 #include "game/rules/DamagePipeline.h"
+#include "game/rules/PartyBlastFacts.h"
 
 #include <cstdint>
 #include <optional>
@@ -258,6 +259,12 @@ struct CharacterDamageHit
     bool attackerDebuffed = false;
     // A party of one covered the hit (MAW's Cover halves it instead of moving it).
     bool coverHalved = false;
+    // A party's own missile or its blast reaching a party (never a monster's attack, never a trap): what the rules
+    // noted for it at the cast, if anything (CombatRules::partyBlastFacts), and how far the struck party's feet were
+    // from the blast point.
+    bool partyMissile = false;
+    std::optional<PartyBlastFacts> partyBlast;
+    float blastDistance = 0.0f;
     int partyCount = 1;
     std::mt19937 *pRng = nullptr;
     bool stop = false;
@@ -366,6 +373,10 @@ public:
     // roll it as the spell instead (MAW: rollSpellDamage at the caster's stored skill and mastery, SPL-5, SPL-6).
     // Standard: none, the world's own roll.
     virtual std::optional<int> worldSpellDamage(const CharacterSpellCast &cast) const;
+    // What a party's own area spell deals to a party its blast catches, noted at the cast and carried on the missile
+    // (PartyBlastFacts), for rules that size that hit by the caster instead of the missile's own roll (MAW: the
+    // caster's dice, falling off with the distance). Standard: nothing, the missile's own damage.
+    virtual std::optional<PartyBlastFacts> partyBlastFacts(const CharacterSpellCast &cast) const;
     // A damage spell's roll: the table's base plus its dice per skill point at the cast mastery. pCritical, when given,
     // learns whether the roll was a critical hit (Standard: never).
     virtual int rollSpellDamage(const CharacterSpellCast &cast, bool *pCritical = nullptr) const;

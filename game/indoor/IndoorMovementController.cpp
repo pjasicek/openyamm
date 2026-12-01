@@ -1219,6 +1219,26 @@ IndoorMoveState IndoorMovementController::resolveGroundedSupportState(
     return resolved;
 }
 
+std::optional<int16_t> IndoorMovementController::eyeSectorOfBody(
+    float x,
+    float y,
+    float footZ,
+    const IndoorBodyDimensions &body) const
+{
+    if (m_pIndoorMapData == nullptr)
+    {
+        return std::nullopt;
+    }
+
+    const RuntimeGeometryCache &runtimeCache = runtimeGeometryCache();
+    return findIndoorSectorForPoint(
+        *m_pIndoorMapData,
+        runtimeCache.vertices,
+        {x, y, footZ + body.height},
+        &m_runtimeGeometryCache.geometryCache,
+        false);
+}
+
 IndoorMovementController::SweptCollisionRequest IndoorMovementController::buildSweptCollisionRequest(
     const IndoorMoveState &state,
     const IndoorBodyDimensions &body,

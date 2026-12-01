@@ -222,6 +222,101 @@ std::optional<OutdoorLightingData::Probe> OutdoorLightingData::sampleProbe(
     return result;
 }
 
+bool OutdoorLightingData::selectLandShade(const std::vector<bool> &appliedGroups)
+{
+    const auto applied = [&](const LandShadeState &state)
+    {
+        return std::all_of(state.groups.begin(), state.groups.end(),
+            [&](uint32_t group) { return group < appliedGroups.size() && appliedGroups[group]; });
+    };
+    // A state whose groups another applied state also holds gives way to it: states that overlap are never laid
+    // together, the bake made the state of their groups together (loadLandShade checks it).
+    const auto contains = [](const LandShadeState &outer, const LandShadeState &inner)
+    {
+        return outer.groups.size() > inner.groups.size()
+            && std::all_of(inner.groups.begin(), inner.groups.end(), [&](uint32_t group)
+                { return std::find(outer.groups.begin(), outer.groups.end(), group) != outer.groups.end(); });
+    };
+    std::vector<uint32_t> selection;
+
+    for (uint32_t index = 0; index < landShadeStates.size(); ++index)
+    {
+        const LandShadeState &state = landShadeStates[index];
+
+        if (applied(state) && std::none_of(landShadeStates.begin(), landShadeStates.end(),
+                [&](const LandShadeState &other) { return applied(other) && contains(other, state); }))
+        {
+            selection.push_back(index);
+        }
+    }
+
+    if (selection == landShadeSelection)
+    {
+        return false;
+    }
+
+    for (const auto &[index, probe] : landShadeBaseProbes)
+    {
+        probes[index] = probe;
+    }
+
+    for (uint32_t index : selection)
+    {
+        for (const auto &[probeIndex, probe] : landShadeStates[index].probes)
+        {
+            probes[probeIndex] = probe;
+        }
+    }
+
+    // A swapped probe may open or close (indexProbes leaves out the enclosed ones).
+    indexProbes();
+    landShadeSelection = std::move(selection);
+    ++landShadeRevision;
+    return true;
+}
+
+bool OutdoorLightingData::composeLandShadePages(std::vector<uint32_t> &sun, std::vector<uint32_t> &sky,
+    std::vector<uint32_t> &direct) const
+{
+    if (landShadeStates.empty() || terrainPageIndex >= atlasPages.size())
+    {
+        return false;
+    }
+
+    const uint32_t pageWidth = atlasPages[terrainPageIndex].width;
+    sun = landShadeBaseSun;
+    sky = landShadeBaseSky;
+    direct = decodeDirectSunPage(terrainPageIndex);
+    std::vector<uint32_t> patch;
+    const auto lay = [&](const std::vector<uint8_t> &rle, std::vector<uint32_t> &page, const LandShadeState &state)
+    {
+        // The decoder appends to what it is given.
+        patch.clear();
+
+        if (page.empty() || !BakedLightingFormat::decodeRle(rle, 0, rle.size(), size_t(state.width) * state.height,
+                &patch))
+        {
+            return;
+        }
+
+        for (uint32_t row = 0; row < state.height; ++row)
+        {
+            std::copy_n(patch.begin() + size_t(row) * state.width, state.width,
+                page.begin() + size_t(state.y + row) * pageWidth + state.x);
+        }
+    };
+
+    for (uint32_t index : landShadeSelection)
+    {
+        const LandShadeState &state = landShadeStates[index];
+        lay(state.sunRle, sun, state);
+        lay(state.skyRle, sky, state);
+        lay(state.directRle, direct, state);
+    }
+
+    return true;
+}
+
 void scaleOutdoorLightingBrightness(OutdoorLightingData &lightingData, float brightnessScale)
 {
     if (lightingData.hasBakedSources() || !std::isfinite(brightnessScale)
@@ -849,6 +944,275 @@ bool OutdoorLightingDataLoader::loadLamps(
     lightingData.localLightPages = std::move(pages);
     lightingData.bakedLamps = std::move(lamps);
     lightingData.bakedLampRadius = radius;
+    return true;
+}
+
+bool OutdoorLightingDataLoader::loadLandShade(
+    const std::vector<uint8_t> &landShadeBytes,
+    const std::vector<uint8_t> &lightingBytes,
+    OutdoorLightingData &lightingData,
+    std::string &errorMessage) const
+{
+    constexpr std::array<uint8_t, 8> LandShadeMagic = {'O', 'Y', 'M', 'L', 'S', 'H', '1', 0};
+    constexpr uint32_t LandShadeHeaderSize = 48;
+    constexpr size_t ProbeRecordSize = 44;
+    constexpr uint32_t MaxCount = 1000000;
+    lightingData.landShadeGroups.clear();
+    lightingData.landShadeStates.clear();
+    lightingData.landShadeBaseSun.clear();
+    lightingData.landShadeBaseSky.clear();
+    lightingData.landShadeBaseProbes.clear();
+    lightingData.landShadeSelection.clear();
+
+    if (landShadeBytes.size() < LandShadeHeaderSize
+        || !std::equal(LandShadeMagic.begin(), LandShadeMagic.end(), landShadeBytes.begin())
+        || readU32(landShadeBytes, 8) != 1 || readU32(landShadeBytes, 12) != LandShadeHeaderSize)
+    {
+        errorMessage = "invalid outdoor land-shade data header";
+        return false;
+    }
+
+    const uint32_t pageIndex = lightingData.terrainPageIndex;
+
+    // The states lie over one bake's terrain pages: that bake's geometry and bytes.
+    if (!lightingData.hasBakedSources() || pageIndex + 1 >= lightingData.atlasPages.size()
+        || readU64(landShadeBytes, 16) != lightingData.geometryHash
+        || readU64(landShadeBytes, 24) != BakedLightingFormat::contentHash(lightingBytes)
+        || readU32(landShadeBytes, 32) != lightingData.atlasPages[pageIndex].width
+        || readU32(landShadeBytes, 36) != lightingData.atlasPages[pageIndex].height)
+    {
+        errorMessage = "outdoor land-shade data was baked for other lighting";
+        return false;
+    }
+
+    const OutdoorLightmapAtlasPage &sunPage = lightingData.atlasPages[pageIndex];
+    const OutdoorLightmapAtlasPage &skyPage = lightingData.atlasPages[pageIndex + 1];
+    const size_t pagePixels = size_t(sunPage.width) * sunPage.height;
+
+    if (sunPage.pixelsBgra.size() != pagePixels || skyPage.pixelsBgra.size() != pagePixels)
+    {
+        errorMessage = "outdoor land-shade data needs the terrain pages' pixels";
+        return false;
+    }
+
+    size_t faceCount = 0;
+
+    for (const std::vector<OutdoorBModelFaceLighting> &faces : lightingData.facesByBModel)
+    {
+        faceCount += faces.size();
+    }
+
+    const uint32_t groupCount = readU32(landShadeBytes, 40);
+    const uint32_t stateCount = readU32(landShadeBytes, 44);
+    size_t cursor = LandShadeHeaderSize;
+    const auto readCount = [&](uint32_t &value)
+    {
+        if (landShadeBytes.size() - cursor < 4)
+        {
+            return false;
+        }
+        value = readU32(landShadeBytes, cursor);
+        cursor += 4;
+        return value <= MaxCount;
+    };
+    std::vector<OutdoorLightingData::LandShadeGroup> groups(std::min(groupCount, MaxCount));
+
+    for (OutdoorLightingData::LandShadeGroup &group : groups)
+    {
+        uint32_t cogCount = 0;
+        uint32_t groupFaceCount = 0;
+
+        if (!readCount(cogCount) || !readCount(groupFaceCount) || groupFaceCount == 0
+            || (size_t(cogCount) + groupFaceCount) * 4 > landShadeBytes.size() - cursor)
+        {
+            errorMessage = "invalid outdoor land-shade group";
+            return false;
+        }
+
+        // The cogs name the group for tools; the game follows its faces.
+        cursor += size_t(cogCount) * 4;
+        group.faceIds.reserve(groupFaceCount);
+
+        for (uint32_t index = 0; index < groupFaceCount; ++index, cursor += 4)
+        {
+            group.faceIds.push_back(readU32(landShadeBytes, cursor));
+
+            if (group.faceIds.back() >= faceCount)
+            {
+                errorMessage = "outdoor land-shade group names a face the map does not have";
+                return false;
+            }
+        }
+    }
+
+    std::vector<OutdoorLightingData::LandShadeState> states(std::min(stateCount, MaxCount));
+    std::vector<bool> swapped(lightingData.probes.size(), false);
+
+    for (OutdoorLightingData::LandShadeState &state : states)
+    {
+        uint32_t memberCount = 0;
+
+        if (!readCount(memberCount) || memberCount == 0 || size_t(memberCount) * 4 > landShadeBytes.size() - cursor)
+        {
+            errorMessage = "invalid outdoor land-shade state groups";
+            return false;
+        }
+
+        for (uint32_t index = 0; index < memberCount; ++index, cursor += 4)
+        {
+            const uint32_t group = readU32(landShadeBytes, cursor);
+
+            if (group >= groups.size() || std::find(state.groups.begin(), state.groups.end(), group)
+                != state.groups.end())
+            {
+                errorMessage = "invalid outdoor land-shade state groups";
+                return false;
+            }
+
+            state.groups.push_back(group);
+        }
+
+        if (landShadeBytes.size() - cursor < 28)
+        {
+            errorMessage = "truncated outdoor land-shade state";
+            return false;
+        }
+
+        state.x = readU32(landShadeBytes, cursor);
+        state.y = readU32(landShadeBytes, cursor + 4);
+        state.width = readU32(landShadeBytes, cursor + 8);
+        state.height = readU32(landShadeBytes, cursor + 12);
+        const std::array<uint32_t, 3> byteCounts = {readU32(landShadeBytes, cursor + 16),
+            readU32(landShadeBytes, cursor + 20), readU32(landShadeBytes, cursor + 24)};
+        cursor += 28;
+
+        if (state.width == 0 || state.height == 0 || state.x >= sunPage.width || state.y >= sunPage.height
+            || state.width > sunPage.width - state.x || state.height > sunPage.height - state.y)
+        {
+            errorMessage = "outdoor land-shade state lies outside the terrain page";
+            return false;
+        }
+
+        const std::array<std::vector<uint8_t> *, 3> patches = {&state.sunRle, &state.skyRle, &state.directRle};
+
+        for (size_t term = 0; term < patches.size(); ++term)
+        {
+            std::vector<uint8_t> *pPatch = patches[term];
+            const uint32_t byteCount = byteCounts[term];
+
+            if (byteCount == 0 || byteCount > landShadeBytes.size() - cursor
+                || !BakedLightingFormat::decodeRle(landShadeBytes, cursor, byteCount,
+                    size_t(state.width) * state.height, nullptr))
+            {
+                errorMessage = "invalid outdoor land-shade patch compression";
+                return false;
+            }
+
+            pPatch->assign(landShadeBytes.begin() + cursor, landShadeBytes.begin() + cursor + byteCount);
+            cursor += byteCount;
+        }
+
+        uint32_t probeCount = 0;
+
+        if (!readCount(probeCount) || size_t(probeCount) * ProbeRecordSize > landShadeBytes.size() - cursor)
+        {
+            errorMessage = "invalid outdoor land-shade probe count";
+            return false;
+        }
+
+        for (uint32_t index = 0; index < probeCount; ++index, cursor += ProbeRecordSize)
+        {
+            const uint32_t probeIndex = readU32(landShadeBytes, cursor);
+
+            if (probeIndex >= lightingData.probes.size())
+            {
+                errorMessage = "outdoor land-shade state names a probe the bake does not have";
+                return false;
+            }
+
+            OutdoorLightingData::Probe probe = lightingData.probes[probeIndex];
+            size_t offset = cursor + 4;
+            bool valid = true;
+
+            for (std::array<float, 3> *pValues : {&probe.sun, &probe.sky, &probe.sunIndirect})
+            {
+                for (float &value : *pValues)
+                {
+                    value = readFloat(landShadeBytes, offset);
+                    offset += 4;
+                    valid = valid && std::isfinite(value) && value >= 0.0f && value <= 4.0f;
+                }
+            }
+
+            probe.sunVisibility = readFloat(landShadeBytes, offset);
+            valid = valid && std::isfinite(probe.sunVisibility) && probe.sunVisibility >= 0.0f
+                && probe.sunVisibility <= 1.0f;
+
+            if (!valid)
+            {
+                errorMessage = "invalid outdoor land-shade probe";
+                return false;
+            }
+
+            state.probes.emplace_back(probeIndex, probe);
+            swapped[probeIndex] = true;
+        }
+    }
+
+    if (cursor != landShadeBytes.size())
+    {
+        errorMessage = "invalid outdoor land-shade data payload";
+        return false;
+    }
+
+    // Two states that overlap are never laid together (selectLandShade takes the state of both groups instead): that
+    // state must exist, or the land would take one of them where both shaded it.
+    const auto overlap = [](const OutdoorLightingData::LandShadeState &a, const OutdoorLightingData::LandShadeState &b)
+    {
+        return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+    };
+    const auto sorted = [](std::vector<uint32_t> groupIndices)
+    {
+        std::sort(groupIndices.begin(), groupIndices.end());
+        return groupIndices;
+    };
+
+    for (size_t first = 0; first < states.size(); ++first)
+    {
+        for (size_t second = first + 1; second < states.size(); ++second)
+        {
+            if (!overlap(states[first], states[second]))
+            {
+                continue;
+            }
+
+            std::vector<uint32_t> both = states[first].groups;
+            both.insert(both.end(), states[second].groups.begin(), states[second].groups.end());
+            both = sorted(both);
+            both.erase(std::unique(both.begin(), both.end()), both.end());
+
+            if (std::none_of(states.begin(), states.end(),
+                    [&](const OutdoorLightingData::LandShadeState &state) { return sorted(state.groups) == both; }))
+            {
+                errorMessage = "overlapping outdoor land-shade states without the state of both";
+                return false;
+            }
+        }
+    }
+
+    lightingData.landShadeBaseSun = sunPage.pixelsBgra;
+    lightingData.landShadeBaseSky = skyPage.pixelsBgra;
+
+    for (uint32_t index = 0; index < swapped.size(); ++index)
+    {
+        if (swapped[index])
+        {
+            lightingData.landShadeBaseProbes.emplace_back(index, lightingData.probes[index]);
+        }
+    }
+
+    lightingData.landShadeGroups = std::move(groups);
+    lightingData.landShadeStates = std::move(states);
     return true;
 }
 }

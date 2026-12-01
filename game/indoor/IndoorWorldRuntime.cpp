@@ -9283,14 +9283,10 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
         {
             m_pGameplayCombatController->setRecordingPlayer(facts.collision.partyPlayer);
             m_pGameplayCombatController->recordPartyProjectileImpact(
-                projectile.sourceId,
+                projectile,
                 *frameResult.directPartyDamage,
-                projectile.attackBonus,
-                projectile.spellId,
                 false,
-                projectile.damageType,
-                actorAbilityFromProjectileAbility(projectile.ability),
-                projectile.firedDistance);
+                actorAbilityFromProjectileAbility(projectile.ability));
             m_pGameplayCombatController->setRecordingPlayer(LocalPlayer);
         }
         else if (m_pParty != nullptr)
@@ -9514,14 +9510,12 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
                         GameplayWorldPoint{body.x, body.y, body.footZ + PartyCollisionHeight * 0.5f}, body.sectorId))
                 {
                     m_pGameplayCombatController->recordPartyProjectileImpact(
-                        projectile.sourceId,
+                        projectile,
                         blastDamage,
-                        projectile.attackBonus,
-                        projectile.spellId,
                         true,
-                        projectile.damageType,
                         actorAbilityFromProjectileAbility(projectile.ability),
-                        projectile.firedDistance);
+                        GameplayProjectileService::blastDistanceToParty(
+                            GameplayWorldPoint{body.x, body.y, body.footZ}, areaImpact.point));
                 }
             }
 
@@ -9548,14 +9542,12 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
 
                 m_pGameplayCombatController->setRecordingPlayer(guest.player);
                 m_pGameplayCombatController->recordPartyProjectileImpact(
-                    projectile.sourceId,
+                    projectile,
                     blastDamage,
-                    projectile.attackBonus,
-                    projectile.spellId,
                     true,
-                    projectile.damageType,
                     actorAbilityFromProjectileAbility(projectile.ability),
-                    projectile.firedDistance);
+                    GameplayProjectileService::blastDistanceToParty(
+                        GameplayWorldPoint{body.x, body.y, body.footZ}, areaImpact.point));
                 m_pGameplayCombatController->setRecordingPlayer(LocalPlayer);
             }
         }
@@ -9572,20 +9564,20 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
                 pPartyMoveState != nullptr ? pPartyMoveState->x : 0.0f,
                 pPartyMoveState != nullptr ? pPartyMoveState->y : 0.0f,
                 pPartyMoveState != nullptr ? pPartyMoveState->footZ + PartyCollisionHeight * 0.5f : 0.0f};
+            const GameplayWorldPoint partyFeet = pPartyMoveState != nullptr
+                ? GameplayWorldPoint{pPartyMoveState->x, pPartyMoveState->y, pPartyMoveState->footZ}
+                : GameplayWorldPoint{};
 
             if (areaImpactHasLineOfSight(partyTarget, partySectorId))
             {
                 if (m_pGameplayCombatController != nullptr)
                 {
                     m_pGameplayCombatController->recordPartyProjectileImpact(
-                        projectile.sourceId,
+                        projectile,
                         areaImpact.impact.partyDamage,
-                        projectile.attackBonus,
-                        projectile.spellId,
                         true,
-                        projectile.damageType,
                         actorAbilityFromProjectileAbility(projectile.ability),
-                        projectile.firedDistance);
+                        GameplayProjectileService::blastDistanceToParty(partyFeet, areaImpact.point));
                 }
                 else if (m_pParty != nullptr)
                 {
@@ -11667,6 +11659,10 @@ void IndoorWorldRuntime::applyIndoorActorMovementIntegration(
 
     if (actorCanFly)
     {
+        // A leashed flyer's step stays in its post's height band (keepFlightInBand).
+        movementIntent.desiredMoveZ = keepFlightInBand(update.movementIntent.leashRadius,
+            update.movementIntent.leashHome, moveState.footZ, movementIntentSpeed * ActorUpdateStepSeconds,
+            movementIntent.desiredMoveZ);
         moveState.verticalVelocity = movementIntent.desiredMoveZ * movementIntentSpeed;
     }
 
@@ -13029,6 +13025,11 @@ const std::string &IndoorWorldRuntime::mapName() const
 const MonsterTable *IndoorWorldRuntime::monsterTable() const
 {
     return m_pMonsterTable;
+}
+
+const SpellTable *IndoorWorldRuntime::spellTable() const
+{
+    return m_pSpellTable;
 }
 
 const MergedBolsterMonsterTable *IndoorWorldRuntime::mergedBolsterMonsterTable() const
@@ -17842,6 +17843,7 @@ bool IndoorWorldRuntime::castPartySpellProjectile(const GameplayPartySpellProjec
     spawnRequest.chainCount = request.chainCount;
     spawnRequest.chainShare = request.chainShare;
     spawnRequest.chainRadius = request.chainRadius;
+    spawnRequest.partyBlast = request.partyBlast;
     spawnRequest.attackBonus = 0;
     spawnRequest.useActorHitChance = false;
     spawnRequest.damageType = request.damageType;

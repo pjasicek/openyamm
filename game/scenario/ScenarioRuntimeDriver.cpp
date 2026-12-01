@@ -1286,6 +1286,20 @@ ScenarioPose ScenarioRuntimeDriver::currentPose() const
     return pose;
 }
 
+std::optional<bool> ScenarioRuntimeDriver::partyEyeSectorCurrent() const
+{
+    const IMapSceneRuntime *pSceneRuntime = ScenarioGameApplicationAccess::mapSceneRuntime(m_application);
+
+    if (pSceneRuntime == nullptr || pSceneRuntime->kind() != SceneKind::Indoor)
+    {
+        return std::nullopt;
+    }
+
+    const IndoorPartyRuntime &partyRuntime = static_cast<const IndoorSceneRuntime *>(pSceneRuntime)->partyRuntime();
+    const std::optional<int16_t> eyeSector = partyRuntime.eyeSectorHere();
+    return eyeSector ? std::optional<bool>(*eyeSector == partyRuntime.movementState().eyeSectorId) : std::nullopt;
+}
+
 bool ScenarioRuntimeDriver::simulateMovementSegment(
     const ScenarioMovementCommand &command,
     ScenarioMovementResult &result,
@@ -1929,6 +1943,13 @@ uint32_t ScenarioRuntimeDriver::heldCursorItemId()
     const GameplayUiController::HeldInventoryItemState &held =
         ScenarioGameApplicationAccess::gameSession(m_application).gameplayScreenRuntime().heldInventoryItem();
     return held.active ? held.item.objectDescriptionId : 0;
+}
+
+std::optional<InventoryItem> ScenarioRuntimeDriver::heldCursorItem()
+{
+    const GameplayUiController::HeldInventoryItemState &held =
+        ScenarioGameApplicationAccess::gameSession(m_application).gameplayScreenRuntime().heldInventoryItem();
+    return held.active ? std::optional<InventoryItem>(held.item) : std::nullopt;
 }
 
 std::string ScenarioRuntimeDriver::centerHoverStatusText()
@@ -5226,6 +5247,13 @@ EventRuntimeState *ScenarioRuntimeDriver::eventRuntimeState()
 {
     IMapSceneRuntime *pSceneRuntime = ScenarioGameApplicationAccess::mapSceneRuntime(m_application);
     return pSceneRuntime != nullptr ? pSceneRuntime->eventRuntimeState() : nullptr;
+}
+
+const OutdoorLightingData *ScenarioRuntimeDriver::outdoorLightingData()
+{
+    const OutdoorWorldRuntime *pRuntime = ScenarioGameApplicationAccess::outdoorWorldRuntime(m_application);
+    const OutdoorMapData *pMap = pRuntime != nullptr && hasActiveRuntime() ? pRuntime->mapData() : nullptr;
+    return pMap != nullptr && pMap->lightingData ? &*pMap->lightingData : nullptr;
 }
 
 const EventRuntimeState *ScenarioRuntimeDriver::eventRuntimeState() const

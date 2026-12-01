@@ -21,16 +21,20 @@ class MawMapLevels
 public:
     bool loadFromYaml(const std::string &text, std::string &errorMessage);
     // A world's maps from its MAW balance file (rulesets/maw/worlds/<world>/balance.yml `maps`: band,
-    // horizontal_starter, madness_start, madness_level, ranged_free, story_bands), after map_levels.yml. A map both
-    // list is an error.
+    // horizontal_starter, madness_start, madness_level, ranged_free, story_bands, story_empty), after map_levels.yml.
+    // A map both list is an error.
     bool loadWorldBalance(const std::string &text, std::string &errorMessage);
     // Low, mid and high B levels (some are halves); {1, 1, 1} for a map MAW does not list. A story band (a world's
     // balance file) replaces the map's band once its quest bit is reached: the last reached one listed wins.
     std::array<double, 3> band(const std::string &mapFileName) const;
-    // The quest bits story bands wait for, and those the party has (MawRules::updateStoryBands); true when they
-    // changed.
+    // The quest bits story bands and emptied maps wait for, and those the party has (MawRules::updateStoryBands); true
+    // when they changed.
     std::vector<uint32_t> storyBandQBits() const;
     bool setReachedStoryQBits(std::unordered_set<uint32_t> qbits);
+    // Whether the map's story holds it empty (a world balance file's `story_empty: [quest bits]`, all of them
+    // reached): its own load event hides every monster once the lair is burnt or the clan at peace, so a refill
+    // brings nothing back and the rules offer no reset of it.
+    bool storyEmptied(const std::string &mapFileName) const;
     // Whether a monster counts toward the map's clearing: not one its world's balance file leaves out
     // (`completion_exclude` for all its maps and a map's own), by monster row, name, picture or family (a picture
     // without its tier letter).
@@ -72,6 +76,7 @@ private:
 
     std::unordered_map<std::string, std::array<double, 3>> m_bands;
     std::unordered_map<std::string, std::vector<StoryBand>> m_storyBands;
+    std::unordered_map<std::string, std::vector<uint32_t>> m_storyEmptyQBits;
     std::unordered_map<std::string, std::array<std::string, 3>> m_natives;
     // Per balance-listed map: its own density, and its file's factors by difficulty and challenge mode.
     struct DensityFactors

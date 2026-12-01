@@ -109,6 +109,7 @@ public:
     // The outdoor maps (and Celeste and the Pit) never refill (zzMaw-Maps.lua:73-85).
     int mapRespawnDays(const MapStatsEntry &map) const override;
     std::optional<std::string> mapResetOffer(const std::string &mapFileName) const override;
+    std::optional<std::string> mapResetRefusal(const std::string &mapFileName) const override;
     void resetMap(const std::string &mapFileName) const override;
     bool mapRefillForced(const std::string &mapFileName) const override;
     // A refill ends the dimension run on the map, unless the run's own first load refills it.
@@ -152,6 +153,8 @@ public:
         const std::string &mapFileName, bool indoor, bool enemiesNear, bool nothingToClear) const override;
 
 private:
+    // The conditions of a reset offer but the map's story: a dungeon cleared since its refill, in a mode with resets.
+    bool mapResetConsidered(const std::string &fileName) const;
     // makeBoss from the boss's base level (MawBossLevel): known where the monster's row and the map's levels are.
     bool makeBoss(ActorRulesetFacts &facts, uint64_t seed, uint8_t affix, int baseLevel) const;
     // The bosses of placeMapMonsters.

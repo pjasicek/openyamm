@@ -1,0 +1,83 @@
+id: rulesets.own_blast_standard
+title: "Ruleset - Standard: a party's own Fireball burns its caster for the spell's roll, with no monster behind it"
+world: mm7
+mode: faithful
+tags: [rulesets, combat, spells, regression]
+# D-222 (Xeen XD-23 p3, 2026-11-30). A party missile's source id is its caster's slot + 1; the hit on the party read it
+# as a map actor's index, so a solo caster's own blast had map actor 1 behind it (its attack preferences, special
+# attack and name; Pain Reflection hurt it). The fix takes the actor away and must not move the Standard numbers: the
+# blast deals the missile's own roll, full anywhere inside its radius, through the member's resistance.
+#   Fireball at Fire skill 30: 30 rolls of 1-6, so 30 to 180. The Sorcerer has no fire resistance and Luck 13 (no
+#   Luck bonus, so the resistance stage rolls nothing and the loss is the missile's roll) and 366 hit points: after a
+#   cast 186 to 336 are left. Measured over six casts on the game before the fix 94 to 113 lost, after it 93 to 114.
+steps:
+  - new_game_flow:
+      start_map: 7out01.odm
+      ruleset: "standard:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Gryz, class: Sorcerer, level: 154, endurance: 300, luck: 13, skills: [], equipment: {}}
+  - load_map: {map: 7d28.blv}
+  - set_pose: {map: 7d28.blv, x: 752, y: 2229, z: 1, yaw_degrees: 180}
+  - console: {line: "ruleset"}
+  - console: {line: "hp show"}
+  # The lair's own monsters die first; map actor 1 stays in the map's list, dead.
+  - console: {line: "actor kill 200000"}
+  - advance_runtime: {seconds: 0.2}
+
+  # cast 1: a Troll 300 ahead of the party, well inside the blast (512).
+  - console: {line: "hp full"}
+  - spawn_actor: {monster_id: 385, x: 452, y: 2229, z: 1}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 186, health_max: 336}}
+  - play_lua: {source: "local c = conditions(0); if c ~= '' then error('the caster has a condition from its own Fireball: ' .. c) end"}
+  - console: {line: "actor kill 200000"}
+  # cast 2: a Troll 300 ahead of the party, well inside the blast (512).
+  - console: {line: "hp full"}
+  - spawn_actor: {monster_id: 385, x: 452, y: 2229, z: 1}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 186, health_max: 336}}
+  - play_lua: {source: "local c = conditions(0); if c ~= '' then error('the caster has a condition from its own Fireball: ' .. c) end"}
+  - console: {line: "actor kill 200000"}
+  # cast 3: a Troll 300 ahead of the party, well inside the blast (512).
+  - console: {line: "hp full"}
+  - spawn_actor: {monster_id: 385, x: 452, y: 2229, z: 1}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 186, health_max: 336}}
+  - play_lua: {source: "local c = conditions(0); if c ~= '' then error('the caster has a condition from its own Fireball: ' .. c) end"}
+  - console: {line: "actor kill 200000"}
+  # cast 4: a Troll 300 ahead of the party, well inside the blast (512).
+  - console: {line: "hp full"}
+  - spawn_actor: {monster_id: 385, x: 452, y: 2229, z: 1}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 186, health_max: 336}}
+  - play_lua: {source: "local c = conditions(0); if c ~= '' then error('the caster has a condition from its own Fireball: ' .. c) end"}
+  - console: {line: "actor kill 200000"}
+  # cast 5: a Troll 300 ahead of the party, well inside the blast (512).
+  - console: {line: "hp full"}
+  - spawn_actor: {monster_id: 385, x: 452, y: 2229, z: 1}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 186, health_max: 336}}
+  - play_lua: {source: "local c = conditions(0); if c ~= '' then error('the caster has a condition from its own Fireball: ' .. c) end"}
+  - console: {line: "actor kill 200000"}
+  # cast 6: a Troll 300 ahead of the party, well inside the blast (512).
+  - console: {line: "hp full"}
+  - spawn_actor: {monster_id: 385, x: 452, y: 2229, z: 1}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 186, health_max: 336}}
+  - play_lua: {source: "local c = conditions(0); if c ~= '' then error('the caster has a condition from its own Fireball: ' .. c) end"}
+  - console: {line: "actor kill 200000"}

@@ -1,0 +1,213 @@
+id: xeen.own_blast_every_map_maw
+title: "MAW in Xeen - a party's own Fireball costs its caster the same on XD-01, XD-23 and FD-04"
+world: xeen
+mode: faithful
+tags: [xeen, rulesets, maw, combat, spells, regression]
+# D-222 (Xeen XD-23 p3, 2026-11-30). A party's own blast on the party under MAW is MAW's friendly fire
+# (Damage.lua:1607-1621): the caster's dice, one roll per skill point, x max(1 - distance / 512, 0), mitigated at the
+# caster's base level, with nothing of the map in it. Before the fix the hit took map actor 1 as its source and MAW
+# sized it by that monster's level: the same cast cost 4-6 HP on XD-01, 18-27 on XD-23 and 258-370 on FD-04.
+# Bounds, for this caster (solo Sekhem level 154, no gear, no fire resistance, so the mitigation leaves the hit as it
+# is): mawCasterSpellDice gives Fireball 1-7 + 0 per roll at this level (the combat trace's party_blast=1-7+0x30@154);
+# 30 rolls (skill 30) sum to 120 on average with a standard deviation of sqrt(30 * 4) = 11, so 65 to 175 within five
+# deviations (about one cast in two million falls outside). A Troll asked for 330 ahead stands with its near side
+# 283 from the party's feet on all three maps, where the blast bursts: x (1 - 283 / 512) = 0.446, so 29 to
+# 79 HP lost. On XD-23 a Troll asked for 610 ahead takes the blast at 476: x 0.070, at most 13 (0.16 of the
+# 283 maximum; nothing at all past 512). The member regenerates up to 10 in the half second after a cast, hence
+# the upper health bound 781.
+steps:
+  - new_game_flow:
+      start_map: xeen_xd01.blv
+      ruleset: "maw:solo"
+      party:
+        gold: 0
+        food: 10
+        members:
+          - {name: Gryz, class: Sekhem, level: 154, endurance: 300, skills: [], equipment: {}}
+  - ruleset_banks: {xeen: 153}
+  # XD-01: its own monsters die first, then six casts at a Troll 330 straight ahead.
+  - set_pose: {map: xeen_xd01.blv, x: 768, y: -962, z: 128, yaw_degrees: 90}
+  - console: {line: "ruleset"}
+  - console: {line: "actor kill 200000"}
+  - advance_runtime: {seconds: 0.2}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: 672, y: -632, z: 128}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: 672, y: -632, z: 128}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: 672, y: -632, z: 128}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: 672, y: -632, z: 128}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: 672, y: -632, z: 128}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: 672, y: -632, z: 128}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}
+  # XD-23: its own monsters die first, then six casts at a Troll 330 straight ahead.
+  - load_map: {map: xeen_xd23.blv}
+  - set_pose: {map: xeen_xd23.blv, x: 0, y: -256, z: 0, yaw_degrees: 270}
+  - console: {line: "ruleset"}
+  - console: {line: "actor kill 200000"}
+  - advance_runtime: {seconds: 0.2}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -586, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -586, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -586, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -586, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -586, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -586, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}
+  # XD-23 again with a Troll 610 ahead: the blast bursts 476 from the party, nearly out of reach.
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -866, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 787, health_max: 810}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -866, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 787, health_max: 810}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -866, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 787, health_max: 810}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -866, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 787, health_max: 810}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -866, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 787, health_max: 810}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -866, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 787, health_max: 810}}
+  - console: {line: "actor kill 900"}
+  # FD-04: its own monsters die first, then six casts at a Troll 330 straight ahead.
+  - load_map: {map: xeen_fd04.blv}
+  - set_pose: {map: xeen_fd04.blv, x: 0, y: -1280, z: 0, yaw_degrees: 90}
+  - console: {line: "ruleset"}
+  - console: {line: "actor kill 200000"}
+  - advance_runtime: {seconds: 0.2}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -950, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -950, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -950, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -950, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -950, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 800}
+  - spawn_actor: {monster_id: 11070, x: -96, y: -950, z: 0}
+  - cast_spell: {member_index: 0, spell_id: 6, skill: 30, mastery: 4, actor_index: last}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "hp show"}
+  - assert: {member_points: {member_index: 0, health_min: 721, health_max: 781}}
+  - console: {line: "actor kill 900"}

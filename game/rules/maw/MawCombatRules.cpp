@@ -296,6 +296,8 @@ constexpr int LegendaryDamageTaken = 29;
 constexpr int LegendaryManaThreshold = 30;
 constexpr int LegendaryManaLeech = 31;
 constexpr int SparksSpell = 15;
+// A party's own blast falls off to nothing this far from the party it catches (Damage.lua:1607-1621).
+constexpr double PartyBlastReach = 512.0;
 
 // MAW's area spells (aoespells, SP:2147; Fire Spike left it in MAW 4d23c690). MAW's 201 is its Soul Drinker leech
 // id; ours is Soul Drinker's own, 99.
@@ -1229,6 +1231,62 @@ MawCombatRules::MawCombatRules(MawRules &rules)
         });
 
     m_damageToCharacter.add(
+        "party-blast",
+        [this](CharacterDamageHit &hit)
+        {
+            // A party's own missile on a party (MAW's friendly fire, Damage.lua:1607-1621): no monster's hit and no
+            // trap. It ends here, so no later stage sees it and nothing of the map sizes it: no band, banked level,
+            // reset, progression or difficulty (D-222, DEVIATIONS 175).
+            if (!hit.partyMissile)
+            {
+                return;
+            }
+
+            hit.stop = true;
+
+            if (hit.amount <= 0)
+            {
+                return;
+            }
+
+            if (!hit.partyBlast)
+            {
+                // An arrow's blast, or a missile nothing was noted for (one in flight across a load): its own
+                // damage, as MAW keeps the engine's value for a party arrow.
+                hit.amount = GameMechanics::resolveCharacterIncomingDamage(
+                    *hit.pCharacter,
+                    hit.pItemTable,
+                    hit.pStandardItemEnchantTable,
+                    hit.pSpecialItemEnchantTable,
+                    hit.amount,
+                    hit.type,
+                    *hit.pRng);
+                return;
+            }
+
+            // The caster's dice, one roll per skill point of the cast, without crit or Intellect, falling off with
+            // the distance from the blast.
+            const PartyBlastFacts &facts = *hit.partyBlast;
+            std::uniform_int_distribution<int> die(facts.diceMin, std::max(facts.diceMin, facts.diceMax));
+            double damage = facts.add;
+
+            for (uint32_t roll = 0; roll < facts.rolls; ++roll)
+            {
+                damage += die(*hit.pRng);
+            }
+
+            damage *= std::max(1.0 - hit.blastDistance / PartyBlastReach, 0.0);
+
+            // A personal shield took its share of the missile's own roll before the rules saw it.
+            if (hit.rolledAmount > 0 && hit.amount < hit.rolledAmount)
+            {
+                damage *= double(hit.amount) / hit.rolledAmount;
+            }
+
+            // Mitigated once, as a monster's hit is, at the caster's base level.
+            hit.amount = mitigatedDamage(hit, damage, facts.casterBaseLevel);
+        });
+    m_damageToCharacter.add(
         "damage-recompute",
         [this](CharacterDamageHit &hit)
         {
@@ -1354,30 +1412,7 @@ MawCombatRules::MawCombatRules(MawRules &rules)
                 return;
             }
 
-            const Character &character = *hit.pCharacter;
-            const CharacterSheetSummary sheet = characterSheet(
-                character, hit.pItemTable, hit.pStandardItemEnchantTable, hit.pSpecialItemEnchantTable);
-            MawMitigationInputs inputs = characterMitigation(m_rules, character, sheet, hit.pItemTable, hit.partyCount);
-
-            // A dimension map's weaker armour and resistances (zzMaw-Stats.lua:1057-1059, 1130-1132).
-            if (const std::optional<double> armor = m_rules.mapAffix(MawMapAffix::PlayerArmor))
-            {
-                inputs.armorClass = int(inputs.armorClass * (1 - *armor / 100));
-            }
-
-            if (const std::optional<double> resistance = m_rules.mapAffix(MawMapAffix::PlayerResistance))
-            {
-                for (int &value : inputs.resistances)
-                {
-                    value = int(value * (1 - *resistance / 100));
-                }
-            }
-
-            inputs.damage = hit.amount;
-            inputs.type = hit.type;
-            inputs.attackerLevel = hit.attackerFacts.level;
-            inputs.legendaryMultiplier = legendaryDefense(*hit.pCharacter);
-            hit.amount = std::max(0, int(mawMitigatedDamage(inputs)));
+            hit.amount = mitigatedDamage(hit, hit.amount, hit.attackerFacts.level);
         });
     m_damageToCharacter.add(
         "mist-form",
@@ -2372,6 +2407,32 @@ std::optional<int> MawCombatRules::worldSpellDamage(const CharacterSpellCast &ca
     return rollSpellDamage(cast);
 }
 
+std::optional<PartyBlastFacts> MawCombatRules::partyBlastFacts(const CharacterSpellCast &cast) const
+{
+    if (cast.pCaster == nullptr || cast.pSpell == nullptr)
+    {
+        return std::nullopt;
+    }
+
+    // A damage spell MAW does not roll itself keeps the table's dice, without Ascension.
+    const SpellEntry &spell = *cast.pSpell;
+    const MawSpellDice dice = mawCasterSpellDice(m_rules, *cast.pCaster, spell)
+        .value_or(MawSpellDice{spell.damageDiceMin, spell.damageDiceSides, spell.damageBase});
+
+    if (dice.diceMax <= 0 && dice.add <= 0)
+    {
+        return std::nullopt;
+    }
+
+    PartyBlastFacts facts;
+    facts.diceMin = std::clamp(dice.diceMin, 0, std::max(0, dice.diceMax));
+    facts.diceMax = std::max(0, dice.diceMax);
+    facts.add = std::max(0, dice.add);
+    facts.rolls = cast.skillLevel;
+    facts.casterBaseLevel = int(cast.pCaster->level);
+    return facts;
+}
+
 bool MawCombatRules::weaponKindMultiplierApplies() const
 {
     // DM:420-461 rebuilds the blow from the weapon's range; the artifacts' x2 rides on their on-hit damage
@@ -2697,6 +2758,34 @@ int MawCombatRules::environmentDamage(
     }
 
     return amount;
+}
+
+int MawCombatRules::mitigatedDamage(const CharacterDamageHit &hit, double damage, double attackerLevel) const
+{
+    const Character &character = *hit.pCharacter;
+    const CharacterSheetSummary sheet = characterSheet(
+        character, hit.pItemTable, hit.pStandardItemEnchantTable, hit.pSpecialItemEnchantTable);
+    MawMitigationInputs inputs = characterMitigation(m_rules, character, sheet, hit.pItemTable, hit.partyCount);
+
+    // A dimension map's weaker armour and resistances (zzMaw-Stats.lua:1057-1059, 1130-1132).
+    if (const std::optional<double> armor = m_rules.mapAffix(MawMapAffix::PlayerArmor))
+    {
+        inputs.armorClass = int(inputs.armorClass * (1 - *armor / 100));
+    }
+
+    if (const std::optional<double> resistance = m_rules.mapAffix(MawMapAffix::PlayerResistance))
+    {
+        for (int &value : inputs.resistances)
+        {
+            value = int(value * (1 - *resistance / 100));
+        }
+    }
+
+    inputs.damage = damage;
+    inputs.type = hit.type;
+    inputs.attackerLevel = attackerLevel;
+    inputs.legendaryMultiplier = legendaryDefense(character);
+    return std::max(0, int(mawMitigatedDamage(inputs)));
 }
 
 int MawCombatRules::trapDamage(

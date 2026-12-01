@@ -154,6 +154,11 @@ void CombatRules::resolveCharacterAttack(CharacterAttackResult &, const Characte
 {
 }
 
+std::optional<PartyBlastFacts> CombatRules::partyBlastFacts(const CharacterSpellCast &) const
+{
+    return std::nullopt;
+}
+
 int CombatRules::rollSpellDamage(const CharacterSpellCast &cast, bool *pCritical) const
 {
     if (pCritical != nullptr)

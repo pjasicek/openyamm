@@ -13,17 +13,22 @@
 #   natives          up to three families (pictures without the tier letter) in place of the map table's encounter
 #                    pictures: set on the maps whose table lists none, from the families their scenes place most
 #   story_bands, density, completion_exclude    as in worlds/mm9/balance.yml
+#   story_empty      [quest bits]: once the party has all of them the map's own load event hides every hostile monster
+#                    (a burnt lair, a clan at peace), so MAW offers no reset of it: the refill would bring nothing
+#                    back to clear (DEVIATIONS 209). xeen_balance.py finds these maps in the installed map Lua and
+#                    scenes and fails when this file and they disagree
 # Bands: `xeen_balance.py --draft` suggests each from the map's Standard party level on MAW's MM7 stages (the curve
 # MM9's acts were put on) and the spread of its natives: the curve's value is where the natives meet the party (one
 # native: the band's low; two or three: the mean of low and high, D-84); the comments name each map's act, Standard
 # party and monster levels and its natives' B levels. Beyond Madness: one ladder for both faces, 500 x (route position / 79)^1.2; the
 # start maps X1 and XD-01 at 4, the Warzone at 1 (an arena, as MM9's).
 
-version: 3
+version: 4
 changelog:
   - {version: 1, date: 2026-11-21, note: "first bands: Xeen's acts on MAW's MM7 stages by Standard party level; one Beyond Madness ladder over both faces; the Warzone as MAW's arenas; octopods and X2's lake dragons left out of clearing"}
   - {version: 2, date: 2026-11-21, note: "D-84 MX-8: a map with one native has the curve's value as its band's low (MAW pins a single native there; it read 15-20 % low), the maps with natives of their own take their natives' spread; X7's natives are the north's three families (an Act V map under MAW). Gem gear on Xeen's tiers as MAW rungs (MX-6)"}
   - {version: 3, date: 2026-11-23, note: "Vertigo (X1) is ranged-free: from Hell up its melee monsters gain no ranged attack, as on MAW's six starting maps (a player on Discord: \"maybe Vertigo might be enough\")"}
+  - {version: 4, date: 2026-11-30, note: "story_empty: no reset is offered of the Troll Warren once it is burnt (q-c15.lair_burnt) or of the Ninja Pagoda once the clan is at peace (q-c4.done): their load events hide every monster, and a player's reset brought back nothing to clear (XD-23 p2)"}
 
 # The water's guards: D4's lake octopods and P4's sea octopods; X2's lake dragons below (the user's MM9 rule: monsters
 # that guard water do not count toward a map's clearing).
@@ -109,9 +114,9 @@ maps:
   # X5 Winterkill Tundra: act III, Standard party 24-28, monsters 16-40 (cyclops corner 36-50, trap); natives B [20, 22, 28].
   xeen_x5.odm: {band: [19, 23, 27], madness_level: 175}
   # XD-22 Ninja Pagoda: act III, Standard party 25-29, monsters 20-40; natives B [30].
-  xeen_xd22.blv: {band: [24, 29, 34], madness_level: 182}
+  xeen_xd22.blv: {band: [24, 29, 34], madness_level: 182, story_empty: [112082]}
   # XD-23 Troll Warren: act III, Standard party 25-29, monsters 18-28; natives B [28].
-  xeen_xd23.blv: {band: [24, 29, 34], madness_level: 188}
+  xeen_xd23.blv: {band: [24, 29, 34], madness_level: 188, story_empty: [112301]}
   # XD-24 Nightshadow Crypt: act III, Standard party 25-29, monsters 30-40, Count Draco 45; natives B [40, 40].
   xeen_xd24.blv: {band: [21, 24, 27], madness_level: 195}
   # D3 Sandcaster and the Aging Forest: act III, Standard party 27-30, monsters 20-45; natives B [30, 38, 38].

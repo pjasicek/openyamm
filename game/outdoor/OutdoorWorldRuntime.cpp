@@ -5254,6 +5254,7 @@ void OutdoorWorldRuntime::initialize(
         ? outdoorDecorationCollisionSet->clearRules : std::vector<DecorationClearRule>{};
     m_hiddenDecorationEntities.clear();
     m_appliedRelationRevision = UINT64_MAX;
+    m_landShadeSurfaceRevision = UINT64_MAX;
     m_appliedConditionalHostility.clear();
     m_pMergedBolsterMapTable = pMergedBolsterMapTable;
     m_pMergedBolsterMonsterTable = pMergedBolsterMonsterTable;
@@ -5577,6 +5578,7 @@ void OutdoorWorldRuntime::initialize(
 
     applyOutdoorDestructibleStates(false);
     groundMm9LoadedPlacements(true, true);
+    updateLandShade();
 }
 
 void OutdoorWorldRuntime::setWorldFxSystem(WorldFxSystem *pWorldFxSystem)
@@ -9085,6 +9087,7 @@ void OutdoorWorldRuntime::updateWorld(float deltaSeconds)
     }
 
     updateWorldItemSpotting(deltaSeconds);
+    updateLandShade();
 
     if (!m_eventRuntimeState || m_eventRuntimeState->outdoorModelMechanisms.empty())
     {
@@ -9166,6 +9169,40 @@ void OutdoorWorldRuntime::updateWorld(float deltaSeconds)
             m_outdoorMechanismGeometryRefreshAccumulatorSeconds = 0.0f;
         }
     }
+}
+
+void OutdoorWorldRuntime::updateLandShade()
+{
+    if (m_pOutdoorMapData == nullptr || !m_pOutdoorMapData->lightingData
+        || m_pOutdoorMapData->lightingData->landShadeGroups.empty())
+    {
+        return;
+    }
+
+    const uint64_t revision = m_pOutdoorMapDeltaData != nullptr ? m_pOutdoorMapDeltaData->surfaceRevision : 0;
+
+    if (revision == m_landShadeSurfaceRevision)
+    {
+        return;
+    }
+
+    m_landShadeSurfaceRevision = revision;
+    OutdoorLightingData &lighting = *m_pOutdoorMapData->lightingData;
+    // A group's faces stand at load (the base attributes), so only the map's current flags can hide them.
+    const auto hidden = [this](uint32_t faceId)
+    {
+        return m_pOutdoorMapDeltaData != nullptr && faceId < m_pOutdoorMapDeltaData->faceAttributes.size()
+            && hasFaceAttribute(m_pOutdoorMapDeltaData->faceAttributes[faceId], FaceAttribute::Invisible);
+    };
+    std::vector<bool> applied(lighting.landShadeGroups.size(), false);
+
+    for (size_t group = 0; group < applied.size(); ++group)
+    {
+        const std::vector<uint32_t> &faceIds = lighting.landShadeGroups[group].faceIds;
+        applied[group] = std::all_of(faceIds.begin(), faceIds.end(), hidden);
+    }
+
+    lighting.selectLandShade(applied);
 }
 
 void OutdoorWorldRuntime::updateImmolation(float deltaSeconds)
@@ -9399,6 +9436,11 @@ const MonsterTable *OutdoorWorldRuntime::monsterTable() const
     return m_pMonsterTable;
 }
 
+const SpellTable *OutdoorWorldRuntime::spellTable() const
+{
+    return m_pSpellTable;
+}
+
 const MergedBolsterMonsterTable *OutdoorWorldRuntime::mergedBolsterMonsterTable() const
 {
     return m_pMergedBolsterMonsterTable;
@@ -9595,6 +9637,7 @@ void OutdoorWorldRuntime::restoreSnapshot(const Snapshot &snapshot)
     m_actorShields.clear();
     m_actorModifiers.clear();
     m_appliedRelationRevision = UINT64_MAX;
+    m_landShadeSurfaceRevision = UINT64_MAX;
     m_appliedConditionalHostility.clear();
 
     std::unordered_map<uint32_t, EventRuntimeState::OutdoorModelMechanismDefinition>
@@ -13011,6 +13054,9 @@ void OutdoorWorldRuntime::applyOutdoorActorMovementIntegration(
     actor.intendedSpeed = length2d(actor.velocityX, actor.velocityY);
     if (pStats->canFly)
     {
+        // A leashed flyer's step stays in its post's height band (keepFlightInBand).
+        effectiveDesiredMoveZ = keepFlightInBand(
+            leashRadius, leashHome, actor.preciseZ, moveSpeed * ActorUpdateStepSeconds, effectiveDesiredMoveZ);
         actor.velocityZ = effectiveDesiredMoveZ * moveSpeed;
     }
     const float movementStartX = actor.preciseX;
@@ -14717,6 +14763,7 @@ bool OutdoorWorldRuntime::spawnSpellProjectile(
     spawnRequest.chainCount = request.chainCount;
     spawnRequest.chainShare = request.chainShare;
     spawnRequest.chainRadius = request.chainRadius;
+    spawnRequest.partyBlast = request.partyBlast;
     spawnRequest.attackBonus = request.attackBonus;
     spawnRequest.useActorHitChance = request.useActorHitChance;
     spawnRequest.damageType = request.damageType;
@@ -16775,14 +16822,10 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
         {
             m_pGameplayCombatController->setRecordingPlayer(collision.partyPlayer);
             m_pGameplayCombatController->recordPartyProjectileImpact(
-                projectile.sourceId,
+                projectile,
                 *frameResult.directPartyDamage,
-                projectile.attackBonus,
-                projectile.spellId,
                 false,
-                projectile.damageType,
-                gameplayAttackAbilityFromOutdoor(projectile.ability),
-                projectile.firedDistance);
+                gameplayAttackAbilityFromOutdoor(projectile.ability));
             m_pGameplayCombatController->setRecordingPlayer(LocalPlayer);
         }
     }
@@ -16990,14 +17033,12 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
                     areaImpact.radius))
             {
                 m_pGameplayCombatController->recordPartyProjectileImpact(
-                    projectile.sourceId,
+                    projectile,
                     blastDamage,
-                    projectile.attackBonus,
-                    projectile.spellId,
                     true,
-                    projectile.damageType,
                     gameplayAttackAbilityFromOutdoor(projectile.ability),
-                    projectile.firedDistance);
+                    GameplayProjectileService::blastDistanceToParty(
+                        GameplayWorldPoint{partyX(), partyY(), partyFootZ()}, areaImpact.point));
             }
 
             for (const GameplayGuestBody &guest : m_guestBodies)
@@ -17015,14 +17056,12 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
 
                 m_pGameplayCombatController->setRecordingPlayer(guest.player);
                 m_pGameplayCombatController->recordPartyProjectileImpact(
-                    projectile.sourceId,
+                    projectile,
                     blastDamage,
-                    projectile.attackBonus,
-                    projectile.spellId,
                     true,
-                    projectile.damageType,
                     gameplayAttackAbilityFromOutdoor(projectile.ability),
-                    projectile.firedDistance);
+                    GameplayProjectileService::blastDistanceToParty(
+                        GameplayWorldPoint{guest.body.x, guest.body.y, guest.body.footZ}, areaImpact.point));
                 m_pGameplayCombatController->setRecordingPlayer(LocalPlayer);
             }
         }
@@ -17032,14 +17071,12 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
             if (m_pGameplayCombatController != nullptr)
             {
                 m_pGameplayCombatController->recordPartyProjectileImpact(
-                    projectile.sourceId,
+                    projectile,
                     areaImpact.impact.partyDamage,
-                    projectile.attackBonus,
-                    projectile.spellId,
                     true,
-                    projectile.damageType,
                     gameplayAttackAbilityFromOutdoor(projectile.ability),
-                    projectile.firedDistance);
+                    GameplayProjectileService::blastDistanceToParty(
+                        GameplayWorldPoint{partyX(), partyY(), partyFootZ()}, areaImpact.point));
             }
 
             if (areaImpact.logHits)
@@ -25072,6 +25109,7 @@ bool OutdoorWorldRuntime::castPartySpellProjectile(const GameplayPartySpellProje
     worldRequest.chainCount = request.chainCount;
     worldRequest.chainShare = request.chainShare;
     worldRequest.chainRadius = request.chainRadius;
+    worldRequest.partyBlast = request.partyBlast;
     const uint32_t firstProjectileId = projectileService().nextProjectileId();
     const bool cast = castPartySpell(worldRequest);
 

@@ -948,6 +948,10 @@ void renderJournalProgress(
         {
             note(Engine::tr("Entering it offers a reset: {offer}", {{"offer", *map.resetOffer}}), Body);
         }
+        else if (map.resetRefusal)
+        {
+            note(*map.resetRefusal, Body);
+        }
         else if (!map.completedOnce)
         {
             note(Engine::tr("Clearing it banks experience on this continent and adds it to the dimension map pool."),

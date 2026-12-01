@@ -1634,16 +1634,24 @@ int MawMonsterRules::mapRespawnDays(const MapStatsEntry &map) const
     return map.respawnIntervalDays;
 }
 
-std::optional<std::string> MawMonsterRules::mapResetOffer(const std::string &mapFileName) const
+bool MawMonsterRules::mapResetConsidered(const std::string &fileName) const
 {
-    const std::string fileName = lowerFileName(mapFileName);
     const RulesetChallengeMode mode = m_rules.options().challengeMode;
 
     // Only a dungeon cleared since it last refilled: a reset refills it, so resets cannot be chained without a re-clear
     // (zzMaw-Maps.lua:166-188).
-    if (!fileName.ends_with(".blv") || m_rules.outdoorMap(fileName)
-        || !m_rules.state().clearedSinceRefill.contains(fileName)
-        || mode == RulesetChallengeMode::RoadToInsanity || mode == RulesetChallengeMode::BeyondMadness)
+    return fileName.ends_with(".blv") && !m_rules.outdoorMap(fileName)
+        && m_rules.state().clearedSinceRefill.contains(fileName)
+        && mode != RulesetChallengeMode::RoadToInsanity && mode != RulesetChallengeMode::BeyondMadness;
+}
+
+std::optional<std::string> MawMonsterRules::mapResetOffer(const std::string &mapFileName) const
+{
+    const std::string fileName = lowerFileName(mapFileName);
+
+    // Not a dungeon its story holds empty (a burnt lair whose load event hides every monster): the refill would bring
+    // nothing back to clear (DEVIATIONS 209); mapResetRefusal says so instead.
+    if (!mapResetConsidered(fileName) || m_rules.mapLevels().storyEmptied(fileName))
     {
         return std::nullopt;
     }
@@ -1652,6 +1660,18 @@ std::optional<std::string> MawMonsterRules::mapResetOffer(const std::string &map
     return Engine::tr("You have cleared this dungeon. Resetting it brings every monster back {levels} levels stronger "
                       "than at first, with no second completion reward.",
         {{"levels", 20 * (resets + 1)}});
+}
+
+std::optional<std::string> MawMonsterRules::mapResetRefusal(const std::string &mapFileName) const
+{
+    const std::string fileName = lowerFileName(mapFileName);
+
+    if (!mapResetConsidered(fileName) || !m_rules.mapLevels().storyEmptied(fileName))
+    {
+        return std::nullopt;
+    }
+
+    return Engine::tr("No foe will come back here after what happened. This dungeon cannot be reset.");
 }
 
 void MawMonsterRules::resetMap(const std::string &mapFileName) const

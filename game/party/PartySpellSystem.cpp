@@ -2773,6 +2773,8 @@ PartySpellCastResult PartySpellSystem::castSpell(
         worldRequest.damage = rollSpellDamage(*pSpellEntry, skillMastery, skillLevel, worldRequest.critical);
         worldRequest.damageType = party.rules().combat.partySpellDamageType(
             request.spellId, GameMechanics::spellCombatDamageType(request.spellId, &spellTable));
+        worldRequest.partyBlast =
+            party.rules().combat.partyBlastFacts(castAtLevel(*pSpellEntry, skillMastery, skillLevel));
         worldRequest.turnBasedPendingAction = request.turnBasedPendingAction;
         worldRequest.sourceX = projectileSource.x;
         worldRequest.sourceY = projectileSource.y;
@@ -2828,6 +2830,8 @@ PartySpellCastResult PartySpellSystem::castSpell(
             worldRequest.damage = rollSpellDamage(*pSpellEntry, skillMastery, skillLevel, worldRequest.critical);
             worldRequest.damageType = party.rules().combat.partySpellDamageType(
                 request.spellId, GameMechanics::spellCombatDamageType(request.spellId, &spellTable));
+            worldRequest.partyBlast =
+                party.rules().combat.partyBlastFacts(castAtLevel(*pSpellEntry, skillMastery, skillLevel));
             worldRequest.turnBasedPendingAction = request.turnBasedPendingAction;
             worldRequest.sourceX = projectileSource.x;
             worldRequest.sourceY = projectileSource.y;

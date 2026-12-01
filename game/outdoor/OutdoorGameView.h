@@ -833,6 +833,8 @@ private:
     bgfx::TextureHandle m_bloodSplatTextureHandle;
     std::vector<bgfx::TextureHandle> m_bmodelLightmapTextureHandles;
     std::vector<bgfx::TextureHandle> m_directSunTextureHandles;
+    // The land-shade revision (OutdoorLightingData::landShadeRevision) the terrain pages show; 0 is the base.
+    uint32_t m_landShadeRevision = 0;
     // A bake's lamps (<map>.lamps): the lamps' light of each sun/sky pair (two layers: light, direction), made
     // when first drawn; m_localLightBlackTextureHandle stands in for a pair no lamp reaches and while the lamps
     // are live.

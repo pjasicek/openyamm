@@ -111,6 +111,7 @@ std::optional<RulesetProgressSummary> MawMonsterRules::progressSummary(const Rul
             entry.clearedSinceRefill = state.clearedSinceRefill.contains(file);
             entry.completedOnce = state.completedMaps.contains(file);
             entry.resetOffer = mapResetOffer(file);
+            entry.resetRefusal = mapResetRefusal(file);
             entry.current = file == currentMap;
             // A rift is an instance beside its map, never the map's own state.
             entry.dimensionRun = false;

@@ -39,6 +39,8 @@ struct RulesetProgressMap
     std::optional<int> refillInDays;
     // The reset its entrance dialog offers, if any.
     std::optional<std::string> resetOffer;
+    // Why no reset is offered where one otherwise would be (MonsterRules::mapResetRefusal); never with resetOffer.
+    std::optional<std::string> resetRefusal;
     // The party is on it; this month's town bounty target is on it; a dimension run is open on it.
     bool current = false;
     bool bountyTarget = false;

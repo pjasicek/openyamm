@@ -1864,3 +1864,145 @@ TEST_CASE("A summoned actor keeps its summoner across a save, indoors and outdoo
     REQUIRE_EQ(delta->actors.size(), 1u);
     CHECK_EQ(delta->actors[0].summonerMemberIndex, 1);
 }
+
+TEST_CASE("A party's own blast under MAW is the caster's dice, falling off over 512, at the caster's level (D-222)")
+{
+    // Xeen XD-23 p3 (2026-11-30): a party Fireball that caught its caster was sized by the map (5 HP in XD-01, 317 in
+    // FD-04). MAW's own rule (Damage.lua:1607-1621) has no map term: (add + one roll of the caster's dice per skill
+    // point) x max(1 - distance / 512, 0), mitigated at the caster's base level.
+    const OpenYAMM::Tests::RegressionGameData &gameData = OpenYAMM::Tests::regressionGameData();
+    REQUIRE(OpenYAMM::Tests::regressionGameDataLoaded());
+    const SpellEntry *pFireball = gameData.spellTable.findById(int(spellIdValue(SpellId::Fireball)));
+    REQUIRE(pFireball != nullptr);
+    constexpr uint32_t Skill = 30;
+    constexpr uint32_t Seed = 20261130;
+    const Character caster = auditMember("Sorcerer", 154);
+    const auto castOf = [&caster](const SpellEntry &spell)
+    {
+        CharacterSpellCast cast;
+        cast.pCaster = &caster;
+        cast.pSpell = &spell;
+        cast.mastery = SkillMastery::Grandmaster;
+        cast.skillLevel = Skill;
+        return cast;
+    };
+
+    MawMapLevels mapLevels;
+    std::string error;
+    REQUIRE_MESSAGE(mapLevels.loadWorldBalance(
+                        "maps:\n"
+                        "  xeen_xd01.blv: {band: [1, 3, 6]}\n"
+                        "  xeen_fd04.blv: {band: [130, 150, 170]}\n",
+                        error),
+        error);
+    MawRules rules(RulesetOptions{}, mapLevels);
+    rules.setCurrentMap("xeen_xd01.blv");
+
+    // Noted at the cast: MAW's dice for the caster, one roll per skill point, the caster's base level. Standard notes
+    // nothing: its missile deals its own roll.
+    const std::optional<MawSpellDice> dice = mawCasterSpellDice(rules, caster, *pFireball);
+    REQUIRE(dice.has_value());
+    const PartyBlastFacts expectedFacts = {dice->diceMin, dice->diceMax, dice->add, Skill, 154};
+    const PartyBlastFacts noted =
+        rules.gameRules().combat.partyBlastFacts(castOf(*pFireball)).value_or(PartyBlastFacts{});
+    CHECK_EQ(noted.diceMin, expectedFacts.diceMin);
+    CHECK_EQ(noted.diceMax, expectedFacts.diceMax);
+    CHECK_EQ(noted.add, expectedFacts.add);
+    CHECK_EQ(noted.rolls, expectedFacts.rolls);
+    CHECK_EQ(noted.casterBaseLevel, expectedFacts.casterBaseLevel);
+    CHECK_GT(noted.diceMax, noted.diceMin);
+    CHECK_FALSE(standardGameRules().combat.partyBlastFacts(castOf(*pFireball)).has_value());
+    const std::optional<PartyBlastFacts> facts = expectedFacts;
+
+    // A damage spell MAW's list does not cover: the table's own dice, no Ascension. A spell without damage: nothing.
+    SpellEntry unlisted;
+    unlisted.id = 131;
+    unlisted.damageDiceMin = 2;
+    unlisted.damageDiceSides = 9;
+    unlisted.damageBase = 11;
+    REQUIRE_FALSE(mawCasterSpellDice(rules, caster, unlisted).has_value());
+    const PartyBlastFacts tableFacts =
+        rules.gameRules().combat.partyBlastFacts(castOf(unlisted)).value_or(PartyBlastFacts{});
+    CHECK_EQ(tableFacts.diceMin, 2);
+    CHECK_EQ(tableFacts.diceMax, 9);
+    CHECK_EQ(tableFacts.add, 11);
+    CHECK_EQ(tableFacts.rolls, Skill);
+    CHECK_EQ(tableFacts.casterBaseLevel, 154);
+    SpellEntry harmless;
+    harmless.id = 130;
+    CHECK_FALSE(rules.gameRules().combat.partyBlastFacts(castOf(harmless)).has_value());
+
+    // The blast on a member without resistances: `own` is the missile's own roll, which the hit does not use.
+    const auto blast = [](const MawRules &on, const Character &victim, const std::optional<PartyBlastFacts> &noted,
+                           float distance, int own, CombatDamageType type)
+    {
+        std::mt19937 rng(Seed);
+        CharacterDamageHit hit;
+        hit.amount = own;
+        hit.rolledAmount = own;
+        hit.type = type;
+        hit.pCharacter = &victim;
+        hit.spellId = noted ? int(spellIdValue(SpellId::Fireball)) : 0;
+        hit.partyMissile = true;
+        hit.partyBlast = noted;
+        hit.blastDistance = distance;
+        hit.pRng = &rng;
+        return on.gameRules().combat.damageToCharacter(hit);
+    };
+    const Character victim = auditMember("Knight", 154);
+    std::mt19937 expectedRng(Seed);
+    int rolled = facts->add;
+
+    for (uint32_t roll = 0; roll < Skill; ++roll)
+    {
+        rolled += std::uniform_int_distribution<int>(facts->diceMin, facts->diceMax)(expectedRng);
+    }
+
+    const int full = blast(rules, victim, facts, 0.0f, 148, CombatDamageType::Fire);
+    CHECK_EQ(full, rolled);
+    CHECK_EQ(blast(rules, victim, facts, 0.0f, 5, CombatDamageType::Fire), full);
+    CHECK_EQ(blast(rules, victim, facts, 256.0f, 148, CombatDamageType::Fire), int(mawRound(rolled * 0.5)));
+    CHECK_EQ(blast(rules, victim, facts, 512.0f, 148, CombatDamageType::Fire), 0);
+    CHECK_EQ(blast(rules, victim, facts, 600.0f, 148, CombatDamageType::Fire), 0);
+
+    // Mitigated at the caster's base level, whoever stands on the map: the victim's fire resistance counts for less
+    // against a higher caster.
+    Character resistant = victim;
+    resistant.baseResistances.fire = 200;
+    PartyBlastFacts lowCaster = *facts;
+    lowCaster.casterBaseLevel = 10;
+    const int againstHigh = blast(rules, resistant, facts, 0.0f, 148, CombatDamageType::Fire);
+    const int againstLow = blast(rules, resistant, lowCaster, 0.0f, 148, CombatDamageType::Fire);
+    CHECK_LT(againstHigh, full);
+    CHECK_LT(againstLow, againstHigh);
+
+    // An arrow's blast (no spell, nothing noted) keeps its own damage, as MAW keeps the engine's value.
+    const int arrow = blast(rules, victim, std::nullopt, 100.0f, 50, CombatDamageType::Physical);
+    CHECK_EQ(arrow, 50);
+
+    // No map term: another band, +40 reset levels, levels banked elsewhere, horizontal progression and the hardest
+    // difficulty all leave the same hit.
+    const auto check = [&](MawRules &other, const std::string &what)
+    {
+        CAPTURE(what);
+        CHECK_EQ(blast(other, victim, facts, 0.0f, 148, CombatDamageType::Fire), full);
+        CHECK_EQ(blast(other, victim, facts, 256.0f, 148, CombatDamageType::Fire), int(mawRound(rolled * 0.5)));
+        CHECK_EQ(blast(other, resistant, facts, 0.0f, 148, CombatDamageType::Fire), againstHigh);
+        CHECK_EQ(blast(other, victim, std::nullopt, 100.0f, 50, CombatDamageType::Physical), arrow);
+    };
+    MawRules highBand(RulesetOptions{}, mapLevels);
+    highBand.setCurrentMap("xeen_fd04.blv");
+    check(highBand, "a high band");
+    MawRules reset(RulesetOptions{}, mapLevels);
+    reset.setCurrentMap("xeen_fd04.blv");
+    reset.state().mapResetCounts["xeen_fd04.blv"] = 2;
+    reset.state().continentLevels = {0, 60, 0, 153};
+    check(reset, "two resets and banked levels");
+    RulesetOptions horizontalOptions;
+    horizontalOptions.progression = RulesetProgression::Horizontal;
+    horizontalOptions.difficulty = RulesetDifficulty::Nightmare;
+    MawRules horizontal(horizontalOptions, mapLevels);
+    horizontal.setCurrentMap("xeen_fd04.blv");
+    horizontal.state().continentLevels = {0, 60, 0, 153};
+    check(horizontal, "horizontal progression on Nightmare");
+}

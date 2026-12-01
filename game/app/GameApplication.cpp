@@ -11190,7 +11190,11 @@ void GameApplication::renderFirstPersonViewModel(IGameplayWorldRuntime &world, i
     const std::string viewModelPath = packagedArms
         ? FirstPersonViewModel::packagedModelPath(dragon ? FirstPersonViewModel::dragonKit() : FirstPersonViewModel::Kit{})
         : m_settings.viewModelPath;
-    if (!screenRuntime.soloHud() || m_pMapSceneRuntime == nullptr || width <= 0 || height <= 0
+    // A cinematic that takes the view draws the frame from its own camera: no arms in its picture
+    // (GameplayScreenRuntime::firstPersonArmsShown).
+    const bool armsShown = screenRuntime.firstPersonArmsShown();
+
+    if (!armsShown || m_pMapSceneRuntime == nullptr || width <= 0 || height <= 0
         || (packagedArms && m_pAssetFileSystem == nullptr)
         || !viewModel.ensureLoaded(viewModelPath, packagedArms ? m_pAssetFileSystem : nullptr))
     {
@@ -11198,17 +11202,20 @@ void GameApplication::renderFirstPersonViewModel(IGameplayWorldRuntime &world, i
         link.castHandScreen.reset();
         // A swing still waiting when the arms go away lands now rather than holding the attack key.
         link.blowReleased = link.blowReleased || link.swingWaiting;
+        m_viewModelHeldBack = screenRuntime.soloHud() && !armsShown;
         return;
     }
-    // The arms and the forelegs change places (another member, a loaded game): a swing still waiting on the other
-    // lands now, and this one starts afresh.
-    if (m_dragonViewModelShown && *m_dragonViewModelShown != dragon)
+    // The arms and the forelegs change places (another member, a loaded game), or the arms come back after a
+    // cinematic (the party may stand elsewhere now): a swing still waiting on the other lands now, and this one
+    // starts afresh.
+    if ((m_dragonViewModelShown && *m_dragonViewModelShown != dragon) || m_viewModelHeldBack)
     {
         link.blowReleased = link.blowReleased || link.swingWaiting;
         link.castHandScreen.reset();
         viewModel.resume();
     }
     m_dragonViewModelShown = dragon;
+    m_viewModelHeldBack = false;
     const ItemTable *pItemTable = screenRuntime.itemTable();
 
     // The active member's main-hand weapon and shield decide the arms' kit; a dragon holds nothing.

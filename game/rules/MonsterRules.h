@@ -267,6 +267,9 @@ public:
     // Whether the party may reset a map it is about to enter (MAW: a completed dungeon, except in Road to Insanity and
     // Beyond Madness), and what it says. Standard: no.
     virtual std::optional<std::string> mapResetOffer(const std::string &mapFileName) const;
+    // Why a map that would otherwise be offered for a reset is not (MAW: a dungeon its story holds empty), said where
+    // the offer would stand. Never set together with mapResetOffer. Standard: nothing.
+    virtual std::optional<std::string> mapResetRefusal(const std::string &mapFileName) const;
     // Resets the map: its next load refills it as on the first visit, with the rules' harder numbers.
     virtual void resetMap(const std::string &mapFileName) const;
     // Whether the map's next load must refill it (MAW: a reset, a dimension map); the load clears it.

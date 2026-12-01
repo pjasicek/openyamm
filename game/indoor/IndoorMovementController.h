@@ -241,6 +241,10 @@ public:
         const IndoorMoveState &state,
         const IndoorBodyDimensions &body
     ) const;
+    // The sector a body's eye is in with its feet at footZ, as a movement step finds it (the view is drawn from it; a
+    // lift deck's own sector can lie under the room it rises into). None where the eye lies in no sector: a deck in
+    // mid-travel between two rooms' bounds.
+    std::optional<int16_t> eyeSectorOfBody(float x, float y, float footZ, const IndoorBodyDimensions &body) const;
 
 private:
     IndoorFloorSample sampleSupportedFloor(

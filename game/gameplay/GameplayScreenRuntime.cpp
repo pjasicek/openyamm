@@ -921,6 +921,11 @@ bool GameplayScreenRuntime::soloHud() const
     return soloRun() || (m_pSettings != nullptr && m_pSettings->soloHudPreview);
 }
 
+bool GameplayScreenRuntime::firstPersonArmsShown() const
+{
+    return soloHud() && !m_session.cinematicRuntime().takesOverView();
+}
+
 const StandardItemEnchantTable *GameplayScreenRuntime::standardItemEnchantTable() const
 {
     return &m_session.data().standardItemEnchantTable();

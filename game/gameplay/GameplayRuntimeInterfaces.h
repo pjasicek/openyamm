@@ -10,6 +10,7 @@
 #include "game/party/Party.h"
 #include "game/party/SkillData.h"
 #include "game/rules/ActorRulesetFacts.h"
+#include "game/rules/PartyBlastFacts.h"
 #include "game/tables/MonsterTable.h"
 
 #include <array>
@@ -517,6 +518,9 @@ struct GameplayPartySpellProjectileRequest
     uint8_t chainCount = 0;
     float chainShare = 0.0f;
     float chainRadius = 0.0f;
+    // What the caster's rules noted for its blast on a party (CombatRules::partyBlastFacts), filled on the caster's
+    // own game.
+    std::optional<PartyBlastFacts> partyBlast;
 };
 
 enum class GameplayProjectileVisualMode
@@ -906,6 +910,12 @@ public:
 
     virtual const std::string &mapName() const = 0;
     virtual const MonsterTable *monsterTable() const
+    {
+        return nullptr;
+    }
+    // The spell table the world casts from: for naming a spell where no screen is at hand (a co-op host working out
+    // a hit on a guest's party).
+    virtual const SpellTable *spellTable() const
     {
         return nullptr;
     }

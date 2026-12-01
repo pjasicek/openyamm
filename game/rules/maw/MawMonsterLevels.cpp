@@ -244,6 +244,22 @@ bool MawMapLevels::loadWorldBalance(const std::string &text, std::string &errorM
 
                 m_storyBands[mapFileName].push_back(storyBand);
             }
+
+            if (const YAML::Node storyEmptyNode = map["story_empty"])
+            {
+                if (!storyEmptyNode.IsSequence() || storyEmptyNode.size() == 0)
+                {
+                    errorMessage = "story_empty of " + mapFileName + " must list the quest bits that empty the map";
+                    return false;
+                }
+
+                std::vector<uint32_t> &qbits = m_storyEmptyQBits[mapFileName];
+
+                for (const YAML::Node &qbitNode : storyEmptyNode)
+                {
+                    qbits.push_back(qbitNode.as<uint32_t>());
+                }
+            }
         }
     }
     catch (const std::exception &exception)
@@ -334,7 +350,20 @@ std::vector<uint32_t> MawMapLevels::storyBandQBits() const
         }
     }
 
+    for (const auto &[mapFileName, emptyQBits] : m_storyEmptyQBits)
+    {
+        qbits.insert(qbits.end(), emptyQBits.begin(), emptyQBits.end());
+    }
+
     return qbits;
+}
+
+bool MawMapLevels::storyEmptied(const std::string &mapFileName) const
+{
+    const auto emptied = m_storyEmptyQBits.find(lowerCopy(mapFileName));
+    return emptied != m_storyEmptyQBits.end()
+        && std::all_of(emptied->second.begin(), emptied->second.end(),
+            [this](uint32_t qbit) { return m_reachedStoryQBits.contains(qbit); });
 }
 
 bool MawMapLevels::setReachedStoryQBits(std::unordered_set<uint32_t> qbits)

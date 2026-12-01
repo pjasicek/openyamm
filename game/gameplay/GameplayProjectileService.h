@@ -161,6 +161,9 @@ public:
         // monster it strikes still flinches. A solo run's Multishot arrows, so a volley's blasts do not lock a group
         // down (user, 2026-11-17). Not saved.
         bool quietBlast = false;
+        // A party spell's missile: what the caster's rules noted for its blast on a party
+        // (GameplayPartySpellProjectileRequest::partyBlast); not saved.
+        std::optional<PartyBlastFacts> partyBlast;
         // An event's missile (evt.FireMissile): it passes the party, whose damage the event deals itself, and bursts
         // at its target when its flight time ends unless it strikes something first; saved.
         bool eventMissile = false;
@@ -261,6 +264,8 @@ public:
         float chainRadius = 0.0f;
         std::shared_ptr<bool> hitCredit;
         bool quietBlast = false;
+        // ProjectileState::partyBlast.
+        std::optional<PartyBlastFacts> partyBlast;
         // An event's missile (ProjectileState::eventMissile), reaching its target in flightSeconds (0: at the
         // object's speed).
         bool eventMissile = false;
@@ -887,6 +892,9 @@ public:
         float partyCollisionHeight,
         const GameplayWorldPoint &impact,
         float impactRadius);
+    // How far a party standing at the point (its feet) is from a blast: what a party's own blast is weakened by under
+    // rules that have it fall off (GameplayCombatController::CombatEvent::blastDistance).
+    static float blastDistanceToParty(const GameplayWorldPoint &partyFeet, const GameplayWorldPoint &impact);
     static GameplayWorldPoint partyPositionAtStep(
         const GameplayWorldPoint &previousFrame,
         const GameplayWorldPoint &currentFrame,

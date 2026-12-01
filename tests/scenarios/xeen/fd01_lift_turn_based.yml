@@ -1,0 +1,43 @@
+# Pin FD-01 p1 (2026-11-27, "you can see through": the whole view the sky's colour, the turn-based bar on the HUD).
+# The Alamar Depths' lift cage (door 1, events 26 down and 25 up) rides between the stasis vault and the lift head,
+# two sectors. A mover's carry (IndoorPartyRuntime::translatePartyPosition) moved the party's feet and left its eye
+# sector as it was; in real time the next movement step looked it up, in turn-based mode a standing party gets no
+# step, so after the ride the view was drawn from the sector at the other end of the shaft: nothing but sky. The carry
+# looks the eye's sector up itself now (every world; 20 studio lifts on 7 Xeen maps cross sectors). Here: down in real
+# time, turn-based mode on, up again; the view's sector is the one the eye stands in at both ends.
+#   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/fd01_lift_turn_based.yml --scenario-no-color
+id: xeen.fd01.lift_turn_based
+title: "FD-01 p1: a lift ridden in turn-based mode keeps the view in the room the party rides into"
+world: xeen
+mode: faithful
+tags: [xeen, movers, turn_based, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_fd01.blv
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 2, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  - set_pose: {map: xeen_fd01.blv, x: -1262.9, y: 3878.4, z: 8.0, yaw: 0.171, pitch: 0.0}
+  - advance_runtime: {seconds: 1}
+  - clear_hostiles: {radius: 30000}
+  - assert:
+      party_position: {x: -1262.9, y: 3878.4, radius: 96, z_min: 0, z_max: 16, eye_sector_current: true}
+  # Down in real time.
+  - play_lua: {source: "click(26)"}
+  - advance_runtime: {seconds: 6}
+  - assert:
+      party_position: {x: -1262.9, y: 3878.4, radius: 96, z_min: -768, z_max: -752, eye_sector_current: true}
+  # Up in turn-based mode: the party stands still on the cage the whole way.
+  - press_action: combat
+  - assert:
+      turn_based: {active: true}
+  - play_lua: {source: "click(25)"}
+  - advance_runtime: {seconds: 6}
+  - assert:
+      turn_based: {active: true}
+      party_position: {x: -1262.9, y: 3878.4, radius: 96, z_min: 0, z_max: 16, eye_sector_current: true}
+  # And down again in turn-based mode (the dungeon agent's other tour).
+  - play_lua: {source: "click(26)"}
+  - advance_runtime: {seconds: 6}
+  - assert:
+      party_position: {x: -1262.9, y: 3878.4, radius: 96, z_min: -768, z_max: -752, eye_sector_current: true}

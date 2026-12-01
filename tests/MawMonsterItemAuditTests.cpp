@@ -78,6 +78,91 @@ TEST_CASE("MAW keeps a map cleared only until its monsters refill; the reward st
     CHECK(monsters.mapResetOffer("d08.blv").has_value());
 }
 
+TEST_CASE("MAW offers no reset of a dungeon its story holds empty")
+{
+    // A player's pin in Xeen's Troll Warren (XD-23 p2, 2026-11-30): the warren burnt, its load event hides every
+    // troll, and the reset he took at its mouth brought back nothing to clear ("Cleared 0 / 0").
+    REQUIRE(OpenYAMM::Tests::regressionGameDataLoaded());
+    MawMapLevels mapLevels;
+    std::string error;
+    REQUIRE_MESSAGE(mapLevels.loadWorldBalance(
+                        "maps:\n"
+                        "  xeen_xd23.blv: {band: [24, 29, 34], story_empty: [112301]}\n"
+                        "  xeen_two.blv: {band: [24, 29, 34], story_empty: [113224, 113225]}\n",
+                        error),
+        error);
+    CHECK_FALSE(mapLevels.loadWorldBalance("maps:\n  xeen_bad.blv: {band: [1, 2, 3], story_empty: 112301}\n", error));
+    MawRules rules(RulesetOptions{}, mapLevels);
+    Party party = mawTestParty(rules);
+    const MonsterRules &monsters = rules.gameRules().monsters;
+    const ExperienceRules &experience = rules.gameRules().experience;
+
+    for (const char *pMap : {"xeen_xd23.blv", "xeen_two.blv", "d08.blv"})
+    {
+        CHECK_FALSE(experience.rewardMapProgress(party, clearedDungeon(pMap)).empty());
+        CHECK(monsters.mapResetOffer(pMap).has_value());
+    }
+
+    // The lair is burnt: no reset of it; the other maps keep theirs, one with two bits until it has both.
+    party.campaign().setQuestBit(112301, true);
+    party.campaign().setQuestBit(113224, true);
+    rules.updateStoryBands(party);
+    CHECK_FALSE(monsters.mapResetOffer("xeen_xd23.blv").has_value());
+    CHECK(monsters.mapResetOffer("XEEN_TWO.blv").has_value());
+    CHECK(monsters.mapResetOffer("d08.blv").has_value());
+    party.campaign().setQuestBit(113225, true);
+    rules.updateStoryBands(party);
+    CHECK_FALSE(monsters.mapResetOffer("xeen_two.blv").has_value());
+
+    // The bit cleared again (a debug console, a rewritten quest): the offer is back.
+    party.campaign().setQuestBit(112301, false);
+    rules.updateStoryBands(party);
+    CHECK(monsters.mapResetOffer("xeen_xd23.blv").has_value());
+}
+
+TEST_CASE("MAW explains why a story-empty dungeon cannot be reset")
+{
+    REQUIRE(OpenYAMM::Tests::regressionGameDataLoaded());
+    MawMapLevels mapLevels;
+    std::string error;
+    REQUIRE_MESSAGE(mapLevels.loadWorldBalance(
+                        "maps:\n  xeen_xd23.blv: {band: [24, 29, 34], story_empty: [112301]}\n", error),
+        error);
+    const auto refusalOf = [&mapLevels](RulesetChallengeMode mode, bool cleared, bool burnt, const char *pMap)
+    {
+        RulesetOptions options;
+        options.challengeMode = mode;
+        MawRules rules(options, mapLevels);
+        Party party = mawTestParty(rules);
+        const MonsterRules &monsters = rules.gameRules().monsters;
+
+        if (cleared)
+        {
+            rules.gameRules().experience.rewardMapProgress(party, clearedDungeon(pMap));
+        }
+
+        party.campaign().setQuestBit(112301, burnt);
+        rules.updateStoryBands(party);
+        const std::optional<std::string> offer = monsters.mapResetOffer(pMap);
+        const std::optional<std::string> refusal = monsters.mapResetRefusal(pMap);
+        // Never both: the refusal stands where the offer would.
+        CHECK_FALSE((offer.has_value() && refusal.has_value()));
+        return refusal;
+    };
+
+    // Cleared and burnt: the line, where the offer would be.
+    const std::optional<std::string> refusal = refusalOf(RulesetChallengeMode::None, true, true, "xeen_xd23.blv");
+    REQUIRE(refusal.has_value());
+    CHECK(refusal->find("This dungeon cannot be reset") != std::string::npos);
+    // Nothing where no offer would be made anyway: not cleared, not story-empty, another map, a mode without resets.
+    CHECK_FALSE(refusalOf(RulesetChallengeMode::None, false, true, "xeen_xd23.blv").has_value());
+    CHECK_FALSE(refusalOf(RulesetChallengeMode::None, true, false, "xeen_xd23.blv").has_value());
+    CHECK_FALSE(refusalOf(RulesetChallengeMode::None, true, true, "d08.blv").has_value());
+    CHECK_FALSE(refusalOf(RulesetChallengeMode::RoadToInsanity, true, true, "xeen_xd23.blv").has_value());
+    // The Standard rules have no resets and say nothing.
+    CHECK_FALSE(standardGameRules().monsters.mapResetRefusal("xeen_xd23.blv").has_value());
+}
+
 TEST_CASE("MAW pays a map clear by the level of its monsters, else by the map's level (MAW 8967ae88)")
 {
     REQUIRE(OpenYAMM::Tests::regressionGameDataLoaded());

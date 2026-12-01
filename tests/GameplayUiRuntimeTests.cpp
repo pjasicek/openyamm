@@ -3,6 +3,8 @@
 #include "game/app/GameSession.h"
 #include "game/content/ContentManifest.h"
 #include "game/data/GameDataLoader.h"
+#include "game/gameplay/CinematicLibrary.h"
+#include "game/gameplay/CinematicRuntime.h"
 #include "game/gameplay/GameplayInputFrame.h"
 #include "game/gameplay/GameplayOverlayInputController.h"
 #include "game/gameplay/GameplayScreenController.h"
@@ -544,4 +546,91 @@ TEST_CASE("a stable's Schedule shows over its own screen and over its talking pr
     CHECK(dialogueIsInHouse(dialog, &eventState, 4130));
     CHECK_FALSE(dialogueIsInHouse(dialog, &eventState, 4016));
     CHECK_FALSE(dialogueIsInHouse(dialog, nullptr, 4130));
+}
+
+TEST_CASE("a cinematic that takes the view draws no first-person arms; an ambient one keeps them")
+{
+    using namespace OpenYAMM::Game;
+
+    // Nothing of the world is needed: the cinematics below move no actor and run no event.
+    class StillWorld : public ICinematicWorld
+    {
+    public:
+        std::optional<GameplayWorldPoint> actorFeet(size_t) const override
+        {
+            return std::nullopt;
+        }
+        float actorHeight(size_t) const override
+        {
+            return 0.0f;
+        }
+        GameplayWorldPoint partyEye() const override
+        {
+            return {0.0f, 0.0f, 100.0f};
+        }
+        void runEvent(uint16_t) override
+        {
+        }
+        void playSound(const std::string &) override
+        {
+        }
+        void setActorHidden(size_t, bool) override
+        {
+        }
+        void placeActor(size_t, const GameplayWorldPoint &) override
+        {
+        }
+        void faceActor(size_t, float, float) override
+        {
+        }
+        void playActorClip(size_t, const std::string &, bool) override
+        {
+        }
+        void clearActorPresentation(size_t) override
+        {
+        }
+        void moveDecoration(uint32_t, const GameplayWorldPoint &, float) override
+        {
+        }
+    };
+
+    std::string error;
+    const std::optional<CinematicLibrary> library = parseCinematicLibrary(
+        "format_version: 1\nkind: openyamm_cinematics\ncinematics:\n"
+        "  talk:\n    ambient: true\n    cues:\n"
+        "      - {at: 0, subtitle: Hello, seconds: 2}\n"
+        "  pan:\n    shots:\n      - duration: 4\n        keys:\n"
+        "          - {at: 0, position: [0, 0, 0], yaw: 0, pitch: 0}\n"
+        "          - {at: 4, position: [1, 0, 0], yaw: 10, pitch: 0}\n",
+        error);
+    REQUIRE_MESSAGE(library.has_value(), error);
+    const CinematicDefinition *pTalk = library->find("talk");
+    const CinematicDefinition *pPan = library->find("pan");
+    REQUIRE(pTalk != nullptr);
+    REQUIRE(pPan != nullptr);
+    GameSettings settings;
+    settings.soloHudPreview = true;
+    GameSession session;
+    GameplayScreenRuntime &screen = session.gameplayScreenRuntime();
+    // A party game has no arms to draw.
+    CHECK_FALSE(screen.firstPersonArmsShown());
+    screen.bindSettings(&settings);
+    REQUIRE(screen.soloHud());
+    CHECK(screen.firstPersonArmsShown());
+
+    // The pan draws the frame from its own camera: the staff in the party's hand is not in that picture (a player's
+    // pins on Xeen's DD-17 and XD-19, 2026-11-30).
+    StillWorld world;
+    session.cinematicRuntime().start(*pPan, 0, world);
+    REQUIRE(session.cinematicRuntime().takesOverView());
+    CHECK(screen.soloHud());
+    CHECK_FALSE(screen.firstPersonArmsShown());
+    session.stopCinematics();
+    CHECK(screen.firstPersonArmsShown());
+
+    // A voiced scene around the party keeps its view, its HUD and its arms.
+    session.cinematicRuntime().start(*pTalk, 0, world);
+    REQUIRE(session.cinematicRuntime().active());
+    CHECK(screen.firstPersonArmsShown());
+    screen.bindSettings(nullptr);
 }
