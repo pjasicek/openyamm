@@ -57,6 +57,7 @@ initial_state:
         y: 12634
         z: 1024
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -80,6 +81,7 @@ initial_state:
         y: 12314
         z: 1024
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -103,6 +105,7 @@ initial_state:
         y: 12654
         z: 1024
       initial_yaw_units: 1024
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -123,9 +126,10 @@ initial_state:
       move_speed: 325
       position:
         x: 13249
-        y: 14795
+        y: 14411
         z: 1024
       initial_yaw_units: 512
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -146,9 +150,10 @@ initial_state:
       move_speed: 325
       position:
         x: 13321
-        y: 15162
-        z: 2336
+        y: 14778
+        z: 1024
       initial_yaw_units: 1024
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -169,9 +174,10 @@ initial_state:
       move_speed: 325
       position:
         x: 12960
-        y: 15031
+        y: 14647
         z: 1024
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -195,6 +201,7 @@ initial_state:
         y: 12736
         z: 1024
       initial_yaw_units: 1792
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -218,6 +225,7 @@ initial_state:
         y: 13057
         z: 1024
       initial_yaw_units: 768
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -241,6 +249,7 @@ initial_state:
         y: 13055
         z: 1024
       initial_yaw_units: 1536
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -264,6 +273,7 @@ initial_state:
         y: 14254
         z: 1024
       initial_yaw_units: 768
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -287,6 +297,7 @@ initial_state:
         y: 13883
         z: 1024
       initial_yaw_units: 256
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -310,6 +321,7 @@ initial_state:
         y: 14044
         z: 1024
       initial_yaw_units: 512
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -405,6 +417,7 @@ initial_state:
         y: -8487
         z: 384
       initial_yaw_units: 256
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -428,6 +441,7 @@ initial_state:
         y: -8153
         z: 384
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -451,6 +465,7 @@ initial_state:
         y: -17328
         z: 384
       initial_yaw_units: 256
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -474,6 +489,7 @@ initial_state:
         y: -16976
         z: 384
       initial_yaw_units: 1536
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -569,6 +585,7 @@ initial_state:
         y: 6051
         z: 704
       initial_yaw_units: 256
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -592,6 +609,7 @@ initial_state:
         y: 6038
         z: 704
       initial_yaw_units: 512
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -615,6 +633,7 @@ initial_state:
         y: 6374
         z: 704
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -638,6 +657,7 @@ initial_state:
         y: 11638
         z: 576
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -661,6 +681,7 @@ initial_state:
         y: 11914
         z: 576
       initial_yaw_units: 768
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -684,6 +705,7 @@ initial_state:
         y: -2740
         z: 512
       initial_yaw_units: 768
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -707,6 +729,7 @@ initial_state:
         y: -2380
         z: 512
       initial_yaw_units: 768
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -730,6 +753,7 @@ initial_state:
         y: -8957
         z: 384
       initial_yaw_units: 256
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -753,6 +777,7 @@ initial_state:
         y: -9219
         z: 384
       initial_yaw_units: 1024
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -776,6 +801,7 @@ initial_state:
         y: -15974
         z: 512
       initial_yaw_units: 256
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -799,6 +825,7 @@ initial_state:
         y: -16116
         z: 512
       initial_yaw_units: 1280
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -822,6 +849,7 @@ initial_state:
         y: -16345
         z: 512
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -845,6 +873,7 @@ initial_state:
         y: -14618
         z: 512
       initial_yaw_units: 512
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -868,6 +897,7 @@ initial_state:
         y: -14384
         z: 512
       initial_yaw_units: 1792
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -891,6 +921,7 @@ initial_state:
         y: -14765
         z: 512
       initial_yaw_units: 1536
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -914,6 +945,7 @@ initial_state:
         y: 4113
         z: 512
       initial_yaw_units: 768
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -937,6 +969,7 @@ initial_state:
         y: 3823
         z: 512
       initial_yaw_units: 1536
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -984,6 +1017,7 @@ initial_state:
         y: -1610
         z: 448
       initial_yaw_units: 768
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -1007,6 +1041,7 @@ initial_state:
         y: -1884
         z: 448
       initial_yaw_units: 1536
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -1030,6 +1065,7 @@ initial_state:
         y: -1515
         z: 448
       initial_yaw_units: 256
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -1053,6 +1089,7 @@ initial_state:
         y: -16315
         z: 512
       initial_yaw_units: 1280
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -1076,6 +1113,7 @@ initial_state:
         y: -16048
         z: 512
       initial_yaw_units: 1024
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -1099,6 +1137,7 @@ initial_state:
         y: -15959
         z: 512
       initial_yaw_units: 512
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -1122,6 +1161,7 @@ initial_state:
         y: -14773
         z: 512
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -1145,6 +1185,7 @@ initial_state:
         y: -15075
         z: 512
       initial_yaw_units: 1280
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -1168,6 +1209,7 @@ initial_state:
         y: -14721
         z: 512
       initial_yaw_units: 1792
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -1191,6 +1233,7 @@ initial_state:
         y: -17338
         z: 384
       initial_yaw_units: 768
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -1214,6 +1257,7 @@ initial_state:
         y: -16966
         z: 384
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -1382,7 +1426,7 @@ ambient_sounds:
     start_on: true
     pan: false
 translucent_faces:
-  - faces: [1484]
+  - faces: [1346]
     opacity: 0.55
     tint: [1, 1, 1]
     two_sided: false

@@ -616,6 +616,51 @@ textures:
     maker: codex image generation, level_generation/textures_xeen (xtex.py), 2026-11-13
     source: level_generation/textures_xeen/finished/xodrag.png
     installed: world (2026-11-20); also output/studio_play/xeen_root as an MM7 addition
+  - name: xcdfire
+    family: "ancient; the fire core panel xcorefire (XD-19), darkened: D-214's cold Reflector"
+    area: "the Fire Reflector's column, its four faces while cold (before m37.fire); X7"
+    maps: [X7]
+    size: [128, 256]
+    kind: edit
+    maker: level_generation/projects/xeen/common/reflector_panels.py (xcorefire, window 30 % brightness, 40 % saturation, one sheen; D-214), 2026-11-30
+    source: assets_source/worlds/xeen/textures_x4/xcdfire.png
+    installed: world (2026-11-30)
+  - name: xcdair
+    family: "ancient; the air core panel xcoreair (XD-19), darkened: D-214's cold Reflector"
+    area: "the Air Reflector's column, its four faces while cold (before m37.air); X6"
+    maps: [X6]
+    size: [128, 256]
+    kind: edit
+    maker: level_generation/projects/xeen/common/reflector_panels.py (xcoreair, window 30 % brightness, 40 % saturation, one sheen; D-214), 2026-11-30
+    source: assets_source/worlds/xeen/textures_x4/xcdair.png
+    installed: world (2026-11-30)
+  - name: xcdearth
+    family: "ancient; the earth core panel xcoreearth (XD-19), darkened: D-214's cold Reflector"
+    area: "the Earth Reflector's column, its four faces while cold (before m37.earth); X5"
+    maps: [X5]
+    size: [128, 256]
+    kind: edit
+    maker: level_generation/projects/xeen/common/reflector_panels.py (xcoreearth, window 30 % brightness, 40 % saturation, one sheen; D-214), 2026-11-30
+    source: assets_source/worlds/xeen/textures_x4/xcdearth.png
+    installed: world (2026-11-30)
+  - name: xcdwater
+    family: "ancient; the water core panel xcorewater (XD-19), darkened: D-214's cold Reflector"
+    area: "the Water Reflector's column, its four faces while cold (before m37.water); X1"
+    maps: [X1]
+    size: [128, 256]
+    kind: edit
+    maker: level_generation/projects/xeen/common/reflector_panels.py (xcorewater, window 30 % brightness, 40 % saturation, one sheen; D-214), 2026-11-30
+    source: assets_source/worlds/xeen/textures_x4/xcdwater.png
+    installed: world (2026-11-30)
+  - name: xahulldk
+    family: "ancient; xahull darkened for Castle Alamar's whole walls, D-227"
+    area: "Castle Alamar's walls, posts, gables, crowns and curtain wall (the whole castle, before m33.done); D6"
+    maps: [D6]
+    size: [256, 256]
+    kind: edit
+    maker: level_generation/projects/xeen/common/hull_tone.py (xahull at 45 % HSV value, hue and saturation kept; D-227, 55 % measured 30.3 under 35), 2026-12-01
+    source: assets_source/worlds/xeen/textures_x4/xahulldk.png
+    installed: world (2026-12-01)
   # ---- kit textures (level_generation/xeen_art/register.py writes everything below) ----
   - name: xcnorman
     family: "cloudside_town; MM7 Harmondale shop signs and hh timber"
@@ -1493,7 +1538,7 @@ textures:
     maps: [P5]
     size: [256, 128]
     kind: sign
-    maker: lettered by script (output/studio_cal/p5/tex/letter.py) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
+    maker: lettered by script (output/studio_cal/p5/tex/letter.py; since 2026-12-01 level_generation/projects/xeen/common/letter_boards.py, table p5) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
     source: assets_source/worlds/xeen/textures_x4/xp5nwc.png
     installed: world (2026-11-21)
   - name: xp5kb
@@ -1502,7 +1547,7 @@ textures:
     maps: [P5]
     size: [256, 128]
     kind: sign
-    maker: lettered by script (output/studio_cal/p5/tex/letter.py) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
+    maker: lettered by script (output/studio_cal/p5/tex/letter.py; since 2026-12-01 level_generation/projects/xeen/common/letter_boards.py, table p5) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
     source: assets_source/worlds/xeen/textures_x4/xp5kb.png
     installed: world (2026-11-21)
   - name: xp5ite
@@ -1511,7 +1556,7 @@ textures:
     maps: [P5]
     size: [256, 128]
     kind: sign
-    maker: lettered by script (output/studio_cal/p5/tex/letter.py) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
+    maker: lettered by script (output/studio_cal/p5/tex/letter.py; since 2026-12-01 level_generation/projects/xeen/common/letter_boards.py, table p5) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
     source: assets_source/worlds/xeen/textures_x4/xp5ite.png
     installed: world (2026-11-21)
   - name: xp5emp
@@ -1520,7 +1565,7 @@ textures:
     maps: [P5]
     size: [256, 128]
     kind: sign
-    maker: lettered by script (output/studio_cal/p5/tex/letter.py) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
+    maker: lettered by script (output/studio_cal/p5/tex/letter.py; since 2026-12-01 level_generation/projects/xeen/common/letter_boards.py, table p5) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
     source: assets_source/worlds/xeen/textures_x4/xp5emp.png
     installed: world (2026-11-21)
   - name: xp5sho
@@ -1529,7 +1574,7 @@ textures:
     maps: [P5]
     size: [256, 128]
     kind: sign
-    maker: lettered by script (output/studio_cal/p5/tex/letter.py) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
+    maker: lettered by script (output/studio_cal/p5/tex/letter.py; since 2026-12-01 level_generation/projects/xeen/common/letter_boards.py, table p5) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
     source: assets_source/worlds/xeen/textures_x4/xp5sho.png
     installed: world (2026-11-21)
   - name: xp5pe
@@ -1538,7 +1583,7 @@ textures:
     maps: [P5]
     size: [256, 128]
     kind: sign
-    maker: lettered by script (output/studio_cal/p5/tex/letter.py) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
+    maker: lettered by script (output/studio_cal/p5/tex/letter.py; since 2026-12-01 level_generation/projects/xeen/common/letter_boards.py, table p5) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
     source: assets_source/worlds/xeen/textures_x4/xp5pe.png
     installed: world (2026-11-21)
   - name: xp5vg
@@ -1547,7 +1592,7 @@ textures:
     maps: [P5]
     size: [256, 128]
     kind: sign
-    maker: lettered by script (output/studio_cal/p5/tex/letter.py) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
+    maker: lettered by script (output/studio_cal/p5/tex/letter.py; since 2026-12-01 level_generation/projects/xeen/common/letter_boards.py, table p5) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
     source: assets_source/worlds/xeen/textures_x4/xp5vg.png
     installed: world (2026-11-21)
   - name: xp5tt
@@ -1556,7 +1601,7 @@ textures:
     maps: [P5]
     size: [256, 128]
     kind: sign
-    maker: lettered by script (output/studio_cal/p5/tex/letter.py) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
+    maker: lettered by script (output/studio_cal/p5/tex/letter.py; since 2026-12-01 level_generation/projects/xeen/common/letter_boards.py, table p5) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
     source: assets_source/worlds/xeen/textures_x4/xp5tt.png
     installed: world (2026-11-21)
   - name: xp5nw
@@ -1565,7 +1610,7 @@ textures:
     maps: [P5]
     size: [256, 128]
     kind: sign
-    maker: lettered by script (output/studio_cal/p5/tex/letter.py) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
+    maker: lettered by script (output/studio_cal/p5/tex/letter.py; since 2026-12-01 level_generation/projects/xeen/common/letter_boards.py, table p5) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
     source: assets_source/worlds/xeen/textures_x4/xp5nw.png
     installed: world (2026-11-21)
   - name: xp5mm
@@ -1574,7 +1619,7 @@ textures:
     maps: [P5]
     size: [256, 128]
     kind: sign
-    maker: lettered by script (output/studio_cal/p5/tex/letter.py) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
+    maker: lettered by script (output/studio_cal/p5/tex/letter.py; since 2026-12-01 level_generation/projects/xeen/common/letter_boards.py, table p5) in Fondamento (SIL OFL) on xp5brd, lane A5, D-56, 2026-11-21
     source: assets_source/worlds/xeen/textures_x4/xp5mm.png
     installed: world (2026-11-21)
   - name: xp5rest
@@ -1583,9 +1628,99 @@ textures:
     maps: [P5]
     size: [256, 64]
     kind: sign
-    maker: codex blank (xp5rblank, not installed) lettered by script (letter.py) in Fondamento (SIL OFL), lane A5, D-56, 2026-11-21
+    maker: codex blank (xp5rblank, not installed; assets_source/worlds/xeen/letter_blanks/) lettered by script (letter.py; since 2026-12-01 level_generation/projects/xeen/common/letter_boards.py, table p5) in Fondamento (SIL OFL), lane A5, D-56, 2026-11-21
     source: assets_source/worlds/xeen/textures_x4/xp5rest.png
     installed: world (2026-11-21)
+  - name: xd7sky
+    family: "map D7; xp5brd with its panel recoloured and lettered"
+    area: "the front of the Skyroad board at the rope head: 'XEEN Skyroad' (aaze0092:1, source spelling), XEEN / Skyroad on night blue, gold letters; once, fit"
+    maps: [D7]
+    size: [256, 128]
+    kind: sign
+    maker: lettered by script (level_generation/projects/xeen/common/letter_boards.py, table d7) in Fondamento (SIL OFL) on xp5brd, lane A5, D-228, 2026-12-01
+    source: assets_source/worlds/xeen/textures_x4/xd7sky.png
+    installed: world (2026-12-01)
+  - name: xd7joe
+    family: "map D7; xp5brd with its panel recoloured and lettered"
+    area: "the front of the three Joe's boards: 'Eat at Joe's' (aaze0091:0, aazex100:0, aaze0096:0), Eat at / Joe's on red; once, fit"
+    maps: [D7]
+    size: [256, 128]
+    kind: sign
+    maker: lettered by script (level_generation/projects/xeen/common/letter_boards.py, table d7) in Fondamento (SIL OFL) on xp5brd, lane A5, D-228, 2026-12-01
+    source: assets_source/worlds/xeen/textures_x4/xd7joe.png
+    installed: world (2026-12-01)
+  - name: xd7spd2
+    family: "map D7; xp5brd with its panel recoloured and lettered"
+    area: "the front of the North Toll board: 'Speeding??' (aazex101:0, source spelling), on yellow, dark letters; once, fit"
+    maps: [D7]
+    size: [256, 128]
+    kind: sign
+    maker: lettered by script (level_generation/projects/xeen/common/letter_boards.py, table d7) in Fondamento (SIL OFL) on xp5brd, lane A5, D-228, 2026-12-01
+    source: assets_source/worlds/xeen/textures_x4/xd7spd2.png
+    installed: world (2026-12-01)
+  - name: xd7spd3
+    family: "map D7; xp5brd with its panel recoloured and lettered"
+    area: "the front of the East Junction board: 'Speeding???' (aazex109:1, source spelling), on yellow, dark letters; once, fit"
+    maps: [D7]
+    size: [256, 128]
+    kind: sign
+    maker: lettered by script (level_generation/projects/xeen/common/letter_boards.py, table d7) in Fondamento (SIL OFL) on xp5brd, lane A5, D-228, 2026-12-01
+    source: assets_source/worlds/xeen/textures_x4/xd7spd3.png
+    installed: world (2026-12-01)
+  - name: xd7dngr
+    family: "map D7; xp5brd with its panel recoloured and lettered"
+    area: "the front of the two Mega Dragon boards: 'DANGER!  Mega Dragon' (aaze0090:0, aaze0093:0), DANGER! / Mega Dragon on dark red, gold letters; once, fit"
+    maps: [D7]
+    size: [256, 128]
+    kind: sign
+    maker: lettered by script (level_generation/projects/xeen/common/letter_boards.py, table d7) in Fondamento (SIL OFL) on xp5brd, lane A5, D-228, 2026-12-01
+    source: assets_source/worlds/xeen/textures_x4/xd7dngr.png
+    installed: world (2026-12-01)
+  - name: xd7lake
+    family: "map D7; xp5brd with its panel recoloured and lettered"
+    area: "the front of the Sky Lake board: 'Sky Lake' (aazex107:0), on sea blue; once, fit"
+    maps: [D7]
+    size: [256, 128]
+    kind: sign
+    maker: lettered by script (level_generation/projects/xeen/common/letter_boards.py, table d7) in Fondamento (SIL OFL) on xp5brd, lane A5, D-228, 2026-12-01
+    source: assets_source/worlds/xeen/textures_x4/xd7lake.png
+    installed: world (2026-12-01)
+  - name: xd7zfir
+    family: "map D7; xp5brd with its panel recoloured and lettered"
+    area: "the front of the Fire Corner's zone board: 'Fire Zone' (aaze0089:0), Fire / Zone on orange-red; once, fit"
+    maps: [D7]
+    size: [256, 128]
+    kind: sign
+    maker: lettered by script (level_generation/projects/xeen/common/letter_boards.py, table d7) in Fondamento (SIL OFL) on xp5brd, lane A5, D-228, 2026-12-01
+    source: assets_source/worlds/xeen/textures_x4/xd7zfir.png
+    installed: world (2026-12-01)
+  - name: xd7zair
+    family: "map D7; xp5brd with its panel recoloured and lettered"
+    area: "the front of the Air Corner's zone board: 'Air Zone' (aazex109:0), Air / Zone on purple; once, fit"
+    maps: [D7]
+    size: [256, 128]
+    kind: sign
+    maker: lettered by script (level_generation/projects/xeen/common/letter_boards.py, table d7) in Fondamento (SIL OFL) on xp5brd, lane A5, D-228, 2026-12-01
+    source: assets_source/worlds/xeen/textures_x4/xd7zair.png
+    installed: world (2026-12-01)
+  - name: xd7zear
+    family: "map D7; xp5brd with its panel recoloured and lettered"
+    area: "the front of the Earth Corner's zone board: 'Earth Zone' (aazex112:0), Earth / Zone on green; once, fit"
+    maps: [D7]
+    size: [256, 128]
+    kind: sign
+    maker: lettered by script (level_generation/projects/xeen/common/letter_boards.py, table d7) in Fondamento (SIL OFL) on xp5brd, lane A5, D-228, 2026-12-01
+    source: assets_source/worlds/xeen/textures_x4/xd7zear.png
+    installed: world (2026-12-01)
+  - name: xd7zwat
+    family: "map D7; xp5brd with its panel recoloured and lettered"
+    area: "the front of the Water Corner's zone board: 'Water Zone' (aaze0092:0), Water / Zone on blue; once, fit"
+    maps: [D7]
+    size: [256, 128]
+    kind: sign
+    maker: lettered by script (level_generation/projects/xeen/common/letter_boards.py, table d7) in Fondamento (SIL OFL) on xp5brd, lane A5, D-228, 2026-12-01
+    source: assets_source/worlds/xeen/textures_x4/xd7zwat.png
+    installed: world (2026-12-01)
   - name: xpfvent
     family: "map P1; MM8 Plane of Fire gcav2flr (black lava crust) with MM6 orfyrlga's molten lava"
     area: "P1's nine vent faces (PressurePlate platforms 192 x 192 on the shelves, once per face, fit; planes.vent)"

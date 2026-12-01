@@ -5435,8 +5435,9 @@ q-d1.sabotage:
 q-d1.throne:
   quest: Q-D1
   map: DD-04
-  where: the throne, searched after Gettlewaithe's death; the map's chest holds 3 Energy Disks (the violent route's share
-    of M18)
+  where: the throne, searched after Gettlewaithe's death, peace or no peace, unless Snarfblad already handed over the gift
+    (the same three disks); the map's chest holds 3 Energy Disks (the violent route's share of M18). While he lives the map
+    shows fail_text; dead with the gift paid, the map's own line (the treasury went to the Mayor)
   sets: {throne_searched: 113028}
   reads: {}
   gives: {}
@@ -7586,6 +7587,18 @@ q-d9.melons_south:
     monga_melon: {id: 12343, count: 3}
   call: XeenQuests.hook("q-d9.melons_south")
   once: true
+q-f1.alister_changed:
+  quest: Q-F1
+  map: FD-04
+  where: 'the second after his paying talk closes, with the hide and the lizard''s show (evt:alister_gone, the same-visit
+    event only, not the load one): the map only calls this. Says what the picture shows: a player took the swap for a fault
+    (FD-04 p1, 2026-11-30)'
+  sets: {}
+  reads: {}
+  gives: {}
+  needs: {}
+  takes: {}
+  call: XeenQuests.hook("q-f1.alister_changed")
 q-f1.ball_future:
   quest: Q-F1
   map: X9
@@ -7696,6 +7709,16 @@ q-f1.eye_wrong:
   needs: {}
   takes: {}
   call: XeenQuests.hook("q-f1.eye_wrong")
+q-f1.lizard:
+  quest: Q-F1
+  map: FD-04
+  where: the lizard in Alister's alcove, clicked (deco:lizard, shown with alister_gone; hover "Alister")
+  sets: {}
+  reads: {}
+  gives: {}
+  needs: {}
+  takes: {}
+  call: XeenQuests.hook("q-f1.lizard")
 q-f1.note_balls:
   quest: Q-F1
   map: FD-04

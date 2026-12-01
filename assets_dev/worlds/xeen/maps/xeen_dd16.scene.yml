@@ -228,8 +228,8 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 2
-      vertex_ids: [534, 535, 540, 541, 542, 543, 544, 545]
-      face_ids: [388, 389, 390]
+      vertex_ids: [518, 519, 524, 525, 526, 527, 528, 529]
+      face_ids: [368, 369, 370]
       sector_ids: [3]
       delta_us: [128, 128, 0]
       delta_vs: [828, 828, 0]
@@ -247,8 +247,8 @@ initial_state:
       open_speed: 256
       close_speed: 256
       state: 2
-      vertex_ids: [547, 548, 551, 552, 554, 555, 556, 557]
-      face_ids: [391, 392, 393]
+      vertex_ids: [531, 532, 535, 536, 538, 539, 540, 541]
+      face_ids: [371, 372, 373]
       sector_ids: [6]
       delta_us: [2620, -2364, 0]
       delta_vs: [-128, -128, 0]
@@ -266,8 +266,8 @@ initial_state:
       open_speed: 256
       close_speed: 256
       state: 2
-      vertex_ids: [559, 560, 563, 564, 566, 567, 568, 569]
-      face_ids: [394, 395, 396]
+      vertex_ids: [543, 544, 547, 548, 550, 551, 552, 553]
+      face_ids: [374, 375, 376]
       sector_ids: [10]
       delta_us: [380, -124, 0]
       delta_vs: [-96, -96, 0]
@@ -285,8 +285,8 @@ initial_state:
       open_speed: 160
       close_speed: 160
       state: 2
-      vertex_ids: [572, 573, 574, 575, 578, 579, 580, 581]
-      face_ids: [397, 398, 399]
+      vertex_ids: [556, 557, 558, 559, 562, 563, 564, 565]
+      face_ids: [377, 378, 379]
       sector_ids: [2]
       delta_us: [128, 128, 0]
       delta_vs: [260, 260, 0]
@@ -304,8 +304,8 @@ initial_state:
       open_speed: 256
       close_speed: 256
       state: 2
-      vertex_ids: [583, 584, 587, 588, 590, 591, 592, 593]
-      face_ids: [400, 401, 402]
+      vertex_ids: [567, 568, 571, 572, 574, 575, 576, 577]
+      face_ids: [380, 381, 382]
       sector_ids: [8]
       delta_us: [380, -124, 0]
       delta_vs: [256, 256, 0]
@@ -323,8 +323,8 @@ initial_state:
       open_speed: 256
       close_speed: 256
       state: 2
-      vertex_ids: [595, 596, 599, 600, 602, 603, 604, 605]
-      face_ids: [403, 404, 405]
+      vertex_ids: [579, 580, 583, 584, 586, 587, 588, 589]
+      face_ids: [383, 384, 385]
       sector_ids: [1]
       delta_us: [380, -124, 0]
       delta_vs: [256, 256, 0]
@@ -424,7 +424,7 @@ ambient_sounds:
     loop: true
     start_on: true
 translucent_faces:
-  - faces: [397, 398]
+  - faces: [377, 378]
     opacity: 0.5
     tint: [1, 1, 1]
     two_sided: false

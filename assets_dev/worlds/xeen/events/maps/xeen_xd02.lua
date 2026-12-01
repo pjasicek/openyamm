@@ -101,7 +101,13 @@ RegisterEvent(17, "Mine cart", function()
     evt.SetDoorState(18, DoorAction.Trigger)
     evt.SetDoorState(5, DoorAction.Trigger)
     evt.SetDoorState(6, DoorAction.Trigger)
-    evt.StatusText("The cart splashes off down the drowned line.", 4)
+    if IsAtLeast(MapVar(20), 1) then
+        SetValue(MapVar(20), 0)
+        evt.StatusText("The cart rumbles along the east line.")
+    else
+        SetValue(MapVar(20), 1)
+        evt.StatusText("The cart splashes off down the drowned line.")
+    end
 end, "Mine cart")
 
 -- evt:east_landing
@@ -114,6 +120,7 @@ RegisterEvent(18, "Cart lever", function()
     evt.SetDoorState(18, DoorAction.Trigger)
     evt.SetDoorState(5, DoorAction.Trigger)
     evt.SetDoorState(6, DoorAction.Trigger)
+    if IsAtLeast(MapVar(20), 1) then SetValue(MapVar(20), 0) else SetValue(MapVar(20), 1) end
     evt.StatusText("The cart rumbles along the east line.", 4)
 end, "Cart lever")
 
@@ -127,6 +134,7 @@ RegisterEvent(19, "Cart lever", function()
     evt.SetDoorState(18, DoorAction.Trigger)
     evt.SetDoorState(5, DoorAction.Trigger)
     evt.SetDoorState(6, DoorAction.Trigger)
+    if IsAtLeast(MapVar(20), 1) then SetValue(MapVar(20), 0) else SetValue(MapVar(20), 1) end
     evt.StatusText("The cart rumbles along the east line.", 4)
 end, "Cart lever")
 
@@ -159,7 +167,13 @@ RegisterEvent(23, "Hoist cage", function()
     evt.SetDoorState(20, DoorAction.Trigger)
     evt.SetDoorState(9, DoorAction.Trigger)
     SetValue(MapVar(1), 1)
-    evt.StatusText("The cage jerks and rides up the shaft on its creaking cable.", 6)
+    if IsAtLeast(MapVar(21), 1) then
+        SetValue(MapVar(21), 0)
+        evt.StatusText("The cage jerks and sinks down the shaft.")
+    else
+        SetValue(MapVar(21), 1)
+        evt.StatusText("The cage jerks and rides up the shaft on its creaking cable.")
+    end
 end, "Hoist cage")
 
 -- evt:hoist_floor
@@ -168,6 +182,7 @@ RegisterEvent(24, "Hoist lever", function()
     evt.SetDoorState(20, DoorAction.Trigger)
     evt.SetDoorState(9, DoorAction.Trigger)
     SetValue(MapVar(1), 1)
+    if IsAtLeast(MapVar(21), 1) then SetValue(MapVar(21), 0) else SetValue(MapVar(21), 1) end
     evt.StatusText("The hoist cable sings.")
 end, "Hoist lever")
 
@@ -181,6 +196,7 @@ RegisterEvent(25, "Hoist lever", function()
     evt.SetDoorState(20, DoorAction.Trigger)
     evt.SetDoorState(9, DoorAction.Trigger)
     evt.SetDoorState(26, DoorAction.Open)
+    if IsAtLeast(MapVar(21), 1) then SetValue(MapVar(21), 0) else SetValue(MapVar(21), 1) end
     evt.StatusText("The hoist cable sings.")
 end, "Hoist lever")
 
@@ -277,7 +293,13 @@ RegisterEvent(34, "Trestle car", function()
     evt.SetDoorState(22, DoorAction.Trigger)
     evt.SetDoorState(7, DoorAction.Trigger)
     evt.SetDoorState(8, DoorAction.Trigger)
-    evt.StatusText("The car rolls out over the chasm.", 4)
+    if IsAtLeast(MapVar(22), 1) then
+        SetValue(MapVar(22), 0)
+        evt.StatusText("The car rolls back up the trestle.")
+    else
+        SetValue(MapVar(22), 1)
+        evt.StatusText("The car rolls out over the chasm.")
+    end
 end, "Trestle car")
 
 -- evt:trestle_station
@@ -290,6 +312,7 @@ RegisterEvent(35, "Car lever", function()
     evt.SetDoorState(22, DoorAction.Trigger)
     evt.SetDoorState(7, DoorAction.Trigger)
     evt.SetDoorState(8, DoorAction.Trigger)
+    if IsAtLeast(MapVar(22), 1) then SetValue(MapVar(22), 0) else SetValue(MapVar(22), 1) end
     evt.StatusText("The car rumbles along the trestle.", 4)
 end, "Car lever")
 
@@ -303,6 +326,7 @@ RegisterEvent(36, "Car lever", function()
     evt.SetDoorState(22, DoorAction.Trigger)
     evt.SetDoorState(7, DoorAction.Trigger)
     evt.SetDoorState(8, DoorAction.Trigger)
+    if IsAtLeast(MapVar(22), 1) then SetValue(MapVar(22), 0) else SetValue(MapVar(22), 1) end
     evt.StatusText("The car rumbles along the trestle.", 4)
 end, "Car lever")
 
@@ -443,6 +467,7 @@ RegisterEvent(49, "Cart lever", function()
     evt.SetDoorState(18, DoorAction.Trigger)
     evt.SetDoorState(5, DoorAction.Trigger)
     evt.SetDoorState(6, DoorAction.Trigger)
+    if IsAtLeast(MapVar(20), 1) then SetValue(MapVar(20), 0) else SetValue(MapVar(20), 1) end
     evt.StatusText("The cart rumbles along the east line.", 4)
 end, "Cart lever")
 
@@ -456,7 +481,13 @@ RegisterEvent(50, "Cart lever", function()
     evt.SetDoorState(18, DoorAction.Trigger)
     evt.SetDoorState(5, DoorAction.Trigger)
     evt.SetDoorState(6, DoorAction.Trigger)
-    evt.StatusText("The cart splashes off down the drowned line.", 4)
+    if IsAtLeast(MapVar(20), 1) then
+        SetValue(MapVar(20), 0)
+        evt.StatusText("The cart rumbles along the east line.")
+    else
+        SetValue(MapVar(20), 1)
+        evt.StatusText("The cart splashes off down the drowned line.")
+    end
 end, "Cart lever")
 
 -- evt:hoist_ride_rim
@@ -465,7 +496,13 @@ RegisterEvent(51, "Hoist lever", function()
     evt.SetDoorState(20, DoorAction.Trigger)
     evt.SetDoorState(9, DoorAction.Trigger)
     SetValue(MapVar(1), 1)
-    evt.StatusText("The cage jerks and sinks down the shaft.", 4)
+    if IsAtLeast(MapVar(21), 1) then
+        SetValue(MapVar(21), 0)
+        evt.StatusText("The cage jerks and sinks down the shaft.")
+    else
+        SetValue(MapVar(21), 1)
+        evt.StatusText("The cage jerks and rides up the shaft on its creaking cable.")
+    end
 end, "Hoist lever")
 
 -- evt:tally_enter
@@ -487,7 +524,13 @@ RegisterEvent(53, "Car lever", function()
     evt.SetDoorState(22, DoorAction.Trigger)
     evt.SetDoorState(7, DoorAction.Trigger)
     evt.SetDoorState(8, DoorAction.Trigger)
-    evt.StatusText("The car rolls out over the chasm.", 4)
+    if IsAtLeast(MapVar(22), 1) then
+        SetValue(MapVar(22), 0)
+        evt.StatusText("The car rolls back up the trestle.")
+    else
+        SetValue(MapVar(22), 1)
+        evt.StatusText("The car rolls out over the chasm.")
+    end
 end, "Car lever")
 
 -- evt:trestle_ride_turntable
@@ -500,7 +543,13 @@ RegisterEvent(54, "Car lever", function()
     evt.SetDoorState(22, DoorAction.Trigger)
     evt.SetDoorState(7, DoorAction.Trigger)
     evt.SetDoorState(8, DoorAction.Trigger)
-    evt.StatusText("The car rolls back up the trestle.", 4)
+    if IsAtLeast(MapVar(22), 1) then
+        SetValue(MapVar(22), 0)
+        evt.StatusText("The car rolls back up the trestle.")
+    else
+        SetValue(MapVar(22), 1)
+        evt.StatusText("The car rolls out over the chasm.")
+    end
 end, "Car lever")
 
 -- evt:barrel_empty

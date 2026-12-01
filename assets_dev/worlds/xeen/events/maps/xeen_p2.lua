@@ -27,7 +27,7 @@ RegisterEvent(4, "The return dais", function()
         evt.StatusText("The dais is dark and still.")
         return
     end
-    evt.MoveToMap(27456, 17728, 1286, 1280, 0, 0, 0, 1, "xeen_d7.blv")
+    evt.MoveToMap(27936, 18208, 1280, 1280, 0, 0, 0, 1, "xeen_d7.blv")
 end, "The return dais")
 
 -- evt:dais_hide
@@ -150,7 +150,7 @@ end, nil)
 
 -- evt:way_up
 RegisterEvent(22, "The updraft", function()
-    evt.MoveToMap(27456, 17728, 1286, 1280, 0, 0, 0, 1, "xeen_d7.blv")
+    evt.MoveToMap(27936, 18208, 1280, 1280, 0, 0, 0, 1, "xeen_d7.blv")
 end, "The updraft")
 
 -- evt:dais_disc
@@ -159,7 +159,7 @@ RegisterEvent(23, "The return dais", function()
         evt.StatusText("The dais is dark and still.")
         return
     end
-    evt.MoveToMap(27456, 17728, 1286, 1280, 0, 0, 0, 1, "xeen_d7.blv")
+    evt.MoveToMap(27936, 18208, 1280, 1280, 0, 0, 0, 1, "xeen_d7.blv")
 end, "The return dais")
 
 -- evt:dais_load
@@ -196,7 +196,7 @@ end, "The Air Sleeper")
 
 -- evt:way_up_column
 RegisterEvent(28, "The updraft", function()
-    evt.MoveToMap(27456, 17728, 1286, 1280, 0, 0, 0, 1, "xeen_d7.blv")
+    evt.MoveToMap(27936, 18208, 1280, 1280, 0, 0, 0, 1, "xeen_d7.blv")
 end, "The updraft")
 
 -- evt:basket

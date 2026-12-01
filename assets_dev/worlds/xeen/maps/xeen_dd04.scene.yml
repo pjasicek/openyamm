@@ -689,7 +689,7 @@ initial_state:
       close_speed: 800
       state: 2
       vertex_ids: [789, 790, 791, 792, 793, 794, 795, 796, 797, 798, 799, 800, 801, 802, 803, 804]
-      face_ids: [624, 625, 626, 627, 628]
+      face_ids: [616, 617, 618, 619, 620]
       sector_ids: [12, 5]
       delta_us: [0, 0, 0, 0, 0]
       delta_vs: [0, 0, 0, 0, 0]
@@ -714,7 +714,7 @@ initial_state:
       close_speed: 60
       state: 2
       vertex_ids: [805, 806, 807, 808, 809, 810, 811, 812]
-      face_ids: [629, 630]
+      face_ids: [621, 622]
       sector_ids: [7]
       delta_us: [0, 0]
       delta_vs: [0, 0]
@@ -733,7 +733,7 @@ initial_state:
       close_speed: 800
       state: 2
       vertex_ids: [813, 814, 815, 816, 817, 818, 819, 820, 821, 822, 823, 824, 825, 826, 827, 828]
-      face_ids: [631, 632, 633, 634, 635]
+      face_ids: [623, 624, 625, 626, 627]
       sector_ids: [4, 7]
       delta_us: [0, 0, 0, 0, 0]
       delta_vs: [0, 0, 0, 0, 0]
@@ -758,7 +758,7 @@ initial_state:
       close_speed: 800
       state: 2
       vertex_ids: [829, 830, 831, 832, 833, 834, 835, 836, 837, 838, 839, 840, 841, 842, 843, 844]
-      face_ids: [636, 637, 638, 639, 640]
+      face_ids: [628, 629, 630, 631, 632]
       sector_ids: [11, 7]
       delta_us: [0, 0, 0, 0, 0]
       delta_vs: [0, 0, 0, 0, 0]
@@ -783,7 +783,7 @@ initial_state:
       close_speed: 800
       state: 2
       vertex_ids: [845, 846, 847, 848, 849, 850, 851, 852, 853, 854, 855, 856, 857, 858, 859, 860]
-      face_ids: [641, 642, 643, 644, 645]
+      face_ids: [633, 634, 635, 636, 637]
       sector_ids: [9, 12]
       delta_us: [0, 0, 0, 0, 0]
       delta_vs: [0, 0, 0, 0, 0]

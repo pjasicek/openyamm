@@ -82,7 +82,9 @@ steps:
   - walk_to: {x: -830, y: -1408, z: 0, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -830, y: -1088, z: 0, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -1560, y: -1088, z: -512, z_tolerance: 120, radius: 64, timeout_seconds: 30, close_dialogs: true}
-  - walk_to: {x: -1500, y: -1500, z: -512, radius: 64, timeout_seconds: 20, close_dialogs: true}
+  # The culvert's first monster (actor 10, placed at (-2432, -1500)) comes up to meet the party at the stair's foot since DD-21's 11-27 rebuild: fought
+  # there, as A8's playtest does (clear 1000 on this leg).
+  - walk_to: {x: -1500, y: -1500, z: -512, radius: 64, timeout_seconds: 20, clear_hostiles: 1000, close_dialogs: true}
   - walk_to: {x: -2300, y: -1500, z: -512, radius: 64, timeout_seconds: 20, clear_hostiles: 1000, close_dialogs: true}
   - play_lua: {source: "clear_hostiles(1300)"}
   - walk_to: {x: -2848, y: -1560, z: -512, radius: 64, timeout_seconds: 20, close_dialogs: true}

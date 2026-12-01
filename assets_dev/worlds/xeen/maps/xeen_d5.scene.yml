@@ -29219,9 +29219,9 @@ initial_state:
       height: 240
       move_speed: 325
       position:
-        x: -6875
-        y: 5120
-        z: 2290
+        x: -6851
+        y: 5162
+        z: 2294
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
@@ -29263,9 +29263,9 @@ initial_state:
       height: 240
       move_speed: 325
       position:
-        x: -7111
-        y: 5772
-        z: 2325
+        x: -7087
+        y: 5814
+        z: 2332
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0

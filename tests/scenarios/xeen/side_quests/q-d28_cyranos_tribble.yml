@@ -6,9 +6,9 @@
 # the cistern's drain BL, the east outfall's grate and drain ES: each piece once, then "Drain"; the fourth piece adds
 # the autonote 4680 "TR IB BL ES". Back to Cyrano: Tribbles, Yes: 25,000 for the Tribble 12362 (bought 113560);
 # Companions now shows (the hint); Tribbles again with 200 left: "Maybe some other time.", nothing paid. The bed: one
-# item (117806), then "Nothing here.". The bronze door in the cistern: a wrong password ("Wrong! You may not pass!",
-# shut), then "tribbles": "Correct! You may pass." (117805), both leaves open; the offering vault's chest. Out by the
-# marble stair (event 10, the entrance window) to D7's grate. No experience (D-65 Q60).
+# item (117806), then "Nothing here." on the status line. The bronze door in the cistern: a wrong password ("Wrong!
+# You may not pass!", shut), then "tribbles": "Correct! You may pass." (117805), both leaves open; the offering vault's
+# chest. Out by the marble stair (event 10, the entrance window) to D7's grate. No experience (D-65 Q60).
 # D7 is an open-air sky map where the party is placed (segment 75, hooks_d7.yml); DD-26 is walked.
 # Routes: tests/scenarios/xeen/hooks_dd26.yml, devdocs/xeen/briefs/dd26/L4/playtest.yml. Quest logic:
 # source/quests/q-d28.yml, Xeen.tribbleDoor in events/common/xeen_common.lua.
@@ -141,15 +141,16 @@ steps:
   - advance_runtime: {seconds: 0.5, present_dialogs: true}
   - assert: {dialog: {active: true, text_contains: "Maybe some other time."}}
   - play_lua: {source: "if gold() ~= recall('gold') then error('paid without the gold') end; for _ = 1, 3 do if not close() then break end end; for _ = 1, 3 do if held() ~= 0 then stow() end end; if item_count(12362) ~= 1 then error('tribbles: ' .. item_count(12362)) end"}
-  # The bed: one item, then "Nothing here.".
+  # The bed: one item, then "Nothing here." on the status line.
   - walk_to: {x: 220, y: 1216, z: 0, radius: 48, timeout_seconds: 20, close_dialogs: true}
   - play_lua: {source: "click(2); wait(0.5)"}
   - advance_runtime: {seconds: 0.5, present_dialogs: true}
   - assert: {dialog: {active: true, text_contains: "Under the straw tick, something Cyrano has not got round to selling yet."}}
-  - play_lua: {source: "close(); for _ = 1, 3 do if held() ~= 0 then stow() end end; if not qbit(117806) then error('bed 117806 not set') end; click(2); wait(0.5)"}
+  - play_lua: {source: "close(); for _ = 1, 3 do if held() ~= 0 then stow() end end; if not qbit(117806) then error('bed 117806 not set') end; status(); click(2); wait(0.5)"}
   - advance_runtime: {seconds: 0.5, present_dialogs: true}
-  - assert: {dialog: {active: true, text_contains: "Nothing here."}}
-  - play_lua: {source: "close()"}
+  # The spent bed says its line on the status line, no window (q-d28.yml bed else_status, check_empty_prompts.py).
+  - assert: {dialog: {active: false}}
+  - play_lua: {source: "local s = tostring(status()); if not string.find(s, [[Nothing here.]], 1, true) then error('status line: ' .. s) end"}
   # The bronze door in the cistern: a wrong password, then "tribbles".
   - walk_to: {x: 0, y: 1150, z: 0, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: 0, y: 704, z: 0, radius: 64, timeout_seconds: 20, close_dialogs: true}

@@ -1,0 +1,25 @@
+# P3 p1 "stuck" (F89, 2026-11-28): the talus wedges at the terraces' and walls' foot stood 6-18 over the scree, a
+# step, and the party's slope rule never takes a steep top as its floor: walking over the scree at a wedge (from
+# (-2400, -500) at heading 227) it went on under the wedge to the terrace's wall at (-2669, -797), inside the rock.
+# With the upright feet of p3/gen.py talus() and terrace_talus() (62-74, a wall) it stops before the wedge. The
+# static gate is tools/xeen/check_slopes.py (slope.low_lip).
+id: xeen.p3_talus_walk
+title: P3's talus stops a party walking over the scree
+world: xeen
+mode: faithful
+steps:
+- new_game_flow:
+    start_map: xeen_p3.blv
+- setup_shortcut:
+    kind: immortal
+    value: true
+- movement_segment:
+    input: forward
+    seconds: 3.0
+    actor_collision: true
+    actor_ai: false
+    start: {map: xeen_p3.blv, x: -2400, y: -500, z: -1024, yaw_degrees: 227, pitch: 0}
+    expect_stop: {map: xeen_p3.blv, x: -2451.6, y: -716, z: -1024, yaw_degrees: 227, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 48
+    tolerance_z: 8

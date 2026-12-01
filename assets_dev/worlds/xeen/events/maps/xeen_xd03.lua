@@ -33,7 +33,13 @@ RegisterEvent(3, "Counterweight cage", function()
         return
     end
     evt.SetDoorState(11, DoorAction.Trigger)
-    evt.StatusText("The counterweight drops past you in the dark and the cage creaks up the shaft.", 6)
+    if IsAtLeast(MapVar(24), 1) then
+        SetValue(MapVar(24), 0)
+        evt.StatusText("The cage comes down the shaft.")
+    else
+        SetValue(MapVar(24), 1)
+        evt.StatusText("The counterweight drops past you in the dark and the cage creaks up the shaft.")
+    end
 end, "Counterweight cage")
 
 -- evt:cage_call
@@ -44,6 +50,7 @@ RegisterEvent(4, "Cage lever", function()
     end
     evt.SetDoorState(11, DoorAction.Close)
     evt.SetDoorState(18, DoorAction.Open)
+    SetValue(MapVar(24), 0)
     evt.StatusText("The cage comes down the shaft.")
 end, "Cage lever")
 
@@ -55,6 +62,7 @@ RegisterEvent(5, "Cage lever", function()
     end
     evt.SetDoorState(11, DoorAction.Open)
     evt.SetDoorState(19, DoorAction.Open)
+    SetValue(MapVar(24), 1)
     evt.StatusText("The cage comes up the shaft.")
 end, "Cage lever")
 

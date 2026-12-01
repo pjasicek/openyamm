@@ -69,6 +69,10 @@ Each block starts from a copy of the main chain's checkpoint just before or afte
 STARTS: `00_main_NN.oysav`), so nothing the main chain plays is replayed. Every segment is a branch; a block's later
 segments load its earlier ones.
 
+**State (2026-11-30 15:37, xeen-fb8-promo):** build-xeen 14:20:33, `--start` from the main run's checkpoints of
+15:02-15:15. Normal 41 of 41, `--reload` 41 of 41 (15:47, 1,442 reloads, no member down). 21, 25, 35, 37, 89 and 95 had their steps updated for the
+maps' 11-26/27 rebuilds (devdocs/xeen/reviews/PLAYER_FEEDBACK_20261130.md, "Promotions").
+
 **State (2026-11-21 21:20, A3-promo session 7):** binary build-xeen of merge point 37 (18:35:58); fresh starts copied
 by `--start` from the main chain's checkpoints of A3 session 33 (merge point 37, 20:08-20:39), on the maps rebuilt since
 session 6 (X1, X2 by D-85/D-88, X4, X5, X6, D1, D2, D3, D6, D7, P1, XD-12). The whole folder, 41 segments: normal 41 of

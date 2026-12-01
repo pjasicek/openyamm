@@ -126,7 +126,7 @@ end, nil)
 
 -- evt:exit
 RegisterEvent(17, "Exit Ellinger's Tower", function()
-    evt.MoveToMap(2560, 9216, 1152, 0, 0, 0, 0, 0, "xeen_d1.odm")
+    evt.MoveToMap(3072, 9216, 1152, 0, 0, 0, 0, 0, "xeen_d1.odm")
 end, "Exit Ellinger's Tower")
 
 -- evt:mirror
@@ -172,7 +172,7 @@ RegisterEvent(21, "Door", function(continueStep)
             return
         end
         if continueStep == 5 then
-            evt.MoveToMap(2560, 9216, 1152, 0, 0, 0, 0, 0, "xeen_d1.odm", {direct = true})
+            evt.MoveToMap(3072, 9216, 1152, 0, 0, 0, 0, 0, "xeen_d1.odm", {direct = true})
             return
         end
         if continueStep ~= nil then

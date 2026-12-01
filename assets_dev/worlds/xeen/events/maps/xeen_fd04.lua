@@ -13,6 +13,9 @@ RegisterEvent(1, nil, function()
     evt.SetMonGroupBit(60, MonsterBits.Invisible, 1)
     SetValue(MapVar(0), 1)
     evt.SetSprite(13, 1)
+    evt.SpawnWorldEffect("mm9:smoke", -1040, -768, 0, 0.8)
+    evt.PlaySoundName("xeen_phase_shift", -1040, -768, 64)
+    XeenQuests.hook("q-f1.alister_changed")
 end, nil)
 
 -- evt:alister_gone_load
@@ -857,7 +860,7 @@ RegisterEvent(84, "Shrine of Ultimate Evil", function(continueStep)
         evt.StatusText("The shrine lies broken.")
         return
     end
-    evt.SetMessage("Shrine of Ultimate Evil. The walls seem to lean on it, and dust runs from the ceiling. Destroy?")
+    evt.SetMessage("Shrine of Ultimate Evil. The walls seem to lean on it, and dust runs from the ceiling. Whoever breaks it will be thrown out of the dungeon. Destroy?")
     evt.AskChoiceWithAnswerSteps(84, 1, "Destroy (Yes/No)?", {{Answer = "Yes", Step = 2}, {Answer = "No", Step = 1}})
 end, "Shrine of Ultimate Evil")
 
@@ -1016,3 +1019,8 @@ RegisterEvent(106, nil, function()
     end
     evt.SetSprite(11, 0)
 end, nil)
+
+-- evt:lizard
+RegisterEvent(107, "Alister", function()
+    XeenQuests.hook("q-f1.lizard")
+end, "Alister")

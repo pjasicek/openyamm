@@ -379,7 +379,7 @@
 41856	The Reflector hums quietly. The snow on its housing slides off in one sheet.	m37.reflector_earth text	Xeen
 41857	The Reflector hums quietly.	m37.reflector_earth else_text	Xeen
 41858	"A machine of the Ancients, cold and silent. Its panel shows a dragon's eye, closed."	m37.reflector_earth fail_text	Xeen
-41859	"The Reflector hums quietly. The creek beside it runs backwards for a moment, then thinks better of it."	m37.reflector_water text	Xeen
+41859	"The Reflector hums quietly. Behind its glass the water starts to run, backwards for a moment, then thinks better of it."	m37.reflector_water text	Xeen
 41860	The Reflector hums quietly.	m37.reflector_water else_text	Xeen
 41861	"A machine of the Ancients, cold and silent. Its panel shows a dragon's eye, closed."	m37.reflector_water fail_text	Xeen
 41900	"The road ends in nothing. Far below, the nothing glows like a forge. You step off."	m38.corner_fire text	Xeen
@@ -1256,6 +1256,8 @@
 45587	"The power from the Dragon Crystal discharges into your body in a nearly fatal surge. Your body is able to absorb some of the mystic energy. (+4,000 experience)"	q-f1.crystal_2 state 1	Xeen
 45588	Dragon Power Crystal. It has nothing more for you.	q-f1.crystal_3 state 0	Xeen
 45589	"The power from the Dragon Crystal discharges into your body in a nearly fatal surge. Your body is able to absorb some of the mystic energy. (+5,000 experience)"	q-f1.crystal_3 state 1	Xeen
+45590	"Alister drinks, shrinks out of his robes, and is a small green lizard."	q-f1.alister_changed text	Xeen
+45591	"It was Alister, until he drank the egg. The lizard flicks its tongue and keeps its opinion to itself."	q-f1.lizard text	Xeen
 45600	"The Key to the Dungeon of Death turns in the skull's eye. The black iron door opens on a stair, and a smell of old incense and older dust comes up it."	q-f2.door text	Xeen
 45601	Sandro's door stands open.	q-f2.door else_text	Xeen
 45602	"A black iron door with Sandro's mark, a skull with a keyhole for an eye. It answers only to his key, the Key to the Dungeon of Death."	q-f2.door fail_text	Xeen

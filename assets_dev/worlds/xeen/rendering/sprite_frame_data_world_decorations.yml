@@ -496,3 +496,31 @@ sprites:
         frame_length_raw: 0
         flags: [First]
         scale: 1.0
+  - sprite_id: 27071
+    sprite_name: "xeen_reflector_fire"
+    frames:
+      - texture_name: "null"
+        frame_length_raw: 0
+        flags: [First]
+        scale: 1.0
+  - sprite_id: 27072
+    sprite_name: "xeen_reflector_air"
+    frames:
+      - texture_name: "null"
+        frame_length_raw: 0
+        flags: [First]
+        scale: 1.0
+  - sprite_id: 27073
+    sprite_name: "xeen_reflector_earth"
+    frames:
+      - texture_name: "null"
+        frame_length_raw: 0
+        flags: [First]
+        scale: 1.0
+  - sprite_id: 27074
+    sprite_name: "xeen_reflector_water"
+    frames:
+      - texture_name: "null"
+        frame_length_raw: 0
+        flags: [First]
+        scale: 1.0

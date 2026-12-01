@@ -197,7 +197,7 @@ steps:
   - play_lua:
       source: |
         local s = tostring(status())
-        if not string.find(s, [[The creek beside it runs backwards for a moment]], 1, true) then error("status line: " .. s) end
+        if not string.find(s, [[Behind its glass the water starts to run, backwards for a moment]], 1, true) then error("status line: " .. s) end
   - play_lua: {source: "close()"}   # the line was on the status line (D-90)
   - play_lua: {source: "for _ = 1, 3 do if not close() then break end end; local xp, xp3 = experience(0) - recall('xp'), experience(3) - recall('xp3'); if xp ~= 8000 or xp3 ~= 8000 then error('the Water Reflector paid ' .. xp .. ' / ' .. xp3) end; if gold() ~= recall('gold') then error('the Water Reflector paid gold') end"}
   - assert: {qbit_set: [111743]}
@@ -279,7 +279,9 @@ steps:
   # X5's Earth Reflector on its spur at the glacier's lip (event 119, cell [40, 102.6]), from the Reflector's ledge.
   - set_pose: {map: xeen_x5.odm, x: -8960, y: -18227, z: 2080, yaw: 3.1416, pitch: 0.0}
   - advance_runtime: {seconds: 1.0}
-  - clear_hostiles: {radius: 4000}
+  # 6,000 (was 4,000) also takes the Giant (11081, Unconscious on hit; actor 61 at (-9216, -12544), 5,690 off): in the
+  # reload run he walked up during the reload settles at the Reflector and knocked a member out (D-82: fought first).
+  - clear_hostiles: {radius: 6000}
   - walk_to: {x: -11776, y: -19763, z: 2080, z_tolerance: 900, radius: 192, timeout_seconds: 90, clear_hostiles: 3000, close_dialogs: true}
   - play_lua: {source: "clear_hostiles(4000); remember('xp', experience(0)); remember('xp3', experience(3)); remember('gold', gold()); click(119); wait(0.5)"}
   - advance_runtime: {seconds: 0.5}

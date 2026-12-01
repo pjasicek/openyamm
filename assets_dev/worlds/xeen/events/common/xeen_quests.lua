@@ -2628,7 +2628,7 @@ RegisterGlobalEvent(44052, "Gettlewaithe's gift", function()
     AddValue(InventoryItem(12334), 12334)
 end)
 RegisterCanShowTopic(44052, function()
-    return (IsQBitSet(QBit(113026)) and IsQBitSet(QBit(113022)) and not (IsQBitSet(QBit(113029))))
+    return (IsQBitSet(QBit(113026)) and IsQBitSet(QBit(113022)) and not (IsQBitSet(QBit(113029))) and not (IsQBitSet(QBit(113028))))
 end)
 
 RegisterGlobalEvent(44053, "We come in peace", function()
@@ -7086,7 +7086,7 @@ XeenQuests.hooks["m37.reflector_water"] = {
         SetQBit(QBit(111743))
         evt.ForPlayer(Players.All)
         AddValue(Experience, 8000)
-        evt.StatusText(NPCText(41859, "The Reflector hums quietly. The creek beside it runs backwards for a moment, then thinks better of it."), 6)
+        evt.StatusText(NPCText(41859, "The Reflector hums quietly. Behind its glass the water starts to run, backwards for a moment, then thinks better of it."), 6)
     end,
 }
 
@@ -9108,7 +9108,7 @@ XeenQuests.hooks["q-d1.sabotage"] = {
 
 XeenQuests.hooks["q-d1.throne"] = {
     once = 113028,
-    requires = function() return (IsQBitSet(QBit(113027)) and not (IsQBitSet(QBit(113026)))) end,
+    requires = function() return (IsQBitSet(QBit(113027)) and not (IsQBitSet(QBit(113029)))) end,
     elseText = function() return NPCText(44072, "Under the throne: crumbs. Above it, the Mayor's portrait, with a moustache added.") end,
     failText = function() return NPCText(44073, "The throne is occupied. Mostly by a very nervous gremlin.") end,
     failStatus = true,
@@ -10883,6 +10883,12 @@ XeenQuests.hooks["q-d9.melons_south"] = {
     end,
 }
 
+XeenQuests.hooks["q-f1.alister_changed"] = {
+    run = function()
+        evt.StatusText(NPCText(45590, "Alister drinks, shrinks out of his robes, and is a small green lizard."), 6)
+    end,
+}
+
 XeenQuests.hooks["q-f1.ball_future"] = {
     run = function()
         if (IsAtLeast(ActualIntellect, 60)) then
@@ -11000,6 +11006,12 @@ XeenQuests.hooks["q-f1.eye_wrong"] = {
     run = function()
         evt.DamagePlayer(Players.All, const.Damage.Energy, 70)
         evt.SimpleMessage(NPCText(45567, "\"Die fools!\""))
+    end,
+}
+
+XeenQuests.hooks["q-f1.lizard"] = {
+    run = function()
+        evt.StatusText(NPCText(45591, "It was Alister, until he drank the egg. The lizard flicks its tongue and keeps its opinion to itself."), 6)
     end,
 }
 

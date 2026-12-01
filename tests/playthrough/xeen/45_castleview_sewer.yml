@@ -183,7 +183,9 @@ steps:
   - walk_to: {x: -256, y: 960, z: 0, radius: 64, timeout_seconds: 30, close_dialogs: true}
   - play_lua: {source: "open_door(14, 5)"}
   - walk_to: {x: -256, y: 450, z: 0, radius: 64, timeout_seconds: 20, close_dialogs: true}
-  - walk_to: {x: 0, y: -1000, z: 0, radius: 64, timeout_seconds: 30, close_dialogs: true}
+  # Straight down the north drain to the hatch (PLAYBOOK §6, planner traps): from (-261, 500), where the reload run
+  # arrives, the path map's route circled at (0-60, 110-256) for 30 s; from (-254, 510) it passed. The drain is open.
+  - walk_to: {x: 0, y: -1000, z: 0, radius: 64, plan: false, timeout_seconds: 30, close_dialogs: true}
   - play_lua: {source: "click(17); wait(0.5)"}
   - assert: {dialog: {active: true, action_label_present: "OK"}}
   - select_topic: {match_label: "OK"}

@@ -16,6 +16,10 @@ textures:
   xcbull: {border: [129, 78, 41], class: feature, mirror: 0.26, motif: 1.31, seam: [0.51, 1.91], size: [128, 64], tiles: [true, true]}
   xccloud: {border: [200, 199, 209], class: tile, mirror: 0.05, motif: 0.1, seam: [1.06, 1.01], size: [256, 256], tiles: [true, true]}
   xccloudsd: {border: [167, 161, 170], class: tile, mirror: 0.07, motif: 0.1, seam: [0.94, 1.11], size: [256, 256], tiles: [true, true]}
+  xcdair: {border: [36, 50, 40], class: feature, mirror: 0.57, motif: 0.82, override: true, seam: [1.1, 14.23], size: [128, 256], tiles: [true, false]}
+  xcdearth: {border: [48, 71, 50], class: feature, mirror: 0.57, motif: 2.01, override: true, seam: [2.73, 6.48], size: [128, 256], tiles: [true, false]}
+  xcdfire: {border: [25, 33, 24], class: feature, mirror: 0.62, motif: 0.89, override: true, seam: [0.94, 12.17], size: [128, 256], tiles: [true, false]}
+  xcdwater: {border: [31, 50, 39], class: feature, mirror: 0.48, motif: 1.28, override: true, seam: [0.69, 7.13], size: [128, 256], tiles: [true, false]}
   xcgeraldn: {border: [103, 71, 41], class: feature, mirror: 0.32, motif: 1.15, seam: [0.43, 2.17], size: [128, 64], tiles: [true, true]}
   xcgilbert: {border: [108, 74, 56], class: feature, mirror: 0.17, motif: 0.87, seam: [0.66, 1.47], size: [128, 64], tiles: [true, true]}
   xclindon: {border: [146, 96, 55], class: feature, mirror: 0.33, motif: 0.85, seam: [0.55, 2.81], size: [128, 64], tiles: [true, true]}

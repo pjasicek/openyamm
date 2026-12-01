@@ -70,3 +70,7 @@ Decoration Data			Descriptor							Comments	Map aliases
 4068	xeen_hullfbn	the world's hull	0	0	0	0	0	0	0	0	0	27068	-
 4069	xeen_fairycap	glowing mushroom	0	40	200	384	120	255	190	0	0	27069	-
 4070	xeen_statue_mermaid	statue	0	64	230	0	0	0	0	0	0	27070	-
+4071	xeen_reflector_fire	Reflector	0	0	0	320	255	120	40	0	0	27071	-
+4072	xeen_reflector_air	Reflector	0	0	0	320	180	130	255	0	0	27072	-
+4073	xeen_reflector_earth	Reflector	0	0	0	320	150	230	70	0	0	27073	-
+4074	xeen_reflector_water	Reflector	0	0	0	320	80	180	255	0	0	27074	-

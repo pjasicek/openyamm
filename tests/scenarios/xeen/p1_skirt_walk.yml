@@ -1,0 +1,25 @@
+# P1 p1 "you get stuck here" (F89, 2026-11-28): the crust skirts round the shelves stood 4-20 over the lava, a step,
+# and the party's slope rule never takes a steep top as its floor: walking from the lava at a skirt (from (-3150, 100)
+# at heading 160) it stepped through the skirt's foot and on under the crust to (-3311, 294), inside the skirt, and
+# could not back out. With the upright feet of p1/gen.py edge_runs (60-76, a wall) it stops before the skirt, in the
+# open lava. The static gate is tools/xeen/check_slopes.py (slope.low_lip).
+id: xeen.p1_skirt_walk
+title: P1's crust skirts stop a party walking in the lava
+world: xeen
+mode: faithful
+steps:
+- new_game_flow:
+    start_map: xeen_p1.blv
+- setup_shortcut:
+    kind: immortal
+    value: true
+- movement_segment:
+    input: forward
+    seconds: 3.0
+    actor_collision: true
+    actor_ai: false
+    start: {map: xeen_p1.blv, x: -3150, y: 100, z: -40, yaw_degrees: 160, pitch: 0}
+    expect_stop: {map: xeen_p1.blv, x: -3272, y: 203.5, z: -40, yaw_degrees: 160, pitch: 0}
+    loose_tolerance: true
+    tolerance_xy: 28
+    tolerance_z: 8

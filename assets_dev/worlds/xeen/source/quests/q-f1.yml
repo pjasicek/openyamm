@@ -222,6 +222,17 @@ hooks:
         text: "Dragon Power Crystal. It has nothing more for you."
       - text: "The power from the Dragon Crystal discharges into your body in a nearly fatal surge. Your body is able to absorb some of the mystic energy. (+5,000 experience)"
         do: [{lua: "evt.DamagePlayer(Players.Current, const.Damage.Energy, 70)"}, {lua: "AddValue(Experience, 5000)"}, {lua: "SetPlayerBit(PlayerBit(11364))"}]
+  # Added 2026-11-30 (FD-04 p1), last so that no earlier text id moves.
+  alister_changed:
+    map: FD-04
+    status: true
+    where: "the second after his paying talk closes, with the hide and the lizard's show (evt:alister_gone, the same-visit event only, not the load one): the map only calls this. Says what the picture shows: a player took the swap for a fault (FD-04 p1, 2026-11-30)"
+    text: "Alister drinks, shrinks out of his robes, and is a small green lizard."
+  lizard:
+    map: FD-04
+    status: true
+    where: "the lizard in Alister's alcove, clicked (deco:lizard, shown with alister_gone; hover \"Alister\")"
+    text: "It was Alister, until he drank the egg. The lizard flicks its tongue and keeps its opinion to itself."
 
 riddles:
   - {answer: Infinity, where: "the Eye of the Dragon on the Dragon Clouds (q-f1.eye)",

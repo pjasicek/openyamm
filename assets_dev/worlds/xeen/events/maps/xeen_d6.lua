@@ -470,16 +470,28 @@ RegisterEvent(113, nil, function()
     evt.SetFacetBit(26, FacetBits.Untouchable, 0)
     evt.SetFacetBit(17, FacetBits.Invisible, 0)
     evt.SetFacetBit(17, FacetBits.Untouchable, 0)
+    evt.SetFacetBit(35, FacetBits.Invisible, 0)
+    evt.SetFacetBit(35, FacetBits.Untouchable, 0)
     evt.SetFacetBit(18, FacetBits.Invisible, 0)
     evt.SetFacetBit(18, FacetBits.Untouchable, 0)
+    evt.SetFacetBit(36, FacetBits.Invisible, 0)
+    evt.SetFacetBit(36, FacetBits.Untouchable, 0)
     evt.SetFacetBit(19, FacetBits.Invisible, 0)
     evt.SetFacetBit(19, FacetBits.Untouchable, 0)
+    evt.SetFacetBit(37, FacetBits.Invisible, 0)
+    evt.SetFacetBit(37, FacetBits.Untouchable, 0)
     evt.SetFacetBit(20, FacetBits.Invisible, 0)
     evt.SetFacetBit(20, FacetBits.Untouchable, 0)
+    evt.SetFacetBit(38, FacetBits.Invisible, 0)
+    evt.SetFacetBit(38, FacetBits.Untouchable, 0)
     evt.SetFacetBit(21, FacetBits.Invisible, 0)
     evt.SetFacetBit(21, FacetBits.Untouchable, 0)
+    evt.SetFacetBit(39, FacetBits.Invisible, 0)
+    evt.SetFacetBit(39, FacetBits.Untouchable, 0)
     evt.SetFacetBit(22, FacetBits.Invisible, 0)
     evt.SetFacetBit(22, FacetBits.Untouchable, 0)
+    evt.SetFacetBit(40, FacetBits.Invisible, 0)
+    evt.SetFacetBit(40, FacetBits.Untouchable, 0)
     evt.SetFacetBit(23, FacetBits.Invisible, 0)
     evt.SetFacetBit(23, FacetBits.Untouchable, 0)
 end)
@@ -594,3 +606,21 @@ RegisterEvent(135, nil, function()
     end
     evt.SetFacetBit(29, FacetBits.Invisible, 1) evt.SetFacetBit(29, FacetBits.Untouchable, 1) evt.SetFacetBit(30, FacetBits.Invisible, 1) evt.SetFacetBit(30, FacetBits.Untouchable, 1) evt.SetFacetBit(31, FacetBits.Invisible, 1) evt.SetFacetBit(31, FacetBits.Untouchable, 1)
 end)
+
+-- evt:thing:alamar_ruin_floor_nw
+RegisterEvent(136, "The ruin of Castle Alamar", nil, "The ruin of Castle Alamar")
+
+-- evt:thing:alamar_ruin_floor_ne
+RegisterEvent(137, "The ruin of Castle Alamar", nil, "The ruin of Castle Alamar")
+
+-- evt:thing:alamar_ruin_floor_sw
+RegisterEvent(138, "The ruin of Castle Alamar", nil, "The ruin of Castle Alamar")
+
+-- evt:thing:alamar_ruin_floor_se
+RegisterEvent(139, "The ruin of Castle Alamar", nil, "The ruin of Castle Alamar")
+
+-- evt:thing:alamar_ruin_floor_keep
+RegisterEvent(140, "The ruin of Castle Alamar", nil, "The ruin of Castle Alamar")
+
+-- evt:thing:alamar_ruin_floor_gate
+RegisterEvent(141, "The ruin of Castle Alamar", nil, "The ruin of Castle Alamar")

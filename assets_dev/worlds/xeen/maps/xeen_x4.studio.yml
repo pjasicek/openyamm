@@ -1,7 +1,7 @@
 # Written by oymap install: the Map Studio project this map was built from. The game's `pin` copies it into
 # every pin made on the map; `oymap pins import` files the pin into that project.
 project: "/home/pjasicek/github/OpenYAMM/devdocs/xeen/briefs/x4/L4"
-revision: "40aa130312adf5a33ea96c60268b729c"
+revision: "e3a0ad193571dbc7d82aff03e4a5676e"
 lock_hash: "1e03a438ba73000df6f2af2dc79709da"
 # Where a party arrives (`into: {map, arrival}` and a neighbour's `arrival: <name>` of other maps).
 arrivals:
@@ -19,5 +19,5 @@ arrivals:
   - {name: "entrance:xd02_adit", at: [19968, -15872, 1504], facing: 1024}
   - {name: "entrance:xd07_gate", at: [-1024, 7168, 1888], facing: 512}
   - {name: "entrance:xd25_stair", at: [-11776, -8704, 832], facing: 512}
-  - {name: "entrance:xd26_eyrie", at: [-9216, 10752, 1792], facing: 1536}
+  - {name: "entrance:xd26_eyrie", at: [-9216, 10752, 1728], facing: 1536}
   - {name: "entrance:xd26_sky_crack", at: [-7680, 14848, 3552], facing: 1536}

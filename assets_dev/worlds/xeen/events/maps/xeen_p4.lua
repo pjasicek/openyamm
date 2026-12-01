@@ -26,7 +26,7 @@ RegisterEvent(4, "The return dais", function()
         evt.StatusText("The dais is dark and still.")
         return
     end
-    evt.MoveToMap(-27456, -17728, 768, 256, 0, 0, 0, 1, "xeen_d7.blv")
+    evt.MoveToMap(-27904, -18176, 768, 256, 0, 0, 0, 1, "xeen_d7.blv")
 end, "The return dais")
 
 -- evt:dais_hide
@@ -112,7 +112,7 @@ end, nil)
 
 -- evt:way_up
 RegisterEvent(15, "The waterspout", function()
-    evt.MoveToMap(-27456, -17728, 768, 256, 0, 0, 0, 1, "xeen_d7.blv")
+    evt.MoveToMap(-27904, -18176, 768, 256, 0, 0, 0, 1, "xeen_d7.blv")
 end, "The waterspout")
 
 -- evt:bell_deco
@@ -126,7 +126,7 @@ RegisterEvent(17, "The return dais", function()
         evt.StatusText("The dais is dark and still.")
         return
     end
-    evt.MoveToMap(-27456, -17728, 768, 256, 0, 0, 0, 1, "xeen_d7.blv")
+    evt.MoveToMap(-27904, -18176, 768, 256, 0, 0, 0, 1, "xeen_d7.blv")
 end, "The return dais")
 
 -- evt:dais_load

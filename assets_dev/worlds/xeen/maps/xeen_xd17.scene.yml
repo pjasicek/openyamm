@@ -133,7 +133,7 @@ ambient_sounds:
     day_only: true
   - key: 4
     sound: bird05
-    position: [0, 4032, 1728]
+    position: [0, 4032, 1872]
     inner_radius: 800
     outer_radius: 3500
     volume: 0.6
@@ -161,7 +161,7 @@ ambient_sounds:
     start_on: true
   - key: 6
     sound: xeen_forge_hammer
-    position: [384, -3072, 747.4285714285713]
+    position: [384, -3072, 768]
     inner_radius: 500
     outer_radius: 2600
     volume: 0.5
@@ -187,7 +187,7 @@ ambient_sounds:
     start_on: true
   - key: 9
     sound: xeen_amb_tavern
-    position: [-2112, -3072, 944]
+    position: [-2112, -3072, 928]
     inner_radius: 400
     outer_radius: 1800
     volume: 0.45

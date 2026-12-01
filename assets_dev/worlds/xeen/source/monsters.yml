@@ -123,16 +123,16 @@ families:
     picture: Xeen Orc
     sounds: xeen_orc   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
     sprites: Goblin
-    # MM7 goblin (mm7_m246) with Xeen tiers; its green skin is not a region (the Xeen orc is tan)
-    model: worlds/xeen/models/xeen_m246.glb
+    # N2 (xn-orc, 2026-12-01): the Xeen orc (X6) as its own model, skins by row (xeen_orc_claude)
+    model: worlds/xeen/models/xeen_orc.glb
     where: X1, Orc Caves, X7 south
     resist: {fire: +10, air: +10, water: +10}
     tiers:
-      A: {name: Orc, level: 5, skin: xorc_a}
-      B: {name: Orc Archer, level: 7, skin: xorc_b, missile: Arrow}
-      C: {sounds: xeen_orc_c, name: Orc Guard, level: 10, skin: xorc_c}
+      A: {name: Orc, level: 5, skin: orc_a}
+      B: {name: Orc Archer, level: 7, skin: orc_b, missile: Arrow}
+      C: {sounds: xeen_orc_c, name: Orc Guard, level: 10, skin: orc_c}
     bosses:
-      - {sounds: xeen_orc_c, key: drum_master, id: 11033, name: Drum-Master, level: 12, skin: xorc_c, look: C,
+      - {sounds: xeen_orc_c, key: drum_master, id: 11033, name: Drum-Master, level: 12, skin: orc_dm, look: C,
          modifiers: [{frenzy: {health_below: 0.5}}]}
 
   orc_warband:
@@ -141,19 +141,19 @@ families:
     picture: Xeen Orc Warband
     sounds: xeen_orc   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
     sprites: Goblin
-    model: worlds/xeen/models/xeen_m246.glb  # as Orcs; the Orc Shaman on the MM6 goblin shaman for its cast clip
+    model: worlds/xeen/models/xeen_orc.glb  # as Orcs (N2); Elite draws D40 (as the Orc Guard), Shaman and Shaalth D43
     where: Temple of Bark
     resist: {fire: +10, air: +10, water: +10}
     tiers:
-      A: {name: Orc Elite, level: 16, skin: xorc_d}
-      B: {name: Orc Shaman, level: 20, skin: xgob_e, model: worlds/xeen/models/xeen_gob2.glb,
+      A: {name: Orc Elite, level: 16, skin: orc_e}
+      B: {name: Orc Shaman, level: 20, skin: orc_sh,
           spell: [IceBolt, E, 5, 25]}
-      C: {sounds: xeen_orc_c, name: Orc Captain, level: 26, skin: xorc_e, bonus: Afraid}
+      C: {sounds: xeen_orc_c, name: Orc Captain, level: 26, skin: orc_cap, bonus: Afraid}
       # DD-09's caged prisoner (D-27): peaceful by his own faction, not the orcs'; A3's NPC talks on this actor.
-      D: {id: 11044, name: Snog, level: 16, look: A, skin: xorc_d, faction: snog, party: friendly,
+      D: {id: 11044, name: Snog, level: 16, look: A, skin: orc_snog, faction: snog, party: friendly,
           note: "DD-09's root cage ('imprisoned for refusing to do evil')"}
     bosses:
-      - {sounds: xeen_orc_c, key: shaalth, id: 11043, name: Shaalth, level: 30, skin: xorc_e, look: C,
+      - {sounds: xeen_orc_c, key: shaalth, id: 11043, name: Shaalth, level: 30, skin: orc_sha, look: C,
          modifiers: [{frenzy: {health_below: 0.5}}]}
 
   mad_dwarves:
@@ -161,7 +161,7 @@ families:
     name: Mad dwarves
     picture: Xeen Mad Dwarf
     sprites: BDwarf
-    model: worlds/xeen/models/xeen_dwa1.glb  # mm6_dwa1 with Xeen tiers
+    model: worlds/xeen/models/xeen_dwa1_cloaked.glb  # mm6_dwa1 with Xeen tiers and a skinned cloth cloak (remake_c)
     where: Red Dwarf Mines, Deep Mine
     resist: {fire: +10, air: +10, water: +10, earth: +10}
     # Miners' gems (DECISIONS D-1.6): with the burrowers and random loot, a level-17 party holds about 10-30 gems.
@@ -191,24 +191,27 @@ families:
     resist: {fire: +5, air: +5, water: +5, earth: +5}
     tiers:
       # Melee only: no thrown rocks (the user, 2026-11-22).
-      A: {name: Ogre, level: 18, skin: xogr_a}
-      B: {name: Ogre Brute, level: 22, skin: xogr_b}
-      C: {name: Ogre Chief, level: 30, skin: xogr_c, bonus: Uncon}
+      # N10 (xn-ogre, 2026-12-01): A-C and the Chieftain draw Clouds image 32 on their own body xeen_ogre.glb.
+      A: {name: Ogre, level: 18, model: worlds/xeen/models/xeen_ogre.glb, skin: ogre_a}
+      B: {name: Ogre Brute, level: 22, model: worlds/xeen/models/xeen_ogre.glb, skin: ogre_b}
+      C: {name: Ogre Chief, level: 30, model: worlds/xeen/models/xeen_ogre.glb, skin: ogre_c, bonus: Uncon}
       # Graalg's own faction (D-23): he and his two Brutes stay peaceful whatever the pass ogres do, until A3's
       # q-d11.hostile turns the faction (the 22 pass ogres are the family's, hostile at load).
-      D: {id: 11065, name: "Graalg's Brute", level: 22, look: B, skin: xogr_b, faction: graalg, party: friendly,
+      # D-243 (remake_d, 2026-12-01): the Darkside ogres D-G and Graalg draw Darkside 42 (grey skin, blue armour, gold
+      # belt, yellow horns): own D42 skins on xeen_ogr; the orc's spear and shield failed the grip gate (remake_d README)
+      D: {id: 11065, name: "Graalg's Brute", level: 22, look: B, skin: xogr_d, faction: graalg, party: friendly,
           note: "D2 Ogre Pass, Graalg's guard (Ogre Brute's numbers)"}
       # The pass ogres (D2's forts and road pairs, DD-13): hostile at load, friendly on q-d11 friends, hostile on q-d11
       # hostile (a burned fort sets it); their own faction so the other maps' ogres never turn friendly. Placed only.
-      E: {id: 11066, name: Ogre, level: 18, look: A, skin: xogr_a, faction: pass, party: long,
+      E: {id: 11066, name: Ogre, level: 18, look: A, skin: xogr_e, faction: pass, party: long,
           note: D2 Ogre Pass and DD-13}
-      F: {id: 11067, name: Ogre Brute, level: 22, look: B, skin: xogr_b, faction: pass, note: D2 Ogre Pass and DD-13}
-      G: {id: 11068, name: Ogre Chief, level: 30, look: C, skin: xogr_c, bonus: Uncon, faction: pass,
+      F: {id: 11067, name: Ogre Brute, level: 22, look: B, skin: xogr_f, faction: pass, note: D2 Ogre Pass and DD-13}
+      G: {id: 11068, name: Ogre Chief, level: 30, look: C, skin: xogr_g, bonus: Uncon, faction: pass,
           note: D2 Ogre Pass and DD-13}
     bosses:
-      - {key: ogre_chieftain, id: 11063, name: Ogre Chieftain, level: 24, skin: xogr_c, look: C, note: XD-27's boss,
+      - {key: ogre_chieftain, id: 11063, name: Ogre Chieftain, level: 24, model: worlds/xeen/models/xeen_ogre.glb, skin: ogre_chieftain, look: C, note: XD-27's boss,
          modifiers: [{charge: {}}]}
-      - {key: graalg, id: 11064, name: Graalg, level: 36, skin: xogr_c, look: C, note: D2 Ogre Pass,
+      - {key: graalg, id: 11064, name: Graalg, level: 36, skin: xogr_graalg, look: C, note: D2 Ogre Pass,
          modifiers: [{charge: {}}], faction: graalg, party: friendly}
 
   trolls:
@@ -217,13 +220,15 @@ families:
     picture: Xeen Troll
     kind: Ogre
     sprites: Troll
-    model: worlds/xeen/models/xeen_m476.glb  # MM8 troll (mm8_m476); Ice Troll own skin xtrl_a (S session 12)
+    model: worlds/xeen/models/xeen_m476.glb  # MM8 troll (mm8_m476); Ice Troll on the Snow Beast's yeti body (R5)
     where: X5 Troll Forest, Troll Warren, Troll Holes
     resist: {fire: +10, air: +10, water: +10, earth: +10}
     tiers:
       A: {name: Troll, level: 18, skin: troll_a}
       B: {name: Troll Guard, level: 28, skin: troll_b}
-      C: {name: Ice Troll, level: 38, skin: xtrl_a, resist: {water: imm, fire: 0}}
+      # R5 (remake_a, 2026-12-01): Xeen 53 is a shaggy ice beast, so the Snow Beast's yeti body in ice-cyan fur;
+      # D-243 (remake_d): drawn 200 (scale 78.2) with collision height 200 (spawned only)
+      C: {name: Ice Troll, level: 38, model: worlds/xeen/models/xeen_bf.glb, skin: xbf_b, height: 200, resist: {water: imm, fire: 0}}
       # Hobstadt's court (D-25 Q7): friendly at load, hostile on q-d13 hostile (relation_rules), placed in DD-11C.
       D: {id: 11075, name: "Hobstadt's Guard", level: 28, look: B, skin: troll_b, faction: hobstadt, party: friendly,
           note: "DD-11C, Hobstadt's court (Troll Guard's numbers)"}
@@ -248,14 +253,14 @@ families:
     tiers:
       A: {name: Troll, level: 18, skin: troll_a}
       B: {name: Troll Guard, level: 28, skin: troll_b}
-      C: {name: Ice Troll, level: 38, skin: xtrl_a, resist: {water: imm, fire: 0}}
+      C: {name: Ice Troll, level: 38, model: worlds/xeen/models/xeen_bf.glb, skin: xbf_b, resist: {water: imm, fire: 0}}
 
   giants:
     block: 11080
     name: Giants and cyclopes
     picture: Xeen Giant
     stand_in: Cyclops
-    model: reuse MM8 cyclops, MM9 giant
+    model: worlds/xeen/models/xeen_giant.glb  # B/C/E/F: the D22 giant (N5, xeen_giant_claude; B/C carry the hooks); Cyclops A/D stay on MM8's cyclops (mm8_m520 / xeen_m520)
     where: X5 Land of the Giants corner, D5 (the Quivering Forest's wild cyclopes; the People at Gurodel's hold), Giants' Hall
     resist: {mind: +10}
     height: 300   # D-47 Q26: the drawn model stands about 310; low openings (128 x 256) keep giants out (D-32)
@@ -268,10 +273,12 @@ families:
       # The People (D-47 Q22, Q23): Gurodel's household in DD-24 and his hold on D5, one faction
       # (`xeen_giants_people`), peaceful at load, hostile on Q-D16 war, Q-D12 hostile or camp burned, or
       # q-d16.hall_attacked (relation_rules). Levels 38/50/58 inside the hall's band; placed only.
+      # D-221: the People all throw (the boulder store's rocks); the crack is a refuge from clubs, not from rocks.
       D: {id: 11083, name: Cyclops, level: 38, look: A, bonus: Afraid, attack2: [Phys, curve, Rock, 25], faction: people,
           party: friendly, note: "DD-24 and D5, the People (D-47)"}
-      E: {id: 11084, name: Giant, level: 50, look: B, bonus: Uncon, faction: people, note: "DD-24 and D5, the People (D-47)"}
-      F: {id: 11085, name: Elder Giant, level: 58, look: C, bonus: Uncon, faction: people,
+      E: {id: 11084, name: Giant, level: 50, look: B, bonus: Uncon, attack2: [Phys, curve, Rock, 25], faction: people,
+          note: "DD-24 and D5, the People (D-47)"}
+      F: {id: 11085, name: Elder Giant, level: 58, look: C, bonus: Uncon, attack2: [Phys, curve, Rock, 25], faction: people,
           note: "DD-24 and D5, the People (D-47)"}
 
   minotaurs:
@@ -292,13 +299,14 @@ families:
     block: 11100
     name: Barbarians
     picture: Xeen Barbarian
-    stand_in: Barbarian
-    model: reuse mm6_bar1
+    sprites: Barbarian
+    # T3 (remake_c, 2026-12-01): Clouds 45's magenta and Darkside 6's teal barbarians on the Xeen copy of mm6_bar1
+    model: worlds/xeen/models/xeen_bar1.glb
     where: X5 camps, D1 (Yog's Sardaj camp), X6
     tiers:
-      A: {name: Barbarian, level: 14}
-      B: {name: Sardaj Warrior, level: 20, resist: {fire: +10, air: +10, water: +10, earth: +10}}
-      C: {name: Barbarian Chief, level: 28, resist: {fire: +10, air: +10, water: +10, earth: +10}}
+      A: {name: Barbarian, level: 14, skin: xbar_a}
+      B: {name: Sardaj Warrior, level: 20, skin: xbar_b, resist: {fire: +10, air: +10, water: +10, earth: +10}}
+      C: {name: Barbarian Chief, level: 28, skin: xbar_c, resist: {fire: +10, air: +10, water: +10, earth: +10}}
       # D6's archers' camp (D-49 Q3): bowmen on the archer body (sprites from the MM6 archers; S binds xeen_arc1 with two
       # barbarian colour skins), their own hostile faction, untouched by Q-D12's Sardaj peace. Placed only.
       D: {id: 11104, name: Barbarian Archer, level: 44, stand_in: BArcher B, missile: Arrow, faction: archers, party: long,
@@ -306,7 +314,8 @@ families:
       E: {id: 11105, name: Archer Chief, level: 50, stand_in: BArcher C, missile: Arrow, faction: archers,
           resist: {fire: +10, air: +10, water: +10, earth: +10}, note: "D6, the archers' camp (D-49)"}
     bosses:
-      - {key: yog, id: 11103, name: Yog, level: 34, look: C, modifiers: [{charge: {}}]}
+      # T1 (remake_b, 2026-12-01): his own skin after his portrait (npc 4953: grey-white fur, dark leather, red hair)
+      - {key: yog, id: 11103, name: Yog, level: 34, look: C, model: worlds/xeen/models/xeen_bar1.glb, skin: xbar_yog, modifiers: [{charge: {}}]}
 
   outlaws:
     block: 11110
@@ -339,18 +348,18 @@ families:
     name: Ninjas
     picture: Xeen Ninja
     sprites: BMonk
-    model: worlds/xeen/models/xeen_mnk1.glb  # MM6 monk (mm6_mnk1); Shadow Ninja own skin xmnk_a (S session 12)
+    model: worlds/xeen/models/xeen_ninja.glb  # X24 ninja, new model (xeen_ninja_claude, MODEL_REMAKE_PLAN N6)
     where: Ninja Pagoda
     recovery: 60
     tiers:
-      A: {name: Ninja, level: 22, skin: mnk1_a, attack2: [Phys, curve, Arrow, 30]}
-      B: {name: Shadow Ninja, level: 30, skin: xmnk_a, attack2: [Phys, curve, Arrow, 30]}
-      C: {name: Ninja Master, level: 40, skin: mnk1_c, bonus: Uncon, attack2: [Phys, curve, Arrow, 30]}
+      A: {name: Ninja, level: 22, skin: xnin_a, attack2: [Phys, curve, Arrow, 30]}
+      B: {name: Shadow Ninja, level: 30, skin: xnin_b, attack2: [Phys, curve, Arrow, 30]}
+      C: {name: Ninja Master, level: 40, skin: xnin_c, bonus: Uncon, attack2: [Phys, curve, Arrow, 30]}
       # Shinobu's people (D-25 Q14): friendly, placed only, not counted; Shinobu (NPC 4530) stands on this row.
-      D: {id: 11124, name: Clan Survivor, level: 22, look: A, skin: mnk1_a, attack2: [Phys, curve, Arrow, 30], faction: clan,
+      D: {id: 11124, name: Clan Survivor, level: 22, look: A, skin: xnin_d, attack2: [Phys, curve, Arrow, 30], faction: clan,
           party: friendly, note: XD-22 cellar after q-c4.done}
     bosses:
-      - {key: clan_master, id: 11123, name: Clan Master, level: 42, look: C, skin: mnk1_c, bonus: Uncon,
+      - {key: clan_master, id: 11123, name: Clan Master, level: 42, look: C, skin: xnin_m, bonus: Uncon,
          attack2: [Phys, curve, Arrow, 30], modifiers: [{blink: {on_hit_chance: 0.2}}], note: XD-22 (D-25 Q4)}
 
   evil_rangers:
@@ -358,12 +367,13 @@ families:
     name: Evil rangers
     picture: Xeen Ranger
     sprites: BArcher
-    model: worlds/xeen/models/xeen_arc1.glb  # mm6_arc1 with Xeen tiers
+    # N1 (xn-archer, 2026-12-01): the Xeen Evil Archer (X43) as its own model; B/C wear a hood and a long cape (attachments, xeen_archer_claude)
+    model: worlds/xeen/models/xeen_archer.glb
     where: X2 north bank camps
     tiers:
-      A: {name: Evil Archer, level: 8, skin: xarc_a, missile: Arrow, resist: {air: +20}}
-      B: {name: Evil Ranger, level: 12, skin: xarc_b, missile: Arrow, bonus: Poison2, resist: {body: +20}}
-      C: {name: Elite Ranger, level: 18, skin: xarc_c, missile: Arrow}
+      A: {name: Evil Archer, level: 8, skin: xarch_a, missile: Arrow, resist: {air: +20}}
+      B: {name: Evil Ranger, level: 12, skin: xarch_b, missile: Arrow, bonus: Poison2, resist: {body: +20}}
+      C: {name: Elite Ranger, level: 18, skin: xarch_c, missile: Arrow}
 
   burlock_knights:
     block: 11140
@@ -438,15 +448,17 @@ families:
     name: Coven
     picture: Xeen Coven
     sounds: xeen_coven   # AU batch 2 (devdocs/xeen/AUDIO.md)
-    stand_in: Cleric Moon
-    model: as Witches
+    sprites: Cleric Moon
+    # R7 (remake_b, 2026-12-01): on the witch with the coven's skins after Darkside image 63 (green skin, blue hair,
+    # purple robe, gold staff with a red jewel); rows D62 Witch and D63 Coven Leader both draw image 63
+    model: worlds/xeen/models/xeen_witch.glb
     where: Lakeside Coven
     ac_x: 0.7
     theme: caster
     tiers:
-      A: {name: Witch, level: 32, spell: [Lightning Bolt, M, 8, 30], resist: {air: imm}}
-      B: {name: Coven Witch, level: 40, spell: [Psychic Shock, M, 10, 30], resist: {air: imm}}
-      C: {sounds: xeen_coven_c, name: Coven Mother, level: 50, bonus: DrainSP, spell: [Mind Blast, M, 12, 30], resist: {air: imm}}
+      A: {name: Witch, level: 32, skin: xcov_a, spell: [Lightning Bolt, M, 8, 30], resist: {air: imm}}
+      B: {name: Coven Witch, level: 40, skin: xcov_b, spell: [Psychic Shock, M, 10, 30], resist: {air: imm}}
+      C: {sounds: xeen_coven_c, name: Coven Mother, level: 50, skin: xcov_c, bonus: DrainSP, spell: [Mind Blast, M, 12, 30], resist: {air: imm}}
     bosses:
       # D-42 DD-20 Q2: the coven's head in the sewer, her group of three; her own skin on the witch model (S). She shares
       # XD-04's display name (11163), never its act, so her picture is her own.
@@ -541,7 +553,9 @@ families:
       B: {name: Yak Priest, level: 20, skin: xcle_b, spell: [Fireball, E, 5, 25]}
       C: {name: Yak Elder, level: 28, skin: xcle_c, spell: [Mind Blast, E, 6, 25]}
     bosses:
-      - {key: yak_master, id: 11213, name: Yak Master, level: 35, skin: xcle_c, look: C, bonus: Curse,
+      # R4 (remake_a, 2026-12-01): the Yak Master is Xeen 83's floating skull, on the guardian's body (a flier, as in Xeen)
+      - {key: yak_master, id: 11213, name: Yak Master, level: 35, model: worlds/xeen/models/xeen_guardian.glb,
+         skin: xgdn_yak, look: C, fly: Y, radius: 60, ranged_flyer: "Xeen 83's skull floats and casts", bonus: Curse,
          spell: [Mind Blast, M, 8, 35], spell2: [Fireball, M, 8, 25], note: XD-06's boss}
 
   heretics:
@@ -572,7 +586,8 @@ families:
     resist: {mind: +10}
     tiers:
       A: {name: Insane Beggar, level: 4, bonus: Insane}
-      B: {name: Mad Fool, level: 8, bonus: Insane}
+      # D-243 (xeen_jester_claude): the jester of Clouds image 10, opaque tier
+      B: {name: Mad Fool, level: 8, model: worlds/xeen/models/xeen_jester.glb, skin: xjst_a, bonus: Insane, radius: 60}   # D-244
       C: {name: Raving Lunatic, level: 12, bonus: Insane, note: added so a spawn slot can never pick a missing tier}
       # D-39 XD-14 Q4: behind the bars, freed by q-c8.peasant_freed (A3) and hidden on later loads; not counted.
       D: {id: 11233, name: Trapped Peasant, level: 4, look: A, faction: basenji_prisoner, party: friendly,
@@ -588,7 +603,7 @@ families:
     where: X1 dead forest, Temple of Yak
     theme: undead
     tiers:
-      A: {name: Skeleton, level: 6, skin: xske_a}
+      A: {name: Skeleton, level: 6, model: worlds/xeen/models/xeen_ske_a.glb, skin: xske_a}   # remake_c: cloth cape, helm and shield
       B: {name: Spirit Bones, level: 12, skin: xske_b, bonus: Age}
       C: {name: Skeleton Lord, level: 16, skin: xske_c, bonus: Curse}
 
@@ -611,15 +626,19 @@ families:
     name: Spirits
     picture: Xeen Spirit
     kind: Undead
-    stand_in: BGhost
-    model: reuse mm6_gst, MM9 ghost
+    sprites: BGhost
+    # R3 (remake_a, 2026-12-01): B/C on the Xeen copy of MM7's hooded ghost (xeen_m242) with their own skins and sizes
+    model: worlds/xeen/models/xeen_jester.glb  # A (D-243); B/C on xeen_m242, D on xeen_kni_ghost
     where: Winterkill, Tomb of a Thousand Terrors
     theme: spirit
     tiers:
-      A: {name: Polter-Fool, level: 18, bonus: Age}
-      B: {name: Tomb Guard, level: 26, bonus: Age}
-      C: {name: Tomb Terror, level: 40, bonus: Curse}
-      D: {id: 11263, name: Ghost Rider, level: 27, look: B, bonus: Age,
+      # D-243 (xeen_jester_claude): the jester of Clouds image 10 in its see-through spectral tier (BLEND); on foot,
+      # as Xeen's own data has it (monster 78, flying 0), not the borrowed sheet ghost's flight
+      A: {name: Polter-Fool, level: 18, model: worlds/xeen/models/xeen_jester.glb, skin: xjst_p, bonus: Age, fly: N}
+      B: {name: Tomb Guard, level: 26, model: worlds/xeen/models/xeen_m242.glb, skin: xghs_a, bonus: Age}
+      C: {name: Tomb Terror, level: 40, model: worlds/xeen/models/xeen_m242.glb, skin: xghs_b, bonus: Curse}
+      D: {id: 11263, name: Ghost Rider, level: 27, look: B, model: worlds/xeen/models/xeen_kni_ghost.glb,
+          skin: xkni_ghost, fly: N, bonus: Age,
           note: "Winterkill's third ghost wave (Q-C6, X5; D-13: level 26-28); placed only"}
 
   pyramid_mummies:
@@ -651,7 +670,7 @@ families:
     picture: Xeen Lich
     kind: Undead
     sprites: BLich
-    model: worlds/mm6/models/mm6_lch.glb  # A-C and Sandro; D/E on S's Xeen copy xeen_lch (session 13)
+    model: worlds/mm6/models/mm6_lch.glb  # A-C and Sandro; E on S's Xeen copy xeen_lch (session 13), D on xeen_guardian (R4)
     where: Necropolis, Kalindra's dungeon, the Dungeon of Death (FD-04, D-57), the finale, Necropolis Sewer (DD-21, three
       Greater Liches 50 and Sandro, D-62)
     theme: undead
@@ -661,14 +680,17 @@ families:
       C: {name: Lich Lord, level: 65, skin: lch_c, spell: [Dragon Breath, M, 12, 25], bonus: Errad}
       # D-57 Q30: ordinary tiers with ordinary HP (788, 978), no longer boss rows (FD-04's dungeon places 6 and 8).
       # Descriptors Xeen Lich D / E (were Xeen Power Lich / Xeen Skeletal Lich); S's own recolour skins.
-      D: {id: 11284, name: Power Lich, level: 75, look: C, model: worlds/xeen/models/xeen_lch.glb, skin: xlch_d,
+      # R4 (remake_a, 2026-12-01): Darkside 34's bronze floating skull, on the guardian's body (a flier, as in Xeen)
+      D: {id: 11284, name: Power Lich, level: 75, look: C, model: worlds/xeen/models/xeen_guardian.glb, skin: xgdn_lich, fly: Y,
+          ranged_flyer: "Darkside 34's skull floats and casts",
           spell: [Dragon Breath, M, 14, 30],
           note: "FD-04 Dungeon of Death (6 placed, D-57); placed only"}
       E: {id: 11285, name: Skeletal Lich, level: 85, look: C, model: worlds/xeen/models/xeen_lch.glb, skin: xlch_e,
           bonus: Errad, spell: [Dragon Breath, G, 16, 30],
           note: "FD-04 Dungeon of Death (8 placed, D-57); placed only"}
     bosses:
-      - {key: sandro, id: 11283, name: Sandro, level: 65, look: C, skin: lch_c, bonus: Dead, spell: [Finger of Death, M, 12, 20],
+      # T1 (remake_b, 2026-12-01): his own skin (old brown bones, green-gold, black mail, green bracers), also on 11926
+      - {key: sandro, id: 11283, name: Sandro, level: 65, look: C, model: worlds/xeen/models/xeen_lch.glb, skin: xlch_sandro, bonus: Dead, spell: [Finger of Death, M, 12, 20],
          spell2: [Shrapmetal, M, 12, 30]}
 
   vampires:
@@ -676,21 +698,24 @@ families:
     name: Vampires
     picture: Xeen Vampire
     kind: Undead
-    stand_in: Vampire
-    model: reuse MM8/MM9 vampires
+    sprites: Vampire
+    # all on the Xeen copy of MM7's vampire; T1/T2 (remake_b, 2026-12-01): the Gnome Vampire grey at 0.75 (Xeen image 48
+    # is small and hunched; model scale only: its height 132 / radius 51 waits for A2 and the placed actors), Count Draco
+    # and Count Blackfang their own skins
+    model: worlds/xeen/models/xeen_m422.glb
     where: Nightshadow, Castle Blackfang
     theme: undead
     resist: {water: +20, air: +20}
     tiers:
-      A: {name: Gnome Vampire, level: 32, bonus: DrainSP}
-      B: {name: Vampire, level: 40, bonus: Weak}
-      C: {name: Vampire Lord, level: 50, bonus: Asleep}
+      A: {name: Gnome Vampire, level: 32, skin: xvam_gnome, bonus: DrainSP}
+      B: {name: Vampire, level: 40, skin: m422_b, bonus: Weak}
+      C: {name: Vampire Lord, level: 50, skin: m422_c, bonus: Asleep}
       # D-42 DD-14 Q2: the Count's three guards (placed only); a tier skin from S when the vampires are bound.
       D: {id: 11295, name: Royal Vampire, level: 58, look: C, skin: xvam_d, bonus: Curse, note: "DD-14, placed only"}
     bosses:
-      - {key: count_draco, id: 11293, name: Count Draco, level: 45, look: C, bonus: Weak,
+      - {key: count_draco, id: 11293, name: Count Draco, level: 45, look: C, skin: xvam_draco, bonus: Weak,
          modifiers: [{blink: {on_hit_chance: 0.25}}], note: XD-24 (Q-C7)}
-      - {key: count_blackfang, id: 11294, name: Count Blackfang, level: 70, look: C, bonus: DrainSP,
+      - {key: count_blackfang, id: 11294, name: Count Blackfang, level: 70, look: C, skin: xvam_blackfang, bonus: DrainSP,
          modifiers: [{blink: {on_hit_chance: 0.25}}], note: DD-14 (M27)}
 
   bats:
@@ -711,13 +736,16 @@ families:
     name: Night bats
     picture: Xeen Night Bat
     sprites: BBat
-    model: worlds/xeen/models/xeen_bat.glb  # mm6_bat; the Beholder Bat a red tier (no eye model)
+    model: worlds/xeen/models/xeen_bat.glb  # mm6_bat; the Beholder Bat on its own xeen_beholderbat (N8,
+    # xn-beholderbat 2026-12-01); the Bat Queen on xeen_hrp (R11)
     height: 52   # F4: the bat model's top (BBat's 89 put the Beholder Bat's fire above it; check_actor_heights.py)
     where: Nightshadow, Ellinger's Tower, Gemstone Mines
     tiers:
-      A: {name: Bat Queen, level: 10, skin: xbat_d, bonus: Weak}
+      # R11 (remake_c, 2026-12-01): Clouds 16 is a winged woman: the Xeen copy of MM6's harpy in a blue dress
+      A: {name: Bat Queen, level: 10, model: worlds/xeen/models/xeen_hrp.glb, skin: xhrp_bq, bonus: Weak}
       B: {name: Vampire Bat, level: 14, skin: xbat_e, bonus: DrainSP}
-      C: {name: Beholder Bat, level: 20, skin: xbat_f, type: Fire, missile: Fire, resist: {fire: imm},
+      C: {name: Beholder Bat, level: 20, model: worlds/xeen/models/xeen_beholderbat.glb, skin: xbb_a, type: Fire,
+          missile: Fire, resist: {fire: imm},
           ranged_flyer: "the source's Beholder Bat breathes on the whole party (A)"}
 
   spiders:
@@ -778,14 +806,14 @@ families:
     picture: Xeen Hornet
     sounds: xeen_hornet   # AU batch 2 (devdocs/xeen/AUDIO.md)
     sprites: Wasp Warrior
-    model: worlds/xeen/models/xeen_m556.glb  # mm8_m556, sword and shield copies; Hell Hornet xwsp_a (S 12-13)
+    model: worlds/xeen/models/xeen_hornet.glb  # N7 Hell Hornet (Darkside image 20), xeen_hornet_claude
     where: D3 Aging Forest
     ac_x: 0.7
     resist: {water: +10, air: +10, phys: 20}
     tiers:
-      A: {name: Hell Hornet, level: 35, skin: xwsp_a, bonus: Poison2}
-      B: {name: Hornet Swarm, level: 42, skin: wasp_b, bonus: Age, recovery: 60}
-      C: {sounds: xeen_hornet_c, name: Hornet Queen, level: 50, skin: wasp_c, bonus: Poison3}
+      A: {name: Hell Hornet, level: 35, skin: hornet_a, bonus: Poison2}
+      B: {name: Hornet Swarm, level: 42, skin: hornet_b, bonus: Age, recovery: 60}
+      C: {sounds: xeen_hornet_c, name: Hornet Queen, level: 50, skin: hornet_c, bonus: Poison3, height: 184, radius: 80}   # D-243: drawn top
 
   giant_crawlers:
     block: 11360
@@ -856,12 +884,14 @@ families:
     picture: Xeen Sewer Stalker
     sprites: Wererat Ratman Form Male
     model: worlds/xeen/models/xeen_ratman.glb  # MM8 ratman (mm8_ratman) with Xeen tiers
+    # R8 (remake_b, 2026-12-01): B and C on the toad in sewer-green skins with red eyes (Darkside image 4, a squat green
+    # crawler with a wide mouth); Wererat A and Rooka stay on the ratman
     where: Sandcaster, Necropolis sewers
     resist: {body: +10, water: +10}
     tiers:
       A: {name: Wererat, level: 18, skin: xrtm_a, bonus: Disease2}
-      B: {name: Sewer Stalker, level: 25, skin: xrtm_b, bonus: Disease2}
-      C: {name: Stalker Matriarch, level: 35, skin: xrtm_c, bonus: Disease3}
+      B: {name: Sewer Stalker, level: 25, model: worlds/xeen/models/xeen_toad.glb, skin: xstk_b, bonus: Disease2, radius: 88}   # D-244 (height 90 held for DD-18/DD-20)
+      C: {name: Stalker Matriarch, level: 35, model: worlds/xeen/models/xeen_toad.glb, skin: xstk_c, bonus: Disease3, radius: 100}   # D-244 (height 102 held for DD-18/DD-20)
     bosses:
       - {key: rat_queen, id: 11403, name: Rooka the Rat Queen, level: 24, skin: xrtm_c, look: C, bonus: Disease2,
          modifiers: [{frenzy: {health_below: 0.5}}], note: DD-01's nest}
@@ -944,8 +974,8 @@ families:
     where: X1 Toad Meadow, X3
     party: medium
     tiers:
-      A: {name: Giant Toad, level: 5, skin: toad_a}
-      B: {name: Bog Toad, level: 8, skin: toad_b, bonus: Asleep}
+      A: {name: Giant Toad, level: 5, skin: toad_a, height: 102}   # D-244: drawn top
+      B: {name: Bog Toad, level: 8, skin: toad_b, bonus: Asleep, height: 102}   # D-244 (C held for XD-04)
       C: {sounds: xeen_toad_c, name: Swamp Toad, level: 11, skin: toad_c, bonus: Poison1}
 
   swamp_things:
@@ -1032,42 +1062,46 @@ families:
     name: Snake men
     picture: Xeen Snake Man
     sounds: xeen_snakeman   # AU batch 2 (devdocs/xeen/AUDIO.md)
-    stand_in: Serpentmen
-    model: reuse MM8 serpentmen
+    sprites: Serpentmen
+    # T3 (remake_c, 2026-12-01): Clouds 30's stone-grey snake men on the Xeen copy of MM8's serpentman
+    model: worlds/xeen/models/xeen_m524.glb
     where: Asp Undercroft
     theme: vermin
     tiers:
-      A: {name: Snake Man, level: 16}
-      B: {name: Snake Warrior, level: 20, bonus: Poison2}
-      C: {sounds: xeen_snakeman_c, name: Snake Lord, level: 26, spell: [Poison Spray, E, 6, 25]}
+      A: {name: Snake Man, level: 16, skin: xsnk_a}
+      B: {name: Snake Warrior, level: 20, skin: xsnk_b, bonus: Poison2}
+      C: {sounds: xeen_snakeman_c, name: Snake Lord, level: 26, skin: xsnk_c, spell: [Poison Spray, E, 6, 25]}
 
   great_lizards:
     block: 11510
     name: Great lizards
     picture: Xeen Iguanasaurus
     sounds: xeen_lizard   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
-    stand_in: Thunder Lizard
-    model: reuse the MM6 lizard
+    sprites: Thunder Lizard
+    # R6 (remake_a, 2026-12-01): Darkside 29 is a squat, sprawling green lizard: the Xeen copy of MM9's basilisk
+    model: worlds/xeen/models/xeen_basilisk.glb
+    height: 141   # D-243 (remake_d): the basilisk's drawn top at scale 125 (spawned only)
     where: D5
     resist: {fire: +10, air: +10, water: +10, earth: +10}
     tiers:
-      A: {name: Iguanasaurus, level: 42}
-      B: {name: Great Iguanasaurus, level: 50, bonus: Uncon}
-      C: {sounds: xeen_lizard_c, name: Ancient Iguanasaurus, level: 55, bonus: Insane}
+      A: {name: Iguanasaurus, level: 42, skin: xbas_a}
+      B: {name: Great Iguanasaurus, level: 50, skin: xbas_b, bonus: Uncon}
+      C: {sounds: xeen_lizard_c, name: Ancient Iguanasaurus, level: 55, skin: xbas_c, bonus: Insane}
 
   harpies:
     block: 11520
     name: Harpies
     picture: Xeen Harpy
     sounds: xeen_harpy   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
-    stand_in: BHarpy
-    model: reuse mm6_hrp
+    sprites: BHarpy
+    # T3 (remake_c, 2026-12-01): Clouds 20's blue-faced harpies on the Xeen copy of mm6_hrp
+    model: worlds/xeen/models/xeen_hrp.glb
     where: X8 Cloudreach
     resist: {mind: +20, spirit: +20}
     tiers:
-      A: {name: Harpy, level: 14, bonus: Drunk}
-      B: {name: Harpy Hag, level: 18, bonus: Curse}
-      C: {sounds: xeen_harpy_c, name: Harpy Queen, level: 24, bonus: Weak}
+      A: {name: Harpy, level: 14, skin: xhrp_a, bonus: Drunk}
+      B: {name: Harpy Hag, level: 18, skin: xhrp_b, bonus: Curse}
+      C: {sounds: xeen_harpy_c, name: Harpy Queen, level: 24, skin: xhrp_c, bonus: Weak}
 
   sprites:
     block: 11530
@@ -1154,14 +1188,15 @@ families:
     block: 11560
     name: Great birds
     picture: Xeen Roc
-    stand_in: Roc
-    model: reuse MM7 roc and griffin
+    sprites: Roc
+    # R2/R1 (remake_a, 2026-12-01): A/B on the Xeen copy of MM7's roc with Xeen tiers, C on the Xeen copy of MM7's griffin
+    model: worlds/xeen/models/xeen_m390.glb
     where: X9, D4, D5, D6
     resist: {mind: +20}
     tiers:
-      A: {name: Vulture Roc, level: 30, bonus: Paralyze}
-      B: {name: Roc, level: 38}
-      C: {name: Griffin, level: 48}
+      A: {name: Vulture Roc, level: 30, skin: xroc_a, bonus: Paralyze}
+      B: {name: Roc, level: 38, skin: xroc_b}
+      C: {name: Griffin, level: 48, model: worlds/xeen/models/xeen_m258.glb, skin: xgrf_a}
 
   eyes:
     block: 11570
@@ -1175,8 +1210,10 @@ families:
     tiers:
       A: {name: Floating Eye, level: 40, bonus: Paralyze}
       B: {name: Terrible Eye, level: 50, bonus: Insane}
-      C: {name: Gamma Gazer, level: 65, type: Ener, missile: Ener, spell: [Implosion, M, 10, 20],
-          resist: {fire: imm, air: imm, earth: imm}}
+      # D-243 (remake_d, 2026-12-01): Darkside 28 is a knot of serpent necks, not an eye: the Xeen hydra copy in red-orange
+      # (N9 not built), walking as Xeen's own data has it (flying 0)
+      C: {name: Gamma Gazer, level: 65, model: worlds/xeen/models/xeen_hyd.glb, skin: xhyd_gamma, fly: N, type: Ener,
+          missile: Ener, spell: [Implosion, M, 10, 20], resist: {fire: imm, air: imm, earth: imm}}
 
   material_golems:
     block: 11580
@@ -1210,16 +1247,18 @@ families:
     sounds: xeen_golem   # AU batch 1 (devdocs/xeen/AUDIO.md table (a))
     sprites: Golem
     model: worlds/xeen/models/xeen_m254.glb  # MM7 golem (mm7_m254); the elemental colours only on the cloth, no shader
+    # R9 (remake_b, 2026-12-01): Water, Cloud and Sky Golems on the earth elemental's lumpy body (Xeen 28 and 60 are
+    # shapeless masses); Sand and Lava Golems stay on the golem
     where: X6 ruins, Cave of Illusion, the sky maps, Darkstone Tower (FD-03's Sky Golems, D-57)
     ac_x: 1.2
     theme: construct
     tiers:
       A: {name: Sand Golem, level: 22, skin: xgol_f, bonus: Asleep, resist: {earth: imm}}
-      B: {name: Water Golem, level: 28, skin: xgol_g, type: Water, resist: {water: imm}}
-      C: {name: Cloud Golem, level: 50, skin: xgol_h, type: Air, resist: {air: imm}}
+      B: {name: Water Golem, level: 28, model: worlds/xeen/models/xeen_m504.glb, skin: xm504_water, type: Water, resist: {water: imm}}
+      C: {name: Cloud Golem, level: 50, model: worlds/xeen/models/xeen_m504.glb, skin: xm504_cloud, type: Air, resist: {air: imm}}
       D: {id: 11593, name: Lava Golem, level: 55, skin: xgol_i, look: C, type: Fire, bonus: Brkweapon,
           resist: {fire: imm}}
-      E: {id: 11594, name: Sky Golem, level: 75, skin: xgol_j, look: C, type: Air, resist: {air: imm}}
+      E: {id: 11594, name: Sky Golem, level: 75, model: worlds/xeen/models/xeen_m504.glb, skin: xm504_sky, look: C, type: Air, resist: {air: imm}}
 
   magic_constructs:
     block: 11600
@@ -1235,7 +1274,7 @@ families:
       A: {sounds: xeen_feet, name: Flying Feet, level: 18, bonus: Asleep, fly: Y}
       # D-127 (2026-11-24, a decider): a melee flyer like its family and the source (flag F, no R): the Energy touch
       # and its DrainSP stay; `missile: 0` (not left out: the stand-in's own missile would come back).
-      B: {sounds: xeen_guardian, name: Guardian, level: 24, type: Ener, missile: 0, bonus: DrainSP, ac_x: 1.5, fly: Y}
+      B: {sounds: xeen_guardian, name: Guardian, level: 24, type: Ener, missile: 0, bonus: DrainSP, ac_x: 1.5, fly: Y, radius: 60}   # D-244 (height 100 held for DD-02/X8/XD-10)
       C: {sounds: xeen_hand, name: Carnage Hand, level: 35, bonus: BrkArmor, fly: Y}
       # `look: B` only picks the stand-in descriptor (mm8_m592 m592_b) until S installs its own model xeen_guard
       # before phase 5 (D-19); the source's attack is Energy.
@@ -1258,7 +1297,10 @@ families:
     resist: {water: +20, earth: +20}
     tiers:
       A: {name: Patrol, level: 50, type: Ener, missile: Ener}
-      B: {name: Annihilator, level: 62, type: Ener, missile: Ener}
+      # N3 (2026-12-01): the Annihilator is its own spider-legged walker (Darkside image 2), so it walks (fly N)
+      # instead of hovering like the sphere robots; it still shoots its Energy missile.
+      B: {name: Annihilator, level: 62, type: Ener, missile: Ener, fly: N, radius: 106,   # D-244: the wide pose's reach
+          model: worlds/xeen/models/xeen_annihilator.glb, skin: annihilator_a}
       C: {name: Autobot, level: 75, type: Ener, missile: Ener, bonus: Errad}
 
   elementals:
@@ -1294,7 +1336,7 @@ families:
           resist: {fire: base, water: imm}, faction: water_elementals/, party: long,
           note: "XD-19, the water generator's guards (D-47); P4 (D-58); DD-26 x 16 (D-65)"}
       G: {id: 11626, name: Lesser Earth Elemental, level: 55, stand_in: Elemental Earth A,
-          model: worlds/xeen/models/xeen_m504.glb, skin: xm504_sand, type: Earth,
+          model: worlds/xeen/models/xeen_m504.glb, skin: xm504_sand, type: Earth, radius: 70,
           resist: {fire: base, earth: imm}, faction: earth_elementals/, party: long,
           note: "XD-19, the earth generator's guards (D-47); P3 (D-58)"}
 
@@ -1345,9 +1387,9 @@ families:
     where: P3
     resist: {earth: imm, phys: 30}
     tiers:
-      A: {name: Earth Elemental, level: 62, look: B, skin: m504_a, type: Earth, spell: [Blades, M, 10, 20]}
-      B: {name: Earth Blaster, level: 70, look: C, skin: xm504_blaster, type: Earth, spell: [Rock Blast, M, 12, 20]}
-      C: {name: "Sleeper's Guardian of Earth", level: 75, look: C, skin: xm504_guard, type: Earth, spell: [Rock Blast, G, 14, 25],
+      A: {name: Earth Elemental, level: 62, look: B, skin: m504_a, type: Earth, spell: [Blades, M, 10, 20], radius: 90}   # D-244
+      B: {name: Earth Blaster, level: 70, look: C, skin: xm504_blaster, type: Earth, spell: [Rock Blast, M, 12, 20], radius: 115}
+      C: {name: "Sleeper's Guardian of Earth", level: 75, look: C, skin: xm504_guard, type: Earth, spell: [Rock Blast, G, 14, 25], radius: 115,
           no_arena: true, note: "P3, the test's guardian (D-58 C3)"}
 
   demons:
@@ -1356,15 +1398,21 @@ families:
     picture: Xeen Demon
     kind: Demon
     sprites: Demon
-    model: worlds/mm6/models/mm6_demon.glb  # S session 12: Devil red demon_c, Screamer green demon_b; Lord Xeen xeen_demon
+    model: worlds/mm6/models/mm6_demon.glb  # Screamer green demon_b, Barkman demon_c; Lord Xeen xeen_demon; A/B: the
+    # floating demon head (N4, xn-demonhead 2026-12-01), flying like the Guardian and the Carnage Hand
     where: Volcano Cave, Castle Xeen, Temple of Bark
     theme: demon
     tiers:
-      A: {name: Demon, level: 42, skin: demon_a, spell: [Fireball, M, 8, 25]}
-      B: {name: Devil, level: 50, skin: demon_c, spell: [IceBlast, M, 10, 25]}
-      C: {name: Screamer, level: 58, skin: demon_b, type: Body, bonus: Poison3}
+      A: {name: Demon, level: 42, model: worlds/xeen/models/xeen_demonhead.glb, skin: xdh_demon, fly: Y,
+          spell: [Fireball, M, 8, 25]}
+      B: {name: Devil, level: 50, model: worlds/xeen/models/xeen_demonhead.glb, skin: xdh_devil, fly: Y,
+          spell: [IceBlast, M, 10, 25]}
+      # R10 (remake_b, 2026-12-01): the Screamer on the Xeen copy of MM7's zombie (shirtless, barefoot, bloodied) in pale
+      # flesh with blue trousers (Darkside image 67); MM6's madman mm6_pmn2 (robed, bearded, long-haired) did not fit
+      C: {name: Screamer, level: 58, model: worlds/xeen/models/xeen_m438.glb, skin: xscr_a, type: Body, bonus: Poison3}
     bosses:
-      - {key: barkman, id: 11633, name: Barkman, level: 60, look: C, skin: demon_c, hp_x: 4, spell: [Incinerate, M, 12, 30],
+      # T1 (remake_b, 2026-12-01): Barkman keeps the MM6 demon body on its Xeen copy, his own ash-grey and ember skin
+      - {key: barkman, id: 11633, name: Barkman, level: 60, look: C, model: worlds/xeen/models/xeen_demon.glb, skin: xdem_bark, hp_x: 4, spell: [Incinerate, M, 12, 30],
          modifiers: [{frenzy: {health_below: 0.4}}], note: DD-09, optional}
       # Lord Xeen's HP (D-47 Q12): one sword-wielder of about level 50 needs about 20-30 landed blows. A blow of the
       # Slayer Sword is 3d10 + 14 (30.5) + the Might bonus, + Armsmaster, doubled on demons (D-2.3, SlayingDemon on
@@ -1438,7 +1486,8 @@ families:
     tiers:
       A: {name: Hydra, level: 45, skin: hyd_a, bonus: Poison2}
       B: {name: Venomous Hydra, level: 55, skin: hyd_c, bonus: Poison3}
-      C: {name: Great Hydra, level: 65, skin: hyd_b, bonus: Poison3, attack2: [Water, curve, Water, 30]}
+      # T2 (remake_b, 2026-12-01): purple as Xeen image 71, on the Xeen copy of the MM6 hydra
+      C: {name: Great Hydra, level: 65, model: worlds/xeen/models/xeen_hyd.glb, skin: xhyd_c, bonus: Poison3, attack2: [Water, curve, Water, 30], height: 346}   # D-244: drawn top (spawns only)
 
   undead_dragons:
     block: 11670

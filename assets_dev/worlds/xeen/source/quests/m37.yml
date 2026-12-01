@@ -78,7 +78,7 @@ hooks:
     sets: [water]
     once: true
     do: [{xp: 8000}]
-    text: "The Reflector hums quietly. The creek beside it runs backwards for a moment, then thinks better of it."
+    text: "The Reflector hums quietly. Behind its glass the water starts to run, backwards for a moment, then thinks better of it."
     fail_text: "A machine of the Ancients, cold and silent. Its panel shows a dragon's eye, closed."
     else_text: "The Reflector hums quietly."
     fail_status: true   # D-144: a click; every line on the status line

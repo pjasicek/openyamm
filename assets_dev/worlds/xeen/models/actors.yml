@@ -4,8 +4,7 @@
 # level_generation/creatures/xeen_tiers_claude/standin_fragment_20261120.yml). S replaces a family's entries when its
 # model or tiers are installed.
 # Exceptions to the generated fragment:
-# - Xeen Orc Warband B (Orc Shaman) casts Ice Bolt; MM7's goblin (mm7_m246) has no cast clip, so it binds the MM6
-#   goblin shaman model as xeen_gob2.glb skin xgob_e (orc-brown skin), own scale.
+# - (until 2026-12-01) Xeen Orc Warband B (Orc Shaman) bound the MM6 goblin shaman; since N2 it is the orc's shaman tier.
 # - 3 entries (Xeen Mummy A/B/C) copy MM9 bindings that MM9 times by clip (attack_timing: clip, gait: intent): this file keeps sprite
 #   timing, so their attacks follow the stand-in sprite's timing here.
 # - Xeen Toad A/B/C: the new toad (xeen_toad.glb, skins toad_a/b/c), 2026-11-20.
@@ -14,11 +13,12 @@
 # - Goblins and Gremlins: xeen_gob2.glb (MM6 goblin + Xeen tiers xgob_a teal goblin, xgob_b purple gremlin, xgob_c deep violet, xgob_d magenta), 2026-11-20.
 # - Xeen Sprite A/B/C and Sharla: the new sprite (xeen_sprite.glb, skins sprite_a/b/c; Sharla sprite_c), 2026-11-20.
 # - Xeen Witch A/B/C and Head Witch: the new witch (xeen_witch.glb + xeen_witch_staff.glb, skins witch_a/b/c; Head Witch witch_c), 2026-11-20. The Coven keeps its stand-in until its tiers exist.
-# - Orcs and the orc warband (A, C, bosses): xeen_m246.glb (MM7 goblin + Xeen tiers xorc_a-e; since D-10 tan skin), 2026-11-20.
+# - Orcs and the orc warband: xeen_m246.glb from 2026-11-20 to 2026-12-01; now the new orc xeen_orc.glb (N2, xeen_orc_claude); xeen_m246 retired from assets_dev (D-243).
 # - Mad dwarves: xeen_dwa1.glb (xdwa_a-c), 2026-11-20.
 # - Ogres: xeen_ogr.glb (xogr_a-c; horns, and since D-10 armour plates and cloth), 2026-11-20.
 # - Outlaws: xeen_thf.glb (xthf_a-c), 2026-11-20.
-# - Evil rangers: xeen_arc1.glb (xarc_a-c), 2026-11-20.
+# - Evil rangers: xeen_arc1.glb (xarc_a-c), 2026-11-20; since 2026-12-01 (N1) their own Evil Archer
+#   xeen_archer.glb (xarch_a-c, hood and long cape attachments on B/C; xeen_archer_claude).
 # - Burlock knights: xeen_kni.glb (xkni_a-d), 2026-11-20.
 # - Cultists and heretics: xeen_cle.glb (xcle_a-f), 2026-11-20.
 # - Skeletons: xeen_ske.glb (xske_a-c), 2026-11-20.
@@ -90,15 +90,42 @@
 # 2026-11-21 S session 12: earth elementals on xeen_m504 (copy of mm8_m504): Lesser xm504_sand (sandy ochre), Earth A m504_a, Earth Blaster xm504_blaster (iron-oxide red-brown), Guardian of Earth xm504_guard (dark slate, jade).
 # 2026-11-21 S session 12: fire elementals on xeen_fie1 (copy of mm6_fie1): A-C fie1_a/b/c, Guardian of Fire xfie_d (white-hot gold core, crimson-violet flames).
 # 2026-11-21 S session 12: trolls on xeen_m476; Ice Troll (Troll C, Warren Troll C) xtrl_a frost blue-grey skin and white-blue trims; Hobstadt keeps troll_c
-# 2026-11-21 S session 12: ninjas on xeen_mnk1; Shadow Ninja xmnk_a charcoal robe with a violet-slate cast
+# 2026-11-21 S session 12: ninjas on xeen_mnk1 (retired from assets_dev 2026-12-01, D-243); Shadow Ninja xmnk_a charcoal robe with a violet-slate cast
 # 2026-11-21 S session 12: swamp things on xeen_m479 (treant copy with a bark mask): moss green, peat brown/olive, murky black-green/sickly yellow-green; Stumpy stays on mm7_m479
-# 2026-11-21 S session 12: hornets on xeen_m556; Hell Hornet xwsp_a crimson on black, smoky ember wings, ember eyes; hornet attachments on xeen_m556_sword/shield
+# 2026-11-21 S session 12: hornets on xeen_m556; Hell Hornet xwsp_a crimson on black, smoky ember wings, ember eyes; hornet attachments on xeen_m556_sword/shield (all three retired from assets_dev 2026-12-01, D-243)
 # session 13 (lane S): Power Lich / Skeletal Lich (Xeen Lich D/E) on the Xeen copy xeen_lch with own skins xlch_d/xlch_e (D-57 Q30)
 # 2026-11-21 F9 (for S): Xeen Sablewing (11927, X7's dragon hermit, npc 4720) on xeen_cdr1 skin cdr1_c (MM6's gold dragon, his portrait's
 #   colour), scale 160.5 (about 245 tall, his descriptor's height; the cloud dragons stand 352), Xeen's Pet's clips and sockets.
 # 2026-11-22 S session 15 (D91 §1): Xeen Elder Druid (11928; the Winter Druid npc 4529 on X5, the Spring Druid npc 4048 on X1) on xeen_sor1 skin xsor_i (moss-green robe, bark-brown trims, white hair and beard), as Picard's binding.
 # 2026-11-22 S session 16 (D91 §1): Xeen Druidess (11929; the Autumn Druid npc 4321 on X4, the Summer Druid npc 4601 on X6) on MM6's Druidess A body (mm6_dru1 skin dru1_a, row 517's binding), so row 517 stays hostile.
 # D-202 (2026-11-27): Xeen Minotaur A/B/C on xeen_m484 (Xeen copy of mm8_m484); the Gorgon (B) takes its bronze skin xmin_gorgon
+# 2026-12-01 remake_a R2/R1: Xeen Roc A/B on xeen_m390 (copy of MM7 roc) skins xroc_a Vulture Roc / xroc_b Roc; Xeen Roc C (Griffin) on xeen_m258 (copy of MM7 griffin) skin xgrf_a, scale 80.
+# 2026-12-01 remake_a R3: Xeen Spirit B (Tomb Guard) / C (Tomb Terror) on xeen_m242 (copy of MM7 hooded ghost) skins xghs_a black hood, scale 70 / xghs_b grey shroud and teal bones, scale 120; MM7 Ghost A's clips.
+# 2026-12-01 xr-rebind-b R7: Xeen Coven A/B/C on xeen_witch (+ staff) skins xcov_a/b/c (Darkside image 63: green skin, blue hair, purple robe; C darker; gold staff, red jewel)
+# 2026-12-01 xr-rebind-b R9: Xeen Elemental Golem B/C/E (Water, Cloud, Sky Golem) on xeen_m504 (earth elemental body, Earth A's clips) skins xm504_water/cloud/sky, scales 120/130/135; A (Sand) and D (Lava) stay on xeen_m254
+# 2026-12-01 remake_a R4: Xeen Yak Master (scale 140, xgdn_yak white skull, red gem) and Xeen Lich D (Power Lich, scale 125, xgdn_lich bronze, violet eyes) on xeen_guardian; casts released from the gem.
+# 2026-12-01 xr-rebind-b R8: Xeen Sewer Stalker B/C (Sewer Stalker, Stalker Matriarch) on xeen_toad (Toad A's clips) skins xstk_b/xstk_c (sewer green, red eyes), scales 105/120; A (Wererat) and Rooka stay on xeen_ratman
+# 2026-12-01 remake_a R5: Xeen Troll C and Warren Troll C (Ice Troll) on xeen_bf (the Snow Beast's yeti body) skin xbf_b ice-cyan fur, scale 95, MM9 Bigfoot clips.
+# 2026-12-01 xr-rebind-b R10: Xeen Demon C (Screamer) on xeen_m438 (Xeen copy of MM7 zombie, Zombie A's clips, no forearm club) skin xscr_a (pale flesh, blue trousers, the zombie's blood), scale 110
+# 2026-12-01 remake_a R6: Xeen Iguanasaurus A/B/C on xeen_basilisk (Xeen copy of MM9 basilisk) skins xbas_a bright green / xbas_b emerald / xbas_c moss, scale 125, MM9 Basilisk clips.
+# 2026-12-01 xr-rebind-b T1/T2: Crodo xmag_crodo and Ellinger xmag_ellinger on xeen_m274 (Xeen copy of mm7_m274); Sandro and Sandro Risen xlch_sandro on xeen_lch; Count Draco xvam_draco, Count Blackfang xvam_blackfang on xeen_m422; Gnome Vampire (Vampire A) xvam_gnome at scale 89.5 (0.75); Barkman xdem_bark on xeen_demon; Yog xbar_yog on xeen_bar1 (Xeen copy of mm6_bar1); Great Hydra (Hydra C) xhyd_c purple on xeen_hyd (Xeen copy of mm6_hyd)
+# 2026-12-01 xn-demonhead (MODEL_REMAKE_PLAN N4): Demon A (Demon, X64) and Demon B (Devil, X70) on the new floating demon head xeen_demonhead.glb, skins xdh_demon / xdh_devil (no burn death: the head falls and lies).
+# 2026-12-01 xn-annihilator: Xeen Robot B on its own model xeen_annihilator (N3, the spider-legged Annihilator, D2)
+# 2026-12-01 xn-hornet N7: Xeen Hornet A/B/C on xeen_hornet (new Hell Hornet model, Darkside image 20; level_generation/creatures/xeen_hornet_claude) skins hornet_a teal / hornet_b amber / hornet_c violet queen, scales 162/162/211, no sword or shield (replaces the xeen_m556 wasp warrior)
+# 2026-12-01 remake_c (R11, T3, T4, Mad Dwarf cloak): Xeen Night Bat A on xeen_hrp xhrp_bq; Xeen Harpy A-C xeen_hrp xhrp_a-c; Xeen Barbarian A-C xeen_bar1 xbar_a-c; Xeen Snake Man A-C xeen_m524 xsnk_a-c; Xeen Skeleton A helm, shield and cape attachments; Mad Dwarf A-D and Clan King a cloak attachment
+# 2026-12-01 xn-orc (N2): Orcs A-C, Drum-Master, Orc Warband A-D and Shaalth on the new orc xeen_orc.glb (skins orc_a/b/c/dm/e/sh/cap/snog/sha; spear, sword, staff, round shield, skull helm attachments; the shaman casts from Socket_LeftPalm)
+# 2026-12-01 xn-ninja (MODEL_REMAKE_PLAN N6): ninjas A-D and the Clan Master on the new xeen_ninja.glb (X24), skins xnin_a/b/c/d/m, ninja-to attachment xeen_ninja_sword.glb
+# 2026-12-01 xn-orc tier pass: Orc Guard C and Orc Elite in D40's look (leather vest, green trousers, chain sleeves), Shaalth in D43's (indigo robe and gloves, staff, skull helm); helmet steel in every tier
+# 2026-12-01 xn-giant (N5): Xeen Giant B/C (wild Giant, Elder Giant; both iron hooks, attachments xeen_giant_hook_r/l) and E/F (the People's Giant and Elder Giant; no hooks, rock throw from Socket_RightPalm) on the new Darkside D22 body xeen_giant.glb, skins giant_b/c/e/f, scale 152 (304 tall) (xeen_giant_claude). Giant A/D (Cyclops) unchanged.
+# 2026-12-01 remake_c polish: Mad Dwarf A-D and Clan King on xeen_dwa1_cloaked (skinned cloth cloak), Skeleton A on xeen_ske_a (skinned cloth cape; helm resting on the floor in the corpse)
+# 2026-12-01 remake_d (D-243): Xeen Ogre D-G and Graalg on Darkside 42 skins xogr_d/e/f/g, xogr_graalg (xeen_ogr).
+# 2026-12-01 remake_d (D-243): Xeen Eye C (Gamma Gazer) on xeen_hyd xhyd_gamma, scale 149.6 (drawn to its 154 box), Fly N, missile and cast released from Head3.
+# 2026-12-01 remake_d (D-243): Tomb Terror (Xeen Spirit C) scale 102.7 (drawn 190), Ice Troll (Xeen Troll C, Warren Troll C) scale 78.2 (drawn 200).
+# 2026-12-01 xn-annihilator: Xeen Robot B scale 125 and the narrow carriage (FD-01/DD-22 walls)
+# 2026-12-01 xn-beholderbat (MODEL_REMAKE_PLAN N8, D-243): Xeen Night Bat C (Beholder Bat, Darkside 18) on the new hand-built xeen_beholderbat.glb (big eye in a red cap, red-boned black bat wings), skin xbb_a, scale 100; the fire leaves Socket_Pupil; the eye is the look node.
+# 2026-12-01 xn-ogre (N10): the Clouds ogres Xeen Ogre A/B/C and the Ogre Chieftain on their own X32 body xeen_ogre.glb (skins ogre_a/b/c/chieftain, scale 105, no sword; xeen_ogre_claude). Ogre D-G and Graalg (D42) stay on xeen_ogr.
+# 2026-12-01 xn-jester (D-243, N11): Xeen Madman B (Mad Fool) and Xeen Spirit A (Polter-Fool) on the new xeen_jester (Clouds image 10, juggling balls on bones): skins xjst_a opaque, xjst_p see-through spectral (BLEND 0.62); scale 100; front kick.
+# 2026-12-01 xn-jester (D-243, N11): Xeen Madman B (Mad Fool) and Xeen Spirit A (Polter-Fool) on the new xeen_jester (Clouds image 10, juggling balls on bones): skins xjst_a opaque, xjst_p see-through spectral (BLEND 0.62); scale 100; front kick.
 actors:
 - descriptor: Xeen Goblin A
   model: worlds/xeen/models/xeen_gob2.glb
@@ -258,64 +285,29 @@ actors:
   skin: xgob_d
   attachments: *id009
 - descriptor: Xeen Orc A
-  model: worlds/xeen/models/xeen_m246.glb
+  model: worlds/xeen/models/xeen_orc.glb
   scale: 110.0
   yaw_offset: -1.570796327
-  skin: xorc_a
-  animation: &id013
-    run: Jog
-    stride_length: 1.748
-    run_stride_length: 2.3131
-    sprint: Sprint
-    sprint_stride_length: 3.7404
-    upper_body_root: B_Spine
-    look:
-      nodes:
-      - B_Neck
-      - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
-    events:
-      attack_melee:
-        impact: 1.1
-      attack_ranged:
-        impact: 1.1
-  clips: &id014
-    standing: Standing
-    walking: Walking
-    attack_melee: Attack
-    attack_ranged: Attack
-    hit: Hit
-    dying: Death
-    dead: Dead
-    fidget: Fidget
-  attachments: &id015
-  - model: worlds/mm7/models/mm7_m246_sword.glb
-    node: Sword
-- descriptor: Xeen Orc B
-  model: worlds/xeen/models/xeen_m246.glb
-  scale: 110.0
-  scale_reference: Xeen Orc A
-  yaw_offset: -1.570796327
-  skin: xorc_b
+  skin: orc_a
   animation:
-    run: Jog
-    stride_length: 1.748
-    run_stride_length: 2.3131
-    sprint: Sprint
-    sprint_stride_length: 3.7404
+    sockets:
+      palm_left: Socket_LeftPalm
+      palm_right: Socket_RightPalm
+    run: Running
+    stride_length: 1.33
+    run_stride_length: 1.42
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
     events:
       attack_melee:
-        impact: 1.1
+        impact: 0.616
       attack_ranged:
-        impact: 1.1
+        impact: 0.616
   clips:
     standing: Standing
     walking: Walking
@@ -326,33 +318,36 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm7/models/mm7_m246_sword.glb
-    node: Sword
-- descriptor: Xeen Orc C
-  model: worlds/xeen/models/xeen_m246.glb
+  - model: worlds/xeen/models/xeen_orc_spear.glb
+    node: Spear
+  - model: worlds/xeen/models/xeen_orc_shield.glb
+    node: Shield
+- descriptor: Xeen Orc B
+  model: worlds/xeen/models/xeen_orc.glb
   scale: 110.0
   scale_reference: Xeen Orc A
   yaw_offset: -1.570796327
-  skin: xorc_c
-  animation: &id010
-    run: Jog
-    stride_length: 1.748
-    run_stride_length: 2.3131
-    sprint: Sprint
-    sprint_stride_length: 3.7404
+  skin: orc_b
+  animation:
+    sockets:
+      palm_left: Socket_LeftPalm
+      palm_right: Socket_RightPalm
+    run: Running
+    stride_length: 1.33
+    run_stride_length: 1.42
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
     events:
       attack_melee:
-        impact: 1.1
+        impact: 0.616
       attack_ranged:
-        impact: 1.1
-  clips: &id011
+        impact: 0.616
+  clips:
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -361,53 +356,73 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  attachments: &id012
-  - model: worlds/mm7/models/mm7_m246_sword.glb
+  attachments:
+  - model: worlds/xeen/models/xeen_orc_spear.glb
+    node: Spear
+  - model: worlds/xeen/models/xeen_orc_shield.glb
+    node: Shield
+- descriptor: Xeen Orc C
+  model: worlds/xeen/models/xeen_orc.glb
+  scale: 112.0
+  scale_reference: Xeen Orc A
+  yaw_offset: -1.570796327
+  skin: orc_c
+  animation:
+    sockets:
+      palm_left: Socket_LeftPalm
+      palm_right: Socket_RightPalm
+    run: Running
+    stride_length: 1.33
+    run_stride_length: 1.42
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+    events:
+      attack_melee:
+        impact: 0.616
+      attack_ranged:
+        impact: 0.616
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  attachments:
+  - model: worlds/xeen/models/xeen_orc_sword.glb
     node: Sword
 - descriptor: Xeen Drum-Master
-  model: worlds/xeen/models/xeen_m246.glb
-  scale: 110.0
+  model: worlds/xeen/models/xeen_orc.glb
+  scale: 116.0
   scale_reference: Xeen Orc A
   yaw_offset: -1.570796327
-  skin: xorc_c
-  animation: *id010
-  clips: *id011
-  attachments: *id012
-- descriptor: Xeen Orc Warband A
-  model: worlds/xeen/models/xeen_m246.glb
-  scale: 110.0
-  yaw_offset: -1.570796327
-  skin: xorc_d
-  animation: *id013
-  clips: *id014
-  attachments: *id015
-- descriptor: Xeen Orc Warband B
-  model: worlds/xeen/models/xeen_gob2.glb
-  scale: 97.1
-  yaw_offset: -1.570796327
+  skin: orc_dm
   animation:
-    cast: Cast
+    sockets:
+      palm_left: Socket_LeftPalm
+      palm_right: Socket_RightPalm
     run: Running
-    stride_length: 1.498
-    run_stride_length: 2.874
-    sprint: Sprint
-    sprint_stride_length: 3.7148
+    stride_length: 1.33
+    run_stride_length: 1.42
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
-    sockets:
-      palm_left: Socket_Palm_Left
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
     events:
       attack_melee:
-        impact: 0.775
-      cast:
-        impact: 1
-        glow:
-        - palm_left
+        impact: 0.616
+      attack_ranged:
+        impact: 0.616
   clips:
     standing: Standing
     walking: Walking
@@ -417,30 +432,176 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: xgob_e
   attachments:
-  - model: worlds/mm6/models/mm6_gob2_sword.glb
+  - model: worlds/xeen/models/xeen_orc_spear.glb
+    node: Spear
+  - model: worlds/xeen/models/xeen_orc_shield.glb
+    node: Shield
+- descriptor: Xeen Orc Warband A
+  model: worlds/xeen/models/xeen_orc.glb
+  scale: 112.0
+  yaw_offset: -1.570796327
+  skin: orc_e
+  animation:
+    sockets:
+      palm_left: Socket_LeftPalm
+      palm_right: Socket_RightPalm
+    run: Running
+    stride_length: 1.33
+    run_stride_length: 1.42
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+    events:
+      attack_melee:
+        impact: 0.616
+      attack_ranged:
+        impact: 0.616
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  attachments:
+  - model: worlds/xeen/models/xeen_orc_sword.glb
     node: Sword
+  - model: worlds/xeen/models/xeen_orc_shield.glb
+    node: Shield
+- descriptor: Xeen Orc Warband B
+  model: worlds/xeen/models/xeen_orc.glb
+  scale: 112.0
+  scale_reference: Xeen Orc Warband A
+  yaw_offset: -1.570796327
+  skin: orc_sh
+  animation:
+    sockets:
+      palm_left: Socket_LeftPalm
+      palm_right: Socket_RightPalm
+      staff_crystal: Socket_StaffCrystal
+    cast: Cast
+    run: Running
+    stride_length: 1.33
+    run_stride_length: 1.42
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+    events:
+      attack_melee:
+        impact: 0.616
+      attack_ranged:
+        impact: 0.616
+      cast:
+        impact: 0.3
+        glow:
+        - palm_left
+        - staff_crystal
+        release: palm_left
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  attachments:
+  - model: worlds/xeen/models/xeen_orc_staff.glb
+    node: Staff
+  - model: worlds/xeen/models/xeen_orc_helm.glb
+    node: Helm
 - descriptor: Xeen Orc Warband C
-  model: worlds/xeen/models/xeen_m246.glb
-  scale: 110.0
+  model: worlds/xeen/models/xeen_orc.glb
+  scale: 118.0
   scale_reference: Xeen Orc Warband A
   yaw_offset: -1.570796327
-  skin: xorc_e
-  animation: *id010
-  clips: *id011
-  attachments: *id012
+  skin: orc_cap
+  animation:
+    sockets:
+      palm_left: Socket_LeftPalm
+      palm_right: Socket_RightPalm
+    run: Running
+    stride_length: 1.33
+    run_stride_length: 1.42
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+    events:
+      attack_melee:
+        impact: 0.616
+      attack_ranged:
+        impact: 0.616
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  attachments:
+  - model: worlds/xeen/models/xeen_orc_sword.glb
+    node: Sword
+  - model: worlds/xeen/models/xeen_orc_shield.glb
+    node: Shield
 - descriptor: Xeen Shaalth
-  model: worlds/xeen/models/xeen_m246.glb
-  scale: 110.0
+  model: worlds/xeen/models/xeen_orc.glb
+  scale: 126.0
   scale_reference: Xeen Orc Warband A
   yaw_offset: -1.570796327
-  skin: xorc_e
-  animation: *id010
-  clips: *id011
-  attachments: *id012
+  skin: orc_sha
+  animation:
+    sockets:
+      palm_left: Socket_LeftPalm
+      palm_right: Socket_RightPalm
+    run: Running
+    stride_length: 1.33
+    run_stride_length: 1.42
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+    events:
+      attack_melee:
+        impact: 0.616
+      attack_ranged:
+        impact: 0.616
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  attachments:
+  - model: worlds/xeen/models/xeen_orc_staff.glb
+    node: Staff
+  - model: worlds/xeen/models/xeen_orc_helm.glb
+    node: Helm
 - descriptor: Xeen Mad Dwarf A
-  model: worlds/xeen/models/xeen_dwa1.glb
+  model: worlds/xeen/models/xeen_dwa1_cloaked.glb
   scale: 101.657985
   yaw_offset: -1.570796327
   animation:
@@ -476,7 +637,7 @@ actors:
   - model: worlds/mm6/models/mm6_dwa1_axe.glb
     node: Axe
 - descriptor: Xeen Mad Dwarf B
-  model: worlds/xeen/models/xeen_dwa1.glb
+  model: worlds/xeen/models/xeen_dwa1_cloaked.glb
   scale: 101.657985
   scale_reference: Xeen Mad Dwarf A
   yaw_offset: -1.570796327
@@ -513,11 +674,11 @@ actors:
   - model: worlds/mm6/models/mm6_dwa1_axe.glb
     node: Axe
 - descriptor: Xeen Mad Dwarf C
-  model: worlds/xeen/models/xeen_dwa1.glb
+  model: worlds/xeen/models/xeen_dwa1_cloaked.glb
   scale: 101.657985
   scale_reference: Xeen Mad Dwarf A
   yaw_offset: -1.570796327
-  animation: &id016
+  animation:
     cast: Attack
     run: Run2
     stride_length: 1.0824
@@ -536,7 +697,7 @@ actors:
         impact: 0.836
       attack_ranged:
         impact: 0.836
-  clips: &id017
+  clips:
     standing: Standing
     walking: Walk2
     attack_melee: Attack
@@ -546,39 +707,65 @@ actors:
     dead: Dead
     fidget: Fidget
   skin: xdwa_c
-  attachments: &id018
+  attachments:
   - model: worlds/mm6/models/mm6_dwa1_axe.glb
     node: Axe
 - descriptor: Xeen Clan King
-  model: worlds/xeen/models/xeen_dwa1.glb
+  model: worlds/xeen/models/xeen_dwa1_cloaked.glb
   scale: 101.657985
   scale_reference: Xeen Mad Dwarf A
   yaw_offset: -1.570796327
-  animation: *id016
-  clips: *id017
+  animation:
+    cast: Attack
+    run: Run2
+    stride_length: 1.0824
+    run_stride_length: 2.1061
+    sprint: Sprint
+    sprint_stride_length: 3.0936
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 25
+      max_pitch_degrees: 12
+    events:
+      attack_melee:
+        impact: 0.836
+      attack_ranged:
+        impact: 0.836
+  clips:
+    standing: Standing
+    walking: Walk2
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
   skin: xdwa_c
-  attachments: *id018
+  attachments:
+  - model: worlds/mm6/models/mm6_dwa1_axe.glb
+    node: Axe
 - descriptor: Xeen Ogre A
-  model: worlds/xeen/models/xeen_ogr.glb
-  scale: 115.279
+  model: worlds/xeen/models/xeen_ogre.glb
+  scale: 105.0
   yaw_offset: -1.570796327
+  skin: ogre_a
   animation:
-    cast: Attack
-    run: Jog
-    stride_length: 1.68
-    run_stride_length: 2.9936
-    sprint: Sprint
-    sprint_stride_length: 4.2108
+    run: Running
+    stride_length: 2.03
+    run_stride_length: 2.54
     upper_body_root: B_Spine
+    events:
+      attack_melee:
+        impact: 1.363
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
-    events:
-      attack_melee:
-        impact: 0.9
+      max_yaw_degrees: 35
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walking
@@ -588,32 +775,25 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: xogr_a
-  attachments:
-  - model: worlds/mm6/models/mm6_ogr_sword.glb
-    node: Sword
 - descriptor: Xeen Ogre B
-  model: worlds/xeen/models/xeen_ogr.glb
-  scale: 115.279
-  scale_reference: Xeen Ogre A
+  model: worlds/xeen/models/xeen_ogre.glb
+  scale: 105.0
   yaw_offset: -1.570796327
+  skin: ogre_b
   animation:
-    cast: Attack
-    run: Jog
-    stride_length: 1.68
-    run_stride_length: 2.9936
-    sprint: Sprint
-    sprint_stride_length: 4.2108
+    run: Running
+    stride_length: 2.03
+    run_stride_length: 2.54
     upper_body_root: B_Spine
+    events:
+      attack_melee:
+        impact: 1.363
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
-    events:
-      attack_melee:
-        impact: 0.9
+      max_yaw_degrees: 35
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walking
@@ -623,33 +803,26 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: xogr_b
-  attachments:
-  - model: worlds/mm6/models/mm6_ogr_sword.glb
-    node: Sword
 - descriptor: Xeen Ogre C
-  model: worlds/xeen/models/xeen_ogr.glb
-  scale: 115.279
-  scale_reference: Xeen Ogre A
+  model: worlds/xeen/models/xeen_ogre.glb
+  scale: 105.0
   yaw_offset: -1.570796327
-  animation: &id019
-    cast: Attack
-    run: Jog
-    stride_length: 1.68
-    run_stride_length: 2.9936
-    sprint: Sprint
-    sprint_stride_length: 4.2108
+  skin: ogre_c
+  animation:
+    run: Running
+    stride_length: 2.03
+    run_stride_length: 2.54
     upper_body_root: B_Spine
+    events:
+      attack_melee:
+        impact: 1.363
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
-    events:
-      attack_melee:
-        impact: 0.9
-  clips: &id020
+      max_yaw_degrees: 35
+      max_pitch_degrees: 20
+  clips:
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -658,28 +831,69 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: xogr_c
-  attachments: &id021
-  - model: worlds/mm6/models/mm6_ogr_sword.glb
-    node: Sword
 - descriptor: Xeen Ogre Chieftain
-  model: worlds/xeen/models/xeen_ogr.glb
-  scale: 115.279
-  scale_reference: Xeen Ogre A
+  model: worlds/xeen/models/xeen_ogre.glb
+  scale: 105.0
   yaw_offset: -1.570796327
-  animation: *id019
-  clips: *id020
-  skin: xogr_c
-  attachments: *id021
+  skin: ogre_chieftain
+  animation:
+    run: Running
+    stride_length: 2.03
+    run_stride_length: 2.54
+    upper_body_root: B_Spine
+    events:
+      attack_melee:
+        impact: 1.363
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 35
+      max_pitch_degrees: 20
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
 - descriptor: Xeen Graalg
   model: worlds/xeen/models/xeen_ogr.glb
   scale: 115.279
   scale_reference: Xeen Ogre A
   yaw_offset: -1.570796327
-  animation: *id019
-  clips: *id020
-  skin: xogr_c
-  attachments: *id021
+  animation:
+    cast: Attack
+    run: Jog
+    stride_length: 1.68
+    run_stride_length: 2.9936
+    sprint: Sprint
+    sprint_stride_length: 4.2108
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 60
+      max_pitch_degrees: 35
+    events:
+      attack_melee:
+        impact: 0.9
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  skin: xogr_graalg
+  attachments:
+  - model: worlds/mm6/models/mm6_ogr_sword.glb
+    node: Sword
 - descriptor: Xeen Troll A
   model: worlds/xeen/models/xeen_m476.glb
   scale: 148.04101828590876
@@ -751,11 +965,54 @@ actors:
   - model: worlds/mm8/models/mm8_m476_club.glb
     node: Club
 - descriptor: Xeen Troll C
+  model: worlds/xeen/models/xeen_bf.glb
+  scale: 78.2
+  yaw_offset: -1.570796327
+  skin: xbf_b
+  animation:
+    run: Running
+    stride_length: 1.56
+    run_stride_length: 2.99
+    upper_body_root: Bip01 Spine2
+    look:
+      nodes:
+      - Bip01 Head
+      max_yaw_degrees: 60
+      max_pitch_degrees: 35
+    sockets:
+      cast_hand: Bip01 R Hand
+    events:
+      attack_melee:
+        impact: 0.456
+      attack_ranged:
+        impact: 0.566
+        release: cast_hand
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: AttackMelee
+    attack_ranged: AttackRanged
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  script_clips:
+    attack2: AttackMelee2
+    fidget2: Fidget2
+    hit2: Hit2
+    taunt: Taunt
+    death2: Death2
+    walk_fidget: WalkFidget
+    backpedal: Backpedal
+    backpedal_run: BackpedalRun
+    jumping_down: JumpingDown
+    lying_down: LyingDown
+- descriptor: Xeen Hobstadt
   model: worlds/xeen/models/xeen_m476.glb
   scale: 148.04101828590876
   yaw_offset: -1.570796327
-  skin: xtrl_a
-  animation: &id022
+  skin: troll_c
+  animation:
     run: Jog
     stride_length: 1.3097
     run_stride_length: 2.244
@@ -773,7 +1030,7 @@ actors:
       - B_Head
       max_yaw_degrees: 30
       max_pitch_degrees: 20
-  clips: &id023
+  clips:
     standing: Standing
     walking: Walk2
     attack_melee: Attack
@@ -782,17 +1039,9 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  attachments: &id024
+  attachments:
   - model: worlds/mm8/models/mm8_m476_club.glb
     node: Club
-- descriptor: Xeen Hobstadt
-  model: worlds/xeen/models/xeen_m476.glb
-  scale: 148.04101828590876
-  yaw_offset: -1.570796327
-  skin: troll_c
-  animation: *id022
-  clips: *id023
-  attachments: *id024
 - descriptor: Xeen Giant A
   model: worlds/mm8/models/mm8_m520.glb
   scale: 127.47391374060409
@@ -829,28 +1078,27 @@ actors:
   - model: worlds/mm8/models/mm8_m520_boulder.glb
     node: Boulder
 - descriptor: Xeen Giant B
-  model: worlds/mm8/models/mm8_m520.glb
-  scale: 127.47391374060409
+  model: worlds/xeen/models/xeen_giant.glb
+  scale: 152.0
   yaw_offset: -1.570796327
-  skin: m520_b
+  skin: giant_b
   animation:
-    run: Jog
-    stride_length: 2.644
-    run_stride_length: 3.7053
-    sprint: Sprint
-    sprint_stride_length: 4.8166
+    sockets:
+      palm_right: Socket_RightPalm
+      palm_left: Socket_LeftPalm
+    run: Running
+    stride_length: 1.84
+    run_stride_length: 1.8
     upper_body_root: B_Spine
     events:
       attack_melee:
-        impact: 1.0
-      attack_ranged:
-        impact: 1.0
+        impact: 0.89
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+      max_yaw_degrees: 35
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walking
@@ -861,31 +1109,32 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m520_boulder.glb
-    node: Boulder
+  - model: worlds/xeen/models/xeen_giant_hook_r.glb
+    node: HookR
+  - model: worlds/xeen/models/xeen_giant_hook_l.glb
+    node: HookL
 - descriptor: Xeen Giant C
-  model: worlds/mm8/models/mm8_m520.glb
-  scale: 127.47391374060409
+  model: worlds/xeen/models/xeen_giant.glb
+  scale: 152.0
   yaw_offset: -1.570796327
-  skin: m520_c
+  skin: giant_c
   animation:
-    run: Jog
-    stride_length: 2.644
-    run_stride_length: 3.7053
-    sprint: Sprint
-    sprint_stride_length: 4.8166
+    sockets:
+      palm_right: Socket_RightPalm
+      palm_left: Socket_LeftPalm
+    run: Running
+    stride_length: 1.84
+    run_stride_length: 1.8
     upper_body_root: B_Spine
     events:
       attack_melee:
-        impact: 1.0
-      attack_ranged:
-        impact: 1.0
+        impact: 0.89
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+      max_yaw_degrees: 35
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walking
@@ -896,8 +1145,10 @@ actors:
     dead: Dead
     fidget: Fidget
   attachments:
-  - model: worlds/mm8/models/mm8_m520_boulder.glb
-    node: Boulder
+  - model: worlds/xeen/models/xeen_giant_hook_r.glb
+    node: HookR
+  - model: worlds/xeen/models/xeen_giant_hook_l.glb
+    node: HookL
 - descriptor: Xeen Minotaur A
   model: worlds/xeen/models/xeen_m484.glb
   scale: 173.2569363302
@@ -1058,7 +1309,7 @@ actors:
   - model: worlds/mm8/models/mm8_m484_axe.glb
     node: Axe
 - descriptor: Xeen Barbarian A
-  model: worlds/mm6/models/mm6_bar1.glb
+  model: worlds/xeen/models/xeen_bar1.glb
   scale: 98.9
   yaw_offset: -1.570796327
   animation:
@@ -1105,12 +1356,12 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: bar1_a
+  skin: xbar_a
   attachments:
   - model: worlds/mm6/models/mm6_bar1_sword.glb
     node: Sword
 - descriptor: Xeen Barbarian B
-  model: worlds/mm6/models/mm6_bar1.glb
+  model: worlds/xeen/models/xeen_bar1.glb
   scale: 98.9
   yaw_offset: -1.570796327
   animation:
@@ -1157,15 +1408,15 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: bar1_b
+  skin: xbar_b
   attachments:
   - model: worlds/mm6/models/mm6_bar1_sword.glb
     node: Sword
 - descriptor: Xeen Barbarian C
-  model: worlds/mm6/models/mm6_bar1.glb
+  model: worlds/xeen/models/xeen_bar1.glb
   scale: 98.9
   yaw_offset: -1.570796327
-  animation: &id025
+  animation:
     sockets:
       l_finger2:
         node: B_L_Finger2
@@ -1201,7 +1452,7 @@ actors:
         - l_finger2
         - r_hand
         release: r_hand
-  clips: &id026
+  clips:
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -1210,18 +1461,63 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: bar1_c
-  attachments: &id027
+  skin: xbar_c
+  attachments:
   - model: worlds/mm6/models/mm6_bar1_sword.glb
     node: Sword
 - descriptor: Xeen Yog
-  model: worlds/mm6/models/mm6_bar1.glb
+  model: worlds/xeen/models/xeen_bar1.glb
   scale: 98.9
   yaw_offset: -1.570796327
-  animation: *id025
-  clips: *id026
-  skin: bar1_c
-  attachments: *id027
+  animation:
+    sockets:
+      l_finger2:
+        node: B_L_Finger2
+        offset:
+        - 0.0045
+        - -0.0025
+        - -0.0071
+      r_hand:
+        node: B_R_Hand
+        offset:
+        - -0.0002
+        - 0.0612
+        - 0.0051
+    cast: Attack
+    run: Jog
+    stride_length: 1.65
+    run_stride_length: 3.2856
+    sprint: Sprint
+    sprint_stride_length: 4.2974
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 60
+      max_pitch_degrees: 35
+    events:
+      attack_melee:
+        impact: 0.87
+      attack_ranged:
+        impact: 0.87
+        glow:
+        - l_finger2
+        - r_hand
+        release: r_hand
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  skin: xbar_yog
+  attachments:
+  - model: worlds/mm6/models/mm6_bar1_sword.glb
+    node: Sword
 - descriptor: Xeen Outlaw A
   model: worlds/xeen/models/xeen_thf.glb
   scale: 93.26
@@ -1304,7 +1600,7 @@ actors:
   scale: 93.26
   scale_reference: Xeen Outlaw A
   yaw_offset: -1.570796327
-  animation: &id028
+  animation: &id010
     cast: Attack
     run: Jog
     stride_length: 1.9178
@@ -1326,7 +1622,7 @@ actors:
       attack_ranged:
         impact: 0.417
         release: dagger
-  clips: &id029
+  clips: &id011
     standing: Standing
     walking: Walk2
     attack_melee: Attack
@@ -1335,7 +1631,7 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  script_clips: &id030
+  script_clips: &id012
     attack2: Attack2
   skin: xthf_c
 - descriptor: Xeen Robber Boss
@@ -1343,129 +1639,138 @@ actors:
   scale: 93.26
   scale_reference: Xeen Outlaw A
   yaw_offset: -1.570796327
-  animation: *id028
-  clips: *id029
-  script_clips: *id030
+  animation: *id010
+  clips: *id011
+  script_clips: *id012
   skin: xthf_c
 - descriptor: Xeen Ninja A
-  model: worlds/xeen/models/xeen_mnk1.glb
-  scale: 105.142549
+  model: worlds/xeen/models/xeen_ninja.glb
+  scale: 100.0
   yaw_offset: -1.570796327
   animation:
-    cast: Cast
-    run: Run2
-    stride_length: 1.7026
-    run_stride_length: 1.777
-    upper_body_root: B_Spine
     sockets:
-      palm_left: Socket_Palm_Left
-      palm_right: Socket_Palm_Right
+      palm_right: Socket_RightPalm
+      palm_left: Socket_LeftPalm
+    run: Running
+    stride_length: 1.72
+    run_stride_length: 2.06
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
     events:
       attack_melee:
-        impact: 0.757
+        impact: 0.5964
       attack_ranged:
-        impact: 0.757
-        glow:
-        - palm_right
-        - palm_left
-      cast:
-        impact: 0.502
+        impact: 0.8581
         glow:
         - palm_left
-        - palm_right
+        release: palm_left
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: AttackRanged
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: mnk1_a
+  skin: xnin_a
+  attachments:
+  - model: worlds/xeen/models/xeen_ninja_sword.glb
+    node: Sword
 - descriptor: Xeen Ninja B
-  model: worlds/xeen/models/xeen_mnk1.glb
-  scale: 105.142549
+  model: worlds/xeen/models/xeen_ninja.glb
+  scale: 100.0
   yaw_offset: -1.570796327
   animation:
-    cast: Cast
-    run: Run2
-    stride_length: 1.7026
-    run_stride_length: 1.777
-    upper_body_root: B_Spine
     sockets:
-      palm_left: Socket_Palm_Left
-      palm_right: Socket_Palm_Right
+      palm_right: Socket_RightPalm
+      palm_left: Socket_LeftPalm
+    run: Running
+    stride_length: 1.72
+    run_stride_length: 2.06
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
     events:
       attack_melee:
-        impact: 0.757
+        impact: 0.5964
       attack_ranged:
-        impact: 0.757
-        glow:
-        - palm_right
-        - palm_left
-      cast:
-        impact: 0.502
+        impact: 0.8581
         glow:
         - palm_left
-        - palm_right
+        release: palm_left
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: AttackRanged
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: xmnk_a
+  skin: xnin_b
+  attachments:
+  - model: worlds/xeen/models/xeen_ninja_sword.glb
+    node: Sword
 - descriptor: Xeen Ninja C
-  model: worlds/xeen/models/xeen_mnk1.glb
-  scale: 105.142549
+  model: worlds/xeen/models/xeen_ninja.glb
+  scale: 100.0
   yaw_offset: -1.570796327
   animation:
-    cast: Cast
-    run: Run2
-    stride_length: 1.7026
-    run_stride_length: 1.777
-    upper_body_root: B_Spine
     sockets:
-      palm_left: Socket_Palm_Left
-      palm_right: Socket_Palm_Right
+      palm_right: Socket_RightPalm
+      palm_left: Socket_LeftPalm
+    run: Running
+    stride_length: 1.72
+    run_stride_length: 2.06
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
     events:
       attack_melee:
-        impact: 0.757
+        impact: 0.5964
       attack_ranged:
-        impact: 0.757
-        glow:
-        - palm_right
-        - palm_left
-      cast:
-        impact: 0.502
+        impact: 0.8581
         glow:
         - palm_left
-        - palm_right
+        release: palm_left
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: AttackRanged
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: mnk1_c
+  skin: xnin_c
+  attachments:
+  - model: worlds/xeen/models/xeen_ninja_sword.glb
+    node: Sword
 - descriptor: Xeen Ranger A
-  model: worlds/xeen/models/xeen_arc1.glb
-  scale: 106.382287
+  model: worlds/xeen/models/xeen_archer.glb
+  scale: 100.0
   yaw_offset: -1.570796327
   animation:
     sockets:
       arrow_release: Socket_Arrow_Release
-    cast: Cast
-    run: Jog
-    stride_length: 0.866
-    run_stride_length: 2.1358
+    cast: AttackRanged
+    run: Running
+    stride_length: 1.792
+    run_stride_length: 1.583
     upper_body_root: B_Spine
     look:
       nodes:
@@ -1475,13 +1780,14 @@ actors:
       max_pitch_degrees: 35
     events:
       attack_melee:
-        impact: 0.8
+        impact: 0.817
       attack_ranged:
-        impact: 0.8
+        impact: 1.167
         glow:
         - arrow_release
+        release: arrow_release
       cast:
-        impact: 0.8
+        impact: 1.167
         glow:
         - arrow_release
         release: arrow_release
@@ -1489,28 +1795,28 @@ actors:
     standing: Standing
     walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: AttackRanged
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: xarc_a
+  skin: xarch_a
   attachments:
-  - model: worlds/mm6/models/mm6_arc1_bow.glb
+  - model: worlds/xeen/models/xeen_archer_bow.glb
     node: Bow
-  - model: worlds/mm6/models/mm6_arc1_arrow.glb
+  - model: worlds/xeen/models/xeen_archer_arrow.glb
     node: Arrow
 - descriptor: Xeen Ranger B
-  model: worlds/xeen/models/xeen_arc1.glb
-  scale: 106.382287
+  model: worlds/xeen/models/xeen_archer.glb
+  scale: 100.0
   yaw_offset: -1.570796327
   animation:
     sockets:
       arrow_release: Socket_Arrow_Release
-    cast: Cast
-    run: Jog
-    stride_length: 0.866
-    run_stride_length: 2.1358
+    cast: AttackRanged
+    run: Running
+    stride_length: 1.792
+    run_stride_length: 1.583
     upper_body_root: B_Spine
     look:
       nodes:
@@ -1520,13 +1826,14 @@ actors:
       max_pitch_degrees: 35
     events:
       attack_melee:
-        impact: 0.8
+        impact: 0.817
       attack_ranged:
-        impact: 0.8
+        impact: 1.167
         glow:
         - arrow_release
+        release: arrow_release
       cast:
-        impact: 0.8
+        impact: 1.167
         glow:
         - arrow_release
         release: arrow_release
@@ -1534,28 +1841,34 @@ actors:
     standing: Standing
     walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: AttackRanged
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: xarc_b
+  skin: xarch_b
   attachments:
-  - model: worlds/mm6/models/mm6_arc1_bow.glb
+  - model: worlds/xeen/models/xeen_archer_bow.glb
     node: Bow
-  - model: worlds/mm6/models/mm6_arc1_arrow.glb
+  - model: worlds/xeen/models/xeen_archer_arrow.glb
     node: Arrow
+  - model: worlds/xeen/models/xeen_archer_hood.glb
+    node: Hood
+  - model: worlds/xeen/models/xeen_archer_capetop.glb
+    node: CapeTop
+  - model: worlds/xeen/models/xeen_archer_capelow.glb
+    node: CapeLow
 - descriptor: Xeen Ranger C
-  model: worlds/xeen/models/xeen_arc1.glb
-  scale: 106.382287
+  model: worlds/xeen/models/xeen_archer.glb
+  scale: 100.0
   yaw_offset: -1.570796327
   animation:
     sockets:
       arrow_release: Socket_Arrow_Release
-    cast: Cast
-    run: Jog
-    stride_length: 0.866
-    run_stride_length: 2.1358
+    cast: AttackRanged
+    run: Running
+    stride_length: 1.792
+    run_stride_length: 1.583
     upper_body_root: B_Spine
     look:
       nodes:
@@ -1565,13 +1878,14 @@ actors:
       max_pitch_degrees: 35
     events:
       attack_melee:
-        impact: 0.8
+        impact: 0.817
       attack_ranged:
-        impact: 0.8
+        impact: 1.167
         glow:
         - arrow_release
+        release: arrow_release
       cast:
-        impact: 0.8
+        impact: 1.167
         glow:
         - arrow_release
         release: arrow_release
@@ -1579,22 +1893,28 @@ actors:
     standing: Standing
     walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: AttackRanged
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: xarc_c
+  skin: xarch_c
   attachments:
-  - model: worlds/mm6/models/mm6_arc1_bow.glb
+  - model: worlds/xeen/models/xeen_archer_bow.glb
     node: Bow
-  - model: worlds/mm6/models/mm6_arc1_arrow.glb
+  - model: worlds/xeen/models/xeen_archer_arrow.glb
     node: Arrow
+  - model: worlds/xeen/models/xeen_archer_hood.glb
+    node: Hood
+  - model: worlds/xeen/models/xeen_archer_capetop.glb
+    node: CapeTop
+  - model: worlds/xeen/models/xeen_archer_capelow.glb
+    node: CapeLow
 - descriptor: Xeen Knight A
   model: worlds/xeen/models/xeen_kni.glb
   scale: 106.671451
   yaw_offset: -1.570796327
-  animation: &id034
+  animation: &id016
     sockets:
       sword_tip: SwordTip
     cast: Attack
@@ -1618,7 +1938,7 @@ actors:
         glow:
         - sword_tip
         glow_scale: 0.8
-  clips: &id035
+  clips: &id017
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -1628,7 +1948,7 @@ actors:
     dead: Dead
     fidget: Fidget
   skin: xkni_a
-  attachments: &id036
+  attachments: &id018
   - model: worlds/mm6/models/mm6_kni_sword.glb
     node: Sword
 - descriptor: Xeen Knight B
@@ -1636,7 +1956,7 @@ actors:
   scale: 106.671451
   scale_reference: Xeen Knight A
   yaw_offset: -1.570796327
-  animation: &id037
+  animation: &id019
     sockets:
       sword_tip: SwordTip
     cast: Attack
@@ -1660,7 +1980,7 @@ actors:
         glow:
         - sword_tip
         glow_scale: 0.8
-  clips: &id038
+  clips: &id020
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -1670,7 +1990,7 @@ actors:
     dead: Dead
     fidget: Fidget
   skin: xkni_b
-  attachments: &id039
+  attachments: &id021
   - model: worlds/mm6/models/mm6_kni_sword.glb
     node: Sword
 - descriptor: Xeen Knight C
@@ -1678,7 +1998,7 @@ actors:
   scale: 106.671451
   scale_reference: Xeen Knight A
   yaw_offset: -1.570796327
-  animation: &id031
+  animation: &id013
     sockets:
       sword_tip: SwordTip
     cast: Attack
@@ -1702,7 +2022,7 @@ actors:
         glow:
         - sword_tip
         glow_scale: 0.8
-  clips: &id032
+  clips: &id014
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -1712,7 +2032,7 @@ actors:
     dead: Dead
     fidget: Fidget
   skin: xkni_c
-  attachments: &id033
+  attachments: &id015
   - model: worlds/mm6/models/mm6_kni_sword.glb
     node: Sword
 - descriptor: Xeen Knight D
@@ -1720,45 +2040,45 @@ actors:
   scale: 106.671451
   scale_reference: Xeen Knight A
   yaw_offset: -1.570796327
-  animation: *id031
-  clips: *id032
+  animation: *id013
+  clips: *id014
   skin: xkni_d
-  attachments: *id033
+  attachments: *id015
 - descriptor: Xeen Captain Yang
   model: worlds/xeen/models/xeen_kni.glb
   scale: 106.671451
   scale_reference: Xeen Knight A
   yaw_offset: -1.570796327
-  animation: *id031
-  clips: *id032
+  animation: *id013
+  clips: *id014
   skin: xkni_c
-  attachments: *id033
+  attachments: *id015
 - descriptor: Xeen Dark Knight A
   model: worlds/xeen/models/xeen_kni.glb
   scale: 106.671451
   yaw_offset: -1.570796327
-  animation: *id034
-  clips: *id035
+  animation: *id016
+  clips: *id017
   skin: xkni_i
-  attachments: *id036
+  attachments: *id018
 - descriptor: Xeen Dark Knight B
   model: worlds/xeen/models/xeen_kni.glb
   scale: 106.671451
   scale_reference: Xeen Dark Knight A
   yaw_offset: -1.570796327
-  animation: *id037
-  clips: *id038
+  animation: *id019
+  clips: *id020
   skin: xkni_j
-  attachments: *id039
+  attachments: *id021
 - descriptor: Xeen Dark Knight C
   model: worlds/xeen/models/xeen_kni.glb
   scale: 106.671451
   scale_reference: Xeen Dark Knight A
   yaw_offset: -1.570796327
-  animation: *id031
-  clips: *id032
+  animation: *id013
+  clips: *id014
   skin: xkni_k
-  attachments: *id033
+  attachments: *id015
 - descriptor: Xeen Witch A
   model: worlds/xeen/models/xeen_witch.glb
   scale: 99.0
@@ -1943,139 +2263,143 @@ actors:
   - model: worlds/xeen/models/xeen_witch_staff.glb
     node: Staff
 - descriptor: Xeen Coven A
-  model: worlds/mm7/models/mm7_m170.glb
-  scale: 125.8
+  model: worlds/xeen/models/xeen_witch.glb
+  scale: 99.0
+  scale_reference: Xeen Witch A
   yaw_offset: -1.570796327
-  skin: m170_a
+  skin: xcov_a
   animation:
     sockets:
-      palm_left: Socket_Palm_L
-      palm_right: Socket_Palm_R
+      palm_right: Socket_RightPalm
+      staff_crystal: Socket_StaffCrystal
     cast: Cast
-    run: Jog
-    stride_length: 1.343
-    run_stride_length: 1.8
+    run: Running
+    stride_length: 1.9
+    run_stride_length: 2.07
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 40
-      max_pitch_degrees: 15
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
     events:
       attack_melee:
-        impact: 0.538
+        impact: 1.055
       attack_ranged:
-        impact: 0.538
+        impact: 0.719
         glow:
-        - palm_left
-        release: palm_left
-      cast:
-        impact: 0.801
-        glow:
-        - palm_left
         - palm_right
-        release: palm_left
-        glow_scale: 0.6
+        release: palm_right
+      cast:
+        impact: 0.719
+        glow:
+        - palm_right
+        release: palm_right
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: Cast
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
+  attachments:
+  - model: worlds/xeen/models/xeen_witch_staff.glb
+    node: Staff
 - descriptor: Xeen Coven B
-  model: worlds/mm7/models/mm7_m170.glb
-  scale: 125.8
-  scale_reference: Xeen Coven A
+  model: worlds/xeen/models/xeen_witch.glb
+  scale: 99.0
+  scale_reference: Xeen Witch A
   yaw_offset: -1.570796327
-  skin: m170_b
+  skin: xcov_b
   animation:
     sockets:
-      palm_left: Socket_Palm_L
-      palm_right: Socket_Palm_R
+      palm_right: Socket_RightPalm
+      staff_crystal: Socket_StaffCrystal
     cast: Cast
-    run: Jog
-    stride_length: 1.343
-    run_stride_length: 1.8
+    run: Running
+    stride_length: 1.9
+    run_stride_length: 2.07
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 40
-      max_pitch_degrees: 15
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
     events:
       attack_melee:
-        impact: 0.538
+        impact: 1.055
       attack_ranged:
-        impact: 0.538
+        impact: 0.719
         glow:
-        - palm_left
-        release: palm_left
-      cast:
-        impact: 0.801
-        glow:
-        - palm_left
         - palm_right
-        release: palm_left
-        glow_scale: 0.6
+        release: palm_right
+      cast:
+        impact: 0.719
+        glow:
+        - palm_right
+        release: palm_right
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: Cast
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
+  attachments:
+  - model: worlds/xeen/models/xeen_witch_staff.glb
+    node: Staff
 - descriptor: Xeen Coven C
-  model: worlds/mm7/models/mm7_m170.glb
-  scale: 125.8
-  scale_reference: Xeen Coven A
+  model: worlds/xeen/models/xeen_witch.glb
+  scale: 99.0
+  scale_reference: Xeen Witch A
   yaw_offset: -1.570796327
-  skin: m170_c
+  skin: xcov_c
   animation:
     sockets:
-      palm_left: Socket_Palm_L
-      palm_right: Socket_Palm_R
+      palm_right: Socket_RightPalm
+      staff_crystal: Socket_StaffCrystal
     cast: Cast
-    run: Jog
-    stride_length: 1.343
-    run_stride_length: 1.8
+    run: Running
+    stride_length: 1.9
+    run_stride_length: 2.07
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 40
-      max_pitch_degrees: 15
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
     events:
       attack_melee:
-        impact: 0.538
+        impact: 1.055
       attack_ranged:
-        impact: 0.538
+        impact: 0.719
         glow:
-        - palm_left
-        release: palm_left
-      cast:
-        impact: 0.801
-        glow:
-        - palm_left
         - palm_right
-        release: palm_left
-        glow_scale: 0.6
+        release: palm_right
+      cast:
+        impact: 0.719
+        glow:
+        - palm_right
+        release: palm_right
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: Cast
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
+  attachments:
+  - model: worlds/xeen/models/xeen_witch_staff.glb
+    node: Staff
 - descriptor: Xeen Sorceress A
   model: worlds/xeen/models/xeen_sorc.glb
   scale: 99.0
@@ -2303,7 +2627,7 @@ actors:
   model: worlds/xeen/models/xeen_sor1.glb
   scale: 106.121
   yaw_offset: -1.570796327
-  animation: &id040
+  animation: &id022
     cast: Cast
     run: Jog
     stride_length: 1.426
@@ -2333,7 +2657,7 @@ actors:
         - palm_left
         - palm_right
         glow_scale: 0.6
-  clips: &id041
+  clips: &id023
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -2343,14 +2667,14 @@ actors:
     dead: Dead
     fidget: Fidget
   skin: xsor_b
-  attachments: &id042
+  attachments: &id024
   - model: worlds/mm6/models/mm6_sor1_staff.glb
     node: B_Staff
 - descriptor: Xeen Wizard C
   model: worlds/xeen/models/xeen_sor1.glb
   scale: 106.121
   yaw_offset: -1.570796327
-  animation: &id043
+  animation: &id025
     cast: Cast
     run: Jog
     stride_length: 1.426
@@ -2380,7 +2704,7 @@ actors:
         - palm_left
         - palm_right
         glow_scale: 0.6
-  clips: &id044
+  clips: &id026
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -2390,41 +2714,41 @@ actors:
     dead: Dead
     fidget: Fidget
   skin: xsor_c
-  attachments: &id045
+  attachments: &id027
   - model: worlds/mm6/models/mm6_sor1_staff.glb
     node: B_Staff
 - descriptor: Xeen Valio
   model: worlds/xeen/models/xeen_sor1.glb
   scale: 106.121
   yaw_offset: -1.570796327
-  animation: *id040
-  clips: *id041
+  animation: *id022
+  clips: *id023
   skin: xsor_b
-  attachments: *id042
+  attachments: *id024
 - descriptor: Xeen Baron Darzog
   model: worlds/xeen/models/xeen_sor1.glb
   scale: 106.121
   yaw_offset: -1.570796327
-  animation: *id043
-  clips: *id044
+  animation: *id025
+  clips: *id026
   skin: xsor_c
-  attachments: *id045
+  attachments: *id027
 - descriptor: Xeen Darzog's Clone
   model: worlds/xeen/models/xeen_sor1.glb
   scale: 106.121
   yaw_offset: -1.570796327
-  animation: *id040
-  clips: *id041
+  animation: *id022
+  clips: *id023
   skin: xsor_b
-  attachments: *id042
+  attachments: *id024
 - descriptor: Xeen Xenoc
   model: worlds/xeen/models/xeen_sor1.glb
   scale: 106.121
   yaw_offset: -1.570796327
-  animation: *id043
-  clips: *id044
+  animation: *id025
+  clips: *id026
   skin: xsor_c
-  attachments: *id045
+  attachments: *id027
 - descriptor: Xeen Floating Mage A
   model: worlds/xeen/models/xeen_m426.glb
   scale: 109.0
@@ -2572,7 +2896,7 @@ actors:
   model: worlds/xeen/models/xeen_cle.glb
   scale: 110.0
   yaw_offset: -1.570796327
-  animation: &id049
+  animation: &id028
     sockets:
       palm_right: Socket_Palm_R
       staff_head: Socket_Staff_Head
@@ -2602,7 +2926,7 @@ actors:
         - palm_right
         release: palm_right
         glow_scale: 0.6
-  clips: &id050
+  clips: &id029
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -2612,7 +2936,7 @@ actors:
     dead: Dead
     fidget: Fidget
   skin: xcle_a
-  attachments: &id051
+  attachments: &id030
   - model: worlds/mm6/models/mm6_cle_staff.glb
     node: Staff
 - descriptor: Xeen Cultist B
@@ -2620,7 +2944,7 @@ actors:
   scale: 110.0
   scale_reference: Xeen Cultist A
   yaw_offset: -1.570796327
-  animation: &id052
+  animation: &id031
     sockets:
       palm_right: Socket_Palm_R
       staff_head: Socket_Staff_Head
@@ -2650,7 +2974,7 @@ actors:
         - palm_right
         release: palm_right
         glow_scale: 0.6
-  clips: &id053
+  clips: &id032
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -2660,7 +2984,7 @@ actors:
     dead: Dead
     fidget: Fidget
   skin: xcle_b
-  attachments: &id054
+  attachments: &id033
   - model: worlds/mm6/models/mm6_cle_staff.glb
     node: Staff
 - descriptor: Xeen Cultist C
@@ -2668,7 +2992,7 @@ actors:
   scale: 110.0
   scale_reference: Xeen Cultist A
   yaw_offset: -1.570796327
-  animation: &id046
+  animation: &id034
     sockets:
       palm_right: Socket_Palm_R
       staff_head: Socket_Staff_Head
@@ -2698,7 +3022,7 @@ actors:
         - palm_right
         release: palm_right
         glow_scale: 0.6
-  clips: &id047
+  clips: &id035
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -2708,44 +3032,87 @@ actors:
     dead: Dead
     fidget: Fidget
   skin: xcle_c
-  attachments: &id048
+  attachments: &id036
   - model: worlds/mm6/models/mm6_cle_staff.glb
     node: Staff
 - descriptor: Xeen Yak Master
-  model: worlds/xeen/models/xeen_cle.glb
-  scale: 110.0
-  scale_reference: Xeen Cultist A
+  model: worlds/xeen/models/xeen_guardian.glb
+  scale: 140.0
   yaw_offset: -1.570796327
-  animation: *id046
-  clips: *id047
-  skin: xcle_c
-  attachments: *id048
+  animation:
+    cast: AttackRanged
+    run: Running
+    stride_length: 0.5
+    gait_rate:
+    - 0.8
+    - 1.5
+    upper_body_root: Cranium
+    look:
+      nodes:
+      - Cranium
+      max_yaw_degrees: 40
+      max_pitch_degrees: 30
+    sockets:
+      gem: Socket_Gem
+      eye_left: Socket_Eye_Left
+      eye_right: Socket_Eye_Right
+    eye_color:
+    - 60
+    - 230
+    - 70
+    events:
+      attack_melee:
+        impact: 0.45
+      attack_ranged:
+        impact: 0.5
+        glow:
+        - eye_left
+        - eye_right
+        - gem
+        release: gem
+      cast:
+        impact: 0.5
+        glow:
+        - eye_left
+        - eye_right
+        - gem
+        release: gem
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: AttackRanged
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  skin: xgdn_yak
 - descriptor: Xeen Heretic A
   model: worlds/xeen/models/xeen_cle.glb
   scale: 110.0
   yaw_offset: -1.570796327
-  animation: *id049
-  clips: *id050
+  animation: *id028
+  clips: *id029
   skin: xcle_d
-  attachments: *id051
+  attachments: *id030
 - descriptor: Xeen Heretic B
   model: worlds/xeen/models/xeen_cle.glb
   scale: 110.0
   scale_reference: Xeen Heretic A
   yaw_offset: -1.570796327
-  animation: *id052
-  clips: *id053
+  animation: *id031
+  clips: *id032
   skin: xcle_e
-  attachments: *id054
+  attachments: *id033
 - descriptor: Xeen Heretic C
   model: worlds/xeen/models/xeen_cle.glb
   scale: 110.0
   scale_reference: Xeen Heretic A
   yaw_offset: -1.570796327
-  animation: *id046
-  clips: *id047
+  animation: *id034
+  clips: *id035
   skin: xcle_f
-  attachments: *id048
+  attachments: *id036
 - descriptor: Xeen Madman A
   model: worlds/mm6/models/mm6_pmn2.glb
   scale: 105.8
@@ -2792,38 +3159,26 @@ actors:
   - model: worlds/mm6/models/mm6_pmn2_staff.glb
     node: Staff
 - descriptor: Xeen Madman B
-  model: worlds/mm6/models/mm6_pmn2.glb
-  scale: 105.8
-  scale_reference: Xeen Madman A
+  model: worlds/xeen/models/xeen_jester.glb
+  scale: 100.0
   yaw_offset: -1.570796327
   animation:
-    cast: Cast
-    run: Jog
-    stride_length: 1.364
-    run_stride_length: 1.87
-    upper_body_root: mixamorig:Spine
+    sockets:
+      palm_right: Socket_RightPalm
+      palm_left: Socket_LeftPalm
+    run: Running
+    stride_length: 3.04
+    run_stride_length: 2.08
+    upper_body_root: B_Spine
     look:
       nodes:
-      - mixamorig:Neck
-      - mixamorig:Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
-    sockets:
-      palm_left: Socket_Palm_Left
-      palm_right: Socket_Palm_Right
-      staff_head: Socket_Staff_Head
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
     events:
       attack_melee:
-        impact: 0.98
-      attack_ranged:
-        impact: 0.98
-        glow:
-        - staff_head
-      cast:
-        impact: 0.979
-        glow:
-        - staff_head
-        glow_scale: 0.6
+        impact: 0.6314
   clips:
     standing: Standing
     walking: Walking
@@ -2832,11 +3187,8 @@ actors:
     hit: Hit
     dying: Death
     dead: Dead
-    fidget: Standing
-  skin: pmn2_b
-  attachments:
-  - model: worlds/mm6/models/mm6_pmn2_staff.glb
-    node: Staff
+    fidget: Fidget
+  skin: xjst_a
 - descriptor: Xeen Madman C
   model: worlds/mm6/models/mm6_pmn2.glb
   scale: 105.8
@@ -2884,7 +3236,7 @@ actors:
   - model: worlds/mm6/models/mm6_pmn2_staff.glb
     node: Staff
 - descriptor: Xeen Skeleton A
-  model: worlds/xeen/models/xeen_ske.glb
+  model: worlds/xeen/models/xeen_ske_a.glb
   scale: 123.6
   yaw_offset: -1.570796327
   animation:
@@ -2917,6 +3269,10 @@ actors:
   attachments:
   - model: worlds/mm6/models/mm6_ske_sword.glb
     node: Sword
+  - model: worlds/xeen/models/xeen_ske_helm.glb
+    node: mixamorig:Head
+  - model: worlds/xeen/models/xeen_ske_shield.glb
+    node: mixamorig:LeftForeArm
 - descriptor: Xeen Skeleton B
   model: worlds/xeen/models/xeen_ske.glb
   scale: 141.2556293812688
@@ -2987,7 +3343,7 @@ actors:
     node: Sword
 - descriptor: Xeen Zombie A
   model: worlds/xeen/models/xeen_m438.glb
-  scale: 125.1
+  scale: 100.0
   yaw_offset: -1.570796327
   skin: xzom_a
   animation:
@@ -3022,7 +3378,7 @@ actors:
     node: Sword
 - descriptor: Xeen Zombie B
   model: worlds/xeen/models/xeen_m438.glb
-  scale: 125.1
+  scale: 100.0
   yaw_offset: -1.570796327
   skin: xzom_b
   animation:
@@ -3057,7 +3413,7 @@ actors:
     node: Sword
 - descriptor: Xeen Zombie C
   model: worlds/xeen/models/xeen_m438.glb
-  scale: 125.1
+  scale: 100.0
   yaw_offset: -1.570796327
   skin: xzom_c
   animation:
@@ -3091,36 +3447,26 @@ actors:
   - model: worlds/mm7/models/mm7_m438_forearm.glb
     node: Sword
 - descriptor: Xeen Spirit A
-  model: worlds/mm6/models/mm6_gst.glb
-  scale: 75.7268261
+  model: worlds/xeen/models/xeen_jester.glb
+  scale: 100.0
   yaw_offset: -1.570796327
-  skin: gst_a
   animation:
-    cast: Attack
-    eye_color:
-    - 165
-    - 248
-    - 99
+    sockets:
+      palm_right: Socket_RightPalm
+      palm_left: Socket_LeftPalm
     run: Running
-    stride_length: 2.05
-    gait_rate:
-    - 0.8
-    - 1.5
+    stride_length: 3.04
+    run_stride_length: 2.08
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 35
+      max_yaw_degrees: 45
       max_pitch_degrees: 25
-    sockets:
-      eye_left: Socket_Eye_Left
-      eye_right: Socket_Eye_Right
-      palm_left: Socket_Palm_Left
-      palm_right: Socket_Palm_Right
     events:
       attack_melee:
-        impact: 0.9
+        impact: 0.6314
   clips:
     standing: Standing
     walking: Walking
@@ -3130,38 +3476,33 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
+  skin: xjst_p
 - descriptor: Xeen Spirit B
-  model: worlds/mm6/models/mm6_gst.glb
-  scale: 75.7268261
-  scale_reference: Xeen Spirit A
+  model: worlds/xeen/models/xeen_m242.glb
+  scale: 70.0
   yaw_offset: -1.570796327
-  skin: gst_b
+  skin: xghs_a
   animation:
-    cast: Attack
-    eye_color:
-    - 13
-    - 70
-    - 186
-    run: Running
-    stride_length: 2.05
     gait_rate:
     - 0.8
     - 1.5
+    sockets: {}
+    cast: Attack
+    run: Walking
+    stride_length: 2.63
+    run_stride_length: 2.63
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 35
+      max_yaw_degrees: 45
       max_pitch_degrees: 25
-    sockets:
-      eye_left: Socket_Eye_Left
-      eye_right: Socket_Eye_Right
-      palm_left: Socket_Palm_Left
-      palm_right: Socket_Palm_Right
     events:
       attack_melee:
-        impact: 0.9
+        impact: 1.164
+      attack_ranged:
+        impact: 1.164
   clips:
     standing: Standing
     walking: Walking
@@ -3172,37 +3513,31 @@ actors:
     dead: Dead
     fidget: Fidget
 - descriptor: Xeen Spirit C
-  model: worlds/mm6/models/mm6_gst.glb
-  scale: 75.7268261
-  scale_reference: Xeen Spirit A
+  model: worlds/xeen/models/xeen_m242.glb
+  scale: 102.7
   yaw_offset: -1.570796327
-  skin: gst_c
+  skin: xghs_b
   animation:
-    cast: Attack
-    eye_color:
-    - 248
-    - 1
-    - 0
-    run: Running
-    stride_length: 2.05
     gait_rate:
     - 0.8
     - 1.5
+    sockets: {}
+    cast: Attack
+    run: Walking
+    stride_length: 2.63
+    run_stride_length: 2.63
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 35
+      max_yaw_degrees: 45
       max_pitch_degrees: 25
-    sockets:
-      eye_left: Socket_Eye_Left
-      eye_right: Socket_Eye_Right
-      palm_left: Socket_Palm_Left
-      palm_right: Socket_Palm_Right
     events:
       attack_melee:
-        impact: 0.9
+        impact: 1.164
+      attack_ranged:
+        impact: 1.164
   clips:
     standing: Standing
     walking: Walking
@@ -3302,7 +3637,7 @@ actors:
   model: worlds/mm6/models/mm6_lch.glb
   scale: 111.6
   yaw_offset: -1.570796327
-  animation: &id055
+  animation: &id037
     cast: Cast
     run: Jog
     stride_length: 1.588
@@ -3331,7 +3666,7 @@ actors:
         - palm_left
         - palm_right
         release: palm_left
-  clips: &id056
+  clips: &id038
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -3342,29 +3677,110 @@ actors:
     fidget: Fidget
   skin: lch_c
 - descriptor: Xeen Sandro
-  model: worlds/mm6/models/mm6_lch.glb
-  scale: 111.6
-  yaw_offset: -1.570796327
-  animation: *id055
-  clips: *id056
-  skin: lch_c
-- descriptor: Xeen Lich D
   model: worlds/xeen/models/xeen_lch.glb
   scale: 111.6
   yaw_offset: -1.570796327
-  animation: *id055
-  clips: *id056
-  skin: xlch_d
+  animation:
+    cast: Cast
+    run: Jog
+    stride_length: 1.588
+    run_stride_length: 2.5016
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 60
+      max_pitch_degrees: 35
+    sockets:
+      palm_left: Socket_Palm_Left
+      palm_right: Socket_Palm_Right
+    events:
+      attack_melee:
+        impact: 0.765
+      attack_ranged:
+        impact: 0.765
+        glow:
+        - palm_right
+        - palm_left
+      cast:
+        impact: 0.723
+        glow:
+        - palm_left
+        - palm_right
+        release: palm_left
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  skin: xlch_sandro
+- descriptor: Xeen Lich D
+  model: worlds/xeen/models/xeen_guardian.glb
+  scale: 125.0
+  yaw_offset: -1.570796327
+  animation:
+    cast: AttackRanged
+    run: Running
+    stride_length: 0.5
+    gait_rate:
+    - 0.8
+    - 1.5
+    upper_body_root: Cranium
+    look:
+      nodes:
+      - Cranium
+      max_yaw_degrees: 40
+      max_pitch_degrees: 30
+    sockets:
+      gem: Socket_Gem
+      eye_left: Socket_Eye_Left
+      eye_right: Socket_Eye_Right
+    eye_color:
+    - 170
+    - 70
+    - 255
+    events:
+      attack_melee:
+        impact: 0.45
+      attack_ranged:
+        impact: 0.5
+        glow:
+        - eye_left
+        - eye_right
+        - gem
+        release: gem
+      cast:
+        impact: 0.5
+        glow:
+        - eye_left
+        - eye_right
+        - gem
+        release: gem
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: AttackRanged
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  skin: xgdn_lich
 - descriptor: Xeen Lich E
   model: worlds/xeen/models/xeen_lch.glb
   scale: 111.6
   yaw_offset: -1.570796327
-  animation: *id055
-  clips: *id056
+  animation: *id037
+  clips: *id038
   skin: xlch_e
 - descriptor: Xeen Vampire A
   model: worlds/xeen/models/xeen_m422.glb
-  scale: 119.3
+  scale: 89.5
   yaw_offset: -1.570796327
   animation:
     sockets:
@@ -3396,7 +3812,7 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: m422_a
+  skin: xvam_gnome
 - descriptor: Xeen Vampire B
   model: worlds/xeen/models/xeen_m422.glb
   scale: 119.3
@@ -3438,7 +3854,7 @@ actors:
   scale: 119.3
   scale_reference: Xeen Vampire A
   yaw_offset: -1.570796327
-  animation: &id057
+  animation:
     sockets:
       palm_left: Socket_Palm_L
       palm_right: Socket_Palm_R
@@ -3459,7 +3875,7 @@ actors:
         impact: 1.047
       attack_ranged:
         impact: 1.047
-  clips: &id058
+  clips:
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -3470,26 +3886,82 @@ actors:
     fidget: Fidget
   skin: m422_c
 - descriptor: Xeen Count Draco
-  model: worlds/mm7/models/mm7_m422.glb
+  model: worlds/xeen/models/xeen_m422.glb
   scale: 119.3
   scale_reference: Xeen Vampire A
   yaw_offset: -1.570796327
-  animation: *id057
-  clips: *id058
-  skin: m422_c
+  animation:
+    sockets:
+      palm_left: Socket_Palm_L
+      palm_right: Socket_Palm_R
+    run: Jog
+    stride_length: 1.481
+    run_stride_length: 2.6121
+    sprint: Sprint
+    sprint_stride_length: 3.2033
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 35
+      max_pitch_degrees: 12
+    events:
+      attack_melee:
+        impact: 1.047
+      attack_ranged:
+        impact: 1.047
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  skin: xvam_draco
 - descriptor: Xeen Count Blackfang
-  model: worlds/mm7/models/mm7_m422.glb
+  model: worlds/xeen/models/xeen_m422.glb
   scale: 119.3
   scale_reference: Xeen Vampire A
   yaw_offset: -1.570796327
-  animation: *id057
-  clips: *id058
-  skin: m422_c
+  animation:
+    sockets:
+      palm_left: Socket_Palm_L
+      palm_right: Socket_Palm_R
+    run: Jog
+    stride_length: 1.481
+    run_stride_length: 2.6121
+    sprint: Sprint
+    sprint_stride_length: 3.2033
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 35
+      max_pitch_degrees: 12
+    events:
+      attack_melee:
+        impact: 1.047
+      attack_ranged:
+        impact: 1.047
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  skin: xvam_blackfang
 - descriptor: Xeen Bat A
   model: worlds/xeen/models/xeen_bat.glb
   scale: 155.0
   yaw_offset: -1.570796327
-  animation: &id059
+  animation:
     cast: Attack
     run: Fly
     stride_length: 0.53
@@ -3501,7 +3973,7 @@ actors:
     events:
       attack_melee:
         impact: 0.393
-  clips: &id060
+  clips:
     standing: Fly
     walking: Fly
     attack_melee: Attack
@@ -3516,7 +3988,7 @@ actors:
   scale: 155.0
   scale_reference: Xeen Bat A
   yaw_offset: -1.570796327
-  animation: &id061
+  animation: &id039
     cast: Attack
     run: Fly
     stride_length: 0.53
@@ -3528,7 +4000,7 @@ actors:
     events:
       attack_melee:
         impact: 0.393
-  clips: &id062
+  clips: &id040
     standing: Fly
     walking: Fly
     attack_melee: Attack
@@ -3543,7 +4015,7 @@ actors:
   scale: 155.0
   scale_reference: Xeen Bat A
   yaw_offset: -1.570796327
-  animation: &id063
+  animation:
     cast: Attack
     run: Fly
     stride_length: 0.53
@@ -3555,7 +4027,7 @@ actors:
     events:
       attack_melee:
         impact: 0.393
-  clips: &id064
+  clips:
     standing: Fly
     walking: Fly
     attack_melee: Attack
@@ -3566,33 +4038,99 @@ actors:
     fidget: Fly
   skin: xbat_c
 - descriptor: Xeen Night Bat A
-  model: worlds/xeen/models/xeen_bat.glb
-  scale: 155.0
+  model: worlds/xeen/models/xeen_hrp.glb
+  scale: 95.0
   yaw_offset: -1.570796327
-  animation: *id059
-  clips: *id060
-  skin: xbat_d
+  skin: xhrp_bq
+  animation:
+    cast: Cast
+    run: Running
+    stride_length: 2.2
+    gait_rate:
+    - 0.8
+    - 1.5
+    upper_body_root: Root
+    look:
+      nodes:
+      - Neck
+      - Head
+      max_yaw_degrees: 30
+      max_pitch_degrees: 20
+    sockets:
+      palm_left: Socket_Palm_Left
+      palm_right: Socket_Palm_Right
+    events:
+      attack_melee:
+        impact: 1.181
+      attack_ranged:
+        impact: 1.181
+        glow:
+        - palm_right
+      cast:
+        impact: 1.09
+        glow:
+        - palm_left
+        - palm_right
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
 - descriptor: Xeen Night Bat B
   model: worlds/xeen/models/xeen_bat.glb
   scale: 155.0
   scale_reference: Xeen Night Bat A
   yaw_offset: -1.570796327
-  animation: *id061
-  clips: *id062
+  animation: *id039
+  clips: *id040
   skin: xbat_e
 - descriptor: Xeen Night Bat C
-  model: worlds/xeen/models/xeen_bat.glb
-  scale: 155.0
-  scale_reference: Xeen Night Bat A
+  model: worlds/xeen/models/xeen_beholderbat.glb
+  scale: 100.0
   yaw_offset: -1.570796327
-  animation: *id063
-  clips: *id064
-  skin: xbat_f
+  skin: xbb_a
+  animation:
+    cast: AttackRanged
+    run: Running
+    stride_length: 0.6
+    gait_rate:
+    - 0.8
+    - 1.5
+    upper_body_root: Body
+    look:
+      nodes:
+      - Eye
+      max_yaw_degrees: 35
+      max_pitch_degrees: 25
+    sockets:
+      pupil: Socket_Pupil
+      top_eye: Socket_TopEye
+    events:
+      attack_melee:
+        impact: 0.45
+      attack_ranged:
+        impact: 0.62
+        glow:
+        - pupil
+        release: pupil
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: AttackRanged
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
 - descriptor: Xeen Spider A
   model: worlds/xeen/models/xeen_spi1.glb
   scale: 130.0
   yaw_offset: -1.570796327
-  animation: &id065
+  animation: &id041
     cast: Attack
     run: Run2
     stride_length: 0.4845
@@ -3621,7 +4159,7 @@ actors:
         - fang_r
         - fang_l
         glow_scale: 0.3
-  clips: &id066
+  clips: &id042
     standing: Standing
     walking: Walk2
     attack_melee: Attack
@@ -3636,7 +4174,7 @@ actors:
   scale: 130.0
   scale_reference: Xeen Spider A
   yaw_offset: -1.570796327
-  animation: &id067
+  animation: &id043
     cast: Attack
     run: Run2
     stride_length: 0.4845
@@ -3666,7 +4204,7 @@ actors:
         - fang_r
         - fang_l
         glow_scale: 0.3
-  clips: &id068
+  clips: &id044
     standing: Standing
     walking: Walk2
     attack_melee: Attack
@@ -3681,7 +4219,7 @@ actors:
   scale: 130.0
   scale_reference: Xeen Spider A
   yaw_offset: -1.570796327
-  animation: &id069
+  animation: &id045
     cast: Attack
     run: Run2
     stride_length: 0.4845
@@ -3711,7 +4249,7 @@ actors:
         - fang_r
         - fang_l
         glow_scale: 0.3
-  clips: &id070
+  clips: &id046
     standing: Standing
     walking: Walk2
     attack_melee: Attack
@@ -3725,24 +4263,24 @@ actors:
   model: worlds/xeen/models/xeen_spi1.glb
   scale: 130.0
   yaw_offset: -1.570796327
-  animation: *id065
-  clips: *id066
+  animation: *id041
+  clips: *id042
   skin: xspi_d
 - descriptor: Xeen Arachnoid B
   model: worlds/xeen/models/xeen_spi1.glb
   scale: 130.0
   scale_reference: Xeen Arachnoid A
   yaw_offset: -1.570796327
-  animation: *id067
-  clips: *id068
+  animation: *id043
+  clips: *id044
   skin: xspi_e
 - descriptor: Xeen Arachnoid C
   model: worlds/xeen/models/xeen_spi1.glb
   scale: 130.0
   scale_reference: Xeen Arachnoid A
   yaw_offset: -1.570796327
-  animation: *id069
-  clips: *id070
+  animation: *id045
+  clips: *id046
   skin: xspi_f
 - descriptor: Xeen Swarm A
   model: worlds/xeen/models/xeen_doombug.glb
@@ -3827,113 +4365,101 @@ actors:
     fidget: Fidget
   skin: swarm_c
 - descriptor: Xeen Hornet A
-  model: worlds/xeen/models/xeen_m556.glb
-  scale: 166.62606071859676
+  model: worlds/xeen/models/xeen_hornet.glb
+  scale: 162.0
   yaw_offset: -1.570796327
-  skin: xwsp_a
+  skin: hornet_a
   animation:
-    run: FlyFast
-    stride_length: 1.1252741569438875
+    cast: Attack
+    run: Running
+    stride_length: 0.5
     gait_rate:
     - 0.8
     - 1.5
-    run_stride_length: 1.1252741569438875
-    upper_body_root: Thorax
+    run_stride_length: 0.8
+    upper_body_root: Body
     look:
       nodes:
-      - Neck
       - Head
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+      max_yaw_degrees: 30
+      max_pitch_degrees: 20
+    sockets: {}
     events:
       attack_melee:
-        impact: 0.875
+        impact: 0.45
   clips:
-    standing: Fly
-    walking: Fly
+    standing: Standing
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
-  attachments:
-  - model: worlds/xeen/models/xeen_m556_sword.glb
-    node: Sword
-  - model: worlds/xeen/models/xeen_m556_shield.glb
-    node: Shield
 - descriptor: Xeen Hornet B
-  model: worlds/xeen/models/xeen_m556.glb
-  scale: 166.62606071859676
+  model: worlds/xeen/models/xeen_hornet.glb
+  scale: 162.0
   yaw_offset: -1.570796327
-  skin: wasp_b
+  skin: hornet_b
   animation:
-    run: FlyFast
-    stride_length: 1.1252741569438875
+    cast: Attack
+    run: Running
+    stride_length: 0.5
     gait_rate:
     - 0.8
     - 1.5
-    run_stride_length: 1.1252741569438875
-    upper_body_root: Thorax
+    run_stride_length: 0.8
+    upper_body_root: Body
     look:
       nodes:
-      - Neck
       - Head
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+      max_yaw_degrees: 30
+      max_pitch_degrees: 20
+    sockets: {}
     events:
       attack_melee:
-        impact: 0.875
+        impact: 0.45
   clips:
-    standing: Fly
-    walking: Fly
+    standing: Standing
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
-  attachments:
-  - model: worlds/xeen/models/xeen_m556_sword.glb
-    node: Sword
-  - model: worlds/xeen/models/xeen_m556_shield.glb
-    node: Shield
 - descriptor: Xeen Hornet C
-  model: worlds/xeen/models/xeen_m556.glb
-  scale: 166.62606071859676
+  model: worlds/xeen/models/xeen_hornet.glb
+  scale: 211.0
   yaw_offset: -1.570796327
-  skin: wasp_c
+  skin: hornet_c
   animation:
-    run: FlyFast
-    stride_length: 1.1252741569438875
+    cast: Attack
+    run: Running
+    stride_length: 0.5
     gait_rate:
     - 0.8
     - 1.5
-    run_stride_length: 1.1252741569438875
-    upper_body_root: Thorax
+    run_stride_length: 0.8
+    upper_body_root: Body
     look:
       nodes:
-      - Neck
       - Head
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+      max_yaw_degrees: 30
+      max_pitch_degrees: 20
+    sockets: {}
     events:
       attack_melee:
-        impact: 0.875
+        impact: 0.45
   clips:
-    standing: Fly
-    walking: Fly
+    standing: Standing
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
-  attachments:
-  - model: worlds/xeen/models/xeen_m556_sword.glb
-    node: Sword
-  - model: worlds/xeen/models/xeen_m556_shield.glb
-    node: Shield
 - descriptor: Xeen Crawler A
   model: worlds/xeen/models/xeen_scorpion.glb
   scale: 143.0
@@ -4158,7 +4684,7 @@ actors:
   scale: 206.5
   scale_reference: Xeen Ooze A
   yaw_offset: -1.570796327
-  animation: &id071
+  animation: &id047
     cast: Cast
     run: Running
     gait_rate:
@@ -4182,7 +4708,7 @@ actors:
         - pod6
         release: pod6
         glow_scale: 0.8
-  clips: &id072
+  clips: &id048
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -4236,8 +4762,8 @@ actors:
   scale: 206.5
   scale_reference: Xeen Ooze A
   yaw_offset: -1.570796327
-  animation: *id071
-  clips: *id072
+  animation: *id047
+  clips: *id048
   skin: xooz_b
 - descriptor: Xeen Rat A
   model: worlds/xeen/models/xeen_rat.glb
@@ -4371,10 +4897,68 @@ actors:
   - model: worlds/mm8/models/mm8_ratman_sword.glb
     node: Sword
 - descriptor: Xeen Sewer Stalker B
+  model: worlds/xeen/models/xeen_toad.glb
+  scale: 105.0
+  yaw_offset: -1.570796327
+  animation:
+    cast: Attack
+    run: Running
+    stride_length: 1.3
+    run_stride_length: 2.4
+    upper_body_root: Chest
+    look:
+      nodes:
+      - Head
+      max_yaw_degrees: 30
+      max_pitch_degrees: 20
+    sockets: {}
+    events:
+      attack_melee:
+        impact: 0.42
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  skin: xstk_b
+- descriptor: Xeen Sewer Stalker C
+  model: worlds/xeen/models/xeen_toad.glb
+  scale: 120.0
+  yaw_offset: -1.570796327
+  animation:
+    cast: Attack
+    run: Running
+    stride_length: 1.3
+    run_stride_length: 2.4
+    upper_body_root: Chest
+    look:
+      nodes:
+      - Head
+      max_yaw_degrees: 30
+      max_pitch_degrees: 20
+    sockets: {}
+    events:
+      attack_melee:
+        impact: 0.42
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  skin: xstk_c
+- descriptor: Xeen Rooka the Rat Queen
   model: worlds/xeen/models/xeen_ratman.glb
   scale: 103.0679
   yaw_offset: -1.570796327
-  skin: xrtm_b
+  skin: xrtm_c
   animation:
     run: Running
     stride_length: 1.867
@@ -4403,47 +4987,6 @@ actors:
   attachments:
   - model: worlds/mm8/models/mm8_ratman_sword.glb
     node: Sword
-- descriptor: Xeen Sewer Stalker C
-  model: worlds/xeen/models/xeen_ratman.glb
-  scale: 103.0679
-  yaw_offset: -1.570796327
-  skin: xrtm_c
-  animation: &id073
-    run: Running
-    stride_length: 1.867
-    run_stride_length: 3.438
-    sprint: Sprint
-    sprint_stride_length: 4.3509
-    upper_body_root: B_Spine
-    look:
-      nodes:
-      - B_Neck
-      - B_Head
-      max_yaw_degrees: 45
-      max_pitch_degrees: 30
-    events:
-      attack_melee:
-        impact: 1.231
-  clips: &id074
-    standing: Standing
-    walking: Walking
-    attack_melee: Attack
-    attack_ranged: Attack
-    hit: Hit
-    dying: Death
-    dead: Dead
-    fidget: Fidget
-  attachments: &id075
-  - model: worlds/mm8/models/mm8_ratman_sword.glb
-    node: Sword
-- descriptor: Xeen Rooka the Rat Queen
-  model: worlds/xeen/models/xeen_ratman.glb
-  scale: 103.0679
-  yaw_offset: -1.570796327
-  skin: xrtm_c
-  animation: *id073
-  clips: *id074
-  attachments: *id075
 - descriptor: Xeen Wolf A
   model: worlds/mm8/models/mm8_wolf.glb
   scale: 237.39035344936403
@@ -5122,7 +5665,7 @@ actors:
   model: worlds/xeen/models/xeen_cob.glb
   scale: 130.0
   yaw_offset: -1.570796327
-  animation: &id076
+  animation: &id049
     cast: Attack
     run: Walk
     gait_rate:
@@ -5142,7 +5685,7 @@ actors:
     events:
       attack_melee:
         impact: 0.383
-  clips: &id077
+  clips: &id050
     standing: Standing
     walking: Walk
     attack_melee: Attack
@@ -5157,7 +5700,7 @@ actors:
   scale: 130.0
   scale_reference: Xeen Snake A
   yaw_offset: -1.570796327
-  animation: &id078
+  animation: &id051
     cast: Attack
     run: Walk
     gait_rate:
@@ -5177,7 +5720,7 @@ actors:
     events:
       attack_melee:
         impact: 0.383
-  clips: &id079
+  clips: &id052
     standing: Standing
     walking: Walk
     attack_melee: Attack
@@ -5192,7 +5735,7 @@ actors:
   scale: 130.0
   scale_reference: Xeen Snake A
   yaw_offset: -1.570796327
-  animation: &id080
+  animation: &id053
     cast: Attack
     run: Walk
     gait_rate:
@@ -5212,7 +5755,7 @@ actors:
     events:
       attack_melee:
         impact: 0.383
-  clips: &id081
+  clips: &id054
     standing: Standing
     walking: Walk
     attack_melee: Attack
@@ -5226,30 +5769,30 @@ actors:
   model: worlds/xeen/models/xeen_cob.glb
   scale: 130.0
   yaw_offset: -1.570796327
-  animation: *id076
-  clips: *id077
+  animation: *id049
+  clips: *id050
   skin: xcob_d
 - descriptor: Xeen Cobra B
   model: worlds/xeen/models/xeen_cob.glb
   scale: 130.0
   scale_reference: Xeen Cobra A
   yaw_offset: -1.570796327
-  animation: *id078
-  clips: *id079
+  animation: *id051
+  clips: *id052
   skin: xcob_e
 - descriptor: Xeen Cobra C
   model: worlds/xeen/models/xeen_cob.glb
   scale: 130.0
   scale_reference: Xeen Cobra A
   yaw_offset: -1.570796327
-  animation: *id080
-  clips: *id081
+  animation: *id053
+  clips: *id054
   skin: xcob_f
 - descriptor: Xeen Snake Man A
-  model: worlds/mm8/models/mm8_m524.glb
+  model: worlds/xeen/models/xeen_m524.glb
   scale: 67.063780431
   yaw_offset: -1.570796327
-  skin: serpentman_a
+  skin: xsnk_a
   animation:
     cast: Attack
     run: Running
@@ -5279,10 +5822,10 @@ actors:
     dead: Dead
     fidget: Fidget
 - descriptor: Xeen Snake Man B
-  model: worlds/mm8/models/mm8_m524.glb
+  model: worlds/xeen/models/xeen_m524.glb
   scale: 82.540335077
   yaw_offset: -1.570796327
-  skin: serpentman_b
+  skin: xsnk_b
   animation:
     cast: Attack
     run: Running
@@ -5312,10 +5855,10 @@ actors:
     dead: Dead
     fidget: Fidget
 - descriptor: Xeen Snake Man C
-  model: worlds/mm8/models/mm8_m524.glb
+  model: worlds/xeen/models/xeen_m524.glb
   scale: 98.016889723
   yaw_offset: -1.570796327
-  skin: serpentman_c
+  skin: xsnk_c
   animation:
     cast: Attack
     run: Running
@@ -5345,112 +5888,133 @@ actors:
     dead: Dead
     fidget: Fidget
 - descriptor: Xeen Iguanasaurus A
-  model: worlds/mm8/models/mm8_m516.glb
-  scale: 79.28885213389538
-  yaw_offset: -1.5707963267948966
-  skin: m516_a
+  model: worlds/xeen/models/xeen_basilisk.glb
+  scale: 125.0
+  yaw_offset: -1.570796327
   animation:
-    cast: Attack
-    run: Run2
-    stride_length: 1.988
-    run_stride_length: 3.414
-    sprint: Sprint
-    sprint_stride_length: 4.8285
-    upper_body_root: Hips
+    cast: AttackRanged
+    run: Running
+    stride_length: 0.47
+    run_stride_length: 0.65
+    gait_rate:
+    - 0.8
+    - 2.0
+    upper_body_root: XbackD
+    sockets:
+      mouth: Socket_Mouth
     events:
       attack_melee:
-        impact: 1.0
+        impact: 0.666
       attack_ranged:
-        impact: 1.0
-    look:
-      nodes:
-      - Neck1
-      - Neck2
-      - Head
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+        impact: 0.694
+        release: mouth
+      cast:
+        impact: 0.694
+        release: mouth
   clips:
     standing: Standing
-    walking: Walk2
-    attack_melee: Attack
-    attack_ranged: Attack
+    walking: Walking
+    attack_melee: AttackMelee
+    attack_ranged: AttackRanged
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
+  skin: xbas_a
+  script_clips:
+    aware: Aware
+    fidget2: Fidget2
+    search: Search
+    taunt: Taunt
+    hit2: Hit2
+    death2: Death2
 - descriptor: Xeen Iguanasaurus B
-  model: worlds/mm8/models/mm8_m516.glb
-  scale: 79.28885213389538
-  yaw_offset: -1.5707963267948966
-  skin: m516_b
+  model: worlds/xeen/models/xeen_basilisk.glb
+  scale: 125.0
+  yaw_offset: -1.570796327
   animation:
-    cast: Attack
-    run: Run2
-    stride_length: 1.988
-    run_stride_length: 3.414
-    sprint: Sprint
-    sprint_stride_length: 4.8285
-    upper_body_root: Hips
+    cast: AttackRanged
+    run: Running
+    stride_length: 0.47
+    run_stride_length: 0.65
+    gait_rate:
+    - 0.8
+    - 2.0
+    upper_body_root: XbackD
+    sockets:
+      mouth: Socket_Mouth
     events:
       attack_melee:
-        impact: 1.0
+        impact: 0.666
       attack_ranged:
-        impact: 1.0
-    look:
-      nodes:
-      - Neck1
-      - Neck2
-      - Head
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+        impact: 0.694
+        release: mouth
+      cast:
+        impact: 0.694
+        release: mouth
   clips:
     standing: Standing
-    walking: Walk2
-    attack_melee: Attack
-    attack_ranged: Attack
+    walking: Walking
+    attack_melee: AttackMelee
+    attack_ranged: AttackRanged
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
+  skin: xbas_b
+  script_clips:
+    aware: Aware
+    fidget2: Fidget2
+    search: Search
+    taunt: Taunt
+    hit2: Hit2
+    death2: Death2
 - descriptor: Xeen Iguanasaurus C
-  model: worlds/mm8/models/mm8_m516.glb
-  scale: 79.28885213389538
-  yaw_offset: -1.5707963267948966
-  skin: m516_c
+  model: worlds/xeen/models/xeen_basilisk.glb
+  scale: 125.0
+  yaw_offset: -1.570796327
   animation:
-    cast: Attack
-    run: Run2
-    stride_length: 1.988
-    run_stride_length: 3.414
-    sprint: Sprint
-    sprint_stride_length: 4.8285
-    upper_body_root: Hips
+    cast: AttackRanged
+    run: Running
+    stride_length: 0.47
+    run_stride_length: 0.65
+    gait_rate:
+    - 0.8
+    - 2.0
+    upper_body_root: XbackD
+    sockets:
+      mouth: Socket_Mouth
     events:
       attack_melee:
-        impact: 1.0
+        impact: 0.666
       attack_ranged:
-        impact: 1.0
-    look:
-      nodes:
-      - Neck1
-      - Neck2
-      - Head
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+        impact: 0.694
+        release: mouth
+      cast:
+        impact: 0.694
+        release: mouth
   clips:
     standing: Standing
-    walking: Walk2
-    attack_melee: Attack
-    attack_ranged: Attack
+    walking: Walking
+    attack_melee: AttackMelee
+    attack_ranged: AttackRanged
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
+  skin: xbas_c
+  script_clips:
+    aware: Aware
+    fidget2: Fidget2
+    search: Search
+    taunt: Taunt
+    hit2: Hit2
+    death2: Death2
 - descriptor: Xeen Harpy A
-  model: worlds/mm6/models/mm6_hrp.glb
+  model: worlds/xeen/models/xeen_hrp.glb
   scale: 100.0
   yaw_offset: -1.570796327
-  skin: hrp_a
+  skin: xhrp_a
   animation:
     cast: Cast
     run: Running
@@ -5490,11 +6054,11 @@ actors:
     dead: Dead
     fidget: Fidget
 - descriptor: Xeen Harpy B
-  model: worlds/mm6/models/mm6_hrp.glb
+  model: worlds/xeen/models/xeen_hrp.glb
   scale: 100.0
   scale_reference: Xeen Harpy A
   yaw_offset: -1.570796327
-  skin: hrp_b
+  skin: xhrp_b
   animation:
     cast: Cast
     run: Running
@@ -5534,11 +6098,11 @@ actors:
     dead: Dead
     fidget: Fidget
 - descriptor: Xeen Harpy C
-  model: worlds/mm6/models/mm6_hrp.glb
+  model: worlds/xeen/models/xeen_hrp.glb
   scale: 100.0
   scale_reference: Xeen Harpy A
   yaw_offset: -1.570796327
-  skin: hrp_c
+  skin: xhrp_c
   animation:
     cast: Cast
     run: Running
@@ -5863,10 +6427,10 @@ actors:
     dead: Dead
     fidget: Attack
 - descriptor: Xeen Roc A
-  model: worlds/mm7/models/mm7_m390.glb
+  model: worlds/xeen/models/xeen_m390.glb
   scale: 569.0313796892026
   yaw_offset: -1.570796327
-  skin: m390_a
+  skin: xroc_a
   animation:
     gait_rate:
     - 0.8
@@ -5893,10 +6457,10 @@ actors:
     dead: Dead
     fidget: Fly
 - descriptor: Xeen Roc B
-  model: worlds/mm7/models/mm7_m390.glb
+  model: worlds/xeen/models/xeen_m390.glb
   scale: 569.0313796892026
   yaw_offset: -1.570796327
-  skin: m390_b
+  skin: xroc_b
   animation:
     gait_rate:
     - 0.8
@@ -5924,26 +6488,25 @@ actors:
     fidget: Fly
   scale_reference: Xeen Roc A
 - descriptor: Xeen Roc C
-  model: worlds/mm7/models/mm7_m390.glb
-  scale: 569.0313796892026
+  model: worlds/xeen/models/xeen_m258.glb
+  scale: 80.0
   yaw_offset: -1.570796327
-  skin: m390_c
+  skin: xgrf_a
   animation:
     gait_rate:
     - 0.8
     - 1.5
+    sockets: {}
     cast: Attack
     run: Fly
-    stride_length: 1.0
-    run_stride_length: 1.0
-    upper_body_root: Chest
-    sockets:
-      head: HeadSocket
+    stride_length: 3.6
+    run_stride_length: 3.6
+    upper_body_root: Spine2
     events:
       attack_melee:
-        impact: 0.875
+        impact: 0.768
       attack_ranged:
-        impact: 0.875
+        impact: 0.768
   clips:
     standing: Fly
     walking: Fly
@@ -5953,7 +6516,6 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fly
-  scale_reference: Xeen Roc A
 - descriptor: Xeen Eye A
   model: worlds/mm6/models/mm6_bh.glb
   death_effect: disintegration
@@ -6051,60 +6613,83 @@ actors:
     fidget: Fidget
   skin: bh_b
 - descriptor: Xeen Eye C
-  model: worlds/mm6/models/mm6_bh.glb
-  death_effect: disintegration
-  scale: 121.0
-  scale_reference: Xeen Eye A
+  model: worlds/xeen/models/xeen_hyd.glb
+  scale: 149.6
   yaw_offset: -1.570796327
   animation:
-    cast: Cast
-    run: Running
-    stride_length: 0.5
+    cast: Attack
+    run: Walk
     gait_rate:
     - 0.8
     - 1.5
-    upper_body_root: Head
-    look:
-      nodes:
-      - Head
-      max_yaw_degrees: 45
-      max_pitch_degrees: 30
+    stride_length: 0.5
+    run_stride_length: 0.5
+    upper_body_root: Body_Root
     sockets:
-      head:
-        node: Head
+      head1:
+        node: Head1
         offset:
-        - -0.0081
-        - 0.2761
-        - -0.1613
+        - -0.0508
+        - 0.0663
+        - -0.0012
+      head2:
+        node: Head2
+        offset:
+        - -0.0568
+        - 0.1003
+        - 0.0041
+      head3:
+        node: Head3
+        offset:
+        - -0.0537
+        - 0.0794
+        - 0.0119
+      head4:
+        node: Head4
+        offset:
+        - -0.0617
+        - 0.0977
+        - -0.0029
+      head5:
+        node: Head5
+        offset:
+        - -0.052
+        - 0.0912
+        - -0.0069
     events:
+      attack_melee:
+        impact: 0.459
       attack_ranged:
-        impact: 0.421
+        impact: 0.459
         glow:
-        - head
-        release: head
+        - head3
+        release: head3
         glow_scale: 1.2
       cast:
-        impact: 0.411
+        impact: 0.459
         glow:
-        - head
-        release: head
+        - head1
+        - head2
+        - head3
+        - head4
+        release: head3
         glow_scale: 1.2
   clips:
     standing: Standing
-    walking: Walking
+    walking: Walk
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: bh_c
+  skin: xhyd_gamma
 - descriptor: Xeen Golem A
   model: worlds/xeen/models/xeen_m254.glb
   scale: 152.29
   yaw_offset: -1.570796327
   skin: xgol_a
-  animation: &id084
+  animation: &id057
     sockets: {}
     cast: Attack
     run: Walking
@@ -6124,7 +6709,7 @@ actors:
         impact: 0.968
       attack_ranged:
         impact: 0.968
-  clips: &id085
+  clips: &id058
     standing: Standing
     walking: Walk2
     attack_melee: Attack
@@ -6138,7 +6723,7 @@ actors:
   scale: 152.29
   yaw_offset: -1.570796327
   skin: xgol_b
-  animation: &id086
+  animation:
     sockets: {}
     cast: Attack
     run: Walking
@@ -6158,7 +6743,7 @@ actors:
         impact: 0.968
       attack_ranged:
         impact: 0.968
-  clips: &id087
+  clips:
     standing: Standing
     walking: Walk2
     attack_melee: Attack
@@ -6172,7 +6757,7 @@ actors:
   scale: 152.29
   yaw_offset: -1.570796327
   skin: xgol_c
-  animation: &id082
+  animation: &id055
     sockets: {}
     cast: Attack
     run: Walking
@@ -6192,7 +6777,7 @@ actors:
         impact: 0.968
       attack_ranged:
         impact: 0.968
-  clips: &id083
+  clips: &id056
     standing: Standing
     walking: Walk2
     attack_melee: Attack
@@ -6206,50 +6791,152 @@ actors:
   scale: 152.29
   yaw_offset: -1.570796327
   skin: xgol_d
-  animation: *id082
-  clips: *id083
+  animation: *id055
+  clips: *id056
 - descriptor: Xeen Onyx Golem
   model: worlds/xeen/models/xeen_m254.glb
   scale: 152.29
   yaw_offset: -1.570796327
   skin: xgol_e
-  animation: *id082
-  clips: *id083
+  animation: *id055
+  clips: *id056
 - descriptor: Xeen Elemental Golem A
   model: worlds/xeen/models/xeen_m254.glb
   scale: 152.29
   yaw_offset: -1.570796327
   skin: xgol_f
-  animation: *id084
-  clips: *id085
+  animation: *id057
+  clips: *id058
 - descriptor: Xeen Elemental Golem B
-  model: worlds/xeen/models/xeen_m254.glb
-  scale: 152.29
+  model: worlds/xeen/models/xeen_m504.glb
+  scale: 120.0
   yaw_offset: -1.570796327
-  skin: xgol_g
-  animation: *id086
-  clips: *id087
+  skin: xm504_water
+  animation:
+    cast: Attack
+    run: Run
+    stride_length: 2.205
+    run_stride_length: 3.1334
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 35
+      max_pitch_degrees: 20
+    sockets:
+      fist_l: Socket_FistL
+      fist_r: Socket_FistR
+    events:
+      attack_melee:
+        impact: 0.825
+      attack_ranged:
+        impact: 0.825
+        release: fist_r
+      cast:
+        impact: 0.825
+        glow:
+        - fist_l
+        - fist_r
+        release: fist_r
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
 - descriptor: Xeen Elemental Golem C
-  model: worlds/xeen/models/xeen_m254.glb
-  scale: 152.29
+  model: worlds/xeen/models/xeen_m504.glb
+  scale: 130.0
   yaw_offset: -1.570796327
-  skin: xgol_h
-  animation: *id082
-  clips: *id083
+  skin: xm504_cloud
+  animation:
+    cast: Attack
+    run: Run
+    stride_length: 2.205
+    run_stride_length: 3.1334
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 35
+      max_pitch_degrees: 20
+    sockets:
+      fist_l: Socket_FistL
+      fist_r: Socket_FistR
+    events:
+      attack_melee:
+        impact: 0.825
+      attack_ranged:
+        impact: 0.825
+        release: fist_r
+      cast:
+        impact: 0.825
+        glow:
+        - fist_l
+        - fist_r
+        release: fist_r
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
 - descriptor: Xeen Elemental Golem D
   model: worlds/xeen/models/xeen_m254.glb
   scale: 152.29
   yaw_offset: -1.570796327
   skin: xgol_i
-  animation: *id082
-  clips: *id083
+  animation: *id055
+  clips: *id056
 - descriptor: Xeen Elemental Golem E
-  model: worlds/xeen/models/xeen_m254.glb
-  scale: 152.29
+  model: worlds/xeen/models/xeen_m504.glb
+  scale: 135.0
   yaw_offset: -1.570796327
-  skin: xgol_j
-  animation: *id082
-  clips: *id083
+  skin: xm504_sky
+  animation:
+    cast: Attack
+    run: Run
+    stride_length: 2.205
+    run_stride_length: 3.1334
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 35
+      max_pitch_degrees: 20
+    sockets:
+      fist_l: Socket_FistL
+      fist_r: Socket_FistR
+    events:
+      attack_melee:
+        impact: 0.825
+      attack_ranged:
+        impact: 0.825
+        release: fist_r
+      cast:
+        impact: 0.825
+        glow:
+        - fist_l
+        - fist_r
+        release: fist_r
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
 - descriptor: Xeen Construct A
   model: worlds/xeen/models/xeen_feet.glb
   scale: 267.0
@@ -6428,47 +7115,40 @@ actors:
     fidget: Fidget
   skin: rob1_a
 - descriptor: Xeen Robot B
-  model: worlds/mm6/models/mm6_rob1.glb
+  model: worlds/xeen/models/xeen_annihilator.glb
   death_effect: explosion
-  scale: 111.0
-  scale_reference: Xeen Robot A
+  scale: 125.0
   yaw_offset: -1.570796327
   animation:
     cast: Attack
-    run: Walking
-    stride_length: 0.9
-    gait_rate:
-    - 0.8
-    - 1.5
-    upper_body_root: Body
+    run: Running
+    stride_length: 0.7
+    run_stride_length: 1.0
+    upper_body_root: Torso
     sockets:
-      eye_left: Socket_Eye
-      sensor:
-        node: Sensor
-        offset:
-        - 0.0067
-        - 0.2002
-        - 0.1714
-    eye_color:
-    - 244
-    - 48
-    - 240
+      muzzle_left: Socket_Muzzle_L
+      muzzle_right: Socket_Muzzle_R
+      core: Socket_Core
     events:
+      attack_melee:
+        impact: 0.433
       attack_ranged:
-        impact: 0.46
+        impact: 0.5
         glow:
-        - sensor
-        glow_scale: 0.5
+        - muzzle_left
+        - muzzle_right
+        release: muzzle_right
+        glow_scale: 0.6
   clips:
     standing: Standing
     walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: AttackRanged
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: rob1_b
+  skin: annihilator_a
 - descriptor: Xeen Robot C
   model: worlds/mm6/models/mm6_rob1.glb
   death_effect: explosion
@@ -6576,7 +7256,7 @@ actors:
   scale_reference: Xeen Elemental A
   yaw_offset: -1.570796327
   skin: fie1_c
-  animation: &id088
+  animation: &id059
     cast: Attack
     run: Walking
     stride_length: 1.0
@@ -6591,7 +7271,7 @@ actors:
         impact: 0.303
       attack_ranged:
         impact: 0.303
-  clips: &id089
+  clips: &id060
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -6606,149 +7286,122 @@ actors:
   scale_reference: Xeen Elemental A
   yaw_offset: -1.570796327
   skin: xfie_d
-  animation: *id088
-  clips: *id089
+  animation: *id059
+  clips: *id060
 - descriptor: Xeen Demon A
-  model: worlds/mm6/models/mm6_demon.glb
-  death_effect:
-    type: burn
-    start: 0.0
-    end: 0.9375
-    char_width: 0.16
-    edge_width: 0.035
-    fire_width: 0.3
-    color:
-    - 0.3
-    - 1.0
-    - 0.35
-    brightness: 2.4
-    flames_per_second: 220
-    flame_size: 22
-    flame_color:
-    - 90
-    - 255
-    - 110
-    light:
-      color:
-      - 110
-      - 255
-      - 120
-      radius: 450
-  scale: 104.8623316
+  model: worlds/xeen/models/xeen_demonhead.glb
+  scale: 200.0
   yaw_offset: -1.570796327
+  skin: xdh_demon
   animation:
-    cast: Cast_FireBolt
-    run: Jog
-    stride_length: 1.466
-    run_stride_length: 2.7038
-    sprint: Sprint
-    sprint_stride_length: 3.7585
-    upper_body_root: mixamorig:Spine
+    cast: Cast
+    run: Running
+    stride_length: 0.6
+    gait_rate:
+    - 0.8
+    - 1.5
+    upper_body_root: Cranium
     look:
       nodes:
-      - mixamorig:Neck
-      - mixamorig:Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      - Cranium
+      max_yaw_degrees: 40
+      max_pitch_degrees: 30
     sockets:
       eye_left: Socket_Eye_Left
       eye_right: Socket_Eye_Right
-      palm_left: Socket_Palm_Left
-      palm_right: Socket_Palm_Right
+      mouth: Socket_Mouth
     eye_color:
-    - 231
-    - 156
-    - 156
+    - 255
+    - 90
+    - 30
     events:
       attack_melee:
-        impact: 0.5
-      attack_ranged:
-        impact: 0.5
-        glow:
-        - palm_right
-        effects:
-          Fire: openyamm:fx/creature_fire_hand
+        impact: 0.45
       cast:
-        impact: 0.87
+        impact: 0.6
         glow:
-        - palm_left
-        - palm_right
+        - eye_left
+        - eye_right
+        - mouth
+        release: mouth
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
     attack_ranged: Attack
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: demon_a
 - descriptor: Xeen Demon B
-  model: worlds/mm6/models/mm6_demon.glb
-  death_effect:
-    type: burn
-    start: 0.0
-    end: 0.9375
-    char_width: 0.16
-    edge_width: 0.035
-    fire_width: 0.3
-    color:
-    - 1.0
-    - 0.78
-    - 0.12
-    brightness: 2.4
-    flames_per_second: 220
-    flame_size: 22
-    flame_color:
-    - 255
-    - 205
-    - 60
-    light:
-      color:
-      - 255
-      - 210
-      - 90
-      radius: 450
-  scale: 104.8623316
+  model: worlds/xeen/models/xeen_demonhead.glb
+  scale: 200.0
   scale_reference: Xeen Demon A
   yaw_offset: -1.570796327
+  skin: xdh_devil
   animation:
-    cast: Cast_FireBolt
-    run: Jog
-    stride_length: 1.466
-    run_stride_length: 2.7038
-    sprint: Sprint
-    sprint_stride_length: 3.7585
-    upper_body_root: mixamorig:Spine
+    cast: Cast
+    run: Running
+    stride_length: 0.6
+    gait_rate:
+    - 0.8
+    - 1.5
+    upper_body_root: Cranium
     look:
       nodes:
-      - mixamorig:Neck
-      - mixamorig:Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      - Cranium
+      max_yaw_degrees: 40
+      max_pitch_degrees: 30
     sockets:
       eye_left: Socket_Eye_Left
       eye_right: Socket_Eye_Right
-      palm_left: Socket_Palm_Left
-      palm_right: Socket_Palm_Right
+      mouth: Socket_Mouth
     eye_color:
-    - 250
-    - 102
-    - 102
+    - 255
+    - 220
+    - 80
     events:
       attack_melee:
-        impact: 0.5
-      attack_ranged:
-        impact: 0.5
-        glow:
-        - palm_right
-        effects:
-          Fire: openyamm:fx/creature_fire_hand
+        impact: 0.45
       cast:
-        impact: 0.87
+        impact: 0.6
         glow:
-        - palm_left
-        - palm_right
+        - eye_left
+        - eye_right
+        - mouth
+        release: mouth
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+- descriptor: Xeen Demon C
+  model: worlds/xeen/models/xeen_m438.glb
+  scale: 110.0
+  yaw_offset: -1.570796327
+  skin: xscr_a
+  animation:
+    run: Jog
+    stride_length: 1.6091
+    run_stride_length: 2.2022
+    sprint: Sprint
+    sprint_stride_length: 3.5625
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+    events:
+      attack_melee:
+        impact: 1.182
+      attack_ranged:
+        impact: 1.182
   clips:
     standing: Standing
     walking: Walk2
@@ -6758,10 +7411,9 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: demon_c
-- descriptor: Xeen Demon C
-  model: worlds/mm6/models/mm6_demon.glb
-  death_effect: &id090
+- descriptor: Xeen Barkman
+  model: worlds/xeen/models/xeen_demon.glb
+  death_effect:
     type: burn
     start: 0.0
     end: 0.9375
@@ -6788,7 +7440,7 @@ actors:
   scale: 104.8623316
   scale_reference: Xeen Demon A
   yaw_offset: -1.570796327
-  animation: &id091
+  animation:
     cast: Cast_FireBolt
     run: Jog
     stride_length: 1.466
@@ -6825,7 +7477,7 @@ actors:
         glow:
         - palm_left
         - palm_right
-  clips: &id092
+  clips:
     standing: Standing
     walking: Walk2
     attack_melee: Attack
@@ -6834,31 +7486,89 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: demon_b
-- descriptor: Xeen Barkman
-  model: worlds/mm6/models/mm6_demon.glb
-  death_effect: *id090
-  scale: 104.8623316
-  scale_reference: Xeen Demon A
-  yaw_offset: -1.570796327
-  animation: *id091
-  clips: *id092
-  skin: demon_c
+  skin: xdem_bark
 - descriptor: Xeen Lord Xeen
   model: worlds/xeen/models/xeen_demon.glb
-  death_effect: *id090
+  death_effect:
+    type: burn
+    start: 0.0
+    end: 0.9375
+    char_width: 0.16
+    edge_width: 0.035
+    fire_width: 0.3
+    color:
+    - 1.0
+    - 0.22
+    - 0.03
+    brightness: 2.4
+    flames_per_second: 220
+    flame_size: 22
+    flame_color:
+    - 255
+    - 110
+    - 40
+    light:
+      color:
+      - 255
+      - 130
+      - 60
+      radius: 450
   scale: 104.8623316
   scale_reference: Xeen Demon A
   yaw_offset: -1.570796327
-  animation: *id091
-  clips: *id092
+  animation:
+    cast: Cast_FireBolt
+    run: Jog
+    stride_length: 1.466
+    run_stride_length: 2.7038
+    sprint: Sprint
+    sprint_stride_length: 3.7585
+    upper_body_root: mixamorig:Spine
+    look:
+      nodes:
+      - mixamorig:Neck
+      - mixamorig:Head
+      max_yaw_degrees: 60
+      max_pitch_degrees: 35
+    sockets:
+      eye_left: Socket_Eye_Left
+      eye_right: Socket_Eye_Right
+      palm_left: Socket_Palm_Left
+      palm_right: Socket_Palm_Right
+    eye_color:
+    - 250
+    - 176
+    - 62
+    events:
+      attack_melee:
+        impact: 0.5
+      attack_ranged:
+        impact: 0.5
+        glow:
+        - palm_right
+        effects:
+          Fire: openyamm:fx/creature_fire_hand
+      cast:
+        impact: 0.87
+        glow:
+        - palm_left
+        - palm_right
+  clips:
+    standing: Standing
+    walking: Walk2
+    attack_melee: Attack
+    attack_ranged: Attack
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
   skin: xdem_lx
 - descriptor: Xeen Dragon A
   model: worlds/xeen/models/xeen_cdr1.glb
   scale: 230.636368
   yaw_offset: -1.570796327
   skin: xcdr_water
-  death_effect: &id093
+  death_effect: &id061
     type: burn
     start: 0.05
     end: 1.75
@@ -6878,7 +7588,7 @@ actors:
       - 160
       - 70
       radius: 650
-  animation: &id094
+  animation: &id062
     cast: Cast
     run: Running
     stride_length: 1.0
@@ -6906,7 +7616,7 @@ actors:
         glow_scale: 2
       cast:
         impact: 0.75
-  clips: &id095
+  clips: &id063
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -6983,7 +7693,7 @@ actors:
   scale: 230.636368
   yaw_offset: -1.570796327
   skin: xcdr_fire
-  death_effect: &id096
+  death_effect: &id064
     type: burn
     start: 0.05
     end: 1.75
@@ -7004,7 +7714,7 @@ actors:
       - 70
       radius: 650
   scale_reference: Xeen Dragon A
-  animation: &id097
+  animation: &id065
     cast: Cast
     run: Running
     stride_length: 1.0
@@ -7032,7 +7742,7 @@ actors:
         glow_scale: 2
       cast:
         impact: 0.75
-  clips: &id098
+  clips: &id066
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -7046,27 +7756,27 @@ actors:
   scale: 230.636368
   yaw_offset: -1.570796327
   skin: xcdr_frost
-  death_effect: *id093
-  animation: *id094
-  clips: *id095
+  death_effect: *id061
+  animation: *id062
+  clips: *id063
 - descriptor: Xeen Xeen's Pet
   model: worlds/xeen/models/xeen_cdr1.glb
   scale: 230.636368
   yaw_offset: -1.570796327
   skin: xcdr_pet
-  death_effect: *id096
+  death_effect: *id064
   scale_reference: Xeen Dragon A
-  animation: *id097
-  clips: *id098
+  animation: *id065
+  clips: *id066
 - descriptor: Xeen Dragon King
   model: worlds/xeen/models/xeen_cdr1.glb
   scale: 230.636368
   yaw_offset: -1.570796327
   skin: xcdr_king
-  death_effect: *id096
+  death_effect: *id064
   scale_reference: Xeen Dragon A
-  animation: *id097
-  clips: *id098
+  animation: *id065
+  clips: *id066
 - descriptor: Xeen Dark Dragon A
   model: worlds/xeen/models/xeen_m492.glb
   skin: xdrg_cloud
@@ -7138,7 +7848,7 @@ actors:
   skin: xdrg_phase
   scale: 1504.2887873542536
   yaw_offset: -1.570796327
-  animation: &id099
+  animation: &id067
     cast: Attack
     run: Running
     stride_length: 0.2742159640274298
@@ -7157,7 +7867,7 @@ actors:
         glow:
         - mouth
         release: mouth
-  clips: &id100
+  clips: &id068
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -7171,15 +7881,15 @@ actors:
   skin: xdrg_energy
   scale: 1504.2887873542536
   yaw_offset: -1.570796327
-  animation: *id099
-  clips: *id100
+  animation: *id067
+  clips: *id068
 - descriptor: Xeen Megadragon
   model: worlds/xeen/models/xeen_m492.glb
   skin: m492
   scale: 1504.2887873542536
   yaw_offset: -1.570796327
-  animation: *id099
-  clips: *id100
+  animation: *id067
+  clips: *id068
 - descriptor: Xeen Hydra A
   model: worlds/mm6/models/mm6_hyd.glb
   scale: 273.0
@@ -7312,7 +8022,7 @@ actors:
     fidget: Fidget
   skin: hyd_c
 - descriptor: Xeen Hydra C
-  model: worlds/mm6/models/mm6_hyd.glb
+  model: worlds/xeen/models/xeen_hyd.glb
   scale: 273.0
   scale_reference: Xeen Hydra A
   yaw_offset: -1.570796327
@@ -7376,7 +8086,7 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: hyd_b
+  skin: xhyd_c
 - descriptor: Xeen Bone Dragon A
   model: worlds/xeen/models/xeen_m616.glb
   scale: 302.66102850110536
@@ -7459,7 +8169,7 @@ actors:
   scale: 302.66102850110536
   yaw_offset: -1.570796327
   skin: xbdr_c
-  animation: &id101
+  animation: &id069
     cast: Cast
     run: Fly
     stride_length: 1.0
@@ -7483,7 +8193,7 @@ actors:
         glow:
         - mouth
         release: mouth
-  clips: &id102
+  clips: &id070
     standing: Fly
     walking: Fly
     attack_melee: Attack
@@ -7498,8 +8208,8 @@ actors:
   scale: 302.66102850110536
   yaw_offset: -1.570796327
   skin: xbdr_c
-  animation: *id101
-  clips: *id102
+  animation: *id069
+  clips: *id070
   scale_reference: Xeen Bone Dragon A
 - descriptor: Xeen Mummy A
   model: worlds/xeen/models/xeen_mummy.glb
@@ -7867,10 +8577,10 @@ actors:
     dead: Dead
     fidget: Attack
 - descriptor: Xeen Crodo
-  model: worlds/mm7/models/mm7_m274.glb
+  model: worlds/xeen/models/xeen_m274.glb
   scale: 108.7
   yaw_offset: -1.570796327
-  skin: m274_a
+  skin: xmag_crodo
   animation:
     sockets:
       palm_left: Socket_Palm_L
@@ -8040,37 +8750,34 @@ actors:
   - model: worlds/mm6/models/mm6_kni_sword.glb
     node: Sword
 - descriptor: Xeen Spirit D
-  model: worlds/mm6/models/mm6_gst.glb
-  scale: 75.7268261
-  scale_reference: Xeen Spirit A
+  model: worlds/xeen/models/xeen_kni_ghost.glb
+  scale: 94.736842
   yaw_offset: -1.570796327
-  skin: gst_b
+  skin: xkni_ghost
   animation:
+    sockets:
+      sword_tip: SwordTip
     cast: Attack
-    eye_color:
-    - 13
-    - 70
-    - 186
-    run: Running
-    stride_length: 2.05
-    gait_rate:
-    - 0.8
-    - 1.5
+    run: Jog
+    stride_length: 1.767
+    run_stride_length: 3.3738
+    sprint: Sprint
+    sprint_stride_length: 4.1581
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
       max_yaw_degrees: 35
-      max_pitch_degrees: 25
-    sockets:
-      eye_left: Socket_Eye_Left
-      eye_right: Socket_Eye_Right
-      palm_left: Socket_Palm_Left
-      palm_right: Socket_Palm_Right
+      max_pitch_degrees: 20
     events:
       attack_melee:
-        impact: 0.9
+        impact: 0.854
+      attack_ranged:
+        impact: 0.854
+        glow:
+        - sword_tip
+        glow_scale: 0.8
   clips:
     standing: Standing
     walking: Walking
@@ -8080,6 +8787,9 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
+  attachments:
+  - model: worlds/xeen/models/xeen_kni_ghost_sword.glb
+    node: Sword
 - descriptor: Xeen Dark Sprite A
   model: worlds/xeen/models/xeen_sprite.glb
   scale: 66.0
@@ -8248,7 +8958,7 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: xogr_b
+  skin: xogr_d
   attachments:
   - model: worlds/mm6/models/mm6_ogr_sword.glb
     node: Sword
@@ -8257,7 +8967,7 @@ actors:
   scale: 148.04101828590876
   yaw_offset: -1.570796327
   skin: troll_b
-  animation: &id103
+  animation: &id071
     run: Jog
     stride_length: 1.3097
     run_stride_length: 2.244
@@ -8275,7 +8985,7 @@ actors:
       - B_Head
       max_yaw_degrees: 30
       max_pitch_degrees: 20
-  clips: &id104
+  clips: &id072
     standing: Standing
     walking: Walk2
     attack_melee: Attack
@@ -8284,7 +8994,7 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  attachments: &id105
+  attachments: &id073
   - model: worlds/mm8/models/mm8_m476_club.glb
     node: Club
 - descriptor: Xeen Troll Matron
@@ -8292,9 +9002,9 @@ actors:
   scale: 148.04101828590876
   yaw_offset: -1.570796327
   skin: troll_b
-  animation: *id103
-  clips: *id104
-  attachments: *id105
+  animation: *id071
+  clips: *id072
+  attachments: *id073
 - descriptor: Xeen Warren Troll A
   model: worlds/xeen/models/xeen_m476.glb
   scale: 148.04101828590876
@@ -8366,112 +9076,126 @@ actors:
   - model: worlds/mm8/models/mm8_m476_club.glb
     node: Club
 - descriptor: Xeen Warren Troll C
-  model: worlds/xeen/models/xeen_m476.glb
-  scale: 148.04101828590876
+  model: worlds/xeen/models/xeen_bf.glb
+  scale: 78.2
   yaw_offset: -1.570796327
-  skin: xtrl_a
+  skin: xbf_b
   animation:
-    run: Jog
-    stride_length: 1.3097
-    run_stride_length: 2.244
-    sprint: Sprint
-    sprint_stride_length: 3.5221
-    upper_body_root: B_Spine
+    run: Running
+    stride_length: 1.56
+    run_stride_length: 2.99
+    upper_body_root: Bip01 Spine2
+    look:
+      nodes:
+      - Bip01 Head
+      max_yaw_degrees: 60
+      max_pitch_degrees: 35
+    sockets:
+      cast_hand: Bip01 R Hand
     events:
       attack_melee:
-        impact: 0.964
+        impact: 0.456
       attack_ranged:
-        impact: 0.964
+        impact: 0.566
+        release: cast_hand
+  clips:
+    standing: Standing
+    walking: Walking
+    attack_melee: AttackMelee
+    attack_ranged: AttackRanged
+    hit: Hit
+    dying: Death
+    dead: Dead
+    fidget: Fidget
+  script_clips:
+    attack2: AttackMelee2
+    fidget2: Fidget2
+    hit2: Hit2
+    taunt: Taunt
+    death2: Death2
+    walk_fidget: WalkFidget
+    backpedal: Backpedal
+    backpedal_run: BackpedalRun
+    jumping_down: JumpingDown
+    lying_down: LyingDown
+- descriptor: Xeen Ninja D
+  model: worlds/xeen/models/xeen_ninja.glb
+  scale: 100.0
+  yaw_offset: -1.570796327
+  animation:
+    sockets:
+      palm_right: Socket_RightPalm
+      palm_left: Socket_LeftPalm
+    run: Running
+    stride_length: 1.72
+    run_stride_length: 2.06
+    upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 30
-      max_pitch_degrees: 20
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
+    events:
+      attack_melee:
+        impact: 0.5964
+      attack_ranged:
+        impact: 0.8581
+        glow:
+        - palm_left
+        release: palm_left
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: AttackRanged
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
+  skin: xnin_d
   attachments:
-  - model: worlds/mm8/models/mm8_m476_club.glb
-    node: Club
-- descriptor: Xeen Ninja D
-  model: worlds/xeen/models/xeen_mnk1.glb
-  scale: 105.142549
-  yaw_offset: -1.570796327
-  animation:
-    cast: Cast
-    run: Run2
-    stride_length: 1.7026
-    run_stride_length: 1.777
-    upper_body_root: B_Spine
-    sockets:
-      palm_left: Socket_Palm_Left
-      palm_right: Socket_Palm_Right
-    events:
-      attack_melee:
-        impact: 0.757
-      attack_ranged:
-        impact: 0.757
-        glow:
-        - palm_right
-        - palm_left
-      cast:
-        impact: 0.502
-        glow:
-        - palm_left
-        - palm_right
-  clips:
-    standing: Standing
-    walking: Walk2
-    attack_melee: Attack
-    attack_ranged: Attack
-    hit: Hit
-    dying: Death
-    dead: Dead
-    fidget: Fidget
-  skin: mnk1_a
+  - model: worlds/xeen/models/xeen_ninja_sword.glb
+    node: Sword
 - descriptor: Xeen Clan Master
-  model: worlds/xeen/models/xeen_mnk1.glb
-  scale: 105.142549
+  model: worlds/xeen/models/xeen_ninja.glb
+  scale: 100.0
   yaw_offset: -1.570796327
   animation:
-    cast: Cast
-    run: Run2
-    stride_length: 1.7026
-    run_stride_length: 1.777
-    upper_body_root: B_Spine
     sockets:
-      palm_left: Socket_Palm_Left
-      palm_right: Socket_Palm_Right
+      palm_right: Socket_RightPalm
+      palm_left: Socket_LeftPalm
+    run: Running
+    stride_length: 1.72
+    run_stride_length: 2.06
+    upper_body_root: B_Spine
+    look:
+      nodes:
+      - B_Neck
+      - B_Head
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
     events:
       attack_melee:
-        impact: 0.757
+        impact: 0.5964
       attack_ranged:
-        impact: 0.757
-        glow:
-        - palm_right
-        - palm_left
-      cast:
-        impact: 0.502
+        impact: 0.8581
         glow:
         - palm_left
-        - palm_right
+        release: palm_left
   clips:
     standing: Standing
-    walking: Walk2
+    walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: AttackRanged
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: mnk1_c
+  skin: xnin_m
+  attachments:
+  - model: worlds/xeen/models/xeen_ninja_sword.glb
+    node: Sword
 - descriptor: Xeen Wolf D
   model: worlds/xeen/models/xeen_saber.glb
   scale: 150.0
@@ -8534,7 +9258,7 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: xogr_a
+  skin: xogr_e
   attachments:
   - model: worlds/mm6/models/mm6_ogr_sword.glb
     node: Sword
@@ -8569,7 +9293,7 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: xogr_b
+  skin: xogr_f
   attachments:
   - model: worlds/mm6/models/mm6_ogr_sword.glb
     node: Sword
@@ -8604,7 +9328,7 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: xogr_c
+  skin: xogr_g
   attachments:
   - model: worlds/mm6/models/mm6_ogr_sword.glb
     node: Sword
@@ -8964,28 +9688,29 @@ actors:
   - model: worlds/mm6/models/mm6_gob2_sword.glb
     node: Sword
 - descriptor: Xeen Orc Warband D
-  model: worlds/xeen/models/xeen_m246.glb
-  scale: 110.0
+  model: worlds/xeen/models/xeen_orc.glb
+  scale: 108.0
   yaw_offset: -1.570796327
-  skin: xorc_d
+  skin: orc_snog
   animation:
-    run: Jog
-    stride_length: 1.748
-    run_stride_length: 2.3131
-    sprint: Sprint
-    sprint_stride_length: 3.7404
+    sockets:
+      palm_left: Socket_LeftPalm
+      palm_right: Socket_RightPalm
+    run: Running
+    stride_length: 1.33
+    run_stride_length: 1.42
     upper_body_root: B_Spine
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 60
-      max_pitch_degrees: 35
+      max_yaw_degrees: 45
+      max_pitch_degrees: 25
     events:
       attack_melee:
-        impact: 1.1
+        impact: 0.616
       attack_ranged:
-        impact: 1.1
+        impact: 0.616
   clips:
     standing: Standing
     walking: Walking
@@ -8995,9 +9720,6 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  attachments:
-  - model: worlds/mm7/models/mm7_m246_sword.glb
-    node: Sword
 - descriptor: Xeen Sprite D
   model: worlds/xeen/models/xeen_sprite.glb
   scale: 66.0
@@ -9089,11 +9811,11 @@ actors:
     fidget: Fidget
   skin: sprite_b
 - descriptor: Xeen Ellinger
-  model: worlds/mm7/models/mm7_m274.glb
+  model: worlds/xeen/models/xeen_m274.glb
   scale: 108.7
   scale_reference: Mage A
   yaw_offset: -1.570796327
-  skin: m274_b
+  skin: xmag_ellinger
   animation:
     sockets:
       palm_left: Socket_Palm_L
@@ -10009,80 +10731,78 @@ actors:
   - model: worlds/mm8/models/mm8_m520_boulder.glb
     node: Boulder
 - descriptor: Xeen Giant E
-  model: worlds/xeen/models/xeen_m520.glb
-  scale: 127.47391374060409
+  model: worlds/xeen/models/xeen_giant.glb
+  scale: 152.0
   yaw_offset: -1.570796327
-  skin: xgia_e
+  skin: giant_e
   animation:
-    run: Jog
-    stride_length: 2.644
-    run_stride_length: 3.7053
-    sprint: Sprint
-    sprint_stride_length: 4.8166
+    sockets:
+      palm_right: Socket_RightPalm
+      palm_left: Socket_LeftPalm
+    run: Running
+    stride_length: 1.84
+    run_stride_length: 1.8
     upper_body_root: B_Spine
     events:
       attack_melee:
-        impact: 1.0
+        impact: 0.89
       attack_ranged:
-        impact: 1.0
+        impact: 0.865
+        release: palm_right
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+      max_yaw_degrees: 35
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: AttackRanged
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
-  attachments:
-  - model: worlds/mm8/models/mm8_m520_boulder.glb
-    node: Boulder
 - descriptor: Xeen Giant F
-  model: worlds/xeen/models/xeen_m520.glb
-  scale: 127.47391374060409
+  model: worlds/xeen/models/xeen_giant.glb
+  scale: 152.0
   yaw_offset: -1.570796327
-  skin: xgia_f
+  skin: giant_f
   animation:
-    run: Jog
-    stride_length: 2.644
-    run_stride_length: 3.7053
-    sprint: Sprint
-    sprint_stride_length: 4.8166
+    sockets:
+      palm_right: Socket_RightPalm
+      palm_left: Socket_LeftPalm
+    run: Running
+    stride_length: 1.84
+    run_stride_length: 1.8
     upper_body_root: B_Spine
     events:
       attack_melee:
-        impact: 1.0
+        impact: 0.89
       attack_ranged:
-        impact: 1.0
+        impact: 0.865
+        release: palm_right
     look:
       nodes:
       - B_Neck
       - B_Head
-      max_yaw_degrees: 25
-      max_pitch_degrees: 15
+      max_yaw_degrees: 35
+      max_pitch_degrees: 20
   clips:
     standing: Standing
     walking: Walking
     attack_melee: Attack
-    attack_ranged: Attack
+    attack_ranged: AttackRanged
     hit: Hit
     dying: Death
     dead: Dead
     fidget: Fidget
-  attachments:
-  - model: worlds/mm8/models/mm8_m520_boulder.glb
-    node: Boulder
 - descriptor: Xeen Barbarian D
   model: worlds/xeen/models/xeen_arc1.glb
   scale: 106.382287
   yaw_offset: -1.570796327
-  animation: &id106
+  animation: &id074
     sockets:
       arrow_release: Socket_Arrow_Release
     cast: Cast
@@ -10108,7 +10828,7 @@ actors:
         glow:
         - arrow_release
         release: arrow_release
-  clips: &id107
+  clips: &id075
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -10118,7 +10838,7 @@ actors:
     dead: Dead
     fidget: Fidget
   skin: xarc_d
-  attachments: &id108
+  attachments: &id076
   - model: worlds/mm6/models/mm6_arc1_bow.glb
     node: Bow
   - model: worlds/mm6/models/mm6_arc1_arrow.glb
@@ -10127,10 +10847,10 @@ actors:
   model: worlds/xeen/models/xeen_arc1.glb
   scale: 106.382287
   yaw_offset: -1.570796327
-  animation: *id106
-  clips: *id107
+  animation: *id074
+  clips: *id075
   skin: xarc_e
-  attachments: *id108
+  attachments: *id076
 - descriptor: Xeen Tethered Griffin
   model: worlds/mm7/models/mm7_m258.glb
   scale: 62.7
@@ -10539,7 +11259,7 @@ actors:
   scale: 59.9991
   yaw_offset: -1.570796327
   skin: xaie_whirl
-  animation: &id109
+  animation: &id077
     cast: Attack
     run: Standing
     stride_length: 1.0
@@ -10553,7 +11273,7 @@ actors:
         impact: 0.463
       attack_ranged:
         impact: 0.463
-  clips: &id110
+  clips: &id078
     standing: Standing
     walking: Standing
     attack_melee: Attack
@@ -10567,8 +11287,8 @@ actors:
   scale: 59.9991
   yaw_offset: -1.570796327
   skin: xaie_guard
-  animation: *id109
-  clips: *id110
+  animation: *id077
+  clips: *id078
 - descriptor: Xeen Water Elemental A
   model: worlds/xeen/models/xeen_m210.glb
   scale: 89.7661
@@ -10624,7 +11344,7 @@ actors:
   scale: 89.7661
   yaw_offset: -1.570796327
   skin: xm210_tidal
-  animation: &id111
+  animation: &id079
     gait_rate:
     - 0.8
     - 1.5
@@ -10660,7 +11380,7 @@ actors:
       - Head
       max_yaw_degrees: 20
       max_pitch_degrees: 10
-  clips: &id112
+  clips: &id080
     standing: Standing
     walking: Walk
     attack_melee: Attack
@@ -10674,8 +11394,8 @@ actors:
   scale: 89.7661
   yaw_offset: -1.570796327
   skin: xm210_guard
-  animation: *id111
-  clips: *id112
+  animation: *id079
+  clips: *id080
 - descriptor: Xeen Earth Elemental A
   model: worlds/xeen/models/xeen_m504.glb
   scale: 115.64
@@ -10722,7 +11442,7 @@ actors:
   scale: 144.55
   yaw_offset: -1.570796327
   skin: xm504_blaster
-  animation: &id113
+  animation: &id081
     cast: Attack
     run: Run
     stride_length: 2.205
@@ -10749,7 +11469,7 @@ actors:
         - fist_l
         - fist_r
         release: fist_r
-  clips: &id114
+  clips: &id082
     standing: Standing
     walking: Walking
     attack_melee: Attack
@@ -10763,8 +11483,8 @@ actors:
   scale: 144.55
   yaw_offset: -1.570796327
   skin: xm504_guard
-  animation: *id113
-  clips: *id114
+  animation: *id081
+  clips: *id082
 - descriptor: Xeen Outlaw E
   model: worlds/xeen/models/xeen_thf.glb
   scale: 93.26
@@ -10808,7 +11528,7 @@ actors:
   scale: 152.29
   yaw_offset: -1.570796327
   skin: xgol_k
-  animation: &id115
+  animation: &id083
     sockets: {}
     cast: Attack
     run: Walking
@@ -10828,7 +11548,7 @@ actors:
         impact: 0.968
       attack_ranged:
         impact: 0.968
-  clips: &id116
+  clips: &id084
     standing: Standing
     walking: Walk2
     attack_melee: Attack
@@ -10842,13 +11562,13 @@ actors:
   scale: 152.29
   yaw_offset: -1.570796327
   skin: xgol_l
-  animation: *id115
-  clips: *id116
+  animation: *id083
+  clips: *id084
 - descriptor: Xeen Mummy D
   model: worlds/xeen/models/xeen_mummy.glb
   scale: 100.0
   yaw_offset: -1.570796327
-  animation: &id117
+  animation: &id085
     run: Running
     cast: AttackRanged
     stride_length: 1.49
@@ -10876,7 +11596,7 @@ actors:
         effect:
           id: mm9:GreaterDemon
           socket: body
-  clips: &id118
+  clips: &id086
     standing: Standing
     walking: Walking
     attack_melee: AttackMelee
@@ -10885,7 +11605,7 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  script_clips: &id119
+  script_clips: &id087
     attack2: AttackMelee2
     fidget2: Fidget2
     hit2: Hit2
@@ -10905,9 +11625,9 @@ actors:
   model: worlds/xeen/models/xeen_mummy.glb
   scale: 100.0
   yaw_offset: -1.570796327
-  animation: *id117
-  clips: *id118
-  script_clips: *id119
+  animation: *id085
+  clips: *id086
+  script_clips: *id087
   skin: mummy_e
 - descriptor: Xeen Picard the Aged
   model: worlds/xeen/models/xeen_sor1.glb
@@ -11045,8 +11765,9 @@ actors:
   - model: worlds/mm6/models/mm6_kni_sword.glb
     node: Sword
 - descriptor: Xeen Mad Dwarf D
-  model: worlds/xeen/models/xeen_dwa1.glb
+  model: worlds/xeen/models/xeen_dwa1_cloaked.glb
   scale: 101.657985
+  scale_reference: Xeen Mad Dwarf A
   yaw_offset: -1.570796327
   animation:
     cast: Attack
@@ -11110,7 +11831,7 @@ actors:
     fidget: Fidget
   skin: mantis_ash
 - descriptor: Xeen Sandro Risen
-  model: worlds/mm6/models/mm6_lch.glb
+  model: worlds/xeen/models/xeen_lch.glb
   scale: 111.6
   yaw_offset: -1.570796327
   animation:
@@ -11151,7 +11872,7 @@ actors:
     dying: Death
     dead: Dead
     fidget: Fidget
-  skin: lch_c
+  skin: xlch_sandro
 - descriptor: Xeen Octopod E
   model: worlds/xeen/models/xeen_octopod_deep.glb
   scale: 155.25
@@ -11244,8 +11965,8 @@ actors:
   scale: 160.5
   yaw_offset: -1.570796327
   skin: cdr1_c
-  animation: *id097
-  clips: *id098
+  animation: *id065
+  clips: *id066
 - descriptor: Xeen Elder Druid
   model: worlds/xeen/models/xeen_sor1.glb
   scale: 106.121
@@ -11304,16 +12025,27 @@ actors:
     run_stride_length: 2.2475
     upper_body_root: B_Spine
     look:
-      nodes: [B_Neck, B_Head]
+      nodes:
+      - B_Neck
+      - B_Head
       max_yaw_degrees: 60
       max_pitch_degrees: 35
     sockets:
       palm_left: Socket_Palm_Left
       palm_right: Socket_Palm_Right
     events:
-      attack_melee: {impact: 0.847}
-      attack_ranged: {impact: 0.847, glow: [palm_right, palm_left]}
-      cast: {impact: 0.845, glow: [palm_left, palm_right]}
+      attack_melee:
+        impact: 0.847
+      attack_ranged:
+        impact: 0.847
+        glow:
+        - palm_right
+        - palm_left
+      cast:
+        impact: 0.845
+        glow:
+        - palm_left
+        - palm_right
   clips:
     standing: Standing
     walking: Walking
@@ -11324,15 +12056,6 @@ actors:
     dead: Dead
     fidget: Fidget
   skin: dru1_a
-# 2026-11-25 D-163 as amended by the user ("mm9 has child models/npcs"; xeen-fb4-dungeon5): XD-04's caged children on
-# Xeen copies of MM9's child bodies (D-44: no binding borrows worlds/mm9/; installed with tools/install_model.py from
-# assets_source/worlds/mm9/models, skins and clips unchanged, as xeen_mummy): Xeen Goblin-eared boy (11930) is MM9
-# descriptor 73's elf-eared boy (xeen_peasantboy skin pboy_e, ears xeen_peasantboy_elfears on Bip01 ElfEars), Xeen
-# Goblin-eared girl (11931) MM9 descriptor 74's elf girl (xeen_peasantgirl1e skin pg_g1e).
-# 2026-11-25 D-163 skins (xeen-fb4-dungeon6; the user: "you can generate new skins for them if it makes sense"): each
-# child its own ramp-only skin on the Xeen copies (level_generation/creatures/xeen_children_claude): xboy_ginger (child 1,
-# npc 4053's ginger freckled boy, green-tinged ears), xboy_dark (child 3, row 11932), xgirl_rose (Rosebud), xgirl_flax
-# (child 4, row 11933). The ears attachment carries the same skin names.
 - descriptor: Xeen Goblin-eared boy
   model: worlds/xeen/models/xeen_peasantboy.glb
   scale: 100.0
@@ -11341,10 +12064,17 @@ actors:
     run: Running
     stride_length: 0.97
     run_stride_length: 1.3
-    look: {nodes: [Bip01 Neck, Bip01 Head], max_yaw_degrees: 60, max_pitch_degrees: 35}
+    look:
+      nodes:
+      - Bip01 Neck
+      - Bip01 Head
+      max_yaw_degrees: 60
+      max_pitch_degrees: 35
     events:
-      attack_melee: {impact: 0.7}
-      attack_ranged: {impact: 0.7}
+      attack_melee:
+        impact: 0.7
+      attack_ranged:
+        impact: 0.7
   clips:
     standing: Standing
     walking: Walking
@@ -11362,8 +12092,8 @@ actors:
     stand: Standing
   skin: xboy_ginger
   attachments:
-    - model: worlds/xeen/models/xeen_peasantboy_elfears.glb
-      node: Bip01 ElfEars
+  - model: worlds/xeen/models/xeen_peasantboy_elfears.glb
+    node: Bip01 ElfEars
 - descriptor: Xeen Goblin-eared boy 2
   model: worlds/xeen/models/xeen_peasantboy.glb
   scale: 100.0
@@ -11372,10 +12102,17 @@ actors:
     run: Running
     stride_length: 0.97
     run_stride_length: 1.3
-    look: {nodes: [Bip01 Neck, Bip01 Head], max_yaw_degrees: 60, max_pitch_degrees: 35}
+    look:
+      nodes:
+      - Bip01 Neck
+      - Bip01 Head
+      max_yaw_degrees: 60
+      max_pitch_degrees: 35
     events:
-      attack_melee: {impact: 0.7}
-      attack_ranged: {impact: 0.7}
+      attack_melee:
+        impact: 0.7
+      attack_ranged:
+        impact: 0.7
   clips:
     standing: Standing
     walking: Walking
@@ -11393,8 +12130,8 @@ actors:
     stand: Standing
   skin: xboy_dark
   attachments:
-    - model: worlds/xeen/models/xeen_peasantboy_elfears.glb
-      node: Bip01 ElfEars
+  - model: worlds/xeen/models/xeen_peasantboy_elfears.glb
+    node: Bip01 ElfEars
 - descriptor: Xeen Goblin-eared girl
   model: worlds/xeen/models/xeen_peasantgirl1e.glb
   scale: 100.0
@@ -11403,10 +12140,17 @@ actors:
     run: Running
     stride_length: 0.62
     run_stride_length: 1.55
-    look: {nodes: [Bip01 Neck, Bip01 Head], max_yaw_degrees: 60, max_pitch_degrees: 35}
+    look:
+      nodes:
+      - Bip01 Neck
+      - Bip01 Head
+      max_yaw_degrees: 60
+      max_pitch_degrees: 35
     events:
-      attack_melee: {impact: 1.0}
-      attack_ranged: {impact: 1.0}
+      attack_melee:
+        impact: 1.0
+      attack_ranged:
+        impact: 1.0
   clips:
     standing: Standing
     walking: Walking
@@ -11430,10 +12174,17 @@ actors:
     run: Running
     stride_length: 0.62
     run_stride_length: 1.55
-    look: {nodes: [Bip01 Neck, Bip01 Head], max_yaw_degrees: 60, max_pitch_degrees: 35}
+    look:
+      nodes:
+      - Bip01 Neck
+      - Bip01 Head
+      max_yaw_degrees: 60
+      max_pitch_degrees: 35
     events:
-      attack_melee: {impact: 1.0}
-      attack_ranged: {impact: 1.0}
+      attack_melee:
+        impact: 1.0
+      attack_ranged:
+        impact: 1.0
   clips:
     standing: Standing
     walking: Walking

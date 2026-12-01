@@ -71,6 +71,7 @@ maps:
     perception: 1
     music: 19
     environment: PLAINS
+    bolster: {rain: true}   # D-220: rain is chosen on every outdoor map, never the default
     slots:   # A5's fuller X1 (D-1.3; output/studio_cal/x1/fuller/density.md): 55 markers of 2-3 at Dif 1 (90/8/2)
       - {family: orcs, tier: 1, count: [2, 3], weight: 50}
       - {family: toads, tier: 1, count: [2, 3], weight: 25}
@@ -97,6 +98,7 @@ maps:
     trap: 2
     perception: 2
     environment: PLAINS
+    bolster: {rain: true}   # D-220: rain is chosen on every outdoor map, never the default
     slots:   # A5's L4; Dif raised for kill XP (A5, 2026-11-20: 0.77 at Dif 1; not Dif 3 on the swamp things)
       - {family: swamp_things, tier: 2, count: [2, 3], weight: 40}
       - {family: toads, tier: 2, count: [2, 4], weight: 20}
@@ -107,6 +109,7 @@ maps:
     trap: 2
     perception: 4
     environment: PLAINS
+    bolster: {rain: true}   # D-220: rain is chosen on every outdoor map, never the default
     slots:   # A5's L4 (briefs/x4/L4/NOTES.md "Slots wanted"); the renegade knights are their own family (D-11.2)
       - {family: renegade_knights, tier: 1, count: [2, 3], weight: 27}
       - {family: ogres, tier: 0, count: [2, 3], weight: 33}
@@ -141,6 +144,7 @@ maps:
     trap: 5
     perception: 5
     environment: MOUNTAINS
+    bolster: {rain: false}   # D-220 (X7 p8): a volcano rains ash, not water (its ash is the sketch's atmosphere)
     slots:   # A5's L1 (briefs/x7/L1/NOTES.md, D-40): markers 10 orcs (the south), 19 hydras, 18 dragons; placed: 8 Lava
       # Golems 11593 on the lava island, 2 Orcs 11030 and 1 Orc Guard 11032 at the outpost; 101 hostiles, 75.9k
       # F10 (2026-11-21): the orcs 1-2 per marker on 13 markers (was 2-3 on 8): the same 19.5-20 orcs spread over the
@@ -157,6 +161,7 @@ maps:
     trap: 2
     perception: 2
     environment: PLAINS
+    bolster: {rain: true}   # D-220: rain is chosen on every outdoor map, never the default
     slots:   # A6's L4 (briefs/d1/L4/NOTES.md "Monsters"): Dif 3/3/2 after A2's 0.81 recount at Dif 1
       - {family: gremlins, tier: 3, count: [2, 3], weight: 40}
       - {family: arachnoids, tier: 3, count: [2, 4], weight: 30}
@@ -168,6 +173,7 @@ maps:
     trap: 3
     perception: 3
     environment: FOREST
+    bolster: {rain: true}   # D-220: rain is chosen on every outdoor map, never the default
     slots:   # A6's L1 families (D-23); the wild sprites are the Darkside tiers (Gorgon Sprite 16, Elder Gorgon Sprite
       # 22, the Sprite Queen 18 the rare third). Graalg's ogres, his Brutes and the eight village sprites are placed.
       # Dif 3 at [2, 3] (A2, 2026-11-20): A6's L4 asked [2, 4] at Dif 2 for the kill XP (175 hostiles, 25.8k, 1.04);
@@ -180,6 +186,7 @@ maps:
     trap: 4
     perception: 4
     environment: FOREST
+    bolster: {rain: true}   # D-220: rain is chosen on every outdoor map, never the default
     slots:   # A5's L4 (briefs/d3/L4/project.yml): markers 24 mantis, 12 cobra, 11 sand worm; placed: 15 Hell Hornets
       # 11350 and 3 Hornet Swarms 11351 in the Aging Forest's nests (D-28: kept); kill XP 37.4k planned, +7 % (D-28)
       - {family: mantis_ants, tier: 1, count: [2, 3], weight: 50}
@@ -193,6 +200,7 @@ maps:
     perception: 5
     encounter_chance: 0   # X9's project card: every monster placed
     environment: PLAINS
+    bolster: {rain: false}   # D-220: an open-air BLV has no rain or snow
     slots:   # A5's L1 (briefs/x9/L1/project.yml), the card only: placed 38 Rocs 11561, 6 Griffins 11562, 6 Cloud
       # Golems 11592; Slick the Gamemaster 11914 peaceful, not counted
       - {family: great_birds, tier: 1, count: [2, 3], weight: 80}
@@ -201,6 +209,7 @@ maps:
     row_before_install: true
     encounter_chance: 0   # the hidden town: no monsters (D-50); Lacey 11915 and Stumpy 11916 peaceful
     environment: PLAINS
+    bolster: {rain: false}   # D-220: an open-air BLV has no rain or snow
     # no slots; music 51 (maps.yml)
   # D-56 (A5's P5 L1, briefs/p5/L1/D56_DECISION.md): written before install so A5 can test from a scratch root.
   P5:
@@ -210,7 +219,8 @@ maps:
     perception: 0
     encounter_chance: 0   # no monsters (D-56 Q2); the Pharaoh, Roland and Kalindra are peaceful placed rows
     environment: PLAINS
-    bolster: {kind: NoBolster}   # D-56: no bolster; the row stays for the continent (7, Town Portal's home page)
+    bolster: {kind: NoBolster, rain: false}   # D-56: no bolster; the row stays for the continent (7, Town Portal's
+    # home page); D-220: an open-air BLV has no rain or snow
     # no slots; treasure 6 and music 15 from maps.yml; refill 672 (the default)
   # D-58 (A6's D7 and plane L1s, briefs/d7/L1/D58_DECISION.md "ROWS AND NUMBERS"): written before install, so A6's L2
   # can start. Encounter 0 on all five (D-57's rule: every monster placed); treasure 6 and music from maps.yml.
@@ -221,6 +231,7 @@ maps:
     perception: 6
     encounter_chance: 0
     environment: PLAINS
+    bolster: {rain: false}   # D-220: an open-air BLV has no rain or snow
     slots:   # kept as a record (A6's project.yml); encounter 0, so no slot spawns. Placed (L1 plan): Griffins 11562 x 12,
       # Sky Golems 11594 x 8, Cloud Dragons 11650 x 8, Cloud Golems 11592 x 22 (48.8k); not counted: the Megadragon
       # 11654 (unique, Q-D26) and 8 Sky Bandits 11116 (peaceful, the tolls)
@@ -239,6 +250,7 @@ maps:
     perception: 8
     encounter_chance: 0
     environment: MOUNTAIN   # the engine's spelling (IndoorSceneRuntime: MOUNTAIN, CAVE, STONEROOM pick stone door sounds)
+    bolster: {rain: false}   # D-220: an open-air BLV has no rain or snow
     # placed: Lesser Fire Elemental 11620, Fire Elemental 11621, Fire Blower 11622, Lava Golems 11593; the test raises
     # Sleeper's Guardian of Fire 11623 and two Fire Blowers (D-58 C3)
   P2:
@@ -248,6 +260,7 @@ maps:
     perception: 8
     encounter_chance: 0
     environment: PLAINS
+    bolster: {rain: false}   # D-220: an open-air BLV has no rain or snow
     # placed: Lesser Air Elemental 11624, Air Elemental 11700, Whirlwind 11701; the test: Sleeper's Guardian of Air 11702
     # and two Whirlwinds
   P3:
@@ -257,6 +270,7 @@ maps:
     perception: 8
     encounter_chance: 0
     environment: MOUNTAIN   # P3's L1 and project (the engine has no QUARRY; MOUNTAIN gives stone door sounds)
+    bolster: {rain: false}   # D-220: an open-air BLV has no rain or snow
     # placed: Lesser Earth Elemental 11626, Earth Elemental 11720, Earth Blaster 11721; the test: Sleeper's Guardian of
     # Earth 11722 and two Earth Blasters
   P4:
@@ -266,6 +280,7 @@ maps:
     perception: 8
     encounter_chance: 0
     environment: UNDERWATER
+    bolster: {rain: false}   # D-220: an open-air BLV has no rain or snow
     # placed: Lesser Water Elemental 11625, Water Elemental 11710, Tidal Terror 11711, Great Octopods 11471 x 5 (swimmers);
     # the test: Sleeper's Guardian of Water 11712 and two Tidal Terrors
   # D-57 (A7's Act VI graphs, devdocs/xeen/mockups/act6_a7_decisions.md): written before install so A7 can test from a
@@ -332,6 +347,7 @@ maps:
     trap: 8
     perception: 8
     environment: MOUNTAINS
+    bolster: {rain: false}   # D-220: lava and ash, never rain (its ash is the sketch's atmosphere)
     slots:   # A6's L4 (briefs/d6/L4/project.yml), checked 2026-11-21: same slots, lock, trap, perception; 33 markers;
       # placed 44: 18 robots in groups (change 7 hides them), 14 lava-dweller fire elementals (11 Lesser Elemental
       # 11620, 3 Elemental 11621) and 12 archers (9 Barbarian Archer 11104, 3 Archer Chief 11105); Ambrose's
@@ -346,6 +362,7 @@ maps:
     trap: 5
     perception: 5
     environment: FOREST
+    bolster: {rain: true}   # D-220: rain is chosen on every outdoor map, never the default
     slots:   # A6's L4 project (briefs/d4/L4/project.yml, prepared before A6's slot lines; written on install)
       - {family: gargoyles_mm, tier: 2, count: [2, 3], weight: 30}
       - {family: great_birds, tier: 1, count: [1, 3], weight: 55}
@@ -584,6 +601,7 @@ maps:
     perception: 3
     encounter_chance: 0
     environment: PLAINS
+    bolster: {rain: false}   # D-220: an open-air BLV has no rain or snow
     slots:   # A6's L4 (briefs/x8/L4/project.yml); the monsters are placed
       - {family: harpies, tier: 0, count: [1, 3], weight: 50}
       - {family: magic_constructs, tier: 0, count: [1, 2], weight: 50}

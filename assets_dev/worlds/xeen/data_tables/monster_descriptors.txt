@@ -39,7 +39,7 @@ Monster Descriptor Data	Descriptor																		Hit reaction
 11064	Xeen Graalg	177	63	140	0	0x00e7e7e7	2920	2921	2922	2923	ogCstda	ogCwlka	ogCatka	ogCatka	ogCwnca	ogCdiea	ogCdead	ogCfgta	-50	30	0	Flesh
 11070	Xeen Troll A	160	80	200	0	0x007eff9d	1190	1191	1192	1193	m477s	m477w	m477a	m477a	m477n	m477d	m477x	m477f	-90	100	1	Flesh
 11071	Xeen Troll B	160	80	200	0	0x0084d8ff	1190	1191	1192	1193	m478s	m478w	m478a	m478a	m478n	m478d	m478x	m478f	-90	100	1	Flesh
-11072	Xeen Troll C	160	80	200	0	0x00ff81fc	1190	1191	1192	1193	m479s	m479w	m479a	m479a	m479n	m479d	m479x	m479f	-90	100	1	Flesh
+11072	Xeen Troll C	200	80	200	0	0x00ff81fc	1190	1191	1192	1193	m479s	m479w	m479a	m479a	m479n	m479d	m479x	m479f	-90	100	1	Flesh
 11075	Xeen Troll D	160	80	200	0	0x0084d8ff	1190	1191	1192	1193	m478s	m478w	m478a	m478a	m478n	m478d	m478x	m478f	-90	100	1	Flesh
 11073	Xeen Hobstadt	160	80	200	0	0x00ff81fc	1190	1191	1192	1193	m479s	m479w	m479a	m479a	m479n	m479d	m479x	m479f	-90	100	1	Flesh
 11074	Xeen Troll Matron	160	80	200	0	0x0084d8ff	1190	1191	1192	1193	m478s	m478w	m478a	m478a	m478n	m478d	m478x	m478f	-90	100	1	Flesh
@@ -118,13 +118,13 @@ Monster Descriptor Data	Descriptor																		Hit reaction
 11210	Xeen Cultist A	154	83	140	0	0x00e7e7e7	2580	2581	2582	2583	cl1sta	cl1walk	cl1atta	cl1atta	cl1winc	cl1dyia	cl1ded	cl1fidg	0	30	0	Flesh
 11211	Xeen Cultist B	154	83	140	0	0x00e7e7e7	2580	2581	2582	2583	cl2sta	cl2walk	cl2atta	cl2atta	cl2winc	cl2dyia	cl2ded	cl2fidg	0	30	0	Flesh
 11212	Xeen Cultist C	154	83	140	0	0x00e7e7e7	2580	2581	2582	2583	cl3sta	cl3walk	cl3atta	cl3atta	cl3winc	cl3dyia	cl3ded	cl3fidg	0	30	0	Flesh
-11213	Xeen Yak Master	154	83	140	0	0x00e7e7e7	2580	2581	2582	2583	cl3sta	cl3walk	cl3atta	cl3atta	cl3winc	cl3dyia	cl3ded	cl3fidg	0	30	0	Flesh
+11213	Xeen Yak Master	154	60	140	0	0x00e7e7e7	2580	2581	2582	2583	cl3sta	cl3walk	cl3atta	cl3atta	cl3winc	cl3dyia	cl3ded	cl3fidg	0	30	0	Flesh
 11220	Xeen Heretic A	154	83	140	0	0x00e7e7e7	2580	2581	2582	2583	cl1sta	cl1walk	cl1atta	cl1atta	cl1winc	cl1dyia	cl1ded	cl1fidg	0	30	0	Flesh
 11221	Xeen Heretic B	154	83	140	0	0x00e7e7e7	2580	2581	2582	2583	cl2sta	cl2walk	cl2atta	cl2atta	cl2winc	cl2dyia	cl2ded	cl2fidg	0	30	0	Flesh
 11222	Xeen Heretic C	154	83	140	0	0x00e7e7e7	2580	2581	2582	2583	cl3sta	cl3walk	cl3atta	cl3atta	cl3winc	cl3dyia	cl3ded	cl3fidg	0	30	0	Flesh
 11223	Xeen Cult Leader	154	83	140	0	0x00e7e7e7	2580	2581	2582	2583	cl3sta	cl3walk	cl3atta	cl3atta	cl3winc	cl3dyia	cl3ded	cl3fidg	0	30	0	Flesh
 11230	Xeen Madman A	161	89	140	0	0x00e7e7e7	62110	62111	62112	62113	pmn1sta	pmn1waa	pmn1ata	pmn1ata	pmn1wia	pmn1dea	pmn1ded	pmn1fia	0	30	0	Flesh
-11231	Xeen Madman B	161	89	140	0	0x00e7e7e7	62110	62111	62112	62113	pmn2sta	pmn2waa	pmn2ata	pmn2ata	pmn2wia	pmn2dea	pmn2ded	pmn2fia	0	30	0	Flesh
+11231	Xeen Madman B	161	60	140	0	0x00e7e7e7	62110	62111	62112	62113	pmn2sta	pmn2waa	pmn2ata	pmn2ata	pmn2wia	pmn2dea	pmn2ded	pmn2fia	0	30	0	Flesh
 11232	Xeen Madman C	161	89	140	0	0x00e7e7e7	62110	62111	62112	62113	pmn3sta	pmn3waa	pmn3ata	pmn3ata	pmn3wia	pmn3dea	pmn3ded	pmn3fia	0	30	0	Flesh
 11233	Xeen Madman D	161	89	140	0	0x00e7e7e7	62110	62111	62112	62113	pmn1sta	pmn1waa	pmn1ata	pmn1ata	pmn1wia	pmn1dea	pmn1ded	pmn1fia	0	30	0	Flesh
 11240	Xeen Skeleton A	166	48	140	0	0x00e7e7e7	3040	3041	3042	3043	ske1st	ske1wa	ske1at	ske1at	ske1wi	ske1dy	ske1ded	ske1fi	-20	30	0	Bone
@@ -171,7 +171,7 @@ Monster Descriptor Data	Descriptor																		Hit reaction
 11342	Xeen Swarm C	148	69	140	0	0x00e7e7e7	62030	62031	62032	62033	drg3hoa	drg3fla	drg3ata	drg3ata	drg3wia	drg3dea	drg3die	drg3fla	0	30	0	Chitin
 11350	Xeen Hornet A	220	60	200	0	0x007eff9d	62190	62191	62192	62193	m557w	m557w	m557a	m557a	m557n	m557d	m557x	m557f	-40	100	1	Chitin
 11351	Xeen Hornet B	220	60	200	0	0x0084d8ff	62190	62191	62192	62193	m558w	m558w	m558a	m558a	m558n	m558d	m558x	m558f	-40	100	1	Chitin
-11352	Xeen Hornet C	220	60	200	0	0x00ff81fc	62194	62195	62196	62197	m559w	m559w	m559a	m559a	m559n	m559d	m559x	m559f	-40	100	1	Chitin
+11352	Xeen Hornet C	184	80	200	0	0x00ff81fc	62194	62195	62196	62197	m559w	m559w	m559a	m559a	m559n	m559d	m559x	m559f	-40	100	1	Chitin
 11360	Xeen Crawler A	132	127	1	0	0x00000000	2320	2321	2322	2323	7m403s	7m403w	7m403a	7m403a	7m403n	7m403d	7m403x	7m403f	-120	100	0	Chitin
 11361	Xeen Crawler B	132	127	1	0	0x0078ff78	2320	2321	2322	2323	m404s	m404w	m404a	m404a	m404n	m404d	m404x	m404f	-120	100	0	Chitin
 11362	Xeen Crawler C	132	127	1	0	0x00ff7878	2320	2321	2322	2323	7m405s	7m405w	7m405a	7m405a	7m405n	7m405d	7m405x	7m405f	-120	100	0	Chitin
@@ -188,8 +188,8 @@ Monster Descriptor Data	Descriptor																		Hit reaction
 11392	Xeen Rat C	59	40	140	0	0x00e7e7e7	3010	3011	3012	3013	rCtsta	rCtwala	rCtatta0	rCtatta0	rCtwina0	rCtdyia0	rCtdyif0	rCtfia	0	30	0	Flesh
 11393	Xeen Rat D	74	50	140	0	0x00e7e7e7	3010	3011	3012	3013	rCtsta	rCtwala	rCtatta0	rCtatta0	rCtwina0	rCtdyia0	rCtdyif0	rCtfia	0	30	0	Flesh
 11400	Xeen Sewer Stalker A	160	60	200	0	0x007eff9d	1120	1121	1122	1123	m449s	m449w	m449a	m449a	m449n	m449d	m449x	m449f	-70	100	1	Flesh
-11401	Xeen Sewer Stalker B	160	60	200	0	0x0084d8ff	1120	1121	1122	1123	m450s	m450w	m450a	m450a	m450n	m450d	m450x	m450f	-70	100	1	Flesh
-11402	Xeen Sewer Stalker C	160	60	200	0	0x00ff81fc	1120	1121	1122	1123	m451s	m451w	m451a	m451a	m451n	m451d	m451x	m451f	-70	100	1	Flesh
+11401	Xeen Sewer Stalker B	160	88	200	0	0x0084d8ff	1120	1121	1122	1123	m450s	m450w	m450a	m450a	m450n	m450d	m450x	m450f	-70	100	1	Flesh
+11402	Xeen Sewer Stalker C	160	100	200	0	0x00ff81fc	1120	1121	1122	1123	m451s	m451w	m451a	m451a	m451n	m451d	m451x	m451f	-70	100	1	Flesh
 11403	Xeen Rooka the Rat Queen	160	60	200	0	0x00ff81fc	1120	1121	1122	1123	m451s	m451w	m451a	m451a	m451n	m451d	m451x	m451f	-70	100	1	Flesh
 11410	Xeen Wolf A	160	100	200	0	0x00000000	1280	1281	1282	1283	m513s	m513w	m513a	m513a	m513n	m513d	m513x	m513f	-130	100	1	Flesh
 11411	Xeen Wolf B	191	100	200	0	0x00000000	1280	1281	1282	1283	m514s	m514w	m514a	m514a	m514n	m514d	m514x	m514f	-130	100	1	Flesh
@@ -204,8 +204,8 @@ Monster Descriptor Data	Descriptor																		Hit reaction
 11440	Xeen Sand Worm A	127	130	140	130	0x00000000	62140	62141	62142	62143	m163s	m163w	m163a	m163a	m163n	m163d	m163x	m163f	-80	100	0	Flesh
 11441	Xeen Sand Worm B	110	120	140	120	0x00c47680	62200	62201	62202	62203	m164s	m164w	m164a	m164a	m164n	m164d	m164x	m164f	-80	100	0	Flesh
 11442	Xeen Sand Worm C	146	149	140	149	0x0089b1ff	62144	62145	62146	62147	m165s	m165w	m165a	m165a	m165n	m165d	m165x	m165f	-80	100	0	Flesh
-11450	Xeen Toad A	160	120	200	0	0x007eff9d	62000	62001	62002	62003	m569s	m569w	m569a	m569a	m569n	m569d	m569x	m569f	-50	100	1	Flesh
-11451	Xeen Toad B	160	120	200	0	0x0084d8ff	62000	62001	62002	62003	m570s	m570w	m570a	m570a	m570n	m570d	m570x	m570f	-50	100	1	Flesh
+11450	Xeen Toad A	102	120	200	0	0x007eff9d	62000	62001	62002	62003	m569s	m569w	m569a	m569a	m569n	m569d	m569x	m569f	-50	100	1	Flesh
+11451	Xeen Toad B	102	120	200	0	0x0084d8ff	62000	62001	62002	62003	m570s	m570w	m570a	m570a	m570n	m570d	m570x	m570f	-50	100	1	Flesh
 11452	Xeen Toad C	160	120	200	0	0x00ff81fc	62004	62005	62006	62007	m571s	m571w	m571a	m571a	m571n	m571d	m571x	m571f	-50	100	1	Flesh
 11460	Xeen Swamp Thing A	199	112	0	0	0x00000000	62220	62221	62222	62223	m480s	m480s	m480a	m480a	m480n	m480d	m480x	m480s	-40	100	0	Wood
 11461	Xeen Swamp Thing B	199	112	0	0	0x00000000	62220	62221	62222	62223	m480s	m480s	m480a	m480a	m480n	m480d	m480x	m480s	-40	100	0	Wood
@@ -224,9 +224,9 @@ Monster Descriptor Data	Descriptor																		Hit reaction
 11500	Xeen Snake Man A	160	100	200	0	0x00000000	62230	62231	62232	62233	m525s	m525w	m525a	m525a	m525n	m525d	m525x	m525f	-130	100	1	Flesh
 11501	Xeen Snake Man B	160	110	200	0	0x00000000	62230	62231	62232	62233	m526s	m526w	m526a	m526a	m526n	m526d	m526x	m526f	-130	100	1	Flesh
 11502	Xeen Snake Man C	160	120	200	0	0x00000000	62234	62235	62236	62237	m527s	m527w	m527a	m527a	m527n	m527d	m527x	m527f	-130	100	1	Flesh
-11510	Xeen Iguanasaurus A	160	100	200	0	0x007eff9d	62130	62131	62132	62133	m517s	m517w	m517a	m517a	m517n	m517d	m517x	m517f	-80	100	1	Flesh
-11511	Xeen Iguanasaurus B	160	100	200	0	0x0084d8ff	62130	62131	62132	62133	m518s	m518w	m518a	m518a	m518n	m518d	m518x	m518f	-80	100	1	Flesh
-11512	Xeen Iguanasaurus C	160	100	200	0	0x00ff81fc	62134	62135	62136	62137	m519s	m519w	m519a	m519a	m519n	m519d	m519x	m519f	-80	100	1	Flesh
+11510	Xeen Iguanasaurus A	141	100	200	0	0x007eff9d	62130	62131	62132	62133	m517s	m517w	m517a	m517a	m517n	m517d	m517x	m517f	-80	100	1	Flesh
+11511	Xeen Iguanasaurus B	141	100	200	0	0x0084d8ff	62130	62131	62132	62133	m518s	m518w	m518a	m518a	m518n	m518d	m518x	m518f	-80	100	1	Flesh
+11512	Xeen Iguanasaurus C	141	100	200	0	0x00ff81fc	62134	62135	62136	62137	m519s	m519w	m519a	m519a	m519n	m519d	m519x	m519f	-80	100	1	Flesh
 11520	Xeen Harpy A	93	87	140	0	0x00e7e7e7	62120	62121	62122	62123	hrp1fly	hrp1fly	hrp1atk	hrp1atk	hrp1wnc	hrp1dth	hrp1ded	hrp1fly	-50	30	0	Flesh
 11521	Xeen Harpy B	93	87	140	0	0x00e7e7e7	62120	62121	62122	62123	hrp2fly	hrp2fly	hrp2atk	hrp2atk	hrp2wnc	hrp2dth	hrp2ded	hrp2fly	-50	30	0	Flesh
 11522	Xeen Harpy C	93	87	140	0	0x00e7e7e7	62124	62125	62126	62127	hrp3fly	hrp3fly	hrp3atk	hrp3atk	hrp3wnc	hrp3dth	hrp3ded	hrp3fly	-50	30	0	Flesh
@@ -264,11 +264,11 @@ Monster Descriptor Data	Descriptor																		Hit reaction
 11593	Xeen Elemental Golem D	215	94	1	0	0x00ffff78	62100	62101	62102	62103	m257s	m257w	m257a	m257a	m257n	m257d	m257x	m257f	-40	100	0	Metal
 11594	Xeen Elemental Golem E	215	94	1	0	0x00ffff78	62100	62101	62102	62103	m257s	m257w	m257a	m257a	m257n	m257d	m257x	m257f	-40	100	0	Metal
 11600	Xeen Construct A	160	90	200	0	0x007eff9d	62040	62041	62042	62043	m593s	m593w	m593a	m593a	m593n	m593d	m593x	m593f	-100	100	1	Metal
-11601	Xeen Construct B	160	90	200	0	0x0084d8ff	62050	62051	62052	62053	m594s	m594w	m594a	m594a	m594n	m594d	m594x	m594f	-100	100	1	Metal
+11601	Xeen Construct B	160	60	200	0	0x0084d8ff	62050	62051	62052	62053	m594s	m594w	m594a	m594a	m594n	m594d	m594x	m594f	-100	100	1	Metal
 11602	Xeen Construct C	160	90	200	0	0x00ff81fc	62060	62061	62062	62063	m595s	m595w	m595a	m595a	m595n	m595d	m595x	m595f	-100	100	1	Metal
 11603	Xeen Construct D	155	55	200	0	0x0084d8ff	62160	62161	62162	62163	m594s	m594w	m594a	m594a	m594n	m594d	m594x	m594f	-100	100	1	Metal
 11610	Xeen Robot A	168	63	140	0	0x00e7e7e7	3020	3021	3022	3023	rob1fla	rob1fla	rob1ata	rob1ata	rob1wia	rob1dea	rob1dea	rob1fia	-20	30	0	MetalHollow
-11611	Xeen Robot B	188	63	140	0	0x00e7e7e7	3020	3021	3022	3023	rob2fla	rob2fla	rob2ata	rob2ata	rob2wia	rob2dea	rob2dea	rob2fia	-20	30	0	MetalHollow
+11611	Xeen Robot B	188	106	140	0	0x00e7e7e7	3020	3021	3022	3023	rob2fla	rob2fla	rob2ata	rob2ata	rob2wia	rob2dea	rob2dea	rob2fia	-20	30	0	MetalHollow
 11612	Xeen Robot C	228	63	140	0	0x00e7e7e7	3020	3021	3022	3023	rob3fla	rob3fla	rob3ata	rob3ata	rob3wia	rob3dea	rob3dea	rob3fia	-20	30	0	MetalHollow
 11620	Xeen Elemental A	175	57	140	0	0x00e7e7e7	2710	2711	2712	2713	fie1sta	fie1fla0	fie1ata0	fie1ata0	fie1wia0	fie1dea0	fie1dea0	fie1fla0	0	30	0	Ethereal
 11621	Xeen Elemental B	175	57	140	0	0x00e7e7e7	2710	2711	2712	2713	fie2sta	fie2fla0	fie2ata0	fie2ata0	fie2wia0	fie2dea0	fie2dea0	fie2fla0	0	30	0	Ethereal
@@ -276,16 +276,16 @@ Monster Descriptor Data	Descriptor																		Hit reaction
 11623	Xeen Elemental D	175	57	140	0	0x00e7e7e7	2710	2711	2712	2713	fie3sta	fie3fla0	fie3ata0	fie3ata0	fie3wia0	fie3dea0	fie3dea0	fie3fla0	0	30	0	Ethereal
 11624	Xeen Elemental E	168	62	140	0	0x00e7e7e7	2690	2691	2692	2693	aie1fla	aie1fla	aie1atA	aie1atA	aie1wia	aie1dea	aie1dea	aie1fla	0	30	0	Ethereal
 11625	Xeen Elemental F	180	100	1	0	0x00000000	1800	1801	1802	1803	m211s	m211w	m211a	m211a	m211n	m211d	m211x	m211f	-60	100	0	Liquid
-11626	Xeen Elemental G	150	85	140	0	0x00000000	1770	1771	1772	1773	m199s	m199w	m199a	m199a	m199n	m199d	m199x	m199f	-40	100	0	Stone
+11626	Xeen Elemental G	150	70	140	0	0x00000000	1770	1771	1772	1773	m199s	m199w	m199a	m199a	m199n	m199d	m199x	m199f	-40	100	0	Stone
 11700	Xeen Air Elemental A	150	62	140	0	0x00e7e7e7	2690	2691	2692	2693	aie2fla	aie2fla	aie2atA	aie2atA	aie2wia	aie2dea	aie2dea	aie2fla	0	30	0	Ethereal
 11701	Xeen Air Elemental B	150	89	140	0	0x00e7e7e7	2690	2691	2692	2693	aie3fla	aie3fla	aie3atA	aie3atA	aie3wia	aie3dea	aie3dea	aie3fla	0	30	0	Ethereal
 11702	Xeen Air Elemental C	150	89	140	0	0x00e7e7e7	2690	2691	2692	2693	aie3fla	aie3fla	aie3atA	aie3atA	aie3wia	aie3dea	aie3dea	aie3fla	0	30	0	Ethereal
 11710	Xeen Water Elemental A	202	100	1	0	0x0078ff78	1800	1801	1802	1803	m212s	m212w	m212a	m212a	m212n	m212d	m212x	m212f	-60	100	0	Liquid
 11711	Xeen Water Elemental B	224	100	1	0	0x00ff5aff	1800	1801	1802	1803	m213s	m213w	m213a	m213a	m213n	m213d	m213x	m213f	-60	100	0	Liquid
 11712	Xeen Water Elemental C	224	100	1	0	0x00ff5aff	1800	1801	1802	1803	m213s	m213w	m213a	m213a	m213n	m213d	m213x	m213f	-60	100	0	Liquid
-11720	Xeen Earth Elemental A	210	111	140	0	0x00ffdc00	1770	1771	1772	1773	m200s	m200w	m200a	m200a	m200n	m200d	m200x	m200f	-40	100	0	Stone
-11721	Xeen Earth Elemental B	260	140	140	0	0x00ff78b4	1770	1771	1772	1773	m201s	m201w	m201a	m201a	m201n	m201d	m201x	m201f	-40	100	0	Stone
-11722	Xeen Earth Elemental C	260	140	140	0	0x00ff78b4	1770	1771	1772	1773	m201s	m201w	m201a	m201a	m201n	m201d	m201x	m201f	-40	100	0	Stone
+11720	Xeen Earth Elemental A	210	90	140	0	0x00ffdc00	1770	1771	1772	1773	m200s	m200w	m200a	m200a	m200n	m200d	m200x	m200f	-40	100	0	Stone
+11721	Xeen Earth Elemental B	260	115	140	0	0x00ff78b4	1770	1771	1772	1773	m201s	m201w	m201a	m201a	m201n	m201d	m201x	m201f	-40	100	0	Stone
+11722	Xeen Earth Elemental C	260	115	140	0	0x00ff78b4	1770	1771	1772	1773	m201s	m201w	m201a	m201a	m201n	m201d	m201x	m201f	-40	100	0	Stone
 11630	Xeen Demon A	179	65	140	0	0x00e7e7e7	2620	2621	2622	2623	dAnstda	dAnwalka	dAnatkA0	dAnatkA0	dAnwnca0	dAndtha0	m498x	dAnfgta	0	30	0	Flesh
 11631	Xeen Demon B	179	65	140	0	0x00e7e7e7	2620	2621	2622	2623	dBnstda	dBnwalka	dBnatkA0	dBnatkA0	dBnwnca0	dBndtha0	m498x	dBnfgta	0	30	0	Flesh
 11632	Xeen Demon C	179	65	140	0	0x00e7e7e7	2620	2621	2622	2623	dCnstda	dCnwalka	dCnatkA0	dCnatkA0	dCnwnca0	dCndtha0	m498x	dCnfgta	0	30	0	Flesh
@@ -304,7 +304,7 @@ Monster Descriptor Data	Descriptor																		Hit reaction
 11654	Xeen Megadragon	500	200	200	0	0x00000000	63124	63125	63126	63127	m495w	m495w	m495a	m495a	m495n	m495d	m495x	m495w	-40	100	1	Flesh
 11660	Xeen Hydra A	233	121	140	0	0x00e7e7e7	2810	2811	2812	2813	hydfid	hydwal	Hydatk	Hydatk	hydwin	hyddyi	hydded	hydfid	0	30	0	Flesh
 11661	Xeen Hydra B	233	121	140	0	0x00e7e7e7	2810	2811	2812	2813	hy2fid	hy2wal	Hy2atk	Hy2atk	hy2win	hy2dyi	hy2ded	hy2fid	0	30	0	Flesh
-11662	Xeen Hydra C	233	121	140	0	0x00e7e7e7	2810	2811	2812	2813	hy3fid	hy3wal	Hy3atk	Hy3atk	hy3win	hy3dyi	hy3ded	hy3fid	0	30	0	Flesh
+11662	Xeen Hydra C	346	121	140	0	0x00e7e7e7	2810	2811	2812	2813	hy3fid	hy3wal	Hy3atk	Hy3atk	hy3win	hy3dyi	hy3ded	hy3fid	0	30	0	Flesh
 11670	Xeen Bone Dragon A	450	120	200	0	0x00000000	1540	1541	1542	1543	m617w	m617w	m617a	m617a	m617n	m617d	m617x	m617w	-55	100	1	Bone
 11671	Xeen Bone Dragon B	450	120	200	0	0x00000000	1540	1541	1542	1543	m618w	m618w	m618a	m618a	m618n	m618d	m618x	m618w	-55	100	1	Bone
 11672	Xeen Bone Dragon C	450	120	200	0	0x00000000	1540	1541	1542	1543	m619w	m619w	m619a	m619a	m619n	m619d	m619x	m619w	-55	100	1	Bone

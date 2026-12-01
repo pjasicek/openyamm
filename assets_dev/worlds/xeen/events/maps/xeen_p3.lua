@@ -22,7 +22,7 @@ RegisterEvent(3, "The return dais", function()
         evt.StatusText("The dais is dark and still.")
         return
     end
-    evt.MoveToMap(27136, -17408, 768, 768, 0, 0, 0, 1, "xeen_d7.blv")
+    evt.MoveToMap(27904, -18176, 768, 768, 0, 0, 0, 1, "xeen_d7.blv")
 end, "The return dais")
 
 -- evt:dais_hide
@@ -120,7 +120,7 @@ end, nil)
 
 -- evt:way_up
 RegisterEvent(16, "The dust shaft", function()
-    evt.MoveToMap(27136, -17408, 768, 768, 0, 0, 0, 1, "xeen_d7.blv")
+    evt.MoveToMap(27904, -18176, 768, 768, 0, 0, 0, 1, "xeen_d7.blv")
 end, "The dust shaft")
 
 -- evt:gate_keep
@@ -138,7 +138,7 @@ RegisterEvent(18, "The return dais", function()
         evt.StatusText("The dais is dark and still.")
         return
     end
-    evt.MoveToMap(27136, -17408, 768, 768, 0, 0, 0, 1, "xeen_d7.blv")
+    evt.MoveToMap(27904, -18176, 768, 768, 0, 0, 0, 1, "xeen_d7.blv")
 end, "The return dais")
 
 -- evt:dais_load
@@ -175,5 +175,5 @@ end, "The Earth Sleeper")
 
 -- evt:way_up_column
 RegisterEvent(23, "The dust shaft", function()
-    evt.MoveToMap(27136, -17408, 768, 768, 0, 0, 0, 1, "xeen_d7.blv")
+    evt.MoveToMap(27904, -18176, 768, 768, 0, 0, 0, 1, "xeen_d7.blv")
 end, "The dust shaft")

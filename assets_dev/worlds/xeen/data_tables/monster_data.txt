@@ -52,8 +52,8 @@ Default Monster Data					Stats								Movement and Combat					Attack 1			Attack 
 11081	Giant	Xeen Giant B	50	400	36	3000	16%41D10+L5	1	N	Med	Aggress	2	280	70	0	Uncon	Phys	6D7+16	0	0	0	0	0	0	0	0	0	18	18	18	18	10	18	18	18	18	0	0
 11082	Elder Giant	Xeen Giant C	62	570	46	4464	23%101D10+L5	1	N	Short	Aggress	2	300	70	0	Uncon	Phys	7D7+19	0	0	0	0	0	0	0	0	0	30	30	30	30	10	30	30	30	30	0	0
 11083	Cyclops	Xeen Giant D	38	258	31	1824	10%32D8+L4	1	N	Long	Normal	2	270	80	0	Afraid	Phys	5D7+12	0	25	Phys	3D8+9	Rock	0	0	0	0	15	15	15	15	10	15	15	15	15	0	0
-11084	Giant	Xeen Giant E	50	400	36	3000	16%41D10+L5	1	N	Med	Aggress	2	280	70	0	Uncon	Phys	6D7+16	0	0	0	0	0	0	0	0	0	18	18	18	18	10	18	18	18	18	0	0
-11085	Elder Giant	Xeen Giant F	58	510	42	3944	21%89D10+L5	1	N	Short	Aggress	2	300	70	0	Uncon	Phys	6D8+17	0	0	0	0	0	0	0	0	0	30	30	30	30	10	30	30	30	30	0	0
+11084	Giant	Xeen Giant E	50	400	36	3000	16%41D10+L5	1	N	Med	Aggress	2	280	70	0	Uncon	Phys	6D7+16	0	25	Phys	4D7+12	Rock	0	0	0	0	18	18	18	18	10	18	18	18	18	0	0
+11085	Elder Giant	Xeen Giant F	58	510	42	3944	21%89D10+L5	1	N	Short	Aggress	2	300	70	0	Uncon	Phys	6D8+17	0	25	Phys	4D8+13	Rock	0	0	0	0	30	30	30	30	10	30	30	30	30	0	0
 11090	Minotaur	Xeen Minotaur A	38	258	40	1824	10%32D8+L4	1	N	Long	Normal	2	250	80	0	Age	Phys	5D7+12	0	0	0	0	0	0	0	0	0	15	15	15	15	10	10	10	15	15	0	0
 11091	Gorgon	Xeen Minotaur B	45	338	44	2475	14%42D8+L4	1	N	Med	Aggress	2	260	70	0	Stone	Phys	5D8+14	0	0	0	0	0	0	0	0	0	18	18	18	18	10	10	10	18	18	0	0
 11092	Minotaur Lord	Xeen Minotaur C	55	468	52	3575	20%49D10+L5	1	N	Short	Suicidal	2	300	70	0	0	Phys	6D8+16	0	0	0	0	0	0	0	0	0	18	18	18	18	10	10	10	18	18	0	0
@@ -120,7 +120,7 @@ Default Monster Data					Stats								Movement and Combat					Attack 1			Attack 
 11210	Cleric of Yak	Xeen Cultist A	14	62	14	336	5%11D4+L2	1	N	Med	Normal	4	160	90	0	0	Air	2D6+6	Air	0	0	0	0	25	"Sparks,E,4"	0	0	5	20	5	5	5	5	5	5	5	0	0
 11211	Yak Priest	Xeen Cultist B	20	100	16	600	9%12D8+L2	1	N	Med	Normal	4	180	90	0	0	Air	3D6+8	Air	0	0	0	0	25	"Fireball,E,5"	0	0	5	5	5	5	5	5	5	5	5	0	0
 11212	Yak Elder	Xeen Cultist C	28	162	23	1064	9%19D8+L3	1	N	Med	Aggress	4	200	80	0	0	Air	4D6+11	Air	0	0	0	0	25	"Mind Blast,E,6"	0	0	15	15	15	15	15	15	15	15	15	0	0
-11213	Yak Master	Xeen Yak Master	35	684	30	1575	68D10+L5	1	N	Med	Aggress	4	200	80	0	Curse	Air	4D8+12	Air	0	0	0	0	35	"Mind Blast,M,8"	25	"Fireball,M,8"	15	15	15	15	15	15	15	15	15	0	0
+11213	Yak Master	Xeen Yak Master	35	684	30	1575	68D10+L5	1	Y	Med	Aggress	4	200	80	0	Curse	Air	4D8+12	Air	0	0	0	0	35	"Mind Blast,M,8"	25	"Fireball,M,8"	15	15	15	15	15	15	15	15	15	0	0
 11220	Mok Heretic	Xeen Heretic A	25	138	20	875	7%16D8+L3	1	N	Med	Normal	4	160	80	0	0	Air	3D8+8	Air	0	0	0	0	25	"Mind Blast,E,6"	0	0	5	5	5	5	5	5	5	5	5	0	0
 11221	Heretic Priest	Xeen Heretic B	35	228	30	1575	8%28D8+L4	1	N	Med	Normal	4	180	80	0	0	Air	4D8+12	Air	0	0	0	0	25	"Harm,M,8"	0	0	15	15	15	15	15	15	15	15	15	0	0
 11222	Heretic Lord	Xeen Heretic C	45	338	34	2475	14%42D8+L4	1	N	Med	Aggress	4	200	70	0	0	Air	5D8+14	Air	0	0	0	0	30	"Psychic Shock,M,10"	0	0	18	18	18	18	18	18	18	18	18	0	0
@@ -135,10 +135,10 @@ Default Monster Data					Stats								Movement and Combat					Attack 1			Attack 
 11250	Zombie	Xeen Zombie A	8	30	8	144	4%6D4+L1	0	N	Med	Aggress	1	160	90	0	Disease1	Phys	1D9+3	0	0	0	0	0	0	0	0	0	0	0	0	0	Imm	0	20	0	0	0	0
 11251	Ghoul	Xeen Zombie B	12	50	13	264	4%8D4+L1	0	N	Med	Aggress	1	180	90	0	Paralyze	Phys	2D5+5	0	0	0	0	0	0	0	0	0	5	5	5	5	Imm	0	30	5	5	0	0
 11252	Grave Ghoul	Xeen Zombie C	18	86	15	504	8%10D8+L2	0	N	Med	Suicidal	1	200	90	0	Disease2	Phys	2D9+6	0	0	0	0	0	0	0	0	0	5	5	5	5	Imm	0	30	5	5	0	0
-11260	Polter-Fool	Xeen Spirit A	18	86	15	504	8%10D8+L2	0	Y	Free	Normal	4	240	90	0	Age	Dark	2D9+6	0	0	0	0	0	0	0	0	0	5	5	5	5	Imm	0	Imm	5	5	30	0
+11260	Polter-Fool	Xeen Spirit A	18	86	15	504	8%10D8+L2	0	N	Free	Normal	4	240	90	0	Age	Dark	2D9+6	0	0	0	0	0	0	0	0	0	5	5	5	5	Imm	0	Imm	5	5	30	0
 11261	Tomb Guard	Xeen Spirit B	26	146	21	936	8%17D8+L3	0	Y	Long	Normal	4	260	80	0	Age	Dark	3D8+9	0	0	0	0	0	0	0	0	0	15	15	15	15	Imm	0	Imm	15	15	30	0
 11262	Tomb Terror	Xeen Spirit C	40	280	32	2000	11%35D8+L4	0	Y	Med	Suicidal	4	300	80	0	Curse	Dark	5D7+14	0	0	0	0	0	0	0	0	0	15	15	15	15	Imm	0	Imm	15	15	30	0
-11263	Ghost Rider	Xeen Spirit D	27	154	22	999	8%18D8+L3	0	Y	Long	Normal	4	260	80	0	Age	Dark	3D8+10	0	0	0	0	0	0	0	0	0	15	15	15	15	Imm	0	Imm	15	15	30	0
+11263	Ghost Rider	Xeen Spirit D	27	154	22	999	8%18D8+L3	0	N	Long	Normal	4	260	80	0	Age	Dark	3D8+10	0	0	0	0	0	0	0	0	0	15	15	15	15	Imm	0	Imm	15	15	30	0
 11270	Tomb Mummy	Xeen Mummy A	42	302	33	2184	12%37D8+L4	0	N	Med	Aggress	4	224	70	0	BrkItem	Dark	5D7+15	0	0	0	0	0	0	0	0	0	18	18	20	20	Imm	0	56	18	18	30	0
 11271	Pyramid Guard	Xeen Mummy B	52	426	38	3224	18%45D10+L5	0	N	Med	Aggress	4	224	70	0	Disease2	Dark	6D7+17	0	0	0	0	0	0	0	0	0	18	18	20	20	Imm	0	56	18	18	30	0
 11272	Royal Mummy	Xeen Mummy C	65	618	48	4875	25%110D10+L5	0	N	Med	Aggress	4	224	70	0	DrainSP	Dark	7D7+20	0	0	0	0	0	0	0	0	0	30	30	20	20	Imm	0	80	30	30	30	0
@@ -147,7 +147,7 @@ Default Monster Data					Stats								Movement and Combat					Attack 1			Attack 
 11280	Lich	Xeen Lich A	35	228	30	1575	8%28D8+L4	0	N	Med	Aggress	4	180	80	0	Uncon	Ener	4D8+12	Ener	0	0	0	0	0	0	0	0	15	15	15	15	Imm	0	50	15	15	0	0
 11281	Greater Lich	Xeen Lich B	50	400	36	3000	16%41D10+L5	0	N	Med	Aggress	4	200	70	0	0	Fire	6D7+16	Fire	0	0	0	0	30	"Shrapmetal,M,10"	0	0	18	18	18	18	Imm	0	56	18	18	0	0
 11282	Lich Lord	Xeen Lich C	65	618	48	4875	25%110D10+L5	0	N	Short	Suicidal	4	220	70	0	Errad	Ener	7D7+20	Ener	0	0	0	0	25	"Dragon Breath,M,12"	0	0	30	30	30	30	Imm	0	80	30	30	0	0
-11284	Power Lich	Xeen Lich D	75	788	59	6375	33%144D10+L6	0	N	Short	Suicidal	4	220	70	0	0	Ener	8D7+23	Ener	0	0	0	0	30	"Dragon Breath,M,14"	0	0	30	30	30	30	Imm	0	80	30	30	0	0
+11284	Power Lich	Xeen Lich D	75	788	59	6375	33%144D10+L6	0	Y	Short	Suicidal	4	220	70	0	0	Ener	8D7+23	Ener	0	0	0	0	30	"Dragon Breath,M,14"	0	0	30	30	30	30	Imm	0	80	30	30	0	0
 11285	Skeletal Lich	Xeen Lich E	85	978	71	8075	50%109D20+L6	0	N	Short	Suicidal	4	220	70	0	Errad	Ener	9D7+26	Ener	0	0	0	0	30	"Dragon Breath,G,16"	0	0	30	30	30	30	Imm	0	80	30	30	0	0
 11283	Sandro	Xeen Sandro	65	1854	48	4875	173D20+L6	0	N	Short	Suicidal	4	220	70	0	Dead	Ener	7D7+20	Ener	0	0	0	0	20	"Finger of Death,M,12"	30	"Shrapmetal,M,12"	30	30	30	30	Imm	0	80	30	30	0	0
 11290	Gnome Vampire	Xeen Vampire A	32	198	27	1344	7%24D8+L3	1	N	Med	Aggress	2	220	80	0	DrainSP	Phys	4D7+12	0	0	0	0	0	0	0	0	0	15	20	20	15	Imm	0	50	15	15	0	0
@@ -252,7 +252,7 @@ Default Monster Data					Stats								Movement and Combat					Attack 1			Attack 
 11562	Griffin	Xeen Roc C	48	374	35	2784	15%38D10+L4	1	Y	Med	Suicidal	3	325	70	0	0	Phys	6D7+14	0	0	0	0	0	0	0	0	0	18	18	18	18	20	18	18	18	18	0	0
 11570	Floating Eye	Xeen Eye A	40	280	32	2000	11%35D8+L4	1	Y	Med	Aggress	4	140	80	0	Paralyze	Water	5D7+14	Water	0	0	0	0	0	0	0	0	10	10	15	10	15	15	15	15	15	0	0
 11571	Terrible Eye	Xeen Eye B	50	400	36	3000	16%41D10+L5	1	Y	Med	Aggress	4	160	70	0	Insane	Fire	6D7+16	Fire	0	0	0	0	0	0	0	0	10	10	18	10	18	18	18	18	18	0	0
-11572	Gamma Gazer	Xeen Eye C	65	618	48	4875	25%110D10+L5	1	Y	Short	Suicidal	4	180	70	0	0	Ener	7D7+20	Ener	0	0	0	0	20	"Implosion,M,10"	0	0	Imm	Imm	30	Imm	30	30	30	30	30	0	0
+11572	Gamma Gazer	Xeen Eye C	65	618	48	4875	25%110D10+L5	1	N	Short	Suicidal	4	180	70	0	0	Ener	7D7+20	Ener	0	0	0	0	20	"Implosion,M,10"	0	0	Imm	Imm	30	Imm	30	30	30	30	30	0	0
 11580	Wood Golem	Xeen Golem A	18	86	20	504	8%10D8+L2	0	N	Short	Suicidal	1	160	90	0	0	Phys	2D9+6	0	0	0	0	0	0	0	0	0	0	5	20	20	Imm	Imm	Imm	5	5	0	0
 11581	Stone Golem	Xeen Golem B	26	146	27	936	8%17D8+L3	0	N	Short	Suicidal	1	170	80	0	0	Phys	3D8+9	0	0	0	0	0	0	0	0	0	15	15	15	20	Imm	Imm	Imm	15	15	0	0
 11582	Iron Golem	Xeen Golem C	40	280	42	2000	11%35D8+L4	0	N	Short	Suicidal	1	180	80	0	BrkArmor	Phys	5D7+14	0	0	0	0	0	0	0	0	0	15	15	15	15	Imm	Imm	Imm	15	15	20	0
@@ -270,7 +270,7 @@ Default Monster Data					Stats								Movement and Combat					Attack 1			Attack 
 11602	Carnage Hand	Xeen Construct C	35	228	30	1575	8%28D8+L4	1	Y	Short	Suicidal	2	200	80	0	BrkArmor	Phys	4D8+12	0	0	0	0	0	0	0	0	0	15	15	15	15	20	20	Imm	15	15	0	0
 11603	Xeen's Guard	Xeen Construct D	60	540	70	4200	22%95D10+L5	1	N	Short	Suicidal	2	200	70	0	0	Ener	6D8+18	0	0	0	0	0	0	0	0	0	30	30	30	30	20	20	Imm	30	30	0	0
 11610	Patrol	Xeen Robot A	50	400	47	3000	16%41D10+L5	0	Y	Med	Aggress	4	200	70	0	0	Ener	6D7+16	Ener	0	0	0	0	0	0	0	0	18	18	20	20	Imm	Imm	Imm	18	18	0	0
-11611	Annihilator	Xeen Robot B	62	570	59	4464	23%101D10+L5	0	Y	Short	Suicidal	4	200	70	0	0	Ener	7D7+19	Ener	0	0	0	0	0	0	0	0	30	30	20	20	Imm	Imm	Imm	30	30	0	0
+11611	Annihilator	Xeen Robot B	62	570	59	4464	23%101D10+L5	0	N	Short	Suicidal	4	200	70	0	0	Ener	7D7+19	Ener	0	0	0	0	0	0	0	0	30	30	20	20	Imm	Imm	Imm	30	30	0	0
 11612	Autobot	Xeen Robot C	75	788	76	6375	33%144D10+L6	0	Y	Short	Suicidal	4	200	70	0	Errad	Ener	8D7+23	Ener	0	0	0	0	0	0	0	0	30	30	20	20	Imm	Imm	Imm	30	30	0	0
 11620	Lesser Fire Elemental	Xeen Elemental A	55	468	40	3575	20%49D10+L5	0	Y	Free	Suicidal	4	200	70	0	0	Fire	6D8+16	Fire	0	0	0	0	0	0	0	0	Imm	18	18	18	18	18	18	18	18	30	0
 11621	Fire Elemental	Xeen Elemental B	62	570	46	4464	23%101D10+L5	0	Y	Free	Suicidal	4	220	70	0	0	Fire	7D7+19	Fire	0	0	0	0	20	"Fireball,M,10"	0	0	Imm	30	30	30	30	30	30	30	30	30	0
@@ -288,8 +288,8 @@ Default Monster Data					Stats								Movement and Combat					Attack 1			Attack 
 11720	Earth Elemental	Xeen Earth Elemental A	62	570	46	4464	23%101D10+L5	0	N	Free	Suicidal	2	240	70	0	0	Earth	7D7+19	Earth	0	0	0	0	20	"Blades,M,10"	0	0	30	30	30	Imm	30	30	30	30	30	30	0
 11721	Earth Blaster	Xeen Earth Elemental B	70	700	52	5600	29%126D10+L5	0	N	Free	Suicidal	2	260	70	0	0	Earth	7D8+20	Earth	0	0	0	0	20	"Rock Blast,M,12"	0	0	30	30	30	Imm	30	30	30	30	30	30	0
 11722	Sleeper's Guardian of Earth	Xeen Earth Elemental C	75	788	59	6375	33%144D10+L6	0	N	Free	Suicidal	2	260	70	0	0	Earth	8D7+23	Earth	0	0	0	0	25	"Rock Blast,G,14"	0	0	30	30	30	Imm	30	30	30	30	30	30	0
-11630	Demon	Xeen Demon A	42	302	33	2184	12%37D8+L4	1	N	Med	Aggress	4	200	70	0	0	Phys	5D7+15	0	0	0	0	0	25	"Fireball,M,8"	0	0	Imm	18	0	18	20	18	18	18	18	0	0
-11631	Devil	Xeen Demon B	50	400	36	3000	16%41D10+L5	1	N	Med	Aggress	4	250	70	0	0	Phys	6D7+16	0	0	0	0	0	25	"IceBlast,M,10"	0	0	Imm	18	0	18	20	18	18	18	18	0	0
+11630	Demon	Xeen Demon A	42	302	33	2184	12%37D8+L4	1	Y	Med	Aggress	4	200	70	0	0	Phys	5D7+15	0	0	0	0	0	25	"Fireball,M,8"	0	0	Imm	18	0	18	20	18	18	18	18	0	0
+11631	Devil	Xeen Demon B	50	400	36	3000	16%41D10+L5	1	Y	Med	Aggress	4	250	70	0	0	Phys	6D7+16	0	0	0	0	0	25	"IceBlast,M,10"	0	0	Imm	18	0	18	20	18	18	18	18	0	0
 11632	Screamer	Xeen Demon C	58	510	42	3944	21%89D10+L5	1	N	Short	Suicidal	4	300	70	0	Poison3	Body	6D8+17	0	0	0	0	0	0	0	0	0	Imm	30	0	30	20	30	30	30	30	0	0
 11633	Barkman	Xeen Barkman	60	2160	44	4200	149D20+L6	1	N	Short	Suicidal	4	300	70	0	0	Phys	6D8+18	0	0	0	0	0	30	"Incinerate,M,12"	0	0	Imm	30	0	30	20	30	30	30	30	0	0
 11634	Lord Xeen	Xeen Lord Xeen	85	2200	71	8075	328D20+L6	1	N	Short	Suicidal	4	300	70	0	0	Phys	9D7+26	0	0	0	0	0	25	"Dragon Breath,M,14"	0	0	Imm	30	0	30	20	30	30	30	30	0	0

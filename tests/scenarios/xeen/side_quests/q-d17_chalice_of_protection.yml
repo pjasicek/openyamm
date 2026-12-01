@@ -166,7 +166,10 @@ steps:
   - walk_to: {x: -300, y: 60, z: 896, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -1100, y: 128, z: 896, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -1400, y: 960, z: 896, radius: 64, timeout_seconds: 20, close_dialogs: true}
-  - walk_to: {x: -1984, y: 900, z: 896, radius: 64, timeout_seconds: 20, close_dialogs: true}
+  # The west wall stair's head from the drill hall: straight through the doorway, arrival held to 896 (the planner
+  # puts this x/y on L4's floor above and walks there by the Stair of Silence; promotions 35, 2026-11-30).
+  - walk_to: {x: -1550, y: 960, z: 896, z_tolerance: 120, radius: 64, timeout_seconds: 20, close_dialogs: true}
+  - walk_to: {x: -1984, y: 900, z: 896, z_tolerance: 120, radius: 64, timeout_seconds: 20, close_dialogs: true, plan: false}
   - walk_to: {x: -1984, y: 32, z: 448, z_tolerance: 120, radius: 64, timeout_seconds: 30, close_dialogs: true}
   - walk_to: {x: -1300, y: 32, z: 448, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -1100, y: 960, z: 448, radius: 64, timeout_seconds: 20, close_dialogs: true}

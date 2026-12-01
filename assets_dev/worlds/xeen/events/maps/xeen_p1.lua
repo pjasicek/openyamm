@@ -82,7 +82,7 @@ end, nil)
 
 -- evt:way_up
 RegisterEvent(10, "The heat column", function()
-    evt.MoveToMap(-27456, 17728, 1280, 1792, 0, 0, 0, 1, "xeen_d7.blv")
+    evt.MoveToMap(-27904, 18176, 1280, 1792, 0, 0, 0, 1, "xeen_d7.blv")
 end, "The heat column")
 
 -- evt:dais
@@ -91,7 +91,7 @@ RegisterEvent(11, "The return dais", function()
         evt.StatusText("The dais is dark and still.")
         return
     end
-    evt.MoveToMap(-27456, 17728, 1280, 1792, 0, 0, 0, 1, "xeen_d7.blv")
+    evt.MoveToMap(-27904, 18176, 1280, 1792, 0, 0, 0, 1, "xeen_d7.blv")
 end, "The return dais")
 
 -- evt:dais_disc
@@ -100,7 +100,7 @@ RegisterEvent(12, "The return dais", function()
         evt.StatusText("The dais is dark and still.")
         return
     end
-    evt.MoveToMap(-27456, 17728, 1280, 1792, 0, 0, 0, 1, "xeen_d7.blv")
+    evt.MoveToMap(-27904, 18176, 1280, 1792, 0, 0, 0, 1, "xeen_d7.blv")
 end, "The return dais")
 
 -- evt:dais_hide
@@ -146,7 +146,7 @@ end, "The Fire Sleeper")
 
 -- evt:way_up_column
 RegisterEvent(18, "The heat column", function()
-    evt.MoveToMap(-27456, 17728, 1280, 1792, 0, 0, 0, 1, "xeen_d7.blv")
+    evt.MoveToMap(-27904, 18176, 1280, 1792, 0, 0, 0, 1, "xeen_d7.blv")
 end, "The heat column")
 
 -- evt:camp

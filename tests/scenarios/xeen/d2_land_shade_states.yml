@@ -1,0 +1,34 @@
+# D-241 (2026-12-01, agent xeen-sl-shade): the land keeps the shade of what stands on it and loses it with it. The
+# outdoor bake writes the base land shade with every face that stands at load (the forts' blockhouses shade their
+# yards) and, in <map>.landshade, the land without each hide group; the game lays a group's state over the terrain
+# pages while its faces are hidden (OutdoorWorldRuntime::updateLandShade, OutdoorLightingData::selectLandShade). Here:
+# D2's two forts. Before the west fort burns its yard lies in its shade; after (event 81's face flags: cogs 1 and 2
+# hidden, the ruin 3 shown) the yard is lit, no black pit, and the east fort's yard keeps its shade until it burns too.
+# The two points are texels the forts shade in the bake (direct sun 0 in the base, about 0.46 open).
+#   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/d2_land_shade_states.yml --scenario-no-color
+id: xeen.d241.d2_land_shade_states
+title: "D-241: D2's fort yards keep their shade while the forts stand and lose it when they burn"
+world: xeen
+mode: faithful
+tags: [xeen, outdoor, lighting, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_d2.odm
+  - setup_shortcut: {kind: immortal, value: true}
+  - play_lua: {source: "wait(2); for _ = 1, 3 do if not close() then break end end"}
+  - advance_runtime: {seconds: 1.0}
+  - assert: {land_shade: {x: 2763, y: 17068, states: 0, direct_max: 0.1, report: true}}
+  - assert: {land_shade: {x: 10454, y: 11411, states: 0, direct_max: 0.1, report: true}}
+  - lua_event: {source: "evt.SetFacetBit(1, FacetBits.Invisible, 1) evt.SetFacetBit(2, FacetBits.Invisible, 1) evt.SetFacetBit(3, FacetBits.Invisible, 0)"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {land_shade: {x: 2763, y: 17068, states: 1, direct_min: 0.35, report: true}}
+  - assert: {land_shade: {x: 10454, y: 11411, direct_max: 0.1, report: true}}
+  - lua_event: {source: "evt.SetFacetBit(4, FacetBits.Invisible, 1) evt.SetFacetBit(5, FacetBits.Invisible, 1) evt.SetFacetBit(6, FacetBits.Invisible, 0)"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {land_shade: {x: 2763, y: 17068, direct_min: 0.35, report: true}}
+  - assert: {land_shade: {x: 10454, y: 11411, direct_min: 0.35, report: true}}
+  # The west fort stands again (no event does this; the face flags alone): its yard takes its shade back.
+  - lua_event: {source: "evt.SetFacetBit(1, FacetBits.Invisible, 0) evt.SetFacetBit(2, FacetBits.Invisible, 0)"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {land_shade: {x: 2763, y: 17068, direct_max: 0.1, report: true}}
+  - assert: {land_shade: {x: 10454, y: 11411, direct_min: 0.35, report: true}}

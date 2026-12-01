@@ -255,7 +255,7 @@ steps:
   - walk_to: {x: 0, y: 7300, z: -1792, z_tolerance: 120, radius: 96, timeout_seconds: 40, clear_hostiles: 3000, close_dialogs: true}
   - walk_to: {x: 1500, y: 7000, z: -1792, radius: 96, timeout_seconds: 40, clear_hostiles: 3000, close_dialogs: true}
   - play_lua: {source: "click(84); wait(0.5)"}
-  - assert: {dialog: {active: true, text_contains: "The walls seem to lean on it, and dust runs from the ceiling. Destroy?"}}
+  - assert: {dialog: {active: true, text_contains: "dust runs from the ceiling. Whoever breaks it will be thrown out of the dungeon. Destroy?"}}
   - answer_input: {text: "No"}
   - advance_runtime: {seconds: 0.5, present_dialogs: true}
   - play_lua: {source: "for _ = 1, 3 do if not close() then break end end; if qbit(118148) then error('No broke the Ultimate shrine') end; click(84); wait(0.5)"}

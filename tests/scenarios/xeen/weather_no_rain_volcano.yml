@@ -1,0 +1,96 @@
+# Decision D-220 (2026-11-30, X7 p8 "rain in a vulcano?"): Mount Firestone and the Forbidden Zone never rain; ash falls
+# there instead (their scenes' ash_chance, from the sketch's atmosphere `ash`). source/map_rows.yml states `rain` on
+# every outdoor map (tools/xeen/gen_maps.py refuses a row that does not, an ash map that rains or snows, and an
+# open-air BLV with rain or snow), and bolster_maps.txt's Rain column is `-` for both. The rolled forecast over a
+# year (13 months of 28 days) shows no rain and no snow on X7 or D6. As weather_no_rain_snow_deserts.yml (D-184).
+#   build-xeen/game/openyamm --headless-run-scenario tests/scenarios/xeen/weather_no_rain_volcano.yml --scenario-no-color
+id: xeen.d220.weather_no_rain_volcano
+title: "D-220: no rain or snow on Mount Firestone or the Forbidden Zone"
+world: xeen
+mode: faithful
+tags: [xeen, regression]
+steps:
+  - new_game_flow:
+      start_map: xeen_x7.odm
+  - setup_shortcut: {kind: immortal, value: true}
+  - play_lua: {source: "wait(1); for _ = 1, 3 do if not close() then break end end"}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - load_map: {map: xeen_d6.odm}
+  - play_lua: {source: "wait(1); for _ = 1, 3 do if not close() then break end end"}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}
+  - console: {line: "weather forecast 672", expect_not_contains: " rain "}
+  - console: {line: "weather forecast 672", expect_not_contains: " snow "}
+  - advance_game_time: {minutes: 40320}

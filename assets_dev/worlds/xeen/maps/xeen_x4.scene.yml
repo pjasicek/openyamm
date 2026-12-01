@@ -39117,7 +39117,7 @@ entities:
     position:
       x: -9024
       y: 9504
-      z: 1478
+      z: 1460
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -46092,7 +46092,7 @@ entities:
     position:
       x: -10176
       y: 10368
-      z: 1616
+      z: 1612
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -56142,7 +56142,7 @@ entities:
     position:
       x: -9728
       y: 11162
-      z: 1786
+      z: 1722
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -56157,7 +56157,7 @@ entities:
     position:
       x: -8602
       y: 11059
-      z: 1875
+      z: 1798
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0

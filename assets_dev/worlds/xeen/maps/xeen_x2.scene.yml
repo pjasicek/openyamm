@@ -43822,21 +43822,6 @@ entities:
     decoration_list_id: 474
     ai_attributes: 0
     position:
-      x: -21568
-      y: 18080
-      z: 1904
-    facing: 0
-    event_id_primary: 0
-    event_id_secondary: 0
-    variable_primary: 0
-    variable_secondary: 0
-    special_trigger: 0
-    initial_decoration_flag: 0
-  - entity_index: 453
-    name: 7tree16
-    decoration_list_id: 474
-    ai_attributes: 0
-    position:
       x: -14496
       y: 21472
       z: 1678
@@ -43847,7 +43832,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 454
+  - entity_index: 453
     name: 7tree16
     decoration_list_id: 474
     ai_attributes: 0
@@ -43862,7 +43847,7 @@ entities:
     variable_secondary: 0
     special_trigger: 0
     initial_decoration_flag: 0
-  - entity_index: 455
+  - entity_index: 454
     name: 7tree16
     decoration_list_id: 474
     ai_attributes: 0
@@ -43870,6 +43855,21 @@ entities:
       x: -13376
       y: 21472
       z: 1840
+    facing: 0
+    event_id_primary: 0
+    event_id_secondary: 0
+    variable_primary: 0
+    variable_secondary: 0
+    special_trigger: 0
+    initial_decoration_flag: 0
+  - entity_index: 455
+    name: 7tree16
+    decoration_list_id: 474
+    ai_attributes: 0
+    position:
+      x: -20704
+      y: 18624
+      z: 1774
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -60459,7 +60459,7 @@ entities:
     position:
       x: -21530
       y: 17331
-      z: 1650
+      z: 1220
     facing: 0
     event_id_primary: 0
     event_id_secondary: 0
@@ -62045,9 +62045,9 @@ spawns:
     group: 0
   - spawn_index: 33
     position:
-      x: 19104
-      y: 19168
-      z: 1610
+      x: 19080
+      y: 19210
+      z: 1618
     radius: 32
     type_id: 3
     index: 2
@@ -63326,9 +63326,9 @@ initial_state:
       height: 160
       move_speed: 240
       position:
-        x: -11264
-        y: -13312
-        z: 1344
+        x: -11288
+        y: -13354
+        z: 1350
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0

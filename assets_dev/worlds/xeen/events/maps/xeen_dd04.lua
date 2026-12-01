@@ -37,7 +37,11 @@ end, "Chest")
 -- evt:chest_throne
 RegisterEvent(5, "Chest", function()
     if not (((IsQBitSet(QBit(113028))) or ((XeenQuests.can("q-d1.throne"))))) then
-        XeenQuests.hook("q-d1.throne")
+        if IsQBitSet(QBit(113027)) then
+            evt.StatusText("The royal treasury is bare: what it held went to the Mayor with the gremlins' apology.", 6)
+        else
+            XeenQuests.hook("q-d1.throne")
+        end
         return
     end
     evt.OpenChest(2)
@@ -64,6 +68,8 @@ RegisterEvent(7, "Gettlewaithe's throne", function()
     if IsQBitSet(QBit(113027)) then
         if IsQBitSet(QBit(113028)) then
             XeenQuests.hook("q-d1.throne")
+        elseif IsQBitSet(QBit(113029)) then
+            evt.StatusText("The throne of chairs is empty. The royal treasury is bare: what it held went to the Mayor with the gremlins' apology.", 6)
         else
             evt.StatusText("The throne of chairs is empty. The royal treasury stands beside it.", 4)
         end
@@ -165,6 +171,8 @@ RegisterEvent(22, "Gettlewaithe's throne", function()
     if IsQBitSet(QBit(113027)) then
         if IsQBitSet(QBit(113028)) then
             XeenQuests.hook("q-d1.throne")
+        elseif IsQBitSet(QBit(113029)) then
+            evt.StatusText("The throne of chairs is empty. The royal treasury is bare: what it held went to the Mayor with the gremlins' apology.", 6)
         else
             evt.StatusText("The throne of chairs is empty. The royal treasury stands beside it.", 4)
         end

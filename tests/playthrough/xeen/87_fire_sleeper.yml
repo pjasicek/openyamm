@@ -182,7 +182,7 @@ steps:
   - select_topic: {match_label: "OK"}
   - advance_runtime: {seconds: 2.0, follow_map_move: true}
   - assert: {map: xeen_d7.blv}
-  - assert: {party_position: {x: -27456, y: 17728, radius: 256}}
+  - assert: {party_position: {x: -27904, y: 18176, radius: 256}}
   - play_lua: {source: "wait(1); for _ = 1, 3 do if not close() then break end end; for _ = 1, 3 do if held() ~= 0 then stow() end end"}
   - assert: {qbit_set: [111740, 111741, 111742, 111743, 111760, 111764]}
   - assert: {qbit_clear: [111761]}

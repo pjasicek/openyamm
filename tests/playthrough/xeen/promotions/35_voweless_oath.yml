@@ -204,7 +204,11 @@ steps:
   - walk_to: {x: -300, y: 60, z: 896, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -1100, y: 128, z: 896, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -1400, y: 960, z: 896, radius: 64, timeout_seconds: 20, close_dialogs: true}
-  - walk_to: {x: -1984, y: 900, z: 896, radius: 64, timeout_seconds: 20, close_dialogs: true}
+  # The west wall stair's head lies under the chapter hall's floor (1344) and, in the path map, apart from the drill
+  # hall (its slab stops 2 short of the doorway since F83, a 4 gap the party strides over): from here the planner
+  # routes up the Stair of Silence to the same x/y on L4. Straight through the doorway, arrival held to 896 (PLAYBOOK).
+  - walk_to: {x: -1550, y: 960, z: 896, z_tolerance: 120, radius: 64, timeout_seconds: 20, close_dialogs: true}
+  - walk_to: {x: -1984, y: 900, z: 896, z_tolerance: 120, radius: 64, timeout_seconds: 20, close_dialogs: true, plan: false}
   - walk_to: {x: -1984, y: 32, z: 448, z_tolerance: 120, radius: 64, timeout_seconds: 30, close_dialogs: true}
   - walk_to: {x: -1300, y: 32, z: 448, radius: 64, timeout_seconds: 20, close_dialogs: true}
   - walk_to: {x: -1100, y: 960, z: 448, radius: 64, timeout_seconds: 20, close_dialogs: true}

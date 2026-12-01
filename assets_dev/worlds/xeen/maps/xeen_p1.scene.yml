@@ -55,10 +55,11 @@ initial_state:
       height: 175
       move_speed: 220
       position:
-        x: 1632
-        y: 2816
+        x: 1354
+        y: 2970
         z: 256
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -78,10 +79,11 @@ initial_state:
       height: 175
       move_speed: 220
       position:
-        x: 1296
-        y: 3010
+        x: 1018
+        y: 3164
         z: 256
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -101,10 +103,11 @@ initial_state:
       height: 175
       move_speed: 220
       position:
-        x: 1296
-        y: 2622
+        x: 1018
+        y: 2776
         z: 256
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -128,6 +131,7 @@ initial_state:
         y: 3456
         z: 232
       initial_yaw_units: 1536
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -151,6 +155,7 @@ initial_state:
         y: 3648
         z: 232
       initial_yaw_units: 1536
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -174,6 +179,7 @@ initial_state:
         y: 3648
         z: 232
       initial_yaw_units: 1536
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -197,6 +203,7 @@ initial_state:
         y: 128
         z: 96
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -220,6 +227,7 @@ initial_state:
         y: 322
         z: 96
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -243,6 +251,7 @@ initial_state:
         y: -66
         z: 96
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -266,6 +275,7 @@ initial_state:
         y: 1408
         z: 128
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -289,6 +299,7 @@ initial_state:
         y: 1602
         z: 128
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -312,6 +323,7 @@ initial_state:
         y: 1214
         z: 128
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -335,6 +347,7 @@ initial_state:
         y: -128
         z: 128
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -358,6 +371,7 @@ initial_state:
         y: -128
         z: 128
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -381,6 +395,7 @@ initial_state:
         y: 1792
         z: 128
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -404,6 +419,7 @@ initial_state:
         y: 1986
         z: 128
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -427,6 +443,7 @@ initial_state:
         y: 1598
         z: 128
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -519,6 +536,7 @@ initial_state:
         y: 1408
         z: 128
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -542,6 +560,7 @@ initial_state:
         y: 1602
         z: 128
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -565,6 +584,7 @@ initial_state:
         y: 1214
         z: 128
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -588,6 +608,7 @@ initial_state:
         y: -2867
         z: 64
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -611,6 +632,7 @@ initial_state:
         y: -2944
         z: 64
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -680,6 +702,7 @@ initial_state:
         y: -3328
         z: 0
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -703,6 +726,7 @@ initial_state:
         y: -3134
         z: 0
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -726,6 +750,7 @@ initial_state:
         y: -3522
         z: 0
       initial_yaw_units: 0
+      leash_radius: 1536
       sprite_ids: [0, 0, 0, 0]
       sector_id: 1
       current_action_animation: 0
@@ -807,8 +832,8 @@ initial_state:
       open_speed: 800
       close_speed: 800
       state: 2
-      vertex_ids: [3291, 3292, 3293, 3294, 3295, 3296, 3297, 3298, 3299, 3300, 3301, 3302, 3303, 3304, 3305, 3306]
-      face_ids: [2588, 2589, 2590, 2591, 2592]
+      vertex_ids: [3216, 3217, 3218, 3219, 3220, 3221, 3222, 3223, 3224, 3225, 3226, 3227, 3228, 3229, 3230, 3231]
+      face_ids: [2512, 2513, 2514, 2515, 2516]
       sector_ids: [1, 2]
       delta_us: [0, 0, 0, 0, 0]
       delta_vs: [0, 0, 0, 0, 0]
@@ -832,8 +857,8 @@ initial_state:
       open_speed: 800
       close_speed: 800
       state: 2
-      vertex_ids: [3307, 3308, 3309, 3310, 3311, 3312, 3313, 3314, 3315, 3316, 3317, 3318, 3319, 3320, 3321, 3322]
-      face_ids: [2593, 2594, 2595, 2596, 2597]
+      vertex_ids: [3232, 3233, 3234, 3235, 3236, 3237, 3238, 3239, 3240, 3241, 3242, 3243, 3244, 3245, 3246, 3247]
+      face_ids: [2517, 2518, 2519, 2520, 2521]
       sector_ids: [1, 2]
       delta_us: [0, 0, 0, 0, 0]
       delta_vs: [0, 0, 0, 0, 0]

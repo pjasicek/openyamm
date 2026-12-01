@@ -528,7 +528,13 @@ RegisterEvent(61, "Lift", function()
     end
     evt.SetDoorState(1, DoorAction.Trigger)
     evt.SetDoorState(39, DoorAction.Open)
-    evt.StatusText("The lift sinks to the dial floor.", 4)
+    if IsAtLeast(MapVar(15), 1) then
+        SetValue(MapVar(15), 0)
+        evt.StatusText("The lift sinks to the dial floor.")
+    else
+        SetValue(MapVar(15), 1)
+        evt.StatusText("The lift rises toward the deck.")
+    end
     evt.PlaySoundName("xeen_lift", 1600, 0, 900)
 end, "Lift")
 
@@ -541,7 +547,13 @@ RegisterEvent(62, "Lift", function()
     end
     evt.SetDoorState(1, DoorAction.Trigger)
     evt.SetDoorState(40, DoorAction.Open)
-    evt.StatusText("The lift rises toward the deck.", 4)
+    if IsAtLeast(MapVar(15), 1) then
+        SetValue(MapVar(15), 0)
+        evt.StatusText("The lift sinks to the dial floor.")
+    else
+        SetValue(MapVar(15), 1)
+        evt.StatusText("The lift rises toward the deck.")
+    end
     evt.PlaySoundName("xeen_lift", 1600, 0, 900)
 end, "Lift")
 

@@ -6,7 +6,9 @@
 # court's entrance is outside the walls and the quest starts from the notice at the gate.
 # Energy Disks (M18: 3): the peaceful route is Snarfblad's topic (Gettlewaithe's gift, sent through the mayor); the
 # violent route is the map's chest under the late king's throne (throne hook, map_gives). Never both: the throne
-# hook refuses after a peace, and the gift needs the peace.
+# hook refuses once the gift is paid, and the gift is gone once the throne is searched (DD-04 p2, 2026-11-30: a party
+# that made the peace and then killed Gettlewaithe found his treasury shut for good; it now opens whenever he is dead
+# and Snarfblad has not handed the gift over).
 id: Q-D1
 title: The Gremlin Court
 act: III
@@ -60,7 +62,7 @@ npcs:
             do: [{set: started}, {autonote: court}]
       - n: 2
         label: "Gettlewaithe's gift"
-        show: {all: [{qbit: court_peace}, {qbit: done}, {not: {qbit: gift_paid}}]}
+        show: {all: [{qbit: court_peace}, {qbit: done}, {not: {qbit: gift_paid}}, {not: {qbit: throne_searched}}]}
         text: "This came from the burrow this morning, with a note: 'For the delegation. Sir.' Three Energy Disks. I believe that is a gremlin apology. Take them before they explode."
         do: [{set: gift_paid}, {give: energy_disk, count: 3}]
   4955:              # Gettlewaithe, King of the Gremlins (DD-04 throne; monster 11023 when he fights)
@@ -136,8 +138,8 @@ hooks:
   throne:
     map: DD-04
     gate: order
-    where: "the throne, searched after Gettlewaithe's death; the map's chest holds 3 Energy Disks (the violent route's share of M18)"
-    requires: {all: [{qbit: gettlewaithe_slain}, {not: {qbit: court_peace}}]}
+    where: "the throne, searched after Gettlewaithe's death, peace or no peace, unless Snarfblad already handed over the gift (the same three disks); the map's chest holds 3 Energy Disks (the violent route's share of M18). While he lives the map shows fail_text; dead with the gift paid, the map's own line (the treasury went to the Mayor)"
+    requires: {all: [{qbit: gettlewaithe_slain}, {not: {qbit: gift_paid}}]}
     sets: [throne_searched]
     once: true
     map_gives: {energy_disk: 3}

@@ -85,9 +85,12 @@ on dark textures (MM9's average about 0.15 albedo), and Cycles' bounce grows wit
 three bounces; on the Xeen Sphinx's sandstone (texture luma 146 of 255) the bounce came out at 3.2 times the direct
 light, nearly every texel sat at `max_lighting` 1.5, and the map drew at a mean of 202 with 69 % clipped before the
 Torch Light added its 0.76 x texture (the user's F23). The brightest MM6-MM8 interiors measure about 110 in screenshots
-(MM7's Grand Temple of the Sun) and their dungeons 30-45, so every Xeen profile carries `{"mean": 90}` (decision D-100
-of the Xeen world) and `"ceiling": 0.85`: about the brightest original interior in screenshots, no texel drawn white
-before the torch. `clip` is better left out: the scale is uniform, so a few hot texels by a lamp would darken the whole
+(MM7's Grand Temple of the Sun) and their dungeons 30-45, so every Xeen profile carries a `mean` of at most 90
+(decision D-100 of the Xeen world: 90 is the world's cap) and `"ceiling": 0.85`: about the brightest original interior
+in screenshots, no texel drawn white before the torch. A profile goes under 90 only when
+`tools/xeen/check_bake_glare.py` or a player's pin shows a room on the ceiling and the generator's lights are already
+sized to their rooms (D-236; today FD-02 and XD-15, the two Sphinx maps, at 80); lowering every profile would change
+nothing on the maps already under it and dim ones no gate or player faults. `clip` is better left out: the scale is uniform, so a few hot texels by a lamp would darken the whole
 map (the ceiling handles them). The Torch Light still adds its 0.76 x texture on top (the same as in MM6-MM8): on
 the Sphinx's sandstone the torch views measure about what MM7's Grand Temple of the Sun measures under the torch.
 
