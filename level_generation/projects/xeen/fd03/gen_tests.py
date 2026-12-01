@@ -7,6 +7,7 @@ order. Rerun after gen.py and a build (cycle.sh) whenever an id may have moved.
                           without and with the Chime, the roof stair to the hatch (No), a reload keeping it all
   playtest_fall.yml       off an unraised top step onto the dais and out (L1), then the gong and the climb; the same at
                           L3 after one twin gong (the riser's half height), then the second gong and the climb
+  playtest_edges.yml      F89: the raised slab and the top step hold the party at the bay's walls (no slot)
   playtest_exit.yml       the way out to X5 (the leave window's OK), the landing measured
   playtest_roof.yml       the hatch's own Yes/No (D-66): No stays, Yes up to P5's entrance:fd03_roof, measured
   playtest_hostility.yml  a quiet arrival; every golem hostile; no fights among them
@@ -117,14 +118,14 @@ steps += [
     lua(f"click({E['evt:gong1']}); wait(0.5); log('second ring: ' .. tostring(status()))"),
     # South: the passage, the stairwell, the flight, the slab, L2's landing.
     walk(0, -700, 0), walk(0, -1250, 0), walk(-336, -1640, 0),
-    walk(-920, -1888, 0, ztol=24, clear=0), walk(-50, -1888, 768, ztol=24, t=90),
+    walk(-920, -1904, 0, ztol=24, clear=0), walk(-48, -1904, 768, r=40, ztol=24, t=90),
     walk(272, -1700, 768, ztol=24), walk(272, -1300, 768, ztol=24),
     # L2: the west arc, the rotunda, the gong.
     walk(-760, -1100, 768), walk(-560, -560, 768),
 ] + gong_check('evt:gong2', 118121, 'mover:slab2', G2) + [
     {'clear_hostiles': {'radius': 3000}},
     walk(0, 700, 768), walk(0, 1250, 768), walk(336, 1640, 768),
-    walk(920, 1888, 768, ztol=24, clear=0), walk(50, 1888, 1536, ztol=24, t=90),
+    walk(920, 1904, 768, ztol=24, clear=0), walk(48, 1904, 1536, r=40, ztol=24, t=90),
     walk(-272, 1700, 1536, ztol=24), walk(-272, 1300, 1536, ztol=24),
     # L3: the twin gongs; one raises the riser only, both the slab.
     walk(-760, 1100, 1536), walk(-560, 560, 1536),
@@ -133,7 +134,7 @@ steps += [
 ] + gong_check('evt:gong3e', 118123, 'mover:slab3', G3E, seconds=8) + [
     {'clear_hostiles': {'radius': 3000}},
     walk(0, -700, 1536), walk(0, -1250, 1536), walk(-336, -1640, 1536),
-    walk(-920, -1888, 1536, ztol=24, clear=0), walk(-50, -1888, 2304, ztol=24, t=90),
+    walk(-920, -1904, 1536, ztol=24, clear=0), walk(-48, -1904, 2304, r=40, ztol=24, t=90),
     walk(272, -1700, 2304, ztol=24), walk(272, -1300, 2304, ztol=24),
     # L4: the west arc, the skull hall's doors, the Onyx Golem and the vault's force.
     walk(-760, -1100, 2304, clear=900), walk(-1250, 0, 2304, clear=900),
@@ -203,12 +204,12 @@ steps = start() + [
     {'advance_runtime': {'seconds': 1.0}},
     lua("close(); wait(0.3); close()"),
     # Up the flight to the unraised top step: the plate gives the voice.
-    walk(-920, -1888, 0, ztol=24, clear=0), walk(-50, -1888, 768, ztol=24, t=90, clear=0),
+    walk(-920, -1904, 0, ztol=24, clear=0), walk(-48, -1904, 768, r=40, ztol=24, t=90, clear=0),
     lua("wait(0.5); local s = tostring(status()); log('top step: ' .. s); "
         "if not string.find(s, 'No Sound No Ground', 1, true) then error('no voice at the top step: ' .. s) end"),
     lua(f"if door_state({D['mover:slab1']}) ~= 'closed' then error('slab1 is up') end"),
     # Off the edge: onto the dais 128 high.
-    {'walk_to': {'x': 272, 'y': -1888, 'z': 128, 'z_tolerance': 40, 'radius': 64, 'timeout_seconds': 30,
+    {'walk_to': {'x': 272, 'y': -1904, 'z': 128, 'z_tolerance': 40, 'radius': 64, 'timeout_seconds': 30,
                  'close_dialogs': True}},
     {'advance_runtime': {'seconds': 1.5}},
     lua("log('on the dais: ' .. tostring(status()) .. ' ' .. party())"),
@@ -221,7 +222,7 @@ steps = start() + [
 ] + gong_check('evt:gong1', 118120, 'mover:slab1', G1) + [
     {'clear_hostiles': {'radius': 3000}},
     walk(0, -1250, 0), walk(-336, -1640, 0),
-    walk(-920, -1888, 0, ztol=24, clear=0), walk(-50, -1888, 768, ztol=24, t=90), walk(272, -1700, 768, ztol=24), walk(272, -1300, 768, ztol=24),
+    walk(-920, -1904, 0, ztol=24, clear=0), walk(-48, -1904, 768, r=40, ztol=24, t=90), walk(272, -1700, 768, ztol=24), walk(272, -1300, 768, ztol=24),
     {'assert': {'party_position': {'x': 272, 'y': -1300, 'radius': 96, 'z_min': 760, 'z_max': 776}}},
     # L3 after one twin gong: the riser stands at half height (448 over the floor).
     {'console': {'line': 'tp -560 560 1536'}},
@@ -232,8 +233,8 @@ steps = start() + [
     {'console': {'line': 'tp -336 -1640 1536'}},
     {'advance_runtime': {'seconds': 1.0}},
     lua("close(); wait(0.3); close()"),
-    walk(-920, -1888, 1536, ztol=24, clear=0), walk(-50, -1888, 2304, ztol=24, t=90, clear=0),
-    {'walk_to': {'x': 272, 'y': -1888, 'z': 1984, 'z_tolerance': 40, 'radius': 64, 'timeout_seconds': 30,
+    walk(-920, -1904, 1536, ztol=24, clear=0), walk(-48, -1904, 2304, r=40, ztol=24, t=90, clear=0),
+    {'walk_to': {'x': 272, 'y': -1904, 'z': 1984, 'z_tolerance': 40, 'radius': 64, 'timeout_seconds': 30,
                  'close_dialogs': True}},
     {'advance_runtime': {'seconds': 1.5}},
     lua("log('on the riser: ' .. tostring(status()) .. ' ' .. party())"),
@@ -244,7 +245,7 @@ steps = start() + [
     lua(f"click({E['evt:gong3e']}); wait(9); if door_state({D['mover:slab3']}) ~= 'open' then "
         f"error('slab3 not up: ' .. door_state({D['mover:slab3']})) end"),
     {'clear_hostiles': {'radius': 4000}},
-    walk(-336, -1640, 1536), walk(-920, -1888, 1536, ztol=24, clear=0), walk(-50, -1888, 2304, ztol=24, t=90), walk(272, -1700, 2304, ztol=24),
+    walk(-336, -1640, 1536), walk(-920, -1904, 1536, ztol=24, clear=0), walk(-48, -1904, 2304, r=40, ztol=24, t=90), walk(272, -1700, 2304, ztol=24),
     walk(272, -1300, 2304, ztol=24),
     {'assert': {'party_position': {'x': 272, 'y': -1300, 'radius': 96, 'z_min': 2296, 'z_max': 2312}}},
 ]
@@ -254,6 +255,47 @@ write('playtest_fall.yml', {'id': 'xeen.fd03.l4.fall', 'title': 'Darkstone Tower
       "# Playtest of D-57 Q15 (FD-03, L4; written by output/studio_cal/fd03/tools/gen_tests.py): walk off an\n"
       "# unraised top step onto the dais, walk out of the stairwell, then ring the gong and climb; the same at L3 after\n"
       "# one twin gong (the riser at half height 448), then the second gong and the climb to L4. Never stuck.\n")
+
+# ------------------------------------------------------------------------------------------------ playtest_edges.yml
+# F89 (2026-11-30, FD-03 p1 "i am stuck here"): the raised slab and the top step hold the party at their walls. The
+# slab stood 64 off the bay's east wall: the party walked out over the gap and hung 55 under the slab for good.
+
+
+def into_wall(x, y, z, yaw):
+    pose = {'map': 'xeen_fd03.blv', 'x': x, 'y': y, 'z': z, 'yaw_degrees': yaw, 'pitch': 0}
+    return {'movement_segment': {'input': 'forward', 'seconds': 3.0, 'actor_collision': True, 'actor_ai': False,
+                                 'start': pose, 'expect_stop': pose, 'loose_tolerance': True, 'tolerance_xy': 40000,
+                                 'tolerance_z': 8000}}
+
+
+def stands(x, y, z):
+    return [{'advance_runtime': {'seconds': 1.0}},
+            lua("log('at the wall: ' .. party())"),
+            {'assert': {'party_position': {'x': x, 'y': y, 'radius': 64, 'z_min': z - 8, 'z_max': z + 8}}}]
+
+
+steps = start() + [
+    {'setup_shortcut': {'kind': 'immortal', 'value': True}},
+    lua("wait(2); close()"),
+    {'clear_hostiles': {'radius': 9000}},
+    {'console': {'line': f"lua evt.SetDoorState({D['mover:slab3']}, DoorAction.Open)"}},
+    lua(f"wait(9); if door_state({D['mover:slab3']}) ~= 'open' then error('slab3 not up: ' .. "
+        f"door_state({D['mover:slab3']})) end"),
+    # East off the raised slab, into the bay's east wall (x 592): the party stands on the slab at the wall.
+    into_wall(400, -1560, 2304, 0)] + stands(555, -1560, 2304) + [
+    # South, into the outer wall (y -2048).
+    into_wall(300, -1900, 2304, 270)] + stands(300, -2011, 2304) + [
+    # The top step's outer edge.
+    into_wall(-48, -1904, 2304, 270)] + stands(-48, -2011, 2304) + [
+    # And walks away again: back onto the landing north of the slab.
+    walk(272, -1300, 2304, ztol=24, clear=0),
+]
+write('playtest_edges.yml', {'id': 'xeen.fd03.l4.edges', 'title': 'Darkstone Tower (FD-03 L4), the raised slab and '
+                             'the top step hold the party at their walls', 'world': 'xeen', 'mode': 'faithful',
+                             'steps': steps},
+      "# Playtest of F89 (FD-03, L4; written by level_generation/projects/xeen/fd03/gen_tests.py): with the last slab\n"
+      "# raised, walk into the bay's east wall and the outer wall from the slab and from the top step: the party\n"
+      "# stands at the wall on the slab's level each time and walks away (tools/xeen/check_slots.py, slot.wedge).\n")
 
 # ------------------------------------------------------------------------------------------------ playtest_exit.yml
 steps = start() + [

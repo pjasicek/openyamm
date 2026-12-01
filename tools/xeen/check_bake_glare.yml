@@ -1,0 +1,14 @@
+# tools/xeen/check_bake_glare.py: rooms kept over the limit with a reason, and rooms that wait for their map's owner.
+# kept: {map, sector_at: [x, y, z] (a point inside the sector's bounds), reason}. pending: the same with owner and note;
+# a pending room is printed and does not fail the gate: its owner sizes the room's lights (or lowers the profile's
+# rendered_limit.mean) and re-bakes, or moves the line to kept with a reason.
+kept:
+  - map: xeen_dd06
+    sector_at: [-64, -1536, 272]
+    reason: "the beast pens' straw floor (straw, 170/155/95) under the pens' lamps: straw is yellow by itself and reads as straw at the ceiling; the pens' stone walls and ceiling are untouched (xeen-fb8-dungeon-b, 2026-11-30, capture output/xeen_fb/p10_dungeon/b/glare/before2/xeen_dd06/)"
+  - map: xeen_xd04
+    sector_at: [-6400, 448, 3584]
+    reason: "the Witch Tower's sky room: its walls are the painted sky and clouds (xwsky, xwcloudst), meant to draw at full brightness; no stone in it is over the limit (xeen-fb8-dungeon-b, 2026-11-30)"
+# XD-07's west tower foot (35 %) and XD-11's Sorceresses' quarters (17 %) were pending here until 2026-11-30
+# (xeen-fb8-dungeon2: their lights sized to the rooms in xd07/gen.py and xd11/dress.py, rebuilt and baked; 1 % and 0 %).
+pending: []

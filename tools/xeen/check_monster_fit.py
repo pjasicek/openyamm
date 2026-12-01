@@ -19,8 +19,11 @@ dragon stuck in a doorway (XD-18 p1, p2; XD-07 p1 before D-154's leash).
 What is measured (on the built BLV, `oymap export`; the scene's actors and spawns, the BLV's spawn markers):
 - bodies: every hostile placed actor at its post, hidden (staged) actors too (a staged monster chases like any other
   once it appears, D-185; one that never chases goes in KEPT with its reason), and every spawn marker by the widest and
-  tallest row its slot can roll. A body is the actor's own `radius`/`height`, else the descriptor's; its capped
-  radius is c = min(radius, levelRadiusLimit) (60 in Xeen);
+  tallest row its slot can roll. Monsters that stand friendly at load count as well (F87 of
+  reviews/PLAYER_FEEDBACK_20261130.md, the player's pin DD-24 p1 "they cannot attack me": the Giants' Hall's People
+  are placed friendly and turn on a blow or at war, then press into the mouths of a crack built too low for them;
+  the gate had skipped them); talking NPCs (`npc_id`) do not. A body is the actor's own `radius`/`height`, else the
+  descriptor's; its capped radius is c = min(radius, levelRadiusLimit) (60 in Xeen);
 - openings: the BLV's portal faces, merged per pair of sectors and plane; a wall opening's width (along the wall) and
   height (its z extent), a floor or roof opening's narrowest width; an opening has a door leaf when a door's bounds
   lie in it (the export's `doors`);
@@ -42,6 +45,11 @@ The fit rule (D-185, reviews/D185_D188_DECISION.md; exit 1 on an error; KEPT bel
   opening it fits, a KEPT line with a reason.
 - `fit.squeeze` (warning): a passing opening narrower than 2 x radius - SQUEEZE (64): its body runs through the
   frame's sides as it goes through.
+- A deliberate refuge (an opening built too low for the monsters on purpose) is listed in `REFUGES` (D-221,
+  reviews/D221_DECISION.md): a `fit.stuck` there is kept (`[kept: refuge: ...]`) only for a body that hits at range
+  (its row's attack 1 has a missile, or its attack 2 has a missile and an Att% over 0; spells do not count), since a
+  thrower held at a mouth keeps fighting. A melee-only body there is `fit.refuge_melee` (error): a monster held at a
+  refuge's mouth that cannot hit back is a free kill. The rule holds for any refuge added later.
 - At the leash a pursuing actor stands facing its target (tacticMoveLeavesLeash -> AI_TacticStandFacingTarget).
 Known limit: narrows inside one sector (a pillar pair, a corridor built as part of a room) are not openings here.
 """
@@ -67,6 +75,67 @@ KEPT = {
     ('xeen_xd01', 'slot 8', 128, 896): "Joe's counter window (open:office_counter, sill 96, 128 high): a window, not "
                                        "a way; the slot's flyers start 4,654 away in the loading bay (F75, 2026-11-26)",
 }
+
+
+# D-221 (2026-11-30): deliberate refuges, (map stem, rounded opening centre x, y) -> reason. A body stuck at one is kept
+# only if it hits at range (refuge_verdict); the pin DD-24 p1 "they cannot attack me" was a refuge whose guards could not.
+REFUGES = {
+    ('xeen_dd24', 1920, 2112): "the little ones' crack, its lower mouth in the boulder store (128 x 256, D-47 Q26; "
+                               "D-221: the People throw)",
+    ('xeen_dd24', 1664, 4480): "the little ones' crack, its upper mouth in the trophy gallery (128 x 256, D-47 Q26; "
+                               "D-221: the People throw)",
+}
+
+
+def ranged(world, mid):
+    """True when a monster row hits at range: a missile on attack 1, or a missile on attack 2 with an Att% over 0
+    (monster_data.txt columns Miss 19, Att% 20, Miss 23). Spells do not count (D-221).
+
+    >>> class Row:
+    ...     def __init__(self, miss1, chance2, miss2):
+    ...         self.cells = {19: miss1, 20: chance2, 23: miss2}
+    ...     def cell(self, mid, col):
+    ...         return self.cells.get(col, '')
+    >>> ranged(Row('0', '0', '0'), 11084)        # a Giant before D-221: a club only
+    False
+    >>> ranged(Row('0', '25', 'Rock'), 11084)    # the same body with the Cyclops's rock
+    True
+    >>> ranged(Row('0', '0', 'Rock'), 11084)     # a missile it never uses
+    False
+    >>> ranged(Row('Arrow', '0', '0'), 1)
+    True
+    """
+    if world.cell(mid, 19) not in ('', '0'):
+        return True
+    try:
+        chance = float(world.cell(mid, 20) or 0)
+    except ValueError:
+        chance = 0.0
+    return world.cell(mid, 23) not in ('', '0') and chance > 0
+
+
+def refuge_verdict(world, stem, centre, rows, refuges=None):
+    """(rule, kept) of a body stuck at an opening: at a refuge a thrower is kept, a melee-only body is an error.
+
+    >>> class Row:
+    ...     def __init__(self, miss2):
+    ...         self.cells = {19: '0', 20: '25' if miss2 != '0' else '0', 23: miss2}
+    ...     def cell(self, mid, col):
+    ...         return self.cells.get(col, '')
+    >>> refuges = {('xeen_test', 100, 200): 'a test refuge'}
+    >>> refuge_verdict(Row('0'), 'xeen_test', (100, 200), [5], refuges)
+    ('fit.refuge_melee', None)
+    >>> refuge_verdict(Row('Rock'), 'xeen_test', (100, 200), [5], refuges)
+    ('fit.stuck', 'refuge: a test refuge')
+    >>> refuge_verdict(Row('0'), 'xeen_test', (300, 200), [5], refuges)
+    ('fit.stuck', None)
+    """
+    reason = (REFUGES if refuges is None else refuges).get((stem, centre[0], centre[1]))
+    if not reason:
+        return 'fit.stuck', None
+    if rows and all(ranged(world, m) for m in rows):
+        return 'fit.stuck', 'refuge: ' + reason
+    return 'fit.refuge_melee', None
 
 
 def load_limit(assets):
@@ -210,7 +279,7 @@ def bodies(world, desc, scene, data, stem):
     """The hostile bodies of a map: placed actors (with their leash) and spawn markers (by every row they can roll)."""
     actors = {a['actor_index']: a for a in scene['initial_state'].get('actors') or []}
     out = []
-    for h in arrivals.hostiles(world, scene, stem + '.blv', data['map'].get('spawns') or [], hidden=True):
+    for h in arrivals.hostiles(world, scene, stem + '.blv', data['map'].get('spawns') or [], hidden=True, peaceful=True):
         if h['id'].startswith('actor '):
             a = actors[int(h['id'].split()[1])]
             mid = h['monster']
@@ -325,14 +394,17 @@ def check_map(world, desc, limit, stem, cache, ignore_leash=False, mount=None, d
             o = ops.list[fl['opening']]
             key = (stem, b['monster'] if b['id'].startswith('actor') else 'slot %s' % b['monster'],
                    round(o['centre'][0]), round(o['centre'][1]))
-            results.append({'map': stem, 'rule': fl['rule'], 'who': b['id'], 'actor_id': b.get('actor_id'), 'monster': b['monster'],
+            rule, kept = fl['rule'], KEPT.get(key)
+            if rule == 'fit.stuck' and not kept:
+                rule, kept = refuge_verdict(world, stem, key[2:], b.get('rows') or [])
+            results.append({'map': stem, 'rule': rule, 'who': b['id'], 'actor_id': b.get('actor_id'), 'monster': b['monster'],
                             'name': b['name'], 'group': b['group'], 'post': [round(v) for v in post],
                             'radius': b['radius'], 'height': b['body_height'], 'flies': b['flies'],
                             'leash': b['leash'], 'opening': {'rooms': list(o['rooms']), 'kind': o['kind'],
                                                              'centre': [round(v) for v in o['centre']],
                                                              'width': round(o['width']),
                                                              'height': None if o['kind'] == 'hole' else round(o['height'])},
-                            'distance': fl['distance'], 'kept': KEPT.get(key)})
+                            'distance': fl['distance'], 'kept': kept})
     return results
 
 
@@ -415,18 +487,18 @@ def main():
             for who, (room, r) in sorted(best.items(), key=lambda kv: int(kv[0].split()[1])):
                 print('suggest %s %s %s at %s: leash <= %d (now %s; nearest opening %s at %s)' % (
                     stem, who, r['name'], r['post'], room, r['leash'], r['opening']['rooms'], r['opening']['centre']))
-    errors = [r for r in results if r['rule'] == 'fit.stuck' and not r['kept']]
+    errors = [r for r in results if r['rule'] in ('fit.stuck', 'fit.refuge_melee') and not r['kept']]
     if args.json:
         print(json.dumps(results, indent=1, default=float))
         return 1 if errors else 0
     per_map = {}
     sites = {}
     for r in results:
-        c = per_map.setdefault(r['map'], {'fit.stuck': 0, 'fit.squeeze': 0, 'kept': 0})
+        c = per_map.setdefault(r['map'], {'fit.stuck': 0, 'fit.refuge_melee': 0, 'fit.squeeze': 0, 'kept': 0})
         c['kept' if r['kept'] else r['rule']] += 1
-        if args.verbose and (r['rule'] == 'fit.stuck' or r['kept'] or args.squeeze):
+        if args.verbose and (r['rule'] in ('fit.stuck', 'fit.refuge_melee') or r['kept'] or args.squeeze):
             print(describe(r))
-        if r['rule'] == 'fit.stuck' or args.squeeze:
+        if r['rule'] in ('fit.stuck', 'fit.refuge_melee') or args.squeeze:
             sites.setdefault((r['map'], r['rule'], tuple(r['opening']['centre'])), []).append(r)
     for (stem, rule, centre), rs in sorted(sites.items()):
         o = rs[0]['opening']
@@ -438,10 +510,13 @@ def main():
             (' ...' if len(names) > 6 else ''), near['who'], near['distance'],
             ' [kept: %s]' % near['kept'] if all(r['kept'] for r in rs) else ''))
     for stem, c in sorted(per_map.items()):
-        print('%s: stuck %d, squeeze %d, kept %d' % (stem, c['fit.stuck'], c['fit.squeeze'], c['kept']))
-    print('%d maps, %d stuck (errors), %d squeeze (warnings), %d kept' % (
-        len(stems), len(errors), sum(r['rule'] == 'fit.squeeze' and not r['kept'] for r in results),
-        sum(bool(r['kept']) for r in results)))
+        print('%s: stuck %d, melee at a refuge %d, squeeze %d, kept %d' % (
+            stem, c['fit.stuck'], c['fit.refuge_melee'], c['fit.squeeze'], c['kept']))
+    melee = sum(r['rule'] == 'fit.refuge_melee' for r in errors)
+    print('%d maps, %d stuck (errors)%s, %d squeeze (warnings), %d kept' % (
+        len(stems), len(errors) - melee, ', %d melee at a refuge (errors; a monster held at a refuge\'s mouth that '
+        'cannot hit back is a free kill, D-221)' % melee if melee else '',
+        sum(r['rule'] == 'fit.squeeze' and not r['kept'] for r in results), sum(bool(r['kept']) for r in results)))
     return 1 if errors else 0
 
 

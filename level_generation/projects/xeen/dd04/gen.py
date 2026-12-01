@@ -55,6 +55,7 @@ QBITS = {
     'court_peace': 113026,
     'gettlewaithe_slain': 113027,
     'throne_searched': 113028,
+    'gift_paid': 113029,
 }
 ENERGY_DISK = 12334
 GETTLEWAITHE_NPC = 4955
@@ -453,7 +454,7 @@ CHESTS = [
      'treasure_level': 3, 'random_items': 2, 'gold': 600,
      'items': ['energy_disk', 'energy_disk', 'energy_disk'],
      'notes': "The royal treasury beside the throne: the map's hoard (one level up) and the 3 Energy Disks of "
-              "q-d1.throne's map_gives; it opens only after Gettlewaithe's death, never after a peace."},
+              "q-d1.throne's map_gives; it opens after Gettlewaithe's death unless the Mayor's gift was paid."},
 ]
 
 EXITS = [
@@ -489,15 +490,28 @@ ROUSED = ("local roused = false\n"
           "    SetQBit(QBit(113024))\n"
           "    evt.StatusText(\"The court shrieks for its guards!\", 4)\n"
           "end") % ', '.join(str(i) for i in COURT_INDICES)
+# DD-04 p2 (2026-11-30, "it says the chair is empty, but i cannot loot the chest"): the treasury opened only without
+# a peace, so a party that made the peace and then killed Gettlewaithe was sent to a chest that stayed shut, and its
+# refusal still said the throne was occupied. Q-D1's throne hook now asks for his death and the gift not yet paid
+# (q-d1.yml: never both the gift and the treasury), and the one state left shut (dead, the gift paid) says why, here
+# and at the chest.
+TREASURY_GONE = "The royal treasury is bare: what it held went to the Mayor with the gremlins' apology."
 THRONE = ("if IsQBitSet(QBit(113027)) then\n"
           "    if IsQBitSet(QBit(113028)) then\n"
           "        XeenQuests.hook(\"q-d1.throne\")\n"
+          "    elseif IsQBitSet(QBit(113029)) then\n"
+          "        evt.StatusText(\"The throne of chairs is empty. " + TREASURY_GONE + "\", 6)\n"
           "    else\n"
           "        evt.StatusText(\"The throne of chairs is empty. The royal treasury stands beside it.\", 4)\n"
           "    end\n"
           "else\n"
           "    evt.SpeakNPC(%d)\n"
           "end") % GETTLEWAITHE_NPC
+CHEST_SHUT = ("if IsQBitSet(QBit(113027)) then\n"
+              "    evt.StatusText(\"" + TREASURY_GONE + "\", 6)\n"
+              "else\n"
+              "    XeenQuests.hook(\"q-d1.throne\")\n"
+              "end")
 
 
 def text(i, source, title, line, **kw):
@@ -534,11 +548,13 @@ EVENTS = [
     {'id': 'evt:chest_pay', 'preset': 'chest', 'source': 'chest:pay', 'title': 'Chest'},
     {'id': 'evt:chest_throne', 'preset': 'chest', 'source': 'chest:throne', 'title': 'Chest',
      'condition': {'any': [{'qbit': 'throne_searched'}, {'lua': "XeenQuests.can(\"q-d1.throne\")"}]},
-     'else_effects': [{'lua': "XeenQuests.hook(\"q-d1.throne\")"}],
+     'else_effects': [{'lua': CHEST_SHUT}],
      'effects': [{'lua': "if not IsQBitSet(QBit(113028)) then XeenQuests.hook(\"q-d1.throne\") end"}],
-     'notes': "q-d1.throne: opens after Gettlewaithe's death (gettlewaithe_slain) and never after a peace; its "
-              "fail text otherwise. The first opening runs the hook (throne_searched, its line); the chest holds "
-              "the 3 Energy Disks (map_gives) and the hoard."},
+     'notes': "q-d1.throne: opens after Gettlewaithe's death (gettlewaithe_slain), peace or no peace, unless "
+              "Snarfblad already paid the gift (gift_paid: the same three disks); while he lives the hook's fail "
+              "text, dead with the gift paid the map's line (the treasury went to the Mayor). The first opening "
+              "runs the hook (throne_searched, its line); the chest holds the 3 Energy Disks (map_gives) and the "
+              "hoard."},
     {'id': 'evt:throne', 'preset': 'script', 'source': 'platform:throne', 'title': "Gettlewaithe's throne",
      'lua': THRONE,
      'notes': "Talking to Gettlewaithe (NPC 4955): the studio has no word to give a placed indoor monster its NPC "

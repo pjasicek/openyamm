@@ -158,7 +158,8 @@ def switches():
 
 
 def chests():
-    return [
+    # D-215 (2026-11-30): every chest of Castle Alamar stands in a machine room: MM6's Ancient chest, kind ch5
+    return [dict(c, kind='ch5') for c in [
         {'id': 'chest:barracks', 'room': R('barracks'), 'at': [-3616, -3648], 'facing': 'e', 'treasure_level': 5,
          'random_items': 2, 'gold': 2500, 'notes': "Among the charging racks."},
         {'id': 'chest:watch', 'room': R('watch_se'), 'at': [3616, -3648], 'treasure_level': 5,
@@ -169,11 +170,14 @@ def chests():
          'random_items': 2, 'gold': 3000, 'notes': "In the watchers' glazed bay."},
         {'id': 'chest:robot_bay', 'room': R('robot_bay'), 'at': [576, 2720], 'facing': 's', 'treasure_level': 5,
          'random_items': 2, 'gold': 3000, 'notes': "At the robot bay's back wall."},
-        {'id': 'chest:screen', 'room': R('gazer_watch'), 'at': [-1120, 2272], 'treasure_level': 5,
-         'random_items': 2, 'gold': 3000, 'notes': "Under the screens."},
+        # 2026-11-30 (the player's pin DD-17 p1, "clipping"): the chest stood at [-1120, 2272], in the west console's
+        # side; now by the north wall, west of the north console (check_chest_kinds.py chest.sunk); facing 'w' turns
+        # its long back to the north wall and its front south into the room (audit chest.facing, D-99)
+        {'id': 'chest:screen', 'room': R('gazer_watch'), 'at': [-1000, 2760], 'facing': 'w', 'treasure_level': 5,
+         'random_items': 2, 'gold': 3000, 'notes': "By the north wall, beside the screens' console."},
         {'id': 'chest:hoard', 'room': R('vault'), 'at': [-3360, -1792], 'facing': 'e', 'treasure_level': 6,
          'random_items': 3, 'gold': 8000, 'notes': "Sheltem's hoard in the strongroom (T6)."},
-    ]
+    ]]
 
 
 P, A, AU, G = PATROL, ANNIHILATOR, AUTOBOT, GAZER
@@ -407,6 +411,7 @@ GATE_ASK = "The time is right. What is Alamar's true name?"   # D-66: the source
 HEAD_OFF = "The Head goes dark. Somewhere above, a field dies."
 BELT_TEXT = "The floor lurches and carries you along."
 LIFT_DENIED = "Access to the upper floor is denied!"
+LIFT_UP, LIFT_DOWN = "The lift rises toward the deck.", "The lift sinks to the dial floor."
 YES = 'continueStep == 1'   # D-66: a Yes/No choice (AskChoiceWithAnswerSteps) continues the handler at step 1 on Yes
 
 
@@ -569,13 +574,25 @@ def events():
                   'notes': "It speaks as the party first approaches (once until the map refills)."})
     E.append({'id': 'evt:true_name_statue', 'preset': 'text', 'source': 'deco:true_name_statue', 'title': 'Statue',
               'window': True, 'text': TRUE_NAME_TEXT, 'notes': "The crackling true-name statue (aaze0049:5, verbatim)."})
-    # the lift
-    for sw, msg in (('lift_low', "The lift rises toward the deck."), ('lift_high', "The lift sinks to the dial floor.")):
+    # the lift. Both buttons toggle it, so either one can send it up or down (the low one calls it down when it stands
+    # at the deck): its line follows the way it goes, by the map variable lift_up that both buttons keep with the lift
+    # (2026-11-30: the low button said "rises" also when it sent the lift down; tools/xeen/check_wiring_rules.py
+    # lift.toggle_text). The variable and the lift's door state are kept and refilled together with the map.
+    lift_lua = "\n".join([
+        'if IsAtLeast(MapVar(lift_up), 1) then',
+        '    SetValue(MapVar(lift_up), 0)',
+        f'    evt.StatusText("{LIFT_DOWN}")',
+        'else',
+        '    SetValue(MapVar(lift_up), 1)',
+        f'    evt.StatusText("{LIFT_UP}")',
+        'end',
+        f'evt.PlaySoundName("xeen_lift", {geo.LIFT_AT[0]}, {geo.LIFT_AT[1]}, 900)'])
+    for sw in ('lift_low', 'lift_high'):
         E.append({'id': f'evt:{sw}', 'preset': 'switch', 'source': f'switch:{sw}', 'title': 'Lift',
                   'condition': {'qbit': 'm33_gate_open'}, 'toggles': ['lift:core'],
-                  'effects': [{'text': msg}, {'lua': f'evt.PlaySoundName("xeen_lift", {geo.LIFT_AT[0]}, {geo.LIFT_AT[1]}, 900)'}],
+                  'effects': [{'lua': lift_lua}],
                   'else_effects': [{'text': LIFT_DENIED}],
-                  'notes': "The lift runs only once gate_open 111661 is set; before, from either end: 'Access to the upper floor is denied!' (aaze0050:0)."})
+                  'notes': "The lift runs only once gate_open 111661 is set; before, from either end: 'Access to the upper floor is denied!' (aaze0050:0). Its line by the way it goes (lift_up)."})
     # the deck's trapdoors
     for i, (key, at) in enumerate(geo.TRAPS):
         E.append({'id': f'evt:trap_{key}', 'preset': 'text', 'trigger': 'step', 'source': f'lift:trap_{key}',
@@ -674,7 +691,7 @@ CINEMATICS = [{
 
 def wiring():
     vars_ = ['visit', 'sump_open', 'sump_find'] + [f'bolt_{el}' for el in ELEMENTS] + \
-[f'{k}_heard' for k in STATUE_TEXT] + ['in_visit']
+[f'{k}_heard' for k in STATUE_TEXT] + ['in_visit', 'lift_up']
     return {'format': 0, 'variables': vars_, 'events': sorted(events(), key=lambda e: e['id']),
             'cinematics': CINEMATICS, 'notes': "DD-17's events, written by output/studio_cal/dd17/tools/dress.py."}
 

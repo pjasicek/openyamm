@@ -259,6 +259,12 @@ event('evt:thing:earth_reflector', 'The Earth Reflector, a click (D-144): before
       check='local s = tostring(status())\n'
             'if not string.find(s, "cold and silent", 1, true) then error("status line: " .. s) end\n'
             'if qbit(111742) then error("the Reflector set its bit before M36") end')
+# D-214 (2026-11-30): once M36 has started the click lights the Earth Reflector: its bit and its glow (with the lit
+# panels and the hum)
+add({'lua_event': {'source': 'SetQBit(QBit(111720))'}})
+event('evt:thing:earth_reflector', "D-214: after M36's start the Earth Reflector's click sets m37.earth and shows its "
+      'glow', dialog=False, check='close(); wait(0.3)\nif not qbit(111742) then error("the Reflector did not set its bit") end')
+add({'assert': {'sprite_shown': [ids['cogs']['cog:thing:earth_reflector_glow']]}})
 # ---------------------------------------------------------------- the Troll Forest
 jump(48, 77, 'The forest track east of the fork', yaw=0.0)
 walkc(53, 76.2, 'The Shrine of Cold', timeout=90)

@@ -48,6 +48,7 @@ scenarios=(
     tests/scenarios/xeen/dd25_save_free_in_town.yml
     tests/scenarios/xeen/dd06_spirit_lash_reach.yml
     tests/scenarios/xeen/outdoor_hidden_face_not_used.yml
+    tests/scenarios/xeen/d2_land_shade_states.yml
     tests/scenarios/xeen/d2_great_tree_roots_walk.yml
     tests/scenarios/xeen/d3_stalls_sell_their_names.yml
     tests/scenarios/rulesets/maw_save_food_refund.yml
@@ -56,6 +57,15 @@ scenarios=(
     tests/scenarios/mm6/fixture_corner_6d06_torch.yml
     tests/scenarios/mm6/outdoor_actor_tree_oute3.yml
     tests/scenarios/xeen/outdoor_actor_d2_mushrooms.yml
+    tests/scenarios/xeen/xd23_no_reset_when_burnt.yml
+    tests/scenarios/xeen/fd01_lift_turn_based.yml
+    tests/scenarios/mm6/tsantsa_pit_floor_turn_based.yml
+    tests/scenarios/xeen/q-d7_gem_gear_identified.yml
+    tests/scenarios/xeen/weather_no_rain_volcano.yml
+    tests/scenarios/xeen/own_blast_every_map_maw.yml
+    tests/scenarios/rulesets/own_blast_standard.yml
+    tests/scenarios/xeen/p1_skirt_walk.yml
+    tests/scenarios/xeen/p3_talus_walk.yml
 )
 while read -r line; do
     [ -n "$line" ] && scenarios+=("tests/scenarios/$line")
@@ -106,6 +116,22 @@ for pid in "${pids[@]}"; do
     wait "$pid" || failed=1
 done
 
+# The world's generated tables are what their sources give (build_world.py's own rules too: D-220's rain stated on
+# every map under the sky), and MAW's Xeen numbers agree with the maps (xeen_balance.py: pack reserves made for the
+# installed scenes, `story_empty` naming exactly the dungeons whose load events hide every monster: XD-23 p2), and the
+# armour ladder's icons and doll offsets are what its originals give (armour_art.py, U-20).
+for gate in "xeen/build_world.py --check" "maw/xeen_balance.py --check" "xeen/armour_art.py --check"; do
+    script="${gate%% *}"
+    name="$(basename "$script" .py)"
+    # shellcheck disable=SC2086
+    if python3 "$root/tools/$script" ${gate#"$script"} > "$logs/$name.log" 2>&1; then
+        echo "PASS $gate"
+    else
+        echo "FAIL $gate: $logs/$name.log"
+        failed=1
+    fi
+done
+
 # Decision D-44: every world's model paths lie in engine/, the world or a declared dependency.
 if python3 "$root/tools/xeen/model_dependencies.py" > "$logs/model_dependencies.log" 2>&1; then
     echo "PASS model dependencies"
@@ -151,7 +177,12 @@ fi
 
 # Empty prompts (F82, DD-05 p3): no clicked event calls a spent once hook whose empty line opens a window; and door or
 # mover panels stand in an opening or between posts (F81, DD-01 p3: leaf.free), with check_door_leaves' other rules.
-for check in check_empty_prompts check_door_leaves; do
+# Chests that refuse (F92, DD-04 p2, 2026-11-30): a conditional chest says why it stays shut, and one that a set bit
+# shuts for good tells its states apart (check_chest_refusals.py). check_wiring_rules.py (run below) also holds
+# ask.blow (a destructible behind a Yes/No breaks only at the question, FD-04 p2), ask.typed (no typed Yes/No in
+# any map's Lua, DD-16 p2) and lift.toggle_text (a button that sends a lift or mover either way says the way it goes,
+# DD-17's low lift button, 2026-11-30).
+for check in check_empty_prompts check_door_leaves check_chest_refusals; do
     if python3 "$root/tools/xeen/$check.py" > "$logs/$check.log" 2>&1; then
         echo "PASS $check.py"
     else
@@ -167,14 +198,49 @@ done
 # a figure decoration's text names a figure its model shows (D-201, deco_figures.py); every exit wired and drawn as one
 # opening (check_exits.py, exits.split from the follow-up round: FD-02's split black leaves); check_faces' own rules
 # (test_check_faces.py: a solid whose covered faces the studio leaves out (D-213) is closed, a doubled sheet is found).
+# The sixth pin round (2026-11-30, F89 P1 p1 / P3 p1, D-218 XD-17 p4): no steep top over an upright foot too low to stop
+# the party (check_slopes.py slope.low_lip, the walks p1_skirt_walk and p3_talus_walk above) and no climbable rim
+# above its room's designed floors (reach.rim), on every BLV; pending lines in check_slopes.yml.
 for gate in "check_faces.py --indoor --quiet --counts $root/tools/xeen/check_faces_indoor.yml --check" \
-    check_deco_facing.py check_pale_floors.py check_stairs.py deco_figures.py check_exits.py test_check_faces.py; do
+    check_deco_facing.py check_pale_floors.py check_stairs.py deco_figures.py check_exits.py test_check_faces.py \
+    "check_slopes.py --quiet"; do
     script="${gate%% *}"
     # shellcheck disable=SC2086
     if python3 "$root/tools/xeen/$script" ${gate#"$script"} > "$logs/${script%.py}.log" 2>&1; then
         echo "PASS $script"
     else
         echo "FAIL $script: $logs/${script%.py}.log"
+        failed=1
+    fi
+done
+
+# The sixth pin round's dungeon gates (2026-11-30): a chest in a machine room is MM6's Ancient chest and no chest stands
+# in another solid (D-215, DD-16 p1, DD-17 p1: check_chest_kinds.py chest.machine_wood, chest.machine_out, chest.sunk);
+# no blocking floor decoration stands in a doorway (F91, XD-19 p2: check_doorway_clear.py doorway.blocked). The fit gate
+# above (check_monster_fit.py) counts monsters that stand friendly at load since this round (F87, DD-24 p1).
+# D-235 (2026-12-01): check_doorway_clear.py also prints the warning doorway.pinched (not failing; its PINCHED_LATER
+# sites move at each map's next rebuild).
+for check in check_chest_kinds check_doorway_clear; do
+    if python3 "$root/tools/xeen/$check.py" > "$logs/$check.log" 2>&1; then
+        echo "PASS $check.py"
+    else
+        echo "FAIL $check.py: $logs/$check.log"
+        failed=1
+    fi
+done
+
+# The sixth pin round, FD-02 and FD-03 (2026-11-30, xeen-fb8-dungeon-b): no slot beside a walked top that the party's
+# centre gets over and its body does not fit down (F89, FD-03 p1: check_slots.py slot.wedge, every BLV, each mover at
+# both ends; kept and pending lines in check_slots.yml); no room whose baked light sits on the bake's ceiling with its
+# texture's hue lost (F95, FD-02 p1: check_bake_glare.py bake.blown; kept and pending lines in check_bake_glare.yml).
+for gate in check_slots.py "check_bake_glare.py --check" "check_slots.py --self-test"; do
+    script="${gate%% *}"
+    log="$logs/${script%.py}$([ "$gate" = "$script" ] || echo "_${gate##*-}").log"
+    # shellcheck disable=SC2086
+    if python3 "$root/tools/xeen/$script" ${gate#"$script"} > "$log" 2>&1; then
+        echo "PASS $gate"
+    else
+        echo "FAIL $gate: $log"
         failed=1
     fi
 done
@@ -187,10 +253,14 @@ done
 # cliff foot dug into a trench (F79), no clicked decoration crowded by another (F82), no typed Yes/No for a free
 # choice (check_wiring_rules.py, every project). The follow-up round (2026-11-27): every spawn reachable within the
 # map's bounds (check_reach.py), no wall foot standing over the land (wall_check.py --foot-gap, xeen-fb7-studio).
+# The sixth pin round (2026-11-30): no arrival inside a building or a wall, in any state of the map (F90, D1 p8:
+# check_arrivals_outdoor.py); door_check.py's mouths.small and mouths.choked (D-219: an entered mouth at least 384 x
+# 384, its throat level with its floor; pending lines in its MOUTHS_LATER). D-239 (2026-12-01): a dungeon's return
+# off its outdoor map's named arrival fails unless check_arrivals_outdoor.yml records its offset (within 16).
 outdoor="xeen_d1 xeen_d2 xeen_d3 xeen_d4 xeen_d5 xeen_d6 xeen_x1 xeen_x2 xeen_x3 xeen_x4 xeen_x5 xeen_x6 xeen_x7"
 for gate in "door_check.py $outdoor" "town_fit_check.py $outdoor" "check_faces.py --maps ${outdoor// /,} --check --quiet" \
     "wall_check.py $outdoor" check_cliff_feet.py check_click_clear.py check_wiring_rules.py "check_reach.py $outdoor" \
-    "wall_check.py --foot-gap $outdoor" "empty_zones.py --check"; do
+    "wall_check.py --foot-gap $outdoor" "empty_zones.py --check" "check_arrivals_outdoor.py $outdoor"; do
     script="${gate%% *}"
     flag="${gate#"$script" }"
     flag="${flag%% *}"
@@ -222,6 +292,56 @@ else
     echo "FAIL outdoor oymap_audit_textures:$audit_failed ($logs/outdoor_audit_<map>.log)"
     failed=1
 fi
+
+# The sixth pin round's model gate (2026-11-30, xeen-fb8-outdoor): no two parts of a decoration's model lie in one
+# plane over each other, facing the same way (F88, D7 p6/p13: the sky-barge's gangway sill in its gangplank's top;
+# check_model_faces.py model.coplanar over every model the decoration bindings name; kept lines in its KEPT).
+# The open-air maps (D-217, 2026-11-30, xeen-fb8-outdoor2 with X8's and X9's flyers leashed): every monster's post over
+# a floor, no walker over the void, every flyer leashed and posted low enough, no arrival over or near the void
+# (check_open_air.py post.void, post.rim, flyer.unleashed, flyer.high, arrival.void, arrival.edge; every BLV, MAW's
+# reserve copies too). The Reflectors (D-214, X1 p32 / X7 p9): the four are the kit's column, cold until their bit,
+# lit, glowing and humming after it (check_reflectors.py).
+for gate in "check_model_faces.py --check" check_open_air.py check_reflectors.py; do
+    script="${gate%% *}"
+    # shellcheck disable=SC2086
+    if python3 "$root/tools/xeen/$script" ${gate#"$script"} > "$logs/${script%.py}.log" 2>&1; then
+        echo "PASS $script"
+    else
+        echo "FAIL $script: $logs/${script%.py}.log"
+        failed=1
+    fi
+done
+
+# D-217 / RQ-1 (2026-11-30, xeen-fb8-outdoor2): the open-air maps' flyers keep near their floors with the party near and
+# far: each map's playtest_flyers.yml, then gen_flyers_test.py's judge on every sample of its log (floor within 1,664,
+# post floor -128 to +1,024) against the installed map. Two at a time.
+run_flyers()
+{
+    local key="$1"
+    mkdir -p "$logs/flyers_$key"
+    if timeout 1500 "$game" --user-data "$logs/flyers_$key" --world xeen --map "xeen_$key.blv" \
+            --headless-run-scenario "$root/devdocs/xeen/briefs/$key/L4/playtest_flyers.yml" --scenario-no-color \
+            > "$logs/flyers_$key.log" 2>&1 \
+        && python3 "$root/level_generation/projects/xeen/common/gen_flyers_test.py" "$key" --installed \
+            --export "$logs/flyers_${key}_export.json" --judge "$logs/flyers_$key.log" > "$logs/flyers_${key}_judge.log" 2>&1; then
+        echo "PASS flyers $key"
+    else
+        echo "FAIL flyers $key: $logs/flyers_$key.log, $logs/flyers_${key}_judge.log"
+        return 1
+    fi
+}
+pids=()
+for key in d7 p1 p2 p4 x8 x9; do
+    run_flyers "$key" &
+    pids+=($!)
+    if [ "${#pids[@]}" -ge 2 ]; then
+        wait "${pids[0]}" || failed=1
+        pids=("${pids[@]:1}")
+    fi
+done
+for pid in "${pids[@]}"; do
+    wait "$pid" || failed=1
+done
 
 echo "logs: $logs"
 exit "$failed"

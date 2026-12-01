@@ -54,6 +54,13 @@ XD25_ARRIVAL = (-2208, 1760, 256, 0)  # the top of the cellar stair under Asp's 
 XD25_CUT = KIT.SunkenEntrance('xd25_stair', 41, 42, face_y=81, floor_to=81, ramp_to=82, ground=1056, top=1088,
                               depth=224, back_to=80.0, revet_to=81.6, revet_thick=448)
 XD26_ARRIVAL = (1344, -1000, 0, 90)   # the eyrie's cave mouth, facing north into the mountain
+EYRIE_AT = (46, 41)                   # XD-26's cave mouth (footprint middle; its front at y 42), looking south
+EYRIE_FLOOR = 1824                    # the land at its front (as the studio took it before D-219 named it)
+# D-219 (2026-11-30, door_check.py mouths.choked): the eyrie's throat level with its floor. Its front row and
+# the row behind it (y 42 and 41, x 45 to 47) at the floor: the peak's land under the mouth and beside it
+# (2,240 in row 41, the shell buried in it) rose 178 over the floor inside the mouth
+EYRIE_NODES = {'at': [EYRIE_AT[0] - 1, EYRIE_AT[1]], 'unit': 32, 'rows': [[EYRIE_FLOOR // 32] * 3 for _ in range(2)],
+               'notes': "D-219: XD-26's throat at the mouth's floor."}
 XD02_ADIT_ARRIVAL = (2720, 5184, 256, 0)
 # D-15 (3): A6's own pedestal caps (installed 2026-11-20; XD-02's xnbasred/xnbasblu stood in before)
 CAP_RED, CAP_BLUE = 'xnpedred', 'xnpedblu'   # inside XD-02's collapsed west adit, past the fall, facing east (A7)
@@ -487,7 +494,8 @@ def structures():
         S(deco('thing:adit_torch_%d' % (i + 1), 'dec06', at))
     S(deco('thing:adit_spoil', '7rock08', (103.4, 93.9)))
     # ======== the eyrie (XD-26), its sky-crack ledge, the waystone; the gargoyles' roost
-    S({'id': 'thing:xd26_eyrie', 'kind': 'cave_mouth', 'at': [46, 41], 'size': [1024, 1024],
+    S({'id': 'thing:xd26_eyrie', 'kind': 'cave_mouth', 'at': list(EYRIE_AT), 'size': [1024, 1024],
+       'floor': EYRIE_FLOOR,
        'mouth': {'width': 512, 'height': 416, 'depth': 128}, 'textures': {'shell': 'cwb1', 'door': '7solid01'},
        'roughness': 0.7, 'seed': 4, 'title': 'The Gargoyle Eyrie', 'hint': 'Gargoyle Eyrie',
        **({'into': into('xeen_xd26.blv', XD26_ARRIVAL)} if XD26_LIVE else

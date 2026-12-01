@@ -208,9 +208,19 @@ def main():
                                                 "Sheltem did not open the gate")]
     # The lift up to the deck.
     s += [walk(sc(1440), 0, geo.L2, 64), walk(lx, 0, geo.L2, 48),
-          lua(f"click({ev('lift_low')}); wait(4)"), adv(2),
+          lua(f"status(); click({ev('lift_low')}); wait(4)"), adv(2),
           check(f"door_state({door('lift:core')}) == 'open'", "the lift did not rise"),
+          check(f"string.find(status(), '{dress.LIFT_UP}', 1, true)", "the low button's ride up did not say it rises"),
           pos(lx, 0, 160, geo.L3 - 16, geo.L3 + 16)]
+    # Either button sends the lift the other way, and its line says which way (2026-11-30: the low button said
+    # "rises" also when it called the lift down; check_wiring_rules.py lift.toggle_text).
+    s += [walk(sc(1088), 0, geo.L3, 64),
+          lua(f"status(); click({ev('lift_low')}); wait(3)"),
+          check(f"door_state({door('lift:core')}) == 'closed' and string.find(status(), '{dress.LIFT_DOWN}', 1, true)",
+                "the low button called the lift down without saying it sinks"),
+          lua(f"status(); click({ev('lift_high')}); wait(3)"),
+          check(f"door_state({door('lift:core')}) == 'open' and string.find(status(), '{dress.LIFT_UP}', 1, true)",
+                "the high button called the lift up without saying it rises")]
     # A trapdoor: the first plate inside the lift head drops the party 1,280 to the chasm floor; the way back.
     tx, ty = sc(geo.TRAPS[0][1][0]), sc(geo.TRAPS[0][1][1])
     s += [walk(sc(1088), 0, geo.L3, 64), walk(tx, ty, geo.L3, 48, 20), adv(4),

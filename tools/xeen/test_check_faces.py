@@ -17,7 +17,9 @@ ray from inside such a block leaves through the gap and meets the cover's front.
 """
 from __future__ import annotations
 
+import json
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -139,6 +141,24 @@ def main() -> int:
     expect('doubled sheet standing in open space', back_to_back(doubled_sheet()), 1, ('sheet', 'sheet'))
     expect('doubled partition from wall to wall', back_to_back(doubled_partition()), 1, ('sheet', 'sheet'))
     expect('crystal on a cage lid seen through the bars', back_to_back(crystal_on_cage()), 1, ('lid', 'quartz'))
+    with tempfile.TemporaryDirectory() as directory:
+        # D-241: the cogs whose land-shade state a bake wrote (its recipe beside a built map, else the installed one)
+        root = Path(directory)
+        installed = root / 'assets' / 'worlds' / 'xeen' / 'maps'
+        installed.mkdir(parents=True)
+        (installed / 'xeen_x5.bake.json').write_text(json.dumps({'profile': {}, 'land_shade_groups': [[1], [2]]}))
+        built = root / 'build' / 'xeen_x5.odm'
+        built.parent.mkdir()
+        cases = [('the installed recipe', cf.baked_hidden_cogs(built, root / 'assets'), {1, 2}),
+                 ('no recipe: nothing recorded', cf.baked_hidden_cogs(root / 'xeen_x7.odm', root / 'assets'), set())]
+        built.with_suffix('.bake.json').write_text(json.dumps({'profile': {}}))
+        cases.append(('a recipe beside the build without groups (before D-241)',
+                      cf.baked_hidden_cogs(built, root / 'assets'), set()))
+        for name, got, want in cases:
+            state = 'ok' if set(got) == want else 'FAIL'
+            print('%s: baked_hidden_cogs, %s (%s)' % (state, name, sorted(got)))
+            if state != 'ok':
+                failures.append(name)
     print('test_check_faces: %s' % ('FAIL' if failures else 'ok'))
     return 1 if failures else 0
 

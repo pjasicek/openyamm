@@ -23,6 +23,9 @@ level_generation/projects/xeen/
                       gen_hostility_<map>.py scripts exec it
     entrance.py       the standard entrance window rows of the outdoor maps' dungeon doors (A5 s29, F16/D-90)
     gen_daily.py      P1's playtest_daily.yml (daily sources)
+    gen_flyers_test.py  an open-air map's playtest_flyers.yml from its build, and `--judge <run log>`: D-217's
+                      measure on every sample (a floor within 1,664, height post floor -128 to +1,024); run after
+                      `regen.py --build <map>` on D7, X8, X9, P1, P2, P4
     d85.py            the D-85/D-87 distance check of A6's outdoor maps (X2's own is x2/check_d85.py)
     install/          the lanes' install scripts (see "Install and bake")
     bake/             the lanes' lighting bake scripts
@@ -172,6 +175,10 @@ The command for every map is `python3 level_generation/projects/xeen/regen.py <m
 "build"). The playtests of the dungeons are hand-written unless the table names a writer.
 After a listed map's generator, `regen.py` runs `common/campfires.py apply <map>` (D-104: the open dungeon fires'
 food-and-ring event, `once: true`); `common/campfires.py --check` lists every dungeon fire as a campfire or a fixture.
+A dungeon's way out onto an outdoor map is read by name (D-239): `common/outdoor_arrival.py`'s `named_arrival(stem,
+name, offset)`, from the installed `<stem>.studio.yml`, as DD-02 does. A dungeon still spelling its landing has a line
+in `tools/xeen/check_arrivals_outdoor.yml`: at its next rebuild it switches to the helper with that offset and drops
+the line.
 
 ### Known differences
 

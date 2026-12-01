@@ -165,8 +165,9 @@ def chests():
          'random_items': 3, 'gold': 2500, 'notes': "The Overseer's vault: the chest and the visitors' fees (optional, D-61 Q3)."},
         {'id': 'chest:tomb_w', 'room': R('tomb_w'), 'at': [-2432, -1696], 'treasure_level': 5,
          'random_items': 3, 'gold': 1200, 'notes': "The west tomb's grave goods."},
-        {'id': 'chest:sun', 'room': R('cell_a'), 'at': [-2432, -336], 'treasure_level': 5,
-         'random_items': 3, 'gold': 1500, 'notes': "The sun cell's chest."},
+        # D-215 (2026-11-30): the sun cell is an Ancients' machine room (swll4dk walls): MM6's Ancient chest
+        {'id': 'chest:sun', 'room': R('cell_a'), 'at': [-2432, -336], 'kind': 'ch5', 'treasure_level': 5,
+         'random_items': 3, 'gold': 1500, 'notes': "The sun cell's chest (the Ancients' kind, ch5)."},
     ]
 
 

@@ -738,12 +738,17 @@ def objects_yml():
                        'color': F(*color)})
 
     warm = (255, 200, 140)
+    # F95 (2026-11-30, as FD-02 p1 "the dungeon is so bright"): the bake's light goes by a light's radius alone, and the
+    # map's exposure limit is the whole map's. The west tower's foot (one light of 1,000 in a room 1,024 square and 640
+    # high) drew 35 % of its white ashlar (hcwall) at the bake's ceiling, plain yellow (tools/xeen/check_bake_glare.py,
+    # bake.blown), the west gallery beside it 14 %. Those rooms' lights are sized to them.
+    radius_of = {'west_tower_base': 800, 'west_gallery': 720}
     for rid in ROOMS:
         if ROOMS[rid].get('slope'):
             continue
         r = ROOMS[rid]
         h = min(r['ceiling'] - r['floor'] - 64, 640)
-        radius = 1400 if rid in ('great_hall', 'throne_room', 'dragon_pit') else 1000
+        radius = 1400 if rid in ('great_hall', 'throne_room', 'dragon_pit') else radius_of.get(rid, 1000)
         col = warm if r['floor'] >= 0 else (200, 170, 140)
         if rid == 'dragon_pit':
             col = (255, 120, 60)

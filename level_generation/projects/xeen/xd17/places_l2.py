@@ -138,7 +138,8 @@ WEDGE_N = [(-5946, 4338), (-7896, 4638)]             # the wedge's north side: b
 WEDGE_S = [(-6342, 3854), (-7917, 3809)]             # the wedge's south side, out west (-35, -1)
 PASSAGE = [(-5590, 3404), (-5356, 3690), (-6027, 4239), (-7680, 4416), (-7680, 4032), (-6261, 3953)]   # 43 behind the bluff's front
 PASSAGE_END_CEILING = 1536
-WEDGE_LIP = 640                                      # the gorge's walls at its mouth
+WEDGE_LIP = 704                                      # the gorge's walls at its mouth (640 until 2026-11-30: D-218's
+#                                                      riser beside the wedge, 656, stands under the sky that begins here)
 X7CLEFT_ARRIVAL = (-7296, 4224)
 X7_CLEFT_POINT = P.X7_CLEFT_POINT
 CRYSTAL_X = -928                                     # on the bluff's front, east of the mouth, eye height

@@ -1,0 +1,15 @@
+# tools/xeen/check_slopes.py: the findings that are not errors.
+# kept:    a finding a decision keeps (map, rule, at [x, y] within 128 of the finding's place, reason).
+# pending: a finding on a map of another lane or awaiting its rebuild (the same with owner): printed and counted,
+#          not an error. The check names a line that matches nothing any more: delete it then.
+kept: {}
+pending:
+  xeen_dd07:
+  - {rule: slope.low_lip, at: [1896, 360], owner: "A7/A8", reason: "found 2026-11-30: a 45-degree desk top a step over the floor, walked through"}
+  - {rule: slope.low_lip, at: [1960, 280], owner: "A7/A8", reason: "found 2026-11-30: a 45-degree desk top a step over the floor, walked through"}
+  xeen_dd21:
+  - {rule: slope.low_lip, at: [-1382, -1248], owner: "A7/A8", reason: "found 2026-11-30: a 45-degree beam top a step over the floor, walked through"}
+  - {rule: slope.low_lip, at: [-1382, -928], owner: "A7/A8", reason: "found 2026-11-30: a 45-degree beam top a step over the floor, walked through"}
+  xeen_fd01:
+  - {rule: slope.low_lip, at: [-6632, 576], owner: "A7/A8", reason: "found 2026-11-30: a steep casing sunk into the floor, walked under or up"}
+  - {rule: reach.rim, at: [-6656, 576], owner: "A7/A8", reason: "found 2026-11-30: a steep casing sunk into the floor, walked under or up"}

@@ -176,6 +176,15 @@ PADS = [
     ([[41.4, 68.4], [46.6, 68.4], [46.6, 69.8], [41.4, 69.8]], 2050, 1.0),                # the miner's adit
     ([[38.6, 63.8], [41.6, 63.8], [41.6, 66.2], [38.6, 66.2]], 1800, 1.6),                # the cairn
 ]
+# D-219 (2026-11-30): the throats of the three dungeon mouths level with their floors (door_check.py mouths.choked):
+# the node behind each front (under the mouth, before the shoulder) at the floor, so the land does not rise inside the
+# mouth; a short blend keeps the crag behind as it was
+MOUTH_PADS = [
+    ([[65.9, 43.9], [67.1, 43.9], [67.1, 46.1], [65.9, 46.1]], MOUTH_H, 0.3),             # XD-16's throat
+    ([[72.9, 46.9], [74.1, 46.9], [74.1, 49.1], [72.9, 49.1]], CLEFT_H, 0.3),             # XD-17's cleft
+    ([[55.4, 28.9], [57.6, 28.9], [57.6, 30.1], [55.4, 30.1]], CRAG_FOOT_H, 0.3),         # XD-18's throat
+]
+PADS = PADS + MOUTH_PADS
 
 
 def south_base(x, y):

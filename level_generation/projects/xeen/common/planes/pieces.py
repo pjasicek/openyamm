@@ -87,7 +87,50 @@ def copy_for(ev, did, eid):
     return e
 
 
-RETURN = {'fire': (-27456, 17728), 'air': (27456, 17728), 'earth': (27136, -17408), 'water': (-27456, -17728)}
+FLYER_LEASH = 1536    # D-217 (2026-11-30): a flyer placed on an open-air map keeps within this of its post
+
+
+def flyer_rows():
+    """The ids of the world's flying monster rows: the Fly column of the built monster_data.txt."""
+    import os
+    rows = [line.rstrip('\n').split('\t') for line in
+            open(os.path.join(_REPO_ROOT, 'assets_dev/worlds/xeen/data_tables/monster_data.txt'), encoding='latin-1')]
+    head = next(r for r in rows if any(c.strip().lower() == 'fly' for c in r))
+    col = [c.strip().lower() for c in head].index('fly')
+    return {int(r[0]) for r in rows if r and r[0].strip().isdigit() and len(r) > col and r[col].strip().upper() == 'Y'}
+
+
+def leash_flyers(monsters):
+    """D-217: `leash: FLYER_LEASH` on every placed flyer of an objects.yml monster list (the engine holds a leashed
+    monster within that distance of its post in plan and brings it back when nothing is in reach), so none drifts out
+    over the lava, the void or the sea where the party cannot follow. An entry with its own leash or `immobile` keeps
+    it. Returns the entries changed."""
+    fly = flyer_rows()
+    changed = []
+    for e in monsters:
+        if e.get('monster') in fly and not e.get('leash') and not e.get('immobile'):
+            e['leash'] = FLYER_LEASH
+            changed.append(e)
+    return changed
+
+
+def d7_returns():
+    """Where D7 puts a party back from each plane: its entrance:p<n>_return rows in the installed xeen_d7.studio.yml,
+    the rows d7_return_lua() moves to (they moved in from the cloud's edge on 2026-11-30, F90: the playtests held the
+    old places and failed). Without the file, the places of 2026-11-22."""
+    import os
+    import yaml
+    out = {'fire': (-27456, 17728), 'air': (27456, 17728), 'earth': (27136, -17408), 'water': (-27456, -17728)}
+    side = os.path.join(_REPO_ROOT, 'assets_dev/worlds/xeen/maps/xeen_d7.studio.yml')
+    if os.path.exists(side):
+        rows = {a.get('name', a.get('id')): a for a in yaml.safe_load(open(side))['arrivals']}
+        for n, el in enumerate(('fire', 'air', 'earth', 'water'), 1):
+            if f'entrance:p{n}_return' in rows:
+                out[el] = tuple(rows[f'entrance:p{n}_return']['at'][:2])
+    return out
+
+
+RETURN = d7_returns()
 SLEEPER_QBIT = {'fire': 111760, 'air': 111761, 'earth': 111762, 'water': 111763}
 TEST_QBIT = {'fire': 111764, 'air': 111765, 'earth': 111766, 'water': 111767}
 REFLECTORS = (111740, 111741, 111742, 111743)     # m37.air/fire/earth/water

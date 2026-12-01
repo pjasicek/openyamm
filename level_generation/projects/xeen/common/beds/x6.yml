@@ -13,3 +13,5 @@ sounds:
   - {id: sound:bed_desert_11, at: [69, 97.5], sound: xeen_amb_desert, radius: 15000, inner_radius: 6000, volume: 0.4, pan: false}
   - {id: sound:bed_desert_12, at: [97, 97.5], sound: xeen_amb_desert, radius: 15000, inner_radius: 6000, volume: 0.4, pan: false}
   - {id: sound:sandfalls, at: [28.5, 84], sound: xeen_sandfall_loop, radius: 4500, inner_radius: 1800, volume: 0.6}
+  # D-214 (2026-11-30): the Air Reflector's hum, silent until m37.air (its map variable AmbientSound<n>, set by the map's evt:reflector_state and the Reflector's click)
+  - {id: sound:reflector_hum, at: [26.4, 26.4], sound: humming, radius: 1536, inner_radius: 384, volume: 0.4, "on": false}

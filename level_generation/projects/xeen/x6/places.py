@@ -97,11 +97,17 @@ def asked_way(message, ask, way):
     return dict(way)
 
 
-def reflector(name):
-    """A Reflector (M37), D-144 (F69b): a click calls A3's hook, whose line goes on the status line (`status: true`:
-    before M36 its fail text, then once its experience, after that its else text). The source's "Reflector. Activate?"
-    was a free Yes/No whose No changed nothing."""
-    return [hook(name)]
+def reflector_pieces():
+    """D-214: the Air Reflector's structures and its state event (kit_pieces.reflector), its models beside L4. A click
+    calls A3's hook (D-144, F69b: its line on the status line; the source's "Reflector. Activate?" was a free Yes/No
+    whose No changed nothing), then with m37.air set lights the column."""
+    sys.path.insert(0, os.path.join(ROOT, 'tools/xeen'))
+    import kit_pieces as KP
+    folder = os.path.join(ROOT, 'devdocs/xeen/briefs/x6/L4')
+    beds = yaml.safe_load(open(os.path.join(ROOT, 'level_generation/projects/xeen/common/beds/x6.yml')))['sounds']
+    key = KP.reflector_sound_key(folder, [b['id'] for b in beds] + ['sound:sandfalls'])
+    return KP.reflector('air', (26.4, 26.4), folder, hook_lua('m37.reflector_air'), key,
+                        notes='Original line: xeen/aaze0001:17 ("Reflector. Activate?"); M37 after M36 (A3).')
 
 
 def msg(text):
@@ -672,11 +678,10 @@ def devices(S):
                    [hook('x6.caravan_cairn_again')])))
     for i, at in enumerate([(95.5, 57.0), (96.6, 57.9)]):
         S(deco('thing:cairn_stone_%d' % (i + 1), '7rock08', at))
-    # the Air Reflector on the rock spit where the rims meet (A3's m37.reflector_air)
-    S({'id': 'thing:air_reflector', 'kind': 'obelisk', 'at': [26.4, 26.4], 'height': 384, 'sides': 8,
-       'title': 'Air Reflector',
-       'effects': reflector('m37.reflector_air'),
-       'notes': 'Original line: xeen/aaze0001:17 ("Reflector. Activate?"); M37 after M36 (A3).'})
+    # the Air Reflector on the rock spit where the rims meet (A3's m37.reflector_air). D-214 (2026-11-30): the
+    # Ancients' column of the shared kit (tools/xeen/kit_pieces.py reflector), not the plain obelisk
+    for thing in reflector_pieces()[0]:
+        S(thing)
 
 
 def finds(S):
@@ -765,4 +770,4 @@ def events():
         {'id': 'evt:yard_gate_state', 'trigger': 'load', 'condition': {'qbit': 'warzone_gate'},
          'effects': [{'hide': 'thing:yard_gate_%s_%s' % (sd, w)} for sd in ('outer', 'inner') for w in ('n', 's')],
          'notes': 'D-8.1: once opened from the desert side the yard gate stays open (x6.warzone_gate, 116100).'},
-    ]
+    ] + reflector_pieces()[1]

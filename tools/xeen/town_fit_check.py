@@ -82,6 +82,18 @@ draws it (wall_check.py's terrain and models). Errors:
   behind it (check_ramps).
 - `doorways.proud` (2026-11-27, D6's boarded mines): a doorway's frame top standing more than PROUD over the land
   (or a model) just behind its back: the frame stands proud of the slope it should be set into (check_doorways).
+- `doorways.foot_gap` (F91, 2026-11-30, D5 p4 "door is missing ground"): `houses.foot_gap` for a `doorway`: its
+  frame's or its hood's cheeks' foot more than FOOT_GAP over the land under it (the Giants' Hall doors half-way up a
+  hillside, their hood hanging 67 over the slope). The studio sets a doorway's sill at the land under its `at` and
+  its foot 64 under that: on a slope steeper than 64 across the frame the downhill corners hang. Fix: stand it at
+  the slope's foot on level land (a terrace under its frame and hood), never half-way up.
+- `doors.no_ground` (F91, 2026-11-30, D5 p4): what the party stands on before a door (the land, or a solid top of a
+  model under the sill: steps, a deck, a quay; the worst of three points across the door) falls away from it: more
+  than SILL_DROP under the sill 96 before the door and at least SILL_FALL lower there than 32 before it; or it lies
+  more than SILL_STEP (the party's step, 128) under the sill 32 before the door: nobody walks in. Every door face of
+  every kind of thing (a house, a gatehouse, a doorway). A level step up to a door that the party climbs (a pod's
+  hatch over its skirt, 92) is not one; a door picture more than SILL_HIGH over the ground is no door on the ground
+  (a crest over a gate).
 - `props.in_wall` (F40): a decoration whose disc (its radius in decoration_data.txt) reaches more than PROP_INTO into
   a solid upright face of a model, at the decoration's height: a barrel through a tent's wall (Ebenezer's tent, X3
   p2), a crate in a house. A decoration placed on purpose in a model (D4's beacons on Blackfang's wall walk) is
@@ -114,6 +126,10 @@ HOLLOW_HIGH = 320        # a gap under a face higher than this is a passage (a g
 BURIED = 48              # the land this much over a wall's top behind it
 BURIED_REACH = 160
 DOOR_BURY = 48           # the land this much over a door's sill before it
+SILL_STEP = 128          # the ground this far under a door's sill 32 before it: over the party's step (F91)
+SILL_DROP = 96           # the ground this far under the sill 96 before the door ...
+SILL_FALL = 32           # ... and this much lower there than 32 before it: it falls away from the door
+SILL_HIGH = 256          # a door picture this far over the ground is not a door on the ground (a crest)
 ROAD_OFF = 128           # a road's tiles centred this far off a gate passage's middle
 FLUID = 0x10
 ROAD_TILES = range(198, 234)   # the road tile set (the fourth set, 90 + 3 * 36)
@@ -265,6 +281,7 @@ def check_doors(mp, errors, listing):
     """Door faces: upright faces with a door texture that carry an event (door_check.py's rule)."""
     import door_check as D
     classes = D.load_classes(xeenlib.ROOT / 'assets_dev')
+    models = list(mp.all_models())
     for record in mp.records:
         verts = np.array([[v['x'], v['y'], v['z']] for v in record['vertices']], float)
         for face in record['faces']:
@@ -302,6 +319,25 @@ def check_doors(mp, errors, listing):
                 errors.append(('houses.buried_door', mp.stem, record['name'], 'the land before its door rises %d over '
                                'the sill (cell %.2f, %.2f): the house is dug into a slope' %
                                (worst, *W.world_to_cell(*c))))
+            # doors.no_ground (F91): the worst of three points across the door, 32 and 96 before it
+            gaps = []
+            for f in (32, 96):
+                row_gaps = []
+                for s_ in (-0.6, 0.0, 0.6):
+                    p = c + n2 * f + along * half * s_
+                    top = _up_z(models, p, top=sill + 24)
+                    row_gaps.append(sill - max(float(mp.terrain.ground(p[0], p[1])), top if top is not None else -1e9))
+                gaps.append(max(row_gaps))
+            if listing:
+                print('  %s %s door %s: ground %d and %d under the sill (32 and 96 before it)' % (
+                    mp.stem, record['name'], face['texture_name'], gaps[0], gaps[1]))
+            if gaps[0] <= SILL_HIGH and (gaps[0] > SILL_STEP or (gaps[1] > SILL_DROP
+                                                              and gaps[1] - gaps[0] >= SILL_FALL)):
+                errors.append(('doors.no_ground', mp.stem, record['name'], 'the ground before its door %s lies %d '
+                               'under the sill (%d) 32 before it and %d under it 96 before it (cell %.2f, %.2f): the '
+                               'door hangs over ground falling away; stand it on level ground (a terrace at the '
+                               'sill\'s height under it and before it) or give it steps' % (
+                                   face['texture_name'], gaps[0], sill, gaps[1], *W.world_to_cell(*c))))
 
 
 # ------------------------------------------------------------------------------------------------ bridges (F48)
@@ -1168,7 +1204,8 @@ def check_foot_gap(mp, errors, listing):
     """`houses.foot_gap` (F80, 2026-11-27, D6 p5): see the module's docstring."""
     for name, models in mp.models.items():
         thing = mp.things.get(name) or mp.things.get(name.split('#')[0]) or {}
-        if not (name.startswith('building:') or thing.get('kind') == 'building') or thing.get('on'):
+        doorway = thing.get('kind') == 'doorway'      # F91 (2026-11-30): a doorway's frame and hood cheeks too
+        if not (name.startswith('building:') or thing.get('kind') == 'building' or doorway) or thing.get('on'):
             continue
         parts = [part for part in thing.get('parts') or [] if isinstance(part, dict)]
         if parts and all(float(part.get('bottom') or 0) > 0 for part in parts):
@@ -1196,7 +1233,11 @@ def check_foot_gap(mp, errors, listing):
             continue
         if listing:
             print('  %s %s: foot %d over the land' % (mp.stem, name, worst[0]))
-        if worst[0] > FOOT_GAP:
+        if worst[0] > FOOT_GAP and doorway:
+            errors.append(('doorways.foot_gap', mp.stem, name, 'its frame ends at %d, %d over the land at cell %.2f, '
+                           '%.2f: open air under the frame or its hood; stand it at the slope\'s foot on level land '
+                           '(a terrace under its frame and hood)' % (worst[3], worst[0], worst[1], worst[2])))
+        elif worst[0] > FOOT_GAP:
             errors.append(('houses.foot_gap', mp.stem, name, 'its walls end at %d, %d over the land at cell %.2f, '
                            '%.2f: open air under the wall; carry them down with `foundation`' % (
                                worst[3], worst[0], worst[1], worst[2])))

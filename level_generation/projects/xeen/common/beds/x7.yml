@@ -12,3 +12,5 @@ sounds:
   - {id: sound:bed_range_wind_6, at: [59, 89.5], sound: xeen_amb_tundra, radius: 11000, inner_radius: 4500, volume: 0.25, pan: false}
   - {id: sound:bed_range_wind_7, at: [83, 89.5], sound: xeen_amb_tundra, radius: 11000, inner_radius: 4500, volume: 0.25, pan: false}
   - {id: sound:lavafalls, at: [73.5, 29], sound: xeen_lavafall_loop, radius: 4500, inner_radius: 1800, volume: 0.6}
+  # D-214 (2026-11-30): the Fire Reflector's hum, silent until m37.fire (its map variable AmbientSound<n>, set by the map's evt:reflector_state and the Reflector's click)
+  - {id: sound:reflector_hum, at: [101.2, 26.6], sound: humming, radius: 1536, inner_radius: 384, volume: 0.4, "on": false}

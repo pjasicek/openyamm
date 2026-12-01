@@ -98,7 +98,7 @@ def ladders():
 
 # F6 feedback fix (2026-11-21): every Xeen chest is the shipped chest; MM8's (gt002) suits the pod's metal decks. A
 # chest's `facing` is its long axis: the front (the lock) faces 90 degrees anticlockwise of it (e -> north, w -> south).
-LOCKER = {'kind': 'gt002'}
+LOCKER = {'kind': 'ch5'}   # D-215 (2026-11-30): MM6's Ancient chest in the Ancients' rooms (was MM8's gt002)
 
 
 def chests():

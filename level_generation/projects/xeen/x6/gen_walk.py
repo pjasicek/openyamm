@@ -293,6 +293,12 @@ event('evt:thing:air_reflector', 'The Air Reflector, a click (D-144): before M36
       check='local s = tostring(status())\n'
             'if not string.find(s, "cold and silent", 1, true) then error("status line: " .. s) end\n'
             'if qbit(111740) then error("the Reflector set its bit before M36") end')
+# D-214 (2026-11-30): once M36 has started the click lights the Air Reflector: its bit and its glow (with the lit
+# panels and the hum)
+add({'lua_event': {'source': 'SetQBit(QBit(111720))'}})
+event('evt:thing:air_reflector', "D-214: after M36's start the Air Reflector's click sets m37.air and shows its glow",
+      dialog=False, check='close(); wait(0.3)\nif not qbit(111740) then error("the Reflector did not set its bit") end')
+add({'assert': {'sprite_shown': [ids['cogs']['cog:thing:air_reflector_glow']]}})
 # ---------------------------------------------------------------- the west: the shrine, Saul, the Southern Sphinx
 go(29.0, 55.2, 'The Shrine of Energy by the west rim')
 # D-144 (F69b, X6 p5): a click, its line on the status line (the source's "Pray?" was a free Yes/No)

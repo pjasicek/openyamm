@@ -1038,7 +1038,13 @@ def build():
         # terrace, the ground falling 129 at the wall's back (rows 58-59, x 77-81); the terrace's rows behind
         # south_wall_5 held at its height (nodes are laid last)
         'nodes': [{'at': [76, 58], 'unit': 32, 'rows': [[PLATEAU // 32] * 6, [PLATEAU // 32] * 6],
-                   'notes': "The south terrace behind the quay wall's east run, over the pier's land."}],
+                   'notes': "The south terrace behind the quay wall's east run, over the pier's land."},
+                  # D-219 (2026-11-30, door_check.py mouths.choked): the Ogre Lair's throat level with its floor.
+                  # Its front row and the row behind it (y 30 and 29, x 22 to 24) at the floor: the bluff's land
+                  # beside the front (1,728 at x 22) and under the mouth (1,888) rose 245 over it inside the mouth
+                  {'at': [int(LAIR_AT[0]) - 1, int(LAIR_AT[1])], 'unit': 32,
+                   'rows': [[LAIR_FLOOR // 32] * 3, [LAIR_FLOOR // 32] * 3],
+                   'notes': "D-219: the Ogre Lair's throat at the mouth's floor."}],
     }
     water = {
         'rivers': [

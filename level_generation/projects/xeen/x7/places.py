@@ -94,11 +94,17 @@ def asked_way(message, ask, way):
     return dict(way)
 
 
-def reflector(name):
-    """A Reflector (M37), D-144 (F69b): a click calls A3's hook, whose line goes on the status line (`status: true`:
-    before M36 its fail text, then once its experience, after that its else text). The source's "Reflector. Activate?"
-    was a free Yes/No whose No changed nothing. As X1's, X5's and X6's Reflectors."""
-    return [hook(name)]
+def reflector_pieces():
+    """D-214: the Fire Reflector's structures and its state event (kit_pieces.reflector), its models beside L4."""
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, 'tools/xeen'))
+    import kit_pieces as KP
+    folder = os.path.join(ROOT, 'devdocs/xeen/briefs/x7/L4')
+    beds = yaml.safe_load(open(os.path.join(ROOT, 'level_generation/projects/xeen/common/beds/x7.yml')))['sounds']
+    key = KP.reflector_sound_key(folder, [b['id'] for b in beds] + ['sound:lavafalls'])
+    return KP.reflector('fire', REFLECTOR, folder, hook_lua('m37.reflector_fire'), key,
+                        notes="Original line: xeen/aaze0021:0 (\"Reflector. Activate?\"); M37 after M36 (A3's "
+                              "m37.reflector_fire).")
 
 
 def msg(text):
@@ -449,10 +455,10 @@ def north(S):
     # `items`); its decoration and click are gone
     for i, (d, at) in enumerate([('7rock09', (33.6, 43.0)), ('rock28', (36.6, 42.4)), ('7rock08', (33.4, 45.6))]):
         S(deco('thing:island_rock_%d' % (i + 1), d, at))
-    S({'id': 'thing:fire_reflector', 'kind': 'obelisk', 'at': list(REFLECTOR), 'height': 384, 'sides': 8,
-       'title': 'Fire Reflector',
-       'effects': reflector('m37.reflector_fire'),
-       'notes': "Original line: xeen/aaze0021:0; M37 after M36 (A3's m37.reflector_fire)."})
+    # D-214 (2026-11-30, X7 p9 "maybe place a fire fountain here"): the Fire Reflector is the Ancients' column of the
+    # shared kit (tools/xeen/kit_pieces.py reflector), not the plain obelisk
+    for thing in reflector_pieces()[0]:
+        S(thing)
 
 
 # Lane S's idols (XD-16, D-40): xeen_idol_demon (list id 4007) and xeen_idol_devil (4008), origin at the plinth's
@@ -474,7 +480,11 @@ def idol(sid, name, at, title):
 def doors(S):
     """The five ways in, each sealed until its map exists and its lane names the inside arrival (D-37)."""
     # XD-16 the Volcano Cave, facing west at Firestone's foot, the demon and the devil idol flanking it (one spot)
-    S({'id': 'thing:xd16_mouth', 'kind': 'cave_mouth', 'at': list(XD16), 'size': [1024, 512], 'turn': 90,
+    # D-219 (2026-11-30): a footprint 512 deep put its back row (the crest) one node behind the front, so the land
+    # rose through the throat (256 over the floor at its end): now 1,024 deep (its front where it was), the throat's
+    # nodes under land.MOUTH_PADS at the floor (house_doors.bury_mouths_sketch narrows the footprint to the mouth)
+    S({'id': 'thing:xd16_mouth', 'kind': 'cave_mouth', 'at': [XD16[0] + 0.5, XD16[1]], 'size': [1024, 1024],
+       'turn': 90,
        'mouth': {'width': 384, 'height': 384, 'depth': 192}, 'textures': {'shell': BASALT, 'door': '7solid01'},
        'roughness': 0.6, 'seed': 16, 'title': 'The Volcano Cave', 'hint': 'Volcano Cave', 'floor': LD.MOUTH_H,
        **asked_way('A cave mouth breathing heat between a demon and a devil carved in black rock.',
@@ -487,8 +497,10 @@ def doors(S):
         S(idol(sid, name, at, title))
     # XD-17 Shangri-La's cleft (D-40 question 3): a rockfall from this side until the party leaves the valley once by
     # its back passage (A3's xd17.cleft_opened sets cleft_open 116140); the door asks A3's xd17.cleft
+    # D-219 (2026-11-30): the cleft 384 wide (an entered mouth is at least 384 x 384; it was 256), the throat's nodes
+    # under land.MOUTH_PADS at the floor (the rock rose 154 inside it)
     S({'id': 'thing:xd17_cleft', 'kind': 'cave_mouth', 'at': list(CLEFT), 'size': [1024, 1024], 'turn': 90,
-       'mouth': {'width': 256, 'height': 480, 'depth': 384, 'sides': 2}, 'textures': {'shell': 'vlcwl3a',
+       'mouth': {'width': 384, 'height': 480, 'depth': 384, 'sides': 2}, 'textures': {'shell': 'vlcwl3a',
                                                                                      'door': '7solid01'},
        'roughness': 0.8, 'seed': 17, 'title': 'A cleft in the black rock', 'floor': LD.CLEFT_H,
        **dungeon_way('xd17', 'xd17.cleft', 'The cleft is clear, but the passage beyond is not there yet. '
@@ -500,9 +512,11 @@ def doors(S):
         S(deco('thing:cleft_fall_%d' % (i + 1), ['7rock08', '7rock09', 'rock28'][i], at))
     for i, at in enumerate([(72.3, 47.0), (72.4, 49.1)]):
         S(deco('thing:cleft_spoil_%d' % (i + 1), ['7rock09', '7rock08'][i], at))
-    # XD-18 the Dragon Cave in its crag at the rim, facing south
+    # XD-18 the Dragon Cave in its crag at the rim, facing south (D-219, 2026-11-30: the crag's skirt rose 320 inside
+    # the throat; its node row under land.MOUTH_PADS at the floor, and the mouth 640 wide so that the middle of its
+    # throat lies between the two nodes under the shell, not over the sides' raised nodes)
     S({'id': 'thing:xd18_mouth', 'kind': 'cave_mouth', 'at': list(XD18), 'size': [1536, 1024], 'turn': 0,
-       'mouth': {'width': 768, 'height': 640, 'depth': 256}, 'textures': {'shell': BASALT, 'door': '7solid01'},
+       'mouth': {'width': 640, 'height': 640, 'depth': 256}, 'textures': {'shell': BASALT, 'door': '7solid01'},
        'roughness': 0.7, 'seed': 18, 'title': 'The Dragon Cave', 'hint': 'Dragon Cave', 'floor': LD.CRAG_FOOT_H,
        **asked_way('Scorched rock, gnawed bones, and a smell of sulphur.',
                    'The Dragon Cave smells pretty bad. Are you sure you wish to enter?',
@@ -625,4 +639,4 @@ def events():
          'effects': [{'hide': fall}, {'show': spoil}], 'else_effects': [{'show': fall}, {'hide': spoil}],
          'notes': "D-40 question 3: the cleft's two states (xd17.cleft_open 116140): the fallen rock in it, or "
                   'cleared to its sides.'},
-    ]
+    ] + reflector_pieces()[1]

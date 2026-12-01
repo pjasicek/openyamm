@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xeen model remake</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#181b20;color:#edf0f4;--line:#3b424d;--muted:#aab4c0;
+  --card:#21262d;--accent:#80b5ed;--warn:#e8c26a}
+*{box-sizing:border-box}body{margin:0}
+header{padding:10px 18px;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:18px;margin:0}h2{font-size:16px;margin:0 0 6px}h3{font-size:13px;margin:12px 0 6px;color:#d7dee7}
+.muted,small{color:var(--muted);font-size:12.5px}a{color:#a6cfff}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);height:calc(100vh - 44px)}
+nav{border-right:1px solid var(--line);padding:8px;overflow:auto}
+nav .group{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 6px 4px}
+nav button{display:flex;justify-content:space-between;gap:6px;width:100%;text-align:left;font:inherit;font-size:13.5px;
+  color:inherit;background:none;border:1px solid transparent;border-radius:5px;padding:4px 7px;cursor:pointer}
+nav button:hover{background:#262c35}nav button.active{background:#2b3f57;border-color:#4e7aa6}
+nav button span:last-child{color:var(--muted);font:12px ui-monospace,monospace}
+main{overflow:auto;padding:12px 16px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px}
+#stage{position:relative;height:min(70vh,760px);min-height:380px;background:#55585b;border-radius:8px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#badge{position:absolute;left:10px;bottom:8px;background:#151a20dd;border-radius:5px;padding:6px 8px;pointer-events:none;
+  font:12.5px ui-monospace,monospace;white-space:pre-line}
+#error{position:absolute;inset:10px;display:flex;align-items:center;justify-content:center;background:#252c36e8;
+  white-space:pre-wrap;text-align:center}#error[hidden]{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+button.b,select{font:inherit;font-size:13px;color:inherit;background:#292e36;border:1px solid #566170;border-radius:5px;
+  padding:4px 9px;cursor:pointer}select{width:100%}
+button.b:hover{background:#3d4755}button.b.active{background:#315f8c;border-color:#a6d3ff}
+button:focus-visible,select:focus-visible{outline:2px solid #91c8ff;outline-offset:1px}
+label{font-size:12.5px;color:#c5ced9}
+table{border-collapse:collapse;font-size:13px;width:100%}
+#triTable{font-size:12px}#triTable td,#triTable th{padding:3px 4px}
+th,td{border-bottom:1px solid var(--line);padding:4px 7px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}tr.click:hover{background:#262c35}tr.sel{background:#2b3f57}
+.warn{color:var(--warn)}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:8px}
+.pics img{width:100%;max-height:260px;object-fit:contain;background:#45484b;border-radius:6px;cursor:zoom-in}
+.overlay{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+.overlay img{max-width:97vw;max-height:95vh;object-fit:contain}
+section{margin-top:14px}
+#allTable th{cursor:pointer;user-select:none}
+@media(max-width:1000px){.work{grid-template-columns:1fr}.layout{grid-template-columns:1fr;height:auto}
+  nav{max-height:40vh}}
+</style>
+<header><h1>Xeen model remake</h1><span class="muted" id="summary"></span></header>
+<div class="layout">
+<nav id="nav"></nav>
+<main>
+<div class="work">
+  <div>
+    <div id="stage"><canvas id="canvas"></canvas><div id="badge"></div><div id="error" hidden></div></div>
+    <div class="row">
+      <span class="muted">View</span>
+      <span id="views"></span>
+      <button class="b" id="play">Pause</button>
+      <label><input type="checkbox" id="wire"> Wireframe</label>
+      <label><input type="checkbox" id="grid" checked> Grid</label>
+    </div>
+  </div>
+  <div class="panel">
+    <h2 id="title">…</h2>
+    <div class="muted" id="sub"></div>
+    <h3>Monster</h3>
+    <select id="monster"></select>
+    <div class="muted" id="monsterInfo"></div>
+    <h3>Skin</h3>
+    <div class="row" id="skins"></div>
+    <h3>Clip</h3>
+    <select id="clip"></select>
+    <h3>Level of detail</h3>
+    <div class="row" id="lods"></div>
+    <h3>Triangles</h3>
+    <table id="triTable"></table>
+    <p class="muted">Drawn counts are from the installed GLB, including the installer's flipped copies of double-sided
+      faces; the source column is the GLB the page shows. The page draws the accepted source GLB from
+      <code>assets_source</code>.</p>
+  </div>
+</div>
+<section><h3>Review sheets</h3><div class="pics" id="pics"></div></section>
+<section><h3>Monsters bound to this model</h3><table id="monTable"></table></section>
+<section><h3>All models (click a column to sort, a row to open)</h3><table id="allTable"></table></section>
+</main>
+</div>
+<div class="overlay" id="overlay"><img alt=""></div>
+<script type="importmap">{"imports":{"three":"../../mm6_goblin/review_20261006/vendor/build/three.module.js",
+"three/addons/":"../../mm6_goblin/review_20261006/vendor/addons/"}}</script>
+<script type="module" src="viewer.js"></script>
+</html>

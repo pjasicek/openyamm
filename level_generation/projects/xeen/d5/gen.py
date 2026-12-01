@@ -261,6 +261,15 @@ GIANTS_DOORS = (86.0, 42.4)       # the great doors' front (south face of the ha
 # GIANTS_DEPTH into it (its back at row 41, under the hill)
 HALL_HILL = (3488, 3520)
 GIANTS_DEPTH = 768
+# xeen-fb8-outdoor (2026-11-30, F91, D5 p4 "door is missing ground"; town_fit_check doorways.foot_gap, doors.no_ground):
+# the doors stood half-way up the hillside's foot (the hold's shelf ends at row 42.6, the doors' front is at 42.46 on
+# the slope from row 43's 2,688 to row 42's 3,104): their sill at 2,938, 250 over the hold's floor, the hood's cheeks
+# 67 over the slope and the ground falling 100 away from the sill within 96. The hold's floor now runs in under the
+# frame and its hood: the three nodes of row 42 under the frame (x 85 to 87; the frame is 1,152 wide) take the hold's
+# height, so the doors stand on the shelf at the hillside's foot and the hillside rises behind and beside the frame.
+# A terrace of the sketch only (not of TERRACES: the land function's grid sample at (86, 42) would pull the whole
+# hillside down with it).
+DOORS_NOTCH = (84.9, 41.9, 87.1, 42.6)
 DD24_ARRIVAL = (86.0, 43.0)       # A7's return point (11264, 10752), facing south
 GRATE = (101.0, 102.0)
 BOSCO = (61.0, 46.25)             # Bosco's door (east face of the crag block)
@@ -428,7 +437,8 @@ def build():
                   **({'notes': "the hillside over DD-24's doors"} if x == 86 else {}))
              for x in range(83, 91)] + [{'at': [x, 40], 'h': HALL_HILL[1]} for x in range(83, 91)],
         'terraces': [{'polygon': [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], 'height': h,
-                      'slope': s, 'notes': n} for b, h, s, n in TERRACES],
+                      'slope': s, 'notes': n} for b, h, s, n in TERRACES + [
+                          (DOORS_NOTCH, HOLD_H, 0, "The hold's floor under the great doors' frame and hood (F91).")]],
         'cliffs': copy.deepcopy(L1S['heights']['cliffs']) + [
             {'line': [[83, 42], [90, 42]], 'drop': 560, 'down': 'right',
              'notes': "The hillside behind the hold: DD-24's great doors in its foot."},

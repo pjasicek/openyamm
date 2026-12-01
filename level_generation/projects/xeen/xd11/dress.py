@@ -197,6 +197,13 @@ def decorations():
     return out
 
 
+# F95 (2026-11-30, as FD-02 p1 "the dungeon is so bright"): the bake's light goes by a light's radius alone. The
+# rule's floor of 800 is too much for the narrow rooms: the Sorceresses' quarters (1,536 by 640) drew 17 % of its
+# planks (hwr1wall) at the bake's ceiling, lime yellow, the reagent store (640 by 896) 15 %
+# (tools/xeen/check_bake_glare.py, bake.blown). Those rooms' lights are sized to them.
+ROOM_LIGHT_R = {'quarters': 560, 'reagents': 640}
+
+
 def lights():
     L = []
 
@@ -220,7 +227,7 @@ def lights():
         cy = (min(p[1] for p in o) + max(p[1] for p in o)) // 2
         w = max(p[0] for p in o) - min(p[0] for p in o)
         h = max(p[1] for p in o) - min(p[1] for p in o)
-        r = int(min(1600, max(800, 0.55 * max(w, h))))
+        r = ROOM_LIGHT_R.get(room, int(min(1600, max(800, 0.55 * max(w, h)))))
         if room in ('stairway',):
             continue
         col = WARM

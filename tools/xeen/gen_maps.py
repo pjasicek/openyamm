@@ -29,6 +29,27 @@ def leading_int(value, default=0):
     return int(match.group(1)) if match else default
 
 
+def weather_maps():
+    """The maps Xeen's own weather file names with rain or snow (rendering/weather/weather.yml `maps`)."""
+    path = xeenlib.WORLD / 'rendering' / 'weather' / 'weather.yml'
+    maps = (xeenlib.yaml.safe_load(path.read_text(encoding='utf-8')) or {}).get('maps') or {} if path.exists() else {}
+    return {str(name).lower() for name, entry in maps.items()
+            if isinstance(entry, dict) and (entry.get('rain') or entry.get('snow'))}
+
+
+def scene_ash_chance(stem):
+    """The installed scene's ash fall (the studio writes a sketch's atmosphere `ash` as `ash_chance`); 0 for none."""
+    path = xeenlib.WORLD / 'maps' / (stem.rsplit('.', 1)[0] + '.scene.yml')
+    if not path.exists():
+        return 0
+    with path.open(encoding='utf-8') as file:
+        for _, line in zip(range(200), file):
+            match = re.match(r'\s*ash_chance:\s*(\d+)', line)
+            if match:
+                return int(match.group(1))
+    return 0
+
+
 def included_maps(ctx, mode, per_map):
     """Maps built or installed in the world, and maps whose map_rows.yml entry sets `row_before_install` (a map lane
     tests the map from a scratch root before installing it; the game cannot load a map without its map_stats row)."""
@@ -82,6 +103,7 @@ def build(ctx):
                         numeric_key=False)
 
     maps = included_maps(ctx, rows_source.get('include', 'built'), per_map)
+    weather_listed = weather_maps()
     by_key = {entry['key']: entry for entry in maps}
     lock_trap = {int(key): value for key, value in (defaults.get('lock_trap_by_treasure') or {}).items()}
 
@@ -142,6 +164,19 @@ def build(ctx):
         rain = settings.get('rain')
         if settings.get('snow') and rain is not False:
             raise BuildError(f'{ROWS} {key}: bolster `snow: true` needs `rain: false` (D-184: a snow map never rains)')
+        # Rain is chosen on every map under the sky, never the default (D-220, 2026-11-30: X5, X7 and D6 each came to
+        # rain because nothing said otherwise): an outdoor row states it, an open-air BLV has no rain or snow and
+        # stays out of weather.yml, and a map where ash falls neither rains nor snows.
+        open_air = kind == 'open_air_blv'
+        if (outdoors or open_air) and not isinstance((extra.get('bolster') or {}).get('rain'), bool):
+            raise BuildError(f'{ROWS} {key}: its bolster must state `rain: true` or `rain: false` (D-220: every outdoor '
+                             'and open-air map chooses)')
+        if open_air and (rain is not False or settings.get('snow') or entry['stem'].lower() in weather_listed):
+            raise BuildError(f'{ROWS} {key}: an open-air BLV has no rain or snow (D-220): `rain: false`, no `snow`, '
+                             'no rain or snow entry in rendering/weather/weather.yml')
+        if scene_ash_chance(entry['stem']) > 0 and (rain is not False or settings.get('snow')):
+            raise BuildError(f'{ROWS} {key}: ash falls on this map (its scene\'s ash_chance), so it needs '
+                             '`rain: false` and no `snow` (D-220)')
         bolster.add([entry['map_id'], entry['name'], continent, settings.get('kind', 'LowerToEqual'),
                      bool(settings.get('spells', True)), bool(settings.get('summons', False)),
                      bool(settings.get('weather', outdoors)), settings.get('extra', 0),

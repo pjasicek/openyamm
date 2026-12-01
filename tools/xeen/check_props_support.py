@@ -56,10 +56,11 @@ CONTAINER_WORDS = re.compile(r'barrel|barel|cask|keg|sack|\bbag|crate|\bbox|buck
 # Plants grow on slopes; natural rocks lie where the land puts them, half sunk or at a cliff's lip: not judged.
 NATURAL_WORDS = re.compile(r'\brock|boulder|basalt|stalagmite|crag|plant|bush|flower|fern|shrub|grass|reed|mushroom'
                            r'|weed|cactus|vine|lily|stump|log\b')
-SET_PIECE_WORDS = re.compile(r'\btree|statue|pillar|column|altar|hearth|fire(?!wood)|brazier|cauldron|\bvat|fountain'
-                             r'|pedestal|shrine|obelisk|\bstall|\brock|boulder')
-HANG_WORDS = ('chandelier', 'lantern', 'sconce', 'torch', 'flambeaux', 'cage', 'flag', 'noose', 'stalagtite',
-              'stalactite', 'buoy', 'lily', 'seaweed', 'banner', 'hang')
+SET_PIECE_WORDS = re.compile(r'\btree|statue|pillar|column|altar|hearth|fire(?!wood)|brazier|flambeaux|cauldron|\bvat'
+                             r'|fountain|pedestal|shrine|obelisk|\bstall|\brock|boulder')
+# Not 'flambeaux': flamb00 is a torch on a pole standing on the floor (F91, XD-19's brazier in a doorway).
+HANG_WORDS = ('chandelier', 'lantern', 'sconce', 'torch', 'cage', 'flag', 'noose', 'stalagtite', 'stalactite', 'buoy',
+              'lily', 'seaweed', 'banner', 'hang')
 # Titles that name a place rather than the box that opens.
 PLACE_WORDS = re.compile(r"\b(den|cave|cavern|mine|adit|lair|hall|tower|house|camp|gate|grotto|hole|tunnel|"
                          r"passage|entrance|crypt|tomb|barrow|ruin|ruins|keep|fort|shrine|temple|well)\b", re.I)

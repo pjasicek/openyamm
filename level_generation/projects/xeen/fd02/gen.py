@@ -452,10 +452,17 @@ def light(id, rm, at, h, r, col, **kw):
 
 FIRE = [235, 170, 100]
 DAY = [255, 236, 200]
+# F95 (2026-11-30, FD-02 p1 "the dungeon is so bright"): the bake's light goes by a light's radius alone. The entrance
+# hall (three lights of 800-900 in a room 896 by 640) and the Home (two shafts of 1,400 and two torches in 1,280 by
+# 1,024) stood so far over the rest of the map that, after the map's exposure limit, nearly all their sandstone drew at
+# the bake's ceiling: red and green both capped, plain yellow (tools/xeen/check_bake_glare.py, bake.blown: 39 % and
+# 54 % of their lit area). Lights are sized to their rooms: EYE_R and DOORS_R for the daylight, TORCH_R by room.
+EYE_R, DOORS_R = 640, 480
+TORCH_R = {'breast': 520, 'home': 520, 'gallery_n': 560, 'gallery_s': 560, 'name_stair': 520}
 objects['lights'] = [
-    light('light:eye_n', 'room:home', [-600, 3392], 480, 1400, DAY, brightness=30, notes="Daylight through the north eye."),
-    light('light:eye_s', 'room:home', [-600, 3008], 480, 1400, DAY, brightness=30, notes="Daylight through the south eye."),
-    light('light:doors', 'room:breast', [-120, 0], 300, 900, DAY, brightness=18, notes="Daylight round the leaves."),
+    light('light:eye_n', 'room:home', [-600, 3392], 480, EYE_R, DAY, brightness=30, notes="Daylight through the north eye."),
+    light('light:eye_s', 'room:home', [-600, 3008], 480, EYE_R, DAY, brightness=30, notes="Daylight through the south eye."),
+    light('light:doors', 'room:breast', [-120, 0], 300, DOORS_R, DAY, brightness=18, notes="Daylight round the leaves."),
 ]
 # Torches on the walls (12 out from the wall, as DD-24's).
 TORCHES = [('breast', (-500, 308), 0), ('breast', (-500, -308), 0),
@@ -474,7 +481,7 @@ for i, (rid, at, fh) in enumerate(TORCHES, 1):
     if fh:
         d['floor_height'] = fh
     objects['decorations'].append(d)
-    lt = light(f'light:torch_{i:02d}', f'room:{rid}', list(at), 256, 800, FIRE)
+    lt = light(f'light:torch_{i:02d}', f'room:{rid}', list(at), 256, TORCH_R.get(rid, 800), FIRE)
     if fh:
         lt['floor_height'] = fh
     objects['lights'].append(lt)

@@ -13,6 +13,10 @@ spec.json:
    "bounds": [[x0, y0, z0, x1, y1, z1], ...],  # optional: keep only texels of triangles whose centroid (mesh space,
                                                # bind pose) lies in one of these boxes, on every LOD's own atlas
    "exclude_channels": [0, 1],                 # texels already in these channels (above 0.3) stay out
+   "material_prefixes": ["HarpyBody"],         # optional: only atlases of materials named so get texels (the
+                                               # others keep the channel empty, with a ramp)
+   "include_channels": [0],                    # optional: keep only texels in one of these channels (above 0.3),
+                                               # to split an existing region by place (the roc's head out of its body)
    "feather": 1,                               # box blur radius in texels
    "skins": {"<skin>": {"mid": "#rrggbb", "contrast": k, "lift": l, "shadow": "#rrggbb", "highlight": "#rrggbb",
                         "shadow_until": 8, "highlight_from": 8}}}
@@ -168,7 +172,9 @@ def main(src, dst, spec_path, preview_dir=None):
         mask_img = Image.open(io.BytesIO(image_bytes(doc, binary, mask_index))).convert('RGBA')
         base = np.asarray(base_img, np.float64) / 255
         H, Wd = base.shape[:2]
-        mask_full = np.asarray(mask_img.resize((Wd, H), Image.BILINEAR), np.float64) / 255
+        # per band: PIL resizes RGBA premultiplied, so a mask whose alpha channel is still 0 would come out black
+        mask_full = np.stack([np.asarray(band.resize((Wd, H), Image.BILINEAR), np.float64)
+                              for band in mask_img.split()], axis=-1) / 255
         sel = np.zeros(base.shape[:2], bool)
         for entry in spec['classify']:
             part = classify(base, [entry])
@@ -177,6 +183,8 @@ def main(src, dst, spec_path, preview_dir=None):
             sel |= part
         for c in spec.get('exclude_channels', []):
             sel &= mask_full[..., c] < 0.3
+        if spec.get('include_channels'):
+            sel &= np.max(mask_full[..., spec['include_channels']], axis=-1) >= 0.3
         if spec.get('uv_rects') and gi == 0:
             uu, vv = np.meshgrid((np.arange(Wd) + 0.5) / Wd, (np.arange(H) + 0.5) / H)
             keep = np.zeros_like(sel)
@@ -185,16 +193,24 @@ def main(src, dst, spec_path, preview_dir=None):
             sel &= keep
         if spec.get('bounds'):
             sel &= bounds_coverage(doc, binary, mats, (Wd, H), spec['bounds'])
+        if spec.get('material_prefixes') and not any(
+                doc['materials'][m].get('name', '').startswith(tuple(spec['material_prefixes'])) for m in mats):
+            sel[:] = False
         weight = Image.fromarray((sel * 255).astype(np.uint8), 'L')
         if spec.get('feather', 1):
             weight = weight.filter(ImageFilter.BoxBlur(spec.get('feather', 1)))
         wfull = np.asarray(weight, np.float64) / 255
         for c in spec.get('exclude_channels', []):
             wfull = np.minimum(wfull, 1 - mask_full[..., c])
+        if spec.get('include_channels'):
+            wfull = np.minimum(wfull, np.max(mask_full[..., spec['include_channels']], axis=-1))
         # the new channel at the mask's own resolution
         mw, mh = mask_img.size
         wmask = np.asarray(Image.fromarray((wfull * 255 + 0.5).astype(np.uint8), 'L').resize((mw, mh), Image.BOX))
         arr = np.asarray(mask_img).copy()
+        if ch == 3 and arr[..., 3].min() == 255:
+            # an RGB mask read as RGBA (alpha 255 everywhere, the harpy's LOD2/3 masks): the alpha holds no region
+            arr[..., 3] = 0
         if arr[..., ch].max() > 0:
             raise SystemExit(f'mask texture {mask_tex}: channel {ch} is already used')
         arr[..., ch] = wmask

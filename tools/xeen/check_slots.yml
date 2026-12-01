@@ -1,0 +1,28 @@
+# tools/xeen/check_slots.py: slots kept with a reason, and slots that wait for their map's owner.
+# kept: {map, at: [x, y, z] (within 48 of the finding's middle), reason}. pending: the same with owner and note; a
+# pending slot is printed and does not fail the gate: its owner closes it or moves the line to kept with a reason.
+kept:
+- map: xeen_xd06
+  at: [1888.0, 12832.0, -512.0]
+  reason: 'behind the clicked robe cabinet (128 x 64, 256 high) between the room''s west wall and the row of robe
+    cabinets: its top stands 256 over the floor with nothing but tops of that height beside it, more than the party
+    climbs or jumps (120), and nothing above it to fall from (xeen-fb8-dungeon-b, 2026-11-30)'
+- map: xeen_p1
+  at: [-2759.1, 4328.2, 384.0]
+  reason: 'the obsidian bridge''s end, square to the bridge, meets the gate''s sill wall at a slant: a wedge 0-68 wide
+    between the deck (384) and the wall, shut by the north jamb. Not a trap: walk probes on the map of 14:33
+    (output/xeen_fb/p10_outdoor2/sl/probes/p1_b1-b4): walked off the end the party hangs 14 under the deck and sinks
+    idle to 40-53 under; from there walking back east or north, or a jump, takes it onto the bridge or into the lava;
+    only pressing south along the wedge holds it (xeen-fb8-outdoor2-slots, 2026-11-30)'
+- map: xeen_p1
+  at: [5223.2, -5040.3, 24.0]
+  reason: 'the way up''s vent disc (radius 160, 172 off the back wall, top 64 over the lava) by the rim wall: a crescent
+    12 wide at its middle, widening both ways. Not a trap: walk probes on the map of 14:33 (p10_outdoor2/sl/probes/
+    p1_ac1, p1_c2; p10_outdoor/sl/probes/p1_before*): off the disc the party hangs 16 under and walks back onto it;
+    idle it sinks to the lava and walks out north or west; only pressing into the wall holds it
+    (xeen-fb8-outdoor2-slots, 2026-11-30)'
+- map: xeen_p1
+  at: [5049.3, -5218.5, 24.0]
+  reason: 'the way up''s vent disc by the rim wall, the crescent''s other side: as the line before (the party hangs 16
+    under and walks back; from the lava it walks out north or west) (xeen-fb8-outdoor2-slots, 2026-11-30)'
+pending: []

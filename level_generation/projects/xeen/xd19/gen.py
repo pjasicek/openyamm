@@ -909,8 +909,11 @@ def objects_yml():
     # The throne room's floor braziers either side of the dais's arch, the quarters' braziers.
     for x in (-960, 960):
         deco(f'throne_brazier_{"w" if x < 0 else "e"}', 'throne', 'flamb00', (x, 3008))
+    # 2026-11-30 (the player's pin XD-19 p2, "why is the lighter standing there?"): the brazier stood 96 inside the
+    # middle of the west wall, which is the middle of the room's only door (upper_e_quarters, y -1760, 192 wide). Now
+    # by the wall, 288 north of the door's middle (162 clear of its jamb); tools/xeen/check_doorway_clear.py.
     qx0, qy0, qx1, qy1 = ROOMS['quarters']['rect']
-    deco('quarters_brazier', 'quarters', 'flamb00', (qx0 + 96, (qy0 + qy1) // 2))
+    deco('quarters_brazier', 'quarters', 'flamb00', (qx0 + 64, (qy0 + qy1) // 2 + 288))
     # The aviary's gnawed bones, by the ledges (off the walking line between the arches).
     for i, (d, at) in enumerate([('dec19', (-1600, -2400)), ('dec29', (1600, -2560)), ('dec29', (-1600, -1040)),
                                  ('dec19', (1560, -1120)), ('7dec18', (1680, -960))], 1):

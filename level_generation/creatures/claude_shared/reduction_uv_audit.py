@@ -305,8 +305,11 @@ def audit(reduced, source, res=None, dil=2, frac=0.02):
             for p in prims:
                 if p['key'] in src0:
                     ch, mode = charts_for(p['key'], p['size'], [(q['UV'], q['T']) for q in src0[p['key']]], 'src'), 'src'
-                else:
+                elif p['key'] in own0:
                     ch, mode = charts_for(p['key'], p['size'], [(q['UV'], q['T']) for q in own0[p['key']]], 'own'), 'own'
+                else:
+                    # A far level on its own maps (lod_repair far UVs, not used by LOD0): its own charts.
+                    ch, mode = charts_for(p['key'], p['size'], [(p['UV'], p['T'])], f'own{lod}'), 'own'
                 bad, off, cross, dist = ch.test(p['UV'], p['T'], frac)
                 cerr = ch.colour_error(np.flatnonzero(bad), p['tiers'])
                 bl = [q for q in base if q['key'] == p['key'] and q['material'] == p['material']] or \

@@ -22,3 +22,5 @@ sounds:
   - {id: sound:bed_pocket_night_3, at: [96, 65], sound: xeen_amb_night, radius: 10000, inner_radius: 4000, volume: 0.22, night_only: true, pan: false}
   - {id: sound:bed_pocket_night_4, at: [107, 84], sound: xeen_amb_night, radius: 10000, inner_radius: 4000, volume: 0.22, night_only: true, pan: false}
   - {id: sound:bed_pocket_night_5, at: [96, 103], sound: xeen_amb_night, radius: 10000, inner_radius: 4000, volume: 0.22, night_only: true, pan: false}
+  # D-214 (2026-11-30): the Earth Reflector's hum, silent until m37.earth (its map variable AmbientSound<n>, set by the map's evt:reflector_state and the Reflector's click)
+  - {id: sound:reflector_hum, at: [40.0, 102.6], sound: humming, radius: 1536, inner_radius: 384, volume: 0.4, "on": false}

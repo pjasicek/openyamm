@@ -38,7 +38,8 @@ TUBES = S_('swll3dk', 128, 256)       # green glowing tubes: the belt halls
 COLUMN = S_('swaled', 128, 256)       # machine column with blue light: the Hall of Order's pillars
 MACHINE = S_('swor2', 256, 256)       # machine panel with pipes and dials: Command Central, the screen room
 CABINET = S_('swpnl', 128, 256)       # computer cabinet: the screen room, the antechamber
-SCREEN = S_('trekscrn', 128, 64)      # grey console face
+SCREEN = S_('trekscrn', 128, 64)      # grey console face (unused since 2026-11-30: the consoles' sides are MACHINE,
+                                      # as on FD-01 and DD-22; the pale picture tiled along a block read as a maze)
 METALFLOOR = S_('swfloor2b', 128, 128)  # dark grey metal floor
 LATTICE = S_('swflora', 256, 256)     # glowing green lattice: the dial hall's chasm floor, the alcoves
 TEALPLATE = S_('swankdk', 128, 128)   # teal plate floor: the deck, the L2 walks
@@ -449,10 +450,10 @@ EXTRA = {
 # session 17: the propaganda statues' girder plinths gone: xeen_statue_teal stands on its own steel plinth
 FURNISH = {
     'command': {'platforms': [
-        plat(None, [-1920, -3648], [512, 64], 128, dict(SCREEN, scale=2), dict(GIRDER), "A console of screens.",
+        plat(None, [-1920, -3648], [512, 64], 128, dict(MACHINE, fit=False), dict(GIRDER), "A console of screens.",
              end_surface=dict(GIRDER, fit=False))]},
     'command_bay': {'platforms': [
-        plat(None, [-768, -3072], [64, 512], 128, dict(SCREEN, scale=2), dict(GIRDER), "A console of screens.",
+        plat(None, [-768, -3072], [64, 512], 128, dict(MACHINE, fit=False), dict(GIRDER), "A console of screens.",
              end_surface=dict(GIRDER, fit=False))]},
     'command_apse': {'platforms': [
         plat('platform:dais', [DAIS[0], DAIS[1]], [512, 640], 32, dict(GIRDER), dict(METALFLOOR),
@@ -462,9 +463,11 @@ FURNISH = {
         'walls': [{'wall': 'w', 'panels': [panel('panel:screens', 256, 448, 256, dict(MACHINE, fit=True),
                                                  "The bank of machines over the throne.")]}]},
     'gazer_watch': {'platforms': [
-        plat('platform:console_screen', [-672, 2752], [512, 64], 128, dict(SCREEN, scale=2), dict(GIRDER),
+        plat('platform:console_screen', [-672, 2752], [512, 64], 128, dict(MACHINE, fit=False), dict(GIRDER),
              "A console of screens against the north wall, showing the Forbidden Zone.", end_surface=dict(GIRDER, fit=False)),
-        plat(None, [-1152, 2400], [64, 512], 128, dict(SCREEN, scale=2), dict(GIRDER), "A console of screens.",
+        # 2026-11-30 (the player's pin DD-17 p1): 110 north of its old place, so its south end stands 108 clear of
+        # the hatch room's doorway (it reached 35 into the doorway's span), and the chest no longer stands in it
+        plat(None, [-1152, 2510], [64, 512], 128, dict(MACHINE, fit=False), dict(GIRDER), "A console of screens.",
              end_surface=dict(GIRDER, fit=False))]},
     'antechamber': {'walls': [{'wall': 'e', 'panels': [panel(None, 128, 64, 256, dict(CABINET, fit=True), "A cabinet.")]}]},
     'juice': {'platforms': [plat('platform:juice', [-3328, 0], [128, 256], 160, dict(CABINET, fit=False), dict(GIRDER),

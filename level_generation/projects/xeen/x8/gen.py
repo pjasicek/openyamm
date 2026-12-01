@@ -413,11 +413,13 @@ def set_pieces():
                 'base': floor + 16 - SINK - FLOOR, 'rise': 96 + SINK, 'surface': {'texture': 'xngong5', 'size': [128, 32]},
                 'top_surface': {'texture': 'xngong5', 'size': [128, 32]},  # a bronze tile (texture fit: not the gong)
                 'notes': "The brass eyepiece of the sorcerer's telescope (a clicked block)."})
-    # golem heights: lumps of cloud
-    for k, (dx, dy, w, d, h) in enumerate(((-1280, 768, 896, 768, 96), (1024, 1024, 768, 640, 128),
-                                          (-256, -896, 640, 640, 64))):
+    # golem heights: lumps of cloud, their sides walked up (run: how far each side reaches in). F89's rule
+    # (tools/xeen/check_slopes.py slope.low_lip, 2026-11-30): sides of 96 run under 104 and 136 of rise (normal z 0.68,
+    # 0.58) were steep tops coming out of the cloud, which the party walks under; now no steeper than normal z 0.8
+    for k, (dx, dy, w, d, h, run) in enumerate(((-1280, 768, 896, 768, 96, 160), (1024, 1024, 768, 640, 128, 192),
+                                               (-256, -896, 640, 640, 64, 96))):
         out.append(block(f'platform:heights_lump_{k + 1}', 'golem_heights', dx, dy, [w, d], h, CLOUD_SIDE,
-                         CLOUD_TOP, top_size=[w - 192, d - 192], notes='A lump of cloud on the heights.'))
+                         CLOUD_TOP, top_size=[w - 2 * run, d - 2 * run], notes='A lump of cloud on the heights.'))
     # rhyme garden: wind-bell posts
     for k in range(6):
         a = 2 * math.pi * k / 6

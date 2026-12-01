@@ -885,10 +885,17 @@ if S_EGG:
 objects['switches'] = [
     {'id': 'switch:lever', 'room': 'room:gong_hall', 'kind': 'lever', 'reach': 48, 'at': [-500, 9984],
      'notes': "The lever by the iron shutter (aazex123:1)."}]
+# FD-04 p2 (2026-11-30, "after destroying, i got telport out"): the Ultimate shrine breaks only at its question
+# (`trigger_only`): a stray Fireball at the liches beside it made D-121's choice for the player and threw the party out
+# without a word. tools/xeen/check_wiring_rules.py `ask.blow` keeps every asked destructible so.
 objects['destructibles'] = [
     {'id': f'destructible:shrine_{k}', 'of': f'platform:shrine_{k}', 'hp': 200, 'material': 'stone',
-     'on_destroyed': f'evt:shrine_{k}_down', 'notes': f"The Shrine of {k.title()} Evil: the question breaks it, "
-                                                      "blows and spells too."} for k in SHRINES] + [
+     **({'trigger_only': True} if k == 'ultimate' else {}),
+     'on_destroyed': f'evt:shrine_{k}_down',
+     'notes': f"The Shrine of {k.title()} Evil: " + ("only its question breaks it (trigger_only: no blow or spell "
+                                                     "makes the choice)." if k == 'ultimate' else
+                                                     "the click breaks it, blows and spells too.")}
+    for k in SHRINES] + [
     {'id': 'destructible:machine', 'of': 'platform:machine', 'hp': 600, 'material': 'metal',
      'on_destroyed': 'evt:machine_down', 'notes': "The Lord Xeen Machine's engine: the question breaks it, blows and "
                                                  "spells too (D-47 Q8)."}]
@@ -989,14 +996,23 @@ events = [
     {'id': 'evt:alister_gone', 'preset': 'script', 'trigger': 'timer', 'every': 1,
      'condition': {'all': [{'qbit': 'alister_gone'}, {'not': {'map_var': 'alister_hidden'}}]},
      'effects': [{'hide_actors': 60}, {'set': {'var': {'map_var': 'alister_hidden'}, 'value': 1}}]
-                + ([{'show': 'deco:lizard'}] if S_LIZARD else []),
+                + ([{'show': 'deco:lizard'}] if S_LIZARD else [])
+                # D-224 (2026-11-30): the change is seen and heard at his spot (DD-21's Sandro precedent), then said
+                + [{'lua': 'evt.SpawnWorldEffect("mm9:smoke", -1040, -768, 0, 0.8)'},
+                   {'lua': 'evt.PlaySoundName("xeen_phase_shift", -1040, -768, 64)'},
+                   hook('q-f1.alister_changed')],
      'notes': "The paying talk sets 118147 (A3's q-f1 topic 'Dragon egg'); the second after it closes he is hidden"
               + (" and the lizard shown" if S_LIZARD else " (the lizard: blocked on S's decoration)")
-              + " in the same visit (D-57 Q27)."},
+              + " in the same visit (D-57 Q27), and the status line says what happened (A3's q-f1.alister_changed; "
+                "the player's pin FD-04 p1 \"he was exchanged with a lizard\", 2026-11-30)."},
     {'id': 'evt:alister_gone_load', 'preset': 'script', 'trigger': 'load', 'condition': {'qbit': 'alister_gone'},
      'effects': [{'hide_actors': 60}, {'set': {'var': {'map_var': 'alister_hidden'}, 'value': 1}}]
                 + ([{'show': 'deco:lizard'}] if S_LIZARD else []),
      'notes': "Gone on every load with 118147."},
+] + ([
+    {'id': 'evt:lizard', 'preset': 'script', 'source': 'deco:lizard', 'title': 'Alister', 'effects': [hook('q-f1.lizard')],
+     'notes': "The lizard Alister became answers a click (A3's q-f1.lizard; FD-04 p1, 2026-11-30)."},
+] if S_LIZARD else []) + [
     # The tower's finds (A3's q-f1 hooks).
     {'id': 'evt:bones_fraud', 'preset': 'script', 'source': 'deco:bones_fraud', 'title': 'Bones',
      'effects': [hook('q-f1.note_fraud')], 'notes': "aazex118:2-3 (A3's q-f1.note_fraud)."},
@@ -1078,7 +1094,7 @@ events += [
 SHRINE_ASK = {'minor': "Shrine of Minor Evil.  Destroy?", 'lesser': "Shrine of Lesser Evil.  Destroy?",
               'great': "Shrine of Great Evil.  Destroy?",
               'ultimate': "Shrine of Ultimate Evil. The walls seem to lean on it, and dust runs from the ceiling. "
-                          "Destroy?"}
+                          "Whoever breaks it will be thrown out of the dungeon. Destroy?"}
 SHRINE_REF = {'minor': 'aazex122:17', 'lesser': 'aazex122:15', 'great': 'aazex122:13',
               'ultimate': "aazex122:11 with A3's tell (D-57 Q26)"}
 for k in SHRINES:
@@ -1094,14 +1110,16 @@ for k in SHRINES:
                       if ask else {}),
                    'effects': [{'destroy': f'destructible:shrine_{k}'}],
                    'else_effects': [{'text': 'The shrine lies broken.'}],
-                   'notes': f"{SHRINE_REF[k]}: " + ("a real choice (D-121 keeps it); Yes breaks it" if ask else
+                   'notes': f"{SHRINE_REF[k]}: " + ("a real choice (D-121 keeps it); Yes breaks it, nothing else "
+                                                    "does, and the question says what follows (FD-04 p2)" if ask else
                                                     "a click breaks it (D-121; the source asked)")
-                            + " (its on_destroyed does the rest); blows and spells too."})
+                            + " (its on_destroyed does the rest)" + ("." if ask else "; blows and spells too.")})
     down = [hook(f'q-f2.shrine_{k}'), snd('6stone door0101', *SHRINES[k][1], ZS + 160)]
     if k == 'ultimate':
         down += [{'shake': {'strength': 2, 'seconds': 3}}, {'leave': 'exit:x7_gate'}]
     events.append({'id': f'evt:shrine_{k}_down', 'preset': 'script', 'trigger': 'call', 'effects': down,
-                   'notes': f"The Shrine of {k.title()} Evil broken (the question, a blow or a spell): A3's "
+                   'notes': f"The Shrine of {k.title()} Evil broken (" + ("its question's Yes" if k == 'ultimate' else
+                                                                            "the click, a blow or a spell") + "): A3's "
                             f"q-f2.shrine_{k}" + (" (Fire damage about 20 %, the source's line, 118148), the camera "
                                                   "shake, and out through X7's gate at once, no window (D-57 Q26, D-63 13)." if k == 'ultimate'
                                                   else " (its experience once).")})

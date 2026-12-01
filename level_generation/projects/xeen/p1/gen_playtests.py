@@ -196,7 +196,7 @@ def main():
               lua(f'click({w}); wait(0.5)'), {'assert': {'dialog': {'active': True, 'action_label_present': 'OK'}}}, {'select_topic': {'match_label': 'OK'}},
               {'advance_runtime': {'seconds': 2.0, 'follow_map_move': True}},
               {'assert': {'map': 'xeen_d7.blv'}},
-              {'assert': {'party_position': {'x': -27456, 'y': 17728, 'radius': 256}}}]
+              {'assert': {'party_position': {'x': PC.RETURN['fire'][0], 'y': PC.RETURN['fire'][1], 'radius': 256}}}]
         write('way_up', "the heat column asks before it lifts the party to D7 (D-58 C5)",
               "The way up asks A3's m38.way_up_fire question, then moves to D7's entrance:p1_return.", s)
     if 'evt:way_up_column' in EVT:

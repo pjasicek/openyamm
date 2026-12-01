@@ -115,6 +115,10 @@ def monsters():
                 'hostile': False, 'immobile': True, 'group': 40,
                 'notes': ('Slick the Gamemaster (11914: peaceful, NoArena, uncounted) behind his prize stand, facing '
                           'the causeway (D-50 Q6). The stand and the booths are the clicks.')})
+    # D-217 (2026-11-30): every placed flyer keeps within 1,536 of its post (common/planes/pieces.py leash_flyers)
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'common' / 'planes'))
+    import pieces
+    pieces.leash_flyers(out)
     return out
 
 

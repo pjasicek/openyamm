@@ -1054,7 +1054,12 @@ def build():
         {'id': 'entrance:queens_gate', 'at': [51.3, 63.6], 'facing': 'ne'},
         {'id': 'entrance:dd01_hatch', 'at': [DD01_AT[0] - 0.9, DD01_AT[1]], 'facing': 'e'},
         {'id': 'entrance:dd01_outfall', 'at': list(OUTFALL_ARRIVAL), 'facing': 'e'},
-        {'id': 'entrance:dd02_tower', 'at': [ELLINGER_C[0] - 1.9, ELLINGER_C[1]], 'facing': 'e'},
+        # F90 (2026-11-30, D1 p8 "when you leave Ellingers Tower you spawn inside the jail"; check_arrivals_outdoor.py
+        # arrival.inside): the point stood 1.9 cells west of the tower's middle, (69, 46) once rounded: 64 east of the
+        # jail's east wall until F49 (2026-11-24) moved the jail half a cell east over it (its body now x 67.125 to
+        # 69.375). It stands in the lane between the jail and the tower, (70, 46): 320 from the jail's wall, 166
+        # before the tower's door, still facing it. DD-02's exit lands on it by its numbers (dd02/gen.py D1_ARRIVAL).
+        {'id': 'entrance:dd02_tower', 'at': [ELLINGER_C[0] - 1.2, ELLINGER_C[1]], 'facing': 'e'},
         {'id': 'entrance:dd03_gate', 'at': [KAL_GATE[0] + 1.6, KAL_GATE[1]], 'facing': 'w'},
         {'id': 'entrance:dd04_burrow', 'at': [DD04_AT[0], DD04_AT[1] - 1.2], 'facing': 's'},
         {'id': 'entrance:dd05_rope', 'at': [WT_C[0], WT_C[1] - WT_R - 0.9], 'facing': 'n'},   # D-42: 512, off the wall
@@ -1415,8 +1420,10 @@ def build():
         post['parts'][0]['effects'] = [msg('The rope bridge hangs in two halves into the gorge, its ropes sawn clean '
                                            'through. Small teeth, by the look of it.')]
         S(post)
+    # F88 (2026-11-30, check_faces.py's later states): mended (evt:sabotage) the deck sagged 96 into the Vale Water (its
+    # middle at 816 to 846, the water at 832: faces.on_land, 34,816 sq units flickering with the water). It sags 24
     S({'id': 'thing:rope_bridge', 'kind': 'bridge', 'line': [[78.6, 43.0], [83.4, 43.0]], 'width': 256,
-       'rise': -96, 'piers': 0, 'railing': 'rope', 'towers': [96, 96, 352], 'kerb_invisible': 352,
+       'rise': -24, 'piers': 0, 'railing': 'rope', 'towers': [96, 96, 352], 'kerb_invisible': 352,
        'textures': {'deck': '7trimda'}, 'title': 'The rope bridge', 'hidden': True,
        'notes': "Mended once q-d1.court_won (A3's q-d1.sabotage): shown by evt:sabotage."})
     # F73 (2026-11-26, D1 p3 "the mill is in the air"; town_fit `houses.plinth`): the mill stood 1.4 cells wide from

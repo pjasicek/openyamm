@@ -597,6 +597,7 @@ SHAFT = (69.75, 84.6)             # DD-20's shaft between the Eel House and Lake
 BEACHED_BOAT = (82.6, 82.2)
 LAIR = (46.0, 41.0)               # DD-23's cave mouth (its front's middle), looking south over the clearing
 LAIR_ARRIVAL = (46.4, 43.0)
+LAIR_FLOOR = 2784                 # the land at the mouth's front (as the studio took it before D-219 named it)
 WOODPILE = (48.0, 51.0)
 GROVE = (42.0, 61.0)              # Leafpoint
 ECTOR_CABIN = (33.0, 71.0)        # Ector's cabin plot's NW corner
@@ -796,6 +797,11 @@ def build():
              'radius': [1.2, 2], 'profile': 'cone', 'spacing': 3, 'seed': 6,
              'notes': 'The Rimward crags broken into tops.'},
         ],
+        # D-219 (2026-11-30, door_check.py mouths.choked): DD-23's throat level with its floor. The row behind the
+        # mouth's front (y 39, x 44 to 46: under the mouth and beside it) at the floor; the crag's land stayed there
+        # (the shell lies buried in it) and rose 80 over the floor inside the mouth
+        'nodes': [{'at': [44, 39], 'unit': 32, 'rows': [[LAIR_FLOOR // 32] * 3],
+                   'notes': "D-219: DD-23's throat at the mouth's floor."}],
     }
     nb, sb = lake_bodies()
     water = {
@@ -1209,7 +1215,7 @@ def build():
     # SimpleMessage), then Yes/No buttons "Enter the cave?" (the window shows both lines, A6 s24), and the studio's
     # `into` move on Yes only
     lair = {'id': 'thing:dd23_lair', 'kind': 'cave_mouth', 'at': [LAIR[0] - 1, LAIR[1] - 2], 'size': [1024, 1024],
-            'title': 'A cave in the crag'}
+            'floor': LAIR_FLOOR, 'title': 'A cave in the crag'}
     if DUNGEON['dd23']:
         # s32 (F16): no question; the look is trans row 5058 in the entrance window (A3 retired the hook
         # q-d15.lair_door: no use() here, A4 2026-11-22)

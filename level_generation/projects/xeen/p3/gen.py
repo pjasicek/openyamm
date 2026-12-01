@@ -577,7 +577,10 @@ def pillars():
         k += 1
         fac, q = snap_facing(rnd.uniform(0, 90))
         w = mult(2 * r, q)
-        out.append(block(f'platform:tree{k}_root', at, (mult(w * 1.7, q), mult(w * 1.55, q)), fl - 8, 168, TRUNK,
+        # F89: a root flares at most 72 a side over its 168, so its sides are walls (from 84, a rise of 2 for each
+        # unit of run, the studio builds a side as a steep floor, which the party walks under: check_slopes.py)
+        out.append(block(f'platform:tree{k}_root', at, (min(mult(w * 1.7, q), mult(w + 144, q)), mult(w * 1.55, q)),
+                         fl - 8, 168, TRUNK,
                          ROCK_FLOOR, facing=fac, top_size=[w, mult(w * 0.92, q)],
                          notes="The Pillar Field's petrified trees: a flaring root foot ..." if k == 1 else None))
         out.append(block(f'platform:tree{k}', at, (w, mult(w * 0.92, q)), fl + 160, h, TRUNK, TRUNK, facing=fac,
@@ -987,9 +990,30 @@ def local_top(p, reach=1100):
     return min([q[2] for q in SKYPTS[:SKY_RIM] if math.hypot(q[0] - p[0], q[1] - p[1]) < reach] or [SCREE + RIM_LOW])
 
 
+LIP = 56              # F89: the upright foot of a steep piece over the floor it stands on, more than a step (50)
+
+
+def pull_fronts(quad, low, lip):
+    """A talus wedge's outline with its foot raised from `low` to `lip` (heights by corner, two at the wall and two
+    at the front, in either order): each front corner comes in toward its wall corner so the top keeps its slope (a
+    top flattened to a walkable piece beside a steep one is the fault again: check_slopes.py)."""
+    wall = sorted(range(4), key=lambda i: -low[i])[:2]
+    out = list(quad)
+    for i in range(4):
+        if i in wall:
+            continue
+        j = min(wall, key=lambda w: min((w - i) % 4, (i - w) % 4))     # the wall corner beside it
+        k = (low[j] - lip[i]) / max(1.0, low[j] - low[i])
+        out[i] = (quad[j][0] + (quad[i][0] - quad[j][0]) * k, quad[j][1] + (quad[i][1] - quad[j][1]) * k)
+    return out
+
+
 def talus():
     """Scree at the walls' foot (P1's): a steep wedge along each rim wall, 240-640 up, so no wall rises from the scree
-    as a flat slab."""
+    as a flat slab. F89 (the player's pin P3 p1, 2026-11-28, "stuck"): the wedges' feet stood 6-18 over the scree, a
+    step, and the party's slope rule never takes a steep top as its floor: the party walked through the foot and on
+    over the scree under the wedge, inside it (tools/xeen/check_slopes.py slope.low_lip). The feet are upright now,
+    62-74: a wall."""
     rnd = random.Random(616)
     out = []
     n = len(BOWL)
@@ -1012,8 +1036,9 @@ def talus():
             b2 = (b1[0] + nin[0] * rb - u[0] * rb * 0.5 * sq, b1[1] + nin[1] * rb - u[1] * rb * 0.5 * sq)
             quad = [a1, b1, b2, a2]
             hs = [int(ha), int(hb), rnd.randint(6, 18), rnd.randint(6, 18)]
+            lip = hs[:2] + [h + LIP for h in hs[2:]]              # F89: the built foot, upright (the fan test as before)
             if area2(quad) < 0:
-                quad, hs = quad[::-1], hs[::-1]
+                quad, hs, lip = quad[::-1], hs[::-1], lip[::-1]
             fan = [(quad[0] + (hs[0],), quad[i] + (hs[i],), quad[i + 1] + (hs[i + 1],)) for i in (1, 2)]
             ok = (L > 160 and all(PG.point_in(v, poly) for v in quad)
                   and max(tri_rise(*t) for t in fan) <= 1.85
@@ -1024,8 +1049,9 @@ def talus():
             ha, hb, ra, rb = ha * 0.75, hb * 0.75, ra * 0.8, rb * 0.8
         else:
             continue
+        quad = pull_fronts(quad, hs, lip)
         out.append({'id': f'platform:talus{len(out) + 1}', 'outline': [ipt(v) for v in quad],
-                    'rise': min(hs), 'top_heights': hs, 'surface': STRATA, 'top_surface': dict(SCREE_SLOPE, uneven=True)})
+                    'rise': min(lip), 'top_heights': lip, 'surface': STRATA, 'top_surface': dict(SCREE_SLOPE, uneven=True)})
     out[0]['notes'] = "Scree at the walls' foot (talus wedges, steep: the party slides back)."
     return out
 
@@ -1115,6 +1141,8 @@ def terrace_talus():
             fan = [(quad[0] + (hs[0],), quad[k] + (hs[k],), quad[k + 1] + (hs[k + 1],)) for k in (1, 2)]
             if max(tri_rise(*t) for t in fan) > 1.85:
                 continue
+            lip = hs[:2] + [h + LIP for h in hs[2:]]              # F89: an upright foot, 62-74 (talus())
+            quad, hs = pull_fronts(quad, hs, lip), lip
             if area2(quad) < 0:
                 quad, hs = quad[::-1], hs[::-1]
             out.append({'id': f'platform:{key(sid)}_talus{i + 1}', 'outline': [ipt(v) for v in quad], 'rise': min(hs),
@@ -1287,6 +1315,7 @@ def objects():
         'surface': BEDROCK, 'top_surface': BEDROCK,
         'notes': ("The Root Stair's slab (gate:sleeper): a block of stone across the stair's head, 384 high; it sinks "
                   "into the rock on qbit 111766 (evt:gate_open, evt:passed_load).")}]
+    PC.leash_flyers(monsters)     # D-217: every placed flyer leashed (none of the earth rows flies today)
     return {
         'format': 1, 'start': start,
         # AU's plane bed (devdocs/xeen/AUDIO.md session 5, "The lines to paste"; D-48 `pan: false`)

@@ -747,9 +747,12 @@ def tide_pool():
         at = (c[0] + 300 * math.cos(th), c[1] + 300 * math.sin(th))
         fac, q = snap_facing(math.degrees(th))
         pid = f'platform:pool_rock{k + 1}'
-        out.append(block(pid, at, (mult(120, q), mult(200, q)), fl - 8 - 2 * (k % 3), rnd.uniform(56, 96), ROCK, CORAL,
-                         facing=fac, top_size=[mult(80, q), mult(150, q)],
-                         notes="The Tide Pool's ring of coral rock." if k == 0 else None))
+        # F89 (check_slopes.py slope.low_lip, 2026-11-30): upright sides. Tapered to a top 80 x 150, each side was a
+        # steep top (normal z 0.3-0.46) whose foot lay in the floor: the party steps onto such a face, never takes it
+        # as its floor and walks on under it, inside the rock (P1 p1 "you get stuck here"). The top is rock too: a
+        # coral top on upright sides read as the garden's floor from above.
+        out.append(block(pid, at, (mult(120, q), mult(200, q)), fl - 8 - 2 * (k % 3), rnd.uniform(56, 96), ROCK, ROCK,
+                         facing=fac, notes="The Tide Pool's ring of coral rock." if k == 0 else None))
         OBSTACLES.add(pid)
     out.append(prism('platform:tide_pool', ring(c[0], c[1], 260, 14), fl - 13, 29, ROCK, SEA,
                      notes="The Tide Pool (poi:tide_pool, planes.tide_pool): clicked, it is drunk from."))

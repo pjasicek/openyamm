@@ -640,3 +640,28 @@ SKYBOAT_RAIL_OPEN = 832      # jetty rail1 ends this far short of the jetty's en
 for _cargo, _b in BARGES.items():
     _move(POINTS, 'poi:merchant_' + _cargo, _b['merchant'], "A6 s24: at the foot of S's barge's gangplank"
           + (" (off the Olympus causeway's mouth)" if _cargo == 'dust' else ''), keep=True)
+
+# ================================================================================================ 2026-11-30
+# A player's pins on D7 (devdocs/xeen/reviews/PLAYER_FEEDBACK_20261130.md) and D-217.
+# F87/D-217: every post on a walkable floor. The two dragon groups "over" the east causeway and the lake road stood
+# beside them (534 off the causeway's line; the lake road's group was spread as an island group): both are road groups.
+_move(GROUPS, 'pop:cap_dragons', (4448, 4256), "D-217: on the east causeway's own line (was 534 north of it, over "
+      "the void)", space='link:olympus_east')
+_move(GROUPS, 'pop:cap_dragons_b', (13056, -1024), 'D-217: a road group on the lake road (was spread off it)',
+      space='link:lake_road')
+# F90 (D7 p14, p15 "the exit ... is too close to the border"): the planes' returns stood 64 to 480 from the void (the
+# Earth Corner's 35 inside the rim); each stands 1,024 or more from it now, between its corner's two roads. The planes'
+# Lua holds these numbers: P1-P4 are regenerated after D7 (tools/xeen/check_open_air.py arrival.edge).
+_move(ARRIVALS, 'entrance:p1_return', (-27904, 18176), 'F90: 1,056 from the void (was 416)')
+_move(ARRIVALS, 'entrance:p2_return', (27936, 18208), 'F90: 1,120 from the void (was 480)')
+_move(ARRIVALS, 'entrance:p3_return', (27904, -18176), 'F90: 1,120 from the void (was 64)')
+_move(ARRIVALS, 'entrance:p4_return', (-27904, -18176), 'F90: 1,056 from the void (was 416)')
+# The Water Corner's two roof arrivals (not live yet: no map sends a party there): DD-02's stood 480 from the void,
+# DD-03's 416 and under the Rest Stop's roof (Map Studio stood it on the roof). Each stays beside its hatch.
+_move(ARRIVALS, 'entrance:dd02_roof', (-27392, -18496), 'F90: 768 from the void, 536 from its hatch')
+_move(ARRIVALS, 'entrance:dd03_roof', (-27456, -19360), "F90: 864 from the void, 448 west of its hatch, clear of the hut")
+# F91 (D7 p3 "maybe put this more to the left"): the Sky Lake's board stood in front of the scarab stalls, between
+# Dorion's and Rahib's; it stands at the row's south-west end now, one stall's step beyond Dorion's.
+_move(POINTS, 'board:lake_board', (13716, -4292), "F91: at the south-west end of the stalls' row, not before them "
+      "(264 clear of Dorion's stall, 208 inside the rim)", keep=True)
+

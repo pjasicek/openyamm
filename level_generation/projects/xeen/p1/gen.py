@@ -482,14 +482,22 @@ def apron(pid, p, q, n, zp, zq, run_p, run_q, out_p, out_q):
             'surface': BASALT, 'top_surface': dict(CRUST, uneven=True) if steep else CRUST}
 
 
+LIP = 56              # F89: the upright foot of a steep piece over the lava, more than a step (the engine's 50)
+
+
 def edge_runs(rnd, rise):
-    """Outer runs and foot heights of one skirt piece: floor-0 banks walkable (under 0.6), raised shelves steep
-    (1.15-1.75: steep_floor, the party slides back into the lava)."""
+    """Outer runs and foot heights of one skirt piece: floor-0 banks walkable (under 0.6); a raised shelf's skirt
+    steep (1.15-1.75) from an upright foot 60-76 over the lava. F89 (the player's pin P1 p1, 2026-11-28, "you get
+    stuck here"): the feet stood 4-20 over the lava, a step, and the party's slope rule never takes a steep top as
+    its floor: the party stepped through the foot and walked on in the lava under the skirt, inside it, until the
+    crust came down on its head (tools/xeen/check_slopes.py slope.low_lip). A foot over a step is a wall. A skirt too
+    low for that foot (its top under 84 over the lava) keeps 8 of slope, which is walked."""
     out_p, out_q = rnd.randint(4, 20), rnd.randint(4, 20)
     if rise <= 48:
         return rnd.randint(72, 128), rnd.randint(72, 128), out_p, out_q
     s1, s2 = rnd.uniform(1.15, 1.75), rnd.uniform(1.15, 1.75)
-    return max(48, (rise - out_p) / s1), max(48, (rise - out_q) / s2), out_p, out_q
+    out_p, out_q = min(out_p + LIP, rise - 8), min(out_q + LIP, rise - 8)
+    return max(20, (rise - out_p) / s1), max(20, (rise - out_q) / s2), out_p, out_q   # the slope kept over the foot
 
 
 def within_rim(p, margin):
@@ -1249,9 +1257,14 @@ def batter():
             if not foot_pts:
                 continue
             local, pts = foot_pts
-            hf = [rnd.randint(8, 18) for _ in range(3)]
+            hf = [rnd.randint(8, 18) + LIP for _ in range(3)]   # F89: an upright foot, 64-74 (edge_runs)
             hs = [LAVA + hb * rnd.uniform(0.9, 1.0), LAVA + hb * rnd.uniform(0.9, 1.0),
                   LAVA + hf[0], LAVA + hf[1], LAVA + hf[2]]
+            # F89: the scree keeps its slope over the upright foot, so its front comes in toward the wall (a top
+            # flattened to a walkable piece beside a steep one is the fault again: check_slopes.py)
+            back = (hs[0] + hs[1]) / 2 - LAVA
+            pts = place(local[:2] + [(s_, fb + (d_ - fb) * (back - h_) / (back - (h_ - LIP)))
+                                     for (s_, d_), h_ in zip(local[2:], hf)], a, u, nin)
             count[0] += 1
             pk = count[0]
             tri = [(pts[0] + (hs[0],), pts[i] + (hs[i],), pts[i + 1] + (hs[i + 1],)) for i in range(1, 4)]
@@ -1556,7 +1569,10 @@ def build_rooms():
 
 
 # ------------------------------------------------------------------------------------------------ objects.yml
-MOVE_GROUP = {'pop:vents_golems': (-4224, -4096), 'pop:spires_golems': (3840, -256)}
+# 2026-11-30 (xeen-fb8-outdoor2, D-217 / RQ-1): the Crucible's east elementals in the middle of the ring's east half
+# (r about 1,000 from the pit): spread from the group's own point one stood 83 inside the ring's outer edge, on its
+# rim 4 over the glass, so its post lay under its floor and the flyers' judge read it 132 under it
+MOVE_GROUP = {'pop:vents_golems': (-4224, -4096), 'pop:spires_golems': (3840, -256), 'pop:arena_east': (1130, 2970)}
 
 
 def min_edge(poly, q):
@@ -1605,6 +1621,7 @@ def objects():
                              'group': GUARD_GROUP, 'hidden': True,
                              'notes': (f"{row['short']} ({row['level']}): the test's hidden group {GUARD_GROUP} in "
                                        "the pit, shown by evt:test (D-58 C3).")})
+    PC.leash_flyers(monsters)     # D-217: the fire elementals fly; each keeps within 1,536 of its post
     chests = [
         {'id': 'chest:test', 'room': 'room:hall', 'at': ipt(PLACE['poi:test_chest']['at']), 'kind': 'ch3',
          'facing': 's', 'treasure_level': 6, 'random_items': 3, 'gold': 2500,

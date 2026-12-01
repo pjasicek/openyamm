@@ -219,7 +219,9 @@ GROUPS = [
     dict(id='pop:aviary_rocs', space='room:aviary', actor=11561, count=3, off=(-1536, -512)),
     dict(id='pop:aviary_rocs_b', space='room:aviary', actor=11561, count=3, off=(1024, 640)),
     dict(id='pop:aviary_griffins', space='room:aviary', actor=11562, count=3, off=(1280, -896)),
-    dict(id='pop:aviary_griffins_b', space='room:aviary', actor=11562, count=3, off=(-256, 1536)),
+    # off (-256, 1536) until 2026-11-30: one of the three stood on aviary_spur_4's side, 1,312 over the floor
+    # (tools/xeen/check_open_air.py flyer.high, D-217); now 384 nearer the middle, clear of the spurs
+    dict(id='pop:aviary_griffins_b', space='room:aviary', actor=11562, count=3, off=(-256, 1152)),
 ]
 
 # the signature camera: from the brink by the 9N sign, looking north over the gap to the castle

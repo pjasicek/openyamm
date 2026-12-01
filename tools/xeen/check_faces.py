@@ -27,6 +27,22 @@ culling: game/outdoor/OutdoorRenderer.cpp and game/indoor/IndoorRenderer.cpp set
   `ruin:`) must be a closed shell above the ground: every edge of its faces over the land is shared by another face.
   An open edge is a wall end or a corner seen as a paper-thin sheet (the Ruined watchtower on X1).
 
+- Later states (F88, 2026-11-30, D6 p8 "The ruin of Castle Alamar"): an outdoor map's faces hidden at load and shown
+  by an event of its script (`evt.SetFacetBit(<cog>, FacetBits.Invisible, 0)`: a staged alternate such as D6's
+  `set:alamar`, the ruin shown and the whole castle hidden after m33.done) were never looked at. Every rule above now
+  runs once more for each such event, on the faces drawn after it (the load state, less what the event hides, plus
+  what it shows); a finding there names the event (`after event <n>`) and counts when it involves a shown model.
+- `staged.shade` (error, F88): land that an event opens to the sky and that lay under a roof at load. The lighting is
+  baked once, from the load state (tools/lighting/bake_outdoor.py skips faces hidden at load and lets the visible
+  ones shade the land), so the land under a roofed model keeps that model's black shade when an event hides the
+  model: the black floor inside Alamar's roofless ruin, the whole keep's footprint. Counted where, after the event,
+  no drawn face stands over the land any more (SHADE_STEP samples whose four neighbours are open too, so the strip
+  under a wall is not one), over SHADE_AREA or more. Since D-241 (2026-12-01) the bake writes a land-shade state for
+  each group of cogs an event hides (`<stem>.landshade`, which the game lays over the land while the group is hidden)
+  and records the groups in the map's `<stem>.bake.json` (`land_shade_groups`): a cog recorded there leaves no shade,
+  so it is not counted. A finding is a map baked before D-241, or a script that hides a cog its bake did not (re-bake).
+  Fix: re-bake, or cover the land in the later state.
+
 Two planes are one when their normals agree within about a twentieth of a degree (opposite for back to back) and every
 point of each face lies within one unit of the other's plane; an overlap counts from 8 square units and 1.5 units wide
 on average (as the studio's core/Coplanar.h). Portal and invisible faces are not drawn and not looked at.
@@ -53,6 +69,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import subprocess
 import sys
 from collections import defaultdict
@@ -207,9 +224,10 @@ def overlap(first, second):
 # ---- faces of a map ----
 
 class Face:
-    __slots__ = ('index', 'model', 'texture', 'points', 'normal', 'd', 'event')
+    __slots__ = ('index', 'model', 'texture', 'points', 'normal', 'd', 'event', 'cog')
 
-    def __init__(self, index, model, texture, points, normal, event):
+    def __init__(self, index, model, texture, points, normal, event, cog=0):
+        self.cog = cog
         self.index = index
         self.model = model
         self.texture = texture
@@ -219,20 +237,25 @@ class Face:
         self.event = event
 
 
-def faces_of(data: dict) -> list[Face]:
+def faces_of(data: dict, hides=frozenset(), shows=frozenset()) -> list[Face]:
+    """The drawn faces. Outdoors `hides` and `shows` (face cog numbers) give a later state: the load state less the
+    faces an event hides, plus the textured faces it shows (staged_states)."""
     faces = []
     if data.get('kind') == 'outdoor' or 'bmodels' in data:
         for model in data['bmodels']:
             vertices = model['vertices']
             for face in model['faces']:
-                if face['attributes'] & (PORTAL | INVISIBLE):
+                cog = face.get('cog_number') or 0
+                if face['attributes'] & PORTAL or (cog and cog in hides):
+                    continue
+                if face['attributes'] & INVISIBLE and not (cog and cog in shows and face['texture']):
                     continue
                 points = [tuple(float(c) for c in vertices[i]) for i in face['vertices']]
                 if len(points) < 3:
                     continue
                 normal = unit(face['plane_normal'])
                 faces.append(Face(len(faces), model['name'], face['texture'].lower(), points, normal,
-                                  face.get('cog_trigger') or face.get('cog_number') or 0))
+                                  face.get('cog_trigger') or face.get('cog_number') or 0, cog))
     else:
         vertices = data['vertices']
         for number, face in enumerate(data['faces']):
@@ -867,7 +890,7 @@ def shell_ids(project: Path) -> set[str]:
             if isinstance(entry, dict) and entry.get('kind') in SHELL_KINDS}
 
 
-def flipped_findings(data: dict, shells: set[str]) -> list[dict]:
+def flipped_findings(data: dict, shells: set[str], shows=frozenset()) -> list[dict]:
     """Shell faces wound against their neighbours (faces.flipped): the bake lights them from behind, black."""
     findings = []
     for model in data.get('bmodels') or []:
@@ -876,7 +899,10 @@ def flipped_findings(data: dict, shells: set[str]) -> list[dict]:
         vertices = model['vertices']
         key = [tuple(round(float(c)) for c in v) for v in vertices]
         edges = defaultdict(list)
-        drawn = [face for face in model['faces'] if not face['attributes'] & (PORTAL | INVISIBLE)]
+        drawn = [face for face in model['faces'] if not face['attributes'] & PORTAL
+                 and (not face['attributes'] & INVISIBLE or (face.get('cog_number') or 0) in shows)]
+        if shows and not any((face.get('cog_number') or 0) in shows for face in drawn):
+            continue
         for number, face in enumerate(drawn):
             ring = [key[i] for i in face['vertices']]
             for a, b in zip(ring, ring[1:] + ring[:1]):
@@ -963,6 +989,115 @@ def rim_findings(faces: list[Face], hatches: set[str], terrain: Terrain) -> list
     return findings
 
 
+# ---- later states: faces an event shows, land an event opens to the sky (F88, 2026-11-30) ----
+
+EVENT_BLOCK = re.compile(r'^(?:-- (\S+)\n)?RegisterEvent\((\d+)', re.M)
+BRANCH = re.compile(r'^\s*(?:if|elseif|else|end|return)\b.*$', re.M)
+FACET_BIT = re.compile(r'evt\.SetFacetBit\((\d+), FacetBits\.Invisible, ([01])\)')
+SHADE_STEP = 64.0      # the land is sampled this far apart under a roof an event hides
+SHADE_ROOF = 64.0      # a face this far over the land is a roof over it
+SHADE_AREA = 16384.0   # open land of this area (square units) that lay under a roof at load keeps its black shade
+
+
+def staged_states(lua: Path) -> list[tuple]:
+    """(event number, its name, cogs it hides, cogs it shows) for every event of a generated map script that changes
+    faces' Invisible bit. A cog an event both shows and hides (a toggle) counts as shown."""
+    if not lua.exists():
+        return []
+    text = lua.read_text(encoding='utf-8', errors='replace')
+    marks = [(m.start(), int(m.group(2)), m.group(1) or '') for m in EVENT_BLOCK.finditer(text)]
+    states = []
+    for k, (start, number, name) in enumerate(marks):
+        block = text[start:marks[k + 1][0] if k + 1 < len(marks) else len(text)]
+        # each branch of the handler is a state of its own (an if/else swap shows one set and hides the other in
+        # one branch and the reverse in the other: taken together both sets would be drawn at once)
+        seen = set()
+        for branch in BRANCH.split(block):
+            bits = defaultdict(set)
+            for cog, value in FACET_BIT.findall(branch):
+                bits[int(value)].add(int(cog))
+            state = (frozenset(bits[1] - bits[0]), frozenset(bits[0]))
+            if bits and state not in seen:
+                seen.add(state)
+                states.append((number, name) + state)
+    return states
+
+
+class Cover:
+    """The faces that stand over a point of the land (roofs, floors, decks, sloping tops), by 512 cells."""
+
+    def __init__(self, faces):
+        self.cells = defaultdict(list)
+        for face in faces:
+            if abs(face.normal[2]) < 0.3:
+                continue
+            xs = [p[0] for p in face.points]
+            ys = [p[1] for p in face.points]
+            flat = [(p[0], p[1]) for p in face.points]
+            for cx in range(int(math.floor(min(xs) / 512.0)), int(math.floor(max(xs) / 512.0)) + 1):
+                for cy in range(int(math.floor(min(ys) / 512.0)), int(math.floor(max(ys) / 512.0)) + 1):
+                    self.cells[(cx, cy)].append((face, flat, min(xs), max(xs), min(ys), max(ys)))
+
+    def over(self, x, y, z):
+        """A face over the point, more than `z` high there."""
+        for face, flat, x0, x1, y0, y1 in self.cells.get((int(math.floor(x / 512.0)), int(math.floor(y / 512.0))), ()):
+            if x0 <= x <= x1 and y0 <= y <= y1 and point_in(flat, x, y) \
+                    and -(face.normal[0] * x + face.normal[1] * y + face.d) / face.normal[2] > z:
+                return face
+        return None
+
+
+def shade_findings(load_faces, state_faces, hides, terrain, label) -> list[dict]:
+    """`staged.shade`: see the module's docstring."""
+    hidden = [face for face in load_faces if face.cog in hides and abs(face.normal[2]) >= 0.3]
+    if not hidden:
+        return []
+    after = Cover(state_faces)
+    open_samples = defaultdict(set)
+    for face in hidden:
+        xs = [p[0] for p in face.points]
+        ys = [p[1] for p in face.points]
+        flat = [(p[0], p[1]) for p in face.points]
+        i = int(math.ceil(min(xs) / SHADE_STEP))
+        while i * SHADE_STEP <= max(xs):
+            j = int(math.ceil(min(ys) / SHADE_STEP))
+            while j * SHADE_STEP <= max(ys):
+                x, y = i * SHADE_STEP, j * SHADE_STEP
+                land = terrain.height(x, y)
+                if point_in(flat, x, y) and -(face.normal[0] * x + face.normal[1] * y + face.d) / face.normal[2] \
+                        > land + SHADE_ROOF and after.over(x, y, land + 1.0) is None:
+                    open_samples[face.model.split('#')[0]].add((i, j))
+                j += 1
+            i += 1
+    findings = []
+    for model, samples in sorted(open_samples.items()):
+        inner = [(i, j) for i, j in samples
+                 if all(n in samples for n in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)))]
+        area = len(inner) * SHADE_STEP * SHADE_STEP
+        if area < SHADE_AREA:
+            continue
+        at = [round(sum(i for i, _ in inner) / len(inner) * SHADE_STEP),
+              round(sum(j for _, j in inner) / len(inner) * SHADE_STEP)]
+        at.append(round(terrain.height(at[0], at[1])))
+        findings.append({'rule': 'staged.shade', 'severity': 'error', 'model': model, 'other': 'terrain',
+                         'textures': [], 'area': round(area), 'at': at,
+                         'text': '%s is hidden %s and leaves %d sq units of land round %s open to the sky that lay '
+                                 'under its roof at load: the land keeps the baked black shade of the roof; cover it '
+                                 'in that state (a floor shown with what replaces it)' % (model, label, area, at)})
+    return findings
+
+
+def baked_hidden_cogs(path: Path, assets: Path) -> frozenset:
+    """The cogs whose land-shade state the map's lighting bake wrote (the `land_shade_groups` of its recipe, D-241): the
+    recipe beside a built map, else the installed one."""
+    recipe = path.with_suffix('.bake.json')
+    if not recipe.exists():
+        recipe = assets / 'worlds' / 'xeen' / 'maps' / (path.stem + '.bake.json')
+    if not recipe.exists():
+        return frozenset()
+    return frozenset(cog for group in json.loads(recipe.read_text()).get('land_shade_groups', []) for cog in group)
+
+
 def check_map(path: Path, assets: Path, cache: Path) -> list[dict]:
     data = export_map(path, assets, cache)
     faces = faces_of(data)
@@ -971,13 +1106,38 @@ def check_map(path: Path, assets: Path, cache: Path) -> list[dict]:
     if terrain is not None:
         findings += on_land_findings(faces, terrain)
     project = project_of(path.stem)
+    ruins, shells, hatches = set(), set(), set()
     if project is not None:
         ruins = ruin_ids(project)
         if ruins and terrain is not None:
             findings += shell_findings(faces, ruins, terrain)
         if terrain is not None:
-            findings += flipped_findings(data, shell_ids(project))
-            findings += rim_findings(faces, hatch_ids(project), terrain)
+            shells, hatches = shell_ids(project), hatch_ids(project)
+            findings += flipped_findings(data, shells)
+            findings += rim_findings(faces, hatches, terrain)
+    if terrain is not None:
+        # the later states: the script beside a built map, else the installed one
+        lua = path.with_suffix('.lua')
+        if not lua.exists():
+            lua = assets / 'worlds' / 'xeen' / 'events' / 'maps' / (path.stem + '.lua')
+        unshaded = baked_hidden_cogs(path, assets)
+        for number, name, hides, shows in staged_states(lua):
+            label = 'after event %d%s' % (number, ' (%s)' % name if name else '')
+            state = faces_of(data, hides, shows)
+            later = shade_findings(faces, state, hides - unshaded, terrain, label)
+            shown = {face.model for face in state if face.cog in shows}
+            if shown:
+                extra = coplanar_findings(state, terrain, frozenset()) + on_land_findings(state, terrain)
+                if ruins:
+                    extra += shell_findings(state, ruins, terrain)
+                extra += flipped_findings(data, shells, shows) + rim_findings(state, hatches, terrain)
+                for finding in extra:
+                    if finding['model'] in shown or finding.get('other') in shown:
+                        finding['text'] += ' (%s)' % label
+                        later.append(finding)
+            for finding in later:
+                finding['state'] = number
+            findings += later
     for finding in findings:
         finding['map'] = path.stem
     return findings

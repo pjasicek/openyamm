@@ -1,0 +1,21 @@
+{
+  "creature_3d_identity": "xeen:beholderbat",
+  "meshy": {
+    "jobs": {},
+    "credit_limit": 30
+  },
+  "route": "hand-built in Blender (no Meshy): procedural mesh, rig and clips; texture painted procedurally from rest-pose texel positions",
+  "references_hd": {
+    "role": "design references only (not sent to Meshy)",
+    "00_three_quarter.png": "6bdfef78aab79d260b3552ea053dae38e465b8211ae5549c867463b75bebbb01",
+    "02_back.png": "cadcc584c2d01a754c799c15a8198007a1f3b894b9f735caa9a1cb861b8401ae"
+  },
+  "state": {
+    "stage": "installed and bound (Xeen Night Bat C, skin xbb_a)",
+    "date": "2026-12-01",
+    "source_glb": "assets_source/worlds/xeen/models/xeen_beholderbat.glb",
+    "sha256": "be59e9a110288c4af413f604b99dbd42cd673cc14ed83bbd749c3dc26ea11bfa",
+    "meshy_credits_spent": 0,
+    "user_acceptance": "pending"
+  }
+}

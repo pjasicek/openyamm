@@ -14,7 +14,8 @@ outlines are the L1 review's own (d7_geom.cloud_poly), so the spans and the spac
 - Olympus: a marble-paved cloud with a low balustrade, three gates of open gilded posts (D-8: no leaves, no griffin
   statues), the houses of A4's d7.yml on XD-17's town route (a block per house, its door a clicked block), the temple
   with its portico and gold dome on the square's north side, Soul Storage's vault, Lucio's jetty.
-- Boards on P5's blank face `xp5brd`, the Rest Stop huts with P5's `xp5rest` sign (D-7: text on hover only).
+- Boards lettered on P5's blank face `xp5brd` (D-228: common/letter_boards.py, table d7; the backs blank), the Rest
+  Stop huts with P5's `xp5rest` sign.
 - Roof hatches as flat plates of weathered metal (`gn_mtl03`), the Pyramid's capstone with its sky door (`xdpyrdor`), the
   Megadragon's crag, the Sky Lake's water, the scarab stalls, the merchants' barges, the toll booths.
 
@@ -68,6 +69,11 @@ TRIM = {'texture': '7trimda', 'size': [256, 128]}                # one band 128 
 HOUSE_DOOR = {'texture': 'hwm2d', 'size': [128, 256], 'fit': True}
 SKY_DOOR = {'texture': 'xdpyrdor', 'size': [128, 256], 'fit': True}
 BLANK_BOARD = {'texture': 'xp5brd', 'size': [256, 128], 'fit': True, 'uneven': True}
+# D-228 (2026-12-01, D-58's D-7 amended): each board's front is its words lettered on xp5brd
+# (level_generation/projects/xeen/common/letter_boards.py, table d7), by the board's words
+BOARD_FACES = {'XEEN Skyroad': 'xd7sky', "Eat at Joe's": 'xd7joe', 'Speeding??': 'xd7spd2', 'Speeding???': 'xd7spd3',
+               'DANGER!  Mega Dragon': 'xd7dngr', 'Sky Lake': 'xd7lake', 'Fire Zone': 'xd7zfir', 'Air Zone': 'xd7zair',
+               'Earth Zone': 'xd7zear', 'Water Zone': 'xd7zwat'}
 REST_SIGN = {'texture': 'xp5rest', 'size': [256, 64], 'fit': True, 'uneven': True}
 SHINGLE = {'texture': 'pxshings', 'size': [128, 128], 'scale': 2}
 ROCK = {'texture': 'gcav1flr', 'size': [128, 128], 'scale': 2}
@@ -491,7 +497,14 @@ def all_boards():
     return out
 
 
-def board(bid, at, deg, z):
+def board_front(words):
+    """The lettered front for a board's words (D-228); a board without one stops the generator."""
+    if words not in BOARD_FACES:
+        raise SystemExit(f'board words {words!r} have no lettered face in BOARD_FACES (letter_boards.py, table d7)')
+    return dict(BLANK_BOARD, texture=BOARD_FACES[words])
+
+
+def board(bid, at, deg, z, words):
     phi = math.radians(deg)
     along = deg - 90
     out = []
@@ -499,32 +512,70 @@ def board(bid, at, deg, z):
         out.append(block(f'platform:board_{bid}_leg{i + 1}', frame(at, phi, u, 4), (32, 32), z, BOARD_LIFT,
                          PLANK, PLANK, facing=along))
     out.append(block(f'platform:board_{bid}', frame(at, phi, 0, 10), (BOARD_W, 8), z + BOARD_LIFT, BOARD_H,
-                     BLANK_BOARD, PLANK, facing=along, end_surface=dict(PLANK, fit=False), notes='A blank board (xp5brd): its words '
-                     'show on hover only (D-7).'))
+                     board_front(words), PLANK, facing=along, end_surface=dict(PLANK, fit=False),
+                     notes=f"'{words}': the lettered front ({BOARD_FACES[words]}, D-228), once, whole (fit)."))
     out.append(block(f'platform:board_{bid}_back', frame(at, phi, 0, -2), (BOARD_W, 8), z + BOARD_LIFT, BOARD_H,
-                     BLANK_BOARD, PLANK, facing=along, end_surface=dict(PLANK, fit=False)))
+                     BLANK_BOARD, PLANK, facing=along, end_surface=dict(PLANK, fit=False),
+                     notes='The blank board behind it.'))
     return out
 
 
 def boards():
     out = []
-    for bid, at, deg, _ in all_boards():
+    for bid, at, deg, words in all_boards():
         z = height_at(at)
         assert z is not None, ('board off the clouds', bid, at)
-        out += board(bid, at, deg, z)
+        out += board(bid, at, deg, z, words)
+    return out
+
+
+HUT_ROOF = (864, 608)   # the hut's roof (hut()): its footprint, 16 toward the front of the hut's point
+HUT_SPOTS = ((1280, 1024), (0, 1408), (1536, 384))   # a corner's hut: (toward the map's middle, toward its rim)
+
+
+def hut_faults(p, at):
+    """What a Rest Stop hut at `at` would stand on or over (F88/F90, D7 p8, 2026-11-30: the Water Corner's hut stood
+    with a side wall across DD-03's hatch plate and its roof over DD-03's arrival, which Map Studio then stood on the
+    roof): its roof's footprint keeps on the clouds, 64 off every hatch plate and 256 from every arrival."""
+    sid = p['space']
+    phi = math.radians(toward_deg(at, SPACE[sid]['at']))
+    w, d = HUT_ROOF[0] / 2, HUT_ROOF[1] / 2
+    pts = [frame(at, phi, u * w, 16 + v * d) for u in (-1, -0.5, 0, 0.5, 1) for v in (-1, -0.5, 0, 0.5, 1)]
+    out = []
+    if any(height_at(frame(at, phi, u * 384, v)) is None for u in (-1, 0, 1) for v in (-256, 0, 284)):
+        out.append('off the clouds')            # its walls and posts (the roof's eaves may reach past a rim)
+
+    def near(xy, reach):
+        return min(math.hypot(q[0] - xy[0], q[1] - xy[1]) for q in pts) < reach
+    for q in D.POINTS:
+        if q['space'] == sid and q['kind'] == 'hatch' and near(q['at'], 256 * math.sqrt(2) + 64):
+            out.append('on ' + q['id'])
+    for arrival in D.ARRIVALS:
+        if arrival['space'] == sid and near(arrival['at'], 256):
+            out.append('over ' + arrival['id'])
     return out
 
 
 def hut_place(p):
-    """A Rest Stop's hut: on a corner on the side away from both roads, else at its board's spot, facing the middle."""
+    """A Rest Stop's hut: on a corner on the side away from both roads (the first of HUT_SPOTS clear of hatches
+    and arrivals: hut_faults), else at its board's spot, facing the middle."""
     s = SPACE[p['space']]
     c = s['at']
     if s['kind'] == 'corner':
         sx = 1 if c[0] > 0 else -1
         sy = 1 if c[1] > 0 else -1
-        at = (c[0] - sx * 1280, c[1] + sy * 1024)
+        for dx, dy in HUT_SPOTS:
+            at = (c[0] - sx * dx, c[1] + sy * dy)
+            if not hut_faults(p, at):
+                break
+        else:
+            raise SystemExit(f"{p['id']}: no clear spot for the corner's hut: "
+                             f"{hut_faults(p, (c[0] - sx * HUT_SPOTS[0][0], c[1] + sy * HUT_SPOTS[0][1]))}")
     else:
         at = p['at']
+        faults = [f for f in hut_faults(p, at) if f != 'off the clouds']   # the North Crossing's back corner is on its rim
+        if faults:
+            raise SystemExit(f"{p['id']}: the Rest Stop hut at {at} stands {', '.join(faults)}")
     return at, toward_deg(at, c)
 
 
@@ -855,12 +906,15 @@ def temple_parts(b, z):
                      za + 96, FRIEZE_H, GOLD, GOLD))
     zc = za + 96 + FRIEZE_H
     yc0, yc1 = y0 - 64, door[1] - 64
+    # D-234 (2026-12-01): the pediment runs back to 8 short of the parapet's outer face (door[1] - 8) over the house's
+    # cornice; 56 short it left a slot.wedge beside the parapet walk (check_slots.py)
+    yp1 = door[1] - 16
     out.append(block('platform:temple_portico_cornice', (door[0], (yc0 + yc1) / 2), (W + 128, yc1 - yc0), zc, CORNICE_H,
                      STONE, STONE, bottom_surface=STONE))
     zp = zc + CORNICE_H
     for side, toward in ((-1, 'east'), (1, 'west')):
-        out.append(block(f'platform:temple_pediment{1 if side < 0 else 2}', (door[0] + side * (W + 64) / 4, (yc0 + yc1) / 2),
-                         ((W + 64) / 2, yc1 - yc0), zp, 0, STONE, GOLD, end_surface=edge_stone(),
+        out.append(block(f'platform:temple_pediment{1 if side < 0 else 2}', (door[0] + side * (W + 64) / 4, (yc0 + yp1) / 2),
+                         ((W + 64) / 2, yp1 - yc0), zp, 0, STONE, GOLD, end_surface=edge_stone(),
                          top_slope={'to': 384, 'toward': toward},
                          notes="The portico's pediment and its gilt roof." if side < 0 else None))
     # the drum and the dome over the parapet
@@ -984,9 +1038,15 @@ def hatch_plates():
         if p['kind'] != 'hatch':
             continue
         z = floor_of(p['space'])
-        out.append(block(f"platform:{key(p['id'])}", p['at'], (512, 512), z - 8, 24, STONE, METAL,
-                         notes=f"A roof hatch of cloud-stone ({p['text']})."))
+        # F88 (D7 p8, 2026-11-30): the rim is the plate's own metal (the ashlar's tile joints showed as dark-red slits
+        # every 128 along the 16-high rim)
+        out.append(block(f"platform:{key(p['id'])}", p['at'], (512, 512), z - 8, 24, METAL, METAL,
+                         notes=f"A roof hatch of weathered metal ({p['text']})."))
     return out
+
+
+CAP_FOOT = 64          # the capstone's upright foot over its cloud: more than a step (50), so the party neither walks
+#                        under the sloping faces nor up them (tools/xeen/check_slopes.py slope.low_lip, reach.rim)
 
 
 def capstone():
@@ -994,9 +1054,16 @@ def capstone():
     cx, cy = s['at']
     z = s['floor']
     door = PT['poi:sky_door']['at']
-    return [block('platform:capstone', (cx, cy), (1792, 1792), z + 64, 1536, GOLD_BIG, GOLD_BIG, top_size=[64, 64],
-                  bottom_surface=GOLD_BIG, notes="The Great Pyramid's golden capstone, floating a little over its "
-                                                 "cloud (D-8)."),
+    # F91 (D7 p1 "is this floating intended?", 2026-11-30): the capstone hung 64 over its cloud while its porch and
+    # door stood on it, which read as a fault. That gap also kept the party off its faces (they rise 1.78 to 1, a
+    # "steep top": with the foot on the cloud the party walks up them or in under them). So the gap is filled: an
+    # upright foot of the same gilt from 8 in the cloud (4 under the porch's foot: no two undersides in one plane) to
+    # CAP_FOOT over it, the capstone on it where it was.
+    return [block('platform:capstone_foot', (cx, cy), (1792, 1792), z - 8, CAP_FOOT + 8, GOLD_BIG, GOLD_BIG,
+                  bottom_surface=GOLD_BIG, notes="The capstone's foot, standing in its cloud."),
+            block('platform:capstone', (cx, cy), (1792, 1792), z + CAP_FOOT, 1536, GOLD_BIG, GOLD_BIG,
+                  top_size=[64, 64], bottom_surface=GOLD_BIG,
+                  notes="The Great Pyramid's golden capstone on its foot."),
             block('platform:sky_door_frame', (cx + 800, cy), (320, 448), z, 576, GOLD_BIG, GOLD_BIG,
                   notes="The sky door's porch in the capstone's east face."),
             block('platform:sky_door', (cx + 968, cy), (16, 256), z, 512, SKY_DOOR, GOLD_BIG, end_surface=dict(GOLD_BIG, fit=False),
@@ -1004,13 +1071,22 @@ def capstone():
             block('platform:sky_door_step', (door[0] - 128, door[1]), (256, 512), z, 16, MARBLE, MARBLE)]
 
 
+CRAG_FOOT = 64
+
+
 def roost():
     s = SPACE['room:roost']
     cx, cy = s['at']
     z = s['floor']
-    return [block('platform:crag', (cx - 1536, cy + 1024), (1152, 896), z - 64, 896, ROCK, ROCK, top_size=[256, 192],
-                  notes="The black crag on the roost."),
-            block('platform:crag_2', (cx - 1856, cy + 448), (640, 512), z - 48, 496, ROCK, ROCK, top_size=[128, 96])]
+    # 2026-11-30 (check_slopes.py slope.low_lip): each crag rose from the cloud as a steep top the party walks up or in
+    # under; each stands on an upright foot CRAG_FOOT high now (more than a step), its tapering top where it was.
+    return [block('platform:crag_foot', (cx - 1536, cy + 1024), (1152, 896), z - 64, 64 + CRAG_FOOT, ROCK, ROCK),
+            block('platform:crag', (cx - 1536, cy + 1024), (1152, 896), z + CRAG_FOOT, 896 - 64 - CRAG_FOOT, ROCK, ROCK,
+                  top_size=[256, 192], notes="The black crag on the roost."),
+            # (8 higher than the big crag's foot: the two overlap, and their tops would lie in one plane)
+            block('platform:crag_2_foot', (cx - 1856, cy + 448), (640, 512), z - 48, 48 + CRAG_FOOT + 8, ROCK, ROCK),
+            block('platform:crag_2', (cx - 1856, cy + 448), (640, 512), z + CRAG_FOOT + 8, 496 - 48 - CRAG_FOOT - 8, ROCK,
+                  ROCK, top_size=[128, 96])]
 
 
 def launch():

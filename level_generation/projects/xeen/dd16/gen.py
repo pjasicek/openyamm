@@ -339,9 +339,11 @@ objects['ladders'] = [
 objects['floors'] = [{'id': 'floor:breach', 'of': 'level:breach', 'kind': 'lava',
                       'notes': "The breach's lava burns (D-47: off every walking line, behind the torn plates)."}]
 objects['chests'] = [
-    {'id': 'chest:locker', 'room': 'room:gun_deck', 'at': [1056, 192], 'treasure_level': 5,
+    # D-215 (2026-11-30, DD-16 p1): a chest in a machine room is MM6's Ancient chest, `kind: ch5` (the Control
+    # Center's; tools/xeen/check_chest_kinds.py keeps it).
+    {'id': 'chest:locker', 'room': 'room:gun_deck', 'at': [1056, 192], 'kind': 'ch5', 'treasure_level': 5,
      'random_items': 3, 'gold': 2500, 'notes': "The weapons locker (nothing in it fires)."},
-    {'id': 'chest:stores', 'room': 'room:engine_room', 'at': [-688, -2560], 'treasure_level': 5,
+    {'id': 'chest:stores', 'room': 'room:engine_room', 'at': [-688, -2560], 'kind': 'ch5', 'treasure_level': 5,
      'random_items': 3, 'gold': 3000, 'notes': "The engine room's stores locker."},
 ]
 FE, TE, LE, CORAK = 11570, 11571, 11620, 11912

@@ -860,10 +860,16 @@ def build():
         {'side': 'east', 'form': 'level', 'height': 0, 'meet': 1,
          'notes': 'The world rim: the land ends in a cliff at x 104; below it, water at 0 stands for the stars.'},
     ]
+    # D-219 (2026-11-30, door_check.py mouths.choked): the node under each cave mouth behind its front (before the
+    # shoulder) at the mouth's floor; the studio keeps the land of a hill there (the shell lies buried in it), so it
+    # rose inside the mine's mouth 78 and the orc caves' 87 over the floor
+    MOUTH_NODES = [{'at': [43, 31], 'unit': 32, 'rows': [[1184 // 32] * 3], 'notes': "D-219: the mine mouth's throat"},
+                   {'at': [81, 30], 'unit': 32, 'rows': [[1376 // 32] * 3], 'notes': "D-219: the orc caves' throat"}]
     heights = {
         'grid': {'step': 4, 'unit': 32, 'rows': grid_rows(),
                  'notes': 'Written by gen.py from its height function (design values).'},
-        'nodes': [CULVERT.nodes()],      # D-95: the culvert's ditch (after the land words: the creek's banks)
+        'nodes': [CULVERT.nodes()] + MOUTH_NODES,   # D-95: the culvert's ditch (after the land words: the creek's
+                                                     # banks); D-219: the mouths' throats
         'points': [
             {'at': [84, 46], 'h': 1120, 'notes': 'pyramid knoll'},
             {'at': [88, 84], 'h': 900, 'notes': 'witch rise'},
@@ -1313,16 +1319,21 @@ def build():
     # mouth's dark face lies `depth` + 72 behind its footprint's front edge, a wedge hatch's `depth` behind its front,
     # a culvert's `depth` + 64 behind its headwall's front.
     WAYS_IN = {
+        # D-219 (2026-11-30): an entered mouth is at least 384 x 384 (the mine's was 352 high) and its throat level
+        # with the floor (the land rose 78 and 87 inside the mine's and the orc caves' mouths): the nodes behind each
+        # front at the floor (MOUTH_NODES; house_doors.bury_mouths_sketch narrows each footprint to its mouth and rims)
         'thing:mine_portal': {'kind': 'cave_mouth', 'at': [44, 31.0], 'size': [1024, 1024], 'floor': 1184,
-                              'mouth': {'width': 448, 'height': 352, 'depth': 75},
+                              'mouth': {'width': 448, 'height': 384, 'depth': 75},
                               'textures': {'shell': 't2bs', 'door': '7solid01'}, 'hint': 'Red Dwarf Mines',
                               'roughness': 0.6, 'seed': 3},
         'thing:orc_cave_mouth': {'kind': 'cave_mouth', 'at': [82, 30.0], 'size': [1024, 1024], 'floor': 1376,
                                  'mouth': {'width': 512, 'height': 384, 'depth': 75},
                                  'textures': {'shell': 'cwb1', 'door': '7solid01'}, 'hint': 'Orc Caves',
                                  'roughness': 0.7, 'seed': 5},
+        # D-219 (2026-11-30): the shaft's arch 384 high (it was 192: an entered mouth is at least 384 x 384), the lid's
+        # back 448 over the floor (64 over the arch's crown, as D-170's 256 over 192)
         'thing:shaft_head': {'kind': 'hatch', 'form': 'wedge', 'at': [62, 28], 'size': [1024, 1024], 'floor': 1472,
-                             'mouth': {'width': 384, 'height': 192, 'depth': 45}, 'height': 256,
+                             'mouth': {'width': 384, 'height': 384, 'depth': 45}, 'height': 448,
                              'textures': {'shell': 'cnb', 'door': '7solid01'}, 'hint': "The Clan King's shaft"},
         # D-170 (2026-11-25): `height` 256 over the mouth's 192, so the lid rises from the arch's crown to its back
         # (at the default 192 the crown met the crest and the lid's ridge was a level triangle at 1664 crossing the
@@ -1379,15 +1390,16 @@ def build():
         # the mine (front y 32, mouth x 44): only decorations drawn as 3D models (the sprites read as specks)
         ('7dec16', 42.5, 32.6), ('7dec16', 45.6, 32.9), ('stump5a', 42.2, 33.3), ('smlbarel', 45.3, 32.4),
         ('bigbarel', 45.55, 32.25), ('7dec01', 46.3, 32.5), ('dec23', 46.7, 31.9), ('dec06', 43.15, 32.12),
-        ('dec06', 44.85, 32.12), ('rock10', 42.5, 31.2), ('rock12', 45.5, 31.0), ('7rock04', 42.8, 30.3),
-        ('rock26', 45.2, 30.2), ('7rock09', 44.1, 29.6), ('7rock05', 41.8, 31.6), ('rock10', 46.3, 31.3),
+        # D-219 (2026-11-30): the shoulder rocks a little further out (the throat's nodes are level now)
+        ('dec06', 44.85, 32.12), ('rock10', 41.5, 31.2), ('rock12', 46.5, 30.7), ('7rock04', 41.4, 30.3),
+        ('rock26', 46.6, 30.1), ('7rock09', 44.1, 29.6), ('7rock05', 41.8, 31.75), ('rock10', 46.6, 31.4),
         # the orc caves (front y 31, mouth x 82)
         # 2026-11-25 (xeen-fb4-outdoor2, town_fit decorations.slope): the east skull pile on the mouth's terrace (x <= 83,
         # 1344), not across its edge to the campfire's 1152 (83.5: 34 over its rim; the level pad loses to the terrace)
         ('fla3__01', 81.05, 31.3), ('fla3__01', 82.95, 31.3), ('sklplrev', 80.6, 31.6), ('sklplrev', 82.75, 31.75),
         ('dec19', 81.5, 32.0), ('dec21', 82.7, 32.3), ('dec05', 83.4, 32.2), ('dec29', 80.8, 32.4),
-        ('cmpfyr00', 84.4, 32.6), ('dec22', 84.9, 32.0), ('corpse04', 80.2, 32.8), ('7rock08', 80.4, 30.1),
-        ('rock12', 83.6, 30.2), ('7rock04', 82.2, 29.0), ('rock26', 79.8, 30.9),
+        ('cmpfyr00', 84.4, 32.6), ('dec22', 84.9, 32.0), ('corpse04', 80.2, 32.8), ('7rock08', 79.5, 30.1),
+        ('rock12', 84.5, 30.2), ('7rock04', 82.4, 28.5), ('rock26', 79.4, 30.9),
         # the shaft head (front y 29, hatch x 62)
         ('7dec16', 60.5, 29.3), ('7dec16', 60.65, 28.8), ('smlbarel', 64.3, 29.1), ('bigbarel', 63.7, 29.6), ('stump5a', 60.6, 28.4),
         ('rock10', 60.7, 27.8), ('rock12', 63.3, 27.4), ('7rock04', 62.0, 26.6)]
@@ -1479,15 +1491,23 @@ def build():
                        'effects': [{'set': {'var': {'map_var': 'shrine_used'}, 'value': 1}}, {'add': {'var': 'BodyResistance', 'value': 5}},
                                    {'text': '+5 Body resistance (permanent)'}],
                        'else_effects': [{'text': 'The shrine is silent.'}]}]})
-    structures.append({'id': 'thing:water_reflector', 'kind': 'obelisk', 'at': [102, 96], 'height': 384,
-                       'sides': 8, 'title': 'Water Reflector',
-                       # A3's M37 hook: before M36 (111720) it answers with its own fail text ("cold and silent"),
-                       # after it once its experience. D-144 (F69b): a click, the hook's line on the status line
-                       # (`status: true`); the source's "Reflector. Activate?" was a free Yes/No whose No changed nothing.
-                       **({'effects': [{'lua': 'XeenQuests.hook("m37.reflector_water")'}]} if IN_WORLD else
-                          {'effects': [{'lua': 'evt.SimpleMessage("A disc of dark crystal on a stone stem, turned '
+    # A3's M37 hook: before M36 (111720) it answers with its own fail text ("cold and silent"), after it once its
+    # experience. D-144 (F69b): a click, the hook's line on the status line (`status: true`); the source's "Reflector.
+    # Activate?" was a free Yes/No whose No changed nothing. D-214 (2026-11-30, X1 p32 "maybe plave a fountain here"):
+    # the Ancients' column of the shared kit (tools/xeen/kit_pieces.py reflector), cold until m37.water, then lit
+    reflector_events = []
+    if IN_WORLD:
+        _beds_x1 = yaml.safe_load(open(os.path.join(_REPO_ROOT, 'level_generation/projects/xeen/common/beds/x1.yml')))
+        _pieces, reflector_events = KIT.reflector(
+            'water', (102, 96), OUT, 'XeenQuests.hook("m37.reflector_water")',
+            KIT.reflector_sound_key(OUT, [b['id'] for b in _beds_x1['sounds']]))
+        structures.extend(_pieces)
+    else:
+        structures.append({'id': 'thing:water_reflector', 'kind': 'obelisk', 'at': [102, 96], 'height': 384,
+                           'sides': 8, 'title': 'Water Reflector',
+                           'effects': [{'lua': 'evt.SimpleMessage("A disc of dark crystal on a stone stem, turned '
                                         'toward the stars below the rim. It hums faintly. Whatever it is for, its '
-                                        'day has not come.")'}]})})
+                                        'day has not come.")'}]})
     # Orothin's statues on the isles: hooks q-c20.statue_disease (south isle) and q-c20.statue_poison (north isle)
     STATUE_HOOKS = ['q-c20.statue_disease', 'q-c20.statue_poison']
     for i, (x, y) in enumerate(ISLES):
@@ -1757,7 +1777,7 @@ def build():
         {'id': 'evt:gunther_errand', 'trigger': 'timer', 'every': 2, 'once': True,
          'effects': hook('m1.opening', window=True),
          'notes': "Hook m1.opening (A3, QUESTS M1; CHANGES X1-9): Crodo's dreams and Gunther's request; once."},
-    ]
+    ] + reflector_events
     sketch = {
         'format': 0, 'grid': 512,
         'notes': ('X1 Vertigo Meadows, L3 sketch written by output/studio_cal/x1/tools/gen.py. Cells [x, y], x '

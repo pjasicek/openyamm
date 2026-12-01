@@ -101,6 +101,10 @@ def monsters():
                     'immobile': True,
                     'notes': ('A Cloud Golem (50) standing like weather at the back of the heights: the map\'s rare '
                               'danger, a trap far above the band (D-1.2); it keeps its place.')})
+    # D-217 (2026-11-30): every placed flyer keeps within 1,536 of its post (common/planes/pieces.py leash_flyers)
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'common' / 'planes'))
+    import pieces
+    pieces.leash_flyers(out)
     return out
 
 

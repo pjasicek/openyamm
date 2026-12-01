@@ -413,10 +413,11 @@ def dump(folder, name, data):
 
 
 ATMOSPHERE = {
-    'format': 0, 'sky_theme': 'ashen', 'weather': {}, 'ash': 40,
+    'format': 0, 'sky_theme': 'ashen', 'weather': {}, 'ash': 50,
     'notes': "D-40 question 9: the world default sky (Cloudside's fair preset) with the ashen theme (A6's world sky.yml "
              'maps xeen_x7.odm to it); no rain or snow; ash fall on 40 % of days (`ash`, A1\'s word, written into the '
-             "scene's weather as ash_chance).",
+             "scene's weather as ash_chance). D-220 (2026-11-30, X7 p8 \"rain in a vulcano?\"): ash on 50 % of days; "
+             "the map row says rain: false (source/map_rows.yml).",
 }
 
 

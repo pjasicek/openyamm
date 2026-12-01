@@ -98,41 +98,62 @@ def at(pid):
 SPREAD = {1: [(0, 0)], 2: [(0, -224), (0, 224)], 3: [(0, -320), (0, 0), (0, 320)]}   # along the road (rotated)
 
 
+FLYER_LEASH = 1536     # D-217 (2026-11-30): a flyer on an open-air map keeps within this of its post
+WALKER_BODY = 128      # a walker's post keeps this much floor round it (its capped body 60 + the check's rim 32, and more)
+
+
 def monsters():
+    """Every post on a walkable floor (D-217, F87 of PLAYER_FEEDBACK_20261130: D7 p4-p12's golems and p2/p10's dragons
+    stood on the safety floor 7,000 under the roads): a group on a road is strung along the road's own line (the plan
+    gives its middle on the ring's line, and six roads run 213-277 beside that, which put one golem of each group off
+    the road's edge); a post with no cloud or road under it stops the generator."""
     out = []
     rnd = random.Random(7)
     count = {}
     for g, grp in enumerate(D.GROUPS):
         cx, cy = grp['at']
         a = rnd.uniform(0, 2 * math.pi)
-        if grp['space'].startswith('link:'):
-            # on a road: the group strung along it (walkers on the middle line, flyers over it)
+        on_link = grp['space'].startswith('link:')
+        flyer = grp['actor'] in FLYERS
+        if on_link:
+            # on a road: the group strung along it (walkers either side of the paved band, flyers over its middle)
             l = next(x for x in D.LINKS if x['id'] == grp['space'])
-            _, _, _, (ux, uy) = gen.link_cut(l, 0)
+            p0, _, _, (ux, uy) = gen.link_cut(l, 0)
+            t = (cx - p0[0]) * ux + (cy - p0[1]) * uy
+            cx, cy = p0[0] + ux * t, p0[1] + uy * t
             a = math.atan2(uy, ux) - math.pi / 2
-        step = 512 if grp['actor'] in FLYERS else 320
+        step = 512 if flyer else 320
         for j, (dx, dy) in enumerate(SPREAD[grp['count']]):
-            if grp['space'].startswith('link:'):
+            if on_link:
                 dy = dy / 320 * step if grp['count'] == 3 else dy / 224 * step * 0.7
-                if grp['actor'] not in FLYERS:
+                if not flyer:
                     dx = 224 if j % 2 else -224     # walkers either side of the paved band, on the cloud
-            if grp['actor'] in FLYERS and not grp['space'].startswith('link:'):
+            if flyer and not on_link:
                 f = 2.5 if grp['actor'] != GRIFFIN else 1.6
                 dx, dy = dx * f, dy * f              # the flyers' bodies are wide
             x = cx + dx * math.cos(a) - dy * math.sin(a)
             y = cy + dx * math.sin(a) + dy * math.cos(a)
             k = gen.key(grp['id'])
             count[k] = count.get(k, 0) + 1
-            if (grp['actor'] in FLYERS and not grp['space'].startswith('link:')
-                    and gen.inside(gen.P[grp['space']], (x, y))):
+            if flyer and not on_link and gen.inside(gen.P[grp['space']], (x, y)):
                 for _ in range(8):                    # a flyer over an island keeps clear of the roads' ends
                     if gen.height_at((x, y)) == D.SPACE[grp['space']]['floor']:
                         break
                     x, y = x + (cx - x) * 0.3, y + (cy - y) * 0.3
+            x, y = int(round(x)), int(round(y))
+            ring = [(x, y)] if flyer else [(x, y)] + [(x + WALKER_BODY * math.cos(i * math.pi / 4),
+                                                       y + WALKER_BODY * math.sin(i * math.pi / 4)) for i in range(8)]
+            if any(gen.height_at(q) is None for q in ring):
+                raise SystemExit(f"monster:{k}_{count[k]} ({grp['id']}) at ({x}, {y}) "
+                                 + ('has no cloud or road under it' if gen.height_at((x, y)) is None
+                                    else f'stands within {WALKER_BODY} of the void')
+                                 + ': every post lies on a walkable floor (D-217)')
             e = {'id': f'monster:{k}_{count[k]}', 'room': 'room:air', 'monster': grp['actor'],
-                 'at': [int(round(x)), int(round(y))], 'facing': rnd.choice([0, 45, 90, 135, 180, 225, 270, 315]),
+                 'at': [x, y], 'facing': rnd.choice([0, 45, 90, 135, 180, 225, 270, 315]),
                  'hostile': True, 'group': 10 + g}
-            if grp['actor'] not in FLYERS:
+            if flyer:
+                e['leash'] = FLYER_LEASH
+            else:
                 e['immobile'] = True
             out.append(e)
     bx, by = D.BOSS['at']
@@ -599,6 +620,9 @@ def check():
         if z is None and not tid.startswith(('deco:barge_', 'deco:lucio_boat')):   # S's hulls lie over the void
             print('NOT ON A CLOUD:', tid, p)
             bad += 1
+    if bad:
+        # F87 (2026-11-30): this was printed and never read; Map Studio stands such a thing on the safety floor
+        raise SystemExit(f'{bad} placed thing(s) with no cloud or road under them: nothing written is installable')
     return bad
 
 

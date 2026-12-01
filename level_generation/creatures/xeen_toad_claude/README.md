@@ -9,6 +9,9 @@ shot at the viewer) and a leap. Built with the [quadruped playbook](../CLAUDE_QU
 retexture 10). Installed in the Xeen world and seen in game (2026-11-20, spawned in XD-21 with `build-xeen`: all three tiers draw
 with their skins; `level_generation/creatures/xeen_tiers_claude/check_tour_xd21.yml`).
 
+LOD0 reduced post-install on 2026-12-01 by `xeen_toad_reduce_claude`; a rebuild from this project must re-run that
+reduction (body 9,491 -> 7,795, tongue and mouth unchanged; rollback `../xeen_toad_reduce_claude/work/before/xeen_toad.glb`).
+
 ## Deliverables
 
 | File | What |

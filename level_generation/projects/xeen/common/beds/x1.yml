@@ -20,3 +20,5 @@ sounds:
   - {id: sound:bed_marsh_2, at: [86, 70], sound: xeen_amb_lagoon, radius: 9000, inner_radius: 3500, volume: 0.6, pan: false}
   - {id: sound:bed_marsh_3, at: [77, 85.5], sound: xeen_amb_lagoon, radius: 9000, inner_radius: 3500, volume: 0.6, pan: false}
   - {id: sound:bed_marsh_4, at: [95, 85.5], sound: xeen_amb_lagoon, radius: 9000, inner_radius: 3500, volume: 0.6, pan: false}
+  # D-214 (2026-11-30): the Water Reflector's hum, silent until m37.water (its map variable AmbientSound<n>, set by the map's evt:reflector_state and the Reflector's click)
+  - {id: sound:reflector_hum, at: [102, 96], sound: humming, radius: 1536, inner_radius: 384, volume: 0.4, "on": false}

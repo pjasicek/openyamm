@@ -15,7 +15,7 @@ gallery (apothem 1,088 to 1,440) cut into two arcs and a gap, a wall 64 thick, t
 with the door hall, the stairwells and the side rooms. Octagons have exact 45-degree diagonals (|x|, |y| <= a,
 |x| + |y| <= s, s = round(a * sqrt 2)), so facing walls of two rings are parallel. Stairs alternate south (L1-L2,
 L3-L4) and north (L2-L3, the south one turned 180 degrees). Each stairwell is open from its storey's floor to the
-storey above's ceiling: the flight of 24 steps of 32 climbs the outer wall to its top step, and beside it the 512 x 512
+storey above's ceiling: the flight of 24 steps of 32 climbs the outer wall to its top step, and beside it the 568 x 536
 gap where the landing belongs is the slab (a mover: a dais 128 high on the stairwell's floor until its gong raises it
 640, flush with the storey above). L3's twin gongs: a riser (the dais, raised 320 by the first gong rung) and a slab
 sunk in the floor under it (raised to the top when both are rung)."""
@@ -317,9 +317,15 @@ def parapet():
 # The south stairwell's parts (L1-L2 and L3-L4); the north one (L2-L3) is the same turned 180 degrees.
 STAIR_S = ring_piece(OIN, OUT, ('x', -1088, -1), ('x', 592, -1))
 STAIR_N = clean(rot180(STAIR_S))
-TOP_S = rect(-112, -2000, 16, -1776)
-SLAB_AT_S = (272, -1760)
-FLIGHT_S = ((-832, -1888), (-112, -1888))
+# F89 (2026-11-30, FD-03 p1 "i am stuck here"): the flight and its top step stood 48 off the outer wall and the slabs
+# (512 wide in a bay 576 wide) 64 off the bay's east wall: the party's centre (radius 37) walks out over such a gap,
+# the body does not fit down it, and it hangs 55 under the top for good. The flight and the top step now stand 32
+# off the outer wall (the dungeons' stair rule) and the slabs 8 off the east and outer walls
+# (tools/xeen/check_slots.py, slot.wedge).
+TOP_S = rect(-112, -2016, 16, -1792)
+SLAB_AT_S = (300, -1772)
+SLAB_SIZE = [568, 536]
+FLIGHT_S = ((-832, -1904), (-112, -1904))
 PASS_OPEN_S = (-336, -OIN)     # L1 / L3: the passage's way into the stairwell (west of the dais)
 LAND_OPEN_S = (272, -OIN)      # L2 / L4: the landing's way onto the slab
 
@@ -336,7 +342,7 @@ def stairwell(rid, name, storey, north, notes):
     z = Z[storey]
     outline = STAIR_N if north else STAIR_S
     sgn = -1 if north else 1
-    top = rect(-16, 1776, 112, 2000) if north else TOP_S
+    top = rect(-16, 1792, 112, 2016) if north else TOP_S
     f0, f1 = FLIGHT_S
     if north:
         f0, f1 = (-f0[0], -f0[1]), (-f1[0], -f1[1])
@@ -774,7 +780,7 @@ def slab(mid, storey, north, **kw):
     x, y = SLAB_AT_S
     if north:
         x, y = -x, -y
-    d = {'id': mid, 'room': f'room:l{storey}_stair', 'at': [x, y], 'size': [512, 512], 'bottom': 0, 'height': 128,
+    d = {'id': mid, 'room': f'room:l{storey}_stair', 'at': [x, y], 'size': list(SLAB_SIZE), 'bottom': 0, 'height': 128,
          'travel': [0, 0, 640], 'speed': 128, 'surface': TAN, 'top_surface': FLOOR2}
     d.update(kw)
     return d

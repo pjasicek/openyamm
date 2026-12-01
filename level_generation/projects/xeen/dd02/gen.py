@@ -15,6 +15,9 @@ import os
 import sys
 import yaml
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', 'common'))
+from outdoor_arrival import named_arrival  # noqa: E402
+
 R = _REPO_ROOT
 OUT = R + '/devdocs/xeen/briefs/dd02'
 
@@ -70,8 +73,13 @@ FLOOR = [0, 480, 960, 1440, 1920]
 # D1's tower door (thing:ellinger_tower, event 102 of the installed xeen_d1.odm): its face at (3285, 9321, 1280), used
 # from (3029, 9321, 1152), the door facing west. Leaving DD-02 the party stands at A6's return point for this door
 # (the lane lead, 2026-11-20): (2560, 9216, 1152), facing east (0), toward the tower (measured with playtest_exit.yml).
-D1_ARRIVAL = [2560, 9216, 1152]
-D1_FACING = 0
+# F90 (2026-11-30, D1 p8 "when you leave Ellingers Tower you spawn inside the jail"): D1's jail was moved half a cell
+# east over that point (F49, 2026-11-24). D1's `entrance:dd02_tower` now stands in the lane between the jail and the
+# tower, (3072, 9216, 1152), cell (70, 46): the two numbers go together (tools/xeen/check_arrivals_outdoor.py reads
+# this map's move and fails on a point inside a building).
+# The point is read by its name from the installed D1 (as D7's rope does), never spelled here: (3072, 9216, 1152),
+# facing east (0), since D1's rebuild of 2026-11-30. The reader is the shared common/outdoor_arrival.py (D-239).
+D1_ARRIVAL, D1_FACING = named_arrival('xeen_d1', 'entrance:dd02_tower')
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Textures (D-26 / the graph): MM6 Agar's Laboratory 6d19 (dungeon_families towers): rose and white marble brick

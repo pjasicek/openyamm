@@ -4,6 +4,7 @@ numbers) and the built scene's actor order. Rerun after gen.py and a build (cycl
 
   playtest_gongs.yml      the gong reset (D-43): lamps on when rung, the chest silences them ('The gongs fall
                           silent.'), the lever after four, the shutter, the machine broken, a reload keeping it all
+  playtest_shutter.yml    the raised shutter's doorway in turn-based mode: a shot, the party's walk, a walker (FD-04 p3)
   playtest_crossword.yml  Sandro's door without and with his key; the descent refused; a wrong answer, then Winterkill
                           for 45 Down and the other eleven; the descent open and walked; a reload
   playtest_terminal.yml   the main terminal: Goober, SUPER Goober, then 'computer' (any case) pays once
@@ -174,6 +175,56 @@ scenario('playtest_gongs.yml', 'xeen.fd04.l4.gongs', 'Dragon Tower (FD-04 L4): t
          "# gongs are rung; the chest before the shutter silences them (A3's 'The gongs fall silent.', lamps out); four\n"
          "# gongs and the lever raise the shutter (118144); the machine broken (118145); a reload keeps it all.\n")
 
+# ------------------------------------------------------------------------------------------------ the shutter's doorway
+# FD-04 p3 (2026-11-30, "there seems to be an invisible wall": pinned in turn-based mode, 700 before the raised
+# shutter; not reproduced on any build at hand). The doorway under the raised shutter lets everything through, in
+# turn-based mode too: a Fire Bolt at a monster beyond it, the party on the pin's own line in its movement stage, and
+# a walker coming out to the party.
+def forward(x, y, yaw, to, seconds=3.0):
+    pose = {'map': 'xeen_fd04.blv', 'x': x, 'y': y, 'z': -2560, 'yaw_degrees': yaw, 'pitch': 0}
+    return {'movement_segment': {'input': 'forward', 'seconds': seconds, 'actor_collision': True, 'actor_ai': False,
+                                 'start': pose, 'expect_stop': dict(pose, x=to[0], y=to[1]), 'loose_tolerance': True,
+                                 'tolerance_xy': 40000, 'tolerance_z': 8000}}
+
+
+# Beyond the doorway (its far face is y 10048): in Maintenance or on in the machine hall (its plinth is 32 up).
+BEYOND = {'assert': {'party_position': {'x': 0, 'y': 11200, 'radius': 1150, 'z_min': -2568, 'z_max': -2500}}}
+steps = start() + [IMMORTAL, lua("wait(2); close()")] + tp(0, 9100, -2560) + [
+    {'clear_hostiles': {'radius': 6000}},
+    {'press_action': {'action': 'combat'}}, {'advance_runtime': {'seconds': 0.5}},
+    {'assert': {'turn_based': {'active': True}}},
+    # The gongs and the lever in turn-based mode: the shutter still rises (doors keep moving).
+    lua(''.join(f"click({E[f'evt:gong_{i}']}); wait(0.5); " for i in (1, 2, 3, 4))
+        + f"click({E['evt:lever']}); wait(7); if door_state({D['door:shutter']}) ~= 'open' then "
+        "error('the shutter is not up: ' .. door_state(%d)) end" % D['door:shutter']),
+    # A shot from the gong hall hits an Autobot standing in Maintenance.
+    {'set_pose': {'map': 'xeen_fd04.blv', 'x': 0, 'y': 9284, 'z': -2560, 'yaw': 1.5708, 'pitch': 0.0}},
+    {'spawn_actor': {'monster_id': 11612, 'x': 0, 'y': 10432, 'z': -2560}},
+    {'console': {'line': 'actor immobile last on'}}, {'advance_runtime': {'seconds': 0.5}},
+    {'cast_spell': {'member_index': 3, 'spell_id': 2, 'skill': 10, 'mastery': 3, 'actor_index': len(actors)}},
+    {'turn_based_turns': {'count': 2, 'max_seconds': 40}},
+    {'assert': {'actor_count': {'monster_id': 11612, 'hurt': True, 'min': 1}}},
+    # The party's movement stage: forward from the pin's pose, then along each jamb.
+    forward(128.3, 9284.4, 100.27, (0, 10400)), BEYOND,
+    {'turn_based_turns': {'count': 1, 'max_seconds': 40}},
+    forward(-150, 9500, 90, (-150, 10400)), BEYOND,
+    {'turn_based_turns': {'count': 1, 'max_seconds': 40}},
+    forward(150, 9500, 90, (150, 10400)), BEYOND,
+    # Out of turn-based mode a walker comes through to the party in the gong hall.
+    {'press_action': {'action': 'combat'}}, {'advance_runtime': {'seconds': 0.5}},
+    {'assert': {'turn_based': {'active': False}}},
+    {'set_pose': {'map': 'xeen_fd04.blv', 'x': 0, 'y': 9284, 'z': -2560, 'yaw': 1.5708, 'pitch': 0.0}},
+    {'spawn_actor': {'monster_id': 11152, 'x': 200, 'y': 10600, 'z': -2560}},
+    {'advance_runtime': {'seconds': 25}},
+    {'assert': {'actor_visible': {'actor_index': len(actors) + 1, 'monster_id': 11152,
+                                  'near': {'x': 0, 'y': 9284, 'max_distance': 500}, 'report_state': True}}},
+]
+scenario('playtest_shutter.yml', 'xeen.fd04.l4.shutter', "Dragon Tower (FD-04 L4): the raised shutter's doorway in "
+         "turn-based mode", steps,
+         "# The iron shutter's doorway (FD-04 p3, 2026-11-30; written by output/studio_cal/fd04/tools/gen_tests.py):\n"
+         "# raised by the lever in turn-based mode, it passes a Fire Bolt, the party in its movement stage (the pin's\n"
+         "# line and both jambs) and, in real time, a Doom Knight walking out to the party.\n")
+
 # ------------------------------------------------------------------------------------------------ crossword
 WORDS = [('1a', 'Xeens Sceptre.'), ('5a', 'VAMPIRE.'), ('6a', 'Kalindra\u2019s'), ('13a', 'corak.'), ('21a', 'Castle Alamar'),
          ('24a', 'Necropolis'), ('40a', 'Sandcaster'), ('44d', 'Castleview'), ('47d', 'The Southern Sphinx'),
@@ -275,10 +326,14 @@ steps = start() + [IMMORTAL, lua("wait(2); close()"),
     {'select_topic': {'action_id': 45551, 'match_label': 'Quest'}},
     {'assert': {'dialog': {'active': True, 'text_contains': 'drink this egg potion'}}},
     {'assert': {'actor_visible': {'actor_index': ALISTER, 'hidden': False}}},
-    lua("close(); close(); wait(0.3); close(); wait(2); if not qbit(118147) then error('alister_gone 118147 not set') "
-        "end; if has_item(12375) then error('the egg was not taken') end"),
+    lua("status(); close(); close(); wait(0.3); close(); wait(2); if not qbit(118147) then error('alister_gone 118147 "
+        "not set') end; if has_item(12375) then error('the egg was not taken') end; local line = status(); "
+        "if not string.find(line, 'small green lizard', 1, true) then error('no line for his change: ' .. line) end"),
     {'assert': {'actor_visible': {'actor_index': ALISTER, 'hidden': True}}},
     {'assert': {'sprite_shown': LIZARD}},
+    # FD-04 p1 (2026-11-30): the lizard answers a click (q-f1.lizard)
+    lua(f"status(); click({E['evt:lizard']}); wait(0.8); local line = status(); "
+        "if not string.find(line, 'It was Alister', 1, true) then error('the lizard said: ' .. line) end"),
     lua("close(); wait(1); close()"),
     {'reload': {}},
     lua("wait(4); close()"),
@@ -305,9 +360,17 @@ steps = start() + [lua("wait(2); close()")] + tp(1500, 7000, -1792) + [
     {'assert': {'dialog': {'active': False}}},
     status('Shrine of Minor Evil cracks'),
     lua("close(); wait(0.5); close(); if not qbit(114043) then error('shrine_minor 114043 not set') end"),
-    # The Ultimate: the tell in its question; No leaves it; Yes throws the party out to X7, alive.
+    # FD-04 p2 (2026-11-30): a blow or a spell does not make the choice: the Ultimate shrine stands (trigger_only).
+    {'lua_event': {'source': f"if evt.DamageDestructible({ids['destructibles']['destructible:shrine_ultimate']}, 5000) "
+                             "then error('a blow damaged the Ultimate shrine') end"}},
+    {'advance_runtime': {'seconds': 1.5, 'follow_map_move': True}},
+    {'assert': {'map': 'xeen_fd04.blv'}},
+    lua("if qbit(118148) then error('a blow broke the Ultimate shrine') end"),
+    # The Ultimate: the tell in its question, and what follows said plainly; No leaves it; Yes throws the party out
+    # to X7, alive.
     lua(f"click({E['evt:shrine_ultimate']}); wait(0.5)"),
     {'assert': {'dialog': {'active': True, 'text_contains': 'walls seem to lean'}}},
+    {'assert': {'dialog': {'active': True, 'text_contains': 'thrown out of the dungeon'}}},
     {'answer_input': {'text': 'No'}},
     {'advance_runtime': {'seconds': 1.0}},
     lua("close(); wait(0.5); if qbit(118148) then error('No broke the Ultimate shrine') end"),

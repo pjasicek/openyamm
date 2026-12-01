@@ -190,6 +190,9 @@ def hull_uv(name, kind, p, y, h, s_top):
     return rpx(None, u, v, TRIM_S)
 
 
+GANGWAY_SILL = 1.0     # the port bulwark's top across the gangway (the gangplank is z -3 to 4)
+
+
 def build_hull(b, h, det, gangway):
     L = h['length'] / 2
 
@@ -198,7 +201,9 @@ def build_hull(b, h, det, gangway):
             return s
         y = abs(t * L)
         if y <= 48.5:
-            return 4.0
+            # the gangway's sill: under the gangplank's top (z 4), inside the plank. At 4.0 its rail cap lay in the
+            # plank top's plane and the two flickered where the plank meets the hull (D7 p6, p13, 2026-11-30).
+            return GANGWAY_SILL
         return s
 
     rings = []

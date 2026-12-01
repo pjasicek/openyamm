@@ -130,6 +130,7 @@ def sketch():
     s['frame']['edges'] = [e for e in s['frame']['edges'] if e['neighbour'] not in gone]
     s['heights'] = LD.heights()
     s['heights'].setdefault('nodes', []).append(P.XD25_CUT.nodes())   # D-95: the undercroft stair's cut
+    s['heights']['nodes'].append(P.EYRIE_NODES)   # D-219: the eyrie's throat at its floor
     s['water'] = LD.water()
     s['roads'] = LD.roads()
     s['ground'] = LD.ground()

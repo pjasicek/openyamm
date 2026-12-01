@@ -12,7 +12,8 @@ the hot spring and the back gate (barred), the orcs' den; the Shrine of Fire twi
 miner's cache; the Gap's warning and the obelisk (cloud_7); down the north track over the black bridge to the Dragon
 Cave (sealed); the Volcano Cave and an idol; the cleft (A3's xd17.cleft: the rockfall); the lake track over the
 causeway to the island and the Ever-Hot Lava Rock (rock_found); the tower path up the crag to the Dragon Tower's gate
-(sealed); the firestone path round the shoulder to the hoard and the Fire Reflector (before M36: no bit); the edges to
+(sealed); the firestone path round the shoulder to the hoard and the Fire Reflector (before M36: no bit; after M36's
+start lit, and still lit after the reload, D-214); the edges to
 X1 and X4 and back when the root's edge_spans has X7's rows.
 """
 import json
@@ -377,9 +378,17 @@ event('evt:thing:dragon_hoard', "A dragon's hoard (level 6)", dialog=False, ches
 path([(98.5, 44), (100, 37), (101, 31), (101, 28.2)], 'On to the Fire corner')
 event('evt:thing:fire_reflector', 'D-144: a click, before M36 the hook\'s fail text on the status line',
       check='if qbit(111741) then error("the Reflector set its bit before M36") end')
+# D-214 (2026-11-30): once M36 has started the click lights the Reflector: its bit, its glow (and the lit panels, the
+# hum); the reload below keeps it on (evt:reflector_state)
+GLOW = ids['cogs']['cog:thing:fire_reflector_glow']
+add({'lua_event': {'source': 'SetQBit(QBit(111720))'}})
+event('evt:thing:fire_reflector', "D-214: after M36's start the click lights the Fire Reflector (A3's hook, then the "
+      'lit panels, the glow and the hum)', check='if not qbit(111741) then error("the Reflector did not set its bit") end')
+add({'assert': {'sprite_shown': [GLOW]}})
 # ---------------------------------------------------------------- the reload: the outpost stays burnt
 add({'load_map': {'map': M}})
 add({'advance_runtime': {'seconds': 1.0}})
+add({'assert': {'sprite_shown': [GLOW]}})
 go(33.0, 88.4, 'After a reload the outpost stays burnt (evt:outpost_state)')
 event('evt:thing:outpost_char_1', "A3's else text again (the burn does not repeat)")
 # ---------------------------------------------------------------- the edges

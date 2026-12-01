@@ -790,6 +790,9 @@ def build():
                       [36, 47, 47, 47, 47, 47, 36], [36, 47, 47, 47, 47, 47, 36], [36, 47, 47, 47, 47, 47, 36],
                       [34, 47, 47, 47, 47, 47, 34], [28, 34, 36, 36, 36, 34, 28]],
              'notes': "Darkstone's black rock in the ice: its top at 1,500 (x 53-57, y 58-63), sheer to the ice (800)."},
+            # D-219 (2026-11-30, door_check.py mouths.choked): the two nodes under the Cave of Illusion's north mouth
+            # behind its front at the floor (1,408); the hill there rose 56 over it inside the throat
+            {'at': [96, 43], 'unit': 32, 'rows': [[44, 44]], 'notes': "D-219: XD-10's north mouth's throat"},
         ],
     }
     water = {
@@ -1243,7 +1246,9 @@ def build():
     S(deco('thing:holy_book', '7dec41', (68.6, 92.4), title='A torn pack',
            effects=[{'lua': 'XeenQuests.hook("q-c18.book")'}]))
     S({'id': 'thing:warren', 'kind': 'cave_mouth', 'at': [WARREN_AT[0], WARREN_AT[1] - 1.0], 'size': [1536, 1536],
-       'free': True, 'mouth': {'width': 384, 'height': 320, 'depth': 75}, 'turn': 180,
+       # D-219 (2026-11-30): the mouth 384 high (it was 320: an entered mouth is at least 384 x 384); the crest kept
+       # at 456, its least, so the mound's crown stays where XD-23's chimney arrival lands on it
+       'free': True, 'mouth': {'width': 384, 'height': 384, 'depth': 75}, 'crest': 456, 'turn': 180,
        # F60 X5 p10 (2026-11-25): wild.free_mouths' cwb1 is a dark brown rubble that reads as a plain dirt mound on
        # the snow ("missing texture"); the warren is built of the grey stone of Winterkill's monastery (cnb)
        'textures': {'shell': 'cnb', 'door': '7solid01'}, 'roughness': 0.8, 'seed': 23,
@@ -1304,13 +1309,19 @@ def build():
     S({'id': 'thing:waters_great_magic', 'kind': 'fountain', 'at': [46.5, 100.5], 'title': 'Waters of Great Magic',
        'tiers': [[96, 48]], 'textures': {'wall': 'cnb'},
        'effects': [{'add': {'var': 'SP', 'value': 200}}, {'text': '+200 Spell points'}]})
-    S({'id': 'thing:earth_reflector', 'kind': 'portal', 'at': [40.0, 102.6], 'radius': 256, 'sides': 16, 'turn': 0,
-       'textures': {'membrane': {'texture': 'xngong5'}}, 'title': 'The Earth Reflector',  # a bronze tile (fit)
-       # A3's m37.reflector_earth (before M36 its fail text, then once its experience). D-144 (F69b): a click, the
-       # hook's line on the status line (`status: true`); the source's "Reflector. Activate?" was a free Yes/No whose
-       # No changed nothing. As X1's and X6's Reflectors.
-       'effects': [{'lua': 'XeenQuests.hook("m37.reflector_earth")'}],
-       'notes': 'M37: A3 m37.reflector_earth (requires m36.started, sets m37.earth once).'})
+    # A3's m37.reflector_earth (before M36 its fail text, then once its experience). D-144 (F69b): a click, the
+    # hook's line on the status line (`status: true`); the source's "Reflector. Activate?" was a free Yes/No whose
+    # No changed nothing. D-214 (2026-11-30): the Ancients' column of the shared kit (tools/xeen/kit_pieces.py
+    # reflector) in place of the bronze portal (it read as a Magic Mirror or a plane gate), cold until m37.earth
+    import kit_pieces as KIT
+    _beds_x5 = yaml.safe_load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)),
+                                                '../common/beds/x5.yml')))['sounds']
+    _pieces, reflector_events = KIT.reflector(
+        'earth', (40.0, 102.6), OUT, hook('m37.reflector_earth')[0]['lua'],
+        KIT.reflector_sound_key(OUT, [b['id'] for b in _beds_x5]),
+        notes='M37: A3 m37.reflector_earth (requires m36.started, sets m37.earth once).')
+    for _thing in _pieces:
+        S(_thing)
     # ---------------------------------------------------------------- signposts
     for sid, at, arms in (
             ('sign_lagoon', (98.8, 59.0), [('Lifeforce Lagoon', 'e'), ('The pass', 'w'), ('Golem Rocks', 's'),
@@ -1416,7 +1427,7 @@ def build():
          'effects': [{'hide': t} for t in OUTPOST_GONE]
                     + [{'show': 'thing:outpost_char_%d' % (i + 1)} for i in range(len(OUTPOST_CHAR))],
          'notes': 'Q-C16: the outpost stays burnt (A6 s27).'},
-    ]
+    ] + reflector_events
     # ---------------------------------------------------------------- scatter and ground
     scatter = []
     def sc(sid, deco_, count, poly=None, circle=None, clusters=None, spacing=None, line=None, steep=None):
@@ -1487,7 +1498,9 @@ def build():
                         'count': int(0.8 * K.poly_area(poly) / 100.0), 'polygon': poly, 'clusters': 10, 'steep': True})
     # rocks along the rim's lip, sea stacks below it
     sc('scatter:lip_rocks', '6rock03', 30, line=[[24.6, 20], [24.6, 103.4]])
-    sc('scatter:lip_rocks', '6rock03', 30, line=[[25, 103.4], [108, 103.4]])
+    # D-214 (2026-11-30): the south lip's rocks keep 320 clear round the Earth Reflector's plinth (x 39.4 to 40.6)
+    sc('scatter:lip_rocks', '6rock03', 5, line=[[25, 103.4], [38.6, 103.4]])
+    sc('scatter:lip_rocks', '6rock03', 25, line=[[41.4, 103.4], [108, 103.4]])
     scatter.append({'id': 'scatter:sea_stacks', 'decoration': 'rock26', 'count': 14, 'on': 'water',
                     'polygon': [[4, 20], [21, 20], [21, 110], [4, 110]]})
     scatter.append({'id': 'scatter:sea_stacks', 'decoration': 'rock12', 'count': 10, 'on': 'water',

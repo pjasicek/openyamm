@@ -70,8 +70,9 @@ def read_table(path):
     return rows
 
 
-def standing_sprite_scales():
-    """Descriptor name -> scale of its standing sprite's first frame (the engine's scale_reference ratio)."""
+def standing_sprite_scales(world=None):
+    """Descriptor name -> scale of its standing sprite's first frame (the engine's scale_reference ratio), over the
+    engine's descriptors and a world's own (Xeen's rows are in worlds/xeen/data_tables/monster_descriptors.txt)."""
     frames = {}
     paths = [ROOT / "assets_dev/engine/rendering/sprite_frame_data_common.yml"]  # MM6 monster sprites live here
     paths += sorted((ROOT / "assets_dev/engine/rendering/sprite_frames/monsters").glob("*.yml"))
@@ -79,8 +80,12 @@ def standing_sprite_scales():
         for sprite in (yaml.safe_load(path.read_text()) or {}).get("sprites", []):
             frames[sprite["sprite_name"].lower()] = float(sprite["frames"][0].get("scale", 1.0))
     scales = {}
-    for fields in read_table(ROOT / "assets_dev/engine/data_tables/monster_descriptors.txt"):
-        scales[fields[1]] = frames.get(fields[11].lower(), 1.0)
+    tables = [ROOT / "assets_dev/engine/data_tables/monster_descriptors.txt"]
+    if world and (ROOT / f"assets_dev/worlds/{world}/data_tables/monster_descriptors.txt").exists():
+        tables.append(ROOT / f"assets_dev/worlds/{world}/data_tables/monster_descriptors.txt")
+    for table in tables:
+        for fields in read_table(table):
+            scales[fields[1]] = frames.get(fields[11].lower(), 1.0)
     return scales
 
 
@@ -116,7 +121,7 @@ class ModelFloor:
 def audit(world, match, absolute, relative, actors=None):
     """actors: the bindings to judge in place of the world's actors.yml (a model path may be absolute)."""
     actors = actors or yaml.safe_load((ROOT / f"assets_dev/worlds/{world}/models/actors.yml").read_text())["actors"]
-    sprite_scales = standing_sprite_scales()
+    sprite_scales = standing_sprite_scales(world)
     flying = flying_descriptors(world)
     swimming = flying_descriptors(world, "S")
     models, results = {}, []

@@ -254,8 +254,9 @@ def events_of(text):
     return blocks
 
 
-def arrivals(world, stem, scene):
-    fname = stem + '.blv'
+def arrivals(world, stem, scene, fname=None):
+    # `fname`: the map's file when it is not a BLV (check_arrivals_outdoor.py: `<stem>.odm`, F90)
+    fname = fname or stem + '.blv'
     start = (scene.get('party_start_points') or [{}])[0]
     sp = start.get('position')
     pts = []
@@ -423,11 +424,13 @@ def marker_range(world, rows):
     return rng, 'spawn'
 
 
-def hostiles(world, scene, fname=None, blv_spawns=(), hidden=False):
+def hostiles(world, scene, fname=None, blv_spawns=(), hidden=False, peaceful=False):
     """Placed actors, the BLV's spawn markers (`blv_spawns`: the export's `spawns`) and the scene's spawns. Hidden
-    (staged) actors count only with `hidden` (check_monster_fit.py: a staged monster chases once it appears)."""
+    (staged) actors count only with `hidden` (check_monster_fit.py: a staged monster chases once it appears).
+    `peaceful`: also the monsters that stand friendly at load (by the map's relations or their row's): a blow or a
+    quest turns them, and then they chase like any other (check_monster_fit.py, F87: DD-24's People)."""
     out = []
-    friendly = world.map_friendly(fname) if fname else set()
+    friendly = world.map_friendly(fname) if fname and not peaceful else set()
     for a in scene['initial_state'].get('actors') or []:
         if a.get('npc_id') or (a['attributes'] & INVISIBLE_ACTOR and not hidden) or a.get('hp', 1) <= 0:
             continue
@@ -439,7 +442,7 @@ def hostiles(world, scene, fname=None, blv_spawns=(), hidden=False):
         else:
             rel = world.relation_to_party(mid)
             rng, why = RELATION_RANGE.get(rel, DETECT), 'relation %d' % rel
-        if rng <= 0:
+        if rng <= 0 and not peaceful:
             continue
         p = a['position']
         # `leash`: a placed post's leash radius (D-200): it can reach any point of its circle, so D-87 measures it at
@@ -454,7 +457,7 @@ def hostiles(world, scene, fname=None, blv_spawns=(), hidden=False):
         x, y, z = s['position']
         rows = world.slot_rows(fname, s.get('index') or 0)
         rng, why = marker_range(world, rows)
-        if rng <= 0:
+        if rng <= 0 and not peaceful:
             continue
         out.append({'id': 'marker %d' % k, 'monster': s.get('index'), 'name': 'slot %s' % s.get('index'),
                     'group': s.get('group'), 'at': [x, y, z], 'height': 128, 'range': rng, 'why': why,
@@ -465,7 +468,7 @@ def hostiles(world, scene, fname=None, blv_spawns=(), hidden=False):
         p = s['position']
         rows = world.slot_rows(fname, s.get('index') or 0)
         rng, why = marker_range(world, rows)
-        if rng <= 0:
+        if rng <= 0 and not peaceful:
             continue
         out.append({'id': 'spawn %d' % s['spawn_index'], 'monster': s.get('index'), 'name': 'slot %s' % s.get('index'),
                     'group': s.get('group'), 'at': [p['x'], p['y'], p['z']], 'height': 128, 'range': rng,

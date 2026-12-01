@@ -144,7 +144,9 @@ def plates():
 # F6 feedback fix (2026-11-21): every Xeen chest is the shipped chest (MM8's gt002 for the depths' metal halls),
 # its back to the wall it stands against and its front to the room (`facing` is a chest's long axis: the front faces
 # 90 degrees anticlockwise of it, s -> east, w -> south).
-LOCKER = {'kind': 'gt002'}
+# D-215 (2026-11-30): a chest in a machine room is MM6's Ancient chest, `ch5` (the Control Center's); every room of
+# the depths is one (tools/xeen/check_chest_kinds.py: chest.machine_wood, chest.machine_out).
+LOCKER = {'kind': 'ch5'}
 
 
 def chests():

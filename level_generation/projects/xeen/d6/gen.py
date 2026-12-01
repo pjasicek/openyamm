@@ -256,6 +256,15 @@ TERRACES = [  # (polygon, height, slope, note)
 ]
 
 
+# D-219 and F91 (2026-11-30): the crag's terrace (slope 2) raised row 97, the ledge's last row, half-way (3,136), so
+# the crag's slope ran through the adit's throat and the two boarded mines stood half-way up it, their sills 448 over
+# the ledge (town_fit_check doors.no_ground). Row 97 keeps the ledge's height from x 42 to 50: the ledge runs to the
+# crag's face (896 up to row 98), the adit's throat is level and the mines stand on the ledge. A terrace of the
+# sketch only, laid after the crag (not of TERRACES: the land function and the scatter read those).
+LEDGE_RUN = ([[42, 96.9], [50, 96.9], [50, 97.1], [42, 97.1]], 2688, 0,
+             "The ledge runs to the crag's face: the adit's throat and the boarded mines' sills on the ledge (D-219).")
+
+
 def _d1_row():
     sys.path.insert(0, os.path.join(REPO, 'util'))
     from map_export import parse_odm_file
@@ -620,7 +629,8 @@ def build():
             {'at': [49, 80], 'h': 2300, 'notes': 'the cinder cone'},
             {'at': [46, 100], 'h': 3700, 'notes': "the crag over DD-10C's adit"}, {'at': [43, 100], 'h': 3600},
             {'at': [49, 100], 'h': 3200}],
-        'terraces': [{'polygon': poly, 'height': h, 'slope': s, 'notes': n} for poly, h, s, n in TERRACES],
+        'terraces': [{'polygon': poly, 'height': h, 'slope': s, 'notes': n} for poly, h, s, n in TERRACES + [
+            LEDGE_RUN]],
         'cliffs': [
             {'line': [[128, RIM_N], [RIM_W, RIM_N], [RIM_W, 128]], 'drop': 1600, 'down': 'right',
              'notes': "The world rim, north then west; the lava falls over it at (44, 24) and (24, 51)."},
@@ -1000,12 +1010,35 @@ def build():
 # ---------------------------------------------------------------------------------------------------------------
 # Castle Alamar (Ancient kit), whole and ruin; the pylons; FD-01's stair; the travel pyramid
 # ---------------------------------------------------------------------------------------------------------------
-ALAMAR_TEX = {'wall': 'swll4dk', 'window': 'xaenergy', 'trim': 'gn_mtl03', 'roof': 'gn_mtl03', 'door': 'swdoora',
-              'post_left': 'swll4dk', 'post_right': 'swll4dk', 'gable': 'swll4dk', 'ridge': 'gn_mtl03',
+# D-216 (2026-11-30, D6 p6 "the mirage looks strange"): the whole castle's walls, posts and gables are xahull (D-49's
+# teal Ancient steel, as the ruin's burnt xahullbn; they were swll4dk, a fine panel grid that faded to the sky's grey
+# in the haze and read as see-through boxes); the lit xaenergy panels, the gn_mtl03 trim and swdoora stay.
+# D-227 (2026-12-01): in xahulldk, xahull at 45 % value (common/hull_tone.py): xahull itself still read pale against
+# the sky at the p6 pose (sky minus tower 25 mean luma); the pods' bands and every other map's xahull stay
+ALAMAR_HULL = 'xahulldk'
+ALAMAR_TEX = {'wall': ALAMAR_HULL, 'window': 'xaenergy', 'trim': 'gn_mtl03', 'roof': 'gn_mtl03', 'door': 'swdoora',
+              'post_left': ALAMAR_HULL, 'post_right': ALAMAR_HULL, 'gable': ALAMAR_HULL, 'ridge': 'gn_mtl03',
               'band': 'gn_mtl03'}
 RUIN_TEX = {'wall': 'xahullbn', 'window': 'xahullbn', 'trim': 'xahullbn', 'roof': 'xahullbn',
             'post_left': 'xahullbn', 'post_right': 'xahullbn'}
 _IDS = {'whole': [], 'ruin': []}
+CROWN_BACK = 128
+RUIN_FLOOR = 12         # the ruin's floor plates stand this far over the mesa: 4 over the sills of its walls' gaps
+RUIN_FLOOR_IN = 8       # ... and reach this far in under its walls' inner faces
+
+
+def ruin_floor(tid, centre, size):
+    """F88 (2026-11-30, D6 p8 "The ruin of Castle Alamar": a black floor inside the ruin): the lighting is baked from
+    the load state, the whole castle, whose roofs shade the land under them black; the roofless ruin shown after
+    m33.done let that land show (check_faces.py staged.shade). Each ruined piece keeps its floor: a plate floor inside
+    its walls, hidden and shown with the ruin. `size` is the square inside the walls' inner faces: the plates reach
+    RUIN_FLOOR_IN in under the walls (their sides in the walls' thickness, not in the plane of the inner faces, where
+    the two flickered) and stand 4 over the sills of the walls' gaps (not in their plane)."""
+    _IDS['ruin'].append(tid)
+    size += 2 * RUIN_FLOOR_IN
+    return {'id': tid, 'kind': 'platform', 'at': [centre[0], centre[1]], 'size': [size, size], 'height': RUIN_FLOOR,
+            'textures': {'top': 'gn_mtl03', 'wall': 'xahullbn'}, 'title': 'The ruin of Castle Alamar',
+            'hidden': True}
 
 
 def alamar_ids():
@@ -1013,20 +1046,24 @@ def alamar_ids():
 
 
 def square_tower(tid, at, size, storeys, ruin=False):
-    """A square tower of xahull plating, `storeys` of 256, one lit xaenergy panel in each face's middle bay a storey
+    """A square tower of xahulldk plating, `storeys` of 256, one lit xaenergy panel in each face's middle bay a storey
     (texture fit: once per storey face); flat gn_mtl roof. The ruin: xahullbn stubs of uneven height."""
     n = size // 128
     parts = []
     for k in range(storeys):
         off = 0 if k % 2 else (1 if n > 2 else 0)
         walls = {s: bays(n, n // 2 - off) for s in ('n', 's', 'e', 'w')}
+        # D-216: the top storey is roofed, the crown stands set back on it
         p = {'id': 'storey_%d' % (k + 1), 'at': [64, 64], 'size': [size, size], 'wall_height': 256,
-             'roof': 'none', 'walls': walls}
+             'roof': 'flat' if k == storeys - 1 else 'none', 'walls': walls}
         if k:
             p['bottom'] = 256 * k
         parts.append(p)
-    parts.append({'id': 'crown', 'at': [64, 64], 'size': [size, size], 'bottom': 256 * storeys, 'wall_height': 256,
-                  'roof': 'flat', 'windows': 'none', 'textures': {'wall': 'xahull', 'roof': 'gn_mtl03'}})
+    # D-216: the crown set back CROWN_BACK on every side, so each top steps in instead of ending in a flush box
+    parts.append({'id': 'crown', 'at': [64 + CROWN_BACK, 64 + CROWN_BACK],
+                  'size': [size - 2 * CROWN_BACK, size - 2 * CROWN_BACK], 'bottom': 256 * storeys,
+                  'wall_height': 256, 'roof': 'flat', 'windows': 'none',
+                  'textures': {'wall': ALAMAR_HULL, 'roof': 'gn_mtl03'}})
     st = {'id': tid, 'kind': 'building', 'at': [round(at[0] - (size + 128) / 1024, 3),
                                                 round(at[1] - (size + 128) / 1024, 3)],
           'size': [(size + 128) / 512, (size + 128) / 512], 'kit': 'grey', 'door': 'none', 'floor': MESA_TOP,
@@ -1047,7 +1084,7 @@ def alamar(S):
     x0, y0, x1, y1 = CASTLE_BOX
     gx0, gy0, gx1, gy1 = GATEHOUSE
     # the curtain wall of plating (two stretches each side of the gatehouse on the south)
-    wall_tex = {'wall': 'swll4dk', 'top': 'gn_mtl03'}
+    wall_tex = {'wall': ALAMAR_HULL, 'top': 'gn_mtl03'}      # D-216, D-227
     # F19 (the user 2026-11-22, wall pieces meet flush): the ring's ends run 0.25 into the gatehouse (they stopped
     # at its plot's edge, 64 short of its body: a slit each side)
     lines = {'ring': [[gx0 + 0.25, y1], [x0, y1], [x0, y0], [x1, y0], [x1, y1], [gx1 - 0.25, y1]]}
@@ -1055,16 +1092,21 @@ def alamar(S):
         S({'id': 'thing:alamar_wall_%s' % key, 'kind': 'wall', 'line': line, 'height': 768, 'thickness': 128,
            'textures': dict(wall_tex), 'title': 'Castle Alamar'})
         _IDS['whole'].append('thing:alamar_wall_%s' % key)
-        S({'id': 'thing:alamar_ruin_wall_%s' % key, 'kind': 'wall', 'line': line, 'height': 384, 'thickness': 128,
+        # F88 (2026-11-30, check_faces.py's later states): 112 thick. At 128 its two sides lay in the planes of the
+        # ruined gatehouse's wall joints (every 128) where its ends run into the gatehouse: two pairs of faces in
+        # one plane, 24,064 sq units each, flickering in the ruin
+        S({'id': 'thing:alamar_ruin_wall_%s' % key, 'kind': 'wall', 'line': line, 'height': 384, 'thickness': 112,
            'textures': {'wall': 'xahullbn', 'top': 'xahullbn'}, 'title': 'The ruin of Castle Alamar',
            'hidden': True})
         _IDS['ruin'].append('thing:alamar_ruin_wall_%s' % key)
     for k, (u, v) in (('nw', (x0, y0)), ('ne', (x1, y0)), ('sw', (x0, y1)), ('se', (x1, y1))):
         S(square_tower('thing:alamar_tower_%s' % k, (u, v), 768, 7))
         S(square_tower('thing:alamar_ruin_tower_%s' % k, (u, v), 768, 7, ruin=True))
+        S(ruin_floor('thing:alamar_ruin_floor_%s' % k, (u, v), 768 - 2 * 64))
     # the keep: 1,536 square, nine storeys, a panel a storey face
     S(square_tower('thing:alamar_keep', (51.0, 45.5), 1536, 9))
     S(square_tower('thing:alamar_ruin_keep', (51.0, 45.5), 1536, 9, ruin=True))
+    S(ruin_floor('thing:alamar_ruin_floor_keep', (51.0, 45.5), 1536 - 2 * 64))
     # the gatehouse: a block over the gate, the gate a hinged pair of shipped Control Center leaves (swdoora, the
     # second mirrored), m33.castle_door; sealed until DD-17 exists
     gate_effects = hook('m33.castle_door')
@@ -1077,7 +1119,7 @@ def alamar(S):
                      'windows': 'none', 'door_height': 448,
                      'walls': {'s': [['wall', 448], ['door', 512], ['wall', 448]]}},
                     {'id': 'crown', 'at': [64, 64], 'size': [1408, 1408], 'bottom': 768, 'wall_height': 256,
-                     'roof': 'flat', 'windows': 'none', 'textures': {'wall': 'xahull', 'roof': 'gn_mtl03'}}],
+                     'roof': 'flat', 'windows': 'none', 'textures': {'wall': ALAMAR_HULL, 'roof': 'gn_mtl03'}}],
           'door': {'part': 'gate', 'wall': 's', 'leaves': 2},
           'notes': "DD-17 Castle Alamar (A8): m33.castle_door's question; DD-17's arrival hook refuses a party "
                    "without the Soul Box and moves it back to entrance:dd17_gate."}
@@ -1105,6 +1147,7 @@ def alamar(S):
        'parts': [{'id': 'gate', 'at': [64, 64], 'size': [1408, 1408], 'wall_height': 640, 'roof': 'none',
                   'windows': 'none'}]})
     _IDS['ruin'].append('thing:alamar_ruin_gatehouse')
+    S(ruin_floor('thing:alamar_ruin_floor_gate', ((gx0 + gx1) / 2, (gy0 + gy1) / 2), 1408 - 2 * 96))
     # FD-01's stair in the broken gatehouse's floor (D-49 Q5): ruin state only, m39.depths_door, sealed until FD-01
     stair = {'id': 'thing:fd01_stair', 'kind': 'hatch', 'form': 'pit', 'at': [51.0, 52.0], 'height': 48,
              'size': [512, 512], 'textures': {'wall': 'xahullbn', 'door': 'gn_mtl03'}, 'hidden': True,
@@ -1328,6 +1371,8 @@ def necropolis(S):
 # The wilds: the pass, the archers, the mines, the field, the waste
 # ---------------------------------------------------------------------------------------------------------------
 ARCHER_TENTS = (((32.0, 84.6), 's'), ((36.6, 84.4), 's'), ((32.4, 87.0), 'e'))
+# F88 (2026-11-30, check_faces.py staged.shade): a tent's baked shade stays on the land when the tent is hidden, a
+# soft black square where each tent stood. After the burn that reads as its scorch mark: kept (check_faces.yml)
 ARCHER_TENTS_HIDE = ' '.join('HideThing("thing:archer_tent_%d")' % (i + 1) for i in range(len(ARCHER_TENTS)))
 
 
@@ -1385,8 +1430,13 @@ def wilds(S):
     # the mines: DD-10C's adit (an open timbered mouth, no leaves), two boarded mouths, the prospector
     # `at` is the footprint's middle: the mouth centred in the timber frame (session 14; it stood a cell west of it), its
     # shell in the crag's cooled rock rather than the studio's default dirt.
+    # D-219 (2026-11-30, D6 p7 "make it a bit bigger"): the mouth was choked, not small: the crag's slope ran through
+    # its throat (the node behind its front at 3,136, 448 over the ledge), 280 over the floor at the dark face. The
+    # ledge now runs to the crag's face (LEDGE_RUN in the sketch's terraces) and the timbered adit's opening is
+    # 512 x 448 on the ledge's floor; the frame's posts stand 32 outside the opening, as tall as it, the lintel on them
     adit = {'id': 'thing:dd10c_adit', 'kind': 'cave_mouth', 'at': [ADIT[0], ADIT[1] - 0.5], 'size': [1024, 1024],
-            'turn': 180, 'title': 'A mine adit', 'hint': 'A mine adit', 'textures': {'shell': 'vlcwl1lg'}}
+            'turn': 180, 'floor': 2688, 'mouth': {'width': 512, 'height': 448, 'depth': 256},
+            'title': 'A mine adit', 'hint': 'A mine adit', 'textures': {'shell': 'vlcwl1lg'}}
     if DUNGEON['dd10c']:
         # the source's question (aaze0006:1) as one Yes/No button prompt with the adit's look (D-72 rule 3)
         # s32 (F16): no Yes/No; the entrance window with trans row 5040 (the adit's look) asks
@@ -1394,14 +1444,16 @@ def wilds(S):
     else:
         adit['effects'] = [{'text': 'The timbers have come down twenty steps in. %s' % SEALED}]
     S(adit)
-    S({'id': 'thing:adit_frame', 'kind': 'building', 'at': [ADIT[0] - 0.75, ADIT[1] - 1.6], 'size': [1.5, 0.5],
-       'kit': 'grey', 'door': 'none', 'floor': 2688, 'title': 'A mine adit',
+    # the posts' inner faces 576 apart (the opening's 512 and 32 each side), their backs 8 inside the shell's front
+    # (row 96): they stood 448 apart inside the old opening, and at 576 would stand buried in the rim's rock
+    S({'id': 'thing:adit_frame', 'kind': 'building', 'at': [ADIT[0] - 0.75, ADIT[1] - 1.5 - 156 / 512.0],
+       'size': [1.5, 0.5], 'kit': 'grey', 'door': 'none', 'floor': 2688, 'title': 'A mine adit',
        'textures': {'wall': 't06a10', 'roof': 't06a10', 'trim': 't06a10'},
-       'parts': [{'id': 'post_w', 'at': [96, 96], 'size': [64, 64], 'wall_height': 384, 'roof': 'flat',
+       'parts': [{'id': 'post_w', 'at': [32, 96], 'size': [64, 64], 'wall_height': 448, 'roof': 'flat',
                   'windows': 'none'},
-                 {'id': 'post_e', 'at': [608, 96], 'size': [64, 64], 'wall_height': 384, 'roof': 'flat',
+                 {'id': 'post_e', 'at': [672, 96], 'size': [64, 64], 'wall_height': 448, 'roof': 'flat',
                   'windows': 'none'},
-                 {'id': 'lintel', 'at': [64, 96], 'size': [640, 64], 'bottom': 384, 'wall_height': 64,
+                 {'id': 'lintel', 'at': [32, 96], 'size': [704, 64], 'bottom': 448, 'wall_height': 64,
                   'roof': 'flat', 'windows': 'none'}]})
     MINE_DEPTH = 448
     for i, at in enumerate(((43.5, 97.0), (48.5, 97.0))):  # at the crag's foot (session 14; the crag starts at y 98)
@@ -1434,8 +1486,9 @@ def wilds(S):
                                     'EarthResistanceBonus')] +
                                   [{'text': '+20 Fire, Air, Water and Earth resistance until you rest.'}],
                'The well is dry today.')})
+    # D-215 (2026-11-30): a chest of the Ancients is MM6's Ancient chest (ch5, the Control Center's)
     S({'id': 'thing:ancient_locker', 'kind': 'chest', 'at': [88.0, 44.0], 'title': 'An Ancient locker',
-       'chest': {'level': 5, 'random_items': 3}})
+       'chest_kind': 'ch5', 'chest': {'level': 5, 'random_items': 3}})
     # the Bone Road: the pilgrim's cart, the zone sign, the climbers' camp (dressing), the ridge tower
     S({'id': 'thing:pilgrim_cart', 'kind': 'chest', 'at': [86.0, 69.0], 'title': "A pilgrim's coffin-cart",
        'chest': {'level': 5, 'random_items': 2}})

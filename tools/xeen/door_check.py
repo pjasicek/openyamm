@@ -53,6 +53,15 @@ middle of its faces. Errors:
   256 x 256. TOWN_LEAF_LATER: Cloudside's outliers, warnings until their maps' next rebuild.
 - `doors.unclassed` (D-203): a door picture the sketch names (`textures.door` of a building, doorway or plot; not
   hatches, caves, culverts, tents, stalls, buildings with `door: none`) with no `door` class (an error since 2026-11-27).
+- `mouths.small` (D-219, 2026-11-30, D6 p7): a mouth the party enters (a `cave_mouth`, or a `hatch` of `form: wedge`,
+  with `into`; not a door slab, `mouth.form: door`, which is a door by D-189) whose opening is under MOUTH_LEAST
+  (384) wide or high, or, for a timbered adit (`adit` in its id), under ADIT_MOUTH (512 x 448). Read from the sketch
+  with the studio's defaults (an arch 512 x 384; a wedge its width less 64 by half its height).
+- `mouths.choked` (D-219): on the built map, inside the mouth's throat (from its front to its dark face: `setback` +
+  the rim's depth + `mouth.depth`; across the middle 80 % of the opening) the land, or a top of the mouth's own shell,
+  stands more than CHOKE (32) over the floor at its front, sampled every 32: the ground rises inside the mouth and
+  hides the dark face (D6's adit: 287 at the face, a strip of 80 left). Also the throat of a `shelter` or `blocked`
+  mouth. The floor is the mouth's `floor`, else the land at its front's middle, in the land's steps of 32.
 - `doors.off_steps`: a door with steps before it (a model named `..._steps` or `..._stairs` whose box starts within
   128 of the door's wall and lies before it) whose middle is more than 32 from the steps' middle along the wall.
 
@@ -381,6 +390,110 @@ def black_built(stem, data, sketch, errors, lines, classes):
                 seen.add(base)
 
 
+# D-219's sites on maps not rebuilt in its round (2026-11-30, found by the two rules on the installed maps; D6's adit
+# was fixed with them): a line of --list (`pending`) until the map's next rebuild fixes the mouth, then an error
+# again (drop the entry: an entry whose mouth passes is said too). {map: {thing: what was measured}}
+MOUTHS_LATER = {}   # empty since 2026-11-30: D4's dd23_lair, X2's ogre_lair, X4's xd26_eyrie rebuilt under D-219
+MOUTH_LEAST = 384.0       # D-219: an entered mouth is at least this wide and high (two party heights)
+ADIT_MOUTH = (512.0, 448.0)   # ... a timbered adit this wide and high
+CHOKE = 32.0              # the land or the shell this far over the front's floor inside the throat chokes it
+CHOKE_STEP = 32.0
+
+
+def mouth_shape(thing):
+    """(form, width, height, throat depth) of a cave mouth or a wedge hatch as the studio builds it
+    (core/OutdoorWaysIn.cpp: the arch 512 x 384, depth 256, rim 72; a door slab 192 x 320; a shelter 160 deep; a
+    blocked mouth 0; the throat is `setback` + the rim's depth (at most 72) + the depth)."""
+    mouth = thing.get("mouth") or {}
+    size = thing.get("size") or [1024, 1024]
+    if thing.get("kind") == "hatch":
+        height = float(thing.get("height") or 256.0)
+        return ("wedge", float(mouth.get("width", float(size[0]) - 64.0)), float(mouth.get("height", height * 0.5)),
+                float(mouth.get("depth", 64.0)))
+    door = mouth.get("form") == "door"
+    form = "door" if door else (thing.get("form") or "arch")
+    rim = float(mouth.get("rim", 128.0 if door else 72.0))
+    depth = float(mouth.get("depth", 16.0 if door else 160.0 if form == "shelter" else 0.0 if form == "blocked"
+                            else 256.0))
+    throat = float(mouth.get("setback", 0.0)) + (0.0 if door else min(72.0, rim)) + depth
+    return (form, float(mouth.get("width", 192.0 if door else 512.0)),
+            float(mouth.get("height", 320.0 if door else 384.0)), throat)
+
+
+def mouths(stem, odm, sketch, sketch_path, errors, lines):
+    """D-219: mouths.small and mouths.choked (see the module's docstring)."""
+    things = [t for t in (sketch or {}).get("structures") or [] if isinstance(t, dict)
+              and (t.get("kind") == "cave_mouth" or (t.get("kind") == "hatch" and t.get("form") == "wedge"))]
+    if not things:
+        return
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import numpy as np
+    import wall_check as W
+    mp = W.Map(stem, str(odm), str(sketch_path))
+    later = MOUTHS_LATER.get(stem, {})
+    found, errors_out, errors = set(), errors, []
+    for thing in things:
+        tid = thing.get("id")
+        form, width, height, throat = mouth_shape(thing)
+        if form == "door":
+            lines.append(f"{stem} {tid} mouth: a door slab ({width:.0f} x {height:.0f}): a door (D-189), not judged")
+            continue
+        entered = "into" in thing
+        if entered:
+            least = ADIT_MOUTH if "adit" in str(tid) and thing.get("kind") == "cave_mouth" else (MOUTH_LEAST,
+                                                                                             MOUTH_LEAST)
+            if width < least[0] or height < least[1]:
+                errors.append(f"error mouths.small: {tid} ({thing.get('kind')}) is entered through an opening "
+                              f"{width:.0f} x {height:.0f}: a mouth the party enters is at least {least[0]:.0f} x "
+                              f"{least[1]:.0f}" + (" (a timbered adit, D-219)" if least == ADIT_MOUTH else " (D-219)"))
+        if thing.get("kind") != "cave_mouth" or tid not in mp.models:
+            lines.append(f"{stem} {tid} mouth {form} {width:.0f} x {height:.0f} into={entered}")
+            continue
+        size = thing.get("size") or [1024, 1024]
+        turn = math.radians(float(thing.get("turn") or 0.0))
+        looks = np.array([-math.sin(turn), -math.cos(turn)])          # the way the mouth looks (south unturned)
+        side = np.array([-looks[1], looks[0]])
+        centre = np.array(mp.cell_to_world(thing["at"]), float)
+        front = centre + looks * float(size[1]) * 0.5
+        floor = thing.get("floor")
+        floor = float(floor) if floor is not None else float(mp.terrain.ground(front[0], front[1]))
+        floor = round(floor / 32.0) * 32.0
+        tops = [(pts, n) for m in mp.models[tid] for pts, n, solid in m.faces if n[2] > 0.7 and solid]
+        worst = (0.0, None, "")
+        half = width * 0.4
+        for v in np.arange(0.0, throat + 0.5, CHOKE_STEP):
+            for u in np.arange(-half, half + 0.5, CHOKE_STEP):
+                q = front - looks * v + side * u
+                over = float(mp.terrain.ground(q[0], q[1])) - floor
+                what = "the land"
+                for pts, n in tops:
+                    if W.in_polygon(q, pts[:, :2]):
+                        z = pts[0][2] - (n[0] * (q[0] - pts[0][0]) + n[1] * (q[1] - pts[0][1])) / n[2]
+                        # a top of the shell in the lower half of the opening (a ledge, a ramp's lip); its
+                        # roof and the tunnel's own top over the throat are not ground
+                        if CHOKE < z - floor < height * 0.5 and z - floor > over:
+                            over, what = z - floor, "the shell"
+                if over > worst[0]:
+                    worst = (over, q, what)
+        lines.append(f"{stem} {tid} mouth {form} {width:.0f} x {height:.0f}, throat {throat:.0f}, floor {floor:.0f}: "
+                     f"at most {worst[0]:.0f} over it inside into={entered}")
+        if worst[0] > CHOKE:
+            cell = mp.world_to_cell(*worst[1])
+            errors.append(f"error mouths.choked: {tid} ({form} {width:.0f} x {height:.0f}): {worst[2]} stands "
+                          f"{worst[0]:.0f} over the front's floor ({floor:.0f}) inside its throat at cell "
+                          f"({cell[0]:.2f}, {cell[1]:.2f}): the ground rises inside the mouth and hides the dark face; "
+                          "level the land under the throat at the floor (D-219)")
+    for error in errors:
+        tid = error.split(": ", 1)[1].split(" ", 1)[0]
+        found.add(tid)
+        if tid in later:
+            lines.append("pending (D-219, until the map's next rebuild; MOUTHS_LATER): " + error)
+        else:
+            errors_out.append(error)
+    for tid in sorted(set(later) - found):
+        errors_out.append(f"error mouths.later: {tid} passes now: drop it from MOUTHS_LATER in door_check.py")
+
+
 def wall_gaps(stem, data, sketch, errors, lines):
     """D-205: doors.wall_gap (see the module's docstring)."""
     structures = [s for s in (sketch or {}).get("structures") or [] if isinstance(s, dict)]
@@ -624,6 +737,9 @@ def main():
         wall_gaps(key, data, sketch, errors, table)
         town_leaves(key, groups, lua.read_text() if lua.exists() else "", errors, table)
         unclassed(key, sketch, classes, errors, table)
+        odm = built if built else args.root / "worlds" / "xeen" / "maps" / f"{key}.odm"
+        if sketch is not None and odm.exists():
+            mouths(key, odm, sketch, sketch_path, errors, table)
         kept = [e for e in errors if any(key == m and f"({thing})" in e and f"doors.{rule}:" in e
                                          for (m, thing, rule) in DOOR_KEPT)]
         errors = [e for e in errors if e not in kept]

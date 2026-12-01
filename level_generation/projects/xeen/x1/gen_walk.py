@@ -389,6 +389,15 @@ add({'play_lua': {'source': 'local s = tostring(status())\n'
                             'if not string.find(s, "cold and silent", 1, true) then error("status line: " .. s) end\n'
                             'if qbit(111743) then error("the reflector set its bit before M36") end'}})
 add({'advance_runtime': {'seconds': 0.3}})
+# D-214 (2026-11-30): once M36 has started the click lights the Water Reflector: its bit and its glow (with the lit
+# panels and the hum)
+steps.append({'note': "D-214: after M36's start the Water Reflector's click sets m37.water and shows its glow"})
+add({'lua_event': {'source': 'SetQBit(QBit(111720))'}})
+add({'play_lua': {'source': 'click(%d); wait(0.5)' % ev['evt:thing:water_reflector']}})
+add({'advance_runtime': {'seconds': 0.3, 'present_dialogs': True}})
+add({'play_lua': {'source': 'close(); wait(0.3)\n'
+                            'if not qbit(111743) then error("the reflector did not set its bit") end'}})
+add({'assert': {'sprite_shown': [ev['cog:thing:water_reflector_glow']]}})
 if installed('xeen_x2.odm'):
   add({'walk_to': {'x': W(18, 46)[0], 'y': W(18, 46)[1], 'z': ground(*W(18, 46)), 'z_tolerance': 600, 'radius': 128,
                  'timeout_seconds': 60, 'expect': 'dialog'}})

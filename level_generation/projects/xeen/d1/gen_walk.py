@@ -392,9 +392,11 @@ if DD01_LIVE:
                  'xeen_dd01.blv', (4096, -4864, -512), 18, (8192, 8192, 832))
 if DD02_LIVE:
     add({'grant_item': {'item_id': ITEM['ellinger_key']}})
-    jump(69.3, 45.9, "Before Ellinger's Tower's door with Nadia's key", yaw=0.0, z=1152)
+    # F90 (2026-11-30): the lane between the jail and the tower, (70, 46); (69.3, 45.9) and DD-02's old return
+    # (2560, 9216) lay inside the jail since F49 moved it. The return point is D1's named entrance:dd02_tower
+    jump(70.0, 45.9, "Before Ellinger's Tower's door with Nadia's key", yaw=0.0, z=1152)
     into_and_out('evt:door:thing:ellinger_tower', "Ellinger's Tower (m17.tower_door): into DD-02 and out again",
-                 'xeen_dd02.blv', (-1216, 640, 0), 17, (2560, 9216, 1152))
+                 'xeen_dd02.blv', (-1216, 640, 0), 17, (3072, 9216, 1152))
 if os.path.exists(os.path.join(WORLD, 'maps/xeen_dd10a.blv')):
     jump(45, 24, "Before the gemsmiths' adit in the mine hill", yaw=math.pi / 2, z=1600)
     into_and_out('evt:thing:dd10a_adit', "The gemsmiths' adit: into the Gemstone Mines' west pocket (DD-10A) and out",

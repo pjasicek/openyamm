@@ -195,3 +195,6 @@ textures:
   hhm?e*: {storey_stack: module}
   hhp?b*: {storey_stack: module}
   hhp?e*: {storey_stack: module}
+  # D-214 (2026-11-30, xeen-fb8-outdoor2): the Reflectors' cold panels are their cores darkened
+  # (level_generation/projects/xeen/common/reflector_panels.py), one whole panel per column face like the cores
+  xcd*: {class: feature}

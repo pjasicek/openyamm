@@ -6,6 +6,12 @@ kept:
 # D1, found before D-170 and outside it (agent xeen-fb4-outdoor5, 2026-11-25): listed so D-170's rebuild can gate on
 # the rest; each ends at A6's next D1 round, which fixes the piece.
 - {map: xeen_d1, rule: faces.back_to_back, model: thing:kalindra_1_ghost, reason: "D-30's out-of-phase stage pieces of Castle Kalindra are all shown at load and share wall planes (stages 1/3/4); A6 to give each stage's shared walls to one piece"}
+# F88 (agent xeen-fb8-outdoor-odm, 2026-11-30): the later states (faces an event shows) and staged.shade (land under a
+# roof at load that an event opens to the sky keeps the roof's baked black shade). D-238 (W1, 2026-12-01): the 13
+# staged.shade lines (D2, D5, D6, X3, X5, X7) ended with RQ-4 (bake_outdoor.py, event_hidden_land_shadows: false) and
+# those six maps' re-bakes; none is kept.
+- {map: xeen_d1, rule: faces.back_to_back, model: thing:kalindra_1, reason: "after evt:kalindra_1 the restored stage 1 stands in the wall planes of the ghost stages 3 and 4 still out of phase: the same shared planes as kalindra_1_ghost's line above; A6 to give each stage's shared walls to one piece"}
+- {map: xeen_x3, rule: faces.coplanar, model: thing:newcastle_wall_1, reason: "after evt:newcastle_walls two shown wall pieces (newcastle_wall_1, newcastle_wall_4) share 1,824 sq units of one plane at [7270, 15668, 2400]: a flicker at their joint; A5 at X3's next rebuild (end one piece short of the other)"}
 - {map: xeen_d1, rule: faces.back_to_back, model: thing:kalindra_gate, reason: "the shimmer face (xkshimmer) in the gate's own stone plane; A6, with the stage pieces"}
 - {map: xeen_d1, rule: faces.back_to_back, model: thing:wall_ne, reason: "the jetty bastion (768 thick) along the west wall's line shares its faces; A6 to end wall_ne at the bastion"}
 - {map: xeen_d1, rule: shell.open_edge, model: thing:mill_burnt, reason: "the burnt mill ruin's walls end as single sheets (20 open edges); A6 to close its shell (ruin: thick walls)"}
@@ -38,12 +44,7 @@ kept:
 - {map: xeen_xd17, rule: faces.back_to_back, at: [608,3872,256], textures: [7tws1f, 7hhr1d], areas: [2048], reason: "door leaf (7hhr1d) bottom on the terrace: same"}
 - {map: xeen_xd17, rule: faces.back_to_back, at: [608,3872,256], textures: [7tws1f, xdpyrdor], areas: [2560], reason: "pyramid door leaf (xdpyrdor) bottom on the terrace: same"}
 - {map: xeen_xd17, rule: faces.back_to_back, at: [-5056,704,384], textures: [7tws1f, hhm3d], areas: [2048], reason: "door leaf (hhm3d) bottom on the terrace: same"}
-- {map: xeen_xd19, rule: faces.back_to_back, at: [-640,-3763,1766], textures: [gnecwal1, gnecwal1], areas: [6144], reason: "storey slab (1888-1920) end on the hall wall: slab interior (0 escapes) vs behind the wall"}
-- {map: xeen_xd19, rule: faces.back_to_back, at: [3360,-3840,448], textures: [gnecwal1, gnecwal1], areas: [20480], reason: "storey slab (608-640) end on the wall: same"}
-- {map: xeen_xd19, rule: faces.back_to_back, at: [4320,-3800,1109], textures: [gnecwal1, gnecwal1], areas: [6144], reason: "storey slab (1248-1280) end on the wall: same"}
 - {map: xeen_dd07, rule: faces.back_to_back, at: [-2752,704,1232], textures: [gston1wl, gston1wl], areas: [20480], reason: "storey slab (1248-1280) end on the tower wall: slab interior vs behind the wall"}
-- {map: xeen_fd04, rule: faces.back_to_back, at: [-224,8224,-1952], textures: [gnecwal3, gnecwal3], areas: [245760], reason: "bone_stair platform:bone_head faces on the room's south and west walls: head fills the room end; head sealed (0 escapes) vs behind the wall"}
-- {map: xeen_fd04, rule: faces.back_to_back, at: [-224,3808,-1184], textures: [gnecwal3, gnecwal3], areas: [245760], reason: "descent platform:descent_head faces on the room's south and west walls: same"}
 - {map: xeen_fd04, rule: faces.back_to_back, at: [0,12160,-2528], textures: [swfloor2b, swfloor2b], areas: [147456], reason: "machine platform bottom on platform:machine_base top: solid on solid (0 escapes)"}
 # F83 follow-up (sub-agent -b): solid joints the rays see as open because blocks without a bottom face let a ray down to the
 # floor; both faces lie inside the two blocks (output/xeen_fb/p7_fb7_dungeon/b/; each map's NOTES.md).
@@ -62,7 +63,3 @@ kept:
 - {map: xeen_dd14, rule: faces.back_to_back, at: [-1920,-597,-640], textures: [7tfb1, bemv], areas: [64,64], reason: "the shaft ladder's rail feet (bemv) on the shaft floor"}
 - {map: xeen_dd14, rule: faces.back_to_back, at: [-1280,-192,678], textures: [wall, wall], areas: [4096], reason: "the end of the 32-thick floor between storeys (z 1248-1280) on a wall face: the probe is inside the slab"}
 - {map: xeen_dd14, rule: faces.back_to_back, at: [1408,-2158,1262], textures: [wall, twb2], areas: [12288], reason: "the end of the 32-thick floor between storeys (z 1248-1280) on a wall face: the probe is inside the slab"}
-- {map: xeen_dd15, rule: faces.back_to_back, at: [-384,1936,2352], textures: [xngold5, egyflora], areas: [6144], reason: "platform:throne and its back (base 48) on platform:dais: inside the two blocks"}
-- {map: xeen_dd15, rule: faces.back_to_back, at: [-384,1728,2352], textures: [egyflora, xngold5], areas: [24576], reason: "platform:throne and its back (base 48) on platform:dais: inside the two blocks"}
-- {map: xeen_dd04, rule: faces.back_to_back, at: [0,5716,32], textures: [t09b10a, t09b10a], areas: [4608], reason: "platform:throne and throne_back (base 32) on the dais floor: inside the two blocks"}
-- {map: xeen_dd04, rule: faces.back_to_back, at: [0,5560,32], textures: [t09b10a, t09b10a], areas: [24576], reason: "platform:throne and throne_back (base 32) on the dais floor: inside the two blocks"}

@@ -792,6 +792,7 @@ def objects():
                              'hidden': True,
                              'notes': (f"{row['short']} ({row['level']}): the test's hidden group {GUARD_GROUP} in the "
                                        "eye, shown by evt:test (D-58 C3).")})
+    PC.leash_flyers(monsters)     # D-217: the air elementals fly; each keeps within 1,536 of its post
     chests = [
         {'id': 'chest:test', 'room': 'room:air', 'at': ipt(PLACE['poi:test_chest']['at']), 'floor_height': AERIE_FL,
          'kind': 'ch3', 'facing': 's', 'treasure_level': 6, 'random_items': 3, 'gold': 2500,

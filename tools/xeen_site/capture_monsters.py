@@ -98,7 +98,8 @@ def monster_sizes() -> dict[int, tuple[float, float]]:
         if scene is None:
             import yaml
             scene = yaml.load(text, Loader=yaml.CSafeLoader)
-        for actor in scene["initial_state"]["actors"]:
+        # overlay scenes (kind: outdoor_scene_overlay, e.g. xeen_x1_dimensional_travel) hold no initial state
+        for actor in scene.get("initial_state", {}).get("actors", []):
             monster = actor.get("monster_info_id")
             if monster and monster not in placed:
                 placed.add(monster)

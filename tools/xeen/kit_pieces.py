@@ -259,3 +259,178 @@ def bilinear(nodes, x, y):
     fx, fy = x - ix, y - iy
     return (nodes(ix, iy) * (1 - fx) * (1 - fy) + nodes(ix + 1, iy) * fx * (1 - fy)
             + nodes(ix, iy + 1) * (1 - fx) * fy + nodes(ix + 1, iy + 1) * fx * fy)
+
+
+# -------------------------------------------------------------------------------------------------- reflector
+
+# D-214 (2026-11-30, X1 p32 / X7 p9): the four Reflectors of M37 are one machine of the Ancients: a square column
+# 192 x 192 and 384 high on a 320 x 320 plinth 64 high under a 224 x 224 cap 32 thick, in the rim's hull metal
+# (xahull), each side of the column one whole element panel at 1.5 (the frame on all four edges). Cold (before
+# m37.<el>) the panels are their dark copies xcd<el> (common/reflector_panels.py), with no light and no hum; on, the
+# panels are the lit cores xcore<el>, the element's glow (decoration rows 4071-4074, a light only) shows and the hum
+# (the bed entry `sound:reflector_hum`, `humming`, beds/<map>.yml) plays. A load event puts the on state back on every
+# load; the click runs A3's hook and then, when the bit is set, the same three effects. The three pieces are Blender
+# models written here as .gltf beside the map's project (the studio's `from: {glb}`, H-44): the studio's own boxes lay
+# a picture one texel to a unit, and building bays only once per 256 row, so no other form shows one whole panel on
+# a 192 x 384 side. `tools/xeen/check_reflectors.py` checks the four maps.
+REFLECTOR_QBITS = {'air': 111740, 'fire': 111741, 'earth': 111742, 'water': 111743}
+REFLECTOR_GLOW = {'fire': 'xeen_reflector_fire', 'air': 'xeen_reflector_air', 'earth': 'xeen_reflector_earth',
+                  'water': 'xeen_reflector_water'}
+REFLECTOR_PLINTH = (320, 64)       # side, height over the land (and 64 more down into it)
+REFLECTOR_COLUMN = (192, 384)      # side, height over the plinth's top
+REFLECTOR_CAP = (224, 32)
+REFLECTOR_GLOW_UP = 192            # the light over the plinth's top
+REFLECTOR_CLEAR = 320              # no prop, scatter or other thing this near the plinth
+REFLECTOR_HUM = {'id': 'sound:reflector_hum', 'sound': 'humming', 'radius': 1536, 'inner_radius': 384,
+                 'volume': 0.4, 'on': False}
+REFLECTOR_FILES = {'plinth': 'reflector_plinth.gltf', 'column': 'reflector_column.gltf', 'cap': 'reflector_cap.gltf'}
+HULL = 'xahull'
+
+
+def _box_gltf(side, high, side_material, top_material, bottom, side_uv, top=True):
+    """A square box in the map's axes (x east, y north, z up), from z 0 to `high`, as glTF triangles wound
+    counter-clockwise from outside: four sides, a top (unless `top` is false: the column's, under the cap's underside,
+    would lie back to back with it) and, with `bottom`, an underside. `side_uv(width, height)` gives
+    a side's UV corners (left-bottom, right-bottom, right-top, left-top seen from outside); top and bottom are laid one
+    texel to a unit of the 256 hull tile."""
+    import base64
+    import struct
+    h = side / 2.0
+    corners = [(-h, -h), (h, -h), (h, h), (-h, h)]       # counter-clockwise from above
+    prims = {}
+
+    def quad(material, pts, uvs):
+        prims.setdefault(material, []).append((pts, uvs))
+
+    for i in range(4):
+        (ax, ay), (bx, by) = corners[i], corners[(i + 1) % 4]
+        quad(side_material, [(ax, ay, 0.0), (bx, by, 0.0), (bx, by, high), (ax, ay, high)], side_uv(side, high))
+    tile = 256.0
+    top_uv = [((x + h) / tile, (h - y) / tile) for x, y in corners]
+    if top:
+        quad(top_material, [(x, y, high) for x, y in corners], top_uv)
+    if bottom:
+        quad(top_material, [(x, y, 0.0) for x, y in reversed(corners)], list(reversed(top_uv)))
+    blob = b''
+    views, accessors, primitives, materials = [], [], [], []
+    for material, quads in prims.items():
+        pos, uv, idx = [], [], []
+        for pts, uvs in quads:
+            base = len(pos)
+            pos += pts
+            uv += uvs
+            idx += [base, base + 1, base + 2, base, base + 2, base + 3]
+        chunks = [(struct.pack('<%df' % (3 * len(pos)), *[c for p in pos for c in p]), 34962, 'VEC3', 5126, len(pos)),
+                  (struct.pack('<%df' % (2 * len(uv)), *[c for p in uv for c in p]), 34962, 'VEC2', 5126, len(uv)),
+                  (struct.pack('<%dH' % len(idx), *idx), 34963, 'SCALAR', 5123, len(idx))]
+        refs = []
+        for data, target, kind, ctype, count in chunks:
+            while len(blob) % 4:
+                blob += b'\0'
+            views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(data), 'target': target})
+            acc = {'bufferView': len(views) - 1, 'componentType': ctype, 'count': count, 'type': kind}
+            if kind == 'VEC3':
+                acc['min'] = [min(p[k] for p in pos) for k in range(3)]
+                acc['max'] = [max(p[k] for p in pos) for k in range(3)]
+            accessors.append(acc)
+            refs.append(len(accessors) - 1)
+            blob += data
+        materials.append({'name': material})
+        primitives.append({'attributes': {'POSITION': refs[0], 'TEXCOORD_0': refs[1]}, 'indices': refs[2],
+                           'material': len(materials) - 1})
+    doc = {'asset': {'version': '2.0', 'generator': 'tools/xeen/kit_pieces.py reflector (D-214)'},
+           'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': 'reflector'}],
+           'meshes': [{'name': 'reflector', 'primitives': primitives}], 'materials': materials,
+           'buffers': [{'byteLength': len(blob),
+                        'uri': 'data:application/octet-stream;base64,' + base64.b64encode(blob).decode()}],
+           'bufferViews': views, 'accessors': accessors}
+    import json
+    return json.dumps(doc, indent=1, sort_keys=True) + '\n'
+
+
+def reflector_files(folder):
+    """Writes the Reflector's three models beside a map's project (`folder`, its L4), only where they differ. Each is
+    the piece's own shape with material `hull` (the hull metal) or `panel` (the element panel), which the structure's
+    `textures` map to world textures."""
+    import os
+
+    def whole_panel(width, height):
+        return [(0.0, 1.0), (1.0, 1.0), (1.0, 0.0), (0.0, 0.0)]
+
+    def hull(width, height):
+        return [(0.0, height / 256.0), (width / 256.0, height / 256.0), (width / 256.0, 0.0), (0.0, 0.0)]
+
+    texts = {'plinth': _box_gltf(REFLECTOR_PLINTH[0], REFLECTOR_PLINTH[1] * 2, 'hull', 'hull', False, hull),
+             'column': _box_gltf(REFLECTOR_COLUMN[0], REFLECTOR_COLUMN[1], 'panel', 'hull', False, whole_panel,
+                                 top=False),
+             'cap': _box_gltf(REFLECTOR_CAP[0], REFLECTOR_CAP[1], 'hull', 'hull', True, hull)}
+    for piece, text in texts.items():
+        path = os.path.join(folder, REFLECTOR_FILES[piece])
+        if not os.path.exists(path) or open(path).read() != text:
+            with open(path, 'w') as f:
+                f.write(text)
+    return dict(REFLECTOR_FILES)
+
+
+def reflector_sound_key(folder, sound_ids):
+    """The scene's number of `sound:reflector_hum` (its map variable AmbientSound<n>): the project's ids.lock.yml keeps
+    the numbers of a built map; before its first build with the hum the lock gives a new sound the next number; a map
+    built before any lock counts its sounds in the order of their ids."""
+    import os
+    import yaml
+    lock_path = os.path.join(folder, 'ids.lock.yml')
+    lock = (yaml.safe_load(open(lock_path)) or {}) if os.path.exists(lock_path) else {}
+    sounds = lock.get('sounds') or {}
+    if REFLECTOR_HUM['id'] in sounds:
+        return sounds[REFLECTOR_HUM['id']]
+    if sounds:
+        return max(sounds.values()) + 1
+    return 1 + sorted(set(sound_ids) | {REFLECTOR_HUM['id']}).index(REFLECTOR_HUM['id'])
+
+
+def reflector(element, at, folder, hook_call, sound_key, title=None, notes=''):
+    """The Reflector of `element` (fire, air, earth, water) at `at` (cells, the column's middle): returns
+    (structures, events). `hook_call` is the Lua call of A3's hook (XeenQuests.hook("m37.reflector_<el>")), run on
+    every click; `sound_key` the scene's number of the hum (reflector_sound_key). The column is
+    `thing:<el>_reflector` (its click is the hook's event: `evt:thing:<el>_reflector`), plinth and cap carry the same
+    event, the light is `thing:<el>_reflector_glow`, the state event `evt:reflector_state`."""
+    files = reflector_files(folder)
+    base = 'thing:%s_reflector' % element
+    glow = base + '_glow'
+    title = title or '%s Reflector' % element.capitalize()
+    bit = REFLECTOR_QBITS[element]
+    on = [{'set_texture': {'of': base, 'from': 'xcd' + element, 'to': 'xcore' + element}},
+          {'show': glow},
+          {'lua': 'evt.SetMapVar("AmbientSound%d", 1)' % sound_key}]
+    spot = [round(at[0], 4), round(at[1], 4)]
+
+    def model(path):
+        return {'glb': path, 'up': 'z'}
+
+    structures = [
+        {'id': base + '_plinth', 'kind': 'model', 'from': model(files['plinth']), 'at': list(spot),
+         'raise': -REFLECTOR_PLINTH[1], 'textures': {'hull': HULL}, 'same_event_as': base,
+         'notes': 'D-214: the plinth, %d square, %d over the land (and %d into it).'
+                  % (REFLECTOR_PLINTH[0], REFLECTOR_PLINTH[1], REFLECTOR_PLINTH[1])},
+        {'id': base, 'kind': 'model', 'from': model(files['column']), 'at': list(spot), 'raise': REFLECTOR_PLINTH[1],
+         'textures': {'panel': 'xcd' + element}, 'title': title,
+         'condition': {'lua': '%s or IsQBitSet(QBit(%d))' % (hook_call, bit)},
+         'effects': on,
+         'notes': ('D-214: the column, one whole %s panel on each side (cold xcd%s, on xcore%s). A click runs A3\'s '
+                   'hook (its line on the status line: before M36 its fail text, then once its experience, then '
+                   'its else text); with m37.%s (%d) set the panels light, the glow shows and the hum plays. %s'
+                   % (element, element, element, element, bit, notes)).strip()},
+        {'id': base + '_cap', 'kind': 'model', 'from': model(files['cap']), 'at': list(spot),
+         'raise': REFLECTOR_PLINTH[1] + REFLECTOR_COLUMN[1], 'textures': {'hull': HULL}, 'same_event_as': base,
+         'notes': 'D-214: the cap, %d square and %d thick.' % REFLECTOR_CAP},
+        {'id': glow, 'kind': 'decoration', 'decoration': REFLECTOR_GLOW[element], 'at': list(spot),
+         'raise': REFLECTOR_PLINTH[1] + REFLECTOR_GLOW_UP, 'hidden': True,
+         'notes': "D-214: the element's light (decoration row %s: no picture, a light only), shown when the Reflector "
+                  "is on." % REFLECTOR_GLOW[element]},
+    ]
+    events = [{'id': 'evt:reflector_state', 'trigger': 'load', 'condition': {'lua': 'IsQBitSet(QBit(%d))' % bit},
+               'effects': on,
+               'else_effects': [{'lua': 'evt.SetMapVar("AmbientSound%d", 2)' % sound_key}],
+               'notes': "D-214: the %s Reflector's state on every load: on (m37.%s) its lit panels, its glow and its "
+                        "hum; cold, the hum off." % (title, element)}]
+    return structures, events

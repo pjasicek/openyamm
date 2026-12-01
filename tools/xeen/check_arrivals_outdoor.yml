@@ -1,0 +1,56 @@
+# Dungeon returns that land off their outdoor map's named arrival (D-239, 2026-12-01; tools/xeen/check_arrivals_outdoor.py
+# arrival.off_name). Each line is one return point spelled twice: the dungeon's own numbers (its generator, or its L4
+# where it has none) and the outdoor map's `entrance:<dungeon>_...` in its studio file. `offset` is the landing minus
+# the named arrival, [dx, dy, dz], as measured on 2026-12-01; the gate fails when a move lands off its name with no
+# line here, or when its offset differs from the line's by more than 16 in any axis (one of the two points moved
+# without the other: D1's jail, F90), or when a line matches nothing any more (delete it).
+#
+# Each of these dungeons switches at its next rebuild, for any reason, to reading its landing by name plus this offset
+# (level_generation/projects/xeen/common/outdoor_arrival.py, as DD-02 does), and its line goes. XD-01, XD-03 and XD-04
+# have no generator (their L4 is the source): their exit's `arrival` stays in the L4 until a lane rewrites it.
+# No dungeon is rebuilt only for this.
+arrivals:
+- {map: xeen_d1, dungeon: xeen_dd01, name: 'entrance:dd01_hatch', offset: [-512, 0, 0],
+   reason: 'lands a cell west of the hatch, beside it (dd01/gen.py HATCH_ARRIVAL)'}
+- {map: xeen_d3, dungeon: xeen_dd18, name: 'entrance:dd18_shaft', offset: [0, -512, -48],
+   reason: 'lands a cell south of the street shaft, before its lid (dd18/gen.py SHAFT_ARRIVAL)'}
+- {map: xeen_x1, dungeon: xeen_xd01, name: 'entrance:xd01_warehouse', offset: [-394, -154, 0],
+   reason: 'lands outside the warehouse door; the name stands in its doorway (XD-01 L4 project.yml)'}
+- {map: xeen_x1, dungeon: xeen_xd01, name: 'entrance:xd01_culvert', offset: [0, -220, 14],
+   reason: 'lands before the culvert, south of it (XD-01 L4 project.yml)'}
+- {map: xeen_x1, dungeon: xeen_xd03, name: 'entrance:xd03_shaft', offset: [0, -355, 28],
+   reason: 'lands before the mine shaft, south of it (XD-03 L4 project.yml)'}
+- {map: xeen_x1, dungeon: xeen_xd04, name: 'entrance:xd04_tower', offset: [0, -283, 18],
+   reason: 'lands before the tower door, south of it (XD-04 L4 project.yml)'}
+- {map: xeen_x2, dungeon: xeen_xd06, name: 'entrance:xd06_yak', offset: [0, -432, 189],
+   reason: 'lands before the temple door, south of it, on its steps (xd06/gen.py)'}
+- {map: xeen_x2, dungeon: xeen_xd12, name: 'entrance:xd12_tower', offset: [-271, -58, 0],
+   reason: 'lands before the tower door, west of it (xd12/plan.py)'}
+- {map: xeen_x2, dungeon: xeen_xd21, name: 'entrance:xd21_den', offset: [-256, 588, 0],
+   reason: 'lands on the south quay 400 north of the den door, facing north; the name is in the quay wall (x2/DOORS.md)'}
+- {map: xeen_x2, dungeon: xeen_xd27, name: 'entrance:xd27_lair', offset: [0, -253, 32],
+   reason: 'lands before the lair mouth, south of it (xd27/gen_objects.py)'}
+- {map: xeen_x3, dungeon: xeen_xd08, name: 'entrance:xd08_tomb', offset: [0, -102, 26],
+   reason: 'lands before the tomb door, facing north (xd08/gen.py, x3/DOORS.md)'}
+- {map: xeen_x3, dungeon: xeen_xd11, name: 'entrance:xd11_tower', offset: [-256, 374, 0],
+   reason: 'lands on the islet in front of the tower door, facing north (xd11/gen.py, x3/DOORS.md)'}
+- {map: xeen_x3, dungeon: xeen_xd13, name: 'entrance:xd13_keep', offset: [-256, -144, 0],
+   reason: 'lands before the keep door, south-west of it (xd13/gen.py X3_ARRIVAL)'}
+- {map: xeen_x3, dungeon: xeen_xd24, name: 'entrance:xd24_crypt', offset: [-256, -1280, -16],
+   reason: 'F45: 0.75 cell south of the coffin, facing south; the name is against the rhyme board (xd24/gen.py)'}
+- {map: xeen_x4, dungeon: xeen_xd07, name: 'entrance:xd07_gate', offset: [0, -256, -80],
+   reason: 'lands on the castle rise in front of the gate; the name is in the gate block (xd07/gen.py)'}
+- {map: xeen_x4, dungeon: xeen_xd25, name: 'entrance:xd25_stair', offset: [256, -744, 224],
+   reason: 'lands at the stair head; the name is inside the revetment (xd25/gen.py X4_ARRIVAL)'}
+- {map: xeen_x4, dungeon: xeen_xd26, name: 'entrance:xd26_sky_crack', offset: [256, -256, 48],
+   reason: 'lands on the peak beside the sky crack (xd26/gen.py)'}
+- {map: xeen_x5, dungeon: xeen_xd09, name: 'entrance:xd09_door', offset: [256, -385, 0],
+   reason: 'lands before the golem door, facing north (xd09/gen.py)'}
+- {map: xeen_x5, dungeon: xeen_xd10, name: 'entrance:xd10_north', offset: [256, 259, 0],
+   reason: 'lands outside the north mouth, facing south (xd10/gen.py)'}
+- {map: xeen_x5, dungeon: xeen_xd10, name: 'entrance:xd10_south', offset: [259, -256, 128],
+   reason: 'lands outside the south mouth, facing west (xd10/gen.py)'}
+- {map: xeen_x6, dungeon: xeen_xd14, name: 'entrance:xd14_gate', offset: [0, -256, 0],
+   reason: 'lands on the terrace in front of the gatehouse, facing south (xd14/gen.py)'}
+- {map: xeen_x6, dungeon: xeen_xd15, name: 'entrance:xd15_door', offset: [0, -512, 0],
+   reason: 'lands between the paws a cell south of the door; the name is in the Sphinx wall (xd15/gen.py X6_ARRIVAL)'}
