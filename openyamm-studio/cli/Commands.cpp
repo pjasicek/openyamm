@@ -172,7 +172,8 @@ int runExport(const std::vector<std::string> &rawArguments)
         std::cerr << "usage: oymap export <map.odm|map.blv> [--world <world> --assets <root> [--mount <folder>]] "
                      "[--summary] [--pretty] [--out <file>]\n"
                      "       oymap export <project> --assets <root> [--summary] [--pretty] [--out <file>]\n"
-                     "  with --world and --assets the export also holds `doors` (the moving parts, from the scene);\n"
+                     "  with --world and --assets the export also holds `doors` (the moving parts, from the scene;\n"
+                     "  a map file's from the scene file beside it when there is one, as a staged map's);\n"
                      "  a map that is no file on disk is read by its name from the asset root and, with --mount,\n"
                      "  from a build's mount folder in front of it; a project is built privately and read\n";
         return 2;
@@ -258,9 +259,31 @@ int runExport(const std::vector<std::string> &rawArguments)
     if (withWorld && !assetRoot.empty())
     {
         LoadedMap map;
+        // A map file on disk is read with its own scene beside it (a staged map in a build's mount folder): its
+        // doors are of its own faces, never of the asset root's copy of the map.
+        MapOwnFiles own;
+        bool loaded = false;
 
-        if ((!sessionOpen && !session.open(assetRoot, world, errorMessage))
-            || !loadMap(session, path.filename().string(), map, errorMessage))
+        if (!sessionOpen)
+        {
+            own.bytes = bytes;
+            own.scenePath = (path.parent_path() / (path.stem().string() + ".scene.yml")).string();
+            std::string sceneText;
+
+            if (readTextFile(own.scenePath, sceneText))
+            {
+                own.sceneText = sceneText;
+            }
+
+            loaded = session.open(assetRoot, world, errorMessage)
+                && loadMap(session, path.filename().string(), own, map, errorMessage);
+        }
+        else
+        {
+            loaded = loadMap(session, path.filename().string(), map, errorMessage);
+        }
+
+        if (!loaded)
         {
             std::cerr << "oymap export: " << errorMessage << "\n";
             return 1;

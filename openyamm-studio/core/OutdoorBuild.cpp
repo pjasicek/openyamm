@@ -32,6 +32,7 @@
 #include <charconv>
 #include <cmath>
 #include <cstdlib>
+#include <numbers>
 #include <sstream>
 
 namespace OpenYAMM::Studio
@@ -724,6 +725,134 @@ void stepAsideFromSolids(const LoweredOutdoorMap &lowered, const std::vector<Gam
     }
 }
 
+// The first drawn model face a ray from `origin` meets within `reach`: its distance, its model, and whether the ray
+// meets it from its back (from inside the shell it bounds). Portal and invisible faces are passed through.
+struct ShellHit
+{
+    double distance = 0.0;
+    bool back = false;
+    std::string model;
+};
+
+std::optional<ShellHit> firstModelFace(const std::vector<Game::OutdoorBModel> &models,
+    const std::array<double, 3> &origin, const std::array<double, 3> &direction, double reach)
+{
+    const uint32_t skipped = Game::faceAttributeBit(Game::FaceAttribute::IsPortal)
+        | Game::faceAttributeBit(Game::FaceAttribute::Invisible);
+    std::optional<ShellHit> best;
+
+    for (const Game::OutdoorBModel &model : models)
+    {
+        for (const Game::OutdoorBModelFace &face : model.faces)
+        {
+            if ((face.attributes & skipped) != 0 || face.vertexIndices.size() < 3)
+            {
+                continue;
+            }
+
+            std::vector<std::array<double, 3>> points;
+
+            for (const uint16_t index : face.vertexIndices)
+            {
+                if (index < model.vertices.size())
+                {
+                    points.push_back({double(model.vertices[index].x), double(model.vertices[index].y),
+                        double(model.vertices[index].z)});
+                }
+            }
+
+            const std::array<double, 3> normal = {
+                face.planeNormalX / 65536.0, face.planeNormalY / 65536.0, face.planeNormalZ / 65536.0};
+            const double facing = normal[0] * direction[0] + normal[1] * direction[1] + normal[2] * direction[2];
+
+            if (points.size() < 3 || std::abs(facing) < 1.0e-6)
+            {
+                continue;
+            }
+
+            const double distance = (normal[0] * (points[0][0] - origin[0]) + normal[1] * (points[0][1] - origin[1])
+                + normal[2] * (points[0][2] - origin[2])) / facing;
+
+            if (distance <= 0.5 || distance >= reach || (best && distance >= best->distance))
+            {
+                continue;
+            }
+
+            // The hit point in the face, seen along the axis the face looks along most.
+            const std::array<double, 3> hit = {origin[0] + direction[0] * distance,
+                origin[1] + direction[1] * distance, origin[2] + direction[2] * distance};
+            const size_t axis = std::abs(normal[0]) >= std::abs(normal[1]) && std::abs(normal[0]) >= std::abs(normal[2])
+                ? 0 : std::abs(normal[1]) >= std::abs(normal[2]) ? 1 : 2;
+            const size_t u = axis == 0 ? 1 : 0;
+            const size_t v = axis == 2 ? 1 : 2;
+            bool inside = false;
+
+            for (size_t index = 0, previous = points.size() - 1; index < points.size(); previous = index++)
+            {
+                const std::array<double, 3> &a = points[index];
+                const std::array<double, 3> &b = points[previous];
+
+                if ((a[v] > hit[v]) != (b[v] > hit[v])
+                    && hit[u] < (b[u] - a[u]) * (hit[v] - a[v]) / (b[v] - a[v]) + a[u])
+                {
+                    inside = !inside;
+                }
+            }
+
+            if (inside)
+            {
+                best = ShellHit{distance, facing > 0.0, model.name};
+            }
+        }
+    }
+
+    return best;
+}
+
+// A named arrival inside a model's closed shell (RQ-6; F90, D1 p8: the party came out of Ellinger's Tower inside the
+// jail), as tools/xeen/check_arrivals_outdoor.py's `arrival.inside` measures it: of 16 level rays from the party's
+// chest (96 over the point) at least 12 first meet a face from its back within 4096, or at least 6 do with a face
+// over the point within 1024 (a roof with walls round it). Said, as the party would arrive in the building.
+void warnArrivalInShell(const std::string &name, const int (&at)[3], double ground,
+    const std::vector<Game::OutdoorBModel> &models, std::vector<std::string> *pWarnings)
+{
+    constexpr int Rays = 16;
+
+    if (pWarnings == nullptr || models.empty())
+    {
+        return;
+    }
+
+    const std::array<double, 3> chest = {double(at[0]), double(at[1]), std::max(double(at[2]), ground) + 96.0};
+    int backs = 0;
+    std::optional<ShellHit> nearest;
+
+    for (int ray = 0; ray < Rays; ++ray)
+    {
+        const double angle = 2.0 * std::numbers::pi * ray / Rays;
+        const std::optional<ShellHit> hit =
+            firstModelFace(models, chest, {std::cos(angle), std::sin(angle), 0.0}, 4096.0);
+
+        if (hit && hit->back)
+        {
+            ++backs;
+            nearest = !nearest || hit->distance < nearest->distance ? hit : nearest;
+        }
+    }
+
+    const std::optional<ShellHit> roof = firstModelFace(models, chest, {0.0, 0.0, 1.0}, 1024.0);
+
+    if (backs >= 12 || (roof && backs >= 6))
+    {
+        pWarnings->push_back("sketch.yml: " + name + " at [" + std::to_string(at[0]) + ", " + std::to_string(at[1])
+            + ", " + std::to_string(at[2]) + "] stands inside " + (nearest ? nearest->model : std::string("a model"))
+            + ": " + std::to_string(backs) + " of " + std::to_string(Rays) + " level rays from the party's chest meet "
+            "a wall from its back" + (roof ? ", a roof " + std::to_string(static_cast<int>(std::lround(
+                roof->distance + 96.0))) + " over it" : std::string()) + ". The party would arrive in the building's "
+            "shell: move the point out before its door or wall");
+    }
+}
+
 // An arrival placed on a structure's top far over the land (a point sketched in the middle of a cave mouth's mound,
 // not in front of it): said, as the party then stands up there.
 void warnHighArrival(
@@ -828,6 +957,7 @@ std::vector<MapArrival> namedArrivals(
         start.at[1] = static_cast<int>(std::lround(lowered.start->y));
         start.at[2] = static_cast<int>(std::lround(lowered.start->z));
         start.facing = lowered.start->facing;
+        warnArrivalInShell("start", start.at, lowered.start->z, models, pWarnings);
         named.push_back(start);
     }
 
@@ -861,6 +991,7 @@ std::vector<MapArrival> namedArrivals(
             const StandingPlace place = standingPlaceOnModels(models, arrival.at[0], arrival.at[1], ground);
             arrival.at[2] = static_cast<int>(std::lround(place.height));
             warnHighArrival(id, ground, place, pWarnings);
+            warnArrivalInShell(id, arrival.at, ground, models, pWarnings);
             arrival.facing = facingUnitsOf(textOf(node, "facing", textOf(entrance, "facing", "")));
             named.push_back(arrival);
             break;

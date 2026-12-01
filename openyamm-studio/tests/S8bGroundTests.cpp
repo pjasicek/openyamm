@@ -7,6 +7,7 @@
 #include "core/IndoorBuild.h"
 #include "core/RgbaPng.h"
 
+#include "game/FaceEnums.h"
 #include "game/render/TerrainMaterialConfig.h"
 
 #include <yaml-cpp/yaml.h>
@@ -417,6 +418,47 @@ TEST_CASE("S8b: covered ground faces are drawn as faces; slope off; what the gam
     refused("materials: [{name: odd, library: marble}]\nlayers: [{material: odd, textures: [grasstex]}]",
         "library.yml does not have");
     refused("layers: [{material: grass, textures: [grasstex]}]\nslope: {material: nowhere}", "slope material");
+}
+
+TEST_CASE("Xeen round 10: no meadow under a liquid's top or a solid's top just over the ground")
+{
+    // RQ-6 (XD-17 p3 "there is weed in the well"): over the grass floor (x -2048..0) a well's water 64 over it
+    // (x -1800..-1200), a slab's stone top 32 over it (x -1000..-400), each from y -400 to 400, and an arch's
+    // lintel 600 over it (x -700..-500, y 600..1000, the ground under it open). Under the water and the slab the ground takes the dirt, which grows
+    // no meadow; under the lintel it keeps its grass.
+    Game::IndoorMapData map = twoFloorMap(false);
+    const auto addTop = [&map](int x0, int x1, int y0, int y1, int z, const std::string &texture,
+        uint32_t attributes)
+    {
+        Game::IndoorFace face;
+
+        for (const std::array<int, 3> &corner : std::vector<std::array<int, 3>>{{x0, y0, z}, {x1, y0, z},
+                 {x1, y1, z}, {x0, y1, z}})
+        {
+            face.vertexIndices.push_back(uint16_t(map.vertices.size()));
+            map.vertices.push_back({corner[0], corner[1], corner[2]});
+        }
+
+        face.textureName = texture;
+        face.attributes = attributes;
+        map.faces.push_back(face);
+    };
+    addTop(-1800, -1200, -400, 400, 64, "wellwater", Game::faceAttributeBit(Game::FaceAttribute::Fluid));
+    addTop(-1000, -400, -400, 400, 32, "slabstone", 0);
+    addTop(-700, -500, 600, 1000, 600, "lintel", 0);
+    YAML::Node ground = YAML::Load(
+        "layers:\n"
+        "  - {material: grass, textures: [grasstex]}\n"
+        "  - {material: dirt, textures: [dirttex]}\n");
+    GroundTerrain terrain;
+    std::string errorMessage;
+    REQUIRE_MESSAGE(buildGroundTerrain(ground, map, testAssets(), "t", GroundOptions{}, terrain, errorMessage),
+        errorMessage);
+    CHECK(texelAt(terrain, -1500, 0)[0] < 16);
+    CHECK(texelAt(terrain, -1500, 0)[1] > 239);
+    CHECK(texelAt(terrain, -700, 0)[0] < 16);
+    CHECK(texelAt(terrain, -600, 800)[0] > 239);
+    CHECK(texelAt(terrain, -1500, 1000)[0] > 239);
 }
 
 TEST_CASE("S8b: an indoor project with ground builds its weights and material file and installs them")

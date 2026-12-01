@@ -1209,6 +1209,13 @@ constexpr double ByAHouse = 512.0;
 constexpr double DoorLineReach = 2048.0;
 // A road is drawn along the line through its cells' middles: a prop's body keeps this far from that line.
 constexpr double RoadMiddle = 64.0;
+// Indoors, any blocking floor decoration in a doorway's span (tools/xeen/check_doorway_clear.py): an opening this wide
+// and high is a way for the party, a prop within a step of its foot stands at it, and a sector with one opening and
+// less floor than this is a niche (about 316 square: a hearth's or a forge's alcove holding its fire).
+constexpr double DoorwayWay = 96.0;
+constexpr double DoorwayHigh = 160.0;
+constexpr double DoorwayStep = 56.0;
+constexpr double NicheArea = 100000.0;
 }
 
 // A decoration row as the dressing rules read it: radius, whether it blocks, whether its hint or name makes it a
@@ -1258,7 +1265,8 @@ DressingKinds readDressingKinds(const std::string &decorationTableText)
     // MM6's bigbarel and bag01, MM7's barrels and casks; firewood and log piles (MM7's woodpiles, hint "wood") too.
     static const std::regex containerWords(
         "barrel|barel|cask|keg|sack|\\bbag|crate|\\bbox|bucket|firewood|woodpile|log pile");
-    static const std::regex setPieceWords("\\btree|statue|pillar|column|altar|hearth|fire(?!wood)|brazier"
+    // A standing torch (flamb00, "flambeaux") is a set piece as a brazier is: it flanks a walk by design.
+    static const std::regex setPieceWords("\\btree|statue|pillar|column|altar|hearth|fire(?!wood)|brazier|flambeaux"
         "|cauldron|\\bvat|fountain|pedestal|shrine|obelisk|\\bstall|\\brock|boulder");
 
     for (std::string line; std::getline(table, line);)
@@ -2707,6 +2715,122 @@ std::vector<AuditFinding> auditDressing(const LoadedMap &map, const std::string 
 
         return list;
     };
+
+    // Every other blocking floor decoration (a brazier, a statue, a standing torch: F91, XD-19's brazier in the
+    // middle of a door) in a door's or a doorway's span, as tools/xeen/check_doorway_clear.py holds it: in front of
+    // an opening a party can walk through (96 wide, 160 high), on its floor, nearer than 192 to a door (320 to an
+    // open doorway), and leaving under 128 on both sides: to the opening's jambs, or along its wall to the room's
+    // walls (a rock in a tunnel as wide as its mouth). A niche's fire (its sector's only opening, its floor under
+    // 100,000 square) stands where it belongs; plants are no dressing.
+    {
+        static const std::regex plantWords("tree|plant|bush|flower|fern|shrub|grass|reed|vine|lily|weed|cactus");
+        std::map<int, double> floorAreas;
+
+        for (const Game::IndoorFace &face : indoor.faces)
+        {
+            if (face.isPortal || face.vertexIndices.size() < 3)
+            {
+                continue;
+            }
+
+            std::array<double, 3> normal = {0.0, 0.0, 0.0};
+            double twiceArea = 0.0;
+
+            for (size_t index = 0; index < face.vertexIndices.size(); ++index)
+            {
+                const Game::IndoorVertex &a = indoor.vertices[face.vertexIndices[index]];
+                const Game::IndoorVertex &b =
+                    indoor.vertices[face.vertexIndices[(index + 1) % face.vertexIndices.size()]];
+                normal[0] += double(a.y - b.y) * double(a.z + b.z);
+                normal[1] += double(a.z - b.z) * double(a.x + b.x);
+                normal[2] += double(a.x - b.x) * double(a.y + b.y);
+                twiceArea += double(a.x) * double(b.y) - double(b.x) * double(a.y);
+            }
+
+            const double length = std::sqrt(normal[0] * normal[0] + normal[1] * normal[1] + normal[2] * normal[2]);
+
+            if (length > 0.0 && normal[2] > 0.5 * length)
+            {
+                floorAreas[face.roomNumber] += std::abs(twiceArea) * 0.5;
+            }
+        }
+
+        const auto walkable = [](const Opening &opening)
+        {
+            return opening.width() >= Dressing::DoorwayWay && opening.high - opening.low >= Dressing::DoorwayHigh;
+        };
+
+        for (const DressingProp &prop : props)
+        {
+            const std::map<int, std::vector<Opening>>::const_iterator room = openings.find(prop.room);
+
+            if (prop.propClass == PropClass::Container || prop.room < 0 || room == openings.end() || !prop.onFloor
+                || std::regex_search(trimmedLower(prop.pKind->name + " " + prop.pKind->hint), plantWords))
+            {
+                continue;
+            }
+
+            const size_t ways = size_t(std::count_if(room->second.begin(), room->second.end(), walkable));
+            const std::map<int, double>::const_iterator area = floorAreas.find(prop.room);
+
+            if (ways <= 1 && (area == floorAreas.end() || area->second < Dressing::NicheArea))
+            {
+                continue;
+            }
+
+            for (const Opening &opening : room->second)
+            {
+                const double width = opening.width();
+
+                if (!walkable(opening) || std::abs(prop.z - opening.low) > Dressing::DoorwayStep || width <= 0.0)
+                {
+                    continue;
+                }
+
+                const std::array<double, 2> along = {
+                    (opening.to[0] - opening.from[0]) / width, (opening.to[1] - opening.from[1]) / width};
+                const double dx = prop.at[0] - opening.from[0];
+                const double dy = prop.at[1] - opening.from[1];
+                const double sideways = dx * along[0] + dy * along[1];
+                const double depth = std::abs(dx * along[1] - dy * along[0]);
+                const bool door = std::any_of(opening.faces.begin(), opening.faces.end(),
+                    [&doorFaces](size_t face) { return doorFaces.contains(face); })
+                    || std::any_of(leaves.begin(), leaves.end(), [&opening](const UprightFace &leaf)
+                    {
+                        return distanceToSegment(leaf.middle(), opening.from, opening.to) <= Dressing::SideMargin;
+                    });
+                const double reach = door ? Dressing::DoorClearance : Dressing::DoorwayFrontClearance;
+
+                if (depth >= reach || sideways < 0.0 || sideways > width)
+                {
+                    continue;
+                }
+
+                const double radius = prop.pKind->radius;
+                const std::array<double, 2> jambs = {
+                    std::hypot(prop.at[0] - opening.from[0], prop.at[1] - opening.from[1]) - radius,
+                    std::hypot(prop.at[0] - opening.to[0], prop.at[1] - opening.to[1]) - radius};
+                const std::array<double, 2> sides = {freeRoomBeside(prop, {-along[0], -along[1]}, walls, {}),
+                    freeRoomBeside(prop, along, walls, {})};
+                const bool byJambs = std::max(jambs[0], jambs[1]) < Dressing::FreeGap;
+
+                if (byJambs || std::max(sides[0], sides[1]) < Dressing::FreeGap)
+                {
+                    const std::array<double, 2> &free = byJambs ? jambs : sides;
+                    findings.push_back({door ? "dressing.door" : "dressing.doorway", "error", describeProp(prop)
+                            + " stands " + roundedUnits(depth) + " in front of the "
+                            + (door ? "door" : "doorway") + " of faces " + faceList(opening) + " (sector "
+                            + std::to_string(prop.room) + ", " + roundedUnits(width) + " wide) and leaves "
+                            + roundedUnits(std::max(0.0, free[0])) + " and " + roundedUnits(std::max(0.0, free[1]))
+                            + " free beside it" + (byJambs ? "" : " to the room's walls") + ": nothing that blocks "
+                            "stands in a doorway's span leaving under " + roundedUnits(Dressing::FreeGap)
+                            + " on both sides",
+                        "Move it out of the doorway's span, beside the opening or along the wall."});
+                    break;
+                }
+            }
+        }
+    }
 
     // The walking lines between two openings of a prop's sector.
     for (const DressingProp &prop : props)

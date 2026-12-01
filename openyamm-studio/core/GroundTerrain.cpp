@@ -5,6 +5,7 @@
 #include "core/Json.h"
 #include "core/RgbaPng.h"
 
+#include "game/FaceEnums.h"
 #include "game/render/TerrainMaterialConfig.h"
 
 #include <algorithm>
@@ -412,6 +413,72 @@ std::vector<uint32_t> coveredFaces(
 }
 }
 
+namespace
+{
+// Every texel centre a polygon covers seen from above (texel space: column from the frame's west edge, row from its
+// north edge), with the polygon's height there: `visit(texel, z)`.
+template <typename Visit>
+void rasteriseFace(const std::vector<std::array<double, 3>> &points, int size, Visit &&visit)
+{
+    const double units = Frame / double(size);
+
+    for (size_t index = 1; index + 1 < points.size(); ++index)
+    {
+        const std::array<const std::array<double, 3> *, 3> triangle = {&points[0], &points[index], &points[index + 1]};
+        std::array<double, 3> column = {};
+        std::array<double, 3> row = {};
+
+        for (size_t corner = 0; corner < 3; ++corner)
+        {
+            column[corner] = ((*triangle[corner])[0] + Frame / 2.0) / units - 0.5;
+            row[corner] = (Frame / 2.0 - (*triangle[corner])[1]) / units - 0.5;
+        }
+
+        int x0 = int(std::floor(std::min({column[0], column[1], column[2]})));
+        int x1 = int(std::ceil(std::max({column[0], column[1], column[2]})));
+        int y0 = int(std::floor(std::min({row[0], row[1], row[2]})));
+        int y1 = int(std::ceil(std::max({row[0], row[1], row[2]})));
+        x0 = std::max(x0, 0);
+        y0 = std::max(y0, 0);
+        x1 = std::min(x1, size - 1);
+        y1 = std::min(y1, size - 1);
+
+        if (x1 < x0 || y1 < y0)
+        {
+            continue;
+        }
+
+        const double ax = column[0], bx = column[1], cx = column[2];
+        const double ay = row[0], by = row[1], cy = row[2];
+        const double denominator = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
+
+        // Seen edge-on from above (a wall of cliff).
+        if (std::fabs(denominator) < 1e-9)
+        {
+            continue;
+        }
+
+        for (int y = y0; y <= y1; ++y)
+        {
+            for (int x = x0; x <= x1; ++x)
+            {
+                const double wa = ((by - cy) * (double(x) - cx) + (cx - bx) * (double(y) - cy)) / denominator;
+                const double wb = ((cy - ay) * (double(x) - cx) + (ax - cx) * (double(y) - cy)) / denominator;
+                const double wc = 1.0 - wa - wb;
+
+                if (wa < -1e-6 || wb < -1e-6 || wc < -1e-6)
+                {
+                    continue;
+                }
+
+                visit(size_t(y) * size_t(size) + size_t(x),
+                    wa * (*triangle[0])[2] + wb * (*triangle[1])[2] + wc * (*triangle[2])[2]);
+            }
+        }
+    }
+}
+}
+
 namespace GroundSteps
 {
 void rasteriseTopmost(
@@ -420,76 +487,19 @@ void rasteriseTopmost(
     std::vector<int16_t> &layerMap,
     std::vector<double> &heights)
 {
-    const double units = Frame / double(size);
     layerMap.assign(size_t(size) * size_t(size), -1);
     heights.assign(size_t(size) * size_t(size), -std::numeric_limits<double>::infinity());
 
     for (const auto &face : faces)
     {
-        const std::vector<std::array<double, 3>> &points = face.first;
-
-        for (size_t index = 1; index + 1 < points.size(); ++index)
+        rasteriseFace(face.first, size, [&](size_t texel, double z)
         {
-            const std::array<const std::array<double, 3> *, 3> triangle = {&points[0], &points[index],
-                &points[index + 1]};
-            std::array<double, 3> column = {};
-            std::array<double, 3> row = {};
-
-            // Texel space: column from the frame's west edge, row from its north edge.
-            for (size_t corner = 0; corner < 3; ++corner)
+            if (z > heights[texel])
             {
-                column[corner] = ((*triangle[corner])[0] + Frame / 2.0) / units - 0.5;
-                row[corner] = (Frame / 2.0 - (*triangle[corner])[1]) / units - 0.5;
+                heights[texel] = z;
+                layerMap[texel] = int16_t(face.second);
             }
-
-            int x0 = int(std::floor(std::min({column[0], column[1], column[2]})));
-            int x1 = int(std::ceil(std::max({column[0], column[1], column[2]})));
-            int y0 = int(std::floor(std::min({row[0], row[1], row[2]})));
-            int y1 = int(std::ceil(std::max({row[0], row[1], row[2]})));
-            x0 = std::max(x0, 0);
-            y0 = std::max(y0, 0);
-            x1 = std::min(x1, size - 1);
-            y1 = std::min(y1, size - 1);
-
-            if (x1 < x0 || y1 < y0)
-            {
-                continue;
-            }
-
-            const double ax = column[0], bx = column[1], cx = column[2];
-            const double ay = row[0], by = row[1], cy = row[2];
-            const double denominator = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
-
-            // Seen edge-on from above (a wall of cliff).
-            if (std::fabs(denominator) < 1e-9)
-            {
-                continue;
-            }
-
-            for (int y = y0; y <= y1; ++y)
-            {
-                for (int x = x0; x <= x1; ++x)
-                {
-                    const double wa = ((by - cy) * (double(x) - cx) + (cx - bx) * (double(y) - cy)) / denominator;
-                    const double wb = ((cy - ay) * (double(x) - cx) + (ax - cx) * (double(y) - cy)) / denominator;
-                    const double wc = 1.0 - wa - wb;
-
-                    if (wa < -1e-6 || wb < -1e-6 || wc < -1e-6)
-                    {
-                        continue;
-                    }
-
-                    const double z = wa * (*triangle[0])[2] + wb * (*triangle[1])[2] + wc * (*triangle[2])[2];
-                    const size_t texel = size_t(y) * size_t(size) + size_t(x);
-
-                    if (z > heights[texel])
-                    {
-                        heights[texel] = z;
-                        layerMap[texel] = int16_t(face.second);
-                    }
-                }
-            }
-        }
+        });
     }
 }
 
@@ -902,7 +912,106 @@ bool buildGroundTerrain(
         return false;
     }
 
+    // No meadow under a liquid's top or a solid's top over the ground (RQ-6, XD-17 p3 "there is weed in the well":
+    // the grass grew on the well's grass floor and out of its water): the ground there takes the nearest layer that
+    // grows none. A solid counts within CoverReach over the ground (a slab, a floor, a block's top: the grass would
+    // stand in it or through it), a liquid at any depth; the ground under an arch or a bridge high over it keeps its
+    // grass.
+    constexpr double CoverReach = 256.0;
+    std::vector<bool> meadowLayer;
+
+    for (const Layer &layer : layers)
+    {
+        meadowLayer.push_back(findMaterial(layer.material)->meadow > 0.0);
+    }
+
+    std::vector<bool> covered;
+    const bool anyMeadow = std::find(meadowLayer.begin(), meadowLayer.end(), true) != meadowLayer.end();
+
+    if (anyMeadow && std::find(meadowLayer.begin(), meadowLayer.end(), false) != meadowLayer.end())
+    {
+        covered.assign(layerMap.size(), false);
+        const uint32_t skipped = Game::faceAttributeBit(Game::FaceAttribute::IsPortal)
+            | Game::faceAttributeBit(Game::FaceAttribute::Invisible);
+        const uint32_t liquid = Game::faceAttributeBit(Game::FaceAttribute::Fluid)
+            | Game::faceAttributeBit(Game::FaceAttribute::Lava);
+
+        for (const Game::IndoorFace &face : map.faces)
+        {
+            if (face.isPortal || (face.attributes & skipped) != 0 || face.vertexIndices.size() < 3
+                || layerOfTexture.contains(lowerCopy(face.textureName)))
+            {
+                continue;
+            }
+
+            std::vector<std::array<double, 3>> points;
+            std::array<double, 3> normal = {0.0, 0.0, 0.0};
+
+            for (const uint16_t vertex : face.vertexIndices)
+            {
+                const Game::IndoorVertex &point = map.vertices[vertex];
+                points.push_back({double(point.x), double(point.y), double(point.z)});
+            }
+
+            for (size_t index = 0; index < points.size(); ++index)
+            {
+                const std::array<double, 3> &a = points[index];
+                const std::array<double, 3> &b = points[(index + 1) % points.size()];
+                normal[0] += (a[1] - b[1]) * (a[2] + b[2]);
+                normal[1] += (a[2] - b[2]) * (a[0] + b[0]);
+                normal[2] += (a[0] - b[0]) * (a[1] + b[1]);
+            }
+
+            if (face.planeNormal)
+            {
+                normal = {double((*face.planeNormal)[0]), double((*face.planeNormal)[1]),
+                    double((*face.planeNormal)[2])};
+            }
+
+            // A top: it looks up (a ceiling over the ground is no cover).
+            if (normal[2] <= 0.0)
+            {
+                continue;
+            }
+
+            const bool fluid = (face.attributes & liquid) != 0;
+            rasteriseFace(points, size, [&](size_t texel, double z)
+            {
+                const double over = z - heights[texel];
+
+                if (layerMap[texel] >= 0 && over > 1.0 && (fluid || over <= CoverReach))
+                {
+                    covered[texel] = true;
+                }
+            });
+        }
+    }
+
     GroundSteps::fillNearest(layerMap, size);
+
+    if (!covered.empty() && std::find(covered.begin(), covered.end(), true) != covered.end())
+    {
+        std::vector<int16_t> bare = layerMap;
+
+        for (int16_t &layer : bare)
+        {
+            layer = meadowLayer[size_t(layer)] ? int16_t(-1) : layer;
+        }
+
+        if (std::any_of(bare.begin(), bare.end(), [](int16_t layer) { return layer >= 0; }))
+        {
+            GroundSteps::fillNearest(bare, size);
+
+            for (size_t texel = 0; texel < layerMap.size(); ++texel)
+            {
+                if (covered[texel] && meadowLayer[size_t(layerMap[texel])])
+                {
+                    layerMap[texel] = bare[texel];
+                }
+            }
+        }
+    }
+
     const double softness = numberOf(ground, "edge_softness", numberOf(world, "edge_softness", 0.0));
     const size_t texels = size_t(size) * size_t(size);
     std::vector<std::vector<float>> fields(layers.size(), std::vector<float>(texels, 0.0f));

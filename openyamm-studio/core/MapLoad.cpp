@@ -87,7 +87,14 @@ std::string loadScriptSupport(const AssetSession &session)
     return Game::prependLuaSupport(support, worldCommon, "");
 }
 
-bool loadMap(const AssetSession &session, const std::string &fileName, LoadedMap &map, std::string &errorMessage)
+namespace
+{
+bool loadMapFrom(
+    const AssetSession &session,
+    const std::string &fileName,
+    const MapOwnFiles *pOwn,
+    LoadedMap &map,
+    std::string &errorMessage)
 {
     map = {};
     map.world = session.world();
@@ -96,7 +103,8 @@ bool loadMap(const AssetSession &session, const std::string &fileName, LoadedMap
     map.kind = mapKindFromPath(map.fileName);
     const Engine::AssetFileSystem &files = session.files();
     // "Data/games" is the engine's name for the mounted worlds' map folders, the active world's first.
-    const std::optional<std::vector<uint8_t>> bytes = files.readBinaryFile("Data/games/" + map.fileName);
+    const std::optional<std::vector<uint8_t>> bytes = pOwn != nullptr ? std::optional<std::vector<uint8_t>>(pOwn->bytes)
+        : files.readBinaryFile("Data/games/" + map.fileName);
 
     if (!bytes)
     {
@@ -121,8 +129,9 @@ bool loadMap(const AssetSession &session, const std::string &fileName, LoadedMap
 
     // The scene and its overlays, in the game's order.
     const std::string sceneFileName = map.stem + ".scene.yml";
-    map.scenePath = "Data/games/" + sceneFileName;
-    const std::optional<std::string> sceneText = files.readTextFile(map.scenePath);
+    const bool ownScene = pOwn != nullptr && pOwn->sceneText.has_value();
+    map.scenePath = ownScene ? pOwn->scenePath : "Data/games/" + sceneFileName;
+    const std::optional<std::string> sceneText = ownScene ? pOwn->sceneText : files.readTextFile(map.scenePath);
 
     if (!sceneText)
     {
@@ -245,5 +254,21 @@ bool loadMap(const AssetSession &session, const std::string &fileName, LoadedMap
     }
 
     return true;
+}
+}
+
+bool loadMap(const AssetSession &session, const std::string &fileName, LoadedMap &map, std::string &errorMessage)
+{
+    return loadMapFrom(session, fileName, nullptr, map, errorMessage);
+}
+
+bool loadMap(
+    const AssetSession &session,
+    const std::string &fileName,
+    const MapOwnFiles &own,
+    LoadedMap &map,
+    std::string &errorMessage)
+{
+    return loadMapFrom(session, fileName, &own, map, errorMessage);
 }
 }

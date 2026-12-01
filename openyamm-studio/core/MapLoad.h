@@ -68,4 +68,21 @@ std::string loadScriptSupport(const AssetSession &session);
 
 // Loads `<file>` (an .odm or .blv name) of the session's world under Standard rules.
 bool loadMap(const AssetSession &session, const std::string &fileName, LoadedMap &map, std::string &errorMessage);
+
+// A map file read from disk rather than through the session (`oymap export <file>` of a staged map): its bytes, and
+// the scene file beside it when there is one, stand in for the session's copies, so its doors are of its own faces.
+struct MapOwnFiles
+{
+    std::vector<uint8_t> bytes;
+    std::optional<std::string> sceneText;
+    std::string scenePath;
+};
+
+// Loads `<file>` as loadMap does, with the map's own bytes and (when given) its own scene in front of the session's.
+bool loadMap(
+    const AssetSession &session,
+    const std::string &fileName,
+    const MapOwnFiles &own,
+    LoadedMap &map,
+    std::string &errorMessage);
 }

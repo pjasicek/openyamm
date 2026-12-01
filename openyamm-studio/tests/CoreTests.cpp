@@ -5817,6 +5817,52 @@ TEST_CASE("a block's top slopes as a plane or by a height at each corner; a ches
         .find("a block's `rise` is more than 0") != std::string::npos);
 }
 
+TEST_CASE("Xeen round 10: a gable top of six corners by `top_heights` folds along its ridge")
+{
+    // RQ-6 (XD-17 p1/p2 "the roofs look strange"): a block 256 by 512 whose top rises from its long sides (64) to a
+    // ridge (128) along its middle, the ridge's ends among its six corners. It was folded from its first corner: a
+    // valley between two peaked ends.
+    const BuiltRooms built = buildRooms(
+        "rooms:\n"
+        "  - id: room:a\n"
+        "    outline: [[0, 0], [1024, 0], [1024, 1024], [0, 1024]]\n"
+        "    floor: 0\n"
+        "    ceiling: 512\n"
+        "    platforms:\n"
+        "      - {outline: [[200, 200], [328, 200], [456, 200], [456, 712], [328, 712], [200, 712]], rise: 64, "
+        "top_heights: [64, 128, 64, 64, 128, 64]}\n");
+    INFO(issueText(built));
+    REQUIRE(built.built);
+    REQUIRE(built.hasVertex(328, 200, 128));
+    REQUIRE(built.hasVertex(328, 712, 128));
+    const auto holds = [&built](const OpenYAMM::Game::IndoorFace &face, int x, int y, int z)
+    {
+        return std::any_of(face.vertexIndices.begin(), face.vertexIndices.end(), [&](uint16_t index)
+        {
+            const OpenYAMM::Game::IndoorVertex &vertex = built.map.vertices[index];
+            return vertex.x == x && vertex.y == y && vertex.z == z;
+        });
+    };
+    size_t slopes = 0;
+    size_t across = 0;
+
+    for (const OpenYAMM::Game::IndoorFace &face : built.map.faces)
+    {
+        // Each slope one face from the eaves to the ridge; no face from one eave corner to the far other one.
+        if (holds(face, 328, 200, 128) && holds(face, 328, 712, 128)
+            && (holds(face, 200, 200, 64) || holds(face, 456, 200, 64)))
+        {
+            ++slopes;
+        }
+
+        across += holds(face, 200, 200, 64) && holds(face, 456, 712, 64) ? 1 : 0;
+        across += holds(face, 456, 200, 64) && holds(face, 200, 712, 64) ? 1 : 0;
+    }
+
+    CHECK(slopes == 2);
+    CHECK(across == 0);
+}
+
 TEST_CASE("a flight begins on the floor its from_height names, and one that is open below has a raking underside")
 {
     // Two slabs one above the other and a third to climb to: the flight leaves the lower slab's edge.

@@ -84,8 +84,9 @@ bool decorationHangs(const std::string &hint)
     std::transform(lower.begin(), lower.end(), lower.begin(),
         [](unsigned char character) { return static_cast<char>(std::tolower(character)); });
 
-    for (const char *pWord : {"chandelier", "lantern", "sconce", "torch", "flambeaux", "cage", "flag", "noose",
-             "stalagtite", "stalactite", "buoy", "lily", "seaweed", "banner", "hang"})
+    // Not "flambeaux": MM6's flamb00 is a torch on a pole standing on the floor (XD-19's brazier in a doorway, F91).
+    for (const char *pWord : {"chandelier", "lantern", "sconce", "torch", "cage", "flag", "noose", "stalagtite",
+             "stalactite", "buoy", "lily", "seaweed", "banner", "hang"})
     {
         if (lower.find(pWord) != std::string::npos)
         {

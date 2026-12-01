@@ -10171,6 +10171,7 @@ TEST_CASE("S8g: an east or west arrival is written in MMerge's words, \"left\" f
 // ---- Workstream S8d (2026-11-15): outdoor code list items 19 to 21 (Castle Ironfist's and Erathia's words) ----
 
 #include "core/Audit.h"
+#include "core/Looks.h"
 
 namespace
 {
@@ -10976,6 +10977,97 @@ TEST_CASE("Xeen dressing: doorway band, set pieces, table tops, merged openings,
         YAML::Load("project: \"x\"\nhanging_decorations: [3, 4]\nstorerooms: [6]\n"));
     CHECK(facts.hanging == std::set<int>{3, 4});
     CHECK(facts.storerooms == std::set<int>{6});
+}
+
+TEST_CASE("Xeen dressing: no blocking floor decoration stands in a doorway's span leaving under 128 on both sides")
+{
+    // F91, XD-19 p2: a standing torch (flamb00, hint flambeaux, radius 30) 96 inside the middle of a doorway 200 wide
+    // leaves 109 to each jamb. One room 2000 by 1600 (sector 0), a doorway in its east wall (y 700-900) and one in
+    // its west wall (y 700-900); and a niche (sector 2, 256 square) holding a fire behind its one opening.
+    LoadedMap map;
+    map.world = "xeen";
+    map.indoor = Game::IndoorMapData();
+    Game::IndoorMapData &indoor = *map.indoor;
+    const auto upright = [&indoor](int x0, int y0, int x1, int y1, bool portal, uint16_t room = 0, uint16_t behind = 1)
+    {
+        const uint16_t first = static_cast<uint16_t>(indoor.vertices.size());
+        indoor.vertices.push_back({x0, y0, 0});
+        indoor.vertices.push_back({x1, y1, 0});
+        indoor.vertices.push_back({x1, y1, 256});
+        indoor.vertices.push_back({x0, y0, 256});
+        Game::IndoorFace face;
+        face.isPortal = portal;
+        face.vertexIndices = {first, uint16_t(first + 1), uint16_t(first + 2), uint16_t(first + 3)};
+        face.roomNumber = room;
+        face.roomBehindNumber = portal ? behind : room;
+        indoor.faces.push_back(face);
+    };
+    const auto floor = [&indoor](int x0, int y0, int x1, int y1, uint16_t room)
+    {
+        const uint16_t first = static_cast<uint16_t>(indoor.vertices.size());
+        indoor.vertices.push_back({x0, y0, 0});
+        indoor.vertices.push_back({x1, y0, 0});
+        indoor.vertices.push_back({x1, y1, 0});
+        indoor.vertices.push_back({x0, y1, 0});
+        Game::IndoorFace face;
+        face.vertexIndices = {first, uint16_t(first + 1), uint16_t(first + 2), uint16_t(first + 3)};
+        face.roomNumber = room;
+        indoor.faces.push_back(face);
+    };
+    upright(0, 0, 2000, 0, false);
+    upright(2000, 0, 2000, 700, false);
+    upright(2000, 900, 2000, 1600, false);
+    upright(2000, 1600, 0, 1600, false);
+    upright(0, 1600, 0, 900, false);
+    upright(0, 700, 0, 0, false);
+    upright(2000, 700, 2000, 900, true);
+    upright(0, 700, 0, 900, true);
+    floor(0, 0, 2000, 1600, 0);
+    // The niche: 256 square south of x 3000, its opening 192 wide in its north wall, opening onto sector 3.
+    upright(3000, 0, 3256, 0, false, 2);
+    upright(3256, 0, 3256, 256, false, 2);
+    upright(3256, 256, 3224, 256, false, 2);
+    upright(3224, 256, 3032, 256, true, 2, 3);
+    upright(3032, 256, 3000, 256, false, 2);
+    upright(3000, 256, 3000, 0, false, 2);
+    floor(3000, 0, 3256, 256, 2);
+    const auto entity = [](uint16_t listId, int x, int y)
+    {
+        static const char *const Names[] = {"flamb00", "statue", "fire"};
+        Game::IndoorEntity placed;
+        placed.decorationListId = listId;
+        placed.x = x;
+        placed.y = y;
+        placed.name = Names[listId];
+        return placed;
+    };
+    // 0 the torch in the east doorway's middle (blocked); 1 a statue in the west doorway's middle (a set piece, blocked
+    // too); 2 a statue 50 inside the east doorway's south jamb (154 free to the north jamb: beside it, no error);
+    // 3 the fire in the niche's opening (a niche: no error).
+    indoor.entities = {entity(0, 1904, 800), entity(1, 96, 800), entity(1, 1950, 720), entity(2, 3128, 160)};
+    indoor.sectors.resize(4);
+    indoor.sectors[0].decorationIds = {0, 1, 2};
+    indoor.sectors[2].decorationIds = {3};
+    const std::string table = "Decoration Data\n#\tInternalName\tHint\tType\tRadius\tHeight\tLightRadius\tLightRed\t"
+        "LightGreen\tLightBlue\tSoundId\tFlags\tSpriteId\n"
+        "1\tflamb00\tflambeaux\t0\t30\t40\t0\t0\t0\t0\t0\t0\t100\n"
+        "2\tstatue\tStatue\t0\t40\t160\t0\t0\t0\t0\t0\t0\t101\n"
+        "3\tfire\tFire\t0\t40\t80\t0\t0\t0\t0\t0\t0\t102\n";
+    std::map<std::string, std::vector<std::string>> found;
+
+    for (const AuditFinding &finding : auditDressing(map, table, {}))
+    {
+        found[finding.code].push_back(finding.message.substr(0, finding.message.find(' ', 11)) + " "
+            + finding.severity);
+    }
+
+    CHECK(found["dressing.doorway"] == std::vector<std::string>{"decoration 0 error", "decoration 1 error"});
+    CHECK(found["dressing.door"].empty());
+    // On the walking line between the two doorways the torch is a set piece, as a brazier: a warning.
+    CHECK(std::count(found["dressing.walking_line"].begin(), found["dressing.walking_line"].end(),
+              "decoration 0 warning") == 1);
+    CHECK_FALSE(decorationHangs("flambeaux"));
+    CHECK(decorationHangs("torch"));
 }
 
 TEST_CASE("Xeen dressing outdoors: house doors, the walking line between them, house walls, roads and clumps")
@@ -12132,4 +12224,84 @@ TEST_CASE("walls.foot_gap: a wall on a slope across it stands on the lowest land
         CHECK(feet >= 2);
         CHECK(worst <= 0.0);
     }
+}
+
+TEST_CASE("Xeen round 10: a doorway's frame and hood cheeks stand 64 under the lowest land under them")
+{
+    // RQ-6 (D5 p4 "door is missing ground"): the land falls 384 southward between the rows 56 and 64; a doorway at
+    // [60, 60] looks south with a hood 256 forward, so its cheeks reach about 27 further down the slope than its
+    // middle.
+    std::string grid = "heights:\n  grid:\n    step: 8\n    unit: 64\n    rows:\n";
+
+    for (int y = 0; y < 16; ++y)
+    {
+        grid += "      - [";
+
+        for (int x = 0; x < 16; ++x)
+        {
+            grid += (x == 0 ? "" : ", ") + std::to_string(y <= 7 ? 10 : 4);
+        }
+
+        grid += "]\n";
+    }
+
+    Project project = buildingProject("      - {building: building:home, at: [40, 40], facing: s}\n",
+        "structures:\n  - {id: thing:den, kind: doorway, at: [60, 60], facing: s, hood: 256}\n");
+    ProjectFile &sketch = project.files["sketch.yml"];
+    REQUIRE(sketch.text.find(LevelLand) != std::string::npos);
+    sketch.text.replace(sketch.text.find(LevelLand), std::string(LevelLand).size(), grid);
+    sketch.document = YAML::Load(sketch.text);
+    LoweredOutdoorMap lowered;
+    std::vector<ProjectIssue> issues;
+    REQUIRE(lowerOutdoorProject(project, lowered, issues));
+    IdsLock ids;
+    OutdoorEventWords words(project, {}, ids, issues);
+    OutdoorThings things;
+    std::vector<std::string> warnings;
+    raiseOutdoorThings(project, lowered, {}, ids, words, things, issues, warnings);
+    REQUIRE(issues.empty());
+    REQUIRE(things.models.size() == 1);
+    const Game::OutdoorBModel &den = things.models[0];
+    // The land at the middle and under the cheeks' front (288 forward, south).
+    const double middle = lowered.groundHeightAt(60.0, 60.0);
+    const double front = lowered.groundHeightAt(60.0, 60.0 + 288.0 / 512.0);
+    REQUIRE(front < middle - 16.0);
+    CHECK(den.minZ <= front - 63.0);
+}
+
+TEST_CASE("Xeen round 10: a named arrival inside a model's shell is warned of at the build")
+{
+    // RQ-6 (F90, D1 p8: the party came out of Ellinger's Tower inside the jail). entrance:north is sketched at
+    // [100, 50]; moved into the house whose plot's north-west corner is at [40, 40] (2 by 1.5 cells) it stands inside
+    // the house's walls.
+    const auto warned = [](const std::string &at, const char *pFolder)
+    {
+        Project project = buildingProject("      - {building: building:home, at: [40, 40], facing: s, house: 904, "
+            "title: Home}\n");
+        ProjectFile &sketch = project.files["sketch.yml"];
+        REQUIRE(sketch.text.find("at: [100, 50]") != std::string::npos);
+        sketch.text.replace(sketch.text.find("at: [100, 50]"), 13, "at: " + at);
+        sketch.document = YAML::Load(sketch.text);
+        project.root = std::filesystem::temp_directory_path() / pFolder;
+        BuildOptions options;
+        options.outputDirectory = project.root / "build";
+        BuildResult result;
+        const bool built = buildOutdoorProject(project, options, result);
+
+        for (const ProjectIssue &issue : result.issues)
+        {
+            MESSAGE(issue.path << ": " << issue.message);
+        }
+
+        std::error_code removeError;
+        std::filesystem::remove_all(project.root, removeError);
+        REQUIRE(built);
+        return std::count_if(result.warnings.begin(), result.warnings.end(), [](const std::string &warning)
+        {
+            return warning.find("entrance:north at [") != std::string::npos
+                && warning.find("stands inside") != std::string::npos;
+        });
+    };
+    CHECK(warned("[100, 50]", "oymap_round10_arrival_out") == 0);
+    CHECK(warned("[41, 41]", "oymap_round10_arrival_in") == 1);
 }

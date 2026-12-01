@@ -4759,8 +4759,24 @@ private:
             return;
         }
 
-        builder.addPrism(turnedBox(middle, frameWidth, depth, turn, 0.0, depth * 0.5 - 32.0), ground - 64.0,
-            ground + frameHeight, stone, top, "", m_event);
+        // The feet: 64 under the lowest land under the frame and the hood's cheeks, not only under the middle (RQ-6,
+        // D5 p4 "door is missing ground": the hillside fell 100 away within 96 of the sill and the frame's corner
+        // stood over it).
+        const std::vector<Point2> frame = turnedBox(middle, frameWidth, depth, turn, 0.0, depth * 0.5 - 32.0);
+        const double cheek = (frameWidth - passage) * 0.5;
+        const double forward = -32.0 - hood * 0.5;
+        double feet = std::min(ground, lowestGroundUnder(frame)) - 64.0;
+
+        if (hood > 0.0)
+        {
+            for (const double sideways : {-(passage + cheek) * 0.5, (passage + cheek) * 0.5})
+            {
+                const std::vector<Point2> cheekBox = turnedBox(middle, cheek, hood, turn, sideways, forward);
+                feet = std::min(feet, lowestGroundUnder(cheekBox) - 64.0);
+            }
+        }
+
+        builder.addPrism(frame, feet, ground + frameHeight, stone, top, "", m_event);
 
         if (hood > 0.0)
         {
@@ -4768,15 +4784,13 @@ private:
             // cheek on each side, so the door stands at the back of a mouth (a cave's, a den's) `passage` wide.
             // Their backs (the box's third side) lie on the frame's front and are left out: drawn back to back with
             // it they flickered (X1's Witch Tower door, P3 2026-11-24).
-            const double cheek = (frameWidth - passage) * 0.5;
-            const double forward = -32.0 - hood * 0.5;
             builder.addPrism(turnedBox(middle, frameWidth, hood, turn, 0.0, forward), ground + height,
                 ground + frameHeight, stone, top, stone, m_event, 2);
 
             for (const double sideways : {-(passage + cheek) * 0.5, (passage + cheek) * 0.5})
             {
-                builder.addPrism(turnedBox(middle, cheek, hood, turn, sideways, forward), ground - 64.0,
-                    ground + height, stone, "", "", m_event, 2);
+                builder.addPrism(turnedBox(middle, cheek, hood, turn, sideways, forward), feet, ground + height,
+                    stone, "", "", m_event, 2);
             }
         }
         if (textOf(node, "roof") == "gable")

@@ -95,6 +95,102 @@ Vec3 subtract(const Vec3 &left, const Vec3 &right)
     return {left.x - right.x, left.y - right.y, left.z - right.z};
 }
 
+// Whether a polygon's corners lie in one plane (within 0.005 of a unit), by Newell's normal.
+bool flatRing(const std::vector<Vec3> &ring)
+{
+    Vec3 plane;
+
+    for (size_t index = 0; index < ring.size(); ++index)
+    {
+        const Vec3 &current = ring[index];
+        const Vec3 &next = ring[(index + 1) % ring.size()];
+        plane.x += (current.y - next.y) * (current.z + next.z);
+        plane.y += (current.z - next.z) * (current.x + next.x);
+        plane.z += (current.x - next.x) * (current.y + next.y);
+    }
+
+    const double length = std::sqrt(dot(plane, plane));
+
+    return length > 0.0 && std::all_of(ring.begin(), ring.end(), [&](const Vec3 &point)
+    {
+        return std::abs(dot(plane, subtract(point, ring[0]))) / length < 0.005;
+    });
+}
+
+// A top that is not flat but made of two flat parts of four or more corners each (a gable roof by `top_heights`: six
+// corners, the ridge's two ends among them): the corners of each part, the fold between them (the ridge) their
+// shared side. Empty for any other top (corners off one plane only by rounding, or a sliver of a part).
+std::vector<std::vector<size_t>> flatHalves(const std::vector<Vec3> &corners)
+{
+    for (size_t first = 0; first + 3 < corners.size(); ++first)
+    {
+        // The two parts: the corners from `first` to `last`, and from `last` round to `first`.
+        for (size_t last = first + 3; last < corners.size() && corners.size() - (last - first) + 1 >= 4; ++last)
+        {
+            std::vector<std::vector<size_t>> parts(2);
+
+            for (size_t index = first; index <= last; ++index)
+            {
+                parts[0].push_back(index);
+            }
+
+            for (size_t index = last; index != first; index = (index + 1) % corners.size())
+            {
+                parts[1].push_back(index);
+            }
+
+            parts[1].push_back(first);
+            const bool bothFlat = std::all_of(parts.begin(), parts.end(), [&corners](const std::vector<size_t> &part)
+            {
+                std::vector<Vec3> ring;
+
+                for (const size_t index : part)
+                {
+                    ring.push_back(corners[index]);
+                }
+
+                return flatRing(ring);
+            });
+
+            if (!bothFlat)
+            {
+                continue;
+            }
+
+            // A fold, not corners rounded off one plane: each part a fair share of the top seen from above, and the
+            // two parts at an angle to each other.
+            std::array<double, 2> areas = {0.0, 0.0};
+            std::array<Vec3, 2> normals;
+
+            for (size_t which = 0; which < 2; ++which)
+            {
+                const std::vector<size_t> &part = parts[which];
+
+                for (size_t index = 0; index < part.size(); ++index)
+                {
+                    const Vec3 &current = corners[part[index]];
+                    const Vec3 &next = corners[part[(index + 1) % part.size()]];
+                    areas[which] += (current.x * next.y - next.x * current.y) * 0.5;
+                    normals[which].x += (current.y - next.y) * (current.z + next.z);
+                    normals[which].y += (current.z - next.z) * (current.x + next.x);
+                    normals[which].z += (current.x - next.x) * (current.y + next.y);
+                }
+            }
+
+            const double total = std::abs(areas[0]) + std::abs(areas[1]);
+            const double lengths = std::sqrt(dot(normals[0], normals[0]) * dot(normals[1], normals[1]));
+
+            if (std::min(std::abs(areas[0]), std::abs(areas[1])) >= 0.125 * total && lengths > 0.0
+                && dot(normals[0], normals[1]) / lengths < 0.9998)
+            {
+                return parts;
+            }
+        }
+    }
+
+    return {};
+}
+
 // A wall's own coordinates: `s` along the wall from its first corner (counter-clockwise round the room), `t` out
 // of the room through the wall, and height.
 struct WallFrame
@@ -5100,18 +5196,48 @@ private:
             return false;
         }
 
-        // How steep, as the triangles the top is built of from its first corner.
+        // How steep, as the triangles the top is built of from its first corner; a top of two flat parts (a gable,
+        // folded along its ridge: addSlopedFace) part by part. Corners in a line (a ridge's end in an eave) make no
+        // triangle.
+        std::vector<Vec3> corners;
+
+        for (size_t corner = 0; corner < region.size(); ++corner)
+        {
+            corners.push_back({region[corner][0], region[corner][1], topRises[corner]});
+        }
+
+        std::vector<std::vector<size_t>> parts = flatHalves(corners);
+
+        if (parts.empty())
+        {
+            parts.emplace_back();
+
+            for (size_t corner = 0; corner < region.size(); ++corner)
+            {
+                parts.back().push_back(corner);
+            }
+        }
+
         double steepest = 0.0;
 
-        for (size_t corner = 1; corner + 1 < region.size(); ++corner)
+        for (const std::vector<size_t> &part : parts)
         {
-            HeightMesh triangle;
-            triangle.points = {
-                {region[0][0], region[0][1], topRises[0]},
-                {region[corner][0], region[corner][1], topRises[corner]},
-                {region[corner + 1][0], region[corner + 1][1], topRises[corner + 1]}};
-            triangle.triangles = {{0, 1, 2}};
-            steepest = std::max(steepest, meshTriangleGradient(triangle, 0));
+            for (size_t corner = 1; corner + 1 < part.size(); ++corner)
+            {
+                const Vec3 &a = corners[part[0]];
+                const Vec3 &b = corners[part[corner]];
+                const Vec3 &c = corners[part[corner + 1]];
+
+                if (std::abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)) < 1.0e-6)
+                {
+                    continue;
+                }
+
+                HeightMesh triangle;
+                triangle.points = {{a.x, a.y, a.z}, {b.x, b.y, b.z}, {c.x, c.y, c.z}};
+                triangle.triangles = {{0, 1, 2}};
+                steepest = std::max(steepest, meshTriangleGradient(triangle, 0));
+            }
         }
 
         if (steepest > (room.steepFloor ? 2.0 : 0.9) + 1.0e-9)
@@ -19279,12 +19405,14 @@ private:
     // to a hundredth of a unit then: a polygon that is not (a sloped ceiling's piece with a corner at a height
     // between two units) is added as triangles of its own points instead, which still meet their neighbours corner
     // to corner.
+    // `ridge`: a block's top by `top_heights`, folded along its ridge when it is two flat parts (flatHalves).
     void addSlopedFace(
         GlbNode &node,
         const LoweredSurface &surface,
         const std::vector<Vec3> &points,
         const std::vector<std::array<double, 2>> &texels,
-        const Vec3 &normal)
+        const Vec3 &normal,
+        bool ridge = false)
     {
         std::vector<Vec3> stored;
         Vec3 plane;
@@ -19319,6 +19447,31 @@ private:
         if (flat)
         {
             addFace(node, surface, points, texels, normal);
+            return;
+        }
+
+        // A top made of two flat parts of four or more corners each (a gable roof by `top_heights`: six corners, the
+        // ridge's two ends among them) folds along the line between them, the ridge, not into triangles from its
+        // first corner (RQ-6, XD-17 p1/p2: every such roof was a valley between two peaked ends).
+        const std::vector<std::vector<size_t>> halves =
+            ridge ? flatHalves(stored) : std::vector<std::vector<size_t>>();
+
+        for (const std::vector<size_t> &part : halves)
+        {
+            std::vector<Vec3> corners;
+            std::vector<std::array<double, 2>> cornerTexels;
+
+            for (const size_t index : part)
+            {
+                corners.push_back(points[index]);
+                cornerTexels.push_back(texels[index]);
+            }
+
+            addFace(node, surface, corners, cornerTexels, normal);
+        }
+
+        if (!halves.empty())
+        {
             return;
         }
 
@@ -19495,7 +19648,8 @@ private:
         const std::vector<Vec3> &points,
         bool facingUp,
         bool sloped = false,
-        const std::vector<Vec3> *pFitBounds = nullptr)
+        const std::vector<Vec3> *pFitBounds = nullptr,
+        bool ridge = false)
     {
         std::vector<std::array<double, 2>> texels;
         double minX = 0.0;
@@ -19529,7 +19683,7 @@ private:
 
         if (sloped)
         {
-            addSlopedFace(node, surface, points, texels, {0.0, 0.0, facingUp ? 1.0 : -1.0});
+            addSlopedFace(node, surface, points, texels, {0.0, 0.0, facingUp ? 1.0 : -1.0}, ridge);
             return;
         }
 
@@ -22725,13 +22879,14 @@ private:
                         points.push_back(lid[index]);
                     }
 
-                    addHorizontal(lidTarget, *box.lidSurface, points, true, !box.topHeights.empty(), &lid);
+                    addHorizontal(lidTarget, *box.lidSurface, points, true, !box.topHeights.empty(), &lid,
+                        !box.topHeights.empty());
                 }
             }
             else if (box.lidSurface)
             {
                 addHorizontal(lidTarget, *box.lidSurface, lid, true,
-                    box.bottomEnd.has_value() || !box.topHeights.empty(), &lid);
+                    box.bottomEnd.has_value() || !box.topHeights.empty(), &lid, !box.topHeights.empty());
             }
             else
             {
