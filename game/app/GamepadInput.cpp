@@ -570,6 +570,12 @@ void GamepadInput::releaseAll()
 
 void GamepadInput::handleSdlEvent(const SDL_Event &event)
 {
+    if ((event.type == SDL_EVENT_KEY_DOWN || event.type == SDL_EVENT_KEY_UP) && event.key.which == GamepadKeyboardId
+        && event.key.scancode > SDL_SCANCODE_UNKNOWN && event.key.scancode < SDL_SCANCODE_COUNT)
+    {
+        m_keyEventDown[event.key.scancode] = event.type == SDL_EVENT_KEY_DOWN;
+    }
+
     if (!m_initialized || !m_enabled)
     {
         return;
@@ -1069,9 +1075,23 @@ void GamepadInput::beginFrame(const std::array<InputBinding, KeyboardActionCount
         std::clamp(cursorY + stepY, 0.0f, static_cast<float>(height - 1)));
 }
 
+uint8_t GamepadInput::dpadPressedMask() const
+{
+    uint8_t mask = 0;
+    mask |= m_controls[controlIndex(Control::DpadUp)].pressedThisFrame ? 1 : 0;
+    mask |= m_controls[controlIndex(Control::DpadDown)].pressedThisFrame ? 2 : 0;
+    mask |= m_controls[controlIndex(Control::DpadLeft)].pressedThisFrame ? 4 : 0;
+    mask |= m_controls[controlIndex(Control::DpadRight)].pressedThisFrame ? 8 : 0;
+    return mask;
+}
+
 bool GamepadInput::keyHeld(SDL_Scancode scancode) const
 {
-    return scancode > SDL_SCANCODE_UNKNOWN && scancode < SDL_SCANCODE_COUNT && m_keyHeldCounts[scancode] != 0;
+    // Held only once the press event has come back through the queue: the frame then sees the held state and the
+    // press count together, as with a keyboard. Reporting it a frame earlier let a menu opened by the held edge see
+    // the press count of the same Start a frame later and close again.
+    return scancode > SDL_SCANCODE_UNKNOWN && scancode < SDL_SCANCODE_COUNT && m_keyHeldCounts[scancode] != 0
+        && m_keyEventDown[scancode];
 }
 
 bool GamepadInput::mouseButtonHeld(size_t buttonIndex) const

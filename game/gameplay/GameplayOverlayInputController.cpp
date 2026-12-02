@@ -2512,6 +2512,47 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
         requestedJournalView = JournalShortcutView::Auras;
     }
 
+    // Gamepad: the D-pad left and right step through the tabs (Map, Quests, Story, Notes, Progress) of an open
+    // journal. The toggle latch keeps the same press from also closing it through the Map Book shortcut.
+    if (journalScreen.active && (input.gamepadDpadPressed & 12) != 0
+        && !GameplayUiController::journalSearchActive(journalScreen) && !journalScreen.mapNoteEditing
+        && journalScreen.view != GameplayUiController::JournalView::Auras)
+    {
+        std::vector<GameplayUiController::JournalView> tabs = {
+            GameplayUiController::JournalView::Map,
+            GameplayUiController::JournalView::Quests,
+            GameplayUiController::JournalView::Story,
+            GameplayUiController::JournalView::Notes};
+
+        if (journalHasProgressTab(view))
+        {
+            tabs.push_back(GameplayUiController::JournalView::Progress);
+        }
+
+        size_t index = 0;
+
+        for (size_t tabIndex = 0; tabIndex < tabs.size(); ++tabIndex)
+        {
+            if (tabs[tabIndex] == journalScreen.view)
+            {
+                index = tabIndex;
+            }
+        }
+
+        const size_t count = tabs.size();
+        index = (input.gamepadDpadPressed & 8) != 0 ? (index + 1) % count : (index + count - 1) % count;
+        journalScreen.view = tabs[index];
+        journalScreen.mapDragActive = false;
+
+        if (journalScreen.view == GameplayUiController::JournalView::Progress)
+        {
+            journalScreen.progress.reset();
+            journalScreen.progressScroll = 0;
+        }
+
+        view.interactionState().journalToggleLatch = true;
+    }
+
     if (requestedJournalView != JournalShortcutView::None)
     {
         if (!view.interactionState().journalToggleLatch)

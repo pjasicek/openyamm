@@ -320,6 +320,7 @@ void GameInputSystem::updateFromEngineInput(
 #if !defined(__ANDROID__) && !defined(OPENYAMM_IOS)
     // The gamepad first: its right stick warps the cursor or adds look motion before the mouse is read below.
     m_gamepad.beginFrame(settings.keyboard.bindings, m_pendingRelativeMouseX, m_pendingRelativeMouseY);
+    m_frame.gamepadDpadPressed = m_gamepad.dpadPressedMask();
 #endif
 
     int keyboardStateCount = 0;

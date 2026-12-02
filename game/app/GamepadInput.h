@@ -65,6 +65,9 @@ public:
     void endFrame();
 
     bool keyHeld(SDL_Scancode scancode) const;
+    // The D-pad directions pressed since the last frame ended: bit 0 up, 1 down, 2 left, 3 right. Screens use them for
+    // moving between buttons and tabs, whatever the controls are bound to.
+    uint8_t dpadPressedMask() const;
     // 0 left, 1 middle, 2 right.
     bool mouseButtonHeld(size_t buttonIndex) const;
 
@@ -153,6 +156,8 @@ private:
     std::array<ControlState, ControlCount> m_controls = {};
     std::array<InputBinding, KeyboardActionCount> m_bindings = createDefaultKeyboardBindings();
     std::array<uint8_t, SDL_SCANCODE_COUNT> m_keyHeldCounts = {};
+    // The key's pushed press event has come back through the event queue (see keyHeld).
+    std::array<bool, SDL_SCANCODE_COUNT> m_keyEventDown = {};
     std::array<uint8_t, 3> m_mouseHeldCounts = {};
     std::vector<OpenGamepad> m_gamepads;
     float m_stickDeadzone = 0.20f;

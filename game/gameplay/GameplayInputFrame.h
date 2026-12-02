@@ -54,6 +54,8 @@ struct GameplayInputFrame
     GameplayButtonInputState leftMouseButton = {};
     GameplayButtonInputState rightMouseButton = {};
     GameplayButtonInputState middleMouseButton = {};
+    // Gamepad D-pad directions pressed this frame (bit 0 up, 1 down, 2 left, 3 right).
+    uint8_t gamepadDpadPressed = 0;
     std::array<bool, SDL_SCANCODE_COUNT> keyboardHeld = {};
     std::array<uint16_t, SDL_SCANCODE_COUNT> keyboardPressCounts = {};
     std::array<GameplayButtonInputState, KeyboardActionCount> actions = {};
