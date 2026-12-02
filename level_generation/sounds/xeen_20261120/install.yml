@@ -46,6 +46,11 @@ sounds:
   xeen_guardian_death: 62051
   xeen_guardian_wince: 62052
   xeen_guardian_fidget: 62053
+  # session 7 (2026-12-02): the Guardian's set two semitones down, for the skulls on its body (Yak Master, Power Lich)
+  xeen_guardian_c_attack: 62054
+  xeen_guardian_c_death: 62055
+  xeen_guardian_c_wince: 62056
+  xeen_guardian_c_fidget: 62057
   xeen_hand_attack: 62060
   xeen_hand_death: 62061
   xeen_hand_wince: 62062
@@ -255,6 +260,47 @@ sounds:
   xeen_snakeman_c_death: 62235
   xeen_snakeman_c_wince: 62236
   xeen_snakeman_c_fidget: 62237
+  # session 7 (2026-12-02): the remade models' own sets (devdocs/xeen/AUDIO.md "Session 7")
+  xeen_annihilator_attack: 62240
+  xeen_annihilator_death: 62241
+  xeen_annihilator_wince: 62242
+  xeen_annihilator_fidget: 62243
+  xeen_demonhead_attack: 62250
+  xeen_demonhead_death: 62251
+  xeen_demonhead_wince: 62252
+  xeen_demonhead_fidget: 62253
+  xeen_devil_attack: 62254
+  xeen_devil_death: 62255
+  xeen_devil_wince: 62256
+  xeen_devil_fidget: 62257
+  xeen_giant_attack: 62260
+  xeen_giant_death: 62261
+  xeen_giant_wince: 62262
+  xeen_giant_fidget: 62263
+  xeen_giant_c_attack: 62264
+  xeen_giant_c_death: 62265
+  xeen_giant_c_wince: 62266
+  xeen_giant_c_fidget: 62267
+  xeen_jester_attack: 62270
+  xeen_jester_death: 62271
+  xeen_jester_wince: 62272
+  xeen_jester_fidget: 62273
+  xeen_polterfool_attack: 62274
+  xeen_polterfool_death: 62275
+  xeen_polterfool_wince: 62276
+  xeen_polterfool_fidget: 62277
+  xeen_beholderbat_attack: 62280
+  xeen_beholderbat_death: 62281
+  xeen_beholderbat_wince: 62282
+  xeen_beholderbat_fidget: 62283
+  xeen_yeti_attack: 62290
+  xeen_yeti_death: 62291
+  xeen_yeti_wince: 62292
+  xeen_yeti_fidget: 62293
+  xeen_screamer_attack: 62300
+  xeen_screamer_death: 62301
+  xeen_screamer_wince: 62302
+  xeen_screamer_fidget: 62303
   xeen_lordxeen_attack: 63100
   xeen_lordxeen_death: 63101
   xeen_lordxeen_wince: 63102

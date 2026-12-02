@@ -1,0 +1,9 @@
+A mischievous court jester attacking: a shrill mocking male giggle, the jingle of the little bells on his cap and a quick whoosh of thrown juggling balls, close
+
+kind: sfx
+duration: 1.0
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+loudness_db: -9

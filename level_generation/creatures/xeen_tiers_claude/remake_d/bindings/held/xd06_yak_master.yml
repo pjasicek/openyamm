@@ -1,0 +1,4 @@
+# D-243, held by remake_d: apply in the same pass as XD-06's rebuild (the boss placed at 154).
+edits:
+- old: "      - {key: yak_master, id: 11213, name: Yak Master, level: 35, model: worlds/xeen/models/xeen_guardian.glb,"
+  new: "      - {key: yak_master, id: 11213, name: Yak Master, level: 35, model: worlds/xeen/models/xeen_guardian.glb, height: 112,"

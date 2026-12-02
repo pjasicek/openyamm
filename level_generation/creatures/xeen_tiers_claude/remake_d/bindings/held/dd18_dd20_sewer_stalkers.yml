@@ -1,0 +1,6 @@
+# D-244, held: apply in ONE pass with both DD-18's and DD-20's rebuilds (the rows are placed on both maps; drawn tops 89 / 102).
+edits:
+- old: "skin: xstk_b, bonus: Disease2, radius: 88}   # D-244 (height 90 held for DD-18/DD-20)"
+  new: "skin: xstk_b, bonus: Disease2, radius: 88, height: 90}   # D-244: drawn top"
+- old: "skin: xstk_c, bonus: Disease3, radius: 100}   # D-244 (height 102 held for DD-18/DD-20)"
+  new: "skin: xstk_c, bonus: Disease3, radius: 100, height: 102}   # D-244: drawn top"

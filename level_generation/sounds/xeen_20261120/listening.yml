@@ -200,3 +200,32 @@ xeen_stasis_hum: {listening: "Kept v2: a steady glassy tone at 829 Hz with a fai
 xeen_metal_groan: {choice: v1.wav, listening: "v1 over the score: the longest groan (its body holds 1.1-1.5 s at 120-460 Hz) and a second creak at 0.9 s; v2 and v3 are single knocks decaying at once."}
 xeen_amb_volcano: {choice: v2.wav, listening: "v2 over the score, high-passed at 80 Hz at install: rumble at 80-150 Hz (35 %) under vent hiss and sizzle above 2.5 kHz (48 %); v1 and v3 are 72-77 % below 80 Hz with nothing above 600 Hz."}
 xeen_amb_night: {choice: v2.wav, listening: "v2 of the second prompt: a steady cricket chorus at 2.5-8 kHz (88 %), the Darkside crickets' band, 1.6 dB spread; v1 has a few frogs and the owl at 600-850 Hz but its crickets sit above 8 kHz (72 %), v3 96 % above 8 kHz. The first prompt's three takes were a chirping band at 8-10 kHz alone (superseded)."}
+# Session 7 (2026-12-02): the remade models' sets (analyze.py, review/sheets/monsters__<family>.png)
+xeen_annihilator_attack: {listening: "Kept v2: the spin-up's rattle over a body (56 % under 150 Hz, 26 % at 2.5-8 kHz) fading out cleanly; v3 is 85 % sub-bass, v1 close."}
+xeen_annihilator_wince: {choice: v1.wav, listening: "v1 over the score: the clearest ringing partials (a struck plate) over some body (24 % under 150 Hz, 44 % at 2.5-8 kHz), decaying cleanly; v3 (the score's) is a broadband thump with no ring, v2 thin (0 % under 150 Hz)."}
+xeen_annihilator_death: {listening: "Kept v1: overload crackle, then ten separate clatters dying away (parts falling), the most events; v2 and v3 have fewer and a long quiet tail."}
+xeen_annihilator_fidget: {listening: "Kept v2 of the second prompt: thuds and clanks across the range (25 % under 600 Hz, 43 % at 2.5-8 kHz), three events; v3 thin ticks again (0 % under 600 Hz). The first prompt's three takes were ticks with nothing under 600 Hz (superseded)."}
+xeen_demonhead_attack: {choice: v1.wav, listening: "v1 over the score: a snarling roar with the most mid (44 % at 150-600 Hz, 14 % at 600-2.5k) and a clean fade; v2 (the score's) holds full level to its last frame (stops dead), v3 is 58 % sub-bass."}
+xeen_demonhead_wince: {listening: "Kept v3: a short snarl, voiced (0.22), 69 % at 600-2.5 kHz, a clean fall; all three close."}
+xeen_demonhead_death: {choice: v3.wav, listening: "v3 over the score: the roar breaks and fades over its last third; v2 (the score's) and v1 hold their level to the end and stop dead."}
+xeen_demonhead_fidget: {listening: "Kept v3: a voiced growl with teeth clicks (12 events, 52 % at 600-2.5 kHz) and a slow fade; v1 and v2 are unvoiced rumble (48-71 % under 150 Hz)."}
+xeen_giant_attack: {choice: v3.wav, listening: "v3 over the score: a voiced bellow with a whoosh and a knock as it fades (33 % under 150 Hz, the impact); v2 (the score's) is one held sung-sounding tone to the end, v1 a short grunt that dies at once."}
+xeen_giant_wince: {listening: "Kept v1: a deep voiced grunt (f0 154 Hz) with its harmonics, a clean fall."}
+xeen_giant_death: {choice: v1.wav, listening: "v1 over the score: the bellow weakens, dips, then a last thump near the end (the fall), three events; v3 (the score's) and v2 are one held bellow."}
+xeen_giant_fidget: {choice: v3.wav, listening: "v3 over the score: a voiced mutter and chuckle (0.51 voiced, 68 % at 150-600 Hz); v2 (the score's) and v1 are unvoiced snorts, 52-63 % under 150 Hz."}
+xeen_jester_attack: {listening: "Kept v2: giggles (voiced 0.89) with a bell jingle at 2.5-8 kHz (46 %) and a whoosh; v1 sits 86 % above 8 kHz (a thin ringing line), v3 is a little quieter."}
+xeen_jester_wince: {choice: v1.wav, listening: "v1 over the score: one falling yelp with a clean decay; v3 (the score's) keeps a low noise floor to its end, v2 rises and holds."}
+xeen_jester_death: {choice: v3.wav, listening: "v3 over the score: giggles whose last one drops into a held lower groan and fades, the asked shape (81 % at 150-600 Hz); v1 and v2 are giggles alone."}
+xeen_jester_fidget: {listening: "Kept v2 of the second prompt: giggles, a hummed note, then the bells (38 % at 150-600 Hz, 33 % at 600-2.5k, 17 % at 2.5-8 kHz), the evenest spread; all three have the giggle. The first prompt's takes were sub-bass slaps (60-89 % under 150 Hz) or bells alone with no giggle (superseded)."}
+xeen_beholderbat_attack: {choice: v2.wav, listening: "v2 of the second prompt over the score: the squelch, a gap, then a whoosh swelling and fading (41 % at 150-600 Hz, 48 % at 600-2.5k); v1 (the score's) holds a sizzle 68 % above 8 kHz to a dead stop, v3 the same. The first prompt's three takes were sub-bass booms (70-99 % under 150 Hz, superseded)."}
+xeen_beholderbat_wince: {choice: v1.wav, listening: "v1 over the score: a voiced squeal with partials at 600-2.5k and 28 % at 2.5-8 kHz; v2 (the score's) is narrower (97 % in one band), v3 a held tone."}
+xeen_beholderbat_death: {choice: v2.wav, listening: "v2 over the score: the cry, a stop, then a separate wet splat, the asked order; v1 (the score's) has thumps under the cry, v3 is one held tone."}
+xeen_beholderbat_fidget: {choice: v2.wav, listening: "v2 over the score: wing flaps then a chitter, 12 events, 43 % at 2.5-8 kHz; v3 (the score's) and v1 are sub-bass flaps alone (91-99 % under 150 Hz)."}
+xeen_yeti_attack: {listening: "Kept v1: a voiced roar (f0 311 Hz) with its harmonics and a fade; all three hold a long roar, no claw."}
+xeen_yeti_wince: {listening: "Kept v1: a short voiced hooting roar that drops away."}
+xeen_yeti_death: {choice: v3.wav, listening: "v3 over the score: the howl fades over its last quarter; v1 and v2 (the score's) hold their level and stop."}
+xeen_yeti_fidget: {choice: v2.wav, listening: "v2 over the score: a snort, then exactly the asked two short hoots; v1 (the score's) one long hoot, v3 four."}
+xeen_screamer_attack: {listening: "Kept v3: one hoarse scream (95 % at 600-2.5 kHz) fading cleanly; v1 and v2 add a second burst."}
+xeen_screamer_wince: {choice: v1.wav, listening: "v1 over the score: one shriek with a clean fall; v3 (the score's) drops out and thumps at 70 %."}
+xeen_screamer_death: {listening: "Kept v3: the scream cracks into a lower rattle and fades, the asked shape."}
+xeen_screamer_fidget: {choice: v3.wav, listening: "v3 over the score: a moan rising into a shriek midway and fading, the asked shape; v1 (the score's) and v2 hold one level."}

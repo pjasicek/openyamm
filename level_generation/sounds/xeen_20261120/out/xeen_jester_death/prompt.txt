@@ -1,0 +1,9 @@
+A court jester dying: a wheezing male giggle that falls in pitch and breaks into a groan, the bells on his cap jingling as he collapses onto the floor
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+loudness_db: -9

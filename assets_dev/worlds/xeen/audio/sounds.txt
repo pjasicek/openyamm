@@ -41,6 +41,10 @@ xeen_guardian_attack	62050	swap	0	the Guardian's attack and its lightning shot
 xeen_guardian_death	62051	swap	0	the Guardian's death
 xeen_guardian_wince	62052	swap	0	the Guardian hurt
 xeen_guardian_fidget	62053	swap	0	the Guardian's idle fidget
+xeen_guardian_c_attack	62054	swap	0	Yak Master and Power Lich (skulls on the Guardian's body) attack, the Guardian's set two semitones down
+xeen_guardian_c_death	62055	swap	0	Yak Master and Power Lich death
+xeen_guardian_c_wince	62056	swap	0	Yak Master and Power Lich hurt
+xeen_guardian_c_fidget	62057	swap	0	Yak Master and Power Lich fidget
 xeen_hand_attack	62060	swap	0	the Carnage Hand's attack (a crushing grab; it breaks armour)
 xeen_hand_death	62061	swap	0	the Carnage Hand's death
 xeen_hand_wince	62062	swap	0	the Carnage Hand hurt
@@ -169,6 +173,46 @@ xeen_snakeman_c_attack	62234	swap	0	Snake Lord: snake men's attack, 1.5 semitone
 xeen_snakeman_c_death	62235	swap	0	Snake Lord: snake men's death, 1.5 semitones down
 xeen_snakeman_c_wince	62236	swap	0	Snake Lord: snake men's wince, 1.5 semitones down
 xeen_snakeman_c_fidget	62237	swap	0	Snake Lord: snake men's fidget, 1.5 semitones down
+xeen_annihilator_attack	62240	swap	0	Annihilator's attack and its energy shot (two rotary guns)
+xeen_annihilator_death	62241	swap	0	Annihilator's death
+xeen_annihilator_wince	62242	swap	0	Annihilator hurt
+xeen_annihilator_fidget	62243	swap	0	Annihilator's idle fidget
+xeen_demonhead_attack	62250	swap	0	Demon (floating head) attack and its spells
+xeen_demonhead_death	62251	swap	0	Demon's death
+xeen_demonhead_wince	62252	swap	0	Demon hurt
+xeen_demonhead_fidget	62253	swap	0	Demon's idle fidget
+xeen_devil_attack	62254	swap	0	Devil (B) attack, the demon head's set two semitones down
+xeen_devil_death	62255	swap	0	Devil's death
+xeen_devil_wince	62256	swap	0	Devil hurt
+xeen_devil_fidget	62257	swap	0	Devil's fidget
+xeen_giant_attack	62260	swap	0	Giant's attack (hooks; tiers E/F also throw rocks)
+xeen_giant_death	62261	swap	0	Giant's death
+xeen_giant_wince	62262	swap	0	Giant hurt
+xeen_giant_fidget	62263	swap	0	Giant's idle fidget
+xeen_giant_c_attack	62264	swap	0	Elder Giant (C, F) attack, the giant's set two semitones down
+xeen_giant_c_death	62265	swap	0	Elder Giant's death
+xeen_giant_c_wince	62266	swap	0	Elder Giant hurt
+xeen_giant_c_fidget	62267	swap	0	Elder Giant's fidget
+xeen_jester_attack	62270	swap	0	Mad Fool's attack (the juggling balls thrown)
+xeen_jester_death	62271	swap	0	Mad Fool's death
+xeen_jester_wince	62272	swap	0	Mad Fool hurt
+xeen_jester_fidget	62273	swap	0	Mad Fool's idle fidget (a giggle and his bells)
+xeen_polterfool_attack	62274	swap	0	Polter-Fool (spirits A) attack: the jester's set as a ghost
+xeen_polterfool_death	62275	swap	0	Polter-Fool's death
+xeen_polterfool_wince	62276	swap	0	Polter-Fool hurt
+xeen_polterfool_fidget	62277	swap	0	Polter-Fool's fidget
+xeen_beholderbat_attack	62280	swap	0	Beholder Bat's attack (a fire beam from the pupil)
+xeen_beholderbat_death	62281	swap	0	Beholder Bat's death
+xeen_beholderbat_wince	62282	swap	0	Beholder Bat hurt
+xeen_beholderbat_fidget	62283	swap	0	Beholder Bat's idle fidget
+xeen_yeti_attack	62290	swap	0	Snow Beast's attack (a claw swipe)
+xeen_yeti_death	62291	swap	0	Snow Beast's death
+xeen_yeti_wince	62292	swap	0	Snow Beast hurt
+xeen_yeti_fidget	62293	swap	0	Snow Beast's idle fidget
+xeen_screamer_attack	62300	swap	0	Screamer's attack
+xeen_screamer_death	62301	swap	0	Screamer's death
+xeen_screamer_wince	62302	swap	0	Screamer hurt
+xeen_screamer_fidget	62303	swap	0	Screamer's idle fidget
 xeen_gong	62500	swap	0	the great gongs: XD-03 (now the shipped 6gong), DD-06, X5's ghost-wave gongs (Q-C6)
 xeen_gong_low	62501	swap	0	the larger gong (the second of a pair, or a deeper hall), the gong three semitones down
 xeen_mirror_touch	62502	swap	0	a town mirror touched (the mirror network: Xeen.useMirror, first touch and the 'Where to?' prompt)

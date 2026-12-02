@@ -1,0 +1,9 @@
+A huge fat giant man idling: a loud snort, a grumbling throat-clearing mutter in a deep voice and a short dim-witted chuckle, heavy breathing, close
+
+kind: sfx
+duration: 1.6
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+loudness_db: -11

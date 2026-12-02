@@ -1,0 +1,5 @@
+# D-243, held by remake_d: apply in the same pass as X3's rebuild (4 placed at 52). Before it, the placed Bat Queens
+# would draw 52 tall (52/160 of the body).
+edits:
+- old: "      A: {name: Bat Queen, level: 10, model: worlds/xeen/models/xeen_hrp.glb, skin: xhrp_bq, bonus: Weak}"
+  new: "      A: {name: Bat Queen, level: 10, model: worlds/xeen/models/xeen_hrp.glb, skin: xhrp_bq, bonus: Weak, height: 160}   # D-243"

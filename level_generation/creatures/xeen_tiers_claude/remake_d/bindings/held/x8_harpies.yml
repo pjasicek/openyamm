@@ -1,0 +1,9 @@
+# D-244, held: apply in the same pass as X8's rebuild (harpies placed at 93; drawn top 176, row 170 as the sprite's man size).
+# Applying it before X8 is rebuilt would draw X8's placed harpies at 93/170 of their size.
+edits:
+- old: "      A: {name: Harpy, level: 14, skin: xhrp_a, bonus: Drunk}"
+  new: "      A: {name: Harpy, level: 14, skin: xhrp_a, bonus: Drunk, height: 170}   # D-244"
+- old: "      B: {name: Harpy Hag, level: 18, skin: xhrp_b, bonus: Curse}"
+  new: "      B: {name: Harpy Hag, level: 18, skin: xhrp_b, bonus: Curse, height: 170}"
+- old: "      C: {sounds: xeen_harpy_c, name: Harpy Queen, level: 24, skin: xhrp_c, bonus: Weak}"
+  new: "      C: {sounds: xeen_harpy_c, name: Harpy Queen, level: 24, skin: xhrp_c, bonus: Weak, height: 170}"

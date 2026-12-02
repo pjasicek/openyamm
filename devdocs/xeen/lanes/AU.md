@@ -33,7 +33,7 @@ and `design/kreegan_world/audio/jobs.yml` (the model), `level_generation/sounds/
 
 ## State (2026-11-21, end of session 5)
 
-**Installed: 264 sounds** (ids 62000-62237, 62500-62544, 62800-62821, 63000-63040, 63100-63127) as
+**Installed: 308 sounds since session 7** (ids 62000-62303, 62500-62544, 62800-62821, 63000-63040, 63100-63127) as
 `assets_dev/worlds/xeen/audio/xeen/*.wav` and the rows of `assets_dev/worlds/xeen/audio/sounds.txt` (the world's
 `sounds` table contribution), by `level_generation/sounds/xeen_20261120/install.py`. The list, ids, picks and hooks:
 [AUDIO.md](../AUDIO.md); this session's is "Session 5", with every line the map lanes paste ("The lines to paste").
@@ -135,3 +135,11 @@ house `enter_sound` once A1 has the field.
   prompted twice), sprites (voiced giggle, bells), snake men (voiced snarl, breathing). Picks by measurement with
   `listening` lines in picks.yml (six `choice` overrides); installed with install.py (18 WAVs, the Doom Bug row's
   comment). 45 requests, **621 charged, 2 220 committed** (now 38 412 charged, 135 170 committed of 140 000).
+- 2026-12-02 session 7 (brief `briefs/AU_REMAKE_VOICES_20261202.md`, the user's approval of about 1.5-2k credits):
+  own sets for the remade models: Annihilator, demon heads (Devil pitched), giants (Elder Giant pitched), jester
+  (Polter-Fool a processed ghost copy), Beholder Bat, Snow Beast (`xeen_yeti`), Screamer; the Guardian's set pitched
+  for the Yak Master and the Power Lich; the toad sets for the Sewer Stalkers and the Harpy Queen's for the Bat Queen.
+  44 sounds installed at 62054-62057 and 62240-62303; this lane named them in monsters.yml itself (17 rows, under the
+  bindings lock, as the brief asked). Three sounds re-prompted (Annihilator fidget, Beholder Bat attack, jester
+  fidget). build_world 0 differ, check_monster_sounds 0 faults, rows spawn and ids resolve in the game. 93 requests,
+  **1 413 charged, 5 088 committed** (budget 150 000; now 39 825 charged, 140 258 committed). AUDIO.md "Session 7".

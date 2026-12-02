@@ -1,0 +1,5 @@
+# D-243, held by remake_d: apply in the same pass as DD-03's rebuild (12 placed at 180). Before that pass, a placed
+# actor would draw at its stored 180 over a 130 descriptor (WorldFxSystem: actor height / descriptor height).
+edits:
+- old: "      B: {name: Tomb Guard, level: 26, model: worlds/xeen/models/xeen_m242.glb, skin: xghs_a, bonus: Age}"
+  new: "      B: {name: Tomb Guard, level: 26, model: worlds/xeen/models/xeen_m242.glb, skin: xghs_a, bonus: Age, height: 130}   # D-243: drawn top"

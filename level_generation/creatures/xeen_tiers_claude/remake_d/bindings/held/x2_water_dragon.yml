@@ -1,0 +1,5 @@
+# D-243, held by remake_d: apply in the same pass as X2's rebuild, with A2's lake row and A5's LAKE_DRAGONS change
+# (X2's three lake dragons leave row 11640; X7's spawns then take 352).
+edits:
+- old: "      A: {name: Water Dragon, level: 60, skin: xcdr_water, type: Water, missile: Water, spell: [IceBlast, M, 10, 25], resist: {water: imm}}"
+  new: "      A: {name: Water Dragon, level: 60, skin: xcdr_water, type: Water, missile: Water, spell: [IceBlast, M, 10, 25], resist: {water: imm},\n          height: 352}   # D-243: the dragon's drawn top"

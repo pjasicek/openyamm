@@ -1,0 +1,9 @@
+An undead man shambling: a ragged rasping moan rising into a short strangled shriek, wet wheezing breaths, close
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+loudness_db: -11

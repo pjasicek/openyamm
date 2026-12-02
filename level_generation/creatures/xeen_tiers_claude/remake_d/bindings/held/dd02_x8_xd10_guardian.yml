@@ -1,0 +1,4 @@
+# D-244, held: apply in ONE pass with DD-02's, X8's and XD-10's rebuilds (Guardians placed on all three at 160; drawn top 100).
+edits:
+- old: "ac_x: 1.5, fly: Y, radius: 60}   # D-244 (height 100 held for DD-02/X8/XD-10)"
+  new: "ac_x: 1.5, fly: Y, radius: 60, height: 100}   # D-244: drawn top"

@@ -1,0 +1,4 @@
+# D-243, held by remake_d: apply in the same pass as DD-11C's rebuild (4 placed at 160). The binding already draws 200.
+edits:
+- old: "      C: {name: Ice Troll, level: 38, model: worlds/xeen/models/xeen_bf.glb, skin: xbf_b, resist: {water: imm, fire: 0}}"
+  new: "      C: {name: Ice Troll, level: 38, model: worlds/xeen/models/xeen_bf.glb, skin: xbf_b, height: 200, resist: {water: imm, fire: 0}}"

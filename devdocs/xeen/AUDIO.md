@@ -817,6 +817,53 @@ paid); the Megadragon's kill hook and D7's load event (kill qbit set) switch `so
 **X1, X2, X4, X5 (A5, A6):** the night lines in the blocks above (`bed_night_*`, `bed_pocket_night_*`); the day lines
 are unchanged. **X7 (A5):** the block above.
 
+## Session 7 (2026-12-02): the remade models' own sets
+
+The model remake (MODEL_REMAKE_PLAN.md, 2026-12-01) gave these rows bodies of their own, so their borrowed MM6-MM8
+sets no longer fit (brief `briefs/AU_REMAKE_VOICES_20261202.md`; the user approved the spend). Every sound below is
+**installed** (WAV and row) and **named in monsters.yml** (this lane, holding `output/xeen_locks/bindings.lock`).
+Same loudness rules as batch 1; the heavy bodies (Annihilator, demon heads, giants, Snow Beast) -8 with a 30 Hz
+high-pass and a low shelf. Picks and reasons: `listening.yml` / `picks.yml`, measured by `analyze.py`
+(`review/analysis.txt`, `review/sheets/monsters__<family>.png`); **picked without ears**: confirm by ear on the review
+page. Credits: **1 413 charged, 5 088 committed** (93 requests: 84 first takes and three re-prompted sounds); whole:
+**39 825 charged, 140 258 committed** of 150 000 (the job file's budget raised from 140 000 for this session).
+
+| Family (monster ids) | Set (attack, death, wince, fidget) | Ids | Tiers on the set | Pitched or processed set (ids +4..7) | Credits charged |
+| --- | --- | --- | --- | --- | --: |
+| Annihilator (11611) | `xeen_annihilator` | 62240-62243 | robots B Annihilator (Patrol and Autobot keep the sphere robot's) | — | 240 |
+| Demon heads (11630, 11631) | `xeen_demonhead` | 62250-62253 | A Demon | `xeen_devil` (-2): B Devil | 186 |
+| Giants (11081, 11082, 11084, 11085) | `xeen_giant` | 62260-62263 | B Giant, E the People's Giant | `xeen_giant_c` (-2): C Elder Giant, F the People's Elder Giant | 186 |
+| Jester (11231, 11260) | `xeen_jester` | 62270-62273 | madmen B Mad Fool (A and C keep `xeen_madman`) | `xeen_polterfool`: spirits A Polter-Fool, the set as a ghost: 1 semitone down, a double 0.3 semitones up at -6 dB 30 ms late, a 1.2 s dark room at 0.45, high-passed at 150 Hz | 234 |
+| Beholder Bat (11312) | `xeen_beholderbat` | 62280-62283 | night bats C | — | 207 |
+| Snow Beast (11412) | `xeen_yeti` | 62290-62293 | wolves C | — | 177 |
+| Screamer (11632) | `xeen_screamer` | 62300-62303 | demons C | — | 183 |
+
+Reused, no credits:
+
+| Rows | Set | Ids | Why |
+| --- | --- | --- | --- |
+| Yak Master 11213 (XD-06's boss), Power Lich 11284 | `xeen_guardian_c`: the Guardian's set two semitones down (derived) | 62054-62057 | floating skulls on the Guardian's body, bigger than the Guardian (level 24) |
+| Sewer Stalker 11401, Stalker Matriarch 11402 | `xeen_toad`, `xeen_toad_c` | 62000-62007 | on the toad's body; the Matriarch on the toads' pitched tier |
+| Bat Queen 11310 | `xeen_harpy_c` | 62124-62127 | on the harpy's body, as the Harpy Queen |
+
+The Cyclopes 11080 and 11083 stay on MM8's cyclops body, so they keep the cyclops sounds; Wererat 11400 and Rooka keep
+the ratman's.
+
+**Re-prompted** (the lane's traps): the Annihilator's fidget (all three first takes were ticks with nothing under
+600 Hz, a toy rather than a heavy walker: the second asks for the feet's thuds and the plates' clank); the Beholder
+Bat's attack ("roaring ... burst of fire" gave sub-bass booms, 70-99 % under 150 Hz: the second asks for the squelch
+and a crackling spray, high-passed at 80 Hz); the jester's fidget (the juggled balls came out as sub-bass slaps or a
+bell tinkle alone, no giggle: the second puts the voice first). Passed over by measurement: sub-bass-only fidgets
+(demon head v1/v2, giant v1/v2, Beholder Bat v1/v3), takes that hold full level to their last frame (demon head attack
+and death, Snow Beast death), a sizzle 68 % above 8 kHz (the Beholder Bat's second-prompt v1).
+
+**Checked:** `build_world.py --check` before the edit: only `monster_descriptors.txt` differed, in exactly the four
+sound columns of the 17 rows above; after `build_world.py`, 0 differ. `tools/xeen/check_monster_sounds.py`: 342 rows,
+449 sounds, 0 faults. In the game (`build/game/openyamm`, minimised isolated run on D1 with `OPENYAMM_AUDIO_TRACE=1`,
+startup console `work/au_s7.console`, log `work/au_s7_game.log`): all 17 rows spawn (`actor spawn`, 18 commands, 0
+failed), and the 44 new ids by `evt.PlaySound` each resolve to `audio/xeen/<name>.wav` and decode (`result=loaded`
+with its frame count). Monster voices themselves are not traced (`playActorSound` logs nothing), as in session 2.
+
 ## Planned (later batches)
 
 - Events: the rim fall, the ghost waves' arrival (X5), Newcastle's building stages, the arena gong, the Ancient logs'

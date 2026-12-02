@@ -1,0 +1,19 @@
+derived: xeen_jester_wince
+
+kind: derived
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+pitch: -1
+undertone:
+  semitones: 0.3
+  gain_db: -6
+  delay_ms: 30
+room:
+  seconds: 1.2
+  mix: 0.45
+  lowpass_hz: 3500
+  predelay_ms: 25
+highpass_hz: 150
+loudness_db: -9

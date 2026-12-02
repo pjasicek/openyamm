@@ -11,7 +11,7 @@
 # positional ambient sounds, devdocs/AMBIENT_SOUNDS.md). A job's `gain_db` is applied by install.py last (D-117: the
 # treble beds meadow, savannah and night -6 dB).
 schema: openyamm.elevenlabs.jobs.v1
-budget: 140000                    # session 5 (2026-11-21): raised by the user's word ("use however much you need, if it makes sense")
+budget: 150000                    # session 5 (2026-11-21): raised by the user's word ("use however much you need, if it makes sense"); 150 000 for session 7 (2026-12-02, the remade models' sets: the user approved about 1.5-2k charged)
 music: false                      # music stays MM6-MM8 tracks by number (ROADMAP Q9, devdocs/xeen/MUSIC.md)
 defaults:
   kind: sfx
@@ -2075,3 +2075,300 @@ jobs:
       A warm summer night in the countryside: a soft steady chorus of field crickets with warm mid-pitched chirps,
       a few frogs croaking by a distant pond, a light breeze rustling the long grass, an owl hooting far away now
       and then, calm and peaceful, no voices, no music, ambience
+
+  # === Session 7 (2026-12-02): the remade models' own sets (brief devdocs/xeen/briefs/AU_REMAKE_VOICES_20261202.md) ===
+  # The model remake (MODEL_REMAKE_PLAN.md, 2026-12-01) gave these rows bodies of their own; their borrowed MM6-MM8
+  # sets no longer fit. One set each (attack, wince, death, fidget); a bigger tier is the set pitched down. Prompts
+  # keep a voiced or mid-band part in every sound (the lane's traps: sub-bass-only fidgets, hiss with nothing under
+  # 600 Hz, tonal whistles), and avoid "hum" and "drone" on the fidgets.
+
+  # --- Annihilator (11611, robots B): a six-legged spider walker with two six-barrel gatlings, on the sphere robot today
+  - id: xeen_annihilator_attack
+    group: "Monsters: Annihilator"
+    use: "Annihilator's attack and its energy shot (two rotary guns)"
+    duration: 1.2
+    loudness_db: -8
+    highpass_hz: 30
+    low_shelf: {hz: 120, db: 4}
+    score_bias: power
+    prompt: >-
+      A heavy war robot opening fire: the fast whirring spin-up of two rotary six-barrel guns and a rattling burst of
+      crackling electric energy shots, mechanical clatter, close
+  - id: xeen_annihilator_wince
+    group: "Monsters: Annihilator"
+    use: "Annihilator hurt"
+    duration: 0.6
+    loudness_db: -8
+    highpass_hz: 30
+    low_shelf: {hz: 120, db: 4}
+    score_bias: power
+    prompt: >-
+      A heavy armoured war robot struck by a weapon: a loud ringing clang on thick metal plate, a spray of sparks and
+      a short grinding servo whirr, close
+  - id: xeen_annihilator_death
+    group: "Monsters: Annihilator"
+    use: "Annihilator's death"
+    duration: 2.2
+    loudness_db: -8
+    highpass_hz: 30
+    low_shelf: {hz: 120, db: 4}
+    score_bias: power
+    prompt: >-
+      A heavy spider-legged war robot destroyed: an electric overload crackle and a small explosion, its gun barrels
+      spinning down, thin metal legs buckling and the armoured body crashing onto a stone floor with a clatter of parts
+  - id: xeen_annihilator_fidget
+    group: "Monsters: Annihilator"
+    use: "Annihilator's idle fidget"
+    duration: 1.6
+    loudness_db: -11
+    # The first prompt ("... quick clicking and whirring of small leg servos, pointed metal feet tapping on stone, a
+    # short hydraulic hiss and a ratcheting click of a gun barrel turning, close") gave thin ticks with nothing under
+    # 600 Hz (0-1 %, centroid 5.7-7.6 kHz): a toy, not a heavy walker. Re-prompted with the weight and the plates.
+    prompt: >-
+      A heavy six-legged war robot shifting its weight while standing guard: heavy metal feet thudding and scraping
+      on stone, armour plates clanking, a servo whirr and a ratcheting click, close
+
+  # --- Demon heads (11630 Demon; 11631 Devil, pitched): a huge floating horned head with interlocking teeth, on MM7's demon
+  - id: xeen_demonhead_attack
+    group: "Monsters: demon heads"
+    use: "Demon (floating head) attack and its spells"
+    duration: 1.2
+    loudness_db: -8
+    highpass_hz: 30
+    low_shelf: {hz: 120, db: 4}
+    score_bias: power
+    prompt: >-
+      A huge floating demon head attacking: a monstrous guttural snarling roar through clenched teeth, the hard snap of
+      enormous jaws biting shut, and a whoosh of fire, close
+  - id: xeen_demonhead_wince
+    group: "Monsters: demon heads"
+    use: "Demon hurt"
+    duration: 0.6
+    loudness_db: -8
+    highpass_hz: 30
+    low_shelf: {hz: 120, db: 4}
+    score_bias: power
+    prompt: "A huge demon head struck by a weapon: a short furious pained snarl from a big throat through gritted teeth, close"
+  - id: xeen_demonhead_death
+    group: "Monsters: demon heads"
+    use: "Demon's death"
+    duration: 2.2
+    loudness_db: -8
+    highpass_hz: 30
+    low_shelf: {hz: 120, db: 4}
+    score_bias: power
+    prompt: >-
+      A huge demon head dying: a long monstrous roar that breaks into a choking gurgling growl, then a hollow heavy
+      crash onto stone and a fading crackle of embers
+  - id: xeen_demonhead_fidget
+    group: "Monsters: demon heads"
+    use: "Demon's idle fidget"
+    duration: 1.6
+    loudness_db: -11
+    prompt: >-
+      A huge floating demon head waiting: a slow growling snort from a big throat, its huge teeth grinding and clicking
+      together, a wet rasping breath, close
+  - {id: xeen_devil_attack, kind: derived, from: [xeen_demonhead_attack], pitch: -2, group: "Monsters: demon heads", use: "Devil (B) attack, the demon head's set two semitones down"}
+  - {id: xeen_devil_wince, kind: derived, from: [xeen_demonhead_wince], pitch: -2, group: "Monsters: demon heads", use: "Devil hurt"}
+  - {id: xeen_devil_death, kind: derived, from: [xeen_demonhead_death], pitch: -2, group: "Monsters: demon heads", use: "Devil's death"}
+  - {id: xeen_devil_fidget, kind: derived, from: [xeen_demonhead_fidget], pitch: -2, group: "Monsters: demon heads", use: "Devil's fidget"}
+
+  # --- Giants (11081, 11084 Giant; 11082, 11085 Elder Giant, pitched): a 3 m bearded brute with two hooks, on the cyclops
+  - id: xeen_giant_attack
+    group: "Monsters: giants"
+    use: "Giant's attack (hooks; tiers E/F also throw rocks)"
+    duration: 1.2
+    loudness_db: -8
+    highpass_hz: 30
+    low_shelf: {hz: 120, db: 4}
+    score_bias: power
+    prompt: >-
+      A huge fat giant man swinging heavy iron hooks: a deep effortful bellowing grunt from a big chest, a heavy whoosh
+      and a thudding metal impact, close
+  - id: xeen_giant_wince
+    group: "Monsters: giants"
+    use: "Giant hurt"
+    duration: 0.6
+    loudness_db: -8
+    highpass_hz: 30
+    low_shelf: {hz: 120, db: 4}
+    score_bias: power
+    prompt: "A huge giant man hurt: a short deep booming grunt of pain from a big chest, close"
+  - id: xeen_giant_death
+    group: "Monsters: giants"
+    use: "Giant's death"
+    duration: 2.2
+    loudness_db: -8
+    highpass_hz: 30
+    low_shelf: {hz: 120, db: 4}
+    score_bias: power
+    prompt: >-
+      A huge giant man dying: a long deep groaning bellow that weakens and fades, then his enormous body crashing
+      heavily onto the ground and two iron hooks clanking down
+  - id: xeen_giant_fidget
+    group: "Monsters: giants"
+    use: "Giant's idle fidget"
+    duration: 1.6
+    loudness_db: -11
+    prompt: >-
+      A huge fat giant man idling: a loud snort, a grumbling throat-clearing mutter in a deep voice and a short
+      dim-witted chuckle, heavy breathing, close
+  - {id: xeen_giant_c_attack, kind: derived, from: [xeen_giant_attack], pitch: -2, group: "Monsters: giants", use: "Elder Giant (C, F) attack, the giant's set two semitones down"}
+  - {id: xeen_giant_c_wince, kind: derived, from: [xeen_giant_wince], pitch: -2, group: "Monsters: giants", use: "Elder Giant hurt"}
+  - {id: xeen_giant_c_death, kind: derived, from: [xeen_giant_death], pitch: -2, group: "Monsters: giants", use: "Elder Giant's death"}
+  - {id: xeen_giant_c_fidget, kind: derived, from: [xeen_giant_fidget], pitch: -2, group: "Monsters: giants", use: "Elder Giant's fidget"}
+
+  # --- Jester (11231 Mad Fool; 11260 Polter-Fool, its spectral tier): a juggling jester with a belled cap
+  - id: xeen_jester_attack
+    group: "Monsters: jester"
+    use: "Mad Fool's attack (the juggling balls thrown)"
+    duration: 1.0
+    loudness_db: -9
+    prompt: >-
+      A mischievous court jester attacking: a shrill mocking male giggle, the jingle of the little bells on his cap and
+      a quick whoosh of thrown juggling balls, close
+  - id: xeen_jester_wince
+    group: "Monsters: jester"
+    use: "Mad Fool hurt"
+    duration: 0.6
+    loudness_db: -9
+    prompt: "A court jester hurt: a short high male yelp of pain and a jangle of the small bells on his cap, close"
+  - id: xeen_jester_death
+    group: "Monsters: jester"
+    use: "Mad Fool's death"
+    duration: 1.8
+    loudness_db: -9
+    prompt: >-
+      A court jester dying: a wheezing male giggle that falls in pitch and breaks into a groan, the bells on his cap
+      jingling as he collapses onto the floor
+  - id: xeen_jester_fidget
+    group: "Monsters: jester"
+    use: "Mad Fool's idle fidget (a giggle and his bells)"
+    duration: 1.8
+    loudness_db: -11
+    # The first prompt ("A court jester juggling: soft leather balls slapping into his palms in a steady rhythm, the
+    # tinkle of little bells on his cap and a quiet silly male giggle, close") gave the slaps as sub-bass thumps
+    # (60-89 % under 150 Hz) or a bell tinkle alone (nothing at 150-2 500 Hz), no giggle in any take: re-prompted with
+    # the voice first and without the slaps.
+    prompt: >-
+      A court jester idling: a silly high-pitched male giggle to himself, a short mocking hum of a tune, and a shake
+      of the little bells on his cap, close
+  # The Polter-Fool is the jester's see-through spectral tier: the same set, thinned, doubled a quarter tone up (a
+  # wavering ghost) and in a long dark room. No new generation.
+  - {id: xeen_polterfool_attack, kind: derived, from: [xeen_jester_attack], pitch: -1, undertone: {semitones: 0.3, gain_db: -6, delay_ms: 30}, room: {seconds: 1.2, mix: 0.45, lowpass_hz: 3500, predelay_ms: 25}, highpass_hz: 150, loudness_db: -9, group: "Monsters: jester", use: "Polter-Fool (spirits A) attack: the jester's set as a ghost"}
+  - {id: xeen_polterfool_wince, kind: derived, from: [xeen_jester_wince], pitch: -1, undertone: {semitones: 0.3, gain_db: -6, delay_ms: 30}, room: {seconds: 1.2, mix: 0.45, lowpass_hz: 3500, predelay_ms: 25}, highpass_hz: 150, loudness_db: -9, group: "Monsters: jester", use: "Polter-Fool hurt"}
+  - {id: xeen_polterfool_death, kind: derived, from: [xeen_jester_death], pitch: -1, undertone: {semitones: 0.3, gain_db: -6, delay_ms: 30}, room: {seconds: 1.2, mix: 0.45, lowpass_hz: 3500, predelay_ms: 25}, highpass_hz: 150, loudness_db: -9, group: "Monsters: jester", use: "Polter-Fool's death"}
+  - {id: xeen_polterfool_fidget, kind: derived, from: [xeen_jester_fidget], pitch: -1, undertone: {semitones: 0.3, gain_db: -6, delay_ms: 30}, room: {seconds: 1.2, mix: 0.45, lowpass_hz: 3500, predelay_ms: 25}, highpass_hz: 150, loudness_db: -11, group: "Monsters: jester", use: "Polter-Fool's fidget"}
+
+  # --- Beholder Bat (11312, night bats C): a big yellow eyeball with red bat wings that fires from the pupil, on the bat
+  - id: xeen_beholderbat_attack
+    group: "Monsters: Beholder Bat"
+    use: "Beholder Bat's attack (a fire beam from the pupil)"
+    duration: 1.1
+    loudness_db: -9
+    highpass_hz: 80
+    # The first prompt ("... two quick leathery bat wing flaps, a wet fleshy squelch and a roaring crackling burst of
+    # fire, close") gave a sub-bass whoomph (70-99 % under 150 Hz, centroid 27-568 Hz): "roaring" is the boom. The
+    # second asks for the crackle and the squelch, high-passed at 80 Hz.
+    prompt: >-
+      A flying eyeball monster spitting a jet of fire from its pupil: a sharp wet squelch, then a short whoosh and a
+      crackling sputtering spray of flame with popping sparks, and a quick flap of leathery wings, close
+  - id: xeen_beholderbat_wince
+    group: "Monsters: Beholder Bat"
+    use: "Beholder Bat hurt"
+    duration: 0.6
+    loudness_db: -9
+    prompt: "A flying eyeball creature hurt: a wet squelch and a short shrill voiced squeal, close"
+  - id: xeen_beholderbat_death
+    group: "Monsters: Beholder Bat"
+    use: "Beholder Bat's death"
+    duration: 1.8
+    loudness_db: -9
+    prompt: >-
+      A flying giant eyeball creature dying: a gurgling squealing cry, leathery wings flapping weakly and stopping, and
+      a soft heavy wet splat onto stone
+  - id: xeen_beholderbat_fidget
+    group: "Monsters: Beholder Bat"
+    use: "Beholder Bat's idle fidget"
+    duration: 1.6
+    loudness_db: -11
+    prompt: >-
+      A giant eyeball with bat wings hovering: steady leathery wing flaps, a moist squelching blink and a soft clicking
+      chitter, close
+
+  # --- Snow Beast (11412, wolves C): a white-furred yeti 2.15 m tall, on the dire wolf today
+  - id: xeen_yeti_attack
+    group: "Monsters: Snow Beast"
+    use: "Snow Beast's attack (a claw swipe)"
+    duration: 1.1
+    loudness_db: -8
+    highpass_hz: 30
+    low_shelf: {hz: 120, db: 4}
+    score_bias: power
+    prompt: >-
+      A huge white-furred yeti attacking: a ferocious roaring bellow from an ape-like throat and a heavy swiping claw
+      blow, close
+  - id: xeen_yeti_wince
+    group: "Monsters: Snow Beast"
+    use: "Snow Beast hurt"
+    duration: 0.6
+    loudness_db: -8
+    highpass_hz: 30
+    low_shelf: {hz: 120, db: 4}
+    score_bias: power
+    prompt: "A huge furry ape-like yeti hurt: a short angry hooting roar of pain, close"
+  - id: xeen_yeti_death
+    group: "Monsters: Snow Beast"
+    use: "Snow Beast's death"
+    duration: 2.0
+    loudness_db: -8
+    highpass_hz: 30
+    low_shelf: {hz: 120, db: 4}
+    score_bias: power
+    prompt: >-
+      A huge furry ape-like yeti dying: a long anguished howl that fades into a moan, then its heavy body falling into
+      packed snow
+  - id: xeen_yeti_fidget
+    group: "Monsters: Snow Beast"
+    use: "Snow Beast's idle fidget"
+    duration: 1.6
+    loudness_db: -11
+    prompt: >-
+      A huge furry ape-like yeti standing in the snow: a snuffling snort, a grumbling huff and two short hooting
+      calls, close
+
+  # --- Screamer (11632, demons C): a shirtless, bloodied undead man (MM7's zombie body), on MM7's demon today
+  - id: xeen_screamer_attack
+    group: "Monsters: Screamer"
+    use: "Screamer's attack"
+    duration: 1.1
+    loudness_db: -9
+    prompt: "An undead man lunging to attack: a piercing hoarse ragged scream of rage from a rotten throat, close"
+  - id: xeen_screamer_wince
+    group: "Monsters: Screamer"
+    use: "Screamer hurt"
+    duration: 0.6
+    loudness_db: -9
+    prompt: "An undead man hurt: a short raspy strangled shriek, close"
+  - id: xeen_screamer_death
+    group: "Monsters: Screamer"
+    use: "Screamer's death"
+    duration: 2.0
+    loudness_db: -9
+    prompt: >-
+      An undead man dying: a long wavering hoarse scream that cracks and fades into a gurgling death rattle, and a body
+      falling to the floor
+  - id: xeen_screamer_fidget
+    group: "Monsters: Screamer"
+    use: "Screamer's idle fidget"
+    duration: 1.8
+    loudness_db: -11
+    prompt: >-
+      An undead man shambling: a ragged rasping moan rising into a short strangled shriek, wet wheezing breaths, close
+
+  # --- Reused sets (no credits): the Guardian's set two semitones down for the floating skulls on its body that should
+  # sound bigger (Yak Master 11213, XD-06's boss; Power Lich 11284, level 75)
+  - {id: xeen_guardian_c_attack, kind: derived, from: [xeen_guardian_attack], pitch: -2, group: "Monsters: Guardian", use: "Yak Master and Power Lich (skulls on the Guardian's body) attack, the Guardian's set two semitones down"}
+  - {id: xeen_guardian_c_wince, kind: derived, from: [xeen_guardian_wince], pitch: -2, group: "Monsters: Guardian", use: "Yak Master and Power Lich hurt"}
+  - {id: xeen_guardian_c_death, kind: derived, from: [xeen_guardian_death], pitch: -2, group: "Monsters: Guardian", use: "Yak Master and Power Lich death"}
+  - {id: xeen_guardian_c_fidget, kind: derived, from: [xeen_guardian_fidget], pitch: -2, group: "Monsters: Guardian", use: "Yak Master and Power Lich fidget"}

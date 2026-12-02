@@ -1,0 +1,4 @@
+# D-243, held by remake_d: apply in the same pass as FD-04's rebuild (6 placed at 180).
+edits:
+- old: "      D: {id: 11284, name: Power Lich, level: 75, look: C, model: worlds/xeen/models/xeen_guardian.glb, skin: xgdn_lich, fly: Y,"
+  new: "      D: {id: 11284, name: Power Lich, level: 75, look: C, model: worlds/xeen/models/xeen_guardian.glb, skin: xgdn_lich, fly: Y,\n          height: 100,   # D-243: drawn top"

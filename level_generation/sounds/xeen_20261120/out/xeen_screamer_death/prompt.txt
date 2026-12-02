@@ -1,0 +1,9 @@
+An undead man dying: a long wavering hoarse scream that cracks and fades into a gurgling death rattle, and a body falling to the floor
+
+kind: sfx
+duration: 2.0
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+loudness_db: -9

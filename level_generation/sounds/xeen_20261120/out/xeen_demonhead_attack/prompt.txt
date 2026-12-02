@@ -1,0 +1,14 @@
+A huge floating demon head attacking: a monstrous guttural snarling roar through clenched teeth, the hard snap of enormous jaws biting shut, and a whoosh of fire, close
+
+kind: sfx
+duration: 1.2
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 30
+low_shelf:
+  hz: 120
+  db: 4
+loudness_db: -8
+score_bias: power

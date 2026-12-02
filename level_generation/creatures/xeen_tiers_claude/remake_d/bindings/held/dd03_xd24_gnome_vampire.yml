@@ -1,0 +1,4 @@
+# D-243, held by remake_d: apply in the same pass as DD-03's and XD-24's rebuilds (4 + 16 placed at 176/68).
+edits:
+- old: "      A: {name: Gnome Vampire, level: 32, skin: xvam_gnome, bonus: DrainSP}"
+  new: "      A: {name: Gnome Vampire, level: 32, skin: xvam_gnome, bonus: DrainSP, height: 152, radius: 51}   # D-243: drawn top at 0.75"

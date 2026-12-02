@@ -1,0 +1,7 @@
+# D-243, held by remake_d: apply in the same pass as D3's rebuild (15 Hell Hornets and 3 Hornet Swarms placed at 220).
+# The Hornet Swarm (same body, drawn 141) is included as D-243's "hornets"; drop its edit if only A is wanted.
+edits:
+- old: "      A: {name: Hell Hornet, level: 35, skin: hornet_a, bonus: Poison2}"
+  new: "      A: {name: Hell Hornet, level: 35, skin: hornet_a, bonus: Poison2, height: 141}   # D-243: drawn top"
+- old: "      B: {name: Hornet Swarm, level: 42, skin: hornet_b, bonus: Age, recovery: 60}"
+  new: "      B: {name: Hornet Swarm, level: 42, skin: hornet_b, bonus: Age, recovery: 60, height: 141}"

@@ -1,0 +1,14 @@
+A huge demon head dying: a long monstrous roar that breaks into a choking gurgling growl, then a hollow heavy crash onto stone and a fading crackle of embers
+
+kind: sfx
+duration: 2.2
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+highpass_hz: 30
+low_shelf:
+  hz: 120
+  db: 4
+loudness_db: -8
+score_bias: power

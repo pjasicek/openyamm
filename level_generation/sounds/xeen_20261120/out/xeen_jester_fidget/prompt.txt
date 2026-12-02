@@ -1,0 +1,9 @@
+A court jester idling: a silly high-pitched male giggle to himself, a short mocking hum of a tune, and a shake of the little bells on his cap, close
+
+kind: sfx
+duration: 1.8
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+loudness_db: -11

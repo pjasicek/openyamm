@@ -1,0 +1,9 @@
+A heavy six-legged war robot shifting its weight while standing guard: heavy metal feet thudding and scraping on stone, armour plates clanking, a servo whirr and a ratcheting click, close
+
+kind: sfx
+duration: 1.6
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+loudness_db: -11

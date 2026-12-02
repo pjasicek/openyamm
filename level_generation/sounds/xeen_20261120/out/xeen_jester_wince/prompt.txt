@@ -1,0 +1,9 @@
+A court jester hurt: a short high male yelp of pain and a jangle of the small bells on his cap, close
+
+kind: sfx
+duration: 0.6
+loop: false
+variants: 3
+model: eleven_text_to_sound_v2
+prompt_influence: 0.45
+loudness_db: -9

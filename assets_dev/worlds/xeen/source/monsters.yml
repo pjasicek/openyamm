@@ -268,17 +268,17 @@ families:
       # A-C are the wild giants (X5's corner, D5's Quivering Forest, D-49 Q2): the family's faction `xeen_giants`, always
       # hostile; no Q-D16 rule reads it, so killing them never turns the People.
       A: {name: Cyclops, level: 36, bonus: Afraid, attack2: [Phys, curve, Rock, 25]}
-      B: {name: Giant, level: 50, bonus: Uncon}
-      C: {name: Elder Giant, level: 62, bonus: Uncon}
+      B: {sounds: xeen_giant, name: Giant, level: 50, bonus: Uncon}   # AU session 7 (devdocs/xeen/AUDIO.md)
+      C: {sounds: xeen_giant_c, name: Elder Giant, level: 62, bonus: Uncon}   # AU session 7 (devdocs/xeen/AUDIO.md)
       # The People (D-47 Q22, Q23): Gurodel's household in DD-24 and his hold on D5, one faction
       # (`xeen_giants_people`), peaceful at load, hostile on Q-D16 war, Q-D12 hostile or camp burned, or
       # q-d16.hall_attacked (relation_rules). Levels 38/50/58 inside the hall's band; placed only.
       # D-221: the People all throw (the boulder store's rocks); the crack is a refuge from clubs, not from rocks.
       D: {id: 11083, name: Cyclops, level: 38, look: A, bonus: Afraid, attack2: [Phys, curve, Rock, 25], faction: people,
           party: friendly, note: "DD-24 and D5, the People (D-47)"}
-      E: {id: 11084, name: Giant, level: 50, look: B, bonus: Uncon, attack2: [Phys, curve, Rock, 25], faction: people,
+      E: {sounds: xeen_giant, id: 11084, name: Giant, level: 50, look: B, bonus: Uncon, attack2: [Phys, curve, Rock, 25], faction: people,
           note: "DD-24 and D5, the People (D-47)"}
-      F: {id: 11085, name: Elder Giant, level: 58, look: C, bonus: Uncon, attack2: [Phys, curve, Rock, 25], faction: people,
+      F: {sounds: xeen_giant_c, id: 11085, name: Elder Giant, level: 58, look: C, bonus: Uncon, attack2: [Phys, curve, Rock, 25], faction: people,
           note: "DD-24 and D5, the People (D-47)"}
 
   minotaurs:
@@ -554,7 +554,7 @@ families:
       C: {name: Yak Elder, level: 28, skin: xcle_c, spell: [Mind Blast, E, 6, 25]}
     bosses:
       # R4 (remake_a, 2026-12-01): the Yak Master is Xeen 83's floating skull, on the guardian's body (a flier, as in Xeen)
-      - {key: yak_master, id: 11213, name: Yak Master, level: 35, model: worlds/xeen/models/xeen_guardian.glb,
+      - {sounds: xeen_guardian_c, key: yak_master, id: 11213, name: Yak Master, level: 35, model: worlds/xeen/models/xeen_guardian.glb,
          skin: xgdn_yak, look: C, fly: Y, radius: 60, ranged_flyer: "Xeen 83's skull floats and casts", bonus: Curse,
          spell: [Mind Blast, M, 8, 35], spell2: [Fireball, M, 8, 25], note: XD-06's boss}
 
@@ -587,7 +587,7 @@ families:
     tiers:
       A: {name: Insane Beggar, level: 4, bonus: Insane}
       # D-243 (xeen_jester_claude): the jester of Clouds image 10, opaque tier
-      B: {name: Mad Fool, level: 8, model: worlds/xeen/models/xeen_jester.glb, skin: xjst_a, bonus: Insane, radius: 60}   # D-244
+      B: {sounds: xeen_jester, name: Mad Fool, level: 8, model: worlds/xeen/models/xeen_jester.glb, skin: xjst_a, bonus: Insane, radius: 60}   # D-244
       C: {name: Raving Lunatic, level: 12, bonus: Insane, note: added so a spawn slot can never pick a missing tier}
       # D-39 XD-14 Q4: behind the bars, freed by q-c8.peasant_freed (A3) and hidden on later loads; not counted.
       D: {id: 11233, name: Trapped Peasant, level: 4, look: A, faction: basenji_prisoner, party: friendly,
@@ -634,7 +634,7 @@ families:
     tiers:
       # D-243 (xeen_jester_claude): the jester of Clouds image 10 in its see-through spectral tier (BLEND); on foot,
       # as Xeen's own data has it (monster 78, flying 0), not the borrowed sheet ghost's flight
-      A: {name: Polter-Fool, level: 18, model: worlds/xeen/models/xeen_jester.glb, skin: xjst_p, bonus: Age, fly: N}
+      A: {sounds: xeen_polterfool, name: Polter-Fool, level: 18, model: worlds/xeen/models/xeen_jester.glb, skin: xjst_p, bonus: Age, fly: N}
       B: {name: Tomb Guard, level: 26, model: worlds/xeen/models/xeen_m242.glb, skin: xghs_a, bonus: Age}
       C: {name: Tomb Terror, level: 40, model: worlds/xeen/models/xeen_m242.glb, skin: xghs_b, bonus: Curse}
       D: {id: 11263, name: Ghost Rider, level: 27, look: B, model: worlds/xeen/models/xeen_kni_ghost.glb,
@@ -681,7 +681,7 @@ families:
       # D-57 Q30: ordinary tiers with ordinary HP (788, 978), no longer boss rows (FD-04's dungeon places 6 and 8).
       # Descriptors Xeen Lich D / E (were Xeen Power Lich / Xeen Skeletal Lich); S's own recolour skins.
       # R4 (remake_a, 2026-12-01): Darkside 34's bronze floating skull, on the guardian's body (a flier, as in Xeen)
-      D: {id: 11284, name: Power Lich, level: 75, look: C, model: worlds/xeen/models/xeen_guardian.glb, skin: xgdn_lich, fly: Y,
+      D: {sounds: xeen_guardian_c, id: 11284, name: Power Lich, level: 75, look: C, model: worlds/xeen/models/xeen_guardian.glb, skin: xgdn_lich, fly: Y,
           ranged_flyer: "Darkside 34's skull floats and casts",
           spell: [Dragon Breath, M, 14, 30],
           note: "FD-04 Dungeon of Death (6 placed, D-57); placed only"}
@@ -742,9 +742,9 @@ families:
     where: Nightshadow, Ellinger's Tower, Gemstone Mines
     tiers:
       # R11 (remake_c, 2026-12-01): Clouds 16 is a winged woman: the Xeen copy of MM6's harpy in a blue dress
-      A: {name: Bat Queen, level: 10, model: worlds/xeen/models/xeen_hrp.glb, skin: xhrp_bq, bonus: Weak}
+      A: {sounds: xeen_harpy_c, name: Bat Queen, level: 10, model: worlds/xeen/models/xeen_hrp.glb, skin: xhrp_bq, bonus: Weak}
       B: {name: Vampire Bat, level: 14, skin: xbat_e, bonus: DrainSP}
-      C: {name: Beholder Bat, level: 20, model: worlds/xeen/models/xeen_beholderbat.glb, skin: xbb_a, type: Fire,
+      C: {sounds: xeen_beholderbat, name: Beholder Bat, level: 20, model: worlds/xeen/models/xeen_beholderbat.glb, skin: xbb_a, type: Fire,
           missile: Fire, resist: {fire: imm},
           ranged_flyer: "the source's Beholder Bat breathes on the whole party (A)"}
 
@@ -890,8 +890,8 @@ families:
     resist: {body: +10, water: +10}
     tiers:
       A: {name: Wererat, level: 18, skin: xrtm_a, bonus: Disease2}
-      B: {name: Sewer Stalker, level: 25, model: worlds/xeen/models/xeen_toad.glb, skin: xstk_b, bonus: Disease2, radius: 88}   # D-244 (height 90 held for DD-18/DD-20)
-      C: {name: Stalker Matriarch, level: 35, model: worlds/xeen/models/xeen_toad.glb, skin: xstk_c, bonus: Disease3, radius: 100}   # D-244 (height 102 held for DD-18/DD-20)
+      B: {sounds: xeen_toad, name: Sewer Stalker, level: 25, model: worlds/xeen/models/xeen_toad.glb, skin: xstk_b, bonus: Disease2, radius: 88}   # D-244 (height 90 held for DD-18/DD-20)
+      C: {sounds: xeen_toad_c, name: Stalker Matriarch, level: 35, model: worlds/xeen/models/xeen_toad.glb, skin: xstk_c, bonus: Disease3, radius: 100}   # D-244 (height 102 held for DD-18/DD-20)
     bosses:
       - {key: rat_queen, id: 11403, name: Rooka the Rat Queen, level: 24, skin: xrtm_c, look: C, bonus: Disease2,
          modifiers: [{frenzy: {health_below: 0.5}}], note: DD-01's nest}
@@ -908,7 +908,7 @@ families:
       A: {name: Dark Wolf, level: 16}
       # Bodies by S's models (S, 2026-11-20): the sabertooth (xeen_saber) stands 191, the Snow Beast (xeen_bf) ~215.
       B: {name: Sabertooth, level: 22, skin: saber_a, height: 191, recovery: 60}
-      C: {name: Snow Beast, level: 28, skin: xbf_a, height: 215, resist: {water: imm, fire: 0}}
+      C: {sounds: xeen_yeti, name: Snow Beast, level: 28, skin: xbf_a, height: 215, resist: {water: imm, fire: 0}}
       # DD-13's kennel (D-25): with the pass ogres, friendly on q-d11 friends, hostile on q-d11 hostile.
       D: {id: 11413, name: Kennel Sabertooth, level: 22, look: B, skin: saber_a, height: 191, recovery: 60, faction: ogres/pass,
           note: DD-13 Ogre Forts' kennel (Sabertooth's numbers)}
@@ -1299,7 +1299,7 @@ families:
       A: {name: Patrol, level: 50, type: Ener, missile: Ener}
       # N3 (2026-12-01): the Annihilator is its own spider-legged walker (Darkside image 2), so it walks (fly N)
       # instead of hovering like the sphere robots; it still shoots its Energy missile.
-      B: {name: Annihilator, level: 62, type: Ener, missile: Ener, fly: N, radius: 106,   # D-244: the wide pose's reach
+      B: {sounds: xeen_annihilator, name: Annihilator, level: 62, type: Ener, missile: Ener, fly: N, radius: 106,   # D-244: the wide pose's reach
           model: worlds/xeen/models/xeen_annihilator.glb, skin: annihilator_a}
       C: {name: Autobot, level: 75, type: Ener, missile: Ener, bonus: Errad}
 
@@ -1403,13 +1403,13 @@ families:
     where: Volcano Cave, Castle Xeen, Temple of Bark
     theme: demon
     tiers:
-      A: {name: Demon, level: 42, model: worlds/xeen/models/xeen_demonhead.glb, skin: xdh_demon, fly: Y,
+      A: {sounds: xeen_demonhead, name: Demon, level: 42, model: worlds/xeen/models/xeen_demonhead.glb, skin: xdh_demon, fly: Y,
           spell: [Fireball, M, 8, 25]}
-      B: {name: Devil, level: 50, model: worlds/xeen/models/xeen_demonhead.glb, skin: xdh_devil, fly: Y,
+      B: {sounds: xeen_devil, name: Devil, level: 50, model: worlds/xeen/models/xeen_demonhead.glb, skin: xdh_devil, fly: Y,
           spell: [IceBlast, M, 10, 25]}
       # R10 (remake_b, 2026-12-01): the Screamer on the Xeen copy of MM7's zombie (shirtless, barefoot, bloodied) in pale
       # flesh with blue trousers (Darkside image 67); MM6's madman mm6_pmn2 (robed, bearded, long-haired) did not fit
-      C: {name: Screamer, level: 58, model: worlds/xeen/models/xeen_m438.glb, skin: xscr_a, type: Body, bonus: Poison3}
+      C: {sounds: xeen_screamer, name: Screamer, level: 58, model: worlds/xeen/models/xeen_m438.glb, skin: xscr_a, type: Body, bonus: Poison3}
     bosses:
       # T1 (remake_b, 2026-12-01): Barkman keeps the MM6 demon body on its Xeen copy, his own ash-grey and ember skin
       - {key: barkman, id: 11633, name: Barkman, level: 60, look: C, model: worlds/xeen/models/xeen_demon.glb, skin: xdem_bark, hp_x: 4, spell: [Incinerate, M, 12, 30],

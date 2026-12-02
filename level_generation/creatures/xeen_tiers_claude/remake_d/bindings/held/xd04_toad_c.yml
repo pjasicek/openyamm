@@ -1,0 +1,4 @@
+# D-244, held: apply in the same pass as XD-04's rebuild (Swamp Toads placed at 160; drawn top 102).
+edits:
+- old: "      C: {sounds: xeen_toad_c, name: Swamp Toad, level: 11, skin: toad_c, bonus: Poison1}"
+  new: "      C: {sounds: xeen_toad_c, name: Swamp Toad, level: 11, skin: toad_c, bonus: Poison1, height: 102}   # D-244: drawn top"
