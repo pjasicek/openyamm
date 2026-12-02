@@ -21,6 +21,9 @@
 
 namespace OpenYAMM::Game
 {
+// The least room ambient a sector's darkness level maps to, unless the scene sets `ambient_floor`.
+inline constexpr float IndoorDefaultAmbientFloor = 0.18f;
+
 struct IndoorBakedLighting;
 
 struct IndoorVertex
@@ -395,6 +398,9 @@ struct IndoorMapData
     MapMist mist;
     // The scene's model lighting (disabled for every map without it).
     IndoorModelLighting modelLighting;
+    // The scene's `ambient_floor`: the least room ambient a sector's darkness level maps to (devdocs/INDOOR_BAKED_LIGHTING.md
+    // "Ambient floor"); IndoorDefaultAmbientFloor for every map without it.
+    float ambientFloor = IndoorDefaultAmbientFloor;
     // The scene's open sky (disabled for every map without it).
     IndoorOpenSky openSky;
     // The scene's daylight on the sectors open to the sky (disabled for every map without it).

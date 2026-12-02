@@ -21,7 +21,6 @@ namespace OpenYAMM::Game
 namespace
 {
 constexpr uint32_t BlvLightDisabledAttribute = 0x08u;
-constexpr float IndoorAmbientMin = 0.18f;
 constexpr float IndoorAmbientMax = 1.0f;
 constexpr float IndoorLightScale = 1.35f;
 constexpr float IndoorTorchLightIntensityScale = 1.5f;
@@ -745,9 +744,14 @@ bool IndoorLightingRuntime::isBlvLightEnabledByState(
 
 float IndoorLightingRuntime::ambientFromMinAmbientLightLevel(int minAmbientLightLevel)
 {
+    return ambientFromMinAmbientLightLevel(minAmbientLightLevel, IndoorDefaultAmbientFloor);
+}
+
+float IndoorLightingRuntime::ambientFromMinAmbientLightLevel(int minAmbientLightLevel, float ambientFloor)
+{
     const int clampedLevel = std::clamp(minAmbientLightLevel, 0, 31);
     const float ambient = (248.0f - static_cast<float>(clampedLevel << 3)) / 255.0f;
-    return std::clamp(ambient, IndoorAmbientMin, IndoorAmbientMax);
+    return std::clamp(ambient, ambientFloor, IndoorAmbientMax);
 }
 
 int IndoorLightingRuntime::sectorAmbientLevel(const IndoorMapData &mapData, const EventRuntimeState *pState,
@@ -1366,13 +1370,13 @@ IndoorLightingFrame IndoorLightingRuntime::buildFrame(const IndoorLightingFrameI
             maxAmbientLightLevel = std::max(maxAmbientLightLevel, sectorAmbientLightLevel);
         }
 
-        frame.ambient = ambientFromMinAmbientLightLevel(maxAmbientLightLevel);
+        const float ambientFloor = input.pMapData->ambientFloor;
+        frame.ambient = ambientFromMinAmbientLightLevel(maxAmbientLightLevel, ambientFloor);
         frame.sectorAmbient.resize(input.pMapData->sectors.size());
         for (size_t sectorId = 0; sectorId < input.pMapData->sectors.size(); ++sectorId)
         {
-            frame.sectorAmbient[sectorId] =
-                ambientFromMinAmbientLightLevel(
-                    sectorAmbientLevel(*input.pMapData, input.pEventRuntimeState, sectorId));
+            frame.sectorAmbient[sectorId] = ambientFromMinAmbientLightLevel(
+                sectorAmbientLevel(*input.pMapData, input.pEventRuntimeState, sectorId), ambientFloor);
         }
     }
 

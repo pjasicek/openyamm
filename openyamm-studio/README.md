@@ -795,8 +795,8 @@ studio writes what they read since S8a, below).
   `spawn:s<index>`) and gives the card its profile (`region`: open to the sky with terrain, `city`, `dungeon`). An
   overlay project adds pulsing lights, ambient sounds, spawn points, destructibles (on the base map's face cogs or
   decorations) and water volumes at absolute positions, changes and removes the base map's own (`scene.changes`,
-  `scene.removals`), and atmosphere.yml's `open_sky`, `scene_fog`, `daylight`, `terrain` and `mist` replace the base
-  scene's blocks. `oymap build --assets` writes `<stem>_<project id>.scene.yml` (each touched list whole: the game
+  `scene.removals`), and atmosphere.yml's `open_sky`, `scene_fog`, `daylight`, `terrain`, `mist` and `ambient_floor`
+  (the least room ambient, devdocs/INDOOR_BAKED_LIGHTING.md) replace the base scene's blocks. `oymap build --assets` writes `<stem>_<project id>.scene.yml` (each touched list whole: the game
   replaces a list with an overlay's), checked with the game's overlay reader over the base scene, and new things'
   numbers in ids.lock.yml (lights from 49001, sounds and destructibles from 60001); install copies it beside the map
   (and takes away one the project no longer makes). `view.overlay` (and the drawer's **Overlay** tab, MCP `map_view`)

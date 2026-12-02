@@ -130,7 +130,10 @@ public:
     IndoorLightingFrame buildFrame(const IndoorLightingFrameInput &input) const;
 
     static bool isBlvLightEnabledByState(uint32_t attributes, const EventRuntimeState *pState, size_t lightId);
+    // A sector darkness level (0-31) as room ambient, never under the map's floor (IndoorMapData::ambientFloor); the
+    // first form uses the default floor (IndoorDefaultAmbientFloor).
     static float ambientFromMinAmbientLightLevel(int minAmbientLightLevel);
+    static float ambientFromMinAmbientLightLevel(int minAmbientLightLevel, float ambientFloor);
     // A sector's ambient level (0-31): an event's evt.SetSectorAmbient, else the map's minAmbientLightLevel.
     static int sectorAmbientLevel(const IndoorMapData &mapData, const EventRuntimeState *pState, size_t sectorId);
     // The sector's own ambient; the frame's for no sector.

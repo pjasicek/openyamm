@@ -620,6 +620,12 @@ std::string writeSceneText(
                 scene[block.second] = YAML::Clone(node);
             }
         }
+
+        // The least room ambient (devdocs/INDOOR_BAKED_LIGHTING.md "Ambient floor"), as given.
+        if (const YAML::Node floor = childOf(project.document("atmosphere.yml"), "ambient_floor"); floor.IsDefined())
+        {
+            scene["ambient_floor"] = YAML::Clone(floor);
+        }
     }
 
     YAML::Node state(YAML::NodeType::Map);

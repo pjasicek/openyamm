@@ -1085,7 +1085,8 @@ private:
         const YAML::Node atmosphere = m_project.document("atmosphere.yml");
 
         for (const std::pair<const char *, const char *> &block : {std::pair<const char *, const char *>{"open_sky",
-                 "sky"}, {"scene_fog", "fog"}, {"daylight", "daylight"}, {"terrain", "terrain"}, {"mist", "mist"}})
+                 "sky"}, {"scene_fog", "fog"}, {"daylight", "daylight"}, {"terrain", "terrain"}, {"mist", "mist"},
+                 {"ambient_floor", "ambient_floor"}})
         {
             if (const YAML::Node node = childOf(atmosphere, block.first); node.IsDefined())
             {
@@ -1353,7 +1354,7 @@ bool projectChangesScene(const Project &project)
 
     const YAML::Node atmosphere = project.document("atmosphere.yml");
 
-    for (const char *pBlock : {"open_sky", "scene_fog", "daylight", "terrain", "mist"})
+    for (const char *pBlock : {"open_sky", "scene_fog", "daylight", "terrain", "mist", "ambient_floor"})
     {
         if (childOf(atmosphere, pBlock).IsDefined())
         {

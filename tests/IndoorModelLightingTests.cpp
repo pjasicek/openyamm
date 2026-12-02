@@ -119,6 +119,33 @@ TEST_CASE("indoor model lighting: block parsing and refusals")
     CHECK(lighting.add == before.add);
 }
 
+TEST_CASE("indoor ambient floor: scene key, overlay and refusals")
+{
+    const std::string sceneText = readSceneText("assets_dev/worlds/mm6/maps/6d02.scene.yml");
+    std::string error;
+    const std::optional<IndoorSceneData> scene = IndoorSceneYmlLoader{}.loadFromText(sceneText, error);
+    REQUIRE_MESSAGE(scene, error);
+    CHECK(scene->ambientFloor == doctest::Approx(IndoorDefaultAmbientFloor));
+
+    const std::optional<IndoorSceneData> dark =
+        IndoorSceneYmlLoader{}.loadFromText(sceneText + "\nambient_floor: 0.04\n", error);
+    REQUIRE_MESSAGE(dark, error);
+    CHECK(dark->ambientFloor == doctest::Approx(0.04f));
+
+    // An overlay's floor replaces the base scene's; an overlay without one keeps it.
+    IndoorSceneData overlaid = *dark;
+    REQUIRE_MESSAGE(IndoorSceneYmlLoader{}.applyOverlayFromText(
+        overlaid, "format_version: 1\nkind: indoor_scene_overlay\nambient_floor: 0.1\n", error), error);
+    CHECK(overlaid.ambientFloor == doctest::Approx(0.1f));
+    REQUIRE_MESSAGE(IndoorSceneYmlLoader{}.applyOverlayFromText(
+        overlaid, "format_version: 1\nkind: indoor_scene_overlay\n", error), error);
+    CHECK(overlaid.ambientFloor == doctest::Approx(0.1f));
+
+    CHECK_FALSE(IndoorSceneYmlLoader{}.loadFromText(sceneText + "\nambient_floor: -0.1\n", error));
+    CHECK_FALSE(IndoorSceneYmlLoader{}.loadFromText(sceneText + "\nambient_floor: 1.5\n", error));
+    CHECK_FALSE(IndoorSceneYmlLoader{}.loadFromText(sceneText + "\nambient_floor: dark\n", error));
+}
+
 TEST_CASE("indoor model lighting: a scene without the block keeps the native lighting")
 {
     const std::string sceneText = readSceneText("assets_dev/worlds/mm6/maps/6d02.scene.yml");

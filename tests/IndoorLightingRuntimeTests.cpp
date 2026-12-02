@@ -25,6 +25,7 @@ using OpenYAMM::Game::IndoorLightingRuntime;
 using OpenYAMM::Game::IndoorLightingSampleFilter;
 using OpenYAMM::Game::IndoorLightSelectionBounds;
 using OpenYAMM::Game::IndoorMapData;
+using OpenYAMM::Game::IndoorDefaultAmbientFloor;
 using OpenYAMM::Game::IndoorRenderLight;
 using OpenYAMM::Game::IndoorRenderLightKind;
 using OpenYAMM::Game::IndoorSector;
@@ -404,6 +405,28 @@ TEST_CASE("indoor lighting maps sector ambient level to darker ambient")
     CHECK(bright > dark);
     CHECK(bright <= 1.0f);
     CHECK(dark >= 0.18f);
+}
+
+TEST_CASE("indoor lighting: the map's ambient floor bounds the darkest rooms")
+{
+    // Level 31 is (248 - 248) / 255 = 0: the default floor holds it at 0.18, a scene's floor goes lower.
+    CHECK(IndoorLightingRuntime::ambientFromMinAmbientLightLevel(31) == doctest::Approx(IndoorDefaultAmbientFloor));
+    CHECK(IndoorLightingRuntime::ambientFromMinAmbientLightLevel(31, 0.05f) == doctest::Approx(0.05f));
+    CHECK(IndoorLightingRuntime::ambientFromMinAmbientLightLevel(31, 0.0f) == doctest::Approx(0.0f));
+    // Brighter levels are untouched by the floor.
+    CHECK(IndoorLightingRuntime::ambientFromMinAmbientLightLevel(0, 0.05f)
+        == doctest::Approx(IndoorLightingRuntime::ambientFromMinAmbientLightLevel(0)));
+
+    IndoorMapData map = makeMapWithOneSector();
+    map.sectors[0].minAmbientLightLevel = 30;
+    map.ambientFloor = 0.02f;
+    IndoorLightingFrameInput input = {};
+    input.pMapData = &map;
+    IndoorLightingRuntime runtime;
+    const IndoorLightingFrame frame = runtime.buildFrame(input);
+    REQUIRE(frame.sectorAmbient.size() == 1);
+    CHECK(frame.ambient == doctest::Approx(8.0f / 255.0f));
+    CHECK(frame.sectorAmbient[0] == doctest::Approx(8.0f / 255.0f));
 }
 
 TEST_CASE("indoor lighting builds BLV lights and respects runtime SetLight state")

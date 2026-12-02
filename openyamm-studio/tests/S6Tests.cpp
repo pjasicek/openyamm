@@ -187,7 +187,8 @@ TEST_CASE("S6 O: the scene overlay keeps the base lists, applies changes and rem
             "    - {of: destructible:k7, hp: 40, trigger_only: false, destroyed_event: evt:e30}\n"
             "    - {of: water:pool, current: [10, 0, 0]}\n"
             "  removals: [sound:a8, spawn:s1, light:k40001]\n"},
-        {"atmosphere.yml", "format: 0\nscene_fog: {color_rgb: [10, 20, 30], near_distance: 100, far_distance: 900}\n"}});
+        {"atmosphere.yml", "format: 0\nscene_fog: {color_rgb: [10, 20, 30], near_distance: 100, far_distance: 900}\n"
+                           "ambient_floor: 0.05\n"}});
 
     std::vector<ProjectIssue> issues;
     checkSceneOverlayWords(project, issues);
@@ -244,6 +245,7 @@ TEST_CASE("S6 O: the scene overlay keeps the base lists, applies changes and rem
     CHECK(written["removals"]["spawns"][0]["index"].as<int>() == 2);
     // The scene's fog from atmosphere.yml.
     CHECK(written["fog"]["far_distance"].as<int>() == 900);
+    CHECK(written["ambient_floor"].as<double>() == doctest::Approx(0.05));
 
     // The game's own overlay reader takes it over the base scene.
     const Game::IndoorSceneYmlLoader loader;

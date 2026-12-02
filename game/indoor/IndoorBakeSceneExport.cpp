@@ -117,7 +117,7 @@ int exportIndoorBakeScene(
     for (size_t sectorId = 0; sectorId < mapData.sectors.size(); ++sectorId)
     {
         out << (sectorId == 0 ? "" : ", ") << IndoorLightingRuntime::ambientFromMinAmbientLightLevel(
-            IndoorLightingRuntime::sectorAmbientLevel(mapData, pState, sectorId));
+            IndoorLightingRuntime::sectorAmbientLevel(mapData, pState, sectorId), mapData.ambientFloor);
     }
     out << "],\n \"lights\": [";
     for (size_t index = 0; index < lights.size(); ++index)

@@ -82,6 +82,14 @@ with no baked surface), default white. MM9's WorldInfo `AmbientLight` is coloure
 no light reaches: Connecting Tunnels' 15/25/35 gives its unlit tunnels a blue cast (B/R 1.3-1.7), which a grey floor
 cannot match; normalise the colour to luminance 1 and keep `ambient_scale` for the level.
 
+**Ambient floor (scene `ambient_floor`, 2026-12-02).** A sector's darkness level `L` (0-31, the BLV's
+`minAmbientLightLevel` or an event's `evt.SetSectorAmbient`) is room ambient `(248 - 8 L) / 255`, never under a floor
+of 0.18: MM6-MM8's darkest rooms. A scene (or an overlay, which replaces it) may set `ambient_floor: <0..1>` for a
+lower floor, so unlit pockets of a dark map stay dark (`IndoorMapData::ambientFloor`). It applies everywhere the room
+ambient does: vertex-lit faces, actors and decorations, a daylight map's night floor, and the sector ambient the bake
+scene export hands the baker (a baked map takes it in its floor through `ambient_scale`; re-bake after changing it).
+No shipped map sets it. Keep Torch Light in mind: a map dark enough to need it everywhere is a design choice.
+
 **Rendered limit (`rendered_limit`, 2026-11-22).** `{mean, clip, ceiling}`: `ceiling` first caps each texel's light,
 per channel, so its texture's mean colour times it stays at or under the ceiling (a lamp pool on a bright texture
 stops short of white; dark textures keep `max_lighting`). Then, after composing, the bake is measured as the

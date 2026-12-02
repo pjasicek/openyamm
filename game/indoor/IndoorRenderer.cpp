@@ -11808,7 +11808,8 @@ void IndoorRenderer::updateFrameDaylightAndFog()
             sky.value(SkyValue::AmbientTint));
     }
     // Never darker than the darkest classic room (the minimum sector ambient).
-    const float minimumAmbient = IndoorLightingRuntime::ambientFromMinAmbientLightLevel(31);
+    const float minimumAmbient = IndoorLightingRuntime::ambientFromMinAmbientLightLevel(31,
+        m_pIndoorMapData ? m_pIndoorMapData->ambientFloor : IndoorDefaultAmbientFloor);
     for (float &channel : m_frameDaylight.ambient)
     {
         channel = std::max(channel, minimumAmbient);
@@ -13257,8 +13258,9 @@ bool IndoorRenderer::refreshBakedStaticLighting(
         // A sector open to the sky takes its ambient from the daylight (u_indoorDaylight), not the vertex bake.
         const float ambient = indoorDaylightSector(m_pIndoorMapData->daylight, batch.sectorId) ? 0.0f
             : batch.sectorId >= 0 && size_t(batch.sectorId) < sectorAmbientLevels.size()
-            ? IndoorLightingRuntime::ambientFromMinAmbientLightLevel(sectorAmbientLevels[size_t(batch.sectorId)])
-            : IndoorLightingRuntime::ambientFromMinAmbientLightLevel(0);
+            ? IndoorLightingRuntime::ambientFromMinAmbientLightLevel(sectorAmbientLevels[size_t(batch.sectorId)],
+                m_pIndoorMapData->ambientFloor)
+            : IndoorLightingRuntime::ambientFromMinAmbientLightLevel(0, m_pIndoorMapData->ambientFloor);
         const bool refreshBatchVertices = refreshAllVertices || batchAmbientChanged(batch);
         if (!refreshBatchVertices && batch.hasBounds)
         {
@@ -14360,8 +14362,9 @@ IndoorRenderer::TexturedFaceMesh IndoorRenderer::buildFaceTexturedMesh(
     const float faceAmbient = indoorDaylightSector(indoorMapData.daylight, faceSector) ? 0.0f
         : faceSector >= 0
         ? IndoorLightingRuntime::ambientFromMinAmbientLightLevel(IndoorLightingRuntime::sectorAmbientLevel(
-            indoorMapData, eventRuntimeState ? &*eventRuntimeState : nullptr, size_t(faceSector)))
-        : IndoorLightingRuntime::ambientFromMinAmbientLightLevel(0);
+            indoorMapData, eventRuntimeState ? &*eventRuntimeState : nullptr, size_t(faceSector)),
+            indoorMapData.ambientFloor)
+        : IndoorLightingRuntime::ambientFromMinAmbientLightLevel(0, indoorMapData.ambientFloor);
     const std::optional<StaticLightFacePlane> frontPlane =
         staticLightFacePlane(indoorMapData, transformedVertices, face);
     const auto sourcesForFace = [&](const std::vector<BakedStaticLightSource> &sources,

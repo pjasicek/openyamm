@@ -131,6 +131,8 @@ struct IndoorSceneData
     MapMist mist;
     // Scene `model_lighting` (devdocs/INDOOR_MODEL_LIGHTING.md).
     IndoorModelLighting modelLighting;
+    // Scene `ambient_floor` (devdocs/INDOOR_BAKED_LIGHTING.md "Ambient floor").
+    float ambientFloor = IndoorDefaultAmbientFloor;
     // Scene `sky` (devdocs/INDOOR_OPEN_SKY.md).
     IndoorOpenSky openSky;
     // Scene `daylight` (devdocs/INDOOR_OPEN_SKY.md "Daylight"); its sectors are computed when the map is built.

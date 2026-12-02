@@ -2089,6 +2089,30 @@ bool parseModelLightingNode(const YAML::Node &node, IndoorModelLighting &lightin
     lighting = parsed;
     return true;
 }
+
+// `ambient_floor`: the least room ambient (0..1) a sector's darkness level maps to.
+bool parseAmbientFloorNode(const YAML::Node &node, float &ambientFloor, std::string &errorMessage)
+{
+    float value = 0.0f;
+    try
+    {
+        value = node.as<float>();
+    }
+    catch (const std::exception &)
+    {
+        errorMessage = "ambient_floor must be a number";
+        return false;
+    }
+
+    if (!std::isfinite(value) || value < 0.0f || value > 1.0f)
+    {
+        errorMessage = "ambient_floor must be within 0..1";
+        return false;
+    }
+
+    ambientFloor = value;
+    return true;
+}
 }
 
 bool parseIndoorSceneFootstepSounds(
@@ -3010,6 +3034,12 @@ std::optional<IndoorSceneData> IndoorSceneYmlLoader::loadFromText(
         return std::nullopt;
     }
 
+    if (const YAML::Node ambientFloorNode = rootNode["ambient_floor"];
+        ambientFloorNode && !parseAmbientFloorNode(ambientFloorNode, sceneData.ambientFloor, errorMessage))
+    {
+        return std::nullopt;
+    }
+
     if (const YAML::Node skyNode = rootNode["sky"];
         skyNode && !parseOpenSkyNode(skyNode, sceneData.openSky, errorMessage))
     {
@@ -3697,6 +3727,13 @@ bool IndoorSceneYmlLoader::applyOverlayFromText(
         return false;
     }
 
+    // An overlay's ambient floor replaces the base scene's.
+    if (const YAML::Node ambientFloorNode = rootNode["ambient_floor"];
+        ambientFloorNode && !parseAmbientFloorNode(ambientFloorNode, sceneData.ambientFloor, errorMessage))
+    {
+        return false;
+    }
+
     // An overlay's sky replaces the base scene's.
     if (const YAML::Node skyNode = rootNode["sky"];
         skyNode && !parseOpenSkyNode(skyNode, sceneData.openSky, errorMessage))
@@ -4046,6 +4083,7 @@ bool buildIndoorMapStateFromScene(
     indoorMapData.fog = sceneData.fog;
     indoorMapData.mist = sceneData.mist;
     indoorMapData.modelLighting = sceneData.modelLighting;
+    indoorMapData.ambientFloor = sceneData.ambientFloor;
     indoorMapData.openSky = sceneData.openSky;
     indoorMapData.daylight = sceneData.daylight;
     indoorMapData.footstepSounds = sceneData.footstepSounds;
