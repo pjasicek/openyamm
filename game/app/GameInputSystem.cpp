@@ -69,6 +69,8 @@ void suppressButtonWhileHeld(bool physicalHeld, bool &logicalHeld, bool &suppres
 void GameInputSystem::handleSdlEvent(const SDL_Event &event)
 {
 #if !defined(__ANDROID__) && !defined(OPENYAMM_IOS)
+    m_gamepad.handleSdlEvent(event);
+
     if ((event.type == SDL_EVENT_MOUSE_BUTTON_DOWN || event.type == SDL_EVENT_MOUSE_BUTTON_UP)
         && event.button.button >= SDL_BUTTON_LEFT && event.button.button <= SDL_BUTTON_RIGHT)
     {
@@ -315,6 +317,11 @@ void GameInputSystem::updateFromEngineInput(
 
     m_pendingKeyboardPressCounts.fill(0);
 
+#if !defined(__ANDROID__) && !defined(OPENYAMM_IOS)
+    // The gamepad first: its right stick warps the cursor or adds look motion before the mouse is read below.
+    m_gamepad.beginFrame(settings.keyboard.bindings, m_pendingRelativeMouseX, m_pendingRelativeMouseY);
+#endif
+
     int keyboardStateCount = 0;
     const bool *pKeyboardState = SDL_GetKeyboardState(&keyboardStateCount);
 
@@ -339,15 +346,45 @@ void GameInputSystem::updateFromEngineInput(
         }
     }
 
+#if !defined(__ANDROID__) && !defined(OPENYAMM_IOS)
+    // Keys the gamepad holds count as held keys (its press events already went through handleSdlEvent).
+    // Same rule as the physical keyboard above: a key held while gameplay input was blocked stays ignored until it is
+    // released, so the Start (Escape) that opened a menu cannot close it again a frame later.
+    for (int scancode = SDL_SCANCODE_UNKNOWN + 1; scancode < SDL_SCANCODE_COUNT; ++scancode)
+    {
+        const bool gamepadHeld = m_gamepad.keyHeld(static_cast<SDL_Scancode>(scancode));
+
+        if (blockGameplayInput)
+        {
+            m_gamepadSuppressKeyUntilReleased[scancode] = gamepadHeld;
+        }
+        else if (!gamepadHeld)
+        {
+            m_gamepadSuppressKeyUntilReleased[scancode] = false;
+        }
+        else if (!m_gamepadSuppressKeyUntilReleased[scancode])
+        {
+            m_frame.keyboardHeld[scancode] = true;
+        }
+    }
+#endif
+
     float pointerX = 0.0f;
     float pointerY = 0.0f;
     const SDL_MouseButtonFlags mouseButtons = SDL_GetMouseState(&pointerX, &pointerY);
     m_frame.pointerX = pointerX;
     m_frame.pointerY = pointerY;
 
+#if !defined(__ANDROID__) && !defined(OPENYAMM_IOS)
+    // The gamepad's mouse buttons (A and B over a free cursor) count as the mouse's own.
+    const bool physicalLeftMouseButtonHeld = (mouseButtons & SDL_BUTTON_LMASK) != 0 || m_gamepad.mouseButtonHeld(0);
+    const bool physicalRightMouseButtonHeld = (mouseButtons & SDL_BUTTON_RMASK) != 0 || m_gamepad.mouseButtonHeld(2);
+    const bool physicalMiddleMouseButtonHeld = (mouseButtons & SDL_BUTTON_MMASK) != 0 || m_gamepad.mouseButtonHeld(1);
+#else
     const bool physicalLeftMouseButtonHeld = (mouseButtons & SDL_BUTTON_LMASK) != 0;
     const bool physicalRightMouseButtonHeld = (mouseButtons & SDL_BUTTON_RMASK) != 0;
     const bool physicalMiddleMouseButtonHeld = (mouseButtons & SDL_BUTTON_MMASK) != 0;
+#endif
     bool leftMouseButtonHeld = !blockGameplayInput && physicalLeftMouseButtonHeld;
     bool rightMouseButtonHeld = !blockGameplayInput && physicalRightMouseButtonHeld;
     bool middleMouseButtonHeld = !blockGameplayInput && physicalMiddleMouseButtonHeld;
@@ -1017,6 +1054,10 @@ void GameInputSystem::updateFromEngineInput(
     m_previousLeftMouseButtonHeld = leftMouseButtonHeld;
     m_previousRightMouseButtonHeld = rightMouseButtonHeld;
     m_previousMiddleMouseButtonHeld = middleMouseButtonHeld;
+
+#if !defined(__ANDROID__) && !defined(OPENYAMM_IOS)
+    m_gamepad.endFrame();
+#endif
 }
 
 const GameplayInputFrame &GameInputSystem::frame() const

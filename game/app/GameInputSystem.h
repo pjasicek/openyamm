@@ -1,6 +1,7 @@
 #pragma once
 
 #include "game/app/GameSettings.h"
+#include "game/app/GamepadInput.h"
 #include "game/app/MobileJumpDoubleTapGesture.h"
 #include "game/gameplay/GameplayInputFrame.h"
 #include "game/gameplay/GameplayTouchControl.h"
@@ -81,6 +82,9 @@ private:
     };
 
     GameplayInputFrame m_frame = {};
+    // An Xbox-style gamepad pressing the PC controls (game/app/GamepadInput.h); desktop builds only.
+    GamepadInput m_gamepad;
+    std::array<bool, SDL_SCANCODE_COUNT> m_gamepadSuppressKeyUntilReleased = {};
     std::optional<std::array<float, 2>> m_mobilePointerPosition;
     std::string m_pendingTextInput;
     std::array<uint16_t, SDL_SCANCODE_COUNT> m_pendingKeyboardPressCounts = {};
