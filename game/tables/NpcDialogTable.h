@@ -130,6 +130,8 @@ private:
     std::unordered_map<uint32_t, RosterJoinOffer> m_rosterJoinOffersByTopicId;
     std::unordered_map<uint32_t, GuildMembershipOffer> m_guildMembershipOffersByTopicId;
     std::unordered_map<uint32_t, NpcEntry> m_npcs;
+    // NPC ids by normalized name, built with m_npcs: findNpcByName runs for each nearby actor every frame.
+    std::unordered_map<std::string, uint32_t> m_npcIdsByName;
     std::unordered_map<uint32_t, std::vector<uint32_t>> m_extraHouses;
     std::unordered_map<uint32_t, NpcGreetingEntry> m_greetings;
     std::unordered_map<uint32_t, NpcTopicEntry> m_topicsById;

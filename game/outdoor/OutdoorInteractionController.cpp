@@ -4520,9 +4520,14 @@ OutdoorGameView::InspectHit OutdoorInteractionController::pickKeyboardInteractio
         }
 
         // The faces' attributes as the map has them now (an event's SetFacetBit hides or shows a face), as the mouse
-        // pick reads them: a hidden face is never used from the keyboard (F82, 2026-11-27).
+        // pick reads them: a hidden face is never used from the keyboard (F82, 2026-11-27). HasHint is the map's:
+        // the loader sets it on a face whose event only shows a hint (normalizeOutdoorFaceHintOnlyAttributes), after
+        // the delta was built, and the keyboard never uses such a face. The delta's clear bit lets the mouse show its
+        // hint; read here it made every hint-only wall a candidate to ray-test each frame while Trigger was held
+        // (4,267 faces instead of 482 on Dagger Wound, 17-30 FPS on a fast PC).
         const MapDeltaData *pMapDeltaData =
             view.m_pOutdoorWorldRuntime != nullptr ? view.m_pOutdoorWorldRuntime->mapDeltaData() : nullptr;
+        const uint32_t hintBit = faceAttributeBit(FaceAttribute::HasHint);
         size_t flattenedFaceIndex = 0;
 
         for (size_t bModelIndex = 0; bModelIndex < outdoorMapData.bmodels.size(); ++bModelIndex)
@@ -4536,7 +4541,7 @@ OutdoorGameView::InspectHit OutdoorInteractionController::pickKeyboardInteractio
                     runtimeEventIds[bModelIndex] != 0 ? runtimeEventIds[bModelIndex] : face.cogTriggeredNumber;
                 const uint32_t attributes =
                     pMapDeltaData != nullptr && flattenedFaceIndex < pMapDeltaData->faceAttributes.size()
-                        ? pMapDeltaData->faceAttributes[flattenedFaceIndex]
+                        ? (pMapDeltaData->faceAttributes[flattenedFaceIndex] & ~hintBit) | (face.attributes & hintBit)
                         : face.attributes;
 
                 if (face.vertexIndices.size() >= 3 && outdoorFaceIsInteractionActivatable(attributes, eventId))
@@ -4551,6 +4556,7 @@ OutdoorGameView::InspectHit OutdoorInteractionController::pickKeyboardInteractio
 
     size_t runtimeTransformBModelIndex = static_cast<size_t>(-1);
     std::optional<OutdoorBModelRuntimeTransformState> runtimeTransform;
+    const float keyboardReach = interactionDepthForInputMethod(view, InteractionInputMethod::Keyboard);
 
     for (const OutdoorGameView::KeyboardInteractionFaceCandidate &candidate : view.m_keyboardInteractionFaceCandidates)
     {
@@ -4633,7 +4639,9 @@ OutdoorGameView::InspectHit OutdoorInteractionController::pickKeyboardInteractio
         const std::optional<float> faceDistance =
             intersectOutdoorFaceRay(bModel, face, rayOrigin, rayDirection, runtimeTransform);
 
-        if (!faceDistance.has_value() || *faceDistance >= bestScore)
+        // A face out of the keyboard's reach is never used (canActivateInteractionInspectEvent below): it must not cost
+        // the ray past every BModel face to it first (Hesper's maps: tens of ms a frame while Trigger was held).
+        if (!faceDistance.has_value() || *faceDistance >= bestScore || *faceDistance >= keyboardReach)
         {
             continue;
         }

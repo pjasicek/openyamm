@@ -9304,6 +9304,35 @@ TEST_CASE("hireling walking reduction changes both the transition prompt and ela
     CHECK_EQ(harness.eventRuntimeState().lastMapTransitionConfirmed->travelDays, 2u);
 }
 
+TEST_CASE("an NPC is found by its name whatever the case and spacing; a shared name finds one of its NPCs")
+{
+    const auto npcRow = [](const std::string &id, const std::string &name)
+    {
+        return std::vector<std::string>{id, name, "1", "0", "0", "0", "0", "0", id, "0", "0", "0", "0", "0", "0", "0",
+            "Notes"};
+    };
+    OpenYAMM::Game::NpcDialogTable npcs;
+    REQUIRE(npcs.loadNpcRows({{"#", "Name"}, npcRow("1", "Brekish Onefang"), npcRow("2", "Tor Sullen"),
+        npcRow("3", ""), npcRow("7", "Sandro"), npcRow("8", "Sandro")}));
+
+    REQUIRE(npcs.findNpcByName("  brekish   ONEFANG ") != nullptr);
+    CHECK_EQ(npcs.findNpcByName("  brekish   ONEFANG ")->id, 1);
+    CHECK_EQ(npcs.findNpcByName("Tor Sullen")->id, 2);
+    CHECK(npcs.findNpcByName("Pirate Warrior") == nullptr);
+    CHECK(npcs.findNpcByName("") == nullptr);
+    CHECK(npcs.findNpcByName("   ") == nullptr);
+
+    const OpenYAMM::Game::NpcEntry *pSandro = npcs.findNpcByName("sandro");
+    REQUIRE(pSandro != nullptr);
+    CHECK((pSandro->id == 7 || pSandro->id == 8));
+    CHECK_EQ(npcs.findNpcByName("SANDRO"), pSandro);
+
+    // A reload forgets the names of the rows it no longer has.
+    REQUIRE(npcs.loadNpcRows({{"#", "Name"}, npcRow("2", "Tor Sullen")}));
+    CHECK(npcs.findNpcByName("Brekish Onefang") == nullptr);
+    CHECK_EQ(npcs.findNpcByName("tor sullen")->id, 2);
+}
+
 TEST_CASE("a talk with a titled NPC reads its title; untitled rows keep the profession or the name")
 {
     const auto npcRow = [](const std::string &id, const std::string &name, const std::string &profession)

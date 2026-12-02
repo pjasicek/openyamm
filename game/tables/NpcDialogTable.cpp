@@ -573,6 +573,19 @@ bool NpcDialogTable::loadNpcRows(const std::vector<std::vector<std::string>> &ro
         m_npcs[entry.id] = std::move(entry);
     }
 
+    // In the order a scan of m_npcs meets them, the first NPC of a shared name winning, as findNpcByName did before.
+    m_npcIdsByName.clear();
+
+    for (const auto &[npcId, entry] : m_npcs)
+    {
+        const std::string normalizedName = normalizeName(entry.name);
+
+        if (!normalizedName.empty())
+        {
+            m_npcIdsByName.emplace(normalizedName, npcId);
+        }
+    }
+
     return !m_npcs.empty();
 }
 
@@ -619,17 +632,8 @@ const NpcEntry *NpcDialogTable::findNpcByName(const std::string &name) const
         return nullptr;
     }
 
-    for (const auto &[npcId, entry] : m_npcs)
-    {
-        static_cast<void>(npcId);
-
-        if (normalizeName(entry.name) == normalizedName)
-        {
-            return &entry;
-        }
-    }
-
-    return nullptr;
+    const std::unordered_map<std::string, uint32_t>::const_iterator idIt = m_npcIdsByName.find(normalizedName);
+    return idIt != m_npcIdsByName.end() ? getNpc(idIt->second) : nullptr;
 }
 
 const NpcGreetingEntry *NpcDialogTable::getGreeting(uint32_t greetingId) const
