@@ -1206,6 +1206,25 @@ bool GameplayOverlayInputController::handleRestOverlayInput(
             return {};
         };
 
+    GamepadSnap::clear();
+    for (const char *snapId : {"RestButton8Hours", "RestButtonUntilDawn", "RestButton1Hour", "RestButton5Minutes", "RestButtonExit"})
+    {
+        const GameplayScreenRuntime::HudLayoutElement *pSnapLayout = view.findHudLayoutElement(snapId);
+
+        if (pSnapLayout == nullptr)
+        {
+            continue;
+        }
+
+        const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> snapResolved =
+            view.resolveHudLayoutElement(snapId, screenWidth, screenHeight, pSnapLayout->width, pSnapLayout->height);
+
+        if (snapResolved)
+        {
+            GamepadSnap::add(snapResolved->x, snapResolved->y, snapResolved->width, snapResolved->height);
+        }
+    }
+
     handlePointerClickRelease(
         pointerState,
         view.interactionState().restClickLatch,
@@ -1241,6 +1260,8 @@ bool GameplayOverlayInputController::handleRestOverlayInput(
                 break;
             }
         });
+
+    GamepadSnap::handle(input.gamepadDpadPressed, input.pointerX, input.pointerY, 15);
 
     return true;
 }
@@ -4568,6 +4589,11 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                         pGoodbyeLayout->height)
                     : std::nullopt;
 
+                if (resolvedGoodbye)
+                {
+                    GamepadSnap::add(resolvedGoodbye->x, resolvedGoodbye->y, resolvedGoodbye->width, resolvedGoodbye->height);
+                }
+
                 if (resolvedGoodbye
                     && mouseX >= resolvedGoodbye->x
                     && mouseX < resolvedGoodbye->x + resolvedGoodbye->width
@@ -4957,7 +4983,13 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
         });
 
     // Gamepad: the D-pad snaps the cursor to the topics and the Close button, one at a time.
-    GamepadSnap::handle(input.gamepadDpadPressed, dialogMouseX, dialogMouseY, 3);
+    if (input.gamepadDpadPressed != 0)
+    {
+        // The hit test only runs on a click; run it once so the D-pad has this frame's rectangles.
+        (void)findDialoguePointerTarget(dialogMouseX, dialogMouseY);
+    }
+
+    GamepadSnap::handle(input.gamepadDpadPressed, dialogMouseX, dialogMouseY, 15);
 
     const bool closePressed = pKeyboardState[SDL_SCANCODE_ESCAPE];
 

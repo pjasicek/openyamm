@@ -70,6 +70,8 @@ inline bool handle(uint8_t mask, float pointerX, float pointerY, uint8_t allowed
 
     int best = -1;
     float bestScore = 0.0f;
+    int fallback = -1;
+    float fallbackScore = 0.0f;
 
     for (size_t index = 0; index < candidates.size(); ++index)
     {
@@ -106,19 +108,32 @@ inline bool handle(uint8_t mask, float pointerX, float pointerY, uint8_t allowed
             across = dy;
         }
 
-        if (current >= 0 && along <= 1.0f)
+        if (along > 1.0f)
         {
-            continue;
+            const float score = along + 2.0f * std::fabs(across);
+
+            if (best < 0 || score < bestScore)
+            {
+                best = int(index);
+                bestScore = score;
+            }
         }
-
-        // Nothing under the cursor yet: the nearest one, whatever the direction.
-        const float score = current >= 0 ? along + 2.0f * std::fabs(across) : dx * dx + dy * dy;
-
-        if (best < 0 || score < bestScore)
+        else if (current < 0)
         {
-            best = int(index);
-            bestScore = score;
+            // Nothing under the cursor and nothing that way: the nearest one, whichever side it is on.
+            const float score = dx * dx + dy * dy;
+
+            if (fallback < 0 || score < fallbackScore)
+            {
+                fallback = int(index);
+                fallbackScore = score;
+            }
         }
+    }
+
+    if (best < 0)
+    {
+        best = fallback;
     }
 
     if (best < 0)

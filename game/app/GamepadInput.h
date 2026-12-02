@@ -160,6 +160,9 @@ private:
     std::array<uint8_t, SDL_SCANCODE_COUNT> m_keyHeldCounts = {};
     // The key's pushed press event has come back through the event queue (see keyHeld).
     std::array<bool, SDL_SCANCODE_COUNT> m_keyEventDown = {};
+    // A press and its release came back in the same frame (a tap of the layer button): held for that frame still.
+    std::array<bool, SDL_SCANCODE_COUNT> m_keyEventDownThisFrame = {};
+    std::array<bool, SDL_SCANCODE_COUNT> m_keyEventClearAtEnd = {};
     std::array<uint8_t, 3> m_mouseHeldCounts = {};
     std::vector<OpenGamepad> m_gamepads;
     float m_stickDeadzone = 0.20f;

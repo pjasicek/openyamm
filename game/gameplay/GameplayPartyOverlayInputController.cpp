@@ -2737,6 +2737,68 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
                 }
             }
 
+            // A held item: the doll (a drop on it equips the item where it belongs) and the bag it came from, so the
+            // D-pad carries the cursor between them; with the jewelry overlay open, the slots that take the item.
+            if (!isReadOnlyAdventurersInnView && context.heldInventoryItem().active)
+            {
+                const auto addLayout = [&context, screenWidth, screenHeight](const char *pLayoutId)
+                {
+                    const UiLayoutManager::LayoutElement *pLayout = context.findHudLayoutElement(pLayoutId);
+
+                    if (pLayout == nullptr)
+                    {
+                        return;
+                    }
+
+                    const std::optional<GameplayResolvedHudLayoutElement> rect = context.resolveHudLayoutElement(
+                        pLayoutId, screenWidth, screenHeight, pLayout->width, pLayout->height);
+
+                    if (rect.has_value())
+                    {
+                        GamepadSnap::add(rect->x, rect->y, rect->width, rect->height);
+                    }
+                };
+                addLayout("CharacterDollPanel");
+                addLayout("CharacterInventoryGrid");
+
+                if (context.characterScreenReadOnly().dollJewelryOverlayOpen && pActiveCharacter != nullptr
+                    && context.itemTable() != nullptr)
+                {
+                    const ItemDefinition *pHeldDefinition =
+                        context.itemTable()->get(context.heldInventoryItem().item.objectDescriptionId);
+
+                    if (pHeldDefinition != nullptr)
+                    {
+                        struct JewelrySnapSlot
+                        {
+                            const char *pLayoutId;
+                            EquipmentSlot slot;
+                        };
+
+                        static constexpr JewelrySnapSlot JewelrySlots[] = {
+                            {"CharacterDollAmuletSlot", EquipmentSlot::Amulet},
+                            {"CharacterDollGauntletsSlot", EquipmentSlot::Gauntlets},
+                            {"CharacterDollRing1Slot", EquipmentSlot::Ring1},
+                            {"CharacterDollRing2Slot", EquipmentSlot::Ring2},
+                            {"CharacterDollRing3Slot", EquipmentSlot::Ring3},
+                            {"CharacterDollRing4Slot", EquipmentSlot::Ring4},
+                            {"CharacterDollRing5Slot", EquipmentSlot::Ring5},
+                            {"CharacterDollRing6Slot", EquipmentSlot::Ring6},
+                        };
+
+                        for (const JewelrySnapSlot &jewelry : JewelrySlots)
+                        {
+                            if (GameMechanics::resolveCharacterEquipPlan(
+                                    *pActiveCharacter, *pHeldDefinition, context.itemTable(),
+                                    pActiveCharacterDollType, jewelry.slot, false).has_value())
+                            {
+                                addLayout(jewelry.pLayoutId);
+                            }
+                        }
+                    }
+                }
+            }
+
             if (context.isAdventurersInnScreenActive())
             {
                 const auto resolveButtonTarget =
@@ -4799,7 +4861,8 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
         return;
     }
 
-    GamepadSnap::handle(input.gamepadDpadPressed, mouseX, mouseY, 12);
+    GamepadSnap::handle(
+        input.gamepadDpadPressed, mouseX, mouseY, context.heldInventoryItem().active ? 15 : 12);
 
     handlePointerClickRelease(
         pointerState,

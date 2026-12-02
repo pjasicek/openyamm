@@ -586,7 +586,23 @@ void GamepadInput::handleSdlEvent(const SDL_Event &event)
     if ((event.type == SDL_EVENT_KEY_DOWN || event.type == SDL_EVENT_KEY_UP) && event.key.which == GamepadKeyboardId
         && event.key.scancode > SDL_SCANCODE_UNKNOWN && event.key.scancode < SDL_SCANCODE_COUNT)
     {
-        m_keyEventDown[event.key.scancode] = event.type == SDL_EVENT_KEY_DOWN;
+        const SDL_Scancode scancode = event.key.scancode;
+
+        if (event.type == SDL_EVENT_KEY_DOWN)
+        {
+            m_keyEventDown[scancode] = true;
+            m_keyEventDownThisFrame[scancode] = true;
+            m_keyEventClearAtEnd[scancode] = false;
+        }
+        else if (m_keyEventDownThisFrame[scancode])
+        {
+            // Pressed and released within the frame: the frame still sees it held, then it lets go.
+            m_keyEventClearAtEnd[scancode] = true;
+        }
+        else
+        {
+            m_keyEventDown[scancode] = false;
+        }
     }
 
     if (!m_initialized || !m_enabled)
@@ -783,6 +799,13 @@ GamepadInput::Resolved GamepadInput::resolve(Control control) const
         return resolveTarget(m_layerTargets[index]);
     }
 
+    if (cursorModeNow() && (control == Control::DpadUp || control == Control::DpadDown || control == Control::DpadLeft
+                               || control == Control::DpadRight))
+    {
+        // With a free cursor the screens take the D-pad themselves (it snaps the cursor to buttons and options).
+        return {};
+    }
+
     if (cursorModeNow() && m_cursorTargets[index].kind != TargetKind::None)
     {
         return resolveTarget(m_cursorTargets[index]);
@@ -956,6 +979,17 @@ void GamepadInput::setControl(Control control, bool down)
 
 void GamepadInput::endFrame()
 {
+    for (size_t scancode = 0; scancode < m_keyEventDown.size(); ++scancode)
+    {
+        m_keyEventDownThisFrame[scancode] = false;
+
+        if (m_keyEventClearAtEnd[scancode])
+        {
+            m_keyEventClearAtEnd[scancode] = false;
+            m_keyEventDown[scancode] = false;
+        }
+    }
+
     for (ControlState &state : m_controls)
     {
         state.pressedThisFrame = false;
@@ -1103,8 +1137,8 @@ bool GamepadInput::keyHeld(SDL_Scancode scancode) const
     // Held only once the press event has come back through the queue: the frame then sees the held state and the
     // press count together, as with a keyboard. Reporting it a frame earlier let a menu opened by the held edge see
     // the press count of the same Start a frame later and close again.
-    return scancode > SDL_SCANCODE_UNKNOWN && scancode < SDL_SCANCODE_COUNT && m_keyHeldCounts[scancode] != 0
-        && m_keyEventDown[scancode];
+    return scancode > SDL_SCANCODE_UNKNOWN && scancode < SDL_SCANCODE_COUNT && m_keyEventDown[scancode]
+        && (m_keyHeldCounts[scancode] != 0 || m_keyEventClearAtEnd[scancode]);
 }
 
 bool GamepadInput::mouseButtonHeld(size_t buttonIndex) const
