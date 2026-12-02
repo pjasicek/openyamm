@@ -45,7 +45,16 @@ python3 level_generation/projects/mm9r_common/dungeon/lighting.py level_generati
    point light of `light_size` radius (soft shadows) whose emission follows the runtime's window with no inverse-square
    falloff: `Light Falloff.Constant * (1 - (d/r)^2)^2` (calibrated: Cycles' light-only DIFFUSE response of a constant
    falloff point light of power P is `P cos / (4 pi^2)`). So an unshadowed texel facing a light carries the runtime's
-   own static light, `1.35 * alpha * colour * (1 - d^2/r^2)^2`, times its cosine. `--extra-lights` adds bake-only
+   own static light, `1.35 * alpha * colour * (1 - d^2/r^2)^2`, times its cosine. Each light's power (what Cycles'
+   light tree picks lights by, power over squared distance; the tree does not see the falloff node) is
+   `alpha * mean colour * radius^2` and the node divides it out (`light_importance`, 2026-12-02): at power 1 for every
+   light the tree almost never picked a wide light far away, and on Xeen's big lamps the clamp to `max_lighting` turned
+   that noise into dark patches. Against 2048-sample references at the profiles' 128 samples: `xeen_dd12` texels with
+   no direct light 1.2 % -> 0.07 %, final lighting RMSE 0.075 -> 0.035; `xeen_xd22` 0.049 -> 0.040; the mean light is
+   unchanged (the two weightings' references agree to 0.001 %). Denoising the passes with Open Image Denoise (Blender's
+   compositor node, a flat feature per chart so it stays within charts) was tried on both maps after this fix and
+   dropped: worse than the raw direct pass (0.040-0.054 against 0.027), no better than the blur on the bounce and
+   1-1.6 % darker. `--extra-lights` adds bake-only
    point lights of the same model (below). Two passes per page: direct, and indirect (`bounces` diffuse bounces); a
    map with `emitters` bakes two more, `sky_direct` and `sky_indirect`, with the point lights off and the emitters on
    (the lamp passes have the emitters off).

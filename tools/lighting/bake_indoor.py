@@ -286,6 +286,17 @@ def masked_blur(values, coverage, ids, radius):
     return result
 
 
+def light_importance(light):
+    """The power Cycles' light tree is told a light has. The tree picks lights by their power over the squared
+    distance; it cannot see the falloff node, which gives a light its full strength out to `radius` with no
+    inverse-square falloff. At power 1 for every light the tree almost never picks a wide light a long way off (Xeen's
+    radius-4316 lamps), so its texels get no direct light at most samples and the clamp to `max_lighting` cuts the rare
+    ones: a bias to dark patches, not only noise. Power proportional to strength x radius^2 makes the tree's estimate
+    follow the window; the node divides it out, so the light itself is unchanged."""
+    reach = light['radius'] * TO_BAKE
+    return max(light['alpha'] * sum(light['color']) / (3 * 255) * reach * reach, 1e-6)
+
+
 def light_material(light, profile, light_scale):
     """A point light whose emission follows the runtime's window (1 - d^2/r^2)^2 with no inverse-square falloff. With
     `direction` and `fov` (degrees, the full cone) a spot: a Cycles spot with full blend, a smoothstep of MM9's linear
@@ -295,7 +306,8 @@ def light_material(light, profile, light_scale):
     if spot:
         data.spot_size = math.radians(light['fov'])
         data.spot_blend = 1.0
-    data.energy = 1.0
+    importance = light_importance(light)
+    data.energy = importance
     data.shadow_soft_size = profile['light_size'] * TO_BAKE
     data.use_nodes = True
     tree = data.node_tree
@@ -307,7 +319,7 @@ def light_material(light, profile, light_scale):
     falloff = tree.nodes.new('ShaderNodeLightFalloff')
     path = tree.nodes.new('ShaderNodeLightPath')
     falloff.inputs['Strength'].default_value = (light_scale * light['alpha'] / CYCLES_POINT_RESPONSE
-                                                * (CYCLES_SPOT_FACTOR if spot else 1.0))
+                                                * (CYCLES_SPOT_FACTOR if spot else 1.0) / importance)
     falloff.inputs['Smooth'].default_value = 0
     emission.inputs['Color'].default_value = tuple(channel / 255 for channel in light['color']) + (1,)
 
