@@ -181,8 +181,15 @@ back = inventory
 a = mouse_left
 b = mouse_right
 lt = slow_cursor
-dpad_up = wheel_up
-dpad_down = wheel_down
+# 十字键让光标跳到按钮/选项上；滚动列表、拉近拉远地图用左摇杆上下 / the D-pad snaps the cursor to buttons and
+# options; the left stick scrolls lists and zooms the map
+# off = 什么都不做（不沿用 [play] 的）/ off = do nothing, do not fall back to [play]
+dpad_up = off
+dpad_down = off
+dpad_left = off
+dpad_right = off
+ls_up = wheel_up
+ls_down = wheel_down
 
 # 按住 layer_button（Back）时 / while the layer button is held
 [layer]
@@ -222,6 +229,12 @@ bool GamepadInput::parseTarget(const std::string &rawValue, Target &target) cons
 
     if (name.empty() || name == "none")
     {
+        return true;
+    }
+
+    if (name == "off")
+    {
+        target.kind = TargetKind::Nothing;
         return true;
     }
 

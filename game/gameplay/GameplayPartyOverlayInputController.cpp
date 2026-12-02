@@ -1,4 +1,5 @@
 #include "game/gameplay/GameplayPartyOverlayInputController.h"
+#include "game/gameplay/GamepadSnap.h"
 #include "game/ui/GameplaySoloTalentsPage.h"
 #include "game/ui/GameplayWebOfWorlds.h"
 #include "engine/Localization.h"
@@ -2714,6 +2715,28 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
                 return {};
             }
 
+            // Gamepad: the page buttons along the bottom and Exit are what the D-pad snaps the cursor to.
+            GamepadSnap::clear();
+
+            for (const char *pSnapId : {"CharacterStatsButton", "CharacterSkillsButton", "CharacterInventoryButton",
+                     "CharacterAwardsButton", "CharacterExitButton"})
+            {
+                const UiLayoutManager::LayoutElement *pSnapLayout = context.findHudLayoutElement(pSnapId);
+
+                if (pSnapLayout == nullptr)
+                {
+                    continue;
+                }
+
+                const std::optional<GameplayResolvedHudLayoutElement> snapRect = context.resolveHudLayoutElement(
+                    pSnapId, screenWidth, screenHeight, pSnapLayout->width, pSnapLayout->height);
+
+                if (snapRect.has_value())
+                {
+                    GamepadSnap::add(snapRect->x, snapRect->y, snapRect->width, snapRect->height);
+                }
+            }
+
             if (context.isAdventurersInnScreenActive())
             {
                 const auto resolveButtonTarget =
@@ -4775,6 +4798,8 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
         interactionState.characterPressedTarget = {};
         return;
     }
+
+    GamepadSnap::handle(input.gamepadDpadPressed, mouseX, mouseY, 12);
 
     handlePointerClickRelease(
         pointerState,

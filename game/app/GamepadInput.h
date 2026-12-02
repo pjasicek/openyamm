@@ -83,7 +83,9 @@ private:
         WheelUp,
         WheelDown,
         // Held: the right stick moves the cursor (and the view) slowly, for small buttons and items.
-        SlowCursor
+        SlowCursor,
+        // Explicitly nothing: in [cursor], a control that must not fall back to its [play] entry.
+        Nothing
     };
 
     struct Target
