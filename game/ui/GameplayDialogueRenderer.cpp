@@ -1695,7 +1695,7 @@ void GameplayDialogueRenderer::renderDialogueEventPanel(
                     ? view.activeEventDialog().title
                     : (!view.activeEventDialog().houseTitle.empty()
                         ? view.activeEventDialog().houseTitle
-                        : Engine::localize(pHostHouseEntry->name));
+                        : Engine::localize(pHostHouseEntry->name, "house"));
             const float renderedTitleHeight =
                 renderWrappedCenteredDialogueTitle(
                     view,

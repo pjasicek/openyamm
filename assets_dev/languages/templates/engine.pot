@@ -57416,6 +57416,19 @@ msgstr ""
 msgid "Sweeping Blows"
 msgstr ""
 
+#: assets_dev/engine/data_tables/teacher_ledger.yml:10
+msgid "Buy the ledger: {price} gold"
+msgstr ""
+
+#: assets_dev/engine/data_tables/teacher_ledger.yml:11
+msgid ""
+"There you are: the Ledger of Teachers of {continent}. Every trainer is now in your journal's notes."
+msgstr ""
+
+#: assets_dev/engine/data_tables/teacher_ledger.yml:13
+msgid "That's more gold than you carry, friend."
+msgstr ""
+
 #: assets_dev/engine/data_tables/teacher_ledger.yml:5
 msgid "Ledger of Teachers"
 msgstr ""
@@ -76296,31 +76309,31 @@ msgstr ""
 msgid "Party"
 msgstr ""
 
-#: game/app/GameApplication.cpp:18715
+#: game/app/GameApplication.cpp:18716
 msgid "Dimension Door destinations unavailable"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:740 game/app/GameApplication.cpp:18726
+#: assets_dev/engine/data_tables/english/Global.txt:740 game/app/GameApplication.cpp:18727
 msgid "You feel high magic presence here."
 msgstr ""
 
-#: game/app/GameApplication.cpp:18854
+#: game/app/GameApplication.cpp:18855
 msgid "Certificate saved in the certificates folder"
 msgstr ""
 
-#: game/app/GameApplication.cpp:19315 game/ui/screens/ArcomageScreen.cpp:1295
+#: game/app/GameApplication.cpp:19316 game/ui/screens/ArcomageScreen.cpp:1295
 msgid "You have won {gold} gold!"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:643 game/app/GameApplication.cpp:19316
+#: assets_dev/engine/data_tables/english/Global.txt:643 game/app/GameApplication.cpp:19317
 msgid "You won!"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:644 game/app/GameApplication.cpp:19321
+#: assets_dev/engine/data_tables/english/Global.txt:644 game/app/GameApplication.cpp:19322
 msgid "You lost!"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:642 game/app/GameApplication.cpp:19355
+#: assets_dev/engine/data_tables/english/Global.txt:642 game/app/GameApplication.cpp:19356
 msgid "A tie!"
 msgstr ""
 
@@ -76864,8 +76877,8 @@ msgstr ""
 #: assets_dev/engine/data_tables/english/Global.txt:156 assets_dev/engine/data_tables/english/potion.txt:22 assets_dev/engine/data_tables/english/potnotes.txt:22
 #: assets_dev/engine/rulesets/maw/tables/english/potion.txt:22 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:22 assets_dev/engine/ui/menu/settings_catalog.yml:755
 #: game/content/RulesetOptions.cpp:34 game/gameplay/GameMechanics.cpp:2692 game/party/SkillData.cpp:436
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11410 game/ui/GameplayPartyOverlayRenderer.cpp:12083 game/ui/GameplayPartyOverlayRenderer.cpp:12121
-#: game/ui/GameplayPartyOverlayRenderer.cpp:1627 game/ui/GameplayPartyOverlayRenderer.cpp:8993
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11405 game/ui/GameplayPartyOverlayRenderer.cpp:12078 game/ui/GameplayPartyOverlayRenderer.cpp:12116
+#: game/ui/GameplayPartyOverlayRenderer.cpp:1627 game/ui/GameplayPartyOverlayRenderer.cpp:8988
 msgid "None"
 msgstr ""
 
@@ -77221,7 +77234,7 @@ msgstr ""
 msgid "{topic} {cost} Gold"
 msgstr ""
 
-#: game/events/EventDialogContent.cpp:665 game/tables/NpcDialogTable.cpp:935
+#: game/events/EventDialogContent.cpp:665 game/tables/NpcDialogTable.cpp:939
 msgid "{name}, {title}"
 msgstr ""
 
@@ -77471,7 +77484,7 @@ msgstr ""
 #: game/gameplay/CorpseLootRuntime.cpp:159 game/gameplay/CorpseLootRuntime.cpp:175 game/gameplay/GameplayInteractionController.cpp:567
 #: game/gameplay/GameplayInteractionController.cpp:646 game/indoor/IndoorWorldRuntime.cpp:17427 game/indoor/IndoorWorldRuntime.cpp:20374
 #: game/indoor/IndoorWorldRuntime.cpp:835 game/items/ItemRuntime.cpp:358 game/outdoor/OutdoorInteractionController.cpp:183
-#: game/outdoor/OutdoorInteractionController.cpp:5050 game/outdoor/OutdoorWorldRuntime.cpp:18754 game/ui/GameplayCraftingBenchRenderer.cpp:294
+#: game/outdoor/OutdoorInteractionController.cpp:5058 game/outdoor/OutdoorWorldRuntime.cpp:18754 game/ui/GameplayCraftingBenchRenderer.cpp:294
 msgid "item"
 msgstr ""
 
@@ -77514,7 +77527,7 @@ msgstr ""
 msgid "Petrified"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:61 game/gameplay/GameMechanics.cpp:1736 game/ui/GameplayPartyOverlayRenderer.cpp:12009
+#: assets_dev/engine/data_tables/english/Global.txt:61 game/gameplay/GameMechanics.cpp:1736 game/ui/GameplayPartyOverlayRenderer.cpp:12004
 msgid "Dead"
 msgstr ""
 
@@ -77522,7 +77535,7 @@ msgstr ""
 msgid "Unconscious"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:165 game/gameplay/GameMechanics.cpp:1746 game/ui/GameplayPartyOverlayRenderer.cpp:12015
+#: assets_dev/engine/data_tables/english/Global.txt:165 game/gameplay/GameMechanics.cpp:1746 game/ui/GameplayPartyOverlayRenderer.cpp:12010
 msgid "Paralyzed"
 msgstr ""
 
@@ -77534,7 +77547,7 @@ msgstr ""
 msgid "Insane"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:7 game/gameplay/GameMechanics.cpp:1761 game/ui/GameplayPartyOverlayRenderer.cpp:12019
+#: assets_dev/engine/data_tables/english/Global.txt:7 game/gameplay/GameMechanics.cpp:1761 game/ui/GameplayPartyOverlayRenderer.cpp:12014
 msgid "Afraid"
 msgstr ""
 
@@ -77572,7 +77585,7 @@ msgid ""
 msgstr ""
 
 #: game/gameplay/GameMechanics.cpp:2686 game/gameplay/GameMechanics.cpp:2821 game/ui/GameplayPartyOverlayRenderer.cpp:3393
-#: game/ui/GameplayPartyOverlayRenderer.cpp:9534
+#: game/ui/GameplayPartyOverlayRenderer.cpp:9529
 msgid "N/A"
 msgstr ""
 
@@ -80194,7 +80207,7 @@ msgid "Magic"
 msgstr ""
 
 #: game/outdoor/OutdoorGameView.cpp:722 game/ui/GameplayCraftingBenchRenderer.cpp:58 game/ui/GameplayHudOverlaySupport.cpp:2454
-#: game/ui/GameplayPartyOverlayRenderer.cpp:2633 game/ui/GameplayPartyOverlayRenderer.cpp:6603
+#: game/ui/GameplayPartyOverlayRenderer.cpp:2633 game/ui/GameplayPartyOverlayRenderer.cpp:6598
 msgid "Not identified"
 msgstr ""
 
@@ -80265,12 +80278,95 @@ msgstr ""
 msgid "{name}'s {implant} evolves to {stage}"
 msgstr ""
 
+#: game/party/Party.cpp:3440
+msgid "water damage"
+msgstr ""
+
+#: game/party/Party.cpp:3467
+msgid "burning damage"
+msgstr ""
+
+#: game/party/Party.cpp:3492
+msgid "fall damage"
+msgstr ""
+
+#: game/party/Party.cpp:3498
+msgid "splash"
+msgstr ""
+
+#: game/party/Party.cpp:3505
+msgid "landing"
+msgstr ""
+
+#: game/party/Party.cpp:3511
+msgid "hard landing"
+msgstr ""
+
+#: game/party/Party.cpp:3537 game/party/Party.cpp:3558 game/party/Party.cpp:6782
+msgid "item granted"
+msgstr ""
+
+#: game/party/Party.cpp:3565 game/party/Party.cpp:6828
+msgid "item removed"
+msgstr ""
+
+#: game/party/Party.cpp:3572
+msgid "award granted"
+msgstr ""
+
+#: game/party/Party.cpp:3578
+msgid "award removed"
+msgstr ""
+
+#: game/party/Party.cpp:4348 game/party/Party.cpp:4361 game/party/Party.cpp:4390
+#: game/party/Party.cpp:4426 game/party/Party.cpp:4512 game/party/Party.cpp:4774
+#: game/party/Party.cpp:4793 game/party/Party.cpp:4821 game/party/Party.cpp:6870
+#: game/party/Party.cpp:6977 game/party/Party.cpp:7007 game/party/Party.cpp:7167
+msgid "inventory full"
+msgstr ""
+
 #: game/party/Party.cpp:5391 game/party/Party.cpp:5403
 msgid "No skills can be reset."
 msgstr ""
 
 #: game/party/Party.cpp:5410
 msgid "{name}'s skills were reset: {points} skill points."
+msgstr ""
+
+#: game/party/Party.cpp:5477 game/party/Party.cpp:5505
+msgid "party member recruited"
+msgstr ""
+
+#: game/party/Party.cpp:5548
+msgid "adventurer moved to inn"
+msgstr ""
+
+#: game/party/Party.cpp:5564
+msgid "adventurer hired from inn"
+msgstr ""
+
+#: game/party/Party.cpp:5654
+msgid "party member dismissed"
+msgstr ""
+
+#: game/party/Party.cpp:5678
+msgid "party member replaced from roster"
+msgstr ""
+
+#: game/party/Party.cpp:6853
+msgid "item picked up"
+msgstr ""
+
+#: game/party/Party.cpp:6875 game/party/Party.cpp:7022
+msgid "item moved"
+msgstr ""
+
+#: game/party/Party.cpp:6943
+msgid "not enough room to sort"
+msgstr ""
+
+#: game/party/Party.cpp:6948
+msgid "inventory sorted"
 msgstr ""
 
 #: game/party/Party.cpp:6993
@@ -80285,12 +80381,42 @@ msgstr ""
 msgid "Only quest items go here"
 msgstr ""
 
+#: game/party/Party.cpp:7022 game/party/Party.cpp:7209
+msgid "item swapped"
+msgstr ""
+
+#: game/party/Party.cpp:7047
+msgid "item unequipped"
+msgstr ""
+
 #: game/party/Party.cpp:7111 game/party/Party.cpp:7112 game/party/Party.cpp:7149
 msgid "cannot equip"
 msgstr ""
 
 #: game/party/Party.cpp:7126
 msgid "Level {level} required"
+msgstr ""
+
+#: game/party/Party.cpp:7213
+msgid "item equipped"
+msgstr ""
+
+#: game/party/Party.cpp:7531 game/party/Party.cpp:7693 game/party/Party.cpp:7855
+#: game/party/Party.cpp:8014
+msgid "item identified"
+msgstr ""
+
+#: game/party/Party.cpp:7628 game/party/Party.cpp:7759 game/party/Party.cpp:7952
+#: game/party/Party.cpp:8077
+msgid "item repaired"
+msgstr ""
+
+#: game/party/Party.cpp:8112
+msgid "class changed"
+msgstr ""
+
+#: game/party/Party.cpp:8260
+msgid "lich transformation applied"
 msgstr ""
 
 #: game/party/Party.cpp:8506
@@ -80592,7 +80718,7 @@ msgstr ""
 msgid "Retaliation"
 msgstr ""
 
-#: game/party/SkillData.cpp:310 game/ui/GameplayPartyOverlayRenderer.cpp:9165
+#: game/party/SkillData.cpp:310 game/ui/GameplayPartyOverlayRenderer.cpp:9160
 msgid "Implants"
 msgstr ""
 
@@ -80804,7 +80930,7 @@ msgstr ""
 #: assets_dev/engine/data_tables/items.txt:319 assets_dev/engine/data_tables/items.txt:419 assets_dev/engine/data_tables/potion_effects.yml:80
 #: assets_dev/engine/data_tables/spells.txt:19 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:34 game/rules/LootFilter.cpp:59
 #: game/rules/maw/MawClassSpells.cpp:43 game/ui/GameplayBuffHud.cpp:21 game/ui/GameplayBuffHud.h:154
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12035 game/ui/GameplayPartyOverlayRenderer.cpp:12567 game/ui/GameplayPartyOverlayRenderer.cpp:2601
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12030 game/ui/GameplayPartyOverlayRenderer.cpp:12562 game/ui/GameplayPartyOverlayRenderer.cpp:2601
 msgid "Shield"
 msgstr ""
 
@@ -81432,7 +81558,7 @@ msgstr ""
 #: assets_dev/engine/data_tables/items.txt:231 assets_dev/engine/data_tables/items.txt:307 assets_dev/engine/data_tables/items.txt:407
 #: assets_dev/engine/data_tables/potion_effects.yml:64 assets_dev/engine/data_tables/spells.txt:6 assets_dev/engine/rulesets/maw/tables/english/potion.txt:30
 #: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:30 game/rules/maw/MawClassSpells.cpp:38 game/ui/GameplayBuffHud.cpp:21
-#: game/ui/GameplayBuffHud.h:156 game/ui/GameplayPartyOverlayRenderer.cpp:12033 game/ui/GameplayPartyOverlayRenderer.cpp:2596
+#: game/ui/GameplayBuffHud.h:156 game/ui/GameplayPartyOverlayRenderer.cpp:12028 game/ui/GameplayPartyOverlayRenderer.cpp:2596
 msgid "Haste"
 msgstr ""
 
@@ -83035,7 +83161,7 @@ msgstr ""
 msgid "+{percent} % of total Accuracy"
 msgstr ""
 
-#: game/tables/MergedBaseTables.cpp:1503 game/tables/NpcDialogTable.cpp:944
+#: game/tables/MergedBaseTables.cpp:1503 game/tables/NpcDialogTable.cpp:948
 msgid "{name} the {profession}"
 msgstr ""
 
@@ -83231,7 +83357,7 @@ msgstr ""
 msgid "Alchemy Bench"
 msgstr ""
 
-#: game/ui/GameplayAlchemyBenchRenderer.cpp:220 game/ui/GameplayPartyOverlayRenderer.cpp:10351
+#: game/ui/GameplayAlchemyBenchRenderer.cpp:220 game/ui/GameplayPartyOverlayRenderer.cpp:10346
 msgid "Workbench"
 msgstr ""
 
@@ -84097,7 +84223,7 @@ msgstr ""
 #: assets_dev/engine/data_tables/items.txt:1782 assets_dev/engine/data_tables/items.txt:1850 assets_dev/engine/data_tables/items.txt:1958
 #: assets_dev/engine/data_tables/items.txt:233 assets_dev/engine/data_tables/items.txt:348 assets_dev/engine/data_tables/items.txt:448
 #: assets_dev/engine/data_tables/potion_effects.yml:72 assets_dev/engine/data_tables/spells.txt:51 assets_dev/engine/rulesets/maw/tables/english/potion.txt:32
-#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:32 game/ui/GameplayBuffHud.cpp:17 game/ui/GameplayPartyOverlayRenderer.cpp:12039
+#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:32 game/ui/GameplayBuffHud.cpp:17 game/ui/GameplayPartyOverlayRenderer.cpp:12034
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2611
 msgid "Bless"
 msgstr ""
@@ -84105,7 +84231,7 @@ msgstr ""
 #: assets_dev/engine/data_tables/english/Global.txt:224 assets_dev/engine/data_tables/english/spells.txt:53 assets_dev/engine/data_tables/items.txt:1151
 #: assets_dev/engine/data_tables/items.txt:1251 assets_dev/engine/data_tables/items.txt:1851 assets_dev/engine/data_tables/items.txt:1959
 #: assets_dev/engine/data_tables/items.txt:1960 assets_dev/engine/data_tables/items.txt:349 assets_dev/engine/data_tables/items.txt:449
-#: assets_dev/engine/data_tables/spells.txt:52 game/ui/GameplayBuffHud.cpp:17 game/ui/GameplayPartyOverlayRenderer.cpp:12041
+#: assets_dev/engine/data_tables/spells.txt:52 game/ui/GameplayBuffHud.cpp:17 game/ui/GameplayPartyOverlayRenderer.cpp:12036
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2616
 msgid "Fate"
 msgstr ""
@@ -84121,14 +84247,14 @@ msgstr ""
 #: assets_dev/engine/data_tables/english/Global.txt:231 assets_dev/engine/data_tables/english/spells.txt:81 assets_dev/engine/data_tables/items.txt:1177
 #: assets_dev/engine/data_tables/items.txt:1277 assets_dev/engine/data_tables/items.txt:1877 assets_dev/engine/data_tables/items.txt:1991
 #: assets_dev/engine/data_tables/items.txt:375 assets_dev/engine/data_tables/items.txt:475 assets_dev/engine/data_tables/spells.txt:80
-#: game/ui/GameplayBuffHud.cpp:18 game/ui/GameplayPartyOverlayRenderer.cpp:12031 game/ui/GameplayPartyOverlayRenderer.cpp:2591
+#: game/ui/GameplayBuffHud.cpp:18 game/ui/GameplayPartyOverlayRenderer.cpp:12026 game/ui/GameplayPartyOverlayRenderer.cpp:2591
 msgid "Hammerhands"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:232 assets_dev/engine/data_tables/english/spells.txt:105 assets_dev/engine/data_tables/items.txt:1199
 #: assets_dev/engine/data_tables/items.txt:1299 assets_dev/engine/data_tables/items.txt:1899 assets_dev/engine/data_tables/items.txt:2017
 #: assets_dev/engine/data_tables/items.txt:397 assets_dev/engine/data_tables/items.txt:497 assets_dev/engine/data_tables/spells.txt:104
-#: game/ui/GameplayBuffHud.cpp:19 game/ui/GameplayPartyOverlayRenderer.cpp:12029 game/ui/GameplayPartyOverlayRenderer.cpp:2586
+#: game/ui/GameplayBuffHud.cpp:19 game/ui/GameplayPartyOverlayRenderer.cpp:12024 game/ui/GameplayPartyOverlayRenderer.cpp:2586
 msgid "Pain Reflection"
 msgstr ""
 
@@ -84154,13 +84280,13 @@ msgstr ""
 #: assets_dev/engine/data_tables/items.txt:232 assets_dev/engine/data_tables/items.txt:353 assets_dev/engine/data_tables/items.txt:453
 #: assets_dev/engine/data_tables/potion_effects.yml:68 assets_dev/engine/data_tables/spells.txt:56 assets_dev/engine/rulesets/maw/tables/english/potion.txt:31
 #: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:31 game/ui/GameplayBuffHud.cpp:21 game/ui/GameplayBuffHud.h:155
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12043 game/ui/GameplayPartyOverlayRenderer.cpp:2621
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12038 game/ui/GameplayPartyOverlayRenderer.cpp:2621
 msgid "Heroism"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:445 assets_dev/engine/data_tables/english/potion.txt:36 assets_dev/engine/data_tables/english/potnotes.txt:36
 #: assets_dev/engine/data_tables/items.txt:237 assets_dev/engine/data_tables/potion_effects.yml:87 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:36
-#: game/ui/GameplayBuffHud.cpp:22 game/ui/GameplayBuffHud.h:136 game/ui/GameplayPartyOverlayRenderer.cpp:12037
+#: game/ui/GameplayBuffHud.cpp:22 game/ui/GameplayBuffHud.h:136 game/ui/GameplayPartyOverlayRenderer.cpp:12032
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2606
 msgid "Stoneskin"
 msgstr ""
@@ -84408,7 +84534,7 @@ msgstr ""
 msgid "Packs"
 msgstr ""
 
-#: game/ui/GameplayCraftingBenchRenderer.cpp:180 game/ui/GameplayPartyOverlayRenderer.cpp:10402
+#: game/ui/GameplayCraftingBenchRenderer.cpp:180 game/ui/GameplayPartyOverlayRenderer.cpp:10397
 msgid "Search items"
 msgstr ""
 
@@ -84854,7 +84980,7 @@ msgstr ""
 msgid "Recovery time: N/A"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:2591 game/ui/GameplayPartyOverlayRenderer.cpp:11521
+#: game/ui/GameplayHudOverlaySupport.cpp:2591 game/ui/GameplayPartyOverlayRenderer.cpp:11516
 msgid "Rotation"
 msgstr ""
 
@@ -84880,11 +85006,11 @@ msgid_plural "{value} Seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:336 game/ui/GameplayPartyOverlayRenderer.cpp:11714
+#: game/ui/GameplayHudOverlaySupport.cpp:336 game/ui/GameplayPartyOverlayRenderer.cpp:11709
 msgid "Level: {value}"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:337 game/ui/GameplayPartyOverlayRenderer.cpp:8965
+#: game/ui/GameplayHudOverlaySupport.cpp:337 game/ui/GameplayPartyOverlayRenderer.cpp:8960
 msgid "Hit Points : {value}"
 msgstr ""
 
@@ -84892,7 +85018,7 @@ msgstr ""
 msgid "Armor Class : {value}"
 msgstr ""
 
-#: game/ui/GameplayHudOverlaySupport.cpp:342 game/ui/GameplayPartyOverlayRenderer.cpp:8967
+#: game/ui/GameplayHudOverlaySupport.cpp:342 game/ui/GameplayPartyOverlayRenderer.cpp:8962
 msgid "Condition: {condition}"
 msgstr ""
 
@@ -85453,7 +85579,7 @@ msgstr ""
 #: assets_dev/engine/data_tables/english/Global.txt:134 assets_dev/engine/ui/gameplay/character.yml:1222 assets_dev/engine/ui/gameplay/character.yml:1301
 #: assets_dev/engine/ui/gameplay/character.yml:1315 assets_dev/engine/ui/gameplay/character.yml:1341 assets_dev/engine/ui/gameplay/character.yml:1385
 #: assets_dev/engine/ui/gameplay/character.yml:802 assets_dev/engine/ui/gameplay/quick_reference.yml:65 game/ui/GameplayJournalProgress.cpp:805
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12575 game/ui/screens/NewGameScreen.cpp:2276
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12570 game/ui/screens/NewGameScreen.cpp:2276
 msgid "Level"
 msgstr ""
 
@@ -85775,150 +85901,150 @@ msgstr ""
 msgid "Esc leave"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:10364
+#: game/ui/GameplayPartyOverlayRenderer.cpp:10359
 msgid "Drop"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:10403
+#: game/ui/GameplayPartyOverlayRenderer.cpp:10398
 msgid "Search items (ring might luck|speed)"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:10928
+#: game/ui/GameplayPartyOverlayRenderer.cpp:10923
 msgid "Death Count: {count}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:10932
+#: game/ui/GameplayPartyOverlayRenderer.cpp:10927
 msgid "the {class}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:10937
+#: game/ui/GameplayPartyOverlayRenderer.cpp:10932
 msgid "Skill Points: {points}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:10955
+#: game/ui/GameplayPartyOverlayRenderer.cpp:10950
 msgid ""
 "HP {health}/{maximumHealth}\n"
 "SP {spellPoints}/{maximumSpellPoints}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11369
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11364
 msgid "Select item target  LMB cast  Esc cancel"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11658
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11653
 msgid "Name: {name}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11664
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11659
 msgid "Class: {class}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11671
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11666
 msgid "HP: {value}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11677
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11672
 msgid "AC: {value}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11683
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11678
 msgid "Attack: {value}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11689
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11684
 msgid "Shoot: {value}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11695
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11690
 msgid "Skills: {value}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11701
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11696
 msgid "Cond: {value}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11707
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11702
 msgid "QSpell: {value}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11720
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11715
 msgid "SP: {value}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11726 game/ui/GameplayPartyOverlayRenderer.cpp:11732
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11721 game/ui/GameplayPartyOverlayRenderer.cpp:11727
 msgid "Dmg: {value}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11738
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11733
 msgid "Points: {value}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11787
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11782
 msgid "Hit points: {hp} / {max}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11789
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11784
 msgid ""
 "{text}\n"
 "Hit points: {hp} / {max}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12003
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11998
 msgid "{effect} {duration}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12013
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12008
 msgid "Stunned"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/spells.txt:40 assets_dev/engine/data_tables/items.txt:1139 assets_dev/engine/data_tables/items.txt:1239
 #: assets_dev/engine/data_tables/items.txt:1839 assets_dev/engine/data_tables/items.txt:1945 assets_dev/engine/data_tables/items.txt:337
-#: assets_dev/engine/data_tables/items.txt:437 assets_dev/engine/data_tables/spells.txt:39 game/ui/GameplayPartyOverlayRenderer.cpp:12017
+#: assets_dev/engine/data_tables/items.txt:437 assets_dev/engine/data_tables/spells.txt:39 game/ui/GameplayPartyOverlayRenderer.cpp:12012
 msgid "Slow"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:595 game/ui/GameplayPartyOverlayRenderer.cpp:12021
+#: assets_dev/engine/data_tables/english/Global.txt:595 game/ui/GameplayPartyOverlayRenderer.cpp:12016
 msgid "Shrunk"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/spells.txt:106 assets_dev/engine/data_tables/items.txt:1200 assets_dev/engine/data_tables/items.txt:1300
 #: assets_dev/engine/data_tables/items.txt:1900 assets_dev/engine/data_tables/items.txt:2018 assets_dev/engine/data_tables/items.txt:398
-#: assets_dev/engine/data_tables/items.txt:498 assets_dev/engine/data_tables/spells.txt:105 game/ui/GameplayPartyOverlayRenderer.cpp:12023
+#: assets_dev/engine/data_tables/items.txt:498 assets_dev/engine/data_tables/spells.txt:105 game/ui/GameplayPartyOverlayRenderer.cpp:12018
 msgid "Dark Grasp"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12048
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12043
 msgid "Casting {spell}"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:594 game/ui/GameplayPartyOverlayRenderer.cpp:12055
+#: assets_dev/engine/data_tables/english/Global.txt:594 game/ui/GameplayPartyOverlayRenderer.cpp:12050
 msgid "Charmed"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:611 assets_dev/engine/data_tables/english/spells.txt:69 assets_dev/engine/data_tables/items.txt:1166
 #: assets_dev/engine/data_tables/items.txt:1266 assets_dev/engine/data_tables/items.txt:1866 assets_dev/engine/data_tables/items.txt:1978
 #: assets_dev/engine/data_tables/items.txt:364 assets_dev/engine/data_tables/items.txt:464 assets_dev/engine/data_tables/spells.txt:68
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12058
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12053
 msgid "Berserk"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:610 game/ui/GameplayPartyOverlayRenderer.cpp:12061
+#: assets_dev/engine/data_tables/english/Global.txt:610 game/ui/GameplayPartyOverlayRenderer.cpp:12056
 msgid "Enslaved"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12064
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12059
 msgid "Controlled"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12067
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12062
 msgid "Reanimated"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12114
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12109
 msgid "{source} ({count})"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12119
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12114
 msgid "Warded by {sources}"
 msgstr ""
 
@@ -85943,14 +86069,14 @@ msgstr ""
 #: assets_dev/engine/data_tables/english/Global.txt:613 assets_dev/engine/data_tables/english/spells.txt:94 assets_dev/engine/data_tables/items.txt:1189
 #: assets_dev/engine/data_tables/items.txt:1289 assets_dev/engine/data_tables/items.txt:1889 assets_dev/engine/data_tables/items.txt:2005
 #: assets_dev/engine/data_tables/items.txt:387 assets_dev/engine/data_tables/items.txt:487 assets_dev/engine/data_tables/spells.txt:93
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12025 game/ui/GameplayPartyOverlayRenderer.cpp:2576
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12020 game/ui/GameplayPartyOverlayRenderer.cpp:2576
 msgid "Day of Protection"
 msgstr ""
 
 #: assets_dev/engine/data_tables/english/Global.txt:612 assets_dev/engine/data_tables/english/spells.txt:95 assets_dev/engine/data_tables/items.txt:1190
 #: assets_dev/engine/data_tables/items.txt:1290 assets_dev/engine/data_tables/items.txt:1890 assets_dev/engine/data_tables/items.txt:2006
 #: assets_dev/engine/data_tables/items.txt:388 assets_dev/engine/data_tables/items.txt:488 assets_dev/engine/data_tables/spells.txt:94
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12027 game/ui/GameplayPartyOverlayRenderer.cpp:2581
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12022 game/ui/GameplayPartyOverlayRenderer.cpp:2581
 msgid "Hour of Power"
 msgstr ""
 
@@ -86089,47 +86215,47 @@ msgstr ""
 msgid "Select {spell}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6483
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6478
 msgid "Set: {set} ({equipped}/{required}, active)"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6484
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6479
 msgid "Set: {set} ({equipped}/{required}, inactive)"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6497
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6492
 msgid "Special: {enchantment}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6509
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6504
 msgid "Mod: {mod}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6542
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6537
 msgid "{effect} (-{base} % - {perLevel} % per level)"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6544
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6539
 msgid "{effect} ({base} % + {perLevel} % per level)"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6552
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6547
 msgid "Fully evolved"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6553
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6548
 msgid "Kills: {kills} / {needed} to {stage}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6574
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6569
 msgid "Stage II: {effect}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6582
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6577
 msgid "Your Implants: {level} (counts up to {cap})"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6602
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6597
 msgid "Broken item"
 msgstr ""
 
@@ -86137,23 +86263,23 @@ msgstr ""
 msgid "x: {x}  y: {y}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:7096
+#: game/ui/GameplayPartyOverlayRenderer.cpp:7091
 msgid "Type: {type}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:7264
+#: game/ui/GameplayPartyOverlayRenderer.cpp:7259
 msgid "Value: {value}"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:654 game/ui/GameplayPartyOverlayRenderer.cpp:7280
+#: assets_dev/engine/data_tables/english/Global.txt:654 game/ui/GameplayPartyOverlayRenderer.cpp:7275
 msgid "Hardened"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:190 game/ui/GameplayPartyOverlayRenderer.cpp:7280
+#: assets_dev/engine/data_tables/english/Global.txt:190 game/ui/GameplayPartyOverlayRenderer.cpp:7275
 msgid "Stolen"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:7407
+#: game/ui/GameplayPartyOverlayRenderer.cpp:7402
 msgid "Skill bonus: +{bonus}"
 msgstr ""
 
@@ -86161,23 +86287,23 @@ msgstr ""
 msgid "Right-click the map to add your own note"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:7704
+#: game/ui/GameplayPartyOverlayRenderer.cpp:7699
 msgid "Skill bonus:"
 msgstr ""
 
-#: assets_dev/engine/data_tables/english/Global.txt:525 game/ui/GameplayPartyOverlayRenderer.cpp:8101
+#: assets_dev/engine/data_tables/english/Global.txt:525 game/ui/GameplayPartyOverlayRenderer.cpp:8096
 msgid "SP Cost"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:8966
+#: game/ui/GameplayPartyOverlayRenderer.cpp:8961
 msgid "Spell Points : {value}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:8968
+#: game/ui/GameplayPartyOverlayRenderer.cpp:8963
 msgid "Quick Spell: {spell}"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:8979
+#: game/ui/GameplayPartyOverlayRenderer.cpp:8974
 msgid "Active Spells:"
 msgstr ""
 
@@ -86214,11 +86340,11 @@ msgstr ""
 msgid "Notes"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:9464
+#: game/ui/GameplayPartyOverlayRenderer.cpp:9459
 msgid "INF"
 msgstr ""
 
-#: game/ui/GameplayPartyOverlayRenderer.cpp:9543
+#: game/ui/GameplayPartyOverlayRenderer.cpp:9538
 msgid "Awards earned: {count}"
 msgstr ""
 

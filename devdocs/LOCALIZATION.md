@@ -69,7 +69,7 @@ never `"Sold " + item + " for " + price + " gold."`. A word that depends on a nu
 | UI layout YAML, settings catalogue | The layout loader, for labels and option names | `ui`, then the element id for a control too narrow for the usual translation | none |
 | World presentation (`world.yml` names, cinematic subtitles, certificates) | Their loaders | the world (`world:mm7`) | none |
 | MM9 dialogue and journal (`worlds/mm9/dialogue/rude/*.rude`, `worlds/mm9/journal/JOURNAL.txt`) | Their loaders | `world:mm9`, then the file | none |
-| Engine data YAML with display text (`character_selection.yml`, `teacher_ledger.yml` and similar) | Their loaders | the file | none |
+| Engine data YAML with display text (`character_selection.yml`, `teacher_ledger.yml`, a world's `web_of_worlds.yml` and similar) | Their loaders | the file | none |
 | C++ code | `tr()` at the place the text is written | optional explicit context | write `tr("...")` |
 
 Event scripts keep their English literals. The Lua exporter does not change, and generated files are not touched.
@@ -97,6 +97,10 @@ A lookup tries the most specific context first and falls back to the next, endin
 `map:7out01` → `world:mm7` → none. So one shared translation covers a text everywhere, and a map, world or
 control can override it where the same English needs a different translation (Celeste reads differently in MM7).
 Contexts are `msgctxt` in the `.po` file.
+
+House names (`house_data.txt`) are looked up with the context `house` first: a language whose translation of a name
+differs for the house adds a `msgctxt "house"` entry next to the plain one (zh-cn's ship "Queen Catherine", whose
+plain entry is the queen), and `update` keeps it.
 
 A text found in none of these is looked up last in the other worlds' files (`TextCatalog::findInWorldFiles`, in the
 files' name order): a world's own text is also shown outside its world, as when the party carries an MM9 item to
@@ -639,6 +643,20 @@ Done (2026-11-07 and 08):
   earlier wording), 12 MM6 texts of 3.5 and the 3.6 supplement (9 engine, 17 Xeen). Not taken by design: debug labels,
   single letters, credits names, the encrypted easter egg. The charset is regenerated; `check` reports only the two
   faces that never draw Chinese (combat numbers, language names).
+- The zh-cn translators' 3.7 supplement and folders 29-36 (2026-12-02, branch `zh121` at `6e56cd5`,
+  `upstream-patch/29-web-of-worlds` to `37-v3.7-supplement`; copies in the session only): after `extract` and
+  `update`, each file imported with `import po --replace`, in folder order. For the four that needed our side:
+  `extract` now takes `web_of_worlds.yml`, every string of `teacher_ledger.yml` and the item set names
+  (`itemSetDisplayName`: "Kreegan Chitin", no longer "Kreegan_chitin"); Party's status texts are marked with
+  `trNoop` (they stay English identities, the status bar translates them); house names take the `house` context.
+  Claude drafted the four set names (Kreegan Chitin, Elder, Seasons, Broderick) for review. The charset is
+  regenerated.
+| Engine data YAML with display text (`character_selection.yml`, `teacher_ledger.yml`, a world's `web_of_worlds.yml` and similar) | **Latin American Spanish** `es-419` (PR #58, Eduardo Van Cauteren, beta): 100 % of
+  the 3.7 templates (18,767 machine translations to review), *ustedes* throughout, English voices on purpose, the
+  `es` pack's MM6–MM8 cutscenes (identical files) and MM9's from PR #49. **MM9 Spanish voices and cutscenes** for `es`
+  (PR #49, Wyvern99t, the 2002 Spanish retail release): the 1,790 files our English MM9 voices have, renamed to their
+  lowercase `audio/voices/{cinema,npc,pc}/` paths; 85 files with no English counterpart (45 of them retail "sin
+  nombre" leftovers) left out. Both PRs had the MM9 cutscenes in `videos/`; they belong in `videos/Cutscenes/`.
 - Committed: the engine code in `176043355`, the packs (text, fonts, templates of all seven languages) in
   `e1d261a1b`. Not in git: `languages/*/text/mm9.po` and `templates/mm9.pot` (the MM9 world is gitignored and
   they stay with it). The dubbed `audio/` and `videos/` overlays of de, es, fr, pl and ru (about 700 MB from the

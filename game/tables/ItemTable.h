@@ -183,6 +183,10 @@ struct ItemSetBonusDefinition
     ItemContentEffect effect;
 };
 
+// The English name item tooltips show for a set: the id's last part, underscores as spaces, each word capitalized
+// (hesper:set/kreegan_chitin is "Kreegan Chitin"). tools/l10n.py extracts the same names for translation.
+std::string itemSetDisplayName(const std::string &setId);
+
 // A Workshop mod (a world's workshop_mods row): fitted to one item (InventoryItem::workshopModId), it gives its wearer
 // its effect columns (as item_effects) while worn; a ShieldDamage<percent> flag in them adds to that weapon's damage to
 // shields. It fits the equip stats in fits; never a relic or a quest item.

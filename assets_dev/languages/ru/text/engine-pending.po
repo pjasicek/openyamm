@@ -12210,14 +12210,6 @@ msgid "_Voice Talent:"
 msgstr "_РОЛИ ОЗВУЧИВАЛИ:"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "adventurer hired from inn"
-msgstr "герой нанят в гостинице"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "adventurer moved to inn"
-msgstr "герой отправлен в гостиницу"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "artifact 542"
 msgstr "предмет 542"
 
@@ -12226,28 +12218,12 @@ msgid "artifact 543"
 msgstr "предмет 543"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "award granted"
-msgstr "награда получена"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "award removed"
-msgstr "награда снята"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "bank"
 msgstr "банк"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "burning damage"
-msgstr "урон от огня"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "chest trap"
 msgstr "ловушка сундука"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "class changed"
-msgstr "класс изменен"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "dismiss"
@@ -12270,14 +12246,6 @@ msgid "event damaged party"
 msgstr "событие ранило отряд"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "fall damage"
-msgstr "урон от падения"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "hard landing"
-msgstr "жесткое приземление"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "healer"
 msgstr "лекарь"
 
@@ -12290,56 +12258,8 @@ msgid "inn"
 msgstr "гостиница"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "inventory full"
-msgstr "нет места в имуществе"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "item combine"
 msgstr "объединение предметов"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "item equipped"
-msgstr "предмет надет"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "item granted"
-msgstr "предмет получен"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "item identified"
-msgstr "предмет опознан"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "item moved"
-msgstr "предмет перемещен"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "item picked up"
-msgstr "предмет подобран"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "item removed"
-msgstr "предмет убран"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "item repaired"
-msgstr "предмет починен"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "item swapped"
-msgstr "предметы поменяны местами"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "item unequipped"
-msgstr "предмет снят"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "landing"
-msgstr "приземление"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "lich transformation applied"
-msgstr "превращение в лича выполнено"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "message scroll 733"
@@ -12402,18 +12322,6 @@ msgid "pain reflection"
 msgstr "отражение боли"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "party member dismissed"
-msgstr "герой исключен из отряда"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "party member recruited"
-msgstr "герой принят в отряд"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "party member replaced from roster"
-msgstr "герой заменен из резерва"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "projectile splash"
 msgstr "взрыв снаряда"
 
@@ -12432,10 +12340,6 @@ msgstr "магазин"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "skill training"
 msgstr "обучение умениям"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "splash"
-msgstr "всплеск"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "the %s"
@@ -12462,10 +12366,6 @@ msgstr "путешествие"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "unknown service"
 msgstr "неизвестная услуга"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "water damage"
-msgstr "урон от воды"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""

@@ -653,12 +653,12 @@ msgid "You find nothing."
 msgstr "Nic jste nenašli."
 
 # imported from CZfix (MMMerge localization)
-#: assets_dev/worlds/mm6/events/maps/6d13.lua:191 assets_dev/worlds/mm6/events/maps/6d13.lua:221 assets_dev/worlds/mm6/events/maps/6d13_mmmerge.lua:29
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:191 assets_dev/worlds/mm6/events/maps/6d13.lua:221 assets_dev/worlds/mm6/events/maps/6d13_mmmerge.lua:30
 msgid "Evil Altar"
 msgstr "Oltář zla"
 
 # imported from CZfix (MMMerge localization)
-#: assets_dev/worlds/mm6/events/maps/6d13.lua:206 assets_dev/worlds/mm6/events/maps/6d13_mmmerge.lua:19
+#: assets_dev/worlds/mm6/events/maps/6d13.lua:206 assets_dev/worlds/mm6/events/maps/6d13_mmmerge.lua:20
 msgid "+5 Personality permanent to Druids and Clerics."
 msgstr "+5 Osobnost trvale - Druidi a Klerici."
 
@@ -1347,7 +1347,7 @@ msgstr ""
 "\"Do stromu vyrytá zpráva:                                                                                                                                                                                                                             Čtvrtý je osmý od konce, Archibald je vážně váš přítel!\""
 
 # imported from CZfix (MMMerge localization)
-#: assets_dev/worlds/mm6/events/maps/cd1.lua:286 assets_dev/worlds/mm6/events/maps/cd1.lua:295 assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:6
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:286 assets_dev/worlds/mm6/events/maps/cd1.lua:295 assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:8
 msgid "Wrong!"
 msgstr "Chyba!"
 
@@ -1358,31 +1358,31 @@ msgid "\"Who told you!  Alright, you may pass!\""
 msgstr "\"Kdo vám to prozradil?  Fajn, můžete vstoupit!\""
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm6/events/maps/cd1.lua:300 assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:12
+#: assets_dev/worlds/mm6/events/maps/cd1.lua:300 assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:14
 msgid "Ok!"
 msgstr "Dobře!"
 
 # imported from CZfix (MMMerge localization)
 #: assets_dev/worlds/mm6/events/maps/cd1.lua:312 assets_dev/worlds/mm6/events/maps/cd1.lua:319 assets_dev/worlds/mm6/events/maps/cd1.lua:323
-#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:24
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:26
 msgid "Restricted area - Keep out."
 msgstr "Zakázaná zóna - Nevstupovat."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/maps/cd1.lua:313 assets_dev/worlds/mm6/events/maps/cd1.lua:320 assets_dev/worlds/mm6/events/maps/cd1.lua:324
-#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:25
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:27
 msgid "JBARD"
 msgstr "JBARD"
 
 # imported from CZfix (MMMerge localization)
 #: assets_dev/worlds/mm6/events/maps/cd1.lua:313 assets_dev/worlds/mm6/events/maps/cd1.lua:320 assets_dev/worlds/mm6/events/maps/cd1.lua:324
-#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:25
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:27
 msgid "What's the password?"
 msgstr "Jak zní heslo?"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/maps/cd1.lua:313 assets_dev/worlds/mm6/events/maps/cd1.lua:320 assets_dev/worlds/mm6/events/maps/cd1.lua:324
-#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:25
+#: assets_dev/worlds/mm6/events/maps/cd1_mmmerge.lua:27
 msgid "jbard"
 msgstr "jbard"
 

@@ -1,3 +1,4 @@
 # Spanish (devdocs/LOCALIZATION.md). Game text, sounds and cutscenes: the MMMerge Spanish localization (LocSP), imported with `tools/l10n.py import mmmerge`.
+# MM9 voices and cutscenes: the 2002 Spanish retail release (PR #49 by Wyvern99t).
 name: Español
 english_name: Spanish

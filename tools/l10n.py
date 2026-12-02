@@ -23,6 +23,7 @@ import codecs
 import collections
 import difflib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -349,6 +350,20 @@ def parse_po(text):
     return header, entries
 
 
+def write_text_file(path, text):
+    """Writes a text file through a temporary file and a rename, and leaves an unchanged file alone: files under
+    assets_dev share inodes with their output/ mirrors, which an in-place write would change too."""
+    path = Path(path)
+    if path.is_file() and path.read_text(encoding="utf-8") == text:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(text, encoding="utf-8")
+    if path.exists():
+        os.chmod(temporary, path.stat().st_mode & 0o777)
+    os.replace(temporary, path)
+
+
 def write_po(path, header, entries):
     lines = ["msgid \"\"", "msgstr " + _po_quote(header), ""]
     for entry in entries:
@@ -378,8 +393,7 @@ def write_po(path, header, entries):
         for statement in block:
             lines.extend(prefix + piece for piece in statement.split("\n"))
         lines.append("")
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text("\n".join(lines), encoding="utf-8")
+    write_text_file(path, "\n".join(lines))
 
 
 def template_header():
@@ -906,6 +920,18 @@ def extract_yaml_values(template, path, domain, shown):
     _walk_yaml(node, [], visit)
 
 
+
+WEB_OF_WORLDS_TEXT_KEYS = {"name", "subtitle", "epithet", "cleared_epithet", "status", "cleared_status", "label",
+                           "travel", "cleared_name", "message", "locked_hint", "open_hint", "text"}
+
+
+def item_set_display_name(set_id):
+    """The name an item tooltip shows for a set (game/tables/ItemTable.h: itemSetDisplayName): the id's last part,
+    underscores as spaces, each word capitalized (hesper:set/kreegan_chitin is Kreegan Chitin)."""
+    words = set_id.rsplit("/", 1)[-1].split("_")
+    return " ".join(word[:1].upper() + word[1:] for word in words if word)
+
+
 def extract_yaml(template):
     for ruleset in sorted((ENGINE / "rulesets").iterdir()):
         if (ruleset / "ruleset.yml").is_file():
@@ -931,7 +957,9 @@ def extract_yaml(template):
     for name in ("character_selection.yml", "teacher_ledger.yml", "potion_effects.yml", "race_skills.yml",
                  "talents.yml"):
         if (ENGINE / "data_tables" / name).is_file():
-            extract_text_yaml(template, ENGINE / "data_tables" / name, "engine")
+            # The ledger's strings are all shown (topic, description, buy, bought, too_poor).
+            extract_text_yaml(template, ENGINE / "data_tables" / name, "engine",
+                              every_string=name == "teacher_ledger.yml")
     if (ENGINE / "ui/certificates.yml").is_file():
         extract_text_yaml(template, ENGINE / "ui/certificates.yml", "engine")
     # Dimension Door's door names, printed under the portals.
@@ -946,6 +974,17 @@ def extract_yaml(template):
         if (world / "data_tables" / "dimension_doors.yml").is_file():
             extract_yaml_values(template, world / "data_tables" / "dimension_doors.yml", world.name,
                                 lambda keys, key: key == "label")
+        # The Web of Worlds star chart (game/ui/GameplayWebOfWorlds.cpp): planet, beacon and signal texts and hints.
+        if (world / "data_tables" / "web_of_worlds.yml").is_file():
+            extract_yaml_values(template, world / "data_tables" / "web_of_worlds.yml", world.name,
+                                lambda keys, key: key in WEB_OF_WORLDS_TEXT_KEYS)
+        # Item set names, shown in item tooltips as the set id's last part in words (itemSetDisplayName).
+        if (world / "data_tables" / "item_sets.txt").is_file():
+            path = world / "data_tables" / "item_sets.txt"
+            for line, text in enumerate(read_text(path).splitlines(), 1):
+                set_id = text.split("\t", 1)[0].strip()
+                if set_id and set_id.lower() != "set_id":
+                    template.add(world.name, item_set_display_name(set_id), f"{relative(path)}:{line}")
         # A world's own new-game card (Xeen's): the new-game screen shows it before any world is entered, so its texts
         # are the engine's, as are the cards of character_selection.yml.
         if (world / "data_tables" / "new_game_continents.yml").is_file():
@@ -1296,7 +1335,7 @@ def cmd_check(arguments):
             # character joins the ones the translations use.
             listed = set(characters) | {bytes([byte]).decode("cp1252", errors="ignore") for byte in range(32, 256)}
             listed.discard("")
-            Path(arguments.charset).write_text("".join(sorted(listed)), encoding="utf-8")
+            write_text_file(arguments.charset, "".join(sorted(listed)))
             print(f"{language}: {len(listed)} characters written to {arguments.charset}")
         coverage = font_coverage(language)
         if coverage and characters:

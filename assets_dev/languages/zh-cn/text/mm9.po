@@ -2581,6 +2581,11 @@ msgstr ""
 msgid "Arrow"
 msgstr "箭"
 
+# machine translation (Claude), review
+#: assets_dev/worlds/mm9/data_tables/item_sets.txt:3
+msgid "Broderick"
+msgstr "布罗德里克"
+
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:10
 msgid "Flamberge"
@@ -4601,7 +4606,7 @@ msgid "This is your real Writ of Fate."
 msgstr "这是你真正的命运敕令。"
 
 # imported from zh-cn-todo-mm9-2.po
-#: assets_dev/worlds/mm9/data_tables/items.txt:261
+#: assets_dev/worlds/mm9/data_tables/item_sets.txt:2 assets_dev/worlds/mm9/data_tables/items.txt:261
 msgid "Prize"
 msgstr "奖品"
 
@@ -26813,11 +26818,11 @@ msgid ""
 "The shaking got more violent, and the walls to the castle started falling down.  I was buried under a mountain of rubble.  I got hit in the head with something, and when I woke up, I was here.  I can only assume that the devils took the capital city."
 msgstr "震动越来越剧烈，城堡的墙壁开始坍塌。我被埋在一座瓦砾山下。有什么东西砸中了我的头，等我醒来，就在这里了。我只能猜想，恶魔占领了首都。"
 
-# imported from zh-cn-todo-mm9-2.po
+# imported from mm9_zz-names.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC414.rude:12
 msgid ""
 "Yes.  My father Roland always told me it's my duty to put my wishes aside, and lookout for the welfare of the people!"
-msgstr "是的。我父亲罗兰总是告诉我，我的责任是把自己的愿望放在一边，为人民的福祉着想！"
+msgstr "是的。我父亲罗兰德总是告诉我，我的责任是把自己的愿望放在一边，为人民的福祉着想！"
 
 # imported from zh-cn-todo-mm9-2.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC414.rude:12
@@ -39454,8 +39459,8 @@ msgid "Krohn"
 msgstr "克罗恩"
 
 # imported from zh-cn-todo-mm9.po
-#: assets_dev/worlds/mm9/data_tables/monster_data.txt:223 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:337 assets_dev/worlds/mm9/events/maps/hallofthegods.lua:107
-#: assets_dev/worlds/mm9/events/maps/hallofthegods.lua:112
+#: assets_dev/worlds/mm9/data_tables/item_sets.txt:5 assets_dev/worlds/mm9/data_tables/monster_data.txt:223 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:337
+#: assets_dev/worlds/mm9/events/maps/hallofthegods.lua:107 assets_dev/worlds/mm9/events/maps/hallofthegods.lua:112
 msgid "Fre"
 msgstr "弗蕾"
 
@@ -41058,10 +41063,10 @@ msgstr ""
 "\n"
 "杰克"
 
-# imported from packs (base v1.21)
+# imported from mm9_zz-names.po
 #: assets_dev/worlds/mm9/events/maps/thronheimcity.lua:548 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:549
 msgid "Kira"
-msgstr "奇拉"
+msgstr "基拉"
 
 # imported from zh-cn-todo-mm9.po
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:178 assets_dev/worlds/mm9/data_tables/monster_data.txt:198 assets_dev/worlds/mm9/events/maps/thronheimcity.lua:552

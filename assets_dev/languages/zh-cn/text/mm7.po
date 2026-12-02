@@ -966,10 +966,10 @@ msgstr "向东往哈蒙代尔"
 msgid "North to Deyja Moors"
 msgstr "向北往戴贾沼泽"
 
-# imported from zh-cn-conflicts.po
+# imported from mm7_zz-names.po
 #: assets_dev/worlds/mm7/events/maps/7out03.lua:760
 msgid "West to Tatalia"
-msgstr "向西往塔塔力雅"
+msgstr "向西往泰塔利亚"
 
 # imported from terms.mm7.po
 #: assets_dev/worlds/mm7/events/maps/7out03.lua:762
@@ -1148,10 +1148,10 @@ msgstr "进入红矮人矿坑"
 msgid "The Mercenary Guild "
 msgstr "佣兵行会"
 
-# imported from terms.mm7.po
+# imported from mm7_zz-names.po
 #: assets_dev/worlds/mm7/events/maps/7out13.lua:410
 msgid "East to Steadwick"
-msgstr "向东往斯特德威克"
+msgstr "向东往斯坦德威克"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm7/events/maps/7out13.lua:412
@@ -1459,10 +1459,10 @@ msgstr "向东往图拉雷安森林"
 msgid "Enter the The Titan Stronghold"
 msgstr "进入泰坦要塞"
 
-# imported from packs (base v1.21)
+# imported from mm7_zz-names.po
 #: assets_dev/worlds/mm7/events/maps/out14.lua:664 assets_dev/worlds/mm7/events/maps/out14.lua:666
 msgid "Enter the Temple of Baa"
-msgstr "进入巴阿神庙"
+msgstr "进入羊鸣庙"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm7/events/maps/out14.lua:668 assets_dev/worlds/mm7/events/maps/out14.lua:670

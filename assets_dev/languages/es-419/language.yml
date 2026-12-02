@@ -1,0 +1,6 @@
+# Latin American Spanish (devdocs/LOCALIZATION.md). Text: the MMMerge Spanish localization (LocSP) revised for Latin
+# America (ustedes, neutral vocabulary) in the MM678 Merge Redone translation, plus the Spanish pack's drafts and new
+# texts, reviewed and rewritten. Cutscenes: the Spanish ones of MM6-MM8 (LocSP, as in the `es` pack) and MM9 (PR #49
+# by Wyvern99t). Voices and sounds stay English on purpose.
+name: Español (Latinoamérica)
+english_name: Spanish (Latin America)

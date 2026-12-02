@@ -569,10 +569,10 @@ msgstr "从新索匹格开始"
 msgid "Might and Magic IX"
 msgstr "魔法门 IX"
 
-# imported from zh-cn-todo.po
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/character_selection.yml:152
 msgid "Begin in Ravensford"
-msgstr "从雷文斯福德开始"
+msgstr "从渡鸦渡口开始"
 
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/character_selection.yml:99 assets_dev/engine/data_tables/continent_settings.txt:2
@@ -2492,10 +2492,10 @@ msgstr "去别处寻求知识吧，%s（%s）"
 msgid "White Cap"
 msgstr "白浪镇"
 
-# imported from terms.engine.po
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/english/Global.txt:556
 msgid "Darkmoor"
-msgstr "暗沼"
+msgstr "黑摩尔"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/Global.txt:558
@@ -6421,10 +6421,10 @@ msgstr "成为翡翠岛上寻宝大赛的冠军"
 msgid "Retrieved Both Temple Pieces"
 msgstr "得到了两块圣坛碎片"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-blackthorne.po
 #: assets_dev/engine/data_tables/english/awards.txt:21
 msgid "Rescued Cauri Blackthorne."
-msgstr "救出考瑞·黑王座。"
+msgstr "救出考瑞·布莱克索恩。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/awards.txt:22
@@ -7669,7 +7669,7 @@ msgstr ""
 msgid "A Job for the Clerics"
 msgstr "牧师的工作"
 
-# imported from engine.po
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/english/history.txt:95
 msgid ""
 "%31 decided to propose the alliance to the Necromancers’ Guild, and so the party traveled to Shadowspire. The guild was willing to grant them audience and so they soon found themselves before the high guild master, the notorious Lich, Sandro. A troubling sight was he—so long ago had he given up maintenance of his flesh that he appeared as an entirely skeletal form. \n"
@@ -7684,17 +7684,17 @@ msgid ""
 "\n"
 "“Excellent!” cried Sandro upon their return. “Now we will surely defeat the Temple. Let it never be said that the Necromancers’ Guild does not appreciate services rendered to them. We will join your alliance.”"
 msgstr ""
-"%31决定要对死灵法师公会提出结盟的要求，于是和伙伴们一起前往影旋山脉。公会愿意听听他们想说些什么，于是他们来到了恶名昭彰的公会会长——巫妖山德罗面前。他看起来真是让人感到怪异，他很久以前就已经放弃了自己的肉体，所以看起来完全只剩下一副骨架。\n"
+"%31决定要对死灵法师公会提出结盟的要求，于是和伙伴们一起前往影旋山脉。公会愿意听听他们想说些什么，于是他们来到了恶名昭彰的公会会长——巫妖桑德罗面前。他看起来真是让人感到怪异，他很久以前就已经放弃了自己的肉体，所以看起来完全只剩下一副骨架。\n"
 "\n"
-"山德罗听了%31的要求，很快回答道。“你可能会认为我已经活了这么久，反而很欢迎世界末日的到来。其实你错了，我珍惜自己的存在。”他遗憾地挥了挥只剩骨头的手。“很不幸地，还有太阳神殿的事情需要我去烦心。他们对我们开始了一场圣战，当我们在和他们作战的时候，我们没办法加入你们。”\n"
+"桑德罗听了%31的要求，很快回答道。“你可能会认为我已经活了这么久，反而很欢迎世界末日的到来。其实你错了，我珍惜自己的存在。”他遗憾地挥了挥只剩骨头的手。“很不幸地，还有太阳神殿的事情需要我去烦心。他们对我们开始了一场圣战，当我们在和他们作战的时候，我们没办法加入你们。”\n"
 "\n"
 "“也许我们可以帮上忙，”%31自告奋勇地说。\n"
 "\n"
-"“的确，也许你可以帮上忙。”山德罗思考了片刻说。“我刚想到一个点子！在他们派兵攻打我们之前，他们的探子偷走了我们一样非常珍贵的宝物——龙葵灯炉。它可以制造出一整块完全的黑暗区域。我们只要拥有这个宝物，我们的吸血鬼就可以在白天和黑夜在影旋山脉地区自由自在地移动。现在他们却必须要躲避太阳的照耀。如果我们能够夺回龙葵灯炉，吸血鬼就可以防御我们的阵线，让我们的部队直取对方的老巢。我们很快就可以赢得这次战争的胜利。”\n"
+"“的确，也许你可以帮上忙。”桑德罗思考了片刻说。“我刚想到一个点子！在他们派兵攻打我们之前，他们的探子偷走了我们一样非常珍贵的宝物——龙葵灯炉。它可以制造出一整块完全的黑暗区域。我们只要拥有这个宝物，我们的吸血鬼就可以在白天和黑夜在影旋山脉地区自由自在地移动。现在他们却必须要躲避太阳的照耀。如果我们能够夺回龙葵灯炉，吸血鬼就可以防御我们的阵线，让我们的部队直取对方的老巢。我们很快就可以赢得这次战争的胜利。”\n"
 "\n"
 "于是，众人前往了低语之森的太阳神殿。他们带着戴森·李蓝，他是一个太阳神殿的前牧师，现在为死灵法师服务。他们进入神庙。尽管神庙的守护者们奋战到底，但最终他们还是无法与战斗技能熟练的%31及其同伴匹敌。冒险者们赢得了龙葵灯炉，并将它带回了影旋山脉。\n"
 "\n"
-"“太好了！”山德罗大声称赞道。“现在，我们一定能一举击败太阳神殿了。别听谣言瞎说什么‘为死灵法师公会服务得不到回报’。我们将加入你们的联盟。”"
+"“太好了！”桑德罗大声称赞道。“现在，我们一定能一举击败太阳神殿了。别听谣言瞎说什么‘为死灵法师公会服务得不到回报’。我们将加入你们的联盟。”"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/history.txt:95
@@ -9906,11 +9906,11 @@ msgid ""
 "Return to Fellmoon in Ravenshore and report your success in blackmailing the wererat smuggler, Arion Hunter."
 msgstr "回去找阿尔瓦的费尔蒙报到，并且解释你已经成功的勒索了走私贩子艾瑞安·韩特。"
 
-# imported from engine.po
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/english/quests.txt:29
 msgid ""
 "Bring the Nightshade Brazier to the Necromancers' Guild leader, Sandro. The Brazier is in the Temple of the Sun."
-msgstr "将龙葵灯炉带给死灵法师公会的领导者山德罗。龙葵灯炉就在太阳神殿之中。"
+msgstr "将龙葵灯炉带给死灵法师公会的领导者桑德罗。龙葵灯炉就在太阳神殿之中。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/quests.txt:31
@@ -9940,11 +9940,11 @@ msgid ""
 "Deliver Dadeross' Letter to Elgar Fellmoon at the Merchant House in Ravenshore."
 msgstr "将达德洛斯的信送给渡鸦海滨商人之家中的艾德加·费尔蒙"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-blackthorne.po
 #: assets_dev/engine/data_tables/english/quests.txt:40
 msgid ""
 "Find Cauri Blackthorne then return to Dantillion in Murmurwoods with information of her location."
-msgstr "找到考瑞·黑王座。提示：大家只知道她最后一次拜访过的人是低语之森的丹提理安，从此之后便杳无音信。"
+msgstr "找到考瑞·布莱克索恩。提示：大家只知道她最后一次拜访过的人是低语之森的丹提理安，从此之后便杳无音信。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/quests.txt:42
@@ -10543,12 +10543,12 @@ msgid ""
 msgstr ""
 "尽管密码学形式繁多，本手册将重点介绍替代词语的形式，有时也称为\"次级密码\"。简单来说，双方约定一个词或短语作为'密钥'。然后反复将这个词语加到加密信息的字母上，直到信息完全被打乱。 例如，如果关键词是'angel'，加密信息是'ucv rmom zjossax'，你应如此解密： ucv rmom zjossax - ang elan gelange = too many secrets 其中u减a等于t，c减n等于o，v减g也等于o。注意关键词会不断重复，并跳过空格和标点。 高级密码则会使用一本书的整页作为密钥--完全消除了密钥重复。显然，它要难破解得多。 作者衷心希望这份小小的密码学入门读物能有所帮助。 祝间谍生涯愉快！"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/english/scroll.txt:108
 msgid ""
 "My 'Lords,'  I request your presence at the Mercenary Guild in Tatalia in two weeks to discuss the service you owe an associate of mine, Mr. Malwick.  Failure to adhere to this request could prove most devastating for you and your town.  I look forward to meeting you.  Niles Stantley"
 msgstr ""
-"我的'大人们，' 我请求你们两周后驾临塔塔力雅的佣兵公会，讨论你们欠我一位伙伴马尔维克先生的人情。若不遵从这一请求，对你和你的城镇都可能是毁灭性的。期待与你们会面。 奈尔斯·斯坦特利"
+"我的'大人们，' 我请求你们两周后驾临泰塔利亚的佣兵公会，讨论你们欠我一位伙伴马尔维克先生的人情。若不遵从这一请求，对你和你的城镇都可能是毁灭性的。期待与你们会面。 奈尔斯·斯坦特利"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/scroll.txt:109
@@ -10717,12 +10717,12 @@ msgstr ""
 msgid "\"Journal Entry, 2nd Janua"
 msgstr "日记，1月2日"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/english/scroll.txt:128
 msgid ""
 "Journal Entry 2nd of January 1057  The Sun guides my feet upon the path to truth  I have been sent by the Grand Temple on a recruitment drive to Tatalia.  We hope to bolster our faith and swell our ranks.  The disciples of the Moon are moving on some great plan. May the Sun stop them in their darkness..."
 msgstr ""
-"日记 1057年1月2日 太阳指引我的双脚踏上通往真相之路 我奉大神殿之命前往塔塔力雅进行招募活动。我们希望巩固信仰、壮大队伍。月亮信徒们正在实施某个重大计划。愿太阳在黑暗中阻止他们……"
+"日记 1057年1月2日 太阳指引我的双脚踏上通往真相之路 我奉大神殿之命前往泰塔利亚进行招募活动。我们希望巩固信仰、壮大队伍。月亮信徒们正在实施某个重大计划。愿太阳在黑暗中阻止他们……"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/scroll.txt:129
@@ -10754,12 +10754,12 @@ msgstr ""
 msgid "Missing Scroll Text 727"
 msgstr "缺失的卷轴文本727"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/english/scroll.txt:132
 msgid ""
 "Bill of Sale To:  Schmendrick From:  ACME Golem's  We have made the golem parts per your request.  Unfortunately our delivery service has, misplaced these parts for you.  We are not responsible for any errors by the delivery service.  We do however know where your parts were delivered and you can go about recovering them at your leisure.  1 part was delivered to The Barrow Downs 1 part was delivered to Tatalia 1 part was delivered to Avlee 2 parts were delivered to Deyja 2 heads were delivered to Bracada (as we did not know which model you prefered)"
 msgstr ""
-"售货单 致： 施门德里克 自： ACME傀儡公司 我们已按你的要求制作好傀儡部件。遗憾的是，我们的送货服务把这些部件给你送错了地方。我们对送货服务的任何失误概不负责。不过我们确实知道你部件被送到了哪里，你可以自行去取回。 1个部件被送往丘陵地 1个部件被送往塔塔力雅 1个部件被送往阿维利 2个部件被送往德加 2个头被送往布拉卡达（因为我们不知道你喜欢哪种型号）"
+"售货单 致： 施门德里克 自： ACME傀儡公司 我们已按你的要求制作好傀儡部件。遗憾的是，我们的送货服务把这些部件给你送错了地方。我们对送货服务的任何失误概不负责。不过我们确实知道你部件被送到了哪里，你可以自行去取回。 1个部件被送往丘陵地 1个部件被送往泰塔利亚 1个部件被送往阿维利 2个部件被送往德加 2个头被送往布拉卡达（因为我们不知道你喜欢哪种型号）"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/scroll.txt:133
@@ -11055,7 +11055,7 @@ msgstr ""
 msgid "Orders from the Shadow Gu"
 msgstr "暗影公会的命令"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/english/scroll.txt:192
 msgid ""
 "My Dear Sulman, Sep 17, 1152\n"
@@ -11067,7 +11067,7 @@ msgid ""
 msgstr ""
 "我亲爱的苏尔曼，1152年9月17日\n"
 "你做得很好，我在此晋升你为第二圆环的大祭司。在新索匹格的安德沃·波特贝洛手里有一笔金币等着你，只要你告诉他\"睡魔派你来的\"，并让他看这封信上的印章，他就会把钱交给你。睡魔……我喜欢这个称呼。\n"
-"罗兰一事的处理堪称大师手笔，我尤其喜欢那场暴风雪的陪衬--那真的吓坏了他，不是吗？迷信的蠢货！他的出局让我们的时间表提前了至少两年，也省去了我们在更微妙的时刻刺杀他的麻烦。所有安排都已就位。我的仆从们策划让凯瑟琳女王返回伊拉西亚故土，参加她父亲的葬礼。她今年不会回来，只剩下她那没用的崽子尼古拉和那个白痴摄政威尔伯·汉弗莱在皇宫里管事。\n"
+"罗兰德一事的处理堪称大师手笔，我尤其喜欢那场暴风雪的陪衬--那真的吓坏了他，不是吗？迷信的蠢货！他的出局让我们的时间表提前了至少两年，也省去了我们在更微妙的时刻刺杀他的麻烦。所有安排都已就位。我的仆从们策划让凯瑟琳女王返回伊拉西亚故土，参加她父亲的葬礼。她今年不会回来，只剩下她那没用的崽子尼古拉和那个白痴摄政威尔伯·汉弗莱在皇宫里管事。\n"
 "人们已经开始感觉到有些不对劲，也许众神发怒了。也许……铁拳家族已经失去了天命。只要再多几场灾难，就完全可能爆发全面叛乱！而我们将在缺口处等待，随时准备介入，告诉那群绵羊该做什么、何时去做。我们的神庙已经遍布这片土地，为流离失所的人提供援助，为丧亲之人送去慰藉……\n"
 "是的。留在新索匹格，不要抛头露面。时机成熟时自会有人联系你，给你进一步的指示。所以打起精神来，要知道我们的计划进展顺利，我们很快就会统治这个世界。你在我们阶层中的位置将会非常之高！\n"
 "--泽诺费克斯"
@@ -11460,12 +11460,12 @@ msgid ""
 msgstr ""
 "这张卷轴上描述的仪式似乎是一种复杂的魔法公式，要求施法者从一定距离面对目标，并遵循一系列漫长而精确的步骤。你无法判断该法术施放后会产生什么效果。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/english/scroll.txt:256
 msgid ""
 "I have hidden this letter here hoping it will be found by someone loyal to the Crown.  That I am even able to write it is a miracle--my captors were too stupid to take my writing materials--and I need many more miracles to survive this predicament.  All of my men were lost in the battle against the devils, leaving only Tanir, Ragnar, and myself alive.  Lord Ragnar is in a bad way, and I fear he will not survive the night.  Better for him, perhaps.  Since we have not yet been killed, I'm guessing we are being saved for something special.  Whatever it is, as long as there is life, there is hope.  They will probably carry Tanir and I from this awful place to another awful place to ransom us or torture us for information.  Whatever our fate, you, my loyal subject, must work to ensure the survival of the kingdom and our world.  These devils are a threat much worse than Archibald ever was, and will require the most desperate measures to defeat.  Take those measures, even if it means releasing my evil brother from his tomb of stone.  Above all, seek the advice of the Oracle in Free Haven.  I hear my captors coming down the hall!  Tell my wife and son I love them, and DON'T TRUST SULMAN! He is a traitor.  Good Luck!  --Roland Ironfist, King of Enroth"
 msgstr ""
-"我把这封信藏在这里，希望它被某个忠于王室的人发现。我能写出它本身就是个奇迹--我的看守们蠢得连我的书写工具都没收--而要在这困境中活命，我还需要更多的奇迹。我所有的部下都在与恶魔的战斗中阵亡了，只剩下塔尼尔、拉格纳和我还活着。拉格纳领主情况很糟，我担心他熬不过今晚。对他来说，或许这样更好。既然我们还没有被杀，我猜我们是被留作特殊用途。不管那是什么，只要有生命，就有希望。他们很可能会把塔尼尔和我从这个可怕的地方带到另一个可怕的地方，去勒索赎金或拷问情报。无论我们的命运如何，你，我忠诚的子民，必须努力确保王国和我们世界的存续。这些恶魔构成的威胁比阿奇博尔德任何时候都严重得多，需要采取最极端的手段才能击败。采取那些手段，即使那意味着把我邪恶的兄弟从他的石棺中释放出来。最重要的是，去自由天堂寻求先知的建议。我听到看守们走过走廊了！告诉我的妻子和儿子我爱他们，还有，别相信苏尔曼！他是个叛徒。祝好运！ --罗兰·铁拳，恩洛斯国王"
+"我把这封信藏在这里，希望它被某个忠于王室的人发现。我能写出它本身就是个奇迹--我的看守们蠢得连我的书写工具都没收--而要在这困境中活命，我还需要更多的奇迹。我所有的部下都在与恶魔的战斗中阵亡了，只剩下塔尼尔、拉格纳和我还活着。拉格纳领主情况很糟，我担心他熬不过今晚。对他来说，或许这样更好。既然我们还没有被杀，我猜我们是被留作特殊用途。不管那是什么，只要有生命，就有希望。他们很可能会把塔尼尔和我从这个可怕的地方带到另一个可怕的地方，去勒索赎金或拷问情报。无论我们的命运如何，你，我忠诚的子民，必须努力确保王国和我们世界的存续。这些恶魔构成的威胁比阿奇博尔德任何时候都严重得多，需要采取最极端的手段才能击败。采取那些手段，即使那意味着把我邪恶的兄弟从他的石棺中释放出来。最重要的是，去自由天堂寻求先知的建议。我听到看守们走过走廊了！告诉我的妻子和儿子我爱他们，还有，别相信苏尔曼！他是个叛徒。祝好运！ --罗兰德·铁拳，恩洛斯国王"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/scroll.txt:257
@@ -11901,7 +11901,7 @@ msgstr ""
 msgid "Advertisment."
 msgstr "广告。"
 
-# imported from zh-cn-todo-2.po
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/english/scroll.txt:91
 msgid ""
 "Fellow journeman!\n"
@@ -11916,7 +11916,7 @@ msgstr ""
 "高贵的马卡姆领主将在翡翠岛举办一场盛大的比武！\n"
 "抓住机会跻身贵族殿堂吧，获胜者将赢得统治著名的哈莫尼达城堡及其周边全部领地的权利！\n"
 "\n"
-"比赛期间，每周三都有从斯特德威克开往翡翠岛的船只。"
+"比赛期间，每周三都有从斯坦德威克开往翡翠岛的船只。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/skill_des.txt:10
@@ -13489,11 +13489,11 @@ msgid ""
 "Though the view is obscured by shimmering waves of heated air, through the gateway you perceive a hellish landscape of endless bridgeways spanning an ocean of lava."
 msgstr "虽然这里的景观被不停蒸腾上升的热气给阻挡了，但是你依旧可以看的出来这是一个浮在高热岩浆上的世界。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-freehaven.po
 #: assets_dev/engine/data_tables/english/trans.txt:58
 msgid ""
 "Even in the freeport of Ravenshore, some goods must avoid official eyes. Such usually pass through this secluded cove in the care of the wererat smugglers."
-msgstr "即使在渡鸦海滨的自由港之中，有些货物也必须要躲避官方的眼光。这些货物通常会经由这个洞穴来到鼠人走私者的手中。"
+msgstr "即使在渡鸦海滨的自由天堂之中，有些货物也必须要躲避官方的眼光。这些货物通常会经由这个洞穴来到鼠人走私者的手中。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/trans.txt:59
@@ -15203,10 +15203,10 @@ msgstr "高级议会"
 msgid "Clan Leader's Hall"
 msgstr "部落酋长厅堂"
 
-# imported from terms.engine.po
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/house_animations.txt:214 assets_dev/engine/data_tables/house_data.txt:215
 msgid "Sandro/Thant's Throne Room"
-msgstr "山德罗/ 谭特的谒见室"
+msgstr "桑德罗/ 谭特的谒见室"
 
 # imported from engine.po
 #: assets_dev/engine/data_tables/house_animations.txt:215 assets_dev/engine/data_tables/house_data.txt:216
@@ -16804,11 +16804,11 @@ msgstr "奥德赛号"
 msgid "Zephyr"
 msgstr "西风号"
 
-# imported from terms.engine.po
+# imported from queen.po
 #: assets_dev/engine/data_tables/house_animations.txt:499 assets_dev/engine/data_tables/house_data.txt:500 assets_dev/engine/data_tables/npc.txt:22
 #: assets_dev/engine/data_tables/npc.txt:410
 msgid "Queen Catherine"
-msgstr "凯瑟琳女王号"
+msgstr "凯瑟琳女王"
 
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/house_animations.txt:5 assets_dev/engine/data_tables/house_data.txt:6
@@ -16950,10 +16950,10 @@ msgstr "瓦特沙的小屋"
 msgid "Fromago Manor"
 msgstr "佛罗马哥的大宅"
 
-# imported from terms.engine.po
+# imported from engine_zz-blackthorne.po
 #: assets_dev/engine/data_tables/house_animations.txt:527 assets_dev/engine/data_tables/house_data.txt:528
 msgid "Blackthorne Estate"
-msgstr "黑王座的豪宅"
+msgstr "布莱克索恩的豪宅"
 
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/house_animations.txt:528 assets_dev/engine/data_tables/house_data.txt:529
@@ -17509,10 +17509,10 @@ msgstr "加文那斯的家"
 msgid "Thanys' House"
 msgstr "坦尼斯的屋子"
 
-# imported from terms.engine.po
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/house_animations.txt:626 assets_dev/engine/data_tables/house_data.txt:627
 msgid "Ferris' House"
-msgstr "费瑞斯的屋子"
+msgstr "费里斯的屋子"
 
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/house_animations.txt:627 assets_dev/engine/data_tables/house_animations.txt:645 assets_dev/engine/data_tables/house_data.txt:628
@@ -19342,10 +19342,10 @@ msgstr "艾什"
 msgid "Edmond"
 msgstr "埃德蒙"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/house_data.txt:1231 assets_dev/engine/data_tables/npc_names.txt:2
 msgid "Alice"
-msgstr "爱丽丝"
+msgstr "埃莉斯"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/house_data.txt:1232 assets_dev/engine/data_tables/npc_names.txt:227
@@ -19986,10 +19986,10 @@ msgstr "杰克"
 msgid "Brekish One-Fang"
 msgstr "布瑞克许·单牙"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/house_data.txt:215 assets_dev/engine/data_tables/npc.txt:11 assets_dev/engine/data_tables/npc.txt:58
 msgid "Sandro"
-msgstr "山德罗"
+msgstr "桑德罗"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/house_data.txt:22
@@ -20292,10 +20292,10 @@ msgstr "银行家"
 msgid "Ish"
 msgstr "伊什"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/house_data.txt:284
 msgid "Steele"
-msgstr "斯蒂尔"
+msgstr "史提尔"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/house_data.txt:285
@@ -20390,10 +20390,10 @@ msgstr "凯尔文"
 msgid "Corwin"
 msgstr "科温"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/house_data.txt:300 assets_dev/engine/data_tables/npc_names.txt:473
 msgid "Stanley"
-msgstr "斯坦利"
+msgstr "史坦力"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/house_data.txt:303
@@ -20551,10 +20551,10 @@ msgstr "阿诺德"
 msgid "Henry"
 msgstr "亨利"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/house_data.txt:332 assets_dev/engine/data_tables/npc_names.txt:287
 msgid "Johann"
-msgstr "约翰"
+msgstr "乔安"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/house_data.txt:333 assets_dev/engine/data_tables/npc_names.txt:205
@@ -20702,10 +20702,10 @@ msgstr "克里斯蒂安"
 msgid "Hu"
 msgstr "胡"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/house_data.txt:466 assets_dev/engine/data_tables/npc_names.txt:272
 msgid "Jasper"
-msgstr "贾斯伯"
+msgstr "贾斯珀"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/house_data.txt:467
@@ -35407,10 +35407,10 @@ msgstr "飞龙沙漠"
 msgid "Frozen Highlands"
 msgstr "冰冻高原"
 
-# imported from terms.engine.po
+# imported from engine_zz-freehaven.po
 #: assets_dev/engine/data_tables/english/Global.txt:550 assets_dev/engine/data_tables/map_stats.txt:147 assets_dev/engine/data_tables/town_portal_switch.txt:4
 msgid "Free Haven"
-msgstr "自由港"
+msgstr "自由天堂"
 
 # imported from zh-cn-conflicts.po
 #: assets_dev/engine/data_tables/map_stats.txt:148
@@ -35483,25 +35483,25 @@ msgstr "新世界电脑公司"
 msgid "The Strange Temple"
 msgstr "奇异神庙"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/map_stats.txt:208
 msgid "Thjorgard City"
-msgstr "索加德城"
+msgstr "乔加德城"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/map_stats.txt:209 assets_dev/engine/data_tables/town_portal_switch.txt:24
 msgid "Thjorgard"
-msgstr "索加德"
+msgstr "乔加德"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/map_stats.txt:210
 msgid "Sturmford City"
-msgstr "斯特姆福德城"
+msgstr "斯图姆福德城"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/map_stats.txt:211 assets_dev/engine/data_tables/town_portal_switch.txt:25
 msgid "Sturmford"
-msgstr "斯特姆福德"
+msgstr "斯图姆福德"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/map_stats.txt:212
@@ -35533,25 +35533,25 @@ msgstr "弗罗斯加德城"
 msgid "Frosgard"
 msgstr "弗罗斯加德"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/map_stats.txt:218
 msgid "Thronheim City"
-msgstr "索恩海姆城"
+msgstr "索隆海姆城"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/map_stats.txt:219 assets_dev/engine/data_tables/town_portal_switch.txt:29
 msgid "Thronheim"
-msgstr "索恩海姆"
+msgstr "索隆海姆"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/map_stats.txt:220
 msgid "Lindisfarne"
 msgstr "林迪斯法恩"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/map_stats.txt:221
 msgid "Yorwick"
-msgstr "约威克"
+msgstr "约维克"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/map_stats.txt:222
@@ -35698,10 +35698,10 @@ msgstr "浴场"
 msgid "Hall of the Gods"
 msgstr "众神之殿"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/map_stats.txt:251
 msgid "Ravensford"
-msgstr "雷文斯福德"
+msgstr "渡鸦渡口"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/map_stats.txt:26
@@ -35848,15 +35848,15 @@ msgstr "丘陵地"
 msgid "The Land of the Giants"
 msgstr "巨人之地"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/map_stats.txt:75
 msgid "Tatalia"
-msgstr "塔塔力雅"
+msgstr "泰塔利亚"
 
-# imported from terms.engine.po
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/map_stats.txt:76
 msgid "Avlee"
-msgstr "艾弗利"
+msgstr "埃里"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/map_stats.txt:77
@@ -35873,10 +35873,10 @@ msgstr "伊拉西亚城下水道"
 msgid "Garrote Gorge"
 msgstr "绞刑峡谷"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/map_stats.txt:81
 msgid "The Temple of Baa"
-msgstr "巴阿神庙"
+msgstr "羊鸣庙"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/map_stats.txt:191 assets_dev/engine/data_tables/map_stats.txt:229 assets_dev/engine/data_tables/map_stats.txt:82
@@ -38973,10 +38973,10 @@ msgstr "尼根"
 msgid "Kachiko Toranaga"
 msgstr "寅长嘉智子"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc.txt:1045 assets_dev/engine/data_tables/npc_topic.txt:1577
 msgid "Jasper Rice"
-msgstr "贾斯伯·莱斯"
+msgstr "贾斯珀·莱斯"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc.txt:1046
@@ -40420,10 +40420,10 @@ msgstr "波多"
 msgid "Vish"
 msgstr "维许"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc.txt:324
 msgid "Ferris"
-msgstr "费瑞斯"
+msgstr "费里斯"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc.txt:325
@@ -43408,10 +43408,10 @@ msgstr "莉丽·琼"
 msgid "Peggy Woods"
 msgstr "佩姬·伍兹"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc.txt:933
 msgid "Alice Ofenhauser"
-msgstr "爱丽丝·奥芬豪斯"
+msgstr "埃莉斯·奥芬豪斯"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc.txt:934
@@ -44054,13 +44054,13 @@ msgid ""
 "Greeting! I am Adric Stellare, a former lieutenant of the Alvar Guard. I grew tired of the regimented lifestyle. Now I seek adventure."
 msgstr "你好！我是艾瑞克·史塔拉尔，原先是阿尔瓦商人公会守卫的队长。但是我厌倦了这么单调的生活模式。现在我想要寻找冒险的可能性。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_greet.txt:1061
 msgid ""
 "Tatalia has the most drastic climes in Erathia.\n"
 "From the snow topped mountains to the swamps to the south."
 msgstr ""
-"塔塔力雅拥有伊拉西亚最剧烈的气候。\n"
+"泰塔利亚拥有伊拉西亚最剧烈的气候。\n"
 "从白雪覆盖的山峰，到南方的沼泽地。"
 
 # imported from packs (base v1.21)
@@ -44373,7 +44373,7 @@ msgstr "欢迎各位！我是威瑞克·鹰眼，专业的飞龙训练师。今�
 msgid "Hello again…need any Dragons trained?"
 msgstr "你好……有什么飞龙需要我照顾吗？"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_greet.txt:1141
 msgid ""
 "::You receive a telepathic message:: My…Lords.\n"
@@ -44394,7 +44394,7 @@ msgstr ""
 "如今我已隐退，不再过问国家事务。\n"
 "我知道我们曾是宿敌，但我不得不请求你们的帮助。\n"
 "作为回报，我想我也能帮到你们。我看得出你们正要前去与恶魔作战，我希望你们马到成功。\n"
-"借助我在新实验室里找到的设备，我发现我的兄弟罗兰——伊拉西亚凯瑟琳女王的丈夫——仍被恶魔囚禁在他们那肮脏的……呃……居所里。请救出他！\n"
+"借助我在新实验室里找到的设备，我发现我的兄弟罗兰德——伊拉西亚凯瑟琳女王的丈夫——仍被恶魔囚禁在他们那肮脏的……呃……居所里。请救出他！\n"
 "连我都不忍心去想我兄弟在那里的处境！\n"
 "为助你们一臂之力，我奉上这件武器。\n"
 "它……是我忠心的仆人皮里达克军士在我顾问的私人物品中找到的。\n"
@@ -44405,7 +44405,7 @@ msgstr ""
 msgid "Sethrik Fist at your service. Fine coffins made to order."
 msgstr "赛斯瑞克·费斯特听候您的差遣。我提供相当不错的棺材。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_greet.txt:1162 assets_dev/engine/data_tables/npc_topic_text.txt:4369
 msgid ""
 "::You receive a telepathic message:: My friends.\n"
@@ -44419,7 +44419,7 @@ msgid ""
 "I hope it helps."
 msgstr ""
 "::你们收到一条心灵感应讯息:: 我的朋友们。\n"
-"我知道你们正与我昔日的顾问们合作，但我必须再一次请求你们的帮助。借助我在新实验室里找到的设备，我发现我的兄弟罗兰——伊拉西亚凯瑟琳女王的丈夫——仍被恶魔囚禁在他们那肮脏的……呃……居所里。\n"
+"我知道你们正与我昔日的顾问们合作，但我必须再一次请求你们的帮助。借助我在新实验室里找到的设备，我发现我的兄弟罗兰德——伊拉西亚凯瑟琳女王的丈夫——仍被恶魔囚禁在他们那肮脏的……呃……居所里。\n"
 "我听说你们正要前去与他们作战（这设备当真妙不可言），我希望你们马到成功。\n"
 "我兄弟偷走了他们首领寝室的钥匙，并把钥匙藏在了囚禁他的那座兽笼里。\n"
 "请救出他！\n"
@@ -45491,14 +45491,14 @@ msgstr ""
 "此刻那怪物可能正在蹂躏乡野！\n"
 "快出发！"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_greet.txt:357
 msgid ""
 "Why do we delay rescuing Alice?\n"
 "Who knows what plans the fiend has for this innocent girl?\n"
 "Let us replace talk with action and rescue the poor girl at once!"
 msgstr ""
-"我们为什么要拖延拯救爱丽丝？\n"
+"我们为什么要拖延拯救埃莉斯？\n"
 "谁知道那恶魔对这个无辜的女孩打什么主意？\n"
 "让我们把空谈换成行动，立刻去营救那个可怜的女孩吧！"
 
@@ -45682,7 +45682,7 @@ msgstr ""
 "你们现在是伟大的忍者了，我已经把忍术倾囊传授给你们了，希望你们能从中获益。\n"
 "希望我的教导能让你们走得更远。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_greet.txt:393
 msgid ""
 "How are you doing?\n"
@@ -45692,7 +45692,7 @@ msgid ""
 msgstr ""
 "你们好。（劳伦斯深深地鞠了一躬）我就是马克大师，天下闻名的神箭手。在过去四年里我一直是埃里箭术大赛的冠军。现在就看你们的了！\n"
 "[劳伦斯深深鞠躬] 我是马克大师，冠军弓箭手。\n"
-"过去四年我年年赢得艾弗利年度比武大会的冠军！\n"
+"过去四年我年年赢得埃里年度比武大会的冠军！\n"
 "不过别光说我了，你们怎么样？"
 
 # imported from packs (base v1.21)
@@ -46119,11 +46119,11 @@ msgstr ""
 "我希望如此。\n"
 "行者们夺走了太多东西。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_greet.txt:50
 msgid ""
 "Hail to you. I am Sandro. Thant and I are the high guildmasters of the Necromancers' Guild. With our fortunes diminished in Erathia and Enroth, it could be argued that we speak for the guild worldwide.We have heard that you are envoys from Bastian Loudrin. What is his need of us?"
-msgstr "\"诸位好，我是山德罗。谭特和我都是贾丹姆死灵法师公会的会长。随着我们在伊拉西亚和恩洛斯的势力减少，可以说我们代表了全世界的死灵法师公会。"
+msgstr "\"诸位好，我是桑德罗。谭特和我都是贾丹姆死灵法师公会的会长。随着我们在伊拉西亚和恩洛斯的势力减少，可以说我们代表了全世界的死灵法师公会。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_greet.txt:50
@@ -46194,17 +46194,17 @@ msgstr ""
 "[最高祭司福克鞠躬合掌] 暗影掩藏，各位大人。\n"
 "有什么需要我效劳的？"
 
-# imported from engine.po
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_greet.txt:53
 msgid ""
 "So, Sandro has asked you to strike a blow against the Sun Temple! Though I hate the guild. I would be willing to help you. Half a serving of revenge is better than none."
-msgstr "这样啊，山德罗要求你打击太阳神殿！虽然我讨厌公会，但我还是愿意帮助你。报复一部份的仇家总比都不报复要好得多了。"
+msgstr "这样啊，桑德罗要求你打击太阳神殿！虽然我讨厌公会，但我还是愿意帮助你。报复一部份的仇家总比都不报复要好得多了。"
 
-# imported from engine.po
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_greet.txt:53
 msgid ""
 "So, do we move against the Sun Temple? Shall we get for Sandro his Nightshade Brazier?"
-msgstr "我们要去攻击太阳神殿了吗？我们要去帮山德罗把龙葵灯炉拿回来了吗？"
+msgstr "我们要去攻击太阳神殿了吗？我们要去帮桑德罗把龙葵灯炉拿回来了吗？"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_greet.txt:530
@@ -46318,11 +46318,11 @@ msgid ""
 "Have you offered recently?"
 msgstr "这天气可真不错，不是吗？我们有幸生活在这样的气候中，所要安抚的神明也如此温和。你们最近献祭过了吗？"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_greet.txt:55
 msgid ""
 "Hah! So both Sandro and Oskar Tyre seek to use me against the other. I have thought of the possibility of this occurring. I believe that if I were to strike against one, it would become impossible for me to strike the other.So I guess we have a choice--help the guild or the temple. Which? I don't know, as my hatred for both is equal. I suppose I'll have to do with a half measure of revenge."
-msgstr "\"哈！原来山德罗和奥斯卡·提尔都要求你来找我对抗另外一方。我以前就思考过这样的可能性。我认为如果要打击其中一方，就不可能打击另外一方。"
+msgstr "\"哈！原来桑德罗和奥斯卡·提尔都要求你来找我对抗另外一方。我以前就思考过这样的可能性。我认为如果要打击其中一方，就不可能打击另外一方。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_greet.txt:55
@@ -46571,19 +46571,19 @@ msgstr "光明的确照耀在我们身上。我们的神庙永远都会开放给
 msgid "Yes, friends?"
 msgstr "是的，老友，有什么事情吗？"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_greet.txt:601
 msgid "Avlee is listening, my Lords."
-msgstr "艾弗利在倾听，各位大人。"
+msgstr "埃里在倾听，各位大人。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_greet.txt:601
 msgid ""
 "Greetings.\n"
 "I am Alain Hani, Ambassador from Avlee.\n"
 "I speak for my country, and my word is Avlee's bond.\n"
 "I will always be available for any business you wish to conduct."
-msgstr "你们好。我是阿兰·哈尼，来自艾弗利的大使。我为我的国家代言，我的话就是艾弗利的承诺。无论你们要办理什么事务，我随时都在。"
+msgstr "你们好。我是阿兰·哈尼，来自埃里的大使。我为我的国家代言，我的话就是埃里的承诺。无论你们要办理什么事务，我随时都在。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_greet.txt:605 assets_dev/engine/data_tables/npc_greet.txt:609
@@ -46605,7 +46605,7 @@ msgstr ""
 "欢迎进入贵族行列。\n"
 "那么，你们为何请求觐见我？"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_greet.txt:609
 msgid ""
 "Ah, Harmondale.\n"
@@ -46615,7 +46615,7 @@ msgid ""
 "Just remember that your treachery has been...noted."
 msgstr ""
 "啊，哈蒙代尔来的。我已经知道你们把假的囚犯交给了伊拉西亚，这种背叛行为理应处死。可现在战争已经结束了，我们可以不计较你们以前的所作所为，但我们以后再也不会相信你们了。\n"
-"在谈正事之前，我要说的是，我最近注意到你们从艾弗利带回了错误的囚犯。\n"
+"在谈正事之前，我要说的是，我最近注意到你们从埃里带回了错误的囚犯。\n"
 "真是惊人的相似！\n"
 "我本该处决你们，但战争已经结束，那样做有失体统。\n"
 "只要记住，你们的背信弃义已被……记下了。"
@@ -46719,7 +46719,7 @@ msgstr ""
 "这个职位有它的回报，但你们永远听不到那些受助之人的感谢。\n"
 "当双方同时对我发怒时，我就知道自己做对了。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_greet.txt:632
 msgid ""
 "Welcome back, my lords.\n"
@@ -46727,7 +46727,7 @@ msgid ""
 "Feeling the heat yet?"
 msgstr ""
 "欢迎回来，各位大人。\n"
-"伊拉西亚和艾弗利又吵得不可开交了。\n"
+"伊拉西亚和埃里又吵得不可开交了。\n"
 "你们感到压力了吗？"
 
 # imported from packs (base v1.21)
@@ -46850,7 +46850,7 @@ msgid ""
 "I sense some small presence in this chamber. Greater than gnats, but so much less than myself. Where is it….Ah, there it is. What have we here? Some of the beings of Jadame? Yes. Destroy them? Surely within my rights…but, no. It has been a slow millennia. Perhaps they will provide some diversion.Speak then, lower ones! What would you have of Escaton the Destroyer of Worlds?"
 msgstr "\"我感应到这个房间里面出现了别的存在，比跳蚤要大，但却比我要小得多了。他们在哪里呢……"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_greet.txt:671
 msgid ""
 "Still considering your choice, I see.\n"
@@ -46863,7 +46863,7 @@ msgstr ""
 "看来你们还在权衡选择。\n"
 "让我提醒你们利害攸关之处：\n"
 "[大使竖起一根手指] 战争的长短——拖得越久，对我们大家都越有利。\n"
-"伊拉西亚和艾弗利会越来越衰弱，无力干涉我们的事务。你们将与我们结盟。\n"
+"伊拉西亚和埃里会越来越衰弱，无力干涉我们的事务。你们将与我们结盟。\n"
 "我们有些东西可以教给你们……最重要的是，你们将选择黑暗之路。\n"
 "这个选择无法收回。"
 
@@ -48012,7 +48012,7 @@ msgstr ""
 "马卡姆勋爵不希望访客在他家里四处乱逛。\n"
 "如果你们是来找他谈话的，他就在入口正北方的房间里。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_greet.txt:968
 msgid ""
 "My lords, I have been dispatched by the ambassadors from Erathia and Avlee to inform you of Judge Grey's untimely death.\n"
@@ -48020,7 +48020,7 @@ msgid ""
 "However, they wish to speak to you at once, and urge you to return to your castle.\n"
 "They have declared a truce until a successor can be found for Judge Grey."
 msgstr ""
-"各位大人，我是受伊拉西亚和艾弗利两国大使的派遣前来，告知你们格雷法官猝然离世的消息。\n"
+"各位大人，我是受伊拉西亚和埃里两国大使的派遣前来，告知你们格雷法官猝然离世的消息。\n"
 "我们认为是心脏病发作，没有任何理由怀疑其中有诈。\n"
 "不过，他们希望立即与你们交谈，并敦促你们返回城堡。\n"
 "在找到格雷法官的继任者之前，他们已经宣布休战。"
@@ -48648,10 +48648,10 @@ msgstr "卡丽"
 msgid "Devon"
 msgstr "迪温"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_names.txt:15
 msgid "Albert"
-msgstr "艾伯特"
+msgstr "阿尔伯特"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_names.txt:15
@@ -50213,10 +50213,10 @@ msgstr "李"
 msgid "Leif"
 msgstr "雷夫"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_names.txt:316
 msgid "Leland"
-msgstr "利兰"
+msgstr "李蓝"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_names.txt:317
@@ -53972,11 +53972,11 @@ msgid ""
 "Most games of chance are made to separate fools from their money.  Unless you're a psychic or phenomenally lucky, don't waste your hard earned gold on them."
 msgstr "赌博只是骗傻瓜的钱而已。除非你是个巫师或天降好运，不然别在这上面浪费钱了。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_news.txt:43
 msgid ""
 "What are you bothering me for? Talk to the Guildmaster, Sandro. He deals with guests. Not me!"
-msgstr "你吵我干什么？去找公会会长山德罗，他负责应付客人，快滚！"
+msgstr "你吵我干什么？去找公会会长桑德罗，他负责应付客人，快滚！"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_news.txt:430
@@ -62368,14 +62368,14 @@ msgid ""
 "I never expected to see it in my lifetime!"
 msgstr "啊，你们找到普渡众生魔法了，真是个奇迹。我以为自己活不到亲眼目睹魔法的这一天了。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_topic_text.txt:412
 #| msgid ""
 msgid ""
 "The Lost Book of Khel will advance my skills in the dark arts beyond that of even Sandro!\n"
 "I am forever in your debt!"
 msgstr ""
-"失落的凯尔之书将可以让我的黑暗类魔法技能和山德罗并驾齐驱，\n"
+"失落的凯尔之书将可以让我的黑暗类魔法技能和桑德罗并驾齐驱，\n"
 "我永远感激不尽！"
 
 # imported from packs (base v1.21)
@@ -62408,7 +62408,7 @@ msgid ""
 msgstr ""
 "你们在哈蒙代尔到斯坦德威克路上看见那座吊桥了吗？这就是利文斯德要塞，是为了防御精灵族发动突袭而建的。要塞中到处是机关陷阱，简直是一座永不陷落的堡垒。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_topic_text.txt:4206
 msgid ""
 "There's an artifact that Avlee and Erathia have been fighting over for decades.\n"
@@ -62419,7 +62419,7 @@ msgid ""
 "If they find it--watch out!\n"
 "Blood will be spilt."
 msgstr ""
-"有一件神器，艾弗利和伊拉西亚为它争斗了几十年。\n"
+"有一件神器，埃里和伊拉西亚为它争斗了几十年。\n"
 "双方都声称那是他们族人制造的，并且都曾多次在相互袭击中丢失过它。\n"
 "它甚至不是魔法物品——只是个战利品。\n"
 "十五年前，这件战利品在一次袭击中遗失，没人知道它去了哪里。\n"
@@ -68339,7 +68339,7 @@ msgstr ""
 "赞美诸神！\n"
 "我只希望你们还来得及。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_topic_text.txt:6933
 msgid ""
 "Too bad you're on the losing side, %02!\n"
@@ -68347,7 +68347,7 @@ msgid ""
 "Just please don't kill me."
 msgstr ""
 "真是不幸，你站在失败的那一方，%02！不过听着，\n"
-"但听我说，你想知道什么我都告诉你——无论你们做什么，巴阿神庙都很快就会统治一切！\n"
+"但听我说，你想知道什么我都告诉你——无论你们做什么，羊鸣庙都很快就会统治一切！\n"
 "只是请别杀我。"
 
 # imported from packs (base v1.21)
@@ -72924,6 +72924,22 @@ msgid "Sweeping Blows"
 msgstr "横扫"
 
 # imported from packs (base v1.21)
+#: assets_dev/engine/data_tables/teacher_ledger.yml:10
+msgid "Buy the ledger: {price} gold"
+msgstr "购买名册：{price} 金币"
+
+# imported from engine_zz-ledger.po
+#: assets_dev/engine/data_tables/teacher_ledger.yml:11
+msgid ""
+"There you are: the Ledger of Teachers of {continent}. Every trainer is now in your journal's notes."
+msgstr "给，这就是{continent}的导师名册。每一位导师都已记入你日志的笔记。"
+
+# imported from engine_zz-ledger.po
+#: assets_dev/engine/data_tables/teacher_ledger.yml:13
+msgid "That's more gold than you carry, friend."
+msgstr "朋友，你身上的金币不够。"
+
+# imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/teacher_ledger.yml:5
 msgid "Ledger of Teachers"
 msgstr "导师名册"
@@ -72940,15 +72956,15 @@ msgstr ""
 msgid "Tularean Forest"
 msgstr "图拉利昂森林"
 
-# imported from terms.engine.po
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/town_portal_switch.txt:12
 msgid "City of Steadwick"
-msgstr "斯特德威克城"
+msgstr "斯坦德威克城"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/town_portal_switch.txt:13
 msgid "Nighon"
-msgstr "尼冈"
+msgstr "尼根"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/town_portal_switch.txt:19
@@ -73129,7 +73145,7 @@ msgstr ""
 "更糟的是，恶魔繁殖得比兔子还快。\n"
 "你们等得越久，要面对的敌人就越多。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/events/Global.lua:10165
 msgid ""
 "THAT WAS AWESOME!\n"
@@ -73148,7 +73164,7 @@ msgstr ""
 "我们将成为世界之王！\n"
 "[卡斯托把头一仰，狂笑道]啊哈哈哈！！！！！！啊哈，哈。对。\n"
 "好了，干得不错。\n"
-"我甚至会原谅你们放跑那个叫罗兰的国王——你知道，我们本可以拿他当筹码。\n"
+"我甚至会原谅你们放跑那个叫罗兰德的国王——你知道，我们本可以拿他当筹码。\n"
 "[他耸耸肩]我猜你们也是别无选择。\n"
 "无论如何，今天是个快乐的日子！\n"
 
@@ -75409,11 +75425,11 @@ msgstr ""
 msgid "My Lords. Castle Harmondale stands ready."
 msgstr "主人，哈蒙代尔城堡准备好了，一切听你们的安排。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_topic.txt:85 assets_dev/engine/data_tables/npc_topic.txt:87 assets_dev/engine/data_tables/npc_topic.txt:88
 #: assets_dev/engine/events/Global.lua:1219 assets_dev/engine/events/Global.lua:1229 assets_dev/engine/events/Global.lua:1233
 msgid "Korbu"
-msgstr "科尔布"
+msgstr "可布"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/events/Global.lua:12196
@@ -75430,7 +75446,7 @@ msgid ""
 msgstr ""
 "我的祖母曾经告诉过我们，很久以前，岩石传送门是各岛屿之间旅行的主要工具。她告诉我们，在第一次雷格那海盗侵略这座岛屿的时候，岩石传送门的钥匙也跟着消失了。如果岩石传送门能够恢复运作，那么我的兄弟利舌埃斯瑞克也可以回到这座岛上了！"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/events/Global.lua:1220
 msgid ""
 "Korbu was the most powerful of the Vampire race.\n"
@@ -75444,16 +75460,16 @@ msgid ""
 "Thus the Crypt of Korbu was constructed with slave labor in the Ravage Roaming region.\n"
 " Korbu has not been heard from since he left.\n"
 msgstr ""
-"科尔布是吸血鬼一族中最强者。\n"
+"可布是吸血鬼一族中最强者。\n"
 "一百多年前，他渴求我们同类无法接受之物。\n"
 "救赎。\n"
-"不知怎的，科尔布开始为必须吸血而内疚。\n"
+"不知怎的，可布开始为必须吸血而内疚。\n"
 "又或许是为吸血这件事本身。\n"
 "他再也忍受不了为求生而杀戮的念头。\n"
 "我们许多长老都劝过他。\n"
 "他决定找个地方思索自己的存在。\n"
-"于是科尔布墓穴在残破镇地区由奴隶劳工建造起来。\n"
-"科尔布离开后，便再无音讯。\n"
+"于是可布墓穴在残破镇地区由奴隶劳工建造起来。\n"
+"可布离开后，便再无音讯。\n"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic_text.txt:4344 assets_dev/engine/events/Global.lua:12200
@@ -77419,13 +77435,13 @@ msgid ""
 "Now that the Nightshade Brazier covers Shadowspire in its fortifying darkness. Thant goes to lead his minions."
 msgstr "现在，龙葵灯炉已经回来了，影旋山脉已经开始在黑暗中统筹军队。谭特得要带领他的部队准备出发了。"
 
-# imported from terms.engine.po
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_topic_text.txt:436 assets_dev/engine/events/Global.lua:1462
 msgid ""
 "Certainly the elemental unrest concerns us greatly. Why one need travel only a short distance north from our temple to see a great maelstrom of unnatural duration and fury. But sadly we have other matters pressing.The sick horror that is the Necromancers' Guild must be blighted from this land! We wage holy war on the evil in Shadowspire. Our entire spirit and power goes into the campaign we wage against Sandro and his minions. Until that is done we cannot entertain participation in your alliance."
 msgstr ""
 "元素的骚动的确让我们非常关切。为什么呢？你只要从我们的神庙往北走一小段距离，你就可以看到一个强烈到让人吃惊的漩涡。真可惜，我们目前手上有很紧迫的事情必须处理。\n"
-" 死灵法师公会这群该死的寄生虫必须被清除！我们已经对影旋山脉地区的邪恶展开了一场圣战。我们的全心全灵都投入了和山德罗以及他手下的战斗中。在这工作完成之前，我们无法加入你的联盟。"
+" 死灵法师公会这群该死的寄生虫必须被清除！我们已经对影旋山脉地区的邪恶展开了一场圣战。我们的全心全灵都投入了和桑德罗以及他手下的战斗中。在这工作完成之前，我们无法加入你的联盟。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic_text.txt:1697 assets_dev/engine/events/Global.lua:147
@@ -79908,7 +79924,7 @@ msgstr "语言是十分变幻莫测的。不过，你的回答似乎就是这个
 msgid "Promotion to Dark Elf Patriarch"
 msgstr "如何晋升为暗精尊者"
 
-# imported from engine.po
+# imported from engine_zz-blackthorne.po
 #: assets_dev/engine/data_tables/npc_topic_text.txt:70 assets_dev/engine/events/Global.lua:206
 msgid ""
 "The Merchant Council had sent our greatest warrior, Cauri Blackthorne, to consult with the Sun Temple priests about the disasters that have struck all of Jadame.Cauri left for the Temple of the Sun in Murmurwoods shortly after rumors of the cataclysms were heard here in Alvar.\n"
@@ -79916,7 +79932,7 @@ msgid ""
 "We are very concerned that she has not returned.As for your promotion, only Cauri can accurately test your skills and assess your worthiness for promotion.\n"
 "If you find her, provide her with any assistance she may need and return here with news of her status and location."
 msgstr ""
-"商团议会已经派出了我们最强悍的战士，考瑞·黑王座来和太阳神殿讨论即将降临贾丹姆大陆的大灾难。\n"
+"商团议会已经派出了我们最强悍的战士，考瑞·布莱克索恩来和太阳神殿讨论即将降临贾丹姆大陆的大灾难。\n"
 "考瑞在来到阿尔瓦并听说了大灾变的谣言后，就动身前往低语之森。她在和牧师们讨论过后，应该要赶快回来。我们很担心她至今尚未归来的原因。\n"
 "至于你所关心的晋升问题，只有考瑞拥有足够的资格测试你的能力和技巧。如果你找到了她，你应该要提供她相关的协助，并且告诉我们她的状况和目前的情形。"
 
@@ -79973,12 +79989,12 @@ msgid ""
 "Perhaps you should look for him?"
 msgstr "达德洛斯带领我们来到这边，准备让我们和蜥蜴人的部落首领单牙交易他们的托伯斯克果。他刚去找布拉克许·单牙谈话。也许你们可以去找他？"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-blackthorne.po
 #: assets_dev/engine/data_tables/npc.txt:293 assets_dev/engine/data_tables/npc.txt:44 assets_dev/engine/data_tables/npc_topic.txt:24
 #: assets_dev/engine/data_tables/npc_topic.txt:28 assets_dev/engine/data_tables/roster.txt:33 assets_dev/engine/events/Global.lua:211
 #: assets_dev/engine/events/Global.lua:255
 msgid "Cauri Blackthorne"
-msgstr "考瑞·黑王座"
+msgstr "考瑞·布莱克索恩"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic_text.txt:92 assets_dev/engine/events/Global.lua:213 assets_dev/engine/events/Global.lua:219
@@ -80101,13 +80117,13 @@ msgid ""
 msgstr ""
 "我终于被释放了。我的苦刑已经结束了，但是我的子民们呢？我知道毁灭者强迫他们执行一个可怕的任务。我的出现将会让他们获得安宁。我得赶快走了。再会……"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-blackthorne.po
 #: assets_dev/engine/data_tables/npc_topic_text.txt:109 assets_dev/engine/events/Global.lua:224 assets_dev/engine/events/Global.lua:328
 msgid ""
 "This is the home of Cauri Blackthorne, greatest Dark Elf warrior.\n"
 "She is currently out, working for the Merchant Council of Alvar.\n"
 "Perhaps you should consult them as to her whereabouts."
-msgstr "这是考瑞·黑王座的家，她是最伟大的黑暗精灵战士。她目前不在这里，正在替阿尔瓦商人公会工作。也许你应该去找他们，问问看她人在哪里。"
+msgstr "这是考瑞·布莱克索恩的家，她是最伟大的黑暗精灵战士。她目前不在这里，正在替阿尔瓦商人公会工作。也许你应该去找他们，问问看她人在哪里。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic.txt:174 assets_dev/engine/events/Global.lua:2245
@@ -80484,7 +80500,7 @@ msgid ""
 msgstr ""
 "许多年以前，太阳神殿的传奇主教卡米安·特来斯对影旋山脉地区的死灵法师公会掀起了一场圣战。公会靠着居住在影旋山脉地区的吸血鬼帮助而击败了太阳神殿。卡米安在战斗的时候携带着牧师的圣器“日蚀”盾牌投入战场。当特来斯在最后的战役中被一名血之尊皇击毙之后，这个盾牌也跟着消失了。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-blackthorne.po
 #: assets_dev/engine/data_tables/npc_topic_text.txt:95 assets_dev/engine/events/Global.lua:257 assets_dev/engine/events/Global.lua:267
 msgid ""
 "Cauri Blackthorne was here well over a week ago, maybe longer.\n"
@@ -80495,7 +80511,7 @@ msgid ""
 "We asked her if she could check on a group of pilgrims that were traveling to the old Druid Circle of Stone to the northeast of here.\n"
 "She assured us that she would check in on them on her way back to Alvar."
 msgstr ""
-"考瑞·黑王座大概在一周之前出现在这边。她问了我们很多有关元素界入侵的问题。我们提供了她这边所有的情报。她说她将会带着这些情报回到阿尔瓦。在她离开之前，我们请她帮我们个小忙。我们请她替我们查查看一群前往此地东北方的德鲁伊圣石圈的信徒下场如何。她答应我们在回到阿尔瓦之前，一定会先看看那个地方。"
+"考瑞·布莱克索恩大概在一周之前出现在这边。她问了我们很多有关元素界入侵的问题。我们提供了她这边所有的情报。她说她将会带着这些情报回到阿尔瓦。在她离开之前，我们请她帮我们个小忙。我们请她替我们查查看一群前往此地东北方的德鲁伊圣石圈的信徒下场如何。她答应我们在回到阿尔瓦之前，一定会先看看那个地方。"
 
 # imported from zh-cn-conflicts.po
 #: assets_dev/engine/data_tables/items.txt:519 assets_dev/engine/data_tables/npc_topic.txt:197 assets_dev/engine/events/Global.lua:2582
@@ -81242,10 +81258,10 @@ msgstr ""
 msgid "Ah, the right ingredients always do the trick! Here is your potion."
 msgstr "啊，药材正确就可以有正确的效果！这是你需要的药剂。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-blackthorne.po
 #: assets_dev/engine/data_tables/npc_topic.txt:31 assets_dev/engine/events/Global.lua:326
 msgid "Blackthorne Residence"
-msgstr "黑王座的居所"
+msgstr "布莱克索恩的居所"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic.txt:251 assets_dev/engine/events/Global.lua:3276
@@ -81274,10 +81290,10 @@ msgid ""
 msgstr ""
 "很多很多年以前，我记得听说过史坦力曾经到残破镇去和食人妖法师索格讨论他所中的一个诅咒。很明显地，他的记忆已在逐渐减退，一定是某位邪恶的法师对他下的诅咒吧！"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/events/Global.lua:3286
 msgid "You have not found the treasure of the Dread Pirate Stanley!\n"
-msgstr "你还没找到恐怖海盗斯坦利的宝藏！\n"
+msgstr "你还没找到恐怖海盗史坦力的宝藏！\n"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic_text.txt:1606 assets_dev/engine/events/Global.lua:3291
@@ -84770,12 +84786,12 @@ msgid ""
 "I wish I could join with you. Sadly, our war with the Temple of the Sun takes up all of our time. The guild cannot spare me now."
 msgstr "真希望我可以加入你们，但是和太阳神殿的战争占据了我们全部的时间，也许等到这一切结束吧！"
 
-# imported from engine.po
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_topic_text.txt:745 assets_dev/engine/events/Global.lua:6332
 msgid ""
 "Well, now that things seem to be settled with our little war with the Temple of the Sun. Sandro has said that guild members may turn their attention to other matters. Since arriving in Jadame, I have seen little of it save for the lands of Shadowspire. Say...perhaps you could use my services!"
 msgstr ""
-"现在，在我们和太阳神殿之间的争执已经似乎结束的时候，山德罗说死灵法师公会的成员可以把注意力转移到其它地方去。从我到达贾丹姆大陆之后，我就没有看过除了影旋山脉之外的地区。也许……你们会需要我的帮忙？"
+"现在，在我们和太阳神殿之间的争执已经似乎结束的时候，桑德罗说死灵法师公会的成员可以把注意力转移到其它地方去。从我到达贾丹姆大陆之后，我就没有看过除了影旋山脉之外的地区。也许……你们会需要我的帮忙？"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic.txt:693 assets_dev/engine/events/Global.lua:6336
@@ -85238,17 +85254,17 @@ msgstr "药方"
 msgid "Jadamean Smugglers"
 msgstr "贾丹姆的走私者"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/events/Global.lua:6543
 msgid ""
 "Oh sure, we Regnans have to put up with a bit of competition--I'm talking about smugglers, you know--but I understand the Dread Pirate Stanley is putting the clamp on that. Why I understand he kidnapped Arion Hunter's family just so he can pressure the wererat into staying off our turf. "
 msgstr ""
-"哦，当然，我们雷格那人得容忍一点竞争——我指的是走私者，你知道的——可我听说恐怖海盗斯坦利正在收拾他们。我听说他绑架了艾瑞安·韩特的家人，好胁迫那个鼠人别踏我们的地盘。"
+"哦，当然，我们雷格那人得容忍一点竞争——我指的是走私者，你知道的——可我听说恐怖海盗史坦力正在收拾他们。我听说他绑架了艾瑞安·韩特的家人，好胁迫那个鼠人别踏我们的地盘。"
 
-# imported from houses.generated.po
+# imported from engine_zz-names.po
 #: assets_dev/engine/data_tables/npc_topic.txt:725 assets_dev/engine/events/Global.lua:6546
 msgid "Stanley's Treasure"
-msgstr "斯坦利的财宝"
+msgstr "史坦力的财宝"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic_text.txt:1906 assets_dev/engine/events/Global.lua:6547
@@ -85589,14 +85605,14 @@ msgid ""
 msgstr ""
 "冉索拉从影旋山脉搬到这里，继续她在死灵法师公会中开始的实验。她想要创造最终极的恐怖怪兽——骷髅飞龙。她的死灵法师同行们都畏惧可能造成的可怕结果。如果那创造出来的骷髅龙逃脱了冉索拉的控制，他们将无法阻止这个怪兽。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-blackthorne.po
 #: assets_dev/engine/data_tables/npc_topic_text.txt:1959 assets_dev/engine/events/Global.lua:6764
 msgid ""
 "You cannot be promoted until we know where Cauri Blackthorne is!\n"
 "Locate her, and she will promote you.\n"
 "After she is found and has retuned to the Merchant Guild, I will be glad to promote any Dark Elves in your party to Patriarch."
 msgstr ""
-"在你找到考瑞·黑王座之前，你不能够获得晋升！找到她，她就会让你晋升。在你找到她，回到商人公会之后，我很愿意帮你队伍中的任何黑暗精灵晋升为黑暗精灵长。"
+"在你找到考瑞·布莱克索恩之前，你不能够获得晋升！找到她，她就会让你晋升。在你找到她，回到商人公会之后，我很愿意帮你队伍中的任何黑暗精灵晋升为黑暗精灵长。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/npc_topic.txt:738 assets_dev/engine/events/Global.lua:6768
@@ -89014,7 +89030,7 @@ msgstr ""
 "记住，尼贡的术士们已经从他们的火山挖了一条隧道，通往恶魔的领地。\n"
 "你们应该可以借助那条隧道抵达那里。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/events/Global.lua:9959
 msgid ""
 "YOU ARE HEROES!!!\n"
@@ -89025,7 +89041,7 @@ msgid ""
 msgstr ""
 "你们是英雄！！！\n"
 "你们对抗恶魔的活儿干得漂亮极了！\n"
-"而营救罗兰国王一事，既出人意料又令人欣喜。\n"
+"而营救罗兰德国王一事，既出人意料又令人欣喜。\n"
 "历史永远不会忘记你们刚刚的作为！\n"
 "至少我，非常自豪能认识你们。\n"
 
@@ -90029,11 +90045,11 @@ msgstr "飞升专家训练"
 msgid "Master Ascension Training"
 msgstr "飞升大师训练"
 
-# imported from engine-extra.po
+# imported from engine_zz-names.po
 #: assets_dev/engine/rulesets/maw/content/npc_topic_text_patch.txt:14
 msgid ""
 "The Master of Ascension, Dorothy Senjac, can be found in the southeast region of Nighon."
-msgstr "飞升大师道洛希·森加卡就在尼冈的东南部。"
+msgstr "飞升大师道洛希·森加卡就在尼根的东南部。"
 
 # imported from engine-extra.po
 #: assets_dev/engine/rulesets/maw/content/npc_topic_text_patch.txt:15
@@ -93217,19 +93233,19 @@ msgid ""
 msgstr ""
 "（耐力 +60，屠龙，迅捷）堪称有史以来最伟大的屠龙者，瑞安·斯梅德利爵士携这把强大长枪参加所有远征，声称有它在手便能单挑击败任何巨龙。这确实应验，但尽管如此，他仍被不下十二头龙在暗沼隘口伏击杀害。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/rulesets/maw/patches/items.txt:106
 msgid ""
 "(+20 to all attributes, 20-40 points of Body damage) The great Vampire, Korbu was known to use living men to guard his crypt during daylight hours. Compelled by a spell of enslavement, these sorry souls would walk their rounds carrying these mighty halberds. When Korbu mysteriously vanished, and the slave spell failed, a few of these weapons appeared in the larger world."
 msgstr ""
-"（全属性 +20，20-40 点身体伤害）伟大的吸血鬼科尔布以在白天驱使活人守卫墓穴而闻名。受奴役咒语驱使，这些可悲的灵魂手持这些强大的戟巡行。当科尔布神秘消失、奴隶咒语失效后，其中一些武器出现在了大千世界。"
+"（全属性 +20，20-40 点身体伤害）伟大的吸血鬼可布以在白天驱使活人守卫墓穴而闻名。受奴役咒语驱使，这些可悲的灵魂手持这些强大的戟巡行。当可布神秘消失、奴隶咒语失效后，其中一些武器出现在了大千世界。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-names.po
 #: assets_dev/engine/rulesets/maw/patches/items.txt:107
 msgid ""
 "(Vampiric, 20 points of Poison damage, Vampire) At the conclusion of the Vampires' War of the Chalice, Korbu exacted horrific retribution on his defeated enemy, Calden Fain. It is better for the world that knowledge of the necromantic arts which rendered Fain--body and soul--into this living blade, is lost."
 msgstr ""
-"（吸血，20 点剧毒伤害，吸血鬼）在吸血鬼圣杯战争结束时，科尔布对败北之敌卡尔登·费恩施以恐怖的报复。将费恩——连同身体与灵魂——炼成这柄活刃的死灵法术知识已然失传，这对世界而言是件好事。"
+"（吸血，20 点剧毒伤害，吸血鬼）在吸血鬼圣杯战争结束时，可布对败北之敌卡尔登·费恩施以恐怖的报复。将费恩——连同身体与灵魂——炼成这柄活刃的死灵法术知识已然失传，这对世界而言是件好事。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/patches/items.txt:108
@@ -93245,11 +93261,11 @@ msgid ""
 msgstr ""
 "（力量 +30，耐力 +30，20-40 点身体伤害）巨魔民间传说满是七力·布尔菲斯特的寓言——他与忠实的狼伙伴“咬碎”、强大的棍棒“破击者”一起，无止境地追寻银玫瑰。寓言？人们不禁要问：如果破击者存在，银玫瑰为何不能同样存在？"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-freehaven.po
 #: assets_dev/engine/rulesets/maw/patches/items.txt:110
 msgid ""
 "(Regenerates Spell Points, Endurance +70) A mage known as much for frailty of body as for magical prowess, Serendine of Freehaven built this armor to make the most of his strengths and the least of his weaknesses."
-msgstr "（回复法术值，耐力 +70）自由港的塞兰丁是一位以体弱与魔法造诣同样著称的法师，他打造了这件护甲，以扬长避短。"
+msgstr "（回复法术值，耐力 +70）自由天堂的塞兰丁是一位以体弱与魔法造诣同样著称的法师，他打造了这件护甲，以扬长避短。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/patches/items.txt:111
@@ -93349,12 +93365,12 @@ msgid ""
 msgstr ""
 "（免疫恐惧、石化、麻痹与睡眠；耐力 +50，运气 -15）伟大的骑士杰拉尔德·赫伦代尔在承受一道黑暗致命诅咒的重击后遗弃了这面盾牌。尽管盾牌仍保有强大力量，却也背负着邪恶能量。"
 
-# imported from packs (base v1.21)
+# imported from engine_zz-freehaven.po
 #: assets_dev/engine/rulesets/maw/patches/items.txt:125
 msgid ""
 "(of Water, Alchemy skill + 5, Intellect +60, Endurance -20) A lost relic of the Freehaven Alchemists' Guild, until its disappearance, this ring was the signet of the guildmaster. It was meant to be worn only during the mixing of the most powerful potions for it drew much energy from the user."
 msgstr ""
-"（水系，炼金术技能 +5，智力 +60，耐力 -20）自由港炼金师行会的失落遗物，在消失之前，这枚戒指是行会大师的印戒。它本应只在调配最强大药剂时佩戴，因为它会从佩戴者身上汲取大量能量。"
+"（水系，炼金术技能 +5，智力 +60，耐力 -20）自由天堂炼金师行会的失落遗物，在消失之前，这枚戒指是行会大师的印戒。它本应只在调配最强大药剂时佩戴，因为它会从佩戴者身上汲取大量能量。"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/rulesets/maw/patches/items.txt:126
@@ -96498,253 +96514,253 @@ msgstr "无法安装更新：{error}"
 msgid "OpenYAMM {version} is ready. Restart to play it."
 msgstr "OpenYAMM {version} 已就绪，重启后即可游玩。"
 
-#: game/app/GameApplication.cpp:10227
+#: game/app/GameApplication.cpp:10228
 msgid "test party"
 msgstr "测试队伍"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:10715
+#: game/app/GameApplication.cpp:10716
 msgid "Say: {text}"
 msgstr "发言：{text}"
 
 # imported from packs (base v1.21)
-#: game/app/GameApplication.cpp:10919
+#: game/app/GameApplication.cpp:10920
 msgid "Answer: {answer}_"
 msgstr "回答：{answer}_"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:12764
+#: game/app/GameApplication.cpp:12772
 msgid "immortal"
 msgstr "不死"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:12765
+#: game/app/GameApplication.cpp:12773
 msgid "unlimited mana"
 msgstr "无限法力"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:12766
+#: game/app/GameApplication.cpp:12774
 msgid "start flying"
 msgstr "开始飞行"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:12767
+#: game/app/GameApplication.cpp:12775
 msgid "turbo movement"
 msgstr "极速移动"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:12768
+#: game/app/GameApplication.cpp:12776
 msgid "movement speed"
 msgstr "移动速度"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:12769
+#: game/app/GameApplication.cpp:12777
 msgid "time scale"
 msgstr "时间倍率"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14058
+#: game/app/GameApplication.cpp:14066
 msgid "Fast mode is not available in a co-op game."
 msgstr "联机游戏中无法使用快速模式。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14086
+#: game/app/GameApplication.cpp:14094
 msgid "Fast mode ({speed}x)"
 msgstr "快速模式（{speed} 倍）"
 
 # imported from packs (base v1.21)
-#: game/app/GameApplication.cpp:14087
+#: game/app/GameApplication.cpp:14095
 msgid "Normal mode (1x)"
 msgstr "正常模式（1 倍）"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14325
+#: game/app/GameApplication.cpp:14333
 msgid "{name}: here"
 msgstr "{name}：这里"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14359 game/app/GameApplication.cpp:15871
+#: game/app/GameApplication.cpp:14367 game/app/GameApplication.cpp:15879
 msgid "away"
 msgstr "暂离"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14491
+#: game/app/GameApplication.cpp:14499
 msgid "Travel to {place}?"
 msgstr "前往{place}？"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14492
+#: game/app/GameApplication.cpp:14500
 msgid ""
 "With the party: the other players are asked, and everyone goes when all agree."
 msgstr "与队伍同行：询问其他玩家，所有人同意后一起出发。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14494
+#: game/app/GameApplication.cpp:14502
 msgid ""
 "Alone: you leave their game for now and travel in your own. The Multiplayer menu brings you back."
 msgstr "独自前往：你暂时离开他们的游戏，在自己的游戏中旅行。可从多人游戏菜单返回。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14497
+#: game/app/GameApplication.cpp:14505
 msgid "Travel with the Party"
 msgstr "与队伍同行"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14498 game/app/GameApplication.cpp:14561
+#: game/app/GameApplication.cpp:14506 game/app/GameApplication.cpp:14569
 msgid "Go Alone"
 msgstr "独自前往"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14499 game/app/GameApplication.cpp:14571
+#: game/app/GameApplication.cpp:14507 game/app/GameApplication.cpp:14579
 msgid "Cancel the Trip"
 msgstr "取消行程"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14503
+#: game/app/GameApplication.cpp:14511
 msgid "Everyone agreed to travel to {place}."
 msgstr "所有人都同意前往{place}。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14504
+#: game/app/GameApplication.cpp:14512
 msgid "Waiting for the host to arrive there ..."
 msgstr "正在等待主机抵达那里……"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/ui/gameplay/dialogue.yml:553 game/app/GameApplication.cpp:14505 game/events/EventDialogContent.cpp:1366
+#: assets_dev/engine/ui/gameplay/dialogue.yml:553 game/app/GameApplication.cpp:14513 game/events/EventDialogContent.cpp:1366
 #: game/ui/screens/LoadGameScreen.cpp:837 game/ui/screens/MainMenuScreen.cpp:565 game/ui/screens/MainMenuScreen.cpp:803
 #: game/ui/screens/MainMenuScreen.cpp:825
 msgid "OK"
 msgstr "确定"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14511
+#: game/app/GameApplication.cpp:14519
 msgid "You want to travel to {place}."
 msgstr "你想前往{place}。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14512
+#: game/app/GameApplication.cpp:14520
 msgid "{name} wants to travel to {place}."
 msgstr "{name}想前往{place}。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14518
+#: game/app/GameApplication.cpp:14526
 msgid "The trip takes {days} day and costs each player {gold} gold."
 msgid_plural "The trip takes {days} days and costs each player {gold} gold."
 msgstr[0] "行程需要 {days} 天，每位玩家花费 {gold} 金币。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14521
+#: game/app/GameApplication.cpp:14529
 msgid "The trip takes {days} day and {food} food from each player."
 msgid_plural "The trip takes {days} days and {food} food from each player."
 msgstr[0] "行程需要 {days} 天，每位玩家消耗 {food} 份食物。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14546
+#: game/app/GameApplication.cpp:14554
 msgid "{name}: proposed it"
 msgstr "{name}：已提议"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14547
+#: game/app/GameApplication.cpp:14555
 msgid "{name}: agreed"
 msgstr "{name}：已同意"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14548
+#: game/app/GameApplication.cpp:14556
 msgid "{name}: has not answered"
 msgstr "{name}：尚未回应"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14551
+#: game/app/GameApplication.cpp:14559
 msgid "The world waits while the players decide."
 msgstr "玩家做决定时，世界会等待。"
 
 # imported from packs (base v1.21)
-#: game/app/GameApplication.cpp:14555 game/events/EventDialogContent.cpp:1289 game/gameplay/GameplayDialogController.cpp:2035
+#: game/app/GameApplication.cpp:14563 game/events/EventDialogContent.cpp:1289 game/gameplay/GameplayDialogController.cpp:2035
 #: game/gameplay/GameplayInteractionController.cpp:347 game/ui/GameplayStatisticsScreen.cpp:1173 game/ui/GameplayWebOfWorlds.cpp:551
 #: game/ui/GameplayWebOfWorlds.cpp:657
 msgid "Travel"
 msgstr "旅行"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14556
+#: game/app/GameApplication.cpp:14564
 msgid "Stay Here"
 msgstr "留在这里"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14566
+#: game/app/GameApplication.cpp:14574
 msgid "Travel Anyway"
 msgstr "仍然出发"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14576
+#: game/app/GameApplication.cpp:14584
 msgid "Stay Here After All"
 msgstr "还是留下"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14582
+#: game/app/GameApplication.cpp:14590
 msgid "Drop Out"
 msgstr "退出"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14612
+#: game/app/GameApplication.cpp:14620
 msgid "Another player wants to rest. Press the Rest key to agree."
 msgstr "另一位玩家想要休息。按「休息」键表示同意。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14613
+#: game/app/GameApplication.cpp:14621
 msgid "Another player wants to wait. Press the Rest key to agree."
 msgstr "另一位玩家想要等待。按「休息」键表示同意。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14641
+#: game/app/GameApplication.cpp:14649
 msgid ""
 "You are down. Another player can heal or raise you. In {seconds} s {key} returns you to where you arrived."
 msgstr "你已倒下。其他玩家可以治疗或复活你。{seconds} 秒后按 {key} 可返回你抵达的地点。"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:14644
+#: game/app/GameApplication.cpp:14652
 msgid ""
 "You are down. Another player can heal or raise you, or press {key} to return to where you arrived."
 msgstr "你已倒下。其他玩家可以治疗或复活你，或按 {key} 返回你抵达的地点。"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:15105
+#: game/app/GameApplication.cpp:15113
 #| msgid " Press again to load."
 msgid "{warning} Press again to load."
 msgstr "{warning}再按一次以读取。"
 
 # imported from packs (base v1.21)
-#: game/app/GameApplication.cpp:15119
+#: game/app/GameApplication.cpp:15127
 msgid "You can't save here!"
 msgstr "这里不能保存！"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15166
+#: game/app/GameApplication.cpp:15174
 msgid "Asked the host to save the game"
 msgstr "已请求主机保存游戏"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15167
+#: game/app/GameApplication.cpp:15175
 msgid "Only the host can save a co-op game"
 msgstr "只有主机可以保存联机游戏"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:15205
+#: game/app/GameApplication.cpp:15213
 msgid "Not enough food: saving here costs {food}"
 msgstr "食物不足：在此存档需要消耗 {food} 份食物"
 
 # imported from packs (base v1.21)
-#: game/app/GameApplication.cpp:15259
+#: game/app/GameApplication.cpp:15267
 msgid "Quick save failed!"
 msgstr "快速保存失败！"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:15289
+#: game/app/GameApplication.cpp:15297
 msgid "Game Saved! {food} food ({left} left)"
 msgstr "游戏已保存！消耗 {food} 份食物（剩余 {left} 份）"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:659 game/app/GameApplication.cpp:15291
+#: assets_dev/engine/data_tables/english/Global.txt:659 game/app/GameApplication.cpp:15299
 msgid "Game Saved!"
 msgstr "游戏已保存！"
 
@@ -96754,93 +96770,93 @@ msgid "{map} has changed since this save: it starts afresh"
 msgstr "{map}在此存档之后已有更新：将重新开始"
 
 # imported from engine_zz-v2.6.po
-#: game/app/GameApplication.cpp:15423
+#: game/app/GameApplication.cpp:15431
 msgid ""
 "this save was made on {map}, a map that is not installed (a mod that brought it may be off)"
 msgstr "此存档保存于 {map}，该地图未安装（提供它的模组可能已关闭）"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:15674
+#: game/app/GameApplication.cpp:15682
 msgid "The {ruleset} ruleset does not allow that change."
 msgstr "{ruleset}规则集不允许此更改。"
 
-#: game/app/GameApplication.cpp:15687
+#: game/app/GameApplication.cpp:15695
 msgid "Only a party of one adventurer can become a solo run."
 msgstr "只有单人队伍才能转为单人冒险。"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:15753
+#: game/app/GameApplication.cpp:15761
 msgid "{world} - Day {day}"
 msgstr "{world} · 第 {day} 天"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15857
+#: game/app/GameApplication.cpp:15865
 msgid "you"
 msgstr "你"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15870
+#: game/app/GameApplication.cpp:15878
 msgid "the host"
 msgstr "主机"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15872
+#: game/app/GameApplication.cpp:15880
 msgid "loading the map"
 msgstr "正在载入地图"
 
 # machine translation (Claude), review
-#: game/app/GameApplication.cpp:15954
+#: game/app/GameApplication.cpp:15962
 msgid "That is no name for a file"
 msgstr "这不是有效的文件名"
 
-#: game/app/GameApplication.cpp:16330
+#: game/app/GameApplication.cpp:16338
 msgid "debug start"
 msgstr "调试开局"
 
-#: game/app/GameApplication.cpp:16488
+#: game/app/GameApplication.cpp:16496
 msgid "god lich party"
 msgstr "神级巫妖队伍"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/ui/gameplay/settings_interface.yml:502 assets_dev/engine/ui/gameplay/statistics.yml:50 assets_dev/engine/ui/menu/settings_catalog.yml:246
 #: assets_dev/engine/ui/menu/settings_catalog.yml:252 assets_dev/engine/ui/menu/settings_catalog.yml:258 assets_dev/engine/ui/menu/settings_catalog.yml:264
-#: game/app/GameApplication.cpp:18418 game/ui/screens/LoadGameScreen.cpp:1293 game/ui/screens/NewGameScreenPartySheet.cpp:1489
+#: game/app/GameApplication.cpp:18426 game/ui/screens/LoadGameScreen.cpp:1293 game/ui/screens/NewGameScreenPartySheet.cpp:1489
 #: game/ui/screens/NewGameScreenPartySheet.cpp:2303
 msgid "Party"
 msgstr "队伍"
 
 # imported from packs (base v1.21)
-#: game/app/GameApplication.cpp:18707
+#: game/app/GameApplication.cpp:18716
 msgid "Dimension Door destinations unavailable"
 msgstr "异次元门目的地不可用"
 
 # imported from terms.engine.po
-#: assets_dev/engine/data_tables/english/Global.txt:740 game/app/GameApplication.cpp:18718
+#: assets_dev/engine/data_tables/english/Global.txt:740 game/app/GameApplication.cpp:18727
 msgid "You feel high magic presence here."
 msgstr "你感到这里有强大的魔法气息。"
 
 # imported from packs (base v1.21)
-#: game/app/GameApplication.cpp:18846
+#: game/app/GameApplication.cpp:18855
 msgid "Certificate saved in the certificates folder"
 msgstr "证书已保存到 certificates 文件夹"
 
 # imported from zh-cn-todo.po
-#: game/app/GameApplication.cpp:19307 game/ui/screens/ArcomageScreen.cpp:1295
+#: game/app/GameApplication.cpp:19316 game/ui/screens/ArcomageScreen.cpp:1295
 msgid "You have won {gold} gold!"
 msgstr "你赢得了 {gold} 金币！"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:643 game/app/GameApplication.cpp:19308
+#: assets_dev/engine/data_tables/english/Global.txt:643 game/app/GameApplication.cpp:19317
 msgid "You won!"
 msgstr "你赢了！"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:644 game/app/GameApplication.cpp:19313
+#: assets_dev/engine/data_tables/english/Global.txt:644 game/app/GameApplication.cpp:19322
 msgid "You lost!"
 msgstr "你输了！"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:642 game/app/GameApplication.cpp:19347
+#: assets_dev/engine/data_tables/english/Global.txt:642 game/app/GameApplication.cpp:19356
 msgid "A tie!"
 msgstr "平局！"
 
@@ -97497,8 +97513,8 @@ msgstr "{progression} 成长"
 #: assets_dev/engine/data_tables/english/Global.txt:156 assets_dev/engine/data_tables/english/potion.txt:22 assets_dev/engine/data_tables/english/potnotes.txt:22
 #: assets_dev/engine/rulesets/maw/tables/english/potion.txt:22 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:22 assets_dev/engine/ui/menu/settings_catalog.yml:755
 #: game/content/RulesetOptions.cpp:34 game/gameplay/GameMechanics.cpp:2692 game/party/SkillData.cpp:436
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11410 game/ui/GameplayPartyOverlayRenderer.cpp:12083 game/ui/GameplayPartyOverlayRenderer.cpp:12121
-#: game/ui/GameplayPartyOverlayRenderer.cpp:1627 game/ui/GameplayPartyOverlayRenderer.cpp:8993
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11405 game/ui/GameplayPartyOverlayRenderer.cpp:12078 game/ui/GameplayPartyOverlayRenderer.cpp:12116
+#: game/ui/GameplayPartyOverlayRenderer.cpp:1627 game/ui/GameplayPartyOverlayRenderer.cpp:8988
 msgid "None"
 msgstr "无"
 
@@ -97847,14 +97863,14 @@ msgid "Do you wish to leave this area?"
 msgstr "你要离开这个区域吗？"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/ui/gameplay/dialogue.yml:302 game/events/EventDialogContent.cpp:1378 game/ui/GameplayDialogueRenderer.cpp:899
+#: assets_dev/engine/ui/gameplay/dialogue.yml:302 game/events/EventDialogContent.cpp:1381 game/ui/GameplayDialogueRenderer.cpp:899
 msgid "Reset"
 msgstr "重置"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/ui/gameplay/alchemy_bench.yml:346 assets_dev/engine/ui/gameplay/alchemy_bench.yml:714 assets_dev/engine/ui/gameplay/chest.yml:478
 #: assets_dev/engine/ui/gameplay/dialogue.yml:343 assets_dev/engine/ui/gameplay/journal.yml:1020 assets_dev/engine/ui/gameplay/lloyds_beacon.yml:165
-#: assets_dev/engine/ui/gameplay/loot_summary.yml:131 assets_dev/engine/ui/gameplay/town_portal.yml:221 game/events/EventDialogContent.cpp:1384
+#: assets_dev/engine/ui/gameplay/loot_summary.yml:131 assets_dev/engine/ui/gameplay/town_portal.yml:221 game/events/EventDialogContent.cpp:1393
 #: game/ui/GameplayAlchemyBenchRenderer.cpp:660 game/ui/GameplayBattleOrders.cpp:2335 game/ui/GameplayCraftingBenchRenderer.cpp:522
 #: game/ui/GameplayJournalTrainers.cpp:808 game/ui/GameplayLootSummaryRenderer.cpp:403 game/ui/GameplayQuickItems.cpp:1335
 #: game/ui/GameplayQuickItems.cpp:510 game/ui/GameplaySoloBarSelector.cpp:868 game/ui/GameplayTransportSchedule.cpp:810
@@ -97863,28 +97879,28 @@ msgid "Close"
 msgstr "关闭"
 
 # imported from packs (base v1.21)
-#: game/events/EventDialogContent.cpp:1503
+#: game/events/EventDialogContent.cpp:1512
 msgid "Serve Sentence"
 msgstr "服刑"
 
 # imported from terms.engine.po
-#: game/events/EventDialogContent.cpp:1570
+#: game/events/EventDialogContent.cpp:1579
 msgid "News"
 msgstr "消息"
 
 # imported from terms.engine.po
-#: assets_dev/engine/data_tables/english/Global.txt:707 game/events/EventDialogContent.cpp:1698 game/events/EventDialogContent.cpp:1747
+#: assets_dev/engine/data_tables/english/Global.txt:707 game/events/EventDialogContent.cpp:1707 game/events/EventDialogContent.cpp:1756
 #: game/ui/screens/NewGameScreenPartySheet.cpp:34
 msgid "Yes"
 msgstr "好的"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:708 game/events/EventDialogContent.cpp:1703 game/events/EventDialogContent.cpp:1752
+#: assets_dev/engine/data_tables/english/Global.txt:708 game/events/EventDialogContent.cpp:1712 game/events/EventDialogContent.cpp:1761
 msgid "No"
 msgstr "否"
 
 # imported from packs (base v1.21)
-#: game/events/EventDialogContent.cpp:1739
+#: game/events/EventDialogContent.cpp:1748
 msgid "Join guild for {cost} gold"
 msgstr "加入公会：{cost} 金币"
 
@@ -97892,33 +97908,33 @@ msgstr "加入公会：{cost} 金币"
 #: assets_dev/engine/data_tables/english/Global.txt:125 assets_dev/engine/data_tables/npc_topic.txt:103 assets_dev/engine/data_tables/npc_topic.txt:176
 #: assets_dev/engine/data_tables/npc_topic.txt:607 assets_dev/engine/data_tables/npc_topic.txt:612 assets_dev/engine/data_tables/npc_topic.txt:620
 #: assets_dev/engine/data_tables/npc_topic.txt:628 assets_dev/engine/data_tables/npc_topic.txt:636 assets_dev/engine/events/Global.lua:1453
-#: assets_dev/engine/events/Global.lua:2262 game/events/EventDialogContent.cpp:1783 game/events/EventDialogContent.cpp:1911
+#: assets_dev/engine/events/Global.lua:2262 game/events/EventDialogContent.cpp:1792 game/events/EventDialogContent.cpp:1920
 #: game/ui/screens/CoopMenuScreen.cpp:274 game/ui/screens/CoopMenuScreen.cpp:738 game/ui/screens/CoopMenuScreen.cpp:754
 msgid "Join"
 msgstr "加入"
 
 # imported from packs (base v1.21)
-#: game/events/EventDialogContent.cpp:1914 game/gameplay/GameplayDialogController.cpp:4482
+#: game/events/EventDialogContent.cpp:1923 game/gameplay/GameplayDialogController.cpp:4482
 msgid "You already have enough followers."
 msgstr "你的随从已经够多了。"
 
 # imported from packs (base v1.21)
-#: game/events/EventDialogContent.cpp:1923 game/events/EventDialogContent.cpp:1959
+#: game/events/EventDialogContent.cpp:1932 game/events/EventDialogContent.cpp:1968
 msgid "More Info"
 msgstr "更多信息"
 
 # imported from packs (base v1.21)
-#: game/events/EventDialogContent.cpp:1946 game/events/EventDialogContent.cpp:1999
+#: game/events/EventDialogContent.cpp:1955 game/events/EventDialogContent.cpp:2008
 msgid "Profession"
 msgstr "职业"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/ui/gameplay/character.yml:103 game/events/EventDialogContent.cpp:1968 game/gameplay/GameplayDialogController.cpp:2040
+#: assets_dev/engine/ui/gameplay/character.yml:103 game/events/EventDialogContent.cpp:1977 game/gameplay/GameplayDialogController.cpp:2040
 msgid "Dismiss"
 msgstr "解散"
 
 # imported from packs (base v1.21)
-#: game/events/EventDialogContent.cpp:2155
+#: game/events/EventDialogContent.cpp:2164
 msgid "NPC interaction UI is not implemented yet."
 msgstr "NPC 交互界面尚未实现。"
 
@@ -97933,7 +97949,7 @@ msgid "{topic} {cost} Gold"
 msgstr "{topic} {cost} 金币"
 
 # imported from zh-cn-todo-2.po
-#: game/events/EventDialogContent.cpp:665 game/tables/NpcDialogTable.cpp:935
+#: game/events/EventDialogContent.cpp:665 game/tables/NpcDialogTable.cpp:939
 msgid "{name}, {title}"
 msgstr "{name}，{title}"
 
@@ -98180,7 +98196,7 @@ msgstr "领主"
 
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/english/Global.txt:431 game/gameplay/ArmageddonSpell.cpp:42 game/gameplay/ArmageddonSpell.cpp:56
-#: game/gameplay/GameplayScreenRuntime.cpp:3915 game/party/PartySpellSystem.cpp:46
+#: game/gameplay/GameplayScreenRuntime.cpp:3920 game/party/PartySpellSystem.cpp:46
 msgid "Spell failed"
 msgstr "施法失败"
 
@@ -98227,15 +98243,15 @@ msgstr "你已领取本月悬赏。"
 
 # imported from packs (base v1.21)
 #: game/gameplay/CorpseLootRuntime.cpp:159 game/gameplay/CorpseLootRuntime.cpp:175 game/gameplay/GameplayInteractionController.cpp:567
-#: game/gameplay/GameplayInteractionController.cpp:646 game/indoor/IndoorWorldRuntime.cpp:17426 game/indoor/IndoorWorldRuntime.cpp:20372
+#: game/gameplay/GameplayInteractionController.cpp:646 game/indoor/IndoorWorldRuntime.cpp:17427 game/indoor/IndoorWorldRuntime.cpp:20374
 #: game/indoor/IndoorWorldRuntime.cpp:835 game/items/ItemRuntime.cpp:358 game/outdoor/OutdoorInteractionController.cpp:183
-#: game/outdoor/OutdoorInteractionController.cpp:5050 game/outdoor/OutdoorWorldRuntime.cpp:18717 game/ui/GameplayCraftingBenchRenderer.cpp:294
+#: game/outdoor/OutdoorInteractionController.cpp:5058 game/outdoor/OutdoorWorldRuntime.cpp:18754 game/ui/GameplayCraftingBenchRenderer.cpp:294
 msgid "item"
 msgstr "物品"
 
 # imported from terms.engine.po
-#: game/gameplay/CorpseLootRuntime.cpp:163 game/gameplay/GameplayInteractionController.cpp:568 game/indoor/IndoorWorldRuntime.cpp:17427
-#: game/indoor/IndoorWorldRuntime.cpp:836 game/outdoor/OutdoorInteractionController.cpp:191 game/outdoor/OutdoorWorldRuntime.cpp:18718
+#: game/gameplay/CorpseLootRuntime.cpp:163 game/gameplay/GameplayInteractionController.cpp:568 game/indoor/IndoorWorldRuntime.cpp:17428
+#: game/indoor/IndoorWorldRuntime.cpp:836 game/outdoor/OutdoorInteractionController.cpp:191 game/outdoor/OutdoorWorldRuntime.cpp:18755
 msgid "You found an item ({item})!"
 msgstr "你找到了一件物品（{item}）！"
 
@@ -98262,11 +98278,11 @@ msgid "({item}), and {gold} gold"
 msgstr "（{item}），以及 {gold} 金币"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:566 game/gameplay/CorpseLootRuntime.cpp:659 game/gameplay/GameplayHeldItemController.cpp:312
+#: assets_dev/engine/data_tables/english/Global.txt:566 game/gameplay/CorpseLootRuntime.cpp:659 game/gameplay/GameplayHeldItemController.cpp:307
 #: game/gameplay/GameplayInteractionController.cpp:808 game/gameplay/GameplayPartyOverlayInputController.cpp:2032 game/gameplay/GameplayPartyOverlayInputController.cpp:2306
 #: game/gameplay/GameplayPartyOverlayInputController.cpp:4334 game/gameplay/GameplayPartyOverlayInputController.cpp:4440 game/gameplay/GameplayPartyOverlayInputController.cpp:4474
-#: game/gameplay/GameplayPartyOverlayInputController.cpp:4555 game/gameplay/GameplayScreenRuntime.cpp:1923 game/gameplay/GameplayScreenRuntime.cpp:3044
-#: game/gameplay/GameplayScreenRuntime.cpp:3078 game/indoor/IndoorWorldRuntime.cpp:17413 game/outdoor/OutdoorWorldRuntime.cpp:18704
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:4555 game/gameplay/GameplayScreenRuntime.cpp:1928 game/gameplay/GameplayScreenRuntime.cpp:3049
+#: game/gameplay/GameplayScreenRuntime.cpp:3083 game/indoor/IndoorWorldRuntime.cpp:17414 game/outdoor/OutdoorWorldRuntime.cpp:18741
 msgid "Pack is Full!"
 msgstr "背包已满！"
 
@@ -98281,7 +98297,7 @@ msgid "Petrified"
 msgstr "石化"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:61 game/gameplay/GameMechanics.cpp:1736 game/ui/GameplayPartyOverlayRenderer.cpp:12009
+#: assets_dev/engine/data_tables/english/Global.txt:61 game/gameplay/GameMechanics.cpp:1736 game/ui/GameplayPartyOverlayRenderer.cpp:12004
 msgid "Dead"
 msgstr "死亡"
 
@@ -98291,7 +98307,7 @@ msgid "Unconscious"
 msgstr "昏迷"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:165 game/gameplay/GameMechanics.cpp:1746 game/ui/GameplayPartyOverlayRenderer.cpp:12015
+#: assets_dev/engine/data_tables/english/Global.txt:165 game/gameplay/GameMechanics.cpp:1746 game/ui/GameplayPartyOverlayRenderer.cpp:12010
 msgid "Paralyzed"
 msgstr "麻痹"
 
@@ -98306,7 +98322,7 @@ msgid "Insane"
 msgstr "发疯"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:7 game/gameplay/GameMechanics.cpp:1761 game/ui/GameplayPartyOverlayRenderer.cpp:12019
+#: assets_dev/engine/data_tables/english/Global.txt:7 game/gameplay/GameMechanics.cpp:1761 game/ui/GameplayPartyOverlayRenderer.cpp:12014
 msgid "Afraid"
 msgstr "恐惧"
 
@@ -98353,7 +98369,7 @@ msgstr "{name}可以训练至 {level} 级。{name}还需要 {experience} 点经�
 
 # imported from zh-cn-todo.po
 #: game/gameplay/GameMechanics.cpp:2686 game/gameplay/GameMechanics.cpp:2821 game/ui/GameplayPartyOverlayRenderer.cpp:3393
-#: game/ui/GameplayPartyOverlayRenderer.cpp:9534
+#: game/ui/GameplayPartyOverlayRenderer.cpp:9529
 msgid "N/A"
 msgstr "无"
 
@@ -98408,71 +98424,71 @@ msgid "This character"
 msgstr "这名角色"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayActionController.cpp:2258
+#: game/gameplay/GameplayActionController.cpp:2285
 msgid "The weapon backfires"
 msgstr "武器走火了"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/gameplay/GameplayActionController.cpp:2392
+#: game/gameplay/GameplayActionController.cpp:2419
 msgid "{member} holds"
 msgstr "{member} 待命"
 
 # imported from engine_zz-v2.6.po
-#: game/gameplay/GameplayActionController.cpp:2603
+#: game/gameplay/GameplayActionController.cpp:2630
 msgid "Nothing set to keep up (Battle Orders)"
 msgstr "没有设置需要维持的内容（战斗指令）"
 
-#: game/gameplay/GameplayActionController.cpp:2605
+#: game/gameplay/GameplayActionController.cpp:2632
 msgid "Upkeep: not enough spell points for {spell}"
 msgstr "维持：魔法值不足，无法施放 {spell}"
 
 # imported from engine_zz-v2.6.po
-#: game/gameplay/GameplayActionController.cpp:2606
+#: game/gameplay/GameplayActionController.cpp:2633
 msgid "Upkeep: no {potion} left"
 msgstr "维持：{potion} 已用完"
 
-#: game/gameplay/GameplayActionController.cpp:2607
+#: game/gameplay/GameplayActionController.cpp:2634
 msgid "Upkeep: nobody is ready"
 msgstr "维持：没有人准备好"
 
-#: game/gameplay/GameplayActionController.cpp:2608
+#: game/gameplay/GameplayActionController.cpp:2635
 msgid "Upkeep: nothing to cast"
 msgstr "维持：没有需要施放的"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayActionController.cpp:2623
+#: game/gameplay/GameplayActionController.cpp:2650
 msgid "You can't do that yet"
 msgstr "你现在还不能那样做"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayActionController.cpp:2655
+#: game/gameplay/GameplayActionController.cpp:2682
 msgid "Only the host can gather the loot of a co-op world"
 msgstr "只有主机可以拾取联机世界中的战利品"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayActionController.cpp:2677
+#: game/gameplay/GameplayActionController.cpp:2704
 msgid "{count} monsters"
 msgid_plural "{count} monsters"
 msgstr[0] "{count} 只怪物"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayActionController.cpp:2678
+#: game/gameplay/GameplayActionController.cpp:2705
 msgid "{count} crafting items"
 msgid_plural "{count} crafting items"
 msgstr[0] "{count} 件制作材料"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayActionController.cpp:2680
+#: game/gameplay/GameplayActionController.cpp:2707
 msgid "Teleported {monsters}"
 msgstr "已传送{monsters}"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayActionController.cpp:2681
+#: game/gameplay/GameplayActionController.cpp:2708
 msgid "Teleported {items}"
 msgstr "已传送{items}"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayActionController.cpp:2682
+#: game/gameplay/GameplayActionController.cpp:2709
 msgid "Teleported {monsters} and {items}"
 msgstr "已传送{monsters}和{items}"
 
@@ -98482,73 +98498,78 @@ msgid "The party carries only one of those."
 msgstr "队伍只带了一件这样的物品。"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayCombatController.cpp:1430 game/gameplay/GameplayCombatController.cpp:1492
+#: game/gameplay/GameplayCombatController.cpp:1507 game/gameplay/GameplayCombatController.cpp:1569
 msgid "{attacker} inflicts {damage} points killing {target}"
 msgstr "{attacker}造成 {damage} 点伤害，击杀了{target}"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayCombatController.cpp:1439 game/gameplay/GameplayCombatController.cpp:1516
+#: game/gameplay/GameplayCombatController.cpp:1516 game/gameplay/GameplayCombatController.cpp:1593
 msgid "{attacker} shoots {target} for {damage} points"
 msgstr "{attacker}射中{target}，造成 {damage} 点伤害"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayCombatController.cpp:1503
+#: game/gameplay/GameplayCombatController.cpp:1580
 msgid "{attacker} paralyzes {target}"
 msgstr "{attacker}麻痹了{target}"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayCombatController.cpp:1508
+#: game/gameplay/GameplayCombatController.cpp:1585
 msgid "{attacker} stuns {target}"
 msgstr "{attacker}击晕了{target}"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayCombatController.cpp:1520
+#: game/gameplay/GameplayCombatController.cpp:1597
 msgid "{attacker} hits {target} for {damage} damage"
 msgstr "{attacker}击中{target}，造成 {damage} 点伤害"
 
+# imported from engine_zz-v3.7.po
+#: game/gameplay/GameplayCombatController.cpp:1783
+msgid "An explosion"
+msgstr "一次爆炸"
+
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayCombatController.cpp:1702
+#: game/gameplay/GameplayCombatController.cpp:1790
 msgid "A monster"
 msgstr "一只怪物"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayCombatController.cpp:1752
+#: game/gameplay/GameplayCombatController.cpp:1842
 msgid "party"
 msgstr "队伍"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayCombatController.cpp:1755
+#: game/gameplay/GameplayCombatController.cpp:1845
 msgid "monster"
 msgstr "怪物"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayCombatController.cpp:1845
+#: game/gameplay/GameplayCombatController.cpp:1935
 msgid "{count} monster"
 msgid_plural "{count} monsters"
 msgstr[0] "{count} 只怪物"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayCombatController.cpp:2004
+#: game/gameplay/GameplayCombatController.cpp:2100
 msgid "{name} covers the blow"
 msgstr "{name}挡下了这一击"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayCombatController.cpp:2005
+#: game/gameplay/GameplayCombatController.cpp:2101
 msgid "{name} covers {covered}"
 msgstr "{name}掩护了{covered}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayCombatController.cpp:2117
+#: game/gameplay/GameplayCombatController.cpp:2213
 msgid "{name} sends the missile back"
 msgstr "{name}把飞弹反弹了回去"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayCombatController.cpp:2179 game/gameplay/GameplayCombatController.cpp:2255
+#: game/gameplay/GameplayCombatController.cpp:2275 game/gameplay/GameplayCombatController.cpp:2350
 msgid "{name} evades damage"
 msgstr "{name}躲开了伤害"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayCombatController.cpp:348
+#: game/gameplay/GameplayCombatController.cpp:394
 msgid "a spell"
 msgstr "法术"
 
@@ -98989,12 +99010,12 @@ msgid "How Much?"
 msgstr "多少？"
 
 # imported from terms.engine.po
-#: game/gameplay/GameplayHeldItemController.cpp:53
+#: game/gameplay/GameplayHeldItemController.cpp:50
 msgid "You found something ({item})!"
 msgstr "你找到了东西（{item}）！"
 
 # imported from terms.engine.po
-#: assets_dev/engine/data_tables/english/Global.txt:481 game/gameplay/GameplayInputController.cpp:376 game/gameplay/GameplayScreenRuntime.cpp:1572
+#: assets_dev/engine/data_tables/english/Global.txt:481 game/gameplay/GameplayInputController.cpp:376 game/gameplay/GameplayScreenRuntime.cpp:1577
 msgid "You can't rest in turn-based mode!"
 msgstr "回合制模式下无法休息！"
 
@@ -99935,7 +99956,7 @@ msgid_plural "{count} items from the old bags did not fit and lie at your feet"
 msgstr[0] "旧背包里有 {count} 件物品放不下，掉在了你脚边"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1564
+#: game/gameplay/GameplayScreenRuntime.cpp:1569
 msgid "You agreed to rest."
 msgstr "你已同意休息。"
 
@@ -99945,12 +99966,12 @@ msgid "You can't rest here!"
 msgstr "这里不能休息！"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayScreenRuntime.cpp:1618
+#: game/gameplay/GameplayScreenRuntime.cpp:1623
 msgid "You are already resting."
 msgstr "你已经在休息了。"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayScreenRuntime.cpp:1642 game/gameplay/PlayerCommands.cpp:624
+#: game/gameplay/GameplayScreenRuntime.cpp:1647 game/gameplay/PlayerCommands.cpp:624
 msgid "You don't have enough food to rest."
 msgstr "食物不足，无法休息。"
 
@@ -99960,68 +99981,68 @@ msgid "There are hostile enemies near!"
 msgstr "附近有敌对的敌人！"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1723
+#: game/gameplay/GameplayScreenRuntime.cpp:1728
 msgid "You asked the others to rest."
 msgstr "你已请求其他人休息。"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1747
+#: game/gameplay/GameplayScreenRuntime.cpp:1752
 msgid "The rest is off: {reason}"
 msgstr "休息取消：{reason}"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1773
+#: game/gameplay/GameplayScreenRuntime.cpp:1778
 msgid "The party rests."
 msgstr "队伍正在休息。"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1773
+#: game/gameplay/GameplayScreenRuntime.cpp:1778
 msgid "The party waits."
 msgstr "队伍正在等待。"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1805
+#: game/gameplay/GameplayScreenRuntime.cpp:1810
 msgid "You are rested."
 msgstr "你已休息完毕。"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:1940
+#: game/gameplay/GameplayScreenRuntime.cpp:1945
 msgid "Choose an answer: the other players are waiting"
 msgstr "请选择回答：其他玩家正在等待"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/gameplay/GameplayScreenRuntime.cpp:2288
+#: game/gameplay/GameplayScreenRuntime.cpp:2293
 msgid "Your rest is interrupted."
 msgstr "你们的休息被打断了。"
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayScreenRuntime.cpp:3186
+#: game/gameplay/GameplayScreenRuntime.cpp:3191
 msgid "Turn-based mode is not available in a co-op game."
 msgstr "联机游戏中无法使用回合制模式。"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayScreenRuntime.cpp:3206
+#: game/gameplay/GameplayScreenRuntime.cpp:3211
 msgid "Cannot leave turn-based mode now."
 msgstr "现在无法退出回合制模式。"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayScreenRuntime.cpp:3211
+#: game/gameplay/GameplayScreenRuntime.cpp:3216
 msgid "Realtime mode"
 msgstr "实时模式"
 
 # imported from packs (base v1.21)
-#: game/gameplay/GameplayScreenRuntime.cpp:3211
+#: game/gameplay/GameplayScreenRuntime.cpp:3216
 msgid "Turn-based mode"
 msgstr "回合制模式"
 
 # imported from zh-cn-todo.po
-#: game/gameplay/GameplayScreenRuntime.cpp:3881
+#: game/gameplay/GameplayScreenRuntime.cpp:3886
 msgid "That character is not active"
 msgstr "该角色无法行动"
 
 # imported from packs (base v1.21)
 #: assets_dev/engine/data_tables/english/Global.txt:618 assets_dev/engine/ui/gameplay/menu.yml:109 assets_dev/engine/ui/gameplay/save_game.yml:94
-#: game/gameplay/GameplayScreenRuntime.cpp:4021
+#: game/gameplay/GameplayScreenRuntime.cpp:4026
 msgid "Save Game"
 msgstr "保存游戏"
 
@@ -100893,7 +100914,7 @@ msgid "You found {gold} gold (followers take {share})!"
 msgstr "你找到了 {gold} 金币（随从拿走 {share} 枚）！"
 
 # imported from packs (base v1.21)
-#: game/gameplay/NpcFollowerRuntime.cpp:423 game/indoor/IndoorWorldRuntime.cpp:17381 game/outdoor/OutdoorWorldRuntime.cpp:18672
+#: game/gameplay/NpcFollowerRuntime.cpp:423 game/indoor/IndoorWorldRuntime.cpp:17382 game/outdoor/OutdoorWorldRuntime.cpp:18709
 msgid "You found {gold} gold!"
 msgstr "你找到了 {gold} 金币！"
 
@@ -100903,44 +100924,44 @@ msgid "{month}/{day}/{year}"
 msgstr "{year}年{month}月{day}日"
 
 # imported from terms.engine.po
-#: assets_dev/engine/data_tables/english/Global.txt:663 game/indoor/IndoorPartyRuntime.cpp:1026 game/outdoor/OutdoorPartyRuntime.cpp:100
+#: assets_dev/engine/data_tables/english/Global.txt:663 game/indoor/IndoorPartyRuntime.cpp:1040 game/outdoor/OutdoorPartyRuntime.cpp:100
 msgid "You are drowning!"
 msgstr "你快淹死了！"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:664 game/indoor/IndoorPartyRuntime.cpp:789 game/indoor/IndoorPartyRuntime.cpp:846
+#: assets_dev/engine/data_tables/english/Global.txt:664 game/indoor/IndoorPartyRuntime.cpp:803 game/indoor/IndoorPartyRuntime.cpp:860
 #: game/outdoor/OutdoorPartyRuntime.cpp:96
 msgid "You are burning!"
 msgstr "你正在燃烧！"
 
 # imported from packs (base v1.21)
-#: game/indoor/IndoorWorldRuntime.cpp:17341 game/outdoor/OutdoorWorldRuntime.cpp:18632
+#: game/indoor/IndoorWorldRuntime.cpp:17342 game/outdoor/OutdoorWorldRuntime.cpp:18669
 msgid "You need Stealing skill."
 msgstr "你需要偷窃术技能。"
 
 # imported from packs (base v1.21)
-#: game/indoor/IndoorWorldRuntime.cpp:17352 game/outdoor/OutdoorWorldRuntime.cpp:18643
+#: game/indoor/IndoorWorldRuntime.cpp:17353 game/outdoor/OutdoorWorldRuntime.cpp:18680
 msgid "Too far away."
 msgstr "太远了。"
 
 # imported from packs (base v1.21)
-#: game/indoor/IndoorWorldRuntime.cpp:17354 game/outdoor/OutdoorWorldRuntime.cpp:18645
+#: game/indoor/IndoorWorldRuntime.cpp:17355 game/outdoor/OutdoorWorldRuntime.cpp:18682
 msgid "Nothing to steal."
 msgstr "没有可偷的东西。"
 
 # imported from packs (base v1.21)
-#: game/indoor/IndoorWorldRuntime.cpp:17356 game/outdoor/OutdoorWorldRuntime.cpp:18647
+#: game/indoor/IndoorWorldRuntime.cpp:17357 game/outdoor/OutdoorWorldRuntime.cpp:18684
 msgid "Caught stealing!"
 msgstr "偷窃被抓！"
 
 # imported from packs (base v1.21)
-#: game/indoor/IndoorWorldRuntime.cpp:17357 game/outdoor/OutdoorWorldRuntime.cpp:18648
+#: game/indoor/IndoorWorldRuntime.cpp:17358 game/outdoor/OutdoorWorldRuntime.cpp:18685
 msgid "Failed to steal."
 msgstr "偷窃失败。"
 
 # machine translation (Claude), review
-#: game/indoor/IndoorWorldRuntime.cpp:23862 game/indoor/IndoorWorldRuntime.cpp:24640 game/outdoor/OutdoorWorldRuntime.cpp:17799
-#: game/outdoor/OutdoorWorldRuntime.cpp:22807
+#: game/indoor/IndoorWorldRuntime.cpp:23864 game/indoor/IndoorWorldRuntime.cpp:24642 game/outdoor/OutdoorWorldRuntime.cpp:17836
+#: game/outdoor/OutdoorWorldRuntime.cpp:22844
 msgid "Another player is using this"
 msgstr "另一位玩家正在使用"
 
@@ -101522,7 +101543,7 @@ msgstr "魔法"
 
 # imported from packs (base v1.21)
 #: game/outdoor/OutdoorGameView.cpp:722 game/ui/GameplayCraftingBenchRenderer.cpp:58 game/ui/GameplayHudOverlaySupport.cpp:2454
-#: game/ui/GameplayPartyOverlayRenderer.cpp:2633 game/ui/GameplayPartyOverlayRenderer.cpp:6603
+#: game/ui/GameplayPartyOverlayRenderer.cpp:2633 game/ui/GameplayPartyOverlayRenderer.cpp:6598
 msgid "Not identified"
 msgstr "未鉴定"
 
@@ -101609,6 +101630,64 @@ msgstr "{minutes}分"
 msgid "{name}'s {implant} evolves to {stage}"
 msgstr "{name}的{implant}进化到了{stage}"
 
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:3440
+msgid "water damage"
+msgstr "水中伤害"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:3467
+msgid "burning damage"
+msgstr "灼烧伤害"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:3492
+msgid "fall damage"
+msgstr "坠落伤害"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:3498
+msgid "splash"
+msgstr "溅水"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:3505
+msgid "landing"
+msgstr "落地"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:3511
+msgid "hard landing"
+msgstr "重重落地"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:3537 game/party/Party.cpp:3558 game/party/Party.cpp:6782
+msgid "item granted"
+msgstr "获得物品"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:3565 game/party/Party.cpp:6828
+msgid "item removed"
+msgstr "物品已移除"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:3572
+msgid "award granted"
+msgstr "已授予成就"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:3578
+msgid "award removed"
+msgstr "已移除成就"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:4348 game/party/Party.cpp:4361 game/party/Party.cpp:4390
+#: game/party/Party.cpp:4426 game/party/Party.cpp:4512 game/party/Party.cpp:4774
+#: game/party/Party.cpp:4793 game/party/Party.cpp:4821 game/party/Party.cpp:6870
+#: game/party/Party.cpp:6977 game/party/Party.cpp:7007 game/party/Party.cpp:7167
+msgid "inventory full"
+msgstr "物品栏已满"
+
 # imported from packs (base v1.21)
 #: game/party/Party.cpp:5391 game/party/Party.cpp:5403
 msgid "No skills can be reset."
@@ -101618,6 +101697,51 @@ msgstr "没有可以重置的技能。"
 #: game/party/Party.cpp:5410
 msgid "{name}'s skills were reset: {points} skill points."
 msgstr "{name}的技能已重置：{points} 点技能点。"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:5477 game/party/Party.cpp:5505
+msgid "party member recruited"
+msgstr "已招募队员"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:5548
+msgid "adventurer moved to inn"
+msgstr "冒险者已转移到旅店"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:5564
+msgid "adventurer hired from inn"
+msgstr "从旅店雇来了冒险者"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:5654
+msgid "party member dismissed"
+msgstr "队员已解雇"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:5678
+msgid "party member replaced from roster"
+msgstr "已从名册替换队员"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:6853
+msgid "item picked up"
+msgstr "已拾取物品"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:6875 game/party/Party.cpp:7022
+msgid "item moved"
+msgstr "物品已移动"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:6943
+msgid "not enough room to sort"
+msgstr "空间不足，无法整理"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:6948
+msgid "inventory sorted"
+msgstr "物品栏已整理"
 
 # machine translation (Claude), review
 #: game/party/Party.cpp:6993
@@ -101634,6 +101758,16 @@ msgstr "此处只能放合成材料"
 msgid "Only quest items go here"
 msgstr "此处只能放任务物品"
 
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:7022 game/party/Party.cpp:7209
+msgid "item swapped"
+msgstr "已交换物品"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:7047
+msgid "item unequipped"
+msgstr "已卸下物品"
+
 # imported from zh-cn-todo.po
 #: game/party/Party.cpp:7111 game/party/Party.cpp:7112 game/party/Party.cpp:7149
 msgid "cannot equip"
@@ -101643,6 +101777,33 @@ msgstr "无法装备"
 #: game/party/Party.cpp:7126
 msgid "Level {level} required"
 msgstr "需要 {level} 级"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:7213
+msgid "item equipped"
+msgstr "已装备物品"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:7531 game/party/Party.cpp:7693 game/party/Party.cpp:7855
+#: game/party/Party.cpp:8014
+msgid "item identified"
+msgstr "物品已鉴定"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:7628 game/party/Party.cpp:7759 game/party/Party.cpp:7952
+#: game/party/Party.cpp:8077
+msgid "item repaired"
+msgstr "物品已修复"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:8112
+msgid "class changed"
+msgstr "职业已更改"
+
+# imported from engine_zz-status.po
+#: game/party/Party.cpp:8260
+msgid "lich transformation applied"
+msgstr "已转化为巫妖"
 
 # imported from terms.engine.po
 #: game/party/Party.cpp:8506
@@ -102014,7 +102175,7 @@ msgid "Retaliation"
 msgstr "反击"
 
 # machine translation (Claude), review
-#: game/party/SkillData.cpp:310 game/ui/GameplayPartyOverlayRenderer.cpp:9165
+#: game/party/SkillData.cpp:310 game/ui/GameplayPartyOverlayRenderer.cpp:9160
 msgid "Implants"
 msgstr "植入体"
 
@@ -102266,7 +102427,7 @@ msgstr "板甲"
 #: assets_dev/engine/data_tables/items.txt:319 assets_dev/engine/data_tables/items.txt:419 assets_dev/engine/data_tables/potion_effects.yml:80
 #: assets_dev/engine/data_tables/spells.txt:19 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:34 game/rules/LootFilter.cpp:59
 #: game/rules/maw/MawClassSpells.cpp:43 game/ui/GameplayBuffHud.cpp:21 game/ui/GameplayBuffHud.h:154
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12035 game/ui/GameplayPartyOverlayRenderer.cpp:12567 game/ui/GameplayPartyOverlayRenderer.cpp:2601
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12030 game/ui/GameplayPartyOverlayRenderer.cpp:12562 game/ui/GameplayPartyOverlayRenderer.cpp:2601
 msgid "Shield"
 msgstr "盾牌"
 
@@ -102351,7 +102512,7 @@ msgid "Can't teleport now"
 msgstr "现在无法传送"
 
 # imported from packs (base v1.21)
-#: game/rules/MonsterRules.cpp:329
+#: game/rules/MonsterRules.cpp:334
 msgid "Imm"
 msgstr "免疫"
 
@@ -102836,9 +102997,10 @@ msgid "{list} and {last}"
 msgstr "{list}和{last}"
 
 # reviewed by the zh-cn translators (2.0 review)
+# imported from engine_zz-supreme.po
 #: game/rules/maw/MawClassRules.cpp:350
 msgid "Supreme {class}"
-msgstr "至尊{class}"
+msgstr "至高{class}"
 
 # imported from zh-cn-todo.po
 #: game/rules/maw/MawClassRules.cpp:351
@@ -102998,13 +103160,13 @@ msgstr "死亡之握"
 msgid "Death Breath"
 msgstr "死亡吐息"
 
-# imported from terms.engine.po
+# imported from engine_zz-torchlight.po
 #: assets_dev/engine/data_tables/english/Global.txt:455 assets_dev/engine/data_tables/english/spells.txt:3 assets_dev/engine/data_tables/items.txt:1105
 #: assets_dev/engine/data_tables/items.txt:1205 assets_dev/engine/data_tables/items.txt:1805 assets_dev/engine/data_tables/items.txt:1905
 #: assets_dev/engine/data_tables/items.txt:303 assets_dev/engine/data_tables/items.txt:403 game/rules/maw/MawClassSpells.cpp:36
 #: game/ui/GameplayBuffHud.h:124
 msgid "Torch Light"
-msgstr "火把术"
+msgstr "光明之火"
 
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/english/spells.txt:6 assets_dev/engine/data_tables/items.txt:1108 assets_dev/engine/data_tables/items.txt:1208
@@ -103021,7 +103183,7 @@ msgstr "火焰光环"
 #: assets_dev/engine/data_tables/items.txt:231 assets_dev/engine/data_tables/items.txt:307 assets_dev/engine/data_tables/items.txt:407
 #: assets_dev/engine/data_tables/potion_effects.yml:64 assets_dev/engine/data_tables/spells.txt:6 assets_dev/engine/rulesets/maw/tables/english/potion.txt:30
 #: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:30 game/rules/maw/MawClassSpells.cpp:38 game/ui/GameplayBuffHud.cpp:21
-#: game/ui/GameplayBuffHud.h:156 game/ui/GameplayPartyOverlayRenderer.cpp:12033 game/ui/GameplayPartyOverlayRenderer.cpp:2596
+#: game/ui/GameplayBuffHud.h:156 game/ui/GameplayPartyOverlayRenderer.cpp:12028 game/ui/GameplayPartyOverlayRenderer.cpp:2596
 msgid "Haste"
 msgstr "加速"
 
@@ -103134,57 +103296,57 @@ msgstr "隔空取物"
 msgid "Mass Distortion"
 msgstr "群体扭曲"
 
-#: game/rules/maw/MawCombatRules.cpp:2899
+#: game/rules/maw/MawCombatRules.cpp:2988
 msgid "Cheat Death!"
 msgstr "死里逃生！"
 
 # imported from packs (base v1.21)
-#: game/rules/maw/MawCombatRules.cpp:2931
+#: game/rules/maw/MawCombatRules.cpp:3020
 msgid "Legendary power saves you from lethal damage"
 msgstr "传奇之力救你免于致命伤害"
 
 # imported from packs (base v1.21)
-#: game/rules/maw/MawCombatRules.cpp:2965
+#: game/rules/maw/MawCombatRules.cpp:3054
 msgid "Divine Protection saves you from lethal damage"
 msgstr "神圣守护救你免于致命伤害"
 
 # imported from zh-cn-todo.po
-#: game/rules/maw/MawCombatRules.cpp:3122
+#: game/rules/maw/MawCombatRules.cpp:3211
 msgid "Repaired"
 msgstr "已修复"
 
 # imported from zh-cn-todo.po
-#: game/rules/maw/MawCombatRules.cpp:3291
+#: game/rules/maw/MawCombatRules.cpp:3380
 msgid "{name}'s poison effect expired"
 msgstr "{name}的中毒效果已消退"
 
 # imported from packs (base v1.21)
-#: game/rules/maw/MawCombatRules.cpp:3320
+#: game/rules/maw/MawCombatRules.cpp:3409
 msgid "Disintegrated"
 msgstr "被分解"
 
 # imported from packs (base v1.21)
-#: game/rules/maw/MawCombatRules.cpp:4459
+#: game/rules/maw/MawCombatRules.cpp:4548
 msgid "(CRIT!)"
 msgstr "（暴击！）"
 
 # imported from zh-cn-todo.po
-#: game/rules/maw/MawCombatRules.cpp:4463
+#: game/rules/maw/MawCombatRules.cpp:4552
 msgid "{attacker} hits for a total of {damage} points!"
 msgstr "{attacker}共造成 {damage} 点伤害！"
 
 # imported from zh-cn-todo.po
-#: game/rules/maw/MawCombatRules.cpp:4469
+#: game/rules/maw/MawCombatRules.cpp:4558
 msgid "{attacker} inflicts {damage} points killing {target}!"
 msgstr "{attacker}造成 {damage} 点伤害，杀死了{target}！"
 
 # imported from zh-cn-todo.po
-#: game/rules/maw/MawCombatRules.cpp:4474
+#: game/rules/maw/MawCombatRules.cpp:4563
 msgid "{attacker} hits {target} for {damage} points!"
 msgstr "{attacker}击中{target}，造成 {damage} 点伤害！"
 
 # imported from zh-cn-todo.po
-#: game/rules/maw/MawCombatRules.cpp:4474
+#: game/rules/maw/MawCombatRules.cpp:4563
 msgid "{attacker} shoots {target} for {damage} points!"
 msgstr "{attacker}射中{target}，造成 {damage} 点伤害！"
 
@@ -104236,87 +104398,93 @@ msgid "You need to clear {place} COMPLETELY first."
 msgstr "你们必须先将{place}彻底清空。"
 
 # imported from zh-cn-todo.po
-#: game/rules/maw/MawMonsterRules.cpp:1652
+#: game/rules/maw/MawMonsterRules.cpp:1660
 msgid ""
 "You have cleared this dungeon. Resetting it brings every monster back {levels} levels stronger than at first, with no second completion reward."
 msgstr "你已清空这座地下城。重置后，所有怪物都会复活，并比初次时强 {levels} 级，且不会再次获得完成奖励。"
 
+# imported from engine_zz-v3.7.po
+#: game/rules/maw/MawMonsterRules.cpp:1674
+msgid ""
+"No foe will come back here after what happened. This dungeon cannot be reset."
+msgstr "发生了那件事之后，再没有敌人会回到这里。这座地城无法重置。"
+
 # imported from packs (base v1.21)
-#: game/rules/maw/MawMonsterRules.cpp:2231
+#: game/rules/maw/MawMonsterRules.cpp:2251
 msgid "Fly is allowed without restrictions here"
 msgstr "此处飞行不受限制"
 
 # imported from packs (base v1.21)
-#: game/rules/maw/MawMonsterRules.cpp:2253
+#: game/rules/maw/MawMonsterRules.cpp:2273
 msgid "Monsters are weakened and can no longer resurrect"
 msgstr "怪物已被削弱，无法再复活"
 
 # imported from packs (base v1.21)
-#: game/rules/maw/MawMonsterRules.cpp:2405
+#: game/rules/maw/MawMonsterRules.cpp:2425
 msgid "Madness is not a place for cowards"
 msgstr "疯狂之地不是懦夫该来的地方"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2501
+#: game/rules/maw/MawMonsterRules.cpp:2521
 msgid "There is no unfinished rift of mine for you to repeat."
 msgstr "我这里没有可供你重新挑战的未完成裂隙。"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2509
+#: game/rules/maw/MawMonsterRules.cpp:2529
 msgid ""
 "The rift is not open: use the map I gave you. Should you slay {percent}% of its creatures and find no way to finish, I can close the rift and give you its map again."
 msgstr "裂隙尚未开启：请使用我给你的地图。若你击杀了其中 {percent}% 的生物却找不到完成的办法，我可以关闭裂隙，再把它的地图给你一次。"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2534
+#: game/rules/maw/MawMonsterRules.cpp:2554
 msgid ""
 "You have slain {slain} of the {counted} creatures in the rift in {map}. Slay {needed} of them, {percent}%, and I can close the rift and give you its map again."
 msgstr ""
 "你已击杀{map}裂隙中 {counted} 只生物里的 {slain} 只。击杀其中 {needed} 只，即 {percent}%，我就可以关闭裂隙，再把它的地图给你一次。"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2542
+#: game/rules/maw/MawMonsterRules.cpp:2562
 msgid "I cannot close a rift you stand in. Leave it, then ask me again."
 msgstr "我无法关闭你正身处其中的裂隙。先离开，再来问我。"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2549
+#: game/rules/maw/MawMonsterRules.cpp:2569
 msgid ""
 "You opened the rift in {map} and never set foot in it. I can close it and give you its map again. Type \"yes\" to have it so."
 msgstr "你开启了{map}的裂隙，却从未踏入。我可以关闭它，再把它的地图给你一次。输入 \"yes\" 确认。"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2552
+#: game/rules/maw/MawMonsterRules.cpp:2572
 msgid ""
 "You have slain {slain} of the {counted} creatures in the rift in {map}. I can close this rift unfinished and give you its map again: what you slew and left there is lost. Type \"yes\" to have it so."
 msgstr ""
 "你已击杀{map}裂隙中 {counted} 只生物里的 {slain} 只。我可以关闭这道未完成的裂隙，再把它的地图给你一次：你在那里击杀的和留下的一切都将失去。输入 \"yes\" 确认。"
 
 # imported from packs (base v1.21)
-#: game/rules/maw/MawMonsterRules.cpp:2569 game/rules/maw/MawMonsterRules.cpp:2698
+#: game/rules/maw/MawMonsterRules.cpp:2589 game/rules/maw/MawMonsterRules.cpp:2718
 msgid "Your packs are too full to take the map."
 msgstr "背包太满，拿不了这张地图。"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2576
+#: game/rules/maw/MawMonsterRules.cpp:2596
 msgid ""
 "The rift in {map} is closed. Take this map: it opens {target} anew (Map Level {level})."
 msgstr "{map}的裂隙已关闭。收下这张地图：它会重新开启{target}（地图等级 {level}）。"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2634
+#: game/rules/maw/MawMonsterRules.cpp:2654
 msgid ""
 "The rift leads nowhere but back: use the Dimensional Portal or Town Portal."
 msgstr "裂隙只通向来处：请使用次元传送门或城镇传送。"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2645
+#: game/rules/maw/MawMonsterRules.cpp:2665
 msgid ""
 "No road leads out of a rift: use the Dimensional Portal or Town Portal."
 msgstr "没有道路通向裂隙之外：请使用次元传送门或城镇传送。"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterRules.cpp:2650
+#: game/rules/maw/MawMonsterRules.cpp:2670
 msgid "Lloyd's Beacon finds no hold in a rift."
 msgstr "劳埃德信标在裂隙中无处立足。"
 
@@ -104467,38 +104635,38 @@ msgid "Can't benefit anymore"
 msgstr "无法再受益"
 
 # imported from packs (base v1.21)
-#: game/rules/maw/MawProgress.cpp:192
+#: game/rules/maw/MawProgress.cpp:193
 msgid "done"
 msgstr "已完成"
 
 # imported from packs (base v1.21)
-#: game/rules/maw/MawProgress.cpp:193
+#: game/rules/maw/MawProgress.cpp:194
 msgid "not started"
 msgstr "未开始"
 
 # imported from zh-cn-todo.po
-#: game/rules/maw/MawProgress.cpp:194 game/ui/GameplayJournalAuras.cpp:915 game/ui/GameplayStatisticsScreen.cpp:883
+#: game/rules/maw/MawProgress.cpp:195 game/ui/GameplayJournalAuras.cpp:915 game/ui/GameplayStatisticsScreen.cpp:883
 #: game/ui/GameplayStatisticsScreen.cpp:936
 msgid "level {level}"
 msgstr "等级 {level}"
 
 # imported from zh-cn-todo.po
-#: game/rules/maw/MawProgress.cpp:194
+#: game/rules/maw/MawProgress.cpp:195
 msgid "level {level}, cleared"
 msgstr "等级 {level}，已清空"
 
 # imported from zh-cn-todo.po
-#: game/rules/maw/MawProgress.cpp:194
+#: game/rules/maw/MawProgress.cpp:195
 msgid "level {level}, map given"
 msgstr "等级 {level}，已获地图"
 
 # imported from packs (base v1.21)
-#: game/rules/maw/MawProgress.cpp:199 game/rules/maw/MawSkillRules.cpp:1049 game/ui/GameplayTransportSchedule.cpp:724
+#: game/rules/maw/MawProgress.cpp:200 game/rules/maw/MawSkillRules.cpp:1049 game/ui/GameplayTransportSchedule.cpp:724
 msgid "none"
 msgstr "无"
 
 # imported from zh-cn-todo.po
-#: game/rules/maw/MawProgress.cpp:206
+#: game/rules/maw/MawProgress.cpp:207
 msgid "{map}, power {power}"
 msgstr "{map}，强度 {power}"
 
@@ -105014,7 +105182,7 @@ msgid "+{percent} % of total Accuracy"
 msgstr "准确总值 +{percent}%"
 
 # imported from zh-cn-todo.po
-#: game/tables/MergedBaseTables.cpp:1503 game/tables/NpcDialogTable.cpp:944
+#: game/tables/MergedBaseTables.cpp:1503 game/tables/NpcDialogTable.cpp:948
 msgid "{name} the {profession}"
 msgstr "{profession}{name}"
 
@@ -105255,7 +105423,7 @@ msgid "Alchemy Bench"
 msgstr "炼金台"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayAlchemyBenchRenderer.cpp:220 game/ui/GameplayPartyOverlayRenderer.cpp:10351
+#: game/ui/GameplayAlchemyBenchRenderer.cpp:220 game/ui/GameplayPartyOverlayRenderer.cpp:10346
 msgid "Workbench"
 msgstr "工作台"
 
@@ -106304,7 +106472,7 @@ msgstr "再生（药水）"
 #: assets_dev/engine/data_tables/items.txt:1782 assets_dev/engine/data_tables/items.txt:1850 assets_dev/engine/data_tables/items.txt:1958
 #: assets_dev/engine/data_tables/items.txt:233 assets_dev/engine/data_tables/items.txt:348 assets_dev/engine/data_tables/items.txt:448
 #: assets_dev/engine/data_tables/potion_effects.yml:72 assets_dev/engine/data_tables/spells.txt:51 assets_dev/engine/rulesets/maw/tables/english/potion.txt:32
-#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:32 game/ui/GameplayBuffHud.cpp:17 game/ui/GameplayPartyOverlayRenderer.cpp:12039
+#: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:32 game/ui/GameplayBuffHud.cpp:17 game/ui/GameplayPartyOverlayRenderer.cpp:12034
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2611
 msgid "Bless"
 msgstr "祝福"
@@ -106313,7 +106481,7 @@ msgstr "祝福"
 #: assets_dev/engine/data_tables/english/Global.txt:224 assets_dev/engine/data_tables/english/spells.txt:53 assets_dev/engine/data_tables/items.txt:1151
 #: assets_dev/engine/data_tables/items.txt:1251 assets_dev/engine/data_tables/items.txt:1851 assets_dev/engine/data_tables/items.txt:1959
 #: assets_dev/engine/data_tables/items.txt:1960 assets_dev/engine/data_tables/items.txt:349 assets_dev/engine/data_tables/items.txt:449
-#: assets_dev/engine/data_tables/spells.txt:52 game/ui/GameplayBuffHud.cpp:17 game/ui/GameplayPartyOverlayRenderer.cpp:12041
+#: assets_dev/engine/data_tables/spells.txt:52 game/ui/GameplayBuffHud.cpp:17 game/ui/GameplayPartyOverlayRenderer.cpp:12036
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2616
 msgid "Fate"
 msgstr "命运"
@@ -106331,7 +106499,7 @@ msgstr "保护"
 #: assets_dev/engine/data_tables/english/Global.txt:231 assets_dev/engine/data_tables/english/spells.txt:81 assets_dev/engine/data_tables/items.txt:1177
 #: assets_dev/engine/data_tables/items.txt:1277 assets_dev/engine/data_tables/items.txt:1877 assets_dev/engine/data_tables/items.txt:1991
 #: assets_dev/engine/data_tables/items.txt:375 assets_dev/engine/data_tables/items.txt:475 assets_dev/engine/data_tables/spells.txt:80
-#: game/ui/GameplayBuffHud.cpp:18 game/ui/GameplayPartyOverlayRenderer.cpp:12031 game/ui/GameplayPartyOverlayRenderer.cpp:2591
+#: game/ui/GameplayBuffHud.cpp:18 game/ui/GameplayPartyOverlayRenderer.cpp:12026 game/ui/GameplayPartyOverlayRenderer.cpp:2591
 msgid "Hammerhands"
 msgstr "重锤之手"
 
@@ -106339,7 +106507,7 @@ msgstr "重锤之手"
 #: assets_dev/engine/data_tables/english/Global.txt:232 assets_dev/engine/data_tables/english/spells.txt:105 assets_dev/engine/data_tables/items.txt:1199
 #: assets_dev/engine/data_tables/items.txt:1299 assets_dev/engine/data_tables/items.txt:1899 assets_dev/engine/data_tables/items.txt:2017
 #: assets_dev/engine/data_tables/items.txt:397 assets_dev/engine/data_tables/items.txt:497 assets_dev/engine/data_tables/spells.txt:104
-#: game/ui/GameplayBuffHud.cpp:19 game/ui/GameplayPartyOverlayRenderer.cpp:12029 game/ui/GameplayPartyOverlayRenderer.cpp:2586
+#: game/ui/GameplayBuffHud.cpp:19 game/ui/GameplayPartyOverlayRenderer.cpp:12024 game/ui/GameplayPartyOverlayRenderer.cpp:2586
 msgid "Pain Reflection"
 msgstr "痛苦反射"
 
@@ -106369,14 +106537,14 @@ msgstr "吸血武器"
 #: assets_dev/engine/data_tables/items.txt:232 assets_dev/engine/data_tables/items.txt:353 assets_dev/engine/data_tables/items.txt:453
 #: assets_dev/engine/data_tables/potion_effects.yml:68 assets_dev/engine/data_tables/spells.txt:56 assets_dev/engine/rulesets/maw/tables/english/potion.txt:31
 #: assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:31 game/ui/GameplayBuffHud.cpp:21 game/ui/GameplayBuffHud.h:155
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12043 game/ui/GameplayPartyOverlayRenderer.cpp:2621
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12038 game/ui/GameplayPartyOverlayRenderer.cpp:2621
 msgid "Heroism"
 msgstr "英勇"
 
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/english/Global.txt:445 assets_dev/engine/data_tables/english/potion.txt:36 assets_dev/engine/data_tables/english/potnotes.txt:36
 #: assets_dev/engine/data_tables/items.txt:237 assets_dev/engine/data_tables/potion_effects.yml:87 assets_dev/engine/rulesets/maw/tables/english/potnotes.txt:36
-#: game/ui/GameplayBuffHud.cpp:22 game/ui/GameplayBuffHud.h:136 game/ui/GameplayPartyOverlayRenderer.cpp:12037
+#: game/ui/GameplayBuffHud.cpp:22 game/ui/GameplayBuffHud.h:136 game/ui/GameplayPartyOverlayRenderer.cpp:12032
 #: game/ui/GameplayPartyOverlayRenderer.cpp:2606
 msgid "Stoneskin"
 msgstr "石肤"
@@ -106681,7 +106849,7 @@ msgid "Packs"
 msgstr "背包"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayCraftingBenchRenderer.cpp:180 game/ui/GameplayPartyOverlayRenderer.cpp:10402
+#: game/ui/GameplayCraftingBenchRenderer.cpp:180 game/ui/GameplayPartyOverlayRenderer.cpp:10397
 msgid "Search items"
 msgstr "搜索物品"
 
@@ -107229,7 +107397,7 @@ msgid "Recovery time: N/A"
 msgstr "恢复时间：不适用"
 
 # reviewed by the zh-cn translators (2.0 review)
-#: game/ui/GameplayHudOverlaySupport.cpp:2591 game/ui/GameplayPartyOverlayRenderer.cpp:11521
+#: game/ui/GameplayHudOverlaySupport.cpp:2591 game/ui/GameplayPartyOverlayRenderer.cpp:11516
 msgid "Rotation"
 msgstr "轮转"
 
@@ -107257,12 +107425,12 @@ msgid_plural "{value} Seconds"
 msgstr[0] "{value} 秒"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayHudOverlaySupport.cpp:336 game/ui/GameplayPartyOverlayRenderer.cpp:11714
+#: game/ui/GameplayHudOverlaySupport.cpp:336 game/ui/GameplayPartyOverlayRenderer.cpp:11709
 msgid "Level: {value}"
 msgstr "等级：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayHudOverlaySupport.cpp:337 game/ui/GameplayPartyOverlayRenderer.cpp:8965
+#: game/ui/GameplayHudOverlaySupport.cpp:337 game/ui/GameplayPartyOverlayRenderer.cpp:8960
 msgid "Hit Points : {value}"
 msgstr "生命值：{value}"
 
@@ -107272,7 +107440,7 @@ msgid "Armor Class : {value}"
 msgstr "护甲等级：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayHudOverlaySupport.cpp:342 game/ui/GameplayPartyOverlayRenderer.cpp:8967
+#: game/ui/GameplayHudOverlaySupport.cpp:342 game/ui/GameplayPartyOverlayRenderer.cpp:8962
 msgid "Condition: {condition}"
 msgstr "状态：{condition}"
 
@@ -107958,7 +108126,7 @@ msgstr "大陆"
 #: assets_dev/engine/data_tables/english/Global.txt:134 assets_dev/engine/ui/gameplay/character.yml:1222 assets_dev/engine/ui/gameplay/character.yml:1301
 #: assets_dev/engine/ui/gameplay/character.yml:1315 assets_dev/engine/ui/gameplay/character.yml:1341 assets_dev/engine/ui/gameplay/character.yml:1385
 #: assets_dev/engine/ui/gameplay/character.yml:802 assets_dev/engine/ui/gameplay/quick_reference.yml:65 game/ui/GameplayJournalProgress.cpp:805
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12575 game/ui/screens/NewGameScreen.cpp:2276
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12570 game/ui/screens/NewGameScreen.cpp:2276
 msgid "Level"
 msgstr "等级"
 
@@ -108029,38 +108197,38 @@ msgid "Entering it offers a reset: {offer}"
 msgstr "进入时可以重置：{offer}"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayJournalProgress.cpp:953
+#: game/ui/GameplayJournalProgress.cpp:957
 msgid ""
 "Clearing it banks experience on this continent and adds it to the dimension map pool."
 msgstr "清理该地图会为本大陆累积经验，并将其加入异界地图池。"
 
 # imported from terms.engine.po
-#: game/ui/GameplayJournalProgress.cpp:965
+#: game/ui/GameplayJournalProgress.cpp:969
 msgid "Dimension quest"
 msgstr "异界任务"
 
 # imported from terms.engine.po
-#: game/ui/GameplayJournalProgress.cpp:966
+#: game/ui/GameplayJournalProgress.cpp:970
 msgid "Dimension runs"
 msgstr "异界挑战"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayJournalProgress.cpp:966
+#: game/ui/GameplayJournalProgress.cpp:970
 msgid "{count} cleared"
 msgstr "已清理 {count}"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayJournalProgress.cpp:967
+#: game/ui/GameplayJournalProgress.cpp:971
 msgid "Current run"
 msgstr "当前挑战"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayJournalProgress.cpp:968
+#: game/ui/GameplayJournalProgress.cpp:972
 msgid "Bounties"
 msgstr "悬赏"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayJournalProgress.cpp:968
+#: game/ui/GameplayJournalProgress.cpp:972
 msgid "{count} claimed, {gold} gold"
 msgstr "已领取 {count}，{gold} 金币"
 
@@ -108352,32 +108520,32 @@ msgid "Esc leave"
 msgstr "Esc 离开"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayPartyOverlayRenderer.cpp:10364
+#: game/ui/GameplayPartyOverlayRenderer.cpp:10359
 msgid "Drop"
 msgstr "放下"
 
 # imported from terms.engine.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:10403
+#: game/ui/GameplayPartyOverlayRenderer.cpp:10398
 msgid "Search items (ring might luck|speed)"
 msgstr "搜索物品（如 戒指 力量 运气|速度）"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:10928
+#: game/ui/GameplayPartyOverlayRenderer.cpp:10923
 msgid "Death Count: {count}"
 msgstr "死亡次数：{count}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:10932
+#: game/ui/GameplayPartyOverlayRenderer.cpp:10927
 msgid "the {class}"
 msgstr "{class}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:10937
+#: game/ui/GameplayPartyOverlayRenderer.cpp:10932
 msgid "Skill Points: {points}"
 msgstr "技能点：{points}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:10955
+#: game/ui/GameplayPartyOverlayRenderer.cpp:10950
 msgid ""
 "HP {health}/{maximumHealth}\n"
 "SP {spellPoints}/{maximumSpellPoints}"
@@ -108386,77 +108554,77 @@ msgstr ""
 "魔法值 {spellPoints}/{maximumSpellPoints}"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11369
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11364
 msgid "Select item target  LMB cast  Esc cancel"
 msgstr "选择目标  左键施放  Esc 取消"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11658
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11653
 msgid "Name: {name}"
 msgstr "姓名：{name}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11664
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11659
 msgid "Class: {class}"
 msgstr "职业：{class}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11671
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11666
 msgid "HP: {value}"
 msgstr "生命值：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11677
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11672
 msgid "AC: {value}"
 msgstr "防御：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11683
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11678
 msgid "Attack: {value}"
 msgstr "攻击：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11689
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11684
 msgid "Shoot: {value}"
 msgstr "射击：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11695
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11690
 msgid "Skills: {value}"
 msgstr "技能：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11701
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11696
 msgid "Cond: {value}"
 msgstr "状态：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11707
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11702
 msgid "QSpell: {value}"
 msgstr "快捷法术：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11720
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11715
 msgid "SP: {value}"
 msgstr "魔法值：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11726 game/ui/GameplayPartyOverlayRenderer.cpp:11732
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11721 game/ui/GameplayPartyOverlayRenderer.cpp:11727
 msgid "Dmg: {value}"
 msgstr "伤害：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11738
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11733
 msgid "Points: {value}"
 msgstr "点数：{value}"
 
 # imported from 28-v3.6-supplement_text_engine_zz-v3.6.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11787
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11782
 msgid "Hit points: {hp} / {max}"
 msgstr "生命值：{hp} / {max}"
 
 # imported from 28-v3.6-supplement_text_engine_zz-v3.6.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:11789
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11784
 msgid ""
 "{text}\n"
 "Hit points: {hp} / {max}"
@@ -108465,41 +108633,41 @@ msgstr ""
 "生命值：{hp} / {max}"
 
 # imported from zh-cn-todo-2.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12003
+#: game/ui/GameplayPartyOverlayRenderer.cpp:11998
 msgid "{effect} {duration}"
 msgstr "{effect} {duration}"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12013
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12008
 msgid "Stunned"
 msgstr "眩晕"
 
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/english/spells.txt:40 assets_dev/engine/data_tables/items.txt:1139 assets_dev/engine/data_tables/items.txt:1239
 #: assets_dev/engine/data_tables/items.txt:1839 assets_dev/engine/data_tables/items.txt:1945 assets_dev/engine/data_tables/items.txt:337
-#: assets_dev/engine/data_tables/items.txt:437 assets_dev/engine/data_tables/spells.txt:39 game/ui/GameplayPartyOverlayRenderer.cpp:12017
+#: assets_dev/engine/data_tables/items.txt:437 assets_dev/engine/data_tables/spells.txt:39 game/ui/GameplayPartyOverlayRenderer.cpp:12012
 msgid "Slow"
 msgstr "减速"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:595 game/ui/GameplayPartyOverlayRenderer.cpp:12021
+#: assets_dev/engine/data_tables/english/Global.txt:595 game/ui/GameplayPartyOverlayRenderer.cpp:12016
 msgid "Shrunk"
 msgstr "缩小"
 
 # imported from terms.engine.po
 #: assets_dev/engine/data_tables/english/spells.txt:106 assets_dev/engine/data_tables/items.txt:1200 assets_dev/engine/data_tables/items.txt:1300
 #: assets_dev/engine/data_tables/items.txt:1900 assets_dev/engine/data_tables/items.txt:2018 assets_dev/engine/data_tables/items.txt:398
-#: assets_dev/engine/data_tables/items.txt:498 assets_dev/engine/data_tables/spells.txt:105 game/ui/GameplayPartyOverlayRenderer.cpp:12023
+#: assets_dev/engine/data_tables/items.txt:498 assets_dev/engine/data_tables/spells.txt:105 game/ui/GameplayPartyOverlayRenderer.cpp:12018
 msgid "Dark Grasp"
 msgstr "暗影之握"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12048
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12043
 msgid "Casting {spell}"
 msgstr "正在施放{spell}"
 
 # imported from terms.engine.po
-#: assets_dev/engine/data_tables/english/Global.txt:594 game/ui/GameplayPartyOverlayRenderer.cpp:12055
+#: assets_dev/engine/data_tables/english/Global.txt:594 game/ui/GameplayPartyOverlayRenderer.cpp:12050
 msgid "Charmed"
 msgstr "被魅惑"
 
@@ -108507,32 +108675,32 @@ msgstr "被魅惑"
 #: assets_dev/engine/data_tables/english/Global.txt:611 assets_dev/engine/data_tables/english/spells.txt:69 assets_dev/engine/data_tables/items.txt:1166
 #: assets_dev/engine/data_tables/items.txt:1266 assets_dev/engine/data_tables/items.txt:1866 assets_dev/engine/data_tables/items.txt:1978
 #: assets_dev/engine/data_tables/items.txt:364 assets_dev/engine/data_tables/items.txt:464 assets_dev/engine/data_tables/spells.txt:68
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12058
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12053
 msgid "Berserk"
 msgstr "狂暴"
 
 # imported from packs (base v1.21)
-#: assets_dev/engine/data_tables/english/Global.txt:610 game/ui/GameplayPartyOverlayRenderer.cpp:12061
+#: assets_dev/engine/data_tables/english/Global.txt:610 game/ui/GameplayPartyOverlayRenderer.cpp:12056
 msgid "Enslaved"
 msgstr "被奴役"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12064
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12059
 msgid "Controlled"
 msgstr "被控制"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12067
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12062
 msgid "Reanimated"
 msgstr "复生"
 
 # imported from 28-v3.6-supplement_text_engine_zz-v3.6.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12114
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12109
 msgid "{source} ({count})"
 msgstr "{source}（{count}）"
 
 # imported from 28-v3.6-supplement_text_engine_zz-v3.6.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12119
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12114
 msgid "Warded by {sources}"
 msgstr "受{sources}庇护"
 
@@ -108562,7 +108730,7 @@ msgstr "{spell} {mastery}{level}"
 #: assets_dev/engine/data_tables/english/Global.txt:613 assets_dev/engine/data_tables/english/spells.txt:94 assets_dev/engine/data_tables/items.txt:1189
 #: assets_dev/engine/data_tables/items.txt:1289 assets_dev/engine/data_tables/items.txt:1889 assets_dev/engine/data_tables/items.txt:2005
 #: assets_dev/engine/data_tables/items.txt:387 assets_dev/engine/data_tables/items.txt:487 assets_dev/engine/data_tables/spells.txt:93
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12025 game/ui/GameplayPartyOverlayRenderer.cpp:2576
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12020 game/ui/GameplayPartyOverlayRenderer.cpp:2576
 msgid "Day of Protection"
 msgstr "守护之日"
 
@@ -108570,7 +108738,7 @@ msgstr "守护之日"
 #: assets_dev/engine/data_tables/english/Global.txt:612 assets_dev/engine/data_tables/english/spells.txt:95 assets_dev/engine/data_tables/items.txt:1190
 #: assets_dev/engine/data_tables/items.txt:1290 assets_dev/engine/data_tables/items.txt:1890 assets_dev/engine/data_tables/items.txt:2006
 #: assets_dev/engine/data_tables/items.txt:388 assets_dev/engine/data_tables/items.txt:488 assets_dev/engine/data_tables/spells.txt:94
-#: game/ui/GameplayPartyOverlayRenderer.cpp:12027 game/ui/GameplayPartyOverlayRenderer.cpp:2581
+#: game/ui/GameplayPartyOverlayRenderer.cpp:12022 game/ui/GameplayPartyOverlayRenderer.cpp:2581
 msgid "Hour of Power"
 msgstr "力量时刻"
 
@@ -108743,57 +108911,57 @@ msgid "Select {spell}"
 msgstr "选择{spell}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6483
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6478
 msgid "Set: {set} ({equipped}/{required}, active)"
 msgstr "套装：{set}（{equipped}/{required}，已激活）"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6484
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6479
 msgid "Set: {set} ({equipped}/{required}, inactive)"
 msgstr "套装：{set}（{equipped}/{required}，未激活）"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6497
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6492
 msgid "Special: {enchantment}"
 msgstr "特殊：{enchantment}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6509
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6504
 msgid "Mod: {mod}"
 msgstr "改造：{mod}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6542
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6537
 msgid "{effect} (-{base} % - {perLevel} % per level)"
 msgstr "{effect}（-{base}% - 每级 {perLevel}%）"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6544
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6539
 msgid "{effect} ({base} % + {perLevel} % per level)"
 msgstr "{effect}（{base}% + 每级 {perLevel}%）"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6552
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6547
 msgid "Fully evolved"
 msgstr "已完全进化"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6553
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6548
 msgid "Kills: {kills} / {needed} to {stage}"
 msgstr "击杀：{kills} / {needed}，进化至{stage}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6574
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6569
 msgid "Stage II: {effect}"
 msgstr "第二阶段：{effect}"
 
 # machine translation (Claude), review
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6582
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6577
 msgid "Your Implants: {level} (counts up to {cap})"
 msgstr "你的植入体：{level}（最多计至 {cap}）"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayPartyOverlayRenderer.cpp:6602
+#: game/ui/GameplayPartyOverlayRenderer.cpp:6597
 msgid "Broken item"
 msgstr "已损坏"
 
@@ -108803,27 +108971,27 @@ msgid "x: {x}  y: {y}"
 msgstr "x：{x}  y：{y}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:7096
+#: game/ui/GameplayPartyOverlayRenderer.cpp:7091
 msgid "Type: {type}"
 msgstr "类型：{type}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:7264
+#: game/ui/GameplayPartyOverlayRenderer.cpp:7259
 msgid "Value: {value}"
 msgstr "价值：{value}"
 
 # imported from terms.engine.po
-#: assets_dev/engine/data_tables/english/Global.txt:654 game/ui/GameplayPartyOverlayRenderer.cpp:7280
+#: assets_dev/engine/data_tables/english/Global.txt:654 game/ui/GameplayPartyOverlayRenderer.cpp:7275
 msgid "Hardened"
 msgstr "强化"
 
 # imported from terms.engine.po
-#: assets_dev/engine/data_tables/english/Global.txt:190 game/ui/GameplayPartyOverlayRenderer.cpp:7280
+#: assets_dev/engine/data_tables/english/Global.txt:190 game/ui/GameplayPartyOverlayRenderer.cpp:7275
 msgid "Stolen"
 msgstr "赃物"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:7407
+#: game/ui/GameplayPartyOverlayRenderer.cpp:7402
 msgid "Skill bonus: +{bonus}"
 msgstr "技能加成：+{bonus}"
 
@@ -108833,27 +109001,27 @@ msgid "Right-click the map to add your own note"
 msgstr "右键点击地图可添加自己的备注"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:7704
+#: game/ui/GameplayPartyOverlayRenderer.cpp:7699
 msgid "Skill bonus:"
 msgstr "技能加成："
 
 # imported from terms.engine.po
-#: assets_dev/engine/data_tables/english/Global.txt:525 game/ui/GameplayPartyOverlayRenderer.cpp:8101
+#: assets_dev/engine/data_tables/english/Global.txt:525 game/ui/GameplayPartyOverlayRenderer.cpp:8096
 msgid "SP Cost"
 msgstr "法术消耗"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:8966
+#: game/ui/GameplayPartyOverlayRenderer.cpp:8961
 msgid "Spell Points : {value}"
 msgstr "魔法值：{value}"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:8968
+#: game/ui/GameplayPartyOverlayRenderer.cpp:8963
 msgid "Quick Spell: {spell}"
 msgstr "快捷法术：{spell}"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayPartyOverlayRenderer.cpp:8979
+#: game/ui/GameplayPartyOverlayRenderer.cpp:8974
 msgid "Active Spells:"
 msgstr "生效中的法术："
 
@@ -108899,12 +109067,12 @@ msgid "Notes"
 msgstr "笔记"
 
 # imported from zh-cn-todo.po
-#: game/ui/GameplayPartyOverlayRenderer.cpp:9464
+#: game/ui/GameplayPartyOverlayRenderer.cpp:9459
 msgid "INF"
 msgstr "无限"
 
 # imported from packs (base v1.21)
-#: game/ui/GameplayPartyOverlayRenderer.cpp:9543
+#: game/ui/GameplayPartyOverlayRenderer.cpp:9538
 msgid "Awards earned: {count}"
 msgstr "获得荣誉：{count}"
 
@@ -112341,6 +112509,11 @@ msgstr "通关证书"
 #: game/ui/screens/WinGameScreen.cpp:187
 msgid "Completed on {date}"
 msgstr "通关于{date}"
+
+# imported from queen.po
+msgctxt "house"
+msgid "Queen Catherine"
+msgstr "凯瑟琳女王号"
 
 # imported from packs (base v1.21)
 #~ msgid ""

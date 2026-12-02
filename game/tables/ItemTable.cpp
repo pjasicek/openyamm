@@ -1484,6 +1484,27 @@ bool ItemTable::workshopModFits(const WorkshopModDefinition &mod, const ItemDefi
             });
 }
 
+std::string itemSetDisplayName(const std::string &setId)
+{
+    const size_t slash = setId.find_last_of('/');
+    std::string name = slash == std::string::npos ? setId : setId.substr(slash + 1);
+    bool wordStart = true;
+    for (char &character : name)
+    {
+        if (character == '_')
+        {
+            character = ' ';
+            wordStart = true;
+        }
+        else if (wordStart)
+        {
+            character = static_cast<char>(std::toupper(static_cast<unsigned char>(character)));
+            wordStart = false;
+        }
+    }
+    return name;
+}
+
 bool ItemTable::loadItemSetRows(
     const std::vector<std::vector<std::string>> &rows,
     std::string &errorMessage)

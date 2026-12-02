@@ -1449,6 +1449,14 @@ msgstr ""
 msgid "Joe's Exterminations"
 msgstr ""
 
+#: assets_dev/worlds/xeen/data_tables/item_sets.txt:2
+msgid "Elder"
+msgstr ""
+
+#: assets_dev/worlds/xeen/data_tables/item_sets.txt:3
+msgid "Seasons"
+msgstr ""
+
 #: assets_dev/worlds/xeen/data_tables/items.txt:10
 msgid "Alacorn of Falista"
 msgstr ""

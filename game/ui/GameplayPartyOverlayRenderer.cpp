@@ -6471,12 +6471,7 @@ void GameplayPartyOverlayRenderer::renderItemInspectOverlay(GameplayScreenRuntim
             const size_t equippedPieces = pParty != nullptr
                 ? pParty->equippedItemSetPieceCount(overlay.sourceMemberIndex, foundSet->setId)
                 : 0;
-            std::string setName = foundSet->setId.substr(foundSet->setId.find_last_of('/') + 1);
-            if (!setName.empty())
-            {
-                setName.front() = static_cast<char>(std::toupper(static_cast<unsigned char>(setName.front())));
-            }
-            setName = Engine::localize(setName);
+            const std::string setName = Engine::localize(itemSetDisplayName(foundSet->setId));
             const std::initializer_list<Engine::TextArgument> setArguments = {
                 {"set", setName}, {"equipped", equippedPieces}, {"required", foundSet->requiredPieceCount}};
             setDescription = equippedPieces >= foundSet->requiredPieceCount

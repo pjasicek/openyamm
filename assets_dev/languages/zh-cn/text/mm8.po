@@ -330,10 +330,10 @@ msgstr "离开巴尔萨煞巢穴"
 msgid "Leave the Barbarian Fortress"
 msgstr "离开蛮族堡垒"
 
-# imported from packs (base v1.21)
+# imported from mm8_zz-names.po
 #: assets_dev/worlds/mm8/events/maps/d26.lua:463 assets_dev/worlds/mm8/events/maps/d26.lua:465
 msgid "Leave the Crypt of Korbu"
-msgstr "离开科尔布地窖"
+msgstr "离开可布地窖"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm8/events/maps/d27.lua:478 assets_dev/worlds/mm8/events/maps/d27.lua:480
@@ -1059,10 +1059,10 @@ msgstr "进入巴尔萨煞巢穴"
 msgid "Enter the Barbarian Fortress"
 msgstr "进入蛮族堡垒"
 
-# imported from packs (base v1.21)
+# imported from mm8_zz-names.po
 #: assets_dev/worlds/mm8/events/maps/out08.lua:313 assets_dev/worlds/mm8/events/maps/out08.lua:315
 msgid "Enter the Crypt of Korbu"
-msgstr "进入科尔布地窖"
+msgstr "进入可布地窖"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm8/events/maps/out08.lua:333 assets_dev/worlds/mm8/events/maps/out08.lua:335

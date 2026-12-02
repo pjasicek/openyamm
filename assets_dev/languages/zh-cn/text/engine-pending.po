@@ -964,10 +964,6 @@ msgid "Broken {d}"
 msgstr "损坏 {d}"
 
 # imported from packs (base v1.21)
-msgid "Buy the ledger: {price} gold"
-msgstr "购买名册：{price} 金币"
-
-# imported from packs (base v1.21)
 msgid "Buy {school} Spells"
 msgstr "购买{school}法术"
 
@@ -4772,9 +4768,9 @@ msgstr "开始"
 msgid "Starting skills"
 msgstr "初始技能"
 
-# imported from packs (base v1.21)
+# imported from engine-pending_zz-names.po
 msgid "Steadwick"
-msgstr "斯特德威克"
+msgstr "斯坦德威克"
 
 # imported from packs (base v1.21)
 msgid "Stealing skill"
@@ -6055,14 +6051,6 @@ msgstr "未激活"
 # imported from packs (base v1.21)
 msgid "insanity, paralysis and fear"
 msgstr "疯狂、麻痹和恐惧"
-
-# imported from packs (base v1.21)
-msgid "inventory full"
-msgstr "背包已满"
-
-# imported from packs (base v1.21)
-msgid "item picked up"
-msgstr "拾取物品"
 
 # imported from packs (base v1.21)
 msgid "items"

@@ -7,7 +7,7 @@ msgstr ""
 "Language: zh-cn\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: assets_dev/worlds/hesper/data_tables/continent_settings.txt:3 assets_dev/worlds/hesper/world.yml:9
+#: assets_dev/worlds/hesper/data_tables/continent_settings.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:25 assets_dev/worlds/hesper/world.yml:9
 msgid "Hesper"
 msgstr "赫斯珀"
 
@@ -451,6 +451,11 @@ msgstr "烧毁孵化荚：摧毁克里根陨地的全部十二个孵化荚，每
 msgid ""
 "Raze Ashgate: kill every defender of the war camp and burn its four brood tents."
 msgstr "踏平灰门营：杀光这座战营的所有守卫，并烧毁它的四顶育雏帐。"
+
+# machine translation (Claude), review
+#: assets_dev/worlds/hesper/data_tables/item_sets.txt:2 assets_dev/worlds/hesper/data_tables/item_sets.txt:3
+msgid "Kreegan Chitin"
+msgstr "克里根甲壳"
 
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/data_tables/items.txt:10
@@ -1678,6 +1683,114 @@ msgstr "提灯暗了下去。“移植体，在赫斯珀读取。”"
 msgid "The Lantern dims. \"The Crown is read on Hesper.\""
 msgstr "提灯暗了下去。“王冠，在赫斯珀读取。”"
 
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:14
+msgid "Cloudside · Darkside"
+msgstr "云侧 · 暗面"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:26
+msgid "A Kreegan hive world"
+msgstr "克里根人的蜂巢世界"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:27
+msgid "A dead hive world"
+msgstr "死寂的蜂巢世界"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:3
+msgid ""
+"Gate network online, what is left of it. One thread still holds. It leads to Hesper."
+msgstr "门网上线了，只剩残存的部分。还有一条线撑着，通向赫斯珀。"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:38
+msgid "Regions purged"
+msgstr "已肃清的区域"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:40
+msgid "Dungeons cleared"
+msgstr "已通关的地下城"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:47
+msgid "Gate Mesa · Kreegfall"
+msgstr "门台 · 克里根陨地"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:47
+msgid "the Gate Mesa, Kreegfall"
+msgstr "克里根陨地的门台"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:48
+msgid "Creep beacon · Kreegfall"
+msgstr "蔓生信标 · 克里根陨地"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:49
+msgid "the Creep beacon, Kreegfall"
+msgstr "克里根陨地的蔓生信标"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:5
+msgid ""
+"The gate web is silent. Finish the campaign of Enroth, Antagarich or Jadame to wake it."
+msgstr "门网一片寂静。通关恩洛斯、安塔格里克或贾丹姆的战役，即可唤醒它。"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:53
+msgid "Gap mouth · Vharakesh"
+msgstr "裂口 · 瓦拉凯什"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:54
+msgid "the Gap mouth, Vharakesh"
+msgstr "瓦拉凯什的裂口"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:58
+msgid "The Crown · Vharakesh"
+msgstr "王冠 · 瓦拉凯什"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:59
+msgid "the Crown, Vharakesh"
+msgstr "瓦拉凯什的王冠"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:6
+msgid "Travel between worlds through the Ancients' gates."
+msgstr "穿过古迹之门，往返于各个世界。"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:64
+msgid "Signal II"
+msgstr "信号二号"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:65
+msgid "Signal II · a frozen moon"
+msgstr "信号二号 · 一颗冰封的卫星"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:69
+msgid "A faint answer on the web"
+msgstr "门网上的微弱回应"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:70
+msgid ""
+"A faint answer from far out on the web, beyond any gate the Ancients built."
+msgstr "来自门网远方的微弱回应，远在古迹所建的任何一道门之外。"
+
+# imported from hesper_zz-web.po
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:9
+msgid "Enroth · Antagarich · Jadame"
+msgstr "恩洛斯 · 安塔格里克 · 贾丹姆"
+
 # imported from 27-hesper-zh_text_hesper.po
 #: assets_dev/worlds/hesper/events/common/hesper_common.lua:1303
 msgid ""
@@ -2350,7 +2463,7 @@ msgid "The Swollen has burst. Most of it is now on you."
 msgstr "肿胀者爆开了。现在它大半在你身上。"
 
 # imported from 27-hesper-zh_text_hesper.po
-#: assets_dev/worlds/hesper/data_tables/npc_topic.txt:3 assets_dev/worlds/hesper/events/common/hesper_data.lua:599
+#: assets_dev/worlds/hesper/data_tables/npc_topic.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:42 assets_dev/worlds/hesper/events/common/hesper_data.lua:599
 msgid "Directives"
 msgstr "指令"
 

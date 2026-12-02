@@ -745,7 +745,7 @@ void greetOnFirstOpen(GameplayScreenRuntime &context)
         return;
     }
     pParty->campaign().setQuestBit(greeting.qbit, true);
-    context.setStatusBarEvent(greeting.message, 5.0f);
+    context.setStatusBarEvent(Engine::localize(greeting.message), 5.0f);
     if (!greeting.sound.empty() && context.audioSystem() != nullptr)
     {
         context.audioSystem()->playSoundByName(greeting.sound, GameAudioSystem::PlaybackGroup::Speech);

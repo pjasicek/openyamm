@@ -18424,8 +18424,9 @@ bool GameApplication::processPendingArcomageGame()
     const Character *pActiveMember = pParty->activeMember();
     const std::string playerName =
         (pActiveMember != nullptr && !pActiveMember->name.empty()) ? pActiveMember->name : Engine::tr("Party");
-    const std::string opponentName =
-        Engine::localize(!pHouseEntry->proprietorName.empty() ? pHouseEntry->proprietorName : pHouseEntry->name);
+    const std::string opponentName = !pHouseEntry->proprietorName.empty()
+        ? Engine::localize(pHouseEntry->proprietorName)
+        : Engine::localize(pHouseEntry->name, "house");
     int winGoldReward = 0;
 
     if (!pParty->campaign().hasArcomageWinAt(pendingArcomageGame->houseId))

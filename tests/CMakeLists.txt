@@ -7,6 +7,7 @@ add_executable(openyamm_unit_tests
     UpdaterTests.cpp
     SettingsFileTests.cpp
     ItemSearchTests.cpp
+    ItemSetNameTests.cpp
     ItemVisualTests.cpp
     LootPoolTests.cpp
     ActorPathRuntimeTests.cpp

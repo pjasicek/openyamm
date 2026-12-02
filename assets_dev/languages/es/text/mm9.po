@@ -2580,6 +2580,10 @@ msgstr ""
 msgid "Arrow"
 msgstr "Flecha"
 
+#: assets_dev/worlds/mm9/data_tables/item_sets.txt:3
+msgid "Broderick"
+msgstr ""
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:10
 msgid "Flamberge"
@@ -4723,7 +4727,7 @@ msgid "This is your real Writ of Fate."
 msgstr "Es vuestro verdadero Escrito del Destino."
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm9/data_tables/items.txt:261
+#: assets_dev/worlds/mm9/data_tables/item_sets.txt:2 assets_dev/worlds/mm9/data_tables/items.txt:261
 msgid "Prize"
 msgstr "Premio"
 
@@ -41291,8 +41295,8 @@ msgid "Krohn"
 msgstr "Krohn"
 
 # machine translation (Claude), review
-#: assets_dev/worlds/mm9/data_tables/monster_data.txt:223 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:337 assets_dev/worlds/mm9/events/maps/hallofthegods.lua:107
-#: assets_dev/worlds/mm9/events/maps/hallofthegods.lua:112
+#: assets_dev/worlds/mm9/data_tables/item_sets.txt:5 assets_dev/worlds/mm9/data_tables/monster_data.txt:223 assets_dev/worlds/mm9/dialogue/rude/NPCNAME.rude:337
+#: assets_dev/worlds/mm9/events/maps/hallofthegods.lua:107 assets_dev/worlds/mm9/events/maps/hallofthegods.lua:112
 msgid "Fre"
 msgstr "Fre"
 

@@ -3437,7 +3437,7 @@ void Party::applyMovementEffects(const OutdoorMovementEffects &effects)
         }
 
         m_waterDamageTicks += 1;
-        m_lastStatus = "water damage";
+        m_lastStatus = Engine::trNoop("water damage");
     }
 
     for (uint32_t i = 0; i < effects.burningDamageTicks; ++i)
@@ -3464,7 +3464,7 @@ void Party::applyMovementEffects(const OutdoorMovementEffects &effects)
         }
 
         m_burningDamageTicks += 1;
-        m_lastStatus = "burning damage";
+        m_lastStatus = Engine::trNoop("burning damage");
     }
 
     if (effects.maxFallDamageDistance > 0.0f)
@@ -3489,26 +3489,26 @@ void Party::applyMovementEffects(const OutdoorMovementEffects &effects)
             applyDamageToMember(memberIndex, taken, "falling");
         }
 
-        m_lastStatus = "fall damage";
+        m_lastStatus = Engine::trNoop("fall damage");
     }
 
     if (effects.playSplashSound)
     {
         m_splashCount += 1;
-        m_lastStatus = "splash";
+        m_lastStatus = Engine::trNoop("splash");
         queueSound(SoundId::Splash);
     }
 
     if (effects.playLandingSound)
     {
         m_landingSoundCount += 1;
-        m_lastStatus = "landing";
+        m_lastStatus = Engine::trNoop("landing");
     }
 
     if (effects.playHardLandingSound)
     {
         m_hardLandingSoundCount += 1;
-        m_lastStatus = "hard landing";
+        m_lastStatus = Engine::trNoop("hard landing");
     }
 }
 
@@ -3534,7 +3534,7 @@ void Party::applyEventRuntimeState(const EventRuntimeState &runtimeState, bool g
             markArtifactItemFoundIfRelevant(item);
         }
 
-        m_lastStatus = "item granted";
+        m_lastStatus = Engine::trNoop("item granted");
     }
 
     for (uint32_t itemId : runtimeState.grantedItemIds)
@@ -3555,27 +3555,27 @@ void Party::applyEventRuntimeState(const EventRuntimeState &runtimeState, bool g
             markArtifactItemFoundIfRelevant(makeInventoryItem(m_pItemTable, itemId));
         }
 
-        m_lastStatus = "item granted";
+        m_lastStatus = Engine::trNoop("item granted");
     }
 
     for (uint32_t itemId : runtimeState.removedItemIds)
     {
         if (removeItem(itemId))
         {
-            m_lastStatus = "item removed";
+            m_lastStatus = Engine::trNoop("item removed");
         }
     }
 
     for (uint32_t awardId : runtimeState.grantedAwardIds)
     {
         addAward(awardId);
-        m_lastStatus = "award granted";
+        m_lastStatus = Engine::trNoop("award granted");
     }
 
     for (uint32_t awardId : runtimeState.removedAwardIds)
     {
         removeAward(awardId);
-        m_lastStatus = "award removed";
+        m_lastStatus = Engine::trNoop("award removed");
     }
 
     bool followersChanged = false;
@@ -4345,7 +4345,7 @@ bool Party::tryGrantItem(uint32_t objectDescriptionId, uint32_t quantity)
             if (!addToPouch(*pouch, item))
             {
                 items.resize(countBefore);
-                m_lastStatus = "inventory full";
+                m_lastStatus = Engine::trNoop("inventory full");
                 return false;
             }
         }
@@ -4358,7 +4358,7 @@ bool Party::tryGrantItem(uint32_t objectDescriptionId, uint32_t quantity)
 
     if (testMembers.empty())
     {
-        m_lastStatus = "inventory full";
+        m_lastStatus = Engine::trNoop("inventory full");
         return false;
     }
 
@@ -4387,7 +4387,7 @@ bool Party::tryGrantItem(uint32_t objectDescriptionId, uint32_t quantity)
 
         if (!added)
         {
-            m_lastStatus = "inventory full";
+            m_lastStatus = Engine::trNoop("inventory full");
             return false;
         }
     }
@@ -4423,7 +4423,7 @@ bool Party::tryGrantInventoryItemToMember(size_t memberIndex, const InventoryIte
 
     if (!added)
     {
-        m_lastStatus = "inventory full";
+        m_lastStatus = Engine::trNoop("inventory full");
         return false;
     }
     markArtifactItemFoundIfRelevant(item);
@@ -4509,7 +4509,7 @@ bool Party::tryGrantLootItem(
     if (item.objectDescriptionId == 0 || item.quantity == 0 || m_members.empty()
         || !addToPouch(ItemPouch::Loot, item))
     {
-        m_lastStatus = "inventory full";
+        m_lastStatus = Engine::trNoop("inventory full");
         return false;
     }
 
@@ -4771,7 +4771,7 @@ bool Party::tryGrantInventoryItemStartingAt(
     {
         if (m_members.empty() || !addToPouch(*pouch, item))
         {
-            m_lastStatus = "inventory full";
+            m_lastStatus = Engine::trNoop("inventory full");
             return false;
         }
 
@@ -4790,7 +4790,7 @@ bool Party::tryGrantInventoryItemStartingAt(
 
     if (testMembers.empty())
     {
-        m_lastStatus = "inventory full";
+        m_lastStatus = Engine::trNoop("inventory full");
         return false;
     }
 
@@ -4818,7 +4818,7 @@ bool Party::tryGrantInventoryItemStartingAt(
         }
     }
 
-    m_lastStatus = "inventory full";
+    m_lastStatus = Engine::trNoop("inventory full");
     return false;
 }
 
@@ -5474,7 +5474,7 @@ bool Party::recruitRosterMember(const RosterEntry &rosterEntry)
     normalizeFormationCells();
     gatherPouchItems();
 
-    m_lastStatus = "party member recruited";
+    m_lastStatus = Engine::trNoop("party member recruited");
     return true;
 }
 
@@ -5502,7 +5502,7 @@ bool Party::recruitCharacter(const Character &character)
     initializePortraitRuntimeState(m_members.back());
     normalizeFormationCells();
     gatherPouchItems();
-    m_lastStatus = "party member recruited";
+    m_lastStatus = Engine::trNoop("party member recruited");
     return true;
 }
 
@@ -5545,7 +5545,7 @@ bool Party::addAdventurersInnMember(const Character &character, uint32_t portrai
         portraitPictureId,
         m_pCharacterDollTable);
     m_adventurersInnMembers.push_back(std::move(member));
-    m_lastStatus = "adventurer moved to inn";
+    m_lastStatus = Engine::trNoop("adventurer moved to inn");
     return true;
 }
 
@@ -5561,7 +5561,7 @@ bool Party::hireAdventurersInnMember(size_t innIndex)
     m_adventurersInnMembers.erase(m_adventurersInnMembers.begin() + innIndex);
     normalizeFormationCells();
     gatherPouchItems();
-    m_lastStatus = "adventurer hired from inn";
+    m_lastStatus = Engine::trNoop("adventurer hired from inn");
     return true;
 }
 
@@ -5651,7 +5651,7 @@ bool Party::dismissMemberToAdventurersInn(size_t memberIndex)
 
     normalizeFormationCells();
     rebuildMagicalBonusesFromBuffs();
-    m_lastStatus = "party member dismissed";
+    m_lastStatus = Engine::trNoop("party member dismissed");
     return true;
 }
 
@@ -5675,7 +5675,7 @@ bool Party::replaceMemberWithRosterEntry(size_t memberIndex, const RosterEntry &
     gatherPouchItems();
 
     rebuildMagicalBonusesFromBuffs();
-    m_lastStatus = "party member replaced from roster";
+    m_lastStatus = Engine::trNoop("party member replaced from roster");
     return true;
 }
 
@@ -6779,7 +6779,7 @@ bool Party::grantItemToMember(size_t memberIndex, uint32_t objectDescriptionId, 
         recordEverOwnedItemIfRelevant(item);
     }
 
-    m_lastStatus = "item granted";
+    m_lastStatus = Engine::trNoop("item granted");
     return true;
 }
 
@@ -6825,7 +6825,7 @@ bool Party::removeItemFromMember(size_t memberIndex, uint32_t objectDescriptionI
         }
     }
 
-    m_lastStatus = "item removed";
+    m_lastStatus = Engine::trNoop("item removed");
     return true;
 }
 
@@ -6850,7 +6850,7 @@ bool Party::takeItemFromMemberInventoryCell(size_t memberIndex, uint8_t gridX, u
         return false;
     }
 
-    m_lastStatus = "item picked up";
+    m_lastStatus = Engine::trNoop("item picked up");
     return true;
 }
 
@@ -6867,12 +6867,12 @@ bool Party::tryAutoPlaceItemInMemberInventory(size_t memberIndex, const Inventor
 
     if (!(pouch ? addToPouch(*pouch, item) : addToAnyBag(*pMember, item, rules().items.bagCount(*this))))
     {
-        m_lastStatus = "inventory full";
+        m_lastStatus = Engine::trNoop("inventory full");
         return false;
     }
 
     recordEverOwnedItemIfRelevant(item);
-    m_lastStatus = "item moved";
+    m_lastStatus = Engine::trNoop("item moved");
     return true;
 }
 
@@ -6940,12 +6940,12 @@ bool Party::sortMemberInventory(size_t memberIndex)
 
     if (!packed)
     {
-        m_lastStatus = "not enough room to sort";
+        m_lastStatus = Engine::trNoop("not enough room to sort");
         return false;
     }
 
     pMember->inventory = std::move(*packed);
-    m_lastStatus = "inventory sorted";
+    m_lastStatus = Engine::trNoop("inventory sorted");
     return true;
 }
 
@@ -6974,7 +6974,7 @@ bool Party::tryPlaceItemInMemberInventoryCell(
 
         if (!addToPouch(*pouch, item))
         {
-            m_lastStatus = "inventory full";
+            m_lastStatus = Engine::trNoop("inventory full");
             return false;
         }
 
@@ -7004,7 +7004,7 @@ bool Party::tryPlaceItemInMemberInventoryCell(
 
         if (!addToPouch(InventoryBags::pouchOfBag(openBag), item))
         {
-            m_lastStatus = "inventory full";
+            m_lastStatus = Engine::trNoop("inventory full");
             return false;
         }
 
@@ -7019,7 +7019,7 @@ bool Party::tryPlaceItemInMemberInventoryCell(
     }
 
     recordEverOwnedItemIfRelevant(item);
-    m_lastStatus = replacedItem.has_value() ? "item swapped" : "item moved";
+    m_lastStatus = replacedItem.has_value() ? Engine::trNoop("item swapped") : Engine::trNoop("item moved");
     return true;
 }
 
@@ -7044,7 +7044,7 @@ bool Party::takeEquippedItemFromMember(size_t memberIndex, EquipmentSlot slot, I
     ::OpenYAMM::Game::equippedItemId(pMember->equipment, slot) = 0;
     equippedItemRuntimeState(pMember->equipmentRuntime, slot) = {};
     rebuildMagicalBonusesFromBuffs();
-    m_lastStatus = "item unequipped";
+    m_lastStatus = Engine::trNoop("item unequipped");
     return true;
 }
 
@@ -7164,7 +7164,7 @@ bool Party::tryEquipItemOnMember(
 
         if (!pMember->addInventoryItem(displacedInventoryItem))
         {
-            m_lastStatus = "inventory full";
+            m_lastStatus = Engine::trNoop("inventory full");
             return false;
         }
     }
@@ -7206,11 +7206,11 @@ bool Party::tryEquipItemOnMember(
     {
         InventoryItem displacedInventoryItem = makeInventoryItem(m_pItemTable, displacedItemId, displacedRuntimeState);
         heldReplacement = displacedInventoryItem;
-        m_lastStatus = "item swapped";
+        m_lastStatus = Engine::trNoop("item swapped");
     }
     else
     {
-        m_lastStatus = "item equipped";
+        m_lastStatus = Engine::trNoop("item equipped");
     }
 
     rebuildMagicalBonusesFromBuffs();
@@ -7528,7 +7528,7 @@ bool Party::tryIdentifyMemberInventoryItem(
 
     if (identified)
     {
-        m_lastStatus = "item identified";
+        m_lastStatus = Engine::trNoop("item identified");
     }
 
     logItemInteractionResult(
@@ -7625,7 +7625,7 @@ bool Party::tryRepairMemberInventoryItem(
     if (repaired)
     {
         rebuildMagicalBonusesFromBuffs();
-        m_lastStatus = "item repaired";
+        m_lastStatus = Engine::trNoop("item repaired");
     }
 
     logItemInteractionResult(
@@ -7690,7 +7690,7 @@ bool Party::identifyMemberInventoryItem(
 
     if (identified)
     {
-        m_lastStatus = "item identified";
+        m_lastStatus = Engine::trNoop("item identified");
     }
 
     logItemInteractionResult(
@@ -7756,7 +7756,7 @@ bool Party::repairMemberInventoryItem(
     if (repaired)
     {
         rebuildMagicalBonusesFromBuffs();
-        m_lastStatus = "item repaired";
+        m_lastStatus = Engine::trNoop("item repaired");
     }
 
     logItemInteractionResult(
@@ -7852,7 +7852,7 @@ bool Party::tryIdentifyEquippedItem(
 
     if (identified)
     {
-        m_lastStatus = "item identified";
+        m_lastStatus = Engine::trNoop("item identified");
     }
 
     logItemInteractionResult(
@@ -7949,7 +7949,7 @@ bool Party::tryRepairEquippedItem(
     if (repaired)
     {
         rebuildMagicalBonusesFromBuffs();
-        m_lastStatus = "item repaired";
+        m_lastStatus = Engine::trNoop("item repaired");
     }
 
     logItemInteractionResult(
@@ -8011,7 +8011,7 @@ bool Party::identifyEquippedItem(size_t memberIndex, EquipmentSlot slot, std::st
 
     if (identified)
     {
-        m_lastStatus = "item identified";
+        m_lastStatus = Engine::trNoop("item identified");
     }
 
     logItemInteractionResult(
@@ -8074,7 +8074,7 @@ bool Party::repairEquippedItem(size_t memberIndex, EquipmentSlot slot, std::stri
     if (repaired)
     {
         rebuildMagicalBonusesFromBuffs();
-        m_lastStatus = "item repaired";
+        m_lastStatus = Engine::trNoop("item repaired");
     }
 
     logItemInteractionResult(
@@ -8109,7 +8109,7 @@ bool Party::setMemberClassName(size_t memberIndex, const std::string &className,
 
     rules().skills.afterClassChanged(*pMember, m_pClassSkillTable);
     GameMechanics::refreshCharacterBaseResources(*pMember, false, m_pClassMultiplierTable);
-    m_lastStatus = "class changed";
+    m_lastStatus = Engine::trNoop("class changed");
     return true;
 }
 
@@ -8257,7 +8257,7 @@ bool Party::applyLichTransformation(size_t memberIndex)
     applyLichState(*pMember);
     rules().skills.afterClassChanged(*pMember, m_pClassSkillTable);
     GameMechanics::refreshCharacterBaseResources(*pMember, false, m_pClassMultiplierTable);
-    m_lastStatus = "lich transformation applied";
+    m_lastStatus = Engine::trNoop("lich transformation applied");
     return true;
 }
 

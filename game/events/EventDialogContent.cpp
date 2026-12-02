@@ -657,7 +657,7 @@ std::string buildHouseParticipantTitle(const HouseEntry &houseEntry)
     }
     else
     {
-        title = Engine::localize(houseEntry.name);
+        title = Engine::localize(houseEntry.name, "house");
     }
 
     if (!houseEntry.proprietorTitle.empty() && houseEntry.proprietorTitle != "Placeholder")
@@ -1396,7 +1396,7 @@ EventDialogContent buildEventDialogContent(
     else if (context.kind == DialogueContextKind::HouseService)
     {
         const HouseEntry *pHouseEntry = pHouseTable != nullptr ? pHouseTable->get(dialog.sourceId) : nullptr;
-        dialog.houseTitle = pHouseEntry != nullptr ? Engine::localize(pHouseEntry->name)
+        dialog.houseTitle = pHouseEntry != nullptr ? Engine::localize(pHouseEntry->name, "house")
                                                    : ("House #" + std::to_string(dialog.sourceId));
         dialog.title = dialog.houseTitle;
         dialog.participantPictureId = pHouseEntry != nullptr ? pHouseEntry->proprietorPictureId : 0;

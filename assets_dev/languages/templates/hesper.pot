@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: assets_dev/worlds/hesper/data_tables/continent_settings.txt:3 assets_dev/worlds/hesper/world.yml:9
+#: assets_dev/worlds/hesper/data_tables/continent_settings.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:25 assets_dev/worlds/hesper/world.yml:9
 msgid "Hesper"
 msgstr ""
 
@@ -364,6 +364,10 @@ msgstr ""
 #: assets_dev/worlds/hesper/data_tables/english/quests.txt:9
 msgid ""
 "Raze Ashgate: kill every defender of the war camp and burn its four brood tents."
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/item_sets.txt:2 assets_dev/worlds/hesper/data_tables/item_sets.txt:3
+msgid "Kreegan Chitin"
 msgstr ""
 
 #: assets_dev/worlds/hesper/data_tables/items.txt:10
@@ -1357,6 +1361,93 @@ msgstr ""
 msgid "The Lantern dims. \"The Crown is read on Hesper.\""
 msgstr ""
 
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:14
+msgid "Cloudside · Darkside"
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:26
+msgid "A Kreegan hive world"
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:27
+msgid "A dead hive world"
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:3
+msgid ""
+"Gate network online, what is left of it. One thread still holds. It leads to Hesper."
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:38
+msgid "Regions purged"
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:40
+msgid "Dungeons cleared"
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:47
+msgid "Gate Mesa · Kreegfall"
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:47
+msgid "the Gate Mesa, Kreegfall"
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:48
+msgid "Creep beacon · Kreegfall"
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:49
+msgid "the Creep beacon, Kreegfall"
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:5
+msgid ""
+"The gate web is silent. Finish the campaign of Enroth, Antagarich or Jadame to wake it."
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:53
+msgid "Gap mouth · Vharakesh"
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:54
+msgid "the Gap mouth, Vharakesh"
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:58
+msgid "The Crown · Vharakesh"
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:59
+msgid "the Crown, Vharakesh"
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:6
+msgid "Travel between worlds through the Ancients' gates."
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:64
+msgid "Signal II"
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:65
+msgid "Signal II · a frozen moon"
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:69
+msgid "A faint answer on the web"
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:70
+msgid ""
+"A faint answer from far out on the web, beyond any gate the Ancients built."
+msgstr ""
+
+#: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:9
+msgid "Enroth · Antagarich · Jadame"
+msgstr ""
+
 #: assets_dev/worlds/hesper/events/common/hesper_common.lua:1303
 msgid ""
 "The lectern wakes. Ancient grafts slide out of the cradles, and the knowledge of fitting them burns into your minds. (Implants learned.)"
@@ -1904,7 +1995,7 @@ msgstr ""
 msgid "The Swollen has burst. Most of it is now on you."
 msgstr ""
 
-#: assets_dev/worlds/hesper/data_tables/npc_topic.txt:3 assets_dev/worlds/hesper/events/common/hesper_data.lua:599
+#: assets_dev/worlds/hesper/data_tables/npc_topic.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:42 assets_dev/worlds/hesper/events/common/hesper_data.lua:599
 msgid "Directives"
 msgstr ""
 

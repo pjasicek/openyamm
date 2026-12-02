@@ -1793,10 +1793,10 @@ msgstr "七项属性永久 +10"
 msgid "+50 Hit points temporary"
 msgstr "生命值临时 +50"
 
-# imported from terms.mm6.po
+# imported from mm6_zz-freehaven.po
 #: assets_dev/worlds/mm6/events/maps/outc1.lua:214 assets_dev/worlds/mm6/events/maps/outc1.lua:215 assets_dev/worlds/mm6/events/maps/outc1.lua:216
 msgid "Rockham/Free Haven"
-msgstr "洛克汉姆／自由港"
+msgstr "洛克汉姆／自由天堂"
 
 # imported from terms.mm6.po
 #: assets_dev/worlds/mm6/events/maps/outc1.lua:380 assets_dev/worlds/mm6/events/maps/outc1.lua:392 assets_dev/worlds/mm6/events/maps/outc2.lua:722
@@ -2003,10 +2003,10 @@ msgstr "银湾：修正卫兵敌意"
 msgid "Ironfist Castle"
 msgstr "铁拳城堡"
 
-# imported from packs (base v1.21)
+# imported from mm6_zz-freehaven.po
 #: assets_dev/worlds/mm6/events/maps/outd2.lua:571 assets_dev/worlds/mm6/events/maps/outd2.lua:572 assets_dev/worlds/mm6/events/maps/outd2.lua:573
 msgid "Freehaven"
-msgstr "自由港"
+msgstr "自由天堂"
 
 # imported from packs (base v1.21)
 #: assets_dev/worlds/mm6/events/maps/outd2.lua:575 assets_dev/worlds/mm6/events/maps/outd2.lua:576 assets_dev/worlds/mm6/events/maps/outd2.lua:577
