@@ -1,18 +1,18 @@
+
 msgid ""
 msgstr ""
-"Project-Id-Version: OpenYAMM\n"
+"Project-Id-Version:  OpenYAMM\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-11-28 04:37+0000\n"
-"PO-Revision-Date: 2026-11-29 13:36-0300\n"
-"Last-Translator: \n"
-"Language-Team: es <LL@li.org>\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
-"X-Generator: Poedit 3.10\n"
 
 #: assets_dev/worlds/xeen/data_tables/continent_settings.txt:3
 msgid "Cloudside"
@@ -420,7 +420,7 @@ msgstr "Catador real de Bosco, el Rey Enano"
 
 #: assets_dev/worlds/xeen/data_tables/english/awards.txt:3
 msgid "Received Vertigo's Outstanding Citizenship Award"
-msgstr "Recibiste el premio a la ciudadanía ejemplar de Vertigo"
+msgstr "Recibiste el premio a la ciudadanía ejemplar de Vértigo"
 
 #: assets_dev/worlds/xeen/data_tables/english/awards.txt:30
 msgid "Liberated Lakeside"
@@ -684,7 +684,7 @@ msgstr "Diez discos: el segundo piso del Castillo Kalindra ha regresado. Alguien
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:3
 msgid "Mayor Gunther wants Vertigo rid of its slimes and doom bugs."
-msgstr "El alcalde Gunther quiere librar a Vertigo de sus babosas e insectos letales."
+msgstr "El alcalde Gunther quiere librar a Vértigo de sus babosas e insectos letales."
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:30
 msgid "Megan's father Dimitri, captain of the Queen's guard, has lost all hope. The Songbird of Serenity, caged in the Dungeon of Lost Souls on the lake isle, could lift it."
@@ -824,7 +824,7 @@ msgstr "El Faraón Dragón quiere que actives el Reflector de Tierra, situado en
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:61
 msgid "The Dragon Pharaoh wants the Water Reflector at the south-east corner of Vertigo Meadows turned on."
-msgstr "El Faraón Dragón quiere que actives el Reflector de Agua, situado en la esquina sureste de los Prados Vertigo."
+msgstr "El Faraón Dragón quiere que actives el Reflector de Agua, situado en la esquina sureste de los Prados Vértigo."
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:62
 msgid "The Dragon Pharaoh wants the Fire Sleeper woken on the Plane of Fire, below the Skyroads' north-west corner."
@@ -944,7 +944,7 @@ msgstr "Ligono, el Espíritu, está atrapado entre las olas. Su cráneo yace cer
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:89
 msgid "Orothin the Hermit lost his bone whistle in the mud at the edge of Pitchfork Creek's shallows, upstream of Vertigo's bridge, west of the town."
-msgstr "Orothin, el ermitaño, perdió su silbato de hueso en el barro, junto a las aguas poco profundas del arroyo Pitchfork, río arriba del puente de Vertigo, al oeste de la ciudad."
+msgstr "Orothin, el ermitaño, perdió su silbato de hueso en el barro, junto a las aguas poco profundas del arroyo Pitchfork, río arriba del puente de Vértigo, al oeste de la ciudad."
 
 #: assets_dev/worlds/xeen/data_tables/english/quests.txt:9
 msgid "Artemus says Crodo, the King's old friend, vanished with Baron Darzog. Darzog's island tower has been sealed since."
@@ -5950,7 +5950,7 @@ msgstr "El vino tinto vuelve a ser vino de verdad. Lo he comprobado."
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:12
 msgid "The Fire Guild of Vertigo. Open to all, and mind the curtains."
-msgstr "El Gremio del Fuego de Vertigo. Abierto a todos; cuidado con las cortinas."
+msgstr "El Gremio del Fuego de Vértigo. Abierto a todos; cuidado con las cortinas."
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:12
 msgid "Warm to see you."
@@ -6128,7 +6128,7 @@ msgstr "¿Aún seguís aquí?"
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:14
 msgid "The Water Guild of Vertigo. The creek is ours too, sadly."
-msgstr "El Gremio del Agua de Vertigo. El arroyo también nos pertenece, por desgracia."
+msgstr "El Gremio del Agua de Vértigo. El arroyo también nos pertenece, por desgracia."
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:14
 msgid "Welcome back."
@@ -6180,7 +6180,7 @@ msgstr "Lanza en alto, barbilla abajo. Las justas os entrenan hasta los cuarenta
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:146
 msgid "Vertigo, Rivercity or Asp. The coaches go when the horses agree."
-msgstr "Vertigo, Rivercity o Asp. Las diligencias salen cuando los caballos están de acuerdo."
+msgstr "Vértigo, Rivercity o Asp. Las diligencias salen cuando los caballos están de acuerdo."
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:147
 msgid "Sit. Eat. The pig is not the one from the sign."
@@ -8687,7 +8687,7 @@ msgstr "Mis ciudadanos favoritos, siempre me alegra verlos."
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:5
 msgid "Welcome to Vertigo. Sadly, most of the population has left because the town is infested with pests."
-msgstr "Bienvenidos a Vertigo. Por desgracia, la mayoría de los habitantes se ha marchado porque la ciudad está infestada de alimañas."
+msgstr "Bienvenidos a Vértigo. Por desgracia, la mayoría de los habitantes se ha marchado porque la ciudad está infestada de alimañas."
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:50
 msgid "The end is near."
@@ -8818,7 +8818,7 @@ msgstr "El Gremio del Espíritu. Sed bienvenidos."
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:66
 msgid "Royal Steeds. Coaches east to Vertigo."
-msgstr "Corceles Reales. Carruajes hacia el este, a Vertigo."
+msgstr "Corceles Reales. Carruajes hacia el este, a Vértigo."
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:66
 msgid "Saddled and ready."
@@ -8942,7 +8942,7 @@ msgstr "Los depósitos, a la izquierda; las quejas, en ninguna parte."
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:8
 msgid "The Bank of Vertigo. Your gold is safer here than in Joe's hands."
-msgstr "El Banco de Vertigo. Vuestro oro estará más seguro aquí que en manos de Joe."
+msgstr "El Banco de Vértigo. Vuestro oro estará más seguro aquí que en manos de Joe."
 
 #: assets_dev/worlds/xeen/data_tables/npc_greet.txt:80
 msgid "Boots off at the door."
@@ -9295,7 +9295,7 @@ msgstr "Ogden"
 
 #: assets_dev/worlds/xeen/data_tables/roster.txt:4
 msgid "A knight of Newcastle's guard who woke in Vertigo with the rest of you. He still salutes the mayor."
-msgstr "Un caballero de la guardia de Newcastle que despertó en Vertigo junto con ustedes. Todavía saluda al alcalde."
+msgstr "Un caballero de la guardia de Newcastle que despertó en Vértigo junto con ustedes. Todavía saluda al alcalde."
 
 #: assets_dev/worlds/xeen/data_tables/roster.txt:4
 msgid "Arturius"
@@ -10705,7 +10705,7 @@ msgstr "Huesos, plumas y baratijas robadas arden juntos. Las arpías tendrán qu
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1355
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:11542
 msgid "The nest burns, and the smoke drifts down through a gap in the cloud toward Vertigo."
-msgstr "El nido arde, y el humo desciende por una abertura entre las nubes en dirección a Vertigo."
+msgstr "El nido arde, y el humo desciende por una abertura entre las nubes en dirección a Vértigo."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1541
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:11548
@@ -11376,7 +11376,7 @@ msgstr "Lleven el Copo de Nieve al Druida de la Primavera, junto al arroyo Pitch
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:504
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:1702
 msgid "The last leaf. Then winter may begin. Here is the last Snowflake of Winter; carry it to the Spring Druid, by Pitchfork Creek in Vertigo's meadows."
-msgstr "La última hoja. Ahora puede comenzar el invierno. Aquí tienen el último Copo de Nieve del Invierno; llévenlo al Druida de la Primavera, junto al arroyo Pitchfork, en las praderas de Vertigo."
+msgstr "La última hoja. Ahora puede comenzar el invierno. Aquí tienen el último Copo de Nieve del Invierno; llévenlo al Druida de la Primavera, junto al arroyo Pitchfork, en las praderas de Vértigo."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:505
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:1708
@@ -11863,7 +11863,7 @@ msgstr "¿No habéis tenido suerte encontrando el silbato? Si dais con él, aseg
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:673
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:2348
 msgid "A couple of years ago I built a statue on each of the two islands near here. The statues are supposed to teach spellcasters the cure poison and cure disease spells, but I lost the bone whistle needed to activate them. I think I dropped it at the edge of the shallows of Pitchfork Creek, upstream of Vertigo's bridge, just west of the town. If you can find my whistle I will activate the statues."
-msgstr "Hace un par de años erigí una estatua en cada una de las dos islas cercanas. Se supone que las estatuas enseñan a los hechiceros los conjuros de curar veneno y curar enfermedad, pero perdí el silbato de hueso necesario para activarlas. Creo que lo dejé junto a las aguas poco profundas del arroyo Pitchfork, río arriba del puente de Vertigo, justo al oeste de la ciudad. Si encontráis mi silbato, activaré las estatuas."
+msgstr "Hace un par de años erigí una estatua en cada una de las dos islas cercanas. Se supone que las estatuas enseñan a los hechiceros los conjuros de curar veneno y curar enfermedad, pero perdí el silbato de hueso necesario para activarlas. Creo que lo dejé junto a las aguas poco profundas del arroyo Pitchfork, río arriba del puente de Vértigo, justo al oeste de la ciudad. Si encontráis mi silbato, activaré las estatuas."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:120
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:2355
@@ -13672,7 +13672,7 @@ msgstr "Diligencias"
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1499
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:4210
 msgid "East to Vertigo on the river road. North to the King when the savannah road's clear."
-msgstr "Hacia el este, a Vertigo por el camino del río. Hacia el norte, al encuentro del rey, cuando el camino de la sabana esté despejado."
+msgstr "Hacia el este, a Vértigo por el camino del río. Hacia el norte, al encuentro del rey, cuando el camino de la sabana esté despejado."
 
 #: assets_dev/worlds/xeen/data_tables/npc.txt:70
 #: assets_dev/worlds/xeen/data_tables/npc_topic.txt:266
@@ -14983,7 +14983,7 @@ msgstr "Los bárbaros acampan en la sabana. Quema sus tiendas y se marcharán. N
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1721
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:4806
 msgid "Joe. No relation to the exterminator in Vertigo. People ask. People always ask."
-msgstr "Joe. No tiene parentesco con el exterminador de Vertigo. La gente pregunta. Siempre pregunta."
+msgstr "Joe. No tiene parentesco con el exterminador de Vértigo. La gente pregunta. Siempre pregunta."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1722
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:4811
@@ -15355,7 +15355,7 @@ msgstr "Fuente de Resistencia a la Energía. Un escalofrío te recorre la column
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1359
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:4982
 msgid "Fountain of Might. Fantastic might surges through your body as the water passes your lips. (+20 Might until you rest)"
-msgstr "Fuente de Poder. Una fuerza extraordinaria recorre tu cuerpo cuando el agua pasa por tus labios. (+20 de Poder hasta que descanses)"
+msgstr "Fuente de Fuerza. Una fuerza extraordinaria recorre tu cuerpo cuando el agua pasa por tus labios. (+20 de Fuerza hasta que descanses)"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1365
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:4988
@@ -15668,7 +15668,7 @@ msgstr "Disfruta de las instalaciones."
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1430
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:5416
 msgid "Protein Brew. It is thick enough to chew. +2 Might (permanent)."
-msgstr "Bebida proteica. Es tan espesa que casi se puede masticar. +2 de Poder (permanente)."
+msgstr "Bebida proteica. Es tan espesa que casi se puede masticar. +2 de Fuerza (permanente)."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1433
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:5422
@@ -16620,7 +16620,7 @@ msgstr "Bebida energética de XEEN. Ya tomaste la tuya y todavía te tiemblan la
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:309
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:6673
 msgid "XEEN Power Juice. It tastes of copper and lightning, and your arms feel like someone else's, someone stronger. (+2 Might, permanent)"
-msgstr "Bebida energética de XEEN. Sabe a cobre y relámpagos, y tus brazos parecen los de otra persona, alguien más fuerte. (+2 de Poder, permanente)"
+msgstr "Bebida energética de XEEN. Sabe a cobre y relámpagos, y tus brazos parecen los de otra persona, alguien más fuerte. (+2 de Fuerza, permanente)"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:299
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:6685
@@ -16758,7 +16758,7 @@ msgstr "Slick: Por solo 1000 monedas de oro tenéis la oportunidad de ganar un m
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:10
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:685
 msgid "Thank you for cleaning up Vertigo and discovering Joe's treachery. Now it makes sense why the extermination of the pests was taking so long. I present you with the outstanding citizenship award and this treasure. Congratulations. Oh, one more thing. I have received a message from the dwarves who reside in the Red Dwarf Range. They have urgently requested help and promise great reward to whoever is brave enough to come. Apparently, their mines have been invaded by the Mad Dwarf Clan, preventing them from mining. Help them and report back."
-msgstr "Gracias por limpiar Vertigo y descubrir la traición de Joe. Ahora entiendo por qué la eliminación de las alimañas estaba tardando tanto. Os entrego el premio a la ciudadanía destacada y este tesoro. ¡Enhorabuena! Ah, una cosa más. He recibido un mensaje de los enanos que viven en la Cordillera del Enano Rojo. Han pedido ayuda urgente y prometen una gran recompensa a quien tenga el valor de acudir. Al parecer, las minas han sido invadidas por el Clan de los Enanos Locos, lo que les impide trabajar. Ayudadlos y volved a informarme."
+msgstr "Gracias por limpiar Vértigo y descubrir la traición de Joe. Ahora entiendo por qué la eliminación de las alimañas estaba tardando tanto. Os entrego el premio a la ciudadanía destacada y este tesoro. ¡Enhorabuena! Ah, una cosa más. He recibido un mensaje de los enanos que viven en la Cordillera del Enano Rojo. Han pedido ayuda urgente y prometen una gran recompensa a quien tenga el valor de acudir. Al parecer, las minas han sido invadidas por el Clan de Enanos Tarados, lo que les impide trabajar. Ayudadlos y volved a informarme."
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:323
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:6854
@@ -18673,7 +18673,7 @@ msgstr "Ya os habéis sentado aquí antes. El trono lo recuerda y no se impresio
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:606
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:8998
 msgid "You sit on the King's throne. It fits better than it should. (+2 Might, permanent)"
-msgstr "Os sentáis en el trono del Rey. Os sienta mejor de lo que debiera. (+2 de Poder, permanente)"
+msgstr "Os sentáis en el trono del Rey. Os sienta mejor de lo que debiera. (+2 de Fuerza, permanente)"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:615
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:9013
@@ -19102,7 +19102,7 @@ msgstr "«Las necesidades de muchos están por encima de las necesidades de unos
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1033
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:9517
 msgid "\"The needs of the many outweigh the needs of the few.\" The page fills in its own vowels, and your arms feel ready to carry the many. (+1 Might, permanent, for each of you new to the book)"
-msgstr "«Las necesidades de muchos están por encima de las necesidades de unos pocos». La página completa las vocales por sí sola y vuestros brazos parecen preparados para cargar con el peso de muchos. (+1 de Poder, permanente, para cada uno que lea el libro por primera vez)"
+msgstr "«Las necesidades de muchos están por encima de las necesidades de unos pocos». La página completa las vocales por sí sola y vuestros brazos parecen preparados para cargar con el peso de muchos. (+1 de Fuerza, permanente, para cada uno que lea el libro por primera vez)"
 
 #: assets_dev/worlds/xeen/data_tables/npc_topic_text.txt:1028
 #: assets_dev/worlds/xeen/events/common/xeen_quests.lua:9524
@@ -20861,7 +20861,7 @@ msgstr "Una veta de cristal resplandeciente"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d2.lua:225
 msgid "The crystal is set hard in the rock. (Might 30)"
-msgstr "El cristal está firmemente incrustado en la roca. (Poder 30)"
+msgstr "El cristal está firmemente incrustado en la roca. (Fuerza 30)"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d2.lua:230
 msgid "You chip a handful of glowing crystals out of the seam. (+1,500 gold)"
@@ -21618,7 +21618,7 @@ msgstr "El Manantial de la Ira"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d3.lua:556
 msgid "The water is angry. So, briefly, are you. (+5 Might until you rest)"
-msgstr "El agua está furiosa. Tú también, aunque solo por un momento. (+5 de Poder hasta que descanses)"
+msgstr "El agua está furiosa. Tú también, aunque solo por un momento. (+5 de Fuerza hasta que descanses)"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d3.lua:560
 #: assets_dev/worlds/xeen/events/maps/xeen_d3.lua:714
@@ -21646,7 +21646,7 @@ msgstr "Ya has tenido suficiente. El resto ahora parece mucho menos tentador."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_d3.lua:584
 msgid "A basket of pears on the sill of a whitewashed hut. \"The pear of plenty.\" You feel stronger, and then very tired. (+2 Might (permanent), and Weak)"
-msgstr "Una cesta de peras en el alféizar de una cabaña encalada. «La pera de la abundancia». Te sientes más fuerte y, después, muy cansado. (+2 a Poder permanente y Debilidad)"
+msgstr "Una cesta de peras en el alféizar de una cabaña encalada. «La pera de la abundancia». Te sientes más fuerte y, después, muy cansado. (+2 a Fuerza permanente y Debilidad)"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:64
 #: assets_dev/worlds/xeen/events/maps/xeen_d3.lua:59
@@ -23675,7 +23675,7 @@ msgstr "Líquido rojo"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd01.lua:192
 msgid "You have had your share of the Might liquid."
-msgstr "Ya has bebido tu ración del líquido de poder."
+msgstr "Ya has bebido tu ración del líquido de fuerza."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd01.lua:197
 #: assets_dev/worlds/xeen/events/maps/xeen_dd09.lua:526
@@ -24428,7 +24428,7 @@ msgstr "Brebaje del Caballero. Ya has tomado suficiente."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd03.lua:296
 msgid "Knight's Brew. +2 Might (permanent)."
-msgstr "Brebaje del Caballero. +2 de Poder (permanente)."
+msgstr "Brebaje del Caballero. +2 de Fuerza (permanente)."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd03.lua:300
 #: assets_dev/worlds/xeen/events/maps/xeen_dd03.lua:306
@@ -26076,7 +26076,7 @@ msgstr "Loro de la Profecía"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd12.lua:118
 msgid "Parrot of Prophecy. You set it free, and it sings from the rafters: His nights were filled with evil dreams, his days were spent in wicked schemes. You must destroy that wicked fiend before he controls all of XEEN!"
-msgstr "Loro de la Profecía. Lo liberas y canta desde las vigas: «Sus noches se llenaban de sueños malignos, sus días transcurrían tramando planes perversos. ¡Debes destruir a ese malvado demonio antes de que controle todo XEEN!»"
+msgstr "Loro de la Profecía. Lo liberas y canta desde las vigas: «Sus noches se llenaban de sueños malignos, sus días transcurrían tramando planes perversos. ¡Debéis destruir a ese malvado demonio antes de que controle todo XEEN!»"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd12.lua:122
 #: assets_dev/worlds/xeen/events/maps/xeen_dd12.lua:131
@@ -26384,7 +26384,7 @@ msgstr "¡La palanca se mueve! El agua brota y llena la pileta."
 #: assets_dev/worlds/xeen/events/maps/xeen_dd12.lua:804
 #: assets_dev/worlds/xeen/events/maps/xeen_dd12.lua:813
 msgid "The statue speaks: All of the lost souls in this dungeon have become lost because they did not think positively. If you wish to stay found... Think Positive!"
-msgstr "La estatua habla: «Todas las almas perdidas de esta mazmorra se perdieron por no pensar en positivo. Si quieres seguir estando en el camino correcto... ¡Piensa en positivo!»."
+msgstr "La estatua habla: «Todas las almas perdidas de esta mazmorra se perdieron por no pensar en positivo. Si deseáis seguir estando en el camino correcto... ¡Pensad en positivo!»."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd12.lua:818
 msgid "The statue's plinth reads: Turn all dials up, pull lever & drink the souls of adventurers past!"
@@ -27892,15 +27892,15 @@ msgstr "El símbolo de la congregación, grabado profundamente en la piedra."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd20.lua:349
 msgid "Unprompted, the skull begins to speak: To make a potion of endurance, gather together the poisoned entrails of a toad kept under a cold stone for thirty-one days, a slice of swamp snake, the eye of a newt, the toe of a frog, wool from a bat, tongue of a dog, a lizard's leg, an owlet's wing, and the forked tongue of a snake. Throw them all in a cauldron and let sit under the auspices of a full moon. Begin boiling just before sunrise. Keep warm until sunrise of the next day. If the mixture turns black, the brew is sour and will turn its drinkers to stone. Makes one serving."
-msgstr "Sin que nadie se lo pida, la calavera comienza a hablar: «Para preparar una poción de resistencia, reúne las entrañas envenenadas de un sapo mantenido bajo una piedra fría durante treinta y un días, una rodaja de serpiente de pantano, el ojo de un tritón, el dedo de una rana, lana de murciélago, lengua de perro, una pata de lagarto, un ala de lechuza y la lengua bífida de una serpiente. Echa todo en un caldero y déjalo reposar bajo la luz de la luna llena. Comienza a hervirlo justo antes del amanecer. Mantén la mezcla caliente hasta el amanecer del día siguiente. Si se vuelve negra, la pócima se habrá echado a perder y convertirá en piedra a quien la beba. Rinde una dosis»."
+msgstr "Sin que nadie se lo pida, la calavera comienza a hablar: «Para preparar una poción de resistencia, reunid las entrañas envenenadas de un sapo mantenido bajo una piedra fría durante treinta y un días, una rodaja de serpiente de pantano, el ojo de un tritón, el dedo de una rana, lana de murciélago, lengua de perro, una pata de lagarto, un ala de lechuza y la lengua bífida de una serpiente. Echad todo en un caldero y dejadlo reposar bajo la luz de la luna llena. Comenzad a hervirlo justo antes del amanecer. Mantened la mezcla caliente hasta el amanecer del día siguiente. Si se vuelve negra, la pócima se habrá echado a perder y convertirá en piedra a quien la beba. Rinde una dosis»."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd20.lua:354
 msgid "Unprompted, the skull begins to speak: To make a Potion of Personality, gather together the ground horn of a Unicorn, the tanned hide of an Ogre, and the blood of a monkeydog sacrificed 'neath the blackness of a new moon. Slowly pour a half part of the blood into a twenty gallon cauldron and mix in the horn powder. Heat to a low simmer and let sit for three days. At the stroke of midnight on the third night, drop the Ogre hide into the stew and stir rapidly. If the hide dissolves any sooner or later than three minutes, the brew is sour and will turn its drinkers to stone. Makes one serving."
-msgstr "Sin que nadie se lo pida, la calavera comienza a hablar: «Para preparar una poción de personalidad, reúne cuerno molido de unicornio, la piel curtida de un ogro y sangre de un perro mono sacrificado bajo la oscuridad de la luna nueva. Vierte lentamente media medida de sangre en un caldero de veinte galones y mezcla el polvo del cuerno. Calienta a fuego lento y deja reposar durante tres días. Al dar la medianoche de la tercera noche, arroja la piel de ogro al brebaje y remueve rápidamente. Si la piel se disuelve antes o después de tres minutos, la pócima se habrá echado a perder y convertirá en piedra a quien la beba. Rinde una dosis»."
+msgstr "Sin que nadie se lo pida, la calavera comienza a hablar: «Para preparar una poción de personalidad, reunid cuerno molido de unicornio, la piel curtida de un ogro y sangre de un perro mono sacrificado bajo la oscuridad de la luna nueva. Verted lentamente media medida de sangre en un caldero de veinte galones y mezclad el polvo del cuerno. Calentad a fuego lento y dejad reposar durante tres días. Al dar la medianoche de la tercera noche, arrojad la piel de ogro al brebaje y removed rápidamente. Si la piel se disuelve antes o después de tres minutos, la pócima se habrá echado a perder y convertirá en piedra a quien la beba. Rinde una dosis»."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd20.lua:359
 msgid "Unprompted, the skull begins to speak: To make a potion of speed, gather together the claw of a roadrunner, the wing of a hummingbird, and the paw of a cheetah. Pound the claw to dust and sprinkle into briskly boiling salt water. Quickly drop in the wing, followed by the paw. Stir 100 times, rapidly. Remove the cauldron from the fire and pour the liquid through a strainer and into a second cauldron. If any material remains in the strainer, the brew is sour and will turn its drinkers to stone. Makes one serving."
-msgstr "Sin que nadie se lo pida, la calavera comienza a hablar: «Para preparar una poción de velocidad, reúne la garra de un correcaminos, el ala de un colibrí y la pata de un guepardo. Muele la garra hasta convertirla en polvo y espolvoréala sobre agua salada en plena ebullición. Añade rápidamente el ala y luego la pata. Remueve enérgicamente cien veces. Retira el caldero del fuego y vierte el líquido a través de un colador en un segundo caldero. Si queda algún resto en el colador, la pócima se habrá echado a perder y convertirá en piedra a quien la beba. Rinde una dosis»."
+msgstr "Sin que nadie se lo pida, la calavera comienza a hablar: «Para preparar una poción de velocidad, reunid la garra de un correcaminos, el ala de un colibrí y la pata de un guepardo. Moled la garra hasta convertirla en polvo y espolvoreadla sobre agua salada en plena ebullición. Añadid rápidamente el ala y luego la pata. Removed enérgicamente cien veces. Retirad el caldero del fuego y verted el líquido a través de un colador en un segundo caldero. Si queda algún resto en el colador, la pócima se habrá echado a perder y convertirá en piedra a quien la beba. Rinde una dosis»."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_dd20.lua:370
 msgid "An earlier wrong answer. Its purse is still on it. (+250 gold)"
@@ -29796,28 +29796,28 @@ msgstr "Residencia de Ashby"
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:118
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:121
 msgid "Fire Guild of Vertigo"
-msgstr "Gremio del Fuego de Vertigo"
+msgstr "Gremio del Fuego de Vértigo"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:178
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:124
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:126
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:129
 msgid "Air Guild of Vertigo"
-msgstr "Gremio del Aire de Vertigo"
+msgstr "Gremio del Aire de Vértigo"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:179
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:132
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:134
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:137
 msgid "Water Guild of Vertigo"
-msgstr "Gremio del Agua de Vertigo"
+msgstr "Gremio del Agua de Vértigo"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:180
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:140
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:142
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:145
 msgid "Earth Guild of Vertigo"
-msgstr "Gremio de la Tierra de Vertigo"
+msgstr "Gremio de la Tierra de Vértigo"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:148
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:154
@@ -29884,7 +29884,7 @@ msgstr "Casa de Cooper"
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:210
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:213
 msgid "Vertigo Stables"
-msgstr "Establos de Vertigo"
+msgstr "Establos de Vértigo"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:198
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:216
@@ -29934,7 +29934,7 @@ msgstr "La Torre de la Bruja"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:265
 msgid "Vertigo Bridge"
-msgstr "Puente de Vertigo"
+msgstr "Puente de Vértigo"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:273
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:275
@@ -29948,7 +29948,7 @@ msgstr "Aviso del alcalde Gunther"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:279
 msgid "NOTICE. By order of Mayor Gunther: slimes and doom bugs plague Vertigo. Any who clear them will be paid at the Town Hall. Joe the Exterminator (south bank, by the creek) is not to be paid in advance. Joe's warehouse stands at the end of the guild lane."
-msgstr "AVISO. Por orden del alcalde Gunther: los limos y los insectos funestos infestan Vertigo. Quienes los eliminen recibirán su pago en el Ayuntamiento. No se debe pagar por adelantado a Joe el Exterminador (en la orilla sur, junto al arroyo). El almacén de Joe está al final del callejón de los gremios."
+msgstr "AVISO. Por orden del alcalde Gunther: los limos y los insectos funestos infestan Vértigo. Quienes los eliminen recibirán su pago en el Ayuntamiento. No se debe pagar por adelantado a Joe el Exterminador (en la orilla sur, junto al arroyo). El almacén de Joe está al final del callejón de los gremios."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:283
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:285
@@ -29998,7 +29998,7 @@ msgstr "Torre de la Bruja"
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:34
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:37
 msgid "Vertigo Armoury"
-msgstr "Armería de Vertigo"
+msgstr "Armería de Vértigo"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:327
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:329
@@ -30092,7 +30092,7 @@ msgstr "Suministros de los orcos"
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:42
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:45
 msgid "Vertigo Town Hall"
-msgstr "Ayuntamiento de Vertigo"
+msgstr "Ayuntamiento de Vértigo"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:420
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:424
@@ -30421,7 +30421,7 @@ msgstr "Una enorme roca"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:811
 msgid "The boulder does not budge (Might 15)."
-msgstr "La roca no se mueve (Poder 15)."
+msgstr "La roca no se mueve (Fuerza 15)."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x1.lua:816
 msgid "You heave the boulder over: a pouch of coins lies under it. +150 gold"
@@ -30968,7 +30968,7 @@ msgstr "Tienda de los Exploradores"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x2.lua:630
 msgid "The boulder does not budge. An ogre could move it (Might 30)."
-msgstr "La roca no se mueve. Un ogro podría desplazarla (Poder 30)."
+msgstr "La roca no se mueve. Un ogro podría desplazarla (Fuerza 30)."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x2.lua:635
 msgid "You heave the boulder aside: an ogre's stash of coins lies under it. +400 gold"
@@ -31852,11 +31852,11 @@ msgstr "Muralla de la aldea de Burlock"
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:353
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:361
 msgid "Well of Might"
-msgstr "Pozo del Poder"
+msgstr "Pozo del Fuerza"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:360
 msgid "+10 Might until you rest"
-msgstr "+10 de Poder hasta que descanses"
+msgstr "+10 de Fuerza hasta que descanses"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:370
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:372
@@ -31882,7 +31882,7 @@ msgstr "Desafío del Maestro de Justas"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:384
 msgid "The practice knight unhorses you at the first pass. Come back with a stronger arm (Might 30)."
-msgstr "El caballero de práctica te derriba de la montura en el primer encuentro. Regresa con un brazo más fuerte (Poder 30)."
+msgstr "El caballero de práctica te derriba de la montura en el primer encuentro. Regresa con un brazo más fuerte (Fuerza 30)."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:389
 msgid "You unhorse the practice knight in three passes. The crowd cheers. (+2,000 experience)"
@@ -32218,7 +32218,7 @@ msgstr "+5 de Velocidad hasta que descanses"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:827
 msgid "+5 Might until you rest"
-msgstr "+5 de Poder hasta que descanses"
+msgstr "+5 de Fuerza hasta que descanses"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:831
 #: assets_dev/worlds/xeen/events/maps/xeen_x4.lua:839
@@ -32665,11 +32665,11 @@ msgstr "Piedras de los Gigantes"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x5.lua:579
 msgid "The smallest of the giants' stones will not budge. (Might 40)"
-msgstr "La más pequeña de las piedras de los gigantes no se mueve. (Poder 40)"
+msgstr "La más pequeña de las piedras de los gigantes no se mueve. (Fuerza 40)"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x5.lua:584
 msgid "You heave the smallest of the giants' stones off the ground. +2 Might (permanent)"
-msgstr "Levantas del suelo la más pequeña de las piedras de los gigantes. +2 de Poder (permanente)"
+msgstr "Levantas del suelo la más pequeña de las piedras de los gigantes. +2 de Fuerza (permanente)"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x5.lua:588
 #: assets_dev/worlds/xeen/events/maps/xeen_x5.lua:591
@@ -33432,7 +33432,7 @@ msgstr "Torre del Dragón"
 #: assets_dev/worlds/xeen/events/maps/xeen_x9.lua:32
 #: assets_dev/worlds/xeen/events/maps/xeen_x9.lua:34
 msgid "Might booth"
-msgstr "Puesto de Poder"
+msgstr "Puesto de Fuerza"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_x9.lua:324
 #: assets_dev/worlds/xeen/events/maps/xeen_x9.lua:326
@@ -33873,7 +33873,7 @@ msgstr "Beber del estanque rojo"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd02.lua:245
 msgid "The red water burns going down. (+2 Might, permanent)"
-msgstr "El agua roja quema al tragarla. (+2 de Poder, permanente)"
+msgstr "El agua roja quema al tragarla. (+2 de Fuerza, permanente)"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd02.lua:257
 msgid "A cave in! The rotten props give way and rock thunders down."
@@ -34009,7 +34009,7 @@ msgstr "Retiras los soportes y todo el derrumbe se desliza: ¡luz del día!"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd02.lua:414
 msgid "Mayor Gunther of Vertigo sent you here. The Mad Dwarf Clan has taken the Red Dwarves' mine, and their Clan King holds the Deep Mine below it. The way down is the Deep Line cart at the bottom of the Open Stope, past the Turntable; the clan keeps it chained, and the brake key lies in their strongbox in the tally room, in the camp north of the Turntable."
-msgstr "El alcalde Gunther de Vértigo te envió aquí. El Clan de los Enanos Locos se apoderó de la mina de los Enanos Rojos, y su Rey del Clan controla la Mina Profunda que se encuentra debajo. El camino hacia abajo es el carro de la Vía Profunda, al fondo de la Cantera Abierta, más allá de la plataforma giratoria; el clan lo mantiene encadenado y la llave del freno está en su cofre, en la sala de cuentas del campamento al norte de la plataforma."
+msgstr "El alcalde Gunther de Vértigo te envió aquí. El Clan de Enanos Tarados se apoderó de la mina de los Enanos Rojos, y su Rey del Clan controla la Mina Profunda que se encuentra debajo. El camino hacia abajo es el carro de la Vía Profunda, al fondo de la Cantera Abierta, más allá de la plataforma giratoria; el clan lo mantiene encadenado y la llave del freno está en su cofre, en la sala de cuentas del campamento al norte de la plataforma."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd02.lua:418
 #: assets_dev/worlds/xeen/events/maps/xeen_xd02.lua:425
@@ -34065,7 +34065,7 @@ msgstr "Cartel de advertencia"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd02.lua:56
 msgid "Skulls daubed on a board: MAD DWARF CLAN. DIG ELSEWHERE."
-msgstr "Calaveras pintadas en una tabla: CLAN DE LOS ENANOS LOCOS. CAVEN EN OTRO LADO."
+msgstr "Calaveras pintadas en una tabla: CLAN DE ENANOS TARADOS. CAVEN EN OTRO LADO."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd02.lua:65
 #: assets_dev/worlds/xeen/events/maps/xeen_xd02.lua:68
@@ -34122,7 +34122,7 @@ msgstr "Arrancas una gema del conjunto; el resto se desmorona y se convierte en 
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd03.lua:16
 msgid "Hot air rises up the Deep Line: below, the Mad Dwarf Clan's hold glows red."
-msgstr "Aire caliente asciende por la Vía Profunda: abajo, la fortaleza del Clan de los Enanos Locos resplandece en rojo."
+msgstr "Aire caliente asciende por la Vía Profunda: abajo, la fortaleza del Clan de Enanos Tarados resplandece en rojo."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd03.lua:187
 #: assets_dev/worlds/xeen/events/maps/xeen_xd03.lua:191
@@ -34257,7 +34257,7 @@ msgstr "La jaula no se mueve: su contrapeso está firmemente encadenado. La pala
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd03.lua:327
 msgid "The Clan King falls across his anvil. The Mad Dwarf Clan is broken."
-msgstr "El Rey del Clan cae sobre su yunque. El Clan de los Enanos Locos ha sido derrotado."
+msgstr "El Rey del Clan cae sobre su yunque. El Clan de Enanos Tarados ha sido derrotado."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd03.lua:349
 msgid "The Clan King roars and kicks over the forge braziers: slag pours hissing into the gutters!"
@@ -34331,7 +34331,7 @@ msgstr "Estatua de un rey de los Enanos Rojos"
 #: assets_dev/worlds/xeen/events/maps/xeen_xd03.lua:429
 #: assets_dev/worlds/xeen/events/maps/xeen_xd03.lua:434
 msgid "A Red Dwarf king carved in stone, older than the clan. Fresh axe marks scar his plinth: the Mad Dwarves have no love for the old kings."
-msgstr "Un rey de los Enanos Rojos tallado en piedra, anterior al clan. Marcas recientes de hacha dañan su pedestal: los Enanos Locos no sienten ningún aprecio por los antiguos reyes."
+msgstr "Un rey de los Enanos Rojos tallado en piedra, anterior al clan. Marcas recientes de hacha dañan su pedestal: los Enanos Tarados no sienten ningún aprecio por los antiguos reyes."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd03.lua:443
 msgid "A faint hum, like a bell struck long ago, comes from the crystal in the west wall."
@@ -34801,7 +34801,7 @@ msgstr "La piel seca prende de inmediato: el tambor espiritual queda envuelto en
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd05.lua:17
 msgid "Vertigo has not slept for a week: war drums boom out of the north hills every night, and every night orc raiders fall on another farm. The drums are in these caves: burn all three (the signal drum on the palisade's firing step, the shaman's spirit drum in the warren, and the great drum in the Drum Hall, where the Drum-Master beats it), and look for Tam, Oslo's boy, whom they carried off from his father's farm."
-msgstr "Vertigo no ha dormido en una semana: cada noche retumban tambores de guerra en las colinas del norte y, cada noche, los saqueadores orcos atacan otra granja. Los tambores están en estas cuevas: quema los tres (el tambor de señales en la plataforma de tiro de la empalizada, el tambor espiritual del chamán en la madriguera y el gran tambor de la Sala de los Tambores, donde lo toca el Maestro del Tambor) y busca a Tam, el hijo de Oslo, a quien se llevaron de la granja de su padre."
+msgstr "Vértigo no ha dormido en una semana: cada noche retumban tambores de guerra en las colinas del norte y, cada noche, los saqueadores orcos atacan otra granja. Los tambores están en estas cuevas: quema los tres (el tambor de señales en la plataforma de tiro de la empalizada, el tambor espiritual del chamán en la madriguera y el gran tambor de la Sala de los Tambores, donde lo toca el Maestro del Tambor) y busca a Tam, el hijo de Oslo, a quien se llevaron de la granja de su padre."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd05.lua:186
 #: assets_dev/worlds/xeen/events/maps/xeen_xd05.lua:188
@@ -34896,7 +34896,7 @@ msgstr "La piel seca prende de inmediato: el gran tambor de guerra queda envuelt
 #: assets_dev/worlds/xeen/events/maps/xeen_xd06.lua:104
 #: assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:122
 msgid "You are not strong enough to open the coffin."
-msgstr "No tienes la poder suficiente para abrir el ataúd."
+msgstr "No tienes la fuerza suficiente para abrir el ataúd."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd06.lua:138
 #: assets_dev/worlds/xeen/events/maps/xeen_xd06.lua:140
@@ -35251,7 +35251,7 @@ msgstr "Jugo rojo de la Tumba"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:181
 msgid "Red Tomb Juice. +2 Might (permanent)."
-msgstr "Jugo rojo de la Tumba. +2 de Poder (permanente)."
+msgstr "Jugo rojo de la Tumba. +2 de Fuerza (permanente)."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:185
 #: assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:193
@@ -35721,7 +35721,7 @@ msgstr "El tapón cuelga libre de su cadena. Debajo de la ventana, el embalse es
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd10.lua:142
 msgid "You aren't strong enough to pull the plug. A stronger arm, or a potion of Might, might shift it."
-msgstr "No tienes fuerza suficiente para tirar del tapón. Quizá puedas moverlo con un brazo más fuerte o una poción de Poder."
+msgstr "No tienes fuerza suficiente para tirar del tapón. Quizá puedas moverlo con un brazo más fuerte o una poción de Fuerza."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd10.lua:15
 msgid "THE CAVE OF ILLUSION. Warm, wet breath blows out of the ice into your faces. Artemus was plain about it: somewhere deep in this cave a talking skull sells the key to the Tower of High Magic, and skulls take gems, not gold. Mind the walls here: not all of them are there."
@@ -36316,11 +36316,11 @@ msgstr "Libro de Poder"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:56
 msgid "You have already learned what the book of might can teach."
-msgstr "Ya has aprendido todo lo que puede enseñarte el libro de poder."
+msgstr "Ya has aprendido todo lo que puede enseñarte el libro de fuerza."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:61
 msgid "BOOK OF MIGHT. One of Darzog's own studies, written for his apprentices; whoever reads it to the end is changed by it. +5 Might (permanent)."
-msgstr "LIBRO DE PODER. Uno de los estudios del propio Darzog, escrito para sus aprendices. Quien lo lea hasta el final quedará transformado. +5 de Poder (permanente)."
+msgstr "LIBRO DE FUERZA. Uno de los estudios del propio Darzog, escrito para sus aprendices. Quien lo lea hasta el final quedará transformado. +5 de Fuerza (permanente)."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:65
 #: assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:73
@@ -36931,7 +36931,7 @@ msgstr "Libro del Sol: un libro de hechizos de magia de Luz, Intervención divin
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:53
 msgid "You aren't strong enough to open the sarcophagus."
-msgstr "No tienes la poder suficiente para abrir el sarcófago."
+msgstr "No tienes la fuerza suficiente para abrir el sarcófago."
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd15.lua:62
 msgid "Two flasks of red draught lie on top of the grave goods."
@@ -38047,3 +38047,4 @@ msgstr "Sheltem ha desaparecido, y Corak se ha ido con él. En el santuario del 
 #: assets_dev/worlds/xeen/world.yml:7
 msgid "World of Xeen"
 msgstr "Mundo de Xeen"
+
