@@ -7,10 +7,12 @@
 // [7] sea past the west (-X), east (+X), south (-Y) and north (+Y) edges (0 = land, 1 = open sea);
 // [8] onward: the map's mist (mist.sh, included below), all zero on a map without any;
 // [40] the void past the west, east, south and north edges (terrain.void; 0 = none);
-// [41] empty space's colour (linear), the air limb's depth below the horizon (radians; 0 = the map has no void).
-uniform vec4 u_skyFog[42];
+// [41] empty space's colour (linear), the air limb's depth below the horizon (radians; 0 = the map has no void);
+// [42] the lightning flash's colour (weather.yml lightning_color, multiplies the flash's own tints; white by default).
+uniform vec4 u_skyFog[43];
 #define SKY_VOID_SIDES 40
 #define SKY_VOID_LOOK 41
+#define SKY_LIGHTNING 42
 // Height over the void's floor (z 0) up to which geometry fades into empty space toward a void side; Xeen's land
 // beside the void stands at 352 or more (the lowest percent of every map's land), so only the hull's lower deck,
 // its underside and the falls' feet take it.
@@ -34,7 +36,7 @@ vec3 skyGradientLinear(vec3 direction)
     float sunAmount = max(dot(direction, u_skyFog[3].xyz), 0.0);
     // The glow lobe is strongest close to the horizon, where the light crosses the most air.
     color += u_skyFog[2].rgb * pow(sunAmount, u_skyFog[2].w) * (0.35 + 0.65 * towardHorizon);
-    color += vec3(0.55, 0.6, 0.75) * u_skyFog[3].w * 0.5;
+    color += vec3(0.55, 0.6, 0.75) * u_skyFog[3].w * 0.5 * u_skyFog[SKY_LIGHTNING].rgb;
     return color;
 }
 

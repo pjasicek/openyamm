@@ -76,9 +76,10 @@ inline void applyOutdoorBakedLightingTint(std::array<std::array<float, 4>, 2> &c
     }
 }
 
-// Rain clouds hide the sun and dim the sky light; a lightning flash lights everything for a moment.
+// Rain clouds hide the sun and dim the sky light; a lightning flash lights everything for a moment, in its colour
+// (weather.yml lightning_color; white by default).
 inline void applyOutdoorWeatherLighting(std::array<std::array<float, 4>, 2> &colors, float rainCloudCover,
-    float lightningFlash)
+    float lightningFlash, const std::array<float, 3> &lightningColor)
 {
     const float cloud = std::clamp(rainCloudCover, 0.0f, 1.0f);
     const float flash = std::clamp(lightningFlash, 0.0f, 1.0f);
@@ -86,7 +87,7 @@ inline void applyOutdoorWeatherLighting(std::array<std::array<float, 4>, 2> &col
     for (size_t channel = 0; channel < 3; ++channel)
     {
         colors[0][channel] *= 1.0f - 0.7f * cloud;
-        colors[1][channel] = colors[1][channel] * (1.0f - 0.25f * cloud) + 1.4f * flash;
+        colors[1][channel] = colors[1][channel] * (1.0f - 0.25f * cloud) + 1.4f * flash * lightningColor[channel];
     }
 }
 

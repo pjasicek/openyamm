@@ -2731,6 +2731,13 @@ void OutdoorGameView::render(int width, int height, const GameplayInputFrame &in
     const CinematicRuntime &cinematic = m_gameSession.cinematicRuntime();
     m_viewShakeYawRadians = cinematic.shake().yawRadians();
     m_viewShakePitchRadians = cinematic.shake().pitchRadians();
+
+    // Lightning strikes the map's events asked for (evt.LightningFlash): a flash and its thunder.
+    for (const float distance : m_gameSession.takeLightningFlashes())
+    {
+        m_weatherPresentation.strikeAt(distance);
+    }
+
     struct CinematicViewRestore
     {
         OutdoorGameView &view;
@@ -4540,7 +4547,8 @@ std::array<std::array<float, 4>, 2> OutdoorGameView::bakedLightingColors(
         applyOutdoorBakedLightingTint(colors, sunTint, pSky->value(SkyValue::AmbientTint));
     }
 
-    applyOutdoorWeatherLighting(colors, m_weatherPresentation.cloudCover(), m_weatherPresentation.lightningFlash());
+    applyOutdoorWeatherLighting(colors, m_weatherPresentation.cloudCover(), m_weatherPresentation.lightningFlash(),
+        m_weatherPresentation.lightningColor());
     return colors;
 }
 

@@ -4157,6 +4157,15 @@ void IndoorRenderer::render(
     const CinematicRuntime &cinematic = gameSession.cinematicRuntime();
     m_viewShakeYawRadians = cinematic.shake().yawRadians();
     m_viewShakePitchRadians = cinematic.shake().pitchRadians();
+
+    // Lightning strikes the map's events asked for (evt.LightningFlash) flash an open sky; under a roof, nothing.
+    for (const float distance : gameSession.takeLightningFlashes())
+    {
+        if (m_openSkyWeather.active())
+        {
+            m_openSkyWeather.strikeAt(distance);
+        }
+    }
     struct CinematicViewRestore
     {
         IndoorRenderer &renderer;

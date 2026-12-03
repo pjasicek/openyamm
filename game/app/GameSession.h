@@ -221,6 +221,10 @@ public:
     PlayerId addGuestPlayer(const Party::Snapshot &snapshot, const GameplayPlayerBody &body,
         PlayerId wantedId = LocalPlayer, const std::vector<PlayerId> &keptIds = {});
     bool removeGuestPlayer(PlayerId player);
+    // Where the index-th guest stands beside a player at `centre`: on a floor at about its height that the player
+    // sees, with room for a body, east of it first. The centre itself when there is no such place (a narrow stair).
+    static GameplayPlayerBody guestPlaceBeside(
+        const IGameplayWorldRuntime &worldRuntime, const GameplayPlayerBody &centre, size_t index);
     // Puts the other players' parties into the map as they stand now, without waiting for the next frame (a guest
     // whose game just finished loading the map).
     void publishGuestBodies();
@@ -533,6 +537,11 @@ public:
     const std::optional<CinematicLibrary> &mapCinematics() const;
     CinematicRuntime &cinematicRuntime();
     const CinematicRuntime &cinematicRuntime() const;
+    // Lightning strikes the map's events asked for (evt.LightningFlash), each as its distance from the party in world
+    // units, for the drawing view's weather to flash and thunder; a run that draws nothing keeps only the last few.
+    std::vector<float> takeLightningFlashes();
+    // Strikes asked for since the game started, for checks (`weather status`).
+    uint32_t lightningFlashCount() const;
     // Starts a cinematic of the current map; false (logged, and its done event runs) when the map has none of that id.
     bool playCinematic(const std::string &id, uint16_t doneEventId);
     // Called when a cinematic starts here, with its id: a co-op host's game tells its guests', which play it too.
@@ -782,6 +791,8 @@ private:
     TurnBasedFrameTraceState m_turnBasedFrameTraceState;
     std::optional<CinematicLibrary> m_mapCinematics;
     CinematicRuntime m_cinematicRuntime;
+    std::vector<float> m_lightningFlashDistances;
+    uint32_t m_lightningFlashCount = 0;
     std::function<void(const std::string &id)> m_cinematicStarted;
     float m_gameSpeed = 1.0f;
     GameplayInputFrame m_cinematicInputFrame = {};

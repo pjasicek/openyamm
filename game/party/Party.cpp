@@ -5804,6 +5804,12 @@ void Party::applyGlobalNpcStateTo(EventRuntimeState &runtimeState) const
     }
 }
 
+void Party::applyFollowersTo(EventRuntimeState &runtimeState) const
+{
+    const std::span<const HiredNpcFollower> followers = activeHiredNpcFollowers();
+    runtimeState.hiredNpcFollowers.assign(followers.begin(), followers.end());
+}
+
 void Party::addHiredNpcFollower(const HiredNpcFollower &follower)
 {
     if (follower.npcId == 0)
@@ -5859,6 +5865,11 @@ void Party::removeHiredNpcFollower(uint32_t npcId)
         m_hiredNpcFollowers.erase(followerIt, m_hiredNpcFollowers.end());
         rebuildMagicalBonusesFromBuffs();
     }
+}
+
+size_t Party::hiredNpcFollowerCount() const
+{
+    return m_hiredNpcFollowers.size();
 }
 
 void Party::setHiredNpcFollowerAbilityUsedDay(uint32_t npcId, uint32_t day)

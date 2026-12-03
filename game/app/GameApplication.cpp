@@ -3999,11 +3999,16 @@ void GameApplication::registerDebugConsoleCommands()
                     // The auras the ruleset keeps for the party (MAW).
                     actual = static_cast<long long>(pParty->rulesetState().auraHolders.size());
                 }
+                else if (field == "followers")
+                {
+                    // The NPCs following the party (rescued dwarves, Loren Steel, hirelings).
+                    actual = static_cast<long long>(pParty->hiredNpcFollowerCount());
+                }
                 else
                 {
                     return commandResult(false,
                         "coop check knows hp, max_hp, hp_lost, hurt, xp, skill_points, actions, gold, food, down, day, "
-                        "auras, quest_items, bag_items and pouch_items");
+                        "auras, followers, quest_items, bag_items and pouch_items");
                 }
 
                 const bool holds = op == "<" ? actual < expected
@@ -6465,6 +6470,8 @@ void GameApplication::registerDebugConsoleCommands()
                 << " shown_ash=" << shown.ashLevel()
                 << " cloud_cover=" << atmosphere.cloudCover << " storm=" << (atmosphere.storm ? 1 : 0)
                 << " wetness=" << atmosphere.wetness << " wind=" << windSpeed << "@" << windDegrees << "deg"
+                << " dry_lightning=" << (atmosphere.dryLightning ? 1 : 0)
+                << " event_lightning=" << m_gameSession.lightningFlashCount()
                 << " quality=" << weatherQualityValue(m_settings.weatherQuality)
                 << (overrides.precipitation || overrides.wind || overrides.storm ? " (debug override)" : "");
             return commandResult(true, out.str());

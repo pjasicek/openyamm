@@ -2001,6 +2001,25 @@ int floorToInt(float value)
     return static_cast<int>(std::floor(value));
 }
 
+int32_t clockVariableValue(EvtVariable variableId, const ISceneEventContext &sceneEventContext)
+{
+    constexpr int MinutesPerDay = 24 * 60;
+    const int totalMinutes = std::max(0, floorToInt(sceneEventContext.currentGameMinutes()));
+    const int totalDays = totalMinutes / MinutesPerDay;
+
+    switch (variableId)
+    {
+        case EvtVariable::Hour:
+            return (totalMinutes / 60) % 24;
+        case EvtVariable::DayOfYear:
+            return (totalDays % OeDaysPerYear) + 1;
+        case EvtVariable::DayOfWeek:
+            return totalDays % OeDaysPerWeek;
+        default:
+            return 0;
+    }
+}
+
 void syncTimeVariablesFromSceneContext(EventRuntimeState &runtimeState, const ISceneEventContext *pSceneEventContext)
 {
     if (pSceneEventContext == nullptr)
@@ -2008,12 +2027,18 @@ void syncTimeVariablesFromSceneContext(EventRuntimeState &runtimeState, const IS
         return;
     }
 
-    constexpr int MinutesPerDay = 24 * 60;
-    const int totalMinutes = std::max(0, floorToInt(pSceneEventContext->currentGameMinutes()));
-    const int totalDays = totalMinutes / MinutesPerDay;
-    runtimeState.variables[static_cast<uint32_t>(EvtVariable::Hour)] = (totalMinutes / 60) % 24;
-    runtimeState.variables[static_cast<uint32_t>(EvtVariable::DayOfYear)] = (totalDays % OeDaysPerYear) + 1;
-    runtimeState.variables[static_cast<uint32_t>(EvtVariable::DayOfWeek)] = totalDays % OeDaysPerWeek;
+    for (const EvtVariable variableId : {EvtVariable::Hour, EvtVariable::DayOfYear, EvtVariable::DayOfWeek})
+    {
+        runtimeState.variables[static_cast<uint32_t>(variableId)] =
+            clockVariableValue(variableId, *pSceneEventContext);
+    }
+}
+
+bool isClockVariable(EventRuntime::VariableKind kind)
+{
+    return kind == EventRuntime::VariableKind::Hour
+        || kind == EventRuntime::VariableKind::DayOfYear
+        || kind == EventRuntime::VariableKind::DayOfWeek;
 }
 }
 
@@ -2386,6 +2411,19 @@ int32_t EventRuntime::getVariableValue(
     if (variable.kind == VariableKind::Inventory)
     {
         return getInventoryItemCount(runtimeState, pParty, variable.rawId, memberIndex);
+    }
+
+    // The hour and day always come from the clock. Older saves can hold a member or party value under these tags
+    // (MM6 6d17's AddValue(Hour, 900) stored hour 919), and it must not shadow the clock.
+    if (isClockVariable(variable.kind))
+    {
+        if (pSceneEventContext != nullptr)
+        {
+            return clockVariableValue(variableId, *pSceneEventContext);
+        }
+
+        const auto iterator = runtimeState.variables.find(static_cast<uint32_t>(variableId));
+        return iterator != runtimeState.variables.end() ? iterator->second : 0;
     }
 
     if (variable.kind == VariableKind::Players)
@@ -2877,6 +2915,12 @@ void EventRuntime::setVariableValue(
     const ISceneEventContext *pSceneEventContext
 )
 {
+    // Scripts cannot move or pin the clock: the original engine ignores writes to the hour and day variables.
+    if (isClockVariable(variable.kind))
+    {
+        return;
+    }
+
     const EvtVariable variableId = static_cast<EvtVariable>(variable.tag);
     const std::optional<size_t> memberIndex = singleTargetMemberIndex(targetMemberIndices);
     const int32_t previousValue = getVariableValue(runtimeState, variable, pParty, memberIndex);
@@ -3669,6 +3713,12 @@ void EventRuntime::addVariableValue(
     const ISceneEventContext *pSceneEventContext
 )
 {
+    // Scripts cannot move or pin the clock: the original engine ignores writes to the hour and day variables.
+    if (isClockVariable(variable.kind))
+    {
+        return;
+    }
+
     const EvtVariable variableId = static_cast<EvtVariable>(variable.tag);
     const std::optional<size_t> memberIndex = singleTargetMemberIndex(targetMemberIndices);
     const int32_t previousValue = getVariableValue(runtimeState, variable, pParty, memberIndex);
@@ -4277,6 +4327,12 @@ void EventRuntime::subtractVariableValue(
     const std::vector<size_t> &targetMemberIndices
 )
 {
+    // Scripts cannot move or pin the clock: the original engine ignores writes to the hour and day variables.
+    if (isClockVariable(variable.kind))
+    {
+        return;
+    }
+
     const EvtVariable variableId = static_cast<EvtVariable>(variable.tag);
     const std::optional<size_t> memberIndex = singleTargetMemberIndex(targetMemberIndices);
     const int32_t previousValue = getVariableValue(runtimeState, variable, pParty, memberIndex);
@@ -7475,6 +7531,23 @@ int luaCameraShake(lua_State *pLuaState)
     return 0;
 }
 
+int luaLightningFlash(lua_State *pLuaState)
+{
+    EventRuntimeState::LightningFlashRequest request = {};
+    request.x = float(luaL_checknumber(pLuaState, 1));
+    request.y = float(luaL_checknumber(pLuaState, 2));
+    request.z = float(luaL_checknumber(pLuaState, 3));
+    luaL_argcheck(pLuaState, std::isfinite(request.x) && std::isfinite(request.y) && std::isfinite(request.z), 1,
+        "invalid point");
+
+    if (EventRuntimeState *pRuntimeState = writableRuntimeState(pLuaState))
+    {
+        pRuntimeState->lightningFlashRequests.push_back(request);
+    }
+
+    return 0;
+}
+
 int luaReturnToMainMenu(lua_State *pLuaState)
 {
     EventRuntimeState *pRuntimeState = writableRuntimeState(pLuaState);
@@ -8598,6 +8671,16 @@ int luaRemoveFollowerNpc(lua_State *pLuaState)
     {
         pParty->removeHiredNpcFollower(npcId);
         pParty->campaign().setNpcUnavailable(npcId, false);
+    }
+
+    // An NPC follows one party, and in a co-op session that need not be the acting player's: a guest who hands the
+    // Dwarf King his rescued dwarves sends them home from the host's party too.
+    for (Party *pOtherParty : pRuntimeState->coopParties)
+    {
+        if (pOtherParty != pParty)
+        {
+            pOtherParty->removeHiredNpcFollower(npcId);
+        }
     }
 
     lua_pushboolean(pLuaState, removed ? 1 : 0);
@@ -10933,6 +11016,7 @@ void registerEventBindings(LuaSessionCache &session)
     registerLuaFunction(pLuaState, "PlayCinematic", luaPlayCinematic);
     registerLuaFunction(pLuaState, "SkipCinematic", luaSkipCinematic);
     registerLuaFunction(pLuaState, "CameraShake", luaCameraShake);
+    registerLuaFunction(pLuaState, "LightningFlash", luaLightningFlash);
     registerLuaFunction(pLuaState, "MoveDecoration", luaMoveDecoration);
     registerLuaFunction(pLuaState, "PlayDecorationClip", luaPlayDecorationClip);
     registerLuaFunction(pLuaState, "PlayActorClip", luaPlayActorClip);
@@ -11474,6 +11558,7 @@ void clearTransientEventRuntimeState(EventRuntimeState &runtimeState)
     runtimeState.pendingCinematic.reset();
     runtimeState.pendingCinematicSkip = false;
     runtimeState.cameraShakeRequests.clear();
+    runtimeState.lightningFlashRequests.clear();
     runtimeState.pendingReturnToMainMenu = false;
     runtimeState.pendingInputPrompt.reset();
     runtimeState.pendingArcomageGame.reset();
@@ -11512,6 +11597,7 @@ void keepTransientEventRuntimeState(EventRuntimeState &runtimeState, const Event
     runtimeState.pendingCinematic = source.pendingCinematic;
     runtimeState.pendingCinematicSkip = source.pendingCinematicSkip;
     runtimeState.cameraShakeRequests = source.cameraShakeRequests;
+    runtimeState.lightningFlashRequests = source.lightningFlashRequests;
     runtimeState.pendingReturnToMainMenu = source.pendingReturnToMainMenu;
     runtimeState.pendingInputPrompt = source.pendingInputPrompt;
     runtimeState.pendingArcomageGame = source.pendingArcomageGame;
@@ -11550,6 +11636,7 @@ void swapTransientEventRuntimeState(EventRuntimeState &first, EventRuntimeState 
     std::swap(first.pendingCinematic, second.pendingCinematic);
     std::swap(first.pendingCinematicSkip, second.pendingCinematicSkip);
     std::swap(first.cameraShakeRequests, second.cameraShakeRequests);
+    std::swap(first.lightningFlashRequests, second.lightningFlashRequests);
     std::swap(first.pendingReturnToMainMenu, second.pendingReturnToMainMenu);
     std::swap(first.pendingInputPrompt, second.pendingInputPrompt);
     std::swap(first.pendingArcomageGame, second.pendingArcomageGame);

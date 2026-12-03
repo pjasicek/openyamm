@@ -28,6 +28,8 @@ struct SkyInputs
     // Shown rain or snow strength (0-1) and this frame's lightning brightness, from the outdoor weather.
     float precipitation = 0.0f;
     float lightningFlash = 0.0f;
+    // The flash's colour (weather.yml lightning_color; linear multiplier, white by default).
+    std::array<float, 3> lightningColor = {1.0f, 1.0f, 1.0f};
     // Map-authored fog colour or tint in display space (0-1), which keeps priority over preset fog colours.
     std::optional<SkyColor> authoredFogDisplay;
     // The original renderer's fog colour for untinted fog weather (neutral grey by daylight), display space.
@@ -86,6 +88,7 @@ struct SkyFrameState
     std::array<float, MaxSkyOrbitLights> orbitLightAngles = {};
     std::vector<SkyCloudLayerState> clouds;
     float lightningFlash = 0.0f;
+    std::array<float, 3> lightningColor = {1.0f, 1.0f, 1.0f};
     SkyBelowHorizon belowHorizon = SkyBelowHorizon::Fog;
     bool drawSky = true;
     // Active map theme, empty when none.

@@ -181,6 +181,7 @@ void IndoorOpenSkyWeather::update(double gameMinutes, float elapsedSeconds, Game
 
     m_lastElapsedSeconds = elapsedSeconds;
     m_lastGameMinutes = gameMinutes;
+    m_presentation.setLightningLook(settings.lightning);
     m_presentation.update(rules, target, m_frameSeconds);
     const std::vector<LightningStrike> strikes = m_presentation.takeStrikes();
 
@@ -201,6 +202,7 @@ void IndoorOpenSkyWeather::applyToSky(SkyInputs &inputs) const
     inputs.snowing = !inputs.raining && m_presentation.snowLevel() > ShownPrecipitationThreshold;
     inputs.precipitation = std::max(m_presentation.rainLevel(), m_presentation.snowLevel());
     inputs.lightningFlash = m_presentation.lightningFlash();
+    inputs.lightningColor = m_presentation.lightningColor();
     inputs.foggy = m_fog.foggy;
     inputs.fogStrongDistance = m_fog.foggy ? m_fog.farDistance : 0.0f;
 }
@@ -283,7 +285,7 @@ void IndoorOpenSkyWeather::render(uint16_t viewId, const std::array<float, 3> &c
         {
             light[channel] = std::max(light[channel], (*pHaze)[channel] * HazeLight);
         }
-        light[channel] += 0.9f * m_presentation.lightningFlash();
+        light[channel] += 0.9f * m_presentation.lightningFlash() * m_presentation.lightningColor()[channel];
     }
 
     const WeatherRules &rules = m_profile->weatherRules;

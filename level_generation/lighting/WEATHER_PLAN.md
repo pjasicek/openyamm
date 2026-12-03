@@ -239,6 +239,28 @@ Indoor maps with an open sky and weather (MM9's regions and cities as BLVs) roll
 per-map `fog` chances and `open_sky_fog` distances; outdoor maps ignore both. See
 [INDOOR_OPEN_SKY.md](../../devdocs/INDOOR_OPEN_SKY.md) "Weather", "Fog days".
 
+## Lightning colour and scripted strikes (2026-12-02)
+
+Hesper has no air to scatter a flash white, and its scripted bolts were silent next to the weather's flashes:
+
+- **Colour.** A `weather.yml` map entry's `lightning_color: [r, g, b]` (linear, 0-4; each `then` stage its own)
+  multiplies every place the flash shows: the ambient light (`applyOutdoorWeatherLighting`), the flakes' light, the
+  sky gradient and the fog blends (`skyGradientLinear`), the painted sky and the clouds (`fs_sky.sc`). It reaches the
+  shaders as `u_skyFog[42]` (`SkyFogLightning`, one more vector in every shader that declares the uniform); unset it
+  is white, and every map without the key draws exactly as before.
+- **Distances.** `lightning_mix: [near, middle, far]` (shares) sets how far a map's dry lightning strikes; unset it is
+  the engine's 5/45/50, whose far thunder comes 7-19 s after its flash and seldom reads as its own. Storms keep their
+  own mix, nearer as they strengthen.
+- **Scripted strikes.** `evt.LightningFlash(x, y, z)` (a Lua bolt that lands) flashes the weather and queues thunder
+  by the point's distance from the party: `lightningStrikeAtDistance` gives the class (near within 3,000 units,
+  middle within 12,000), the sound's travel time (105 units per metre) and a brightness and loudness that fall from
+  full at 1,600 units to a far strike's at 24,000. The request goes through `EventRuntimeState::lightningFlashRequests`
+  to the session, beside the camera shake, and the view that draws next takes it: the outdoor weather or an indoor
+  map's open sky (nothing under a roof). `weather status` counts them (`event_lightning`). Not sent to co-op guests
+  (CO-39).
+- **Hesper.** Vharakesh flashes red (`[1.0, 0.12, 0.07]`), its dry lightning mostly at middle distance
+  (`[15, 65, 20]`), and each of `hesper_crown.lua`'s bolts flashes with a near crack.
+
 ## Decisions
 
 - MM9: out of scope (2026-10-09).
@@ -257,7 +279,7 @@ per-map `fog` chances and `open_sky_fog` distances; outdoor maps ignore both. Se
 | Rain, snow, curtain and splashes | `game/render/WeatherRenderer.{h,cpp}`, `vs_weather.sc`, `fs_weather.sc` |
 | Wet terrain and buildings | `game/shaders/weather_wetness.sh` (`u_wetness`) |
 | Rain rings | `rainRingSlope` in `game/shaders/fs_water.sc` (`u_waterRain`) |
-| Sky and lighting | `SkyInputs::precipitation`, `lightningFlash`; `applyOutdoorWeatherLighting` (rain-cloud dimming) |
+| Sky and lighting | `SkyInputs::precipitation`, `lightningFlash`, `lightningColor`; `applyOutdoorWeatherLighting` |
 | Sound | `game/outdoor/WeatherAudio.{h,cpp}`; files and sources in `assets_dev/engine/audio/weather/` |
 
 Notes:

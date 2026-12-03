@@ -1,0 +1,56 @@
+id: coop.net_guest_tularean_portals
+title: "Co-op - in the Tularean Caves a guest arrives on the floor and walks through the portals the lever opened"
+world: mm7
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        Reported on Discord (2026-12-02): the guest arrived out of bounds in the Tularean Caves, and the portals there
+        did not appear. The caves' entrance runs west, and a guest put 96 units east of the host stood behind the
+        door, where there is no floor; it now stands west of the host. The portals are the three walls of face cog 1
+        before the star alcoves, which the lever (map event 161) makes passable and animated; the map's load event
+        does it again on every later visit. The host pulls the lever alone and leaves, both players come back, and the
+        guest walks through the portal of event 164 and is sent to the upper room as the host's party would be.
+  - new_game_flow:
+      start_map: 7d08.blv
+  - advance_runtime: {seconds: 1}
+  - execute_event: {id: 161}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      source: "evt.MoveToMap(-2071, 448, 1, 1024, 0, 0, 0, 3, '7out04.odm')"
+  - advance_runtime: {seconds: 0.2, present_dialogs: true}
+  - select_topic: {kind: map_transition_confirm, action_id: 0}
+  - advance_runtime: {seconds: 2, follow_map_move: true}
+  - assert: {map: 7out04.odm}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: 7out04.odm
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      source: "evt.MoveToMap(2071, 448, 1, 1024, 0, 0, 0, 3, '7d08.blv')"
+  - advance_runtime: {seconds: 0.2, present_dialogs: true}
+  - select_topic: {kind: map_transition_confirm, action_id: 0}
+  - advance_runtime: {seconds: 0.5, follow_map_move: true}
+  - select_topic: {match_label: "Travel"}
+    game: guest
+  - advance_runtime: {seconds: 2, follow_map_move: true}
+  - assert: {map: 7d08.blv}
+  - assert: {map: 7d08.blv}
+    game: guest
+  - console: {line: coop show, expect_contains: "player 1 at 1975 448 0"}
+  - assert:
+      party_position: {x: 1975, y: 448, radius: 8, z_min: -8, z_max: 8}
+    game: guest
+  - note:
+      text: The guest stands before the portal of event 164 (facing east, as a game without a view does) and walks in.
+  - console: {line: "coop pose 1 2850 6016 288", expect_contains: "player 1 at 2850 6016"}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: forward, seconds: 1.5}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - assert:
+      party_position: {x: 6016, y: 6528, radius: 1200}
+    game: guest

@@ -1,0 +1,59 @@
+id: coop.net_guest_keeps_own_followers
+title: "Co-op - a player's event neither gives nor takes another player's followers"
+world: mm7
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        Reported on Discord (2026-12-03): Loren Steel and Sir Charles Quixote, who followed the host on its quests,
+        stayed in the guest's party after the host finished them. The map's event state keeps one list of followers,
+        and it was the host's while a guest's command ran: after the guest's dialogue the guest's party took every
+        follower on it (Party::applyEventRuntimeState). The list is the acting party's now. Here the host carries
+        Loren and Quixote, and the guest a dwarf; each talks to the Dwarf King, then the host sends Quixote home.
+  - new_game_flow:
+      start_map: 7d24.blv
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: 7out02.odm
+    game: guest
+  - coop_join: {expect: joined}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      source: |
+        AddFollowerNpc(410)
+        AddFollowerNpc(356)
+        evt.SetNPCTopic(398, 0, 858)
+  - lua_event: {player: 1, source: "AddFollowerNpc(405)"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop check 0 followers = 2", expect_contains: "followers is 2"}
+  - console: {line: "coop check 1 followers = 1", expect_contains: "followers is 1"}
+  # The guest's dialogue: its party takes none of the host's followers.
+  - lua_event: {player: 1, source: "evt.SpeakNPC(398)"}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true}}
+    game: guest
+  - select_topic: {action_id: 858}
+    game: guest
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: cancel_dialog}
+    game: guest
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 1 followers = 1", expect_contains: "followers is 1"}
+  - console: {line: "coop check 0 followers = 2", expect_contains: "followers is 2"}
+  # The host's dialogue: its party takes none of the guest's.
+  - speak_npc: {source_id: 398}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {dialog: {active: true}}
+  - select_topic: {action_id: 858}
+  - advance_runtime: {seconds: 0.5}
+  - press_action: {action: cancel_dialog}
+  - advance_runtime: {seconds: 1}
+  - console: {line: "coop check 0 followers = 2", expect_contains: "followers is 2"}
+  - console: {line: "coop check 1 followers = 1", expect_contains: "followers is 1"}
+  # The host's Crusader promotion sends Quixote home.
+  - lua_event: {source: "RemoveFollowerNpc(356)"}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: "coop check 0 followers = 1", expect_contains: "followers is 1"}
+  - console: {line: "coop check 1 followers = 1", expect_contains: "followers is 1"}

@@ -759,8 +759,13 @@ public:
     uint64_t dialogueEligibilityRevision() const;
     // The campaign's NPC state (CampaignState::applyNpcStateTo) and the party's followers, over a map's event state.
     void applyGlobalNpcStateTo(EventRuntimeState &runtimeState) const;
+    // The party's followers as the event state's whole list (EventRuntimeState::hiredNpcFollowers), and nothing else of
+    // it: the list is the acting party's while another player's command runs.
+    void applyFollowersTo(EventRuntimeState &runtimeState) const;
     void addHiredNpcFollower(const HiredNpcFollower &follower);
     void removeHiredNpcFollower(uint32_t npcId);
+    // The NPCs following the party, whether or not followers count in the active world.
+    size_t hiredNpcFollowerCount() const;
     void setHiredNpcFollowerAbilityUsedDay(uint32_t npcId, uint32_t day);
     // Whether the MM6-MM8 hired NPC followers count in the active world (world.yml npcFollowers; off in MM9, whose
     // hirelings replace them). Off, the party keeps its followers but they are not shown, take no share of found gold

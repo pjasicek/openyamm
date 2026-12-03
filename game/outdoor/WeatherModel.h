@@ -48,6 +48,10 @@ struct WeatherMapChances
     std::optional<float> dryLightningPercent;
     // Its rain's colour before the light (acid rain); unset: DefaultRainColor.
     std::optional<std::array<float, 3>> rainColor;
+    // Its lightning's flash colour and dry-lightning distances (weather.yml lightning_color, lightning_mix); unset:
+    // WeatherLightningLook's defaults.
+    std::optional<std::array<float, 3>> lightningColor;
+    std::optional<std::array<float, 3>> lightningMix;
     // Weather that never stops (weather.yml `always: rain|snow` at `peak`): MM9's Rain and Snow brushes, on all the
     // time (Sturmford's rain, Frosgard's snow). Only a kind the map can have; it replaces the daily rolls.
     PrecipitationKind always = PrecipitationKind::None;
@@ -72,6 +76,17 @@ enum class WeatherFogLevel : uint8_t
 };
 
 constexpr std::array<float, 3> DefaultRainColor = {0.7f, 0.76f, 0.84f};
+
+// How a map's lightning looks and how far its dry lightning strikes (weather.yml lightning_color, lightning_mix).
+struct WeatherLightningLook
+{
+    // Multiplies the flash's light on the world, the flakes, the sky and the clouds (linear); white is the engine's
+    // flash. Hesper's storm flashes red.
+    std::array<float, 3> color = {1.0f, 1.0f, 1.0f};
+    // Shares of dry-lightning strikes that are near, middle and far (any scale). Far thunder arrives 7-19 s after its
+    // flash; a map whose flashes should read with their thunder strikes nearer.
+    std::array<float, 3> dryMix = {5.0f, 45.0f, 50.0f};
+};
 
 // How one kind of falling flake looks and moves (weather.yml flakes). The defaults are the engine's snow.
 struct WeatherFlakeLook
@@ -173,6 +188,7 @@ struct WeatherMapSettings
     std::optional<WeatherFlakeLook> emberLook;
     float dryLightningPercent = 0.0f;
     std::array<float, 3> rainColor = DefaultRainColor;
+    WeatherLightningLook lightning;
     // Rain or snow all the time at this peak (weather.yml always), none: the daily rolls.
     PrecipitationKind always = PrecipitationKind::None;
     float alwaysPeak = 0.5f;

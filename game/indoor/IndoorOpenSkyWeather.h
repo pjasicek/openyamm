@@ -91,6 +91,12 @@ public:
         m_presentation.forceStrike(distance);
     }
 
+    // A strike this many world units from the party (evt.LightningFlash).
+    void strikeAt(float worldUnits)
+    {
+        m_presentation.strikeAt(worldUnits);
+    }
+
 private:
     std::optional<OutdoorWeatherProfile> m_profile;
     WeatherPresentation m_presentation;

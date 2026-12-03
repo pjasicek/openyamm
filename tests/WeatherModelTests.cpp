@@ -620,6 +620,94 @@ TEST_CASE("weather presentation throws dry lightning without rain, mostly far of
     CHECK_FALSE(presentation.storm());
 }
 
+TEST_CASE("a map's weather entry tints its lightning and sets how far its dry lightning strikes")
+{
+    WeatherRules rules;
+    std::string errorMessage;
+    REQUIRE_MESSAGE(rules.loadFromYaml("version: 1\n"
+        "maps:\n  crown.odm: {dry_lightning: 100, lightning_color: [1.0, 0.12, 0.07], lightning_mix: [20, 70, 10],\n"
+        "              until_qbit: 7, then: {ash: 100, lightning_color: [0.5, 0.1, 0.1]}}\n"
+        "  plain.odm: {dry_lightning: 100}\n", errorMessage), errorMessage);
+
+    // Unset: the engine's white flash and its mostly-far mix.
+    const WeatherMapSettings plain = resolveWeatherMapSettings(rules, 1, "plain.odm", false, false);
+    CHECK(plain.lightning.color == WeatherLightningLook{}.color);
+    CHECK(plain.lightning.dryMix == WeatherLightningLook{}.dryMix);
+
+    const WeatherMapSettings crown = resolveWeatherMapSettings(rules, 2, "crown.odm", false, false);
+    CHECK(crown.lightning.color[1] == doctest::Approx(0.12f));
+    CHECK(crown.lightning.dryMix[1] == doctest::Approx(70.0f));
+    // The `then` stage has its own colour and the default mix.
+    const WeatherMapSettings after = resolveWeatherMapSettings(rules, 2, "crown.odm", false, false, 0.0f,
+        [](uint32_t qbit) { return qbit == 7; });
+    CHECK(after.lightning.color[0] == doctest::Approx(0.5f));
+    CHECK(after.lightning.dryMix == WeatherLightningLook{}.dryMix);
+
+    // The mix moves dry strikes nearer; the colour reaches the presentation.
+    WeatherPresentation presentation;
+    presentation.setLightningLook(crown.lightning);
+    CHECK(presentation.lightningColor()[2] == doctest::Approx(0.07f));
+    WeatherSample dry;
+    dry.dryLightning = true;
+    std::array<size_t, 3> counts = {};
+    size_t strikes = 0;
+
+    for (int frame = 0; frame < 60 * 1200; ++frame)
+    {
+        presentation.update(rules, dry, 1.0f / 60.0f);
+
+        for (const LightningStrike &strike : presentation.takeStrikes())
+        {
+            ++strikes;
+            ++counts[static_cast<size_t>(strike.distance)];
+        }
+    }
+
+    REQUIRE(strikes >= 20);
+    CHECK(counts[1] * 2 > strikes);
+    CHECK(counts[2] * 4 < strikes);
+
+    WeatherRules bad;
+    CHECK_FALSE(bad.loadFromYaml("version: 1\nmaps:\n  a.odm: {lightning_color: [5, 0, 0]}\n", errorMessage));
+    CHECK_FALSE(bad.loadFromYaml("version: 1\nmaps:\n  a.odm: {lightning_mix: [0, 0, 0]}\n", errorMessage));
+}
+
+TEST_CASE("a scripted lightning strike flashes and thunders by its distance from the party")
+{
+    // Beside the party: a full flash and a near crack at once.
+    const LightningStrike beside = lightningStrikeAtDistance(300.0f);
+    CHECK(beside.distance == LightningDistance::Near);
+    CHECK(beside.loudness == doctest::Approx(1.0f));
+    CHECK(beside.thunderDelaySeconds < 0.05f);
+
+    // Across the map: a far, dim one whose thunder takes the sound's travel time.
+    const LightningStrike across = lightningStrikeAtDistance(30000.0f);
+    CHECK(across.distance == LightningDistance::Far);
+    CHECK(across.loudness == doctest::Approx(0.35f));
+    CHECK(across.thunderDelaySeconds == doctest::Approx(30000.0f / 105.0f / 343.0f));
+
+    const LightningStrike middle = lightningStrikeAtDistance(6000.0f);
+    CHECK(middle.distance == LightningDistance::Middle);
+    CHECK(middle.loudness < beside.loudness);
+    CHECK(middle.loudness > across.loudness);
+
+    WeatherPresentation presentation;
+    const WeatherRules rules = loadRepositoryRules();
+    presentation.strikeAt(500.0f);
+    presentation.update(rules, WeatherSample{}, 0.01f);
+    CHECK(presentation.lightningFlash() > 0.5f);
+    CHECK(presentation.scriptedStrikes() == 1);
+    REQUIRE(presentation.takeStrikes().size() == 1);
+
+    // Strikes nobody takes (a run that draws nothing) stay a short list.
+    for (int strike = 0; strike < 100; ++strike)
+    {
+        presentation.strikeAt(500.0f);
+    }
+
+    CHECK(presentation.takeStrikes().size() <= 16);
+}
+
 TEST_CASE("a map's always weather falls without a break, respecting rain and snow availability")
 {
     WeatherRules rules;

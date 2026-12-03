@@ -1,0 +1,44 @@
+# MM6's Pearl of Purity (Lair of the Wolf, 6d17 event 56) runs AddValue(Hour, 900), as the original EVT does
+# (`Add HourIs 900`). The runtime used to store that as a member event variable (hour 919) that shadowed the clock
+# for good, so every later IsAtLeast(Hour, h) failed and the Arch Druid's midnight altar (6t5 event 27) never answered.
+# The hour and day variables now always read the clock and writes to them are dropped. Exactly one hour of 0-23 must
+# match before and after the dig, the same one, also in a later event, and the day of the year must not move.
+id: mm6.pearl_of_purity_keeps_clock
+title: "6d17's AddValue(Hour, 900) does not pin the hour later hour checks read"
+world: mm6
+mode: faithful
+tags: [mm6, events, regression]
+steps:
+  - new_game_flow: {start_map: oute3.odm}
+  - load_map: {map: 6d17.blv}
+  - advance_runtime: {seconds: 1}
+  - lua_event:
+      source: |
+        local function hours()
+          local found = {}
+          for h = 0, 23 do if IsAtLeast(Hour, h) then found[#found + 1] = h end end
+          return found
+        end
+        local function day()
+          for d = 1, 336 do if IsAtLeast(DayOfYear, d) then return d end end
+          return -1
+        end
+        local before, dayBefore = hours(), day()
+        if #before ~= 1 then error('before the writes, hours matched: ' .. #before) end
+        AddValue(Hour, 900)
+        SubtractValue(DayOfYear, 3)
+        SetValue(DayOfWeek, 6)
+        local after = hours()
+        if #after ~= 1 or after[1] ~= before[1] then
+          error('after AddValue(Hour, 900), hours matched: ' .. table.concat(after, ','))
+        end
+        if day() ~= dayBefore then error('the day of the year moved: ' .. day() .. ' from ' .. dayBefore) end
+        SetQBit(QBit(1166))
+  - execute_event: {id: 56}
+  - advance_runtime: {seconds: 0.5}
+  - lua_event:
+      source: |
+        if not IsQBitSet(QBit(1044)) then error('event 56 did not run: QBit 1044 is not set') end
+        local found = {}
+        for h = 0, 23 do if IsAtLeast(Hour, h) then found[#found + 1] = h end end
+        if #found ~= 1 then error('after the dig, hours matched: ' .. table.concat(found, ',')) end

@@ -17,6 +17,15 @@ constexpr float WetnessFollowSeconds = 20.0f;
 constexpr float CloudFollowSeconds = 15.0f;
 // Strike distances are in metres; thunder arrives at the speed of sound.
 constexpr float SpeedOfSoundMetres = 343.0f;
+constexpr float UnitsPerMetre = 105.0f;
+// Scripted strikes by world units from the party: near cracks within this, middle rumbles within the next.
+constexpr float NearStrikeUnits = 3000.0f;
+constexpr float MiddleStrikeUnits = 12000.0f;
+// Brightness and loudness fall from full at this distance to a far strike's at the second.
+constexpr std::array<float, 2> StrikeFadeUnits = {1600.0f, 24000.0f};
+constexpr float FarStrikeStrength = 0.35f;
+// Strikes the audio side has not taken yet (a run without rendering); the oldest are dropped.
+constexpr size_t MaxPendingStrikes = 16;
 
 float approach(float value, float target, float maxStep)
 {
@@ -43,35 +52,72 @@ float WeatherPresentation::nextRandom()
     return static_cast<float>(value >> 40) / static_cast<float>(1ull << 24);
 }
 
+LightningStrike lightningStrikeAtDistance(float worldUnits)
+{
+    const float distance = std::max(worldUnits, 0.0f);
+    const float fade = std::clamp(
+        (distance - StrikeFadeUnits[0]) / (StrikeFadeUnits[1] - StrikeFadeUnits[0]), 0.0f, 1.0f);
+    LightningStrike strike;
+    strike.distance = distance < NearStrikeUnits ? LightningDistance::Near
+        : distance < MiddleStrikeUnits ? LightningDistance::Middle : LightningDistance::Far;
+    strike.thunderDelaySeconds = distance / UnitsPerMetre / SpeedOfSoundMetres;
+    strike.loudness = 1.0f - (1.0f - FarStrikeStrength) * fade * fade * (3.0f - 2.0f * fade);
+    return strike;
+}
+
+void WeatherPresentation::beginFlash(const LightningStrike &strike)
+{
+    m_flashStrength = strike.loudness;
+    m_flashAge = 0.0f;
+    m_flashDuration = 0.15f + 0.25f * nextRandom();
+
+    if (m_strikes.size() >= MaxPendingStrikes)
+    {
+        m_strikes.erase(m_strikes.begin());
+    }
+
+    m_strikes.push_back(strike);
+}
+
 void WeatherPresentation::startStrike(LightningDistance distance)
 {
     float metres = 0.0f;
+    float strength = 0.0f;
 
     switch (distance)
     {
         case LightningDistance::Near:
             metres = 250.0f + 550.0f * nextRandom();
-            m_flashStrength = 1.0f;
+            strength = 1.0f;
             break;
         case LightningDistance::Middle:
             metres = 800.0f + 1700.0f * nextRandom();
-            m_flashStrength = 0.65f;
+            strength = 0.65f;
             break;
         case LightningDistance::Far:
         default:
             metres = 2500.0f + 4000.0f * nextRandom();
-            m_flashStrength = 0.35f;
+            strength = FarStrikeStrength;
             break;
     }
 
-    m_flashAge = 0.0f;
-    m_flashDuration = 0.15f + 0.25f * nextRandom();
-    m_strikes.push_back({distance, metres / SpeedOfSoundMetres, m_flashStrength});
+    beginFlash({distance, metres / SpeedOfSoundMetres, strength});
 }
 
 void WeatherPresentation::forceStrike(LightningDistance distance)
 {
     startStrike(distance);
+}
+
+void WeatherPresentation::strikeAt(float worldUnits)
+{
+    beginFlash(lightningStrikeAtDistance(worldUnits));
+    ++m_scriptedStrikes;
+}
+
+void WeatherPresentation::setLightningLook(const WeatherLightningLook &look)
+{
+    m_lightningLook = look;
 }
 
 void WeatherPresentation::update(const WeatherRules &rules, const WeatherSample &target, float realDeltaSeconds)
@@ -155,9 +201,13 @@ void WeatherPresentation::update(const WeatherRules &rules, const WeatherSample 
         if (m_strikeCountdown <= 0.0f)
         {
             const float roll = nextRandom();
-            const LightningDistance distance = roll < (dryLightning ? 0.05f : 0.15f + 0.15f * strength)
-                ? LightningDistance::Near
-                : roll < 0.5f + 0.1f * strength ? LightningDistance::Middle : LightningDistance::Far;
+            // Dry lightning by the map's mix (weather.yml lightning_mix); storms come nearer as they strengthen.
+            const std::array<float, 3> &mix = m_lightningLook.dryMix;
+            const float mixTotal = std::max(mix[0] + mix[1] + mix[2], 0.001f);
+            const float nearShare = dryLightning ? mix[0] / mixTotal : 0.15f + 0.15f * strength;
+            const float middleShare = dryLightning ? (mix[0] + mix[1]) / mixTotal : 0.5f + 0.1f * strength;
+            const LightningDistance distance = roll < nearShare ? LightningDistance::Near
+                : roll < middleShare ? LightningDistance::Middle : LightningDistance::Far;
             startStrike(distance);
             const float meanInterval = rules.strikeIntervalSeconds[1]
                 + (rules.strikeIntervalSeconds[0] - rules.strikeIntervalSeconds[1]) * strength;
@@ -238,8 +288,18 @@ float WeatherPresentation::lightningFlash() const
     return m_lightningFlash;
 }
 
+const std::array<float, 3> &WeatherPresentation::lightningColor() const
+{
+    return m_lightningLook.color;
+}
+
 bool WeatherPresentation::storm() const
 {
     return m_storm;
+}
+
+uint32_t WeatherPresentation::scriptedStrikes() const
+{
+    return m_scriptedStrikes;
 }
 }

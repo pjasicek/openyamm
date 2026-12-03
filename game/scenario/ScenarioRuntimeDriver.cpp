@@ -1403,9 +1403,10 @@ void ScenarioRuntimeDriver::advanceIndoorScene(float deltaSeconds)
 
     if (pSceneRuntime != nullptr && pSceneRuntime->kind() == SceneKind::Indoor)
     {
-        const bool turnBased =
-            ScenarioGameApplicationAccess::gameSession(m_application).turnBasedCombatRuntime().active();
-        static_cast<IndoorSceneRuntime *>(pSceneRuntime)->advanceSimulation(deltaSeconds * 1000.0f, !turnBased);
+        // Through the renderer, as a drawn frame runs it: a door or lift that moved takes its geometry along, so the
+        // crosshair (hover, use) finds it where it now stands rather than where it started.
+        ScenarioGameApplicationAccess::indoorRenderer(m_application).advanceWorldSimulation(
+            ScenarioGameApplicationAccess::gameSession(m_application), deltaSeconds);
     }
 }
 

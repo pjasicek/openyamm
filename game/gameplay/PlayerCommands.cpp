@@ -38,6 +38,17 @@ public:
         }
 
         m_pPrevious = m_pWorldRuntime->swapActingParty(pParty);
+        EventRuntimeState *pEventRuntimeState = m_pWorldRuntime->eventRuntimeState();
+
+        // The map's event state keeps one list of followers: the ones its events ask about (HasFollowerNpc) and the
+        // one a party takes its new followers from after an event (Party::applyEventRuntimeState). Left as the
+        // host's while a guest acted, the guest's party took the host's followers as its own and kept them when the
+        // host's quest sent them home. It is the acting party's, and the host's again afterwards.
+        if (pEventRuntimeState != nullptr && pParty != nullptr)
+        {
+            pParty->applyFollowersTo(*pEventRuntimeState);
+        }
+
         // What is recorded of a fight while the command runs (a spell's hit on a monster) and the missiles it
         // sends flying are this player's.
         m_session.gameplayCombatController().setRecordingPlayer(player);
@@ -47,7 +58,6 @@ public:
         // The session still answers for the local player's party with the local player's.
         m_session.setLocalPartyBehindActingParty(m_pPrevious);
         m_pGuest = m_session.guestPlayer(player);
-        EventRuntimeState *pEventRuntimeState = m_pWorldRuntime->eventRuntimeState();
 
         if (m_pGuest == nullptr || pEventRuntimeState == nullptr || m_session.actingGuestPlayer() != nullptr)
         {
@@ -82,6 +92,13 @@ public:
 
         // Where what the player did put its party (a teleport) is where it now stands for the host.
         const std::optional<GameplayPlayerBody> order = m_pWorldRuntime->takeActingBodyOrder();
+        EventRuntimeState *pEventRuntimeState = m_pWorldRuntime->eventRuntimeState();
+
+        if (pEventRuntimeState != nullptr && m_pPrevious != nullptr)
+        {
+            m_pPrevious->applyFollowersTo(*pEventRuntimeState);
+        }
+
         m_pWorldRuntime->swapActingParty(m_pPrevious);
         m_session.setRulesPartyInPlay(LocalPlayer);
         m_session.setLocalPartyBehindActingParty(nullptr);

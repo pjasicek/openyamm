@@ -1306,6 +1306,7 @@ void OutdoorRenderer::updateWeather(OutdoorGameView &view, const OutdoorWorldRun
     target.storm = atmosphere.storm;
     target.dryLightning = atmosphere.dryLightning;
     target.wetness = atmosphere.wetness;
+    view.m_weatherPresentation.setLightningLook(view.m_pOutdoorWorldRuntime->lightningLook());
     view.m_weatherPresentation.update(view.m_pOutdoorWorldRuntime->weatherRules(), target, deltaSeconds);
     const float rainLevel = view.m_weatherPresentation.rainLevel();
     const bool rings = view.m_gameSettings.rainRipples && !atmosphere.underwater;
@@ -1373,9 +1374,10 @@ void OutdoorRenderer::renderWeather(OutdoorGameView &view, uint16_t viewId,
 
     const float cloudDimming = 1.0f - 0.25f * weather.cloudCover();
 
-    for (float &channel : light)
+    for (size_t channel = 0; channel < light.size(); ++channel)
     {
-        channel = channel * cloudDimming + 0.9f * weather.lightningFlash();
+        light[channel] = light[channel] * cloudDimming
+            + 0.9f * weather.lightningFlash() * weather.lightningColor()[channel];
     }
 
     WeatherDrawFrame frame;
@@ -1462,6 +1464,7 @@ void OutdoorRenderer::updateEnhancedSky(
     inputs.snowing = !inputs.raining && weather.snowLevel() > ShownPrecipitationThreshold;
     inputs.precipitation = std::max(weather.rainLevel(), weather.snowLevel());
     inputs.lightningFlash = weather.lightningFlash();
+    inputs.lightningColor = weather.lightningColor();
     inputs.forcedPreset = view.m_debugSkyPreset;
     inputs.mapFileName = view.m_map ? view.m_map->fileName : std::string();
     inputs.forcedTheme = view.m_debugSkyTheme;

@@ -20,11 +20,13 @@ class AssetFileSystem;
 
 namespace OpenYAMM::Game
 {
-// The sky's own vectors, then the map's mist (game/shaders/mist.sh), then the void past the world's edge.
+// The sky's own vectors, then the map's mist (game/shaders/mist.sh), then the void past the world's edge, then the
+// lightning flash's colour.
 constexpr uint16_t SkyFogSkyVectors = 8;
 constexpr uint16_t SkyFogVoidVectors = 2;
 constexpr uint16_t SkyFogVoidFirst = SkyFogSkyVectors + MistUniformVectors;
-constexpr uint16_t SkyFogUniformVectors = SkyFogVoidFirst + SkyFogVoidVectors;
+constexpr uint16_t SkyFogLightning = SkyFogVoidFirst + SkyFogVoidVectors;
+constexpr uint16_t SkyFogUniformVectors = SkyFogLightning + 1;
 // u_skyFog values shared by the sky pass and every fog blend (see game/shaders/sky_common.sh).
 using SkyFogUniformValues = std::array<std::array<float, 4>, SkyFogUniformVectors>;
 

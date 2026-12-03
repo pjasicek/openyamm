@@ -70,7 +70,7 @@ vec3 applyCloud(vec3 color, vec4 shape, vec4 motion, vec4 texel, vec3 direction,
     {
         // A painted (original) sky: its own colours under the time-of-day light, hazed toward the horizon.
         vec3 painted = pow(texel.rgb, vec3_splat(2.2)) * u_skyParams[3].rgb;
-        painted += vec3(0.6, 0.65, 0.8) * u_skyFog[3].w * 0.8;
+        painted += vec3(0.6, 0.65, 0.8) * u_skyFog[3].w * 0.8 * u_skyFog[SKY_LIGHTNING].rgb;
         painted = mix(painted, u_skyFog[1].rgb, (1.0 - smoothstep(0.0, 0.3, direction.z)) * 0.55);
         // Fog weather washes the painting toward the hazed horizon, as the original fogged sky did.
         painted = mix(painted, u_skyFog[1].rgb, u_skyParams[6].w * 0.8);
@@ -82,7 +82,7 @@ vec3 applyCloud(vec3 color, vec4 shape, vec4 motion, vec4 texel, vec3 direction,
     float lightAmount = clamp(1.0 - texel.g * cover * 0.85, 0.0, 1.0);
     vec3 cloudColor = mix(u_skyParams[4].rgb, u_skyParams[3].rgb, lightAmount);
     cloudColor += u_skyFog[2].rgb * sunScatter * (1.0 - cover) * 1.5;
-    cloudColor += vec3(0.6, 0.65, 0.8) * u_skyFog[3].w * 1.2;
+    cloudColor += vec3(0.6, 0.65, 0.8) * u_skyFog[3].w * 1.2 * u_skyFog[SKY_LIGHTNING].rgb;
     // Far clouds take on the haze of the horizon.
     cloudColor = mix(cloudColor, u_skyFog[1].rgb, (1.0 - smoothstep(0.0, 0.35, direction.z)) * 0.55);
     return mix(color, cloudColor, cover * cloudFade);

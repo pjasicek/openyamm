@@ -20,4 +20,5 @@ steps:
   - advance_runtime: {seconds: 1, follow_map_move: true}
   - assert: {map: d05.blv}
   - console: {line: coop show, expect_not_contains: "travel to"}
-  - console: {line: coop show, expect_contains: "player 1 at -2912 -1696"}
+  # North of the host: 96 east is the lip of the temple's drop (GameSession::guestPlaceBeside).
+  - console: {line: coop show, expect_contains: "player 1 at -3008 -1600"}

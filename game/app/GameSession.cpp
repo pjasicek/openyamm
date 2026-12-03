@@ -42,6 +42,8 @@ namespace
 {
 constexpr uint32_t BlazenStormlanceRosterUnlockQBit = 435;
 constexpr uint32_t RescuedBlazenStormlanceQBit = 1542;
+// Event lightning strikes kept for a view that has not drawn them yet.
+constexpr size_t MaxPendingLightningFlashes = 8;
 
 uint64_t averageNanoseconds(uint64_t totalNanoseconds, uint64_t count)
 {
@@ -984,16 +986,64 @@ void GameSession::updateMapArrival(IGameplayWorldRuntime &worldRuntime)
     // asked on the old map is over.
     m_travelProposal.reset();
     m_travelProposalForced = false;
-    float offset = 0.0f;
 
-    for (const std::unique_ptr<GuestPlayer> &pGuest : m_guestPlayers)
+    for (size_t index = 0; index < m_guestPlayers.size(); ++index)
     {
-        offset += 96.0f;
-        pGuest->body = *m_mapArrivalBody;
-        pGuest->body.x += offset;
+        GuestPlayer &guest = *m_guestPlayers[index];
+        guest.body = guestPlaceBeside(worldRuntime, *m_mapArrivalBody, index);
         // A guest of another game: its own game puts it there.
-        ++pGuest->bodyOrderSerial;
+        ++guest.bodyOrderSerial;
     }
+}
+
+GameplayPlayerBody GameSession::guestPlaceBeside(
+    const IGameplayWorldRuntime &worldRuntime, const GameplayPlayerBody &centre, size_t index)
+{
+    // A fixed step east put guests into the wall of a narrow entrance, out of the map (Castle Harmondale's and the
+    // Tularean Caves' corridors). Each place is tried in turn: east, west, north, south and the diagonals, then the
+    // same nearer.
+    constexpr float Distances[] = {96.0f, 64.0f};
+    constexpr float Directions[][2] = {
+        {1.0f, 0.0f}, {-1.0f, 0.0f}, {0.0f, 1.0f}, {0.0f, -1.0f},
+        {0.7071f, 0.7071f}, {-0.7071f, 0.7071f}, {0.7071f, -0.7071f}, {-0.7071f, -0.7071f}};
+    // Room for a body past the place (the party's collision radius is 37), the line taken at a waist's height so
+    // that a step does not block it, and the floor at most a step above or below the centre's.
+    constexpr float BodyRoom = 40.0f;
+    constexpr float WaistHeight = 48.0f;
+    constexpr float StepHeight = 32.0f;
+    const GameplayWorldPoint from = {centre.x, centre.y, centre.footZ + WaistHeight};
+    size_t found = 0;
+
+    for (float distance : Distances)
+    {
+        for (const float *pDirection : Directions)
+        {
+            const float x = centre.x + pDirection[0] * distance;
+            const float y = centre.y + pDirection[1] * distance;
+            const std::optional<float> floor = worldRuntime.eventFloorHeight(x, y, centre.footZ);
+
+            if (!floor || std::fabs(*floor - centre.footZ) > StepHeight)
+            {
+                continue;
+            }
+
+            const float reach = distance + BodyRoom;
+            const GameplayWorldPoint past = {
+                centre.x + pDirection[0] * reach, centre.y + pDirection[1] * reach, from.z};
+
+            if (!worldRuntime.hasClearLineBetween(from, past))
+            {
+                continue;
+            }
+
+            if (found++ == index)
+            {
+                return GameplayPlayerBody{x, y, *floor, centre.yawRadians};
+            }
+        }
+    }
+
+    return centre;
 }
 
 void GameSession::updateGuestPlayers(IGameplayWorldRuntime &worldRuntime, float deltaSeconds)
@@ -2457,6 +2507,18 @@ CinematicRuntime &GameSession::cinematicRuntime()
     return m_cinematicRuntime;
 }
 
+std::vector<float> GameSession::takeLightningFlashes()
+{
+    std::vector<float> distances;
+    distances.swap(m_lightningFlashDistances);
+    return distances;
+}
+
+uint32_t GameSession::lightningFlashCount() const
+{
+    return m_lightningFlashCount;
+}
+
 const CinematicRuntime &GameSession::cinematicRuntime() const
 {
     return m_cinematicRuntime;
@@ -2507,6 +2569,7 @@ void GameSession::stopCinematics()
 {
     m_cinematicRuntime.stop();
     m_cinematicRuntime.shake().clear();
+    m_lightningFlashDistances.clear();
 }
 
 void GameSession::finishAmbientCinematic()
@@ -2560,6 +2623,24 @@ bool GameSession::updateCinematics(const GameplayInputFrame &input, float deltaS
         }
 
         pEvents->cameraShakeRequests.clear();
+
+        // Lightning strikes: the view that draws next flashes its weather and queues the thunder by this distance.
+        for (const EventRuntimeState::LightningFlashRequest &request : pEvents->lightningFlashRequests)
+        {
+            const float dx = pWorldRuntime->partyX() - request.x;
+            const float dy = pWorldRuntime->partyY() - request.y;
+            const float dz = pWorldRuntime->partyFootZ() - request.z;
+
+            if (m_lightningFlashDistances.size() >= MaxPendingLightningFlashes)
+            {
+                m_lightningFlashDistances.erase(m_lightningFlashDistances.begin());
+            }
+
+            m_lightningFlashDistances.push_back(std::sqrt(dx * dx + dy * dy + dz * dz));
+            ++m_lightningFlashCount;
+        }
+
+        pEvents->lightningFlashRequests.clear();
 
         if (pEvents->pendingCinematicSkip)
         {

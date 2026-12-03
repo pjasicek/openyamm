@@ -257,6 +257,15 @@ struct EventRuntimeState
         float outerRadius = 0.0f;
     };
 
+    // evt.LightningFlash(x, y, z): a lightning strike at that point lights the sky in the map's flash colour and its
+    // thunder follows by the distance to the party (weather, game/outdoor/WeatherPresentation.h).
+    struct LightningFlashRequest
+    {
+        float x = 0.0f;
+        float y = 0.0f;
+        float z = 0.0f;
+    };
+
     struct PendingInputPrompt
     {
         enum class Kind : uint8_t
@@ -873,6 +882,7 @@ struct EventRuntimeState
     std::optional<PendingCinematic> pendingCinematic;
     bool pendingCinematicSkip = false;
     std::vector<CameraShakeRequest> cameraShakeRequests;
+    std::vector<LightningFlashRequest> lightningFlashRequests;
     bool pendingReturnToMainMenu = false;
     // AddValue(Experience) gives the value as it is, past the rules' event experience (MAW's unscaled rewards).
     bool unscaledExperience = false;

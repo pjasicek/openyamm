@@ -358,8 +358,8 @@ bool WeatherRules::loadFromYaml(const std::string &yamlText, std::string &errorM
                 float value = 0.0f;
 
                 if (!parser.checkKeys(node,
-                        {"rain", "snow", "ash", "ash_look", "dry_lightning", "rain_color", "always", "peak", "fog",
-                            "until_qbit", "then"},
+                        {"rain", "snow", "ash", "ash_look", "dry_lightning", "rain_color", "lightning_color",
+                            "lightning_mix", "always", "peak", "fog", "until_qbit", "then"},
                         where))
                 {
                     return false;
@@ -414,6 +414,35 @@ bool WeatherRules::loadFromYaml(const std::string &yamlText, std::string &errorM
                     }
 
                     chances.rainColor = color;
+                }
+
+                if (node["lightning_color"])
+                {
+                    std::array<float, 3> color = WeatherLightningLook{}.color;
+
+                    if (!parser.readOptionalFloats(node, "lightning_color", color, 0.0f, 4.0f, where))
+                    {
+                        return false;
+                    }
+
+                    chances.lightningColor = color;
+                }
+
+                if (node["lightning_mix"])
+                {
+                    std::array<float, 3> mix = WeatherLightningLook{}.dryMix;
+
+                    if (!parser.readOptionalFloats(node, "lightning_mix", mix, 0.0f, 100.0f, where))
+                    {
+                        return false;
+                    }
+
+                    if (mix[0] + mix[1] + mix[2] <= 0.0f)
+                    {
+                        return parser.fail(where + ".lightning_mix needs a share above 0");
+                    }
+
+                    chances.lightningMix = mix;
                 }
 
                 if (node["rain"])
@@ -802,6 +831,8 @@ WeatherMapSettings resolveWeatherMapSettings(const WeatherRules &rules, uint32_t
         settings.ashEnabled = settings.ashChancePercent > 0.0f;
         settings.dryLightningPercent = entry.dryLightningPercent.value_or(0.0f);
         settings.rainColor = entry.rainColor.value_or(DefaultRainColor);
+        settings.lightning.color = entry.lightningColor.value_or(WeatherLightningLook{}.color);
+        settings.lightning.dryMix = entry.lightningMix.value_or(WeatherLightningLook{}.dryMix);
         settings.fogChancePercent = entry.fogPercent.value_or(std::array<float, 3>{});
 
         // Only a kind the map can have (the scene's or bolster row's rain and snow; ash anywhere).

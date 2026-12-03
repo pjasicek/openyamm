@@ -49,4 +49,5 @@ steps:
     game: guest
   - console: {line: coop net, expect_contains: "joined as player 1, map revision 2"}
     game: guest
-  - console: {line: coop show, expect_contains: "player 1 at -2912 -1696"}
+  # North of the host: 96 east is the lip of the temple's drop (GameSession::guestPlaceBeside).
+  - console: {line: coop show, expect_contains: "player 1 at -3008 -1600"}

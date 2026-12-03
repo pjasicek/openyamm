@@ -10019,9 +10019,15 @@ WeatherMapSettings OutdoorWorldRuntime::weatherMapSettings() const
             settings.alwaysPeak = map.alwaysPeak;
         }
         settings.rainColor = map.rainColor;
+        settings.lightning = map.lightning;
     }
 
     return settings;
+}
+
+WeatherLightningLook OutdoorWorldRuntime::lightningLook() const
+{
+    return m_outdoorWeatherProfile.has_value() ? m_outdoorWeatherProfile->weatherMap.lightning : WeatherLightningLook{};
 }
 
 bool OutdoorWorldRuntime::isMergedWeatherMap() const

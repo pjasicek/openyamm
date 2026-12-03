@@ -97,6 +97,7 @@ SkyFogUniformValues packSkyFogUniform(const SkyFrameState *pFrame, const SkySurr
     values[6] = {std::max(surroundings.camera[0], MinimumSeaViewHeight), SeaHazeDistance, surroundings.camera[1],
         surroundings.camera[2]};
     values[7] = surroundings.seaSideWeights;
+    values[SkyFogLightning] = vec4(frame.lightningColor, 0.0f);
 
     if (surroundings.hasVoid)
     {

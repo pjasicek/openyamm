@@ -809,6 +809,8 @@ public:
     const WeatherRules &weatherRules() const;
     // The map's weather.yml settings (chances, ash look, dry lightning, rain colour).
     WeatherMapSettings weatherMapSettings() const;
+    // The map's lightning look (weather.yml lightning_color, lightning_mix), without copying the settings.
+    WeatherLightningLook lightningLook() const;
     WeatherSample rolledWeatherAt(double gameMinutes) const;
     void advanceGameMinutes(float minutes) override;
     void updateMapActors(float deltaSeconds, float partyX, float partyY, float partyZ);

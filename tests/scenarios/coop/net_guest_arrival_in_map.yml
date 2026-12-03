@@ -1,0 +1,37 @@
+id: coop.net_guest_arrival_in_map
+title: "Co-op - a guest arriving with the host in a narrow entrance stands on the map's floor, not in its wall"
+world: mm7
+mode: faithful
+tags: [coop, regression]
+steps:
+  - note:
+      text: >-
+        Reported on Discord (2026-12-02): the guest kept arriving out of bounds in Castle Harmondale. A guest was put
+        a fixed 96 units east of where the host arrived, and Castle Harmondale's entrance is a corridor running north
+        whose east wall is nearer than that: the place had no floor. A guest now takes the first place beside the host
+        with a floor at the host's height and a clear line to it (east, west, north, south, then the diagonals): here
+        the corridor's west side.
+  - new_game_flow:
+      start_map: 7out02.odm
+  - advance_runtime: {seconds: 1}
+  - coop_guest: {}
+  - new_game_flow:
+      start_map: 7out02.odm
+    game: guest
+  - coop_join: {expect: joined}
+  - lua_event:
+      source: "evt.MoveToMap(-5073, -2842, 1, 512, 0, 0, 0, 9, '7d29.blv')"
+  - advance_runtime: {seconds: 0.2, present_dialogs: true}
+  - select_topic: {kind: map_transition_confirm, action_id: 0}
+  - advance_runtime: {seconds: 0.5, follow_map_move: true}
+  - select_topic: {match_label: "Travel"}
+    game: guest
+  - advance_runtime: {seconds: 2, follow_map_move: true}
+  - assert: {map: 7d29.blv}
+  - assert: {map: 7d29.blv}
+    game: guest
+  - console: {line: coop show, expect_contains: "player 1 at -5169 -2842 0"}
+  - advance_runtime: {seconds: 2}
+  - assert:
+      party_position: {x: -5169, y: -2842, radius: 8, z_min: -8, z_max: 8}
+    game: guest

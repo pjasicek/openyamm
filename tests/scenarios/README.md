@@ -252,13 +252,14 @@ The local player is player 0; the console adds the others.
   beside it. `coop pose <p> x y z` places a player, `coop damage <p> <amount>` hurts every member, `coop mark <p>`
   notes its hit points for a later `coop check <p> hp_lost`, `coop remove <p>` takes the player out and `coop show`
   lists everyone (a player in the air by Fly is marked `flying`) and a waiting travel proposal.
-- `coop check <p> <hp|max_hp|hurt|xp|skill_points|actions|gold|food|down|day|auras|quest_items|bag_items|pouch_items>
-  <op> <value>` fails the step when the comparison does not hold (`day` is the game day counted from the start, the
-  same for every player; `auras` the number of auras the ruleset keeps for that party; `quest_items` what lies in the
-  world's quest pouch as that party sees it; `bag_items` what lies in its members' open bags; `pouch_items` what
-  lies in the party's own pouches, where MAW keeps potions; `skill_points` its members' unspent ones; `actions`,
-  for player 0 in a network session only, the swings, shots, casts and talents the game's own character has begun, as
-  the other games' bodies of it show them: `net_solo_guest_swing_rate.yml`).
+- `coop check <p> <hp|max_hp|hurt|xp|skill_points|actions|gold|food|down|day|auras|followers|quest_items|bag_items|
+  pouch_items> <op> <value>` fails the step when the comparison does not hold (`day` is the game day counted from the
+  start, the same for every player; `auras` the number of auras the ruleset keeps for that party; `followers` the
+  NPCs following it (`net_guest_turns_in_dwarves.yml`); `quest_items` what lies in the world's quest pouch as that
+  party sees it; `bag_items` what lies in its members' open bags; `pouch_items` what lies in the party's own pouches,
+  where MAW keeps potions; `skill_points` its members' unspent ones; `actions`, for player 0 in a network session
+  only, the swings, shots, casts and talents the game's own character has begun, as the other games' bodies of it
+  show them: `net_solo_guest_swing_rate.yml`).
 - `coop targets [radius] [most switches]` (a host's console) lists every living monster hostile to the party, within
   the radius of the local party when one is given, with the player whose party it fights and how often it has turned
   from one player's party to another's ("actor 5 Grey Wolf fights player 0, 0 switches"). With the third word the

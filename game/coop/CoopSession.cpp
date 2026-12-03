@@ -77,8 +77,6 @@ constexpr size_t MaxUnadmittedBytes = 4u * 1024u * 1024u;
 // How far from where the host has a guest a lying item may be for the guest to take it: a player's reach, and as
 // much again for the steps the host has not heard of yet.
 constexpr float TakeReach = 1024.0f;
-// A guest appears this far beside the host, and each further guest as far again.
-constexpr float GuestArrivalSpacing = 96.0f;
 // What a WorldCopy is: the one a guest's player asked for by a name, the one kept without asking when the host
 // saved, and the last one of a host that is ending its session.
 constexpr uint8_t WorldCopyAsked = 0;
@@ -2192,9 +2190,11 @@ void CoopSession::hostHandleHello(HostPeer &peer, Engine::ByteReader &reader)
         keptIds.push_back(seat.shown.id);
     }
 
-    // Beside the host, each guest a step further.
-    GameplayPlayerBody body = {pWorldRuntime->partyX(), pWorldRuntime->partyY(), pWorldRuntime->partyFootZ(), 0.0f};
-    body.x += GuestArrivalSpacing * float(m_session.guestPlayers().size() + 1);
+    // Beside the host, each guest in a place of its own.
+    const GameplayPlayerBody host = {
+        pWorldRuntime->partyX(), pWorldRuntime->partyY(), pWorldRuntime->partyFootZ(), 0.0f};
+    const GameplayPlayerBody body =
+        GameSession::guestPlaceBeside(*pWorldRuntime, host, m_session.guestPlayers().size());
     peer.player = m_session.addGuestPlayer(character, body, wantedId, keptIds);
     peer.name = name;
 

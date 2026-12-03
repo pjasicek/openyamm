@@ -542,6 +542,7 @@ const SkyFrameState &SkyStateModel::update(const SkyInputs &inputs, float realDe
     }
 
     m_frame.lightningFlash = std::clamp(inputs.lightningFlash, 0.0f, 1.0f);
+    m_frame.lightningColor = inputs.lightningColor;
     return m_frame;
 }
 
