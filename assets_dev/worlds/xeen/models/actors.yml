@@ -6538,10 +6538,11 @@ actors:
       head:
         node: Head
         offset:
-        - -0.0081
-        - 0.2761
-        - -0.1613
+        - -0.002000
+        - 0.325824
+        - 0.075077
     events:
+      attack_melee: {impact: 0.421}
       attack_ranged:
         impact: 0.421
         glow:
@@ -6586,10 +6587,11 @@ actors:
       head:
         node: Head
         offset:
-        - -0.0081
-        - 0.2761
-        - -0.1613
+        - -0.002000
+        - 0.325824
+        - 0.075077
     events:
+      attack_melee: {impact: 0.421}
       attack_ranged:
         impact: 0.421
         glow:
@@ -9916,19 +9918,19 @@ actors:
     fidget: Fidget
 - descriptor: Xeen Alicia the Just
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 95.3
+  scale: 97.8958
   yaw_offset: -1.570796327
   skin: m342_aa
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4322
-    run_stride_length: 2.1609
-    upper_body_root: B_Spine
+    stride_length: 1.4301
+    run_stride_length: 2.1909
+    upper_body_root: FHP Spine1
     look:
       nodes:
-      - B_Neck
-      - B_Head
+      - FHP Neck
+      - FHP Head
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -10333,19 +10335,19 @@ actors:
   skin: xvam_d
 - descriptor: Xeen Camilla the Captured
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 95.3
+  scale: 97.8958
   yaw_offset: -1.570796327
   skin: m342_ab
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4322
-    run_stride_length: 2.1609
-    upper_body_root: B_Spine
+    stride_length: 1.4301
+    run_stride_length: 2.1909
+    upper_body_root: FHP Spine1
     look:
       nodes:
-      - B_Neck
-      - B_Head
+      - FHP Neck
+      - FHP Head
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -10359,19 +10361,19 @@ actors:
     fidget: Fidget
 - descriptor: Xeen Aretha the Helpless
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 95.3
+  scale: 97.8958
   yaw_offset: -1.570796327
   skin: m342_ba
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4322
-    run_stride_length: 2.1609
-    upper_body_root: B_Spine
+    stride_length: 1.4301
+    run_stride_length: 2.1909
+    upper_body_root: FHP Spine1
     look:
       nodes:
-      - B_Neck
-      - B_Head
+      - FHP Neck
+      - FHP Head
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -10385,19 +10387,19 @@ actors:
     fidget: Fidget
 - descriptor: Xeen Isabella the Victim
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 95.3
+  scale: 97.8958
   yaw_offset: -1.570796327
   skin: m342_ca
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4322
-    run_stride_length: 2.1609
-    upper_body_root: B_Spine
+    stride_length: 1.4301
+    run_stride_length: 2.1909
+    upper_body_root: FHP Spine1
     look:
       nodes:
-      - B_Neck
-      - B_Head
+      - FHP Neck
+      - FHP Head
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -10411,14 +10413,14 @@ actors:
     fidget: Fidget
 - descriptor: Xeen Rhett the Wimp
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 102.6
+  scale: 103.739
   yaw_offset: -1.570796327
   skin: m352_aa
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.96
-    run_stride_length: 1.8302
+    stride_length: 1.3606
+    run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
       nodes:

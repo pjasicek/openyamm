@@ -902,8 +902,9 @@ actors:
       max_yaw_degrees: 45
       max_pitch_degrees: 30
     sockets:
-      head: {node: Head, offset: [-0.0081, 0.2761, -0.1613]}
+      head: {node: Head, offset: [-0.002000, 0.325824, 0.075077]}
     events:
+      attack_melee: {impact: 0.421}
       attack_ranged: {impact: 0.421, glow: [head], release: head, glow_scale: 1.2}
       cast: {glow: [head], release: head, glow_scale: 1.2}
   clips:
@@ -934,8 +935,9 @@ actors:
       max_yaw_degrees: 45
       max_pitch_degrees: 30
     sockets:
-      head: {node: Head, offset: [-0.0081, 0.2761, -0.1613]}
+      head: {node: Head, offset: [-0.002000, 0.325824, 0.075077]}
     events:
+      attack_melee: {impact: 0.421}
       attack_ranged: {impact: 0.421, glow: [head], release: head, glow_scale: 1.2}
       cast: {impact: 0.411, glow: [head], release: head, glow_scale: 1.2}
   clips:
@@ -966,8 +968,9 @@ actors:
       max_yaw_degrees: 45
       max_pitch_degrees: 30
     sockets:
-      head: {node: Head, offset: [-0.0081, 0.2761, -0.1613]}
+      head: {node: Head, offset: [-0.002000, 0.325824, 0.075077]}
     events:
+      attack_melee: {impact: 0.421}
       attack_ranged: {impact: 0.421, glow: [head], release: head, glow_scale: 1.2}
       cast: {impact: 0.411, glow: [head], release: head, glow_scale: 1.2}
   clips:
@@ -2867,11 +2870,11 @@ actors:
     run_stride_length: 1.602
     sprint: Sprint
     sprint_stride_length: 3.7784
-    upper_body_root: B_Spine
+    upper_body_root: Bip01 Spine
     look:
       nodes:
-      - B_Neck
-      - B_Head
+      - Bip01 Neck
+      - Bip01 Head
       max_yaw_degrees: 60
       max_pitch_degrees: 35
     events:
@@ -2901,11 +2904,11 @@ actors:
     run_stride_length: 1.602
     sprint: Sprint
     sprint_stride_length: 3.7784
-    upper_body_root: B_Spine
+    upper_body_root: Bip01 Spine
     look:
       nodes:
-      - B_Neck
-      - B_Head
+      - Bip01 Neck
+      - Bip01 Head
       max_yaw_degrees: 60
       max_pitch_degrees: 35
     events:
@@ -2935,11 +2938,11 @@ actors:
     run_stride_length: 1.602
     sprint: Sprint
     sprint_stride_length: 3.7784
-    upper_body_root: B_Spine
+    upper_body_root: Bip01 Spine
     look:
       nodes:
-      - B_Neck
-      - B_Head
+      - Bip01 Neck
+      - Bip01 Head
       max_yaw_degrees: 60
       max_pitch_degrees: 35
     events:

@@ -596,24 +596,24 @@ actors:
 # Skeleton (397), palette 399 green
 - descriptor: Skeleton Warrior A
   model: worlds/mm7/models/mm7_m398.glb
-  scale: 119.5
+  scale: 125.67
   yaw_offset: -1.570796327
   skin: m398_a
   animation:
     cast: Attack
     run: Jog
-    stride_length: 1.656
-    run_stride_length: 2.7115
+    stride_length: 1.4508
+    run_stride_length: 1.2224
     sprint: Sprint
-    sprint_stride_length: 3.7857
-    upper_body_root: B_Spine
+    sprint_stride_length: 1.6588
+    upper_body_root: Bip01 Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [Bip01 Head]
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     events:
-      attack_melee: {impact: 0.887}
-      attack_ranged: {impact: 0.887}
+      attack_melee: {impact: 0.75}
+      attack_ranged: {impact: 0.75}
   clips:
     standing: Standing
     walking: Walking
@@ -622,35 +622,37 @@ actors:
     hit: Hit
     dying: Death
     dead: Dead
-    fidget: Fidget
+    fidget: FidgetLong
   attachments:
   - model: worlds/mm7/models/mm7_m398_sword.glb
     node: Sword
   - model: worlds/mm7/models/mm7_m398_arrows.glb
     node: Arrows
+  - model: worlds/mm7/models/mm7_m398_arrows_flank.glb
+    node: ArrowsFlank
 
 # Skeleton Warrior (398), palette 63 blue
 - descriptor: Skeleton Warrior B
   model: worlds/mm7/models/mm7_m398.glb
-  scale: 119.5
+  scale: 125.67
   scale_reference: Skeleton Warrior A
   yaw_offset: -1.570796327
   skin: m398_b
   animation:
     cast: Attack
     run: Jog
-    stride_length: 1.656
-    run_stride_length: 2.7115
+    stride_length: 1.4508
+    run_stride_length: 1.2224
     sprint: Sprint
-    sprint_stride_length: 3.7857
-    upper_body_root: B_Spine
+    sprint_stride_length: 1.6588
+    upper_body_root: Bip01 Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [Bip01 Head]
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     events:
-      attack_melee: {impact: 0.887}
-      attack_ranged: {impact: 0.887}
+      attack_melee: {impact: 0.75}
+      attack_ranged: {impact: 0.75}
   clips:
     standing: Standing
     walking: Walking
@@ -665,29 +667,31 @@ actors:
     node: Sword
   - model: worlds/mm7/models/mm7_m398_arrows.glb
     node: Arrows
+  - model: worlds/mm7/models/mm7_m398_arrows_flank.glb
+    node: ArrowsFlank
 
 # Skeleton Lord (399), palette 64 brown-red
 - descriptor: Skeleton Warrior C
   model: worlds/mm7/models/mm7_m398.glb
-  scale: 119.5
+  scale: 125.67
   scale_reference: Skeleton Warrior A
   yaw_offset: -1.570796327
   skin: m398_c
   animation:
     cast: Attack
     run: Jog
-    stride_length: 1.656
-    run_stride_length: 2.7115
+    stride_length: 1.4508
+    run_stride_length: 1.2224
     sprint: Sprint
-    sprint_stride_length: 3.7857
-    upper_body_root: B_Spine
+    sprint_stride_length: 1.6588
+    upper_body_root: Bip01 Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [Bip01 Head]
       max_yaw_degrees: 45
       max_pitch_degrees: 25
     events:
-      attack_melee: {impact: 0.887}
-      attack_ranged: {impact: 0.887}
+      attack_melee: {impact: 0.75}
+      attack_ranged: {impact: 0.75}
   clips:
     standing: Standing
     walking: Walking
@@ -702,6 +706,8 @@ actors:
     node: Sword
   - model: worlds/mm7/models/mm7_m398_arrows.glb
     node: Arrows
+  - model: worlds/mm7/models/mm7_m398_arrows_flank.glb
+    node: ArrowsFlank
 
 # MM7 Wight (m430, descriptors 421-423), Claude rig-first project level_generation/creatures/mm7_m430_claude:
 # floor-length robe weighted like a dress with skirt bones for the death, geodesic sleeve weights, overhead slash,
@@ -1447,22 +1453,22 @@ actors:
   skin: m406_a
   animation:
     run: Jog
-    stride_length: 1.715
-    run_stride_length: 2.9094
+    stride_length: 1.7013
+    run_stride_length: 1.9894
     sprint: Sprint
-    sprint_stride_length: 4.0482
-    upper_body_root: B_Spine
+    sprint_stride_length: 2.9207
+    upper_body_root: Bip01 Spine
     look:
       nodes:
-      - B_Neck
-      - B_Head
+      - Bip01 Neck
+      - Bip01 Head
       max_yaw_degrees: 60
       max_pitch_degrees: 35
     events:
       attack_melee:
-        impact: 1.07
+        impact: 0.75
       attack_ranged:
-        impact: 1.07
+        impact: 0.75
   clips:
     standing: Standing
     walking: Walking
@@ -1483,22 +1489,22 @@ actors:
   skin: m406_b
   animation:
     run: Jog
-    stride_length: 1.715
-    run_stride_length: 2.9094
+    stride_length: 1.7013
+    run_stride_length: 1.9894
     sprint: Sprint
-    sprint_stride_length: 4.0482
-    upper_body_root: B_Spine
+    sprint_stride_length: 2.9207
+    upper_body_root: Bip01 Spine
     look:
       nodes:
-      - B_Neck
-      - B_Head
+      - Bip01 Neck
+      - Bip01 Head
       max_yaw_degrees: 60
       max_pitch_degrees: 35
     events:
       attack_melee:
-        impact: 1.07
+        impact: 0.75
       attack_ranged:
-        impact: 1.07
+        impact: 0.75
   clips:
     standing: Standing
     walking: Walking
@@ -1519,22 +1525,22 @@ actors:
   skin: m406_c
   animation:
     run: Jog
-    stride_length: 1.715
-    run_stride_length: 2.9094
+    stride_length: 1.7013
+    run_stride_length: 1.9894
     sprint: Sprint
-    sprint_stride_length: 4.0482
-    upper_body_root: B_Spine
+    sprint_stride_length: 2.9207
+    upper_body_root: Bip01 Spine
     look:
       nodes:
-      - B_Neck
-      - B_Head
+      - Bip01 Neck
+      - Bip01 Head
       max_yaw_degrees: 60
       max_pitch_degrees: 35
     events:
       attack_melee:
-        impact: 1.07
+        impact: 0.75
       attack_ranged:
-        impact: 1.07
+        impact: 0.75
   clips:
     standing: Standing
     walking: Walking
@@ -1903,10 +1909,10 @@ actors:
   skin: m190_a
   animation:
     run: Running
-    stride_length: 1.1715
-    run_stride_length: 2.542
+    stride_length: 1.0751
+    run_stride_length: 1.7294
     sprint: Sprint
-    sprint_stride_length: 2.9071
+    sprint_stride_length: 1.9465
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -1916,9 +1922,9 @@ actors:
       - B_Head
     events:
       attack_melee:
-        impact: 1.134
+        impact: 1.0
       attack_ranged:
-        impact: 1.134
+        impact: 1.0
   clips:
     standing: Standing
     walking: Walk2
@@ -1939,10 +1945,10 @@ actors:
   skin: m190_b
   animation:
     run: Running
-    stride_length: 1.1715
-    run_stride_length: 2.542
+    stride_length: 1.0751
+    run_stride_length: 1.7294
     sprint: Sprint
-    sprint_stride_length: 2.9071
+    sprint_stride_length: 1.9465
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -1952,9 +1958,9 @@ actors:
       - B_Head
     events:
       attack_melee:
-        impact: 1.134
+        impact: 1.0
       attack_ranged:
-        impact: 1.134
+        impact: 1.0
   clips:
     standing: Standing
     walking: Walk2
@@ -1975,10 +1981,10 @@ actors:
   skin: m190_c
   animation:
     run: Running
-    stride_length: 1.1715
-    run_stride_length: 2.542
+    stride_length: 1.0751
+    run_stride_length: 1.7294
     sprint: Sprint
-    sprint_stride_length: 2.9071
+    sprint_stride_length: 1.9465
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -1988,9 +1994,9 @@ actors:
       - B_Head
     events:
       attack_melee:
-        impact: 1.134
+        impact: 1.0
       attack_ranged:
-        impact: 1.134
+        impact: 1.0
   clips:
     standing: Standing
     walking: Walk2
@@ -2228,8 +2234,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.301
-    run_stride_length: 2.2249
+    stride_length: 1.22
+    run_stride_length: 1.7295
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2257,8 +2263,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.301
-    run_stride_length: 2.2249
+    stride_length: 1.22
+    run_stride_length: 1.7295
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2286,8 +2292,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.301
-    run_stride_length: 2.2249
+    stride_length: 1.22
+    run_stride_length: 1.7295
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2315,8 +2321,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.301
-    run_stride_length: 2.2249
+    stride_length: 1.22
+    run_stride_length: 1.7295
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2344,8 +2350,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.301
-    run_stride_length: 2.2249
+    stride_length: 1.22
+    run_stride_length: 1.7295
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2373,8 +2379,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.301
-    run_stride_length: 2.2249
+    stride_length: 1.22
+    run_stride_length: 1.7295
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2402,8 +2408,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.301
-    run_stride_length: 2.2249
+    stride_length: 1.22
+    run_stride_length: 1.7295
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2431,8 +2437,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.301
-    run_stride_length: 2.2249
+    stride_length: 1.22
+    run_stride_length: 1.7295
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -2460,8 +2466,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.301
-    run_stride_length: 2.2249
+    stride_length: 1.22
+    run_stride_length: 1.7295
     upper_body_root: B_Spine
     look:
       max_pitch_degrees: 25
@@ -4144,14 +4150,14 @@ actors:
 # MM7 Peasant Human1 Male (batch K, mm7_m352_claude; reduced mm7_m352_reduce_claude): 9 skins (tunic/hair/beard ramps, palettes 353-361); peasants walk for run and attack (native).
 - descriptor: Peasant Human1 MaleA A
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 102.6
+  scale: 103.739
   yaw_offset: -1.570796327
   skin: m352_aa
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.96
-    run_stride_length: 1.8302
+    stride_length: 1.3606
+    run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
@@ -4169,14 +4175,14 @@ actors:
 
 - descriptor: Peasant Human1 MaleA B
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 102.6
+  scale: 103.739
   yaw_offset: -1.570796327
   skin: m352_ab
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.96
-    run_stride_length: 1.8302
+    stride_length: 1.3606
+    run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
@@ -4194,14 +4200,14 @@ actors:
 
 - descriptor: Peasant Human1 MaleA C
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 102.6
+  scale: 103.739
   yaw_offset: -1.570796327
   skin: m352_ac
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.96
-    run_stride_length: 1.8302
+    stride_length: 1.3606
+    run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
@@ -4219,14 +4225,14 @@ actors:
 
 - descriptor: Peasant Human1 MaleB A
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 102.6
+  scale: 103.739
   yaw_offset: -1.570796327
   skin: m352_ba
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.96
-    run_stride_length: 1.8302
+    stride_length: 1.3606
+    run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
@@ -4244,14 +4250,14 @@ actors:
 
 - descriptor: Peasant Human1 MaleB B
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 102.6
+  scale: 103.739
   yaw_offset: -1.570796327
   skin: m352_bb
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.96
-    run_stride_length: 1.8302
+    stride_length: 1.3606
+    run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
@@ -4269,14 +4275,14 @@ actors:
 
 - descriptor: Peasant Human1 MaleB C
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 102.6
+  scale: 103.739
   yaw_offset: -1.570796327
   skin: m352_bc
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.96
-    run_stride_length: 1.8302
+    stride_length: 1.3606
+    run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
@@ -4294,14 +4300,14 @@ actors:
 
 - descriptor: Peasant Human1 MaleC A
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 102.6
+  scale: 103.739
   yaw_offset: -1.570796327
   skin: m352_ca
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.96
-    run_stride_length: 1.8302
+    stride_length: 1.3606
+    run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
@@ -4319,14 +4325,14 @@ actors:
 
 - descriptor: Peasant Human1 MaleC B
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 102.6
+  scale: 103.739
   yaw_offset: -1.570796327
   skin: m352_cb
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.96
-    run_stride_length: 1.8302
+    stride_length: 1.3606
+    run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
@@ -4344,14 +4350,14 @@ actors:
 
 - descriptor: Peasant Human1 MaleC C
   model: worlds/mm7/models/mm7_m352.glb
-  scale: 102.6
+  scale: 103.739
   yaw_offset: -1.570796327
   skin: m352_cc
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.96
-    run_stride_length: 1.8302
+    stride_length: 1.3606
+    run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
       nodes: [B_Neck, B_Head]
@@ -4369,17 +4375,17 @@ actors:
 # MM7 Peasant Human1 Female (batch K, mm7_m342_claude; reduced mm7_m342_reduce_claude): robe chains, legs under the skirt, 9 skins (dress/hair, palettes 343-351).
 - descriptor: Peasant Human1 FemaleA A
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 95.3
+  scale: 97.8958
   yaw_offset: -1.570796327
   skin: m342_aa
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4322
-    run_stride_length: 2.1609
-    upper_body_root: B_Spine
+    stride_length: 1.4301
+    run_stride_length: 2.1909
+    upper_body_root: FHP Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [FHP Neck, FHP Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -4394,17 +4400,17 @@ actors:
 
 - descriptor: Peasant Human1 FemaleA B
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 95.3
+  scale: 97.8958
   yaw_offset: -1.570796327
   skin: m342_ab
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4322
-    run_stride_length: 2.1609
-    upper_body_root: B_Spine
+    stride_length: 1.4301
+    run_stride_length: 2.1909
+    upper_body_root: FHP Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [FHP Neck, FHP Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -4419,17 +4425,17 @@ actors:
 
 - descriptor: Peasant Human1 FemaleA C
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 95.3
+  scale: 97.8958
   yaw_offset: -1.570796327
   skin: m342_ac
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4322
-    run_stride_length: 2.1609
-    upper_body_root: B_Spine
+    stride_length: 1.4301
+    run_stride_length: 2.1909
+    upper_body_root: FHP Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [FHP Neck, FHP Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -4444,17 +4450,17 @@ actors:
 
 - descriptor: Peasant Human1 FemaleB A
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 95.3
+  scale: 97.8958
   yaw_offset: -1.570796327
   skin: m342_ba
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4322
-    run_stride_length: 2.1609
-    upper_body_root: B_Spine
+    stride_length: 1.4301
+    run_stride_length: 2.1909
+    upper_body_root: FHP Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [FHP Neck, FHP Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -4469,17 +4475,17 @@ actors:
 
 - descriptor: Peasant Human1 FemaleB B
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 95.3
+  scale: 97.8958
   yaw_offset: -1.570796327
   skin: m342_bb
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4322
-    run_stride_length: 2.1609
-    upper_body_root: B_Spine
+    stride_length: 1.4301
+    run_stride_length: 2.1909
+    upper_body_root: FHP Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [FHP Neck, FHP Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -4494,17 +4500,17 @@ actors:
 
 - descriptor: Peasant Human1 FemaleB C
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 95.3
+  scale: 97.8958
   yaw_offset: -1.570796327
   skin: m342_bc
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4322
-    run_stride_length: 2.1609
-    upper_body_root: B_Spine
+    stride_length: 1.4301
+    run_stride_length: 2.1909
+    upper_body_root: FHP Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [FHP Neck, FHP Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -4519,17 +4525,17 @@ actors:
 
 - descriptor: Peasant Human1 FemaleC A
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 95.3
+  scale: 97.8958
   yaw_offset: -1.570796327
   skin: m342_ca
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4322
-    run_stride_length: 2.1609
-    upper_body_root: B_Spine
+    stride_length: 1.4301
+    run_stride_length: 2.1909
+    upper_body_root: FHP Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [FHP Neck, FHP Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -4544,17 +4550,17 @@ actors:
 
 - descriptor: Peasant Human1 FemaleC B
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 95.3
+  scale: 97.8958
   yaw_offset: -1.570796327
   skin: m342_cb
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4322
-    run_stride_length: 2.1609
-    upper_body_root: B_Spine
+    stride_length: 1.4301
+    run_stride_length: 2.1909
+    upper_body_root: FHP Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [FHP Neck, FHP Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -4569,17 +4575,17 @@ actors:
 
 - descriptor: Peasant Human1 FemaleC C
   model: worlds/mm7/models/mm7_m342.glb
-  scale: 95.3
+  scale: 97.8958
   yaw_offset: -1.570796327
   skin: m342_cc
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.4322
-    run_stride_length: 2.1609
-    upper_body_root: B_Spine
+    stride_length: 1.4301
+    run_stride_length: 2.1909
+    upper_body_root: FHP Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [FHP Neck, FHP Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -4600,11 +4606,11 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.89
-    run_stride_length: 2.0639
-    upper_body_root: B_Spine
+    stride_length: 1.5518
+    run_stride_length: 2.3081
+    upper_body_root: Bip01 Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [Bip01 Neck, Bip01 Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -4625,11 +4631,11 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.89
-    run_stride_length: 2.0639
-    upper_body_root: B_Spine
+    stride_length: 1.5518
+    run_stride_length: 2.3081
+    upper_body_root: Bip01 Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [Bip01 Neck, Bip01 Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -4650,11 +4656,11 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.89
-    run_stride_length: 2.0639
-    upper_body_root: B_Spine
+    stride_length: 1.5518
+    run_stride_length: 2.3081
+    upper_body_root: Bip01 Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [Bip01 Neck, Bip01 Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -4675,11 +4681,11 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.89
-    run_stride_length: 2.0639
-    upper_body_root: B_Spine
+    stride_length: 1.5518
+    run_stride_length: 2.3081
+    upper_body_root: Bip01 Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [Bip01 Neck, Bip01 Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -4700,11 +4706,11 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.89
-    run_stride_length: 2.0639
-    upper_body_root: B_Spine
+    stride_length: 1.5518
+    run_stride_length: 2.3081
+    upper_body_root: Bip01 Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [Bip01 Neck, Bip01 Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -4725,11 +4731,11 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.89
-    run_stride_length: 2.0639
-    upper_body_root: B_Spine
+    stride_length: 1.5518
+    run_stride_length: 2.3081
+    upper_body_root: Bip01 Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [Bip01 Neck, Bip01 Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -4750,11 +4756,11 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.89
-    run_stride_length: 2.0639
-    upper_body_root: B_Spine
+    stride_length: 1.5518
+    run_stride_length: 2.3081
+    upper_body_root: Bip01 Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [Bip01 Neck, Bip01 Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -4775,11 +4781,11 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.89
-    run_stride_length: 2.0639
-    upper_body_root: B_Spine
+    stride_length: 1.5518
+    run_stride_length: 2.3081
+    upper_body_root: Bip01 Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [Bip01 Neck, Bip01 Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -4800,11 +4806,11 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.89
-    run_stride_length: 2.0639
-    upper_body_root: B_Spine
+    stride_length: 1.5518
+    run_stride_length: 2.3081
+    upper_body_root: Bip01 Spine1
     look:
-      nodes: [B_Neck, B_Head]
+      nodes: [Bip01 Neck, Bip01 Head]
       max_yaw_degrees: 60
       max_pitch_degrees: 35
   clips:
@@ -5755,7 +5761,7 @@ actors:
   yaw_offset: -1.570796327
   skin: m394_a
   animation:
-    gait_rate: [0.8, 1.5]
+    gait_rate: [0.8, 2.05]
     run: Walking
     stride_length: 2.0
     run_stride_length: 2.0
@@ -5784,7 +5790,7 @@ actors:
   yaw_offset: -1.570796327
   skin: m394_b
   animation:
-    gait_rate: [0.8, 1.5]
+    gait_rate: [0.8, 2.05]
     run: Walking
     stride_length: 2.0
     run_stride_length: 2.0
@@ -5813,7 +5819,7 @@ actors:
   yaw_offset: -1.570796327
   skin: m394_c
   animation:
-    gait_rate: [0.8, 1.5]
+    gait_rate: [0.8, 2.05]
     run: Walking
     stride_length: 2.0
     run_stride_length: 2.0
