@@ -9,7 +9,9 @@ pursued the party for minutes without moving and shot from inside the spire. Thi
 - inside: the body's middle lies inside a decoration solid (outdoors a `collision:` model, indoors the scene's
   `decoration_collision_faces`): a vertical line up from it crosses the solid's faces an odd number of times;
 - wall: a blocking, upright face (not a floor or a ceiling, not a portal) cuts into the body deeper than --depth;
-- cylinder: the body overlaps a decoration's collision cylinder (decoration_data.txt radius and height).
+- cylinder: the body overlaps a decoration's collision cylinder (decoration_data.txt radius and height);
+- sealed: a walker stands free under a decoration solid but cannot walk out from under it (a cave under a prop whose
+  ways out are narrower than a body; flyers rise out and are not checked).
 
 The body is the one the game moves: outdoors radius 40 for a walker and its own for a flyer (OutdoorWorldRuntime's
 actorCollisionRadius), indoors its own; from the feet to its height. A spawn point is checked as a walker 120 tall.
@@ -32,6 +34,8 @@ from map_export import parse_blv_file, parse_odm_file  # noqa: E402
 
 WALKER_RADIUS = 40.0
 SPAWN_HEIGHT = 120
+SEAL_STEP = 48
+SEAL_REACH = 2048
 UNTOUCHABLE = 0x20000000
 UPRIGHT_NORMAL_Z = 0.70
 # Maps left out of the default list, each with its reason.
@@ -236,6 +240,45 @@ def audit_body(solids, cylinders, x, y, z, radius, height, depth):
     return problems
 
 
+def sealed_under(solids, x, y, z, radius, height, depth):
+    """(what, detail) when a walker standing free under a decoration solid cannot walk out from under it.
+
+    The horn spire's first collision held a cave under its trunk, walled in by roots closer together than any body:
+    Kreegfall's Ashgate Drudge stood in it, free, and no one could reach it (2026-12-02). A walker's centre moves on a
+    48 grid at its own height, from where it stands to past the solid's edge (at most SEAL_REACH away)."""
+    middle = z + height * 0.5
+    for solid in solids:
+        if not solid.shell or not (solid.min[0] < x < solid.max[0] and solid.min[1] < y < solid.max[1]) \
+                or solid.max[2] <= middle:
+            continue
+        roofed = any(abs(f.normal[2]) >= 1e-4 and f.min[0] <= x <= f.max[0] and f.min[1] <= y <= f.max[1]
+                     and point_in_polygon_xy(x, y, f.points)
+                     and (f.offset - f.normal[0] * x - f.normal[1] * y) / f.normal[2] > middle for f in solid.faces)
+        if not roofed:
+            continue
+        x0, x1 = max(solid.min[0] - 96, x - SEAL_REACH), min(solid.max[0] + 96, x + SEAL_REACH)
+        y0, y1 = max(solid.min[1] - 96, y - SEAL_REACH), min(solid.max[1] + 96, y + SEAL_REACH)
+        near = [f for f in solid.faces if f.max[0] >= x0 - radius and f.min[0] <= x1 + radius
+                and f.max[1] >= y0 - radius and f.min[1] <= y1 + radius]
+        local = [Solid(solid.name, near, True)] if near else []
+        columns, rows = int((x1 - x0) // SEAL_STEP) + 1, int((y1 - y0) // SEAL_STEP) + 1
+        start = (min(max(round((y - y0) / SEAL_STEP), 0), rows - 1), min(max(round((x - x0) / SEAL_STEP), 0), columns - 1))
+        seen, stack = {start}, [start]
+        while stack:
+            row, column = stack.pop()
+            if row in (0, rows - 1) or column in (0, columns - 1):
+                break
+            for step in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                cell = (row + step[0], column + step[1])
+                if cell not in seen and not audit_body(local, [], x0 + cell[1] * SEAL_STEP, y0 + cell[0] * SEAL_STEP,
+                                                       z, radius, height, depth):
+                    seen.add(cell)
+                    stack.append(cell)
+        else:
+            return solid.name, f'walled in under it ({len(seen) * SEAL_STEP * SEAL_STEP // 1000}k square units)'
+    return None
+
+
 def parse_positions(path):
     result = []
     for line in Path(path).read_text().splitlines():
@@ -293,7 +336,11 @@ def audit_map(root, stem, bodies, cylinder_rows, positions, depth, suggest=False
             continue
         own = stored_radius if stored_radius else own_radius
         radius = float(own) if not outdoor or (flies and own > 0) else WALKER_RADIUS
-        for kind, what, detail in audit_body(solids, cylinders, x, y, z, radius, height, depth):
+        problems = audit_body(solids, cylinders, x, y, z, radius, height, depth)
+        if not problems and not flies:
+            sealed = sealed_under(solids, x, y, z, radius, height, depth)
+            problems = [('sealed', *sealed)] if sealed else []
+        for kind, what, detail in problems:
             # Indoors the game settles a monster against its room's walls (and a flyer over a solid) as it loads:
             # those are listed, not failed.
             soft = not outdoor and (what == 'rooms' or flies)
@@ -301,8 +348,11 @@ def audit_map(root, stem, bodies, cylinder_rows, positions, depth, suggest=False
                          f'{height}): {what}, {detail}' + (nearest_free(x, y, z, radius, height) if suggest and not soft else ''))
     if positions is None:
         for index, p in spawns:
-            for kind, what, detail in audit_body(solids, cylinders, p['x'], p['y'], p['z'], WALKER_RADIUS,
-                                                 SPAWN_HEIGHT, depth):
+            problems = audit_body(solids, cylinders, p['x'], p['y'], p['z'], WALKER_RADIUS, SPAWN_HEIGHT, depth)
+            if not problems:
+                sealed = sealed_under(solids, p['x'], p['y'], p['z'], WALKER_RADIUS, SPAWN_HEIGHT, depth)
+                problems = [('sealed', *sealed)] if sealed else []
+            for kind, what, detail in problems:
                 soft = not outdoor and what == 'rooms'
                 (notes if soft else lines).append(
                     f"{stem}: {kind}: spawn point {index} at {p['x']} {p['y']} {p['z']}: {what}, {detail}"

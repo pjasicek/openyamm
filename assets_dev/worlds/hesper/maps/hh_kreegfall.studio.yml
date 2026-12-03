@@ -1,7 +1,7 @@
 # Written by oymap install: the Map Studio project this map was built from. The game's `pin` copies it into
 # every pin made on the map; `oymap pins import` files the pin into that project.
 project: "/home/pjasicek/github/OpenYAMM/level_generation/projects/hesper_hive/maps/kreegfall"
-revision: "420cc398da8460c29dfc05ff187c9ca5"
+revision: "c116317faf4160089c00fa180ea50576"
 lock_hash: "5e4f435da93eaafac1ddb36085a5a6bf"
 # Where a party arrives (`into: {map, arrival}` and a neighbour's `arrival: <name>` of other maps).
 arrivals:

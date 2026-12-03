@@ -43,6 +43,8 @@ steps:
         evt.ForPlayer(0)
         assert(not IsAtLeast(CurrentHealth, before - 30), "the strike hurt the party (hp before " .. before .. ")")
         evt.ForPlayer(Players.All); AddValue(CurrentHealth, 100000)
+  # The bolt flashed the sky and queued its thunder (evt.LightningFlash).
+  - console: {line: weather status, expect_contains: "event_lightning=1"}
   # A Lancer (not air-immune) and a Lightning Turret (air-immune), each brought to 40 hit points, each under a bolt.
   - spawn_actor: {monster_id: 10160, x: 2000, y: -8192, z: 416, group: 81}
   - spawn_actor: {monster_id: 10191, x: -2000, y: -8192, z: 416, group: 82}

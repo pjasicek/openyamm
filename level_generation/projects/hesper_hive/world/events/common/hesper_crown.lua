@@ -467,9 +467,9 @@ end
 -- circles), never in the first 30 s after a load, never in a forbidden circle (the arrival, dungeon doors, wells).
 -- A strike: a warning ring and crackle at the point for two seconds, then a bolt from the clouds (a beam from 4,000 up
 -- and an air missile, HHLightning, that hits the monsters within 320: the Kreegan are not air-immune; lightning
--- turrets, columns and the Conductor are), a flash, a light shake; the party within 320 takes 150-300 Air damage
--- (half beyond 160; air resistance applies; MAW's factor as the meteors'). Two strikes in five fall within 1,200 of
--- the party, two in five on the scorched circles, the rest out to 4,500.
+-- turrets, columns and the Conductor are), a red sky flash with its thunder (evt.LightningFlash), a light shake; the
+-- party within 320 takes 150-300 Air damage (half beyond 160; air resistance applies; MAW's factor as the meteors').
+-- Two strikes in five fall within 1,200 of the party, two in five on the scorched circles, the rest out to 4,500.
 --   Hesper.lightningStrike(x, y, z)   a strike at that ground point now (tests, map events); returns its damage
 
 Hesper.LIGHTNING_MAPS = {
@@ -592,6 +592,8 @@ local function lightningImpact()
     end)
     evt.SpawnWorldEffect("mm9:explosion_sparks", x, y, z + 32, 2.5)
     Hesper.soundAt("18LightningBolt03", x, y, z)
+    -- The sky flashes in the storm's red (weather.yml lightning_color) and the thunder follows by the distance.
+    evt.LightningFlash(x, y, z)
     local shake = BOLT.shake
     evt.CameraShake(shake[1], shake[2], x, y, z, shake[3], shake[4])
     local px, py, pz = evt.GetPartyPosition()

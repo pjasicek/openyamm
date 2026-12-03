@@ -32,6 +32,33 @@ PROFILES = {
     'basalt_talus': (21, 65), 'ward_cage': (10, 624), 'horn_palisade': (13, 74),
     'beast_skull': (18, 62), 'weapon_locker': (8, 92), 'ancient_console': (6, 68),
 }
+# The smallest walker a cave must let out: outdoors a walker's collision radius (OutdoorWorldRuntime
+# actorCollisionRadius) and a low body, as tests/actor_prop_overlap.py checks spawn points.
+WALKER_RADIUS, WALKER_HEIGHT = 40, 120
+
+
+def seal_caves(mask, step):
+    """Fill the roofed ground space that no walker can reach from outside the prop.
+
+    The horn spire's trunk stands on a ring of roots: under the trunk is a cave whose ways out, between the roots,
+    are narrower than any monster. A monster placed there can never leave, nor the party come in (Kreegfall's Ashgate
+    Drudge, 2026-12-02). On the ground band a walker's centre keeps its radius from the solid; the space it cannot
+    reach or touch from outside, under a roof, becomes solid up to that roof. Sideways passages a walker fits through
+    and enclosures open to the sky stay as they are.
+    """
+    sole = np.flatnonzero(mask.any(axis=(0, 1)))[0]
+    band = mask[:, :, sole:sole + int(np.ceil(WALKER_HEIGHT / step))].any(axis=2)
+    room = ndimage.distance_transform_edt(~band) * step > WALKER_RADIUS
+    labels, _ = ndimage.label(room)
+    outside = np.isin(labels, np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]])))
+    outside &= room
+    touched = ndimage.distance_transform_edt(~outside) * step <= WALKER_RADIUS + step * .5
+    above = mask[:, :, sole:]
+    roofed = above.any(axis=2)
+    roof = np.argmax(above, axis=2)
+    for x, y in np.argwhere(~band & ~touched & roofed):
+        mask[x, y, sole:sole + roof[x, y]] = True
+    return mask
 
 
 def voxel_surface(triangles, step):
@@ -48,7 +75,7 @@ def voxel_surface(triangles, step):
                   + (triangle[2] - triangle[0]) * ((v - u) / divisions)[:, None])
         cells = np.rint(points / step).astype(int) - lo
         mask[tuple(cells.T)] = True
-    mask = ndimage.binary_fill_holes(ndimage.binary_closing(mask))
+    mask = seal_caves(ndimage.binary_fill_holes(ndimage.binary_closing(mask)), step)
     labels, _ = ndimage.label(mask)
     sizes = np.bincount(labels.ravel())
     mask &= sizes[labels] >= 12

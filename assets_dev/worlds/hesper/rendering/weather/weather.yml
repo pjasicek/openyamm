@@ -15,10 +15,16 @@ maps:
   # Map 2 (lane V-T, H-70): the permanent lightning storm without rain: dry lightning every day (flash and thunder),
   # light ash. Ward III (120071) ends it (H-84's `until_qbit`/`then`): the eclipse's light ash without lightning;
   # the cleansing (120060) ends the ash.
+  # No air to scatter it white: the flashes are red, the storm's own colour (cloud_lit, the fog tint), and most
+  # strike at middle distance, their thunder 2-7 s behind (the engine's mix is mostly far, 7-19 s). The Lua bolts
+  # (hesper_crown.lua, evt.LightningFlash) flash nearer, with a crack at once. The `then` stage keeps the colour for a
+  # bolt still falling when Ward III breaks.
   hh_vharakesh.odm:
     always: ash
     peak: 0.35
     ash_look: hh_ash_storm
     dry_lightning: 100
+    lightning_color: [1.0, 0.12, 0.07]
+    lightning_mix: [15, 65, 20]
     until_qbit: 120071
-    then: {always: ash, peak: 0.2, ash_look: hh_ash_storm, until_qbit: 120060}
+    then: {always: ash, peak: 0.2, ash_look: hh_ash_storm, lightning_color: [1.0, 0.12, 0.07], until_qbit: 120060}

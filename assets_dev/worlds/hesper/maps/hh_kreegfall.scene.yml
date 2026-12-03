@@ -50184,8 +50184,8 @@ initial_state:
       height: 164
       move_speed: 200
       position:
-        x: -17247
-        y: -4179
+        x: -17175
+        y: -4138
         z: 1216
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
@@ -50492,8 +50492,8 @@ initial_state:
       height: 186
       move_speed: 200
       position:
-        x: -1815
-        y: -2262
+        x: -1791
+        y: -2304
         z: 1152
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
@@ -50514,8 +50514,8 @@ initial_state:
       height: 186
       move_speed: 200
       position:
-        x: -2670
-        y: -2402
+        x: -1960
+        y: -2696
         z: 1152
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
@@ -50536,7 +50536,7 @@ initial_state:
       height: 186
       move_speed: 200
       position:
-        x: -1959
+        x: -1911
         y: -1838
         z: 1165
       sprite_ids: [0, 0, 0, 0]
@@ -51306,9 +51306,9 @@ initial_state:
       height: 154
       move_speed: 250
       position:
-        x: -24317
-        y: 5289
-        z: 1461
+        x: -24343
+        y: 5193
+        z: 1467
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
@@ -51372,9 +51372,9 @@ initial_state:
       height: 154
       move_speed: 250
       position:
-        x: -18798
-        y: 1795
-        z: 1504
+        x: -18369
+        y: 1745
+        z: 1468
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
@@ -51394,8 +51394,8 @@ initial_state:
       height: 154
       move_speed: 250
       position:
-        x: -17745
-        y: 440
+        x: -17717
+        y: 485
         z: 1216
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
@@ -51636,9 +51636,9 @@ initial_state:
       height: 154
       move_speed: 250
       position:
-        x: -18221
-        y: 8112
-        z: 1367
+        x: -18440
+        y: 8033
+        z: 1482
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
@@ -55112,9 +55112,9 @@ initial_state:
       height: 260
       move_speed: 0
       position:
-        x: -5120
-        y: 25600
-        z: 960
+        x: -5392
+        y: 25872
+        z: 977
       sprite_ids: [0, 0, 0, 0]
       sector_id: 0
       current_action_animation: 0
