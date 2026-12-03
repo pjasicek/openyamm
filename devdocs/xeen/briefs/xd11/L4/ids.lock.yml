@@ -43,8 +43,10 @@ events:
   evt:foyer_athanor: 15
   evt:frost_door: 16
   evt:gate1: 17
+  evt:gate1_inner_lever: 41
   evt:gate1_lever: 18
   evt:gate2: 19
+  evt:gate2_inner_lever: 42
   evt:gate2_lever: 20
   evt:gate3: 21
   evt:gate3_lever: 22
@@ -81,7 +83,9 @@ doors:
   lift:b: 2
   lift:c: 3
   switch:gate1: 14
+  switch:gate1_inner: 24
   switch:gate2: 15
+  switch:gate2_inner: 25
   switch:gate3: 16
   switch:lift_a_bottom: 17
   switch:lift_a_top: 18

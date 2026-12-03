@@ -1,0 +1,41 @@
+# XD-11 Tower of High Magic, the lift core (D-245, Discord 2026-12-02): gate 2 open, gate 1 still bolted. The party
+# rides lift b down to the first floor's core and works everything with the crosshair and the use key, as a player
+# does: the cage at its lower stop is named and carries the party back up (headless runs once picked a moved door
+# where it had started), and gate 1's lever inside the core lets the party out onto the east landing.
+id: xeen.xd11.lift_gate_inside_lever
+title: "XD-11: ride lift b down to a bolted gate 1, ride back up, leave by gate 1's inside lever"
+world: xeen
+mode: faithful
+steps:
+  - new_game_flow:
+      start_map: xeen_xd11.blv
+  - setup_shortcut: {kind: immortal}
+  - advance_runtime: {seconds: 2, present_dialogs: true}
+  - play_lua: {source: "for _ = 1, 3 do if not close() then break end end"}
+  - clear_hostiles: {radius: 30000}
+  # Gate 2 (the quarters' lever) open, so lift b runs; gate 1 stays bolted.
+  - play_lua: {source: "click(20); wait(2)"}
+  # On the cage at its upper stop (core2), looking down at its planks.
+  - set_pose: {map: xeen_xd11.blv, x: 832, y: -576, z: 1280, yaw: 0.0, pitch_degrees: -60}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua: {source: "assert(hover() == 'Brass cage', 'upper stop: [' .. hover() .. ']')"}
+  - press_action: {action: use}
+  - advance_runtime: {seconds: 6}
+  - assert: {party_position: {x: 832, y: -576, radius: 32, z_min: 630, z_max: 670}}
+  # The lower stop: the crosshair still finds the cage under the party, and it carries the party back up.
+  - play_lua: {source: "assert(hover() == 'Brass cage', 'lower stop: [' .. hover() .. ']')"}
+  - press_action: {action: use}
+  - advance_runtime: {seconds: 6}
+  - assert: {party_position: {x: 832, y: -576, radius: 32, z_min: 1270, z_max: 1300}}
+  # Down again, and out by the lever beside gate 1 on the core's south wall.
+  - press_action: {action: use}
+  - advance_runtime: {seconds: 6}
+  - assert: {party_position: {x: 832, y: -576, radius: 32, z_min: 630, z_max: 670}}
+  - set_pose: {map: xeen_xd11.blv, x: 864, y: -800, z: 640, yaw: -1.5708, pitch_degrees: -20}
+  - advance_runtime: {seconds: 0.5}
+  - play_lua: {source: "assert(mapvar(2) == 0, 'gate 1 already open'); assert(hover() == 'Gate lever', 'inside lever: [' .. hover() .. ']')"}
+  - press_action: {action: use}
+  - advance_runtime: {seconds: 3}
+  - play_lua: {source: "assert(mapvar(2) == 1, 'gate1_open not set'); assert(door_state(8) == 'open', 'gate 1: ' .. door_state(8)); assert(door_state(14) == 'open', 'landing lever: ' .. door_state(14))"}
+  - walk_to: {x: 640, y: -1300, z: 640, radius: 64, timeout_seconds: 15}
+  - assert: {party_position: {x: 640, y: -1300, radius: 96, z_min: 620, z_max: 680}}

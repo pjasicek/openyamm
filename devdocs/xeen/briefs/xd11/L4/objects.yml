@@ -30,19 +30,19 @@ doors:
     kind: slide_left
     speed: 160
     surface: {texture: xngrille, size: [128, 256], fit: true}
-    notes: "Lift gate 1: brass grille, bolted until the lever beside it on the landing side is pulled."
+    notes: "Lift gate 1: brass grille, bolted until the lever beside it on the landing side (gates 1 and 2: or the one inside the core) is pulled."
   - id: door:gate2
     opening: open:quarters_core2
     kind: slide_left
     speed: 160
     surface: {texture: xngrille, size: [128, 256], fit: true}
-    notes: "Lift gate 2: brass grille, bolted until the lever beside it on the landing side is pulled."
+    notes: "Lift gate 2: brass grille, bolted until the lever beside it on the landing side (gates 1 and 2: or the one inside the core) is pulled."
   - id: door:gate3
     opening: open:landing3_core3
     kind: slide_left
     speed: 160
     surface: {texture: xngrille, size: [128, 256], fit: true}
-    notes: "Lift gate 3: brass grille, bolted until the lever beside it on the landing side is pulled."
+    notes: "Lift gate 3: brass grille, bolted until the lever beside it on the landing side (gates 1 and 2: or the one inside the core) is pulled."
   - id: door:librarian
     opening: open:quarters_hstair
     kind: slide_left
@@ -313,6 +313,14 @@ switches:
     height: 140
     size: [12, 48]
     notes: "Gate 1's lever, right of the gate."
+  - id: switch:gate1_inner
+    room: room:core1
+    kind: lever
+    reach: 40
+    at: [864, -896]
+    height: 140
+    size: [12, 48]
+    notes: "Gate 1's lever inside the lift core, east of the gate (D-245)."
   - id: switch:gate2
     room: room:quarters
     kind: lever
@@ -321,6 +329,14 @@ switches:
     height: 140
     size: [12, 48]
     notes: "Gate 2's lever, right of the gate."
+  - id: switch:gate2_inner
+    room: room:core2
+    kind: lever
+    reach: 40
+    at: [864, -256]
+    height: 140
+    size: [12, 48]
+    notes: "Gate 2's lever inside the lift core, east of the gate (D-245)."
   - id: switch:gate3
     room: room:landing3
     kind: lever

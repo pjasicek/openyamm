@@ -155,12 +155,23 @@ events:
     locked_text: The lift gate is bolted. The lever beside it on the wall works the bolt.
     action: open
     notes: "Lift gate 1: bolted until its lever is pulled."
+  - id: evt:gate1_inner_lever
+    preset: switch
+    source: switch:gate1_inner
+    title: Gate lever
+    condition: {not: {map_var: gate1_open}}
+    opens: [door:gate1, switch:gate1]
+    sets: {map_var: gate1_open}
+    else_effects:
+      - text: The lever is down and the gate stands open.
+    text: The bolt shoots back and the brass gate rises. The way out of the lift core is open.
+    notes: "D-245: gate 1's lever on the core side, so a party that rode a cage down to a bolted gate is never shut in."
   - id: evt:gate1_lever
     preset: switch
     source: switch:gate1
     title: Gate lever
     condition: {not: {map_var: gate1_open}}
-    opens: [door:gate1]
+    opens: [door:gate1, switch:gate1_inner]
     sets: {map_var: gate1_open}
     else_effects:
       - text: The lever is down and the gate stands open.
@@ -174,12 +185,23 @@ events:
     locked_text: The lift gate is bolted. The lever beside it on the wall works the bolt.
     action: open
     notes: "Lift gate 2: bolted until its lever is pulled."
+  - id: evt:gate2_inner_lever
+    preset: switch
+    source: switch:gate2_inner
+    title: Gate lever
+    condition: {not: {map_var: gate2_open}}
+    opens: [door:gate2, switch:gate2]
+    sets: {map_var: gate2_open}
+    else_effects:
+      - text: The lever is down and the gate stands open.
+    text: The bolt shoots back and the brass gate rises. The way out of the lift core is open.
+    notes: "D-245: gate 2's lever on the core side, so a party that rode a cage down to a bolted gate is never shut in."
   - id: evt:gate2_lever
     preset: switch
     source: switch:gate2
     title: Gate lever
     condition: {not: {map_var: gate2_open}}
-    opens: [door:gate2]
+    opens: [door:gate2, switch:gate2_inner]
     sets: {map_var: gate2_open}
     else_effects:
       - text: The lever is down and the gate stands open.

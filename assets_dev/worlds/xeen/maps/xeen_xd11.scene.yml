@@ -304,8 +304,8 @@ initial_state:
       open_speed: 128
       close_speed: 128
       state: 2
-      vertex_ids: [2626, 2627, 2628, 2629, 2630, 2631, 2632, 2633, 2634, 2635, 2636, 2637, 2638, 2639, 2640, 2641]
-      face_ids: [1841, 1842, 1843, 1844]
+      vertex_ids: [2642, 2643, 2644, 2645, 2646, 2647, 2648, 2649, 2650, 2651, 2652, 2653, 2654, 2655, 2656, 2657]
+      face_ids: [1851, 1852, 1853, 1854]
       sector_ids: [2]
       delta_us: [0, 0, 0, 0]
       delta_vs: [0, 0, 0, 0]
@@ -323,8 +323,8 @@ initial_state:
       open_speed: 128
       close_speed: 128
       state: 2
-      vertex_ids: [2642, 2643, 2644, 2645, 2646, 2647, 2648, 2649, 2650, 2651, 2652, 2653, 2654, 2655, 2656, 2657]
-      face_ids: [1845, 1846, 1847, 1848]
+      vertex_ids: [2658, 2659, 2660, 2661, 2662, 2663, 2664, 2665, 2666, 2667, 2668, 2669, 2670, 2671, 2672, 2673]
+      face_ids: [1855, 1856, 1857, 1858]
       sector_ids: [9]
       delta_us: [0, 0, 0, 0]
       delta_vs: [0, 0, 0, 0]
@@ -342,8 +342,8 @@ initial_state:
       open_speed: 128
       close_speed: 128
       state: 2
-      vertex_ids: [2658, 2659, 2660, 2661, 2662, 2663, 2664, 2665, 2666, 2667, 2668, 2669, 2670, 2671, 2672, 2673]
-      face_ids: [1849, 1850, 1851, 1852]
+      vertex_ids: [2674, 2675, 2676, 2677, 2678, 2679, 2680, 2681, 2682, 2683, 2684, 2685, 2686, 2687, 2688, 2689]
+      face_ids: [1859, 1860, 1861, 1862]
       sector_ids: [10]
       delta_us: [0, 0, 0, 0]
       delta_vs: [0, 0, 0, 0]
@@ -361,8 +361,8 @@ initial_state:
       open_speed: 128
       close_speed: 128
       state: 2
-      vertex_ids: [2674, 2675, 2676, 2677, 2678, 2679, 2680, 2681, 2682, 2683, 2684, 2685, 2686, 2687, 2688, 2689]
-      face_ids: [1853, 1854, 1855, 1856]
+      vertex_ids: [2690, 2691, 2692, 2693, 2694, 2695, 2696, 2697, 2698, 2699, 2700, 2701, 2702, 2703, 2704, 2705]
+      face_ids: [1863, 1864, 1865, 1866]
       sector_ids: [18]
       delta_us: [0, 0, 0, 0]
       delta_vs: [0, 0, 0, 0]
@@ -380,8 +380,8 @@ initial_state:
       open_speed: 160
       close_speed: 160
       state: 2
-      vertex_ids: [2690, 2691, 2692, 2693, 2694, 2695, 2696, 2697, 2698, 2699, 2700, 2701, 2702, 2703, 2704, 2705]
-      face_ids: [1857, 1858, 1859, 1860]
+      vertex_ids: [2706, 2707, 2708, 2709, 2710, 2711, 2712, 2713, 2714, 2715, 2716, 2717, 2718, 2719, 2720, 2721]
+      face_ids: [1867, 1868, 1869, 1870]
       sector_ids: [12]
       delta_us: [0, 0, 0, 0]
       delta_vs: [0, 0, 0, 0]
@@ -399,8 +399,8 @@ initial_state:
       open_speed: 160
       close_speed: 160
       state: 2
-      vertex_ids: [2706, 2707, 2708, 2709, 2710, 2711, 2712, 2713, 2714, 2715, 2716, 2717, 2718, 2719, 2720, 2721]
-      face_ids: [1861, 1862, 1863, 1864]
+      vertex_ids: [2722, 2723, 2724, 2725, 2726, 2727, 2728, 2729, 2730, 2731, 2732, 2733, 2734, 2735, 2736, 2737]
+      face_ids: [1871, 1872, 1873, 1874]
       sector_ids: [19]
       delta_us: [0, 0, 0, 0]
       delta_vs: [0, 0, 0, 0]
@@ -418,8 +418,8 @@ initial_state:
       open_speed: 160
       close_speed: 160
       state: 2
-      vertex_ids: [2722, 2723, 2724, 2725, 2726, 2727, 2728, 2729, 2730, 2731, 2732, 2733, 2734, 2735, 2736, 2737]
-      face_ids: [1865, 1866, 1867, 1868]
+      vertex_ids: [2738, 2739, 2740, 2741, 2742, 2743, 2744, 2745, 2746, 2747, 2748, 2749, 2750, 2751, 2752, 2753]
+      face_ids: [1875, 1876, 1877, 1878]
       sector_ids: [14]
       delta_us: [0, 0, 0, 0]
       delta_vs: [0, 0, 0, 0]
@@ -437,8 +437,8 @@ initial_state:
       open_speed: 128
       close_speed: 128
       state: 2
-      vertex_ids: [2738, 2739, 2740, 2741, 2742, 2743, 2744, 2745, 2746, 2747, 2748, 2749, 2750, 2751, 2752, 2753]
-      face_ids: [1869, 1870, 1871, 1872]
+      vertex_ids: [2754, 2755, 2756, 2757, 2758, 2759, 2760, 2761, 2762, 2763, 2764, 2765, 2766, 2767, 2768, 2769]
+      face_ids: [1879, 1880, 1881, 1882]
       sector_ids: [19]
       delta_us: [0, 0, 0, 0]
       delta_vs: [0, 0, 0, 0]
@@ -456,8 +456,8 @@ initial_state:
       open_speed: 128
       close_speed: 128
       state: 2
-      vertex_ids: [2754, 2755, 2756, 2757, 2758, 2759, 2760, 2761, 2762, 2763, 2764, 2765, 2766, 2767, 2768, 2769]
-      face_ids: [1873, 1874, 1875, 1876]
+      vertex_ids: [2770, 2771, 2772, 2773, 2774, 2775, 2776, 2777, 2778, 2779, 2780, 2781, 2782, 2783, 2784, 2785]
+      face_ids: [1883, 1884, 1885, 1886]
       sector_ids: [15]
       delta_us: [0, 0, 0, 0]
       delta_vs: [0, 0, 0, 0]
@@ -475,8 +475,8 @@ initial_state:
       open_speed: 128
       close_speed: 128
       state: 2
-      vertex_ids: [2770, 2771, 2772, 2773, 2774, 2775, 2776, 2777, 2778, 2779, 2780, 2781, 2782, 2783, 2784, 2785]
-      face_ids: [1877, 1878, 1879, 1880]
+      vertex_ids: [2786, 2787, 2788, 2789, 2790, 2791, 2792, 2793, 2794, 2795, 2796, 2797, 2798, 2799, 2800, 2801]
+      face_ids: [1887, 1888, 1889, 1890]
       sector_ids: [23]
       delta_us: [0, 0, 0, 0]
       delta_vs: [0, 0, 0, 0]
@@ -494,8 +494,8 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 0
-      vertex_ids: [2786, 2787, 2788, 2789, 2790, 2791, 2792, 2793]
-      face_ids: [1881, 1882, 1883, 1884, 1885, 1886]
+      vertex_ids: [2802, 2803, 2804, 2805, 2806, 2807, 2808, 2809]
+      face_ids: [1891, 1892, 1893, 1894, 1895, 1896]
       sector_ids: [3]
       delta_us: [-320, 704, 576, -448, -256, -256]
       delta_vs: [648, 648, 648, 648, -384, -256]
@@ -511,8 +511,8 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 0
-      vertex_ids: [2794, 2795, 2796, 2797, 2798, 2799, 2800, 2801]
-      face_ids: [1887, 1888, 1889, 1890, 1891, 1892]
+      vertex_ids: [2810, 2811, 2812, 2813, 2814, 2815, 2816, 2817]
+      face_ids: [1897, 1898, 1899, 1900, 1901, 1902]
       sector_ids: [4]
       delta_us: [-704, 704, 960, -448, -640, -640]
       delta_vs: [1288, 1288, 1288, 1288, -384, -256]
@@ -528,8 +528,8 @@ initial_state:
       open_speed: 192
       close_speed: 192
       state: 0
-      vertex_ids: [2802, 2803, 2804, 2805, 2806, 2807, 2808, 2809]
-      face_ids: [1893, 1894, 1895, 1896, 1897, 1898]
+      vertex_ids: [2818, 2819, 2820, 2821, 2822, 2823, 2824, 2825]
+      face_ids: [1903, 1904, 1905, 1906, 1907, 1908]
       sector_ids: [5]
       delta_us: [-320, 704, 576, -448, -256, -256]
       delta_vs: [1928, 1928, 1928, 1928, -384, -256]
@@ -545,8 +545,8 @@ initial_state:
       open_speed: 50
       close_speed: 50
       state: 2
-      vertex_ids: [2810, 2811, 2812, 2813, 2814, 2815, 2816, 2817]
-      face_ids: [1899, 1900, 1901, 1902, 1903, 1904]
+      vertex_ids: [2826, 2827, 2828, 2829, 2830, 2831, 2832, 2833]
+      face_ids: [1909, 1910, 1911, 1912, 1913, 1914]
       sector_ids: [12]
       delta_us: [1030, -1032, -1018, 1064, -768, -768]
       delta_vs: [766, 766, 766, 766, -1024, -1024]
@@ -555,6 +555,23 @@ initial_state:
       z_offsets: [766, 766, 762, 762, 766, 762, 766, 762]
     - door_index: 14
       legacy_attributes: 0
+      door_id: 24
+      time_since_triggered_ms: 0
+      direction: [0, 0, 65536]
+      move_length: 16
+      open_speed: 50
+      close_speed: 50
+      state: 2
+      vertex_ids: [2834, 2835, 2836, 2837, 2838, 2839, 2840, 2841]
+      face_ids: [1915, 1916, 1917, 1918, 1919, 1920]
+      sector_ids: [4]
+      delta_us: [-858, 888, 870, -856, -768, -768]
+      delta_vs: [766, 766, 766, 766, -848, -848]
+      x_offsets: [870, 858, 858, 870, 870, 870, 858, 858]
+      y_offsets: [-888, -888, -888, -888, -856, -856, -856, -856]
+      z_offsets: [766, 766, 762, 762, 766, 762, 766, 762]
+    - door_index: 15
+      legacy_attributes: 0
       door_id: 15
       time_since_triggered_ms: 0
       direction: [0, 0, 65536]
@@ -562,15 +579,32 @@ initial_state:
       open_speed: 50
       close_speed: 50
       state: 2
-      vertex_ids: [2818, 2819, 2820, 2821, 2822, 2823, 2824, 2825]
-      face_ids: [1905, 1906, 1907, 1908, 1909, 1910]
+      vertex_ids: [2842, 2843, 2844, 2845, 2846, 2847, 2848, 2849]
+      face_ids: [1921, 1922, 1923, 1924, 1925, 1926]
       sector_ids: [19]
       delta_us: [-1018, 120, 1030, -88, -768, -768]
       delta_vs: [1406, 1406, 1406, 1406, -80, -80]
       x_offsets: [1030, 1018, 1018, 1030, 1030, 1030, 1018, 1018]
       y_offsets: [-120, -120, -120, -120, -88, -88, -88, -88]
       z_offsets: [1406, 1406, 1402, 1402, 1406, 1402, 1406, 1402]
-    - door_index: 15
+    - door_index: 16
+      legacy_attributes: 0
+      door_id: 25
+      time_since_triggered_ms: 0
+      direction: [0, 0, 65536]
+      move_length: 16
+      open_speed: 50
+      close_speed: 50
+      state: 2
+      vertex_ids: [2850, 2851, 2852, 2853, 2854, 2855, 2856, 2857]
+      face_ids: [1927, 1928, 1929, 1930, 1931, 1932]
+      sector_ids: [5]
+      delta_us: [870, -264, -858, 296, -768, -768]
+      delta_vs: [1406, 1406, 1406, 1406, -256, -256]
+      x_offsets: [858, 870, 870, 858, 858, 858, 870, 870]
+      y_offsets: [-264, -264, -264, -264, -296, -296, -296, -296]
+      z_offsets: [1406, 1406, 1402, 1402, 1406, 1402, 1406, 1402]
+    - door_index: 17
       legacy_attributes: 0
       door_id: 16
       time_since_triggered_ms: 0
@@ -579,15 +613,15 @@ initial_state:
       open_speed: 50
       close_speed: 50
       state: 2
-      vertex_ids: [2826, 2827, 2828, 2829, 2830, 2831, 2832, 2833]
-      face_ids: [1911, 1912, 1913, 1914, 1915, 1916]
+      vertex_ids: [2858, 2859, 2860, 2861, 2862, 2863, 2864, 2865]
+      face_ids: [1933, 1934, 1935, 1936, 1937, 1938]
       sector_ids: [14]
       delta_us: [1030, -1032, -1018, 1064, -768, -768]
       delta_vs: [2046, 2046, 2046, 2046, -1024, -1024]
       x_offsets: [1018, 1030, 1030, 1018, 1018, 1018, 1030, 1030]
       y_offsets: [-1032, -1032, -1032, -1032, -1064, -1064, -1064, -1064]
       z_offsets: [2046, 2046, 2042, 2042, 2046, 2042, 2046, 2042]
-    - door_index: 16
+    - door_index: 18
       legacy_attributes: 0
       door_id: 17
       time_since_triggered_ms: 0
@@ -596,8 +630,8 @@ initial_state:
       open_speed: 50
       close_speed: 50
       state: 2
-      vertex_ids: [2834, 2835, 2836, 2837, 2838, 2839, 2840, 2841]
-      face_ids: [1917, 1918, 1919, 1920, 1921]
+      vertex_ids: [2866, 2867, 2868, 2869, 2870, 2871, 2872, 2873]
+      face_ids: [1939, 1940, 1941, 1942, 1943]
       sector_ids: [3]
       delta_us: [-241, 592, 257, -241, -241]
       delta_vs: [128, 128, 128, -544, -544]
@@ -606,7 +640,7 @@ initial_state:
       z_offsets: [128, 128, 96, 96, 128, 96, 128, 96]
       mover:
         carry: true
-    - door_index: 17
+    - door_index: 19
       legacy_attributes: 0
       door_id: 18
       time_since_triggered_ms: 0
@@ -615,8 +649,8 @@ initial_state:
       open_speed: 50
       close_speed: 50
       state: 2
-      vertex_ids: [2842, 2843, 2844, 2845, 2846, 2847, 2848, 2849]
-      face_ids: [1922, 1923, 1924, 1925, 1926]
+      vertex_ids: [2874, 2875, 2876, 2877, 2878, 2879, 2880, 2881]
+      face_ids: [1944, 1945, 1946, 1947, 1948]
       sector_ids: [4]
       delta_us: [-241, 784, 257, -241, -241]
       delta_vs: [768, 768, 768, -736, -736]
@@ -625,7 +659,7 @@ initial_state:
       z_offsets: [768, 768, 736, 736, 768, 736, 768, 736]
       mover:
         carry: true
-    - door_index: 18
+    - door_index: 20
       legacy_attributes: 0
       door_id: 19
       time_since_triggered_ms: 0
@@ -634,8 +668,8 @@ initial_state:
       open_speed: 50
       close_speed: 50
       state: 2
-      vertex_ids: [2850, 2851, 2852, 2853, 2854, 2855, 2856, 2857]
-      face_ids: [1927, 1928, 1929, 1930, 1931]
+      vertex_ids: [2882, 2883, 2884, 2885, 2886, 2887, 2888, 2889]
+      face_ids: [1949, 1950, 1951, 1952, 1953]
       sector_ids: [4]
       delta_us: [1039, -560, -1023, -1007, -1007]
       delta_vs: [768, 768, 768, -544, -544]
@@ -644,7 +678,7 @@ initial_state:
       z_offsets: [768, 768, 736, 736, 768, 736, 768, 736]
       mover:
         carry: true
-    - door_index: 19
+    - door_index: 21
       legacy_attributes: 0
       door_id: 20
       time_since_triggered_ms: 0
@@ -653,8 +687,8 @@ initial_state:
       open_speed: 50
       close_speed: 50
       state: 2
-      vertex_ids: [2858, 2859, 2860, 2861, 2862, 2863, 2864, 2865]
-      face_ids: [1932, 1933, 1934, 1935, 1936]
+      vertex_ids: [2890, 2891, 2892, 2893, 2894, 2895, 2896, 2897]
+      face_ids: [1954, 1955, 1956, 1957, 1958]
       sector_ids: [5]
       delta_us: [1039, -752, -1023, -1007, -1007]
       delta_vs: [1408, 1408, 1408, -736, -736]
@@ -663,7 +697,7 @@ initial_state:
       z_offsets: [1408, 1408, 1376, 1376, 1408, 1376, 1408, 1376]
       mover:
         carry: true
-    - door_index: 20
+    - door_index: 22
       legacy_attributes: 0
       door_id: 21
       time_since_triggered_ms: 0
@@ -672,8 +706,8 @@ initial_state:
       open_speed: 50
       close_speed: 50
       state: 2
-      vertex_ids: [2866, 2867, 2868, 2869, 2870, 2871, 2872, 2873]
-      face_ids: [1937, 1938, 1939, 1940, 1941]
+      vertex_ids: [2898, 2899, 2900, 2901, 2902, 2903, 2904, 2905]
+      face_ids: [1959, 1960, 1961, 1962, 1963]
       sector_ids: [5]
       delta_us: [-241, 592, 257, -241, -241]
       delta_vs: [1408, 1408, 1408, -544, -544]
@@ -682,7 +716,7 @@ initial_state:
       z_offsets: [1408, 1408, 1376, 1376, 1408, 1376, 1408, 1376]
       mover:
         carry: true
-    - door_index: 21
+    - door_index: 23
       legacy_attributes: 0
       door_id: 22
       time_since_triggered_ms: 0
@@ -691,8 +725,8 @@ initial_state:
       open_speed: 50
       close_speed: 50
       state: 2
-      vertex_ids: [2874, 2875, 2876, 2877, 2878, 2879, 2880, 2881]
-      face_ids: [1942, 1943, 1944, 1945, 1946]
+      vertex_ids: [2906, 2907, 2908, 2909, 2910, 2911, 2912, 2913]
+      face_ids: [1964, 1965, 1966, 1967, 1968]
       sector_ids: [6]
       delta_us: [-241, 784, 257, -241, -241]
       delta_vs: [2048, 2048, 2048, -736, -736]
@@ -701,7 +735,7 @@ initial_state:
       z_offsets: [2048, 2048, 2016, 2016, 2048, 2016, 2048, 2016]
       mover:
         carry: true
-    - door_index: 22
+    - door_index: 24
       legacy_attributes: 0
       door_id: 23
       time_since_triggered_ms: 0
@@ -710,8 +744,8 @@ initial_state:
       open_speed: 50
       close_speed: 50
       state: 2
-      vertex_ids: [2882, 2883, 2884, 2885, 2886, 2887, 2888, 2889]
-      face_ids: [1947, 1948, 1949, 1950, 1951, 1952]
+      vertex_ids: [2914, 2915, 2916, 2917, 2918, 2919, 2920, 2921]
+      face_ids: [1969, 1970, 1971, 1972, 1973, 1974]
       sector_ids: [20]
       delta_us: [-1594, -1160, 1606, 1192, 1792, 1792]
       delta_vs: [786, 786, 786, 786, -1152, -1152]

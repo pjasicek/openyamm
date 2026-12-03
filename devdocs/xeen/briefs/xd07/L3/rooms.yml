@@ -157,14 +157,16 @@ rooms:
   theme: theme:court
   walls:
   - wall: north
-    panels: [{id: 'door:advisor', offset: 384, length: 192, bottom: 0, height: 320, surface: {texture: chb1dl, size: [128,
-            256], fit: true}, notes: 'The Royal Advisor''s study (house 4202, A4''s towns/xd07.yml): Artemus.'}, {id: 'panel:plaque_roland',
-        offset: 1312, length: 192, bottom: 160, height: 96, surface: *id003, notes: Under Prince Roland's armour stand.},
-      {id: 'panel:plaque_king', offset: 2016, length: 192, bottom: 160, height: 96, surface: *id003, notes: Under King Burlock's
-          armour stand.}]
+    panels: [{id: 'panel:advisor_r', offset: 352, length: 128, bottom: 0, height: 320, surface: {texture: chb1dr, size: [
+            128, 256], fit: true}}, {id: 'door:advisor', offset: 480, length: 128, bottom: 0, height: 320, surface: {texture: chb1dl,
+          size: [128, 256], fit: true}, notes: 'The Royal Advisor''s study (house 4202, A4''s towns/xd07.yml): Artemus.'},
+      {id: 'panel:plaque_roland', offset: 1312, length: 192, bottom: 160, height: 96, surface: *id003, notes: Under Prince
+          Roland's armour stand.}, {id: 'panel:plaque_king', offset: 2016, length: 192, bottom: 160, height: 96, surface: *id003,
+        notes: Under King Burlock's armour stand.}]
   - wall: south
-    panels: [{id: 'door:builder', offset: 2304, length: 192, bottom: 0, height: 320, surface: {texture: chb1dr, size: [128,
-            256], fit: true}, notes: 'The Master Builder''s office (house 4203): Emerson.'}, {id: 'panel:banner_gallery',
+    panels: [{id: 'panel:builder_r', offset: 2272, length: 128, bottom: 0, height: 320, surface: {texture: chb1dr, size: [
+            128, 256], fit: true}}, {id: 'door:builder', offset: 2400, length: 128, bottom: 0, height: 320, surface: {texture: chb1dl,
+          size: [128, 256], fit: true}, notes: 'The Master Builder''s office (house 4203): Emerson.'}, {id: 'panel:banner_gallery',
         offset: 1920, length: 256, bottom: 128, height: 448, surface: {texture: xkburban, size: [128, 256], fit: true}}]
   - wall: east
     panels: [{id: 'panel:win_armour_gallery_east_1', offset: 320, length: 128, bottom: 128, height: 256, surface: {texture: hcwindo,
@@ -236,8 +238,9 @@ rooms:
   theme: theme:royal
   walls:
   - wall: east
-    panels: [{id: 'door:roxanne_parlour', offset: 384, length: 192, bottom: 0, height: 320, surface: {texture: chb1dl, size: [
-            128, 256], fit: true}, notes: 'The Princess''s Parlour (house 4204): Roxanne.'}, {id: 'panel:plaque_first_day',
+    panels: [{id: 'panel:roxanne_parlour_r', offset: 352, length: 128, bottom: 0, height: 320, surface: {texture: chb1dr,
+          size: [128, 256], fit: true}}, {id: 'door:roxanne_parlour', offset: 480, length: 128, bottom: 0, height: 320, surface: {
+          texture: chb1dl, size: [128, 256], fit: true}, notes: 'The Princess''s Parlour (house 4204): Roxanne.'}, {id: 'panel:plaque_first_day',
         offset: 640, length: 192, bottom: 160, height: 96, surface: *id003, notes: Beside the princess's door.}]
   - wall: north
     panels: [{id: 'panel:tap_landing', offset: 32, length: 256, bottom: 64, height: 448, surface: {texture: tap4, size: [

@@ -22,18 +22,21 @@ houses:
     note: "Behind the gatehouse portcullis, which opens for Crusaders too; the throne (evt:throne) asks again so the audience never opens to a party let in some other way."
   - id: 4202
     door: door:advisor
+    also_doors: [panel:advisor_r]
     kind: residence
     name: Royal Advisor's Study
     residents: [4402]
     town: Castle Burlock
   - id: 4203
     door: door:builder
+    also_doors: [panel:builder_r]
     kind: residence
     name: Master Builder's Office
     residents: [4403]
     town: Castle Burlock
   - id: 4204
     door: door:roxanne_parlour
+    also_doors: [panel:roxanne_parlour_r]
     kind: residence
     name: The Princess's Parlour
     residents: [4404]

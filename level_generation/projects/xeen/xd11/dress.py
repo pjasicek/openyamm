@@ -27,7 +27,8 @@ def doors():
     out = [{'id': i, 'opening': o, 'kind': 'slide_left', 'surface': dict(s, fit=True), 'notes': n} for i, o, s, n in d]
     for n, o in ((1, 'open:landing1_core1'), (2, 'open:quarters_core2'), (3, 'open:landing3_core3')):
         out.append({'id': f'door:gate{n}', 'opening': o, 'kind': 'slide_left', 'surface': dict(geo.GRILLE, fit=True), 'speed': 160,
-                    'notes': f"Lift gate {n}: brass grille, bolted until the lever beside it on the landing side is pulled."})
+                    'notes': f"Lift gate {n}: brass grille, bolted until the lever beside it on the landing side "
+                             f"(gates 1 and 2: or the one inside the core) is pulled."})
     return out
 
 
@@ -52,6 +53,13 @@ def switches():
          'size': [12, 48], 'reach': 40, 'notes': "Gate 2's lever, right of the gate."},
         {'id': 'switch:gate3', 'room': R('landing3'), 'kind': 'lever', 'at': [1024, -1024], 'height': 140,
          'size': [12, 48], 'reach': 40, 'notes': "Gate 3's lever, right of the gate."},
+        # D-245 (2026-12-02, Discord): a party that rode lift b (or c) down to a floor whose gate was still bolted was
+        # shut in the core; the bolted gate's line pointed to a lever only the landing side had. Gate 3 needs none:
+        # core3 is reached only through gate 3 or by lift c, which runs only once gate 3 is open.
+        {'id': 'switch:gate1_inner', 'room': R('core1'), 'kind': 'lever', 'at': [864, -896], 'height': 140,
+         'size': [12, 48], 'reach': 40, 'notes': "Gate 1's lever inside the lift core, east of the gate (D-245)."},
+        {'id': 'switch:gate2_inner', 'room': R('core2'), 'kind': 'lever', 'at': [864, -256], 'height': 140,
+         'size': [12, 48], 'reach': 40, 'notes': "Gate 2's lever inside the lift core, east of the gate (D-245)."},
     ]
     for lid, lo, hi, x in (('a', 'core0', 'core1', 256), ('b', 'core1', 'core2', 1024), ('c', 'core2', 'core3', 256)):
         out.append({'id': f'switch:lift_{lid}_bottom', 'room': R(lo), 'kind': 'button', 'at': [x, -576], 'height': 112,
@@ -340,12 +348,22 @@ def events():
                                       "the frozen door of the west stair stands open."}],
               'notes': "poi:steam_valve: two states (shut, open); thaws and opens door:frost."})
     for n, room in ((1, 'landing1'), (2, 'quarters'), (3, 'landing3')):
+        # Both levers of a gate work the one bolt: each pulls the other down with it (D-245).
+        inner = [f'switch:gate{n}_inner'] if n < 3 else []
         E.append({'id': f'evt:gate{n}_lever', 'preset': 'switch', 'source': f'switch:gate{n}', 'title': 'Gate lever',
-                  'condition': {'not': {'map_var': f'gate{n}_open'}}, 'opens': [f'door:gate{n}'],
+                  'condition': {'not': {'map_var': f'gate{n}_open'}}, 'opens': [f'door:gate{n}'] + inner,
                   'sets': {'map_var': f'gate{n}_open'},
                   'else_effects': [{'text': "The lever is down and the gate stands open."}],
                   'text': "The bolt shoots back and the brass gate rises. Beyond it the cage will answer you now.",
                   'notes': f"poi:gate{n}_lever: unbolts lift gate {n}; the lift below this floor runs from now on."})
+        if inner:
+            E.append({'id': f'evt:gate{n}_inner_lever', 'preset': 'switch', 'source': inner[0], 'title': 'Gate lever',
+                      'condition': {'not': {'map_var': f'gate{n}_open'}},
+                      'opens': [f'door:gate{n}', f'switch:gate{n}'], 'sets': {'map_var': f'gate{n}_open'},
+                      'else_effects': [{'text': "The lever is down and the gate stands open."}],
+                      'text': "The bolt shoots back and the brass gate rises. The way out of the lift core is open.",
+                      'notes': f"D-245: gate {n}'s lever on the core side, so a party that rode a cage down to "
+                               f"a bolted gate is never shut in."})
         E.append({'id': f'evt:gate{n}', 'preset': 'door', 'source': f'door:gate{n}', 'title': 'Lift gate',
                   'condition': {'map_var': f'gate{n}_open'}, 'action': 'open',
                   'locked_text': "The lift gate is bolted. The lever beside it on the wall works the bolt.",

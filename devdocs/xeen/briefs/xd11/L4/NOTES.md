@@ -85,6 +85,14 @@ Guardian-like stand-in (S lane's bindings).
   cage hangs at the first floor above and will not come down while its gate up there is bolted." So each opened gate
   is a shortcut: from the top landing the cages go straight down to the coils and the door (played: c, b, a).
   The coils' door to the shaft's foot is an ordinary door.
+  **Inside levers (D-245, 2026-12-02, Discord).** Gates 1 and 2 each also have a lever inside the core
+  (`switch:gate1_inner` on core1's south wall at [864, -896], `switch:gate2_inner` on core2's north wall at
+  [864, -256]; events 41 and 42). Before them, a party that rode lift b (or c) down to a floor whose gate was still
+  bolted was shut in the core. The bolted gate's line pointed to a lever on the landing side only, the call button
+  stands off the cage, and Unstuck cannot help in a closed room. Each lever sets the same `gate{n}_open`, and both
+  levers of a gate move together. Gate 3 needs none: core3 is reached only through gate 3 or by lift c, which needs
+  gate 3. Played in `tests/scenarios/xeen/xd11_lift_gate_inside_lever.yml`: ride b down with gate 1 bolted, ride back up
+  from the lower stop by the crosshair and the use key, ride down again and leave by the inside lever.
 - **The six brews** (D-4 item 1): a cauldron (`cauld00`, clicked) in each lab under a pulsing glow of its colour:
   Fire (athanor, red), Electric (coils, blue), Cold (still, white), Poison (garden, green), Energy (energy lab,
   yellow), Magic (magic lab's dais, violet). Each adds **+5 to FireResistance, AirResistance, WaterResistance,

@@ -148,6 +148,7 @@ RegisterEvent(18, "Gate lever", function()
         return
     end
     evt.SetDoorState(8, DoorAction.Open)
+    evt.SetDoorState(24, DoorAction.Open)
     evt.SetDoorState(14, DoorAction.Open)
     SetValue(MapVar(2), 1)
     evt.StatusText("The bolt shoots back and the brass gate rises. Beyond it the cage will answer you now.", 6)
@@ -170,6 +171,7 @@ RegisterEvent(20, "Gate lever", function()
         return
     end
     evt.SetDoorState(9, DoorAction.Open)
+    evt.SetDoorState(25, DoorAction.Open)
     evt.SetDoorState(15, DoorAction.Open)
     SetValue(MapVar(4), 1)
     evt.StatusText("The bolt shoots back and the brass gate rises. Beyond it the cage will answer you now.", 6)
@@ -361,3 +363,31 @@ RegisterEvent(40, "Steam valve", function()
     SetValue(MapVar(1), 1)
     evt.SimpleMessage("You heave the steam valve round. The pipes knock and hiss along the walls, and from the garden beyond the still comes the crack and drip of thawing ice: the frozen door of the west stair stands open.")
 end, "Steam valve")
+
+-- evt:gate1_inner_lever
+RegisterEvent(41, "Gate lever", function()
+    if not (not (IsAtLeast(MapVar(2), 1))) then
+        evt.StatusText("The lever is down and the gate stands open.", 4)
+        evt.SetDoorState(24, DoorAction.Close)
+        return
+    end
+    evt.SetDoorState(8, DoorAction.Open)
+    evt.SetDoorState(14, DoorAction.Open)
+    evt.SetDoorState(24, DoorAction.Open)
+    SetValue(MapVar(2), 1)
+    evt.StatusText("The bolt shoots back and the brass gate rises. The way out of the lift core is open.", 6)
+end, "Gate lever")
+
+-- evt:gate2_inner_lever
+RegisterEvent(42, "Gate lever", function()
+    if not (not (IsAtLeast(MapVar(4), 1))) then
+        evt.StatusText("The lever is down and the gate stands open.", 4)
+        evt.SetDoorState(25, DoorAction.Close)
+        return
+    end
+    evt.SetDoorState(9, DoorAction.Open)
+    evt.SetDoorState(15, DoorAction.Open)
+    evt.SetDoorState(25, DoorAction.Open)
+    SetValue(MapVar(4), 1)
+    evt.StatusText("The bolt shoots back and the brass gate rises. The way out of the lift core is open.", 6)
+end, "Gate lever")

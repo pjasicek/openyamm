@@ -30,11 +30,13 @@ sectors:
   room:west_tower_base: 28
 events:
   evt:advisor: 1
+  evt:advisor_r: 48
   evt:arrive: 2
   evt:black_liquid: 3
   evt:book_astrology: 4
   evt:book_languages: 5
   evt:builder: 6
+  evt:builder_r: 49
   evt:cage_lever: 7
   evt:campfire_hearth_fire: 47
   evt:castle_door: 8
@@ -73,6 +75,7 @@ events:
   evt:portcullis: 40
   evt:postern: 41
   evt:roxanne: 42
+  evt:roxanne_r: 50
   evt:throne: 43
   evt:warning: 44
   evt:well: 45

@@ -256,6 +256,15 @@ def panel(pid, offset, length, bottom, height, surface, notes=None):
     return d
 
 
+def house_door(pid, centre, notes):
+    """A house door as the whole arched oak door: chb1dl and chb1dr are the left and right wings of one picture
+    (DOORS.md), so one wing alone shows half an arch. Two panels 128 by 320 side by side about centre; a wall's offsets
+    run with the room on their left, so the left wing as seen from the room is the higher offset. The left panel
+    carries the door id (the house event), the right one `panel:<name>_r`."""
+    return [panel('panel:' + pid.split(':')[1] + '_r', centre - 128, 128, 0, 320, S('chb1dr', 128, 256, fit=True)),
+            panel(pid, centre, 128, 0, 320, S('chb1dl', 128, 256, fit=True), notes)]
+
+
 
 def _wall_of(rid, other):
     """The wall of room rid that faces room other, and the shared stretch's centre as an offset along that wall."""
@@ -349,22 +358,19 @@ WALLS = {
     ],
     'armour_gallery': [
         {'wall': 'north', 'panels': Flow([
-            panel('door:advisor', 384, 192, 0, 320, S('chb1dl', 128, 256, fit=True),
-                  "The Royal Advisor's study (house 4202, A4's towns/xd07.yml): Artemus."),
+            *house_door('door:advisor', 480, "The Royal Advisor's study (house 4202, A4's towns/xd07.yml): Artemus."),
             panel('panel:plaque_roland', 1312, 192, 160, 96, PLAQUE, "Under Prince Roland's armour stand."),
             panel('panel:plaque_king', 2016, 192, 160, 96, PLAQUE, "Under King Burlock's armour stand."),
         ])},
         {'wall': 'south', 'panels': Flow([
-            panel('door:builder', 2304, 192, 0, 320, S('chb1dr', 128, 256, fit=True),
-                  "The Master Builder's office (house 4203): Emerson."),
+            *house_door('door:builder', 2400, "The Master Builder's office (house 4203): Emerson."),
             panel('panel:banner_gallery', 1920, 256, 128, 448, S('xkburban', 128, 256, fit=True)),
         ])},
         {'wall': 'east', 'panels': Flow(window_panels('armour_gallery', 'east', 'hcwindo', every=768))},
     ],
     'east_landing': [
         {'wall': 'east', 'panels': Flow([
-            panel('door:roxanne_parlour', 384, 192, 0, 320, S('chb1dl', 128, 256, fit=True),
-                  "The Princess's Parlour (house 4204): Roxanne."),
+            *house_door('door:roxanne_parlour', 480, "The Princess's Parlour (house 4204): Roxanne."),
             panel('panel:plaque_first_day', 640, 192, 160, 96, PLAQUE, "Beside the princess's door."),
         ])},
         {'wall': 'north', 'panels': Flow([panel('panel:tap_landing', 32, 256, 64, 448, S('tap4', 128, 256, fit=True))])},
@@ -819,12 +825,16 @@ def wiring_yml():
       else_effects=[{'message': "Only Crusaders are allowed to enter Castle Burlock."}],
       notes="The audience: A4's house 4201 Throne Room (the King, Prince Roland), opens on m4.done with its closed "
             "text; the throne is the house's door (A4's door:throne_room).")
-    e(id='evt:advisor', preset='script', source='door:advisor', title="Royal Advisor's Study",
-      effects=[{'lua': 'evt.EnterHouse(4202)'}], notes="A4's house 4202: Artemus (M6, M7, the dungeon key).")
-    e(id='evt:builder', preset='script', source='door:builder', title="Master Builder's Office",
-      effects=[{'lua': 'evt.EnterHouse(4203)'}], notes="A4's house 4203: Emerson (M9, M11, M22).")
-    e(id='evt:roxanne', preset='script', source='door:roxanne_parlour', title="The Princess's Parlour",
-      effects=[{'lua': 'evt.EnterHouse(4204)'}], notes="A4's house 4204: Princess Roxanne (Q-C3, T1-E).")
+    # A house door is two panels (house_door): both wings enter the house, each with its own event.
+    for eid, door, title, house, notes in [
+            ('advisor', 'advisor', "Royal Advisor's Study", 4202, "A4's house 4202: Artemus (M6, M7, the dungeon key)."),
+            ('builder', 'builder', "Master Builder's Office", 4203, "A4's house 4203: Emerson (M9, M11, M22)."),
+            ('roxanne', 'roxanne_parlour', "The Princess's Parlour", 4204,
+             "A4's house 4204: Princess Roxanne (Q-C3, T1-E).")]:
+        e(id=f'evt:{eid}', preset='script', source=f'door:{door}', title=title,
+          effects=[{'lua': f'evt.EnterHouse({house})'}], notes=notes)
+        e(id=f'evt:{eid}_r', preset='script', source=f'panel:{door}_r', title=title,
+          effects=[{'lua': f'evt.EnterHouse({house})'}])
     for name, src in [('happy', 'plaque_happy'), ('king_armour', 'plaque_king'), ('roland_armour', 'plaque_roland'),
                       ('first_day', 'plaque_first_day'), ('think_thin', 'plaque_think_thin'), ('sharp', 'plaque_sharp'),
                       ('ruler', 'plaque_ruler'), ('sword', 'plaque_sword'), ('nice_day', 'plaque_nice_day')]:

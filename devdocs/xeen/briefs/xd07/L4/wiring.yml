@@ -8,6 +8,12 @@ events:
     effects:
       - lua: evt.EnterHouse(4202)
     notes: "A4's house 4202: Artemus (M6, M7, the dungeon key)."
+  - id: evt:advisor_r
+    preset: script
+    source: panel:advisor_r
+    title: Royal Advisor's Study
+    effects:
+      - lua: evt.EnterHouse(4202)
   - id: evt:arrive
     preset: script
     trigger: timer
@@ -50,6 +56,12 @@ events:
     effects:
       - lua: evt.EnterHouse(4203)
     notes: "A4's house 4203: Emerson (M9, M11, M22)."
+  - id: evt:builder_r
+    preset: script
+    source: panel:builder_r
+    title: Master Builder's Office
+    effects:
+      - lua: evt.EnterHouse(4203)
   - id: evt:cage_lever
     preset: switch
     source: switch:cage_lever
@@ -290,6 +302,12 @@ events:
     effects:
       - lua: evt.EnterHouse(4204)
     notes: "A4's house 4204: Princess Roxanne (Q-C3, T1-E)."
+  - id: evt:roxanne_r
+    preset: script
+    source: panel:roxanne_parlour_r
+    title: The Princess's Parlour
+    effects:
+      - lua: evt.EnterHouse(4204)
   - id: evt:throne
     preset: script
     source: platform:throne

@@ -311,3 +311,18 @@ RegisterEvent(47, "Hearth", function()
     SetValue(MapVar(3), 1)
     local food = math.random(1, 3) evt.Add(Food, food) local ring = IsAtLeast(PerceptionSkill, 1) if ring then evt.GiveItem(1, ItemType.Ring_) end if ring then evt.StatusText("Food by the fire (+" .. food .. "), and a ring in the ashes.") else evt.StatusText("You find food by the fire (+" .. food .. ").") end
 end, "Hearth")
+
+-- evt:advisor_r
+RegisterEvent(48, "Royal Advisor's Study", function()
+    evt.EnterHouse(4202)
+end, "Royal Advisor's Study")
+
+-- evt:builder_r
+RegisterEvent(49, "Master Builder's Office", function()
+    evt.EnterHouse(4203)
+end, "Master Builder's Office")
+
+-- evt:roxanne_r
+RegisterEvent(50, "The Princess's Parlour", function()
+    evt.EnterHouse(4204)
+end, "The Princess's Parlour")

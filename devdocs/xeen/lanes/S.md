@@ -16,7 +16,8 @@ I–II first).
 
 ## Read first
 
-- CLAUDE.md's creature rules (all of them): HD master references first (five masters from Xeen's own sprites as the
+- The creature rules in `devdocs/agents/ASSET_GENERATION.md` (all of them; Claude has the same in CLAUDE.md) and, for
+  a batch, `level_generation/creatures/MODEL_BATCH_ORCHESTRATION.md`: HD master references first (five masters from Xeen's own sprites as the
   references; Xeen sprites are references only, never shipped), colour tiers, the texture quality pass.
 - `.agents/skills/creature-to-3d/SKILL.md` (scope, spending and resume rules).
 - `level_generation/creatures/CLAUDE_HUMANOID_NPC_PLAYBOOK.md` (the witch, the sprite, the female caster) and
