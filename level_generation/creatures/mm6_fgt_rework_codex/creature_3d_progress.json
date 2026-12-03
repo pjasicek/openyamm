@@ -1,0 +1,15 @@
+{
+  "creature_3d_identity": "mm6:fgt",
+  "meshy": {
+    "jobs": {},
+    "credit_limit": 35
+  },
+  "stage": "installed_verified",
+  "review": "README.md",
+  "report": "REPORT.md",
+  "body_source_sha256": "4116609d1cb386c57e9b35dcca75ba590e558d61c755f2f3a68fb367e7259232",
+  "body_cook_sha256": "e8341f1ed862bfce1f80cdf1878273c55855e8b5158e680e12f465b33123976f",
+  "meshy_credits_spent": 0,
+  "installation_receipt": "review/installed/install.json",
+  "installed_verified_at": "2026-12-02T23:03:19.622365+01:00"
+}

@@ -1,0 +1,15 @@
+{
+  "creature_3d_identity": "mm7:m398",
+  "meshy": {
+    "jobs": {},
+    "credit_limit": 45
+  },
+  "installation": {
+    "status": "installed_verified",
+    "date": "2026-12-03",
+    "body_sha256": "5b5cf3f8255240c50d112f0d3af7f931126c0d24605e2ee8ee79c0b2c1cce041",
+    "cooked_sha256": "c8e3ef7eb82c9869ce6cffd0e8d04475af332b03cad2b13428b392d07e3d0452",
+    "receipt": "review/installed/install.json",
+    "credits": 0
+  }
+}

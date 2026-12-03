@@ -1,0 +1,14 @@
+{
+  "creature_3d_identity": "mm7:m394",
+  "meshy": {
+    "jobs": {},
+    "credit_limit": 45,
+    "credits_spent": 0
+  },
+  "pilot": {
+    "status": "staged for artistic review",
+    "source": "export/mm7_m394.glb",
+    "source_sha256": "81ae1f0f59ee44822bd2846e35c82ab958c5fc145c795238bce18b8e5d63f27b",
+    "report": "work/worker-result.md"
+  }
+}

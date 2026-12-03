@@ -1,0 +1,13 @@
+{
+  "creature_3d_identity": "mm6:hrp",
+  "meshy": {
+    "jobs": {},
+    "credit_limit": 45,
+    "credits_spent": 0
+  },
+  "stage": "private candidate reviewed",
+  "model": "export/mm6_hrp.glb",
+  "viewer": "http://127.0.0.1:8912/level_generation/creatures/mm6_hrp_rework_codex/review/viewer/#mm6_hrp",
+  "candidate_sha256": "cfcbdf2e2c13f52f12d407057390a7be9c6d0c1452f844a4a57bbb2e0d63033f",
+  "result": "work/worker-result.md"
+}

@@ -1,0 +1,18 @@
+{
+  "creature_3d_identity": "mm7:m342",
+  "meshy": {
+    "jobs": {},
+    "credit_limit": 35
+  },
+  "review": {
+    "status": "installed_and_verified",
+    "source": "export/mm7_m342.glb",
+    "source_sha256": "3d2d54a72b2543604e84437d1c59e1c3fc7112842675e2957c0019b7849ee180",
+    "desktop_sha256": "b2fe17c591ce8ba4d9503cdb773cf3ffe946194906fcb3c0bb8cd3b1fba46018",
+    "receipt": "review/receipt.json",
+    "credits_used": 0,
+    "lease_retained": false,
+    "installed": "review/installed/assets.json",
+    "in_game": "review/installed/game_checks.json"
+  }
+}

@@ -12,7 +12,8 @@ what all eight share.
   bindings, Xeen copies and colour tiers were done for 80+ models before you.
 - Rebinds and skins: `level_generation/creatures/xeen_tiers_claude/README.md` (`xeen_tiers.py`, `add_region.py`,
   `rebind.py`, `bind.py`, `metal_skin.py`, the spec JSON files).
-- New models: every creature rule in the repo's CLAUDE.md, `.agents/skills/creature-to-3d/SKILL.md`, the playbook for
+- New models: every creature rule in `devdocs/agents/ASSET_GENERATION.md` (Claude's CLAUDE.md has the same),
+  `.agents/skills/creature-to-3d/SKILL.md`, the playbook for
   your body (`CLAUDE_HUMANOID_NPC_PLAYBOOK.md` with its arm and hand gate, or `CLAUDE_QUADRUPED_PLAYBOOK.md`),
   `CLAUDE_CREATURE_TEXTURES.md`, `claude_shared/TEXTURE_QUALITY_PASS.md`, `CLAUDE_HD_MASTER_REFERENCES.md`, and
   `anim_library/README.md` before buying any animation. Read the README of the nearest finished Xeen project

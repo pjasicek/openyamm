@@ -1,0 +1,18 @@
+{
+  "creature_3d_identity": "mm6:bh",
+  "meshy": {
+    "jobs": {},
+    "credit_limit": 45,
+    "credits_spent": 0
+  },
+  "stage": "installed_and_verified",
+  "candidate": "export/mm6_bh.glb",
+  "candidate_sha256": "691d8a388f9034daec8f8561154bd02b6b825098d38d701985946e3e3e1e1ca0",
+  "viewer": "review/viewer/index.html",
+  "verification": "review/verification.json",
+  "review": "README.md",
+  "source_sha256": "691d8a388f9034daec8f8561154bd02b6b825098d38d701985946e3e3e1e1ca0",
+  "runtime_sha256": "42412eb3286d346cca411fe4b0d585a2d3fce99dc00c779444dc5314f629812e",
+  "installed_receipt": "review/installed/install.json",
+  "installed_consumer_checks": "review/installed/verified.json"
+}

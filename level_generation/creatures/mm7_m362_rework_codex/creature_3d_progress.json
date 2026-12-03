@@ -1,0 +1,35 @@
+{
+  "creature_3d_identity": "mm7:m362",
+  "meshy": {
+    "jobs": {},
+    "credit_limit": 35,
+    "credits_spent": 0
+  },
+  "stage": "installed_and_verified",
+  "candidate": {
+    "source": "export/mm7_m362.glb",
+    "cook": "work/cooked/worlds/mm7/models/mm7_m362.glb",
+    "bindings": "integration/mm7_actors.yml",
+    "look_ids": [
+      367,
+      368,
+      369,
+      370,
+      371,
+      372,
+      373,
+      374,
+      375
+    ],
+    "receipt": "review/receipt.json",
+    "source_sha256": "36f551fbc8d2345678d0b5ad8d7d22fb8bb412342865218fd9b6c0cb1d7bc286",
+    "cook_sha256": "b78e32e475a38129464d7c28ddf7cb5f0a4d09d121adcd5241a80d601d5466af",
+    "binding_sha256": "2d77236fa47eb01651c43c913e11bb8e988ae55c26f151c0b052fdca88136173",
+    "report": "review/report.md"
+  },
+  "installed": {
+    "receipt": "review/installed/receipt.json",
+    "verification": "review/installed/verification.log",
+    "viewer": "review/installed/viewer/index.html"
+  }
+}

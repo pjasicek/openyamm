@@ -1,0 +1,9 @@
+**The MM7 Peasant Human1 Female is ready for coordinator review.** The candidate reproduced byte for byte. The desktop cook and all nine MM7 and four Xeen binding edits are staged privately. The lease remains held for installation. Meshy spend was zero.
+
+[Candidate GLB](/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m342_rework_codex/export/mm7_m342.glb) · [Fixed-camera walk at 1×](/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m342_rework_codex/review/walk/walk_1x.mp4) · [All nine palettes in the comparison viewer](http://127.0.0.1:8912/level_generation/creatures/mm7_m342_rework_codex/review/viewer/?role=walking&view=three-quarter#mm7_m342) · [Coordinator README and binding files](/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m342_rework_codex/README.md)
+
+- Worst live deformation fell from **28.0% to 11.3%**. The Fidget head now measures 0.5%. All eight clips cleared the hand, forearm and skirt contact checks.
+- Planted walking soles drifted **0.86 mm left and 0.50 mm right** fore/aft. The game selected `Walk2` at speed 140 on three wander bouts. [In-game captures](/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m342_rework_codex/review/walk/game-wander.jpg)
+- The viewer passed **81 switches with zero console errors**. The actor regression passed all **647 descriptors**, and Xeen’s generator reported zero differences. [Verification receipts](/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m342_rework_codex/review/receipt.json)
+
+Both attack bindings retain the civilian walk. Its combat-reference score is **0.33**, versus **0.27** installed and **0.476** for the raw female donor. The distant LODs retain the original loss of facial detail when forced close. Installation will also affect Xeen’s stock street villagers and four named NPCs. [Short worker report](/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m342_rework_codex/worker-report.md)

@@ -1,0 +1,13 @@
+{
+  "creature_3d_identity": "mm8:m440",
+  "meshy": {
+    "jobs": {},
+    "credit_limit": 45,
+    "credits_spent": 0
+  },
+  "status": "ready_for_user_review",
+  "source": "export/mm8_m440.glb",
+  "source_sha256": "3fae047e7768e6dbdf5d197dc1088ed73c915b896916efdd60cf50d9433e9fa4",
+  "desktop_sha256": "9f00dc49e0d956d8739d467d1b3aaf9b18da36a0875764053dfec3d2d78a5caa",
+  "receipt": "review/metrics/final-receipt.json"
+}

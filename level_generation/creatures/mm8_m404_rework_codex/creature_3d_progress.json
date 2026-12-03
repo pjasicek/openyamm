@@ -1,0 +1,15 @@
+{
+  "creature_3d_identity": "mm8:m404",
+  "meshy": {
+    "jobs": {},
+    "credit_limit": 45
+  },
+  "review": {
+    "status": "private_candidate_with_open_gates",
+    "source_sha256": "71590aab56aa3ff55fb477900144aa216f2d024b04371ff5724897490e47cd41",
+    "cook_sha256": "60967e3518f900175cbdc27f7f7df6447d994c983cf41441d6e1c63371ab65d4",
+    "decision": "coordinator",
+    "viewer": "http://127.0.0.1:8912/level_generation/creatures/mm8_m404_rework_codex/review/viewer/?t=0.56684&role=attack_melee&view=three-quarter#mm8_m404",
+    "report": "REPORT.md"
+  }
+}

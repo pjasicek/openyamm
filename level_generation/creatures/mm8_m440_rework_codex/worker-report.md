@@ -1,0 +1,7 @@
+The **MM8 Ogre Warrior pilot is ready for review**. The private candidate includes all three skins, all ten clips and the original wooden club. Meshy spend was **0 credits**.
+
+[Open the before/after viewer](http://127.0.0.1:8912/level_generation/creatures/mm8_m440_rework_codex/review/viewer/) · [Watch the attack at 1×](/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm8_m440_rework_codex/review/Attack.mp4) · [See the in-game comparison](/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm8_m440_rework_codex/review/sheets/game-out.jpg) · [Full report, assets and hashes](/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm8_m440_rework_codex/README.md)
+
+The club’s forward/downward speed peaked **5 ms before impact**, improved from 105 ms. Standard wander playback fell from 1.32–1.46× to **0.97–1.07×**, and MAW wander fell from 2.00× to **0.97–1.00×**. All **8,228 configured physical checks** passed, and the engine loaded all **647 MM6–MM8 actor bindings**. [Validation receipt](/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm8_m440_rework_codex/review/metrics/final-receipt.json)
+
+The artistic tradeoff is a better-timed hit with less torso swing. The attack motion ratio fell from 1.184 to **0.996**, above the 0.90 target. Spine deformation reached **11.5%** against the 12% limit. The lighter far mesh also softens helmet and strap detail.

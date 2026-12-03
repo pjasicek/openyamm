@@ -1,0 +1,30 @@
+{
+  "creature_3d_identity": "mm6:cle",
+  "meshy": {
+    "jobs": {},
+    "credit_limit": 45
+  },
+  "stage": "verified candidate awaiting artistic review",
+  "selected_artifacts": {
+    "body": "export/mm6_cle.glb",
+    "staff": "export/mm6_cle_staff.glb",
+    "inputs": "work/inputs.json",
+    "source_backup": "work/before_rework",
+    "review": "review/viewer/index.html",
+    "bindings": "export/actors.yml",
+    "receipt": "work/checks/receipt.json",
+    "game_review": "review/game/verified/comparison.jpg",
+    "handoff": "README.md"
+  },
+  "verification": "All technical acceptance checks passed on the selected source and private desktop cook.",
+  "credits_spent": 0,
+  "checkpoints": {
+    "baseline": "work/before_rework",
+    "selected_gates": "work/checks/gates_final/gates.json"
+  },
+  "source_sha256": "d8e601c1474d2a876648a5264122cbcd4db188502b7b861b7fd7e027ff06e3ae",
+  "cooked_sha256": "a29ea493e706d951f0cb407d34a75a6eaa60b810acea5ed126d48c25e1acf9ab",
+  "technical_blockers": [],
+  "next_action": "Lane lead and user review the candidate and decide on installation.",
+  "installed": false
+}

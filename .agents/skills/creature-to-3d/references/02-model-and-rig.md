@@ -21,7 +21,9 @@ Check actual objects/components, counts, coordinate conventions, scale, rest pos
 UVs, rig or clips already present. Preserve the current selected model and unrelated Blender work.
 The usual initial Meshy request is Smart Topology at approximately 15,000 triangles. This is a starting budget;
 check the actual result and any hard delivery cap. Refinement may change the count. Avoid automatic reduction
-that destroys identity or joint surfaces. Fine scales/grain can belong in textures/normal maps, but silhouette,
+that destroys identity or joint surfaces. Reduce later, after weighting, by the texture-aware route
+([model batches §4](../../../../level_generation/creatures/MODEL_BATCH_ORCHESTRATION.md#4-triangle-reduction-the-default-route-for-existing-models)):
+until visuals or the rig suffer, 15k a ceiling, never Blender Decimate. Fine scales/grain can belong in textures/normal maps, but silhouette,
 negative spaces, digit separation and characteristic anatomy need geometry.
 
 Compare clay front, profile, rear and three-quarter views at a fixed scale against the anatomy specification

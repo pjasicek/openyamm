@@ -42,6 +42,9 @@ Moved from the root `AGENTS.md` on 2026-11-24, unchanged. Read the section for t
   textures, LODs, runtime binding, regression and indoor/outdoor visual checks; `FULL` explicitly requests the same
   scope. Preserve narrower requests and existing resume scope. Skill maintenance, discussion, audit and plan-only
   requests do not start generation or asset changes.
+- To run many model jobs at once (new, remade, reduced or retextured creatures and NPCs, any world), start with
+  [Model batch orchestration](../../level_generation/creatures/MODEL_BATCH_ORCHESTRATION.md): targets, workers, spending,
+  the default triangle reduction, acceptance from viewer shots, Xeen bindings and sizes.
 - For MM6–MM8 creature sprite restoration/upscaling, atlas export, masks, or color variants, start with
   [Sprite Atlas and Variants Pipeline](../../level_generation/creatures/SPRITE_ATLAS_VARIANTS_PIPELINE.md), even when the
   user does not name the document. It contains the short generation recipe and separately marked future engine deltas.
@@ -69,6 +72,7 @@ Moved from the root `AGENTS.md` on 2026-11-24, unchanged. Read the section for t
   [creature post-process](../../level_generation/creatures/CREATURE_POSTPROCESS.md); MM8 was done on 2026-10-21.
 - Only when the user asks to retopologise or repair an existing creature mesh, follow the
   [creature retopology playbook](../../level_generation/creatures/RETOPOLOGY_PLAYBOOK.md); it is not a default step.
+  Its geometry-only triangle reduction (no retexture) is the default for heavy models: see the batch page above, §4.
 - Keep asset-generation checks focused on visuals and quick manifest/alpha/placement validation. Renderer work and
   its runtime tests are separate scope; proposed engine deltas are not automatically part of each generation task.
 

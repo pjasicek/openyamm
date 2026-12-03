@@ -1,0 +1,12 @@
+{
+  "creature_3d_identity": "mm8:wolf",
+  "meshy": {
+    "jobs": {},
+    "credit_limit": 45
+  },
+  "stage": "installed_and_verified",
+  "source_sha256": "ecd6aed2a0342dc3d58dfca4169aa048736c14e9cd01baafd3f0ab3f6ae5dcee",
+  "runtime_sha256": "a2f39c89373ff7e2409599580417969c940f77be767e619caf3f3fa9f2388208",
+  "installed_receipt": "review/installed/install.json",
+  "installed_consumer_checks": "review/installed/verified.json"
+}

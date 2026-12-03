@@ -1,0 +1,29 @@
+{
+  "creature_3d_identity": "mm7:m242",
+  "meshy": {
+    "jobs": {},
+    "credit_limit": 45
+  },
+  "a16_review": {
+    "status": "installed_verified",
+    "installed": true,
+    "source": "export/mm7_m242.glb",
+    "sha256": "851038b6ccf17afc7b33cdc57fc4bafd27ca685e9e8ae0505a5b3be9a8ab3d1f",
+    "report": "REPORT.md",
+    "validation": "review/metrics/review-receipt.json",
+    "credits_spent": 0,
+    "open_checks": "32 humanoid palm-to-thigh direction failures on unweighted joints. All 32 posed surface checks are clear. 16 sole setup and 8 grounded locomotion rows are unverified on this footless flier.",
+    "approval": "User approved this pilot on 2026-12-03.",
+    "round": 1,
+    "cooked_sha256": "600565831a7c11c98fb6dd2e8c13ab036c0682109bafcf0e4bade3395c8e37fd",
+    "round_result": "work/review1-result.md"
+  },
+  "installation": {
+    "status": "installed_verified",
+    "date": "2026-12-03",
+    "body_sha256": "851038b6ccf17afc7b33cdc57fc4bafd27ca685e9e8ae0505a5b3be9a8ab3d1f",
+    "cooked_sha256": "600565831a7c11c98fb6dd2e8c13ab036c0682109bafcf0e4bade3395c8e37fd",
+    "receipt": "review/installed/install.json",
+    "credits": 0
+  }
+}

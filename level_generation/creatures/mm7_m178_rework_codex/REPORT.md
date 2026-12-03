@@ -1,0 +1,11 @@
+# A11 · MM7 Devil
+
+**Hold for rework.** The private Worker, Warrior and Captain preserve their native colours, long curled claws and spiked tail. The runtime captures show the right-palm charge on all three. Their standing right-hand reach remains 33.5% of height. The face-first fall now clears the near-mesh arm intersections and finishes 0.3 mm above the floor.
+
+Attack/MM9 is 1.38 (installed 1.58). Worst spine deformation improves from +12.5 to +11.6 percentage points above Standing. The right wrist peaks at 9.64 m/s at 0.882 s against the 0.886 s event. Near atlas coverage rises from 40.9% to 63.4%, with fragmentation down from 5.8% to 0.6%. Colour and shadow budgets are 6,755 / 3,357 / 2,010 / 1,074 triangles. The desktop bundle falls from 9.27 to 9.17 MB. Meshy debit was zero.
+
+MM7 validation accepted 276 descriptors. The 647-binding regression passed. The full rig gate still records 393 failed rows across eight LODs, down from 686. The right claw grazes a foot at 0.997 s. Jog retains 178 mm of loaded toe slip and a 109 mm support gap. Reduced eye-boundary samples still pick up some palette weight. These block promotion.
+
+[Live comparison](http://127.0.0.1:8912/level_generation/creatures/mm7_m178_rework_codex/review/viewer/) · [Matched game stills](/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m178_rework_codex/review/game.jpg) · [Palm arc](/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m178_rework_codex/review/palms.jpg) · [Real-time motion](/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m178_rework_codex/review/motion.mp4) · [Close-ups](/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m178_rework_codex/review/details.jpg) · [Gate details](/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m178_rework_codex/review/MEASUREMENTS.md) · [Source](/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m178_rework_codex/export/mm7_m178.glb) · [Exact desktop package](/home/pjasicek/github/OpenYAMM/level_generation/creatures/mm7_m178_rework_codex/export/desktop/worlds/mm7/models).
+
+The installed source and desktop hashes match both backups. Lease release and promotion remain with the coordinator.

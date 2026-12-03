@@ -1,0 +1,11 @@
+{
+  "creature_3d_identity": "mm7:m190",
+  "meshy": {
+    "jobs": {},
+    "credit_limit": 45
+  },
+  "stage": "revised_gaits_ready_for_review",
+  "review": "review/gait_correction.md",
+  "candidate_source_sha256": "cd7616f02fa6f87333751b0a8af7e4826a20029cfcb8bab409f0d521a9d09072",
+  "candidate_cook_sha256": "faccc822d8bfa9f19738e42bce4216cccc45ebbbfc4a2a20582cbe5f3ad8855c"
+}

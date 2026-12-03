@@ -1,0 +1,13 @@
+{
+  "creature_3d_identity": "mm7:m406",
+  "meshy": {
+    "jobs": {},
+    "credit_limit": 45,
+    "credits_spent": 0
+  },
+  "status": "installed_and_verified",
+  "candidate_sha256": "664a162455fd64c0e8f320f344ef56e33426f82f38d0e0d780d663ec6793f88b",
+  "evidence": "review/installed/receipt.json",
+  "installed_source_sha256": "664a162455fd64c0e8f320f344ef56e33426f82f38d0e0d780d663ec6793f88b",
+  "installed_runtime_sha256": "d7a181adb9213ba922e2954e87a9d3c169eab6f68eaa5f94e0292469fcba2201"
+}

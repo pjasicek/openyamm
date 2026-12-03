@@ -1,0 +1,15 @@
+{
+  "creature_3d_identity": "mm7:m178",
+  "meshy": {
+    "jobs": {},
+    "credit_limit": 45
+  },
+  "private_review": {
+    "decision": "hold for rework",
+    "source_sha256": "91ba5e904b7e1c9349d921ec1400c49eda22963a21901f6a68de8e8cfd5229a6",
+    "desktop_sha256": "27c995b29d39a63903ecbe763b3c0bb1eb51c21b7ac6f939f305ab08e40efd3c",
+    "credits_debited": 0,
+    "report": "REPORT.md",
+    "receipt": "review/handoff.json"
+  }
+}
