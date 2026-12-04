@@ -1,5 +1,6 @@
 #include "engine/Utf8Text.h"
 #include "engine/Localization.h"
+#include "game/gameplay/GamepadSnap.h"
 #include "game/gameplay/GameplayOverlayInputController.h"
 
 #include "engine/Utf8Text.h"
@@ -1205,6 +1206,25 @@ bool GameplayOverlayInputController::handleRestOverlayInput(
             return {};
         };
 
+    GamepadSnap::clear();
+    for (const char *snapId : {"RestButton8Hours", "RestButtonUntilDawn", "RestButton1Hour", "RestButton5Minutes", "RestButtonExit"})
+    {
+        const GameplayScreenRuntime::HudLayoutElement *pSnapLayout = view.findHudLayoutElement(snapId);
+
+        if (pSnapLayout == nullptr)
+        {
+            continue;
+        }
+
+        const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> snapResolved =
+            view.resolveHudLayoutElement(snapId, screenWidth, screenHeight, pSnapLayout->width, pSnapLayout->height);
+
+        if (snapResolved)
+        {
+            GamepadSnap::add(snapResolved->x, snapResolved->y, snapResolved->width, snapResolved->height);
+        }
+    }
+
     handlePointerClickRelease(
         pointerState,
         view.interactionState().restClickLatch,
@@ -1240,6 +1260,8 @@ bool GameplayOverlayInputController::handleRestOverlayInput(
                 break;
             }
         });
+
+    GamepadSnap::handle(input.gamepadDpadPressed, input.pointerX, input.pointerY, 15);
 
     return true;
 }
@@ -2510,6 +2532,96 @@ bool GameplayOverlayInputController::handleJournalOverlayInput(
     else if (aurasShortcutPressed)
     {
         requestedJournalView = JournalShortcutView::Auras;
+    }
+
+    // Gamepad: the D-pad left and right step through the tabs (Map, Quests, Story, Notes, Progress) of an open
+    // journal. The toggle latch keeps the same press from also closing it through the Map Book shortcut.
+    if (journalScreen.active && (input.gamepadDpadPressed & 12) != 0
+        && !GameplayUiController::journalSearchActive(journalScreen) && !journalScreen.mapNoteEditing
+        && journalScreen.view != GameplayUiController::JournalView::Auras)
+    {
+        std::vector<GameplayUiController::JournalView> tabs = {
+            GameplayUiController::JournalView::Map,
+            GameplayUiController::JournalView::Quests,
+            GameplayUiController::JournalView::Story,
+            GameplayUiController::JournalView::Notes};
+
+        if (journalHasProgressTab(view))
+        {
+            tabs.push_back(GameplayUiController::JournalView::Progress);
+        }
+
+        size_t index = 0;
+
+        for (size_t tabIndex = 0; tabIndex < tabs.size(); ++tabIndex)
+        {
+            if (tabs[tabIndex] == journalScreen.view)
+            {
+                index = tabIndex;
+            }
+        }
+
+        const size_t count = tabs.size();
+        index = (input.gamepadDpadPressed & 8) != 0 ? (index + 1) % count : (index + count - 1) % count;
+        journalScreen.view = tabs[index];
+        journalScreen.mapDragActive = false;
+
+        if (journalScreen.view == GameplayUiController::JournalView::Progress)
+        {
+            journalScreen.progress.reset();
+            journalScreen.progressScroll = 0;
+        }
+
+        view.interactionState().journalToggleLatch = true;
+    }
+
+    // Gamepad: the D-pad up and down snap the cursor down the right-hand column (zoom, the tabs, Close).
+    if (journalScreen.active && (input.gamepadDpadPressed & 3) != 0
+        && !GameplayUiController::journalSearchActive(journalScreen) && !journalScreen.mapNoteEditing)
+    {
+        GamepadSnap::clear();
+        std::vector<const char *> snapIds;
+
+        if (journalScreen.view == GameplayUiController::JournalView::Map)
+        {
+            snapIds.push_back("JournalMapZoomInButton");
+            snapIds.push_back("JournalMapZoomOutButton");
+        }
+
+        if (journalHasProgressTab(view))
+        {
+            snapIds.insert(snapIds.end(),
+                {"JournalTabs5Map", "JournalTabs5Quests", "JournalTabs5Story", "JournalTabs5Notes",
+                    "JournalTabs5Progress"});
+        }
+        else
+        {
+            snapIds.insert(snapIds.end(),
+                {"JournalMainViewMap", "JournalMainViewQuests", "JournalMainViewStory", "JournalMainViewNotes"});
+        }
+
+        snapIds.push_back("JournalCloseButton");
+
+        for (const char *pSnapId : snapIds)
+        {
+            const GameplayScreenRuntime::HudLayoutElement *pSnapLayout = view.findHudLayoutElement(pSnapId);
+
+            if (pSnapLayout == nullptr)
+            {
+                continue;
+            }
+
+            const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> snapRect =
+                view.resolveHudLayoutElement(
+                    pSnapId, input.screenWidth, input.screenHeight, pSnapLayout->width, pSnapLayout->height);
+
+            if (snapRect.has_value())
+            {
+                GamepadSnap::add(snapRect->x, snapRect->y, snapRect->width, snapRect->height);
+            }
+        }
+
+        GamepadSnap::handle(input.gamepadDpadPressed, input.pointerX, input.pointerY, 3);
     }
 
     if (requestedJournalView != JournalShortcutView::None)
@@ -4389,6 +4501,8 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
             float mouseX,
             float mouseY) -> GameplayDialoguePointerTarget
         {
+            GamepadSnap::clear();
+
             if (screenWidth <= 0 || screenHeight <= 0)
             {
                 return {};
@@ -4474,6 +4588,11 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                         pGoodbyeLayout->width,
                         pGoodbyeLayout->height)
                     : std::nullopt;
+
+                if (resolvedGoodbye)
+                {
+                    GamepadSnap::add(resolvedGoodbye->x, resolvedGoodbye->y, resolvedGoodbye->width, resolvedGoodbye->height);
+                }
 
                 if (resolvedGoodbye
                     && mouseX >= resolvedGoodbye->x
@@ -4749,6 +4868,8 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                     float rowY = contentY + std::max(0.0f, (availableHeight - totalHeight) * 0.5f)
                         - topicListCenterOffsetY;
 
+                    std::optional<size_t> hitAction;
+
                     for (size_t actionIndex = 0; actionIndex < visibleActionCount; ++actionIndex)
                     {
                         const float rowX = resolvedTopicRowTemplate ? resolvedTopicRowTemplate->x : panelInnerX;
@@ -4762,15 +4883,36 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                             actionPressHeights[actionIndex] + pressAreaInsetY * 2.0f);
                         const float pressAreaY = rowY + (rowHeight - pressAreaHeight) * 0.5f;
 
-                        if (mouseX >= rowX
+                        GamepadSnap::add(rowX, pressAreaY, rowWidth, pressAreaHeight);
+
+                        if (!hitAction
+                            && mouseX >= rowX
                             && mouseX < rowX + rowWidth
                             && mouseY >= pressAreaY
                             && mouseY < pressAreaY + pressAreaHeight)
                         {
-                            return {GameplayDialoguePointerTargetType::Action, actionIndex};
+                            hitAction = actionIndex;
                         }
 
                         rowY += rowHeight + rowGap;
+                    }
+
+                    if (hitAction)
+                    {
+                        // The rest of the screen's buttons are still added for the gamepad's D-pad.
+                        const GameplayScreenRuntime::HudLayoutElement *pGoodbye =
+                            view.findHudLayoutElement("DialogueGoodbyeButton");
+                        const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> goodbye = pGoodbye != nullptr
+                            ? view.resolveHudLayoutElement(
+                                "DialogueGoodbyeButton", screenWidth, screenHeight, pGoodbye->width, pGoodbye->height)
+                            : std::nullopt;
+
+                        if (goodbye)
+                        {
+                            GamepadSnap::add(goodbye->x, goodbye->y, goodbye->width, goodbye->height);
+                        }
+
+                        return {GameplayDialoguePointerTargetType::Action, *hitAction};
                     }
                 }
             }
@@ -4786,6 +4928,11 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                     pGoodbyeLayout->width,
                     pGoodbyeLayout->height)
                 : std::nullopt;
+
+            if (resolvedGoodbye)
+            {
+                GamepadSnap::add(resolvedGoodbye->x, resolvedGoodbye->y, resolvedGoodbye->width, resolvedGoodbye->height);
+            }
 
             if (resolvedGoodbye
                 && mouseX >= resolvedGoodbye->x
@@ -4834,6 +4981,15 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                 view.eventDialogSelectionIndex() = 0;
             }
         });
+
+    // Gamepad: the D-pad snaps the cursor to the topics and the Close button, one at a time.
+    if (input.gamepadDpadPressed != 0)
+    {
+        // The hit test only runs on a click; run it once so the D-pad has this frame's rectangles.
+        (void)findDialoguePointerTarget(dialogMouseX, dialogMouseY);
+    }
+
+    GamepadSnap::handle(input.gamepadDpadPressed, dialogMouseX, dialogMouseY, 15);
 
     const bool closePressed = pKeyboardState[SDL_SCANCODE_ESCAPE];
 
