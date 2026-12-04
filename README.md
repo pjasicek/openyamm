@@ -15,15 +15,21 @@ OpenYAMM is playable across Might and Magic VI, VII, and VIII, including
 continent travel between the games. Windows, Linux, Android, macOS and iOS builds
 are supported.
 
-The games share combat, spells, dialogue, quests, inventory, party state, and
+The releases also carry three further worlds on the same engine:
+
+- **Might and Magic IX**, rebuilt as a fourth continent, Chedian. Work on it continues.
+- **World of Xeen (alpha)**: Might and Magic IV and V remade on 82 new maps, with the main story
+  and side quests. Its texts are English only for now.
+- **Hesper**, a Kreegan hive planet. Finish the MM6, MM7 or MM8 story, and Town Portal's Web of
+  Worlds takes the party there: two outdoor regions and fourteen dungeons.
+
+The worlds share combat, spells, dialogue, quests, inventory, party state, and
 save/load systems. Development is active, with ongoing work on gameplay
 compatibility, polish, tooling, and the editor.
 
-A rebuild of Might and Magic IX as a fourth continent is in progress. It is not
-part of the releases yet.
-
 ## Features
 
+- Might and Magic VI, VII, VIII and IX, World of Xeen and Hesper in one game
 - 3D animated monsters and NPCs across all the games
 - HD textures, items, equipment, portraits, and interface backgrounds
 - Blended terrain, grass, a new sky, rain and snow
@@ -38,128 +44,161 @@ part of the releases yet.
 
 ## Screenshots
 
-### Worlds
+Click a picture to open it at full size (1920×1080).
 
-**New Sorpigal**
+### Enroth, Antagarich and Jadame (MM6–MM8)
 
-![New Sorpigal from above](res/showcase/world-new-sorpigal.webp)
-
-**Dagger Wound Island at dusk**
-
-![Palm trees and huts on Dagger Wound Island under a red evening sky](res/showcase/world-dagger-wound.webp)
-
-**Snowfall in the Frozen Highlands**
-
-![Snow falling on the town in the Frozen Highlands](res/showcase/world-frozen-highlands.webp)
+<table>
+<tr>
+<td width="50%"><a href="res/showcase/world-new-sorpigal.webp"><img src="res/showcase/world-new-sorpigal.webp" alt="New Sorpigal from above"></a><br>New Sorpigal</td>
+<td width="50%"><a href="res/showcase/world-dagger-wound.webp"><img src="res/showcase/world-dagger-wound.webp" alt="Palm trees and huts on Dagger Wound Island under a red evening sky"></a><br>Dagger Wound Island at dusk</td>
+</tr>
+<tr>
+<td><a href="res/showcase/world-frozen-highlands.webp"><img src="res/showcase/world-frozen-highlands.webp" alt="Snow falling on the town in the Frozen Highlands"></a><br>Snowfall in the Frozen Highlands</td>
+<td><a href="res/showcase/world-free-haven.webp"><img src="res/showcase/world-free-haven.webp" alt="Free Haven and its harbor"></a><br>Free Haven</td>
+</tr>
+</table>
 
 <details>
-<summary>More worlds</summary>
+<summary>More of MM6–MM8</summary>
 
-**Free Haven**
-
-![Free Haven and its harbor](res/showcase/world-free-haven.webp)
-
-**Shadowspire**
-
-![The town of Shadowspire under a grey sky](res/showcase/world-shadowspire.webp)
-
-**Ravenshore and its crystal**
-
-![The red crystal in the middle of Ravenshore](res/showcase/world-ravenshore.webp)
+<table>
+<tr>
+<td width="50%"><a href="res/showcase/world-shadowspire.webp"><img src="res/showcase/world-shadowspire.webp" alt="The town of Shadowspire under a grey sky"></a><br>Shadowspire</td>
+<td width="50%"><a href="res/showcase/world-ravenshore.webp"><img src="res/showcase/world-ravenshore.webp" alt="The red crystal in the middle of Ravenshore"></a><br>Ravenshore and its crystal</td>
+</tr>
+</table>
 
 </details>
 
+### World of Xeen (alpha)
+
+<table>
+<tr>
+<td width="50%"><a href="res/showcase/xeen-vertigo.webp"><img src="res/showcase/xeen-vertigo.webp" alt="The timbered houses and towers of Vertigo seen from above"></a><br>Vertigo</td>
+<td width="50%"><a href="res/showcase/xeen-skyroads.webp"><img src="res/showcase/xeen-skyroads.webp" alt="A dragon on a stone road floating above the clouds"></a><br>A dragon on the Skyroads</td>
+</tr>
+<tr>
+<td><a href="res/showcase/xeen-lakeside-tree.webp"><img src="res/showcase/xeen-lakeside-tree.webp" alt="An old tree with a face among the woods near Lakeside"></a><br>The old tree near Lakeside</td>
+<td><a href="res/showcase/xeen-castle-burlock.webp"><img src="res/showcase/xeen-castle-burlock.webp" alt="Two guards beside the portcullis of Castle Burlock under griffin shields"></a><br>The gate of Castle Burlock</td>
+</tr>
+</table>
+
+<details>
+<summary>More of Xeen</summary>
+
+<table>
+<tr>
+<td width="50%"><a href="res/showcase/xeen-great-pyramid.webp"><img src="res/showcase/xeen-great-pyramid.webp" alt="A jackal-headed figure with a book on a throne inside the Great Pyramid"></a><br>Inside the Great Pyramid</td>
+<td width="50%"><a href="res/showcase/xeen-plane-of-water.webp"><img src="res/showcase/xeen-plane-of-water.webp" alt="Sunken ruins and a stone causeway on the Plane of Water"></a><br>The Plane of Water</td>
+</tr>
+<tr>
+<td><a href="res/showcase/xeen-cloudreach.webp"><img src="res/showcase/xeen-cloudreach.webp" alt="Winged creatures guarding a spired castle above the clouds in Cloudreach"></a><br>Cloudreach</td>
+<td><a href="res/showcase/xeen-desert-town.webp"><img src="res/showcase/xeen-desert-town.webp" alt="A well and caravan houses in a town in the Desert of the Sphinx"></a><br>A town in the Desert of the Sphinx</td>
+</tr>
+</table>
+
+</details>
+
+### Hesper
+
+<table>
+<tr>
+<td width="50%"><a href="res/showcase/hesper-kreegfall-gate.webp"><img src="res/showcase/hesper-kreegfall-gate.webp" alt="A portal ringed by curved horns on a lava field in Kreegfall"></a><br>The arrival gate in Kreegfall</td>
+<td width="50%"><a href="res/showcase/hesper-imp-crucible.webp"><img src="res/showcase/hesper-imp-crucible.webp" alt="Imps outside a horned building in front of a burning hive spire"></a><br>Imps at the Imp Crucible</td>
+</tr>
+<tr>
+<td><a href="res/showcase/hesper-demon-gate.webp"><img src="res/showcase/hesper-demon-gate.webp" alt="A green swirling portal in a fortress wall above lava in Vharakesh"></a><br>The Demon Gate in Vharakesh</td>
+<td><a href="res/showcase/hesper-hellforge.webp"><img src="res/showcase/hesper-hellforge.webp" alt="Two winged demon statues and a Brimstone Trooper in a hall of the Hellforge"></a><br>A Brimstone Trooper in the Hellforge</td>
+</tr>
+</table>
+
+<details>
+<summary>More of Hesper</summary>
+
+<table>
+<tr>
+<td width="50%"><a href="res/showcase/hesper-storm-spire.webp"><img src="res/showcase/hesper-storm-spire.webp" alt="Two armoured Kreegan beside a glowing green doorway in the Storm Spire"></a><br>The Storm Spire</td>
+<td width="50%"><a href="res/showcase/hesper-hellwyrm-roost.webp"><img src="res/showcase/hesper-hellwyrm-roost.webp" alt="A lava-filled arch between great bone tusks at Hellwyrm Roost"></a><br>The way into Hellwyrm Roost</td>
+</tr>
+<tr>
+<td><a href="res/showcase/hesper-gullet.webp"><img src="res/showcase/hesper-gullet.webp" alt="A ribbed bone archway leading into the Gullet"></a><br>The mouth of the Gullet</td>
+<td><a href="res/showcase/hesper-gullet-hall.webp"><img src="res/showcase/hesper-gullet-hall.webp" alt="Two winged demon statues guarding a hall inside the Gullet"></a><br>Inside the Gullet</td>
+</tr>
+</table>
+
+</details>
+
+### Might and Magic IX (in progress)
+
+<table>
+<tr>
+<td width="50%"><a href="res/showcase/mm9-thjorgard.webp"><img src="res/showcase/mm9-thjorgard.webp" alt="Cobbled plaza in front of the Thjorgard town hall"></a><br>Thjorgard</td>
+<td width="50%"><a href="res/showcase/mm9-drangheim-inn.webp"><img src="res/showcase/mm9-drangheim-inn.webp" alt="Innkeeper behind the bar of the Drangheim inn"></a><br>The inn at Drangheim</td>
+</tr>
+</table>
+
 ### Combat
 
-**Red dragon and wyrm in Dragonsand**
-
-![A Fireball bursting next to a flying red dragon, with a wyrm on the ground](res/showcase/combat-dragon.webp)
-
-**Meteor Shower on two Titans in the Bracada Desert**
-
-![Meteors falling around two Titans in front of a stone arch](res/showcase/combat-titans.webp)
-
-**Lightning Bolt through a goblin pack**
-
-![Lightning Bolt hitting goblins and a goblin shaman, with health bars and damage numbers](res/showcase/combat-goblins.webp)
+<table>
+<tr>
+<td width="50%"><a href="res/showcase/combat-dragon.webp"><img src="res/showcase/combat-dragon.webp" alt="A Fireball bursting next to a flying red dragon, with a wyrm on the ground"></a><br>Red dragon and wyrm in Dragonsand</td>
+<td width="50%"><a href="res/showcase/combat-titans.webp"><img src="res/showcase/combat-titans.webp" alt="Meteors falling around two Titans in front of a stone arch"></a><br>Meteor Shower on two Titans in the Bracada Desert</td>
+</tr>
+<tr>
+<td><a href="res/showcase/combat-goblins.webp"><img src="res/showcase/combat-goblins.webp" alt="Lightning Bolt hitting goblins and a goblin shaman, with health bars and damage numbers"></a><br>Lightning Bolt through a goblin pack</td>
+<td><a href="res/showcase/combat-mm9-skeletons.webp"><img src="res/showcase/combat-mm9-skeletons.webp" alt="Skeleton Warriors hit by a Fireball in a Thjorgard street"></a><br>Skeleton Warriors in Thjorgard (MM9)</td>
+</tr>
+</table>
 
 ### Interface
 
-**Inventory**
-
-![Inventory and paperdoll of an Arch Mage](res/showcase/ui-inventory.webp)
-
-**Spellbook**
-
-![The Fire Magic page of the spellbook](res/showcase/ui-spellbook.webp)
-
-**Battle orders**
-
-![Battle Orders window with an Incinerate order and its conditions](res/showcase/ui-battle-orders.webp)
+<table>
+<tr>
+<td width="50%"><a href="res/showcase/ui-inventory.webp"><img src="res/showcase/ui-inventory.webp" alt="Inventory and paperdoll of an Arch Mage"></a><br>Inventory</td>
+<td width="50%"><a href="res/showcase/ui-spellbook.webp"><img src="res/showcase/ui-spellbook.webp" alt="The Fire Magic page of the spellbook"></a><br>Spellbook</td>
+</tr>
+<tr>
+<td><a href="res/showcase/ui-battle-orders.webp"><img src="res/showcase/ui-battle-orders.webp" alt="Battle Orders window with an Incinerate order and its conditions"></a><br>Battle orders</td>
+<td><a href="res/showcase/menu-continents.webp"><img src="res/showcase/menu-continents.webp" alt="Enroth, Antagarich, Jadame and Chedian as starting continents"></a><br>Choosing the starting continent</td>
+</tr>
+</table>
 
 <details>
 <summary>More interface screenshots</summary>
 
-**Party creation**
-
-![Party creation screen with attributes, skills and the paperdoll](res/showcase/menu-party-creation.webp)
-
-**Main menu**
-
-![Main menu](res/showcase/menu-main.webp)
-
-**Choosing the starting continent**
-
-![Enroth, Antagarich, Jadame and Chedian as starting continents](res/showcase/menu-continents.webp)
-
-**Quick reference**
-
-![Quick reference with the party's level, HP, SP, attack and skills](res/showcase/ui-quick-reference.webp)
-
-**Scrolls carried by the party**
-
-![Scroll list opened from the bottom bar](res/showcase/ui-scrolls.webp)
-
-**Resting**
-
-![Rest screen with the hourglass](res/showcase/ui-rest.webp)
-
-**Dialogue**
-
-![Conversation with S'ton at the start of Might and Magic VIII](res/showcase/ui-dialogue.webp)
+<table>
+<tr>
+<td width="50%"><a href="res/showcase/menu-party-creation.webp"><img src="res/showcase/menu-party-creation.webp" alt="Party creation screen with attributes, skills and the paperdoll"></a><br>Party creation</td>
+<td width="50%"><a href="res/showcase/menu-main.webp"><img src="res/showcase/menu-main.webp" alt="Main menu"></a><br>Main menu</td>
+</tr>
+<tr>
+<td><a href="res/showcase/ui-quick-reference.webp"><img src="res/showcase/ui-quick-reference.webp" alt="Quick reference with the party's level, HP, SP, attack and skills"></a><br>Quick reference</td>
+<td><a href="res/showcase/ui-scrolls.webp"><img src="res/showcase/ui-scrolls.webp" alt="Scroll list opened from the bottom bar"></a><br>Scrolls carried by the party</td>
+</tr>
+<tr>
+<td><a href="res/showcase/ui-rest.webp"><img src="res/showcase/ui-rest.webp" alt="Rest screen with the hourglass"></a><br>Resting</td>
+<td><a href="res/showcase/ui-dialogue.webp"><img src="res/showcase/ui-dialogue.webp" alt="Conversation with S'ton at the start of Might and Magic VIII"></a><br>Dialogue</td>
+</tr>
+</table>
 
 </details>
-
-### Might and Magic IX rebuild (in progress)
-
-**Thjorgard**
-
-![Cobbled plaza in front of the Thjorgard town hall](res/showcase/mm9-thjorgard.webp)
-
-**Skeleton Warriors in Thjorgard**
-
-![Skeleton Warriors hit by a Fireball in a Thjorgard street](res/showcase/combat-mm9-skeletons.webp)
-
-**The inn at Drangheim**
-
-![Innkeeper behind the bar of the Drangheim inn](res/showcase/mm9-drangheim-inn.webp)
 
 ### Android
 
 <details>
 <summary>Android screenshots</summary>
 
-**Touch controls**
-
-![Android gameplay in New Sorpigal with touch controls](res/showcase/android-gameplay.webp)
-
-**Shop interaction**
-
-![Touch targeting and the shop interaction button](res/showcase/android-shop.webp)
-
-**NPC interaction**
-
-![NPC target highlight and the conversation button](res/showcase/android-npc.webp)
+<table>
+<tr>
+<td width="50%"><a href="res/showcase/android-gameplay.webp"><img src="res/showcase/android-gameplay.webp" alt="Android gameplay in New Sorpigal with touch controls"></a><br>Touch controls</td>
+<td width="50%"><a href="res/showcase/android-shop.webp"><img src="res/showcase/android-shop.webp" alt="Touch targeting and the shop interaction button"></a><br>Shop interaction</td>
+</tr>
+<tr>
+<td><a href="res/showcase/android-npc.webp"><img src="res/showcase/android-npc.webp" alt="NPC target highlight and the conversation button"></a><br>NPC interaction</td>
+<td></td>
+</tr>
+</table>
 
 </details>
 
@@ -179,6 +218,9 @@ assets_dev/
   worlds/mm6/         world-local maps and presentation
   worlds/mm7/
   worlds/mm8/
+  worlds/mm9/
+  worlds/xeen/
+  worlds/hesper/
 ```
 
 Runtime packages can be distributed as ZIP archives under:
@@ -196,7 +238,7 @@ in Git, so a normal clone can build and launch against `assets_dev` and CI can p
 Android without texture encoding or Git LFS. The lossless sprite inputs, creature
 master bank, original extractions and editor assets are optional local authoring
 data. See [asset storage and optional review tools](tools/ASSET_STORAGE.md).
-The MM9 world payload is currently local and is excluded from the portable checkout.
+The original MM9 game extraction (`mm9/`) used by the import tools is local and not part of the checkout.
 
 ## Building
 
