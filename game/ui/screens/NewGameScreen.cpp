@@ -2541,7 +2541,8 @@ bool NewGameScreen::continentOffered(const std::string &continentKey) const
                                         [this](const RulesetDefinition &ruleset) { return ruleset.id == m_ruleset.id; });
     return pMap != nullptr && isWorldPackageMounted(assetFileSystem(), pMap->worldId)
         && assetFileSystem().exists("worlds/" + pMap->worldId + "/maps/" + startMap)
-        && (rulesetIt == m_rulesets.end() || rulesetIt->supportsWorld(pMap->worldId));
+        && (rulesetIt == m_rulesets.end()
+            || rulesetIt->supportsWorld(pMap->worldId, m_pGameData->ruleWorldId(pMap->worldId)));
 }
 
 void NewGameScreen::drawContinentSelection(float deltaSeconds)

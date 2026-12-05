@@ -132,6 +132,7 @@ struct ScenarioPartyAttackRequest
     PlayerId player = LocalPlayer;
     // The attacks are meant to kill: the step ends well with the blow that does, and no damage is measured.
     bool kill = false;
+    bool atPartyPose = false;
     // Conditions the member has for these attacks; they are lifted again afterwards.
     std::vector<CharacterCondition> conditions;
     // The member's attack spell for these attacks (restored afterwards); when set, the attacks go through the
@@ -265,6 +266,7 @@ public:
     // Indoors: whether the sector the view is drawn from (the party's eye sector) is the one its eye stands in now.
     // None outdoors or where the eye is in no sector.
     std::optional<bool> partyEyeSectorCurrent() const;
+    std::string statusText() const;
     bool simulateMovementSegment(
         const ScenarioMovementCommand &command,
         ScenarioMovementResult &result,

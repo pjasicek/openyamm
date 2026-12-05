@@ -72,6 +72,7 @@ public:
 
     struct MapActorAiState
     {
+        std::string actorProfile;
         uint32_t actorId = 0;
         // The player whose party this monster deals with: the nearest one that can still act
         // (assignActorPartyPlayers, each AI step). Always the local player in a game of one party; not saved.
@@ -284,6 +285,7 @@ public:
         const std::optional<ScriptedEventProgram> *pLocalEventProgram,
         const std::optional<ScriptedEventProgram> *pGlobalEventProgram);
     void bindActorBehaviorCatalog(const ActorBehaviorCatalog *pCatalog);
+    void rollPlacedWeaponLoot();
     ActorBehaviorRuntime *actorBehaviorRuntime() override;
     const ActorBehaviorRuntime *actorBehaviorRuntime() const override;
     GameplayActorShields *actorShields() override

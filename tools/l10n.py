@@ -106,8 +106,11 @@ PATCH_TEXT_COLUMNS = {
 }
 # Lua calls whose string arguments are shown. A literal joined with .. is a fragment: `check` lists those. The
 # question calls and NPCText (a topic's text, else the literal after its id) are also called without `evt.`.
-LUA_TEXT_CALLS = r"(?:evt\.(?:StatusText|SimpleMessage|SetMessage|Question|AskQuestion)|" \
+# evt.TopicTitle names a topic in a can-show handler. trn() is read apart (LUA_PLURAL_CALL).
+LUA_TEXT_CALLS = r"(?:evt\.(?:StatusText|SimpleMessage|SetMessage|Question|AskQuestion|TopicTitle)|" \
                  r"\b(?:evt\.)?(?:AskQuestionWithAnswerSteps|AskChoiceWithAnswerSteps|NPCText)|\btr|\bsay)"
+# trn(singular, plural, count[, values]): a sentence with a number, one entry with both English forms.
+LUA_PLURAL_CALL = r"\btrn\s*\("
 LUA_REGISTER_CALLS = r"\b(?:Register|register)(?:Global)?(?:NoOp)?Event"
 # YAML keys whose string values are player text (world.yml, ruleset.yml, cinematics, certificates, data YAML).
 YAML_TEXT_KEYS = {"name", "desc", "description", "title", "text", "label", "summary", "headline", "body", "subtitle",
@@ -653,15 +656,37 @@ def extract_lua_file(template, path, domain):
         end = _call_end(text, match.end() - 1)
         shown.difference_update(index for index, (start, _, _) in enumerate(literals) if match.end() <= start < end)
 
+    def chain_from(index):
+        """The literal at index and those joined to it with .. alone."""
+        chain = [index]
+        while chain[-1] + 1 < len(literals) and re.fullmatch(
+                r"\s*\.\.\s*", text[literals[chain[-1]][1]:literals[chain[-1] + 1][0]]):
+            chain.append(chain[-1] + 1)
+        return chain
+
+    # trn("{count} day", "{count} days", n, ...): its first two arguments are the two English forms of one entry.
+    for match in re.finditer(LUA_PLURAL_CALL, text):
+        end = _call_end(text, match.end() - 1)
+        inside = [index for index, (start, _, _) in enumerate(literals) if match.end() <= start < end]
+        shown.difference_update(inside)
+        if not inside or not re.fullmatch(r"\s*", text[match.end():literals[inside[0]][0]]):
+            continue
+        singular = chain_from(inside[0])
+        plural_start = singular[-1] + 1
+        if plural_start >= len(literals) or not re.fullmatch(
+                r"\s*,\s*", text[literals[singular[-1]][1]:literals[plural_start][0]]):
+            continue
+        plural = chain_from(plural_start)
+        line = text.count("\n", 0, literals[inside[0]][0]) + 1
+        template.add(domain, "".join(literals[index][2] for index in singular), f"{relative(path)}:{line}",
+                     plural="".join(literals[index][2] for index in plural))
+
     # Literals joined only with each other ("A long " .. "sentence") are one text: the game receives it whole.
     chains, done = [], set()
     for index in sorted(shown):
         if index in done:
             continue
-        chain = [index]
-        while chain[-1] + 1 < len(literals) and re.fullmatch(
-                r"\s*\.\.\s*", text[literals[chain[-1]][1]:literals[chain[-1] + 1][0]]):
-            chain.append(chain[-1] + 1)
+        chain = chain_from(index)
         done.update(chain)
         chains.append(chain)
 
