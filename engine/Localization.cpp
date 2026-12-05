@@ -195,6 +195,8 @@ std::string textFileContext(std::string_view fileName)
     return stem.starts_with(SharedTextFilePrefix) ? std::string() : "world:" + std::string(stem);
 }
 
+}
+
 std::string localizePlural(std::string_view context, std::string_view singular, std::string_view plural,
                            uint64_t count)
 {
@@ -218,7 +220,6 @@ std::string localizePlural(std::string_view context, std::string_view singular, 
 
     untranslatedTextLog().record(context, singular);
     return std::string(english);
-}
 }
 
 bool validLanguageId(std::string_view id)
