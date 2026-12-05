@@ -1,4 +1,7 @@
 #include "doctest/doctest.h"
+#include "engine/AssetFileSystem.h"
+#include "engine/AssetScaleTier.h"
+#include "engine/Localization.h"
 #include "game/events/EventDialogContent.h"
 #include "game/events/EventRuntime.h"
 #include "game/events/ISceneEventContext.h"
@@ -473,6 +476,77 @@ TEST_CASE("evt.QuestGold scales a sum as the party's rules scale quest gold; evt
     CHECK_GT(scaled, 1000);
     CHECK_EQ(runtimeState.statusMessages.back(), std::to_string(scaled) + " 0");
     CHECK_EQ(title(9021, party), "Pay: Ransom (" + std::to_string(scaled) + "g)");
+}
+
+TEST_CASE("event Lua shows a topic title, tr() and trn() sentences in the interface language")
+{
+    using namespace OpenYAMM::Engine;
+    const std::filesystem::path temporaryRoot = std::filesystem::temp_directory_path()
+        / ("openyamm_event_language_" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
+    const std::filesystem::path developmentRoot = temporaryRoot / "assets_dev";
+    const auto writeFile = [](const std::filesystem::path &path, const std::string &contents)
+    {
+        std::filesystem::create_directories(path.parent_path());
+        std::ofstream(path, std::ios::binary) << contents;
+    };
+    writeFile(developmentRoot / "engine" / "data_tables" / "items.txt", "game-items");
+    writeFile(developmentRoot / "languages" / "ts" / "language.yml", "name: Test\n");
+    // A Czech-like plural rule: one, a few (2-4), many.
+    writeFile(developmentRoot / "languages" / "ts" / "text" / "engine.po",
+        "msgid \"\"\nmsgstr \"\"\n\"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\\n\"\n\n"
+        "msgid \"Learn {spell} ({gold}g)\"\nmsgstr \"Lesson: {spell}, {gold} gold\"\n\n"
+        "msgid \"Fire Bolt\"\nmsgstr \"Ohnivy sip\"\n\n"
+        "msgid \"Open Chest\"\nmsgstr \"Otevrit truhlu\"\n\n"
+        "msgid \"{count} day\"\nmsgid_plural \"{count} days\"\n"
+        "msgstr[0] \"{count} den\"\nmsgstr[1] \"{count} dny\"\nmsgstr[2] \"{count} dni\"\n");
+
+    InstalledContentOptions options;
+    options.languageId = "ts";
+    AssetFileSystem fs;
+    REQUIRE(fs.initialize(temporaryRoot, developmentRoot, AssetScaleTier::X1,
+        createUniformAssetScaleProfile(AssetScaleTier::X1), "mm7", options));
+    REQUIRE(activateLanguage(fs, "ts"));
+
+    const std::string source = eventSupportText() + "\n"
+        "RegisterGlobalEvent(9030, \"Days\", function()\n"
+        "    for _, n in ipairs({1, 3, 7}) do\n"
+        "        evt.StatusText(trn(\"{count} day\", \"{count} days\", n, {count = n}))\n"
+        "    end\n"
+        "end)\n"
+        "RegisterCanShowTopic(9031, function()\n"
+        "    evt.TopicTitle(tr(\"Learn {spell} ({gold}g)\", {spell = tr(\"Fire Bolt\"), gold = 250}))\n"
+        "    return true\n"
+        "end)\n"
+        "RegisterCanShowTopic(9032, function()\n"
+        "    evt.TopicTitle(\"Open Chest\")\n"
+        "    return true\n"
+        "end)\n";
+    std::string error;
+    const std::optional<ScriptedEventProgram> program =
+        ScriptedEventProgram::loadFromLuaText(source, "@event_language_test.lua", ScriptedEventScope::Global, error);
+    REQUIRE_MESSAGE(program.has_value(), error.c_str());
+    EventRuntime eventRuntime = {};
+    EventRuntimeState runtimeState = {};
+    Party party = {};
+    const auto title = [&](uint16_t topicId)
+    {
+        std::string named = "row";
+        CHECK(eventRuntime.canShowTopic(program, topicId, runtimeState, &party, nullptr, &named));
+        return named;
+    };
+
+    REQUIRE(eventRuntime.executeEventById(std::nullopt, program, 9030, runtimeState, &party));
+    CHECK(runtimeState.statusMessages == std::vector<std::string>{"1 den", "3 dny", "7 dni"});
+    // A title the script builds with tr() is not translated a second time; a plain one is translated as it is listed.
+    CHECK_EQ(title(9031), "Lesson: Ohnivy sip, 250 gold");
+    CHECK_EQ(title(9032), "Otevrit truhlu");
+
+    REQUIRE(activateLanguage(fs, EnglishLanguageId));
+    runtimeState.statusMessages.clear();
+    REQUIRE(eventRuntime.executeEventById(std::nullopt, program, 9030, runtimeState, &party));
+    CHECK(runtimeState.statusMessages == std::vector<std::string>{"1 day", "3 days", "7 days"});
+    CHECK_EQ(title(9031), "Learn Fire Bolt (250g)");
+    std::filesystem::remove_all(temporaryRoot);
 }
 
 TEST_CASE("a topic's can-show handler reads a map actor's position (read-only scene)")

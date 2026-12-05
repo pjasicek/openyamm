@@ -8627,7 +8627,7 @@ int luaSetNpcGreeting(lua_State *pLuaState)
 
 // evt.TopicTitle(title), in a topic's can-show handler: the title the NPC dialog lists the topic under this time
 // instead of its npc_topic.txt one (a price at the party's scale). The handler runs read-only and again whenever the
-// dialog lists its topics, so nothing is stored.
+// dialog lists its topics, so nothing is stored. Shown in the interface language, as the other event texts.
 int luaTopicTitle(lua_State *pLuaState)
 {
     LuaExecutionContext *pExecutionContext = executionContextFromLua(pLuaState);
@@ -8635,7 +8635,7 @@ int luaTopicTitle(lua_State *pLuaState)
 
     if (pExecutionContext != nullptr && pTitle[0] != 0)
     {
-        pExecutionContext->canShowTopicTitle = std::string(pTitle);
+        pExecutionContext->canShowTopicTitle = localizedEventText(pLuaState, pTitle);
     }
 
     return 0;
@@ -11242,19 +11242,16 @@ int luaQuestion(lua_State *pLuaState)
     return 0;
 }
 
-// tr(text[, {name = value, ...}]): a sentence a hand-written script builds, in the interface language, with its
-// {name} placeholders filled from the table (devdocs/LOCALIZATION.md). Joining translated pieces with .. cannot be
-// translated; one sentence with placeholders can.
-int luaTranslate(lua_State *pLuaState)
+// The {name = value} table at the stack index as placeholder values (numbers as integers).
+std::vector<Engine::TextArgument> luaTextArguments(lua_State *pLuaState, int index)
 {
-    const std::string text = localizedEventText(pLuaState, luaL_checkstring(pLuaState, 1));
     std::vector<Engine::TextArgument> arguments;
 
-    if (lua_type(pLuaState, 2) == LUA_TTABLE)
+    if (lua_type(pLuaState, index) == LUA_TTABLE)
     {
         lua_pushnil(pLuaState);
 
-        while (lua_next(pLuaState, 2) != 0)
+        while (lua_next(pLuaState, index) != 0)
         {
             if (lua_type(pLuaState, -2) == LUA_TSTRING)
             {
@@ -11272,7 +11269,32 @@ int luaTranslate(lua_State *pLuaState)
         }
     }
 
-    const std::string formatted = Engine::formatText(text, arguments);
+    return arguments;
+}
+
+// tr(text[, {name = value, ...}]): a sentence a hand-written script builds, in the interface language, with its
+// {name} placeholders filled from the table (devdocs/LOCALIZATION.md). Joining translated pieces with .. cannot be
+// translated; one sentence with placeholders can.
+int luaTranslate(lua_State *pLuaState)
+{
+    const std::string text = localizedEventText(pLuaState, luaL_checkstring(pLuaState, 1));
+    const std::string formatted = Engine::formatText(text, luaTextArguments(pLuaState, 2));
+    lua_pushlstring(pLuaState, formatted.data(), formatted.size());
+    return 1;
+}
+
+// trn(singular, plural, count[, {name = value, ...}]): tr() for a sentence with a number in it, in the form the
+// language gives that number ("{count} day", "{count} days").
+int luaTranslatePlural(lua_State *pLuaState)
+{
+    const char *pSingular = luaL_checkstring(pLuaState, 1);
+    const char *pPlural = luaL_checkstring(pLuaState, 2);
+    const lua_Integer count = luaL_checkinteger(pLuaState, 3);
+    const EventRuntimeState *pRuntimeState = readableRuntimeState(pLuaState);
+    const std::string context = pRuntimeState != nullptr ? Engine::mapTextContext(pRuntimeState->mapFileName) : "";
+    const std::string text =
+        Engine::localizePlural(context, pSingular, pPlural, static_cast<uint64_t>(std::max<lua_Integer>(0, count)));
+    const std::string formatted = Engine::formatText(text, luaTextArguments(pLuaState, 4));
     lua_pushlstring(pLuaState, formatted.data(), formatted.size());
     return 1;
 }
@@ -11604,6 +11626,8 @@ void registerEventBindings(LuaSessionCache &session)
 
     lua_pushcfunction(pLuaState, luaTranslate);
     lua_setglobal(pLuaState, "tr");
+    lua_pushcfunction(pLuaState, luaTranslatePlural);
+    lua_setglobal(pLuaState, "trn");
 }
 
 void releaseScopeProgram(Engine::LuaStateOwner &lua, LuaScopeProgram &scopeProgram)
