@@ -92,7 +92,7 @@ public:
     {
         uint32_t id = 1;
         std::string key = "jadame";
-        std::string name = "Jadam";
+        std::string name = "Jadame";
     };
 
     struct CreationState

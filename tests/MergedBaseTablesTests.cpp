@@ -283,7 +283,7 @@ TEST_CASE("merged base engine tables load without changing active MM8 runtime ta
 
     CHECK_EQ(characterSelectionTable.raceCount(), 11u);
     REQUIRE_EQ(characterSelectionTable.continents().size(), 5u);
-    CHECK_EQ(characterSelectionTable.continents()[0].name, "Jadam");
+    CHECK_EQ(characterSelectionTable.continents()[0].name, "Jadame");
     // MM9's Chedian: every base class but the Necromancer (44), no undead start.
     const OpenYAMM::Game::MergedCharacterSelectionContinent &chedian = characterSelectionTable.continents()[4];
     CHECK_EQ(chedian.key, "chedian");

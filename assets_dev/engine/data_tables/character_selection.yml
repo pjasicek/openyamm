@@ -96,7 +96,7 @@ race_class_availability:
 new_game_continents:
   - id: 1
     key: jadame
-    name: Jadam
+    name: Jadame
     available_class_ids: [5, 8, 10, 16, 20, 38, 40, 44]
     available_race_ids: [0, 1, 2, 3, 4, 5, 7, 8, 9]
     portrait_exceptions: []
