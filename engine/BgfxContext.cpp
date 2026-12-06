@@ -161,12 +161,17 @@ public:
                     pDestinationRow[destinationIndex + 0] = pSourceRow[sourceIndex + 2];
                     pDestinationRow[destinationIndex + 1] = pSourceRow[sourceIndex + 1];
                     pDestinationRow[destinationIndex + 2] = pSourceRow[sourceIndex + 0];
-                    pDestinationRow[destinationIndex + 3] = pSourceRow[sourceIndex + 3];
                 }
             }
             else
             {
                 std::memcpy(pDestinationRow, pSourceRow, static_cast<size_t>(width) * 4);
+            }
+
+            // The backbuffer's alpha is whatever UI blending left there; a captured frame is always opaque.
+            for (uint32_t x = 0; x < width; ++x)
+            {
+                pDestinationRow[static_cast<size_t>(x) * 4 + 3] = 255;
             }
         }
 
