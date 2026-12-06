@@ -26,7 +26,29 @@ const evalv = async expr => {
   return reply.result.result.value;
 };
 
-if (only.includes('--playback')) {
+if (only.includes('--death-movie')) {
+  const {deathMovie}=await import('./death_movie.mjs');
+  await deathMovie({send,evalv,sleep,base,here});
+} else if (only.includes('--death-review')) {
+  const {deathReview}=await import('./death_browser.mjs');
+  await deathReview({send,evalv,sleep,base,here});
+} else if (only.includes('--video-page')) {
+  await send('Page.navigate',{url:new URL('../playback/',base).href});
+  for (let n=0;n<40 && !(await evalv("document.querySelectorAll('button[data-video]').length===5"));++n) await sleep(100);
+  const records = [];
+  for (let n=0;n<5;++n) {
+    await evalv("document.querySelectorAll('button[data-video]')["+n+"].click()");
+    let r;
+    for (let i=0;i<80;i++) {
+      await sleep(100);
+      r = await evalv("(() => {const v=document.querySelector('video'); return [v.currentSrc,v.videoWidth,v.currentTime,v.playbackRate,v.loop,v.error?.message]})()");
+      if (r?.[2]>0.05 && r[1]>0) break;
+    }
+    if (!r || r[2]<=.05 || !r[1] || r[4] !== (n!==3) || r[3]!==1 || r[5]) throw Error(JSON.stringify(r));
+    records.push(r);
+  }
+  writeFileSync(join(here,'../playback/web-check.json'),JSON.stringify(records,null,2));
+} else if (only.includes('--playback')) {
   const { playback } = await import('./playback.mjs');
   await playback({send,evalv,sleep,base,here});
 } else for (const m of manifest.models) {

@@ -91,7 +91,7 @@ def drape(T,Q,m,idx,ps,rest,fk,skin,loop,role):
     # The low petticoat clears the supporting shoe throughout the civilian walk. Cap settling on the body's floor.
     if role!='Death':
         posed=original+np.einsum('vj,tjk->tvk',field,world)
-        low=posed[:,:,1].min(1);rise=np.maximum(0,(np.minimum(support,.0)+.018)-low)
+        low=posed[:,:,1].min(1);rise=np.maximum(0,(np.minimum(support,.0)+.048)-low)
         fac=np.clip((.7-bind[:,1])/.40,0,1)
         r=gaussian_filter1d(maximum_filter1d(rise,size=5,mode='wrap' if loop else 'nearest'),1.3,mode='wrap' if loop else 'nearest')
         world[:,:,1]+=r[:,None]*fac

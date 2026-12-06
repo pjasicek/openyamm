@@ -43,3 +43,39 @@ def settle(T,Q,m,idx,ps,rest,fk,skin,phase):
     off=gaussian_filter1d(off,1.2,axis=0,mode='nearest')
     for j in np.flatnonzero(cloth):
         a=ps[j];T[:,j]+=np.einsum('tji,tj->ti',rot[:,a],off[:,j]-off[:,a])
+
+def land(T,Q,m,idx,ps,rest,fk,skin,phase):
+    """Clear the supporting plane of the actual heels and head after fitting the MM7 cloth."""
+    pr=m.primitives[0];names=[m.glb.json['nodes'][i]['name'] for i in m.joints]
+    weights=np.zeros((len(pr['positions']),len(names)))
+    for k in range(4):np.add.at(weights,(np.arange(len(weights)),pr['joints'][:,k]),pr['weights'][:,k])
+    dom=np.array(names)[weights.argmax(1)]
+    sup=np.isin(dom,['FHP Head','FHP Spine2','FHP Spine3','FHP Pelvis',*[f'FHP {s} Foot' for s in 'LR']])
+    pp=skin(T,Q);bed=pp[:,sup,1].min(1)
+    gain=smooth((phase-.35)/.28)
+    for side in 'LR':
+        shoulder=idx[f'FHP {side} UpperArm'];pa=ps[shoulder]
+        arm=np.array([v.startswith(('FHP '+side+' ','Sleeve_'+side)) and not any(k in v for k in ('Foot','Toe','Thigh','Calf')) for v in dom])
+        for repeat in range(3):
+            pos,rot=fk(T,Q);pp=skin(T,Q)[:,arm];lowest=pp[np.arange(len(Q)),pp[:,:,1].argmin(1)]
+            vec=lowest-pos[:,shoulder];length=np.linalg.norm(vec,axis=1)
+            target=vec.copy();target[:,1]+=np.maximum(0,bed+.008-lowest[:,1])*gain
+            target[:,1]=np.clip(target[:,1],-.996*length,.996*length)
+            target[:,[0,2]]=unit(vec[:,[0,2]])*np.sqrt(np.maximum(0,length**2-target[:,1]**2))[:,None]
+            rv=np.array([Rotation.from_matrix(swing(a,b)).as_rotvec() for a,b in zip(vec,target)])
+            rv=gaussian_filter1d(rv,1.3,axis=0,mode='nearest')
+            nr=Rotation.from_rotvec(rv).as_matrix()@rot[:,shoulder]
+            Q[:,shoulder]=Rotation.from_matrix(rot[:,pa].transpose(0,2,1)@nr).as_quat()
+    cloth=np.array([i for i,n in enumerate(names) if n.startswith(('xbk','xrt','xfr'))])
+    field=weights[:,cloth];sel=field.sum(1)>.25;field=field[sel];surf=skin(T,Q)[:,sel,1]
+    off=np.zeros((len(Q),len(cloth)))
+    for t in range(len(Q)):
+        for _ in range(18):
+            err=(bed[t]+.003-surf[t])*gain[t]-field@off[t];j=int(err.argmax())
+            if err[j]<.0004:break
+            w=field[j];off[t]+=w*err[j]/max(.007,w@w)
+    off=gaussian_filter1d(off,1,axis=0,mode='nearest')
+    anchors=np.zeros((len(Q),len(names)));anchors[:,cloth]=off
+    pos,rot=fk(T,Q)
+    for j in cloth:
+        pa=ps[j];T[:,j]+=rot[:,pa,1,:]*(anchors[:,j]-anchors[:,pa])[:,None]

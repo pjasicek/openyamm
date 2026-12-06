@@ -3,8 +3,8 @@ import sys,json
 from common import *
 import igl
 from igl.copyleft.cgal import intersect_other
-label=sys.argv[1]
-src=oldpath if label=='before' else P/'export/mm7_m372.glb'
+label=sys.argv[1];original=label in ('before','before481')
+src=Path(sys.argv[3]) if len(sys.argv)>3 else oldpath if original else P/'export/mm7_m372.glb'
 m=model(src);pr=m.primitives[0];pos=pr['positions'];tri=pr['triangles'];lab=components(pos,tri)
 names=np.array([m.glb.json['nodes'][i]['name'] for i in m.joints]);nodes={n['name']:i for i,n in enumerate(m.glb.json['nodes'])}
 dom=names[pr['joints'][np.arange(len(pos)),pr['weights'].argmax(1)]]
@@ -19,9 +19,9 @@ footlabels=np.unique(lab[pos[:,1]<.011]);shoes=np.isin(lab,footlabels)
 hands_all=hands(pos,tri)
 for side,sign in [('L',1),('R',-1)]:
     hand=hands_all&(pos[:,0]*sign>0)
-    pre='B_'+side+'_' if label=='before' else 'FHP '+side+' '
+    pre='B_'+side+'_' if original else 'FHP '+side+' '
     w=m.world({});wrist=w[nodes[pre+'Hand'],:3,3]
-    knuckle=w[nodes[pre+('Finger2' if label=='before' else 'Middle1')],:3,3]
+    knuckle=w[nodes[pre+('Finger2' if original else 'Middle1')],:3,3]
     axis=unit(knuckle-wrist);exposed=((pos-wrist)@axis)>0
     ownlining=ts&(center[:,0]*sign>0)
     restbody=~hand[face]&~ownlining
@@ -35,6 +35,14 @@ for k,(a,b) in pairs.items():assert len(a[1]) and len(b[1]),k
 report={}
 N=int(sys.argv[2]) if len(sys.argv)>2 else 481
 for clip in m.clips:
+    if clip=='Walking' and not original and 'Walk2' in report:
+        # Both bindings reference bit-identical tracks. Verify before reusing a surface result.
+        aa=next(a for a in m.glb.json['animations'] if a['name']=='Walking')
+        bb=next(a for a in m.glb.json['animations'] if a['name']=='Walk2')
+        assert aa['channels']==bb['channels']
+        for x,y in zip(aa['samplers'],bb['samplers']):
+            assert all(np.array_equal(m.glb.accessor(x[k]),m.glb.accessor(y[k])) for k in ('input','output'))
+        report[clip]=report['Walk2'];continue
     duration=max(m.clip_times(clip));cur={};report[clip]=cur
     for phase in np.linspace(0,1,N if clip!='Dead' else 2):
         pts=m.skinned_positions(m.world(m.sample(clip,float(phase*duration))))[0][0]
@@ -44,13 +52,16 @@ for clip in m.clips:
             r['samples']+=1
             gap=np.linalg.norm(np.maximum(0,np.maximum(a.min(0)-b.max(0),b.min(0)-a.max(0))))
             if gap*1000>r['min_gap_mm'] and gap>.0001:continue
-            cross=gap<1e-8 and len(intersect_other(a,fi,b,fj,True,True)[0])>0
+            crossings=intersect_other(a,fi,b,fj,True,False)[0] if gap<1e-8 else []
+            cross=len(crossings)>0
             d2,ix,q=igl.point_mesh_squared_distance(a,b,fj)
             norm=unit(np.cross(b[fj[ix,1]]-b[fj[ix,0]],b[fj[ix,2]]-b[fj[ix,0]]))
             signed=np.sum((a-q)*norm,axis=1)
             if cross:
                 r['crossed']+=1
-                val=1000*np.max(np.where(d2<.06**2,np.maximum(0,-signed),0))
+                involved=np.unique(fi[np.asarray(crossings)[:,0]])
+                # Depth of vertices on triangles that actually cross this surface. Open hems have no volume sign.
+                val=1000*np.max(np.maximum(0,-signed[involved]))
                 if val>=r['worst_inside_mm']:r.update(worst_inside_mm=float(val),phase=float(phase))
             gap=0 if cross else 1000*np.sqrt(min(d2.min(),igl.point_mesh_squared_distance(b,a,fi)[0].min()))
             r['min_gap_mm']=min(r['min_gap_mm'],float(gap))

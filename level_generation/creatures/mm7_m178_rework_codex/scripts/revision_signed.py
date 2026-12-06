@@ -11,7 +11,7 @@ for label,path in files.items():
     for mesh in meshes.values():gg.configure_mesh(mesh,cfg,gg.Report(cfg))
     checks={(r['clip'],r['lod'],r['region'],r['time_s']) for records in rows.values() for r in records if r['gate']=='arm_body_penetration_mm' and r['status']=='FAIL'}
     for clip,lod,side,t in sorted(checks):
-        mesh=meshes[lod];anim=next(a for n,a,_,_ in rig.clips() if n==clip)
+        mesh=meshes[lod.split('/')[-1]];anim=next(a for n,a,_,_ in rig.clips() if n==clip)
         pose=rig.pose(anim,np.array([t]))[0];pts=mesh.posed(pose);target=mesh.surfaces[side].build(pts)
         indices=np.flatnonzero(mesh.contact_samples[side]);v=pts[indices];dist,face=target.signed(v)
         finite=np.isfinite(dist)

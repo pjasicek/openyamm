@@ -24,11 +24,15 @@ for version,file in sources.items():
             groupnames=['palm','thumb','index','middle','outer']
             hand=gg.Surface(mesh,mesh.regions['hand_'+side])
             cases={'hold':('Standing',2.),'guard':('Sprint',.25),'backswing':('Attack',.104167),'strike':('Attack',.718),
-                   'releaseL':('Death',.104167),'releaseR':('Death',.365)}
+                   'index-between-keys':('Attack',.5375),'palm-between-keys':('Attack',.6625),'left-return':('Death',.133),'releaseL':('Death',.104167),'releaseR':('Death',.365)}
             for label,rows in zip(['live','previous','revised'],gates):
                 for gate,short in [('grip_gap_mm','gap'),('grip_penetration_mm','depth')]:
                     worst=max((r for r in rows if r['gate']==gate and r['lod']==mesh.label and r['region'].startswith('sword '+side)),key=lambda r:r['worst'])
                     cases[label+'-'+short]=(worst['clip'],worst['time_s'])
+            for label in ('live','previous','revised'):
+                release=json.loads((out/f'release-{label}.json').read_text())['rows'][mesh.label+' '+side]
+                valid=[v for v in release if v[0]>(.10 if side=='L' else .35)+1e-8]
+                cases[label+'-release']=('Death',max(valid,key=lambda v:max(v[1],v[2]))[0])
             for tag,(clip,t) in cases.items():
                 a=next(a for a in rig.doc['animations'] if a['name']==clip)
                 w=rig.pose(a,np.array([t]))[0];frame=gg.C@np.linalg.inv(w[rig.names['Socket_Sword']])
@@ -40,13 +44,18 @@ for version,file in sources.items():
                 for name,gr in zip(groupnames,groups):
                     ix=np.unique(inv[gr]);k=ix[ds[ix].argmin()];pairs.append([unique[k],qq[k]])
                     gap[name]=float(ds[k]*1000)
-                sd,_=solid.signed(unique);k=sd.argmin();depth=float(max(0,-sd[k])*1000)
-                if depth:pairs.append([unique[k],np.array(solid.tree.find_nearest(Vector(unique[k]))[0])])
+                sd,faces_in_sword=solid.signed(unique);k=sd.argmin();depth=float(max(0,-sd[k])*1000)
+                pairs.append([unique[k],np.array(solid.tree.find_nearest(Vector(unique[k]))[0])] if depth else np.full((2,3),np.nan))
                 hb=hand.build(q);back,_=hb.signed(s.rest);depth_back=float(max(0,-back.min())*1000)
+                bk=back.argmin()
+                pairs.append([s.rest[bk],np.array(hb.tree.find_nearest(Vector(s.rest[bk]))[0])] if depth_back else np.full((2,3),np.nan))
                 overlap=hb.tree.overlap(solid.tree);sf=np.array([v[1] for v in overlap],int)
                 z=solid.points[solid.faces[sf],2].mean(1)
                 key=f'{section}-{side}-{tag}'
                 rr[key]=dict(clip=clip,time_s=t,gap_mm=gap,claw_into_sword_mm=depth,sword_into_claw_mm=depth_back,
+                             shaft_witnesses_socket_m={n:np.asarray(pair).tolist() for n,pair in zip(groupnames,pairs[:5])},
+                             deepest_hand_point=unique[k].tolist() if depth else None,nearest_sword_face=int(faces_in_sword[k]) if depth else None,
+                             deepest_sword_vertex=int(bk) if depth_back else None,
                              shaft_pommel_pairs=int((z<.145).sum()),guard_pairs=int(((z>=.145)&(z<.27)).sum()),blade_pairs=int((z>=.27).sum()))
                 np.savez_compressed(work/f'{version}-{key}.npz',hand=q[tris],sword=s.rest[s.faces],pairs=np.array(pairs),center=q[tris].reshape(-1,3).mean(0))
     (out/f'witness-{version}.json').write_text(json.dumps(dict(source=rig.sha256,rows=rr),indent=2))

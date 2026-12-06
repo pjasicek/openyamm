@@ -28,6 +28,17 @@ pr=m.primitives[0];domin=pr['joints'][np.arange(len(pr['weights'])),pr['weights'
 boots=[np.isin(domin,[idx['FHP '+s+' '+part] for part in ('Foot','Toe0')]) for s in 'LR']
 sole_points=[np.where(mask&(pr['positions'][:,1]<.04))[0] for mask in boots]
 stand_world=d.world(d.sample('stand1',0))
+original=model(oldpath)
+oi={b['name']:i for i,b in enumerate(original.glb.json['nodes'])}
+oldrest=original.world({})
+oldstand=original.world(original.sample('Standing',0))
+def adopt_rotation(Q,j,target,mix,rot):
+    local=rot[:,ps[j]].transpose(0,2,1)@target
+    a=Rotation.from_quat(Q[:,j]);dq=(a.inv()*Rotation.from_matrix(local)).as_rotvec()
+    Q[:,j]=(a*Rotation.from_rotvec(dq*np.broadcast_to(mix,(len(Q),))[:,None])).as_quat()
+def original_target(w,b,j):
+    z=oi[b];return w[...,z,:3,:3]@oldrest[z,:3,:3].T@rest[j,:3,:3]
+
 rawmeta={a['name']:a for a in yaml.safe_load((C/'mm9_peasantf1_claude/source/mm9_lib/pfemale.model.yml').read_text())['animations']}
 native={r['sprite_name'][-1]:sum(f['frame_length_raw'] for f in r['frames'])/16 for r in yaml.safe_load((R/'assets_dev/engine/rendering/sprite_frames/monsters/m373.yml').read_text())['sprites']}
 configs={'Standing':('stand1',None),'Walk2':('Walk',native['w']),'Walking':('Walk',native['w']),
@@ -110,6 +121,44 @@ for role,(src,length) in configs.items():
         for b in ('FHP Neck','FHP Head'):
             j=idx[b];r=(Rotation.from_quat(Q0[j]).inv()*Rotation.from_quat(Q[:,j])).as_rotvec()
             gain=1-.32*np.exp(-((phase-.47)/.23)**2);Q[:,j]=(Rotation.from_quat(Q0[j])*Rotation.from_rotvec(r*gain[:,None])).as_quat()
+    if role in ('Hit','Fidget'):
+        previous=np.array([original.world(original.sample(role,float(v*max(original.clip_times(role))))) for v in phase])
+        envelope=smooth(phase/.14)*smooth((1-phase)/.16)
+        for key in ('Spine2','Spine3','Neck','Head',*[s+' '+k for s in 'LR' for k in ('Clavicle','UpperArm','Forearm','Hand')]):
+            b={'Spine2':'B_Spine1','Spine3':'B_Spine2'}.get(key,'B_'+key.replace(' ','_'))
+            j=idx['FHP '+key];_,rots=fk(T,Q)
+            adopt_rotation(Q,j,original_target(previous,b,j),envelope*(.72 if key.startswith('Spine') else .95),rots)
+    if loop:
+        for b,factor in [('Spine2',.30),('Neck',.88)]:
+            j=idx['FHP '+b];_,rots=fk(T,Q);head=idx['FHP Head']
+            forward=(rots[:,head]@rest[head,:3,:3].T)[:,:,2]
+            pitch=np.arcsin(np.clip(forward[:,1],-1,1))*factor
+            turn=Rotation.from_rotvec(np.c_[pitch,pitch*0,pitch*0]).as_matrix()
+            adopt_rotation(Q,j,turn@rots[:,j],1.,rots)
+    for side,sg in [('L',1),('R',-1)]:
+        pre='FHP '+side+' ';oldpre='B_'+side+'_'
+        _,rots=fk(T,Q);arm=idx[pre+'UpperArm']
+        # The wide MM7 lining hangs clear of the skirt when the upper arm opens slightly.
+        axis=(rots[:,idx['FHP Spine3']]@rest[idx['FHP Spine3'],:3,:3].T)[:,:,2]
+        open_angle=.19 if side=='L' else .115
+        if role=='Death':open_angle*=1-.60*smooth((phase-.35)/.32)
+        turn=Rotation.from_rotvec(axis*np.broadcast_to(open_angle,(len(Q),))[:,None]*sg).as_matrix()
+        adopt_rotation(Q,arm,turn@rots[:,arm],1.,rots)
+        _,rots=fk(T,Q);hand=idx[pre+'Hand'];arm=idx[pre+'Forearm']
+        reference=original_target(oldstand,oldpre+'Hand',hand)
+        armold=original_target(oldstand,oldpre+'Forearm',arm)
+        target=rots[:,arm]@armold.T@reference
+        weight=np.full(len(Q),.85)
+        if role in ('Hit','Fidget'):weight*=1-.84*envelope
+        adopt_rotation(Q,hand,target,weight,rots)
+    if role=='Death':
+        resting=tracks['Standing'][1][0]
+        for side in 'LR':
+            for key,retained in [('UpperArm',.80),('Forearm',.44),('ForearmTwist',.38)]:
+                j=idx['FHP '+side+' '+key]
+                a=Rotation.from_quat(resting[j])
+                dq=(a.inv()*Rotation.from_quat(Q[:,j])).as_rotvec()
+                Q[:,j]=(a*Rotation.from_rotvec(dq*(1-(1-retained)*smooth(phase/.30))[:,None])).as_quat()
     # Obtain ankle goals and support phases from this donor/body pair. A rigid sole patch supplies the anchor.
     pos,rot=fk(T,Q);surface=skin(T,Q);floor=np.array([surface[:,mask,1].min(1) for mask in boots]).T
     if role!='Death':
@@ -152,7 +201,12 @@ for role,(src,length) in configs.items():
                 contact=smooth((width+.085-np.abs(period))/.085)
                 goal=pos[:,ft].copy();goal[:,2]+=(np.median(marker[inner,2]+stride*period[inner])-stride*period-marker[:,2])*contact
                 goal[:,0]+=(np.median(marker[inner,0])-marker[:,0])*contact
-                target_y=np.maximum(0,floor[:,si]-np.min(floor[inner,si]))*(1-contact)
+                # The last supporting toe and the next heel overlap during the transfer. Loading
+                # is asymmetric when the two measured stance centres are more than half a cycle apart.
+                other=metrics[role]['R' if s=='L' else 'L']['centre']
+                extent=np.where(period<0,(r['centre']-other)%1,(other-r['centre'])%1)*.5+.013
+                support=smooth((extent+.072-np.abs(period))/.072)
+                target_y=np.maximum(0,floor[:,si]-np.min(floor[inner,si]))*(1-support)
                 goal[:,1]+=target_y-floor[:,si];goals.append(goal)
                 upper=np.linalg.norm(rest[kn,:3,3]-rest[hi,:3,3]);lower=np.linalg.norm(rest[ft,:3,3]-rest[kn,:3,3])
                 # Keep 20 degrees of reserve for a well-conditioned knee at the furthest contact.
@@ -178,6 +232,14 @@ for role,(src,length) in configs.items():
                     Q[t,kn]=asquat(rot[t,par].T@Rk);Q[t,ft]=asquat(Rk.T@rot[t,ft])
         T[:,0,1]+=lift
     if role=='Death':
+        # The fabric hangs from the MM7 belt. Carry its cut and circumference through the turn.
+        pos,rot=fk(T,Q);pel=idx['FHP Pelvis']
+        for j,b in enumerate(names[:nb]):
+            if b!='XCOM_skirt' and not b.startswith(('xbk','xrt','xfr')):continue
+            target=pos[:,pel]+(rot[:,pel]@rest[pel,:3,:3].T)@(rest[j,:3,3]-rest[pel,:3,3])
+            nr=rot[:,pel]@rest[pel,:3,:3].T@rest[j,:3,:3];pa=ps[j]
+            T[:,j]=np.einsum('tji,tj->ti',rot[:,pa],target-pos[:,pa])
+            Q[:,j]=asquat(rot[:,pa].transpose(0,2,1)@nr);pos[:,j]=target;rot[:,j]=nr
         from settle import settle
         settle(T,Q,m,idx,ps,rest,fk,skin,phase)
     # The thigh follows the actual driven calf, including standing reactions and the final fallen pose.
@@ -195,7 +257,7 @@ for role,(src,length) in configs.items():
         # Let gravity keep the petticoat vertical. Rotate at the belt in yaw and translate with the hips.
         delta=rot[:,pel]@rest[pel,:3,:3].T;yaw=np.arctan2(delta[:,0,2],delta[:,2,2])
         basis=Rotation.from_rotvec(np.c_[0*yaw,yaw,0*yaw]).as_matrix()
-        shin=np.isin(domin,[idx['FHP '+s+' '+k] for s in 'LR' for k in ('Foot','Calf','Toe0')])&(pr['positions'][:,1]>.19)
+        shin=np.isin(domin,[idx['FHP '+s+' '+k] for s in 'LR' for k in ('Foot','Calf','Toe0')])&(pr['positions'][:,1]>.155)
         rel=np.einsum('tji,tvj->tvi',basis,skinpos[:,shin]-pos[:,pel,None])
         plus=gaussian_filter1d(rel[:-1,:,2].max(1),2,mode='wrap')
         minus=gaussian_filter1d(-rel[:-1,:,2].min(1),2,mode='wrap')
@@ -212,7 +274,7 @@ for role,(src,length) in configs.items():
             # carries both lining and skirt. The petticoat clears the running toes at the ends of the stride.
             pivot=rest[idx['XCOM_skirt'],:3,3]-rest[pel,:3,3]
             w=pivot+np.einsum('tij,j->ti',turn,local-pivot)
-            w[:,1]+=(.19 if role=='Jog' else .045)*h*(.45+.55*abs(direction))
+            w[:,1]+=(.19 if role=='Jog' else .072)*h*(.45+.55*abs(direction))
             new=pos[:,pel]+np.einsum('tij,tj->ti',basis,w)
             nr=basis@turn@rest[j,:3,:3];pa=ps[j]
             T[:,j]=np.einsum('tji,tj->ti',rot[:,pa],new-pos[:,pa])
@@ -243,6 +305,10 @@ for role,(src,length) in configs.items():
             goal=unit(goal*(1-gravity)-gravity*up)
         rv=np.array([Rotation.from_matrix(swing(-v@up,target)).as_rotvec() for v,target in zip(delta,goal)])
         rv=gaussian_filter1d(rv,2,axis=0,mode='wrap' if loop else 'nearest')
+        if role=='Death':
+            # Beyond this fold the inside and outside of the wide cuff collapse into each other.
+            # The final floor fit uses the shoulder's reach to put the sleeve beside the body.
+            rv*=np.minimum(1,np.deg2rad(40)/np.maximum(1e-8,np.linalg.norm(rv,axis=1)))[:,None]
         turn=Rotation.from_rotvec(rv).as_matrix()
         for col in range(3):
             j=idx[f'Sleeve_{side}{col}_0']
@@ -256,6 +322,9 @@ for role,(src,length) in configs.items():
     Q[:,veil]=asquat(Rotation.from_rotvec(lag*.24).as_matrix()@asmat(Q0[veil]))
     from drape import drape
     drape(T,Q,m,idx,ps,rest,fk,skin,loop,role)
+    if role=='Death':
+        from settle import land
+        land(T,Q,m,idx,ps,rest,fk,skin,phase)
     # Floor from evaluated skin. The lowest point moves from shoe to cloth/body as the death lands.
     surf=skin(T,Q);low=surf[:,:,1].min(1);T[:,0,1]-=low
     Q=hemisphere(Q)

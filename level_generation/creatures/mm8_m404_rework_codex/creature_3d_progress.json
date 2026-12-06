@@ -5,11 +5,12 @@
     "credit_limit": 45
   },
   "review": {
-    "status": "private_candidate_with_open_gates",
-    "source_sha256": "71590aab56aa3ff55fb477900144aa216f2d024b04371ff5724897490e47cd41",
-    "cook_sha256": "60967e3518f900175cbdc27f7f7df6447d994c983cf41441d6e1c63371ab65d4",
-    "decision": "coordinator",
+    "status": "installed_and_verified",
+    "source_sha256": "e632c51073bcaba9c04df9bb960b24b02d5ccd5ad324fe9799d7a7bf1941d5a0",
+    "cook_sha256": "3e0d3a9b70f9cae7ab29c170800232230a11b74b52205029e074fd842a5257a8",
+    "decision": "user_approved",
     "viewer": "http://127.0.0.1:8912/level_generation/creatures/mm8_m404_rework_codex/review/viewer/?t=0.56684&role=attack_melee&view=three-quarter#mm8_m404",
-    "report": "REPORT.md"
+    "report": "REPORT.md",
+    "installed": "review/installed/verification.json"
   }
 }

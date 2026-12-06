@@ -1,7 +1,7 @@
 """Reconstruct fixed material-point trajectories from the engine's submitted frames and its signed actor transform."""
 from revision_common import *
 from scipy.spatial.distance import pdist
-import csv,subprocess
+import csv,subprocess,gzip
 rows=[]
 for label in ('parent','revision'):
     root=W/'parent-mount' if label=='parent' else ROOT/'work/stage/roots/after'
@@ -19,7 +19,7 @@ for label in ('parent','revision'):
                 rr=list(csv.DictReader((dest/'engine-poses.csv').open()));assert len({r['handle'] for r in rr})==1
                 t=np.cumsum([float(r['dt']) for r in rr]);subset=np.flatnonzero((t>=.40)&(t<=2.80))
                 tracks=[];roots=[];times=[]
-                with (dest/'world-positions.csv').open('w',newline='') as stream:
+                with gzip.open(dest/'world-positions.csv.gz','wt',newline='',compresslevel=3) as stream:
                     writer=csv.writer(stream);writer.writerow(['game_s','clip_s','root_x','root_y','root_z','patch','vertex','world_x','world_y','world_z'])
                     for i in subset:
                         row=rr[i];assert list(m.clips)[int(row['clip'])]==clip
@@ -53,7 +53,7 @@ for rule in ('standard','maw'):
         cmd=['ffmpeg','-hide_banner','-loglevel','error','-y'];filters=[]
         for i,(label,role) in enumerate([(label,role) for label in ('parent','revision') for role in ('Walk2','Jog')]):
             row=next(x for x in rows if [x['label'],x['rule'],x['tier'],x['clip']]==[label,rule,tier,role])
-            cmd+=['-ss','.4' if False else '0.4','-i',str(ROOT/row['trace']/'pass.mp4')]
+            cmd+=['-ss','0.4','-i',str(ROOT/row['trace']/'pass.mp4')]
             caption=f'{rule.upper()} {tier}  {label}  {role}  {row["speed_units_s"]:.0f} u/s'
             filters.append(f"[{i}:v]trim=duration=2.35,setpts=PTS-STARTPTS,scale=540:304,pad=540:330:0:26,drawtext=text='{caption}':fontcolor=white:fontsize=16:x=8:y=4[v{i}]")
         filters.append('[v0][v1][v2][v3]xstack=inputs=4:layout=0_0|540_0|0_330|540_330[v]')

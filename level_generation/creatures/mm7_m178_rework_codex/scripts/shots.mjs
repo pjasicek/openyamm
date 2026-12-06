@@ -45,7 +45,7 @@ if (only.includes('--playback')) {
       for(const [role,clip,sec,d,view] of [
         ['attack_melee','Attack',.9966667032,65/30,'claws'],['hit','Hit',.855,26/30,'claws'],
         ['run','Jog',.1156,.68,'knees'],['Running','Running',.0417,26/30,'knees'],
-        ['attack_melee','Attack',.9375,65/30,'claws'],['attack_melee','Attack',1.0417,65/30,'side']]){
+        ['attack_melee','Attack',1.208333333,65/30,'claws'],['attack_melee','Attack',.9375,65/30,'claws'],['attack_melee','Attack',1.0417,65/30,'side']]){
         for(const offset of [-1/48,0,1/48])poses.push([role,Math.min(1,Math.max(0,(sec+offset)/d)),view,0]);
       }
     }

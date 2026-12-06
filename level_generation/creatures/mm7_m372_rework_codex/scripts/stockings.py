@@ -1,6 +1,6 @@
 """Close the concealed stockings at mid-shin, retaining the actual boots and the original shoe upper and covered shin."""
 from common import *
-def trim(d,bones,height=.26):
+def trim(d,bones,height=.205):
     pos=d['POSITION'];tri=d['idx'];dom=np.array(bones)[d['JOINTS_0'][np.arange(len(pos)),d['WEIGHTS_0'].argmax(1)]]
     leg=np.array([any(k in b for k in ('Calf','Thigh','Foot','Toe0')) for b in dom]);valid=leg[tri].all(1)
     # Select the complete leg shell through its weighted feet, including pelvis-weighted stocking tops.

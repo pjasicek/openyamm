@@ -38,7 +38,7 @@ async function record(clip, speed, duration) {
     }
     requestAnimationFrame(frame);
   });
-  el('play').click();
+  if (el('play').textContent==='Pause') el('play').click();
   recorder.stop();
   const data = await video;
   stream.getTracks().forEach(t => t.stop());

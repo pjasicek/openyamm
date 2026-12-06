@@ -1,0 +1,25 @@
+{
+  "creature_3d_identity": "mm6:spi1",
+  "meshy": {
+    "jobs": {},
+    "credit_limit": 45
+  },
+  "pilot": {
+    "status": "private pilot delivered, awaiting user decision",
+    "baseline": "review/baseline-verification.json",
+    "donors": {
+      "attack_and_hit": "SPIDER",
+      "travel": "SPIDER2"
+    },
+    "controls": [
+      "Walk2",
+      "Run2",
+      "Sprint"
+    ],
+    "spend": 0,
+    "receipt": "review/evidence-sha256.json",
+    "source_sha256": "7dacb55901beaf480489854fa501f8587dfc96394d420b6f7e1187d7a1f480dc",
+    "desktop_sha256": "54dec18cd6a46ddb1055111b845fcc4a464c4af880743e93fcc0a3c810c3ae54",
+    "viewer": "http://127.0.0.1:8912/level_generation/creatures/mm6_spi1_rework_codex/review/viewer/#mm6_spi1"
+  }
+}

@@ -1,0 +1,27 @@
+#!/bin/bash
+set -eu
+p=$(cd "$(dirname "$0")/.." && pwd)
+c="$p/../claude_shared"
+if [[ "$p/scripts/fit.py" -nt "$p/work/rig.glb" ]]; then python3 "$p/scripts/fit.py"; fi
+python3 "$c/motion_audit.py" "$p/work/rig.glb" --out "$p/work/trialaudit"
+python3 "$p/scripts/confirm_motion.py" "$p/work/trialaudit/rig.json"
+python3 "$p/scripts/reproject.py"
+python3 "$p/scripts/stage.py"
+python3 "$p/scripts/group_review.py"
+python3 "$p/scripts/game_plate.py"
+bash "$p/scripts/check_game.sh"
+python3 "$p/scripts/measure.py"
+python3 "$p/scripts/parity.py"
+python3 "$p/scripts/paint_check.py"
+python3 "$p/scripts/switches.py"
+python3 "$p/scripts/wing_contract.py"
+python3 "$p/scripts/donor_review.py"
+python3 "$c/motion_audit.py" "$p/export/mm6_bat.glb" --out "$p/review/after"
+python3 "$c/texture_quality.py" "$p/export/mm6_bat.glb" --json "$p/review/after/texture.json" > "$p/review/logs/after-texture.log"
+python3 "$c/detached_parts_audit.py" "$p/export/mm6_bat.glb" --json "$p/review/after/attachment.json" > "$p/review/logs/attachment.log"
+python3 level_generation/decorations/mm8_3d/animated/scripts/check_winding.py "$p/export/mm6_bat.glb" > "$p/review/logs/winding.log"
+python3 "$p/scripts/viewer.py"
+bash "$p/scripts/browser.sh"
+python3 "$p/scripts/sheets.py"
+python3 "$p/scripts/confirm_motion.py" "$p/review/after/mm6_bat.json"
+bash "$p/scripts/loop.sh"

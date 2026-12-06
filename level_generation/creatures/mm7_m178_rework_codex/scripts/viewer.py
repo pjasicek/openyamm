@@ -69,6 +69,7 @@ if(new URLSearchParams(location.search).get('baseline')==='installed'){
     document.querySelector('#lb').textContent='Installed';
 }""")
 page=page.replace('Native attack and fall</a>', 'Native attack and fall</a><br><a href="?baseline=installed">Compare installed body</a><br><a href="../revision1/game-side-1x.mp4">Wander and pursuit in game</a><br><a href="../revision1/eyes.jpg">Cooked eyes at four LODs</a>')
+page=page.replace("if (first && q.get('tier'))", "if (first && q.has('lod')) $('lod').value=q.get('lod'); if (first && q.get('tier'))")
 (v/'index.html').write_text(page)
 rows=yaml.safe_load((BEFORE/'actors_entries.yml').read_text());tiers=[]
 for row,label in zip(rows,['220 Devil Worker','221 Devil Warrior','222 Devil Captain']):

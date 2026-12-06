@@ -9950,8 +9950,8 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.3861
-    run_stride_length: 1.9958
+    stride_length: 1.351
+    run_stride_length: 1.6066
     upper_body_root: B_Spine
     look:
       nodes:

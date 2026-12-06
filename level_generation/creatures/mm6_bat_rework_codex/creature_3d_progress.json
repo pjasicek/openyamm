@@ -3,5 +3,13 @@
   "meshy": {
     "jobs": {},
     "credit_limit": 45
+  },
+  "installation": {
+    "date": "2026-12-03",
+    "status": "installed and verified",
+    "receipt": "review/installed/receipt.json",
+    "source_sha256": "b39ba615a0fed10a2a5d8db33c6d32c115e7c081998bff2534253863c44847c5",
+    "desktop_sha256": "558f63bfeab6bd47d0d6b156e6cd612e909584447408b2524589cca5b31724ec",
+    "credits": 0
   }
 }

@@ -36,6 +36,21 @@ def mesh(g,l):
     skin=np.einsum('nk,nkij->nij',wt,w[js]);pos=g.accessor(at['POSITION']);v=np.einsum('nij,nj->ni',skin,np.column_stack([pos,np.ones(len(pos))]))[:,:3]
     f=g.accessor(p['indices']).astype(int).reshape(-1,3)
     return v[f],g.accessor(at['TEXCOORD_0'])[f],p
+def cooked_ids(source,cooked,l,ident):
+    # The desktop cooker reorders indices for the vertex cache. Match all three bind positions and UVs.
+    def corners(glb):
+        pr=glb.json['meshes'][l]['primitives'][0];a=pr['attributes'];ii=glb.accessor(pr['indices']).astype(int).reshape(-1,3)
+        return np.concatenate([glb.accessor(a['POSITION']),glb.accessor(a['TEXCOORD_0'])],axis=1)[ii]
+    ct=corners(cooked);st=corners(source);lookup={}
+    for i,face in enumerate(ct):
+        k=tuple(sorted(v.tobytes() for v in face));lookup[k]=i
+    sf=ident['tri'];f=np.empty(len(sf),int);b=np.empty_like(ident['weights'])
+    for j in np.unique(sf):
+        keys=[v.tobytes() for v in st[j]];i=lookup[tuple(sorted(keys))];permutation=[keys.index(v.tobytes()) for v in ct[i]]
+        take=sf==j;f[take]=i;b[take]=ident['weights'][take][:,permutation]
+    target=np.einsum('nk,nkd->nd',b,ct[f,:,3:])
+    assert np.max(abs(target-ident['uv']))<1e-6
+    return f,b
 def raster(tri,scale,nx,ny):
     xy=(tri-target)@basis[:2].T*scale+[nx/2,ny/2];zz=(tri-target)@direction
     face=np.full((ny,nx),-1);bary=np.zeros((ny,nx,3));depth=np.full((ny,nx),-100.)
@@ -70,11 +85,11 @@ if __name__=='__main__':
         for l,size in enumerate([450,180,72,48]):
             tri,uv,pr=mesh(g,l);mat=g.json['materials'][pr['material']]
             cm=levels(g,folder,mat['pbrMetallicRoughness']['baseColorTexture']['index']);mask=levels(g,folder,mat['extras']['openyamm_region_mask']['index'])
-            ident=np.load(W/f'eye-{l}.npz');fi=ident['tri'];weights=ident['weights'];sp=np.einsum('nk,nkd->nd',weights,tri[fi])
+            ident=np.load(W/f'eye-{l}.npz');fi,weights=cooked_ids(Glb(PARENT if col==0 else EXPORT),g,l,ident);sp=np.einsum('nk,nkd->nd',weights,tri[fi])
             face,b,dep,xy=raster(tri,950,215,145);active=face>=0;f=face[active];bu=b[active];q=np.einsum('nk,nkd->nd',bu,uv[f])
             t=ident['uv'];source_xy=((sp-target)@basis[:2].T*950+[215/2,145/2]).astype(int);X,Y=source_xy.T
             ok=(X>=0)&(X<215)&(Y>=0)&(Y<145);visible=ok.copy();visible[ok]=face[Y[ok],X[ok]]==fi[ok]
-            vrow=dict(visible_labelled_samples=int(visible.sum()),levels={});out[label][l]=vrow;print(label,l,'visible',visible.sum(),flush=True);assert visible.sum()>20
+            vrow=dict(cook=sha(folder/BODY.name),visible_labelled_samples=int(visible.sum()),levels={},camera=direction.tolist(),target=target.tolist());out[label][l]=vrow;print(label,l,'visible',visible.sum(),flush=True);assert visible.sum()>20
             for k,im in enumerate(mask):vrow['levels'][k]=stats(fetch(im,t[visible])[:,:2].max(1))
             # Measure the actual projected UV derivatives for each triangle at a whole-actor screen height.
             # Eye labels must also land on the rendered triangle at that pixel, across mip transitions.
@@ -88,9 +103,39 @@ if __name__=='__main__':
             vv=np.einsum('nk,nkd->nd',bw,uv[idx]);pv=trilinear(mask,vv[matching],mip[idx[matching]]) if matching.any() else []
             vrow['whole_actor_px']=size;vrow['actual_eye_pixels']=int(matching.sum());vrow['actual_eye_filter']=stats(pv[:,:2].max(1)) if len(pv) else None
             vrow['visible_points_footprint']=stats(trilinear(mask,t[visible],mip[fi[visible]])[:,:2].max(1))
+            # Separate dye in a base-level eye sample from a footprint that includes adjacent coloured hide.
+            selected=np.flatnonzero(visible);base_eye=fetch(mask[0],t[selected])[:,:2].max(1)
+            filtered=trilinear(mask,t[selected],mip[fi[selected]])[:,:2].max(1)
+            convincing=(abs(ident['signed_m'][selected])<.006)&(ident['normal_dot'][selected]>.65)
+            pix=mask[0];wh=np.array([pix.shape[1],pix.shape[0]])
+            vrow['base_visible']=stats(base_eye)
+            vrow['signed_concordant']=stats(base_eye[convincing]) if convincing.any() else None
+            vrow['halo']=dict(base_over_tenth=int((base_eye>.1).sum()),filter_only=int(((base_eye<=.1)&(filtered>.1)).sum()),signed_concordant=int(convincing.sum()))
+            high=np.flatnonzero((base_eye<=.1)&(filtered>.1))
+            mixed=0
+            for batch in np.array_split(high,max(1,len(high)//1000)):
+                if not len(batch):continue
+                foot=np.maximum(1,2**np.ceil(mip[fi[selected[batch]]]))
+                near=np.zeros(len(batch))
+                for dx,dy in ((-1,0),(1,0),(0,1),(0,-1),(-1,1),(1,1),(-1,-1),(1,-1)):
+                    for radius in (.25,.5,1.):
+                        loc=t[selected[batch]]+foot[:,None]*radius*np.array([dx,dy])/wh
+                        near=np.maximum(near,fetch(pix,loc)[:,:2].max(1))
+                mixed+=int((near>.1).sum())
+            vrow['halo']['filter_only_with_adjacent_tinted_texel']=mixed
             colors=fetch(cm[0],q);masks=fetch(mask[0],q);nrm=unit(np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]))
             light=np.clip(.76+.24*(nrm[f]@direction),.50,1.)
+            vrow['pixel_centres']=[]
+            if matching.any():
+                screen_xy=np.column_stack(np.where(eligible))[:,::-1][matching]
+                base=trilinear(cm,vv[matching],mip[idx[matching]])
+                for i,(xy,fi0,uv0) in enumerate(zip(screen_xy,idx[matching],vv[matching])):
+                    vrow['pixel_centres'].append(dict(xy=xy.tolist(),cook_triangle=int(fi0),uv=uv0.tolist(),mip=float(mip[fi0]),
+                        mask=pv[i,:2].tolist(),base_rgb=(255*base[i,:3]).round(2).tolist(),tier_rgb={}))
             for tier,mapping in enumerate(pr['extensions']['KHR_materials_variants']['mappings']):
+                if matching.any():
+                    rgb=shade(base,pv,g.json['materials'][mapping['material']])
+                    for record,color in zip(vrow['pixel_centres'],rgb):record['tier_rgb']['ABC'[tier]]=color.round(2).tolist()
                 image=np.full((145,215,3),34,'u1');image[active]=(shade(colors,masks,g.json['materials'][mapping['material']])*light[:,None]).astype('u1')
                 x=(col*3+tier)*215;y=l*175;canvas.paste(Image.fromarray(image),(x,y+24));draw.text((x+4,y+3),f'{label}  {"ABC"[tier]}   LOD {l}',fill='white')
     canvas.save(V/'eyes.jpg',quality=96);save(V/'cooked-eye-sampling.json',out)

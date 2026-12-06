@@ -1,6 +1,4 @@
 """Cook only the candidate. Give the engine a private read-through root for each side."""
-import difflib
-import re
 import subprocess
 import sys
 import yaml
@@ -15,6 +13,9 @@ cooked=stage/'cooked'
 (source/rel).mkdir(parents=True,exist_ok=True)
 src=source/rel/OUT.name
 if not src.is_symlink(): src.symlink_to(OUT)
+recipe=src.with_suffix('.cook.yml')
+if not recipe.exists():recipe.symlink_to(OUT.with_suffix('.cook.yml'))
+assert recipe.resolve()==OUT.with_suffix('.cook.yml')
 subprocess.run([sys.executable,REPO/'tools/cook_models.py','--source',source,'--output',cooked,'--profile','desktop',
                 '--only',str(rel/OUT.name)],check=True)
 rows=yaml.safe_load((OLD.parent/'mm6_actors.yml').read_text())
@@ -24,7 +25,9 @@ for path in sorted(live.glob('worlds/*/models/actors.yml')):
     if found: hits[path.relative_to(live).as_posix()]=found
 assert list(hits.values())==[rows]
 save(P/'review/after/bindings.json',hits)
-for side,body,tex,master in [('before',live/rel/OUT.name,None,OLD),
+# Keep the comparison mount on the dated baseline even after the reviewed Bat is installed.
+baseline = OLD.parent / 'runtime'
+for side,body,tex,master in [('before',baseline/OUT.name,baseline/'textures',OLD),
                              ('after',cooked/rel/OUT.name,cooked/rel/'textures',OUT)]:
     overrides={rel/OUT.name:body,**{rel/'textures'/t.name:t for t in (tex.glob('*.oytex') if tex else [])}}
     root=stage/'roots'/side

@@ -30,14 +30,15 @@ def audit(path,label):
         r['floor_mm']=num(a[:,13]*1000);r['hem_mm']=num(a[:,10]*1000);r['endpoint_max_landmark_mm']=round(float(np.max(abs(a[0]-a[-1])))*1000,3)
         move=clip.lower() in ('walking','walk','walk2','jog','run');loop=move or clip in ('Standing','Dead');sgn=-1 if raw else 1
         cyc=np.arange(480)/480
-        stride=fit.get(clip,{}).get('stride') if label in ('revised','desktop') else (1.9958 if clip=='Jog' else 1.3861) if old else None
+        stride=fit.get(clip,{}).get('stride') if label in ('revised','desktop','variant') else (1.9958 if clip=='Jog' else 1.3861) if old else None
         for i,s in enumerate('LR'):
             h=a[:,3*i];other=a[:,3*(1-i)];z=a[:,7+i*2]*sgn;x=a[:,6+i*2]
             side=r['feet'][s]=dict(sole_mm=num(h*1000),heel_mm=num(a[:,3*i+1]*1000),toe_mm=num(a[:,3*i+2]*1000))
             if move:
                 zu=np.interp(cyc,ph,z);vel=(np.roll(zu,-1)-np.roll(zu,1))*240;dh=np.interp(cyc,ph,h-other)
                 load=(dh<.018)&(vel<-.12)
-                if label in ('revised','desktop'):mid=fit[clip][s]['centre'];width=fit[clip][s]['width']
+                if load.sum()<4:load=vel<=np.quantile(vel,.26)
+                if label in ('revised','desktop','variant'):mid=fit[clip][s]['centre'];width=fit[clip][s]['width']
                 else:mid=np.angle(np.mean(np.exp(2j*np.pi*cyc[load])))/(2*np.pi);width=load.mean()*.5
                 d=(ph-mid+.5)%1-.5;active=abs(d)<min(width*.75,.16)
                 measured=-np.polyfit(d[active],z[active],1)[0];travel=measured if stride is None else stride
@@ -55,6 +56,10 @@ def audit(path,label):
                 r['kinematics'].setdefault(mode,{})[k]=dict(peak_48Hz_step_mm=round(float(np.linalg.norm(after-f,axis=1).max()*1000),3),peak_48Hz_second_diff_mm=round(float(dd.max()),3),peak_phase=round(float(cen[dd.argmax()]),4),seam_mm=round(float(dd[0]),3) if loop else None)
         print(label,clip,len(ph),r['floor_mm'],flush=True)
     return res
+if len(sys.argv)>1:
+    variation=audit(Path(sys.argv[1]),'variant')
+    (P/'work/variant/dense.json').write_text(json.dumps(variation,indent=2))
+    sys.exit(0)
 out={}
 for label,path in [('revised',P/'export/mm7_m372.glb'),('desktop',P/'work/runtime_root/worlds/mm7/models/mm7_m372.glb'),('installed',oldpath),('raw',P/'work/control/pfemale-raw.glb')]:out[label]=audit(path,label)
 (P/'review/gates/dense.json').write_text(json.dumps(out,indent=2))

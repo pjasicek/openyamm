@@ -1,3 +1,7 @@
+# Resumed on 2026-12-03
+
+The user resumed this first correction under the existing lease. The historical checkpoint below records the earlier pause. The [project README](README.md) and [round review](review/revision1/RESULTS.md) identify the current bytes and their verification.
+
 # Paused · A11 first correction
 
 The user paused production on 2026-12-03. The individual Codex worker was interrupted at 07:25 CET. Its process, slot wrapper and project jobs have exited. Keep the existing lease and the source and runtime backups. Resume only on a new user instruction.

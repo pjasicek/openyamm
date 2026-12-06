@@ -53,6 +53,8 @@ def rotpose(role,t):
     for i in joint:
         n=names[i]; wing=n.startswith(('Upper','Fore','Finger'))
         weights[i]=(.82 if wing else .70) if role=='Fly' else (.65 if wing else .50) if role=='Attack' else (.63 if wing else .61) if role=='Hit' else .42
+        # Keep the short native hind leg from twisting under the donor's long ankle recoil.
+        if role=='Hit' and n.startswith(('Thigh','Shin')):weights[i]=.14
         # The mouth must reach the native release point during the head-first strike.
         if role=='Attack' and not wing:weights[i]*=1-.78*np.exp(-((t-.393)/.105)**2)
     if role in ('Attack','Hit','Death'):
@@ -63,6 +65,10 @@ def rotpose(role,t):
     # the native belly landing before the two root quaternions cross the antipode.
     if role=='Death':weights[root]*=1-smooth((t-.18)/.19)
     q=blend(nq,lq,weights)
+    if role=='Death':
+        # Leave clearance for the far wrist during the bank into the belly landing.
+        bank=6.0*np.exp(-((t-.415)/.086)**2)
+        q[root]=R.from_euler('z',bank,degrees=True)*q[root]
     if role!='Death':
         tr[root,1]-=.028
         tr[root,1]+=.012*(dw[1,1,3]+.41)
@@ -72,6 +78,39 @@ def rotpose(role,t):
 def position(q,tr):
     loc={i:[tr[i],q[i],m.rest[i][2]] for i in range(len(tr))}
     return m.skinned_positions(m.world(loc))[0][0]
+def settle_fall(keys,qs,ts):
+    """Round the sampled donor hand-offs, then solve one supported rise and one descent."""
+    from scipy.ndimage import gaussian_filter1d
+    from scipy.optimize import minimize, LinearConstraint, Bounds
+    # Average orientations on a continuous quaternion hemisphere. Pin the airborne and corpse endpoints.
+    for i in range(1,len(qs)):
+        qs[i]*=np.where((qs[i]*qs[i-1]).sum(1,keepdims=True)<0,-1.,1.)
+    rotations=gaussian_filter1d(qs,3,axis=0,mode='nearest')
+    mix=(smooth(keys/.075)*smooth((1-keys)/.075))[:,None,None]
+    qs+=mix*(rotations-qs)
+    qs/=np.linalg.norm(qs,axis=2,keepdims=True)
+    y=ts[:,root,1].copy()
+    bounds=np.array([[v[:,1].min(),v[:,1].max()] for v in (position(q,tr) for q,tr in zip(qs,ts))])
+    # At contact the inherited corpse has a 0.31 mm belly overlap. The original upper envelope is 0.9573 m.
+    low=y-bounds[:,0]+.0007*(1-smooth((keys-.87)/.13))-.00032
+    high=y-bounds[:,1]+.9573
+    low[[0,-1]]=y[[0,-1]];high[[0,-1]]=y[[0,-1]]
+    delta=np.diff(np.eye(len(keys)),axis=0)
+    curve=np.diff(delta,axis=0)
+    # A single early crest clears the lower wrist without the old frame-by-frame root bounce.
+    crest=np.argmax(low);signs=np.where(np.arange(len(delta))<crest,1.,-1.)
+    weight=18000.
+    H=np.eye(len(keys))+weight*curve.T@curve
+    def objective(h):
+        error=h-y;acc=curve@h
+        return .5*(error@error+weight*(acc@acc))
+    opt=minimize(objective,np.clip(y,low,high),jac=lambda h:H@h-y,method='SLSQP',
+        bounds=Bounds(low,high),constraints=LinearConstraint(delta*signs[:,None],0,np.inf),
+        options={'ftol':1e-10,'maxiter':600})
+    if not np.all(np.isfinite(opt.x)) or np.any(opt.x<low-1e-6) or np.any(opt.x>high+1e-6) or np.any(signs*(delta@opt.x)< -1e-6):
+        raise RuntimeError(f'Unsupported fall trajectory: {opt.message}')
+    ts[:,root,1]=opt.x
+
 g=m.glb
 animations=[]
 for role in m.clips:
@@ -88,15 +127,15 @@ for role in m.clips:
             q=blend(fq,q,edge);tr=ft+(tr-ft)*edge
         qs.append(q.as_quat());ts.append(tr)
     qs=np.array(qs);ts=np.array(ts)
+    if role=='Death':settle_fall(keys,qs,ts)
     verts=[position(q,tr) for q,tr in zip(qs,ts)]
     lo=np.array([v[:,1].min() for v in verts]);hi=np.array([v[:,1].max() for v in verts])
     print(role,'uncorrected Y',lo.min(),hi.max())
-    if role!='Dead':
+    if role not in ('Death','Dead'):
         # Only lift an intermediately banking wing as much as its floor envelope requires.
         correction=np.maximum(0,-lo+.0003)
         f=np.arange(len(keys))
         correction=np.max(correction[:,None]*np.exp(-.5*((f[:,None]-f)/2.5)**2),axis=0)
-        if role=='Death':correction*=1-smooth((keys-.88)/.12)
         ts[:,root,1]+=correction
     for k in range(1,len(qs)):qs[k]*=np.where((qs[k]*qs[k-1]).sum(1,keepdims=True)<0,-1.,1.)
     ti=g.append_accessor(keys,'SCALAR');anim=dict(name=role,channels=[],samplers=[])

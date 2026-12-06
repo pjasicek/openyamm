@@ -18,7 +18,7 @@ for place in ('out','in'):
 sheet('game.jpg',rows)
 files=sorted((rev/'shots').glob('*.png'))
 def evidence(prefix):return next(f for f in files if f.name.startswith(prefix))
-sheet('details.jpg',[(k,[evidence(s)]) for k,s in [('Worker face','m178_a_standing_head'),('Warrior knees','m178_b_walking_knees'),('Captain striking claw at 0.886 s','m178_c_attack_melee_claws'),('Worker tail','m178_a_standing_tail'),('Captain corpse','m178_c_dying_side'),('Right claw and leading foot · 0.997 s','m178_c_attack_melee_claws_0.460')]])
+sheet('details.jpg',[(k,[evidence(s)]) for k,s in [('Worker face','m178_a_standing_head'),('Warrior knees','m178_b_walking_knees'),('Captain striking claw at 0.886 s','m178_c_attack_melee_claws_0.409'),('Worker tail','m178_a_standing_tail'),('Captain corpse','m178_c_dying_side'),('Right claw and leading foot · 0.997 s','m178_c_attack_melee_claws_0.460')]])
 # Equal projected sizes for both sides. Trim the canvas's two caption bands before isolating silhouettes.
 source=Image.new('RGB',(1550,3*485),'#24292c');d=ImageDraw.Draw(source)
 for j,tier in enumerate('abc'):

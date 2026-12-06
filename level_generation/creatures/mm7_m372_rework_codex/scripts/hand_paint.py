@@ -10,6 +10,14 @@ g=Glb(oldpath);m=model(oldpath)
 oldw={n['name']:w for n,w in zip(m.glb.json['nodes'],m.world({}))}
 hand=np.load(P/'work/hand0.npz');co,_,_=hand_fit(hand,'L',oldw)
 tri=hand['tri'];uv=hand['uv'];groups=islands(uv,co[tri]);size=512
+# Break only the new charts at hand anatomy boundaries. Long palm and finger charts otherwise
+# leave most of the available original atlas gaps too narrow at the required skin density.
+zones=np.array([b.split('-')[0] if b.startswith('finger') else b.split('.')[0] for b in hand['bones']])
+zone_names,ix=np.unique(zones,return_inverse=True)
+weights=np.zeros((len(co),len(zone_names)))
+for j,k in enumerate(ix):weights[:,k]+=hand['weights'][:,j]
+groups=groups*(len(zone_names)+1)+weights[tri].mean(1).argmax(1)
+
 def bitmap(tris,shape):
     im=Image.new('1',tuple(shape),0);draw=ImageDraw.Draw(im)
     for t in tris:draw.polygon([tuple(x) for x in t],fill=1)
@@ -23,20 +31,22 @@ def pack(scale,occupied):
     occ=occupied.copy();out=uv.copy();trans={}
     labels=sorted(set(groups),key=lambda j:-np.prod(np.ptp(uv[groups==j].reshape(-1,2),axis=0)))
     for group in labels:
-        u=uv[groups==group];minimum=u.min((0,1));local=(u-minimum)*scale*size+2
-        placed=False
-        for rotate in [False,True]:
-            q=local[...,::-1] if rotate else local
-            extent=np.ceil(q.max((0,1))).astype(int)+3
-            if max(extent)>=size:continue
-            shape=ndimage.binary_dilation(bitmap(q,extent),iterations=2)
-            matches=signal.fftconvolve(occ.astype('f'),shape[::-1,::-1].astype('f'),mode='valid')
-            valid=np.argwhere(matches<.25)
-            if not len(valid):continue
-            y,x=valid[0];occ[y:y+extent[1],x:x+extent[0]]|=shape
-            out[groups==group]=(q+[x,y])/size
-            trans[group]=(minimum,rotate,np.array([x+2,y+2])/size)
-            placed=True;break
+        u=uv[groups==group];minimum=u.min((0,1));placed=False
+        for island_scale in np.arange(scale,.049,-.015):
+            local=(u-minimum)*island_scale*size+2
+            for rotate in [False,True]:
+                q=local[...,::-1] if rotate else local
+                extent=np.ceil(q.max((0,1))).astype(int)+3
+                if max(extent)>=size:continue
+                shape=ndimage.binary_dilation(bitmap(q,extent),iterations=2)
+                matches=signal.fftconvolve(occ.astype('f'),shape[::-1,::-1].astype('f'),mode='valid')
+                valid=np.argwhere(matches<.25)
+                if not len(valid):continue
+                y,x=valid[0];occ[y:y+extent[1],x:x+extent[0]]|=shape
+                out[groups==group]=(q+[x,y])/size
+                trans[group]=(minimum,rotate,np.array([x+2,y+2])/size,island_scale)
+                placed=True;break
+            if placed:break
         if not placed:return None
     return out,trans,occ
 rough=np.load(P/'work/hand1.npz')
@@ -49,14 +59,14 @@ for i in range(4):
     imgs.append(np.array(Image.open(io.BytesIO(g.bin[o:o+v['byteLength']]))))
 for side,sign in [('L',1),('R',-1)]:
     co,_,_=hand_fit(hand,side,oldw)
-    for scale in np.arange(.40,.059,-.01):
+    for scale in np.arange(.50,.059,-.01):
         result=pack(scale,occupied)
         if result:break
     assert result,'No room for hand charts'
     new_uv,tr,occupied=result;rough_uv=rough['uv'].copy()
-    for group,(lo,swap,offset) in tr.items():
+    for group,(lo,swap,offset,island_scale) in tr.items():
         u=rough_uv[groups[cid]==group]-lo
-        rough_uv[groups[cid]==group]=(u[...,::-1] if swap else u)*scale+offset
+        rough_uv[groups[cid]==group]=(u[...,::-1] if swap else u)*island_scale+offset
     charts['lod0'+side]=new_uv;charts['lod1'+side]=rough_uv
     sel=handmask&(pos[:,0]*sign>0);oldtri=d['idx'][sel[d['idx'][:,0]]]
     for i,img in enumerate(imgs):

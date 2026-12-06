@@ -4,6 +4,7 @@ from common import Glb,Model
 class Surface:
     def __init__(self,g,pr):
         a=pr['attributes']
+        self.two_sided=g.json['materials'][pr['material']].get('doubleSided',False)
         self.xyz=g.accessor(a['POSITION']).astype(float)
         self.tri=g.accessor(pr['indices']).astype('i').reshape(-1,3)
         self.uv=g.accessor(a['TEXCOORD_0']) if 'TEXCOORD_0' in a else np.zeros((len(self.xyz),2))

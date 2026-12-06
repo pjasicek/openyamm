@@ -5,11 +5,18 @@
     "credit_limit": 45
   },
   "private_review": {
-    "decision": "hold for rework",
-    "source_sha256": "91ba5e904b7e1c9349d921ec1400c49eda22963a21901f6a68de8e8cfd5229a6",
-    "desktop_sha256": "27c995b29d39a63903ecbe763b3c0bb1eb51c21b7ac6f939f305ab08e40efd3c",
+    "decision": "hold for coordinator review",
+    "source_sha256": "24274f88d38c51e3bc6671a4a4808edcbca00dc7b2fdda4eab2410712af4a634",
+    "desktop_sha256": "6c579ae86e0d64508e1fe68a937d2838e8bbaab1e9599b413cb69ecc2ffe7d29",
     "credits_debited": 0,
     "report": "REPORT.md",
     "receipt": "review/handoff.json"
+  },
+  "final_decision": {
+    "status": "installed, user approved",
+    "source_sha256": "24274f88d38c51e3bc6671a4a4808edcbca00dc7b2fdda4eab2410712af4a634",
+    "desktop_sha256": "6c579ae86e0d64508e1fe68a937d2838e8bbaab1e9599b413cb69ecc2ffe7d29",
+    "install_receipt": "review/installed/installed.json",
+    "verification": "review/installed/signoff.json"
   }
 }

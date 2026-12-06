@@ -63,12 +63,19 @@ for label,path,g,m,rig in zip(('before','after'),(BODY,EXPORT),glbs,models,rigs)
             sole=[np.flatnonzero(mask) for mask in feet];idxs={name:np.flatnonzero(mask) for name,mask in {
                 'crown':(y>np.quantile(y,.995)), 'chest':(dom=='B_Spine2')&(abs(x)<.14),'pelvis':dom=='B_Pelvis','tail_tip':dom=='B_Tail7'}.items()}
             absolute=[];land={k:[] for k in idxs};ft=[[],[]]
+            regions={'tail_root':np.isin(dom,['B_Tail','B_Tail0','B_Tail1']),'tail_tip':dom=='B_Tail7'}
+            for s in 'LR':
+                regions[s+'_claw']=np.char.startswith(dom.astype(str),'B_'+s+'_Finger')|(dom=='B_'+s+'_Hand')
+                regions[s+'_hock']=dom=='B_'+s+'_Foot'
+            floor_regions={n:[] for n,sel in regions.items() if sel.any()}
             for sl in np.array_split(np.arange(len(t)),max(1,len(t)//30)):
                 mesh=deform(mat,w[sl],m)
                 absolute.extend(mesh[:,:,1].min(1))
+                for name,heights in floor_regions.items():heights.extend(mesh[:,regions[name],1].min(1))
                 for k,idx in idxs.items():land[k].extend(mesh[:,idx].mean(1))
                 for j,idx in enumerate(sole):ft[j].extend(mesh[:,idx])
             out=dict(floor_mm=min(absolute)*1000,floor_at=t[np.argmin(absolute)],foot={},landmarks={})
+            out['regional_floor']={name:dict(min_mm=1000*min(hs),time_s=t[np.argmin(hs)],max_mm=1000*max(hs)) for name,hs in floor_regions.items()}
             rec['lods'][l]=out
             floor=[]
             for j,s in enumerate('LR'):

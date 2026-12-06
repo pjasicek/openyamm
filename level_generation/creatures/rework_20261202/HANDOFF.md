@@ -1,16 +1,21 @@
-# Creature rework handoff · 2026-12-03
+# Creature rework handoff · December 3
 
-Production is paused at the user's request. All six workers exited after saving their work. Their model leases are held. On resumption, reuse each existing project, lease and Codex session. Each checkpoint below includes the command.
+[Recent and earlier viewers](index.html) · [Per-model ledger](LEDGER.md) · [Orchestrator brief](ORCHESTRATOR.md)
 
-| Model | First task on resume |
+The batch has 19 installed reworked bodies, including the paired Wyverns. The user kept the original MM6 Cleric, MM6 Harpy, MM7 Goblin and MM8 Ogre Warrior families.
+
+The user kept the original MM6 New Sorpigal villager for all three dress colours. The remake is archived. [Decision and comparison](../mm6_pfem_mm9_codex/README.md)
+
+| Recent creature | Decision and evidence |
 |---|---|
-| [MM8 Lizardman Warrior](../mm8_m404_rework_codex/CHECKPOINT.md) | Review the remaining 265 physical-check failures on the corrected private model, especially the sword grip, garment intersections and release in Death. |
-| [MM7 Devil](../mm7_m178_rework_codex/PAUSED.md) | Fix the reduced-eye sampling check, then verify the foot plants and claw clearance on the staged correction. |
-| [MM6 Harpy](../mm6_hrp_rework_codex/CHECKPOINT.md) | Compare the trial's wing silhouettes with the installed model at the actual mesh-switch distances across all tiers. |
-| [MM7 veiled townswoman](../mm7_m372_rework_codex/CHECKPOINT.md) | Cook the second trial and check its nine MM7 bindings and Xeen's Princess Sheewana before installing this approved-family rollout. |
-| [MM7 Goblin Fighter](../mm7_m246_rework_codex/PAUSED.md) | Verify the fitted export, finish the outstanding build and run the physical and game checks. |
-| [MM6 Bat](../mm6_bat_rework_codex/CHECKPOINT.md) | Inspect the tier captures, wing clearance and mesh switches. The private cook already passed the 647-binding regression. |
+| MM6 Bat | Installed the corrected one-second fall. The old trial jerked at about 0.33 s, and its viewer looped Death. The corrected viewer holds the final pose. Keep the matching `mm6_bat.cook.yml` alongside the source to preserve the two-sided wings. [Previous vs. corrected fall](../mm6_bat_rework_codex/review/death_revision/death-comparison.mp4) · [Install parity](../mm6_bat_rework_codex/review/installed/parity.json) |
+| MM6 Harpy | Restored the original Harpy, Harpy Hag and Harpy Witch with their animations and all 33 textures. [Originals in game](../mm6_hrp_rework_codex/review/original-restored/tiers.png) · [Verification](../mm6_hrp_rework_codex/review/original-restored/verification.json) |
+| MM6 Spider | Installed the three native tiers. The walk clears the left forelegs. They still cross briefly in Run and Sprint. [Gameplay](../mm6_spi1_rework_codex/review/game/comparison.mp4) · [Receipt](../mm6_spi1_rework_codex/review/installed/install.json) |
+| MM7 Devil | Installed the reviewed gait and attack. Some walking foot slide and distant eye blending remain. [Installed tiers](../mm7_m178_rework_codex/review/installed/three-tiers.jpg) · [Receipt](../mm7_m178_rework_codex/review/installed/signoff.json) |
+| MM8 Lizardman Warrior | Installed the reviewed body and three tiers with the existing sword. The Death thumb snap and armour intersections are documented. [Installed tiers](../mm8_m404_rework_codex/review/installed/installed-tiers.jpg) · [Receipt](../mm8_m404_rework_codex/review/installed/verification.json) |
+| MM7 Goblin Fighter | Kept the original Goblin, Hobgoblin and Goblin Lord, their broadsword and bindings. [Original files verified](../mm7_m246_rework_codex/review/original-preserved.json) |
+| MM7 veiled townswoman | Earlier approved-family rollout installed in MM7 and Xeen. [Jog at game speed](../mm7_m372_rework_codex/review/revision1/jog_bound.mp4) · [Receipt](../mm7_m372_rework_codex/review/installed/verification.json) |
 
-The user kept the **original MM8 Ogre Warrior** and previously kept the MM6 Cleric. Keep the A8 Ogre and A4 Cleric family rollouts closed. The remaining seven reviewed pilots were installed, bringing this batch to **14 installed bodies**. The [ledger](LEDGER.md) records each decision, install and review link. Use the [orchestrator brief](ORCHESTRATOR.md) for subsequent family rollouts.
+The next independent pilot is the [paired MM7 Roc and MM8 Thunderbird](../mm7_m390_rework_codex/BRIEF.md). Its brief is queued and both models still need leases before starting. Keep the MM8 lightning cast and the 875 ms native talon strike.
 
-Source commit `9163a21c` is in `assets_source`. OpenYAMM commit `a3aaed4948` pins that source revision and contains the corresponding `assets_dev/` models, textures and bindings. The [installed actor regression](checks/approved_20261203/actors.log) passed 647 descriptors on 185 models. The [desktop texture verification](checks/approved_20261203/desktop-textures.log) passed for 21 bodies and props, and the [Xeen generator check](checks/approved_20261203/xeen_world.log) found zero different or stale files.
+The previous 14-body checkpoint used source commit `9163a21c` and runtime commit `a3aaed4948`. Those commits predate the six subsequent installations. [Previous checkpoint regression](checks/approved_20261203/actors.log) · [Evening installed regression](checks/approved_evening_20261203/actors.log)

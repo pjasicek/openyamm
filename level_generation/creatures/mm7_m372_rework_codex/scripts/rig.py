@@ -109,6 +109,18 @@ def weight_body(d):
         rows=np.flatnonzero(gown)
         weights[rows,index[pre+'Forearm']]+=weights[np.ix_(rows,wristids)].sum(1)
         weights[np.ix_(rows,wristids)]=0
+    # All panels of a hanging cuff turn about the same wrist. Set an even proximal-to-distal
+    # hinge across the original mixed forearm/twist/lining weights on each connected sleeve.
+    for side,sign in [('L',1),('R',-1)]:
+        pre='FHP '+side+' ';wrist=M['B_'+side+'_Hand'][:3,3]
+        sleeveids=[index[n] for n in bones if n.startswith('Sleeve_'+side)]
+        armids=[index[pre+n] for n in ('Forearm','ForearmTwist')]
+        rows=np.flatnonzero(gown&(sign*x>.17)&(weights[:,sleeveids+armids].sum(1)>.05))
+        coverage=weights[np.ix_(rows,sleeveids+armids)].sum(1)
+        bend=smooth((wrist[1]+.045-y[rows])/.29)
+        weights[np.ix_(rows,sleeveids+armids)]=0
+        weights[rows,index[pre+'Forearm']]+=coverage*(1-bend)
+        weights[rows,index['Sleeve_'+side+'1_0']]+=coverage*bend
     # The face, scalp and small mouth/eye parts turn together. Carry the hanging hair smoothly over the collar.
     body=d['idx'];lab=components(pos,body)
     for i in np.unique(lab):
@@ -148,6 +160,10 @@ for mi,mesh in enumerate(g.j['meshes']):
         h=np.load(P/f'work/hand{lod}.npz');t=h['tri']
         for s in 'LR':
             hu=uvs[f'lod{lod}{s}'];co,_,rot=hand_fit(h,s,M);norm=h['normal']@rot.T
+            wrist=M['B_'+s+'_Hand'][:3,3];axis=unit(M['B_'+s+'_Forearm'][:3,3]-wrist)
+            axial=(co-wrist)@axis;radial=co-wrist-axial[:,None]*axis
+            blend=smooth(axial/.048)
+            co+=blend[:,None]*((np.minimum(axial,.044)-axial)[:,None]*axis-.68*radial)
             hw=np.zeros((len(co),len(bones)));pre=f'FHP {s} '
             for name,col in zip(h['bones'],h['weights'].T):
                 n=name.split('.')[0];b='Hand'
@@ -160,6 +176,19 @@ for mi,mesh in enumerate(g.j['meshes']):
             base=len(d['POSITION']);ft=np.arange(base,base+len(idx)).reshape(-1,3)
             d['idx']=np.vstack([d['idx'],ft if s=='L' else ft[:,::-1]])
             for attr,val in values.items():d[attr]=np.vstack([d[attr],val])
+    else:
+        mask=hands(d['POSITION'],d['idx']);h=np.load(P/'work/hand0.npz')
+        for side,sign in [('L',1),('R',-1)]:
+            pre='FHP '+side+' ';hand,_,_=hand_fit(h,side,M);verts=np.flatnonzero(mask&(d['POSITION'][:,0]*sign>0))
+            tri=h['tri'];i,bary=projection(d['POSITION'][verts],hand,tri)
+            source_w=np.einsum('tbc,tb->tc',h['weights'][tri[i]],bary)
+            weights=np.zeros((len(verts),len(bones)))
+            for name,col in zip(h['bones'],source_w.T):
+                n=name.split('.')[0];b='Forearm' if n.startswith('lowerarm') else 'Hand'
+                if n.startswith('finger'):
+                    f,seg=map(int,n[6:].split('-'));b=names5[f-1]+str(seg)
+                weights[:,index[pre+b]]+=col
+            d['JOINTS_0'][verts],d['WEIGHTS_0'][verts]=top(weights)
     attrs=prim['attributes'];used,inv=np.unique(d['idx'],return_inverse=True)
     attrs.pop('JOINTS_1',None);attrs.pop('WEIGHTS_1',None)
     for key in list(attrs):

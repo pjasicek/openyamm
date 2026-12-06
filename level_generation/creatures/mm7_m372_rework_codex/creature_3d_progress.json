@@ -4,7 +4,11 @@
     "jobs": {},
     "credit_limit": 35
   },
-  "stage": "private candidate evaluation",
+  "stage": "Installed and verified in MM7 and Xeen.",
   "model": "export/mm7_m372.glb",
-  "credits_spent": 0
+  "credits_spent": 0,
+  "source_sha256": "29e7b3258fdbe7e24011cb5735c534a80c2b62ebf2a8eb8ccc4d234479e43399",
+  "desktop_sha256": "df95b236571a4c2551f2946f25e37afddcf6209d46d26c5dcaace5ee5e812372",
+  "review": "review/gates/final.json",
+  "installed": "review/installed/verification.json"
 }

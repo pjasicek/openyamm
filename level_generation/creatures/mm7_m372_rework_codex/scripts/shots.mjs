@@ -4,8 +4,8 @@ import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'nod
 import { dirname,join,resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const project=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const walk=process.argv.includes('--walk'),raw=process.argv.includes('--raw');
-const dst=walk ? join(project,'work','walk_frames') : join(project,'review',raw?'control':'matched');
+const jog=process.argv.includes('--jog'),walk=jog||process.argv.includes('--walk'),raw=process.argv.includes('--raw');
+const dst=walk ? join(project,'work',jog?'jog_frames':'walk_frames') : join(project,'review',raw?'control':'matched');
 mkdirSync(dst,{recursive:true});
 process.chdir(project);process.env.TMPDIR='/proc/'+process.pid+'/cwd/work/tmp';
 const profile=mkdtempSync(join(project,'work','tmp','shots-'));
@@ -26,7 +26,7 @@ try{
     const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value;};
     await send('Runtime.enable');
     await send('Emulation.setDeviceMetricsOverride',{width:walk?1140:1540,height:walk?760:940,deviceScaleFactor:1,mobile:false});
-    await send('Page.navigate',{url:'http://127.0.0.1:8912/level_generation/creatures/mm7_m372_rework_codex/review/viewer/'+(walk?'?role=walking&view=three-quarter':raw?'?control=raw&t=.25&role=walking&view=three-quarter':'?t=0&role=standing')+'#mm7_m372'});
+    await send('Page.navigate',{url:'http://127.0.0.1:8912/level_generation/creatures/mm7_m372_rework_codex/review/viewer/'+(walk?(jog?'?role=run&view=three-quarter':'?role=walking&view=three-quarter'):raw?'?control=raw&t=.25&role=walking&view=three-quarter':'?t=0&role=standing')+'#mm7_m372'});
     async function ready(){for(let i=0;i<150;i++){await wait(250);if(await ev("document.body?.dataset.ready==='true' && document.querySelector('#error').hidden"))return;}throw Error('Viewer load timed out');}
     await ready();
     const expected=createHash('sha256').update(readFileSync(join(project,'export/mm7_m372.glb'))).digest('hex');
@@ -50,8 +50,8 @@ try{
           }));
           return {sync:el('sync').checked,speed:el('speed').value,labels:[el('cb').textContent,el('ca').textContent], resources:performance.getEntriesByType('resource').map(e=>e.name).filter(u=>u.includes('mm7_m372.glb')), frames};
         })()`);
-        writeFileSync(join(project,'review/walk/viewer_timing.json'),JSON.stringify(timing,null,1));
-        if(timing.labels.some(l=>!l.startsWith('Walk2 · 1.00 s')))throw Error('Incorrect walk duration');
+        writeFileSync((jog?join(dst,'timing.json'):join(project,'review/walk/viewer_timing.json')),JSON.stringify(timing,null,1));
+        if(jog?timing.labels.some(l=>!l.startsWith('Jog · ')):timing.labels.some(l=>!l.startsWith('Walk2 · 1.00 s')))throw Error('Incorrect walk duration');
         const box=await ev("document.querySelector('#stage').getBoundingClientRect().toJSON()");
         for(let i=0;i<48;i++){
             await ev(`(async()=>{const s=document.querySelector('#scrub');s.step='any';s.value=${i}/48;s.dispatchEvent(new Event('input'));
@@ -61,12 +61,16 @@ try{
         }
     } else for(let t=0;t<(process.argv.includes('--trial')?1:9);t++){
         if(t){await ev(`{const e=document.querySelector('#modelRevision');e.value='${t}';e.dispatchEvent(new Event('change'));}`);await ready();}
-        for(const [role,phase,view,tag] of [['standing',0,'front','standing'],['walking',.26,'three-quarter','walking'],['attack_melee',.52,'three-quarter','attack_melee'],['attack_ranged',.76,'three-quarter','attack_ranged'],['hit',.50,'three-quarter','hit'],['standing',0,'head close-up','face'],['dying',.70,'three-quarter','death'],['walking',.23,'distance','distance'],...(t===0?[['run',.45,'side','jog'],['walking',.32,'rear veil','veil_back'],['walking',.32,'rear hand','hands_back'],['fidget',.5,'three-quarter','fidget'],['dying',.60,'side','fall'],['dead',0,'side','dead'],['walking',.5,'hem','hem'],['walking',.31,'head close-up','look_left'],['standing',0,'head close-up','look_right'],['standing',0,'head close-up','look_up'],['standing',0,'head close-up','look_down']]:[]),...(t===0?['left hand','right hand','left foot','right foot'].map(v=>['standing',0,v,v.replace(' ','_')]):[])]){
+        for(const [role,phase,view,tag] of [['standing',0,'front','standing'],['walking',.26,'three-quarter','walking'],['attack_melee',.52,'three-quarter','attack_melee'],['attack_ranged',.76,'three-quarter','attack_ranged'],['hit',.50,'three-quarter','hit'],['standing',0,'head close-up','face'],['dying',.70,'three-quarter','death'],['walking',.23,'distance','distance'],...(t>0?[['run',.45,'side','jog'],['fidget',.5,'three-quarter','fidget'],['dead',0,'side','dead']]:[]),...(t>0&&t<6?[['walking',.32,'rear veil','veil_back'],['walking',.32,'rear hand','hands_back'],['walking',.5,'hem','hem']]:[]),...(t===0?[['run',.45,'side','jog'],['walking',.32,'rear veil','veil_back'],['walking',.32,'rear hand','hands_back'],['fidget',.5,'three-quarter','fidget'],['dying',.60,'side','fall'],['dead',0,'side','dead'],['walking',.5,'hem','hem'],['walking',.31,'head close-up','look_left'],['standing',0,'head close-up','look_right'],['standing',0,'head close-up','look_up'],['standing',0,'head close-up','look_down']]:[]),...(t===0?['left hand','right hand','left foot','right foot'].map(v=>['standing',0,v,v.replace(' ','_')]):[])]){
             await ev(`{const button=document.querySelector('[data-role="${role}"]');if(button)button.click();else {const cl=document.querySelector('#clip');cl.value='Dead';cl.dispatchEvent(new Event('change'));}
                 document.querySelector('#look').value='${({look_left:'-60,0',look_right:'60,0',look_up:'0,35',look_down:'0,-35'})[tag]||'0,0'}';const s=document.querySelector('#scrub');s.value=${phase};s.dispatchEvent(new Event('input'));
                 const v=document.querySelector('#view');v.value='${view}';v.dispatchEvent(new Event('change'));}`);
             await wait(230);
             const state=await ev("({before:document.querySelector('#cb').textContent,after:document.querySelector('#ca').textContent,phase:+document.querySelector('#scrub').value,tier:document.querySelector('#modelRevision').value,look:document.querySelector('#look').value,view:document.querySelector('#view').value})");
+            await ev("(async()=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const image=document.querySelector('#native');await image.decode();})()");
+            const native=await ev("({url:document.querySelector('#native').getAttribute('src'),ready:document.querySelector('#native').complete && document.querySelector('#native').naturalWidth>0})");
+            if(!native.ready || !native.url.startsWith('native/'+(373+(t<6?t:t-3))+'_'))throw Error('Incorrect native palette/frame '+JSON.stringify(native));
+            state.native=native.url;
             const bound={standing:'Standing',walking:'Walk2',attack_melee:'Walking',attack_ranged:'Walking',hit:'Hit',run:'Jog',fidget:'Fidget',dying:'Death',dead:'Dead'}[role];
             if(!state.before.startsWith(bound+' · ') || !state.after.startsWith(bound+' · ') || Math.abs(state.phase-phase)>.001 || +state.tier!==t || state.view!==view)throw Error('Incorrect capture state '+tag+JSON.stringify(state));
             poses.push({descriptor:376+t,role,tag,...state});

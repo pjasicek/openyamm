@@ -45,9 +45,13 @@ def patch(g):
         arr=np.array(Image.open(io.BytesIO(g.bin[bv['byteOffset']:bv['byteOffset']+bv['byteLength']])).convert('RGBA'));h,w=arr.shape[:2]
         stamp=np.zeros((h,w),bool)
         # Reserve one third of the original labelled points for an independent read of the BC7 payload.
-        for uvset in (tc,oldtest):
+        for uvset in (tc,):
             xy=(uvset[np.arange(len(face))%3!=0]*[w,h]).astype(int).clip(0,[w-1,h-1]);stamp[xy[:,1],xy[:,0]]=True
-        footprint=distance_transform_edt(~stamp)<=([12,9,7,5][l]);count=(footprint&(arr[:,:,:2].max(2)>0)).sum();arr[footprint,:2]=0
+        dist=distance_transform_edt(~stamp)
+        # A smooth narrow rim keeps neighbouring painted hide in its original native tier.
+        radius=[4.2,3.8,2.1,1.25][l];blend=np.clip((dist-.4)/(radius-.4),0,1);blend=blend*blend*(3-2*blend)
+        count=((blend<1)&(arr[:,:,:2].max(2)>0)).sum()
+        arr[:,:,:2]=np.rint(arr[:,:,:2]*blend[:,:,None]).astype('u1')
         data=io.BytesIO();Image.fromarray(arr).save(data,'PNG');blob=data.getvalue();g.bin+=b'\0'*(-len(g.bin)%4)
         im['bufferView']=len(g.json['bufferViews']);g.json['bufferViews'].append(dict(buffer=0,byteOffset=len(g.bin),byteLength=len(blob)));g.bin+=blob
         test=np.arange(len(face))%3==0

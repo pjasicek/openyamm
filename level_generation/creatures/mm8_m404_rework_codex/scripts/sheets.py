@@ -11,8 +11,8 @@ roles=[('standing','standing',.2,1),('walk','walk',.33,2),('jog','walk',.27,2),(
        ('head','standing',.2,1),('grip','attack',.718/(38/30),1),('fidget','fidget',.53,1),('feet','walk',.7,1)]
 roles.extend((f'lod{i}','standing',.2,1) for i in range(4))
 for j,d in enumerate('ABC'):
-    im=Image.new('RGB',(1280,len(roles)*342+46),'#20292e');draw=ImageDraw.Draw(im)
-    for x,label in [(10,'Native MM8 · '+str(405+j)),(240,'Previous fit'),(764,'Revised fit')]:draw.text((x,8),label,font=font,fill='white')
+    im=Image.new('RGB',(1805,len(roles)*342+46),'#20292e');draw=ImageDraw.Draw(im)
+    for x,label in [(10,'Native MM8 · '+str(405+j)),(240,'Installed'),(764,'Previous fit'),(1289,'Revised fit')]:draw.text((x,8),label,font=font,fill='white')
     for i,(tag,role,phase,view) in enumerate(roles):
         y=46+i*342;frames=actions[role]['views'][str(view)];ts=np.cumsum([f['duration_ms'] for f in frames])
         fr=frames[min(len(frames)-1,np.searchsorted(ts,phase*ts[-1],side='right'))]
@@ -20,8 +20,10 @@ for j,d in enumerate('ABC'):
         spr=spr.crop(spr.getbbox());mag=min(205/spr.width,257/spr.height)
         spr=spr.resize((round(spr.width*mag),round(spr.height*mag)),Image.Resampling.NEAREST);im.paste(spr,(int((225-spr.width)/2),y+int((296-spr.height)/2)),spr)
         frame=Image.open(out/f'matched/mm8-{d}_{tag}.png').convert('RGB');w,h=frame.size
-        for k in range(2):
-            tile=frame.crop((k*w//2,0,(k+1)*w//2,h));tile.thumbnail((511,310),Image.Resampling.LANCZOS)
+        original=Image.open(ROOT/f'work/review1_before/review/matched/mm8-{d}_{tag}.png').convert('RGB')
+        assert original.size==frame.size
+        for k,(source,half) in enumerate(((original,0),(frame,0),(frame,1))):
+            tile=source.crop((half*w//2,0,(half+1)*w//2,h));tile.thumbnail((511,310),Image.Resampling.LANCZOS)
             im.paste(tile,(230+525*k+(512-tile.width)//2,y))
         label=tag.replace('_',' ')+'   ·   '+str(round(phase*100))+'%'
         if tag in ('jog','sprint'):label+='   ·   native Walk'
@@ -50,3 +52,13 @@ for i,q in enumerate((1,3)):
     fr=Image.open(out/f'game/candidate/out_shadow{q}/standing.png');fr.thumbnail((636,361),Image.Resampling.LANCZOS)
     shadow.paste(fr,(i*640,30));dd.text((i*640+8,6),f'Runtime model shadow quality {q}',font=font,fill='white')
 shadow.save(out/'shadow-game.jpg',quality=93)
+
+# These isolates use actual runtime camera pixels and show the blade clear of the fallen hands.
+corpses=Image.new('RGB',(1740,660),'#20292e');d=ImageDraw.Draw(corpses)
+for j,place in enumerate(('out','in')):
+    for i,rank in enumerate((4,5,6)):
+        shot=Image.open(out/f'game/candidate/{place}/corpse_{rank}.png').convert('RGB')
+        detail=shot.crop((320,390,1250,890));detail.thumbnail((573,300),Image.Resampling.LANCZOS)
+        x=i*580;y=j*330;corpses.paste(detail,(x,y+27))
+        d.text((x+10,y+3),('New Sorpigal' if place=='out' else "Agar's Laboratory")+' · '+('Soldier','Sergeant','Captain')[i],font=font,fill='white')
+corpses.save(out/'correction1/corpse-game.jpg',quality=94)

@@ -42,11 +42,18 @@ for side in sys.argv[sys.argv.index('--')+1:]:
                 'chest':section(mesh,weights(['B_Spine*','B_Pelvis']),mantle|apron),
                 'head':section(mesh,head),'crest':section(mesh,head&(mesh.rest[:,2]>1.78)),
                 'tail':section(mesh,weights(['Tail*']))}
+        target['forearms']=section(mesh,weights(['B_*_Forearm*']),mantle)
+        target['upperarms']=section(mesh,weights(['B_*_UpperArm*']),mantle)
+        target['distal_arms']=section(mesh,weights(['B_*_Forearm*','B_*_Hand','B_*_Finger*']),mantle)
+        target['shoulders']=section(mesh,weights(['B_*_UpperArm*','B_*_Clavicle'])&(mesh.rest[:,2]>1.31),mantle)
+        target['shins']=section(mesh,weights(['B_*_Calf','*_HorseLink'])&(mesh.rest[:,2]<.57),apron)
+        target['jaw']=section(mesh,(mesh.weight(['Jaw'])>.25) if 'Jaw' in g.names else head&(mesh.rest[:,2]<1.70))
+        target['knee_band']=section(mesh,weights(['B_*_Thigh','B_*_Calf','*_HorseLink'])&(mesh.rest[:,2]>.5)&(mesh.rest[:,2]<.7),apron)
         for s in 'LR':target[s+'hand']=section(mesh,weights([f'B_{s}_Hand',f'B_{s}_Finger*']))
         sw=sm[level];h=sw.rest[:,2]
         sword_parts={'blade':section(sw,h>.25),'guard':section(sw,(h>.10)&(h<.31)),
                      'hilt':section(sw,h<.151)}
-        checks=[('mantle','arms'),('apron','knees')]+[(a,b) for a in ('blade','guard') for b in ('apron','mantle','knees','head','crest','chest','tail','Lhand','Rhand')]+[('hilt','Lhand'),('hilt','Rhand')]
+        checks=[('mantle','arms'),('mantle','upperarms'),('mantle','forearms'),('mantle','distal_arms'),('apron','knees'),('apron','knee_band')]+[(a,b) for a in ('blade','guard') for b in ('apron','mantle','knees','head','crest','chest','tail','Lhand','Rhand','shoulders','shins','jaw','forearms','upperarms')]+[('hilt','Lhand'),('hilt','Rhand')]
         for name,anim,start,end in g.clips():
             keys=np.unique(np.concatenate([g.accessor(s['input']).ravel() for s in anim['samplers']])).astype(float)
             times=np.unique(np.r_[keys,(keys[:-1]+keys[1:])*.5,np.linspace(start,end,481)])

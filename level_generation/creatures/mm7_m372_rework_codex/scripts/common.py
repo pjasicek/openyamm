@@ -36,7 +36,7 @@ def hands(pos,tri):
     lab=components(pos,tri);out=np.zeros(len(pos),bool)
     for i in np.unique(lab):
         v=pos[lab==i]
-        if np.abs(v[:,0]).min()>.22 and v[:,1].min()<.86 and v[:,1].max()>1.0:out[lab==i]=True
+        if np.abs(v[:,0]).min()>.22 and v[:,1].min()<.94 and v[:,1].max()>1.0:out[lab==i]=True
     assert out.any()
     return out
 def projection(points,verts,tri,k=12):

@@ -1,5 +1,7 @@
 # December 3 worker checkpoint
 
+This is the historical pause record. The resumed private candidate and its confirmed hashes are in [the final review](README.md) and [the worker result](work/worker-result.md).
+
 The private build, before/after cook, mounts, tier footage and first global engine regression are present. The private MM6 actor validator resolved 173 descriptors on 59 models with zero refusals; the shared regression resolved all 647 descriptors on 185 models. The second review batch reached the end of `scripts/review.sh`, including indoor, outdoor and lower-light tier footage. Start by inspecting the round-two screenshots, attachment and clearance measurements and the completed switch report in `review/switches.json`. Review all gates in BRIEF.md before publishing a candidate.
 
 Session history is in `work/worker.log`. The final worker sign-off has not been written.

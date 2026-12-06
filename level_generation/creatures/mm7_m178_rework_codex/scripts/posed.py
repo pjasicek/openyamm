@@ -17,6 +17,7 @@ def section(mesh,mask):
 pairs=[(s+k,reg) for s in 'LR' for k in ('claw','forearm') for reg in ('legs','feet','chest','head','tail')]
 for name,animation,start,end in g.clips():
     name=animation['name']
+    if '--attack-only' in args and name!='Attack':continue
     if trial and name not in ('Attack','Hit','Running','Jog','Walk2','Walking','Death','Dead'):continue
     samples=sorted(set(float(t) for a in animation['samplers'] for t in g.accessor(a['input']).ravel()))
     times=np.unique(np.r_[samples,np.linspace(0,max(samples),max(501,int(48*max(samples))+1)),.886 if name=='Attack' else 0])

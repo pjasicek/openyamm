@@ -40,11 +40,13 @@ page=page.replace('function clipFor(key)',"""async function setLod() {
     gltf.scene.traverse(o=>{if(o.isMesh && parser.associations.get(o)?.meshes===0) mesh=o;});
     if(!mesh)throw Error('Missing near mesh in '+base.name);
     if(!mesh.userData.nearGeom) mesh.userData.nearGeom=mesh.geometry;
-    const i=level ? base.extras.openyamm_lods[level-1] : 0;
+    const shadow=new URLSearchParams(location.search).get('shadow')==='1' && mesh.isSkinnedMesh;
+    const i=shadow?base.extras.openyamm_shadow_lods[level]:(level ? base.extras.openyamm_lods[level-1] : 0);
     const pr=parser.json.meshes[i].primitives[0], vars=pr.extensions?.KHR_materials_variants?.mappings;
     const mi=vars?.find(m=>m.variants.includes(vi))?.material ?? pr.material;
-    mesh.geometry=level ? (await parser.getDependency('mesh',i)).geometry : mesh.userData.nearGeom;
-    mesh.material=await parser.getDependency('material',mi);regionMaterial(mesh.material,parser);
+    mesh.geometry=i ? (await parser.getDependency('mesh',i)).geometry : mesh.userData.nearGeom;
+    if(shadow){mesh.material=new THREE.MeshStandardMaterial({color:0x9caab5,roughness:.8});}
+    else {mesh.material=await parser.getDependency('material',mi);regionMaterial(mesh.material,parser);}
     if(mesh.isSkinnedMesh){mesh.boundingBox=null;mesh.boundingSphere=null;}
   }
   document.body.dataset.lod=String(level);
@@ -101,4 +103,8 @@ page=page.replace("async function select(entry) {", """async function select(ent
     entry={...entry,before:'../../work/before_rework/mm8_m404.glb?v=068e27ca'};
     document.getElementById('lb').textContent='Installed';
   }""").replace('Normal-speed gait and strike</a>', 'Normal-speed gait and strike</a><br><a href="../correction1/index.html">Physical contact witnesses</a><br><a href="?baseline=live">Compare installed source</a>')
+page=page.replace("    first = false;", """    if(first && q.has('level')){$('lod').value=q.get('level'); await setLod();}
+    if(first && q.has('take')){clipName=q.get('take');$('clip').value=clipName;}
+    first = false;""").replace("fraction = Number(qt); setFraction();","fraction = Number(qt); setFraction(); frameCamera($('view').value);")
+page=page.replace('Physical contact witnesses</a>', 'Physical contact witnesses</a><br><a href="../correction1/failures.html">All flagged measurements</a>')
 (v/'index.html').write_text(page)
