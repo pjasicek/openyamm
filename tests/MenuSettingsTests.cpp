@@ -137,6 +137,13 @@ TEST_CASE("extra mouse button bindings are polled and survive settings save and 
         mouseButtonInputBinding(SDL_BUTTON_MIDDLE),
         parseInputBindingName(inputBindingName(mouseButtonInputBinding(SDL_BUTTON_MIDDLE)))));
     CHECK_FALSE(sameMenuBinding(mouse4, mouse5));
+    // The right and middle buttons are named as the left one (issue #85: "Mouse 3" read as a different button).
+    const InputBinding right = mouseButtonInputBinding(SDL_BUTTON_RIGHT);
+    CHECK(inputBindingDisplayName(right) == "RMB");
+    CHECK(inputBindingDisplayName(mouseButtonInputBinding(SDL_BUTTON_MIDDLE)) == "MMB");
+    CHECK(sameMenuBinding(right, parseInputBindingName("RMB")));
+    CHECK(sameMenuBinding(right, parseInputBindingName(inputBindingName(right))));
+    CHECK(sameMenuBinding(mouseButtonInputBinding(SDL_BUTTON_MIDDLE), parseInputBindingName("MMB")));
     CHECK(parseInputBindingName("MouseButton_0").kind == InputBindingKind::None);
     CHECK(parseInputBindingName("MouseButton_33").kind == InputBindingKind::None);
 

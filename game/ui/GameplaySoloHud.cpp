@@ -1241,14 +1241,18 @@ std::string GameplaySoloHud::barKeyName(const GameplayScreenRuntime &context, si
     {
         return {};
     }
-    // Short enough for a slot's corner: a key's name, M4 for a mouse button, WU and WD for the wheel.
+    // Short enough for a slot's corner: a key's name, LMB, MMB and RMB, M4 for another mouse button, WU and WD for the
+    // wheel (key-cap names, untranslated as the keys').
     const InputBinding binding = context.settingsSnapshot().keyboard.binding(barAction(slot));
     switch (binding.kind)
     {
     case InputBindingKind::Keyboard:
         return keyboardBindingDisplayName(binding.scancode);
     case InputBindingKind::MouseButton:
-        return "M" + std::to_string(int(binding.mouseButton));
+        return binding.mouseButton == SDL_BUTTON_LEFT ? "LMB"
+            : binding.mouseButton == SDL_BUTTON_MIDDLE ? "MMB"
+            : binding.mouseButton == SDL_BUTTON_RIGHT  ? "RMB"
+                                                       : "M" + std::to_string(int(binding.mouseButton));
     case InputBindingKind::MouseWheelUp:
         return "WU";
     case InputBindingKind::MouseWheelDown:

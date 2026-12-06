@@ -32,6 +32,9 @@ public:
         bool mobileLongPressInspectEnabled = false,
         std::span<const GameplayTouchControl> touchControls = {});
 
+    // Whether the next frames are of play itself (no screen over it): there a right button bound to an action is that
+    // action's and the Inspect key inspects (issue #85). Screens keep the right button's right clicks.
+    void setRightButtonInPlay(bool inPlay);
     const GameplayInputFrame &frame() const;
     GameplayInputFrame &frame();
     bool consumeMobileDebugConsoleToggleRequested();
@@ -117,6 +120,9 @@ private:
     bool m_mobileDebugConsoleToggleRequested = false;
     bool m_previousLeftMouseButtonHeld = false;
     bool m_previousRightMouseButtonHeld = false;
+    bool m_rightButtonInPlay = false;
+    // The right button went down in play while an action has it: it stays that action's until let go.
+    bool m_rightButtonHeldAsAction = false;
     bool m_previousMiddleMouseButtonHeld = false;
     bool m_suppressLeftMouseButtonUntilReleased = false;
     bool m_suppressRightMouseButtonUntilReleased = false;

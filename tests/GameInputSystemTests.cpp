@@ -92,6 +92,36 @@ TEST_CASE("game input preserves repeated taps and secondary button taps")
     }
 }
 
+TEST_CASE("a right button bound to an action is that action's in play; screens and the Inspect key keep inspecting")
+{
+    // A player who walks backward with the right button: it must not pause the world as the inspect does (issue #85).
+    GameSettings walker = {};
+    walker.keyboard.setBinding(KeyboardAction::Backward, mouseButtonInputBinding(SDL_BUTTON_RIGHT));
+    walker.keyboard.setBinding(KeyboardAction::Inspect, mouseButtonInputBinding(SDL_BUTTON_MIDDLE));
+    const auto frameAfterTap = [](const GameSettings &settings, uint8_t button, bool inPlay)
+    {
+        GameInputSystem inputSystem;
+        inputSystem.setRightButtonInPlay(inPlay);
+        inputSystem.handleSdlEvent(mouseButtonEvent(SDL_EVENT_MOUSE_BUTTON_DOWN, button, 100.0f, 200.0f));
+        inputSystem.handleSdlEvent(mouseButtonEvent(SDL_EVENT_MOUSE_BUTTON_UP, button, 100.0f, 200.0f));
+        inputSystem.updateFromEngineInput(640, 480, 0.0f, settings);
+        return inputSystem.frame();
+    };
+
+    const GameplayInputFrame inPlay = frameAfterTap(walker, SDL_BUTTON_RIGHT, true);
+    CHECK(inPlay.action(KeyboardAction::Backward).held);
+    CHECK_FALSE(inPlay.rightMouseButton.held);
+
+    // On a screen the right click stays one (an item's popup).
+    CHECK(frameAfterTap(walker, SDL_BUTTON_RIGHT, false).rightMouseButton.held);
+
+    // Unbound, the right button inspects in play as ever.
+    CHECK(frameAfterTap(GameSettings{}, SDL_BUTTON_RIGHT, true).rightMouseButton.held);
+
+    // The Inspect key inspects in play.
+    CHECK(frameAfterTap(walker, SDL_BUTTON_MIDDLE, true).rightMouseButton.held);
+}
+
 TEST_CASE("game input discards queued taps when input is blocked or a screen suppresses the mouse")
 {
     GameInputSystem inputSystem;

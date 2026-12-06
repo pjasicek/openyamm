@@ -512,6 +512,37 @@ void GameInputSystem::updateFromEngineInput(
         actionHeld[keyboardActionIndex(definition.action)] = held;
     }
 
+    // A right button bound to an action (a player who walks with the mouse, issue #85) is that action's in play: it
+    // neither inspects, frees the cursor nor pauses the world there, and the Inspect key inspects instead. Screens keep
+    // its right clicks, but a press begun in play stays the action's until let go.
+    const bool rightButtonBound = std::any_of(keyboardBindingDefinitions().begin(),
+        keyboardBindingDefinitions().end(), [&settings](const KeyboardBindingDefinition &definition)
+        {
+            const InputBinding binding = settings.keyboard.binding(definition.action);
+            return definition.action != KeyboardAction::Inspect && binding.kind == InputBindingKind::MouseButton
+                && binding.mouseButton == SDL_BUTTON_RIGHT;
+        });
+
+    if (!physicalRightMouseButtonHeld && !rightMouseButtonHeld)
+    {
+        m_rightButtonHeldAsAction = false;
+    }
+
+    if (rightButtonBound && m_rightButtonInPlay && rightMouseButtonHeld)
+    {
+        m_rightButtonHeldAsAction = true;
+    }
+
+    if (m_rightButtonHeldAsAction)
+    {
+        rightMouseButtonHeld = false;
+    }
+
+    if (m_rightButtonInPlay && actionHeld[keyboardActionIndex(KeyboardAction::Inspect)])
+    {
+        rightMouseButtonHeld = true;
+    }
+
 #if defined(__ANDROID__) || defined(OPENYAMM_IOS)
     const bool useMobileGameplayTouchControls = mobileGameplayTouchControlsEnabled && !blockGameplayInput;
     const bool useMobileJumpGesture = useMobileGameplayTouchControls && mobileJumpGestureEnabled;
@@ -1017,6 +1048,11 @@ void GameInputSystem::updateFromEngineInput(
     m_previousLeftMouseButtonHeld = leftMouseButtonHeld;
     m_previousRightMouseButtonHeld = rightMouseButtonHeld;
     m_previousMiddleMouseButtonHeld = middleMouseButtonHeld;
+}
+
+void GameInputSystem::setRightButtonInPlay(bool inPlay)
+{
+    m_rightButtonInPlay = inPlay;
 }
 
 const GameplayInputFrame &GameInputSystem::frame() const

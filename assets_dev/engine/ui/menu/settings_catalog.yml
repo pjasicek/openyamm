@@ -913,6 +913,9 @@ bindings:
 - id: trigger
   name: Interact ahead
   group: Interaction
+- id: inspect
+  name: Inspect (hold; for a right mouse button bound to another action)
+  group: Interaction
 - id: char_cycle
   name: Next character
   group: Party & books

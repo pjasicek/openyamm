@@ -154,6 +154,9 @@ enum class KeyboardAction : uint8_t
     // On the inventory page and a shop's or chest's party inventory: the loot pouch's tab in the bags' place, or the
     // bags again (a player's request on Discord, 2026-11-26). G by default: the gather key acts only in play.
     LootPouch,
+    // Held in play: inspects as the right button does (the popups, their pause, the cursor under mouse look), for a
+    // player whose right button is bound to another action, which then has it in play (issue #85). Unbound by default.
+    Inspect,
     Count
 };
 

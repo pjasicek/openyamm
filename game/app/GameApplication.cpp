@@ -16894,6 +16894,9 @@ void GameApplication::renderFrame(int width, int height, float mouseWheelDelta, 
         touchControls = m_gameSession.gameplayScreenRuntime().mobileTouchControls(width, height);
     }
 #endif
+    // Play itself, no screen over it: there a right button bound to an action is that action's (issue #85).
+    m_gameInputSystem.setRightButtonInPlay(
+        pActiveScreenForInput == nullptr && hudScreenStateForInput == GameplayHudScreenState::Gameplay);
     m_gameInputSystem.updateFromEngineInput(
         width,
         height,
