@@ -855,7 +855,10 @@ skills:
     master: "Twice as much"
     grandmaster: "Twice as much, more the more hit points are lost"
   Meditation:
-    append: >-
+    description: >-
+      Meditation regains spell points over time; it adds none to your maximum (Enlightenment counts it in its base).
+      The rate grows with the skill and with your spell point pool, less what your auras hold back.
+
       Current meditation: <mana>{med_now:1}</> spell points per second (<mana>{med_next:1}</> with one more point); twice that 20
       seconds after spell points last dropped, four times more again with no enemy near.
     normal: "Regains spell points over time"
