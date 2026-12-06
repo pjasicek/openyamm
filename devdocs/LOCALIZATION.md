@@ -651,7 +651,7 @@ Done (2026-11-07 and 08):
   `trNoop` (they stay English identities, the status bar translates them); house names take the `house` context.
   Claude drafted the four set names (Kreegan Chitin, Elder, Seasons, Broderick) for review. The charset is
   regenerated.
-| Engine data YAML with display text (`character_selection.yml`, `teacher_ledger.yml`, a world's `web_of_worlds.yml` and similar) | **Latin American Spanish** `es-419` (PR #58, Eduardo Van Cauteren, beta): 100 % of
+- **Latin American Spanish** `es-419` (PR #58, Eduardo Van Cauteren, beta): 100 % of
   the 3.7 templates (18,767 machine translations to review), *ustedes* throughout, English voices on purpose, the
   `es` pack's MM6–MM8 cutscenes (identical files) and MM9's from PR #49. **MM9 Spanish voices and cutscenes** for `es`
   (PR #49, Wyvern99t, the 2002 Spanish retail release): the 1,790 files our English MM9 voices have, renamed to their
@@ -669,6 +669,18 @@ Done (2026-11-07 and 08):
   without `--replace`, 7,522 texts (Xeen 41 → all 2,933 map texts and 64 others; the same words in Hesper and the
   machine drafts of mm6–mm9 took them too; nothing kept). Three decimals keep the point, as in the Russian file.
   Credit in `languages/es/language.yml`.
+- Gap fill of 2026-12-06 (after the MAW `37601b87` sync): `extract`, `update`, then Claude drafts (`import machine`)
+  for the sync's 60 new engine texts in cs, de, es, fr, pl, ru and zh-cn: Austerity's chance-based crowd control and
+  Mass Distortion, the Austerity Shaman (class text and the seven school lines), focused casting (Ascension's two
+  popups, Immolation), spellstrike and its hold-back key, the hit messages with the spell and weapon split, Explosive
+  Impact, Austerity's repair and identify messages, bare-handed damage and legendary 36. Only the sync's texts were
+  drafted (`todo` over its files, each text compared with `HEAD`); the other 81 missing engine texts stay untranslated
+  (21 in ru, 50 in zh-cn with its deliberate blanks): the Adventurer's Inn biographies (`roster.txt`, 37), Party's
+  status texts (27), the Inspect key and RMB/MMB, the teacher ledger, the ward and hit-point hover lines, and MAW lines
+  committed without a language pass (Meditation's description, `outb2_maw.lua`, the dungeon that cannot be reset).
+  es-419 got no drafts. No new zh-cn characters, so the charset is unchanged. Names chosen with no earlier
+  translation, for review: spellstrike (Kouzelný úder, Zauberschlag, Golpe de hechizo, Frappe de sort, Uderzenie
+  zaklęciem, Удар заклинанием, 法术打击), focused casting, auto-mastery and Austerity's reference skill.
 - Committed: the engine code in `176043355`, the packs (text, fonts, templates of all seven languages) in
   `e1d261a1b`. Not in git: `languages/*/text/mm9.po` and `templates/mm9.pot` (the MM9 world is gitignored and
   they stay with it). The dubbed `audio/` and `videos/` overlays of de, es, fr, pl and ru (about 700 MB from the

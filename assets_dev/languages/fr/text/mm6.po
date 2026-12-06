@@ -1752,6 +1752,16 @@ msgid ""
 msgstr ""
 "La surface de l'Obélisque est chaude comme du sang. Un message apparaît lorsque vous retirez votre main:                                                                                                                                                            _aueeisseue_ue_rs"
 
+# imported from FR (MMMerge localization)
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:854
+msgid "+10 Magic permanent"
+msgstr "+10 résistance à la Magie (permanent)"
+
+# imported from FR (MMMerge localization)
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:859
+msgid "+3 Magic permanent"
+msgstr "+3 résistance à la Magie (permanent)"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/maps/outb2_1.lua:3
 msgid "Blackshire guard hostility fixup"

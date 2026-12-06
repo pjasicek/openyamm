@@ -1754,6 +1754,16 @@ msgid ""
 msgstr ""
 "La superficie del obelisco está caliente al tacto. Un mensaje aparece a la vista cuando retiran la mano:                                                                                                                                                            aa_to_e_Nt_ay;ae"
 
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:854
+msgid "+10 Magic permanent"
+msgstr "+10 Resistencia a la Tierra permanente"
+
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:859
+msgid "+3 Magic permanent"
+msgstr "+3 Resistencia a la Tierra permanente"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/maps/outb2_1.lua:3
 msgid "Blackshire guard hostility fixup"

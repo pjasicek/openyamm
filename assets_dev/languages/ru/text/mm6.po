@@ -1754,6 +1754,16 @@ msgid ""
 msgstr ""
 "Поверхность обелиска - кровь, теплая на ощупь. Вы убираете руку и перед глазами появляется надпись:                                                                                                                                                            ако_ввдм,но_д"
 
+# imported from LocRU_Maslyonok_anims (MMMerge localization)
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:854
+msgid "+10 Magic permanent"
+msgstr "+10 Магии (постоянно)"
+
+# imported from LocRU_Maslyonok_anims (MMMerge localization)
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:859
+msgid "+3 Magic permanent"
+msgstr "+3 Магии (постоянно)"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/maps/outb2_1.lua:3
 msgid "Blackshire guard hostility fixup"

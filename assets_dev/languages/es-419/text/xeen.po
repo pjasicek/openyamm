@@ -29570,7 +29570,7 @@ msgstr "Fuente de las Habilidades Mínimas"
 #: assets_dev/worlds/xeen/events/maps/xeen_dd09.lua:102 assets_dev/worlds/xeen/events/maps/xeen_xd01.lua:215 assets_dev/worlds/xeen/events/maps/xeen_xd01.lua:217
 #: assets_dev/worlds/xeen/events/maps/xeen_xd04.lua:477 assets_dev/worlds/xeen/events/maps/xeen_xd04.lua:479 assets_dev/worlds/xeen/events/maps/xeen_xd04.lua:482
 #: assets_dev/worlds/xeen/events/maps/xeen_xd04.lua:484 assets_dev/worlds/xeen/events/maps/xeen_xd06.lua:116 assets_dev/worlds/xeen/events/maps/xeen_xd06.lua:118
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:317 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:320 assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:262
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:319 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:322 assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:262
 #: assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:264 assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:282 assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:284
 msgid "Cabinet"
 msgstr "Armario"
@@ -40243,6 +40243,7 @@ msgstr ""
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:338 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:282 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:284
+#: assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:326 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:328
 msgid "The Princess's Parlour"
 msgstr "El Salón de la Princesa"
 
@@ -40290,7 +40291,8 @@ msgid "Book of Languages"
 msgstr "Libro de Lenguas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/data_tables/house_data.txt:337 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:43 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:45
+#: assets_dev/worlds/xeen/data_tables/house_data.txt:337 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:321 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:323
+#: assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:43 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:45
 msgid "Master Builder's Office"
 msgstr "Oficina del Maestro de Obras"
 
@@ -40317,7 +40319,8 @@ msgid "You step out onto the castle rise."
 msgstr "Salen a la cuesta del castillo."
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/data_tables/house_data.txt:336 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:10 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:8
+#: assets_dev/worlds/xeen/data_tables/house_data.txt:336 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:10 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:316
+#: assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:318 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:8
 msgid "Royal Advisor's Study"
 msgstr "Estudio del Consejero Real"
 
@@ -40461,11 +40464,11 @@ msgstr "La placa dice: Grilletes."
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:24 assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:30 assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:33
-#: assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:39 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:225 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:234
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:237 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:246 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:259
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:268 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:271 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:280
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:293 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:302 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:305
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:314
+#: assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:39 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:227 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:236
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:239 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:248 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:261
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:270 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:273 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:282
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:295 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:304 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:307
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:316
 msgid "Call the cage"
 msgstr "Llamar a la jaula"
 
@@ -41031,26 +41034,29 @@ msgstr ""
 "La puerta está congelada: una capa de hielo azul la cubre del dintel al umbral, y las bisagras desaparecen bajo ella. Una tubería de vapor corre fría por la pared hasta el marco, desde el almacén de reactivos."
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:135 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:141 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:157
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:163 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:179 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:185
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:135 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:141 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:158
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:164 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:181 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:187
 msgid "Lift gate"
 msgstr "Puerta del elevador"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:137 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:159 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:181
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:137 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:160 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:183
 msgid ""
 "The lift gate is bolted. The lever beside it on the wall works the bolt."
 msgstr ""
 "La puerta del elevador tiene el cerrojo echado. La palanca que hay a su lado, en la pared, mueve el cerrojo."
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:144 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:154 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:166
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:176 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:188 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:198
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:144 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:155 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:167
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:178 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:190 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:200
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:368 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:379 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:382
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:393
 msgid "Gate lever"
 msgstr "Palanca de la puerta"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:146 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:168 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:190
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:146 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:169 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:192
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:370 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:384
 msgid "The lever is down and the gate stands open."
 msgstr "La palanca está baja y la puerta está abierta."
 
@@ -41062,7 +41068,7 @@ msgstr ""
 "LA TORRE DE LA ALTA MAGIA. La Llave Encantada de la Cueva de la Ilusión gira, y la puerta vuelve a cerrarse tras ustedes con un sonido como de aliento contenido. Artemus fue claro: la Llave Maestra que abre la Torre de Darzog la tiene el Archimago que construyó este lugar, en su estudio de lo más alto. Seis laboratorios ocupan los pisos intermedios, y sus guardianes no los recibirán con agrado. Las escaleras suben alternando por los lados este y oeste."
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:153 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:175 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:197
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:154 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:177 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:199
 msgid ""
 "The bolt shoots back and the brass gate rises. Beyond it the cage will answer you now."
 msgstr ""
@@ -41074,12 +41080,12 @@ msgid "The Art of Magic"
 msgstr "El Arte de la Magia"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:201 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:207
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:203 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:209
 msgid "Librarian's door"
 msgstr "Puerta de la bibliotecaria"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:203
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:205
 msgid ""
 "The door is locked. Its keyhole is cut in the shape of an open book: the Librarian's Key, which the Head Sorceress keeps about her in the magic lab."
 msgstr ""
@@ -41093,78 +41099,78 @@ msgstr ""
 "EL ARTE DE LA MAGIA. 'Todo hechizo es una puerta, y toda puerta, una cerradura. El novicio fuerza la cerradura; el maestro aprende la forma de la llave. El fuego pide alimento, el agua pide un recipiente, el aire irá adonde quiera, la tierra no irá a ninguna parte. Aprendan qué pide cada uno, y vendrá a su mano como un perro acude a su nombre.' El resto son notas del Archimago en los márgenes, con una letra demasiado pequeña para leerla."
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:215 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:222 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:249
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:256 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:283 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:290
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:217 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:224 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:251
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:258 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:285 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:292
 msgid "Brass cage"
 msgstr "Jaula de latón"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:217 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:239
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:219 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:241
 msgid ""
 "The brass cage will not move. Its gate on the first floor is still bolted, and the cage answers only to an open gate."
 msgstr ""
 "La jaula de bronce no se mueve. Su puerta del primer piso sigue con el cerrojo echado, y la jaula solo responde a una puerta abierta."
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:221 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:255 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:289
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:223 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:257 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:291
 msgid "The cage creaks on its chains and moves."
 msgstr "La jaula cruje en sus cadenas y se mueve."
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:227
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:229
 msgid ""
 "The cage hangs at the first floor above and will not come down while its gate up there is bolted."
 msgstr ""
 "La jaula está colgada en el primer piso, arriba, y no bajará mientras su puerta de allá arriba tenga el cerrojo echado."
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:233 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:245 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:267
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:279 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:301 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:313
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:235 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:247 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:269
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:281 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:303 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:315
 msgid "Chains rattle in the shaft and the cage moves."
 msgstr "Las cadenas traquetean en el hueco y la jaula se mueve."
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:251 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:273
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:253 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:275
 msgid ""
 "The brass cage will not move. Its gate on the second floor is still bolted, and the cage answers only to an open gate."
 msgstr ""
 "La jaula de bronce no se mueve. Su puerta del segundo piso sigue con el cerrojo echado, y la jaula solo responde a una puerta abierta."
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:261
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:263
 msgid ""
 "The cage hangs at the second floor above and will not come down while its gate up there is bolted."
 msgstr ""
 "La jaula está colgada en el segundo piso, arriba, y no bajará mientras su puerta de allá arriba tenga el cerrojo echado."
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:285 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:307
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:287 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:309
 msgid ""
 "The brass cage will not move. Its gate on the top floor is still bolted, and the cage answers only to an open gate."
 msgstr ""
 "La jaula de bronce no se mueve. Su puerta del último piso sigue con el cerrojo echado, y la jaula solo responde a una puerta abierta."
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:295
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:297
 msgid ""
 "The cage hangs at the top floor above and will not come down while its gate up there is bolted."
 msgstr ""
 "La jaula está colgada en el último piso, arriba, y no bajará mientras su puerta de allá arriba tenga el cerrojo echado."
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:319
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:321
 msgid "MYSTERIES OF LIGHT, says the brass plate on the cabinet's door."
 msgstr ""
 "MISTERIOS DE LA LUZ, dice la placa de bronce de la puerta del gabinete."
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:323 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:325 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:333
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:336
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:325 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:327 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:335
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:338
 msgid "Pandorian Box"
 msgstr "Caja Pandórica"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:335
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:337
 msgid "The box is empty."
 msgstr "La caja está vacía."
 
@@ -41174,17 +41180,17 @@ msgid "Cold Brew"
 msgstr "Brebaje Frío"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:353 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:363
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:355 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:365
 msgid "Steam valve"
 msgstr "Válvula de vapor"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:355
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:357
 msgid "The valve is open as far as it goes; steam hisses in the pipes."
 msgstr "La válvula está abierta al máximo; el vapor sisea en las tuberías."
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:362
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:364
 msgid ""
 "You heave the steam valve round. The pipes knock and hiss along the walls, and from the garden beyond the still comes the crack and drip of thawing ice: the frozen door of the west stair stands open."
 msgstr ""
@@ -41194,6 +41200,11 @@ msgstr ""
 #: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:37
 msgid "You have drunk the Cold Brew already. It does nothing more for you."
 msgstr "Ya bebieron el Brebaje Frío. No les hace nada más."
+
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:378 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:392
+msgid ""
+"The bolt shoots back and the brass gate rises. The way out of the lift core is open."
+msgstr ""
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:42

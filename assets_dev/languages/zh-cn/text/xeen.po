@@ -23106,7 +23106,7 @@ msgstr "最低能力之泉"
 #: assets_dev/worlds/xeen/events/maps/xeen_dd09.lua:102 assets_dev/worlds/xeen/events/maps/xeen_xd01.lua:215 assets_dev/worlds/xeen/events/maps/xeen_xd01.lua:217
 #: assets_dev/worlds/xeen/events/maps/xeen_xd04.lua:477 assets_dev/worlds/xeen/events/maps/xeen_xd04.lua:479 assets_dev/worlds/xeen/events/maps/xeen_xd04.lua:482
 #: assets_dev/worlds/xeen/events/maps/xeen_xd04.lua:484 assets_dev/worlds/xeen/events/maps/xeen_xd06.lua:116 assets_dev/worlds/xeen/events/maps/xeen_xd06.lua:118
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:317 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:320 assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:262
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:319 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:322 assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:262
 #: assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:264 assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:282 assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:284
 msgid "Cabinet"
 msgstr "柜子"
@@ -31647,6 +31647,7 @@ msgid "You lift the bar and slip out at the foot of the castle rise."
 msgstr "你们抬起闩，从城堡坡脚溜了出去。"
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:338 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:282 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:284
+#: assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:326 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:328
 msgid "The Princess's Parlour"
 msgstr "公主的客厅"
 
@@ -31684,7 +31685,8 @@ msgstr "占星之书：辛恩四个月亮的星图。页边的一条字条说，
 msgid "Book of Languages"
 msgstr "语言之书"
 
-#: assets_dev/worlds/xeen/data_tables/house_data.txt:337 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:43 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:45
+#: assets_dev/worlds/xeen/data_tables/house_data.txt:337 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:321 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:323
+#: assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:43 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:45
 msgid "Master Builder's Office"
 msgstr "总建筑师办公室"
 
@@ -31705,7 +31707,8 @@ msgstr "城堡门"
 msgid "You step out onto the castle rise."
 msgstr "你们走出来，到了城堡坡上。"
 
-#: assets_dev/worlds/xeen/data_tables/house_data.txt:336 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:10 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:8
+#: assets_dev/worlds/xeen/data_tables/house_data.txt:336 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:10 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:316
+#: assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:318 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:8
 msgid "Royal Advisor's Study"
 msgstr "王室顾问的书房"
 
@@ -31820,11 +31823,11 @@ msgid "The plaque reads: Manacles."
 msgstr "牌匾写着：手铐。"
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:24 assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:30 assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:33
-#: assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:39 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:225 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:234
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:237 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:246 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:259
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:268 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:271 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:280
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:293 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:302 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:305
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:314
+#: assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:39 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:227 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:236
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:239 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:248 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:261
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:270 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:273 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:282
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:295 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:304 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:307
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:316
 msgid "Call the cage"
 msgstr "呼叫吊笼"
 
@@ -32296,22 +32299,25 @@ msgid ""
 "The door is frozen shut: a sheet of blue ice covers it from lintel to sill, and its hinges are lost in it. A steam pipe runs cold along the wall to its frame, back toward the reagent store."
 msgstr "门被冻死了：一层蓝冰从门楣盖到门槛，合页埋在里面。一根蒸汽管沿墙冰冷地通到门框，回到试剂库的方向。"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:135 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:141 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:157
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:163 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:179 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:185
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:135 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:141 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:158
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:164 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:181 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:187
 msgid "Lift gate"
 msgstr "升降机门"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:137 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:159 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:181
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:137 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:160 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:183
 msgid ""
 "The lift gate is bolted. The lever beside it on the wall works the bolt."
 msgstr "升降机门被闩住了。墙上它旁边的拉杆控制着门闩。"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:144 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:154 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:166
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:176 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:188 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:198
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:144 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:155 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:167
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:178 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:190 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:200
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:368 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:379 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:382
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:393
 msgid "Gate lever"
 msgstr "门拉杆"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:146 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:168 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:190
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:146 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:169 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:192
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:370 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:384
 msgid "The lever is down and the gate stands open."
 msgstr "拉杆已拉下，门敞开着。"
 
@@ -32321,7 +32327,7 @@ msgid ""
 msgstr ""
 "高等魔法之塔。幻象洞穴的魔法钥匙转动了，门在你们身后关上，声音像屏住的呼吸。阿尔忒弥斯说得很明白：能打开达佐格之塔的万能钥匙，在建造此地的大法师手里，在最顶层他的书房里。中间的楼层往上有六间实验室，它们的看守不会欢迎你们。楼梯轮流沿着东侧和西侧上去。"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:153 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:175 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:197
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:154 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:177 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:199
 msgid ""
 "The bolt shoots back and the brass gate rises. Beyond it the cage will answer you now."
 msgstr "闩弹回去，黄铜门升起。门后的吊笼现在会听你们的了。"
@@ -32330,11 +32336,11 @@ msgstr "闩弹回去，黄铜门升起。门后的吊笼现在会听你们的了
 msgid "The Art of Magic"
 msgstr "魔法的艺术"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:201 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:207
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:203 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:209
 msgid "Librarian's door"
 msgstr "图书管理员的门"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:203
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:205
 msgid ""
 "The door is locked. Its keyhole is cut in the shape of an open book: the Librarian's Key, which the Head Sorceress keeps about her in the magic lab."
 msgstr "门锁着。锁孔切成翻开的书的形状：图书管理员钥匙，由首席女术士带在身上，在魔法实验室里。"
@@ -32345,60 +32351,60 @@ msgid ""
 msgstr ""
 "魔法的艺术。“每个法术都是一扇门，每扇门都是一把锁。新手强行撬锁；大师则学习钥匙的形状。火要喂养，水要容器，风爱去哪就去哪，土根本不去。学会每样要什么，它就会像狗应声而来一样来到你手中。”其余是大法师写在页边的批注，字小得看不清。"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:215 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:222 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:249
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:256 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:283 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:290
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:217 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:224 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:251
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:258 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:285 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:292
 msgid "Brass cage"
 msgstr "黄铜吊笼"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:217 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:239
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:219 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:241
 msgid ""
 "The brass cage will not move. Its gate on the first floor is still bolted, and the cage answers only to an open gate."
 msgstr "黄铜吊笼纹丝不动。一楼的它的门仍然闩着，而吊笼只听命于敞开的门。"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:221 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:255 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:289
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:223 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:257 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:291
 msgid "The cage creaks on its chains and moves."
 msgstr "吊笼在链条上吱嘎作响，动了。"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:227
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:229
 msgid ""
 "The cage hangs at the first floor above and will not come down while its gate up there is bolted."
 msgstr "吊笼挂在上方一楼，只要上面它的门还闩着，它就不会下来。"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:233 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:245 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:267
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:279 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:301 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:313
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:235 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:247 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:269
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:281 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:303 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:315
 msgid "Chains rattle in the shaft and the cage moves."
 msgstr "链条在竖井里哗啦作响，吊笼动了。"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:251 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:273
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:253 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:275
 msgid ""
 "The brass cage will not move. Its gate on the second floor is still bolted, and the cage answers only to an open gate."
 msgstr "黄铜吊笼纹丝不动。二楼的它的门仍然闩着，而吊笼只听命于敞开的门。"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:261
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:263
 msgid ""
 "The cage hangs at the second floor above and will not come down while its gate up there is bolted."
 msgstr "吊笼挂在上方二楼，只要上面它的门还闩着，它就不会下来。"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:285 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:307
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:287 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:309
 msgid ""
 "The brass cage will not move. Its gate on the top floor is still bolted, and the cage answers only to an open gate."
 msgstr "黄铜吊笼纹丝不动。顶楼的它的门仍然闩着，而吊笼只听命于敞开的门。"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:295
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:297
 msgid ""
 "The cage hangs at the top floor above and will not come down while its gate up there is bolted."
 msgstr "吊笼挂在上方顶楼，只要上面它的门还闩着，它就不会下来。"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:319
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:321
 msgid "MYSTERIES OF LIGHT, says the brass plate on the cabinet's door."
 msgstr "光明的奥秘，柜门上的黄铜牌写着。"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:323 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:325 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:333
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:336
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:325 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:327 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:335
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:338
 msgid "Pandorian Box"
 msgstr "潘多拉盒子"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:335
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:337
 msgid "The box is empty."
 msgstr "盒子是空的。"
 
@@ -32406,15 +32412,15 @@ msgstr "盒子是空的。"
 msgid "Cold Brew"
 msgstr "冷酿"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:353 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:363
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:355 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:365
 msgid "Steam valve"
 msgstr "蒸汽阀"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:355
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:357
 msgid "The valve is open as far as it goes; steam hisses in the pipes."
 msgstr "阀门已开到尽头；蒸汽在管道里嘶嘶作响。"
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:362
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:364
 msgid ""
 "You heave the steam valve round. The pipes knock and hiss along the walls, and from the garden beyond the still comes the crack and drip of thawing ice: the frozen door of the west stair stands open."
 msgstr "你们转动蒸汽阀。管道沿着墙壁敲击嘶鸣，蒸馏器后面的花园里传来融冰的开裂声和滴水声：西楼梯的冻门敞开了。"
@@ -32422,6 +32428,11 @@ msgstr "你们转动蒸汽阀。管道沿着墙壁敲击嘶鸣，蒸馏器后面
 #: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:37
 msgid "You have drunk the Cold Brew already. It does nothing more for you."
 msgstr "你们已经喝过冷酿了。它对你们没有更多作用。"
+
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:378 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:392
+msgid ""
+"The bolt shoots back and the brass gate rises. The way out of the lift core is open."
+msgstr ""
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:42
 msgid ""

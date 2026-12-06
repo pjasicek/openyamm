@@ -2471,12 +2471,6 @@ msgstr ""
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
-"A great hero of the Minotaurs' campaign against the Vori Frost Giants, Rionel saw joining your quest as an opportunity to know further glory. An expert with both axe and bow, his skill at the arts of war make him a good companion in battle."
-msgstr ""
-"Рионель, великий герой похода минотавров против ледяных великанов Вори, увидел в вашем походе возможность снискать новую славу. Он искусно владеет и топором, и луком, и его воинское мастерство делает его хорошим спутником в бою."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
 "A greater chance to subdue your foes means a smaller chance you will be hurt yourself.  Grand Mastery of the mace will increase your chances of stunning or even paralyzing your foes.  If you have a Master skill level of 10 and can pay me 8000 gold, I will instruct you."
 msgstr ""
 "Чем больше шансов одолеть противников, тем меньше шансов пострадать самому. Звание великого мастера булавы повысит ваши шансы оглушить или даже парализовать врагов. Если у вас есть уровень Мастера не ниже 10 и вы можете заплатить мне 8000 золотых, я обучу вас."
@@ -2515,12 +2509,6 @@ msgstr ""
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
-"A newly initiated practitioner of the dark arts, Arcanus is taking his first steps down the path which he hopes will lead him to power and glory. Strong in mind if not body, he has concentrated his time in pursuit of magical knowledge."
-msgstr ""
-"Арканус, недавно посвященный в темные искусства, делает первые шаги по пути, который, как он надеется, приведет его к власти и славе. Крепкий умом, если не телом, он посвящает все свое время постижению магических знаний."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
 "A piece of amber, long hardened and fossilized.  The exterior is encrusted with some brownish mineral.  "
 msgstr ""
 "Кусок янтаря, давно затвердевшего и окаменевшего. Снаружи он покрыт коркой какого-то буроватого минерала."
@@ -2530,12 +2518,6 @@ msgid ""
 "A quality set of Erathian leather boots.  This pair has the usual features of Erathian leather craftsmanship:  Soft, water resistant, and quiet.  "
 msgstr ""
 "Добротные эрафийские кожаные сапоги. Эта пара обладает всеми обычными достоинствами эрафийских кожевенных изделий: мягкая, непромокаемая и бесшумная."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"A rebel among rebels, Flamdring joined you by leaving the pack of Ithilgore--himself a renegade dragon. A dragon of medium size, he has agreed to adventure with you for as long as it holds his flighty attention."
-msgstr ""
-"Бунтарь среди бунтарей, Фламдринг присоединился к вам, покинув стаю Итильгора — тоже дракона-отступника. Этот дракон средних размеров согласился странствовать с вами, пока это занятие удерживает его ветреное внимание."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -2569,20 +2551,8 @@ msgstr ""
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
-"A warrior of Rust village, Volog Sandwind earned the nickname, \"One Eye Slayer,\" while championing the village's defense against raiding cyclopes. Now that you've found his village a new homeland, he has joined your cause."
-msgstr ""
-"Волог Сэндвинд, воин из деревни Ржавь, получил прозвище «Убийца одноглазых», когда возглавил оборону деревни от набегов циклопов. Теперь, когда вы нашли для его деревни новую родину, он присоединился к вам."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
 "A weapon of awesome power, clearly created during the Time of Wonders.  "
 msgstr "Оружие невероятной силы, явно созданное в Эпоху Чудес."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"A youth among dragons, Ithilgore felt oppressed by the regimented society of the Garrote Gorge Dragons. When you came by, he jumped at the opportunity to explore the larger world freely."
-msgstr ""
-"Итильгор, юнец по драконьим меркам, тяготился строгими порядками драконов Ущелья Удавки. Когда появились вы, он ухватился за возможность свободно повидать большой мир."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "A'zaz "
@@ -2769,18 +2739,6 @@ msgstr ""
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
-"After he left the sanctuary of his order, Fredrick Talimere found himself drawn to secular pursuits, particularly towards the study of cultures that have disappeared from the face of Jadame."
-msgstr ""
-"Покинув обитель своего ордена, Фредерик Талимер обратился к мирским занятиям, в особенности к изучению культур, исчезнувших с лица Джадама."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"After making a reputation for himself in Erathia, Maylander, a cleric of the Sun Temple, came to Jadame on a sabbatical rest. The tug of the open road pulled too strongly at him however, and now he is in your services."
-msgstr ""
-"Снискав себе славу в Эрафии, Мэйлэндер, клирик Храма Солнца, приехал в Джадам отдохнуть от трудов. Однако зов дальних дорог оказался слишком силен, и теперь он у вас на службе."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
 "Ah the gnatlings are returned. I must consider why I allow them their continued existence. But this I will do some other time.\n"
 "\n"
 "Speak then, while you still may, puny ones."
@@ -2947,12 +2905,6 @@ msgstr ""
 "Здесь все партии в Аркомаг начинаются с Башни 50 и Стены 50 у каждого игрока. Цель — поднять Башню до 100, довести один из ресурсов до 300 или разрушить Башню противника."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"All Overdune Snapfinger ever wanted to be was a simple hunter. The destruction of his village of Rust by the elemental cataclysm changed all that. Now events have made him and adventurer whose life now is tied into the ultimate destiny of the world itself."
-msgstr ""
-"Овердюн Пальцелом всегда хотел быть простым охотником. Но стихийный катаклизм разрушил его родную деревню Ржавь, и все изменилось. Теперь по воле событий он стал искателем приключений, чья жизнь неразрывно связана с конечной судьбой самого мира."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "All Peasants after end game"
 msgstr "Все крестьяне после окончания игры"
 
@@ -3011,12 +2963,6 @@ msgstr "Амадреа"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Amarie "
 msgstr "Амари"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Among dragon hunters, Tempus is a legend. While most hunting parties consist of at least twenty seasoned knights, Tempus prefers to hunt his prey solo. You are fortunate to have in your service a knight of his great ability."
-msgstr ""
-"Среди охотников на драконов Темпус — легенда. Если в большинстве охотничьих отрядов не меньше двадцати опытных рыцарей, то Темпус предпочитает выслеживать добычу в одиночку. Вам повезло, что у вас на службе рыцарь столь великих способностей."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -3223,12 +3169,6 @@ msgid ""
 "As a Grand Master of the axe, your opponents' armor will mean nothing.  The effectiveness of their armor will be cut in half as you slice it from their carcasses! I can teach you this skill, but you first must have a Master skill level of 10 with the axe and pay me 8000 gold."
 msgstr ""
 "Для великого мастера боя топором доспехи противников ничего не значат. Вы будете срубать броню с вражеских туш, и ее защита ослабнет вдвое! Я могу научить вас этому, но сначала вам нужно стать мастером боя топором с уровнем умения 10 и заплатить мне 8000 золотых."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"As a daughter of Blazen Stormlance, Leane's whole childhood was spent playing with swords as other girls play with dolls. Now a warrior of great repute, her sword is yours to command."
-msgstr ""
-"Лин, дочь Блэйзена Штормлэнса, все детство играла с мечами, как другие девочки играют с куклами. Теперь она прославленная воительница, и ее меч в вашем распоряжении."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -3515,12 +3455,6 @@ msgid "Boob"
 msgstr "Буб"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Born of a long line of Balthazar Lair blacksmiths, Arius saw nothing but the pounding of metal in his future--a prospect that did not sit well with him. Seeking new experience he left the underground city to find adventure in the larger world."
-msgstr ""
-"Ариус происходит из древнего рода кузнецов Пещер Бальтазара, и в будущем его не ждало ничего, кроме стука молота по металлу, — а такая участь его совсем не радовала. В поисках нового опыта он покинул подземный город, чтобы найти приключения в большом мире."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Bought %s for %d gold."
 msgstr "Куплено: %s за %d з.м."
 
@@ -3681,12 +3615,6 @@ msgid "Cassandraree"
 msgstr "Кассандра"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Cast out of the Necromancers' Guild for pursuing forms of knowledge too dark for even their corrupt tastes, Karanya Memoria now pursues greater power without the guild's help…or hindrance."
-msgstr ""
-"Каранья Мемориа была изгнана из Гильдии Некромантов за поиски знаний, слишком темных даже для их порочного вкуса, и теперь стремится к большей власти без помощи гильдии… и без ее помех."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Casting %s"
 msgstr "Колдует: %s"
 
@@ -3777,12 +3705,6 @@ msgstr "Изменения вступят в силу после перезап�
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Charges: %d/%d"
 msgstr "Заряды: %d/%d"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Charles Quixote saw in the alliance a chance to season some of his followers with a bit of adventuring. Quixote felt that Nelix Uriel was too much the dragon hunting specialist. With this in mind, he gave the knight leave to follow you on your great quest."
-msgstr ""
-"Карл Кихот увидел в союзе возможность закалить кое-кого из своих последователей приключениями. Кихот счел, что Неликс Уриэль слишком уж замкнулся на охоте на драконов. Поэтому он отпустил рыцаря сопровождать вас в вашем великом походе."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Charm "
@@ -4729,12 +4651,6 @@ msgid "Fergus "
 msgstr "Фергус"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Few Dragons live to become as old as Duroth. Disgusted with the society built by the younger generation at Garrote Gorge, he left with his friend, Loeb to form a new nest built around the old ideals. Since that nest's fall he travels with you seeking a clearer truth."
-msgstr ""
-"Немногие драконы доживают до таких лет, как Дюрот. Возмущенный порядками, которые завело молодое поколение в Ущелье Удавки, он ушел оттуда вместе со своим другом Лоэбом, чтобы основать новое гнездо, верное старым идеалам. С тех пор как это гнездо пало, он странствует с вами в поисках более ясной истины."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Fiammetta"
 msgstr "Фиаметта"
 
@@ -4753,12 +4669,6 @@ msgstr "Фильтровать пиксели текстур вместо рез
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Find an action. Choose a key."
 msgstr "Найдите действие. Выберите клавишу."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Finest knight ever trained by Charles Quixote.  Blazen has a personal crusade against the Necromancers of Shadowspire and their attempts to creating skeletal dragons.  His skill will prove very useful, if you allow him to travel with you."
-msgstr ""
-"Лучший рыцарь из всех, кого когда-либо обучал Карл Кихот. Блэйзен ведет собственный крестовый поход против некромантов Пика Теней и их попыток создать драконов-скелетов. Его мастерство очень пригодится, если вы позволите ему странствовать с вами."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Fiosama"
@@ -5076,12 +4986,6 @@ msgstr "Грандмастер: %s"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
-"Grateful to you for rescuing his herd at Balthazar Lair, Thanys has pledged his loyal service to you. Skilled in warcraft he is a worthy companion."
-msgstr ""
-"В благодарность за спасение своего стада в Пещерах Бальтазара Танис поклялся верно служить вам. Искусный в ратном деле, он — достойный спутник."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
 "Greetings Journeyman Bounty Hunter! The Guild of Bounty Hunters serves the public by paying qualified individuals a fee for eliminating the threat of certain creatures or bandits in the realm of Jadame.  To achieve the rank of Master Bounty Hunter you will have to earn a total bounty of 70,000 gold."
 msgstr ""
 "Приветствуем вас, Подмастерье-охотник за головами! Гильдия охотников за головами служит обществу: она платит достойным людям вознаграждение за избавление земель Джадама от некоторых чудовищ и разбойников. Чтобы получить звание Мастера-охотника за головами, вам нужно заработать наградами в общей сложности 70,000 золотых."
@@ -5128,12 +5032,6 @@ msgstr ""
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
-"Grievous wounds forced the ancient vampire, Artorius Veritas into a healing slumber which lasted thirty-four years. Recently awaken he chooses to travel with you to see the changes time has wrought on Jadame."
-msgstr ""
-"Тяжкие раны погрузили древнего вампира Арториуса Веритаса в целительный сон, длившийся тридцать четыре года. Недавно пробудившись, он решил странствовать с вами, чтобы увидеть, как время изменило Джадам."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
 "Grindstones are so hard to make and find, it's a wonder anyone ever becomes a miller.  I hear that Karigor has a great rock quarry that turns things like millstones out by the hundreds.  "
 msgstr ""
 "Жернова так трудно и сделать, и найти, что удивительно, как вообще кто-то становится мельником. Говорят, у Каригора есть огромная каменоломня, где жернова и прочее делают сотнями.  "
@@ -5149,12 +5047,6 @@ msgid ""
 "Ground Wyvern Horn is reported to be one of the most potent reagents used by the necromancers of Shadowspire.  Unlike the reagents used by alchemists, this reagents is only used by the highest members of the Necromancers' Guild."
 msgstr ""
 "Говорят, Рог Ползучей Виверны — один из самых сильных реагентов, которыми пользуются некроманты Пика Теней. В отличие от реагентов алхимиков, этот реагент применяют лишь высшие члены Гильдии Некромантов."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Guardmaster of the Merchants of Alvar, Cauri is one of the finest warrior of the Dark Elf people.  She runs errands for the Merchant Council, which they feel require a \"special\" touch.  Her skills will be of great use, if she is in your service."
-msgstr ""
-"Каури, начальница стражи Купцов Альвара, — одна из лучших воительниц народа темных эльфов. Она выполняет поручения Совета купцов, требующие, по их мнению, «особого» подхода. Если она поступит к вам на службу, ее умения очень пригодятся."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -5530,12 +5422,6 @@ msgid ""
 "Hmph. Looks like junk to me. <yawn> I suppose I could give you oh, say, %d gold pieces for it."
 msgstr ""
 "Пфы, да это какой-то хлам! <зевая> Ну, предположим, я дам Вам %d золотых?"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Holder of the title of Keeper of the Light, Dervish will soon lead the Temple of the Sun in Jadame.  You are lucky to have such stronger follower of the Path of Light with your party."
-msgstr ""
-"Дервиш, носитель титула Хранителя Света, вскоре возглавит Храм Солнца в Джадаме. Вам повезло, что в вашем отряде столь сильный последователь Пути Света."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -6046,12 +5932,6 @@ msgstr "Импортировано сохранений: 1."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
-"Impressed by your defeat of the Necromancers' Guild Verish, a priest of the Sun Temple, offered to join you, seeing your mission as one serving the greater Path of Light."
-msgstr ""
-"Впечатленный вашей победой над Гильдией Некромантов, Вериш, священник Храма Солнца, предложил присоединиться к вам, видя в вашей миссии служение великому Пути Света."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
 "In the middle of the night the ground shook!  Flaming rocks dropped from the sky!  Many of my people were hurt or killed!  Great damage was done to the village.  The bridges that allowed travel between the smaller islands and the main island were destroyed.  We found ourselves stuck on the main island, unable to reach those on the smaller islands who may be injured.  Many family members and friends are missing.  We cannot reach the islands with the boat docks, and thus we are unable to send to Ravenshore for help. I do not even know if any boats survived!"
 msgstr ""
 "Посреди ночи земля содрогнулась! С неба падали пылающие камни! Многие из моего народа ранены или убиты! Деревня сильно пострадала. Мосты, соединявшие малые острова с главным, разрушены. Мы оказались заперты на главном острове и не можем добраться до тех, кто остался на малых островах и, возможно, ранен. Многие наши родные и друзья пропали. Мы не можем добраться до островов с лодочными причалами, а значит, не можем послать за помощью в Воронов Берег. Я даже не знаю, уцелела ли хоть одна лодка!"
@@ -6243,12 +6123,6 @@ msgstr ""
 "Все, как сказано в пророчестве о Распаде! «…и восстанет из моря Огненная гора, подобная ране, нанесенной быстрым ударом кинжала…».\n"
 "\n"
 "Вы должны найти способ выбраться с этих островов — если не ради каравана, то хотя бы ради себя! Кто-то должен принести весть о случившемся здесь в Купеческий совет Альвара! Они должны узнать о катаклизме и о набеге регнанцев!"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"It is uncommon to hear songs of Trollish heroes in the Ravenshore taverns, but when they are sung, chances are their subject is Thorne Understone."
-msgstr ""
-"В тавернах Воронова Берега нечасто услышишь песни о героях-троллях, но уж если их и поют, то скорее всего — о Торне Под-Камнем."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -6607,12 +6481,6 @@ msgid ""
 "Knowledge of a single weapon is great.  Having knowledge of all weapons is even better.  Expert Armsmaster skill increases you chance to hit with any melee weapon you can wield. I can make you an Expert Armsmaster if you have a skill level of 4 and pay 2000 gold."
 msgstr ""
 "Владеть одним видом оружия — прекрасно. Владеть всеми — еще лучше. Звание специалиста по использованию оружия повышает шанс попадания любым оружием ближнего боя, каким вы только можете владеть. Я сделаю вас специалистом по использованию оружия, если у вас уже есть 4-й уровень умения и вы заплатите 2000 золотых."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Known in the village of Rust for his great sense of civic responsibility, Sethrc Thistlebone chose to join you for the greater good of his people. Now in your service he single-mindedly pursues an end to the elemental cataclysm."
-msgstr ""
-"Сетрик Сислбон, известный в деревне Ржавь своим обостренным чувством гражданского долга, решил присоединиться к вам ради блага своего народа. Теперь, состоя у вас на службе, он всецело посвятил себя тому, чтобы положить конец Катаклизму стихий."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -7004,12 +6872,6 @@ msgstr "Мана: %d / %d"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Manticore "
 msgstr "Мантикора"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Many Minotaur heroes made their name in the war against the Vori Frost Giants, but some names stand out more than others. \"Ulbrecht,\" is such a name. Impressed by your great deeds he has raised his axe in your service."
-msgstr ""
-"Многие герои-минотавры прославились в войне с ледяными великанами Вори, но некоторые имена звучат громче других. «Ульбрехт» — одно из таких имен. Впечатленный вашими великими подвигами, он поднял свой топор, чтобы служить вам."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -7520,12 +7382,6 @@ msgstr "Некросы в гильдии"
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Nerys"
 msgstr "Нерис"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Next in line to lead the Necromancers' Guild of Shadowspire, Vetrinus has nothing in his heart for the Temple of the Sun but contempt.  You are lucky to have such a powerful student of the dark magics traveling with you."
-msgstr ""
-"Ветринус — следующий в очереди на главенство в Гильдии Некромантов Пика Теней — не питает к Храму Солнца ничего, кроме презрения.  Вам повезло, что с вами путешествует столь могущественный знаток магии тьмы."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Nicco Wargon "
@@ -10060,10 +9916,6 @@ msgstr ""
 "Это дом Каури Черный Шип, величайшей воительницы темных эльфов. Сейчас ее нет: она выполняет поручение Купеческого совета Альвара. Возможно, вам стоит узнать у них, где она."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "This is you--The Acknowledged Hero of Jadame."
-msgstr "Это вы — Признанный Герой Джадама."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "This month's bounty is %s for %d gold."
 msgstr "Цель этого месяца: %s. Награда — %d з.м."
 
@@ -10127,39 +9979,9 @@ msgstr ""
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
-"Though a cleric schooled in the ways of the Sun Temple, his time in the Necromancers' Guild as a secret agent has left him with a dark nature. Though still on the Path of Light, he feels betrayed by his former order."
-msgstr ""
-"Хотя он клирик, обученный путям Храма Солнца, годы, проведенные тайным агентом в Гильдии Некромантов, оставили на его натуре темный след. Он по-прежнему идет Путем Света, но чувствует себя преданным своим прежним орденом."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Though a rebellious nature is not uncommon among vampires, Gethric Mercutura joined your party in direct violation of his orders from the Necromancers' Guild guildmaster, Thant. Though this meant his immediate expulsion from the guild, he has never regretted the decision."
-msgstr ""
-"Бунтарский нрав среди вампиров не редкость, но Кетрик Меркутура присоединился к вашему отряду в прямое нарушение приказа главы Гильдии Некромантов, Фанта. Это означало немедленное изгнание из гильдии, но он ни разу не пожалел о своем решении."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Though an elder vampire, Infaustus has had little cause to leave her native Shadowspire. When she realized this, she immediately began preparations to leave. Traveling with you is an opportunity for her to know more of Jadame."
-msgstr ""
-"Хотя Инфаустус принадлежит к старшим вампирам, ей почти не доводилось покидать родной Пик Теней. Осознав это, она тут же начала собираться в путь. Странствия с вами — возможность для нее больше узнать о Джадаме."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Though at least slightly too full of his own self importance, Jasp Thelbourne is not entirely without bragging rights. An adventurer before you met him, he travels with you now seeking to enlarge his glory and reputation."
-msgstr ""
-"Пусть Джасп Телбурн и мнит о себе чуточку больше, чем следует, похвастаться ему все же есть чем. Он искал приключений еще до встречи с вами, а теперь странствует с вами, стремясь приумножить свою славу и известность."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
 "Though no one knows for sure, Payge Arachnia, Grand Master Vampire, is rumored to be the first Vampire on the continent of Jadame. She knows all there is to be known about living as a Vampire and can teach you the Grand Master abilities she possesses.  Seek out her lair in Shadowspire."
 msgstr ""
 "Наверняка никто не знает, но говорят, что Пейдж Арахния, Великий мастер-вампир, — первый вампир на континенте Джадам. Она знает о жизни вампира все, что только можно знать, и может обучить вас способностям великого мастера, которыми владеет сама. Ищите ее логово в Пике Теней."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Though not an official member of the Necromancers' Guild, Nathanial Roberts has gained considerable skill in the dark arts. Tolerated by guild members for his willingness to perform certain favors, Roberts picks up his knowledge where he can get it."
-msgstr ""
-"Натаниэль Робертс не состоит в Гильдии Некромантов официально, но изрядно преуспел в темных искусствах. Члены гильдии терпят его за готовность оказывать им кое-какие услуги, а Робертс набирается знаний везде, где только может."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
@@ -10371,12 +10193,6 @@ msgid "Train to level %d for %d gold [disabled]"
 msgstr "Тренироваться до уровня %d за %d з.м. [недоступно]"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Trained to be a merchant caravan guard, Rohani's destiny seemed set until you recruited her into your adventure. Talented in both magic and combat, her skills are now at your avail."
-msgstr ""
-"Рохани готовили к службе в охране торговых караванов, и ее судьба казалась предрешенной, пока вы не позвали ее с собой навстречу приключениям. Она одинаково искусна и в магии, и в бою, и теперь ее умения в вашем распоряжении."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Triian"
 msgstr "Триийан"
 
@@ -10419,12 +10235,6 @@ msgstr ""
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Turn the party away from the doorway when leaving a house."
 msgstr "Разворачивать отряд от двери при выходе из дома."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"Turned into a vampire against her will by none other than Thant, guildmaster of the Necromancers' Guild, Elsbeth fled her native Shadowspire. Seeking a new life, she found it as a freebooting adventurer."
-msgstr ""
-"Не кто иной, как Фант, глава Гильдии Некромантов, против ее воли обратил Элсбет в вампира, и она бежала из родного Пика Теней. Она искала новую жизнь — и обрела ее, став вольной искательницей приключений."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Type"
@@ -10998,18 +10808,6 @@ msgstr ""
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
-"When he rebelled against the Garrote Gorge dragons, Yaardrake was fortunate to convince the mighty Brimstone to join his cause. That you were able to slay so many of Yaardrake's compatriots however, left Brimstone less impressed with Yaardrake and more impressed with you."
-msgstr ""
-"Восстав против драконов Ущелья Удавки, Яаардрейк, по счастью, сумел убедить могучего Бримстоуна присоединиться к нему. Однако то, что вы смогли убить стольких соратников Яаардрейка, заставило Бримстоуна разочароваться в Яаардрейке и проникнуться уважением к вам."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"When he was a lad, the elders of Simon Templar's village were quick to notice that intellectual pursuits were not in his future. Encouraging him to put down his pen and pick up the sword, they made him into the soldier he is today."
-msgstr ""
-"Когда Саймон Темплар был еще мальчишкой, старейшины его деревни быстро смекнули, что ученые занятия — не его будущее. Убедив его отложить перо и взяться за меч, они сделали из него того воина, каким он стал сегодня."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
 "When the mage came into town I didn’t think much of it.  This is Ravenshore.  Everyone who travels the roads of Jadame comes through here at some time or another.  I guess I should have paid more attention to him.  Seems he caused quite a stir in the town square."
 msgstr ""
 "Когда этот маг пришел в город, мне это не показалось чем-то особенным. Это же Воронов Берег. Все, кто странствует по дорогам Джадама, рано или поздно здесь проходят. Пожалуй, стоило мне присмотреться к нему повнимательнее. Говорят, он устроил на городской площади настоящий переполох."
@@ -11288,12 +11086,6 @@ msgid ""
 "With all of the Dragons in the wilderness defeated, we can move on the Dragon Cave and eliminate the Dragons once and for all!  Thanks again for your help in defeating them."
 msgstr ""
 "Теперь, когда все драконы в диких землях повержены, мы можем выступить на Драконью пещеру и покончить с драконами раз и навсегда! Еще раз спасибо за помощь в борьбе с ними."
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid ""
-"With humble beginnings as a caravan guard, Adric Stellare has risen to the heights of Alvarian society. Having had the opportunity to play many roles, he is skilled in magic and combat. As a member of the merchant guild, he is also an master trader."
-msgstr ""
-"Начав скромным охранником караванов, Адрик Стеллар поднялся на вершину альварского общества. Ему довелось примерить множество ролей, и он искусен как в магии, так и в бою. А как член Купеческой гильдии, он еще и мастер торговли."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""

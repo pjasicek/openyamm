@@ -22713,7 +22713,7 @@ msgstr ""
 #: assets_dev/worlds/xeen/events/maps/xeen_dd09.lua:102 assets_dev/worlds/xeen/events/maps/xeen_xd01.lua:215 assets_dev/worlds/xeen/events/maps/xeen_xd01.lua:217
 #: assets_dev/worlds/xeen/events/maps/xeen_xd04.lua:477 assets_dev/worlds/xeen/events/maps/xeen_xd04.lua:479 assets_dev/worlds/xeen/events/maps/xeen_xd04.lua:482
 #: assets_dev/worlds/xeen/events/maps/xeen_xd04.lua:484 assets_dev/worlds/xeen/events/maps/xeen_xd06.lua:116 assets_dev/worlds/xeen/events/maps/xeen_xd06.lua:118
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:317 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:320 assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:262
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:319 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:322 assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:262
 #: assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:264 assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:282 assets_dev/worlds/xeen/events/maps/xeen_xd12.lua:284
 msgid "Cabinet"
 msgstr "Schrank"
@@ -31107,6 +31107,7 @@ msgid "You lift the bar and slip out at the foot of the castle rise."
 msgstr ""
 
 #: assets_dev/worlds/xeen/data_tables/house_data.txt:338 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:282 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:284
+#: assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:326 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:328
 msgid "The Princess's Parlour"
 msgstr ""
 
@@ -31144,7 +31145,8 @@ msgstr ""
 msgid "Book of Languages"
 msgstr ""
 
-#: assets_dev/worlds/xeen/data_tables/house_data.txt:337 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:43 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:45
+#: assets_dev/worlds/xeen/data_tables/house_data.txt:337 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:321 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:323
+#: assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:43 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:45
 msgid "Master Builder's Office"
 msgstr ""
 
@@ -31165,7 +31167,8 @@ msgstr ""
 msgid "You step out onto the castle rise."
 msgstr ""
 
-#: assets_dev/worlds/xeen/data_tables/house_data.txt:336 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:10 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:8
+#: assets_dev/worlds/xeen/data_tables/house_data.txt:336 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:10 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:316
+#: assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:318 assets_dev/worlds/xeen/events/maps/xeen_xd07.lua:8
 msgid "Royal Advisor's Study"
 msgstr ""
 
@@ -31280,11 +31283,11 @@ msgid "The plaque reads: Manacles."
 msgstr ""
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:24 assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:30 assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:33
-#: assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:39 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:225 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:234
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:237 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:246 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:259
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:268 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:271 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:280
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:293 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:302 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:305
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:314
+#: assets_dev/worlds/xeen/events/maps/xeen_xd08.lua:39 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:227 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:236
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:239 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:248 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:261
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:270 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:273 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:282
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:295 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:304 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:307
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:316
 msgid "Call the cage"
 msgstr ""
 
@@ -31718,22 +31721,25 @@ msgid ""
 "The door is frozen shut: a sheet of blue ice covers it from lintel to sill, and its hinges are lost in it. A steam pipe runs cold along the wall to its frame, back toward the reagent store."
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:135 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:141 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:157
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:163 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:179 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:185
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:135 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:141 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:158
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:164 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:181 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:187
 msgid "Lift gate"
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:137 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:159 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:181
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:137 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:160 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:183
 msgid ""
 "The lift gate is bolted. The lever beside it on the wall works the bolt."
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:144 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:154 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:166
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:176 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:188 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:198
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:144 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:155 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:167
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:178 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:190 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:200
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:368 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:379 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:382
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:393
 msgid "Gate lever"
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:146 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:168 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:190
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:146 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:169 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:192
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:370 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:384
 msgid "The lever is down and the gate stands open."
 msgstr ""
 
@@ -31742,7 +31748,7 @@ msgid ""
 "THE TOWER OF HIGH MAGIC. The Enchanted Key from the Cave of Illusion turns, and the door shuts again behind you with a sound like a held breath. Artemus was plain about it: the Skeleton Key that opens Darzog's Tower lies with the Archmage who built this place, in his study at the very top. Six laboratories climb the floors between, and their keepers will not welcome you. The stairs go up the east and west sides in turn."
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:153 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:175 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:197
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:154 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:177 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:199
 msgid ""
 "The bolt shoots back and the brass gate rises. Beyond it the cage will answer you now."
 msgstr ""
@@ -31751,11 +31757,11 @@ msgstr ""
 msgid "The Art of Magic"
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:201 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:207
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:203 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:209
 msgid "Librarian's door"
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:203
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:205
 msgid ""
 "The door is locked. Its keyhole is cut in the shape of an open book: the Librarian's Key, which the Head Sorceress keeps about her in the magic lab."
 msgstr ""
@@ -31765,60 +31771,60 @@ msgid ""
 "THE ART OF MAGIC. 'Every spell is a door, and every door a lock. The novice forces the lock; the master learns the shape of the key. Fire wants feeding, water wants a vessel, air will go where it likes, earth will not go at all. Learn what each wants, and it will come to your hand as a dog comes to its name.' The rest is the Archmage's notes in the margins, in a hand too small to read."
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:215 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:222 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:249
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:256 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:283 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:290
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:217 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:224 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:251
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:258 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:285 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:292
 msgid "Brass cage"
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:217 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:239
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:219 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:241
 msgid ""
 "The brass cage will not move. Its gate on the first floor is still bolted, and the cage answers only to an open gate."
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:221 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:255 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:289
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:223 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:257 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:291
 msgid "The cage creaks on its chains and moves."
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:227
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:229
 msgid ""
 "The cage hangs at the first floor above and will not come down while its gate up there is bolted."
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:233 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:245 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:267
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:279 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:301 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:313
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:235 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:247 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:269
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:281 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:303 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:315
 msgid "Chains rattle in the shaft and the cage moves."
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:251 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:273
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:253 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:275
 msgid ""
 "The brass cage will not move. Its gate on the second floor is still bolted, and the cage answers only to an open gate."
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:261
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:263
 msgid ""
 "The cage hangs at the second floor above and will not come down while its gate up there is bolted."
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:285 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:307
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:287 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:309
 msgid ""
 "The brass cage will not move. Its gate on the top floor is still bolted, and the cage answers only to an open gate."
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:295
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:297
 msgid ""
 "The cage hangs at the top floor above and will not come down while its gate up there is bolted."
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:319
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:321
 msgid "MYSTERIES OF LIGHT, says the brass plate on the cabinet's door."
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:323 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:325 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:333
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:336
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:325 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:327 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:335
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:338
 msgid "Pandorian Box"
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:335
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:337
 msgid "The box is empty."
 msgstr ""
 
@@ -31826,21 +31832,26 @@ msgstr ""
 msgid "Cold Brew"
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:353 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:363
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:355 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:365
 msgid "Steam valve"
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:355
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:357
 msgid "The valve is open as far as it goes; steam hisses in the pipes."
 msgstr ""
 
-#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:362
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:364
 msgid ""
 "You heave the steam valve round. The pipes knock and hiss along the walls, and from the garden beyond the still comes the crack and drip of thawing ice: the frozen door of the west stair stands open."
 msgstr ""
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:37
 msgid "You have drunk the Cold Brew already. It does nothing more for you."
+msgstr ""
+
+#: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:378 assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:392
+msgid ""
+"The bolt shoots back and the brass gate rises. The way out of the lift core is open."
 msgstr ""
 
 #: assets_dev/worlds/xeen/events/maps/xeen_xd11.lua:42

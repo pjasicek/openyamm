@@ -1789,6 +1789,16 @@ msgid ""
 msgstr ""
 "Die Oberfläche des Obelisken fühlt sich lauwarm an. Eine Botschaft erscheint, als Ihr Eure Hand wegnehmt:                                                                                                                                                            hd_scawehSfdewee"
 
+# imported from GR (MMMerge localization)
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:854
+msgid "+10 Magic permanent"
+msgstr "Permanent +10 Magie"
+
+# imported from GR (MMMerge localization)
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:859
+msgid "+3 Magic permanent"
+msgstr "Permanent +3 Magie"
+
 # machine translation (Claude), review
 #: assets_dev/worlds/mm6/events/maps/outb2_1.lua:3
 msgid "Blackshire guard hostility fixup"

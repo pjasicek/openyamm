@@ -1450,195 +1450,191 @@ msgstr ""
 msgid "Enroth · Antagarich · Jadame"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1303
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1215
 msgid ""
 "The lectern wakes. Ancient grafts slide out of the cradles, and the knowledge of fitting them burns into your minds. (Implants learned.)"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1309
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1221
 msgid ""
 "The lectern teaches the newcomers what it taught you. (Implants learned.)"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1311
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1223
 msgid "The lectern has nothing more to teach."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1321
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1233
 msgid ""
 "You carry no grafts I can read. The Archive of the Eaten keeps that knowledge."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1323
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1235
 msgid ""
 "No one teaches grafts. They grow with your skill, up to level 50, and with the blood they see: after enough kills each one evolves. (Implants {level}.)"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1349
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1261
 msgid "The Bile Bloat bursts. Choking bile splashes over you!"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1398
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1310
 msgid "The last ganglion dies. The Gullet Maw's ward gutters out."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1400
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:1312
 msgid ""
 "A ganglion bursts. The Gullet convulses and swallows ({count} of 4 cut)."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:145
-msgid "Implant: {item}."
-msgstr ""
-
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:157
-msgid "Unknown Hesper directive: {key}"
-msgstr ""
-
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:441
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:339
 msgid "Cut from the {monster}: {implant}."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:481
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:379
 msgid ""
 "Every Directive on this world is complete. I have nothing left to ask of you."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:483
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:381
 msgid ""
 "Open Directives.\n"
 "{list}"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:492
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:390
 msgid "{region}: purged (100%)."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:495 assets_dev/worlds/hesper/events/common/hesper_common.lua:500
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:393 assets_dev/worlds/hesper/events/common/hesper_common.lua:398
 msgid ""
 "{region}: infested ({percent}% purged, {count} of {total} pods destroyed)."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:504
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:402
 msgid "{region}: infested (0% purged)."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:508
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:406
 msgid "Hesper: cleansed."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:508
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:406
 msgid "Hesper: infested."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:720
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:618
 msgid "A Bile Bloat bursts"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:725
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:623
 msgid "The Sin-Harvester's graft"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:829
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:727
 msgid ""
 "The ember-warm ichor closes every wound. (The party is healed and rested of weakness.)"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:839
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:737
 msgid ""
 "Rage floods in. +40 Might, Speed and Accuracy, -40 Intellect and Personality until you rest."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:845
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:743
 msgid ""
 "The brood's vigour takes root, and so does its sickness. +5 Endurance (permanent); diseased."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:851
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:749
 msgid ""
 "A thousand dead minds whisper what they knew. +40 skill points; you are five years older."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:860
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:758
 msgid ""
 "It burns all the way down. +20 fire resistance (permanent); half your life burns away."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:865
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:763
 msgid ""
 "Heat sinks into your skin and stays. The party can walk on lava for half an hour."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:871
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:769
 msgid "The Queen's voice fills your skull and will not leave. Insane."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:875
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:773
 msgid "Royal ichor. +10 {stat} (permanent)."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:886
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:784
 msgid ""
 "You see every creature of the hive, and the hive sees you. The brood is coming."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:899
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:811
 msgid "Unknown Hesper font: {key}"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:912
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:824
 msgid "The ichor has gone still. Come back tomorrow."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:915
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:827
 msgid "You have drunk here today already."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:918
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:830
 msgid "The ichor will not take you a second time."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:963
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:875
 msgid "Unknown cask stat: {stat}"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_common.lua:970
+#: assets_dev/worlds/hesper/events/common/hesper_common.lua:882
 msgid "The cask is dry."
 msgstr ""
 
 #: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1001
+msgid "The Brood is ended."
+msgstr ""
+
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1003
 msgid "The reactor is dead; the Descent into the Brood Throne is open."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1004
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1006
 msgid "The Archive spire's vault is open."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1013
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1015
 msgid "The capacitor columns heal the Forgemaster"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1018
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1020
 msgid "The Hierarch falters"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1023
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1025
 msgid "The Hive Queen's phase"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1028
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1030
 msgid "The Cinder Matriarch screams"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1033
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1035
 msgid "The Cinder Matriarch hops"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1038
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:1040
 msgid "The Cinder Matriarch breathed"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:278 assets_dev/worlds/hesper/events/common/hesper_crown.lua:990
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:278 assets_dev/worlds/hesper/events/common/hesper_crown.lua:992
 msgid "Hornholt: {defenders} defenders, {spires} spires left."
 msgstr ""
 
@@ -1684,62 +1680,58 @@ msgid ""
 "The Hive Nectar fills you. +30 to every stat until you rest; you are two years older."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:663
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:665
 msgid "The geyser bursts under you!"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:721
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:723
 msgid "The Demon Gate flares, and the hive pours through it."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:812
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:814
 msgid "An Ancient graft rests in the vault's cradle. (Implant: {item}.)"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:896
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:898
 msgid ""
 "Green arcs leap from the capacitor columns and knit the Forgemaster's wounds. Break the columns!"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:953
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:955
 msgid "The Cinder Matriarch screams, and her nests answer."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:960
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:962
 msgid "The Hierarch staggers. His cables tear out of the throne."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:966
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:968
 msgid ""
 "The Hive Queen shrieks. Her egg sacs swell and a ward closes round her: burst the sacs!"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:968
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:970
 msgid "The Hive Queen tears at her roots in fury."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:982
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:984
 msgid "The Crown's shield is down."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:984
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:986
 msgid "The Crown's shield holds: {count} of 3 wards broken."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:987
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:989
 msgid "Hornholt is ash."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:994
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:996
 msgid "The Demon Gate is shut."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:996
+#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:998
 msgid "The Demon Gate is open and surging."
-msgstr ""
-
-#: assets_dev/worlds/hesper/events/common/hesper_crown.lua:999
-msgid "The Brood is ended."
 msgstr ""
 
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:111
@@ -2085,57 +2077,62 @@ msgid ""
 "Ancient grafts. The hive collected them, as it collects everything. Wear them better than it did."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_data.lua:693
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:690
+msgid ""
+"This beacon answers the gate. Touch it and it sends you home, at no cost. Coming back is your spell."
+msgstr ""
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:694
+msgid ""
+"The gate ring opens onto your own world and asks nothing for it. I keep looking for the catch."
+msgstr ""
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:701
 msgid ""
 "They pour imps here the way your smiths pour nails. Break the vents first. She does not run out."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_data.lua:700
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:708
 msgid "The hounds are fed here. Judging by the bones, they are fed well."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_data.lua:707
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:715
 msgid ""
 "An Ancient ship. My makers' work, half eaten. I would like the rest of it back."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_data.lua:714
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:722
 msgid "A nursery. Do not linger by the eggs; they take it as an invitation."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_data.lua:721
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:729
 msgid ""
 "A temple to four sins. The Kreegan were being modest; they have more. The first Ward Heart is at the altar."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_data.lua:728
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:736
 msgid ""
 "We are inside something alive, and it is hungry. Keep moving. Standing still is what food does."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_data.lua:735
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:743
 msgid ""
 "Something enormous died here. The Kreegan have been adding to it ever since. The second Ward Heart is at the far end."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_data.lua:742
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:750
 msgid ""
 "Their war-forge. Most of what has been shooting at you was made here. The rest is being made now."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_data.lua:749
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:757
 msgid ""
 "Hellwyrm Roost. Something enormous is breathing below. I would suggest quiet, but I have met you."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_data.lua:756
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:764
 msgid ""
 "The storm over the Shelf is made here, on purpose. The third Ward Heart is at the top. So is the lightning."
-msgstr ""
-
-#: assets_dev/worlds/hesper/events/common/hesper_data.lua:763
-msgid ""
-"A Kreegan gate. My makers built theirs to join worlds; this one exists to empty them."
 msgstr ""
 
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:77
@@ -2143,24 +2140,29 @@ msgid ""
 "The Crucible Mother is dead. Four of her embers survived, which is more than she did. Her hoard is open."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_data.lua:770
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:771
+msgid ""
+"A Kreegan gate. My makers built theirs to join worlds; this one exists to empty them."
+msgstr ""
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:778
 msgid ""
 "Their nobles keep court here: three lords, three thrones, no subjects left. They will be glad of visitors."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/common/hesper_data.lua:777
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:785
 msgid ""
 "The ship that brought the brood here. It ate a world, and it is still not full."
-msgstr ""
-
-#: assets_dev/worlds/hesper/events/common/hesper_data.lua:784
-msgid ""
-"This is the bottom of the hive. She knows you are coming. She has never needed to worry before."
 msgstr ""
 
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:79
 msgid ""
 "The Imp Crucible is the chimney in Ashgate, the war camp in the middle of Kreegfall."
+msgstr ""
+
+#: assets_dev/worlds/hesper/events/common/hesper_data.lua:792
+msgid ""
+"This is the bottom of the hive. She knows you are coming. She has never needed to worry before."
 msgstr ""
 
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:94
@@ -2172,20 +2174,24 @@ msgstr ""
 msgid "The Kennels stand inside Ashgate's tusk palisade."
 msgstr ""
 
+#: assets_dev/worlds/hesper/events/common/world_common.lua:322 assets_dev/worlds/hesper/events/common/world_common.lua:348
+msgid "Implant: {item}."
+msgstr ""
+
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:112 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:114 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:58
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:60
 msgid "Enter the Imp Crucible"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:117 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:109
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:117 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:107 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:110
 msgid "The Ancient Gate"
 msgstr ""
 
-#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:56 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:120 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:112
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:56 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:120 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:113
 msgid "The Fallen Pod"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:123 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:115
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:123 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:116
 msgid "Crucible Chimney"
 msgstr ""
 
@@ -2213,20 +2219,20 @@ msgstr ""
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:162 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:169 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:172
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:179 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:182 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:189
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:192 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:199 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:202
-#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:209 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:216 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:223
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:226 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:233 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:236
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:243 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:246 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:253
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:256 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:263 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:266
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:273 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:276 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:283
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:286 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:293
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:209 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:217 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:224
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:227 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:234 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:237
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:244 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:247 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:254
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:257 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:264 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:267
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:274 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:277 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:284
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:287 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:294
 msgid "Imp vent"
 msgstr ""
 
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:158 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:168 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:178
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:188 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:198 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:208
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:222 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:232 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:242
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:252 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:262 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:272
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:282 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:292
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:223 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:233 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:243
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:253 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:263 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:273
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:283 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:293
 msgid "You smash the vent. It goes cold."
 msgstr ""
 
@@ -2235,13 +2241,13 @@ msgstr ""
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:227 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:229 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:232
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:234 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:237 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:239
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:242 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:244 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:247
-#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:249 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:472 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:474
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:477 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:479 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:482
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:484 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:487 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:489
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:492 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:494 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:497
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:499 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:502 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:504
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:507 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:509 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:512
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:514 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:522 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:524
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:249 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:473 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:475
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:478 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:480 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:483
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:485 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:488 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:490
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:493 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:495 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:498
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:500 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:503 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:505
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:508 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:510 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:513
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:515 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:523 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:525
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:507 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:509 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:512
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:514 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:517 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:519
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:522 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:524 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:527
@@ -2252,7 +2258,7 @@ msgid "Hive cache"
 msgstr ""
 
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:25 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:27 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:30
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:913 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:915
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:914 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:916
 msgid "Enter the Kennels"
 msgstr ""
 
@@ -2262,7 +2268,7 @@ msgid "Bone kennel"
 msgstr ""
 
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:33 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:35 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:38
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:908 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:910
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:909 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:911
 msgid "Enter the Hall of Sins"
 msgstr ""
 
@@ -2284,16 +2290,16 @@ msgstr ""
 msgid "Horn palisade"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:41 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:956 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:919
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:41 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:957 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:919
 msgid "The red beam"
 msgstr ""
 
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:44 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:46 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:49
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:918 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:920
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:919 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:921
 msgid "Enter the Derelict"
 msgstr ""
 
-#: assets_dev/worlds/hesper/data_tables/map_stats.txt:9 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:52 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:968
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:9 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:52 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:969
 msgid "The Derelict"
 msgstr ""
 
@@ -2327,10 +2333,10 @@ msgstr ""
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:629 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:632 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:635
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:638 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:641 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:644
 #: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:647 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:650 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:653
-#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:656 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:659 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1103
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1106 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1109 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1112
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1115 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1118 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1121
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1124 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1116 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1119
+#: assets_dev/worlds/hesper/events/maps/hh_cinder.lua:656 assets_dev/worlds/hesper/events/maps/hh_cinder.lua:659 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1104
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1107 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1110 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1113
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1116 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1119 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1122
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1125 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1116 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1119
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1122 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1125 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1128
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1131 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1134 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1137
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1140 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1143 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1146
@@ -3218,34 +3224,34 @@ msgstr ""
 msgid "hook:queen_phase"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:104
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:102
 msgid "+5 {stat} (permanent)."
 msgstr ""
 
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:59 assets_dev/worlds/hesper/data_tables/decoration_data.txt:62 assets_dev/worlds/hesper/data_tables/decoration_data.txt:63
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1070 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1073 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1076
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1079 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1082 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1085
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1202 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1205 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1208
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1211
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1071 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1074 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1077
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1080 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1083 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1086
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1203 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1206 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1209
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1212
 msgid "Leviathan rib"
 msgstr ""
 
-#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:57 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1001 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1004
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1007 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1010 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1013
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1016 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1019 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1022
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1025 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1028 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1031
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1034 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1037 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1040
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1043 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1046 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1049
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1052 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1055 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1058
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1061 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1064 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1067
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:118 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:121 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:124
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:127 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:130 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:133
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:136 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:139 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:142
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:145 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:148 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:151
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:154 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:157 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:160
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:163 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:166 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:169
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:983 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:986 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:989
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:992 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:995 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:998
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:57 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1002 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1005
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1008 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1011 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1014
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1017 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1020 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1023
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1026 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1029 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1032
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1035 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1038 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1041
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1044 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1047 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1050
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1053 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1056 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1059
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1062 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1065 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1068
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:119 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:122 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:125
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:128 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:131 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:134
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:137 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:140 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:143
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:146 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:149 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:152
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:155 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:158 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:161
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:164 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:167 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:170
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:984 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:987 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:990
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:993 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:996 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:999
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:127 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:130 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:133
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:136 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:139 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:142
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:145 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:148 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:151
@@ -3261,39 +3267,39 @@ msgstr ""
 msgid "Horn brazier"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1199
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1200
 msgid "Broken rib"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1214 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1217 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1220
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1223 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1226 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1229
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1232 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1235 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1238
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1241 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1244 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1247
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1250 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1253 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1256
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1259 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1262 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1265
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1268 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1271 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1274
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1277 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1280 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1283
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1215 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1218 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1221
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1224 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1227 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1230
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1233 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1236 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1239
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1242 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1245 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1248
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1251 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1254 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1257
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1260 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1263 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1266
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1269 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1272 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1275
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1278 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1281 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1284
 msgid "Leviathan vertebra"
 msgstr ""
 
-#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:27 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:172 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:180
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:183 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:191 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:194
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:202 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:205 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:213
+#: assets_dev/worlds/hesper/data_tables/decoration_data.txt:27 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:173 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:181
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:184 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:192 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:195
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:203 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:206 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:214
 msgid "Brood tent"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:178 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:189 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:200
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:211
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:179 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:190 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:201
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:212
 msgid "You put the brood tent to the torch. It burns down to its ribs."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:306
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:307
 msgid "Kreegan guard the well. Raze Ashgate first."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:355 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:364 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:373
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:382 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:391 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:400
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:409
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:356 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:365 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:374
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:383 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:392 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:401
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:410
 msgid "Ashgate's stores are sealed while the camp stands."
 msgstr ""
 
@@ -3305,7 +3311,7 @@ msgstr ""
 msgid "Sinew bridge"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:517 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:519
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:518 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:520
 msgid "Hive hoard"
 msgstr ""
 
@@ -3321,77 +3327,77 @@ msgstr ""
 msgid "Enter the Gullet"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1088 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1090 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1093
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1095 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1098 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1100
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1089 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1091 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1094
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1096 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1099 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1101
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:68 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:70 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:73
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:75 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:980
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:75 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:981
 msgid "The Gap fort"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1089 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1094 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1099
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1090 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1095 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:1100
 #: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:69 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:74
 msgid ""
 "The jaw gate of the Brimstone Gap is shut and fused with brimstone. The way on to the Brimstone Shelf is not open yet."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:78 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:83
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:78 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:81
 msgid "Ancient beacon"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:82
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:80
 msgid "Living creep chokes the pylon. Burn it away first."
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:106 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:86
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:104 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:84
 msgid "Ancient relay"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:923 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:925
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:924 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:926
 msgid "Enter the Spawning Pits"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:928 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:930
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:929 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:931
 msgid "Enter the Ossuary of the Eaten"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:933 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:935
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:934 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:936
 msgid "The jaw gate of the Brimstone Gap"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:938
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:939
 msgid "Ashgate"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:941 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:944 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:947
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:950
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:942 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:945 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:948
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:951
 msgid "The horn palisade"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:953
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:954
 msgid "Gate Mesa"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:959
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:960
 msgid "The Hall of Sins"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:962
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:963
 msgid "The crucible"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:965
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:966
 msgid "The kennel hive"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:971
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:972
 msgid "The spawning mound"
 msgstr ""
 
-#: assets_dev/worlds/hesper/data_tables/map_stats.txt:12 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:974
+#: assets_dev/worlds/hesper/data_tables/map_stats.txt:12 assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:975
 msgid "The Gullet"
 msgstr ""
 
-#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:977
+#: assets_dev/worlds/hesper/events/maps/hh_kreegfall.lua:978
 msgid "The Leviathan skull"
 msgstr ""
 

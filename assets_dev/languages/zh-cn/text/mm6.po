@@ -1740,6 +1740,16 @@ msgstr ""
 "\n"
 "赢阳船乡"
 
+# imported from terms.engine.po
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:854
+msgid "+10 Magic permanent"
+msgstr "魔法永久 +10"
+
+# imported from terms.engine.po
+#: assets_dev/worlds/mm6/events/maps/outb2.lua:859
+msgid "+3 Magic permanent"
+msgstr "魔法永久 +3"
+
 #: assets_dev/worlds/mm6/events/maps/outb2_1.lua:3
 msgid "Blackshire guard hostility fixup"
 msgstr "黑郡：修正卫兵敌意"
