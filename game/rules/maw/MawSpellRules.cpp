@@ -74,6 +74,21 @@ bool auraBuffRunsOff(const MawAuraSource &source, float remainingSeconds)
                                   : remainingSeconds < AuraSeconds / 2;
 }
 
+// Whether two aura updates hold the same auras at the same strength (a timed aura's seconds left aside).
+bool sameAuraSources(const std::unordered_map<uint32_t, MawAuraSource> &previous,
+    const std::unordered_map<uint32_t, MawAuraSource> &current)
+{
+    return previous.size() == current.size()
+        && std::all_of(current.begin(), current.end(),
+            [&previous](const auto &entry)
+            {
+                const auto it = previous.find(entry.first);
+                return it != previous.end() && it->second.skill == entry.second.skill
+                    && it->second.mastery == entry.second.mastery && it->second.level == entry.second.level
+                    && it->second.holder == entry.second.holder;
+            });
+}
+
 constexpr uint32_t HourOfPower = 86;
 constexpr uint32_t DayOfProtection = 85;
 constexpr uint32_t Preservation = 50;
@@ -1449,7 +1464,10 @@ void MawSpellRules::updateAuras(Party &party, float deltaSeconds) const
     const std::unordered_map<uint32_t, MawAuraSource> sources = auraSources(party);
 
     // The rules know the held auras before any buff below is applied: applying one rebuilds the members' stats, and
-    // Day of the Gods and the stat auras read the sources there (MawSkillRules::applyStatBonuses).
+    // Day of the Gods and the stat auras read the sources there (MawSkillRules::applyStatBonuses). The sources are not
+    // saved, so a load rebuilds the stats without them while the buffs come back as they were and are not applied
+    // again: a change of the sources rebuilds the stats below (issue #74).
+    const bool sourcesChanged = !sameAuraSources(runtime.activeAuras, sources);
     m_rules.setActiveAuras(sources);
 
     const auto source = [&sources](uint32_t spellId) -> const MawAuraSource *
@@ -1728,6 +1746,11 @@ void MawSpellRules::updateAuras(Party &party, float deltaSeconds) const
     runtime.appliedCharacterBuffs = std::move(appliedCharacterBuffs);
 
     m_rules.setPartyStaffResistance(staffResistance(party));
+
+    if (sourcesChanged)
+    {
+        party.refreshDerivedState();
+    }
 
     // Mana (or HP) stays below each holder's unreserved pool.
     for (size_t memberIndex = 0; memberIndex < party.members().size(); ++memberIndex)

@@ -2187,3 +2187,38 @@ TEST_CASE("MAW an Expert staff guards its holder and resists for the party (Disc
     REQUIRE(weakest.has_value());
     CHECK_EQ(weakest->armorClass, 0);
 }
+
+TEST_CASE("MAW stat auras raise the stats again after a load (issue #74)")
+{
+    PartySeed seed;
+    seed.members = {member("Ariel", "Cleric", 20), member("Brom", "Knight", 20)};
+    seed.members[0].skills["BodyMagic"] = {"BodyMagic", 20, SkillMastery::Master};
+    seed.members[1].might = 50;
+    MawRules rules(RulesetOptions{}, MawMapLevels{});
+    Party party;
+    party.seed(seed);
+    party.setRules(&rules.gameRules());
+    rules.setCurrentMap("oute3.odm");
+    // Ariel holds Body Resistance, which raises everyone's Might.
+    party.rulesetState().auraHolders = {{69, 0}};
+    rules.gameRules().spells.updateAuras(party, 0.0f);
+    const int buffedMight = party.member(1)->magicalBonuses.might;
+    REQUIRE(buffedMight > 0);
+    REQUIRE(party.partyBuff(PartyBuffId::BodyResistance) != nullptr);
+
+    // A load: the saved party (buffs and holders as they were) restored under rules whose auras are not known yet.
+    MawRules loadedRules(RulesetOptions{}, MawMapLevels{});
+    Party loaded;
+    loaded.setRules(&loadedRules.gameRules());
+    loaded.restoreSnapshot(party.snapshot());
+    loadedRules.setCurrentMap("oute3.odm");
+    CHECK_LT(loaded.member(1)->magicalBonuses.might, buffedMight);
+
+    // The first aura update rebuilds the stats though its buffs are already set.
+    loadedRules.gameRules().spells.updateAuras(loaded, 0.5f);
+    CHECK_EQ(loaded.member(1)->magicalBonuses.might, buffedMight);
+
+    // The next update keeps them.
+    loadedRules.gameRules().spells.updateAuras(loaded, 0.5f);
+    CHECK_EQ(loaded.member(1)->magicalBonuses.might, buffedMight);
+}
