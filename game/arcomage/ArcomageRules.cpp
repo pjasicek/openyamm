@@ -28,12 +28,20 @@ void appendShownCard(const ArcomagePlayedCard &card, ArcomageState &state)
     state.shownCards.back() = card;
 }
 
-void clearShownCards(ArcomageState &state)
+// The first move of a turn takes the previous turn's cards off the table.
+void clearTableIfTurnBegins(ArcomageState &state)
 {
+    if (!state.clearTableOnNextAction)
+    {
+        return;
+    }
+
     for (std::optional<ArcomagePlayedCard> &shownCard : state.shownCards)
     {
         shownCard.reset();
     }
+
+    state.clearTableOnNextAction = false;
 }
 
 // A production level (quarry, magic, dungeon) never falls below 1: the original keeps it one lower and adds 1 to the
@@ -209,7 +217,7 @@ bool ArcomageRules::startTurn(const ArcomageLibrary &library, ArcomageState &sta
         return !state.result.finished;
     }
 
-    clearShownCards(state);
+    state.clearTableOnNextAction = true;
     ArcomagePlayerState &player = state.players[state.currentPlayerIndex];
     player.bricks += player.quarry;
     player.gems += player.magic;
@@ -263,6 +271,7 @@ bool ArcomageRules::playCard(const ArcomageLibrary &library, size_t handIndex, A
     applyEffectBundle(bundle, player, enemy);
     applyMm8SpecialCard(*pCard, player, enemy);
     state.lastPlayedCard = ArcomagePlayedCard{cardId, playerIndex, false};
+    clearTableIfTurnBegins(state);
     appendShownCard(*state.lastPlayedCard, state);
 
     for (int drawIndex = 0; drawIndex < bundle.extraDraw; ++drawIndex)
@@ -317,6 +326,7 @@ bool ArcomageRules::discardCard(const ArcomageLibrary &library, size_t handIndex
     const uint32_t cardId = static_cast<uint32_t>(player.hand[handIndex]);
     player.hand[handIndex] = -1;
     state.lastPlayedCard = ArcomagePlayedCard{cardId, playerIndex, true};
+    clearTableIfTurnBegins(state);
     appendShownCard(*state.lastPlayedCard, state);
     state.mustDiscard = handCount(player) > ArcomageState::MinimumHandSize;
     state.result = resolveResult(state);

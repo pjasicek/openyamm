@@ -6,6 +6,7 @@
 #include <SDL3/SDL.h>
 
 #include <algorithm>
+#include <cmath>
 #include <optional>
 #include <string>
 #include <vector>
@@ -26,7 +27,10 @@ constexpr float PlayCardMoveToCenterSeconds = 7.0f * AnimationTickSeconds;
 constexpr float PlayCardHoldSeconds = 12.0f * AnimationTickSeconds;
 constexpr float PlayCardMoveToTableSeconds = 7.0f * AnimationTickSeconds;
 constexpr float DiscardCardAnimationSeconds = 14.0f * AnimationTickSeconds;
-constexpr float AiTurnDelaySeconds = 0.75f;
+constexpr float DealCardSeconds = 10.0f * AnimationTickSeconds;
+constexpr float TableClearSeconds = 5.0f * AnimationTickSeconds;
+// A short beat before the opponent moves; its dealt cards already fly in before it.
+constexpr float AiTurnDelaySeconds = 0.25f;
 constexpr float ResultAutoCloseSeconds = 1.0f;
 #if defined(__ANDROID__) || defined(OPENYAMM_IOS)
 constexpr float AndroidDiscardSwipeDistance = 40.0f;
@@ -37,6 +41,26 @@ constexpr char ComicFontName[] = "comic";
 constexpr char ArrusFontName[] = "arrus";
 const MenuScreenBase::SourceRect CardBackSourceRect = {192.0f, 0.0f, CardWidth, CardHeight};
 const MenuScreenBase::SourceRect DiscardedOverlaySourceRect = {843.0f, 200.0f, 73.0f, 16.0f};
+// The original's digit glyphs: large yellow production levels and resource amounts on their coloured strips.
+const MenuScreenBase::SourceRect ProductionZeroDigitSourceRect = {192.0f, 190.0f, 22.0f, 17.0f};
+const MenuScreenBase::SourceRect BricksZeroDigitSourceRect = {254.0f, 128.0f, 13.0f, 10.0f};
+const MenuScreenBase::SourceRect GemsZeroDigitSourceRect = {254.0f, 138.0f, 13.0f, 10.0f};
+const MenuScreenBase::SourceRect RecruitsZeroDigitSourceRect = {254.0f, 148.0f, 13.0f, 10.0f};
+constexpr float ProductionDigitAdvance = 22.0f;
+constexpr float ResourceDigitAdvance = 13.0f;
+constexpr float NamePlateTextWidth = 74.0f;
+// Sparks over a changed counter, green for a gain and red for a loss, as in the original.
+constexpr int SparksPerUnit = 10;
+constexpr int MaxSparksPerBurst = 150;
+constexpr int SparksStartedPerTick = 50;
+constexpr int SparkMinTicks = 5;
+constexpr int SparkMaxTicks = 15;
+constexpr int SparkMaxSpeed = 8;
+constexpr float SparkGravity = 0.5f;
+constexpr float SparkAreaHalfSize = 20.0f;
+constexpr int MaxSparkTicksPerFrame = 8;
+constexpr uint32_t SparkGainColorAbgr = 0xff00ff00u;
+constexpr uint32_t SparkLossColorAbgr = 0xff0000ffu;
 
 MenuScreenBase::Rect deckCardLogicalRect()
 {
@@ -94,21 +118,6 @@ MenuScreenBase::Rect lerpRect(const MenuScreenBase::Rect &from, const MenuScreen
     };
 }
 
-int cardsDrawnBetweenStates(const ArcomageState &previousState, const ArcomageState &currentState)
-{
-    if (previousState.drawDeck.empty() || currentState.drawDeck.empty())
-    {
-        return 0;
-    }
-
-    if (currentState.deckIndex >= previousState.deckIndex)
-    {
-        return static_cast<int>(currentState.deckIndex - previousState.deckIndex);
-    }
-
-    return static_cast<int>(previousState.drawDeck.size() - previousState.deckIndex + currentState.deckIndex);
-}
-
 bool didDeckWrap(const ArcomageState &previousState, const ArcomageState &currentState)
 {
     if (previousState.drawDeck.empty() || currentState.drawDeck.empty())
@@ -132,6 +141,7 @@ ArcomageScreen::ArcomageScreen(
     : MenuScreenBase(assetFileSystem)
     , m_pGameAudioSystem(pGameAudioSystem)
     , m_pLibrary(&library)
+    , m_sparkRandom(randomSeed)
     , m_winGoldReward(winGoldReward)
 {
     if (!m_rules.initializeMatch(library, houseId, playerName, opponentName, randomSeed, m_state))
@@ -176,8 +186,12 @@ void ArcomageScreen::drawScreen(float deltaSeconds)
     drawBuildings(layout);
     drawPanels(layout);
     drawShownCards(layout);
+    drawClearedTableCards(layout);
     const std::vector<HandCardPlacement> handPlacements = drawCurrentHand(layout);
     drawAnimatedCard(layout);
+    drawDealtCard(layout);
+    drawSparks(layout);
+    updateSparks(deltaSeconds);
 
     const bool resignInputHandled = !m_state.result.finished && updateResignInput();
 
@@ -189,6 +203,11 @@ void ArcomageScreen::drawScreen(float deltaSeconds)
     if (hasCardAnimation())
     {
         updateCardAnimation(deltaSeconds);
+    }
+    else if (m_drawAnimation.has_value())
+    {
+        m_hoveredHandIndex.reset();
+        updateDrawAnimation(deltaSeconds);
     }
     else if (m_state.result.finished && m_resultDelaySeconds > 0.0f)
     {
@@ -214,7 +233,7 @@ void ArcomageScreen::drawScreen(float deltaSeconds)
         updateAiTurn(deltaSeconds);
     }
 
-    const std::string hoverText = hasCardAnimation() ? std::string {} : hoveredCardText();
+    const std::string hoverText = isAnimating() ? std::string {} : hoveredCardText();
 
     if (!hoverText.empty())
     {
@@ -311,7 +330,7 @@ void ArcomageScreen::drawBuildings(const LogicalLayout &layout)
     for (size_t playerIndex = 0; playerIndex < m_state.players.size(); ++playerIndex)
     {
         const bool left = playerIndex == 0;
-        const ArcomagePlayerState &player = m_state.players[playerIndex];
+        const ArcomagePlayerState &player = displayedPlayer(playerIndex);
         const int towerHeight = std::clamp(player.tower, 0, maxTowerHeight);
         const int wallHeight = std::clamp(player.wall, 0, 100);
         const float towerPixels = 200.0f * static_cast<float>(towerHeight) / static_cast<float>(maxTowerHeight);
@@ -402,28 +421,41 @@ void ArcomageScreen::drawPanels(const LogicalLayout &layout)
             opponentName += "***";
         }
 
-        drawScreenText(layout, ComicFontName, playerName, 47.0f, 18.0f, true, OeTextColorAbgr);
-        drawScreenText(layout, ComicFontName, opponentName, 595.0f, 18.0f, true, OeTextColorAbgr);
-        drawScreenText(layout, ComicFontName, std::to_string(m_state.players[0].tower), 123.0f, 305.0f, true, OeTextColorAbgr);
-        drawScreenText(layout, ComicFontName, std::to_string(m_state.players[1].tower), 515.0f, 305.0f, true, OeTextColorAbgr);
-        drawScreenText(layout, ComicFontName, std::to_string(m_state.players[0].wall), 188.0f, 305.0f, true, OeTextColorAbgr);
-        drawScreenText(layout, ComicFontName, std::to_string(m_state.players[1].wall), 451.0f, 305.0f, true, OeTextColorAbgr);
+        // A long name with the turn marker is shrunk to stay on its nameplate.
+        const auto drawName = [this, &layout](const std::string &name, float centerX)
+        {
+            const float width = measureTextWidth(ComicFontName, name, 1.0f);
+            const float scale = width > NamePlateTextWidth ? NamePlateTextWidth / width : 1.0f;
+            const float y = 18.0f + (1.0f - scale) * static_cast<float>(fontHeight(ComicFontName)) * 0.5f;
+            drawScreenText(layout, ComicFontName, name, centerX, y, true, OeTextColorAbgr, scale);
+        };
 
-        const ArcomagePlayerState &player = m_state.players[0];
-        const ArcomagePlayerState &enemy = m_state.players[1];
+        drawName(playerName, 47.0f);
+        drawName(opponentName, 595.0f);
 
-        drawScreenText(layout, ComicFontName, std::to_string(player.quarry), 14.0f, 89.0f, false, OeTextColorAbgr);
-        drawScreenText(layout, ComicFontName, std::to_string(enemy.quarry), 561.0f, 89.0f, false, OeTextColorAbgr);
-        drawScreenText(layout, ComicFontName, std::to_string(player.magic), 14.0f, 161.0f, false, OeTextColorAbgr);
-        drawScreenText(layout, ComicFontName, std::to_string(enemy.magic), 561.0f, 161.0f, false, OeTextColorAbgr);
-        drawScreenText(layout, ComicFontName, std::to_string(player.dungeon), 14.0f, 233.0f, false, OeTextColorAbgr);
-        drawScreenText(layout, ComicFontName, std::to_string(enemy.dungeon), 561.0f, 233.0f, false, OeTextColorAbgr);
-        drawScreenText(layout, ComicFontName, std::to_string(player.bricks), 10.0f, 109.0f, false, OeTextColorAbgr);
-        drawScreenText(layout, ComicFontName, std::to_string(enemy.bricks), 557.0f, 109.0f, false, OeTextColorAbgr);
-        drawScreenText(layout, ComicFontName, std::to_string(player.gems), 10.0f, 181.0f, false, OeTextColorAbgr);
-        drawScreenText(layout, ComicFontName, std::to_string(enemy.gems), 557.0f, 181.0f, false, OeTextColorAbgr);
-        drawScreenText(layout, ComicFontName, std::to_string(player.recruits), 10.0f, 253.0f, false, OeTextColorAbgr);
-        drawScreenText(layout, ComicFontName, std::to_string(enemy.recruits), 557.0f, 253.0f, false, OeTextColorAbgr);
+        const ArcomagePlayerState &player = displayedPlayer(0);
+        const ArcomagePlayerState &enemy = displayedPlayer(1);
+
+        // Our comic font's digits start about 4 px below the text origin: 299 centres them in the box's dark
+        // inner area (rows 299..316); the original's 305 is its own font's origin.
+        constexpr float CounterY = 299.0f;
+        drawScreenText(layout, ComicFontName, std::to_string(player.tower), 123.0f, CounterY, true, OeTextColorAbgr);
+        drawScreenText(layout, ComicFontName, std::to_string(enemy.tower), 515.0f, CounterY, true, OeTextColorAbgr);
+        drawScreenText(layout, ComicFontName, std::to_string(player.wall), 188.0f, CounterY, true, OeTextColorAbgr);
+        drawScreenText(layout, ComicFontName, std::to_string(enemy.wall), 451.0f, CounterY, true, OeTextColorAbgr);
+
+        drawDigits(layout, player.quarry, 14.0f, 92.0f, ProductionZeroDigitSourceRect, ProductionDigitAdvance);
+        drawDigits(layout, enemy.quarry, 561.0f, 92.0f, ProductionZeroDigitSourceRect, ProductionDigitAdvance);
+        drawDigits(layout, player.magic, 14.0f, 164.0f, ProductionZeroDigitSourceRect, ProductionDigitAdvance);
+        drawDigits(layout, enemy.magic, 561.0f, 164.0f, ProductionZeroDigitSourceRect, ProductionDigitAdvance);
+        drawDigits(layout, player.dungeon, 14.0f, 236.0f, ProductionZeroDigitSourceRect, ProductionDigitAdvance);
+        drawDigits(layout, enemy.dungeon, 561.0f, 236.0f, ProductionZeroDigitSourceRect, ProductionDigitAdvance);
+        drawDigits(layout, player.bricks, 10.0f, 114.0f, BricksZeroDigitSourceRect, ResourceDigitAdvance);
+        drawDigits(layout, enemy.bricks, 557.0f, 114.0f, BricksZeroDigitSourceRect, ResourceDigitAdvance);
+        drawDigits(layout, player.gems, 10.0f, 186.0f, GemsZeroDigitSourceRect, ResourceDigitAdvance);
+        drawDigits(layout, enemy.gems, 557.0f, 186.0f, GemsZeroDigitSourceRect, ResourceDigitAdvance);
+        drawDigits(layout, player.recruits, 10.0f, 258.0f, RecruitsZeroDigitSourceRect, ResourceDigitAdvance);
+        drawDigits(layout, enemy.recruits, 557.0f, 258.0f, RecruitsZeroDigitSourceRect, ResourceDigitAdvance);
     }
 }
 
@@ -467,6 +499,115 @@ void ArcomageScreen::drawShownCards(const LogicalLayout &layout)
             );
         }
     }
+}
+
+void ArcomageScreen::drawClearedTableCards(const LogicalLayout &layout)
+{
+    if (!hasCardAnimation() || m_pLibrary == nullptr || m_cardAnimation->elapsedSeconds >= TableClearSeconds)
+    {
+        return;
+    }
+
+    const Rect deckRect = {deckCardLogicalRect().x, deckCardLogicalRect().y, TableCardWidth, TableCardHeight};
+    const float progress = m_cardAnimation->elapsedSeconds / TableClearSeconds;
+
+    for (size_t index = 0; index < m_cardAnimation->clearedTableCards.size(); ++index)
+    {
+        const std::optional<ArcomagePlayedCard> &clearedCard = m_cardAnimation->clearedTableCards[index];
+        const ArcomageCardDefinition *pCard =
+            clearedCard.has_value() ? m_pLibrary->cardById(clearedCard->cardId) : nullptr;
+
+        if (pCard == nullptr)
+        {
+            continue;
+        }
+
+        drawTextureRegionColor(
+            "Sprites",
+            cardSourceRect(*pCard),
+            scaleLogicalRect(layout, lerpRect(shownCardLogicalRect(index), deckRect, progress)),
+            GrayTintColorAbgr
+        );
+    }
+}
+
+void ArcomageScreen::drawDealtCard(const LogicalLayout &layout)
+{
+    if (!m_drawAnimation.has_value() || m_drawAnimation->playerIndex >= m_state.players.size())
+    {
+        return;
+    }
+
+    const size_t flyingIndex = static_cast<size_t>(m_drawAnimation->elapsedSeconds / DealCardSeconds);
+
+    if (flyingIndex >= m_drawAnimation->handIndices.size())
+    {
+        return;
+    }
+
+    const float progress =
+        (m_drawAnimation->elapsedSeconds - static_cast<float>(flyingIndex) * DealCardSeconds) / DealCardSeconds;
+    const Rect targetRect = handCardLogicalRect(
+        m_state.players[m_drawAnimation->playerIndex],
+        m_drawAnimation->handIndices[flyingIndex],
+        std::nullopt
+    );
+    drawTextureRegion(
+        "Sprites",
+        CardBackSourceRect,
+        scaleLogicalRect(layout, lerpRect(deckCardLogicalRect(), targetRect, progress))
+    );
+}
+
+void ArcomageScreen::drawSparks(const LogicalLayout &layout)
+{
+    for (const Spark &spark : m_sparks)
+    {
+        if (spark.x < 0.0f || spark.y < 0.0f || spark.x >= LogicalWidth || spark.y >= LogicalHeight)
+        {
+            continue;
+        }
+
+        const float size = spark.large ? 2.0f : 1.0f;
+        drawSolidRect(
+            scaleLogicalRect(layout, Rect{std::floor(spark.x), std::floor(spark.y), size, size}),
+            spark.gain ? SparkGainColorAbgr : SparkLossColorAbgr
+        );
+    }
+}
+
+void ArcomageScreen::drawDigits(
+    const LogicalLayout &layout,
+    int value,
+    float logicalX,
+    float logicalY,
+    const SourceRect &zeroDigit,
+    float advance)
+{
+    float x = logicalX;
+
+    for (const char digit : std::to_string(std::max(0, value)))
+    {
+        const SourceRect sourceRect = {
+            zeroDigit.x + advance * static_cast<float>(digit - '0'),
+            zeroDigit.y,
+            zeroDigit.width,
+            zeroDigit.height
+        };
+        const Rect digitRect = {x, logicalY, zeroDigit.width, zeroDigit.height};
+        drawTextureRegion("Sprites", sourceRect, scaleLogicalRect(layout, digitRect));
+        x += advance;
+    }
+}
+
+const ArcomagePlayerState &ArcomageScreen::displayedPlayer(size_t playerIndex) const
+{
+    if (hasCardAnimation() && m_cardAnimation->preImpactState.has_value())
+    {
+        return m_cardAnimation->preImpactState->players[playerIndex];
+    }
+
+    return m_state.players[playerIndex];
 }
 
 void ArcomageScreen::drawAnimatedCard(const LogicalLayout &layout)
@@ -598,7 +739,7 @@ std::vector<ArcomageScreen::HandCardPlacement> ArcomageScreen::drawCurrentHand(c
 
     for (size_t handIndex = 0; handIndex < player.hand.size(); ++handIndex)
     {
-        if (player.hand[handIndex] < 0)
+        if (player.hand[handIndex] < 0 || isDealtCardPending(displayedPlayerIndex, handIndex))
         {
             continue;
         }
@@ -906,14 +1047,211 @@ void ArcomageScreen::updateCardAnimation(float deltaSeconds)
         ? PlayCardMoveToCenterSeconds + PlayCardHoldSeconds + PlayCardMoveToTableSeconds
         : DiscardCardAnimationSeconds;
 
+    if (m_cardAnimation->elapsedSeconds >= PlayCardMoveToCenterSeconds)
+    {
+        applyCardImpact();
+    }
+
     if (m_cardAnimation->elapsedSeconds < animationDuration)
     {
         return;
     }
 
+    applyCardImpact();
     m_cardAnimation.reset();
     m_hoveredHandIndex.reset();
     m_aiDecisionDelaySeconds = (m_state.currentPlayerIndex == 1 && !m_state.result.finished) ? AiTurnDelaySeconds : 0.0f;
+}
+
+// The played card reached the centre: its effects show now, with their sounds and sparks.
+void ArcomageScreen::applyCardImpact()
+{
+    if (!hasCardAnimation() || !m_cardAnimation->preImpactState.has_value())
+    {
+        return;
+    }
+
+    const ArcomageState preImpactState = std::move(*m_cardAnimation->preImpactState);
+    m_cardAnimation->preImpactState.reset();
+    playDeltaSounds(preImpactState, m_state);
+    playResultSound(preImpactState.result, m_state.result);
+    startSparkBursts(preImpactState, m_state);
+}
+
+void ArcomageScreen::startDrawAnimation(const ArcomageState &previousState)
+{
+    const size_t playerIndex = m_state.currentPlayerIndex;
+
+    if (playerIndex >= m_state.players.size())
+    {
+        return;
+    }
+
+    DrawAnimation animation = {};
+    animation.playerIndex = playerIndex;
+
+    for (size_t handIndex = 0; handIndex < m_state.players[playerIndex].hand.size(); ++handIndex)
+    {
+        if (m_state.players[playerIndex].hand[handIndex] >= 0 && previousState.players[playerIndex].hand[handIndex] < 0)
+        {
+            animation.handIndices.push_back(handIndex);
+        }
+    }
+
+    if (animation.handIndices.empty())
+    {
+        return;
+    }
+
+    m_drawAnimation = std::move(animation);
+    playArcomageSound(SoundId::ArcomageDeal);
+}
+
+void ArcomageScreen::updateDrawAnimation(float deltaSeconds)
+{
+    if (!m_drawAnimation.has_value())
+    {
+        return;
+    }
+
+    const size_t previousFlyingIndex = static_cast<size_t>(m_drawAnimation->elapsedSeconds / DealCardSeconds);
+    m_drawAnimation->elapsedSeconds += deltaSeconds;
+    const size_t flyingIndex = static_cast<size_t>(m_drawAnimation->elapsedSeconds / DealCardSeconds);
+    const size_t cardCount = m_drawAnimation->handIndices.size();
+
+    for (size_t index = previousFlyingIndex + 1; index <= flyingIndex && index < cardCount; ++index)
+    {
+        playArcomageSound(SoundId::ArcomageDeal);
+    }
+
+    if (flyingIndex < cardCount)
+    {
+        return;
+    }
+
+    m_drawAnimation.reset();
+    m_aiDecisionDelaySeconds =
+        (m_state.currentPlayerIndex == 1 && !m_state.result.finished) ? AiTurnDelaySeconds : 0.0f;
+}
+
+bool ArcomageScreen::isDealtCardPending(size_t playerIndex, size_t handIndex) const
+{
+    if (!m_drawAnimation.has_value() || m_drawAnimation->playerIndex != playerIndex)
+    {
+        return false;
+    }
+
+    const std::vector<size_t> &handIndices = m_drawAnimation->handIndices;
+    const std::vector<size_t>::const_iterator found = std::find(handIndices.begin(), handIndices.end(), handIndex);
+    const size_t arrivedCount = static_cast<size_t>(m_drawAnimation->elapsedSeconds / DealCardSeconds);
+    return found != handIndices.end() && static_cast<size_t>(found - handIndices.begin()) >= arrivedCount;
+}
+
+void ArcomageScreen::startSparkBursts(const ArcomageState &previousState, const ArcomageState &currentState)
+{
+    struct CounterSpot
+    {
+        int ArcomagePlayerState::*pValue;
+        float leftX;
+        float rightX;
+        float y;
+    };
+
+    // The original's spark spots over each counter, for the left and the right player.
+    static const CounterSpot spots[] = {
+        {&ArcomagePlayerState::quarry, 26.0f, 573.0f, 92.0f},
+        {&ArcomagePlayerState::magic, 26.0f, 573.0f, 164.0f},
+        {&ArcomagePlayerState::dungeon, 26.0f, 573.0f, 236.0f},
+        {&ArcomagePlayerState::bricks, 16.0f, 563.0f, 114.0f},
+        {&ArcomagePlayerState::gems, 16.0f, 563.0f, 186.0f},
+        {&ArcomagePlayerState::recruits, 16.0f, 563.0f, 258.0f},
+        {&ArcomagePlayerState::wall, 180.0f, 442.0f, 296.0f},
+        {&ArcomagePlayerState::tower, 122.0f, 514.0f, 296.0f},
+    };
+
+    for (size_t playerIndex = 0; playerIndex < currentState.players.size(); ++playerIndex)
+    {
+        for (const CounterSpot &spot : spots)
+        {
+            const int delta =
+                currentState.players[playerIndex].*spot.pValue - previousState.players[playerIndex].*spot.pValue;
+
+            if (delta == 0)
+            {
+                continue;
+            }
+
+            m_sparkBursts.push_back({
+                playerIndex == 0 ? spot.leftX : spot.rightX,
+                spot.y,
+                std::min(MaxSparksPerBurst, SparksPerUnit * std::abs(delta)),
+                delta > 0
+            });
+        }
+    }
+}
+
+void ArcomageScreen::updateSparks(float deltaSeconds)
+{
+    if (m_sparks.empty() && m_sparkBursts.empty())
+    {
+        m_sparkTickSeconds = 0.0f;
+        return;
+    }
+
+    m_sparkTickSeconds = std::min(
+        m_sparkTickSeconds + deltaSeconds,
+        static_cast<float>(MaxSparkTicksPerFrame) * AnimationTickSeconds);
+    std::uniform_int_distribution<int> lifeDistribution(SparkMinTicks, SparkMaxTicks);
+    std::uniform_int_distribution<int> speedDistribution(-SparkMaxSpeed, SparkMaxSpeed);
+    std::uniform_real_distribution<float> offsetDistribution(-SparkAreaHalfSize, SparkAreaHalfSize);
+
+    while (m_sparkTickSeconds >= AnimationTickSeconds)
+    {
+        m_sparkTickSeconds -= AnimationTickSeconds;
+
+        for (Spark &spark : m_sparks)
+        {
+            --spark.remainingTicks;
+            spark.x += spark.speedX;
+            spark.speedY += SparkGravity;
+            spark.y += spark.speedY;
+        }
+
+        m_sparks.erase(
+            std::remove_if(m_sparks.begin(), m_sparks.end(), [](const Spark &spark)
+            {
+                return spark.remainingTicks <= 0;
+            }),
+            m_sparks.end());
+
+        for (SparkBurst &burst : m_sparkBursts)
+        {
+            const int startedCount = std::min(SparksStartedPerTick, burst.remainingSparks);
+
+            for (int index = 0; index < startedCount; ++index)
+            {
+                Spark spark = {};
+                spark.x = burst.x + offsetDistribution(m_sparkRandom);
+                spark.y = burst.y + offsetDistribution(m_sparkRandom);
+                spark.speedX = static_cast<float>(speedDistribution(m_sparkRandom));
+                spark.speedY = static_cast<float>(speedDistribution(m_sparkRandom));
+                spark.remainingTicks = lifeDistribution(m_sparkRandom);
+                spark.gain = burst.gain;
+                spark.large = (burst.remainingSparks - index) % 2 == 0;
+                m_sparks.push_back(spark);
+            }
+
+            burst.remainingSparks -= startedCount;
+        }
+
+        m_sparkBursts.erase(
+            std::remove_if(m_sparkBursts.begin(), m_sparkBursts.end(), [](const SparkBurst &burst)
+            {
+                return burst.remainingSparks <= 0;
+            }),
+            m_sparkBursts.end());
+    }
 }
 
 void ArcomageScreen::updateFinishInput()
@@ -967,9 +1305,14 @@ bool ArcomageScreen::hasCardAnimation() const
     return m_cardAnimation.has_value();
 }
 
+bool ArcomageScreen::isAnimating() const
+{
+    return hasCardAnimation() || m_drawAnimation.has_value();
+}
+
 bool ArcomageScreen::startCardAnimation(CardAnimationKind kind, size_t handIndex, const Rect &originRect)
 {
-    if (hasCardAnimation()
+    if (isAnimating()
         || m_pLibrary == nullptr
         || m_state.currentPlayerIndex >= m_state.players.size()
         || handIndex >= m_state.players[m_state.currentPlayerIndex].hand.size())
@@ -1014,7 +1357,7 @@ bool ArcomageScreen::startCardAnimation(CardAnimationKind kind, size_t handIndex
         return false;
     }
 
-    playActionSounds(kind, *pCard, previousState, m_state);
+    playActionSounds(kind, previousState, m_state);
 
     size_t shownCardIndex = m_state.shownCards.size();
 
@@ -1068,23 +1411,39 @@ bool ArcomageScreen::startCardAnimation(CardAnimationKind kind, size_t handIndex
         }
     }
 
-    m_cardAnimation = CardAnimation {
-        kind,
-        playerIndex,
-        handIndex,
-        shownCardIndex,
-        static_cast<uint32_t>(cardId),
-        concealedHandIndex,
-        originRect,
-        0.0f
-    };
+    CardAnimation animation = {};
+    animation.kind = kind;
+    animation.playerIndex = playerIndex;
+    animation.handIndex = handIndex;
+    animation.shownCardIndex = shownCardIndex;
+    animation.cardId = static_cast<uint32_t>(cardId);
+    animation.concealedHandIndex = concealedHandIndex;
+    animation.originRect = originRect;
+
+    if (previousState.clearTableOnNextAction && !m_state.clearTableOnNextAction)
+    {
+        animation.clearedTableCards = previousState.shownCards;
+    }
+
+    if (kind == CardAnimationKind::PlayCard)
+    {
+        // The cost leaves at once; the card's effects wait until it reaches the centre.
+        ArcomageState preImpactState = previousState;
+        ArcomagePlayerState &actingPlayer = preImpactState.players[playerIndex];
+        actingPlayer.bricks = std::max(0, actingPlayer.bricks - pCard->needBricks);
+        actingPlayer.gems = std::max(0, actingPlayer.gems - pCard->needGems);
+        actingPlayer.recruits = std::max(0, actingPlayer.recruits - pCard->needRecruits);
+        animation.preImpactState = std::move(preImpactState);
+    }
+
+    m_cardAnimation = std::move(animation);
     m_aiDecisionDelaySeconds = 0.0f;
     return true;
 }
 
 bool ArcomageScreen::startTurnIfNeeded()
 {
-    if (m_pLibrary == nullptr || hasCardAnimation() || m_state.result.finished)
+    if (m_pLibrary == nullptr || isAnimating() || m_state.result.finished || !m_state.needsTurnStart)
     {
         return false;
     }
@@ -1097,6 +1456,7 @@ bool ArcomageScreen::startTurnIfNeeded()
     }
 
     playTurnStartSounds(previousState, m_state);
+    startDrawAnimation(previousState);
     playResultSound(previousState.result, m_state.result);
     return true;
 }
@@ -1144,13 +1504,10 @@ void ArcomageScreen::playTurnStartSounds(const ArcomageState &previousState, con
     {
         playArcomageSound(SoundId::ArcomageShuffle);
     }
-
-    playRepeatedArcomageSound(SoundId::ArcomageDeal, cardsDrawnBetweenStates(previousState, currentState));
 }
 
 void ArcomageScreen::playActionSounds(
     CardAnimationKind kind,
-    const ArcomageCardDefinition &card,
     const ArcomageState &previousState,
     const ArcomageState &currentState)
 {
@@ -1174,18 +1531,12 @@ void ArcomageScreen::playActionSounds(
         playRepeatedArcomageSound(SoundId::ArcomageDeal, extraDrawCount);
     }
 
-    ArcomageState adjustedPreviousState = previousState;
-
-    if (kind == CardAnimationKind::PlayCard && previousState.currentPlayerIndex < adjustedPreviousState.players.size())
+    // A played card's counter sounds and the result sound wait for it to reach the centre (applyCardImpact).
+    if (kind != CardAnimationKind::PlayCard)
     {
-        ArcomagePlayerState &actingPlayer = adjustedPreviousState.players[previousState.currentPlayerIndex];
-        actingPlayer.bricks = std::max(0, actingPlayer.bricks - card.needBricks);
-        actingPlayer.gems = std::max(0, actingPlayer.gems - card.needGems);
-        actingPlayer.recruits = std::max(0, actingPlayer.recruits - card.needRecruits);
+        playDeltaSounds(previousState, currentState);
+        playResultSound(previousState.result, currentState.result);
     }
-
-    playDeltaSounds(adjustedPreviousState, currentState);
-    playResultSound(previousState.result, currentState.result);
 }
 
 void ArcomageScreen::playDeltaSounds(const ArcomageState &previousState, const ArcomageState &currentState) const

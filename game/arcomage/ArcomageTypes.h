@@ -211,6 +211,8 @@ struct ArcomageState
     bool needsTurnStart = true;
     bool mustDiscard = false;
     bool continueTurnAfterDiscard = false;
+    // As in the original, the cards of the last turn stay on the table until the next player's first move.
+    bool clearTableOnNextAction = false;
     std::optional<ArcomagePlayedCard> lastPlayedCard;
     std::array<std::optional<ArcomagePlayedCard>, 10> shownCards = {};
     std::vector<std::string> messages;

@@ -436,7 +436,7 @@ TEST_CASE("arcomage play again refills hand like oe")
     }
 }
 
-TEST_CASE("arcomage turn change clears previous shown cards")
+TEST_CASE("arcomage table keeps the last turn's cards until the next player's first move")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
     OpenYAMM::Tests::ArcomageTestHarness harness = {};
@@ -456,10 +456,12 @@ TEST_CASE("arcomage turn change clears previous shown cards")
     CHECK_EQ(OpenYAMM::Tests::arcomageShownCardCount(harness.state), 1);
 
     REQUIRE(harness.rules.startTurn(gameData.arcomageLibrary, harness.state));
-    CHECK_EQ(OpenYAMM::Tests::arcomageShownCardCount(harness.state), 0);
+    CHECK_EQ(OpenYAMM::Tests::arcomageShownCardCount(harness.state), 1);
 
     REQUIRE(harness.playCardById(1, *amethystId));
     CHECK_EQ(OpenYAMM::Tests::arcomageShownCardCount(harness.state), 1);
+    REQUIRE(harness.state.shownCards[0].has_value());
+    CHECK_EQ(harness.state.shownCards[0]->playerIndex, 1u);
 }
 
 TEST_CASE("arcomage Barracks builds the wall and production levels stay at 1 (OY-128, OY-168)")

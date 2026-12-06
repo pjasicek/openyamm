@@ -5,6 +5,11 @@
 #include "game/audio/SoundIds.h"
 #include "game/ui/MenuScreenBase.h"
 
+#include <array>
+#include <optional>
+#include <random>
+#include <vector>
+
 namespace OpenYAMM::Game
 {
 class GameAudioSystem;
@@ -58,6 +63,37 @@ private:
         std::optional<size_t> concealedHandIndex;
         Rect originRect = {};
         float elapsedSeconds = 0.0f;
+        // The previous turn's cards this move took off the table; they slide back to the deck.
+        std::array<std::optional<ArcomagePlayedCard>, 10> clearedTableCards = {};
+        // A played card's effects show when it reaches the centre: until then the counters show this state.
+        std::optional<ArcomageState> preImpactState;
+    };
+
+    // Cards dealt at the start of a turn fly from the deck one after another.
+    struct DrawAnimation
+    {
+        size_t playerIndex = 0;
+        std::vector<size_t> handIndices;
+        float elapsedSeconds = 0.0f;
+    };
+
+    struct SparkBurst
+    {
+        float x = 0.0f;
+        float y = 0.0f;
+        int remainingSparks = 0;
+        bool gain = false;
+    };
+
+    struct Spark
+    {
+        float x = 0.0f;
+        float y = 0.0f;
+        float speedX = 0.0f;
+        float speedY = 0.0f;
+        int remainingTicks = 0;
+        bool gain = false;
+        bool large = false;
     };
 
     void drawScreen(float deltaSeconds) override;
@@ -72,6 +108,17 @@ private:
     void drawPanels(const LogicalLayout &layout);
     void drawShownCards(const LogicalLayout &layout);
     void drawAnimatedCard(const LogicalLayout &layout);
+    void drawClearedTableCards(const LogicalLayout &layout);
+    void drawDealtCard(const LogicalLayout &layout);
+    void drawSparks(const LogicalLayout &layout);
+    void drawDigits(
+        const LogicalLayout &layout,
+        int value,
+        float logicalX,
+        float logicalY,
+        const SourceRect &zeroDigit,
+        float advance);
+    const ArcomagePlayerState &displayedPlayer(size_t playerIndex) const;
     std::vector<HandCardPlacement> drawCurrentHand(const LogicalLayout &layout);
     void drawScreenText(
         const LogicalLayout &layout,
@@ -91,9 +138,16 @@ private:
     void updateAiTurn(float deltaSeconds);
     void updateResultDelay(float deltaSeconds);
     void updateCardAnimation(float deltaSeconds);
+    void applyCardImpact();
+    void updateDrawAnimation(float deltaSeconds);
+    void startDrawAnimation(const ArcomageState &previousState);
+    bool isDealtCardPending(size_t playerIndex, size_t handIndex) const;
+    void startSparkBursts(const ArcomageState &previousState, const ArcomageState &currentState);
+    void updateSparks(float deltaSeconds);
     void updateFinishInput();
     bool updateResignInput();
     bool hasCardAnimation() const;
+    bool isAnimating() const;
     bool startCardAnimation(CardAnimationKind kind, size_t handIndex, const Rect &originRect);
     bool startTurnIfNeeded();
     void playArcomageSound(SoundId soundId) const;
@@ -102,7 +156,6 @@ private:
     void playTurnStartSounds(const ArcomageState &previousState, const ArcomageState &currentState);
     void playActionSounds(
         CardAnimationKind kind,
-        const ArcomageCardDefinition &card,
         const ArcomageState &previousState,
         const ArcomageState &currentState);
     void playDeltaSounds(const ArcomageState &previousState, const ArcomageState &currentState) const;
@@ -124,6 +177,11 @@ private:
     bool m_resignPrompt = false;
     bool m_shouldClose = false;
     std::optional<CardAnimation> m_cardAnimation;
+    std::optional<DrawAnimation> m_drawAnimation;
+    std::vector<SparkBurst> m_sparkBursts;
+    std::vector<Spark> m_sparks;
+    float m_sparkTickSeconds = 0.0f;
+    std::mt19937 m_sparkRandom;
     float m_aiDecisionDelaySeconds = 0.0f;
     float m_resultDelaySeconds = 0.0f;
     int m_winGoldReward = 0;
