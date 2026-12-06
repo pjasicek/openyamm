@@ -467,6 +467,39 @@ TEST_CASE("shared actor berserk keeps the monster hostile to everyone, charm cal
     }
 }
 
+TEST_CASE("shared actor blind keeps the monster hostile through and after it, and takes a ruleset duration")
+{
+    // MM8's Blind makes a monster wander and keeps it from shooting; it stays an enemy (issue #60).
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    OpenYAMM::Game::GameplayActorService service = {};
+    service.bindTables(&gameData.monsterTable, &gameData.spellTable);
+    using Service = OpenYAMM::Game::GameplayActorService;
+    const uint32_t blind = OpenYAMM::Game::spellIdValue(OpenYAMM::Game::SpellId::Blind);
+
+    OpenYAMM::Game::GameplayActorSpellEffectState state = {};
+    state.hostileToParty = true;
+    state.hasDetectedParty = true;
+    const Service::SharedSpellEffectResult result =
+        service.tryApplySharedSpellEffect(blind, 4, OpenYAMM::Game::SkillMastery::Master, false, true, 0, state);
+    REQUIRE(result.disposition == Service::SharedSpellDisposition::Applied);
+    CHECK(result.effectKind == Service::SharedSpellEffectKind::Blind);
+    CHECK(state.hostileToParty);
+    CHECK_FALSE(state.hasDetectedParty);
+    CHECK_EQ(state.blindRemainingSeconds, doctest::Approx(1200.0f));
+    service.updateSpellEffectTimers(state, 1201.0f, true);
+    CHECK_EQ(state.blindRemainingSeconds, 0.0f);
+    CHECK(state.hostileToParty);
+
+    OpenYAMM::Game::GameplayActorSpellEffectState ruled = {};
+    service.tryApplySharedSpellEffect(blind, 4, OpenYAMM::Game::SkillMastery::Master, false, true, 0, ruled, 12.0f);
+    CHECK_EQ(ruled.blindRemainingSeconds, doctest::Approx(12.0f));
+
+    OpenYAMM::Game::GameplayActorSpellEffectState expert = {};
+    CHECK(service.tryApplySharedSpellEffect(blind, 4, OpenYAMM::Game::SkillMastery::Expert, false, true, 0, expert)
+              .disposition
+        == Service::SharedSpellDisposition::Rejected);
+}
+
 TEST_CASE("shared actor fate buffs the monster regardless of its spirit resistance")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();

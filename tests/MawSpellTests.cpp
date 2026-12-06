@@ -188,8 +188,10 @@ TEST_CASE("MAW crowd control lasts as the duration table shows")
     };
     // Real seconds for a party, first cast, non-boss: N asc 0 res 0; GM asc 0 res 0; GM asc 20 res 0; GM asc 20
     // res 50; GM asc 50 res 100 (§4.2).
-    const std::array<Row, 7> rows = {{
+    // Blind (102) is ours, not MAW's (issue #60): seconds, where MM8's 5 minutes a point held monsters for hours.
+    const std::array<Row, 8> rows = {{
         {35, {6.0, 12.0, 16.2, 10.8, 12.6}},
+        {102, {5.0, 10.0, 13.5, 9.0, 10.5}},
         {60, {10.0, 20.0, 26.9, 18.0, 21.1}},
         {62, {4.5, 9.0, 12.1, 8.1, 9.5}},
         {63, {3.0, 6.0, 8.1, 5.4, 6.3}},

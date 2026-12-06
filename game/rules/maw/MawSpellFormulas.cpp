@@ -81,7 +81,9 @@ int mawCrowdControlDelay(int tableDelay, double ascensionSkill, double schoolSki
 
 const MawCrowdControlSpell *mawCrowdControlSpell(uint32_t spellId)
 {
-    static constexpr std::array<MawCrowdControlSpell, 12> Spells = {{
+    // MAW's CCMAP leaves out the Dark Elf's Blind (102), whose MM8 duration of 5 minutes a skill point holds a
+    // monster for hours at MAW's skill levels (issue #60): here it is a control spell like Enslave (DEVIATIONS.md).
+    static constexpr std::array<MawCrowdControlSpell, 13> Spells = {{
         {35, 6, 1},
         {60, 10, 2},
         {113, 10, 2},
@@ -94,6 +96,7 @@ const MawCrowdControlSpell *mawCrowdControlSpell(uint32_t spellId)
         {96, 6, 1},
         {48, 5, 2},
         {94, 10, 2},
+        {102, 5, 2},
     }};
 
     for (const MawCrowdControlSpell &spell : Spells)

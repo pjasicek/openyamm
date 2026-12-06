@@ -529,12 +529,13 @@ GameplayActorService::SharedSpellEffectResult GameplayActorService::tryApplyShar
             return result;
         }
 
-        state.blindRemainingSeconds = std::max(
-            state.blindRemainingSeconds,
-            skillMastery == SkillMastery::Grandmaster
-                ? minutesToSeconds(10.0f * std::max<uint32_t>(1, skillLevel))
-                : minutesToSeconds(5.0f * std::max<uint32_t>(1, skillLevel)));
-        state.hostileToParty = false;
+        // MM8's Blind (the MeleeOnly and Wander monster buffs) takes the monster's sight, not its side: it wanders and
+        // neither shoots nor casts (BlindWander and the ranged constraints read blindRemainingSeconds) and stays the
+        // party's enemy, so chain spells, traps and summons still strike it (issue #60). A ruleset's crowd-control
+        // duration replaces the table's.
+        const float minutesPerPoint = skillMastery == SkillMastery::Grandmaster ? 10.0f : 5.0f;
+        state.blindRemainingSeconds = std::max(state.blindRemainingSeconds,
+            rulesetSeconds.value_or(minutesToSeconds(minutesPerPoint * float(std::max<uint32_t>(1, skillLevel)))));
         state.hasDetectedParty = false;
         result.disposition = SharedSpellDisposition::Applied;
         result.effectKind = SharedSpellEffectKind::Blind;
