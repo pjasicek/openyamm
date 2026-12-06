@@ -1,0 +1,8 @@
+derived: lz_lzf2_5016_take
+
+kind: derived
+loop: false
+variants: 1
+highpass_hz: 100
+loudness_db: -10
+line: Too broken for my claws.

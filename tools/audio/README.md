@@ -12,6 +12,7 @@ tools/run_elevenlabs.sh run     design/kreegan_world/audio/jobs.yml --dry-run
 tools/run_elevenlabs.sh process design/kreegan_world/audio/jobs.yml [ids]    # raw -> WAV variants, metrics, picks
 tools/run_elevenlabs.sh review  design/kreegan_world/audio/jobs.yml          # review/index.html
 tools/run_elevenlabs.sh create-voice design/kreegan_world/audio/jobs.yml <design id> pN   # save a design preview
+tools/run_elevenlabs.sh delete-voice design/kreegan_world/audio/jobs.yml <design id>      # free its voice slot
 ```
 
 ## Access
@@ -135,7 +136,9 @@ matter. The tool's automatic score does not judge speech: pick voice lines by ea
 records the docs rate (one credit per preview-text character, `credits_source: estimate`). `process` writes the
 previews as `out/<id>/p1.wav...`. `create-voice <jobs> <id> pN` saves preview N as a voice of the account (free),
 writes `voice_id` and `choice` under the job in picks.yml and a 0-credit `voice_create` entry in the ledger; TTS jobs
-then name that `voice_id`. Read designed voices with `model: eleven_v3` (`voice_settings: {stability: 0.5}`,
+then name that `voice_id`. The account holds at most 30 custom voices (`voice_limit_reached`); `delete-voice <jobs>
+<id>` deletes the voice a workspace saved once its lines are rendered (picks.yml keeps `voice_id` and records
+`voice_deleted`; `create-voice` saves the design again for a re-render). Read designed voices with `model: eleven_v3` (`voice_settings: {stability: 0.5}`,
 "Natural"): in the pilot it kept the designed roughness better than eleven_multilingual_v2 at the same cost.
 
 **Casting on the review page.** Jobs with `cast: {boss, candidate, current, design}` (and `untreated: true` on the

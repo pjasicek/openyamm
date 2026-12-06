@@ -1062,7 +1062,7 @@ def cmd_create_voice(ws, ids):
     entry = ws.picks.get(job_id)
     if not entry:
         raise SystemExit(f'{job_id}: run process first')
-    if entry.get('voice_id'):
+    if entry.get('voice_id') and not entry.get('voice_deleted'):
         raise SystemExit(f"{job_id} already has the voice {entry['voice_id']} ({entry.get('choice')})")
     variant = next((v for v in entry['variants'] if v['file'] == f'{preview}.wav'), None)
     if variant is None:
@@ -1076,6 +1076,7 @@ def cmd_create_voice(ws, ids):
         data, headers = post_json('/v1/text-to-voice', body, api_key())
     except urllib.error.HTTPError as error:
         raise SystemExit(f'{job_id}: HTTP {error.code}: {error.read().decode("utf-8", "replace")[:400]}')
+    entry.pop('voice_deleted', None)
     entry.update({'choice': variant['file'], 'picked': variant['file'], 'voice_id': data['voice_id'],
                   'voice_name': name, 'created': now()})
     ws.ledger['requests'].append({'job': job_id, 'kind': 'voice_create', 'variant': int(preview.lstrip('p')),
@@ -1085,6 +1086,34 @@ def cmd_create_voice(ws, ids):
     ws.save_ledger()
     write_picks(ws)
     print(f"{job_id} {preview} -> voice {data['voice_id']} ({name})")
+
+
+def cmd_delete_voice(ws, ids):
+    """`delete-voice <jobs> <design id>`: delete the voice this workspace saved for a voice_design job from the
+    account (DELETE /v1/voices/<id>, free), to free a custom voice slot once its lines are rendered. picks.yml keeps
+    the `voice_id` (the jobs that name it stay as they are) and records `voice_deleted`; create-voice saves the design
+    again when a line has to be re-rendered."""
+    if len(ids) != 1:
+        raise SystemExit('delete-voice needs a voice_design job id')
+    job_id = ids[0]
+    entry = ws.picks.get(job_id)
+    if not entry or not entry.get('voice_id'):
+        raise SystemExit(f'{job_id} has no saved voice')
+    if entry.get('voice_deleted'):
+        raise SystemExit(f"{job_id}: the voice {entry['voice_id']} was deleted {entry['voice_deleted']}")
+    request = urllib.request.Request(f"{API}/v1/voices/{entry['voice_id']}", method='DELETE',
+                                     headers={'xi-api-key': api_key()})
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            response.read()
+    except urllib.error.HTTPError as error:
+        raise SystemExit(f'{job_id}: HTTP {error.code}: {error.read().decode("utf-8", "replace")[:400]}')
+    entry['voice_deleted'] = now()
+    ws.ledger['requests'].append({'job': job_id, 'kind': 'voice_delete', 'time': now(), 'credits': 0,
+                                  'credits_source': 'free', 'estimate': 0, 'voice_id': entry['voice_id']})
+    ws.save_ledger()
+    write_picks(ws)
+    print(f"{job_id}: deleted the voice {entry['voice_id']} ({entry.get('voice_name')}) from the account")
 
 
 # --- Review page ----------------------------------------------------------------------------------------------------
@@ -1261,7 +1290,7 @@ def cmd_review(ws):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', choices=('plan', 'run', 'process', 'review', 'create-voice'))
+    parser.add_argument('command', choices=('plan', 'run', 'process', 'review', 'create-voice', 'delete-voice'))
     parser.add_argument('jobs', type=Path)
     parser.add_argument('ids', nargs='*')
     parser.add_argument('--dry-run', action='store_true', help='run: list the requests without sending them')
@@ -1275,6 +1304,8 @@ def main():
         cmd_process(ws, args.ids)
     elif args.command == 'create-voice':
         cmd_create_voice(ws, args.ids)
+    elif args.command == 'delete-voice':
+        cmd_delete_voice(ws, args.ids)
     else:
         cmd_review(ws)
 

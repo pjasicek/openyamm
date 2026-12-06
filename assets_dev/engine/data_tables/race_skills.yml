@@ -136,14 +136,7 @@ rules:
   - race: Lizardfolk
     race_id: 11
     skill: Spear
-    raw_token: "E/1/2"
+    raw_token: "E/1/0"
     min_mastery: expert
     add: 1
-    exception: "2"
-  - race: Lizardfolk
-    race_id: 11
-    skill: Throwing
-    raw_token: "E/0/0"
-    min_mastery: expert
-    add: 0
     exception: none

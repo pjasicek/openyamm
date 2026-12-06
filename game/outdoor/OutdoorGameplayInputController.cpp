@@ -115,6 +115,13 @@ void OutdoorGameplayInputController::updateCameraFromInput(
         view.m_lastMouseY = input.pointerY;
     }
 
+    // A gamepad's right stick turns the view under either control preset.
+    if (!blockCameraRotation && (input.gamepadLookX != 0.0f || input.gamepadLookY != 0.0f))
+    {
+        view.m_cameraYawRadians -= input.gamepadLookX * view.m_mouseRotateSpeed;
+        view.m_cameraPitchRadians -= input.gamepadLookY * view.m_mouseRotateSpeed;
+    }
+
     const float cosYaw = std::cos(view.m_cameraYawRadians);
     const float sinYaw = std::sin(view.m_cameraYawRadians);
     const bx::Vec3 forward = {

@@ -16292,6 +16292,13 @@ void IndoorRenderer::updateCameraFromInput(
         m_isRotatingCamera = false;
     }
 
+    // A gamepad's right stick turns the view under either control preset.
+    if (allowWorldInput && (input.gamepadLookX != 0.0f || input.gamepadLookY != 0.0f))
+    {
+        m_cameraYawRadians -= input.gamepadLookX * mouseRotateSpeed;
+        m_cameraPitchRadians = std::clamp(m_cameraPitchRadians - input.gamepadLookY * mouseRotateSpeed, -1.55f, 1.55f);
+    }
+
     const float cosPitch = std::cos(m_cameraPitchRadians);
     const float sinPitch = std::sin(m_cameraPitchRadians);
     const float cosYaw = std::cos(m_cameraYawRadians);

@@ -139,7 +139,7 @@ special_rules:
       OpenYAMM's own race (2026-12-06), modelled on the Minotaur but keeping helm and boots (doll types 0 and 1):
       a spear goes in either hand from Expert in Spear, and a halberd is held in one hand (so in either) from Master
       (MawItemRules::wield; GameMechanics::resolveCharacterEquipPlan lets two such spears share the hands below
-      Spear Master). Standard stats Endurance 14/30 (+2) and Intellect 7/20 (1/2); no resistances.
+      Spear Master). Stats Endurance and Speed 14/30 (+2), Intellect and Personality 7/20 (1/2); no resistances.
   minotaur:
     hp: "Minotaur 6, Minotaur Lord 12 HP/level (table and CL:667-671)"
     portraits: "69 Minotaur Lich and 70 Minotaur Zombie now race Minotaur (were Undead/Zombie)"

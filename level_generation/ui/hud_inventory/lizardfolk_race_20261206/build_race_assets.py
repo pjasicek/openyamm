@@ -133,10 +133,13 @@ def build_doll(spec, anchors, src, out):
 
 # head: cx centres the generation window (generated/ was made on it), axis is the face's own centre line (eye corners
 # and mirror symmetry of the face, measured 2026-12-06), on which the frame and the jaw cut are centred.
-# MM8's faces put the pupils on row 73-84 of 158 (pc01 75, pc02 77, pc05 74, pc10 84, pc23 80, pc15 73): the
-# Lizardfolk eye line goes on their mean.
-EYE_ROW = 77
-CHIN_ROW = 146
+# MM8's faces put the pupils on row 73-84 of 158 (pc01 75, pc02 77, pc05 74, pc10 84, pc23 80, pc15 73). A head
+# fitted from eye line 77 to chin row 146 came out too wide (three reviews, 2026-12-06: bare skin edge to edge, pupils
+# 56-64 px apart against MM8's 35-48, cheeks clipped by the oval), so it is scaled by HEAD_SCALE about the eye line,
+# the eye line goes on row 80 and a tapered neck fills the oval below the jaw as on MM8's faces.
+EYE_ROW = 80
+FIT_EYE_ROW, FIT_CHIN_ROW = 77, 146
+HEAD_SCALE = 0.88
 
 
 def generation_window(head):
@@ -149,18 +152,19 @@ def generation_window(head):
 
 def head_window(head):
     """The face frame's window on the 2048x2090 bust, from the head measured on frame 01 (spec['head']): the eye line
-    (head['eye']) falls on EYE_ROW and the chin on CHIN_ROW, where MM8's faces have them, unless the skull would then
-    fill more than 92 % of the width."""
-    h = (head['chin'] - head['eye']) * TH / (CHIN_ROW - EYE_ROW)
-    w = max(h * TW / TH, head['skull'] / 0.92)
+    (head['eye']) falls on EYE_ROW; the head is fitted from eye line to chin over rows 77-146 (the skull at most 92 % of
+    the width), then shown at HEAD_SCALE of that size."""
+    h = (head['chin'] - head['eye']) * TH / (FIT_CHIN_ROW - FIT_EYE_ROW)
+    w = max(h * TW / TH, head['skull'] / 0.92) / HEAD_SCALE
     h = w * TH / TW
     y0 = head['eye'] - h * EYE_ROW / TH
     return (round(head['axis'] - w / 2), round(y0), round(head['axis'] + w / 2), round(y0 + h))
 
 
 def jaw_mask(head, window):
-    """Cut the neck: below the nose only an ellipse round the jaw stays (its bottom just under the chin); above it the
-    head keeps its own silhouette, crest and frill included."""
+    """Cut the shoulders: below the nose an ellipse round the jaw (its bottom just under the chin) and a neck tapering
+    from the mouth to the frame's bottom stay, as on MM8's faces; above it the head keeps its own silhouette, crest
+    and frill included."""
     x0, y0, x1, y1 = window
     sx, sy = TW / (x1 - x0), TH / (y1 - y0)
     centre = head['mouth'] - 1.2 * (head['chin'] - head['mouth'])   # about the nose: the cut tapers to the chin
@@ -171,6 +175,10 @@ def jaw_mask(head, window):
     draw = ImageDraw.Draw(mask)
     draw.rectangle((0, 0, TW * 4, cy * 4), fill=255)
     draw.ellipse(((cx - a) * 4, (cy - b) * 4, (cx + a) * 4, (cy + b) * 4), fill=255)
+    neck = head['skull'] * 0.27 * sx
+    top = (head['mouth'] - y0) * sy
+    draw.polygon([((cx - neck * 1.1) * 4, top * 4), ((cx + neck * 1.1) * 4, top * 4), ((cx + neck) * 4, TH * 4),
+                  ((cx - neck) * 4, TH * 4)], fill=255)
     mask = mask.resize((TW, TH), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.8))
     return np.array(mask)
 

@@ -21,6 +21,12 @@ TREATMENT = {
     'female': {'highpass_hz': 100},
 }
 
+# Lines the two Whisper models misread as other words (not a tag, homophone or spelling), retaken while the voice is
+# saved; the take both models read is chosen in picks.yml (`choice`).
+TAKES = {'lz_lzm2_5033_take': 2, 'lz_lzf1_5030_take': 2, 'lz_lzf2_5016_take': 2, 'lz_lzf2_5025_take': 3,
+         'lz_lzf2_5039_take': 3, 'lz_lzf2_5063_take': 2}
+
+
 
 def main():
     picks_path = HERE / 'picks.yml'
@@ -62,7 +68,7 @@ def main():
                 'model': 'eleven_v3',
                 'formats': ['wav_48000', 'mp3_44100_192'],
                 'voice_settings': {'stability': 0.5, 'similarity_boost': 0.8},
-                'variants': 1,
+                'variants': TAKES.get(take_id, 1),
                 'prompt': prompt,
             })
             derived = {

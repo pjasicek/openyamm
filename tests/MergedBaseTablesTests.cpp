@@ -264,7 +264,7 @@ TEST_CASE("merged base engine tables load without changing active MM8 runtime ta
     CHECK_EQ(pHumanStartingStats->addSteps[0], 1);
     CHECK_EQ(pDragonStartingStats->maximumStats[0], 30);
     CHECK_EQ(pDragonStartingStats->maximumStats[6], 30);
-    // The Lizardfolk (race 11) mirror the Minotaur: Endurance favoured, Intellect penalised.
+    // The Lizardfolk (race 11): Endurance and Speed favoured, Intellect and Personality penalised.
     const OpenYAMM::Game::RaceStartingStatsTable::Entry *pLizardfolkStartingStats =
         raceStartingStatsTable.get("Lizardfolk");
     REQUIRE(pLizardfolkStartingStats != nullptr);
@@ -273,6 +273,11 @@ TEST_CASE("merged base engine tables load without changing active MM8 runtime ta
     CHECK_EQ(pLizardfolkStartingStats->addSteps[3], 2);
     CHECK_EQ(pLizardfolkStartingStats->stats[1], 7);
     CHECK_EQ(pLizardfolkStartingStats->maximumStats[1], 20);
+    CHECK_EQ(pLizardfolkStartingStats->stats[2], 7);
+    CHECK_EQ(pLizardfolkStartingStats->maximumStats[2], 20);
+    CHECK_EQ(pLizardfolkStartingStats->stats[5], 14);
+    CHECK_EQ(pLizardfolkStartingStats->maximumStats[5], 30);
+    CHECK_EQ(pLizardfolkStartingStats->addSteps[5], 2);
     CHECK_EQ(pLizardfolkStartingStats->stats[0], 11);
     REQUIRE(characterSelectionTable.allowedClassesForRaceId(11) != nullptr);
     CHECK_EQ(characterSelectionTable.raceNameForId(11), std::optional<std::string>("Lizardfolk"));
@@ -333,7 +338,7 @@ TEST_CASE("merged base engine tables load without changing active MM8 runtime ta
         "     card: {order: 6, title: Darkside}}\n",
         6, 7, worldContinentError));
 
-    REQUIRE_EQ(raceSkillTable.overrideCount(), 21u);
+    REQUIRE_EQ(raceSkillTable.overrideCount(), 20u);
     CHECK_EQ(raceSkillTable.overrides()[0].race, "Human");
     CHECK_EQ(raceSkillTable.overrides()[0].skillName, "Learning");
     CHECK_EQ(raceSkillTable.overrides()[0].add, 1);
@@ -418,6 +423,12 @@ TEST_CASE("merged base engine tables load without changing active MM8 runtime ta
     CHECK_EQ(characterVoiceTable.soundIdsForTypes(97, {"Hello1"}), std::vector<uint32_t>{9462u});
     CHECK_EQ(characterVoiceTable.voiceSetProperty(97, "Man"), "x");
     CHECK(characterVoiceTable.voiceSetProperty(97, "World").empty());
+    // One set per portrait: 97 and 98 the lizardmen, 99 and 100 the lizardwomen.
+    CHECK_EQ(characterVoiceTable.soundIdsForTypes(98, {"Hello1"}), std::vector<uint32_t>{9562u});
+    CHECK_EQ(characterVoiceTable.soundIdsForTypes(100, {"Hello1"}), std::vector<uint32_t>{9762u});
+    CHECK_EQ(characterVoiceTable.voiceSetProperty(98, "Man"), "x");
+    CHECK_EQ(characterVoiceTable.voiceSetProperty(99, "Woman"), "x");
+    CHECK_EQ(characterVoiceTable.voiceSetProperty(100, "Woman"), "x");
 
     CHECK_GT(classStartingStatTable.entries().size(), 100u);
     CHECK_EQ(classStartingStatTable.entries()[0].raceName, "Human");

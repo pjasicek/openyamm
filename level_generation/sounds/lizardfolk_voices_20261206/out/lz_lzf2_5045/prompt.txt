@@ -1,0 +1,8 @@
+derived: lz_lzf2_5045_take
+
+kind: derived
+loop: false
+variants: 1
+highpass_hz: 100
+loudness_db: -10
+line: We cannot sleep here. Danger.

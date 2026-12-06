@@ -1,0 +1,11 @@
+[weak, dying] So... cold...
+
+kind: tts
+loop: false
+variants: 2
+model: eleven_v3
+voice_id: Q02BqwyQmsTnI2TtLfs4
+voice_settings:
+  stability: 0.5
+  similarity_boost: 0.8
+line: So... cold...

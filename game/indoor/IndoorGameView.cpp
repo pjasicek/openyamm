@@ -2023,7 +2023,11 @@ void IndoorGameView::syncGameplayMouseLookMode(SDL_Window *pWindow, bool enabled
         m_lastGameplayMouseLookCursorSyncTicks = 0;
     }
 
-    if (effectiveEnabled)
+    // A gamepad's pointer is the game's own, drawn over everything (GameApplication::drawGamepadPointer): the
+    // system's cursor stays hidden meanwhile.
+    const GameplayInputFrame *pInput = m_gameSession.currentGameplayInputFrame();
+
+    if (effectiveEnabled || (pInput != nullptr && pInput->gamepadPointerActive))
     {
         SDL_HideCursor();
     }

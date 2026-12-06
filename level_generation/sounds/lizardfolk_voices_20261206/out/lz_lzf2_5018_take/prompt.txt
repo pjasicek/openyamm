@@ -1,0 +1,11 @@
+Small prey.
+
+kind: tts
+loop: false
+variants: 1
+model: eleven_v3
+voice_id: JYZlWXtt1HL2QZ9gzdQ9
+voice_settings:
+  stability: 0.5
+  similarity_boost: 0.8
+line: Small prey.

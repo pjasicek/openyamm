@@ -1,0 +1,11 @@
+[giggling] Eggs. So many eggs.
+
+kind: tts
+loop: false
+variants: 1
+model: eleven_v3
+voice_id: y8giAL3RgbHyZ1jQCfrx
+voice_settings:
+  stability: 0.5
+  similarity_boost: 0.8
+line: Eggs. So many eggs.

@@ -95,8 +95,8 @@ registration at one scale for all frames.
 | | Minotaur (3) | Lizardfolk (11) |
 |---|---|---|
 | Doll | type 2: no helm, no boots | types 0/1: every slot |
-| Stats (Standard and MAW) | Might 14/30 (+2), Intellect 7/20 (½) | Endurance 14/30 (+2), Intellect 7/20 (½) |
-| Standard skills | Axe min E +1 (not class kind 2), Throwing min E, Plate min E +1, Bodybuilding +1 | Spear min E +1 (not class kind 2), Throwing min E |
+| Stats (Standard and MAW) | Might 14/30 (+2), Intellect 7/20 (½) | Endurance and Speed 14/30 (+2), Intellect and Personality 7/20 (½) |
+| Standard skills | Axe min E +1 (not class kind 2), Throwing min E, Plate min E +1, Bodybuilding +1 | Spear min E +1 for every class (no Throwing: not implemented yet; the user, 2026-12-06) |
 | Classes | Cleric, Druid, Knight, Minotaur, Monk, Paladin, Ranger, Sorcerer | Cleric, Druid, Knight, Monk, Paladin, Ranger, Sorcerer (no own class) |
 | MAW skill rules | Dagger forbidden, Axe min E | Spear min E |
 | MAW flat +3 | Axe | Spear |
@@ -112,8 +112,10 @@ The user: "implement it into the game both mmmerge and maw, make maw passive tha
   lhu`, faces `<prefix>-01..56`, NPC portraits `npc8043..8046` (Adventurer's Inn roster).
 - Portraits: `character_data.txt` rows 79 lzm1, 80 lzf1, 81 lzm2, 82 lzf2 (male doll type 0, female doll type 1,
   race 11, world tag mm8 like the other base portraits).
-- Standard (MMMerge): `class_starting_stats.txt` "Lizardfolk (11)" (the first unused race column): Intellect 7/20,
-  Endurance 14/30 at step 2, the rest human; `race_skills.yml` Spear +1 and Expert from the start, Throwing Expert;
+- Standard (MMMerge): `class_starting_stats.txt` "Lizardfolk (11)" (the first unused race column): Intellect and
+  Personality 7/20 at step 1/2, Endurance and Speed 14/30 at step 2, the rest human (MAW reads the same table);
+  `race_skills.yml` Spear +1 and Expert from the start for every class line (the user, 2026-12-06: "at least expert
+  every line, do not exclude any line"), no Throwing until throwing weapons exist;
   `character_selection.yml` race 11 with Cleric, Druid, Knight, Monk, Paladin, Ranger, Sorcerer, offered on every
   continent that offers the Minotaur.
 - MAW: `rulesets/maw/content/character_selection.yml` (the Zombie's sixteen classes) and `race_skills.yml`;
@@ -136,8 +138,11 @@ Faces (rebuilt 2026-12-06, the user: "the portrait cant have a body, just the fa
   on row 146, where MM8's faces have them (pupils on rows 73-84: pc01 75, pc02 77, pc05 74, pc10 84, pc23 80, pc15
   73; the user: "the head should be higher, base it on the eye-line of other portraits"), centred left to right on the
   face's own axis (`axis`: eye corners and mirror symmetry, within 0.5 px of the frame's centre; MM8's own faces are
-  within -1.5..+2); below the nose an ellipse round the jaw cuts the neck away; above it the head keeps its own silhouette
-  (crest, frill, spikes). The same cut for every frame (tracking the head per frame by phase correlation was tried and
+  within -1.5..+2); below the nose an ellipse round the jaw and a neck tapering to the frame's bottom stay; above it
+  the head keeps its own silhouette (crest, frill, spikes). Size: three independent reviews (2026-12-06, the user:
+  "too big, too wide, too zoomed in compared to others?") all found the head fitted eye-to-chin over rows 77-146 too
+  wide (bare skin edge to edge, pupils 56-64 px apart against MM8's 35-48, cheeks clipped by the oval) and proposed
+  0.87-0.88 of it with the eye line on row 75-82 and a neck like MM8's; built as `HEAD_SCALE` 0.88, `EYE_ROW` 80. The same cut for every frame (tracking the head per frame by phase correlation was tried and
   cut turned heads worse). Roster portraits (npc8043-8046) are close-ups cut just under the chin, as MM8's.
 - Condition frames 08, 09, 11, 12, 37, 38, 39, 54 are Codex image generations (`CODEX_BRIEF.md`,
   `run_codex.sh <set>`): the artist's frame of the slot (`build_race_assets.py --gen-inputs <src> gen_inputs`)
@@ -157,12 +162,16 @@ lines over the MM6-MM8 sound types), `gen_jobs.py` -> `jobs.yml`, `install.py`, 
 
 - Four Voice Designs (852 credits): previews read by two Whisper models (all clean) and the set furthest apart picked
   with `voices.py designs` (Male A p3, Male B p2, Female A p2, Female B p1).
-- **Only Male A is saved and installed**: the ElevenLabs account holds 30 of 30 custom voices, so `create-voice`
-  refused the other three. Male A's 84 lines cost 684 credits; 72 of 81 spoken lines pass the Whisper rule, the other
-  nine are homophones (prey/pray) or the laughs and coughs of the audio tags. Loudness matched to the MM8 voices.
-- Installed: `engine/audio/voices/lizardfolk/vlzm1_<slot>.wav` (IMA ADPCM 22 kHz mono), sounds 9400-9483 in
-  `engine/data_tables/sounds.txt`, voice set 97 in `character_voices.txt`, row 79's default voice 97. Sets 98-100 (Male B,
-  Female A, Female B) take 9500-9799. Rows 80-82 keep their placeholder MM8 voices until then.
-- To finish: free three voice slots on the account (or a plan with more), then
-  `tools/run_elevenlabs.sh create-voice <jobs.yml> vd_lzm2 p2` (and `vd_lzf1 p2`, `vd_lzf2 p1`), `gen_jobs.py`, `run`,
-  `process`, `install.py`. Estimated 2 100 credits for the three sets' lines.
+- All four sets are installed, one per portrait. The account holds at most 30 custom voices and was full, so the
+  slot was recycled (the user, 2026-12-06): `tools/run_elevenlabs.sh delete-voice <jobs.yml> vd_<set>` once a set's
+  lines were rendered, then `create-voice` for the next. Male A, Male B and Female A are deleted from the account
+  (picks.yml `voice_deleted`), Female B stays saved. To re-render a line of a deleted voice, run `create-voice` for
+  its design first (a slot must be free), then `gen_jobs.py` (the new `voice_id` changes its jobs), `run`, `process`.
+- Lines: 84 per set, about 684 credits each (3 663 charged in all). Whisper rule passes: Male A 72, Male B 68, Female
+  A 74, Female B 73 of 81 spoken lines after retakes (`TAKES` in `gen_jobs.py`, the passing take chosen in picks.yml).
+  The rest are homophones (prey/pray, Whoa/Woah), hisses and the laughs and coughs of the audio tags; Female B's
+  "The spell waits" is heard as "This bell waits" in all three takes (the same sounds run together). Loudness
+  matched to the MM8 voices.
+- Installed: `engine/audio/voices/lizardfolk/v<set>_<slot>.wav` (IMA ADPCM 22 kHz mono), sounds 9400-9783 in
+  `engine/data_tables/sounds.txt`, voice sets 97 (Male A, row 79 lzm1), 98 (Male B, row 81 lzm2), 99 (Female A, row
+  80 lzf1) and 100 (Female B, row 82 lzf2) in `character_voices.txt`, each the default voice of its portrait.
