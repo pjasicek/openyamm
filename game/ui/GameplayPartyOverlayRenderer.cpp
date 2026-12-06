@@ -1475,6 +1475,9 @@ struct CharacterSkillUiRow
     bool raiseCostShared = false;
     // The row's on/off switch when the rules give the skill one (MAW's Cover and Mana Shield): whether it is on.
     std::optional<bool> switchOn;
+    // What items, followers and potions add to the level (Character::skillBonus, after MAW's cap at the trained
+    // level), drawn after it ("5+2"); raising costs and teachers go by the level itself.
+    int levelBonus = 0;
 };
 
 struct CharacterSkillUiData
@@ -2306,6 +2309,7 @@ void appendCharacterSkillUiRows(
         row.canonicalName = canonicalName;
         row.label = characterSkillRowLabel(skillRules.skillDisplayName(character, canonicalName), pSkill->mastery);
         row.level = std::to_string(pSkill->level);
+        row.levelBonus = character.skillBonus(canonicalName);
         row.upgradeable = skillRules.canRaiseSkill(character, canonicalName);
         row.switchOn = skillRules.skillSwitch(character, canonicalName);
         setSkillRowRaiseCost(row, skillRules.skillRaiseCostDetail(character, canonicalName));
@@ -2374,6 +2378,7 @@ CharacterSkillUiData buildCharacterSkillUiData(
         row.canonicalName = canonicalName;
         row.label = characterSkillRowLabel(skillRules.skillDisplayName(*pCharacter, canonicalName), skill.mastery);
         row.level = std::to_string(skill.level);
+        row.levelBonus = pCharacter->skillBonus(canonicalName);
         row.upgradeable = skillRules.canRaiseSkill(*pCharacter, canonicalName);
         row.switchOn = skillRules.skillSwitch(*pCharacter, canonicalName);
         setSkillRowRaiseCost(row, skillRules.skillRaiseCostDetail(*pCharacter, canonicalName));
@@ -11411,14 +11416,22 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                 const uint32_t textColorAbgr = row.upgradeable ? GameplayUiSkin::Learnable
                     : row.switchOn == false                    ? SkillSwitchedOffText
                                                                : GameplayUiSkin::Ivory;
+                // An item's or follower's bonus follows the trained level in the bonus colour ("5+2", issue #75): the
+                // level keeps the row's colour and stays the one raising costs and teachers read.
+                const std::string bonusText = row.levelBonus != 0 && !row.level.empty()
+                    ? formatQuickReferenceSignedValue(row.levelBonus)
+                    : std::string();
+                const float levelScale = resolvedLevelHeader->scale;
+                const float bonusWidth = context.measureHudTextWidth("Lucida", bonusText) * levelScale;
                 const float levelRight = resolvedLevelHeader->x + resolvedLevelHeader->width;
-                const float raiseCostRight = levelRight
-                    - (context.measureHudTextWidth("Lucida", row.level) + 8.0f) * resolvedLevelHeader->scale;
+                const float levelLeft =
+                    levelRight - context.measureHudTextWidth("Lucida", row.level) * levelScale - bonusWidth;
+                const float raiseCostRight = levelLeft - 8.0f * levelScale;
                 const float raiseCostLeft = raiseCostRight
                     - context.measureHudTextWidth("Lucida", row.raiseCost) * RaiseCostScale * resolvedRegion->scale;
-                const float nameWidth = row.raiseCost.empty()
-                    ? defaultNameWidth
-                    : std::clamp(raiseCostLeft - nameLeft - 6.0f * resolvedRegion->scale, 0.0f, defaultNameWidth);
+                const float nameRight = row.raiseCost.empty() ? levelLeft : raiseCostLeft;
+                const float nameWidth =
+                    std::clamp(nameRight - nameLeft - 6.0f * resolvedRegion->scale, 0.0f, defaultNameWidth);
 
                 UiLayoutManager::LayoutElement nameLayout = {};
                 nameLayout.fontName = "Lucida";
@@ -11474,11 +11487,23 @@ void GameplayPartyOverlayRenderer::renderCharacterOverlay(
                     GameplayResolvedHudLayoutElement levelResolved = {};
                     levelResolved.x = resolvedLevelHeader->x;
                     levelResolved.y = nameResolved.y;
-                    levelResolved.width = resolvedLevelHeader->width;
+                    levelResolved.width = resolvedLevelHeader->width - bonusWidth;
                     levelResolved.height = rowHeightPixels;
                     levelResolved.scale = resolvedLevelHeader->scale;
                     context.renderLayoutLabel(levelLayout, levelResolved, row.level, false,
                         skillViewport ? &*skillViewport : nullptr);
+
+                    if (!bonusText.empty())
+                    {
+                        UiLayoutManager::LayoutElement bonusLayout = levelLayout;
+                        bonusLayout.textColorAbgr =
+                            row.levelBonus > 0 ? GameplayUiSkin::Bonus : GameplayUiSkin::Penalty;
+                        GameplayResolvedHudLayoutElement bonusResolved = levelResolved;
+                        bonusResolved.x = levelRight - bonusWidth;
+                        bonusResolved.width = bonusWidth;
+                        context.renderLayoutLabel(bonusLayout, bonusResolved, bonusText, false,
+                            skillViewport ? &*skillViewport : nullptr);
+                    }
                 }
             }
         };
