@@ -82,6 +82,10 @@ class MenuDesignScreen : public MenuScreenBase
     std::unordered_set<std::string> m_loadedDesigns;
     std::vector<std::string> m_focusTargets;
     std::unordered_map<std::string, Rect> m_focusRects;
+    // The buttons of the frame being built and of the last one: the gamepad D-pad moves the cursor between them.
+    std::vector<Rect> m_navRects;
+    std::vector<Rect> m_navRectsPrevious;
+    void moveCursorWithDpad();
     std::optional<Rect> m_revealFocus;
     std::optional<float> m_scrollDragOffset;
     struct ContentDrag

@@ -12,6 +12,8 @@
 #include <sstream>
 #include <stdexcept>
 
+#include <SDL3/SDL.h>
+
 namespace OpenYAMM::Game
 {
 namespace
@@ -132,6 +134,109 @@ void MenuDesignScreen::beginDesign(const std::string &screen)
     }
     m_focusTargets.clear();
     m_focusRects.clear();
+    m_navRectsPrevious = std::move(m_navRects);
+    m_navRects.clear();
+    moveCursorWithDpad();
+}
+
+void MenuDesignScreen::moveCursorWithDpad()
+{
+    const uint8_t mask = inputFrame().gamepadDpadPressed;
+
+    if (mask == 0 || m_textEditing || m_navRectsPrevious.empty())
+    {
+        return;
+    }
+
+    const float pointerX = mouseX();
+    const float pointerY = mouseY();
+    const auto centerX = [](const Rect &rect) { return rect.x + rect.width * 0.5f; };
+    const auto centerY = [](const Rect &rect) { return rect.y + rect.height * 0.5f; };
+    int current = -1;
+
+    for (size_t index = 0; index < m_navRectsPrevious.size(); ++index)
+    {
+        const Rect &rect = m_navRectsPrevious[index];
+
+        if (pointerX >= rect.x && pointerX < rect.x + rect.width && pointerY >= rect.y
+            && pointerY < rect.y + rect.height)
+        {
+            current = int(index);
+            break;
+        }
+    }
+
+    int best = -1;
+    float bestScore = 0.0f;
+
+    for (size_t index = 0; index < m_navRectsPrevious.size(); ++index)
+    {
+        if (int(index) == current)
+        {
+            continue;
+        }
+
+        const Rect &rect = m_navRectsPrevious[index];
+        const float fromX = current >= 0 ? centerX(m_navRectsPrevious[current]) : pointerX;
+        const float fromY = current >= 0 ? centerY(m_navRectsPrevious[current]) : pointerY;
+        const float dx = centerX(rect) - fromX;
+        const float dy = centerY(rect) - fromY;
+        float along = 0.0f;
+        float across = 0.0f;
+
+        if ((mask & 1) != 0)
+        {
+            along = -dy;
+            across = dx;
+        }
+        else if ((mask & 2) != 0)
+        {
+            along = dy;
+            across = dx;
+        }
+        else if ((mask & 4) != 0)
+        {
+            along = -dx;
+            across = dy;
+        }
+        else
+        {
+            along = dx;
+            across = dy;
+        }
+
+        // With no button under the cursor yet, any button will do: the nearest one.
+        if (current >= 0 && along <= 1.0f)
+        {
+            continue;
+        }
+
+        const float score = current >= 0 ? along + 2.0f * std::fabs(across) : dx * dx + dy * dy;
+
+        if (best < 0 || score < bestScore)
+        {
+            best = int(index);
+            bestScore = score;
+        }
+    }
+
+    if (best < 0)
+    {
+        return;
+    }
+
+    SDL_Window *pWindow = SDL_GetKeyboardFocus();
+
+    if (pWindow == nullptr)
+    {
+        pWindow = SDL_GetMouseFocus();
+    }
+
+    if (pWindow != nullptr)
+    {
+        SDL_WarpMouseInWindow(
+            pWindow, centerX(m_navRectsPrevious[best]), centerY(m_navRectsPrevious[best]));
+    }
 }
 
 bool MenuDesignScreen::focused(const std::string &id) const
@@ -492,6 +597,14 @@ MenuDesignScreen::Hotspot MenuDesignScreen::hotspot(const std::string &id, const
         if (m_designClip)
         {
             m_focusRects[id] = rect;
+        }
+        if (rect.width > 0.0f && rect.height > 0.0f
+            && (!m_designClip
+                || (rect.x < m_designClip->x + m_designClip->width && rect.x + rect.width > m_designClip->x
+                    && rect.y < m_designClip->y + m_designClip->height
+                    && rect.y + rect.height > m_designClip->y)))
+        {
+            m_navRects.push_back(rect);
         }
     }
     result.hovered = available && pointerInside(rect);
