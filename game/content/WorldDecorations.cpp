@@ -4,6 +4,7 @@
 #include "engine/TextTable.h"
 #include "game/StringUtils.h"
 
+#include <algorithm>
 #include <cctype>
 #include <cstdint>
 #include <limits>
@@ -234,6 +235,15 @@ bool loadDecorationTableRows(
     }
 
     return composeDecorationTableRows(engineRows, worldRows ? &*worldRows : nullptr, rows, errorMessage);
+}
+
+void sortDecorationRowsByNumber(std::vector<std::vector<std::string>> &rows)
+{
+    std::stable_sort(rows.begin(), rows.end(),
+        [](const std::vector<std::string> &left, const std::vector<std::string> &right)
+        {
+            return decorationNumber(left).value_or(0) < decorationNumber(right).value_or(0);
+        });
 }
 
 bool appendWorldDecorationSpriteFrames(

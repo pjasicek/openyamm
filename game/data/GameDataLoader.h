@@ -337,6 +337,10 @@ private:
         std::vector<std::vector<std::string>> &rows
     ) const;
 
+    // The decoration rows of the map loads (m_mapAssetLoadSharedCache), with the active ruleset's and the named mods'
+    // edits: filled before a map's assets load, so the drawn decorations and the gameplay registry read the same rows.
+    bool ensureDecorationRows(const Engine::AssetFileSystem &assetFileSystem);
+
     std::vector<LoadedTableSummary> m_loadedTables;
     std::string m_activeWorldId = "mm8";
     RulesetDefinition m_activeRuleset = standardRulesetDefinition();

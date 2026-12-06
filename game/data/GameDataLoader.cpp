@@ -1160,6 +1160,8 @@ void GameDataLoader::setActiveRuleset(const RulesetDefinition &ruleset)
 {
     m_activeRuleset = ruleset;
     m_appliedRulesetContributions.clear();
+    // The cached decoration rows carry the ruleset's edits.
+    m_mapAssetLoadSharedCache.decorationRows.reset();
     setSkillDisplayNameOverrides(ruleset.skillNames);
     recordActiveRulesetSchema();
 }
@@ -1180,6 +1182,8 @@ void GameDataLoader::recordActiveRulesetSchema()
 void GameDataLoader::setNamedMods(std::vector<NamedModManifest> mods)
 {
     m_namedMods = std::move(mods);
+    // The cached decoration rows carry the mods' rows.
+    m_mapAssetLoadSharedCache.decorationRows.reset();
 }
 
 const RulesetDefinition &GameDataLoader::activeRuleset() const
@@ -5636,6 +5640,33 @@ bool GameDataLoader::loadInitialMap(const Engine::AssetFileSystem &assetFileSyst
     return loadSelectedMap(assetFileSystem, entries.front().id, mapLoadPurpose);
 }
 
+bool GameDataLoader::ensureDecorationRows(const Engine::AssetFileSystem &assetFileSystem)
+{
+    if (m_mapAssetLoadSharedCache.decorationRows)
+    {
+        return true;
+    }
+
+    std::vector<std::vector<std::string>> rows;
+    std::string decorationError;
+
+    if (!loadDecorationTableRows(assetFileSystem, rows, decorationError))
+    {
+        std::cerr << "Failed to load the decoration table: " << decorationError << '\n';
+        return false;
+    }
+
+    // The active ruleset and the named mods may edit the decoration table as any other engine table.
+    if (!applyActiveRulesetTable(assetFileSystem, engineDataTablePath("decoration_data.txt"), rows))
+    {
+        return false;
+    }
+
+    sortDecorationRowsByNumber(rows);
+    m_mapAssetLoadSharedCache.decorationRows = std::move(rows);
+    return true;
+}
+
 bool GameDataLoader::loadSelectedMap(
     const Engine::AssetFileSystem &assetFileSystem,
     int mapId,
@@ -5648,6 +5679,12 @@ bool GameDataLoader::loadSelectedMap(
     m_selectedMapRenderSourcePixelsReleased = false;
     m_lastReleasedMapRenderSourcePixelBytes = 0;
     m_mapAssetLoadSharedCache.beginLoad(assetFileSystem.contentGeneration());
+
+    if (!ensureDecorationRows(assetFileSystem))
+    {
+        return false;
+    }
+
     std::optional<MapStatsEntry> selectedMap = m_mapRegistry.findById(mapId);
 
     if (!selectedMap)
@@ -5854,23 +5891,7 @@ bool GameDataLoader::loadSelectedMap(
         EventRuntimeState runtimeState = {};
         eventRuntime.initializeMapRuntimeState(mapDeltaData, runtimeState);
 
-        // Headless maps need the gameplay registry without loading sprite textures.
-        if (!m_mapAssetLoadSharedCache.decorationRows)
-        {
-            std::vector<std::vector<std::string>> rows;
-            std::string decorationError;
-            if (!loadDecorationTableRows(assetFileSystem, rows, decorationError))
-            {
-                std::cerr << "Failed to load the decoration table: " << decorationError << '\n';
-                return false;
-            }
-            // The active ruleset may patch the decoration table as any other engine table.
-            if (!applyActiveRulesetTable(assetFileSystem, engineDataTablePath("decoration_data.txt"), rows))
-            {
-                return false;
-            }
-            m_mapAssetLoadSharedCache.decorationRows = std::move(rows);
-        }
+        // The gameplay registry, also for headless maps that load no sprite textures (rows from ensureDecorationRows).
         DecorationTable decorationTable;
         if (!decorationTable.loadRows(*m_mapAssetLoadSharedCache.decorationRows))
         {

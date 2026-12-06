@@ -83,6 +83,34 @@ const std::string WorldManifestWithDecorations =
     "    path: data_tables/decoration_data.txt\n";
 }
 
+TEST_CASE("decoration rows a mod appends below a world's range are sorted into place")
+{
+    // A named mod's row 1901 appended after a world's 2001 and 2003 (issue 69).
+    const Rows world = {{"#", "InternalName"}, decorationRow(2001, "custom_book", 24801),
+        decorationRow(2003, "custom_well", 24802)};
+    const OpenYAMM::Game::WorldDecorationRows contribution = worldRows(world);
+    Rows composed;
+    std::string error;
+    REQUIRE(OpenYAMM::Game::composeDecorationTableRows(engineRows(), &contribution, composed, error));
+    composed.push_back(decorationRow(1901, "mod_fire_bowl", 24900));
+
+    OpenYAMM::Game::DecorationTable unsorted;
+    CHECK_FALSE(unsorted.loadRows(composed));
+
+    OpenYAMM::Game::sortDecorationRowsByNumber(composed);
+    CHECK_EQ(composed[0][0], "Decoration Data");
+    CHECK_EQ(composed[1][0], "#");
+
+    OpenYAMM::Game::DecorationTable table;
+    REQUIRE(table.loadRows(composed));
+    REQUIRE(table.get(1900) != nullptr);
+    CHECK_EQ(table.get(1900)->internalName, "mod_fire_bowl");
+    REQUIRE(table.get(2000) != nullptr);
+    CHECK_EQ(table.get(2000)->internalName, "custom_book");
+    REQUIRE(table.get(1) != nullptr);
+    CHECK_EQ(table.get(1)->internalName, "barrel");
+}
+
 TEST_CASE("world decoration rows follow the engine rows; the numbers between are no decoration")
 {
     const Rows world = {{"#", "InternalName"}, decorationRow(2001, "custom_book", 24801),

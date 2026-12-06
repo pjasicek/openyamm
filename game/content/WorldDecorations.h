@@ -45,6 +45,10 @@ bool loadDecorationTableRows(
     std::vector<std::vector<std::string>> &rows,
     std::string &errorMessage);
 
+// Puts decoration rows in increasing number order, as DecorationTable::loadRows needs them, after edits that append
+// rows (a named mod's below a world's higher range). Header and comment lines stay first, in their order.
+void sortDecorationRowsByNumber(std::vector<std::vector<std::string>> &rows);
+
 // The active world's decoration sprites (worlds/<world>/rendering/sprite_frame_data_world_decorations.yml, for the
 // sprite ids its decoration rows name), added to a loaded sprite frame table. A world without the file adds nothing.
 bool appendWorldDecorationSpriteFrames(
