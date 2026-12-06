@@ -806,7 +806,7 @@ msgstr "Вторжение остановлено!"
 msgid "ethesunsh"
 msgstr "исолнцакогд"
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm8/events/maps/out02_mmmerge.lua:36 assets_dev/worlds/mm8/events/maps/out02_mmmerge.lua:38
 msgid "Dimensional Travel"
 msgstr "Путешествие по измерениям"

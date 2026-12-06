@@ -1,4 +1,7 @@
 # Russian (devdocs/LOCALIZATION.md). Game text, sounds and cutscenes: the MMMerge Russian localization (LocRU by
 # Maslyonok, imported with `tools/l10n.py import mmmerge`); interface text and what it lacks: PR #25 (WantbeFree).
+# World of Xeen (text/xeen.po): the Old-Games.ru Translation Bureau's Russian translations of Might and Magic IV:
+# Clouds of Xeen and V: Darkside of Xeen, ported to OpenYAMM 3.10 and completed by the0gamer (version 0.10 alpha,
+# GitHub issue #83, 2026-12-06; imported with `tools/l10n.py import po`).
 name: Русский
 english_name: Russian

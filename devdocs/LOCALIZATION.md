@@ -657,6 +657,14 @@ Done (2026-11-07 and 08):
   (PR #49, Wyvern99t, the 2002 Spanish retail release): the 1,790 files our English MM9 voices have, renamed to their
   lowercase `audio/voices/{cinema,npc,pc}/` paths; 85 files with no English counterpart (45 of them retail "sin
   nombre" leftovers) left out. Both PRs had the MM9 cutscenes in `videos/`; they belong in `videos/Cutscenes/`.
+- **Russian World of Xeen** (2026-12-06, issue #83, the0gamer's 0.10 alpha `xeen.po` for 3.10): the Old-Games.ru
+  Translation Bureau's MM4 and MM5 translations, ported and completed by the contributor (OpenYAMM-only texts drafted
+  with ChatGPT and corrected in play; typed answers and a few game titles left English). `import po` without
+  `--replace`: 7,370 texts (Xeen 41 → 2,800 of 2,933 map texts, all 64 others; the same words in Hesper and the
+  machine drafts of mm6–mm9 took them too). Of the 15 texts the import kept, only "Answer?" is a Xeen entry: it takes
+  the contributor's "Ответ? (вводите по-английски)" (type in English). In our copy, stress marks the fonts lack are
+  dropped, „…“ became «…» like the rest, and three decimals keep the point; the charset gained Ё and Ъ. Credit in
+  `languages/ru/language.yml`.
 - **Spanish World of Xeen** (2026-12-06, PR #49's later commit, Wyvern99t's `xeen.po` for 3.10): `import po`
   without `--replace`, 7,522 texts (Xeen 41 → all 2,933 map texts and 64 others; the same words in Hesper and the
   machine drafts of mm6–mm9 took them too; nothing kept). Three decimals keep the point, as in the Russian file.

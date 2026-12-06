@@ -2295,7 +2295,7 @@ msgstr ""
 msgid "New Sorpigal guard hostility fixup"
 msgstr "Нью-Сорпигаль: исправление враждебности стражи"
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:41 assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:43
 msgid "Dimensional Travel"
 msgstr "Путешествие по измерениям"

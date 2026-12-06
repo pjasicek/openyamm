@@ -4843,7 +4843,7 @@ msgstr ""
 msgid "This is a letter to Eloise."
 msgstr "Это письмо Элоизе."
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:271 assets_dev/worlds/mm9/data_tables/readable_items.txt:50
 msgid "Memo"
 msgstr "Записка"
@@ -5160,7 +5160,7 @@ msgstr "Это письмо Лариэ."
 msgid "This is a letter to Grenir."
 msgstr "Это письмо Грениру."
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:315 assets_dev/worlds/mm9/data_tables/readable_items.txt:201
 msgid "Prayer"
 msgstr "Молитва"
@@ -5779,7 +5779,7 @@ msgstr "Костяная дубина"
 msgid "This club is just a thigh bone from a large animal."
 msgstr "Эта дубина — просто бедренная кость крупного зверя."
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:390 assets_dev/worlds/mm9/data_tables/readable_items.txt:506
 msgid "Note"
 msgstr "Записка"
@@ -6568,7 +6568,7 @@ msgstr "Ледяной сосулемет"
 msgid "Ice Lobber"
 msgstr "Ледяной метатель"
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:109 assets_dev/worlds/mm9/data_tables/monster_data.txt:110 assets_dev/worlds/mm9/data_tables/monster_data.txt:111
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:112
 msgid "Town Guard"
@@ -6634,7 +6634,7 @@ msgstr "Солдат клана"
 msgid "Clan Corporal"
 msgstr "Капрал клана"
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:130
 msgid "Clan Sergeant"
 msgstr "Сержант клана"
@@ -6894,7 +6894,7 @@ msgstr "Лесной великан"
 msgid "Yanmir"
 msgstr "Янмир"
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:197
 msgid "Dragon King"
 msgstr "Король драконов"
@@ -23332,7 +23332,7 @@ msgstr ""
 msgid "Perhaps I can help you then."
 msgstr "Тогда, возможно, я смогу вам помочь."
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC308.rude:5
 msgid "Maybe some other time."
 msgstr "Может, в другой раз."
@@ -27336,7 +27336,7 @@ msgstr ""
 msgid "Yes!  What do you know about it?"
 msgstr "Да!  Что вы об этом знаете?"
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC40.rude:5 assets_dev/worlds/mm9/dialogue/rude/NPC53.rude:8 assets_dev/worlds/mm9/dialogue/rude/NPC68.rude:2
 msgid "Certainly"
 msgstr "Конечно"
@@ -33099,7 +33099,7 @@ msgstr "Осторожнее на обратном пути!"
 msgid "Sorry.  Nevermind"
 msgstr "Простите. Неважно."
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC8.rude:2
 msgid "OK."
 msgstr "Хорошо."
@@ -37749,7 +37749,7 @@ msgstr "Брат Рикар"
 msgid "Huckster"
 msgstr "Зазывала"
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:11 assets_dev/worlds/mm9/data_tables/monster_data.txt:25 assets_dev/worlds/mm9/data_tables/monster_data.txt:32
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:39 assets_dev/worlds/mm9/data_tables/monster_data.txt:46 assets_dev/worlds/mm9/data_tables/monster_data.txt:53
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:60 assets_dev/worlds/mm9/data_tables/monster_data.txt:64 assets_dev/worlds/mm9/data_tables/monster_data.txt:68
@@ -39687,7 +39687,7 @@ msgstr "Дверь заперта."
 msgid "Gas valve"
 msgstr "Газовый вентиль"
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/events/maps/bathhouse.lua:272
 msgid "Warning"
 msgstr "Предупреждение"
@@ -39754,7 +39754,7 @@ msgstr ""
 msgid "Manuscript"
 msgstr "Рукопись"
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/events/maps/beethoven.lua:213 assets_dev/worlds/mm9/events/maps/beethoven.lua:214 assets_dev/worlds/mm9/events/maps/beethoven.lua:215
 msgid "Stone door"
 msgstr "Каменная дверь"
@@ -39851,7 +39851,7 @@ msgstr "Стрелок на помосте"
 msgid "The chest is locked."
 msgstr "Сундук заперт."
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/events/maps/connectingtunnels.lua:56
 msgid "Coffin"
 msgstr "Гроб"
@@ -39872,7 +39872,7 @@ msgstr "Зеркало поворачивается ({degrees} градусов)
 msgid "Magic carpet"
 msgstr "Ковер-самолет"
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/events/maps/darkpassageway.lua:511 assets_dev/worlds/mm9/events/maps/darkpassageway.lua:512 assets_dev/worlds/mm9/events/maps/darkpassageway.lua:513
 #: assets_dev/worlds/mm9/events/maps/darkpassageway.lua:514
 msgid "Mirror"
@@ -40190,7 +40190,7 @@ msgstr "Дверь камеры"
 msgid "Antoni Banito"
 msgstr "Антони Банито"
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:504
 msgid "Grate"
 msgstr "Решетка"
@@ -40988,7 +40988,7 @@ msgstr "Маркел Великий не хватится одного из св
 msgid "Sickroom door"
 msgstr "Дверь лазарета"
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/events/maps/guberlandcity.lua:680 assets_dev/worlds/mm9/events/maps/traininghall.lua:398
 msgid "Bar"
 msgstr "Засов"
@@ -41741,7 +41741,7 @@ msgstr ""
 msgid "Jail door"
 msgstr "Дверь темницы"
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:445
 msgid "Dimensional Travel"
 msgstr "Путешествие по измерениям"
@@ -42336,7 +42336,7 @@ msgstr "Шип"
 msgid "Hard rock"
 msgstr "Твердая порода"
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:981
 msgid "Cave wall"
 msgstr "Стена пещеры"
@@ -42351,7 +42351,7 @@ msgstr "Сталактит"
 msgid "Torch"
 msgstr "Факел"
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:985
 msgid "Mine cart"
 msgstr "Вагонетка"
@@ -42984,7 +42984,7 @@ msgstr ""
 msgid "The valve will not turn."
 msgstr "Вентиль не поворачивается."
 
-# machine translation (Claude), review
+# imported from xeen-ru-0.10.po
 #: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:471 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:472
 msgid "Bolt"
 msgstr "Засов"
