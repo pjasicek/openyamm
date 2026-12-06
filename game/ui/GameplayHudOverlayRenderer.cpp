@@ -296,8 +296,10 @@ void GameplayHudOverlayRenderer::renderChestPanel(GameplayScreenRuntime &view, i
             continue;
         }
 
+        // The party inventory's bag and pouch buttons are drawn with it (renderPartyBagButtons).
         if (normalizedLayoutId.rfind("chestnestedinventory", 0) == 0
-            || normalizedLayoutId.rfind("chestinventorybag", 0) == 0)
+            || normalizedLayoutId.rfind("chestinventorybag", 0) == 0
+            || normalizedLayoutId.rfind("chestinventorypouch", 0) == 0)
         {
             continue;
         }

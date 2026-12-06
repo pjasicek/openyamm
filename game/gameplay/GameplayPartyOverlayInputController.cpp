@@ -535,16 +535,6 @@ void appendCharacterSkillUiRows(
     }
 }
 
-// "Water Magic 7 to 8: 3 skill points (8, shared with Fire Magic and Air Magic)" when the rules show raise costs.
-// What a pouch's button shows.
-std::string pouchHoverText(ItemPouch pouch)
-{
-    return pouch == ItemPouch::Crafting  ? Engine::tr("The party's crafting materials (Shift+B)")
-        : pouch == ItemPouch::Alchemy ? Engine::tr("The party's potions, bottles and reagents")
-        : pouch == ItemPouch::Quest   ? Engine::tr("The party's quest items")
-                                      : Engine::tr("New loot: what you leave here is trash");
-}
-
 // A hovered implant socket: its implant's name, else the socket's name and, while closed, that Implants opens it.
 std::string implantSocketHoverText(GameplayScreenRuntime &context, const Character &character, ImplantSocket socket)
 {
@@ -571,6 +561,7 @@ std::string implantSocketHoverText(GameplayScreenRuntime &context, const Charact
         : Engine::tr("{socket} socket: opens with the Implants skill", {{"socket", socketName}});
 }
 
+// "Water Magic 7 to 8: 3 skill points (8, shared with Fire Magic and Air Magic)" when the rules show raise costs.
 std::string skillRaiseCostHoverText(
     const Character &character,
     const std::string &canonicalSkill,
@@ -3643,7 +3634,7 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
                 {{"tab", InventoryBagOverview::tabNumeral(hoveredCharacterTarget.bagButton)},
                   {"key", int64_t(hoveredCharacterTarget.bagButton + 1)}})
         : hoveredCharacterTarget.type == GameplayCharacterPointerTargetType::InventoryPouchButton
-            ? pouchHoverText(ItemPouch(hoveredCharacterTarget.bagButton))
+            ? GameplayHudOverlaySupport::pouchHoverText(ItemPouch(hoveredCharacterTarget.bagButton))
         : hoveredCharacterTarget.type == GameplayCharacterPointerTargetType::ImplantsButton
             ? Engine::localize(displaySkillName("Implants"), "skill")
         : hoveredCharacterTarget.type == GameplayCharacterPointerTargetType::ImplantSocket

@@ -2540,6 +2540,14 @@ std::array<std::optional<ItemPouch>, 4> GameplayHudOverlaySupport::pouchButtons(
     return slots;
 }
 
+std::string GameplayHudOverlaySupport::pouchHoverText(ItemPouch pouch)
+{
+    return pouch == ItemPouch::Crafting  ? Engine::tr("The party's crafting materials (Shift+B)")
+        : pouch == ItemPouch::Alchemy ? Engine::tr("The party's potions, bottles and reagents")
+        : pouch == ItemPouch::Quest   ? Engine::tr("The party's quest items")
+                                      : Engine::tr("New loot: what you leave here is trash");
+}
+
 void GameplayHudOverlaySupport::renderPouchButton(
     GameplayScreenRuntime &context,
     const std::string &id,
