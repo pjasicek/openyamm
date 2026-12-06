@@ -33,7 +33,8 @@ bool takesPointerAction(const GameplayScreenRuntime &context, KeyboardAction act
 
 // On plain gameplay with the bar shown: holding Ctrl arms the bar (see armed); Ctrl and a bar key, or a Ctrl click on
 // a slot, opens the selector. Not while an action is bound to that Ctrl key, nor while the debug turbo movement (Ctrl)
-// moves the party. A plain click on a slot uses it (see clickedBarSlot). True when the frame's click was its own.
+// moves the party. A Ctrl click off the bar is the world's (a Thief's steal): it disarms the bar until Ctrl is pressed
+// anew. A plain click on a slot uses it (see clickedBarSlot). True when the frame's click was its own.
 // `allowed` is false while anything else is open; `pointerAllowed` while the cursor is free.
 bool handleBarInput(GameplayScreenRuntime &context, const GameplayInputFrame &input, int width, int height,
     bool allowed, bool pointerAllowed);

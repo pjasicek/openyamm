@@ -571,15 +571,24 @@ bool GameplaySoloBarSelector::handleBarInput(GameplayScreenRuntime &context, con
         }
     }
 
+    if (!ctrl)
+    {
+        selector.ctrlSpent = false;
+    }
+
     if (!allowed || !context.soloHud() || selector.open || !ctrl || ctrlTaken(context, input))
     {
         disarm(context);
         return false;
     }
 
-    // Held Ctrl pauses the game, frees the cursor and lights the keys until it is let go or a key is chosen.
-    selector.armed = true;
-    context.setStatusBarHoverText(Engine::tr("Click a key to choose what goes on it"));
+    // Held Ctrl pauses the game, frees the cursor and lights the keys until it is let go or a key is chosen. A press
+    // whose click went to the world (below) leaves play running until Ctrl is let go.
+    if (!selector.ctrlSpent)
+    {
+        selector.armed = true;
+        context.setStatusBarHoverText(Engine::tr("Click a key to choose what goes on it"));
+    }
 
     if (pointerAllowed && input.leftMouseButton.pressed)
     {
@@ -603,11 +612,24 @@ bool GameplaySoloBarSelector::handleBarInput(GameplayScreenRuntime &context, con
         }
     }
 
-    // A click elsewhere while armed is the bar's too: the world is paused under it.
-    if (pointerAllowed && input.leftMouseButton.pressed)
+    if (selector.armed && pointerAllowed && input.leftMouseButton.pressed)
     {
-        selector.pointerLatch = true;
-        return true;
+        // A click on the bar between its keys stays the bar's: the world is paused under it.
+        const std::optional<GameplayResolvedHudLayoutElement> panel =
+            GameplaySoloHud::barPanelRect(context, width, height);
+
+        if (panel && input.pointerX >= panel->x && input.pointerX < panel->x + panel->width
+            && input.pointerY >= panel->y && input.pointerY < panel->y + panel->height)
+        {
+            selector.pointerLatch = true;
+            return true;
+        }
+
+        // A click off the bar is the world's Ctrl+click, a Thief's steal from the creature under the cursor (freed
+        // where the crosshair stood): the bar lets go of this press of Ctrl and play runs on, so further Ctrl+clicks
+        // steal at the crosshair (issue #73).
+        selector.ctrlSpent = true;
+        disarm(context);
     }
 
     return false;

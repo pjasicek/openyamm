@@ -74,6 +74,9 @@ struct SoloBarSelectorState
     // Ctrl is held over plain gameplay (the selector closed): the game pauses, the cursor is free and every key of the
     // bar is lit, waiting for a click on a key or a key's number.
     bool armed = false;
+    // This press of Ctrl went to a click in the world (a Thief's steal, issue #73): play runs on and the bar arms again
+    // only when Ctrl is pressed anew.
+    bool ctrlSpent = false;
 };
 
 // Whether two bar slots hold the same thing: the spell, the talent, the kind of potion or scroll, the weapon action.

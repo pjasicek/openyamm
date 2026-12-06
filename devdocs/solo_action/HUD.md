@@ -573,7 +573,9 @@ can put there (`game/ui/GameplaySoloBarSelector.{h,cpp}`; the pure filter and as
   cursor from mouse look, lights every key of the bar with a gold rim and a soft glow and says "Click a key to choose
   what goes on it" in the status line. Letting go resumes play. Not while an action is bound to the held Ctrl key, and
   with the debug turbo movement (`[debug] turbo_movement`, also Ctrl) not while a movement key is held: Ctrl pressed
-  standing still arms the bar, a movement key then gives it back to the turbo.
+  standing still arms the bar, a movement key then gives it back to the turbo. A Ctrl click off the bar's panel is the
+  world's (a Thief's steal, issue #73, 2026-12-06): it disarms the bar and play runs on until Ctrl is let go, so
+  further Ctrl clicks steal at the crosshair; a click on the panel between keys stays the bar's.
 - **Opening.** Ctrl and a bar key (`ActionBar1`–`ActionBar10`, 1-0 by default), or a Ctrl
   click on a key (also under the cursor of the classic controls). Neither fires the key. Hovering a key with the
   cursor free says "Ctrl+click: choose what goes on this key" (empty) or the thing's name. With the selector open,
@@ -601,7 +603,7 @@ can put there (`game/ui/GameplaySoloBarSelector.{h,cpp}`; the pure filter and as
 
 **Found here.** Key 0 is also the default Follower Panel key, so in a solo run a plain 0 both uses the bar's key 0 and
 toggles the follower panel (before this work; Ctrl+0 no longer does). Ctrl+click on a monster or villager is Steal in
-the world; in a solo HUD Ctrl now arms the bar and pauses, so a solo run cannot steal with Ctrl+click.
+the world; the armed bar swallowed every click until issue #73 gave clicks off the bar back to the world.
 
 **Tests.** `tests/SoloRunTests.cpp`: the filter by tab and by a case-insensitive part of the name (headings only for
 matching categories, disabled tabs) and put/move/empty on the bar.

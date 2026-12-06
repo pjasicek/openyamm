@@ -16,6 +16,7 @@
 #include "game/rules/maw/MawRules.h"
 #include "game/events/EventRuntime.h"
 #include "game/ui/GameplayHudCommon.h"
+#include "game/ui/GameplaySoloBarSelector.h"
 #include "game/ui/GameplayTransportSchedule.h"
 #include "game/tables/WebOfWorldsTable.h"
 #include "game/ui/GameplayUiRuntime.h"
@@ -632,5 +633,45 @@ TEST_CASE("a cinematic that takes the view draws no first-person arms; an ambien
     session.cinematicRuntime().start(*pTalk, 0, world);
     REQUIRE(session.cinematicRuntime().active());
     CHECK(screen.firstPersonArmsShown());
+    screen.bindSettings(nullptr);
+}
+
+TEST_CASE("solo run: a Ctrl click off the action bar goes to the world, and the bar waits for Ctrl pressed anew")
+{
+    // Ctrl+click is a Thief's steal in the world; the armed bar swallowed it (issue #73).
+    using namespace OpenYAMM::Game;
+    GameSettings settings;
+    settings.soloHudPreview = true;
+    GameSession session;
+    GameplayScreenRuntime &screen = session.gameplayScreenRuntime();
+    screen.bindSettings(&settings);
+    REQUIRE(screen.soloHud());
+
+    GameplayInputFrame input = {};
+    input.screenWidth = 1600;
+    input.screenHeight = 900;
+    input.pointerX = 800.0f;
+    input.pointerY = 300.0f;
+    input.keyboardHeld[SDL_SCANCODE_LCTRL] = true;
+    CHECK_FALSE(GameplaySoloBarSelector::handleBarInput(screen, input, 1600, 900, true, true));
+    REQUIRE(GameplaySoloBarSelector::armed(screen));
+
+    // The click lands on no key of the bar: it is the world's, and the bar lets go of this press of Ctrl.
+    input.leftMouseButton = {.held = true, .pressed = true};
+    CHECK_FALSE(GameplaySoloBarSelector::handleBarInput(screen, input, 1600, 900, true, true));
+    CHECK_FALSE(GameplaySoloBarSelector::armed(screen));
+    CHECK_FALSE(GameplaySoloBarSelector::takesPointer(screen));
+
+    input.leftMouseButton = {.held = true};
+    GameplaySoloBarSelector::handleBarInput(screen, input, 1600, 900, true, true);
+    CHECK_FALSE(GameplaySoloBarSelector::armed(screen));
+
+    // Ctrl let go and pressed again arms the bar once more.
+    input.leftMouseButton = {};
+    input.keyboardHeld[SDL_SCANCODE_LCTRL] = false;
+    GameplaySoloBarSelector::handleBarInput(screen, input, 1600, 900, true, true);
+    input.keyboardHeld[SDL_SCANCODE_LCTRL] = true;
+    GameplaySoloBarSelector::handleBarInput(screen, input, 1600, 900, true, true);
+    CHECK(GameplaySoloBarSelector::armed(screen));
     screen.bindSettings(nullptr);
 }
