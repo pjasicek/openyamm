@@ -64,7 +64,7 @@ TABLE_TEXT_COLUMNS = {
     "npc_professions.txt": (1, [1]),
     "npc_topic.txt": (1, [1]),
     "npc_topic_text.txt": (1, [1]),
-    "roster.txt": (2, [1]),
+    "roster.txt": (2, [1, 123]),   # name; Blurb (the Adventurer's Inn biography, issue #84)
     "special_item_enchants.txt": (3, [1, 16]),
     "spells.txt": (2, [2, 4, 5, 6, 7, 8, 9]),
     "standard_item_enchants.txt": (3, [1]),
