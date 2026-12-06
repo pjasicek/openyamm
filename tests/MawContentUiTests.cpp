@@ -1381,12 +1381,14 @@ TEST_CASE("MAW's quest pouch takes what is worth nothing and is no gear; quests 
         REQUIRE(pDefinition != nullptr);
         return items.pouch(*pDefinition);
     };
-    // A key, a letter and a message scroll, all worth nothing.
+    // A key, a letter and a message scroll, all worth nothing, go there.
     CHECK(pouchOf(620) == ItemPouch::Quest);
     CHECK(pouchOf(1409) == ItemPouch::Quest);
     CHECK(pouchOf(732) == ItemPouch::Quest);
-    // Not what has a price (a Lich Jar, a recipe, a spell scroll), nor gear worth nothing (a blaster, the Wetsuit).
-    CHECK_FALSE(pouchOf(628).has_value());
+    // Not what has a price (a recipe, a spell scroll), unless items.txt flags it QuestItem (MM8's Lich Jar, the Lich
+    // promotion's; MM7's Knight Statuette; issue #82); nor gear worth nothing (a blaster, the Wetsuit).
+    CHECK(pouchOf(628) == ItemPouch::Quest);
+    CHECK(pouchOf(1419) == ItemPouch::Quest);
     CHECK_FALSE(pouchOf(700).has_value());
     CHECK_FALSE(pouchOf(300).has_value());
     CHECK_FALSE(pouchOf(866).has_value());

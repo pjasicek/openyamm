@@ -8905,24 +8905,27 @@ TEST_CASE("mm8 lich promotion only requires jars from necromancers")
     CHECK(harness.party().campaign().hasQuestBit(1548));
 }
 
-TEST_CASE("mm8 lich promotion finds and takes the Lost Book of Kehl from the party's quest pouch")
+TEST_CASE("mm8 lich promotion finds and takes the Lost Book of Kehl and the Lich Jar from the party's quest pouch")
 {
     const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
     OpenYAMM::Tests::HouseDialogueTestHarness harness(gameData);
     OpenYAMM::Game::Party &party = harness.party();
     party.setPartyPouches(true);
 
+    // The jar has a price but is flagged QuestItem (issue #82): it lies in the quest pouch beside the book.
     REQUIRE(party.setMemberClassName(1, "Necromancer"));
     REQUIRE(party.grantItemToMember(0, 611));
     REQUIRE(party.grantItemToMember(1, 628));
-    REQUIRE_EQ(party.pouchItems(OpenYAMM::Game::ItemPouch::Quest).size(), 1u);
+    REQUIRE_EQ(party.pouchItems(OpenYAMM::Game::ItemPouch::Quest).size(), 2u);
     REQUIRE_EQ(party.inventoryItemCount(611, 0), 1);
+    REQUIRE_EQ(party.inventoryItemCount(628, 1), 1);
 
     REQUIRE(harness.executeGlobalEvent(89));
 
     CHECK_EQ(party.member(1)->className, "Lich");
     CHECK(party.pouchItems(OpenYAMM::Game::ItemPouch::Quest).empty());
     CHECK_EQ(party.inventoryItemCount(611), 0);
+    CHECK_EQ(party.inventoryItemCount(628), 0);
     CHECK(party.campaign().hasQuestBit(1548));
 }
 

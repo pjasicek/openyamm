@@ -377,7 +377,7 @@ WorldItemSparkle worldItemSparkle(const InventoryItem &item, const ItemDefinitio
     {
         return WorldItemSparkle::Artifact;
     }
-    if (definition.value <= 0)
+    if (definition.value <= 0 || definition.hasContentFlag("QuestItem"))
     {
         return WorldItemSparkle::Quest;
     }

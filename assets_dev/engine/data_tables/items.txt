@@ -628,7 +628,7 @@ Item #	Pic File	Name	Value	Equip Stat	Skill Group	Mod1	Mod2	material	ID/Rep/St	N
 625	item283	Connector stone	0	N / A	Misc	0	0	0	0	Gem	367	0	0	0	0	Smooth stone without specific color.
 626	item207	Prophecies of the Sun	0	N / A	Misc	0	0	0	0	Book	78	0	0	0	0	"Quest Item: The writing inside this book reads like the ranting of a madman. Still, someone must have thought highly of it. The text is entirely hand scribed in a florid style. Inset illuminations bring to life scenes from the story which are, in turn, disturbing, outlandish or seemingly drawn from nightmare."
 627	item293	Remains of Korbu	0	N / A	Misc	0	0	0	0	Remains	100	0	0	0	0	"Quest Item: The remains of Korbu who some claim was the most powerful vampire of all times. He's not much to look at now, however. His skeleton has been almost completely dismantled--either by design or the ravages of time, and a wooden stake is nestled entirely within the ribcage."
-628	item294	Lich Jar	1800	N / A	Misc	0	0	0	0	Jar	101	0	0	0	0	Quest Item: A well made jar.
+628	item294	Lich Jar	1800	N / A	Misc	0	0	0	0	Jar	101	0	0	0	0	Quest Item: A well made jar.				QuestItem
 629	item295	Ring of Keys	0	N / A	Misc	0	0	0	0	Ring of Keys	102	0	0	0	0	Quest Item: Both the keys and ring are made of a metal you've never encountered before. The gemstones inset in the key heads are familiar to you. They are elemental heartstones like those incorporated in the conflux key Xanthor made for you.
 630	item298	Idol of the Snake	0	N / A	Misc	0	0	0	0	Idol	103	0	0	0	0	Quest Item: An Idol of the ancient snake god who was worshipped by the Serpentmen who used to dwell on the Dagger Wound Islands.
 631	item299	Big Brass Ring	0	N / A	Misc	0	0	0	0	Ring	104	0	0	0	0	Quest Item: A large ring of polished brass. It seems to be part of a door knocker.
@@ -1416,11 +1416,11 @@ Item #	Pic File	Name	Value	Equip Stat	Skill Group	Mod1	Mod2	material	ID/Rep/St	N
 1413	7item255	Sealed Letter 5	1200	N / A	Misc	0	0	5	0	Letter	237	0	0	0	0	A sealed letter.
 1414	7item256	Sealed Letter 6	2200	N / A	Misc	0	0	5	0	Letter	237	0	0	0	0	A sealed letter.
 1415	7item257	Sealed Letter 7	1400	N / A	Misc	0	0	5	0	Letter	237	0	0	0	0	A sealed letter.
-1416	7item258	Letter from Norbert Thrush to Lord Markham	1600	N / A	Misc	0	0	5	0	Letter	237	0	0	0	0	"Quest Item:  A letter from Norbert Thrush to Lord Markham.  Opening a sealed letter is in the poorest of taste, and would be frowned upon by both parties."
-1417	7item294	Lich Jar	1800	N / A	Misc	0	0	5	0	Jar	301	0	0	0	0	Quest Item:  Empty Jar
+1416	7item258	Letter from Norbert Thrush to Lord Markham	1600	N / A	Misc	0	0	5	0	Letter	237	0	0	0	0	"Quest Item:  A letter from Norbert Thrush to Lord Markham.  Opening a sealed letter is in the poorest of taste, and would be frowned upon by both parties."				QuestItem
+1417	7item294	Lich Jar	1800	N / A	Misc	0	0	5	0	Jar	301	0	0	0	0	Quest Item:  Empty Jar				QuestItem
 1418	7item260	Genie Lamp	2000	N / A	Misc	0	0	5	0	Lamp	246	0	0	0	0	"The genies captured in these lamps will usually reward those who set them free, though sometimes they take cruel delight in punishing the first living beings they encounter.  To use the genie lamp, pick the lamp up and left-click over the picture of your character in the inventory screen."
-1419	7item261	Knight Statuette	2500	N / A	Misc	0	0	5	0	Statuette	247	0	0	0	0	Quest Item:  A small statuette of a knightly figure.  The statuette seems to radiate a faint magic.
-1420	7item262	Eagle Statuette	3000	N / A	Misc	0	0	5	0	Statuette	248	0	0	0	0	Quest Item:  A small statuette of a proud eagle.  The statuette seems to radiate a faint magic.
+1419	7item261	Knight Statuette	2500	N / A	Misc	0	0	5	0	Statuette	247	0	0	0	0	Quest Item:  A small statuette of a knightly figure.  The statuette seems to radiate a faint magic.				QuestItem
+1420	7item262	Eagle Statuette	3000	N / A	Misc	0	0	5	0	Statuette	248	0	0	0	0	Quest Item:  A small statuette of a proud eagle.  The statuette seems to radiate a faint magic.				QuestItem
 1421	7item263	Angel Statuette	0	N / A	Misc	0	0	1	0	Statuette	249	0	0	0	0	Quest Item:  A small statuette of an angel.  The statuette seems to radiate a faint magic.
 1422	7item365	Big Tapestry	0	N / A	Misc	0	0	3	0	Tapestry	299	0	0	0	0	"A large tapestry, suitable for hanging in castles."
 1423	7item265	Angel Statue Painting	0	N / A	Misc	0	0	5	0	Painting	251	0	0	0	0	Quest Item:  A painting of the angel fountain in the courtyard of Castle Ironfist.

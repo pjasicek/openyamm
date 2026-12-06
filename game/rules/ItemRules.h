@@ -294,9 +294,9 @@ public:
     virtual std::optional<ItemPouch> pouch(const ItemDefinition &definition) const;
     // Whether the ruleset always has the pouches `pouch` names (the inventory's endless tabs). Standard: no.
     virtual bool hasPouches() const;
-    // A quest item: what is worth nothing and is no gear (keys, letters, message scrolls, trophies; the user,
-    // 2026-11-17), potions' bottles and reagents aside. Where quest items lie in a pouch this decides which they are:
-    // under a ruleset with pouches, and in a co-op session under any (Party::pouchFor).
+    // A quest item: what is worth nothing, or is flagged QuestItem in items.txt, and is no gear (keys, letters, message
+    // scrolls, trophies; the user, 2026-11-17), potions' bottles and reagents aside. Where quest items lie in a pouch
+    // this decides which they are: under a ruleset with pouches, and in a co-op session under any (Party::pouchFor).
     static bool questItem(const ItemDefinition &definition);
     // The pouch of the party's potions, bottles and reagents (alchemy) or of its quest items (quest), else none: MAW's
     // pouches but the crafting one, which Standard has too while the Gameplay setting Party pouches is on

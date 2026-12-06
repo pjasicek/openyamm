@@ -356,7 +356,9 @@ bool ItemRules::questItem(const ItemDefinition &definition)
         "Weapon", "Weapon2", "Weapon1or2", "Missile", "WeaponW", "Armor", "Shield", "Helm", "Belt", "Cloak",
         "Gauntlets", "Boots", "Ring", "Amulet", "Gold", "Bottle", "Reagent", "Herb"};
 
-    return definition.itemId != 0 && definition.value == 0 && !definition.name.empty()
+    // A few quest items have a price (MM6's Lich Jar, MM7's statuettes): items.txt flags those QuestItem.
+    return definition.itemId != 0 && (definition.value == 0 || definition.hasContentFlag("QuestItem"))
+        && !definition.name.empty()
         && std::find(NoQuestItem.begin(), NoQuestItem.end(), definition.equipStat) == NoQuestItem.end();
 }
 
