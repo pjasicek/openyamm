@@ -39,6 +39,7 @@
 #include "game/party/Party.h"
 #include "game/rules/CorpseLoot.h"
 #include "game/tables/SpellTable.h"
+#include "game/ui/GameplayOverlayTypes.h"
 
 #include <array>
 #include <optional>
