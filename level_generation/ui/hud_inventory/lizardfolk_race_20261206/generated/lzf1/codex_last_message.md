@@ -1,0 +1,3 @@
+Saved all eight `lzf1` condition portraits made with the built-in image generator. Each PNG is **1024×1536**. Visual comparison against the source frames showed no need for corrective regeneration. Pixel-level alignment was not measured.
+
+[Portrait folder](/home/pjasicek/github/OpenYAMM/level_generation/ui/hud_inventory/lizardfolk_race_20261206/generated/lzf1) · [Per-slot prompts and generation records](/home/pjasicek/github/OpenYAMM/level_generation/ui/hud_inventory/lizardfolk_race_20261206/generated/lzf1/generation_runs.json)

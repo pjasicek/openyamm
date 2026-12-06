@@ -89,6 +89,18 @@ race_class_availability:
   - race: Zombie
     race_id: 10
     classes: []
+  # Lizardfolk (level_generation/ui/hud_inventory/lizardfolk_race_20261206): the Minotaur's classes, without a race
+  # class of their own.
+  - race: Lizardfolk
+    race_id: 11
+    classes:
+      - Cleric
+      - Druid
+      - Knight
+      - Monk
+      - Paladin
+      - Ranger
+      - Sorcerer
 
 # card: the new-game screen's card (gameplay/continent_selection.yml places one per card, left to right by order);
 # a continent without one is not offered there. Optional short_title names the continent everywhere but the card
@@ -98,7 +110,7 @@ new_game_continents:
     key: jadame
     name: Jadame
     available_class_ids: [5, 8, 10, 16, 20, 38, 40, 44]
-    available_race_ids: [0, 1, 2, 3, 4, 5, 7, 8, 9]
+    available_race_ids: [0, 1, 2, 3, 4, 5, 7, 8, 9, 11]
     portrait_exceptions: []
     card:
       order: 4
@@ -110,7 +122,7 @@ new_game_continents:
     key: antagarich
     name: Antagarich
     available_class_ids: [0, 4, 12, 16, 22, 26, 30, 34, 42]
-    available_race_ids: [0, 3, 7, 8, 9]
+    available_race_ids: [0, 3, 7, 8, 9, 11]
     portrait_exceptions: []
     card:
       order: 3
@@ -122,7 +134,7 @@ new_game_continents:
     key: enroth
     name: Enroth
     available_class_ids: [0, 4, 12, 16, 26, 42]
-    available_race_ids: [0, 3, 7, 9]
+    available_race_ids: [0, 3, 7, 9, 11]
     portrait_exceptions: []
     card:
       order: 2
@@ -134,7 +146,7 @@ new_game_continents:
     key: between_time
     name: "Between time"
     available_class_ids: [4, 8, 16, 20, 38, 40, 44]
-    available_race_ids: [0, 1, 2, 3, 4, 9]
+    available_race_ids: [0, 1, 2, 3, 4, 9, 11]
     portrait_exceptions: []
   # MM9 (Chedian, worlds/mm9), offered when that world is mounted: every base class but the Necromancer (the user,
   # 2026-11-05: no Necromancer start, as in MM6/MM7), every race but the undead; the start is continent_settings.txt
@@ -143,7 +155,7 @@ new_game_continents:
     key: chedian
     name: Chedian
     available_class_ids: [0, 4, 8, 10, 12, 16, 20, 22, 26, 30, 34, 38, 40, 42]
-    available_race_ids: [0, 1, 2, 3, 4, 5, 7, 8, 9]
+    available_race_ids: [0, 1, 2, 3, 4, 5, 7, 8, 9, 11]
     portrait_exceptions: []
     card:
       order: 5

@@ -9,6 +9,8 @@
 #include "game/items/ItemRuntime.h"
 #include "game/party/Party.h"
 #include "game/party/SpellIds.h"
+#include "game/rules/GameRules.h"
+#include "game/rules/maw/MawRules.h"
 
 #include "tests/RegressionGameData.h"
 
@@ -1814,4 +1816,64 @@ TEST_CASE("special items carry the enchantment their item row names (OY-553)")
     party.assignSpecialItemEnchants();
     CHECK(pMember->rulesetState.storedBags[1].back().specialEnchantId == pBow->specialItemSpecialEnchantId);
     CHECK(pMember->equipmentRuntime.bow.specialEnchantId == pBow->specialItemSpecialEnchantId);
+}
+
+TEST_CASE("a MAW Lizardfolk pairs two spears below Spear Master; a shield still needs Master")
+{
+    using namespace OpenYAMM::Game;
+    const OpenYAMM::Tests::RegressionGameData &gameData = requireRegressionGameData();
+    const ItemDefinition *pSteelSpear = gameData.itemTable.get(42);
+    const ItemDefinition *pWarSpear = gameData.itemTable.get(44);
+    const ItemDefinition *pShield = gameData.itemTable.get(101);
+    const ItemDefinition *pSword = gameData.itemTable.get(1);
+    REQUIRE(pSteelSpear != nullptr);
+    REQUIRE(pWarSpear != nullptr);
+    REQUIRE(pShield != nullptr);
+    REQUIRE(pSword != nullptr);
+
+    MawRules rules(RulesetOptions{}, MawMapLevels{});
+    bindGameRules(&rules.gameRules());
+
+    Character lizard = {};
+    lizard.raceId = 11;
+    lizard.skills["Spear"] = {"Spear", 4, SkillMastery::Expert};
+    lizard.skills["Shield"] = {"Shield", 1, SkillMastery::Normal};
+    lizard.skills["Sword"] = {"Sword", 1, SkillMastery::Normal};
+    lizard.equipment.mainHand = 42;
+
+    const auto plan = [&](const ItemDefinition &item, bool preferOffHand)
+    {
+        return GameMechanics::resolveCharacterEquipPlan(
+            lizard, item, &gameData.itemTable, nullptr, std::nullopt, preferOffHand);
+    };
+
+    std::optional<CharacterEquipPlan> offHandSpear = plan(*pWarSpear, true);
+    REQUIRE(offHandSpear.has_value());
+    CHECK(offHandSpear->targetSlot == EquipmentSlot::OffHand);
+    CHECK_FALSE(offHandSpear->displacedSlot.has_value());
+    CHECK_FALSE(plan(*pShield, true).has_value());
+    // A sword (Novice) cannot go in the off hand: it takes the spear's place.
+    std::optional<CharacterEquipPlan> sword = plan(*pSword, true);
+    REQUIRE(sword.has_value());
+    CHECK(sword->targetSlot == EquipmentSlot::MainHand);
+
+    // With a spear in the off hand, the main-hand spear may be swapped.
+    lizard.equipment.offHand = 44;
+    std::optional<CharacterEquipPlan> mainHandSpear = plan(*pSteelSpear, false);
+    REQUIRE(mainHandSpear.has_value());
+    CHECK(mainHandSpear->targetSlot == EquipmentSlot::MainHand);
+
+    // Below Expert the spear stays in the main hand; a human does not get the passive.
+    lizard.equipment.offHand = 0;
+    lizard.skills["Spear"].mastery = SkillMastery::Normal;
+    std::optional<CharacterEquipPlan> noviceSpear = plan(*pWarSpear, true);
+    REQUIRE(noviceSpear.has_value());
+    CHECK(noviceSpear->targetSlot == EquipmentSlot::MainHand);
+    lizard.raceId = 0;
+    lizard.skills["Spear"].mastery = SkillMastery::Expert;
+    std::optional<CharacterEquipPlan> humanSpear = plan(*pWarSpear, true);
+    REQUIRE(humanSpear.has_value());
+    CHECK(humanSpear->targetSlot == EquipmentSlot::MainHand);
+
+    bindGameRules(nullptr);
 }

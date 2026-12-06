@@ -54,6 +54,8 @@ enum Race : uint32_t
     Elf = 7,
     Goblin = 8,
     Dwarf = 9,
+    // OpenYAMM's own race, modelled on the Minotaur (level_generation/ui/hud_inventory/lizardfolk_race_20261206).
+    Lizardfolk = 11,
 };
 
 // A vampire's Preservation at night and in dungeons, in game seconds.
@@ -66,7 +68,7 @@ struct RaceSkills
     std::array<const char *, 4> skills;
 };
 
-constexpr std::array<RaceSkills, 7> FlatSkillBonuses = {{
+constexpr std::array<RaceSkills, 8> FlatSkillBonuses = {{
     {Human, {"LeatherArmor", "ChainArmor", "PlateArmor", "Shield"}},
     {DarkElf, {"Bow", "Spear", "Meditation", nullptr}},
     {Elf, {"Bow", "Spear", "Meditation", nullptr}},
@@ -74,6 +76,7 @@ constexpr std::array<RaceSkills, 7> FlatSkillBonuses = {{
     {Troll, {"Regeneration", "Mace", "Staff", nullptr}},
     {Goblin, {"Sword", "Mace", "Dagger", "LeatherArmor"}},
     {Dwarf, {"Shield", "Bodybuilding", nullptr, nullptr}},
+    {Lizardfolk, {"Spear", nullptr, nullptr, nullptr}},
 }};
 
 struct RaceElement
@@ -1226,6 +1229,12 @@ std::vector<std::string> MawClassRules::raceNotes(const Character &character) co
                 : "Leeches 5% of melee and 2.5% of ranged and spell damage as hit points, half as much as a "
                   "Vampire."));
         notes.push_back(Engine::tr("Preservation at night and in dungeons."));
+    }
+
+    if (character.raceId == Lizardfolk)
+    {
+        // MawItemRules::wield.
+        notes.push_back(Engine::tr("Wields a spear in each hand from Expert in Spear, halberds from Master."));
     }
 
     return notes;

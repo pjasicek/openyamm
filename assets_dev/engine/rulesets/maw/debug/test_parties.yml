@@ -1147,6 +1147,15 @@ parties:
       - {name: Ogg, class: Troll, promoted: WarTroll}
       - {name: Ilyth, class: DarkElf, promoted: Patriarch}
 
+  - id: lizardfolk
+    title: "Lizardfolk: both lizardmen and both lizardwomen, for their dolls and spears"
+    members:
+      - {name: Ssarak, class: Knight, race: Lizardfolk, promoted: Champion}
+      - {name: Ixtla, class: Paladin, race: Lizardfolk, promoted: Hero}
+      - {name: Kesh, class: Ranger, race: Lizardfolk, promoted: RangerLord}
+      - {name: Zahra, class: Cleric, race: Lizardfolk, promoted: PriestLight}
+      - {name: Thessk, class: Monk, race: Lizardfolk, promoted: Master}
+
   - id: hybrids
     title: "Monk, ranger, druid, lich and dark priest"
     members:

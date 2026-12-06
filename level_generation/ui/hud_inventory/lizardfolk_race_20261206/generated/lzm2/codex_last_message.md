@@ -1,0 +1,3 @@
+Generated all eight `lzm2` condition portraits with the built-in image tool and saved them in [generated/lzm2](/home/pjasicek/github/OpenYAMM/level_generation/ui/hud_inventory/lizardfolk_race_20261206/generated/lzm2). The [generation log](/home/pjasicek/github/OpenYAMM/level_generation/ui/hud_inventory/lizardfolk_race_20261206/generated/lzm2/generation_runs.json) records each prompt and output path.
+
+All eight PNGs are 1024×1536. I checked framing and alignment visually against the inputs. No frame needed corrective regeneration.

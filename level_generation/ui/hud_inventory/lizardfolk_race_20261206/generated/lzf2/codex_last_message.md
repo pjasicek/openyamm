@@ -1,0 +1,3 @@
+Saved all eight `lzf2` condition portraits as 1024×1536 PNGs in [generated/lzf2](/home/pjasicek/github/OpenYAMM/level_generation/ui/hud_inventory/lizardfolk_race_20261206/generated/lzf2). Slot 12 was regenerated once to better match the original horn tips. The [generation record](/home/pjasicek/github/OpenYAMM/level_generation/ui/hud_inventory/lizardfolk_race_20261206/generated/lzf2/generation_runs.json) includes each prompt, output path, and retry status.
+
+Canvas dimensions were verified for every file. Silhouette and facial landmark alignment were checked visually.

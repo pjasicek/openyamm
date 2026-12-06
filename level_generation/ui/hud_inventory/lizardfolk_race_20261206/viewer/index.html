@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lizardfolk party members</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a game's own character screen, quiet and exact: what the player will see, nothing invented.
+   IDEA: the page behaves like the inventory screen: doll pane on one side, the portrait oval on the other.
+   PICTURE: the engine's own renders of each lizard in eight outfits, and the face in its bronze oval.
+   COLOUR and TYPE: slate stone ground, bronze rims, parchment text (the game's palette, dark in both themes); Alegreya, the game's font.
+   LAYOUT: character tabs, then doll and portrait side by side, then the party bar and whole screen, then notes. */
+:root{color-scheme:dark;--bg:#151a17;--panel:#1e2521;--rim:#3a3226;--bronze:#c9a45c;--ink:#e9e0c9;--dim:#a99f88;--warn:#e0825c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Alegreya,Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:24px;margin-bottom:12px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--dim);max-width:70ch;margin:8px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tab{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--rim);color:var(--ink);
+  border-radius:10px;padding:6px 14px 6px 6px;font:500 16px "Alegreya Sans",sans-serif;cursor:pointer;min-height:44px}
+.tab img{width:46px;height:53px;border-radius:6px;display:block}
+.tab[aria-selected=true]{border-color:var(--bronze);box-shadow:0 0 0 1px var(--bronze) inset}
+.tab small{display:block;color:var(--dim);font-size:13px}
+button:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.pane{background:#0d100e;border:2px solid var(--rim);border-radius:6px;overflow:hidden;position:relative}
+.doll img{display:block;width:100%;height:auto;aspect-ratio:330/650}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{background:var(--panel);border:1px solid var(--rim);color:var(--ink);border-radius:999px;padding:8px 13px;
+  font:500 14px "Alegreya Sans",sans-serif;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--bronze);color:#1b160d;border-color:var(--bronze)}
+.cap{margin:10px 0 0;color:var(--dim);font-size:15px}
+.cap b{color:var(--ink);font-weight:500}
+.flag{color:var(--warn)}
+.portrait{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
+.oval{width:252px;height:330px;border-radius:50%;padding:8px;background:radial-gradient(#2b3a31,#18201b 70%);
+  border:5px solid #a88a4e;box-shadow:0 0 0 2px #5d4c2c,0 0 0 7px #2a7a4a,inset 0 0 18px #000;display:grid;place-items:center}
+.face{width:236px;height:316px;background-repeat:no-repeat;background-size:13216px 316px}
+.big .face{transform:scale(1)}
+.meta h3{font:700 22px Alegreya,serif;margin:0}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:13px;margin-left:6px;vertical-align:2px}
+.t-art{background:#2f3a30;color:#cfe3cf}.t-gen{background:#463a1d;color:#f1d58e}.t-shift{background:#4a2d24;color:#f2b9a2}
+.seq{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;margin-top:22px}
+.cell{background:var(--panel);border:1px solid var(--rim);border-radius:6px;padding:3px 2px 2px;cursor:pointer;color:var(--dim);
+  font:13px "Alegreya Sans",sans-serif;display:flex;flex-direction:column;align-items:center}
+.cell .face{width:59px;height:79px;background-size:3304px 79px}
+.cell[aria-pressed=true]{border-color:var(--bronze);color:var(--ink)}
+.cell.gen{box-shadow:inset 0 -3px 0 #c9a45c}.cell.shift{box-shadow:inset 0 -3px 0 #e0825c}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--dim);font-size:14px;margin-top:8px}
+.shot img{display:block;width:100%;height:auto}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:24px;align-items:start;margin-top:16px}
+.roster img{width:100%;max-width:220px;aspect-ratio:126/146;image-rendering:auto;border:2px solid var(--rim);border-radius:6px;display:block}
+ul.notes{margin:0;padding-left:20px;max-width:80ch}ul.notes li{margin:6px 0}
+code{font-size:14px;color:#d9cfb6;overflow-wrap:anywhere}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}.doll{max-width:360px}.portrait{grid-template-columns:minmax(0,1fr)}
+  .oval{margin:0 auto}.row2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){.oval{width:200px;height:262px}.oval .face{width:184px;height:246px;background-size:10304px 246px}}
+@media(prefers-reduced-motion:reduce){.seq{display:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Lizardfolk party members, as the game draws them</h1>
+  <p class="lede">Every doll below is an engine screenshot: the MAW <code>testparty</code> with each portrait in eight
+  outfits put on with the <code>doll</code> console command. The faces are the installed frames, shown in the party
+  bar's oval at the screen's own size (118×158 at 2×).</p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap main">
+  <section aria-label="Doll">
+    <div class="pane doll"><img id="doll" alt=""></div>
+    <div class="chips" id="outfits"></div>
+    <p class="cap" id="outfitCap"></p>
+  </section>
+  <section aria-label="Portrait">
+    <div class="portrait">
+      <div class="oval big"><div class="face" id="bigFace" role="img"></div></div>
+      <div class="meta">
+        <h3 id="frameTitle"></h3>
+        <p class="cap" id="frameNote"></p>
+        <div class="seq" id="seq"></div>
+        <div class="legend"><span><span class="tag t-art">artist</span> the artist's render</span>
+          <span><span class="tag t-gen">generated</span> condition repainted by image generation</span>
+          <span><span class="tag t-shift">shifted</span> frame 34 moved down</span></div>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>In the game</h2>
+  <div class="pane shot" style="max-width:900px"><img src="bar.jpg" alt="The party bar with the four lizardfolk portraits and a fifth"></div>
+  <div class="row2">
+    <div class="pane shot"><img id="screen" alt=""></div>
+    <div class="roster"><img id="roster" alt=""><p class="cap">Roster portrait (Adventurer's Inn), 126×146.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>What is final and what is not</h2>
+  <ul class="notes">
+    <li>Dolls, hands and the fingers overlay are cut from the artist's poses; armour, helmets, boots, cloaks, belts,
+      gauntlets and weapons use the game's own male and female doll pictures.</li>
+    <li class="flag">Two spears (MAW passive): the off-hand spear is drawn lying across the hips. That is how the engine draws
+      a spear in the off hand today; it needs its own off-hand placement.</li>
+    <li>Condition faces 08, 09, 11, 12, 37, 38, 39 and 54 are image-generated from the artist's own frames (silhouette kept);
+      an artist re-render of any of them replaces it.</li>
+    <li>Dodge frames 35 and 36 are frame 34 moved down, not new art.</li>
+    <li>Lizardman 1 speaks with its own ElevenLabs voice; the other three borrow MM8 voices until the account has free voice slots.</li>
+  </ul>
+</div></section>
+
+<script>
+{
+const SETS=[
+  {key:'lzm1',name:'Lizardman 1',row:79,voice:'own voice (set 97)'},
+  {key:'lzm2',name:'Lizardman 2',row:81,voice:'borrowed MM8 voice'},
+  {key:'lzf1',name:'Lizardwoman 1',row:80,voice:'borrowed MM8 voice'},
+  {key:'lzf2',name:'Lizardwoman 2',row:82,voice:'borrowed MM8 voice'}];
+const OUTFITS=[
+  ['unarmed','Unarmed','Nothing worn.'],
+  ['traveller','Traveller','Leather jerkin, cloak, belt, boots, longsword.'],
+  ['knight','Knight','Banded plate, full helm, gauntlets, cloak, sword and shield.'],
+  ['spear','Spear','Chainmail, Lizardman Helm, boots, one war spear.'],
+  ['two_spears','Two spears','MAW passive: a spear in each hand, chainmail, Lizardman Helm, belt.'],
+  ['two_handed','Two-handed','Minotaur plate, battle helm, gauntlets, two-handed sword.'],
+  ['caster','Caster','Regnan leather, temple cloak, belt, orb staff.'],
+  ['archer','Archer','Hardened leather vest, recurve bow on the back, crystal dagger, gloves.']];
+const MEANING=['neutral','cursed: heavy-lidded, drained','weak: eyes almost closed','asleep: eyes closed, head tilted',
+ 'fear: wide eyes, open mouth','drunk: tilted, loose grin','insane: manic grin','poisoned: sickly skin','diseased: pustules',
+ 'paralyzed: fixed stare','unconscious: eyes closed, bruise','petrified: grey stone','blink','wink','mouth slightly open',
+ 'lips pursed','look up','glance aside','look left','look down','talk: mouth closed','talk: mouth open',
+ 'talk: open smile','talk: O mouth','head shake: turned far','head shake: turned half','head shake: slightly turned',
+ 'head shake: half, other side','head shake: far, other side','nod: head up','nod: slightly up','nod: level','nod: down',
+ 'dodge: head tilted aside','dodge: ducking low','dodge: almost out of frame','hit, minor: bruise, wince',
+ 'hit, moderate: cut, bruise','hit, major: battered','smile','wide smile','frown','casting: eyes squeezed shut',
+ 'determined, lips parted','pout','scared: raised brows','eyes closed, calm','smug smile','disgust: tongue out','happy',
+ 'suspicious squint','slight smile','angry','enraged: red flush, snarl','grin','shout, mouth wide open'];
+const GEN=[8,9,11,12,37,38,39,54],SHIFT=[35,36];
+const SEQS=[['Blink',[1,13,1]],['Talk',[21,22,23,22,24,21]],['Nod',[30,31,32,33,32,31,1]],
+  ['Shake',[27,26,25,26,27,28,29,28,27,1]],['Dodge',[34,35,36,35,34,1]],['Hit',[37,38,39,38,1]]];
+let cur=0,outfit='knight',frame=1,timer=null;
+const $=id=>document.getElementById(id);
+const kind=n=>GEN.includes(n)?'gen':SHIFT.includes(n)?'shift':'art';
+const label={art:'artist',gen:'generated',shift:'shifted'};
+function face(el,n,w){el.style.backgroundImage=`url(faces/${SETS[cur].key}.webp)`;el.style.backgroundPosition=`${-(n-1)*w}px 0`}
+function drawFrame(){
+  const big=$('bigFace');face(big,frame,big.clientWidth||236);
+  const k=kind(frame);
+  $('frameTitle').innerHTML=`Frame ${String(frame).padStart(2,'0')} <span class="tag t-${k}">${label[k]}</span>`;
+  $('frameNote').textContent=MEANING[frame-1];
+  for(const c of $('grid').children)c.setAttribute('aria-pressed',String(+c.dataset.n===frame));
+}
+function drawSet(){
+  const s=SETS[cur];
+  for(const t of $('tabs').children)t.setAttribute('aria-selected',String(+t.dataset.i===cur));
+  $('grid').innerHTML=MEANING.map((m,i)=>{const n=i+1,k=kind(n);
+    return `<button class="cell ${k==='art'?'':k}" data-n="${n}" title="${n}: ${m}"><span class="face"></span>${String(n).padStart(2,'0')}</button>`}).join('');
+  for(const c of $('grid').children)face(c.querySelector('.face'),+c.dataset.n,59);
+  $('screen').src=`screens/${s.key}.jpg`;$('screen').alt=`${s.name} in the knight outfit, the whole character screen`;
+  $('roster').src=`roster/${s.key}.png`;$('roster').alt=`${s.name} roster portrait`;
+  drawOutfit();drawFrame();
+}
+function drawOutfit(){
+  const s=SETS[cur],o=OUTFITS.find(x=>x[0]===outfit);
+  $('doll').src=`dolls/${s.key}_${outfit}.jpg`;$('doll').alt=`${s.name}: ${o[1]}`;
+  for(const c of $('outfits').children)c.setAttribute('aria-pressed',String(c.dataset.o===outfit));
+  $('outfitCap').innerHTML=`<b>${s.name}</b> (character_data row ${s.row}, ${s.voice}). ${o[2]}`+
+    (outfit==='two_spears'?' <span class="flag">The off-hand spear lies sideways: see the notes.</span>':'');
+}
+function play(seq){
+  clearInterval(timer);let i=0;
+  timer=setInterval(()=>{frame=seq[i++];drawFrame();if(i>=seq.length)clearInterval(timer)},260);
+}
+$('tabs').innerHTML=SETS.map((s,i)=>`<button class="tab" role="tab" data-i="${i}"><img src="roster/${s.key}.png" alt="">`+
+  `<span>${s.name}<small>${s.key}</small></span></button>`).join('');
+$('outfits').innerHTML=OUTFITS.map(o=>`<button class="chip" data-o="${o[0]}">${o[1]}</button>`).join('');
+$('seq').innerHTML=SEQS.map((q,i)=>`<button class="chip" data-q="${i}">${q[0]}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){cur=+b.dataset.i;location.hash=SETS[cur].key;drawSet()}});
+$('outfits').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){outfit=b.dataset.o;drawOutfit()}});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.cell');if(b){clearInterval(timer);frame=+b.dataset.n;drawFrame()}});
+$('seq').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)play(SEQS[+b.dataset.q][1])});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea'))return;
+  const i=OUTFITS.findIndex(o=>o[0]===outfit);
+  if(e.key==='ArrowRight'){outfit=OUTFITS[(i+1)%OUTFITS.length][0];drawOutfit()}
+  if(e.key==='ArrowLeft'){outfit=OUTFITS[(i+OUTFITS.length-1)%OUTFITS.length][0];drawOutfit()}
+});
+const fromHash=()=>{const i=SETS.findIndex(s=>'#'+s.key===location.hash);if(i>=0)cur=i};
+window.addEventListener('hashchange',()=>{fromHash();drawSet()});
+window.addEventListener('resize',drawFrame);
+fromHash();drawSet();
+}
+</script>
+</body>
+</html>

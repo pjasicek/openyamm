@@ -1,0 +1,2250 @@
+# Written by gen_jobs.py from script.py; edit those.
+schema: openyamm.elevenlabs.jobs.v1
+budget: 8000
+defaults:
+  variants: 1
+  formats:
+  - wav_48000
+  - mp3_44100_192
+jobs:
+- id: vd_lzm1
+  group: 'Voices: designs'
+  kind: voice_design
+  title: 'Lizardfolk Male A: the voice design'
+  use: Voice Design previews (three); the chosen one is saved as the voice
+  voice_name: OpenYAMM Lizardfolk Male A
+  model: eleven_ttv_v3
+  variants: 1
+  text: Greetings, warm-blood. My spear is yours. Small prey... easy meat. That one is big. Careful. Hsss! It bit me! I bleed.
+    I need a healer. Locked. We need the key. Great prey falls! Not enough gold. This one is good.
+  prompt: 'A reptilian humanoid warrior, male, a veteran hunter of the swamps: a low, dry, gravelly baritone with a throaty
+    rasp, a slight hiss on the s sounds, slow and blunt, few words, calm menace, a cold patience. Clear diction, every word
+    understandable, no accent. Close, dry studio recording.'
+- id: vd_lzm2
+  group: 'Voices: designs'
+  kind: voice_design
+  title: 'Lizardfolk Male B: the voice design'
+  use: Voice Design previews (three); the chosen one is saved as the voice
+  voice_name: OpenYAMM Lizardfolk Male B
+  model: eleven_ttv_v3
+  variants: 1
+  text: Greetings, warm-blood. My spear is yours. Small prey... easy meat. That one is big. Careful. Hsss! It bit me! I bleed.
+    I need a healer. Locked. We need the key. Great prey falls! Not enough gold. This one is good.
+  prompt: 'A reptilian humanoid scout, male, young and quick: a lighter, wiry tenor with a dry scratchy edge, sibilant and
+    a little hissing on the s sounds, clipped and alert, a sly grin in the voice. Clear diction, every word understandable,
+    no accent. Close, dry studio recording.'
+- id: vd_lzf1
+  group: 'Voices: designs'
+  kind: voice_design
+  title: 'Lizardfolk Female A: the voice design'
+  use: Voice Design previews (three); the chosen one is saved as the voice
+  voice_name: OpenYAMM Lizardfolk Female A
+  model: eleven_ttv_v3
+  variants: 1
+  text: Greetings, warm-blood. My spear is yours. Small prey... easy meat. That one is big. Careful. Hsss! It bit me! I bleed.
+    I need a healer. Locked. We need the key. Great prey falls! Not enough gold. This one is good.
+  prompt: 'A reptilian humanoid huntress, female, proud and fierce: a mid-low, husky alto with a dry rasp, a soft hiss on
+    the s sounds, confident and terse, a predator''s calm. Clear diction, every word understandable, no accent. Close, dry
+    studio recording.'
+- id: vd_lzf2
+  group: 'Voices: designs'
+  kind: voice_design
+  title: 'Lizardfolk Female B: the voice design'
+  use: Voice Design previews (three); the chosen one is saved as the voice
+  voice_name: OpenYAMM Lizardfolk Female B
+  model: eleven_ttv_v3
+  variants: 1
+  text: Greetings, warm-blood. My spear is yours. Small prey... easy meat. That one is big. Careful. Hsss! It bit me! I bleed.
+    I need a healer. Locked. We need the key. Great prey falls! Not enough gold. This one is good.
+  prompt: 'A reptilian humanoid swamp mystic, female, older and wry: a smooth, cool mezzo voice with a breathy, whispery edge,
+    a lingering hiss on the s sounds, unhurried and knowing, dry humour. Clear diction, every word understandable, no accent.
+    Close, dry studio recording.'
+- id: lz_lzm1_5000_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Disarmed (slot 5000), untreated
+  line: The trap is dead.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: The trap is dead.
+- id: lz_lzm1_5000
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5000_take
+  use: 'Disarmed (slot 5000): sound 9400'
+  line: The trap is dead.
+  loudness_db: -10
+  shift: &id001
+    pitch: 0
+    formant: -1
+  highpass_hz: 80
+- id: lz_lzm1_5001_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Disarmed (slot 5001), untreated
+  line: Harmless now.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Harmless now.
+- id: lz_lzm1_5001
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5001_take
+  use: 'Disarmed (slot 5001): sound 9401'
+  line: Harmless now.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5002_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Closed (slot 5002), untreated
+  line: Closed. We come back later.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Closed. We come back later.
+- id: lz_lzm1_5002
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5002_take
+  use: 'Closed (slot 5002): sound 9402'
+  line: Closed. We come back later.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5003_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Closed (slot 5003), untreated
+  line: No one home.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: No one home.
+- id: lz_lzm1_5003
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5003_take
+  use: 'Closed (slot 5003): sound 9403'
+  line: No one home.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5004_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: FailedDisarm (slot 5004), untreated
+  line: It bit me!
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: '[hisses] It bit me!'
+- id: lz_lzm1_5004
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5004_take
+  use: 'FailedDisarm (slot 5004): sound 9404'
+  line: It bit me!
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5005_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: FailedDisarm (slot 5005), untreated
+  line: Bad trap. Bad.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Bad trap. Bad.
+- id: lz_lzm1_5005
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5005_take
+  use: 'FailedDisarm (slot 5005): sound 9405'
+  line: Bad trap. Bad.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5006_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: ChooseMe (slot 5006), untreated
+  line: Take me. I hunt well.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Take me. I hunt well.
+- id: lz_lzm1_5006
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5006_take
+  use: 'ChooseMe (slot 5006): sound 9406'
+  line: Take me. I hunt well.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5007_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: ChooseMe (slot 5007), untreated
+  line: My spear is yours.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: My spear is yours.
+- id: lz_lzm1_5007
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5007_take
+  use: 'ChooseMe (slot 5007): sound 9407'
+  line: My spear is yours.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5008_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: BadItem (slot 5008), untreated
+  line: Junk.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Junk.
+- id: lz_lzm1_5008
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5008_take
+  use: 'BadItem (slot 5008): sound 9408'
+  line: Junk.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5009_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: BadItem (slot 5009), untreated
+  line: Not worth carrying.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Not worth carrying.
+- id: lz_lzm1_5009
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5009_take
+  use: 'BadItem (slot 5009): sound 9409'
+  line: Not worth carrying.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5010_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: GoodItem (slot 5010), untreated
+  line: Ah. Fine work.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Ah. Fine work.
+- id: lz_lzm1_5010
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5010_take
+  use: 'GoodItem (slot 5010): sound 9410'
+  line: Ah. Fine work.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5011_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: GoodItem (slot 5011), untreated
+  line: This one is good.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: This one is good.
+- id: lz_lzm1_5011
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5011_take
+  use: 'GoodItem (slot 5011): sound 9411'
+  line: This one is good.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5012_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: CantIdent (slot 5012), untreated
+  line: I do not know this thing.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: I do not know this thing.
+- id: lz_lzm1_5012
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5012_take
+  use: 'CantIdent (slot 5012): sound 9412'
+  line: I do not know this thing.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5013_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: CantIdent (slot 5013), untreated
+  line: Strange. Ask a sage.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Strange. Ask a sage.
+- id: lz_lzm1_5013
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5013_take
+  use: 'CantIdent (slot 5013): sound 9413'
+  line: Strange. Ask a sage.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5014_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Repaired (slot 5014), untreated
+  line: Mended.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Mended.
+- id: lz_lzm1_5014
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5014_take
+  use: 'Repaired (slot 5014): sound 9414'
+  line: Mended.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5015_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Repaired (slot 5015), untreated
+  line: Good as new.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Good as new.
+- id: lz_lzm1_5015
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5015_take
+  use: 'Repaired (slot 5015): sound 9415'
+  line: Good as new.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5016_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: CantRep (slot 5016), untreated
+  line: Too broken for my claws.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Too broken for my claws.
+- id: lz_lzm1_5016
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5016_take
+  use: 'CantRep (slot 5016): sound 9416'
+  line: Too broken for my claws.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5017_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: CantRep (slot 5017), untreated
+  line: I cannot fix this.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: I cannot fix this.
+- id: lz_lzm1_5017
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5017_take
+  use: 'CantRep (slot 5017): sound 9417'
+  line: I cannot fix this.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5018_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: WeakMonster (slot 5018), untreated
+  line: Small prey.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Small prey.
+- id: lz_lzm1_5018
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5018_take
+  use: 'WeakMonster (slot 5018): sound 9418'
+  line: Small prey.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5019_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: WeakMonster (slot 5019), untreated
+  line: Easy meat.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Easy meat.
+- id: lz_lzm1_5019
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5019_take
+  use: 'WeakMonster (slot 5019): sound 9419'
+  line: Easy meat.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5020_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: BigMonster (slot 5020), untreated
+  line: Big one. Careful.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Big one. Careful.
+- id: lz_lzm1_5020
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5020_take
+  use: 'BigMonster (slot 5020): sound 9420'
+  line: Big one. Careful.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5021_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: BigMonster (slot 5021), untreated
+  line: That one hunts us too.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: That one hunts us too.
+- id: lz_lzm1_5021
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5021_take
+  use: 'BigMonster (slot 5021): sound 9421'
+  line: That one hunts us too.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5022_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: CantIdMon (slot 5022), untreated
+  line: What is that thing?
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: What is that thing?
+- id: lz_lzm1_5022
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5022_take
+  use: 'CantIdMon (slot 5022): sound 9422'
+  line: What is that thing?
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5023_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: CantIdMon (slot 5023), untreated
+  line: I do not know this beast.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: I do not know this beast.
+- id: lz_lzm1_5023
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5023_take
+  use: 'CantIdMon (slot 5023): sound 9423'
+  line: I do not know this beast.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5024_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: QuickSpell (slot 5024), untreated
+  line: Ready.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Ready.
+- id: lz_lzm1_5024
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5024_take
+  use: 'QuickSpell (slot 5024): sound 9424'
+  line: Ready.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5025_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: QuickSpell (slot 5025), untreated
+  line: The spell waits.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: The spell waits.
+- id: lz_lzm1_5025
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5025_take
+  use: 'QuickSpell (slot 5025): sound 9425'
+  line: The spell waits.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5026_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Hungry (slot 5026), untreated
+  line: My belly is empty.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: My belly is empty.
+- id: lz_lzm1_5026
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5026_take
+  use: 'Hungry (slot 5026): sound 9426'
+  line: My belly is empty.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5027_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Hungry (slot 5027), untreated
+  line: We need meat.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: We need meat.
+- id: lz_lzm1_5027
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5027_take
+  use: 'Hungry (slot 5027): sound 9427'
+  line: We need meat.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5028_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: SoftInjure (slot 5028), untreated
+  line: Ngh!
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: '[grunts in pain] Ngh!'
+- id: lz_lzm1_5028
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5028_take
+  use: 'SoftInjure (slot 5028): sound 9428'
+  line: Ngh!
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+  grunt: true
+- id: lz_lzm1_5029_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: SoftInjure (slot 5029), untreated
+  line: Hssk!
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: '[sharp hiss of pain] Hssk!'
+- id: lz_lzm1_5029
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5029_take
+  use: 'SoftInjure (slot 5029): sound 9429'
+  line: Hssk!
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+  grunt: true
+- id: lz_lzm1_5030_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: HardInjured (slot 5030), untreated
+  line: I bleed. I need a healer.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: I bleed. I need a healer.
+- id: lz_lzm1_5030
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5030_take
+  use: 'HardInjured (slot 5030): sound 9430'
+  line: I bleed. I need a healer.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5031_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: HardInjured (slot 5031), untreated
+  line: My scales are torn. Get me healed.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: '[pained] My scales are torn. Get me healed.'
+- id: lz_lzm1_5031
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5031_take
+  use: 'HardInjured (slot 5031): sound 9431'
+  line: My scales are torn. Get me healed.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5032_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Dying (slot 5032), untreated
+  line: The swamp... calls me...
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: '[gasping, fading] The swamp... calls me...'
+- id: lz_lzm1_5032
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5032_take
+  use: 'Dying (slot 5032): sound 9432'
+  line: The swamp... calls me...
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5033_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Dying (slot 5033), untreated
+  line: So... cold...
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: '[weak, dying] So... cold...'
+- id: lz_lzm1_5033
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5033_take
+  use: 'Dying (slot 5033): sound 9433'
+  line: So... cold...
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5034_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Drunk (slot 5034), untreated
+  line: The ground is... moving.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: '[slurring] The ground is... moving.'
+- id: lz_lzm1_5034
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5034_take
+  use: 'Drunk (slot 5034): sound 9434'
+  line: The ground is... moving.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5035_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Drunk (slot 5035), untreated
+  line: One more.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: '[slurring, hiccups] One more.'
+- id: lz_lzm1_5035
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5035_take
+  use: 'Drunk (slot 5035): sound 9435'
+  line: One more.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5036_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Insane (slot 5036), untreated
+  line: The scales! They whisper!
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: '[cackling madly] The scales! They whisper!'
+- id: lz_lzm1_5036
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5036_take
+  use: 'Insane (slot 5036): sound 9436'
+  line: The scales! They whisper!
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5037_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Insane (slot 5037), untreated
+  line: Eggs. So many eggs.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: '[giggling] Eggs. So many eggs.'
+- id: lz_lzm1_5037
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5037_take
+  use: 'Insane (slot 5037): sound 9437'
+  line: Eggs. So many eggs.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5038_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Poison (slot 5038), untreated
+  line: Poison... in my blood.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: '[weak] Poison... in my blood.'
+- id: lz_lzm1_5038
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5038_take
+  use: 'Poison (slot 5038): sound 9438'
+  line: Poison... in my blood.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5039_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Poison (slot 5039), untreated
+  line: Venom. Not mine.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: '[coughing] Venom. Not mine.'
+- id: lz_lzm1_5039
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5039_take
+  use: 'Poison (slot 5039): sound 9439'
+  line: Venom. Not mine.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5040_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Cursed (slot 5040), untreated
+  line: Cursed! Bad luck clings to me.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Cursed! Bad luck clings to me.
+- id: lz_lzm1_5040
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5040_take
+  use: 'Cursed (slot 5040): sound 9440'
+  line: Cursed! Bad luck clings to me.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5041_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Cursed (slot 5041), untreated
+  line: Something dark follows me.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Something dark follows me.
+- id: lz_lzm1_5041
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5041_take
+  use: 'Cursed (slot 5041): sound 9441'
+  line: Something dark follows me.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5042_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Fall (slot 5042), untreated
+  line: Whoa!
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: '[startled] Whoa!'
+- id: lz_lzm1_5042
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5042_take
+  use: 'Fall (slot 5042): sound 9442'
+  line: Whoa!
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5043_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Fall (slot 5043), untreated
+  line: Hah!
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: '[startled yelp] Hah!'
+- id: lz_lzm1_5043
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5043_take
+  use: 'Fall (slot 5043): sound 9443'
+  line: Hah!
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+  grunt: true
+- id: lz_lzm1_5044_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: CantRestHere (slot 5044), untreated
+  line: Not here. Too many eyes.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Not here. Too many eyes.
+- id: lz_lzm1_5044
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5044_take
+  use: 'CantRestHere (slot 5044): sound 9444'
+  line: Not here. Too many eyes.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5045_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: CantRestHere (slot 5045), untreated
+  line: We cannot sleep here. Danger.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: We cannot sleep here. Danger.
+- id: lz_lzm1_5045
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5045_take
+  use: 'CantRestHere (slot 5045): sound 9445'
+  line: We cannot sleep here. Danger.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5046_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: NeedMoreGold (slot 5046), untreated
+  line: Not enough gold.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Not enough gold.
+- id: lz_lzm1_5046
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5046_take
+  use: 'NeedMoreGold (slot 5046): sound 9446'
+  line: Not enough gold.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5047_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: NeedMoreGold (slot 5047), untreated
+  line: We need more coin.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: We need more coin.
+- id: lz_lzm1_5047
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5047_take
+  use: 'NeedMoreGold (slot 5047): sound 9447'
+  line: We need more coin.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5048_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: InventoryFull (slot 5048), untreated
+  line: My pack is full.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: My pack is full.
+- id: lz_lzm1_5048
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5048_take
+  use: 'InventoryFull (slot 5048): sound 9448'
+  line: My pack is full.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5049_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: InventoryFull (slot 5049), untreated
+  line: No room.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: No room.
+- id: lz_lzm1_5049
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5049_take
+  use: 'InventoryFull (slot 5049): sound 9449'
+  line: No room.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5050_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: PotionMixed (slot 5050), untreated
+  line: It bubbles. Good.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: It bubbles. Good.
+- id: lz_lzm1_5050
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5050_take
+  use: 'PotionMixed (slot 5050): sound 9450'
+  line: It bubbles. Good.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5051_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: PotionMixed (slot 5051), untreated
+  line: The brew is done.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: The brew is done.
+- id: lz_lzm1_5051
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5051_take
+  use: 'PotionMixed (slot 5051): sound 9451'
+  line: The brew is done.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5052_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: FailMixing (slot 5052), untreated
+  line: Wrong mix!
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: '[coughs] Wrong mix!'
+- id: lz_lzm1_5052
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5052_take
+  use: 'FailMixing (slot 5052): sound 9452'
+  line: Wrong mix!
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5053_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: FailMixing (slot 5053), untreated
+  line: Bah. Ruined.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Bah. Ruined.
+- id: lz_lzm1_5053
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5053_take
+  use: 'FailMixing (slot 5053): sound 9453'
+  line: Bah. Ruined.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5054_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: NeedAKey (slot 5054), untreated
+  line: Locked. We need the key.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Locked. We need the key.
+- id: lz_lzm1_5054
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5054_take
+  use: 'NeedAKey (slot 5054): sound 9454'
+  line: Locked. We need the key.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5055_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: NeedAKey (slot 5055), untreated
+  line: No key, no door.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: No key, no door.
+- id: lz_lzm1_5055
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5055_take
+  use: 'NeedAKey (slot 5055): sound 9455'
+  line: No key, no door.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5056_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: LearnSpell (slot 5056), untreated
+  line: I have learned it.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: I have learned it.
+- id: lz_lzm1_5056
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5056_take
+  use: 'LearnSpell (slot 5056): sound 9456'
+  line: I have learned it.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5057_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: LearnSpell (slot 5057), untreated
+  line: New magic. Good.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: New magic. Good.
+- id: lz_lzm1_5057
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5057_take
+  use: 'LearnSpell (slot 5057): sound 9457'
+  line: New magic. Good.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5058_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: CantLearn (slot 5058), untreated
+  line: This is beyond me.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: This is beyond me.
+- id: lz_lzm1_5058
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5058_take
+  use: 'CantLearn (slot 5058): sound 9458'
+  line: This is beyond me.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5059_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: CantLearn (slot 5059), untreated
+  line: I cannot learn this.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: I cannot learn this.
+- id: lz_lzm1_5059
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5059_take
+  use: 'CantLearn (slot 5059): sound 9459'
+  line: I cannot learn this.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5060_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: CantEquip (slot 5060), untreated
+  line: That is not for me.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: That is not for me.
+- id: lz_lzm1_5060
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5060_take
+  use: 'CantEquip (slot 5060): sound 9460'
+  line: That is not for me.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5061_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: CantEquip (slot 5061), untreated
+  line: My claws cannot hold that.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: My claws cannot hold that.
+- id: lz_lzm1_5061
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5061_take
+  use: 'CantEquip (slot 5061): sound 9461'
+  line: My claws cannot hold that.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5062_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Hello (slot 5062), untreated
+  line: Greetings, warm-blood.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Greetings, warm-blood.
+- id: lz_lzm1_5062
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5062_take
+  use: 'Hello (slot 5062): sound 9462'
+  line: Greetings, warm-blood.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5063_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Hello (slot 5063), untreated
+  line: Speak.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Speak.
+- id: lz_lzm1_5063
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5063_take
+  use: 'Hello (slot 5063): sound 9463'
+  line: Speak.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5064_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Hello (slot 5064), untreated
+  line: Hello.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Hello.
+- id: lz_lzm1_5064
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5064_take
+  use: 'Hello (slot 5064): sound 9464'
+  line: Hello.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5065_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Hello (slot 5065), untreated
+  line: Well met.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Well met.
+- id: lz_lzm1_5065
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5065_take
+  use: 'Hello (slot 5065): sound 9465'
+  line: Well met.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5066_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Hello (slot 5066), untreated
+  line: Good evening.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Good evening.
+- id: lz_lzm1_5066
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5066_take
+  use: 'Hello (slot 5066): sound 9466'
+  line: Good evening.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5067_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Hello (slot 5067), untreated
+  line: The night is warm. Greetings.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: The night is warm. Greetings.
+- id: lz_lzm1_5067
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5067_take
+  use: 'Hello (slot 5067): sound 9467'
+  line: The night is warm. Greetings.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5072_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Win! (slot 5072), untreated
+  line: Great prey falls!
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Great prey falls!
+- id: lz_lzm1_5072
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5072_take
+  use: 'Win! (slot 5072): sound 9472'
+  line: Great prey falls!
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5073_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Win! (slot 5073), untreated
+  line: A worthy kill!
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: A worthy kill!
+- id: lz_lzm1_5073
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5073_take
+  use: 'Win! (slot 5073): sound 9473'
+  line: A worthy kill!
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5074_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Heh (slot 5074), untreated
+  line: Heh. Too easy.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Heh. Too easy.
+- id: lz_lzm1_5074
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5074_take
+  use: 'Heh (slot 5074): sound 9474'
+  line: Heh. Too easy.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5075_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Heh (slot 5075), untreated
+  line: Weak.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: '[chuckles] Weak.'
+- id: lz_lzm1_5075
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5075_take
+  use: 'Heh (slot 5075): sound 9475'
+  line: Weak.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5076_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: LastStanding (slot 5076), untreated
+  line: Only I remain.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Only I remain.
+- id: lz_lzm1_5076
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5076_take
+  use: 'LastStanding (slot 5076): sound 9476'
+  line: Only I remain.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5077_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: LastStanding (slot 5077), untreated
+  line: Alone. I fight on.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Alone. I fight on.
+- id: lz_lzm1_5077
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5077_take
+  use: 'LastStanding (slot 5077): sound 9477'
+  line: Alone. I fight on.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5078_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Leave (slot 5078), untreated
+  line: Farewell.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Farewell.
+- id: lz_lzm1_5078
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5078_take
+  use: 'Leave (slot 5078): sound 9478'
+  line: Farewell.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5079_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Leave (slot 5079), untreated
+  line: I go now.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: I go now.
+- id: lz_lzm1_5079
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5079_take
+  use: 'Leave (slot 5079): sound 9479'
+  line: I go now.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5080_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Enter (slot 5080), untreated
+  line: Dark in here. Good.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Dark in here. Good.
+- id: lz_lzm1_5080
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5080_take
+  use: 'Enter (slot 5080): sound 9480'
+  line: Dark in here. Good.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5081_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Enter (slot 5081), untreated
+  line: Stay close. Watch the shadows.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Stay close. Watch the shadows.
+- id: lz_lzm1_5081
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5081_take
+  use: 'Enter (slot 5081): sound 9481'
+  line: Stay close. Watch the shadows.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5082_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Yes (slot 5082), untreated
+  line: Yes.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Yes.
+- id: lz_lzm1_5082
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5082_take
+  use: 'Yes (slot 5082): sound 9482'
+  line: Yes.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5084_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Thanks (slot 5084), untreated
+  line: My thanks.
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: My thanks.
+- id: lz_lzm1_5084
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5084_take
+  use: 'Thanks (slot 5084): sound 9484'
+  line: My thanks.
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5086_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Indignant (slot 5086), untreated
+  line: How rude!
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: How rude!
+- id: lz_lzm1_5086
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5086_take
+  use: 'Indignant (slot 5086): sound 9486'
+  line: How rude!
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5087_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Indignant (slot 5087), untreated
+  line: Insolent!
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: '[hisses] Insolent!'
+- id: lz_lzm1_5087
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5087_take
+  use: 'Indignant (slot 5087): sound 9487'
+  line: Insolent!
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5092_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Move! (slot 5092), untreated
+  line: Out of my way!
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Out of my way!
+- id: lz_lzm1_5092
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5092_take
+  use: 'Move! (slot 5092): sound 9492'
+  line: Out of my way!
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80
+- id: lz_lzm1_5093_take
+  group: 'Lizardfolk Male A: takes'
+  kind: tts
+  use: Move! (slot 5093), untreated
+  line: Move!
+  voice_id: FB3KNIPRGPhnQrkDjxIM
+  model: eleven_v3
+  formats:
+  - wav_48000
+  - mp3_44100_192
+  voice_settings:
+    stability: 0.5
+    similarity_boost: 0.8
+  variants: 1
+  prompt: Move!
+- id: lz_lzm1_5093
+  group: 'Lizardfolk Male A: lines'
+  kind: derived
+  each: true
+  from:
+  - lz_lzm1_5093_take
+  use: 'Move! (slot 5093): sound 9493'
+  line: Move!
+  loudness_db: -10
+  shift: *id001
+  highpass_hz: 80

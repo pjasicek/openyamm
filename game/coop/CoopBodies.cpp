@@ -138,6 +138,7 @@ constexpr uint32_t RaceElf = 7;
 constexpr uint32_t RaceGoblin = 8;
 constexpr uint32_t RaceDwarf = 9;
 constexpr uint32_t RaceZombie = 10;
+constexpr uint32_t RaceLizardfolk = 11;
 constexpr uint32_t SexFemale = 1;
 
 // The models that stand for a race, a sex and a kind of class, best first: those of the worlds' monsters and
@@ -152,7 +153,7 @@ struct BodyRow
     std::array<std::string_view, 6> descriptors;
 };
 
-constexpr std::array<BodyRow, 40> BodyRows = {{
+constexpr std::array<BodyRow, 42> BodyRows = {{
     {RaceDragon, BodySex::Any, BodyKind::Any, {"Wimpy Dragon A", "Dragon A", "ADragon A", "DragonLand A", "", ""}},
     {RaceUndead, BodySex::Any, BodyKind::Any,
         {"Lich A", "BLich A", "MM9 Lich A", "Necromancer (monster) A", "Skeleton A", ""}},
@@ -182,6 +183,12 @@ constexpr std::array<BodyRow, 40> BodyRows = {{
     {RaceDwarf, BodySex::Any, BodyKind::Warrior, {"Dwarf A", "BDwarf A", "MM9 Dwarf A", "Dark Dwarf A", "", ""}},
     {RaceDwarf, BodySex::Any, BodyKind::Archer, {"Dark Dwarf A", "Dwarf A", "BDwarf A", "MM9 Dwarf A", "", ""}},
     {RaceDwarf, BodySex::Any, BodyKind::Any, {"BDwarf A", "Dwarf A", "MM9 Dwarf A", "Dark Dwarf A", "", ""}},
+
+    // MM8 has only lizardmen: a lizardwoman takes their models too, as a vampire woman takes the man's.
+    {RaceLizardfolk, BodySex::Any, BodyKind::Warrior,
+        {"Lizardmen Warrior A", "Lizardmen Male (Peasant) A", "", "", "", ""}},
+    {RaceLizardfolk, BodySex::Any, BodyKind::Any,
+        {"Lizardmen Male (Peasant) A", "Lizardmen Warrior A", "", "", "", ""}},
 
     // A human, and every race the mounted worlds have no model of.
     {RaceHuman, BodySex::Female, BodyKind::Warrior,

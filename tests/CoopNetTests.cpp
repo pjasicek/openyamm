@@ -936,6 +936,16 @@ TEST_CASE("co-op net: another player's body is a model of its race, then of its 
     // No woman's model mounted: the men's of the class.
     CHECK(coopBodyDescriptor(Human, Female, "Cleric", mm8) == "Cleric (human male) A");
 
+    // The Lizardfolk (race 11) take MM8's lizardmen, a lizardwoman too; fighters the warrior.
+    constexpr uint32_t Lizardfolk = 11;
+    const auto lizards = [](const std::string &descriptor)
+    {
+        return descriptor == "Lizardmen Warrior A" || descriptor == "Lizardmen Male (Peasant) A"
+            || descriptor == "Human Mercenary A";
+    };
+    CHECK(coopBodyDescriptor(Lizardfolk, Male, "Knight", lizards) == "Lizardmen Warrior A");
+    CHECK(coopBodyDescriptor(Lizardfolk, Female, "Cleric", lizards) == "Lizardmen Male (Peasant) A");
+
     const auto mm6 = [](const std::string &descriptor)
     {
         return descriptor == "KnightPlate A" || descriptor == "Cleric A" || descriptor == "BArcher A"

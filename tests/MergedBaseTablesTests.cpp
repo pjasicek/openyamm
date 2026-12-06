@@ -213,7 +213,7 @@ TEST_CASE("merged base engine tables load without changing active MM8 runtime ta
         loadDataTableText("character_selection.yml"),
         characterSelectionErrorMessage));
     constexpr uint32_t PeasantClassId = 48;
-    for (uint32_t raceId = 0; raceId <= 10; ++raceId)
+    for (uint32_t raceId = 0; raceId <= 11; ++raceId)
     {
         const std::vector<std::string> *pAllowedClasses = characterSelectionTable.allowedClassesForRaceId(raceId);
         if (pAllowedClasses == nullptr)
@@ -264,6 +264,18 @@ TEST_CASE("merged base engine tables load without changing active MM8 runtime ta
     CHECK_EQ(pHumanStartingStats->addSteps[0], 1);
     CHECK_EQ(pDragonStartingStats->maximumStats[0], 30);
     CHECK_EQ(pDragonStartingStats->maximumStats[6], 30);
+    // The Lizardfolk (race 11) mirror the Minotaur: Endurance favoured, Intellect penalised.
+    const OpenYAMM::Game::RaceStartingStatsTable::Entry *pLizardfolkStartingStats =
+        raceStartingStatsTable.get("Lizardfolk");
+    REQUIRE(pLizardfolkStartingStats != nullptr);
+    CHECK_EQ(pLizardfolkStartingStats->stats[3], 14);
+    CHECK_EQ(pLizardfolkStartingStats->maximumStats[3], 30);
+    CHECK_EQ(pLizardfolkStartingStats->addSteps[3], 2);
+    CHECK_EQ(pLizardfolkStartingStats->stats[1], 7);
+    CHECK_EQ(pLizardfolkStartingStats->maximumStats[1], 20);
+    CHECK_EQ(pLizardfolkStartingStats->stats[0], 11);
+    REQUIRE(characterSelectionTable.allowedClassesForRaceId(11) != nullptr);
+    CHECK_EQ(characterSelectionTable.raceNameForId(11), std::optional<std::string>("Lizardfolk"));
     REQUIRE(complexItemPictureOffsetTable.loadFromRows(loadRows("complex_item_picture_offsets.txt")));
     REQUIRE(complexItemPictureTable.loadFromRows(loadRows("complex_item_pictures.txt")));
     REQUIRE(continentSettingTable.loadFromRows(loadRows("continent_settings.txt")));
@@ -281,7 +293,7 @@ TEST_CASE("merged base engine tables load without changing active MM8 runtime ta
     CHECK_EQ(classExtraTable.entries()[10].note, "Dragon");
     CHECK_EQ(classExtraTable.entries()[10].kind, 4u);
 
-    CHECK_EQ(characterSelectionTable.raceCount(), 11u);
+    CHECK_EQ(characterSelectionTable.raceCount(), 12u);
     REQUIRE_EQ(characterSelectionTable.continents().size(), 5u);
     CHECK_EQ(characterSelectionTable.continents()[0].name, "Jadame");
     // MM9's Chedian: every base class but the Necromancer (44), no undead start.
@@ -321,7 +333,7 @@ TEST_CASE("merged base engine tables load without changing active MM8 runtime ta
         "     card: {order: 6, title: Darkside}}\n",
         6, 7, worldContinentError));
 
-    REQUIRE_EQ(raceSkillTable.overrideCount(), 19u);
+    REQUIRE_EQ(raceSkillTable.overrideCount(), 21u);
     CHECK_EQ(raceSkillTable.overrides()[0].race, "Human");
     CHECK_EQ(raceSkillTable.overrides()[0].skillName, "Learning");
     CHECK_EQ(raceSkillTable.overrides()[0].add, 1);
@@ -401,6 +413,11 @@ TEST_CASE("merged base engine tables load without changing active MM8 runtime ta
 
     CHECK_GT(characterVoiceTable.entries().size(), 40u);
     CHECK_EQ(characterVoiceTable.entries()[0].soundIdsByVoiceSetId[0], 5000u);
+    // The Lizardfolk's own voices start at set 97, sounds 9400 + 100 per set (lizardfolk_voices_20261206/install.py),
+    // engine voices offered by their portraits like MM6-MM8's (no World).
+    CHECK_EQ(characterVoiceTable.soundIdsForTypes(97, {"Hello1"}), std::vector<uint32_t>{9462u});
+    CHECK_EQ(characterVoiceTable.voiceSetProperty(97, "Man"), "x");
+    CHECK(characterVoiceTable.voiceSetProperty(97, "World").empty());
 
     CHECK_GT(classStartingStatTable.entries().size(), 100u);
     CHECK_EQ(classStartingStatTable.entries()[0].raceName, "Human");

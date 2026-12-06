@@ -337,6 +337,41 @@ TEST_CASE("MAW halberds are wielded with Spear or Axe, whichever is higher (MAW 
     CHECK(items.wield(member("Knight", 10, 9), halberd).twoHanded);
 }
 
+TEST_CASE("MAW Lizardfolk wield a spear in each hand from Expert, halberds from Master")
+{
+    MawRules rules(RulesetOptions{}, MawMapLevels{});
+    const ItemRules &items = rules.gameRules().items;
+    ItemDefinition spear;
+    spear.itemId = 42;
+    spear.skillGroup = "Spear";
+    spear.equipStat = "Weapon1or2";
+    ItemDefinition halberd;
+    halberd.itemId = 47;
+    halberd.skillGroup = "Spear";
+    halberd.equipStat = "Weapon2";
+
+    Character lizard = member("Knight", 10, 11);
+    lizard.skills["Spear"] = {"Spear", 10, SkillMastery::Normal};
+    CHECK_FALSE(items.wield(lizard, spear).offHand);
+    CHECK(items.wield(lizard, halberd).twoHanded);
+    lizard.skills["Spear"].mastery = SkillMastery::Expert;
+    CHECK(items.wield(lizard, spear).offHand);
+    CHECK(items.wield(lizard, halberd).twoHanded);
+    CHECK_FALSE(items.wield(lizard, halberd).offHand);
+    lizard.skills["Spear"].mastery = SkillMastery::Master;
+    CHECK_FALSE(items.wield(lizard, halberd).twoHanded);
+    CHECK(items.wield(lizard, halberd).offHand);
+
+    // Only the Lizardfolk, and only in MAW.
+    Character human = member("Knight", 10);
+    human.skills["Spear"] = {"Spear", 10, SkillMastery::Master};
+    CHECK_FALSE(items.wield(human, spear).offHand);
+    CHECK_FALSE(standardGameRules().items.wield(lizard, spear).offHand);
+
+    const std::vector<std::string> notes = rules.gameRules().classes.raceNotes(lizard);
+    CHECK(std::find(notes.begin(), notes.end(), "+3 to Spear, and +1 more per 10 skill levels.") != notes.end());
+}
+
 TEST_CASE("MAW promotions follow the quest bits of every world")
 {
     MawPromotionData promotions;

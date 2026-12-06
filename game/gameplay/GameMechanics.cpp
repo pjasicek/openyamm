@@ -4505,7 +4505,25 @@ std::optional<CharacterEquipPlan> GameMechanics::resolveCharacterEquipPlan(
     }
     else if (itemDefinition.equipStat == "Weapon1or2")
     {
-        if (hasOffHandItem && skillMastery(character, "Spear") < SkillMastery::Master)
+        // A spear takes both hands below Master, unless the ruleset lets a spear go in the off hand (MAW's
+        // Lizardfolk): then two such spears share the hands.
+        if (preferOffHand && !hasTwoHandedMain && wield.offHand)
+        {
+            plan.targetSlot = EquipmentSlot::OffHand;
+
+            if (hasOffHandItem)
+            {
+                plan.displacedSlot = EquipmentSlot::OffHand;
+            }
+
+            return finishPlan(plan);
+        }
+
+        const ItemDefinition *pOffHand = getEquippedItem(character, EquipmentSlot::OffHand, pItemTable);
+        const bool offHandSpear =
+            pOffHand != nullptr && isSpearItem(*pOffHand) && itemRules.wield(character, *pOffHand).offHand;
+
+        if (hasOffHandItem && !offHandSpear && skillMastery(character, "Spear") < SkillMastery::Master)
         {
             return std::nullopt;
         }

@@ -2048,6 +2048,7 @@ ItemWield MawItemRules::wield(const Character &character, const ItemDefinition &
     const SkillMastery axe = pAxe != nullptr ? pAxe->mastery : SkillMastery::None;
     constexpr uint32_t Minotaur = 3;
     constexpr uint32_t Dwarf = 9;
+    constexpr uint32_t Lizardfolk = 11;
 
     if (skill == "Sword" && mawClassLine(character.className) == "seraphim")
     {
@@ -2065,6 +2066,24 @@ ItemWield MawItemRules::wield(const Character &character, const ItemDefinition &
         {
             wield.twoHanded = false;
             wield.offHand = axe >= SkillMastery::Master;
+        }
+    }
+    else if (skill == "Spear" && character.raceId == Lizardfolk)
+    {
+        // The Lizardfolk's answer to the Minotaur's axes: a spear in each hand from Expert, and a halberd held in one
+        // hand (and so in either) from Master. GameMechanics::resolveCharacterEquipPlan lets such a spear pair with
+        // a main-hand spear below Master, which otherwise needs both hands.
+        const CharacterSkill *pSpear = character.findSkill("Spear");
+        const SkillMastery spear = pSpear != nullptr ? pSpear->mastery : SkillMastery::None;
+
+        if (!wield.twoHanded)
+        {
+            wield.offHand = spear >= SkillMastery::Expert;
+        }
+        else if (spear >= SkillMastery::Master)
+        {
+            wield.twoHanded = false;
+            wield.offHand = true;
         }
     }
 

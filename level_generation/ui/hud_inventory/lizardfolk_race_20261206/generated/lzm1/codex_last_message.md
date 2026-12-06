@@ -1,0 +1,3 @@
+Generated and saved all eight `lzm1` condition portraits with built-in ImageGen in [generated/lzm1](/home/pjasicek/github/OpenYAMM/level_generation/ui/hud_inventory/lizardfolk_race_20261206/generated/lzm1). All eight PNGs are **1024×1536**.
+
+I checked alignment visually against each input. Slot `09` needed one corrective regeneration to keep the pustules inside the cheek outline. The [generation record](/home/pjasicek/github/OpenYAMM/level_generation/ui/hud_inventory/lizardfolk_race_20261206/generated/lzm1/generation_runs.json) contains the prompts, output paths, and retry status. Exact pixel alignment was not measured.

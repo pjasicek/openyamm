@@ -219,13 +219,33 @@ race_class_availability:
       - Shaman
       - Elementalist
       - Peasant
+  # Lizardfolk: every class kind, as the other races here (no race class of their own).
+  - race: Lizardfolk
+    race_id: 11
+    classes:
+      - Archer
+      - Cleric
+      - Druid
+      - Knight
+      - Monk
+      - Paladin
+      - Ranger
+      - Thief
+      - Vampire
+      - Sorcerer
+      - Necromancer
+      - Seraphim
+      - DeathKnight
+      - Shaman
+      - Elementalist
+      - Peasant
 
 new_game_continents:
   - id: 1
     key: jadame
     name: Jadame
     available_class_ids: [5, 8, 10, 16, 20, 38, 40, 44, 53, 56, 59, 62]
-    available_race_ids: [0, 1, 2, 3, 4, 5, 7, 8, 9]
+    available_race_ids: [0, 1, 2, 3, 4, 5, 7, 8, 9, 11]
     portrait_exceptions: []
     card:
       order: 4
@@ -237,7 +257,7 @@ new_game_continents:
     key: antagarich
     name: Antagarich
     available_class_ids: [0, 4, 12, 16, 22, 26, 30, 34, 42, 53, 56, 59, 62]
-    available_race_ids: [0, 1, 2, 3, 4, 5, 7, 8, 9]
+    available_race_ids: [0, 1, 2, 3, 4, 5, 7, 8, 9, 11]
     portrait_exceptions: []
     card:
       order: 3
@@ -249,7 +269,7 @@ new_game_continents:
     key: enroth
     name: Enroth
     available_class_ids: [0, 4, 12, 16, 26, 42, 53, 56, 59, 62]
-    available_race_ids: [0, 1, 2, 3, 4, 5, 7, 8, 9]
+    available_race_ids: [0, 1, 2, 3, 4, 5, 7, 8, 9, 11]
     portrait_exceptions: []
     card:
       order: 2
@@ -261,7 +281,7 @@ new_game_continents:
     key: between_time
     name: "Between time"
     available_class_ids: [4, 8, 16, 20, 38, 40, 44, 53, 56, 59, 62]
-    available_race_ids: [0, 1, 2, 3, 4, 5, 7, 8, 9]
+    available_race_ids: [0, 1, 2, 3, 4, 5, 7, 8, 9, 11]
     portrait_exceptions: []
   # Chedian (MM9), MAW's fourth continent: the engine table's Chedian classes and the four new class lines. It stays
   # greyed out while ruleset.yml's worlds leave mm9 out.
@@ -269,7 +289,7 @@ new_game_continents:
     key: chedian
     name: Chedian
     available_class_ids: [0, 4, 8, 10, 12, 16, 20, 22, 26, 30, 34, 38, 40, 42, 53, 56, 59, 62]
-    available_race_ids: [0, 1, 2, 3, 4, 5, 7, 8, 9]
+    available_race_ids: [0, 1, 2, 3, 4, 5, 7, 8, 9, 11]
     portrait_exceptions: []
     card:
       order: 5

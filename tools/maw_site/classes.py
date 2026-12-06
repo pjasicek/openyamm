@@ -40,9 +40,9 @@ WORLD_OF = {'Enroth': 'mm6', 'Antagarich': 'mm7', 'Jadame': 'mm8'}
 CONTINENT_ORDER = ['Enroth', 'Antagarich', 'Jadame', 'Chedian', 'Xeen']
 GROUP_ORDER = {'classic': 0, 'new': 1, 'racial': 2, 'other': 3}
 RACES = {0: 'Human', 1: 'Vampire', 2: 'Dark Elf', 3: 'Minotaur', 4: 'Troll', 5: 'Dragon', 6: 'Undead', 7: 'Elf',
-         8: 'Goblin', 9: 'Dwarf', 10: 'Zombie'}
+         8: 'Goblin', 9: 'Dwarf', 10: 'Zombie', 11: 'Lizardfolk'}
 RACE_ENUM = {'Human': 0, 'Vampire': 1, 'DarkElf': 2, 'Minotaur': 3, 'Troll': 4, 'Dragon': 5, 'Undead': 6, 'Elf': 7,
-             'Goblin': 8, 'Dwarf': 9, 'Zombie': 10}
+             'Goblin': 8, 'Dwarf': 9, 'Zombie': 10, 'Lizardfolk': 11}
 ELEMENTS = {'FireElement': 'Fire', 'AirElement': 'Air', 'WaterElement': 'Water', 'EarthElement': 'Earth',
             'MindElement': 'Mind', 'BodyElement': 'Body'}
 CLASS_RULES = T.REPO / 'game' / 'rules' / 'maw' / 'MawClassRules.cpp'

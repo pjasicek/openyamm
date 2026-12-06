@@ -3,7 +3,8 @@
 # Shorthand: S = Scripts/General/zzMAW-Skills.lua, ST = Scripts/General/zzMaw-Stats.lua,
 # IT = Scripts/General/zzMaw-Items.lua, SP = Scripts/General/zzMaw-Spells.lua, DM = Scripts/Modules/MawCore/Damage.lua,
 # MCC = Scripts/Modules/MawCore/Classes.lua, SK = Scripts/Modules/MawCore/Skills.lua.
-# Race ids: 0 Human, 1 Vampire, 2 Dark Elf, 3 Minotaur, 4 Troll, 5 Dragon, 6 Undead, 7 Elf, 8 Goblin, 9 Dwarf, 10 Zombie.
+# Race ids: 0 Human, 1 Vampire, 2 Dark Elf, 3 Minotaur, 4 Troll, 5 Dragon, 6 Undead, 7 Elf, 8 Goblin, 9 Dwarf, 10 Zombie,
+# 11 Lizardfolk (OpenYAMM's own race, not in MAW: see the lizardfolk entries below).
 
 version: 1
 
@@ -23,6 +24,7 @@ flat_skill_bonus:
     Elf:     {Bow: 3, Spear: 3, Meditation: 3}
     Goblin:  {Sword: 3, Mace: 3, Dagger: 3, Leather: 3}
     Dwarf:   {Shield: 3, Bodybuilding: 3}   # Race PDF says Axe too; code has no Axe
+    Lizardfolk: {Spear: 3}                # OpenYAMM, after the Minotaur's Axe
     Zombie:  {}
 
 mastery_modifiers:
@@ -45,6 +47,7 @@ mastery_modifiers:
     Dragon:  {Staff: "0", Sword: "0", Dagger: "0", Axe: "0", Spear: "0", Bow: "0", Mace: "0", Blaster: "0",
               Shield: "0", Leather: "0", Chain: "0", Plate: "0", DragonAbility: M, Dodging: M, Unarmed: M}
     Dwarf:   {Axe: E}
+    Lizardfolk: {Spear: E}                # OpenYAMM, after the Minotaur's Axe: E
     Undead: {}
     Elf: {}
     Goblin: {}
@@ -131,6 +134,12 @@ special_rules:
     rule: "Mind and Body immunity (ST:1358-1361); the Undead race keeps base MMMerge zombie/lich rules (ZombiePlayers.lua)"
   zombie:
     rule: "no MAW changes; MMMerge ZombiePlayers.lua unchanged"
+  lizardfolk:
+    rule: >-
+      OpenYAMM's own race (2026-12-06), modelled on the Minotaur but keeping helm and boots (doll types 0 and 1):
+      a spear goes in either hand from Expert in Spear, and a halberd is held in one hand (so in either) from Master
+      (MawItemRules::wield; GameMechanics::resolveCharacterEquipPlan lets two such spears share the hands below
+      Spear Master). Standard stats Endurance 14/30 (+2) and Intellect 7/20 (1/2); no resistances.
   minotaur:
     hp: "Minotaur 6, Minotaur Lord 12 HP/level (table and CL:667-671)"
     portraits: "69 Minotaur Lich and 70 Minotaur Zombie now race Minotaur (were Undead/Zombie)"

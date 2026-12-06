@@ -117,3 +117,7 @@ rules:
     race_id: 9
     skill: Axe
     min_mastery: expert
+  - race: Lizardfolk
+    race_id: 11
+    skill: Spear
+    min_mastery: expert
