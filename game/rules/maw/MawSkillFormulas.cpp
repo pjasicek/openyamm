@@ -279,8 +279,13 @@ double mawMeditationPool(double fullSpellPoints, double reservedSpellPoints)
     return std::ceil(fullSpellPoints * std::sqrt(1 - share));
 }
 
-double mawRegenerationMultiplier(bool recentHealthLoss, bool enemiesNear)
+double mawRegenerationMultiplier(bool recentHealthLoss, bool enemiesNear, bool austerity)
 {
+    if (austerity)
+    {
+        return 1;
+    }
+
     return (recentHealthLoss ? 1 : 2) * (enemiesNear ? 1 : 4);
 }
 

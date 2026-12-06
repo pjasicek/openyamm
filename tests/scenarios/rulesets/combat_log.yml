@@ -30,8 +30,11 @@ steps:
   - fire_actor_projectile: {actor_index: last, damage: 5}
   - advance_runtime: {seconds: 0.7}
   # Monsters scale with the party in MAW: a Swift boss on Hell survives a blow (on Normal it no longer does since the
-  # 7ddb228c balance model, whose low-level monsters have less health).
-  - spawn_actor: {monster_id: 198, near_party: true, boss_affix: 13}
+  # 7ddb228c balance model, whose low-level monsters have less health). A Ruby Dragon (level 125, 2160-2990 health as a
+  # boss, its physical resistance holding a blow to about 1200 and a critical one to about 1840): MAW 37601b87 took
+  # about 18 % off a Swift Chaos Overlord on Hell (Hell's monster hits to kill 3 -> 2.7, the model's statistic, the
+  # health factor of its resistances), down to 1540, which the party's critical blow of about 2400 killed.
+  - spawn_actor: {monster_id: 114, near_party: true, boss_affix: 13}
   - party_attack: {actor_index: last, count: 1}
   - assert:
       combat_log: {dealt_min: 1, taken_min: 1, with_stages_min: 2}

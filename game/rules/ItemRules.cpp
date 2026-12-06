@@ -388,6 +388,27 @@ float ItemRules::shopServiceMultiplier(const ItemDefinition &, bool, float house
     return houseMultiplier;
 }
 
+std::optional<int> ItemRules::shopServicePrice(const Party &, const HouseEntry &, bool) const
+{
+    return std::nullopt;
+}
+
+std::optional<int> ItemRules::shopSellPrice(const Party &, const HouseEntry &, int) const
+{
+    return std::nullopt;
+}
+
+bool ItemRules::skillClicksRepairAndIdentify() const
+{
+    return true;
+}
+
+std::optional<bool> ItemRules::identifyOutsideBags(
+    const Party &, InventoryItem &, const ItemDefinition &, std::string &) const
+{
+    return std::nullopt;
+}
+
 const ItemRules &standardItemRules()
 {
     static const ItemRules Rules;

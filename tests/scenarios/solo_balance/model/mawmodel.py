@@ -39,17 +39,25 @@ DAMAGE_FLOOR = 0.01
 FireAuraDamage = zb(0, 0.1, 0.15, 0.2, 0.25)
 CoverGate = ob(0, 1, 1, 1)
 EnchantsWorn = 3*13.75
+STAT_SHARE = 1/6   # MAW 499a0c56 (0.2 before)
 BUFF = {'resist': (20, 2), 'haste': (10, 2), 'shield': (15, 3), 'stoneskin': (20, 2), 'bless': (20, 2),
         'fate': (5, 1), 'heroism': (15, 3), 'dotg': (20, 2), 'hop': (10, 2)}
 ALL_BUFFS = frozenset(['resist', 'haste', 'shield', 'stoneskin', 'bless', 'fate', 'heroism', 'dotg'])
 DropsDensity = [1, 0.40, 0.40, 0.40, 0.43, 0.43, 0.47, 0.59, 0.66, 0.70]
-HitsChar = [0, 14, 10, 7, 6.5, 6, 5.5, 5, 4.5, 4]
-HitsMon = [0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]
+HitsChar = [0, 14, 10, 7, 6, 5, 4.5, 4, 3.6, 3.2]   # MAW 37601b87
+HitsMon = [0, 1, 1.5, 2, 2.5, 2.7, 3, 3.2, 3.4, 3.6]
 RarityDifficultyMult = [0, 1, 1, 1, 1.1, 1.2, 1.4, 1.6, 1.8, 2]
 RarityBandMult = [(1,1,1),(1,1,1),(1,1,1),(1,1,1),(1.5,1.4,1.4),(2,1.8,1.6),(2.5,2.2,1.8),(3,2.6,2),(4,3,2.2),(5.5,3.4,2.4)]
 Common, Uncommon, Rare, Epic, Ancient, Primordial, Legendary, Celestial = range(1, 9)
 
 def legendary_ramp(L): return clamp01((L-100)/400)
+
+def stat_enchant_power(skill, strength, g):
+    # statEnchantPower (Estimates.lua:251-263): the stat share of the enchants worn, less the slots the skill
+    # enchantments (half the skill, one roll each) take
+    roll = strength*g
+    skill_enchants = skill*0.5/(math.ceil(max(math.sqrt(roll), roll/10)) or 1)
+    return (EnchantsWorn*strength - skill_enchants*strength)*STAT_SHARE*g
 def power_for(IL): return min(math.floor(max(IL, 0)/5), 100)
 
 def weapon_damage(IL, two, flat):
@@ -182,16 +190,16 @@ class Model:
         bb_s = (s if bb_skill is None else bb_skill) if bodybuilding else 0
         ar_s = (s if arms_skill is None else arms_skill) if armsmaster else 0
         # stat
-        enchant_power = EnchantsWorn*self.max_enchant(GL)
+        enchant_power = stat_enchant_power(s, self.max_enchant(GL), g)
         if isinstance(buffs, dict):
             dotg = 1 + (min(10 + buffs['dotg'][0]/7, 20)/100 if 'dotg' in buffs else 0)
         else:
             dotg = 1 + (min(10+bs/7, 20)/100*self.buff_ramp(bs) if (buffs is None or 'dotg' in buffs) else 0)
-        stat = (17 + (min(L, 500)*0.2 if stat_potions else 0) + enchant_power*0.2*g)*dotg
+        stat = (17 + (min(L, 500)*0.2 if stat_potions else 0) + enchant_power)*dotg
         # health
         per = min(6*L/(330 if self.madness else 210), 6)+3
         bbm = min(self.mastery_for(bb_s), 3) if bb_s > 0 else 0
-        flat_bonus = EnchantsWorn*self.max_enchant(GL)*0.2*g*(1+min(self.max_enchant(GL)/50, 5))
+        flat_bonus = enchant_power*(1+min(self.max_enchant(GL)/50, 5))
         bb_flat = bb_s*self.grow(BodybuildingFlatPerRank, bb_s, bbm) if bb_s > 0 else 0
         bb_pct = self.ggmv(BodybuildingHealth, bb_s, bbm) if bb_s > 0 else 0
         health = (25 + per*L + (stat/5 + bb_flat)*per + flat_bonus)*(1+bb_pct*bb_s/100)*(1+stat/1000)
@@ -224,10 +232,6 @@ class Model:
         scal = wf + 0.5*wd + arms_base
         dmg = 1.5 + scal*wsm + max(melee - scal*(wsm-1), 0)
         dmg = (dmg + self.stat_effect(stat))*(1+self.buff_mult('heroism', bs, buffs))*(1+stat/1000)
-        spd = ((stat-13)/4 if stat <= 21 else math.floor(stat/10))/100
-        wspd = self.ggmv(SwordRecovery, melee, self.mastery_for(melee))*melee/100
-        aspd = self.ggmv(ArmsmasterSpeed, arms, armsm)*arms/100 if arms > 0 else 0
-        dmg *= (1+spd+wspd+aspd)*(1+self.buff_mult('haste', bs, buffs))
         cc = stat/min(500+L*5, 3000) + 0.05 + 0.1*ramp + self.buff_mult('fate', bs, buffs)
         cd = stat/min(250+L*2.5, 3000 if self.madness else 2000) + 0.5
         critm = 1+min(cc, 1)*cd
@@ -236,6 +240,11 @@ class Model:
         enc_base = self.weapon_level_damage(ch*5, True, flat)*g*enl
         dmg += enc_base*0.5*min(GL/100, 1)
         dmg += enc_base*self.ggmv(FireAuraDamage, s, m)
+        # the speed factor scales the enchantments and the aura too (MAW 499a0c56)
+        spd = ((stat-13)/4 if stat <= 21 else math.floor(stat/10))/100
+        wspd = self.ggmv(SwordRecovery, melee, self.mastery_for(melee))*melee/100
+        aspd = self.ggmv(ArmsmasterSpeed, arms, armsm)*arms/100 if arms > 0 else 0
+        dmg *= (1+spd+wspd+aspd)*(1+self.buff_mult('haste', bs, buffs))
         dmg *= min(1+0.25*ramp, 2)*(1+0.15*ramp)
         dmg *= max(cc, 1)
         if isinstance(buffs, dict):
@@ -258,7 +267,7 @@ class Model:
     def _expected_stat(self, L):
         s = self.skill(L); g = self.geared(L)
         dotg = 1 + min(10+s/7, 20)/100*self.buff_ramp(s)
-        return (17 + min(L, 500)*0.2 + EnchantsWorn*self.max_enchant(L)*0.2*g)*dotg
+        return (17 + min(L, 500)*0.2 + stat_enchant_power(s, self.max_enchant(L), g))*dotg
     def expected(self, L):
         return {'stat': self._expected_stat(L)}
 

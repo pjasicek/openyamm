@@ -54,8 +54,20 @@ struct MonsterDamageHit
     // damaged at once, this one included (0: no blast, or unknown).
     float missileFlightDistance = 0.0f;
     int blastMonsters = 0;
-    // The hit is a Carnage bow's arrow or its explosion (PartyMissileSource::carnageArrow).
+    // The hit is a Carnage bow's arrow or its explosion (PartyMissileSource::carnageArrow), and the monsters that
+    // explosion reaches, the one the arrow struck included (0: unknown).
     bool carnageArrow = false;
+    int carnageTargets = 0;
+    // The struck monster's kind flags and the party's size, for a Carnage arrow's bow artifact (0 kinds: none known).
+    uint32_t targetKindFlags = 0;
+    int partyCount = 1;
+    // A party member's missile or spell: the party and the sender's place in it, and the party's distance to the
+    // struck monster's edge, its radius off (negative when unknown); MAW's Spellstrike reads them.
+    const Party *pParty = nullptr;
+    size_t attackerMemberIndex = 0;
+    float targetEdgeDistance = -1.0f;
+    // Rules pipeline scratch: the share of the hit a spell's weapon added (MAW's Spellstrike), for its status text.
+    double weaponShare = 0;
     std::mt19937 *pRng = nullptr;
     bool stop = false;
 };
@@ -79,6 +91,15 @@ struct PartyMissileSource
     // A Carnage bow's arrow, the monster it strikes or one its explosion reaches: a party arrow (no spell) that
     // explodes and burns (GameMechanics::applyExplosiveArrows; a BlastBlaster gun's burst keeps the gun's type).
     bool carnageArrow = false;
+    // The monsters that explosion reaches, the one the arrow struck included (MonsterDamageHit::carnageTargets).
+    int carnageTargets = 0;
+    // The struck monster's kind flags and the party's size (MonsterDamageHit).
+    uint32_t targetKindFlags = 0;
+    int partyCount = 1;
+    // The sender's party and place in it, and the party's distance to the struck monster's edge (MonsterDamageHit).
+    const Party *pParty = nullptr;
+    size_t attackerMemberIndex = 0;
+    float targetEdgeDistance = -1.0f;
 };
 
 // A monster's attack reaching a party member, before it lands.
@@ -296,9 +317,13 @@ struct PartyHitStatus
     bool critical = false;
     // An arrow, bolt or shot rather than a blow.
     bool missile = false;
-    // The spell that dealt it (0 for a blow or a missile); how many monsters it hit at once, `damage` being their total.
+    // The spell that dealt it (0 for a blow or a missile); how many distinct monsters it (or a Carnage bow's exploding
+    // arrows) hit at once, `damage` being their total.
     uint32_t spellId = 0;
     int monstersHit = 1;
+    // The part of `damage` a spell's weapon added (MAW's Spellstrike), and who struck (a weapon hit's channeled heal).
+    double weaponDamage = 0;
+    const Character *pAttacker = nullptr;
 };
 
 // How damage is resolved (devdocs/maw/HANDOFF.md §3.5-3.6). This class builds the Standard MMMerge stages; a ruleset
@@ -427,6 +452,12 @@ public:
     // How far the party may walk from where a turn-based movement phase began before it ends. Standard: no limit,
     // only the phase's time.
     virtual std::optional<float> turnBasedWalkLimit() const;
+    // The fewest ticks a party member's turn-based action can take before their next turn (before an implant's cut).
+    // Standard: 30, the engine's floor.
+    virtual int turnBasedMinimumRecoveryTicks() const;
+    // The recovery a member gets when a heal or a revive lifts `worstCured`, the worst of Unconscious, Dead and
+    // Eradicated they had (MAW's MawReviveRecovery); never shortens a longer one. Standard: none (0).
+    virtual float reviveRecoverySeconds(CharacterCondition worstCured) const;
     // The damage type of a party member's spell missile, from the spell table's (Standard keeps it).
     virtual CombatDamageType partySpellDamageType(uint32_t spellId, CombatDamageType tableType) const;
     // Who takes a single-target monster attack instead of its target (MAW's Cover). Standard: nobody.
@@ -471,7 +502,8 @@ protected:
     DamagePipeline<CharacterDamageHit> m_damageToCharacter;
 };
 
-// A hit on a monster that is not a weapon swing, through the rules' stages.
+// A hit on a monster that is not a weapon swing, through the rules' stages. pWeaponShare, when given, receives the
+// share of the hit a spell's weapon added (MonsterDamageHit::weaponShare).
 int resolveDamageToMonster(
     const CombatRules &rules,
     int damage,
@@ -481,5 +513,6 @@ int resolveDamageToMonster(
     std::mt19937 &rng,
     const ActorRulesetFacts &targetFacts,
     const ActorRulesetFacts &attackerFacts = {},
-    const PartyMissileSource &missileSource = {});
+    const PartyMissileSource &missileSource = {},
+    double *pWeaponShare = nullptr);
 }

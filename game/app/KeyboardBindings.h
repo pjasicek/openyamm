@@ -65,6 +65,8 @@ enum class KeyboardAction : uint8_t
     SkillCover,
     SkillManaShield,
     SkillRotation,
+    // Austerity: on the stats or skills page, auto-mastery holds back the masteries that raise the Spellstrike divisor.
+    HoldBackMasteries,
     KnightCharge,
     // Held: items glow in their rarity colour (the gameplay.rarity_glow setting "hold").
     ShowItemRarity,

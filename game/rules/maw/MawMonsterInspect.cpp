@@ -178,8 +178,8 @@ MonsterInspectNumbers mawMonsterInspectNumbers(const MawRules &rules, const Mons
     if (pViewer != nullptr && query.maxHp > 0)
     {
         const int partySize = int(std::max<size_t>(1, query.pParty->members().size()));
-        const MawMemberKillExperience share = mawMemberKillExperience(
-            rules, *pViewer, partySize, double(facts.experience) / partySize, query.maxHp);
+        const MawMemberKillExperience share = mawMemberKillExperience(rules, *pViewer, partySize,
+            double(facts.experience) / partySize, query.maxHp, mawMonsterResistanceHealthFactor(stats));
         numbers.effectLines.push_back(
             Engine::tr("Experience: {experience}", {{"experience", int64_t(mawRound(share.award))}}));
     }
@@ -190,10 +190,12 @@ MonsterInspectNumbers mawMonsterInspectNumbers(const MawRules &rules, const Mons
             Engine::tr("Physical damage taken: +{percent}%", {{"percent", int(mawRound(facts.spearDamageTaken))}}));
     }
 
+    // Legendary 29's stack grows by fractions (by the hit's speed): one decimal (zzMaw-Monsters.lua:2147).
     if (facts.legendaryDamageTaken > 0)
     {
-        numbers.effectLines.push_back(
-            Engine::tr("All damage taken: +{percent}%", {{"percent", int(mawRound(facts.legendaryDamageTaken))}}));
+        char percent[32];
+        std::snprintf(percent, sizeof(percent), "%.1f", double(facts.legendaryDamageTaken));
+        numbers.effectLines.push_back(Engine::tr("All damage taken: +{percent}%", {{"percent", std::string(percent)}}));
     }
 
     return numbers;

@@ -96,10 +96,25 @@ bool applyLootOperation(
                 return false;
             }
 
-            if (pParty == nullptr || !pParty->canIdentifyItem(*pItemDefinition))
+            if (pParty == nullptr)
             {
                 statusText = Engine::tr(IdentifyFailedText);
                 return false;
+            }
+
+            // Where the party's skill cannot identify by click, the rules may give an item outside the bags one try
+            // (MAW's Austerity); a failed try may mark the item, so the callers keep any change.
+            if (!pParty->canIdentifyItem(*pItemDefinition))
+            {
+                const std::optional<bool> identified =
+                    pParty->rules().items.identifyOutsideBags(*pParty, lootItem.item, *pItemDefinition, statusText);
+
+                if (!identified)
+                {
+                    statusText = Engine::tr(IdentifyFailedText);
+                }
+
+                return identified.value_or(false);
             }
 
             lootItem.item.identified = true;
@@ -166,12 +181,15 @@ bool applyWorldItemOperation(
     GameplayChestItemState lootItem = {};
     lootItem.item = worldItemState.item;
 
-    if (!applyLootOperation(lootItem, itemTable, operation, pParty, statusText))
+    const bool applied = applyLootOperation(lootItem, itemTable, operation, pParty, statusText);
+
+    // A failed identify try outside the bags may have marked the item.
+    if (lootItem.item == worldItemState.item)
     {
-        return false;
+        return applied;
     }
 
-    return worldRuntime.updateWorldItemInspectState(worldItemIndex, lootItem.item);
+    return worldRuntime.updateWorldItemInspectState(worldItemIndex, lootItem.item) && applied;
 }
 
 std::string lowerAscii(std::string value)
@@ -1950,18 +1968,18 @@ bool GameplayItemService::tryIdentifyInspectedItem(
             return false;
         }
 
-        if (!applyLootOperation(
-                pChestView->items[overlay.sourceLootItemIndex],
-                *pItemTable,
-                ActiveLootOperation::IdentifyWithSkill,
-                pParty,
-                statusText))
+        GameplayChestItemState &entry = pChestView->items[overlay.sourceLootItemIndex];
+        const InventoryItem before = entry.item;
+        const bool identified =
+            applyLootOperation(entry, *pItemTable, ActiveLootOperation::IdentifyWithSkill, pParty, statusText);
+
+        // A failed identify try outside the bags may have marked the item.
+        if (!(entry.item == before))
         {
-            return false;
+            pWorldRuntime->commitActiveChestView();
         }
 
-        pWorldRuntime->commitActiveChestView();
-        return true;
+        return identified;
     }
 
     if (overlay.sourceType == GameplayUiController::ItemInspectSourceType::Corpse && pWorldRuntime != nullptr)
@@ -1973,18 +1991,17 @@ bool GameplayItemService::tryIdentifyInspectedItem(
             return false;
         }
 
-        if (!applyLootOperation(
-                pCorpseView->items[overlay.sourceLootItemIndex],
-                *pItemTable,
-                ActiveLootOperation::IdentifyWithSkill,
-                pParty,
-                statusText))
+        GameplayChestItemState &entry = pCorpseView->items[overlay.sourceLootItemIndex];
+        const InventoryItem before = entry.item;
+        const bool identified =
+            applyLootOperation(entry, *pItemTable, ActiveLootOperation::IdentifyWithSkill, pParty, statusText);
+
+        if (!(entry.item == before))
         {
-            return false;
+            pWorldRuntime->commitActiveCorpseView();
         }
 
-        pWorldRuntime->commitActiveCorpseView();
-        return true;
+        return identified;
     }
 
     if (overlay.sourceType == GameplayUiController::ItemInspectSourceType::WorldItem && pWorldRuntime != nullptr)

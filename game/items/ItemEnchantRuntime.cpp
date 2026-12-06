@@ -1623,15 +1623,38 @@ std::optional<uint16_t> ItemEnchantRuntime::chooseSpecialEnchantId(
     std::mt19937 &rng,
     const std::string &worldId)
 {
-    const size_t slotIndex = specialSlotIndex(categoryForItem(itemDefinition));
+    const std::vector<std::pair<uint16_t, int>> candidates =
+        specialEnchantCandidates(itemDefinition, table, treasureLevel, worldId);
 
-    if (slotIndex == std::numeric_limits<size_t>::max())
+    if (candidates.empty())
     {
         return std::nullopt;
     }
 
-    std::vector<uint16_t> enchantIds;
     std::vector<int> weights;
+
+    for (const auto &[enchantId, weight] : candidates)
+    {
+        weights.push_back(weight);
+    }
+
+    std::discrete_distribution<size_t> distribution(weights.begin(), weights.end());
+    return candidates[distribution(rng)].first;
+}
+
+std::vector<std::pair<uint16_t, int>> ItemEnchantRuntime::specialEnchantCandidates(
+    const ItemDefinition &itemDefinition,
+    const SpecialItemEnchantTable &table,
+    int treasureLevel,
+    const std::string &worldId)
+{
+    const size_t slotIndex = specialSlotIndex(categoryForItem(itemDefinition));
+    std::vector<std::pair<uint16_t, int>> candidates;
+
+    if (slotIndex == std::numeric_limits<size_t>::max())
+    {
+        return candidates;
+    }
 
     for (size_t index = 0; index < table.entries().size(); ++index)
     {
@@ -1647,17 +1670,10 @@ std::optional<uint16_t> ItemEnchantRuntime::chooseSpecialEnchantId(
             continue;
         }
 
-        enchantIds.push_back(static_cast<uint16_t>(index + 1));
-        weights.push_back(weight);
+        candidates.emplace_back(static_cast<uint16_t>(index + 1), weight);
     }
 
-    if (weights.empty())
-    {
-        return std::nullopt;
-    }
-
-    std::discrete_distribution<size_t> distribution(weights.begin(), weights.end());
-    return enchantIds[distribution(rng)];
+    return candidates;
 }
 
 int ItemEnchantRuntime::generateStandardEnchantPower(StandardItemEnchantKind kind, int treasureLevel, std::mt19937 &rng)

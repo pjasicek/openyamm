@@ -108,7 +108,7 @@ public:
     bool piercesConditionSave(const Party &party) const override;
     // Legendary 13: no special attack of a monster takes hold (zzMaw_Legendaries.lua:35-42).
     bool immuneToMonsterSpecialAttacks(const Character &member) const override;
-    // The auto-repair of the regeneration tick reaches the item's repair difficulty (S:1314-1333).
+    // The auto-repair of the regeneration tick reaches the item's repair difficulty (S:1314-1333); never in Austerity.
     bool autoRepairs(const Party &party, const ItemDefinition &item) const override;
     // With the preference off (the default), hits on monsters not hostile to the party do nothing (DM:1197-1202).
     bool harmsFriendlyActors() const override;
@@ -119,6 +119,11 @@ public:
     float mistFormPhysicalShare() const override;
     // The Doom modes and Austerity: 370 units a movement phase (MON:3663-3679).
     std::optional<float> turnBasedWalkLimit() const override;
+    // Turn-based recovery has a floor of 1 tick (Game.MinMeleeRecoveryTime, Fixes.lua:30-36).
+    int turnBasedMinimumRecoveryTicks() const override;
+    // Waking from Unconscious 60 ticks, from death 120, from eradication 180 (MawReviveRecovery,
+    // zzMaw-Spells.lua:110-125).
+    float reviveRecoverySeconds(CharacterCondition worstCured) const override;
     // The party's Blades are physical (DM:519-522).
     CombatDamageType partySpellDamageType(uint32_t spellId, CombatDamageType tableType) const override;
     void applyMonsterHitEffects(
@@ -189,6 +194,14 @@ private:
         const CharacterSpellCast &cast, const MawClassSpell &spell, const MawDraws &draws, bool &critical,
         MawCrit *pCrit) const;
     void applyLeech(Party &party, const PartyHitOnMonster &hit) const;
+    // Spellstrike's weapon part of an offensive spell (stage_spellWeapon, Spellstrike.lua:358-379): one hit of the
+    // bow (the target past 400, or only a bow held) or of the melee weapon, both arrows of a Master bow, for the
+    // spell's recovery over the weapon's, over the divisor, less the reserved mana's share, / 2.5 on area spells.
+    double spellstrikeWeaponDamage(const MonsterDamageHit &hit) const;
+    // Spellstrike's channeled heal (stage_onHitHeal, Spellstrike.lua:391-473): a weapon hit casts the first keyed
+    // spell when it is Remove Curse, Heal, Cure Disease or Power Cure, at the share of its heal and mana the weapon's
+    // recovery is of the spell's.
+    void applySpellstrikeHeal(Party &party, const PartyHitOnMonster &hit) const;
     void applyClassHitEffects(Party &party, const PartyHitOnMonster &hit) const;
     void applyAssassinHit(Party &party, const PartyHitOnMonster &hit, bool arrow) const;
     // A kill by an Assassin, blow or class spell: (1 + Subtlety mastery) x 5 energy and a combo point.
@@ -324,8 +337,20 @@ int mawFireAuraOnWeapon(
 std::optional<std::pair<int, int>> mawArtifactHitOnWeapon(
     const MawRules &rules, const Character &wearer, const ItemDefinition &weapon, const InventoryItem &item);
 // A Grandmaster spear blow's stack, in percent of physical damage its target takes from then on, until it dies:
-// (2 + 0.02 s) x the melee speed multiplier, x 1.5 with a halberd (DM:546-570, SkillTooltip.lua:187-197).
+// (3 + 0.03 s) x the melee speed multiplier, x 1.5 with a halberd (Damage.lua:662, SkillTooltip.lua:264; MAW b26356ee).
 double mawSpearStackPercent(const MawRules &rules, const Character &attacker, const ItemTable &itemTable);
+// The share of its roll a Carnage arrow deals each of the `targets` monsters its explosion reaches: max(0.4,
+// 1 / (n x the difficulty's area multiplier)), so one monster takes it whole (carnageHitMult, Damage.lua:525-529).
+double mawCarnageShare(int targets, int difficulty);
+// What one hit adds to a monster's legendary 29 stack, in percent: the hit's speed multiplier (a blow's or a blaster's
+// melee one, an arrow's bow one, a Death Knight's or Assassin's spell the melee one, any other spell 1.015^Learning),
+// half for an arrow, a quarter for a Carnage arrow (Damage.lua:479-497, 676-686; MAW aecde600).
+double mawLegendaryDamageTakenStack(const MawRules &rules, const Character &attacker, const ItemTable &itemTable,
+    bool melee, uint32_t spellId, bool blaster, bool carnageArrow);
+// The member a heal of the party's most hurt goes to (pickLowestPartyMember, zzClasses.lua:217-245): the lowest share
+// of HP among the living (not dead or eradicated); when that share is 0 or less, the one at 0 HP or less closest to
+// waking (the highest HP). Nothing when every member is dead.
+std::optional<size_t> mawMostHurtMember(const Party &party);
 // The maps made for flying, where attacking never ends Fly (flyAllowedMaps, zzMaw-Spells.lua:1018).
 bool mawFlightMap(const std::string &mapFileName);
 // Whether a blow ends the party's Fly: from Hard up and in Austerity, outside the flight maps (DM:317-329).

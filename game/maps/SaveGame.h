@@ -123,6 +123,11 @@ constexpr uint32_t SaveVersionMapInstances = 195;
 // list them, and move over when loaded (Party::movePouchItemsToTheirPouches). The format is unchanged.
 constexpr uint32_t SaveVersionMawMapsInCraftingPouch = 196;
 
+// MAW's Endless Potion lies in the alchemy pouch from this version on (no crafting material since MAW 565d8ea9,
+// zzzMaw_CraftingBag.lua:2); an older save's lies in the crafting pouch and moves over when loaded
+// (Party::movePouchItemsToTheirPouches).
+constexpr uint32_t SaveVersionMawEndlessPotionInAlchemyPouch = 208;
+
 void migrateLegacyConsumedCorpseMarkers(GameSaveData &data, uint32_t sourceSaveVersion);
 void migrateLegacyNpcRosters(GameSaveData &data);
 void migrateLegacyMapAutonotes(GameSaveData &data, uint32_t sourceSaveVersion);

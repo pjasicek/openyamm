@@ -1,14 +1,14 @@
 # draft extracted from MAW ef23ee17
 #
-# The 25 legendary affixes of the MAW mod as data. Paths are relative to the MAW Scripts/ folder.
-# `id` is the key MAW uses everywhere (legendaryEffects, vars.legendaries): 11..35. The item stores id - 10
-# (1..25) in bits 0-5 of BonusExpireTime (LEGENDARY_AFFIX_BASE = 10, General/zMaw_ItemBits.lua:115, :220-226).
+# The 26 legendary affixes of the MAW mod as data (36 added in MAW aecde600, 37601b87 sync). Paths are relative to the MAW Scripts/ folder.
+# `id` is the key MAW uses everywhere (legendaryEffects, vars.legendaries): 11..36. The item stores id - 10
+# (1..26) in bits 0-5 of BonusExpireTime (LEGENDARY_AFFIX_BASE = 10, General/zMaw_ItemBits.lua:115, :220-226).
 # `text` is the tooltip text (yellow 255,255,30), verbatim from General/zzMaw-Items.lua:1572-1601 unless noted.
 # `effect` restates what the code does, with the code's numbers; where the text and the code disagree the code is
 # given and the difference is listed under `notes`.
 
 rules:
-  count: 25                    # LEGENDARY_AFFIX_COUNT, derived from the keys (zzMaw-Items.lua:1607-1610)
+  count: 26                    # LEGENDARY_AFFIX_COUNT, derived from the keys (zzMaw-Items.lua:1607-1610)
   rolled_on: "every Legendary and Celestial drop (rarity >= 7) (zzMaw-Items.lua:1234-1250)"
   selection: >-
     get_affix(vars.legendaryAffixDropped) (zzMaw-Items.lua:1372-1402): weight of affix i = 1/(N*(count_i + 1)),
@@ -154,14 +154,16 @@ affixes:
   26:
     text: "Your weapon enchants can deal critical damage"
     effect: >-
-      special-enchant damage and Fire Aura damage roll the character's crit (getCritInfo, 'spell' crit for spell
-      hits): on success x critMult; power estimates use 1 + min(critChance,1)*(critMult - 1); tooltips never crit
+      special-enchant damage and Fire Aura damage crit with the hit they ride on (the hit's own crit roll, the
+      spell's for spell hits; MAW aecde600, before: their own roll): on a crit x critMult; power estimates use
+      1 + min(critChance,1)*(critMult - 1); tooltips never crit
     source: ["General/zzMaw-Items.lua:2137-2149", "General/zzMaw-Items.lua:4297-4309"]
   27:
     text: "Leech overhealing heals the most injured party member instead"
     effect: >-
       leech healing above max HP goes to the party member with the lowest HP share (or, in multiplayer, to a
-      remote member if that one is lower), capped at their max HP
+      remote member if that one is lower), capped at their max HP; when someone is at 0 HP or less, to the living
+      one at 0 HP or less closest to waking (pickLowestPartyMember, MAW 4a941c94)
     source: "Modules/MawCore/Damage.lua:1312-1320"
   28:
     text: "AC gained from armors is doubled"
@@ -176,7 +178,9 @@ affixes:
     text: "Each attack makes the monster take 1% more damage of any kind, stacking until it dies"
     text_source: "rewritten from Formulas.legendary29DamageTaken (General/zzMaw-Items.lua:1617-1619)"
     effect: >-
-      every hit by the wearer adds 1 stack (mapvars.legendaryDamageTaken[monsterIndex]); melee hits of a
+      every hit by the wearer adds 1 stack x the hit's speed multiplier (melee and blaster: the melee one;
+      arrows: the ranged one, then x0.5, x0.25 for a Carnage arrow; Death Knight and Assassin spells: the melee
+      one; other spells 1.015^Learning; MAW aecde600) (mapvars.legendaryDamageTaken[monsterIndex]); melee hits of a
       non-physical damage kind add none; AoE spells add one only with probability 0.4; all damage the monster
       takes is x(1 + stacks/100); stacks reset on MonsterKilled; the monster tooltip shows 'All damage taken: +N%'
     numbers: {per_stack_percent: 1, aoe_stack_chance: 0.4}
@@ -225,3 +229,10 @@ affixes:
     text: "Overhealing reduces recovery time equal to half overhealing amount"
     effect: "after a heal spell: recovery delay = floor(delay x (1 - (overheal / total heal)/2))"
     source: ["General/zzMaw-Spells.lua:1166-1172 (processHealLegendaries)", "General/zzMaw-Spells.lua:1233-1240"]
+  36:
+    text: "Your weapon enchants deal physical damage instead"
+    effect: >-
+      the weapons' Fire Aura and damage enchantments on melee blows and bow or blaster shots are divided by the
+      monster's physical resistance instead of their own element's, and leech counts them as physical (they are
+      not added to ElementalDamage). Spells carrying the enchantments and artifact on-hit damage are unchanged
+    source: ["General/zzMaw-Items.lua:1657", "Modules/MawCore/Damage.lua:1091-1139"]

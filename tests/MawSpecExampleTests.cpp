@@ -182,9 +182,10 @@ TEST_CASE("MAW spec: a sword's fire enchantment and Fire Aura by the weapon's le
         int aura;
     };
 
-    // MAW 8fbb48d1's getWeaponLevelDamage (the stat share fell to 0.2): 76.644615 and 282.3103 from MAW's own Lua.
-    for (const Expected &expected : {Expected{50, 76.644615, 8.75938, 52.5563, 48},
-             Expected{150, 282.3103, 32.264, 193.584, 71}})
+    // MAW 37601b87's getWeaponLevelDamage (the stat share fell to 1/6 less the skill enchantments, 499a0c56):
+    // 73.82388 and 263.65349 from MAW's own Lua (76.644615 and 282.3103 at 8fbb48d1; the aura at 150 was 71).
+    for (const Expected &expected : {Expected{50, 73.82388, 8.43701, 50.6221, 48},
+             Expected{150, 263.65349, 30.1318, 180.791, 66}})
     {
         CAPTURE(expected.level);
         MawRules rules(RulesetOptions{}, MawMapLevels{}, specGear());

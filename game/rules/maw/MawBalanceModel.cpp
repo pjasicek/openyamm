@@ -81,9 +81,13 @@ const MasteryTable FireAuraDamage = zeroBased({0, 0.1, 0.15, 0.2, 0.25});
 const MasteryTable CoverGate = oneBased({0, 1, 1, 1});
 
 // Enchants on a fully geared character (ENCHANTS_PER_ITEM x TOTAL_SLOTS) and the share of them the model counts as
-// a statistic (STAT_SHARE).
+// a statistic (STAT_SHARE, 1/6 since MAW 499a0c56).
 constexpr double EnchantsWorn = 3 * 13.75;
-constexpr double EnchantStatShare = 0.2;
+constexpr double EnchantStatShare = 1.0 / 6;
+// SKILL_ENCHANT_MULT: the expected character's skills are raised by half by skill enchantments, and a ring's school
+// enchantment is read at the ring's slot multiplier (slotMult[10]).
+constexpr double SkillEnchantMultiplier = 1.5;
+constexpr double RingSlotMultiplier = 0.75;
 // How much more a covering tank survives than the member it covers (TANK_VITALITY_RATIO).
 constexpr double TankVitalityRatio = 2;
 
@@ -323,9 +327,9 @@ double dropsSeenPerSlot(double level, double density)
     return (level / (3.6 + level / 140) + 1) * density;
 }
 
-constexpr std::array<double, 10> HitsToKillCharacter = {0, 14, 10, 7, 6.5, 6, 5.5, 5, 4.5, 4};
+constexpr std::array<double, 10> HitsToKillCharacter = {0, 14, 10, 7, 6, 5, 4.5, 4, 3.6, 3.2};
 constexpr std::array<double, 10> HitsToKillCharacterAusterity = {0, 15, 10, 5, 4, 3, 2.5, 2, 1.5, 1};
-constexpr std::array<double, 10> HitsToKillMonster = {0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5};
+constexpr std::array<double, 10> HitsToKillMonster = {0, 1, 1.5, 2, 2.5, 2.7, 3, 3.2, 3.4, 3.6};
 constexpr std::array<double, 10> HitsToKillMonsterAusterity = {0, 2, 4, 6, 8, 8, 8, 8.5, 9, 9.5};
 
 // Monster group sizes (Low and Hi) by difficulty.
@@ -578,7 +582,7 @@ double MawBalanceModel::expectedEnchantFraction(double tier, double drops, int d
 
 size_t MawBalanceModel::cachedLevelCount() const
 {
-    return m_gearedCache.size() + m_statCache.size() + m_healthCache.size();
+    return m_gearedCache.size() + m_statCache.size() + m_casterStatCache.size() + m_healthCache.size();
 }
 
 double MawBalanceModel::gearedFraction(double level)
@@ -605,26 +609,47 @@ double MawBalanceModel::gearedFraction(double level)
     return geared;
 }
 
-double MawBalanceModel::stat(double level)
+double MawBalanceModel::statEnchantPower(double level, bool caster)
+{
+    // statEnchantPower (Estimates.lua:251-263): the stat share of every enchant worn, less the slots the skill
+    // enchantments take. Those come from the skill the enchantments add (half of it) over what one enchantment gives:
+    // a school enchantment's charges on a ring for a caster, a skill enchantment's roll for everyone else.
+    const double strength = maxEnchantStrength(level);
+    const double geared = gearedFraction(level);
+    double skillEnchants = skill(level) * (SkillEnchantMultiplier - 1);
+
+    if (caster)
+    {
+        skillEnchants = skillEnchants / (std::floor(primordialCharges(level) * geared / 4) + 5) * RingSlotMultiplier;
+    }
+    else
+    {
+        const double roll = strength * geared;
+        skillEnchants /= std::ceil(std::max(std::sqrt(roll), roll / 10));
+    }
+
+    return (EnchantsWorn * strength - skillEnchants * strength) * EnchantStatShare * geared;
+}
+
+double MawBalanceModel::stat(double level, bool caster)
 {
     const bool cacheable = wholeLevel(level);
+    std::unordered_map<double, double> &cache = caster ? m_casterStatCache : m_statCache;
 
-    if (const auto cached = m_statCache.find(level); cacheable && cached != m_statCache.end())
+    if (const auto cached = cache.find(level); cacheable && cached != cache.end())
     {
         return cached->second;
     }
 
-    // Creation stat, black potions to level 500, a fifth of every enchant worn, the Day of the Gods aura.
-    const double totalEnchantPower = EnchantsWorn * maxEnchantStrength(level);
+    // Creation stat, black potions to level 500, a sixth of the enchants worn, the Day of the Gods aura; a caster's
+    // statistic counts its school enchantments apart (estimateStat, MAW 499a0c56).
     const double estimatedSkill = skill(level);
     const double dayOfTheGods = 1 + std::min(10 + estimatedSkill / 7, 20.0) / 100 * buffRamp(estimatedSkill);
-    const double value = (17 + std::min(level, 500.0) * 0.2
-                             + totalEnchantPower * EnchantStatShare * gearedFraction(level))
-        * dayOfTheGods;
+    const double value = (17 + std::min(level, 500.0) * 0.2 + statEnchantPower(level, caster)) * dayOfTheGods;
 
     if (cacheable)
     {
-        m_statCache.emplace(level, value);
+        cache.emplace(level, value);
     }
     return value;
 }
@@ -642,9 +667,8 @@ double MawBalanceModel::health(double level)
     const double expectedStat = stat(level);
     const double estimatedSkill = skill(level);
     const int bodybuildingMastery = std::min(mastery(level), 3);
-    // Flat HP enchants roll on their own curve: the stat share of all enchants worn, raised by the enchant strength.
-    const double flatBonus = EnchantsWorn * maxEnchantStrength(level) * EnchantStatShare * gearedFraction(level)
-        * (1 + std::min(maxEnchantStrength(level) / 50, 5.0));
+    // Flat HP enchants roll on their own curve: the stat share of the enchants worn, raised by the enchant strength.
+    const double flatBonus = statEnchantPower(level, false) * (1 + std::min(maxEnchantStrength(level) / 50, 5.0));
     const double bodybuildingFlat =
         estimatedSkill * gradualRow(BodybuildingFlatPerRank, estimatedSkill, bodybuildingMastery);
     const double bodybuildingPercent =
@@ -665,10 +689,13 @@ double MawBalanceModel::mana(double level)
     const double perLevel = std::min(6 * level / (m_config.madnessMode ? 330.0 : 210.0), 6.0) + 3;
     const double estimatedSkill = skill(level);
     const int estimatedMastery = mastery(level);
+    // A caster's statistic, and flat SP enchants on the same curve as the HP ones (computeMana, MAW 499a0c56).
+    const double flatBonus = statEnchantPower(level, true) * (1 + std::min(maxEnchantStrength(level) / 50, 5.0));
     const double pool = 15
         + perLevel
-            * (level + 2 * statisticEffect(stat(level))
-               + estimatedSkill * gradualRow(MeditationPerRank, estimatedSkill, estimatedMastery));
+            * (level + 2 * statisticEffect(stat(level, true))
+               + estimatedSkill * gradualRow(MeditationPerRank, estimatedSkill, estimatedMastery))
+        + flatBonus;
     return pool * (1 + gradualRow(EnlightenmentManaPerSkill, estimatedSkill, estimatedMastery) / 100 * estimatedSkill);
 }
 
@@ -830,13 +857,6 @@ double MawBalanceModel::power(double level)
     damage = (damage + statisticEffect(expectedStat)) * (1 + buffMult(SpellHeroism, estimatedSkill, estimatedMastery))
         * (1 + expectedStat / 1000);
 
-    const double speedEffect =
-        (expectedStat <= 21 ? (expectedStat - 13) / 4 : std::floor(expectedStat / 10)) / 100;
-    const double weaponSpeed = gradualMasteryValue(SwordRecovery, meleeSkill, meleeMastery) * meleeSkill / 100;
-    const double armsSpeed = gradualMasteryValue(ArmsmasterSpeed, armsSkill, armsMastery) * armsSkill / 100;
-    damage *=
-        (1 + speedEffect + weaponSpeed + armsSpeed) * (1 + buffMult(SpellHaste, estimatedSkill, estimatedMastery));
-
     // Luck and Accuracy are the same expected stat.
     const double critChance = expectedStat / std::min(500 + level * 5, 3000.0) + 0.05 + 0.1 * ramp
         + buffMult(SpellFate, estimatedSkill, estimatedMastery);
@@ -849,6 +869,15 @@ double MawBalanceModel::power(double level)
     const double enchantBase = expectedWeaponLevelDamage(level) * enchantLegendary;
     damage += enchantBase * 0.5 * std::min(level / 100, 1.0);
     damage += enchantBase * gradualMasteryValue(FireAuraDamage, estimatedSkill, estimatedMastery);
+
+    // The speed, weapon recovery, Armsmaster and Haste factor scales the enchantments and the aura too (MAW
+    // 499a0c56).
+    const double speedEffect =
+        (expectedStat <= 21 ? (expectedStat - 13) / 4 : std::floor(expectedStat / 10)) / 100;
+    const double weaponSpeed = gradualMasteryValue(SwordRecovery, meleeSkill, meleeMastery) * meleeSkill / 100;
+    const double armsSpeed = gradualMasteryValue(ArmsmasterSpeed, armsSkill, armsMastery) * armsSkill / 100;
+    damage *=
+        (1 + speedEffect + weaponSpeed + armsSpeed) * (1 + buffMult(SpellHaste, estimatedSkill, estimatedMastery));
     damage *= std::min(1 + 0.05 * 5 * ramp, 2.0) * (1 + 0.15 * ramp);
     damage *= std::max(critChance, 1.0);
 
@@ -860,7 +889,7 @@ double MawBalanceModel::spellPower(double level)
 {
     const double estimatedSkill = skill(level);
     const int estimatedMastery = mastery(level);
-    const double expectedStat = stat(level);
+    const double expectedStat = stat(level, true);
     const double reference = std::min(estimatedSkill / masteryThreshold(4), 1.0);
     // Novice Fire Bolt to Grandmaster Incinerate.
     double add = 8 + (19 - 8) * reference;
@@ -868,8 +897,15 @@ double MawBalanceModel::spellPower(double level)
     const double baseDelay = 110 + (90 - 110) * reference;
     // MAW reads Haste here where Empower Magic is meant (BALANCE_MODEL.md §5.3).
     const double empower = 1 + buffMult(SpellHaste, estimatedSkill, estimatedMastery);
-    dice *= empower * mawSpellDiceScale(estimatedSkill) * MawSpellDamageMultiplier;
-    add *= empower * mawSpellAddScale(estimatedSkill) * MawSpellDamageMultiplier;
+    // Austerity's Ascension spell formula with the school at the Ascension (an even split) and no cheap-spell boost
+    // (getPlayerEstimatedSpellPower, Estimates.lua:668-677; MAW fce1fcbf).
+    dice *= empower
+        * (m_config.austerity ? MawAusteritySpell.diceScale(estimatedSkill, estimatedSkill)
+                              : mawSpellDiceScale(estimatedSkill))
+        * MawSpellDamageMultiplier;
+    add *= empower
+        * (m_config.austerity ? MawAusteritySpell.addScale(estimatedSkill) : mawSpellAddScale(estimatedSkill))
+        * MawSpellDamageMultiplier;
     double power = (add + estimatedSkill * 1.5 * (1 + dice) / 2) * (1 + expectedStat / 1000);
 
     const double ramp = legendaryRamp(level);

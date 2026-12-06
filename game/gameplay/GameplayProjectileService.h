@@ -705,6 +705,8 @@ public:
     {
         ProjectileState::SourceKind sourceKind = ProjectileState::SourceKind::Party;
         uint32_t sourcePartyMemberIndex = 0;
+        // Ids grow with each spike laid: the smallest is the oldest.
+        uint32_t trapId = 0;
         bool expired = false;
     };
 
@@ -713,6 +715,8 @@ public:
         ProjectileState::SourceKind sourceKind = ProjectileState::SourceKind::Party;
         uint32_t sourcePartyMemberIndex = 0;
         uint32_t skillMastery = 0;
+        // At the limit, take the caster's oldest spikes away instead of refusing (SpellRules::fireSpikeReplacesOldest).
+        bool replaceOldest = false;
         std::vector<FireSpikeActiveTrapFacts> traps;
     };
 
@@ -722,6 +726,8 @@ public:
         uint32_t activeCount = 0;
         uint32_t trapId = 0;
         bool accepted = false;
+        // The caster's spikes the world removes, without a blast, before it lays the new one (replaceOldest).
+        std::vector<uint32_t> removedTrapIds;
     };
 
     struct FireSpikeTrapTriggerInput
@@ -1070,6 +1076,8 @@ public:
         const ItemTable *pItemTable,
         const MonsterTable::MonsterStatsEntry &targetStats,
         int targetCurrentHp);
+    // The monsters a projectile's impact damages: those its area impact reaches and the one it struck.
+    static int impactMonsterCount(const ProjectileFrameResult &frameResult);
     // A party arrow's direct hit gains its bow's elemental enchantment and artifact damage, rolled for the hit and
     // after the slaying multiplier and shield halving, as MM8 adds it; each element resists its own part. Nothing for
     // spells, blaster shots, an explosion's splash or rules that add it themselves.

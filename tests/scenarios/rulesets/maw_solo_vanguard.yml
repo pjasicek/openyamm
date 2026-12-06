@@ -42,13 +42,15 @@ steps:
   - spawn_actor: {monster_id: 476, x: -8228, y: -10719, z: 200}
   - console: {line: "actor immobile last on"}
   - advance_runtime: {seconds: 6}
-  # Measured (2026-11-18): six seconds without the talent take about half of the Knight's HP; rank 3 leaves 60 % off.
+  # Measured (2026-11-18): six seconds without the talent took about half of the Knight's HP; rank 3 leaves 60 % off.
+  # Since MAW 37601b87 (499a0c56, the model's statistic) these monsters hit about a tenth softer and six seconds took
+  # 34-45 %, too near the limit: eight seconds each, both phases alike.
   - console: {line: "hp full"}
-  - advance_runtime: {seconds: 6}
+  - advance_runtime: {seconds: 8}
   - console: {line: "hp show"}
   - console: {line: "hp atmost 65"}
   - console: {line: "talent vanguard 3", expect_contains: "vanguard"}
   - console: {line: "hp full"}
-  - advance_runtime: {seconds: 6}
+  - advance_runtime: {seconds: 8}
   - console: {line: "hp show"}
   - console: {line: "hp atleast 70"}

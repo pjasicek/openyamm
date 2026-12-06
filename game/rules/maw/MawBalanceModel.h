@@ -68,7 +68,8 @@ public:
     // The expected character.
     double skill(double level) const;
     int mastery(double level) const;
-    double stat(double level);
+    // The expected statistic; a caster's counts its school enchantments apart (estimateStat(level, caster)).
+    double stat(double level, bool caster = false);
     double gearedFraction(double level);
     double maxEnchantStrength(double level) const;
     double health(double level);
@@ -119,6 +120,7 @@ private:
     double enchantStrengthCurve(double tier) const;
     double expectedEnchantFraction(double lootTier, double drops, int difficulty) const;
     double wornArmor(double level);
+    double statEnchantPower(double level, bool caster);
 
     struct ExpectedWeapon
     {
@@ -132,6 +134,7 @@ private:
     MawModelConfig m_config;
     std::unordered_map<double, double> m_gearedCache;
     std::unordered_map<double, double> m_statCache;
+    std::unordered_map<double, double> m_casterStatCache;
     std::unordered_map<double, double> m_healthCache;
 };
 }

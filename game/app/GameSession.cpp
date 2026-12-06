@@ -3610,8 +3610,9 @@ void GameSession::restoreFromSaveData(const GameSaveData &saveData)
         m_partyState->gatherPouchItems();
     }
 
-    // A save from when dimension maps lay with the quest items: they move to the crafting pouch.
-    if (m_partyState && saveData.sourceSaveVersion < SaveVersionMawMapsInCraftingPouch)
+    // A save from when dimension maps lay with the quest items (before 196), or the Endless Potion with the crafting
+    // materials (before 208): they move to the crafting and the alchemy pouch.
+    if (m_partyState && saveData.sourceSaveVersion < SaveVersionMawEndlessPotionInAlchemyPouch)
     {
         m_partyState->movePouchItemsToTheirPouches();
     }

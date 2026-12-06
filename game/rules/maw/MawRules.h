@@ -128,6 +128,9 @@ public:
     // The item table, for what a sealed spellbook holds (its book's mastery and value).
     const ItemTable *itemTable() const;
     void setItemTable(const ItemTable *pItemTable);
+    // The monster table, for a monster row's resistances (the health factor, the leech bar's B row).
+    const MonsterTable *monsterTable() const;
+    void setMonsterTable(const MonsterTable *pMonsterTable);
     // The class table, for a class's SP per level in Enlightenment's base.
     const ClassMultiplierTable *classMultiplierTable() const;
     void setClassMultiplierTable(const ClassMultiplierTable *pClassMultiplierTable);
@@ -367,6 +370,7 @@ private:
     const MapStats *m_pMapTable = nullptr;
     const SpellTable *m_pSpellTable = nullptr;
     const ItemTable *m_pItemTable = nullptr;
+    const MonsterTable *m_pMonsterTable = nullptr;
     const ClassMultiplierTable *m_pClassMultiplierTable = nullptr;
     const StandardItemEnchantTable *m_pStandardItemEnchantTable = nullptr;
     const SpecialItemEnchantTable *m_pSpecialItemEnchantTable = nullptr;

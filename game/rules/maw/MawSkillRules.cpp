@@ -26,6 +26,7 @@
 #include <array>
 #include <cctype>
 #include <cmath>
+#include <iomanip>
 #include <sstream>
 #include <tuple>
 #include <utility>
@@ -213,6 +214,28 @@ std::optional<bool> MawSkillRules::toggleSkillSwitch(Character &character, const
     return !disabled;
 }
 
+bool MawSkillRules::hasMasteryHoldBack() const
+{
+    return m_rules.options().challengeMode == RulesetChallengeMode::Austerity;
+}
+
+std::optional<std::string> MawSkillRules::toggleMasteryHoldBack(Character &character) const
+{
+    if (!hasMasteryHoldBack())
+    {
+        return std::nullopt;
+    }
+
+    if (!mawHasSpellstrike(m_rules, character))
+    {
+        return Engine::tr("No spellstrike: auto-mastery gives every mastery");
+    }
+
+    character.rulesetState.holdDivisorMasteries = !character.rulesetState.holdDivisorMasteries;
+    return character.rulesetState.holdDivisorMasteries ? Engine::tr("Auto-mastery: holding back divisor masteries")
+                                                       : Engine::tr("Auto-mastery: every mastery");
+}
+
 std::vector<std::string> MawSkillRules::extraHouseSkills(const std::string &houseType) const
 {
     if (houseType == "Training")
@@ -283,9 +306,55 @@ std::string MawSkillRules::afterSkillRaised(
         return {};
     }
 
-    const std::string restored = restoreRememberedMastery(character, *pSkill, pClassSkillTable);
+    // Austerity's auto-mastery gives masteries back as skills are raised, so a respec's remembered ones do not return
+    // (zzMAW-Skills.lua:295).
+    const std::string restored = m_rules.options().challengeMode == RulesetChallengeMode::Austerity
+        ? grantAusterityMastery(character, *pSkill, pClassSkillTable)
+        : restoreRememberedMastery(character, *pSkill, pClassSkillTable);
     const std::string granted = grantLadderMastery(character, canonicalSkill, pClassSkillTable);
     return !granted.empty() ? granted : restored;
+}
+
+std::string MawSkillRules::grantAusterityMastery(
+    Character &character,
+    CharacterSkill &skill,
+    const ClassSkillTable *pClassSkillTable) const
+{
+    // MAW asks before the raise with the mastery the skill had; the raise only changes the level, so the mastery is
+    // still that one here.
+    static constexpr std::array<uint32_t, 3> RequiredLevels = {3, 6, 9};
+    const std::string canonicalSkill = canonicalSkillName(skill.name);
+
+    // The technology skills and Implants rise by their own points and take masteries from their teachers only.
+    if (isTaughtOnlySkill(canonicalSkill) || skill.mastery < SkillMastery::Normal
+        || skill.mastery >= SkillMastery::Grandmaster
+        || skill.level <= RequiredLevels[size_t(int(skill.mastery) - int(SkillMastery::Normal))])
+    {
+        return {};
+    }
+
+    const SkillMastery next = SkillMastery(int(skill.mastery) + 1);
+    const SkillMastery classCap = pClassSkillTable != nullptr
+        ? pClassSkillTable->getEffectiveCap(character.className, character.raceId, canonicalSkill)
+        : SkillMastery::Grandmaster;
+
+    if (masteryCap(character, canonicalSkill, classCap) < next)
+    {
+        return {};
+    }
+
+    // A Spellstrike character may hold back the masteries that would raise its divisor; a trainer still sells them
+    // (MawHoldsBackMastery, zzMAW-Skills.lua:25-28, 41-43; MAW fc6125c9).
+    if (mawHoldsBackDivisorMasteries(m_rules, character)
+        && mawSpellstrikeDivisor(character, pClassSkillTable, canonicalSkill, next).counted
+            > mawSpellstrikeDivisor(character, pClassSkillTable).counted)
+    {
+        return {};
+    }
+
+    skill.mastery = next;
+    return Engine::tr("{mastery} {skill} learned", {{"mastery", Engine::tr(masteryDisplayName(next))},
+        {"skill", Engine::localize(displaySkillName(canonicalSkill), "skill")}});
 }
 
 void MawSkillRules::afterClassChanged(Character &character, const ClassSkillTable *pClassSkillTable) const
@@ -522,7 +591,23 @@ SkillTooltipText MawSkillRules::skillTooltip(
     const SkillTooltipText &table) const
 {
     const std::string line = mawClassLine(character.className);
-    const std::optional<MawSkillTextEntry> entry = m_rules.textData().findSkill(line, canonicalSkill);
+    // Austerity's own texts (texts.yml variants) over the ruleset's, under the class line's; Ascension's popup says
+    // whether the character casts focused (SkillTooltip.lua:227-247).
+    std::vector<std::string> variants;
+
+    if (m_rules.options().challengeMode == RulesetChallengeMode::Austerity)
+    {
+        variants.push_back("austerity");
+    }
+
+    if (canonicalSkill == "Learning" && mawAscensionFocusAllowed(m_rules, character))
+    {
+        variants.push_back(mawAscensionFocused(m_rules, character) ? "ascension_focused" : "ascension_unfocused");
+    }
+
+    // The Shaman line has its own school texts in Austerity (SkillTooltip.lua:395-473; MAW ade59c61).
+    const std::optional<MawSkillTextEntry> entry = m_rules.textData().findSkill(
+        mawShamanAusterity(m_rules, character) ? std::string("shaman_austerity") : line, canonicalSkill, variants);
 
     const auto footer = [&]()
     {
@@ -591,13 +676,17 @@ SkillTooltipText MawSkillRules::skillTooltip(
 
     // Ascension's percents, each from the ascension its own use reads: a Shaman heals, pays and deals damage by seven
     // schools, an Elementalist by the four elements at Grandmaster, Death Knights and Assassins have none (TXT-2-5).
-    const double ascension = mawAscension(character, MawAscensionUse::Damage).skill;
+    const double ascension = mawAscension(m_rules, character, MawAscensionUse::Damage).skill;
     const double healAscension = mawAscension(character, MawAscensionUse::Heal).skill;
     const MawAscension costAscension = mawAscension(character, MawAscensionUse::Cost);
     const double castAscension = mawAscension(character, MawAscensionUse::CastTime).skill;
     // MAW's tooltip shows the Ascension growth alone, without the cut of every damage spell.
-    values["asc_damage_scaling"] = std::round(100 * (mawSpellDiceScale(ascension) - 1));
-    values["asc_damage_base"] = std::round(100 * (mawSpellAddScale(ascension) - 1));
+    // Austerity's Ascension spell formula shows its own Ascension part (spellAddAscension, spellDiceAscension).
+    const bool austerity = m_rules.options().challengeMode == RulesetChallengeMode::Austerity;
+    values["asc_damage_scaling"] = std::round(
+        100 * ((austerity ? MawAusteritySpell.diceAscension(ascension) : mawSpellDiceScale(ascension)) - 1));
+    values["asc_damage_base"] = std::round(
+        100 * ((austerity ? MawAusteritySpell.addAscension(ascension) : mawSpellAddScale(ascension)) - 1));
     values["asc_heal_scaling"] = 100 * ((1 + 0.02 * healAscension) * std::pow(1.015, healAscension) - 1);
     values["asc_heal_base"] =
         100 * ((1 + 0.01 * healAscension * healAscension) * std::pow(1.015, healAscension) - 1);
@@ -607,11 +696,32 @@ SkillTooltipText MawSkillRules::skillTooltip(
         mawSpellManaCost(MawSpellCategory::CrowdControl, 1000, costAscension.skill, costAscension.mastery, 1) / 10.0
         - 100;
     values["asc_cast"] = 100 * (std::pow(1.015, castAscension) - 1);
+    // Focused Ascension (Austerity): the trained Ascension and Meditation it compares, the focus curves at the
+    // Ascension with items, and what spells of 2, 10 and 30 mana cost focused, before Personality
+    // (SkillTooltip.lua:227-247).
+    const auto trained = [&character](const char *pSkill)
+    {
+        const CharacterSkill *pFound = character.findSkill(pSkill);
+        return pFound != nullptr ? double(pFound->level) : 0.0;
+    };
+    values["asc_trained"] = trained("Learning");
+    values["med_trained"] = trained("Meditation");
+    values["asc_skill"] = costAscension.skill;
+    values["focus_damage_base"] = std::round(100 * (mawFocusBaseScale(ascension) - 1));
+    values["focus_damage_scaling"] = std::round(100 * (mawFocusDiceScale(ascension) - 1));
+    values["focus_heal_base"] = std::round(100 * (mawFocusHealBaseScale(healAscension) - 1));
+    values["focus_heal_scaling"] = std::round(100 * (mawFocusHealDiceScale(healAscension) - 1));
+
+    for (const int cost : {2, 10, 30})
+    {
+        values["focus_mana_" + std::to_string(cost)] =
+            std::ceil(mawFocusMana(cost, costAscension.skill, costAscension.mastery));
+    }
 
     values["cover_chance"] = 100 * mawCoverChance(level, false);
     values["spear_stack"] = party.itemTable() != nullptr
         ? std::round(mawSpearStackPercent(m_rules, character, *party.itemTable()) * 10) / 10
-        : 2 + 0.02 * level;
+        : 3 + 0.03 * level;
     values["mana_efficiency"] = mawManaShieldEfficiency(level);
 
     if (const std::optional<std::array<uint32_t, 3>> ladder = mawSkillMasteryLadder(canonicalSkill, skillMode()))
@@ -633,6 +743,12 @@ SkillTooltipText MawSkillRules::skillTooltip(
         mawClassDefense(m_rules, character, int(std::max<size_t>(1, party.members().size()))).flatReduction;
     values["mind_sp"] = mawShamanMindSpellPoints(character);
     values["body_hp"] = mawShamanBodyHeal(character);
+    // An Austerity Shaman's reference rank and Fire and Earth percents, to one decimal (SkillTooltip.lua:399-406).
+    values["shaman_reference"] = std::round(mawShamanSchoolReference(m_rules, character));
+    values["shaman_fire_pct"] = std::round(
+        MawShamanAusterity.fire * mawShamanSchoolFactor(m_rules, character, "FireMagic") * 1000) / 10;
+    values["shaman_earth_pct"] = std::round(
+        MawShamanAusterity.earth * mawShamanSchoolFactor(m_rules, character, "EarthMagic") * 1000) / 10;
     values["seraph_heal"] = mawSeraphBodyHeal(m_rules, character, party);
     // Dragons' Fangs and Scales grow with the level up to 600, 900 in Beyond Madness.
     values["dragon_level_cap"] =
@@ -809,7 +925,11 @@ SkillTooltipText MawSkillRules::skillTooltip(
         {"rotation",
             Engine::tr(character.rulesetState.elementalRotationDisabled ? "<bad>disabled</>" : "<good>enabled</>")},
         {"asc_mana_change", costChange("asc_mana")},
-        {"asc_cc_mana_change", costChange("asc_cc_mana")},
+        // Austerity's old crowd control costs by level (SkillTooltip.lua:256, MAW da0d7bc0).
+        {"asc_cc_mana_change",
+            m_rules.options().challengeMode == RulesetChallengeMode::Austerity
+                ? Engine::tr("set by your level, not Ascension")
+                : costChange("asc_cc_mana")},
         {"stun_line", stunLine},
         {"dragon_leech", dragonLeech},
         {"elemental_progress_line", elementalProgress},
@@ -829,6 +949,25 @@ SkillTooltipText MawSkillRules::skillTooltip(
     if (entry->append)
     {
         text.description += (text.description.empty() ? "" : "\n\n") + mawFillText(*entry->append, values, words);
+    }
+
+    // Austerity's bare hands, and their multiplier now (zzzzzzMaw_Unarmed.lua:41-50). Not for a dragon's Fangs, which
+    // the bonus skips.
+    if (canonicalSkill == "Unarmed" && m_rules.options().challengeMode == RulesetChallengeMode::Austerity
+        && !mawIsDragon(character))
+    {
+        std::string bareHanded =
+            Engine::tr("Bare-handed (nothing in either hand): melee damage x(1 + 5 % per trained Unarmed rank).");
+        const double multiplier = mawBareHandedMultiplier(m_rules, character);
+
+        if (multiplier > 1)
+        {
+            std::ostringstream now;
+            now << std::fixed << std::setprecision(2) << multiplier;
+            bareHanded += " " + Engine::tr("Now <good>x{multiplier}</>.", {{"multiplier", now.str()}});
+        }
+
+        text.description += (text.description.empty() ? "" : "\n\n") + bareHanded;
     }
 
     for (size_t index = 0; index < text.masteryLines.size(); ++index)
@@ -946,6 +1085,37 @@ std::string MawSkillRules::statTooltip(
     const std::string &statName,
     const std::string &table) const
 {
+    // Austerity: the Skill Points popup explains Spellstrike's divisor, with this character's (SKILL_POINTS_TEXT,
+    // skillPointsText, Spellstrike.lua:547-578).
+    if (statName == "SkillPoints" && m_rules.options().challengeMode == RulesetChallengeMode::Austerity)
+    {
+        std::string text = table + "\n\n"
+            + Engine::tr("Every character without special rules for spells has spellstrike; their weapon damage is "
+                         "added to spelldamage. The weapon damage is divided by 1 + 0.5 for each of these:\n- a weapon "
+                         "skill at the highest mastery your class can reach (melee and bow count once)\n- a magic "
+                         "school at the highest mastery your class can reach (counts once)\n- Meditation at Master, and "
+                         "again at Grandmaster\n- Armsmaster at Grandmaster\n- Ascension at Master or Grandmaster");
+
+        if (!mawHasSpellstrike(m_rules, character))
+        {
+            return text + "\n\n" + Engine::tr("This character has no spellstrike.");
+        }
+
+        const MawSpellstrikeDivisor divisor = mawSpellstrikeDivisor(character, party.classSkillTable());
+        std::ostringstream value;
+        value << divisor.divisor;
+        text += "\n\n"
+            + Engine::tr("This character: weapon damage divided by {divisor} ({count} counted).",
+                {{"divisor", value.str()}, {"count", divisor.counted}})
+            + "\n"
+            + (character.rulesetState.holdDivisorMasteries
+                    ? Engine::tr("Holding back: auto-mastery skips masteries that would raise the divisor (a trainer "
+                                 "still sells them). Press H to stop holding back.")
+                    : Engine::tr("Auto-mastery gives every mastery, including ones that raise the divisor. Press H to "
+                                 "hold those back."));
+        return text;
+    }
+
     // The rows statRowText relabels or adds (Melee, Ranged and Spell Power, Vitality) explain their own numbers; MAW
     // leaves Condition's and Quick Spell's popups on them (zzMaw-Stats.lua:269-291, 425-456, 1189-1340).
     if ((statName == "Condition" || statName == "QuickSpell" || statName == "SpellPower" || statName == "Vitality")
@@ -1582,6 +1752,7 @@ void MawSkillRules::updateRegeneration(Party &party, const IGameplayWorldRuntime
     const float elapsedSeconds = m_regenerationSeconds;
     m_regenerationSeconds = 0.0f;
     const bool enemiesNear = partyHasYellowAlert(world);
+    const bool austerity = m_rules.options().challengeMode == RulesetChallengeMode::Austerity;
     // A dimension map's slower regeneration (zzMAW-Skills.lua:1388-1390).
     const double mapRegeneration = 1 - m_rules.mapAffix(MawMapAffix::PlayerRegeneration).value_or(0) / 100;
 
@@ -1599,9 +1770,9 @@ void MawSkillRules::updateRegeneration(Party &party, const IGameplayWorldRuntime
 
         // HP and SP each double after 20 seconds without a loss of their own (S:1395-1446).
         const double multiplier = mawRegenerationMultiplier(track.secondsSinceHealthLoss < RecentLossSeconds,
-            enemiesNear) * elapsedSeconds * mapRegeneration;
+            enemiesNear, austerity) * elapsedSeconds * mapRegeneration;
         const double spellMultiplier = mawRegenerationMultiplier(track.secondsSinceSpellLoss < RecentLossSeconds,
-            enemiesNear) * elapsedSeconds * mapRegeneration;
+            enemiesNear, austerity) * elapsedSeconds * mapRegeneration;
         const auto [healthPerSecond, spellPerSecond] = regenerationPerSecond(party, index);
 
         track.healthCarry += healthPerSecond * multiplier;
@@ -1658,6 +1829,13 @@ const ImplantShare &MawSkillRules::implantShare(const ImplantComponent &componen
 SkillMastery MawSkillRules::masteryCap(
     const Character &character, const std::string &canonicalSkill, SkillMastery classCap) const
 {
+    // Austerity: the Shaman line tops out at Expert Dagger, Sekhem and Marabou too (shamanAusterityClasses,
+    // zzClasses.lua:84-96; MAW ade59c61). A mastery already learned stays.
+    if (canonicalSkill == "Dagger" && mawShamanAusterity(m_rules, character))
+    {
+        return std::min(classCap, SkillMastery::Expert);
+    }
+
     // Lone Discipline (solo run), whatever the class (class_extra.txt promotion steps: 1 the first promotion, 2 the
     // final one; a class whose own cap is higher keeps it):
     // - Bodybuilding up to Expert from the start, Master after the first promotion, Grandmaster after the final one;

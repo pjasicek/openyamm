@@ -1306,7 +1306,67 @@ std::string merchantProfessionName(const HouseEntry &houseEntry)
     return Engine::tr("merchant");
 }
 
+// What the house pays for the item when the rules set the price (ItemRules::shopSellPrice), with the house's resale
+// cap and the stack, as PriceCalculator::itemSellingPrice has them; nothing when PriceCalculator prices it.
+std::optional<int> rulesSellPrice(
+    const Party &party,
+    const HouseEntry &houseEntry,
+    const InventoryItem &item,
+    const ItemDefinition &itemDefinition,
+    const StandardItemEnchantTable *pStandardItemEnchantTable,
+    const SpecialItemEnchantTable *pSpecialItemEnchantTable)
+{
+    if (item.broken)
+    {
+        return std::nullopt;
+    }
+
+    const int realValue =
+        PriceCalculator::itemValue(item, itemDefinition, pStandardItemEnchantTable, pSpecialItemEnchantTable);
+    const std::optional<int> price =
+        realValue > 0 ? gameRulesFor(&party).items.shopSellPrice(party, houseEntry, realValue) : std::nullopt;
+
+    if (!price)
+    {
+        return std::nullopt;
+    }
+
+    const int cap = std::max(1, int(int64_t(realValue) * std::clamp(houseEntry.resaleCapPercent, 1, 100) / 100));
+    return std::clamp(*price, 1, cap) * int(std::max(1u, item.quantity));
+}
+
+// The gold the house charges to identify or repair the item: the rules' flat price when they set one
+// (ItemRules::shopServicePrice), else PriceCalculator's for the merchant.
+int shopServicePrice(
+    const Party &party,
+    const Character *pMerchant,
+    const HouseEntry &houseEntry,
+    const InventoryItem &item,
+    const ItemDefinition &itemDefinition,
+    const StandardItemEnchantTable *pStandardItemEnchantTable,
+    const SpecialItemEnchantTable *pSpecialItemEnchantTable,
+    int effectiveReputation,
+    bool identify)
+{
+    const ItemRules &rules = gameRulesFor(&party).items;
+
+    if (const std::optional<int> price = rules.shopServicePrice(party, houseEntry, identify))
+    {
+        return *price;
+    }
+
+    const float multiplier = rules.shopServiceMultiplier(itemDefinition, identify, houseEntry.priceMultiplier);
+    return identify
+        ? PriceCalculator::itemIdentificationPrice(pMerchant, item, itemDefinition, multiplier,
+              pStandardItemEnchantTable, pSpecialItemEnchantTable, effectiveReputation)
+        : PriceCalculator::itemRepairPrice(pMerchant, item, itemDefinition, multiplier, pStandardItemEnchantTable,
+              pSpecialItemEnchantTable, effectiveReputation);
+}
+
+// A price the rules set leaves the merchant out of the haggling: the house speaks as to a party without Merchant (MAW's
+// Austerity zeroes the Merchant total on these screens, zzzzzzMaw_ShopPrices.lua:136-146).
 std::string buildSellPhrase(
+    const Party &party,
     const Character *pActiveMember,
     const HouseEntry &houseEntry,
     const ItemDefinition &itemDefinition,
@@ -1322,7 +1382,9 @@ std::string buildSellPhrase(
         return Engine::tr("Sorry, I'm not interested in that item.");
     }
 
-    const int actualPrice = PriceCalculator::itemSellingPrice(
+    const std::optional<int> rulesPrice =
+        rulesSellPrice(party, houseEntry, item, itemDefinition, pStandardItemEnchantTable, pSpecialItemEnchantTable);
+    const int actualPrice = rulesPrice ? *rulesPrice : PriceCalculator::itemSellingPrice(
         pActiveMember,
         item,
         itemDefinition,
@@ -1340,7 +1402,7 @@ std::string buildSellPhrase(
         1,
         PriceCalculator::itemValue(item, itemDefinition, pStandardItemEnchantTable, pSpecialItemEnchantTable));
 
-    if (!hasMerchantSkillForPhrase(pActiveMember))
+    if (rulesPrice || !hasMerchantSkillForPhrase(pActiveMember))
     {
         return Engine::tr("Hmph. Looks like junk to me. <yawn> I suppose I could give you oh, say, "
                           "{price} gold pieces for it.",
@@ -1360,6 +1422,7 @@ std::string buildSellPhrase(
 }
 
 std::string buildIdentifyPhrase(
+    const Party &party,
     const Character *pActiveMember,
     const HouseEntry &houseEntry,
     const InventoryItem &item,
@@ -1381,18 +1444,13 @@ std::string buildIdentifyPhrase(
                            {"profession", merchantProfessionName(houseEntry)}});
     }
 
-    const int actualPrice = PriceCalculator::itemIdentificationPrice(
-        pActiveMember,
-        item,
-        itemDefinition,
-        boundGameRules().items.shopServiceMultiplier(itemDefinition, true, houseEntry.priceMultiplier),
-        pStandardItemEnchantTable,
-        pSpecialItemEnchantTable,
-        effectiveReputation);
+    const int actualPrice = shopServicePrice(party, pActiveMember, houseEntry, item, itemDefinition,
+        pStandardItemEnchantTable, pSpecialItemEnchantTable, effectiveReputation, true);
     return Engine::tr("I'll tell you what it is for {price} gold pieces.", {{"price", actualPrice}});
 }
 
 std::string buildRepairPhrase(
+    const Party &party,
     const Character *pActiveMember,
     const HouseEntry &houseEntry,
     const InventoryItem &item,
@@ -1414,14 +1472,9 @@ std::string buildRepairPhrase(
         return {};
     }
 
-    const int actualPrice = PriceCalculator::itemRepairPrice(
-        pActiveMember,
-        item,
-        itemDefinition,
-        boundGameRules().items.shopServiceMultiplier(itemDefinition, false, houseEntry.priceMultiplier),
-        pStandardItemEnchantTable,
-        pSpecialItemEnchantTable,
-        effectiveReputation);
+    const bool rulesPrice = gameRulesFor(&party).items.shopServicePrice(party, houseEntry, false).has_value();
+    const int actualPrice = shopServicePrice(party, pActiveMember, houseEntry, item, itemDefinition,
+        pStandardItemEnchantTable, pSpecialItemEnchantTable, effectiveReputation, false);
     const int listedPrice = std::max(
         1,
         static_cast<int>(static_cast<float>(std::max(
@@ -1432,7 +1485,7 @@ std::string buildRepairPhrase(
         1,
         PriceCalculator::itemValue(item, itemDefinition, pStandardItemEnchantTable, pSpecialItemEnchantTable));
 
-    if (!hasMerchantSkillForPhrase(pActiveMember))
+    if (rulesPrice || !hasMerchantSkillForPhrase(pActiveMember))
     {
         return Engine::tr("This {item} is nearly beyond repair. It will take a superhuman effort to fix it! "
                           "I'll have to charge {price} gold.",
@@ -1594,6 +1647,12 @@ int HouseServiceRuntime::sellPrice(
         return 0;
     }
 
+    if (const std::optional<int> price = rulesSellPrice(
+            party, houseEntry, item, *pItemDefinition, &standardItemEnchantTable, &specialItemEnchantTable))
+    {
+        return *price;
+    }
+
     return PriceCalculator::itemSellingPrice(
         partyMerchantMember(party),
         item,
@@ -1688,6 +1747,7 @@ std::string HouseServiceRuntime::buildSellHoverText(
     }
 
     return buildSellPhrase(
+        party,
         partyMerchantMember(party),
         houseEntry,
         *pItemDefinition,
@@ -1722,6 +1782,7 @@ std::string HouseServiceRuntime::buildIdentifyHoverText(
     }
 
     return buildIdentifyPhrase(
+        party,
         partyMerchantMember(party),
         houseEntry,
         item,
@@ -1755,6 +1816,7 @@ std::string HouseServiceRuntime::buildRepairHoverText(
     }
 
     return buildRepairPhrase(
+        party,
         partyMerchantMember(party),
         houseEntry,
         item,
@@ -2427,14 +2489,8 @@ bool HouseServiceRuntime::tryIdentifyInventoryItem(
         return false;
     }
 
-    const int price = followerCanIdentify ? 0 : PriceCalculator::itemIdentificationPrice(
-        partyMerchantMember(party),
-        *pItem,
-        *pItemDefinition,
-        gameRulesFor(&party).items.shopServiceMultiplier(*pItemDefinition, true, houseEntry.priceMultiplier),
-        &standardItemEnchantTable,
-        &specialItemEnchantTable,
-        effectiveReputation);
+    const int price = followerCanIdentify ? 0 : shopServicePrice(party, partyMerchantMember(party), houseEntry, *pItem,
+        *pItemDefinition, &standardItemEnchantTable, &specialItemEnchantTable, effectiveReputation, true);
 
     if (party.gold() < price)
     {
@@ -2552,14 +2608,8 @@ bool HouseServiceRuntime::tryRepairInventoryItem(
         return false;
     }
 
-    const int price = followerCanRepair ? 0 : PriceCalculator::itemRepairPrice(
-        partyMerchantMember(party),
-        *pItem,
-        *pItemDefinition,
-        gameRulesFor(&party).items.shopServiceMultiplier(*pItemDefinition, false, houseEntry.priceMultiplier),
-        &standardItemEnchantTable,
-        &specialItemEnchantTable,
-        effectiveReputation);
+    const int price = followerCanRepair ? 0 : shopServicePrice(party, partyMerchantMember(party), houseEntry, *pItem,
+        *pItemDefinition, &standardItemEnchantTable, &specialItemEnchantTable, effectiveReputation, false);
 
     if (party.gold() < price)
     {

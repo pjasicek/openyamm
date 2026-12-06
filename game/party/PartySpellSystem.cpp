@@ -1644,6 +1644,22 @@ PartySpellCastResult PartySpellSystem::castSpell(
     // A member's own buff cast under rules that make buffs auras (MAW) toggles the aura and spends no mana.
     if (request.spendMana && request.skillLevelOverride == 0 && !request.bypassRequiredMastery)
     {
+        // The rules may refuse to hold one (MAW: a focused caster's Immolation that would cost more than their full
+        // mana as a cast); letting an aura go is never refused.
+        if (spellRules.castsAsAura(party, request.casterMemberIndex, request.spellId))
+        {
+            if (const std::optional<std::string> refusal =
+                    spellRules.castRefusal(party, request.casterMemberIndex, request.spellId))
+            {
+                return makeFailure(
+                    request.spellId,
+                    PartySpellCastStatus::NotEnoughSpellPoints,
+                    rule->targetKind,
+                    rule->effectKind,
+                    *refusal);
+            }
+        }
+
         if (const std::optional<AuraCastResult> aura =
                 spellRules.castAura(party, request.casterMemberIndex, request.spellId))
         {

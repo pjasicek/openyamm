@@ -173,6 +173,16 @@ bool MawTextData::loadFromYaml(const std::string &text, std::string &errorMessag
         {
             m_classSkills[line.first.as<std::string>()] = parseSkills(line.second);
         }
+
+        m_variantSpells.clear();
+        m_variantSkills.clear();
+
+        for (const auto &variant : root["variants"])
+        {
+            const std::string name = variant.first.as<std::string>();
+            m_variantSpells[name] = parseSpells(variant.second["spells"]);
+            m_variantSkills[name] = parseSkills(variant.second["skills"]);
+        }
     }
     catch (const std::exception &error)
     {
@@ -183,33 +193,65 @@ bool MawTextData::loadFromYaml(const std::string &text, std::string &errorMessag
     return true;
 }
 
-std::optional<MawSpellTextEntry> MawTextData::find(const std::string &classLine, uint32_t spellId) const
+namespace
 {
-    const auto general = m_spells.find(spellId);
-    const auto line = m_classSpells.find(classLine);
-    const MawSpellTextEntry *pOwn = nullptr;
+// A class line's or variant's own entry for the key, or null.
+template <typename Key, typename Entry>
+const Entry *findOwn(
+    const std::unordered_map<std::string, std::unordered_map<Key, Entry>> &groups,
+    const std::string &group,
+    const Key &key)
+{
+    const auto found = groups.find(group);
 
-    if (line != m_classSpells.end())
+    if (found == groups.end())
     {
-        const auto own = line->second.find(spellId);
-        pOwn = own != line->second.end() ? &own->second : nullptr;
+        return nullptr;
     }
 
-    if (general == m_spells.end() && pOwn == nullptr)
+    const auto own = found->second.find(key);
+    return own != found->second.end() ? &own->second : nullptr;
+}
+}
+
+std::optional<MawSpellTextEntry> MawTextData::find(
+    const std::string &classLine,
+    uint32_t spellId,
+    const std::vector<std::string> &variants) const
+{
+    // What lies over the ruleset's text, lowest first: the variants in the order named, then the class line's.
+    std::vector<const MawSpellTextEntry *> layers;
+
+    for (const std::string &variant : variants)
+    {
+        if (const MawSpellTextEntry *pVariant = findOwn(m_variantSpells, variant, spellId))
+        {
+            layers.push_back(pVariant);
+        }
+    }
+
+    if (const MawSpellTextEntry *pOwn = findOwn(m_classSpells, classLine, spellId))
+    {
+        layers.push_back(pOwn);
+    }
+
+    const auto general = m_spells.find(spellId);
+
+    if (general == m_spells.end() && layers.empty())
     {
         return std::nullopt;
     }
 
     MawSpellTextEntry entry = general != m_spells.end() ? general->second : MawSpellTextEntry {};
 
-    if (pOwn != nullptr)
+    for (const MawSpellTextEntry *pLayer : layers)
     {
-        overlay(entry.name, pOwn->name);
-        overlay(entry.description, pOwn->description);
+        overlay(entry.name, pLayer->name);
+        overlay(entry.description, pLayer->description);
 
         for (size_t mastery = 0; mastery < entry.masteryLines.size(); ++mastery)
         {
-            overlay(entry.masteryLines[mastery], pOwn->masteryLines[mastery]);
+            overlay(entry.masteryLines[mastery], pLayer->masteryLines[mastery]);
         }
     }
 
@@ -218,37 +260,45 @@ std::optional<MawSpellTextEntry> MawTextData::find(const std::string &classLine,
 
 std::optional<MawSkillTextEntry> MawTextData::findSkill(
     const std::string &classLine,
-    const std::string &canonicalSkill) const
+    const std::string &canonicalSkill,
+    const std::vector<std::string> &variants) const
 {
-    const auto general = m_skills.find(canonicalSkill);
-    const auto line = m_classSkills.find(classLine);
-    const MawSkillTextEntry *pOwn = nullptr;
+    std::vector<const MawSkillTextEntry *> layers;
 
-    if (line != m_classSkills.end())
+    for (const std::string &variant : variants)
     {
-        const auto own = line->second.find(canonicalSkill);
-        pOwn = own != line->second.end() ? &own->second : nullptr;
+        if (const MawSkillTextEntry *pVariant = findOwn(m_variantSkills, variant, canonicalSkill))
+        {
+            layers.push_back(pVariant);
+        }
     }
 
-    if (general == m_skills.end() && pOwn == nullptr)
+    if (const MawSkillTextEntry *pOwn = findOwn(m_classSkills, classLine, canonicalSkill))
+    {
+        layers.push_back(pOwn);
+    }
+
+    const auto general = m_skills.find(canonicalSkill);
+
+    if (general == m_skills.end() && layers.empty())
     {
         return std::nullopt;
     }
 
     MawSkillTextEntry entry = general != m_skills.end() ? general->second : MawSkillTextEntry {};
 
-    if (pOwn != nullptr)
+    for (const MawSkillTextEntry *pLayer : layers)
     {
-        // A class's own description or paragraph replaces the ruleset's, whichever it gives.
-        if (pOwn->description || pOwn->append)
+        // A class's or variant's own description or paragraph replaces the one below, whichever it gives.
+        if (pLayer->description || pLayer->append)
         {
-            entry.description = pOwn->description;
-            entry.append = pOwn->append;
+            entry.description = pLayer->description;
+            entry.append = pLayer->append;
         }
 
         for (size_t mastery = 0; mastery < entry.masteryLines.size(); ++mastery)
         {
-            overlay(entry.masteryLines[mastery], pOwn->masteryLines[mastery]);
+            overlay(entry.masteryLines[mastery], pLayer->masteryLines[mastery]);
         }
     }
 

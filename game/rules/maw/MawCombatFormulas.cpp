@@ -350,6 +350,75 @@ MawSpellDice mawAscendedSpellDice(const MawSpellDice &base, double ascensionSkil
     return dice;
 }
 
+double MawAusteritySpellFormula::addAscension(double ascensionSkill) const
+{
+    return (1 + addPerSkillSq * ascensionSkill * ascensionSkill) * std::pow(skillBase, ascensionSkill);
+}
+
+double MawAusteritySpellFormula::diceAscension(double ascensionSkill) const
+{
+    return (1 + dicePerSkill * ascensionSkill) * std::pow(skillBase, ascensionSkill);
+}
+
+double MawAusteritySpellFormula::addScale(double ascensionSkill) const
+{
+    return addNorm * addAscension(ascensionSkill);
+}
+
+double MawAusteritySpellFormula::diceScale(double ascensionSkill, double schoolSkill) const
+{
+    return diceNorm * diceAscension(ascensionSkill) * (1 + dicePerSchool * schoolSkill);
+}
+
+double MawAusteritySpellFormula::cheapBoost(double ascensionSkill, double grandmasterCost) const
+{
+    if (grandmasterCost <= 0)
+    {
+        return 1;
+    }
+
+    const double gap = std::pow(boostReferenceCost / grandmasterCost, boostCostExponent);
+    return gap > 1 ? gap / ((gap - 1) / (1 + boostRate * ascensionSkill) + 1) : 1;
+}
+
+MawSpellDice MawAusteritySpellFormula::dice(const MawSpellDice &base, double ascensionSkill, double schoolSkill,
+    double grandmasterCost, double empowerMultiplier) const
+{
+    const double diceMin = base.diceMin * empowerMultiplier;
+    const double boost = cheapBoost(ascensionSkill, grandmasterCost);
+    const double diceMax =
+        base.diceMax * empowerMultiplier * diceScale(ascensionSkill, schoolSkill) * MawSpellDamageMultiplier;
+    const double add = base.add * empowerMultiplier * addScale(ascensionSkill) * MawSpellDamageMultiplier;
+    MawSpellDice dice;
+    dice.diceMin = int(mawRound(diceMin));
+    dice.diceMax = int(mawRound(diceMax * boost + (boost - 1) * diceMin));
+    dice.add = int(mawRound(add * boost));
+    return dice;
+}
+
+double mawFocusBaseScale(double ascensionSkill)
+{
+    return 1 + std::pow(std::max(ascensionSkill, 0.0), 3.5) / 2180;
+}
+
+double mawFocusDiceScale(double ascensionSkill)
+{
+    return 1 + std::pow(std::max(ascensionSkill, 0.0), 3.0) / 2260;
+}
+
+MawSpellDice mawFocusedSpellDice(const MawSpellDice &base, double ascensionSkill, double empowerMultiplier)
+{
+    const double diceMin = base.diceMin * empowerMultiplier;
+    const double diceMax = base.diceMax * empowerMultiplier;
+    MawSpellDice dice;
+    dice.diceMax = int(
+        mawRound((diceMin + diceMax) * mawFocusDiceScale(ascensionSkill) * MawSpellDamageMultiplier - diceMin));
+    dice.diceMin = int(mawRound(diceMin));
+    dice.add =
+        int(mawRound(base.add * empowerMultiplier * mawFocusBaseScale(ascensionSkill) * MawSpellDamageMultiplier));
+    return dice;
+}
+
 double mawMonsterSpellMultiplier(uint32_t spellId)
 {
     for (const auto &[id, multiplier] : MonsterSpellMultipliers)

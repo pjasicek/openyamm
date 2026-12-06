@@ -58,17 +58,19 @@ TEST_CASE("MAW hit chances match the Champion example at MAW and Hell")
     // MAW 8fbb48d1: the model's melee skill lost its x1.5 and its stat share fell to 0.2, so the expected attack and
     // stat are lower than in COMBAT_SPEC's ef23ee17 example. MAW f1ffd3b1: the expected weapon is the Primordial one
     // by the geared share, on a base rung that tops out at level 100, so the expected attack fell again (116.69 at
-    // level 50, 304.20 at 150, MAW difficulty).
-    CHECK(mawPartyHitChance(114, 50, std::nullopt, maw) == doctest::Approx(0.7295).epsilon(2e-4));
-    CHECK(mawPartyHitChance(111, 50, std::nullopt, maw) == doctest::Approx(0.7177).epsilon(2e-4));
-    CHECK(mawPartyHitChance(114, 50, std::nullopt, hell) == doctest::Approx(0.7240).epsilon(2e-4));
-    CHECK(mawPartyHitChance(279, 150, std::nullopt, maw) == doctest::Approx(0.7059).epsilon(2e-4));
-    CHECK(mawPartyHitChance(274, 150, std::nullopt, hell) == doctest::Approx(0.6901).epsilon(2e-4));
+    // level 50, 304.20 at 150, MAW difficulty). MAW 499a0c56 (37601b87 sync): the model's statistic takes a sixth of
+    // the enchantments less the skill ones, so the expected attack and armour fell again (114.69 at level 50, 296.20
+    // at 150; balance_golden.csv). Before: 0.7295, 0.7177, 0.7240, 0.7059, 0.6901 and 0.7992, 0.8041, 0.7055, 0.7157.
+    CHECK(mawPartyHitChance(114, 50, std::nullopt, maw) == doctest::Approx(0.7372).epsilon(2e-4));
+    CHECK(mawPartyHitChance(111, 50, std::nullopt, maw) == doctest::Approx(0.7252).epsilon(2e-4));
+    CHECK(mawPartyHitChance(114, 50, std::nullopt, hell) == doctest::Approx(0.7315).epsilon(2e-4));
+    CHECK(mawPartyHitChance(279, 150, std::nullopt, maw) == doctest::Approx(0.7178).epsilon(2e-4));
+    CHECK(mawPartyHitChance(274, 150, std::nullopt, hell) == doctest::Approx(0.7029).epsilon(2e-4));
 
-    CHECK(mawChanceToBeHit(89, 50, maw) == doctest::Approx(0.7992).epsilon(2e-4));
-    CHECK(mawChanceToBeHit(89, 50, hell) == doctest::Approx(0.8041).epsilon(2e-4));
-    CHECK(mawChanceToBeHit(279, 150, maw) == doctest::Approx(0.7055).epsilon(2e-4));
-    CHECK(mawChanceToBeHit(279, 150, hell) == doctest::Approx(0.7157).epsilon(2e-4));
+    CHECK(mawChanceToBeHit(89, 50, maw) == doctest::Approx(0.7901).epsilon(2e-4));
+    CHECK(mawChanceToBeHit(89, 50, hell) == doctest::Approx(0.7944).epsilon(2e-4));
+    CHECK(mawChanceToBeHit(279, 150, maw) == doctest::Approx(0.6785).epsilon(2e-4));
+    CHECK(mawChanceToBeHit(279, 150, hell) == doctest::Approx(0.6880).epsilon(2e-4));
 }
 
 TEST_CASE("MAW weapon recovery and attack delay match the Champion example")
@@ -166,14 +168,17 @@ TEST_CASE("MAW monster hits on the Champion match the worked examples")
     // MAW 8fbb48d1: per-kind monster damage and the gentler armour divisor 200 + L. MAW f1ffd3b1: resistances are
     // divided by 100 + 2 L, and the expected character wears more armour and resists less (MAW's Lua: 217.15
     // physical, 231.68 fire at level 50, MAW difficulty; 186.23 and 254.57 before).
-    CHECK(monsterHit(MawDifficulty, 50, 1, CombatDamageType::Physical, 63, 34) == 173);
-    CHECK(monsterHit(MawDifficulty, 50, fireball, CombatDamageType::Fire, 63, 34) == 99);
-    CHECK(monsterHit(MawDifficulty, 150, 1, CombatDamageType::Physical, 136, 110) == 1758);
-    CHECK(monsterHit(MawDifficulty, 150, fireball, CombatDamageType::Fire, 136, 110) == 969);
-    CHECK(monsterHit(HellDifficulty, 50, 1, CombatDamageType::Physical, 63, 34) == 211);
-    CHECK(monsterHit(HellDifficulty, 50, fireball, CombatDamageType::Fire, 63, 34) == 121);
-    CHECK(monsterHit(HellDifficulty, 150, 1, CombatDamageType::Physical, 136, 110) == 2166);
-    CHECK(monsterHit(HellDifficulty, 150, fireball, CombatDamageType::Fire, 136, 110) == 1203);
+    // MAW 37601b87: the expected character's vitality fell with the model's statistic (499a0c56), and Hell's hits to
+    // kill a character went from 6 to 5 (aecde600): MAW difficulty -6 to -11 %, Hell +8 to +12 % (before: 173, 99,
+    // 1758, 969, 211, 121, 2166, 1203).
+    CHECK(monsterHit(MawDifficulty, 50, 1, CombatDamageType::Physical, 63, 34) == 163);
+    CHECK(monsterHit(MawDifficulty, 50, fireball, CombatDamageType::Fire, 63, 34) == 92);
+    CHECK(monsterHit(MawDifficulty, 150, 1, CombatDamageType::Physical, 136, 110) == 1588);
+    CHECK(monsterHit(MawDifficulty, 150, fireball, CombatDamageType::Fire, 136, 110) == 866);
+    CHECK(monsterHit(HellDifficulty, 50, 1, CombatDamageType::Physical, 63, 34) == 236);
+    CHECK(monsterHit(HellDifficulty, 50, fireball, CombatDamageType::Fire, 63, 34) == 134);
+    CHECK(monsterHit(HellDifficulty, 150, 1, CombatDamageType::Physical, 136, 110) == 2333);
+    CHECK(monsterHit(HellDifficulty, 150, fireball, CombatDamageType::Fire, 136, 110) == 1280);
 }
 
 TEST_CASE("MAW mitigation keeps a hundredth of the hit and honours immunities")

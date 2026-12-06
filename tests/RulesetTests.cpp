@@ -11,6 +11,7 @@
 #include "game/items/ItemEnchantTables.h"
 #include "game/maps/SaveGame.h"
 #include "game/maps/SaveSections.h"
+#include "game/party/SkillData.h"
 #include "game/rules/LootFilter.h"
 #include "game/tables/ClassSkillTable.h"
 #include "game/tables/SpellTable.h"
@@ -45,6 +46,16 @@ using OpenYAMM::Game::RulesetSelection;
 namespace
 {
 using Rows = std::vector<std::vector<std::string>>;
+
+// GameDataLoader::setActiveRuleset sets the skill display names process-wide; put Standard's back after a MAW load so
+// the tests that run later (the teachers' topics) do not read MAW's names ("Ascension" for Learning).
+struct StandardSkillNamesRestorer
+{
+    ~StandardSkillNamesRestorer()
+    {
+        OpenYAMM::Game::setSkillDisplayNameOverrides(OpenYAMM::Game::standardRulesetDefinition().skillNames);
+    }
+};
 
 constexpr const char *MawRulesetYaml =
     "id: maw\n"
@@ -1964,6 +1975,7 @@ TEST_CASE("the MAW ruleset's every table contribution reaches a loader")
         [](const RulesetDefinition &ruleset) { return ruleset.id == "maw"; });
     REQUIRE(maw != rulesets.end());
 
+    const StandardSkillNamesRestorer restoreSkillNames;
     OpenYAMM::Game::GameDataLoader data;
     data.setActiveRuleset(*maw);
     REQUIRE(data.loadForGameplay(assetFileSystem));
@@ -2006,6 +2018,7 @@ TEST_CASE("the MAW ruleset's global events leave the base game's events alone")
         [](const RulesetDefinition &ruleset) { return ruleset.id == "maw"; });
     REQUIRE(maw != rulesets.end());
 
+    const StandardSkillNamesRestorer restoreSkillNames;
     OpenYAMM::Game::GameDataLoader data;
     data.setActiveRuleset(*maw);
     REQUIRE(data.loadForHeadlessGameplay(assetFileSystem));

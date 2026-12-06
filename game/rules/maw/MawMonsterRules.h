@@ -223,6 +223,11 @@ private:
 double mawMonsterBaseDamage(
     const MawRules &rules, const ActorRulesetFacts &facts, int partyCount, CombatDamageType type);
 
+// What a monster row's own resistances make of its health (getMonsterResistanceHealthMult, MAW 3bf04338):
+// sqrt((physical taken + the mean of the nine elements' taken) / 2), taken = 1 / 2^(min(resistance, 200) / 100). Kill
+// experience divides it back out.
+double mawMonsterResistanceHealthFactor(const MonsterTable::MonsterStatsEntry &stats);
+
 // How far a map is cleared (checkMapCompletition, zzMaw-Monsters.lua:2568-2640): the slain share of its counted
 // monsters (mdt15 counts one fewer) against 0.99^floor(n / 100), every one in Road to Insanity and Beyond Madness
 // outdoors. A map whose remaining hostiles are all hidden counts as cleared; one without any has no share. The Arena

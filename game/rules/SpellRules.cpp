@@ -191,6 +191,11 @@ bool SpellRules::protectionFromMagicRaisesResistances() const
     return true;
 }
 
+bool SpellRules::fireSpikeReplacesOldest() const
+{
+    return false;
+}
+
 SpellTooltipText SpellRules::spellTooltip(const Party &, const Character &caster, const SpellEntry &spell) const
 {
     SpellTooltipText text;
@@ -245,6 +250,7 @@ std::optional<float> partyCrowdControlSeconds(
     cast.pCaster = pParty != nullptr ? pParty->member(casterIndex) : nullptr;
     cast.resistance = resistance;
     cast.targetLevel = targetFacts.level > 0 ? targetFacts.level : targetTableLevel;
+    cast.tableLevel = targetTableLevel;
     cast.boss = targetFacts.bossAffix != 0;
     cast.pTargetFacts = &targetFacts;
     cast.targetKey = mapActorKey(mapName, actorIndex);

@@ -74,6 +74,10 @@ struct CharacterRulesRuntime
     // A dragon's spell points at the last refill and the seconds since they last fell.
     int dragonLastSpellPoints = -1;
     float dragonSecondsSinceLoss = 0;
+    // MAW's Spellstrike: the part of a mana point channeled heals still owe, and what they healed since the status
+    // line last told it (Spellstrike.lua manaCarry, hitMsg.heal).
+    double spellstrikeManaCarry = 0;
+    int spellstrikeHealShown = 0;
 
     bool operator==(const CharacterRulesRuntime &) const
     {
@@ -131,6 +135,9 @@ struct CharacterRulesetState
     float legendaryProtectionReadyGameMinutes = 0;
     // The game minute from which the character may cast Divine Intervention again (vars.divineInterventionTime).
     float divineInterventionReadyGameMinutes = 0;
+    // Austerity's auto-mastery skips the masteries that would raise the character's Spellstrike divisor, switched by
+    // the player (H on the stats or skills page; vars.holdDivisorMasteries, MAW fc6125c9).
+    bool holdDivisorMasteries = false;
 
     // The strongest timed potion effect of this kind and key in force, or 0.
     int potionEffect(TimedPotionEffect::Kind kind, uint32_t key) const

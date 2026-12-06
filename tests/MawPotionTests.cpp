@@ -268,8 +268,10 @@ TEST_CASE("MAW healing potions heal by the expected pool of a character of the p
 
     drink(party, potions, 222, 100);
     CHECK_EQ(party.members()[0].health, 1 + int(std::lround(20 + 0.25 * pool)));
-    // CLASSES_SPELLS_SPEC §7.4 at power 100, MAW difficulty: 494 (the estimate of a level-100 character is 1896).
-    CHECK(pool == doctest::Approx(1896).epsilon(0.03));
+    // CLASSES_SPELLS_SPEC §7.4 at power 100, MAW difficulty: 461 (the estimate of a level-100 character is 1764, MAW's
+    // Lua at 37601b87: the model's statistic takes a sixth of the enchantments, less the skill ones, MAW 499a0c56;
+    // 494 and 1890 before).
+    CHECK(pool == doctest::Approx(1764).epsilon(0.03));
 }
 
 TEST_CASE("MAW knows every recipe of its mixing table from the start")

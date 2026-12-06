@@ -543,6 +543,18 @@ std::optional<RulesetMapProgress> mawMapProgress(const MapKillProgress &progress
     return result;
 }
 
+double mawMonsterResistanceHealthFactor(const MonsterTable::MonsterStatsEntry &stats)
+{
+    const auto taken = [](int resistance)
+    {
+        return 1 / std::pow(2.0, std::min(resistance, 200) / 100.0);
+    };
+    const double elements = taken(stats.fireResistance) + taken(stats.airResistance) + taken(stats.waterResistance)
+        + taken(stats.earthResistance) + taken(stats.spiritResistance) + taken(stats.mindResistance)
+        + taken(stats.bodyResistance) + taken(stats.lightResistance) + taken(stats.darkResistance);
+    return std::sqrt((taken(stats.physicalResistance) + elements / 9) / 2);
+}
+
 double mawMonsterBaseDamage(
     const MawRules &rules, const ActorRulesetFacts &facts, int partyCount, CombatDamageType type)
 {
@@ -630,9 +642,11 @@ GameplayMonsterBolsterResult MawMonsterRules::resolveMonsterByRules(
     const double familyLevel = std::max(1, facts.familyLevel);
     const std::string &mapFileName = context.pMap->fileName;
     const std::optional<double> healthAffix = m_rules.mapAffix(mapFileName, MawMapAffix::MonsterHealth);
-    // MAW's +HP affix never reaches live HP (dimension_affixes.yml 15); here it does (DEVIATIONS.md).
+    // MAW's +HP affix never reaches live HP (dimension_affixes.yml 15); here it does (DEVIATIONS.md). The row's own
+    // resistances scale it too (Estimates.lua:776-778, MAW 3bf04338).
     const double health = model.monsterHealth(familyLevel) * tierHealthRatio(*context.pMonsterTable, stats, facts.tier)
-        * facts.bossHealthMultiplier * (1 + healthAffix.value_or(0) / 100);
+        * mawMonsterResistanceHealthFactor(stats) * facts.bossHealthMultiplier
+        * (1 + healthAffix.value_or(0) / 100);
     const double roundedHealth = health > 1000 ? mawRound(health / 10) * 10 : mawRound(health);
     result.maxHp = std::max(1, int(roundedHealth));
     // Armour grows from the table's B level to the row's level on the map (MON:751); a boss or unique monster keeps its

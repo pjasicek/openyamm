@@ -50,9 +50,11 @@ selection:
 
 # ---------------------------------------------------------------------------------------------------------------
 # Per-index numbers. Keys:
-#   monster_hp_hits        hitToKillMonster: monster HP = expected player power x this (Estimates.lua:679)
+#   monster_hp_hits        hitToKillMonster: monster HP = expected player power x this, then x the row's
+#                          resistance factor (Estimates.lua:745-777; lowered from Hell up in 37601b87)
 #   monster_hp_hits_aust   hitToKillMonsterAusterity (Estimates.lua:708; raised in 88a9d7b4)
-#   player_hits_to_die     hitToKill: monster damage = expected player vitality / this (Estimates.lua:459)
+#   player_hits_to_die     hitToKill: monster damage = expected player vitality / this (Estimates.lua:503;
+#                          lowered from Hard up in 37601b87)
 #   player_hits_aust       hitToKillAusterity (Estimates.lua:460)
 #   density                monsterDensity {low, hi} (zzMaw-Monsters.lua:771-781); applied rule in density_rules
 #   exp_mult               GetMonsterExpMult = sqrt(mean(index 3) / mean(index)), mean = (low+hi)/2 (:788-795)
@@ -108,7 +110,7 @@ difficulties:
     bolster: [150]
     monster_hp_hits: 2.5
     monster_hp_hits_aust: 8
-    player_hits_to_die: 6.5
+    player_hits_to_die: 6
     player_hits_aust: 4
     density: {low: 1, hi: 4}
     exp_mult: 0.894427
@@ -119,9 +121,9 @@ difficulties:
   5:
     name: Hell
     bolster: [200]
-    monster_hp_hits: 3
+    monster_hp_hits: 2.7
     monster_hp_hits_aust: 8
-    player_hits_to_die: 6
+    player_hits_to_die: 5
     player_hits_aust: 3
     density: {low: 1, hi: 4}
     exp_mult: 0.894427
@@ -132,9 +134,9 @@ difficulties:
   6:
     name: Nightmare
     bolster: [300]               # only reachable through the irreversible prompt (trueNightmare)
-    monster_hp_hits: 3.5
+    monster_hp_hits: 3
     monster_hp_hits_aust: 8
-    player_hits_to_die: 5.5
+    player_hits_to_die: 4.5
     player_hits_aust: 2.5
     density: {low: 2, hi: 4}
     exp_mult: 0.816497
@@ -145,8 +147,8 @@ difficulties:
   7:
     name: Doom
     bolster: [600]
-    monster_hp_hits: 4
-    player_hits_to_die: 5
+    monster_hp_hits: 3.2
+    player_hits_to_die: 4
     density: {low: 2, hi: 5}
     exp_mult: 0.755929
     model_drop_density: 0.59
@@ -156,8 +158,8 @@ difficulties:
   8:
     name: "Road to Insanity"
     bolster: [600]
-    monster_hp_hits: 4.5
-    player_hits_to_die: 4.5
+    monster_hp_hits: 3.4
+    player_hits_to_die: 3.6
     density: {low: 3, hi: 5}
     exp_mult: 0.707107
     model_drop_density: 0.66
@@ -167,8 +169,8 @@ difficulties:
   9:
     name: "Beyond Madness"
     bolster: [600]
-    monster_hp_hits: 5
-    player_hits_to_die: 4
+    monster_hp_hits: 3.6
+    player_hits_to_die: 3.2
     density: {low: 3, hi: 6}
     exp_mult: 0.666667
     model_drop_density: 0.70
@@ -182,10 +184,11 @@ austerity_unreachable: {monster_hp_hits: {7: 8, 8: 9, 9: 9.5}, player_hits_to_di
 # Not equal to the hit ratios: the expected player is better geared at higher indices (more loot seen).
 # MAW 7ddb228c (regenerated 2026-11-18).
 relative_to_maw:
-  level_100: {1: [0.50, 0.50], 2: [0.75, 0.70], 4: [1.29, 1.11], 5: [1.60, 1.22], 6: [1.99, 1.42], 7: [2.48, 1.68],
-              8: [2.61, 1.72], 9: [2.19, 1.27]}
-  level_300: {1: [0.50, 0.50], 2: [0.75, 0.70], 4: [1.33, 1.13], 5: [1.67, 1.27], 6: [2.18, 1.53], 7: [2.83, 1.88],
-              8: [3.72, 2.40], 9: [4.17, 2.54]}
+  # From balance_golden.csv at MAW 37601b87 (the lower hit tables of B5/B6 and the model's statistic, B8).
+  level_100: {1: [0.50, 0.50], 2: [0.75, 0.70], 4: [1.30, 1.20], 5: [1.44, 1.46], 6: [1.70, 1.71], 7: [1.99, 2.06],
+              8: [1.91, 2.08], 9: [1.45, 1.51]}
+  level_300: {1: [0.50, 0.50], 2: [0.75, 0.70], 4: [1.33, 1.22], 5: [1.51, 1.52], 6: [1.86, 1.84], 7: [2.22, 2.29],
+              8: [2.72, 2.89], 9: [2.86, 3.05]}
 
 # ---------------------------------------------------------------------------------------------------------------
 # Spawn density: what AdjustMonsterDensity really does to MapStats Mon{1..3}{Low,Hi,Dif} on BeforeLoadMap

@@ -2722,6 +2722,7 @@ GameplayProjectileService::FireSpikeTrapSpawnResult GameplayProjectileService::b
 {
     FireSpikeTrapSpawnResult result = {};
     result.activeLimit = fireSpikeLimitForMastery(input.skillMastery);
+    std::vector<uint32_t> casterTrapIds;
 
     for (const FireSpikeActiveTrapFacts &trap : input.traps)
     {
@@ -2733,6 +2734,16 @@ GameplayProjectileService::FireSpikeTrapSpawnResult GameplayProjectileService::b
         }
 
         ++result.activeCount;
+        casterTrapIds.push_back(trap.trapId);
+    }
+
+    // Making room: the oldest spikes go, enough to leave space for one more, also past the limit.
+    if (input.replaceOldest && result.activeCount >= result.activeLimit)
+    {
+        std::sort(casterTrapIds.begin(), casterTrapIds.end());
+        casterTrapIds.resize(result.activeCount - result.activeLimit + 1);
+        result.removedTrapIds = std::move(casterTrapIds);
+        result.activeCount = result.activeLimit - 1;
     }
 
     result.accepted = result.activeCount < result.activeLimit;
@@ -3076,9 +3087,19 @@ PartyMissileSource GameplayProjectileService::partyMissileSource(
             projectile.z - projectile.sourceZ);
         source.carnageArrow = projectile.spellId == 0 && projectile.explosionRadius > 0.0f
             && projectile.damageType == CombatDamageType::Fire;
+        source.targetKindFlags = targetStats.kindFlags;
+        source.partyCount = int(std::max<size_t>(1, pParty->members().size()));
+        source.pParty = pParty;
+        source.attackerMemberIndex = projectile.sourcePartyMemberIndex;
     }
 
     return source;
+}
+
+int GameplayProjectileService::impactMonsterCount(const ProjectileFrameResult &frameResult)
+{
+    const size_t area = frameResult.areaImpact ? frameResult.areaImpact->impact.actorHits.size() : 0;
+    return int(area) + (frameResult.directActorImpact ? 1 : 0);
 }
 
 void GameplayProjectileService::addPartyArrowElements(

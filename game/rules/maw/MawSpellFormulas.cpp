@@ -82,21 +82,24 @@ int mawCrowdControlDelay(int tableDelay, double ascensionSkill, double schoolSki
 const MawCrowdControlSpell *mawCrowdControlSpell(uint32_t spellId)
 {
     // MAW's CCMAP leaves out the Dark Elf's Blind (102), whose MM8 duration of 5 minutes a skill point holds a
-    // monster for hours at MAW's skill levels (issue #60): here it is a control spell like Enslave (DEVIATIONS.md).
+    // monster for hours at MAW's skill levels (issue #60): here it is a control spell like Enslave (DEVIATIONS.md),
+    // in Austerity with the old Enslave's chance and time (its mana stays the table's, as MAW's for a spell outside
+    // CCMAP).
+    // Columns: id, minutes, group, flat, no Ascension; then the old chance per point, minutes, base and scaling cost.
     static constexpr std::array<MawCrowdControlSpell, 13> Spells = {{
-        {35, 6, 1},
-        {60, 10, 2},
-        {113, 10, 2},
-        {62, 4.5, 2},
-        {63, 3, 2},
-        {122, 4, 2, false, true},
-        {66, 5, 2},
-        {81, 3, 3},
-        {92, 4, 1, true},
-        {96, 6, 1},
-        {48, 5, 2},
-        {94, 10, 2},
-        {102, 5, 2},
+        {35, 6, 1, false, false, 0.03, 6, 1, 3},
+        {60, 10, 2, false, false, 0.05, 7, 5, 4},
+        {113, 10, 2, false, false, 0.05, 12, 1, 4},
+        {62, 4.5, 2, false, false, 0.04, 3, 1, 1.5},
+        {63, 3, 2, false, false, 0.1, 5, 1, 0.5},
+        {122, 4, 2, false, true, 0.005, 3, 1, 2},
+        {66, 5, 2, false, false, 0.07, 4, 1, 1},
+        {81, 3, 3, false, false, 0.04, 4, 1, 3},
+        {92, 4, 1, true, false, 0.01, 4, 1, 2},
+        {96, 6, 1, false, false, 0.07, 6, 1, 3},
+        {48, 5, 2, false, false, 0.005, 5, 1, 0.5},
+        {94, 10, 2, false, false, 0.07, 4, 1, 1.5},
+        {102, 5, 2, false, false, 0.07, 4, 1, 1},
     }};
 
     for (const MawCrowdControlSpell &spell : Spells)
@@ -108,6 +111,13 @@ const MawCrowdControlSpell *mawCrowdControlSpell(uint32_t spellId)
     }
 
     return nullptr;
+}
+
+const MawCrowdControlSpell *mawOldCrowdControlSpell(uint32_t spellId)
+{
+    // Stun: 0.01 a point, 2 minutes in OLD_CC_MINUTES (unused: CCMAP gives it no debuff to time), 1 + level / 10 / 3.
+    static constexpr MawCrowdControlSpell Stun = {34, 0, 3, false, false, 0.01, 2, 1, 10};
+    return spellId == Stun.spellId ? &Stun : mawCrowdControlSpell(spellId);
 }
 
 double mawCrowdControlMinutes(
@@ -138,12 +148,64 @@ double mawDiminishingReturnsMultiplier(double recentShare)
                                : 1;
 }
 
-double mawStunChance(int monsterLevel, int resistance, double skill, bool boss)
+double mawCrowdControlChance(int monsterLevel, int resistance, double skill, double chanceMult, bool boss)
 {
     double level = std::max(
-        std::floor(((monsterLevel / 4.0 + resistance + 30) / (1 + 0.01 * skill) - 30) * 4 + 0.5), 0.0);
+        std::floor(((monsterLevel / 4.0 + resistance + 30) / (1 + chanceMult * skill) - 30) * 4 + 0.5), 0.0);
     level *= boss ? 2 : 1;
     return 30 / (30 + level / 4);
+}
+
+double mawStunChance(int monsterLevel, int resistance, double skill, bool boss)
+{
+    return mawCrowdControlChance(monsterLevel, resistance, skill, 0.01, boss);
+}
+
+int mawOldCrowdControlResistance(int monsterLevel, int tableLevel, int resistance)
+{
+    const int bolster = tableLevel > 0
+        ? std::max(int(std::floor((std::min(monsterLevel, 255) - tableLevel) / 2.0 + 0.5)), 0)
+        : 0;
+    return std::min(resistance + bolster, bolster + 200);
+}
+
+double mawOldCrowdControlChance(
+    const MawCrowdControlSpell &spell,
+    int monsterLevel,
+    int tableLevel,
+    int resistance,
+    double skill,
+    bool boss)
+{
+    constexpr uint32_t Stun = 34;
+    const double chance = mawCrowdControlChance(std::min(monsterLevel, 255),
+        mawOldCrowdControlResistance(monsterLevel, tableLevel, resistance), skill, spell.chanceMult, boss);
+    return spell.spellId == Stun ? chance : std::max(chance, 0.15);
+}
+
+double mawOldCrowdControlTooltipChance(const MawCrowdControlSpell &spell, int casterLevel, double skill)
+{
+    constexpr uint32_t Stun = 34;
+    const double level = std::min(std::max(casterLevel, 0), 255);
+    const double chance = std::min(30 / (30 + level * 0.75) * (1 + std::max(skill, 0.0) * spell.chanceMult), 1.0);
+    return spell.spellId == Stun ? chance : std::max(chance, 0.15);
+}
+
+double mawCrowdControlDifficulty(int bolsterAmount, bool insanity, bool austerity)
+{
+    double difficulty = bolsterAmount == 600 ? 3 : std::max((bolsterAmount - 100) / 200.0 + 1, 1.0);
+    difficulty = insanity ? 5 : difficulty;
+    return austerity ? difficulty * 2.5 : difficulty;
+}
+
+int mawOldCrowdControlManaCost(
+    const MawCrowdControlSpell &spell,
+    int casterLevel,
+    double difficulty,
+    double personalityFactor)
+{
+    const double cost = std::floor((spell.baseCost + casterLevel / spell.scalingCost / 3) * (1 + 2 * difficulty) + 0.5);
+    return int(std::min(std::ceil(cost * personalityFactor), double(MawMaximumManaCost)));
 }
 
 std::optional<MawHealSpell> mawHealSpell(uint32_t spellId, SkillMastery mastery, bool insanity)
@@ -207,5 +269,43 @@ double mawHealAmount(
     const double base = std::floor(spell.base * (1 + 0.01 * s * s) * ascension + 0.5);
     const double perPoint = std::floor(spell.perPoint * (1 + 0.02 * s) * ascension + 0.5);
     return (base + perPoint * points) * (1 + std::max(personality, 0.0) / std::min(1000 + 3 * casterLevel, 4000.0));
+}
+
+double mawMassDistortionShare(bool austerity, double earthSkill)
+{
+    return austerity ? 0.02 + 0.02 * earthSkill : 0.15 + 0.005 * earthSkill;
+}
+
+double mawFocusHealBaseScale(double ascensionSkill)
+{
+    const double a = std::max(ascensionSkill, 0.0);
+    return (1 + std::pow(a, 2.5) / 100) * std::pow(0.997, a);
+}
+
+double mawFocusHealDiceScale(double ascensionSkill)
+{
+    const double a = std::max(ascensionSkill, 0.0);
+    return (1 + std::pow(a, 2.5) / 1000) * std::pow(0.997, a);
+}
+
+MawHealSpell mawFocusedHealSpell(const MawHealSpell &spell, double ascensionSkill)
+{
+    MawHealSpell focused = spell;
+    focused.base = std::floor(spell.base * mawFocusHealBaseScale(ascensionSkill) + 0.5);
+    focused.perPoint = std::floor(spell.perPoint * mawFocusHealDiceScale(ascensionSkill) + 0.5);
+    return focused;
+}
+
+double mawFocusMana(double cost, double ascensionSkill, SkillMastery ascensionMastery)
+{
+    if (cost <= 0)
+    {
+        return 0;
+    }
+
+    const double a = std::max(ascensionSkill, 0.0);
+    const double mastery = std::clamp(int(ascensionMastery), 0, 4);
+    return (std::pow(cost, a / 25 + 1.2) + std::pow(a, 3.25) / 500 + std::max(cost - 2, 0.0) * a)
+        * (1 - 0.125 * mastery);
 }
 }

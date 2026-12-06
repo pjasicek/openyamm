@@ -689,6 +689,12 @@ int partyMissileResistance(
         : monsterResistanceForDamageType(stats, damageType);
 }
 
+// The party's distance to an actor's edge on the ground, its radius off (MAW's Spellstrike picks bow or melee by it).
+float partyEdgeDistance(float partyX, float partyY, const OutdoorWorldRuntime::MapActorState &actor)
+{
+    return std::hypot(partyX - actor.preciseX, partyY - actor.preciseY) - float(actor.radius);
+}
+
 int monsterHourOfPowerResistanceBonus(const OutdoorWorldRuntime::MapActorState &actor)
 {
     if (actor.hourOfPowerRemainingSeconds <= 0.0f)
@@ -6455,6 +6461,7 @@ bool OutdoorWorldRuntime::spawnPartyFireSpikeTrap(
     spawnLimitInput.sourceKind = ProjectileState::SourceKind::Party;
     spawnLimitInput.sourcePartyMemberIndex = casterMemberIndex;
     spawnLimitInput.skillMastery = skillMastery;
+    spawnLimitInput.replaceOldest = m_pParty->rules().spells.fireSpikeReplacesOldest();
     spawnLimitInput.traps.reserve(m_fireSpikeTraps.size());
 
     for (const FireSpikeTrapState &trap : m_fireSpikeTraps)
@@ -6462,6 +6469,7 @@ bool OutdoorWorldRuntime::spawnPartyFireSpikeTrap(
         GameplayProjectileService::FireSpikeActiveTrapFacts trapFacts = {};
         trapFacts.sourceKind = trap.sourceKind;
         trapFacts.sourcePartyMemberIndex = trap.sourcePartyMemberIndex;
+        trapFacts.trapId = trap.trapId;
         trapFacts.expired = trap.isExpired;
         spawnLimitInput.traps.push_back(trapFacts);
     }
@@ -6472,6 +6480,16 @@ bool OutdoorWorldRuntime::spawnPartyFireSpikeTrap(
     if (!spawnResult.accepted)
     {
         return false;
+    }
+
+    // Spikes the rules take away to make room for this one (MAW): gone without a blast.
+    for (FireSpikeTrapState &oldTrap : m_fireSpikeTraps)
+    {
+        if (std::find(spawnResult.removedTrapIds.begin(), spawnResult.removedTrapIds.end(), oldTrap.trapId)
+            != spawnResult.removedTrapIds.end())
+        {
+            oldTrap.isExpired = true;
+        }
     }
 
     const float supportZ = sampleSupportFloorHeight(x, y, z + 256.0f, 512.0f, 32.0f);
@@ -16843,6 +16861,7 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
 
         bool killed = false;
         int appliedDamage = impact.damage;
+        double weaponShare = 0.0;
         if (impact.applyPartyProjectileDamage)
         {
             const MonsterTable::MonsterStatsEntry *pStats =
@@ -16858,6 +16877,9 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
                     ^ static_cast<uint32_t>(std::max(0, impact.damage)));
                 PartyMissileSource missileSource = GameplayProjectileService::partyMissileSource(
                     projectile, m_pParty, m_pItemTable, *pStats, m_mapActors[impact.actorIndex].currentHp);
+                missileSource.carnageTargets = GameplayProjectileService::impactMonsterCount(frameResult);
+                missileSource.targetEdgeDistance =
+                    partyEdgeDistance(partyX(), partyY(), m_mapActors[impact.actorIndex]);
                 GameplayProjectileService::addPartyArrowElements(
                     missileSource, projectile, m_pParty, m_pItemTable, rng);
                 appliedDamage = resolveDamageToMonster(
@@ -16869,7 +16891,8 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
                     rng,
                     m_mapActors[impact.actorIndex].rulesetFacts,
                     {},
-                    missileSource);
+                    missileSource,
+                    &weaponShare);
             }
 
             const int beforeHp = m_mapActors[impact.actorIndex].currentHp;
@@ -16922,7 +16945,8 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
                     impact.hit,
                     killed,
                     projectile.critical,
-                    projectile.hitCredit);
+                    projectile.hitCredit,
+                    impact.applyPartyProjectileDamage ? appliedDamage * weaponShare : 0.0);
                 m_pGameplayCombatController->setRecordingPlayer(LocalPlayer);
             }
         }
@@ -17110,6 +17134,7 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
                         buildProjectileDirectActorImpactInput(projectile, actorHit.actorIndex))
                     : actorHit.damage;
                 int appliedDamage = blastDamage;
+                double weaponShare = 0.0;
                 const MonsterTable::MonsterStatsEntry *pStats =
                     m_pMonsterTable != nullptr
                         ? m_pMonsterTable->findStatsById(m_mapActors[actorHit.actorIndex].monsterId)
@@ -17125,6 +17150,9 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
                     PartyMissileSource blastSource = GameplayProjectileService::partyMissileSource(
                         projectile, m_pParty, m_pItemTable, *pStats, m_mapActors[actorHit.actorIndex].currentHp);
                     blastSource.blastMonsters = int(areaImpact.impact.actorHits.size());
+                    blastSource.carnageTargets = GameplayProjectileService::impactMonsterCount(frameResult);
+                    blastSource.targetEdgeDistance =
+                        partyEdgeDistance(partyX(), partyY(), m_mapActors[actorHit.actorIndex]);
                     appliedDamage = resolveDamageToMonster(
                         gameRulesFor(m_pParty).combat,
                         blastDamage,
@@ -17134,7 +17162,8 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
                         rng,
                         m_mapActors[actorHit.actorIndex].rulesetFacts,
                         {},
-                        blastSource);
+                        blastSource,
+                        &weaponShare);
                 }
 
                 const int beforeHp = m_mapActors[actorHit.actorIndex].currentHp;
@@ -17168,7 +17197,9 @@ void OutdoorWorldRuntime::applyProjectileFrameResult(
                         projectile.spellId,
                         true,
                         killed,
-                        projectile.critical);
+                        projectile.critical,
+                        nullptr,
+                        appliedDamage * weaponShare);
                     m_pGameplayCombatController->setRecordingPlayer(LocalPlayer);
                 }
             }
@@ -20817,6 +20848,7 @@ MonsterKillReward OutdoorWorldRuntime::killReward(
     MonsterKillReward reward;
     reward.baseExperience = stats.experience;
     reward.baseHitPoints = stats.hitPoints;
+    reward.monsterId = int16_t(stats.id);
     reward.bolsterRewardMultiplier = actor.bolsterRewardMultiplier;
     // The rules that weigh a kill read the monster's health without the players' share.
     const size_t healthPlayerCount = healthPlayerCountFor(actor);
@@ -21515,6 +21547,7 @@ bool OutdoorWorldRuntime::applyDirectSpellImpactToMapActor(
     }
 
     int appliedDamage = impact.damage;
+    double weaponShare = 0.0;
     const MonsterTable::MonsterStatsEntry *pStats =
         m_pMonsterTable != nullptr ? m_pMonsterTable->findStatsById(actor.monsterId) : nullptr;
     const CombatDamageType damageType = GameMechanics::spellCombatDamageType(spellId, m_pSpellTable);
@@ -21525,6 +21558,15 @@ bool OutdoorWorldRuntime::applyDirectSpellImpactToMapActor(
             actor.actorId
             ^ spellId * 3266489917u
             ^ static_cast<uint32_t>(std::max(0, impact.damage)));
+        PartyMissileSource spellSource{
+            m_pParty != nullptr ? m_pParty->member(sourcePartyMemberIndex) : nullptr,
+            m_pItemTable,
+            spellId,
+            actor.currentHp,
+            GameplayProjectileService::monsterDamageResistances(*pStats)};
+        spellSource.pParty = m_pParty;
+        spellSource.attackerMemberIndex = sourcePartyMemberIndex;
+        spellSource.targetEdgeDistance = partyEdgeDistance(partyX, partyY, actor);
         appliedDamage = resolveDamageToMonster(
             gameRulesFor(m_pParty).combat,
             impact.damage,
@@ -21534,12 +21576,8 @@ bool OutdoorWorldRuntime::applyDirectSpellImpactToMapActor(
             rng,
             actor.rulesetFacts,
             {},
-            PartyMissileSource{
-                m_pParty != nullptr ? m_pParty->member(sourcePartyMemberIndex) : nullptr,
-                m_pItemTable,
-                spellId,
-                actor.currentHp,
-                GameplayProjectileService::monsterDamageResistances(*pStats)});
+            spellSource,
+            &weaponShare);
     }
 
     const int beforeHp = actor.currentHp;
@@ -21560,7 +21598,9 @@ bool OutdoorWorldRuntime::applyDirectSpellImpactToMapActor(
             static_cast<int>(spellId),
             true,
             beforeHp > 0 && actor.currentHp <= 0,
-            critical);
+            critical,
+            nullptr,
+            appliedDamage * weaponShare);
     }
 
     return applied;

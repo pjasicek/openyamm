@@ -32,6 +32,10 @@ public:
     // line; false when there is none to flip.
     static bool toggleSkillSwitch(GameplayScreenRuntime &context, const std::string &skill);
     static bool toggleSkillRotation(GameplayScreenRuntime &context);
+    // Whether the hold-back key (MAW's Austerity: H holds back the Spellstrike divisor masteries) works now: the
+    // character screen open on its stats or skills page, a party member shown, rules with the key. While it does,
+    // the key's other uses (History) wait.
+    static bool masteryHoldBackActive(GameplayScreenRuntime &context);
     // Opens the Workbench (alchemy and crafting) on the open inventory, as its button does; false while an item is
     // held, which it says.
     static bool openWorkbench(GameplayScreenRuntime &context);

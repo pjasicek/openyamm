@@ -66,6 +66,12 @@ public:
         int treasureLevel,
         std::mt19937 &rng,
         const std::string &worldId = {});
+    // The special enchantments chooseSpecialEnchantId picks from, with their weights for the item's slot.
+    static std::vector<std::pair<uint16_t, int>> specialEnchantCandidates(
+        const ItemDefinition &itemDefinition,
+        const SpecialItemEnchantTable &table,
+        int treasureLevel,
+        const std::string &worldId = {});
     static int generateStandardEnchantPower(StandardItemEnchantKind kind, int treasureLevel, std::mt19937 &rng);
     static std::string displayName(
         const InventoryItem &item,

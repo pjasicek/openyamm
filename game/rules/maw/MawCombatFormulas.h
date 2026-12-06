@@ -180,6 +180,49 @@ constexpr double MawSpellDamageMultiplier = 0.7;
 // `empowerMultiplier` is 1 + the Empower Magic aura's multiplier when it is active.
 MawSpellDice mawAscendedSpellDice(const MawSpellDice &base, double ascensionSkill, double empowerMultiplier = 1);
 
+// Austerity's Ascension spell formula (Formulas.ascensionSpell, Formulas.lua:180-238; MAW fce1fcbf, d2e985b2,
+// c63f2610): the flat part grows by addNorm x (1 + addPerSkillSq a^2) x skillBase^a, the dice top by diceNorm x
+// (1 + dicePerSkill a) x (1 + dicePerSchool s) x skillBase^a, a the Ascension with items and s the trained level of
+// the spell's own school. A spell cheaper than the reference cost gets a boost that Ascension closes towards
+// R = (boostReferenceCost / its Grandmaster cost)^boostCostExponent: R / ((R - 1) / (1 + boostRate a) + 1).
+struct MawAusteritySpellFormula
+{
+    double dicePerSkill = 0.02;
+    double dicePerSchool = 0.02;
+    double addPerSkillSq = 0.015;
+    double skillBase = 1.015;
+    double addNorm = 0.85;
+    double diceNorm = 0.665;
+    double boostReferenceCost = 30;
+    double boostCostExponent = 0.7;
+    double boostRate = 0.035;
+
+    // The Ascension part alone, as the Ascension popup shows it (spellAddAscension, spellDiceAscension).
+    double addAscension(double ascensionSkill) const;
+    double diceAscension(double ascensionSkill) const;
+    // With the norms and the school (spellAddScale, spellDiceScale).
+    double addScale(double ascensionSkill) const;
+    double diceScale(double ascensionSkill, double schoolSkill) const;
+    // The cheap-spell boost (spellCheapBoost); 1 for a spell at or above the reference cost.
+    double cheapBoost(double ascensionSkill, double grandmasterCost) const;
+    // ascendSpellDamage's Austerity branch (zzMaw-Spells.lua:2333-2347): the boost multiplies the flat part, and the
+    // dice top becomes diceMax x boost + (boost - 1) x diceMin, so the average roll takes the whole boost. With
+    // MawSpellDamageMultiplier; the low end of the dice stays.
+    MawSpellDice dice(const MawSpellDice &base, double ascensionSkill, double schoolSkill, double grandmasterCost,
+        double empowerMultiplier = 1) const;
+};
+
+inline constexpr MawAusteritySpellFormula MawAusteritySpell {};
+
+// Focused Ascension's damage curves (Austerity; Formulas.focusBaseScale, focusDiceScale): 1 + a^3.5 / 2180 for the
+// flat part, 1 + a^3 / 2260 for the dice.
+double mawFocusBaseScale(double ascensionSkill);
+double mawFocusDiceScale(double ascensionSkill);
+// A focused caster's dice (ascendSpellDamage's focused branch, zzMaw-Spells.lua:2321-2331): the low end stays and
+// the top takes all the scaling, diceMax = round((diceMin + diceMax) x focusDice x 0.7 - diceMin), so the average
+// roll gets the whole multiplier; flat = round(add x focusBase x 0.7). No school term and no cheap-spell boost.
+MawSpellDice mawFocusedSpellDice(const MawSpellDice &base, double ascensionSkill, double empowerMultiplier = 1);
+
 // Monster spell damage relative to the monster's attack (monsterSpellMultiplierList, §7.4); 1 for unlisted spells.
 double mawMonsterSpellMultiplier(uint32_t spellId);
 

@@ -824,8 +824,9 @@ void GameplayScreenController::applySharedItemInspectSkillInteraction(
                     : SpeechId::IdentifyGreatItem;
             playSingleReaction(speechId);
         }
-        else if (statusText == Engine::tr("Identify Failed"))
+        else if (!statusText.empty())
         {
+            // "Identify Failed", or the rules' word on a failed try outside the bags (MAW's Austerity).
             context.setStatusBarEvent(statusText);
             playSingleReaction(SpeechId::IdentifyFailItem);
         }
@@ -1280,7 +1281,9 @@ GameplayUiOverlayInputResult GameplayScreenController::handleStandardUiInput(
         && (input.isScancodeHeld(SDL_SCANCODE_M) || input.action(KeyboardAction::MapBook).held)
         && !(input.action(KeyboardAction::SkillManaShield).held
             && GameplayPartyOverlayInputController::skillSwitchForAction(context, KeyboardAction::SkillManaShield));
-    const bool storyShortcutPressed = !journalTyping && input.action(KeyboardAction::History).held;
+    const bool storyShortcutPressed = !journalTyping && input.action(KeyboardAction::History).held
+        && !(input.action(KeyboardAction::HoldBackMasteries).held
+            && GameplayPartyOverlayInputController::masteryHoldBackActive(context));
     const bool questsShortcutPressed = !journalTyping && input.action(KeyboardAction::QuestBook).held;
     const bool progressShortcutPressed =
         !journalTyping && input.action(KeyboardAction::OpenProgress).held && journalHasProgressTab(context);

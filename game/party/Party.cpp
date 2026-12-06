@@ -7442,6 +7442,12 @@ bool Party::canIdentifyItem(const ItemDefinition &itemDefinition) const
         return true;
     }
 
+    // MAW's Austerity: the party's skill identifies by its regeneration rolls, never by a click.
+    if (!rules().items.skillClicksRepairAndIdentify())
+    {
+        return false;
+    }
+
     const Character *pInspector = bestPartyWideUtilitySkillMember("IdentifyItem");
     return pInspector != nullptr && ItemRuntime::canCharacterIdentifyItem(*pInspector, itemDefinition);
 }
@@ -7454,6 +7460,12 @@ bool Party::canRepairItem(const ItemDefinition &itemDefinition) const
     {
         return true;
     }
+
+    if (!rules().items.skillClicksRepairAndIdentify())
+    {
+        return false;
+    }
+
     const Character *pInspector = bestPartyWideUtilitySkillMember("RepairItem");
     return pInspector != nullptr && ItemRuntime::canCharacterRepairItem(*pInspector, itemDefinition);
 }
@@ -9319,12 +9331,24 @@ bool Party::healMember(size_t memberIndex, int amount, bool regeneration)
     // original games (SKL-1, FSPS-2-2).
     // Up to what the member's auras leave (MAW's legendary 32), never lowering HP the clamp has not caught up with.
     const int previousHealth = pMember->health;
+    const bool wasUnconscious = pMember->conditions.test(static_cast<size_t>(CharacterCondition::Unconscious));
     pMember->health =
         std::min(pMember->health + amount, std::max(previousHealth, reachableMaximumHealth(memberIndex)));
     updateMemberIncapacitatedCondition(
         *pMember,
         m_characterBuffs[memberIndex][static_cast<size_t>(CharacterBuffId::Preservation)].active(),
         m_gameMinutes);
+
+    // A heal that wakes the member may leave them a recovery (the rules'; regeneration never does).
+    if (!regeneration && wasUnconscious
+        && !pMember->conditions.test(static_cast<size_t>(CharacterCondition::Unconscious)))
+    {
+        if (const float recovery = rules().combat.reviveRecoverySeconds(CharacterCondition::Unconscious);
+            recovery > 0.0f)
+        {
+            applyRecoveryToMember(memberIndex, recovery);
+        }
+    }
     if (pMember->health > previousHealth)
     {
         pushSelfTextEvent({regeneration ? SelfTextEvent::Kind::Regeneration : SelfTextEvent::Kind::Heal, memberIndex,
@@ -9371,6 +9395,13 @@ bool Party::reviveMember(size_t memberIndex, int health, bool applyWeak)
         return false;
     }
 
+    // The worst of the conditions the revive lifts, for the recovery the rules leave after it.
+    const CharacterCondition worstCured =
+        pMember->conditions.test(static_cast<size_t>(CharacterCondition::Eradicated)) ? CharacterCondition::Eradicated
+        : pMember->conditions.test(static_cast<size_t>(CharacterCondition::Dead))     ? CharacterCondition::Dead
+                                                                                       : CharacterCondition::Unconscious;
+    const bool wasDown = worstCured != CharacterCondition::Unconscious
+        || pMember->conditions.test(static_cast<size_t>(CharacterCondition::Unconscious));
     pMember->conditions.reset(static_cast<size_t>(CharacterCondition::Unconscious));
     pMember->conditionStartGameMinutes[static_cast<size_t>(CharacterCondition::Unconscious)] = 0.0f;
     pMember->conditions.reset(static_cast<size_t>(CharacterCondition::Dead));
@@ -9382,6 +9413,11 @@ bool Party::reviveMember(size_t memberIndex, int health, bool applyWeak)
     pMember->conditions.reset(static_cast<size_t>(CharacterCondition::Zombie));
     pMember->conditionStartGameMinutes[static_cast<size_t>(CharacterCondition::Zombie)] = 0.0f;
     pMember->health = std::max(1, health);
+
+    if (const float recovery = wasDown ? rules().combat.reviveRecoverySeconds(worstCured) : 0.0f; recovery > 0.0f)
+    {
+        applyRecoveryToMember(memberIndex, recovery);
+    }
 
     if (applyWeak)
     {

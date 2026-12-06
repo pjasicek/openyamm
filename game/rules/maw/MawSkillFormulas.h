@@ -117,8 +117,9 @@ double mawMeditationAuraSpellPerSecond(double pool, double estimatedSkill, doubl
 // The mana pool Meditation refills from while auras reserve part of it: ceil(full x (1 - reserved share)^0.5).
 double mawMeditationPool(double fullSpellPoints, double reservedSpellPoints);
 
-// Both regenerate twice as fast 20 seconds after the last HP lost, and four times as fast again with no enemy near.
-double mawRegenerationMultiplier(bool recentHealthLoss, bool enemiesNear);
+// Both regenerate twice as fast 20 seconds after the last HP lost, and four times as fast again with no enemy near;
+// Austerity has neither boost (zzMAW-Skills.lua:1447-1450, 1489-1492).
+double mawRegenerationMultiplier(bool recentHealthLoss, bool enemiesNear, bool austerity);
 
 // A training hall's level cap under MAW: round(base^1.5 / 20) x 10 (Beyond Madness / 10), unlimited halls 2750 first,
 // at least 10 (S:1627-1675).

@@ -1,5 +1,5 @@
 # Item data of the MAW ruleset (MAW ef23ee17), generated from devdocs/maw/data/legendary_affixes.yml, loot.yml and
-# devdocs/maw/data/artifacts.yml. legendary_affixes: the tooltip text of each affix by MAW id (11-35).
+# devdocs/maw/data/artifacts.yml. legendary_affixes: the tooltip text of each affix by MAW id (11-36).
 # artifacts: the artifacts a drop can turn into, with their drop weight (list slots), base model
 # (weapon: a top-rung weapon at the party's level; armor: printed AC + reference AC x power / 40; flat: printed AC),
 # and stat budget in units of one perfect Epic enchant at the party's level (see ITEMS.md section 4.2).
@@ -30,6 +30,7 @@ legendary_affixes:
   33: "Increase Melee weapon skill by 10"
   34: "Overhealing refunds mana"
   35: "Overhealing reduces recovery time equal to half overhealing amount"
+  36: "Your weapon enchants deal physical damage instead"
 
 artifacts:
   500: {drop: 1, base: weapon, slot_mult: 1, two_handed: false, dice: 3, stats: {Accuracy: 3}, on_hit: {kind: Light, damage: 1}}  # Elsenrail

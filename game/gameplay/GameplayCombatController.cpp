@@ -1477,7 +1477,9 @@ std::string GameplayCombatController::formatPartyProjectileActorImpactStatusText
     const CombatEvent &event,
     const CombatRules *pRules,
     int monstersHit,
-    int totalDamage)
+    int totalDamage,
+    double totalWeaponDamage,
+    const Character *pShooter)
 {
     if (!event.hit)
     {
@@ -1495,6 +1497,8 @@ std::string GameplayCombatController::formatPartyProjectileActorImpactStatusText
         status.missile = true;
         status.spellId = uint32_t(std::max(0, event.spellId));
         status.monstersHit = monstersHit;
+        status.weaponDamage = monstersHit >= 2 ? totalWeaponDamage : event.weaponDamage;
+        status.pAttacker = pShooter;
 
         if (const std::optional<std::string> text = pRules->partyHitStatusText(status))
         {
@@ -1523,7 +1527,8 @@ std::string GameplayCombatController::formatPartyAttackStatusText(
     const CharacterAttackResult &attack,
     bool killed,
     std::optional<int> appliedDamage,
-    const CombatRules *pRules)
+    const CombatRules *pRules,
+    const Character *pAttacker)
 {
     if (!attack.canAttack)
     {
@@ -1557,6 +1562,7 @@ std::string GameplayCombatController::formatPartyAttackStatusText(
         status.critical = attack.criticalDamage;
         status.missile = attack.mode == CharacterAttackMode::Bow || attack.mode == CharacterAttackMode::Wand
             || attack.mode == CharacterAttackMode::Blaster || attack.mode == CharacterAttackMode::DragonBreath;
+        status.pAttacker = pAttacker;
 
         if (const std::optional<std::string> text = pRules->partyHitStatusText(status))
         {
@@ -1725,7 +1731,8 @@ void GameplayCombatController::handlePartyAttackPresentation(
         attack.attack,
         attack.killed,
         attack.appliedDamage,
-        &boundGameRules().combat);
+        &boundGameRules().combat,
+        pRuntime != nullptr && pRuntime->party() != nullptr ? pRuntime->party()->member(attack.memberIndex) : nullptr);
     showHitStatus(pRuntime, status);
 
     if (pRuntime != nullptr && pRuntime->party() != nullptr && attack.actionPerformed
@@ -1809,10 +1816,50 @@ void GameplayCombatController::handlePendingCombatEvents(
     // A spell that hit several monsters in one frame (an area spell's explosion): the status line can give its total.
     std::vector<std::pair<std::pair<uint32_t, int>, std::pair<int, int>>> spellTotals;
     std::vector<std::pair<uint32_t, int>> loggedSpellTotals;
+    // The status line's count is of distinct monsters, and a Carnage bow's exploding arrows (a party arrow of a wearer
+    // of ExplosiveArrows; a blaster's shot is energy) count like a spell (MAW's total message, Damage.lua:1560-1593).
+    struct StatusTotal
+    {
+        std::pair<uint32_t, int> key;
+        std::vector<uint32_t> targets;
+        int damage = 0;
+        // The part of it the caster's weapon added (MAW's Spellstrike).
+        double weaponDamage = 0;
+    };
+    std::vector<StatusTotal> statusTotals;
 
     for (const CombatEvent &event : events)
     {
-        if (event.type != CombatEventType::PartyProjectileActorImpact || !event.hit || event.spellId <= 0)
+        if (event.type != CombatEventType::PartyProjectileActorImpact || !event.hit)
+        {
+            continue;
+        }
+
+        const Character *pShooter = context.party.combatant(event.sourcePartyMemberIndex);
+        const bool explosiveArrow = event.spellId == 0 && event.damageType != CombatDamageType::Irresistible
+            && pShooter != nullptr && pShooter->equippedItemEffectFlags.contains("ExplosiveArrows");
+
+        if (event.spellId > 0 || explosiveArrow)
+        {
+            const std::pair<uint32_t, int> statusKey(event.sourcePartyMemberIndex, event.spellId);
+            auto status = std::find_if(statusTotals.begin(), statusTotals.end(),
+                [&statusKey](const StatusTotal &entry) { return entry.key == statusKey; });
+
+            if (status == statusTotals.end())
+            {
+                status = statusTotals.insert(statusTotals.end(), StatusTotal{statusKey, {}, 0});
+            }
+
+            if (std::find(status->targets.begin(), status->targets.end(), event.targetActorId) == status->targets.end())
+            {
+                status->targets.push_back(event.targetActorId);
+            }
+
+            status->damage += event.damage;
+            status->weaponDamage += event.weaponDamage;
+        }
+
+        if (event.spellId <= 0)
         {
             continue;
         }
@@ -1904,12 +1951,12 @@ void GameplayCombatController::handlePendingCombatEvents(
                     return entry.first == std::pair<uint32_t, int>(event.sourcePartyMemberIndex, event.spellId);
                 });
             const int monstersHit = total != spellTotals.end() ? total->second.first : 1;
-            const std::string status = formatPartyProjectileActorImpactStatusText(sourceName, displayedTargetName,
-                event,
-                &context.party.rules().combat,
-                monstersHit,
-                total != spellTotals.end() ? total->second.second : event.damage);
-            showHitStatus(context.pRuntime, status);
+            const auto statusTotal = std::find_if(statusTotals.begin(), statusTotals.end(),
+                [&event](const StatusTotal &entry)
+                {
+                    return event.hit
+                        && entry.key == std::pair<uint32_t, int>(event.sourcePartyMemberIndex, event.spellId);
+                });
 
             // An area spell's hits are one line with their total, logged once (its first hit), without stages.
             if (CombatLog *pLog = recordingCombatLog(); pLog != nullptr && event.hit && event.damage > 0)
@@ -1979,6 +2026,16 @@ void GameplayCombatController::handlePendingCombatEvents(
 
                 context.party.rules().combat.applyPartyHitEffects(context.party, hit);
             }
+
+            // After the hit effects: the line tells what they healed (MAW's Spellstrike channeled heals).
+            const std::string status = formatPartyProjectileActorImpactStatusText(sourceName, displayedTargetName,
+                event,
+                &context.party.rules().combat,
+                statusTotal != statusTotals.end() ? int(statusTotal->targets.size()) : 1,
+                statusTotal != statusTotals.end() ? statusTotal->damage : event.damage,
+                statusTotal != statusTotals.end() ? statusTotal->weaponDamage : event.weaponDamage,
+                pSourceMember);
+            showHitStatus(context.pRuntime, status);
 
             // A solo run's ordinary bow attack: its first arrow to hit a monster takes the talents' cooldown_per_hit
             // off their cooldowns (Multishot).
@@ -2629,20 +2686,22 @@ void GameplayCombatController::recordPartyProjectileActorImpact(
     bool hit,
     bool killed,
     bool critical,
-    std::shared_ptr<bool> hitCredit)
+    std::shared_ptr<bool> hitCredit,
+    double weaponDamage)
 {
-    queueCombatEvent(
-        buildPartyProjectileActorImpactEvent(
-            sourceId,
-            sourcePartyMemberIndex,
-            targetActorId,
-            damage,
-            damageType,
-            spellId,
-            hit,
-            killed,
-            critical,
-            std::move(hitCredit)));
+    CombatEvent event = buildPartyProjectileActorImpactEvent(
+        sourceId,
+        sourcePartyMemberIndex,
+        targetActorId,
+        damage,
+        damageType,
+        spellId,
+        hit,
+        killed,
+        critical,
+        std::move(hitCredit));
+    event.weaponDamage = hit ? weaponDamage : 0.0;
+    queueCombatEvent(std::move(event));
 }
 
 const std::vector<GameplayCombatController::CombatEvent> &GameplayCombatController::pendingCombatEvents() const

@@ -36,6 +36,52 @@ bool insanityHeals(const MawRules &rules)
     return mawModelConfig(rules.options(), 5).insanityMode;
 }
 
+bool austerity(const MawRules &rules)
+{
+    return rules.options().challengeMode == RulesetChallengeMode::Austerity;
+}
+
+constexpr uint32_t SharedLife = 54;
+
+// A heal's table row: Austerity doubles Shared Life's per point, 14 at Master and 18 at Grandmaster, and counts every
+// point of Spirit Magic with no cut (getBaseHealingSpells, doSharedLife, SP:2678-2691, 902-916; MAW 7f19b3d5).
+std::optional<MawHealSpell> rulesetHealSpell(const MawRules &rules, uint32_t spellId, SkillMastery mastery)
+{
+    std::optional<MawHealSpell> heal = mawHealSpell(spellId, mastery, insanityHeals(rules));
+
+    if (heal && spellId == SharedLife && austerity(rules))
+    {
+        heal->perPoint *= 2;
+    }
+
+    return heal;
+}
+
+// A heal's base and per point as the caster casts it, and the Ascension mawHealAmount still grows them by: a focused
+// caster's focus curves (Austerity, SP:2705-2730), else the Ascension and a Shaman's schools, which strengthen every
+// heal but Power Cure (SP:2370-2384).
+std::pair<MawHealSpell, double> casterHeal(
+    const MawRules &rules, const Character &caster, uint32_t spellId, const MawHealSpell &heal)
+{
+    const double ascension = mawAscension(caster, MawAscensionUse::Heal).skill;
+
+    if (mawFocusedCast(rules, caster, spellId))
+    {
+        return {mawFocusedHealSpell(heal, ascension), 0.0};
+    }
+
+    MawHealSpell scaled = heal;
+
+    if (spellId != 77)
+    {
+        const double shaman = 1 + mawShamanSchoolSum(caster) / 400;
+        scaled.base *= shaman;
+        scaled.perPoint *= shaman;
+    }
+
+    return {scaled, ascension};
+}
+
 constexpr uint32_t MassDistortion = 44;
 constexpr uint32_t DragonFear = 122;
 constexpr uint32_t FlameBlast = 123;
@@ -282,6 +328,51 @@ CharacterSheetSummary sheetOf(const CharacterSpellCast &cast)
     return GameMechanics::buildCharacterSheetSummary(
         *cast.pCaster, cast.pItemTable, cast.pStandardItemEnchantTable, cast.pSpecialItemEnchantTable);
 }
+
+constexpr uint32_t Immolation = 8;
+
+// What Immolation costs a focused caster as a cast at the mastery: the focused mana for its table cost, with
+// Personality (SP:3241-3244).
+double focusedImmolationCastCost(
+    const MawRules &rules, const Character &caster, const SpellEntry &spell, SkillMastery mastery, double personality)
+{
+    const MawAscension ascension = mawAscension(caster, MawAscensionUse::Cost);
+    const SkillMastery castMastery = std::max(mastery, SkillMastery::Normal);
+    return std::ceil(mawFocusMana(spellNumbersAtMastery(spell, castMastery).manaCost, ascension.skill,
+                         ascension.mastery)
+        * mawPersonalityCostFactor(personality, rules.state().totalLevel()));
+}
+
+// What a focused caster's Immolation would cost as a cast when that is more than their full spell points: such a
+// caster cannot take the aura up, though holding it only reserves its usual share (SP:3238-3249). Nothing for
+// everyone else, and for letting the aura go.
+std::optional<int> focusedImmolationCost(
+    const MawRules &rules, const Party &party, size_t casterIndex, uint32_t spellId)
+{
+    const Character *pCaster = party.member(casterIndex);
+    const SpellEntry *pSpell = rules.spellTable() != nullptr ? rules.spellTable()->findById(int(Immolation)) : nullptr;
+
+    if (spellId != Immolation || pCaster == nullptr || pSpell == nullptr || !mawAscensionFocused(rules, *pCaster))
+    {
+        return std::nullopt;
+    }
+
+    const std::unordered_map<uint32_t, uint32_t> &holders = party.rulesetState().auraHolders;
+    const auto held = holders.find(spellId);
+
+    if (held != holders.end() && held->second == casterIndex)
+    {
+        return std::nullopt;
+    }
+
+    const CharacterSkill *pFire = pCaster->findSkill("FireMagic");
+    const CharacterSheetSummary sheet = GameMechanics::buildCharacterSheetSummary(*pCaster, party.itemTable(),
+        party.standardItemEnchantTable(), party.specialItemEnchantTable());
+    const double cost = focusedImmolationCastCost(rules, *pCaster, *pSpell,
+        pFire != nullptr ? pFire->mastery : SkillMastery::None, sheet.personality.actual);
+    return cost > Party::effectiveMaximumSpellPoints(*pCaster) ? std::optional<int>(int(std::min(cost, 2.0e9)))
+                                                               : std::nullopt;
+}
 }
 
 MawSpellRules::MawSpellRules(MawRules &rules)
@@ -307,8 +398,21 @@ SpellTooltipText MawSpellRules::spellTooltip(const Party &party, const Character
     SpellTooltipText text = SpellRules::spellTooltip(party, caster, spell);
     const uint32_t spellId = uint32_t(spell.id);
     const std::string line = mawClassLine(caster.className);
+    // Austerity's own texts (texts.yml variants) over the ruleset's, under the class line's, and over them a focused
+    // caster's (Immolation's flat burn, DEVIATIONS 143).
+    std::vector<std::string> variants;
 
-    if (const std::optional<MawSpellTextEntry> entry = m_rules.textData().find(line, spellId))
+    if (austerity(m_rules))
+    {
+        variants.push_back("austerity");
+    }
+
+    if (mawAscensionFocused(m_rules, caster))
+    {
+        variants.push_back("ascension_focused");
+    }
+
+    if (const std::optional<MawSpellTextEntry> entry = m_rules.textData().find(line, spellId, variants))
     {
         text.description = entry->description.value_or(text.description);
 
@@ -360,26 +464,35 @@ SpellTooltipText MawSpellRules::spellTooltip(const Party &party, const Character
         // Mass Distortion's share of the target's hit points (MawCombatRules::spellDamageOnTarget).
         if (spellId == MassDistortion)
         {
-            values["hp_share"] = 15 + 0.5 * schoolLevel;
+            values["hp_share"] = 100 * mawMassDistortionShare(austerity(m_rules), schoolLevel);
         }
 
-        if (std::optional<MawHealSpell> heal = mawHealSpell(spellId, mastery, insanityHeals(m_rules)))
+        // A focused caster's Immolation as a cast: what it must fit in their maximum spell points to be taken up.
+        if (spellId == Immolation && mawAscensionFocused(m_rules, caster))
         {
-            // A Shaman's every school strengthens the heals but Power Cure (SP:2370-2384).
-            if (spellId != 77)
-            {
-                const double shaman = 1 + mawShamanSchoolSum(caster) / 400;
-                heal->base *= shaman;
-                heal->perPoint *= shaman;
-            }
-
-            const double ascension = mawAscension(caster, MawAscensionUse::Heal).skill;
-            const double base = mawHealAmount(*heal, 0, ascension, 0, caster.level);
-            values["heal_base"] = base;
-            values["heal_per"] = mawHealAmount(*heal, 1, ascension, 0, caster.level) - base;
+            values["focus_cost"] =
+                focusedImmolationCastCost(m_rules, caster, spell, mastery, sheetOf(castAt(mastery)).personality.actual);
         }
 
-        if (const MawCrowdControlSpell *pControl = mawCrowdControlSpell(spellId))
+        if (const std::optional<MawHealSpell> heal = rulesetHealSpell(m_rules, spellId, mastery))
+        {
+            const auto [scaled, ascension] = casterHeal(m_rules, caster, spellId, *heal);
+            const double base = mawHealAmount(scaled, 0, ascension, 0, caster.level);
+            values["heal_base"] = base;
+            values["heal_per"] = mawHealAmount(scaled, 1, ascension, 0, caster.level) - base;
+        }
+
+        // Austerity's old crowd control: its flat time (a Stun's paralysis at the line's mastery) and the chance
+        // against a monster of the caster's level (ascendCCTooltips, SP:2522-2541; MAW da0d7bc0).
+        if (const MawCrowdControlSpell *pOld = austerity(m_rules) ? mawOldCrowdControlSpell(spellId) : nullptr)
+        {
+            values["cc_seconds"] = spellId == 34 ? 2.0 + schoolLevel * std::max(1, int(mastery)) / 128.0
+                                                 : 2 * pOld->oldMinutes;
+            values["cc_chance"] =
+                mawRound(100 * mawOldCrowdControlTooltipChance(*pOld, int(caster.level), schoolLevel));
+            values["cc_chance_step"] = 100 * pOld->chanceMult;
+        }
+        else if (const MawCrowdControlSpell *pControl = mawCrowdControlSpell(spellId))
         {
             values["cc_seconds"] = 2 * mawCrowdControlMinutes(*pControl, mastery,
                 mawAscension(caster, MawAscensionUse::CrowdControl).skill, 0, party.members().size() <= 1);
@@ -528,6 +641,11 @@ std::optional<std::string> MawSpellRules::castRefusal(const Party &party, size_t
         return Engine::tr("Divine Intervention can be cast once a day");
     }
 
+    if (const std::optional<int> cost = focusedImmolationCost(m_rules, party, casterIndex, spellId))
+    {
+        return Engine::tr("Immolation would cost {cost} mana, more than your maximum", {{"cost", *cost}});
+    }
+
     const MawClassSpell *pClassSpell = pCaster != nullptr ? mawClassSpell(pCaster->className, spellId) : nullptr;
 
     if (pClassSpell == nullptr || pClassSpell->comboCost <= 0
@@ -613,6 +731,34 @@ int MawSpellRules::manaCostBeforeTalents(const CharacterSpellCast &cast, int tab
         return 0;
     }
 
+    // Focused Ascension (Austerity) prices every focus spell by its own cost at the cast's mastery, crowd control and
+    // the table-priced ones too (ascendFocusCosts runs last, SP:2930-2948); heals keep their Insanity premium
+    // (ascendHealingSpells, SP:2720-2730, 2735-2740).
+    if (mawFocusedCast(m_rules, *cast.pCaster, spellId) && tableCost > 0)
+    {
+        const MawAscension ascension = mawAscension(*cast.pCaster, MawAscensionUse::Cost);
+        const double personality =
+            mawPersonalityCostFactor(sheetOf(cast).personality.actual, m_rules.state().totalLevel());
+
+        if (category == MawSpellCategory::Heal)
+        {
+            const std::optional<MawHealSpell> normal = mawHealSpell(spellId, cast.mastery, false);
+            const std::optional<MawHealSpell> heal = mawHealSpell(spellId, cast.mastery, insanityHeals(m_rules));
+
+            if (normal && heal)
+            {
+                const double cost = mawFocusMana(normal->cost, ascension.skill, ascension.mastery) * heal->cost
+                    / normal->cost;
+                return int(std::min(mawRound(cost * personality), double(MawMaximumManaCost)));
+            }
+        }
+        else
+        {
+            const double cost = mawFocusMana(tableCost, ascension.skill, ascension.mastery);
+            return int(std::min(std::ceil(cost * personality), double(MawMaximumManaCost)));
+        }
+    }
+
     if (category == MawSpellCategory::Other)
     {
         return tableCost;
@@ -633,10 +779,30 @@ int MawSpellRules::manaCostBeforeTalents(const CharacterSpellCast &cast, int tab
     const Character &caster = *cast.pCaster;
     const double personality = mawPersonalityCostFactor(sheetOf(cast).personality.actual, m_rules.state().totalLevel());
 
+    // Austerity's old crowd control: the caster's level and the difficulty set the cost, the same at every mastery,
+    // with no Ascension (ascendCCSpellCosts, SP:2481-2493; MAW da0d7bc0). Dragon Fear keeps its own above.
+    if (category == MawSpellCategory::CrowdControl && austerity(m_rules))
+    {
+        if (const MawCrowdControlSpell *pOld = mawOldCrowdControlSpell(spellId))
+        {
+            return mawOldCrowdControlManaCost(*pOld, int(caster.level),
+                mawCrowdControlDifficulty(mawBolsterAmount(m_rules.options()), insanityHeals(m_rules), true),
+                personality);
+        }
+    }
+
     // Grandmaster Mass Distortion costs by level, for Elementalists too: MAW applies it after their branch
     // (SP:2270-2277, SPL-12).
     if (spellId == MassDistortion && cast.mastery >= SkillMastery::Grandmaster)
     {
+        // Austerity: the trained Earth Magic^2.1 / 15, items not counted, so the player sets the price (SP:2609-2611).
+        if (m_rules.options().challengeMode == RulesetChallengeMode::Austerity)
+        {
+            const CharacterSkill *pEarth = caster.findSkill("EarthMagic");
+            const double earth = pEarth != nullptr ? double(pEarth->level) : 0.0;
+            return int(std::clamp(std::ceil(std::pow(earth, 2.1) / 15 * personality), 1.0, double(MawMaximumManaCost)));
+        }
+
         return int(std::ceil(std::pow(std::min(double(caster.level), 255.0), 1.4) / 12.5 * personality));
     }
 
@@ -659,7 +825,28 @@ int MawSpellRules::manaCostBeforeTalents(const CharacterSpellCast &cast, int tab
     }
 
     const MawAscension ascension = mawAscension(caster, MawAscensionUse::Cost);
-    return mawSpellManaCost(category, baseCost, ascension.skill, ascension.mastery, personality);
+    const int cost = mawSpellManaCost(category, baseCost, ascension.skill, ascension.mastery, personality);
+
+    // Austerity's Shaman: damage spells cost the table's x (1 + school sum / 200)^2 instead of Ascension's growth, as
+    // their damage grows; heals but Power Cure keep it and cost x (1 + sum / 400) on top (Formulas.shamanSpellCostMult,
+    // shamanHealCostMult; SP:2469-2475, 2743-2754; MAW 40fd209a, ade59c61).
+    if (mawShamanAusterity(m_rules, caster))
+    {
+        const double sum = mawShamanSchoolSum(caster);
+
+        if (category == MawSpellCategory::Damage)
+        {
+            return int(std::min(std::ceil(baseCost * std::pow(1 + sum / 200, 2) * personality),
+                double(MawMaximumManaCost)));
+        }
+
+        if (category == MawSpellCategory::Heal && spellId != 77)
+        {
+            return int(std::min(mawRound(cost * (1 + sum / 400)), double(MawMaximumManaCost)));
+        }
+    }
+
+    return cost;
 }
 
 int MawSpellRules::recoveryTicks(const CharacterSpellCast &cast, int tableTicks) const
@@ -669,8 +856,9 @@ int MawSpellRules::recoveryTicks(const CharacterSpellCast &cast, int tableTicks)
     // Knight's and Assassin's casts return before it (ST:163-217, 240-242; SPL-11).
     const uint32_t spellId = uint32_t(cast.pSpell->id);
     const std::string line = mawClassLine(cast.pCaster->className);
+    // Austerity's old crowd control recovers on the normal path (ST:215-222, MAW da0d7bc0).
     const bool normalPath = line != "death_knight" && line != "assassin" && spellId != DragonFear
-        && mawSpellCategory(spellId) != MawSpellCategory::CrowdControl;
+        && (mawSpellCategory(spellId) != MawSpellCategory::CrowdControl || austerity(m_rules));
     const std::optional<double> slower = m_rules.mapAffix(MawMapAffix::PlayerSpellRecovery);
     const int slowed = slower && normalPath ? int(mawRound(ticks / (1 - *slower / 100))) : ticks;
     // A solo run's Onslaught speeds every recovery, a cast's as a weapon attack's (user, 2026-11-18).
@@ -709,7 +897,8 @@ int MawSpellRules::baseRecoveryTicks(const CharacterSpellCast &cast, int tableTi
         return int(mawRound(breath.delay * 1.5));
     }
 
-    if (category == MawSpellCategory::CrowdControl)
+    // Austerity keeps the old crowd control: recovery like any other spell's (ST:215-222, MAW da0d7bc0).
+    if (category == MawSpellCategory::CrowdControl && !austerity(m_rules))
     {
         return mawCrowdControlDelay(
             tableTicks, mawAscension(caster, MawAscensionUse::CrowdControlCastTime).skill, cast.skillLevel);
@@ -720,6 +909,13 @@ int MawSpellRules::baseRecoveryTicks(const CharacterSpellCast &cast, int tableTi
     inputs.speed = sheetOf(cast).speed.actual;
     inputs.ascensionSkill =
         category == MawSpellCategory::Other ? 0 : mawAscension(caster, MawAscensionUse::CastTime).skill;
+
+    // Austerity slows Mass Distortion by the character's level instead, about an average character's Ascension at
+    // that level (ST:188-192).
+    if (spellId == MassDistortion && m_rules.options().challengeMode == RulesetChallengeMode::Austerity)
+    {
+        inputs.ascensionSkill = caster.level / 7.0 + 4;
+    }
     inputs.armorImpairmentPercent =
         cast.pItemTable != nullptr ? mawCharacterArmorImpairment(caster, *cast.pItemTable) : 0;
     inputs.hasteSkill = m_rules.auraSkill(5, &caster);
@@ -769,17 +965,18 @@ int MawSpellRules::castRecoveryTicks(
 std::optional<int> MawSpellRules::healAmount(const CharacterSpellCast &cast) const
 {
     const uint32_t spellId = uint32_t(cast.pSpell->id);
-    const std::optional<MawHealSpell> heal = mawHealSpell(spellId, cast.mastery, insanityHeals(m_rules));
+    const std::optional<MawHealSpell> heal = rulesetHealSpell(m_rules, spellId, cast.mastery);
 
     if (!heal)
     {
         return std::nullopt;
     }
 
-    // Shared Life counts half of its school skill.
-    const double points = spellId == 54 ? cast.skillLevel / 2.0 : double(cast.skillLevel);
-    // Shared Life gives back 3 per skill point at Master, 4 at Grandmaster (SP:850-855).
-    const double sharedLifeCut = spellId == 54 && cast.mastery >= SkillMastery::Master
+    // Shared Life counts half of its school skill, and gives back 3 per skill point at Master, 4 at Grandmaster
+    // (SP:850-855); Austerity counts all of it with no cut (rulesetHealSpell).
+    const bool halfSharedLife = spellId == SharedLife && !austerity(m_rules);
+    const double points = halfSharedLife ? cast.skillLevel / 2.0 : double(cast.skillLevel);
+    const double sharedLifeCut = halfSharedLife && cast.mastery >= SkillMastery::Master
         ? (cast.mastery >= SkillMastery::Grandmaster ? 4.0 : 3.0) * cast.skillLevel
         : 0.0;
 
@@ -793,19 +990,10 @@ std::optional<int> MawSpellRules::healAmount(const CharacterSpellCast &cast) con
     }
 
     const Character &caster = *cast.pCaster;
-    MawHealSpell scaled = *heal;
-
-    // A Shaman's every school strengthens the heals but Power Cure (SP:2370-2384).
-    if (spellId != 77)
-    {
-        const double shaman = 1 + mawShamanSchoolSum(caster) / 400;
-        scaled.base *= shaman;
-        scaled.perPoint *= shaman;
-    }
-
+    const auto [scaled, ascension] = casterHeal(m_rules, caster, spellId, *heal);
     const double healing = 1 - m_rules.mapAffix(MawMapAffix::Healing).value_or(0) / 100;
-    const double amount = mawHealAmount(scaled, points, mawAscension(caster, MawAscensionUse::Heal).skill,
-        sheetOf(cast).personality.actual, caster.level) * healing;
+    const double amount =
+        mawHealAmount(scaled, points, ascension, sheetOf(cast).personality.actual, caster.level) * healing;
 
     return int(mawRound(std::max(amount - sharedLifeCut, 0.0)));
 }
@@ -1168,6 +1356,15 @@ std::optional<int> MawSpellRules::auraDamage(const Party &party, uint32_t spellI
     cast.mastery = SkillMastery(std::clamp(source->mastery, 1, 4));
     cast.skillLevel = uint32_t(std::max(1.0, source->skill));
     cast.partyCount = int(std::max<size_t>(1, party.members().size()));
+
+    // A focused holder's burn is MAW's: its tick passes the buff's unset power as the skill, so it rolls no dice and
+    // deals only the focused flat part (SP:2163-2173 with ascendSpellDamage's focused branch). Everyone else's keeps
+    // the dice per point of skill (DEVIATIONS 143).
+    if (mawFocusedCast(m_rules, *pHolder, spellId))
+    {
+        cast.skillLevel = 0;
+    }
+
     return m_rules.gameRules().combat.rollSpellDamage(cast);
 }
 
@@ -1785,6 +1982,36 @@ std::optional<float> MawSpellRules::crowdControlSeconds(const CrowdControlCast &
         return 0.0f;
     }
 
+    // Austerity: MAW's chance-based crowd control from before the February 2026 rework (da0d7bc0; applyCCDebuff and
+    // oldCCChance, SP:1464-1473, 1515-1535; stage_stunSpellPrime, DM:358-387). A cast lands on the old roll and holds
+    // its flat time, with no mastery, Ascension, resistance, solo or diminishing-returns part; a Stun keeps its
+    // paralysis length. The control-resistance affix still fails any control (DEVIATIONS 59).
+    if (austerity(m_rules))
+    {
+        const MawCrowdControlSpell *pOld = mawOldCrowdControlSpell(cast.spellId);
+
+        if (pOld == nullptr)
+        {
+            return std::nullopt;
+        }
+
+        if (resisted())
+        {
+            return 0.0f;
+        }
+
+        const double chance = mawOldCrowdControlChance(
+            *pOld, cast.targetLevel, cast.tableLevel, cast.resistance, cast.skillLevel, cast.boss);
+
+        if (std::uniform_real_distribution<double>(0.0, 1.0)(rng) >= chance)
+        {
+            return 0.0f;
+        }
+
+        return cast.spellId == Stun ? float(2.0 + double(cast.skillLevel) * std::max(1, int(cast.mastery)) / 128.0)
+                                    : float(2 * pOld->oldMinutes);
+    }
+
     // Stun keeps a success roll; it paralyses one game minute plus skill x mastery ticks (TW:50-58), through
     // Paralyze's diminishing returns as the CC rework changelog lists it (MAW's code exempts it; DEVIATIONS.md).
     if (cast.spellId == Stun)
@@ -1851,6 +2078,11 @@ const SpellbookSkin *MawSpellRules::spellbookSkin(const Character &member) const
 bool MawSpellRules::protectionFromMagicRaisesResistances() const
 {
     return false;
+}
+
+bool MawSpellRules::fireSpikeReplacesOldest() const
+{
+    return true;
 }
 
 size_t MawSpellRules::extraPermanentWisps(SkillMastery mastery) const

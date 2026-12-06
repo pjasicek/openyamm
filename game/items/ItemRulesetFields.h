@@ -36,6 +36,11 @@ struct ItemRulesetFields
     // The loot filter left the drop where it fell instead of turning it into gold (RulesetLootFilter::leaveOnGround): it
     // shows a grey outline there in place of its rarity's.
     uint8_t lootFiltered = 0;
+    // MAW's Austerity repair and identify by skill rolls (zzzzzzMaw_RepairIdentify.lua:21-24): the failed repairs since
+    // the item was last mended (0-7) and its failed identifies (0-3). At the limit only a shop can do it. Kept only on
+    // items with MAW's rarity data (MawItemRules::countsRepairIdentifyFailures).
+    uint8_t failedRepairs = 0;
+    uint8_t failedIdentifies = 0;
 
     bool empty() const
     {

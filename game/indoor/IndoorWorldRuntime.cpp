@@ -775,6 +775,12 @@ int partyMissileResistance(
         : monsterResistanceForDamageType(stats, damageType);
 }
 
+// The party's distance to an actor's edge on the ground, its radius off (MAW's Spellstrike picks bow or melee by it).
+float partyEdgeDistance(float partyX, float partyY, const MapDeltaActor &actor)
+{
+    return std::hypot(partyX - float(actor.x), partyY - float(actor.y)) - float(actor.radius);
+}
+
 int monsterHourOfPowerResistanceBonus(
     const std::vector<IndoorWorldRuntime::MapActorAiState> &actorStates,
     size_t actorIndex)
@@ -9305,6 +9311,7 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
         if (impact.applyPartyProjectileDamage)
         {
             int appliedDamage = impact.damage;
+            double weaponShare = 0.0;
             const MonsterTable::MonsterStatsEntry *pStats = nullptr;
             if (impact.actorIndex < pMapDeltaData->actors.size() && m_pMonsterTable != nullptr)
             {
@@ -9324,6 +9331,9 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
                     m_pItemTable,
                     *pStats,
                     impact.actorIndex < pMapDeltaData->actors.size() ? pMapDeltaData->actors[impact.actorIndex].hp : 0);
+                missileSource.carnageTargets = GameplayProjectileService::impactMonsterCount(frameResult);
+                missileSource.targetEdgeDistance =
+                    partyEdgeDistance(partyX(), partyY(), pMapDeltaData->actors[impact.actorIndex]);
                 GameplayProjectileService::addPartyArrowElements(
                     missileSource, projectile, m_pParty, m_pItemTable, rng);
                 appliedDamage = resolveDamageToMonster(
@@ -9335,7 +9345,8 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
                     rng,
                     actorRulesetFacts(impact.actorIndex),
                     {},
-                    missileSource);
+                    missileSource,
+                    &weaponShare);
             }
 
             const int beforeHp =
@@ -9378,7 +9389,8 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
                     impact.hit,
                     beforeHp > 0 && afterHp <= 0,
                     projectile.critical,
-                    projectile.hitCredit);
+                    projectile.hitCredit,
+                    appliedDamage * weaponShare);
                 m_pGameplayCombatController->setRecordingPlayer(LocalPlayer);
             }
         }
@@ -9635,6 +9647,7 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
                                 buildProjectileDirectActorImpactInput(projectile, actorHit.actorIndex))
                             : actorHit.damage;
                         int appliedDamage = blastDamage;
+                        double weaponShare = 0.0;
                         const MonsterTable::MonsterStatsEntry *pStats =
                             m_pMonsterTable != nullptr
                                 ? m_pMonsterTable->findStatsById(resolveIndoorActorStatsId(targetActor))
@@ -9650,6 +9663,8 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
                             PartyMissileSource blastSource = GameplayProjectileService::partyMissileSource(
                                 projectile, m_pParty, m_pItemTable, *pStats, targetActor.hp);
                             blastSource.blastMonsters = int(areaImpact.impact.actorHits.size());
+                            blastSource.carnageTargets = GameplayProjectileService::impactMonsterCount(frameResult);
+                            blastSource.targetEdgeDistance = partyEdgeDistance(partyX(), partyY(), targetActor);
                             appliedDamage = resolveDamageToMonster(
                                 gameRulesFor(m_pParty).combat,
                                 blastDamage,
@@ -9660,7 +9675,8 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
                                 rng,
                                 actorRulesetFacts(actorHit.actorIndex),
                                 {},
-                                blastSource);
+                                blastSource,
+                                &weaponShare);
                         }
 
                         const int previousHp = targetActor.hp;
@@ -9700,7 +9716,9 @@ void IndoorWorldRuntime::applyIndoorProjectileFrameResult(
                                 projectile.spellId,
                                 true,
                                 previousHp > 0 && targetActor.hp <= 0,
-                                projectile.critical);
+                                projectile.critical,
+                                nullptr,
+                                appliedDamage * weaponShare);
                             m_pGameplayCombatController->setRecordingPlayer(LocalPlayer);
                         }
                     }
@@ -18081,6 +18099,7 @@ bool IndoorWorldRuntime::applyPartySpellToActor(
         if (directImpact.disposition == GameplayActorService::DirectSpellImpactDisposition::ApplyDamage)
         {
             int appliedDamage = directImpact.damage;
+            double weaponShare = 0.0;
             const CombatDamageType damageType = GameMechanics::spellCombatDamageType(spellId, m_pSpellTable);
 
             if (pStats != nullptr)
@@ -18089,6 +18108,15 @@ bool IndoorWorldRuntime::applyPartySpellToActor(
                     aiState.actorId
                     ^ spellId * 3266489917u
                     ^ static_cast<uint32_t>(std::max(0, directImpact.damage)));
+                PartyMissileSource spellSource{
+                    m_pParty != nullptr ? m_pParty->member(sourcePartyMemberIndex) : nullptr,
+                    m_pItemTable,
+                    spellId,
+                    actor.hp,
+                    GameplayProjectileService::monsterDamageResistances(*pStats)};
+                spellSource.pParty = m_pParty;
+                spellSource.attackerMemberIndex = sourcePartyMemberIndex;
+                spellSource.targetEdgeDistance = partyEdgeDistance(partyX, partyY, actor);
                 appliedDamage = resolveDamageToMonster(
                     gameRulesFor(m_pParty).combat,
                     directImpact.damage,
@@ -18098,12 +18126,8 @@ bool IndoorWorldRuntime::applyPartySpellToActor(
                     rng,
                     actorRulesetFacts(actorIndex),
                     {},
-                    PartyMissileSource{
-                        m_pParty != nullptr ? m_pParty->member(sourcePartyMemberIndex) : nullptr,
-                        m_pItemTable,
-                        spellId,
-                        actor.hp,
-                        GameplayProjectileService::monsterDamageResistances(*pStats)});
+                    spellSource,
+                    &weaponShare);
             }
 
             if (directImpact.visualKind == GameplayActorService::DirectSpellImpactVisualKind::ActorCenter)
@@ -18150,7 +18174,9 @@ bool IndoorWorldRuntime::applyPartySpellToActor(
                     static_cast<int>(spellId),
                     true,
                     beforeHp > 0 && afterHp <= 0,
-                    critical);
+                    critical,
+                    nullptr,
+                    appliedDamage * weaponShare);
             }
 
             return applied;
@@ -18643,6 +18669,7 @@ bool IndoorWorldRuntime::spawnPartyFireSpikeTrap(
     spawnLimitInput.sourceKind = GameplayProjectileService::ProjectileState::SourceKind::Party;
     spawnLimitInput.sourcePartyMemberIndex = casterMemberIndex;
     spawnLimitInput.skillMastery = skillMastery;
+    spawnLimitInput.replaceOldest = m_pParty->rules().spells.fireSpikeReplacesOldest();
     spawnLimitInput.traps.reserve(m_fireSpikeTraps.size());
 
     for (const FireSpikeTrapState &trap : m_fireSpikeTraps)
@@ -18650,6 +18677,7 @@ bool IndoorWorldRuntime::spawnPartyFireSpikeTrap(
         GameplayProjectileService::FireSpikeActiveTrapFacts trapFacts = {};
         trapFacts.sourceKind = trap.sourceKind;
         trapFacts.sourcePartyMemberIndex = trap.sourcePartyMemberIndex;
+        trapFacts.trapId = trap.trapId;
         trapFacts.expired = trap.isExpired;
         spawnLimitInput.traps.push_back(trapFacts);
     }
@@ -18660,6 +18688,16 @@ bool IndoorWorldRuntime::spawnPartyFireSpikeTrap(
     if (!spawnResult.accepted)
     {
         return false;
+    }
+
+    // Spikes the rules take away to make room for this one (MAW): gone without a blast.
+    for (FireSpikeTrapState &oldTrap : m_fireSpikeTraps)
+    {
+        if (std::find(spawnResult.removedTrapIds.begin(), spawnResult.removedTrapIds.end(), oldTrap.trapId)
+            != spawnResult.removedTrapIds.end())
+        {
+            oldTrap.isExpired = true;
+        }
     }
 
     int16_t sectorId = -1;
@@ -21679,6 +21717,7 @@ MonsterKillReward IndoorWorldRuntime::killReward(
     MonsterKillReward reward;
     reward.baseExperience = stats.experience;
     reward.baseHitPoints = stats.hitPoints;
+    reward.monsterId = int16_t(stats.id);
     reward.bolsterRewardMultiplier = aiState.bolsterRewardMultiplier;
     // The rules that weigh a kill read the monster's health without the players' share.
     const size_t healthPlayerCount = healthPlayerCountFor(actor);

@@ -2400,6 +2400,15 @@ bool GameplayPartyOverlayInputController::toggleSkillRotation(GameplayScreenRunt
     return true;
 }
 
+bool GameplayPartyOverlayInputController::masteryHoldBackActive(GameplayScreenRuntime &context)
+{
+    const GameplayUiController::CharacterPage page = context.characterScreenReadOnly().page;
+    return context.characterScreenReadOnly().open
+        && (page == GameplayUiController::CharacterPage::Stats || page == GameplayUiController::CharacterPage::Skills)
+        && !context.isAdventurersInnCharacterSourceActive() && context.selectedCharacterScreenCharacter() != nullptr
+        && gameRulesFor(context.partyReadOnly()).skills.hasMasteryHoldBack();
+}
+
 void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
     GameplayScreenRuntime &context,
     const GameplayInputFrame &input)
@@ -2504,6 +2513,19 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
     {
         toggleSkillRotation(context);
     }
+
+    // H on the stats or skills page: Austerity's auto-mastery holds back the Spellstrike divisor masteries, or stops
+    // (MAW fc6125c9).
+    if (!isReadOnlyAdventurersInnView && !searchTyping && input.action(KeyboardAction::HoldBackMasteries).pressed
+        && masteryHoldBackActive(context) && pActiveCharacter != nullptr)
+    {
+        if (const std::optional<std::string> text =
+                gameRulesFor(context.partyReadOnly()).skills.toggleMasteryHoldBack(*pActiveCharacter))
+        {
+            context.setStatusBarEvent(*text);
+        }
+    }
+
     if (!input.leftMouseButton.held)
     {
         screen.scrollDragOffset.reset();

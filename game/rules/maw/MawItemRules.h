@@ -8,6 +8,7 @@
 
 #include <cstdint>
 #include <initializer_list>
+#include <set>
 #include <string>
 #include <utility>
 #include <vector>
@@ -229,6 +230,27 @@ public:
     std::optional<std::string> chestOpenRefusal(const Party &party, int mapLock) const override;
     std::optional<std::string> wearRefusal(const InventoryItem &item) const override;
     float shopServiceMultiplier(const ItemDefinition &itemDefinition, bool identify, float houseMultiplier) const override;
+    // Austerity's shops (zzzzzzMaw_ShopPrices.lua:56-80): identifying or repairing any item costs
+    // max(1, floor(total level^1.75 x the party's best service factor + 0.5)); a shop pays an item's value / (house
+    // multiplier + 2) x the party's best sale factor, at most the value (mawAusterityMerchantFactors). Other modes:
+    // PriceCalculator's prices.
+    std::optional<int> shopServicePrice(const Party &party, const HouseEntry &house, bool identify) const override;
+    std::optional<int> shopSellPrice(const Party &party, const HouseEntry &house, int itemValue) const override;
+    // Austerity: clicking an item no longer repairs or identifies it with the party's skill (events.CanRepairItem,
+    // CanIdentifyItem, zzzzzzMaw_RepairIdentify.lua:215-220, 270-287); hirelings still do.
+    bool skillClicksRepairAndIdentify() const override;
+    // Austerity: one identify try at the party's chance on an item outside the bags (tryOutsideBags, :236-268); an
+    // identify hireling always succeeds. A fail counts a failed identify on an item with MAW's rarity data, which then
+    // gets no more tries there, and marks any other (an artifact) for the session. Nobody with the skill: no try used.
+    std::optional<bool> identifyOutsideBags(
+        const Party &party,
+        InventoryItem &item,
+        const ItemDefinition &definition,
+        std::string &statusText) const override;
+    // Austerity's repair and identify rolls (events.Regeneration, :140-213) for `ticks` regeneration ticks from
+    // `firstTick`, over the bags and worn items of the members still alive and the party's pouches; each tick draws
+    // from its own stream. The status texts in order (MAW shows the last); nothing outside Austerity.
+    std::vector<std::string> rollRepairIdentify(Party &party, uint64_t firstTick, uint64_t ticks) const;
     // "Power: +x %" and "Vitality: -y %" when the member wears the item in place of what they wear in its slot; nothing
     // for an empty slot or no change (Tooltip.lua:589-665). Power is the best of melee, ranged and spell power.
     std::vector<ItemInspectLine> comparisonLines(
@@ -322,6 +344,9 @@ private:
     mutable std::optional<Comparison> m_lastComparison;
     // This session's drops the loot filter saw (not saved).
     mutable RecentLootDrops m_recentLootDrops;
+    // The items without a failure count (artifacts) that had their one identify try outside the bags this session
+    // (triedThisSession, zzzzzzMaw_RepairIdentify.lua:236), by mawRepairIdentifyItemKey.
+    mutable std::set<uint64_t> m_identifyTriedOutsideBags;
 };
 
 // slotMult (zzMaw-Items.lua:1405): what both base enchantments of this kind of item are multiplied by when rolled
@@ -337,4 +362,38 @@ std::string mawArtifactDescription(const std::string &notes, const std::string &
 // The read-time strength of a base enchantment (Formulas.vitalityEnchantPower, the resistance +10 and ring halving):
 // `type` is the standard enchant id 1-24, `first` whether it sits in the first slot.
 int mawEnchantReadPower(int type, int power, bool first, double slotMultiplier, bool ring);
+
+// Austerity's Merchant factors, each from the party member best at it (merchantFactors,
+// zzzzzzMaw_ShopPrices.lua:53-65): identifying and repairing cost (1 - 0.2/0.3/0.4/0.5 by mastery) x 0.99^skill of
+// their price, a sale pays 1.15/1.5/2/2.5 x 1.01^skill of the price without Merchant. The skill counts its item
+// bonuses and the mastery at most Grandmaster; Glamour does not count. 1 and 1 without Merchant.
+struct MawAusterityMerchant
+{
+    double service = 1;
+    double sale = 1;
+};
+
+MawAusterityMerchant mawAusterityMerchantFactors(const Party &party);
+
+// Austerity's repair and identify by skill rolls (zzzzzzMaw_RepairIdentify.lua:42-95). After this many failures only
+// a shop repairs or identifies the item; each failure multiplies the item level in the chance by the growth.
+inline constexpr int MawMaxFailedRepairs = 7;
+inline constexpr int MawMaxFailedIdentifies = 3;
+inline constexpr double MawRepairLevelGrowth = 1.25;
+inline constexpr double MawIdentifyLevelGrowth = 2;
+inline constexpr double MawArtifactIdentifyLevelMultiplier = 100;
+// One member's chance: 2 x expertise / (2 x expertise + item level), expertise = skill x mastery, items included.
+double mawRepairIdentifyChance(int expertise, double itemLevel);
+// Whether the item keeps failure counts: MAW keeps them in its rarity field (drop tier, legendary affix, Celestial
+// status, drop level or quality), which artifacts never have (R.counters, :55-61; zMaw_ItemBits.lua:162-176). Other
+// items roll on at their plain level.
+bool mawCountsRepairIdentifyFailures(const InventoryItem &item, const ItemDefinition &definition);
+// The item level of the chance (R.itemLevel, :69-82): an artifact's is the party's total level; others take their
+// drop level, else their power x 5, else the total level; at least 1.
+double mawRepairIdentifyItemLevel(const InventoryItem &item, const ItemDefinition &definition, double totalLevel);
+// The level of an identify roll after `failures` (R.identifyLevel, :85-91): x2 per failure, artifacts x100.
+double mawIdentifyRollLevel(
+    const InventoryItem &item, const ItemDefinition &definition, double totalLevel, int failures);
+// A stable key for an item, for its one identify try outside the bags (its stream and the session's tried artifacts).
+uint64_t mawRepairIdentifyItemKey(const InventoryItem &item);
 }

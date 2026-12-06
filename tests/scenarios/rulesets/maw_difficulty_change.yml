@@ -10,15 +10,17 @@ steps:
         id: maw
         difficulty: hell
         progression: horizontal
+  # MAW 37601b87: Hell's monster hits to kill went from 3 to 2.7 (aecde600) and the model's party damage fell with
+  # its statistic (499a0c56), so Hell's 68 became 61 and Easy's 22 became 21.
   - assert:
-      actor_visible: {actor_index: 0, max_hp: 68}
+      actor_visible: {actor_index: 0, max_hp: 61}
   - set_ruleset: {options: easy}
   - assert:
-      actor_visible: {actor_index: 0, max_hp: 22}
+      actor_visible: {actor_index: 0, max_hp: 21}
   - save_game: maw_easy
   - load_game: maw_easy
   - assert:
-      actor_visible: {actor_index: 0, max_hp: 22}
+      actor_visible: {actor_index: 0, max_hp: 21}
       ruleset:
         id: maw
         difficulty: easy

@@ -116,6 +116,11 @@ public:
     virtual std::optional<bool> skillSwitch(const Character &character, const std::string &canonicalSkill) const;
     // Flips the skill's switch and says whether it is on now; nothing for a skill without one.
     virtual std::optional<bool> toggleSkillSwitch(Character &character, const std::string &canonicalSkill) const;
+    // Whether the stats and skills pages have the rules' mastery hold-back key (MAW's Austerity: H holds back the
+    // masteries that would raise a character's Spellstrike divisor). Standard: no.
+    virtual bool hasMasteryHoldBack() const;
+    // Flips the character's hold-back and returns the status line to show; nothing without the key.
+    virtual std::optional<std::string> toggleMasteryHoldBack(Character &character) const;
     // Skills a house teaches besides its own list (MAW: Cover at training halls, Mana Shield and Enlightenment at
     // magic shops). Standard: none.
     virtual std::vector<std::string> extraHouseSkills(const std::string &houseType) const;

@@ -22,6 +22,8 @@ struct MonsterKillReward
     float bolsterRewardMultiplier = 1.0f;
     int maxHp = 0;
     ActorRulesetFacts facts;
+    // The slain monster's table row (0: unknown).
+    int16_t monsterId = 0;
     // The continent of the map the kill happened on (map table id).
     uint32_t continentId = 0;
     // The slain monster fought for the party (ally 999), and the killer was a monster fighting for the party. Standard

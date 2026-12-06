@@ -218,6 +218,16 @@ void MawRules::setItemTable(const ItemTable *pItemTable)
     m_pItemTable = pItemTable;
 }
 
+const MonsterTable *MawRules::monsterTable() const
+{
+    return m_pMonsterTable;
+}
+
+void MawRules::setMonsterTable(const MonsterTable *pMonsterTable)
+{
+    m_pMonsterTable = pMonsterTable;
+}
+
 const ClassMultiplierTable *MawRules::classMultiplierTable() const
 {
     return m_pClassMultiplierTable;

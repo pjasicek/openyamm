@@ -64,6 +64,13 @@ add_executable(openyamm_unit_tests
     MawDimensionMapTests.cpp
     MawGapTests.cpp
     MawUpstreamSyncTests.cpp
+    MawSync37601b87EconomyTests.cpp
+    MawSync37601b87SpellTests.cpp
+    MawSync37601b87CombatTests.cpp
+    MawSync37601b87AscensionTests.cpp
+    MawSync37601b87CrowdControlTests.cpp
+    MawSync37601b87RepairIdentifyTests.cpp
+    MawSync37601b87SpellstrikeTests.cpp
     MawBossAffixTests.cpp
     MawSpellClassTests.cpp
     MawAuraReportTests.cpp
@@ -586,6 +593,9 @@ add_executable(openyamm_runtime_tests
     OutdoorLightingProbeRuntimeTests.cpp
     OutdoorEventSpellProjectileTests.cpp
     OutdoorClassicMechanismTests.cpp
+    MawSync37601b87SpellRuntimeTests.cpp
+    MawSync37601b87RepairIdentifyRuntimeTests.cpp
+    MawSync37601b87SpellstrikeRuntimeTests.cpp
     MonsterModifierWorldTests.cpp
     StealingInputRuntimeTests.cpp
     HoverReachTests.cpp

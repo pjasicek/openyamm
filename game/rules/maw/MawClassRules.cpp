@@ -189,7 +189,11 @@ double MawClassRules::promotionFactor(const ClassMultiplierEntry &entry) const
 // CLS-5).
 double MawClassRules::healthPerLevel(const ClassMultiplierEntry &entry) const
 {
-    return std::floor(double(entry.healthPerLevel) * promotionFactor(entry));
+    // Austerity: the Shaman line's factor is one lower before the promotions multiply it (shamanAusterityClasses sets
+    // oldHP, zzClasses.lua:84-96; MAW ade59c61).
+    const bool shamanAusterity = m_rules.options().challengeMode == RulesetChallengeMode::Austerity
+        && mawClassLine(entry.className) == "shaman";
+    return std::floor(double(entry.healthPerLevel - (shamanAusterity ? 1 : 0)) * promotionFactor(entry));
 }
 
 double MawClassRules::manaPerLevel(const ClassMultiplierEntry &entry) const
@@ -567,8 +571,10 @@ void MawClassRules::update(Party &party, const IGameplayWorldRuntime &world, flo
         {
             runtime.dragonSecondsSinceLoss =
                 runtime.dragonLastSpellPoints > member.spellPoints ? 0 : runtime.dragonSecondsSinceLoss + deltaSeconds;
+            // Austerity: no boosts for the dragons' refill either (zzMAW-Skills.lua:1516-1520).
+            const bool austerity = m_rules.options().challengeMode == RulesetChallengeMode::Austerity;
             const double multiplier = mawRegenerationMultiplier(runtime.dragonSecondsSinceLoss < 20,
-                partyHasYellowAlert(world)) * mapRegeneration;
+                partyHasYellowAlert(world), austerity) * mapRegeneration;
             const int maximum = refillCap;
             runtime.energyCarry +=
                 (canonicalClassName(member.className) == "GreatWyrm" ? 5 : 2) * multiplier * deltaSeconds;
@@ -759,6 +765,86 @@ std::pair<double, int> schoolSkill(const Character &character, const char *pSkil
 }
 }
 
+bool mawShamanAusterity(const MawRules &rules, const Character &character)
+{
+    return rules.options().challengeMode == RulesetChallengeMode::Austerity
+        && mawClassLine(character.className) == "shaman";
+}
+
+bool mawHasSpellstrike(const MawRules &rules, const Character &character)
+{
+    // SPELLSTRIKE_KINDS: the Kind column of class_extra.txt (Spellstrike.lua:58-62).
+    static constexpr std::array<uint32_t, 11> Kinds = {1, 2, 3, 5, 7, 8, 9, 10, 14, 15, 17};
+
+    if (rules.options().challengeMode != RulesetChallengeMode::Austerity || rules.classMultiplierTable() == nullptr)
+    {
+        return false;
+    }
+
+    const ClassMultiplierEntry *pEntry = rules.classMultiplierTable()->get(character.className);
+    return pEntry != nullptr && std::find(Kinds.begin(), Kinds.end(), pEntry->classKind) != Kinds.end();
+}
+
+MawSpellstrikeDivisor mawSpellstrikeDivisor(
+    const Character &character, const ClassSkillTable *pClassSkillTable, const std::string &skill, SkillMastery mastery)
+{
+    static constexpr std::array<const char *, 9> WeaponSkills = {
+        "Staff", "Sword", "Dagger", "Axe", "Spear", "Bow", "Mace", "Blaster", "Unarmed"};
+    static constexpr std::array<const char *, 9> MagicSchools = {"FireMagic", "AirMagic", "WaterMagic", "EarthMagic",
+        "SpiritMagic", "MindMagic", "BodyMagic", "LightMagic", "DarkMagic"};
+    // masteryOf: the trained mastery, or the asked one for the asked skill.
+    const auto masteryOf = [&](const char *pSkill)
+    {
+        if (!skill.empty() && skill == pSkill)
+        {
+            return mastery;
+        }
+
+        const CharacterSkill *pSkillState = character.findSkill(pSkill);
+        return pSkillState != nullptr ? pSkillState->mastery : SkillMastery::None;
+    };
+    // atClassMax: the class's own cap (Game.Classes.Skills), Expert at least.
+    const auto atClassMax = [&](const char *pSkill)
+    {
+        const SkillMastery cap = pClassSkillTable != nullptr
+            ? pClassSkillTable->getClassCap(character.className, pSkill)
+            : SkillMastery::None;
+        return cap >= SkillMastery::Expert && masteryOf(pSkill) >= cap;
+    };
+    const auto anyAtClassMax = [&](const auto &skills)
+    {
+        return std::any_of(skills.begin(), skills.end(), atClassMax);
+    };
+
+    // The melee school's host (MeleeSchool.hostOf) is left out of the schools; we have no melee school.
+    MawSpellstrikeDivisor result;
+    result.counted = (anyAtClassMax(WeaponSkills) ? 1 : 0) + (anyAtClassMax(MagicSchools) ? 1 : 0)
+        + (masteryOf("Meditation") >= SkillMastery::Master ? 1 : 0)
+        + (masteryOf("Meditation") >= SkillMastery::Grandmaster ? 1 : 0)
+        + (masteryOf("Armsmaster") >= SkillMastery::Grandmaster ? 1 : 0)
+        + (masteryOf("Learning") >= SkillMastery::Master ? 1 : 0);
+    result.divisor = 1.0 + 0.5 * result.counted;
+    return result;
+}
+
+bool mawHoldsBackDivisorMasteries(const MawRules &rules, const Character &character)
+{
+    return character.rulesetState.holdDivisorMasteries && mawHasSpellstrike(rules, character);
+}
+
+double mawShamanSchoolReference(const MawRules &rules, const Character &shaman)
+{
+    // estimateSkill of the character's own level (pl.LevelBase), at least 1 (Formulas.shamanSchoolReference).
+    const double level = std::max(double(shaman.level), 1.0);
+    return MawShamanAusterity.reference * std::max(rules.model(1).skill(level), 1.0);
+}
+
+double mawShamanSchoolFactor(const MawRules &rules, const Character &shaman, const char *pSchool)
+{
+    const double ratio = schoolSkill(shaman, pSchool).first / mawShamanSchoolReference(rules, shaman);
+    return ratio * ratio;
+}
+
 double mawClassMeleeFlatDamage(const MawRules &rules, const Character &character)
 {
     const std::string line = mawClassLine(character.className);
@@ -769,7 +855,7 @@ double mawClassMeleeFlatDamage(const MawRules &rules, const Character &character
         return mind * (mastery + 1) / 2;
     }
 
-    if (line == "shaman")
+    if (line == "shaman" && !mawShamanAusterity(rules, character))
     {
         const auto [earth, mastery] = schoolSkill(character, "EarthMagic");
         return earth * mastery / 2;
@@ -799,11 +885,16 @@ double mawClassMeleeFlatDamage(const MawRules &rules, const Character &character
     return 0;
 }
 
-double mawClassMeleeMultiplier(const Character &character)
+double mawClassMeleeMultiplier(const MawRules &rules, const Character &character)
 {
     if (mawClassLine(character.className) == "shaman")
     {
-        return 1 + schoolSkill(character, "SpiritMagic").first / 100;
+        // Spirit, then Austerity's Earth, each a further step over the damage before it (applyDamageMultipliers).
+        const double spirit = 1 + schoolSkill(character, "SpiritMagic").first / 100;
+        const double earth = mawShamanAusterity(rules, character)
+            ? 1 + MawShamanAusterity.earth * mawShamanSchoolFactor(rules, character, "EarthMagic")
+            : 1;
+        return spirit * earth;
     }
 
     return 1;
@@ -852,8 +943,13 @@ MawClassDefense mawClassDefense(const MawRules &rules, const Character &characte
         MawBalanceModel &model = rules.model(std::max(partyCount, 1));
         const double expectedSkill = std::max(model.skill(level), 1.0);
         const double averageTaken = (model.physicalDamageTaken(level + 1) + model.magicDamageTaken(level + 1)) / 2;
-        defense.flatReduction = mawRound(model.monsterDamage(level + 1) * flatSkill / expectedSkill * averageTaken
-            / 2 * std::pow(0.99, expectedSkill));
+        // An Austerity Shaman's Water: a quarter of an average hit at the party's level at R, growing with (s/R)^2
+        // (shamanWaterFlat, zzMaw-Stats.lua:746-764).
+        defense.flatReduction = line == "shaman" && mawShamanAusterity(rules, character)
+            ? mawRound(model.monsterDamage(level + 1) * averageTaken * MawShamanAusterity.water
+                  * mawShamanSchoolFactor(rules, character, "WaterMagic"))
+            : mawRound(model.monsterDamage(level + 1) * flatSkill / expectedSkill * averageTaken / 2
+                  * std::pow(0.99, expectedSkill));
     }
 
     return defense;
@@ -971,6 +1067,56 @@ MawAscension mawAscension(const Character &caster, MawAscensionUse use)
     const CharacterSkill *pLearning = caster.findSkill("Learning");
     return {(pLearning != nullptr ? double(pLearning->level) : 0.0) + caster.skillBonus("Learning"),
         pLearning != nullptr ? pLearning->mastery : SkillMastery::None};
+}
+
+MawAscension mawAscension(const MawRules &rules, const Character &caster, MawAscensionUse use)
+{
+    // Austerity: "Damage spells get no Ascension" for the Shaman; MAW's roll reads the Learning skill with its item
+    // bonuses, as for every class (zzMaw-Spells.lua:2136-2156, 2848-2852; MAW ade59c61).
+    if (use == MawAscensionUse::Damage && mawShamanAusterity(rules, caster))
+    {
+        const CharacterSkill *pLearning = caster.findSkill("Learning");
+        return {(pLearning != nullptr ? double(pLearning->level) : 0.0) + caster.skillBonus("Learning"),
+            pLearning != nullptr ? pLearning->mastery : SkillMastery::None};
+    }
+
+    return mawAscension(caster, use);
+}
+
+bool mawAscensionFocusAllowed(const MawRules &rules, const Character &caster)
+{
+    if (rules.options().challengeMode != RulesetChallengeMode::Austerity)
+    {
+        return false;
+    }
+
+    const std::string line = mawClassLine(caster.className);
+    return line != "dragon" && line != "shaman" && line != "death_knight" && line != "elementalist"
+        && line != "assassin";
+}
+
+bool mawAscensionFocused(const MawRules &rules, const Character &caster)
+{
+    if (!mawAscensionFocusAllowed(rules, caster))
+    {
+        return false;
+    }
+
+    const CharacterSkill *pLearning = caster.findSkill("Learning");
+    const CharacterSkill *pMeditation = caster.findSkill("Meditation");
+    return (pLearning != nullptr ? pLearning->level : 0) > (pMeditation != nullptr ? pMeditation->level : 0);
+}
+
+bool mawFocusSpell(uint32_t spellId)
+{
+    constexpr uint32_t MassDistortion = 44;
+    constexpr uint32_t Resurrection = 55;
+    return spellId >= 1 && spellId <= 99 && spellId != MassDistortion && spellId != Resurrection;
+}
+
+bool mawFocusedCast(const MawRules &rules, const Character &caster, uint32_t spellId)
+{
+    return mawFocusSpell(spellId) && mawAscensionFocused(rules, caster);
 }
 
 double mawShamanSchoolSum(const Character &caster)

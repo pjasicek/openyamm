@@ -52,10 +52,20 @@ struct MawCrowdControlSpell
     // without Ascension or resistance (applyCCDebuff, zzMaw-Spells.lua:1406-1414).
     bool flat = false;
     bool ignoresAscension = false;
+    // Austerity's old chance-based crowd control (MAW da0d7bc0: CCMAP and OLD_CC_MINUTES, zzMaw-Spells.lua:1405-1447):
+    // the chance each point of school skill adds, the flat game minutes a landed cast holds, and the mana's base and
+    // level divisor.
+    double chanceMult = 0;
+    double oldMinutes = 0;
+    double baseCost = 1;
+    double scalingCost = 1;
 };
 
 // Null for a spell that is not crowd control under MAW (Stun has its own roll, mawStunChance).
 const MawCrowdControlSpell *mawCrowdControlSpell(uint32_t spellId);
+// The same for Austerity's old crowd control, which also has a row for Stun (its chance and mana; its paralysis keeps
+// the engine's length).
+const MawCrowdControlSpell *mawOldCrowdControlSpell(uint32_t spellId);
 
 // A cast's duration in game minutes before diminishing returns: base x {0.5, 0.65, 0.8, 1}[mastery] x 1.015^Ascension
 // / (1 + resistance / 100), twice as long for a party of one (SP:1406-1427).
@@ -70,9 +80,39 @@ double mawCrowdControlMinutes(
 // the group's crowd control: 0 (immune) from 0.6, 0.25 from 0.45, 0.5 from 0.3, 0.75 from 0.15 (SP:1734-1852).
 double mawDiminishingReturnsMultiplier(double recentShare);
 
-// Stun's chance: 30 / (30 + L / 4), L = max(round(((level / 4 + resistance + 30) / (1 + 0.01 x skill) - 30) x 4), 0),
-// doubled on bosses (DM:334-357).
+// A control roll's chance (calcEffectChance, SP:2031-2041): 30 / (30 + L / 4), L = max(round(((level / 4 + resistance
+// + 30) / (1 + chanceMult x skill) - 30) x 4), 0), doubled on bosses.
+double mawCrowdControlChance(int monsterLevel, int resistance, double skill, double chanceMult, bool boss);
+// Stun's chance: the control roll at 0.01 a point (DM:334-357).
 double mawStunChance(int monsterLevel, int resistance, double skill, bool boss);
+
+// The resistance a monster carried under the old bolster (oldCCResistance, SP:1457-1462): its own plus
+// max(round((min(level, 255) - table level) / 2), 0), at most that part + 200. A table level of 0 (a caller that does
+// not know it) adds no part.
+int mawOldCrowdControlResistance(int monsterLevel, int tableLevel, int resistance);
+// Austerity's old chance (oldCCChance, SP:1464-1473): the control roll on min(level, 255) and the old resistance, at
+// least 15 % except for Stun.
+double mawOldCrowdControlChance(
+    const MawCrowdControlSpell &spell,
+    int monsterLevel,
+    int tableLevel,
+    int resistance,
+    double skill,
+    bool boss);
+// The old chance the spellbook shows (ascendCCTooltips, SP:2522-2541): against a monster of the caster's level with
+// resistance half its level, min(30 / (30 + 0.75 x min(level, 255)) x (1 + skill x chanceMult), 1), at least 15 %
+// except for Stun.
+double mawOldCrowdControlTooltipChance(const MawCrowdControlSpell &spell, int casterLevel, double skill);
+// The difficulty factor of crowd-control mana (getCCDiffMult, SP:1420-1432): max((bolster - 100) / 200 + 1, 1), 3 at
+// bolster 600, 5 in the madness modes, x2.5 in Austerity.
+double mawCrowdControlDifficulty(int bolsterAmount, bool insanity, bool austerity);
+// Austerity's old crowd-control mana at every mastery (ascendCCSpellCosts, SP:2481-2493): min(ceil(round((base +
+// level / scalingCost / 3) x (1 + 2 x difficulty)) x Personality), 65000).
+int mawOldCrowdControlManaCost(
+    const MawCrowdControlSpell &spell,
+    int casterLevel,
+    double difficulty,
+    double personalityFactor);
 
 // A healing spell's numbers at a mastery (§1.6), or nothing below its mastery.
 struct MawHealSpell
@@ -93,4 +133,19 @@ double mawHealAmount(
     double ascensionSkill,
     double personality,
     double casterLevel);
+
+// Mass Distortion's share of its target's current hit points before the difficulty scale (CalcSpellDamage,
+// zzMaw-Spells.lua:2120-2128): 0.15 + 0.005 per point of Earth Magic; Austerity 0.02 + 0.02 per point (MAW 22d14b9a).
+double mawMassDistortionShare(bool austerity, double earthSkill);
+
+// Focused Ascension's heal curves (Austerity; Formulas.focusHealBaseScale, focusHealDiceScale): (1 + a^2.5 / 100) x
+// 0.997^a for the base, (1 + a^2.5 / 1000) x 0.997^a per point.
+double mawFocusHealBaseScale(double ascensionSkill);
+double mawFocusHealDiceScale(double ascensionSkill);
+// A focused caster's heal (focusedHealValues, zzMaw-Spells.lua:2720-2730): base and per point grown by the focus
+// curves and rounded, for mawHealAmount with no further Ascension.
+MawHealSpell mawFocusedHealSpell(const MawHealSpell &spell, double ascensionSkill);
+// A focused caster's mana for a spell whose cost is `cost`, before Personality (Formulas.focusMana): (cost^(a/25 +
+// 1.2) + a^3.25 / 500 + max(cost - 2, 0) x a) x (1 - 0.125m), m the Ascension mastery; 0 for a free spell.
+double mawFocusMana(double cost, double ascensionSkill, SkillMastery ascensionMastery);
 }

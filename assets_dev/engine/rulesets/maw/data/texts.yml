@@ -10,6 +10,9 @@
 #   cost                      the spell points a cast costs at the line's mastery
 #   heal_base, heal_per       a heal's base and per-point healing after Ascension (Personality adds more)
 #   cc_seconds                a control spell's seconds on a monster without resistance, before diminishing returns
+#                             (Austerity: its flat time; a Stun's paralysis)
+#   cc_chance, cc_chance_step Austerity: a control spell's percent chance against a monster of the caster's level, and
+#                             the percent each point of skill adds to it
 #   aura_flat, aura_stat      a flat aura's strength and its stat percent at the caster's skill and level
 #   aura_percent              a percent aura's strength (Haste, Shield, Heroism, Fate, Hammerhands, Empower Magic)
 #   dop_flat, dog_stat        Day of Protection's resistances and Day of the Gods' stat percent
@@ -713,6 +716,8 @@ classes:
 #   ladder_expert, ladder_master, ladder_grandmaster   the levels a self-taught skill gains its masteries at
 #   school_cut                the share of hits a Death Knight's Blood or Unholy (or a Shaman's Air) takes off
 #   school_damage             a class's flat melee damage from the school
+#   shaman_fire_pct, shaman_earth_pct, shaman_reference   an Austerity Shaman's Fire and Earth percents and the
+#                             skill at which they are 15 %
 #   elemental_progress_line   an Elementalist's progress to the next spell of the school, naming it (a line)
 #   dragon_leech              a dragon's bite leech from Regeneration (its own paragraph; empty for other races)
 #   armor_items               the worn armour's Armor Class and the skill's bonuses (a paragraph; empty without it)
@@ -1054,6 +1059,68 @@ class_skills:
         Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
         healing, and every 7 points across the seven schools count as 1 point of Ascension for spell damage,
         healing and costs.
+  # The Shaman line in Austerity (MAW ade59c61), in place of `shaman`.
+  shaman_austerity:
+    FireMagic:
+      append: >-
+        Shaman: your melee blows also deal <good>{shaman_fire_pct:1}</> % of the weapon hit as fire damage (15 %
+        at skill {shaman_reference}, growing with the square of your skill).
+
+        Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
+        healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage
+        spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost
+        more the same way.
+    AirMagic:
+      append: >-
+        Shaman: all damage you take is reduced by <good>{school_cut:1}</> %.
+
+        Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
+        healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage
+        spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost
+        more the same way.
+    WaterMagic:
+      append: >-
+        Shaman: every hit you take is reduced by a further <good>{school_flat_cut}</> damage after resistances,
+        never below a quarter of the hit: 25 % of an average hit at your level at skill {shaman_reference},
+        growing with the square of your skill.
+
+        Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
+        healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage
+        spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost
+        more the same way.
+    EarthMagic:
+      append: >-
+        Shaman: your melee damage is raised by <good>{shaman_earth_pct:1}</> % (15 % at skill
+        {shaman_reference}, growing with the square of your skill).
+
+        Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
+        healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage
+        spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost
+        more the same way.
+    SpiritMagic:
+      append: >-
+        Shaman: your melee damage is raised by <good>{school_percent:1}</> % (1 % per point).
+
+        Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
+        healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage
+        spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost
+        more the same way.
+    MindMagic:
+      append: >-
+        Shaman: each of your melee blows restores <mana>{mind_sp}</> spell points.
+
+        Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
+        healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage
+        spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost
+        more the same way.
+    BodyMagic:
+      append: >-
+        Shaman: each of your melee blows restores <good>{body_hp}</> hit points.
+
+        Every point in any of the seven schools also adds 0.5 % to a Shaman's spell damage and 0.25 % to
+        healing, and every 7 points across the seven schools count as 1 point of Ascension for healing. Damage
+        spells get no Ascension; their mana cost grows with your total school levels instead, and heals cost
+        more the same way.
   seraphim:
     SpiritMagic:
       append: >-
@@ -1289,3 +1356,189 @@ items:
     strongest potion of this kind already drunk is added.\n\nAt this power: step {step}. Best step already drunk:
     {best_step}."
   263: "Increases every one of your Resistances by {protection} for 6 hours."
+
+# Variants: texts the rules choose for a character, each part over the ruleset's text and under a class line's own
+# (spells as under `spells:`, skills as under `skills:`, with their placeholders):
+#   austerity             the Austerity challenge mode
+#   ascension_focused     Ascension's popup and Immolation's text for a character who casts focused (Austerity:
+#                         trained Ascension above trained Meditation)
+#   ascension_unfocused   Ascension's popup for a character who could focus but does not
+# Ascension's focus placeholders: asc_trained and med_trained the trained levels compared, asc_skill the Ascension with
+# items, focus_damage_base, focus_damage_scaling, focus_heal_base and focus_heal_scaling the focus curves' percents,
+# focus_mana_2, focus_mana_10 and focus_mana_30 what spells of 2, 10 and 30 mana cost focused, before Personality.
+# Immolation's focus_cost: what its cast costs a focused caster, with Personality.
+variants:
+  austerity:
+    spells:
+      44:
+        description: >-
+          Increases the weight of a single target enormously for an instant, causing internal damage of
+          <good>{hp_share:1}</> % of the monster's current hit points: 2 % plus 2 % per point of skill in Earth Magic,
+          never more than 90 %. Harder difficulties and bosses lessen it. The bigger they are, the harder they fall.
+      54:
+        master: "Adds <good>{heal_base}</> + <good>{heal_per}</> hit points per point of skill to the pool"
+        grandmaster: "Adds <good>{heal_base}</> + <good>{heal_per}</> hit points per point of skill to the pool"
+      # Old chance-based crowd control (MAW da0d7bc0): a roll, then a fixed time.
+      34:
+        description: >-
+          Slaps a monster with magical force, forcing it to recover from the stun spell before it can do anything else.
+          Stun also knocks monsters back a little. It takes hold by chance: more often with more skill in Earth Magic,
+          less often against strong monsters, their Earth resistance and bosses.
+        normal: "Paralyses for <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your
+          level (+{cc_chance_step:1} % per skill point)"
+        expert: "Paralyses for <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your
+          level (+{cc_chance_step:1} % per skill point)"
+        master: "Paralyses for <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your
+          level (+{cc_chance_step:1} % per skill point)"
+        grandmaster: "Paralyses for <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of
+          your level (+{cc_chance_step:1} % per skill point)"
+      35:
+        description: >-
+          Halves the walking speed and doubles the recovery rate of a single monster. It takes hold by chance: more
+          often with more skill, less often against strong monsters, their Earth resistance and bosses. Once it takes,
+          it lasts a fixed time.
+        normal: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        expert: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        master: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point), monster slows to 1/4 speed"
+        grandmaster: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your
+          level (+{cc_chance_step:1} % per skill point), monster slows to 1/8 speed"
+      48:
+        description: >-
+          Forces all visible undead monsters to flee. It takes hold by chance on each: more often with more skill, less
+          often against strong monsters, their Spirit resistance and bosses. Once it takes, it lasts a fixed time.
+        normal: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        expert: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        master: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        grandmaster: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your
+          level (+{cc_chance_step:1} % per skill point)"
+      60:
+        description: >-
+          Calms a single targeted creature and removes any hostile feelings it has towards your characters. If it takes
+          damage, it becomes hostile again. It takes hold by chance: more often with more skill, less often against
+          strong monsters, their Mind resistance and bosses. Once it takes, it lasts a fixed time.
+        expert: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        master: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        grandmaster: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your
+          level (+{cc_chance_step:1} % per skill point)"
+      62:
+        description: >-
+          Causes a single monster to go mad with battle lust, attacking the nearest living creature until the spell
+          wears off. It takes hold by chance: more often with more skill, less often against strong monsters, their
+          Mind resistance and bosses. Once it takes, it lasts a fixed time.
+        expert: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        master: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        grandmaster: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your
+          level (+{cc_chance_step:1} % per skill point)"
+      63:
+        description: >-
+          All creatures in the caster's sight fear the caster and flee. It takes hold by chance on each: more often with
+          more skill, less often against strong monsters, their Mind resistance and bosses. Once it takes, it lasts a
+          fixed time.
+        master: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        grandmaster: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your
+          level (+{cc_chance_step:1} % per skill point)"
+      66:
+        description: >-
+          Takes control of a target's mind; enslaved creatures fight monsters that are hostile to the caster. It takes
+          hold by chance: more often with more skill, less often against strong monsters, their Mind resistance and
+          bosses. Once it takes, it lasts a fixed time.
+        grandmaster: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your
+          level (+{cc_chance_step:1} % per skill point)"
+      81:
+        description: >-
+          Paralyze prevents a monster from moving or attacking. It takes hold by chance: more often with more skill,
+          less often against strong monsters, their Light resistance and bosses. Once it takes, it lasts a fixed time.
+        normal: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        expert: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        master: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        grandmaster: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your
+          level (+{cc_chance_step:1} % per skill point)"
+      92:
+        description: >-
+          Shrinks even the grandest of monsters down to more manageable sizes. It takes hold by chance on each: more
+          often with more skill, less often against strong monsters, their Dark resistance and bosses. Once it takes,
+          it lasts a fixed time.
+        normal: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        expert: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point), also shrinks 1 more monster near the target"
+        master: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point), also shrinks 2 more monsters near the target"
+        grandmaster: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your
+          level (+{cc_chance_step:1} % per skill point), also shrinks 3 more monsters near the target"
+      94:
+        description: >-
+          Takes control of an undead target's mind; controlled undead fight monsters that are hostile to the caster. It
+          takes hold by chance: more often with more skill, less often against strong monsters, their Dark resistance
+          and bosses. Once it takes, it lasts a fixed time.
+        expert: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        master: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        grandmaster: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your
+          level (+{cc_chance_step:1} % per skill point)"
+      96:
+        description: >-
+          Surrounds its target with the power of raw darkness, rendering it unable to fire missile attacks or cast
+          spells, and slowing it. It takes hold by chance: more often with more skill, less often against strong
+          monsters, their Dark resistance and bosses. Once it takes, it lasts a fixed time.
+        master: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        grandmaster: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your
+          level (+{cc_chance_step:1} % per skill point)"
+      113:
+        description: >-
+          A vampire using this ability can charm a small group of targets in close proximity. It takes hold by chance on
+          each: more often with more skill, less often against strong monsters, their resistance and bosses. Once it
+          takes, it lasts a fixed time.
+        master: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        grandmaster: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your
+          level (+{cc_chance_step:1} % per skill point)"
+      122:
+        normal: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        expert: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point)"
+        master: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your level
+          (+{cc_chance_step:1} % per skill point), affects all creatures nearby"
+        grandmaster: "Lasts <good>{cc_seconds:1}</> seconds, <good>{cc_chance}</> % chance against a monster of your
+          level (+{cc_chance_step:1} % per skill point), affects all creatures within view"
+  ascension_focused:
+    spells:
+      8:
+        description: >-
+          An aura: surrounds your characters with a very hot fire that is only harmful to others. Cast focused, it
+          deals {add} points of damage to every nearby monster for as long as they remain in the area, with no dice
+          per point of skill. You can take it up only while its focused cost of <mana>{focus_cost}</> mana fits in
+          your maximum spell points; holding it reserves its usual share.
+    skills:
+      Learning:
+        append: "<value>Focused casting: ON</> (trained Ascension {asc_trained} is above Meditation
+          {med_trained})\nCurrent bonuses at skill <value>{asc_skill:1}</>:\nSpell damage:
+          +<good>{focus_damage_base}</> % base, +<good>{focus_damage_scaling}</> % per point of skill\nHealing:
+          +<good>{focus_heal_base}</> % base, +<good>{focus_heal_scaling}</> % per point of skill\nMana cost grows
+          with the spell's own cost: a 2 mana spell costs <bad>{focus_mana_2}</>, a 10 mana spell
+          <bad>{focus_mana_10}</>, a 30 mana spell <bad>{focus_mana_30}</>\nCast time: <bad>+{asc_cast} %</>"
+  ascension_unfocused:
+    skills:
+      Learning:
+        append: "Current bonuses:\nSpell damage: +<good>{asc_damage_base}</> % base, +<good>{asc_damage_scaling}</> %
+          per point of skill\nHealing: +<good>{asc_heal_base}</> % base, +<good>{asc_heal_scaling}</> % per point of
+          skill\nMana cost: {asc_mana_change}; control spells: {asc_cc_mana_change}\nCast time: <bad>+{asc_cast}
+          %</>\n\nFocused casting: OFF. Train Ascension above Meditation (now {asc_trained} vs {med_trained}) for much
+          stronger, much costlier spells."

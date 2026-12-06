@@ -2087,7 +2087,7 @@ TEST_CASE("MAW Legendary 17 on missiles and spells, 18 and 22 against hits (L4.1
     CHECK(taken(crowd) == doctest::Approx(base * std::pow(0.97, 5)).epsilon(0.03));
 }
 
-TEST_CASE("Carnage bows shoot exploding fire arrows; MAW's deal 40 % (D.5)")
+TEST_CASE("Carnage bows shoot exploding fire arrows; MAW's share their damage where they strike (D.5)")
 {
     REQUIRE_MESSAGE(OpenYAMM::Tests::regressionGameDataLoaded(), OpenYAMM::Tests::regressionGameDataFailure().c_str());
     const ItemTable &items = OpenYAMM::Tests::regressionGameData().itemTable;
@@ -2119,9 +2119,23 @@ TEST_CASE("Carnage bows shoot exploding fire arrows; MAW's deal 40 % (D.5)")
     const CharacterAttackResult plain = shoot(false);
     const CharacterAttackResult carnage = shoot(true);
     REQUIRE(plain.maximumDamage > 40);
-    // 40 % of the shot since MAW ed2e57cd (a quarter before).
-    CHECK(carnage.maximumDamage == doctest::Approx(plain.maximumDamage * 0.4).epsilon(0.05));
-    CHECK(carnage.minimumDamage == doctest::Approx(plain.minimumDamage * 0.4).epsilon(0.1));
+    // The shot stays whole since MAW 96daa328 (40 % of it from ed2e57cd, a quarter before): each monster the explosion
+    // reaches takes max(0.4, 1 / n) of it where it strikes (MonsterDamageHit::carnageTargets; MawSync37601b87
+    // CombatTests).
+    CHECK_EQ(carnage.maximumDamage, plain.maximumDamage);
+    CHECK_EQ(carnage.minimumDamage, plain.minimumDamage);
+    MonsterDamageHit alone;
+    alone.amount = 1000;
+    alone.pMissileAttacker = &archer;
+    alone.pItemTable = &items;
+    alone.carnageArrow = true;
+    alone.carnageTargets = 1;
+    std::mt19937 rng(4);
+    alone.pRng = &rng;
+    MonsterDamageHit crowd = alone;
+    crowd.carnageTargets = 5;
+    CHECK(rules.gameRules().combat.damageToMonster(crowd)
+        == doctest::Approx(rules.gameRules().combat.damageToMonster(alone) * 0.4).epsilon(0.01));
 }
 
 TEST_CASE("MAW artifacts: on-hit spells, Ethric's Staff, Cycle of Life, the Horn of Ros, Excalibur (L4.3)")

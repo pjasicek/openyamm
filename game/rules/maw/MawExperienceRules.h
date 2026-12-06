@@ -59,7 +59,8 @@ private:
 
 // What a kill gives one member (zzzMaw_Experience.lua, zzMaw-Monsters.lua:2090-2101): the share `experience` times the
 // monster's HP over the HP of a monster of the member's level (their experience level, at most the party's total
-// level), at most (level + 1) x 1000. The bolster bank takes the same capped award (MAW 21e29d54).
+// level), at most (level + 1) x 1000. The bolster bank takes the same capped award (MAW 21e29d54). The monster's HP is
+// read without its resistance factor (`healthResistanceFactor`, mawMonsterResistanceHealthFactor; MAW 3bf04338).
 struct MawMemberKillExperience
 {
     double award = 0;
@@ -70,5 +71,6 @@ MawMemberKillExperience mawMemberKillExperience(
     const Character &member,
     int partySize,
     double experience,
-    int monsterMaxHp);
+    int monsterMaxHp,
+    double healthResistanceFactor = 1.0);
 }

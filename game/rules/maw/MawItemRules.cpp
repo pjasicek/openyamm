@@ -1,6 +1,7 @@
 #include "game/rules/maw/MawItemRules.h"
 #include "engine/Localization.h"
 
+#include "game/gameplay/GameMechanics.h"
 #include "game/items/InventoryBags.h"
 #include "game/items/InventoryItemMixingRuntime.h"
 #include "game/items/ItemEnchantRuntime.h"
@@ -2276,8 +2277,8 @@ std::string MawItemRules::specialText(
         return ItemRules::enchantDescription(item, itemDefinition, pStandardTable, pSpecialTable, pViewer);
     }
 
-    // Carnage tells the share of the shot each arrow deals: 40 %, less on the denser difficulties (checktext[3],
-    // MAW 2ef24120).
+    // Carnage tells the least share of the shot each monster of a crowd takes: 40 %, less on the denser difficulties;
+    // a lone monster takes it whole (checktext[3], MAW 96daa328).
     if (const SpecialItemEnchantEntry *pEntry =
             pSpecialTable != nullptr ? pSpecialTable->get(item.specialEnchantId) : nullptr;
         pEntry != nullptr && pEntry->kind == SpecialItemEnchantKind::Carnage)
@@ -2286,7 +2287,9 @@ std::string MawItemRules::specialText(
             * mawDensityAreaMultiplier(mawModelConfig(m_rules.options(), 5).difficulty) * 100;
         std::ostringstream percent;
         percent << mawRound(share * 10) / 10;
-        return Engine::tr("Explosive Impact! ({percent} % damage per arrow)", {{"percent", percent.str()}});
+        return Engine::tr(
+            "Explosive Impact! (full damage to a single target, split among more targets, at least {percent}% each)",
+            {{"percent", percent.str()}});
     }
 
     // A damage enchantment shows the range it rolls at the item's level; stat, school and Meditation specials their
@@ -3335,6 +3338,13 @@ std::optional<ItemPouch> MawItemRules::pouch(const ItemDefinition &definition) c
     // A dimension map is a Workbench target (the Eye, the Hourglass, the Emerald and the Cube work on it): with the
     // materials, not with the quest items its worthless row would put it among (the Workbench does not look there).
     const uint32_t mapItemId = m_rules.dimensionData().mapItemId();
+    // The Endless Potion is no crafting material: it lies with the potions it refills (zzzMaw_CraftingBag.lua:2).
+    constexpr uint32_t EndlessPotionItemId = 1069;
+
+    if (definition.itemId == EndlessPotionItemId)
+    {
+        return ItemPouch::Alchemy;
+    }
 
     if ((definition.itemId >= 1041 && definition.itemId <= 1070)
         || (mapItemId != 0 && definition.itemId == mapItemId))
@@ -3385,6 +3395,394 @@ float MawItemRules::shopServiceMultiplier(const ItemDefinition &itemDefinition, 
 
     const int difficulty = std::atoi(itemDefinition.idRepSt.c_str());
     return identify ? float(difficulty * difficulty) : 5.0f;
+}
+
+MawAusterityMerchant mawAusterityMerchantFactors(const Party &party)
+{
+    static constexpr std::array<double, 5> ServiceDiscount = {0, 0.2, 0.3, 0.4, 0.5};
+    static constexpr std::array<double, 5> SaleMultiplier = {1, 1.15, 1.5, 2, 2.5};
+    MawAusterityMerchant factors;
+
+    for (const Character &member : party.members())
+    {
+        const CharacterSkill *pSkill = member.findSkill("Merchant");
+        const int mastery = pSkill != nullptr ? std::min(int(pSkill->mastery), 4) : 0;
+        const int level = pSkill != nullptr ? int(pSkill->level) + member.skillBonus("Merchant") : 0;
+
+        if (mastery > 0 && level > 0)
+        {
+            factors.service =
+                std::min(factors.service, (1 - ServiceDiscount[size_t(mastery)]) * std::pow(0.99, level));
+            factors.sale = std::max(factors.sale, SaleMultiplier[size_t(mastery)] * std::pow(1.01, level));
+        }
+    }
+
+    return factors;
+}
+
+std::optional<int> MawItemRules::shopServicePrice(const Party &party, const HouseEntry &, bool) const
+{
+    if (m_rules.options().challengeMode != RulesetChallengeMode::Austerity)
+    {
+        return std::nullopt;
+    }
+
+    // The same flat price for identifying and repairing, whatever the item (servicePrice).
+    const double level = std::max(1.0, m_rules.state().totalLevel());
+    const double price = std::floor(std::pow(level, 1.75) * mawAusterityMerchantFactors(party).service + 0.5);
+    return int(std::clamp(price, 1.0, double(std::numeric_limits<int>::max())));
+}
+
+std::optional<int> MawItemRules::shopSellPrice(const Party &party, const HouseEntry &house, int itemValue) const
+{
+    if (m_rules.options().challengeMode != RulesetChallengeMode::Austerity)
+    {
+        return std::nullopt;
+    }
+
+    // The engine's value / (Val + 2) with Merchant at 0, Val set to (house + 2) / sale - 2 and at least -1 (valFor).
+    const double sale = mawAusterityMerchantFactors(party).sale;
+    const double divisor = std::max(double(house.priceMultiplier + 2.0f) / sale, 1.0);
+    return std::min(itemValue, int(double(itemValue) / divisor));
+}
+
+double mawRepairIdentifyChance(int expertise, double itemLevel)
+{
+    return 2.0 * expertise / (2.0 * expertise + itemLevel);
+}
+
+bool mawCountsRepairIdentifyFailures(const InventoryItem &item, const ItemDefinition &definition)
+{
+    const ItemRulesetFields &fields = item.rulesetFields;
+    return !ItemRuntime::isArtifact(definition)
+        && (fields.ancientTier != 0 || fields.legendaryAffixId != 0
+            || MawRarity(fields.lootRarity) == MawRarity::Celestial || fields.dropLevel != 0
+            || fields.qualityPercent != 0);
+}
+
+double mawRepairIdentifyItemLevel(const InventoryItem &item, const ItemDefinition &definition, double totalLevel)
+{
+    const double total = std::max(totalLevel, 1.0);
+
+    if (ItemRuntime::isArtifact(definition))
+    {
+        return total;
+    }
+
+    double level = item.rulesetFields.dropLevel;
+    level = level > 0 ? level : item.rulesetFields.itemPower * 5.0;
+    level = level > 0 ? level : total;
+    return std::max(level, 1.0);
+}
+
+double mawIdentifyRollLevel(
+    const InventoryItem &item, const ItemDefinition &definition, double totalLevel, int failures)
+{
+    const double level =
+        mawRepairIdentifyItemLevel(item, definition, totalLevel) * std::pow(MawIdentifyLevelGrowth, failures);
+    return ItemRuntime::isArtifact(definition) ? level * MawArtifactIdentifyLevelMultiplier : level;
+}
+
+uint64_t mawRepairIdentifyItemKey(const InventoryItem &item)
+{
+    uint64_t hash = 1469598103934665603ull;
+    const auto mix = [&hash](uint64_t value)
+    {
+        hash ^= value;
+        hash *= 1099511628211ull;
+    };
+    const ItemRulesetFields &fields = item.rulesetFields;
+    mix(item.objectDescriptionId);
+    mix(item.standardEnchantId);
+    mix(item.standardEnchantPower);
+    mix(item.specialEnchantId);
+    mix(item.artifactId);
+    mix(item.maxCharges);
+    mix(fields.secondStandardEnchantId);
+    mix(fields.secondStandardEnchantPower);
+    mix(fields.legendaryAffixId);
+    mix(fields.itemPower);
+    mix(fields.dropLevel);
+    mix(fields.craftSeed);
+    return hash;
+}
+
+namespace
+{
+// The skill x mastery, items included, of every member who is up (not dead, eradicated, stoned, paralysed, unconscious
+// or asleep) and has the skill (rollers, zzzzzzMaw_RepairIdentify.lua:97-115).
+std::vector<int> repairIdentifyRollers(const Party &party, const std::string &skillName)
+{
+    std::vector<int> rollers;
+
+    for (const Character &member : party.members())
+    {
+        const CharacterSkill *pSkill = member.findSkill(skillName);
+        const int level = (pSkill != nullptr ? int(pSkill->level) : 0) + member.skillBonus(skillName);
+        const int expertise = level * int(pSkill != nullptr ? pSkill->mastery : SkillMastery::None);
+
+        if (GameMechanics::canAct(member) && expertise > 0)
+        {
+            rollers.push_back(expertise);
+        }
+    }
+
+    return rollers;
+}
+
+// Every roller rolls; one success is enough (anySuccess, :117-125).
+bool repairIdentifySucceeds(const std::vector<int> &rollers, double itemLevel, RandomStream &stream)
+{
+    bool success = false;
+
+    for (const int expertise : rollers)
+    {
+        const double draw = double(stream() >> 11) * 0x1.0p-53;
+        success = draw < mawRepairIdentifyChance(expertise, itemLevel) || success;
+    }
+
+    return success;
+}
+
+struct RepairIdentifyRollers
+{
+    std::vector<int> repairers;
+    std::vector<int> identifiers;
+    double totalLevel = 1;
+};
+
+// One item's rolls on a tick (R.tickItem, :141-188). Returns whether a later tick may still change it.
+bool rollRepairIdentifyItem(
+    const Party &party,
+    InventoryItem &item,
+    const ItemDefinition &definition,
+    const RepairIdentifyRollers &rollers,
+    RandomStream &stream,
+    std::vector<std::string> &messages)
+{
+    const bool counted = mawCountsRepairIdentifyFailures(item, definition);
+    int repairs = counted ? item.rulesetFields.failedRepairs : 0;
+    int identifies = counted ? item.rulesetFields.failedIdentifies : 0;
+
+    if (item.broken)
+    {
+        if (repairs < MawMaxFailedRepairs && !rollers.repairers.empty())
+        {
+            const double level = mawRepairIdentifyItemLevel(item, definition, rollers.totalLevel)
+                * std::pow(MawRepairLevelGrowth, repairs);
+
+            if (repairIdentifySucceeds(rollers.repairers, level, stream))
+            {
+                item.broken = false;
+                repairs = 0;
+                messages.push_back(
+                    Engine::tr("Repaired {item}.", {{"item", ItemRuntime::displayName(item, definition)}}));
+            }
+            else if (counted && ++repairs >= MawMaxFailedRepairs)
+            {
+                messages.push_back(Engine::tr("{item} can't be repaired by your party: take it to a shop",
+                    {{"item", ItemRuntime::displayName(item, definition)}}));
+            }
+        }
+    }
+    else
+    {
+        // Mended some other way (a shop).
+        repairs = 0;
+    }
+
+    // An identify hireling identifies everything (identifyHireling, :127-134); under Austerity the click check is true
+    // for hirelings alone.
+    const bool unidentified = !item.identified && ItemRuntime::requiresIdentification(definition);
+    const bool hireling = unidentified && party.canIdentifyItem(definition);
+
+    if (unidentified && (hireling || (identifies < MawMaxFailedIdentifies && !rollers.identifiers.empty())))
+    {
+        if (hireling
+            || repairIdentifySucceeds(rollers.identifiers,
+                mawIdentifyRollLevel(item, definition, rollers.totalLevel, identifies), stream))
+        {
+            item.identified = true;
+            messages.push_back(
+                Engine::tr("Identified {item}.", {{"item", ItemRuntime::displayName(item, definition)}}));
+        }
+        else if (counted && ++identifies >= MawMaxFailedIdentifies)
+        {
+            messages.push_back(Engine::tr("{item} can't be identified by your party: take it to a shop",
+                {{"item", ItemRuntime::displayName(item, definition)}}));
+        }
+    }
+
+    if (counted)
+    {
+        item.rulesetFields.failedRepairs = uint8_t(repairs);
+        item.rulesetFields.failedIdentifies = uint8_t(identifies);
+    }
+
+    return (item.broken && repairs < MawMaxFailedRepairs && !rollers.repairers.empty())
+        || (!item.identified && ItemRuntime::requiresIdentification(definition)
+            && identifies < MawMaxFailedIdentifies && !rollers.identifiers.empty());
+}
+}
+
+bool MawItemRules::skillClicksRepairAndIdentify() const
+{
+    return m_rules.options().challengeMode != RulesetChallengeMode::Austerity;
+}
+
+std::optional<bool> MawItemRules::identifyOutsideBags(
+    const Party &party,
+    InventoryItem &item,
+    const ItemDefinition &definition,
+    std::string &statusText) const
+{
+    if (m_rules.options().challengeMode != RulesetChallengeMode::Austerity)
+    {
+        return std::nullopt;
+    }
+
+    const bool counted = mawCountsRepairIdentifyFailures(item, definition);
+    const uint64_t key = mawRepairIdentifyItemKey(item);
+    statusText = Engine::tr("Identify Failed");
+
+    if (item.identified || (counted && item.rulesetFields.failedIdentifies > 0)
+        || (!counted && m_identifyTriedOutsideBags.contains(key)))
+    {
+        return false;
+    }
+
+    // An identify hireling always identifies; without one, nobody with the skill uses up nothing.
+    const std::vector<int> identifiers = repairIdentifyRollers(party, "IdentifyItem");
+    bool identified = party.canIdentifyItem(definition);
+
+    if (!identified && identifiers.empty())
+    {
+        return false;
+    }
+
+    // The try draws from the item's own stream: the same item tried again after a load fares the same.
+    RandomStream stream(randomStreamKey(m_rules.randomRootSeed(), RandomDomain::RepairIdentify, 2, key));
+    identified = identified
+        || repairIdentifySucceeds(identifiers,
+            mawIdentifyRollLevel(item, definition, m_rules.state().totalLevel(), 0), stream);
+
+    if (identified)
+    {
+        item.identified = true;
+        statusText = Engine::tr("Identified {item}.", {{"item", ItemRuntime::displayName(item, definition)}});
+        return true;
+    }
+
+    if (counted)
+    {
+        item.rulesetFields.failedIdentifies = 1;
+    }
+    else
+    {
+        m_identifyTriedOutsideBags.insert(key);
+    }
+
+    statusText = Engine::tr("Couldn't identify {item}: take it or leave it",
+        {{"item", ItemRuntime::displayName(item, definition)}});
+    return false;
+}
+
+std::vector<std::string> MawItemRules::rollRepairIdentify(Party &party, uint64_t firstTick, uint64_t ticks) const
+{
+    std::vector<std::string> messages;
+    const ItemTable *pItemTable = m_rules.itemTable();
+
+    if (m_rules.options().challengeMode != RulesetChallengeMode::Austerity || pItemTable == nullptr)
+    {
+        return messages;
+    }
+
+    RepairIdentifyRollers rollers;
+    rollers.repairers = repairIdentifyRollers(party, "RepairItem");
+    rollers.identifiers = repairIdentifyRollers(party, "IdentifyItem");
+    rollers.totalLevel = m_rules.state().totalLevel();
+    bool wornRepaired = false;
+
+    for (uint64_t tick = firstTick; tick - firstTick < ticks; ++tick)
+    {
+        RandomStream stream(randomStreamKey(m_rules.randomRootSeed(), RandomDomain::RepairIdentify, 1, tick));
+        bool pending = false;
+        const auto roll = [&](InventoryItem &item)
+        {
+            const ItemDefinition *pDefinition =
+                item.objectDescriptionId != 0 ? pItemTable->get(item.objectDescriptionId) : nullptr;
+
+            if (pDefinition != nullptr)
+            {
+                pending = rollRepairIdentifyItem(party, item, *pDefinition, rollers, stream, messages) || pending;
+            }
+        };
+
+        // The event fires for each member still alive, over the bags (all of them, not only the open one) and what
+        // the member wears.
+        for (size_t memberIndex = 0; memberIndex < party.members().size(); ++memberIndex)
+        {
+            Character &member = *party.member(memberIndex);
+
+            if (member.conditions.test(size_t(CharacterCondition::Dead))
+                || member.conditions.test(size_t(CharacterCondition::Petrified))
+                || member.conditions.test(size_t(CharacterCondition::Eradicated)))
+            {
+                continue;
+            }
+
+            for (InventoryItem &item : member.inventory)
+            {
+                roll(item);
+            }
+
+            for (auto &[bag, items] : member.rulesetState.storedBags)
+            {
+                for (InventoryItem &item : items)
+                {
+                    roll(item);
+                }
+            }
+
+            for (uint8_t slot = 0; slot <= uint8_t(EquipmentSlot::Ring6); ++slot)
+            {
+                std::optional<InventoryItem> worn = party.equippedItem(memberIndex, EquipmentSlot(slot));
+                EquippedItemRuntimeState *pState = party.equippedItemRuntimeMutable(memberIndex, EquipmentSlot(slot));
+
+                if (!worn || pState == nullptr)
+                {
+                    continue;
+                }
+
+                roll(*worn);
+                wornRepaired = wornRepaired || (pState->broken && !worn->broken);
+                pState->broken = worn->broken;
+                pState->identified = worn->identified;
+                pState->rulesetFields = worn->rulesetFields;
+            }
+        }
+
+        // The party's pouches hold what MAW keeps in the bags (the quest pouch's items need neither).
+        for (const ItemPouch pouch : {ItemPouch::Crafting, ItemPouch::Alchemy, ItemPouch::Loot})
+        {
+            for (InventoryItem &item : party.pouchItemsMutable(pouch))
+            {
+                roll(item);
+            }
+        }
+
+        if (!pending)
+        {
+            break;
+        }
+    }
+
+    if (wornRepaired)
+    {
+        party.rebuildMagicalBonusesFromBuffs();
+    }
+
+    return messages;
 }
 
 bool MawItemRules::openSealedItem(InventoryItem &item, const Character &reader) const
@@ -3564,6 +3962,9 @@ void MawItemRules::trimMercenaryItem(InventoryItem &item, std::mt19937 &rng) con
     item.rulesetFields.legendaryAffixId = 0;
     item.rulesetFields.dropLevel = 0;
     item.rulesetFields.qualityPercent = 0;
+    // The same field holds the repair and identify failures (zzzzzzMaw_RepairIdentify.lua:21-22).
+    item.rulesetFields.failedRepairs = 0;
+    item.rulesetFields.failedIdentifies = 0;
 
     if (item.specialEnchantId == 0 || item.rulesetFields.secondStandardEnchantId == 0)
     {

@@ -39,6 +39,16 @@ std::optional<bool> SkillRules::toggleSkillSwitch(Character &, const std::string
     return std::nullopt;
 }
 
+bool SkillRules::hasMasteryHoldBack() const
+{
+    return false;
+}
+
+std::optional<std::string> SkillRules::toggleMasteryHoldBack(Character &) const
+{
+    return std::nullopt;
+}
+
 std::vector<std::string> SkillRules::extraHouseSkills(const std::string &) const
 {
     return {};

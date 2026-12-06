@@ -152,6 +152,27 @@ int mawFullRangedAttack(const Character &character, const CharacterCombatRows &r
     return rows.rangedAttack + character.permanentBonuses.rangedAttack + character.magicalBonuses.rangedAttack;
 }
 
+double mawBareHandedMultiplier(const MawRules &rules, const Character &character)
+{
+    const bool mainHand = character.equipment.mainHand != 0 && !character.equipmentRuntime.mainHand.broken;
+    const bool offHand = character.equipment.offHand != 0 && !character.equipmentRuntime.offHand.broken;
+
+    if (rules.options().challengeMode != RulesetChallengeMode::Austerity || mainHand || offHand
+        || mawIsDragon(character))
+    {
+        return 1;
+    }
+
+    const CharacterSkill *pUnarmed = character.findSkill("Unarmed");
+
+    if (pUnarmed == nullptr || pUnarmed->mastery < SkillMastery::Normal || pUnarmed->level == 0)
+    {
+        return 1;
+    }
+
+    return 1 + 0.05 * pUnarmed->level;
+}
+
 CharacterCombatRows mawCombatRows(
     const MawRules &rules,
     const Character &character,
@@ -367,12 +388,20 @@ CharacterCombatRows mawCombatRows(
     const std::optional<double> hammerhands = unarmedRows ? rules.auraSkill(73) : std::nullopt;
     const double buffScale = rules.buffScale();
     const double meleeMultiplier = mightMultiplier * (1 + (heroism ? mawBuffMultiplier(51, *heroism, buffScale) : 0))
-        * (1 + (hammerhands ? mawBuffMultiplier(73, *hammerhands, buffScale) : 0)) * mawClassMeleeMultiplier(character);
+        * (1 + (hammerhands ? mawBuffMultiplier(73, *hammerhands, buffScale) : 0))
+        * mawClassMeleeMultiplier(rules, character);
+    // Austerity's bare hands multiply MAW's item rows, rounded (CalcStatBonusByItems, zzzzzzMaw_Unarmed.lua:30-38),
+    // before the engine adds its Might effect and the damage multipliers apply.
+    const double bareHanded = mawBareHandedMultiplier(rules, character);
+    const auto meleeDamage = [&](double meleeRow)
+    {
+        const double row = bareHanded > 1 ? mawRound(meleeRow * bareHanded) : meleeRow;
+        return (row + mightEffect) * meleeMultiplier;
+    };
     CharacterCombatRows rows;
     rows.meleeAttack = mawStatEffect(stats.accuracy) + int(meleeAttackRow);
-    rows.meleeMinimumDamage = std::max(1, int((meleeMinimumRow + mightEffect) * meleeMultiplier));
-    rows.meleeMaximumDamage =
-        std::max(rows.meleeMinimumDamage, int((meleeMaximumRow + mightEffect) * meleeMultiplier));
+    rows.meleeMinimumDamage = std::max(1, int(meleeDamage(meleeMinimumRow)));
+    rows.meleeMaximumDamage = std::max(rows.meleeMinimumDamage, int(meleeDamage(meleeMaximumRow)));
     rows.rangedAttack = mawStatEffect(stats.accuracy) + int(rangedAttackRow);
     rows.rangedMinimumDamage =
         std::max(0, int(rangedMinimumRow + (rangedMinimumRow + mightEffect) * (mightMultiplier - 1)));

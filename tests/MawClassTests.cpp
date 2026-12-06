@@ -205,7 +205,7 @@ TEST_CASE("MAW class perks feed the combat numbers")
     shaman.skills["SpiritMagic"] = {"SpiritMagic", 20, SkillMastery::Master};
     shaman.skills["AirMagic"] = {"AirMagic", 30, SkillMastery::Master};
     shaman.skills["FireMagic"] = {"FireMagic", 10, SkillMastery::Expert};
-    CHECK(mawClassMeleeMultiplier(shaman) == doctest::Approx(1.2));
+    CHECK(mawClassMeleeMultiplier(rules, shaman) == doctest::Approx(1.2));
     CHECK(mawClassDefense(rules, shaman, 1).physicalCutSkill == doctest::Approx(30));
     CHECK(mawShamanSchoolSum(shaman) == doctest::Approx(60));
     const MawAscension shamanCost = mawAscension(shaman, MawAscensionUse::Cost);

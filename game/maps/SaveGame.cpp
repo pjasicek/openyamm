@@ -27,7 +27,7 @@ namespace OpenYAMM::Game
 {
 namespace
 {
-constexpr uint32_t SaveVersion = 206;
+constexpr uint32_t SaveVersion = 208;
 constexpr uint32_t SaveVersionAttackSpell = 19;
 constexpr uint32_t SaveVersionIndoorCorpseViews = 21;
 constexpr uint32_t SaveVersionIndoorChestViews = 22;
@@ -374,6 +374,13 @@ constexpr uint32_t SaveVersionImplantEvolution = 205;
 // (CharacterRulesetState::divineInterventionReadyGameMinutes) and the gold the ordinary Arena bouts have paid
 // (MawGameState::arenaGoldPaid); older saves have neither.
 constexpr uint32_t SaveVersionMawDailyLimits = 206;
+// MAW 37601b87 sync, wave 2: an item's failed repairs and identifies (ItemRulesetFields::failedRepairs,
+// failedIdentifies; Austerity's repair and identify rolls), after its loot filter flag; older saves have none. An older
+// save's Endless Potion moves to the alchemy pouch when loaded (SaveVersionMawEndlessPotionInAlchemyPouch).
+constexpr uint32_t SaveVersionMawRepairIdentify = 208;
+// MAW 37601b87 sync, wave 3: whether Austerity's auto-mastery holds back a character's Spellstrike divisor masteries
+// (CharacterRulesetState::holdDivisorMasteries), at the state's end; older saves hold none back.
+constexpr uint32_t SaveVersionMawHoldBackMasteries = 208;
 constexpr char SaveMagic[8] = {'O', 'Y', 'S', 'A', 'V', 'E', '1', '\0'};
 
 std::string toLowerCopy(const std::string &value)
@@ -961,6 +968,7 @@ void writeValue(BinaryWriter &writer, const CharacterRulesetState &value)
         writeValue(writer, value.progressionStoredMasteries);
         writeValue(writer, value.soloStoredMasteries);
         writeValue(writer, value.divineInterventionReadyGameMinutes);
+        writeValue(writer, value.holdDivisorMasteries);
     }
 }
 
@@ -1076,7 +1084,9 @@ bool readValue(BinaryReader &reader, CharacterRulesetState &value)
                         && readValue(reader, value.soloStoredMasteries)))
                 && readBagTags()
                 && (reader.version() < SaveVersionMawDailyLimits
-                    || readValue(reader, value.divineInterventionReadyGameMinutes))));
+                    || readValue(reader, value.divineInterventionReadyGameMinutes))
+                && (reader.version() < SaveVersionMawHoldBackMasteries
+                    || readValue(reader, value.holdDivisorMasteries))));
 }
 
 // One byte for a Standard item; the fields follow only when a ruleset set any.
@@ -1107,6 +1117,8 @@ void writeValue(BinaryWriter &writer, const ItemRulesetFields &value)
     writeValue(writer, value.dimensionPower);
     writeValue(writer, value.ancientTier);
     writeValue(writer, value.lootFiltered);
+    writeValue(writer, value.failedRepairs);
+    writeValue(writer, value.failedIdentifies);
 }
 
 void writeValue(BinaryWriter &writer, const ActorRulesetFacts &value)
@@ -1399,7 +1411,9 @@ bool readValue(BinaryReader &reader, ItemRulesetFields &value)
                     && readValue(reader, value.dimensionPower)))
             && (reader.version() >= SaveVersionItemAncientTier ? readValue(reader, value.ancientTier)
                                                                : (value.ancientTier = ancientTierOf(value), true))
-            && (reader.version() < SaveVersionLootFilterPresets || readValue(reader, value.lootFiltered)));
+            && (reader.version() < SaveVersionLootFilterPresets || readValue(reader, value.lootFiltered))
+            && (reader.version() < SaveVersionMawRepairIdentify
+                || (readValue(reader, value.failedRepairs) && readValue(reader, value.failedIdentifies))));
 }
 
 void writeValue(BinaryWriter &writer, const InventoryItem &value)

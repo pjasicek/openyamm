@@ -29,7 +29,6 @@ constexpr float InitialWaitTicks = 64.0f;
 constexpr float ActorActionResolutionMaxTicks = 128.0f;
 constexpr float ActorNearbyDistance = 5120.0f;
 constexpr int InactiveInitiative = 1001;
-constexpr int MinimumPlayerRecoveryTicks = 30;
 // Granted actors finish their attack (animation and impact) within this many ticks; longer means stuck.
 constexpr float ActorTurnActionMaxTicks = 384.0f;
 constexpr int ArrivedActorInitiative = 1;
@@ -790,8 +789,8 @@ bool TurnBasedCombatRuntime::applyPlayerAction(Party &party, size_t memberIndex,
     // the factor never takes the floor below 1 tick). 1 for everyone else.
     Character *pMember = party.combatant(memberIndex);
     const float implantFactor = pMember != nullptr ? pMember->implantRecoveryFactor : 1.0f;
-    const int minimumRecoveryTicks =
-        std::max(1, static_cast<int>(std::lround(float(MinimumPlayerRecoveryTicks) * implantFactor)));
+    const int minimumRecoveryTicks = std::max(
+        1, static_cast<int>(std::lround(float(party.rules().combat.turnBasedMinimumRecoveryTicks()) * implantFactor)));
     const float turnRecoverySeconds =
         m_memberTurnRecoverySeconds[std::min(memberIndex, MaximumTrackedMembers - 1)] > 0.0f
             ? m_memberTurnRecoverySeconds[std::min(memberIndex, MaximumTrackedMembers - 1)]

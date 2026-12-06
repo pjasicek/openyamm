@@ -43,6 +43,9 @@ struct CrowdControlCast
     int resistance = 0;
     int targetLevel = 0;
     bool boss = false;
+    // The monster's level in the monster table (0 when the caller does not know it), for MAW Austerity's old
+    // resistance.
+    int tableLevel = 0;
     // What the ruleset resolved for the monster, when known.
     const ActorRulesetFacts *pTargetFacts = nullptr;
     uint64_t targetKey = 0;
@@ -160,9 +163,9 @@ public:
     // Standard: the spell table's texts.
     virtual SpellTooltipText spellTooltip(const Party &party, const Character &caster, const SpellEntry &spell) const;
     // How many real seconds a crowd-control spell holds the monster (MAW: no resistance roll, its own durations and
-    // diminishing returns); 0 when it does not take; nothing for Standard's resistance roll and durations, except on a
-    // boss-modifier monster (CrowdControlCast::pBossHistory), which Standard holds by MAW's durations and diminishing
-    // returns.
+    // diminishing returns; in Austerity the old chance and flat times); 0 when it does not take; nothing for
+    // Standard's resistance roll and durations, except on a boss-modifier monster (CrowdControlCast::pBossHistory),
+    // which Standard holds by MAW's durations and diminishing returns.
     virtual std::optional<float> crowdControlSeconds(const CrowdControlCast &cast) const;
     // The spellbook's R key: ends every buff the party holds and returns the status line (MAW: every aura is
     // released). Standard: nothing, the key does nothing.
@@ -194,6 +197,10 @@ public:
     // Whether Protection from Magic's charges also add to every resistance. Standard: yes; MAW: no, its charges are
     // only a count (SPL-3).
     virtual bool protectionFromMagicRaisesResistances() const;
+    // Whether a Fire Spike cast with the caster's limit of spikes out removes their oldest spike to make room.
+    // Standard: no, the cast is refused (MM8-Rel 0x426668); MAW: yes, in every mode (zzzzzzMaw_SpellTweaks.lua, MAW
+    // b5ddffc0).
+    virtual bool fireSpikeReplacesOldest() const;
 };
 
 const SpellRules &standardSpellRules();

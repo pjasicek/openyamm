@@ -148,6 +148,12 @@ uint32_t MawExperienceRules::grantKillExperience(Party &party, const MonsterKill
     const size_t receiverCount = std::max<size_t>(
         1, size_t(std::count_if(members.begin(), members.end(), receivesKillExperience)));
     const double experience = mawRound(double(kill.facts.experience) / receiverCount);
+    // The kill reads the monster's health without its row's resistance factor (zzzMaw_Experience.lua:193).
+    const MonsterTable::MonsterStatsEntry *pKilledStats = m_rules.monsterTable() != nullptr && kill.monsterId > 0
+        ? m_rules.monsterTable()->findStatsById(kill.monsterId)
+        : nullptr;
+    const double healthResistanceFactor =
+        pKilledStats != nullptr ? mawMonsterResistanceHealthFactor(*pKilledStats) : 1.0;
     double bankedExperience = 0;
     uint32_t grantedExperience = 0;
 
@@ -161,7 +167,7 @@ uint32_t MawExperienceRules::grantKillExperience(Party &party, const MonsterKill
         }
 
         const MawMemberKillExperience share =
-            mawMemberKillExperience(m_rules, member, int(members.size()), experience, kill.maxHp);
+            mawMemberKillExperience(m_rules, member, int(members.size()), experience, kill.maxHp, healthResistanceFactor);
         const uint64_t experienceBefore = member.experience;
         party.addExperienceToMember(memberIndex, int64_t(share.award));
         grantedExperience += uint32_t(member.experience - experienceBefore);
@@ -182,7 +188,8 @@ MawMemberKillExperience mawMemberKillExperience(
     const Character &member,
     int partySize,
     double experience,
-    int monsterMaxHp)
+    int monsterMaxHp,
+    double healthResistanceFactor)
 {
     MawBalanceModel &model = rules.model(std::max(1, partySize));
     // How tough the monster is for this member: its HP over the HP of a monster of the member's level. The dimension
@@ -192,7 +199,8 @@ MawMemberKillExperience mawMemberKillExperience(
     const double memberLevel =
         std::max(1.0, std::min(mawLevelForExperience(member.experience), rules.state().totalLevel()));
     const double healthAffix = rules.mapAffix(MawMapAffix::MonsterHealth).value_or(0);
-    const double healthRatio = monsterMaxHp / (1 + healthAffix / 100) / model.monsterHealth(memberLevel);
+    const double healthRatio =
+        monsterMaxHp / (1 + healthAffix / 100) / healthResistanceFactor / model.monsterHealth(memberLevel);
     MawMemberKillExperience share;
     share.award = std::min(experience * healthRatio, (member.level + 1) * 1000.0);
     return share;

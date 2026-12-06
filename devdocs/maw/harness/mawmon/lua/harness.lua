@@ -1,4 +1,4 @@
--- MAW 7ddb228c balance-model harness (line ranges updated from 8967ae88) (Lua 5.4 with Lua 5.1/MMExt shims).
+-- MAW 37601b87 balance-model harness (line ranges updated from 88a9d7b4) (Lua 5.4 with Lua 5.1/MMExt shims).
 -- usage: lua harness.lua <maw_root> <bolster> <mode> <insanity> <madness> <trueNightmare> <austerity>
 --                        <partyCount> <buffTable: spells|mapping> <statEffectRounding: trunc|round> [levels...]
 local ROOT = arg[1]
@@ -59,24 +59,25 @@ local function chunk(rel, a, b, extra)
   return f()
 end
 local G = "Scripts/General/"
-chunk(G .. "zzMaw-Stats.lua", 262, 266)        -- STAT_DAMAGE_DIVISOR, GetMightDamageMultiplier
-chunk(G .. "zzMaw-Stats.lua", 295, 297)        -- getIntellectDamageMultiplier
-chunk(G .. "zzMaw-Stats.lua", 945, 949)        -- events.GetStatisticEffect (>=25 -> floor(v/5))
-chunk(G .. "zzMaw-Stats.lua", 1455, 1523)      -- masteryForSkill .. GetDifficulty
-chunk(G .. "zzMAW-Skills.lua", 23, 182)        -- baseRecovery .. skillMasteryLadder
-chunk(G .. "zzMAW-Skills.lua", 408, 418)       -- SPELL_HASTE_DIVISOR, GetSpeedBonusFromStat
-chunk(G .. "zzMaw-Items.lua", 444, 893)        -- enchant strength, loot tier, rarity, expected enchant fraction
-chunk(G .. "zzMaw-Items.lua", 2046, 2063)      -- enchantbonusdamage, ENCHANT_DAMAGE_MULT
-chunk(G .. "zzMaw-Items.lua", 2096, 2096)      -- LEGENDARY19_ENCHANT_MULT
-chunk(G .. "zzMaw-Items.lua", 4261, 4261)      -- fireAuraDamage
+chunk(G .. "zzMaw-Stats.lua", 268, 272)        -- STAT_DAMAGE_DIVISOR, GetMightDamageMultiplier
+chunk(G .. "zzMaw-Stats.lua", 301, 303)        -- getIntellectDamageMultiplier
+chunk(G .. "zzMaw-Stats.lua", 965, 969)        -- events.GetStatisticEffect (>=25 -> floor(v/5))
+chunk(G .. "zzMaw-Stats.lua", 1473, 1541)      -- masteryForSkill .. GetDifficulty
+chunk(G .. "zzMAW-Skills.lua", 50, 209)        -- baseRecovery .. skillMasteryLadder
+chunk(G .. "zzMAW-Skills.lua", 438, 448)       -- SPELL_HASTE_DIVISOR, GetSpeedBonusFromStat
+chunk(G .. "zzMaw-Items.lua", 444, 948)        -- enchant strength, loot tier, rarity, expected enchant fraction
+chunk(G .. "zzMaw-Items.lua", 2102, 2119)      -- enchantbonusdamage, ENCHANT_DAMAGE_MULT
+chunk(G .. "zzMaw-Items.lua", 2152, 2152)      -- LEGENDARY19_ENCHANT_MULT
+chunk(G .. "zzMaw-Items.lua", 4327, 4327)      -- fireAuraDamage
+chunk(G .. "zzMaw-Items.lua", 1460, 1460)      -- slotMult (statEnchantPower reads the ring's)
 chunk(G .. "zzMaw-Spells.lua", 80, 82)         -- getHealPersonalityBonus
-chunk(G .. "zzMaw-Spells.lua", 2116, 2120)     -- ascendHealingValues
-chunk(G .. "zzMaw-Spells.lua", 2401, 2420)     -- getBaseHealingSpells
-chunk(G .. "zzMaw-Spells.lua", 2723, 2759)     -- GetBuffMultiplier, GetBuffStatPct, buffPower
+chunk(G .. "zzMaw-Spells.lua", 2351, 2355)     -- ascendHealingValues
+chunk(G .. "zzMaw-Spells.lua", 2676, 2697)     -- getBaseHealingSpells
+chunk(G .. "zzMaw-Spells.lua", 3070, 3106)     -- GetBuffMultiplier, GetBuffStatPct, buffPower
 if cfg.buff == "mapping" then
   chunk("Scripts/Global/zzMaw_Mapping.lua", 36, 56)  -- the table AfterLoadMap installs on every map load
 end
-chunk("Scripts/Modules/MawCore/Formulas.lua", 1, 315)
+chunk("Scripts/Modules/MawCore/Formulas.lua", 1, 476)
 chunk("Scripts/Modules/MawCore/ItemLevel.lua", 1, 86)
 chunk(G .. "zzzMaw_Experience.lua", 7, 45)     -- calcLevel / calcExp
 chunk(G .. "zzMaw-Monsters.lua", 5, 25)        -- bolsteredLevel, MawTierB
@@ -84,7 +85,7 @@ chunk(G .. "zzMaw-Monsters.lua", 770, 801)     -- density tables, GetMonsterExpM
 -- encStrUp selection done in zzMaw-Items.lua:895-901 (BeforeLoadMap)
 encStrUp = vars.AusterityMode and encStrUpAusterity or encStrUpNormal
 -- Estimates.lua with its locals exported for the golden table
-chunk("Scripts/Modules/MawCore/Estimates.lua", 1, 781, [[
+chunk("Scripts/Modules/MawCore/Estimates.lua", 1, 823, [[
 EXPORT = {armor = estimateArmorClass, res = estimateResistance, enchRes = estimateEnchantResistance,
   hit = estimateChanceToGetHit, phys = estimatePhysicalDamageTaken, magic = estimateMagicDamageTaken,
   leg = estimateLegendaryDamageTaken, cover = coverMultiplier, worn = estimateWornArmor}

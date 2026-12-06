@@ -30,6 +30,7 @@ std::unique_ptr<MawRules> createMawRules(const GameDataRepository &data, const R
     pRules->setMapTable(&data.mapStats());
     pRules->setSpellTable(&data.spellTable());
     pRules->setItemTable(&data.itemTable());
+    pRules->setMonsterTable(&data.monsterTable());
     pRules->setClassMultiplierTable(&data.classMultiplierTable());
     pRules->setItemEnchantTables(&data.standardItemEnchantTable(), &data.specialItemEnchantTable());
     pRules->setTrainerHints({&data.classSkillTable(), &data.mapStats()});

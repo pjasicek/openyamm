@@ -11,6 +11,7 @@
 
 namespace OpenYAMM::Game
 {
+class ClassSkillTable;
 class ItemTable;
 class MawRules;
 
@@ -86,7 +87,7 @@ public:
 
 private:
     // The class's HP and SP per level: the table's, MAW's Lua override, times Elder (x1.25), Ultimate (x1.5) or Supreme
-    // (x1.75).
+    // (x1.75). The Shaman line has one HP per level less in Austerity (zzClasses.lua:73-96).
     double healthPerLevel(const ClassMultiplierEntry &entry) const;
     double manaPerLevel(const ClassMultiplierEntry &entry) const;
     double promotionFactor(const ClassMultiplierEntry &entry) const;
@@ -117,10 +118,12 @@ bool mawSupremeArmsmaster(const MawRules &rules, const Character &character, boo
 
 // The class's flat melee damage, added the Armsmaster way (multiplied by the weapon skill's damage percent, halved
 // with a weapon in the off hand; IT:2878-2919): Seraphim Mind s(m+1)/2, Shaman Earth sm/2, Death Knight Frost and
-// Unholy gradual {0.5, 0.75, 1, 1} x s each, Assassin Assassination s(1+m).
+// Unholy gradual {0.5, 0.75, 1, 1} x s each, Assassin Assassination s(1+m). An Austerity Shaman's Earth adds none: it
+// multiplies instead (IT:2936-2941).
 double mawClassMeleeFlatDamage(const MawRules &rules, const Character &character);
-// The class's melee damage multiplier: Shaman Spirit 1 + s/100 (IT:3338-3347).
-double mawClassMeleeMultiplier(const Character &character);
+// The class's melee damage multiplier: Shaman Spirit 1 + s/100, in Austerity times Earth's 1 + 0.15 (s/R)^2
+// (IT:3372-3393).
+double mawClassMeleeMultiplier(const MawRules &rules, const Character &character);
 // A character's life leech shares by kind of hit (COMBAT_SPEC.md §3.7): Vampiric and "of Darkness" weapons, Lichs'
 // spells, the Vampiric Aura, the Vampire race (doubled for the Vampire classes), the Death Knight's Blood, and the
 // Hades artifact's drain.
@@ -144,6 +147,8 @@ struct MawClassDefense
 // Shaman Air divides every hit by 1 + s/100, Death Knight Blood physical and Unholy other hits; the Seraphim's
 // Spirit and Shaman's Water take round(monsterDamage(L + 1) x s / estimatedSkill(L) x averageTaken / 2 x
 // 0.99^estimatedSkill(L)) off each hit, L the party's banked level, by the balance model of the party's size (CMB-8).
+// An Austerity Shaman's Water takes round(monsterDamage(L + 1) x averageTaken x 0.25 x (s/R)^2) instead
+// (shamanWaterFlat, zzMaw-Stats.lua:746-764).
 MawClassDefense mawClassDefense(const MawRules &rules, const Character &character, int partyCount);
 
 // What an Ascension level is read for: a spell's mana, its heal, its damage, its cast time or a crowd control's
@@ -171,9 +176,60 @@ struct MawAscension
 // schools at Grandmaster for costs, heals and damage, damage adding the items' Ascension (their cast time and crowd
 // control read Learning, which they cannot learn); Death Knights and Assassins none.
 MawAscension mawAscension(const Character &caster, MawAscensionUse use);
+// The same in the rules' challenge mode: in Austerity a Shaman's damage spells get no Ascension from the schools, only
+// the Learning skill with its item bonuses that MAW's damage roll reads (ade59c61; DEVIATIONS 199 holds elsewhere).
+MawAscension mawAscension(const MawRules &rules, const Character &caster, MawAscensionUse use);
+// Focused Ascension (Austerity only; ascensionFocusAllowed, isAscensionFocused, zzMaw-Spells.lua:2264-2307). Allowed
+// for every class line but the dragons, Shamans, Death Knights, Elementalists and Assassins; focused when the trained
+// Ascension (Learning) is above the trained Meditation, item bonuses not counted. A focused caster's focus spells use
+// the focused curves for damage, heals and mana, from mawAscension(caster, ...) as before.
+bool mawAscensionFocusAllowed(const MawRules &rules, const Character &caster);
+bool mawAscensionFocused(const MawRules &rules, const Character &caster);
+// The spells focus changes: 1 to 99 but Mass Distortion (44) and Resurrection (55) (isFocusSpell).
+bool mawFocusSpell(uint32_t spellId);
+// Both: a focused caster casting a focus spell.
+bool mawFocusedCast(const MawRules &rules, const Character &caster, uint32_t spellId);
 // The Shaman's sum of the seven elemental and self schools (spell damage x (1 + sum/200), heals x (1 + sum/400));
 // 0 for every other class.
 double mawShamanSchoolSum(const Character &caster);
+// Austerity's Shaman Fire, Earth and Water (Formulas.shamanSchoolFactor, Formulas.lua:390-406; MAW 40fd209a,
+// ade59c61): (trained school / R)^2, R = 0.81 x the balance model's expected skill at the character's own level, so
+// each school's share holds steady across levels. Fire adds 15 % of the melee weapon hit as fire, Earth 15 % melee
+// damage, Water takes 25 % of an average hit off each hit, each at R.
+struct MawShamanSchoolShares
+{
+    double reference = 0.81;
+    double fire = 0.15;
+    double earth = 0.15;
+    double water = 0.25;
+};
+
+inline constexpr MawShamanSchoolShares MawShamanAusterity {};
+
+double mawShamanSchoolReference(const MawRules &rules, const Character &shaman);
+double mawShamanSchoolFactor(const MawRules &rules, const Character &shaman, const char *pSchool);
+// Whether the Shaman's Austerity rules apply: an Austerity game and a Shaman, Sekhem or Marabou.
+bool mawShamanAusterity(const MawRules &rules, const Character &character);
+
+// Spellstrike (Austerity only; Modules/MawCore/Spellstrike.lua, MAW 620334fa, 61a16bab, ce16e7a7, e3713aa9): the
+// class kinds Archer, Cleric, Dark Elf, Druid, Minotaur, Monk, Paladin, Ranger, Sorcerer, Necromancer and Seraphim add
+// their weapon to offensive spells and channel a heal on weapon hits (hasSpellstrike, :56-72).
+bool mawHasSpellstrike(const MawRules &rules, const Character &character);
+// The weapon part's divisor, 1 + 0.5 per counted mastery (Spellstrike.divisor, :74-132): a weapon skill at the class's
+// highest mastery (once), a magic school at it (once), Meditation at Master and again at Grandmaster, Armsmaster at
+// Grandmaster, Ascension (Learning) at Master or above. A skill whose class cap is below Expert never counts; trained
+// masteries only. `skill` and `mastery`, when given, ask what it would be with that skill at that mastery. Without a
+// class skill table no skill is at its class's highest mastery.
+struct MawSpellstrikeDivisor
+{
+    double divisor = 1.0;
+    int counted = 0;
+};
+
+MawSpellstrikeDivisor mawSpellstrikeDivisor(const Character &character, const ClassSkillTable *pClassSkillTable,
+    const std::string &skill = {}, SkillMastery mastery = SkillMastery::None);
+// Whether auto-mastery holds back the character's masteries that would raise the divisor (holdsMasteries, :146-149).
+bool mawHoldsBackDivisorMasteries(const MawRules &rules, const Character &character);
 
 // The class's attack speed bonus in percent: Seraphim Light sm/2, Death Knight Frost s (S:532-539).
 double mawClassAttackSpeedPercent(const Character &character);

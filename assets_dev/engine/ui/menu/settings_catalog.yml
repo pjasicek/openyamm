@@ -1058,6 +1058,11 @@ bindings:
   group: MAW
   ruleset: maw
   context: skills
+- id: hold_back_masteries
+  name: Hold back Spellstrike masteries
+  group: MAW
+  ruleset: maw
+  context: skills
 - id: knight_charge
   name: Knight Charge (a lone Knight)
   group: MAW

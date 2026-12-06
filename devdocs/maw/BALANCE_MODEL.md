@@ -366,7 +366,9 @@ r is `legendaryRamp(L)`. Legendary 29 (resistance shred) and 12 (hybrid builds) 
   `SPELL_HASTE_DIVISOR = 20`).
 - `getPlayerEstimatedSpellPower(L)` (E:622-653): `empower = 1 + buffMult(Haste 5)` (see 5.3);
   `dice x= empower x spellDiceScale(s)`, `add x= empower x spellAddScale(s)` (`(1 + 0.02 s) 1.02^s` and
-  `(1 + 0.01 s^2) 1.02^s`); `power = add + 1.5 s (1 + dice) / 2`; `x (1 + stat / 1000)`; crit with
+  `(1 + 0.01 s^2) 1.02^s`; in Austerity, MAW `37601b87`, `0.665 (1 + 0.02 s)^2 1.015^s` and
+  `0.85 (1 + 0.015 s^2) 1.015^s`, the school at the Ascension and no cheap-spell boost);
+  `power = add + 1.5 s (1 + dice) / 2`; `x (1 + stat / 1000)`; crit with
   `Formulas.critDamageMult(stat, L, madness, isSpell)` = `stat / (4 dim) + 1.5`; plus weapon enchant damage
   `encBase x (0.5 min(L/100, 1) + GGMV(fireAuraDamage)) x 1.015^s`; divided by `delay / 100`; `x max(cc, 1)`.
   Not used for monsters; in the CSV for completeness.

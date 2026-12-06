@@ -26,12 +26,16 @@ public:
     // Cover and Mana Shield, once learned (P and M on the skills page, S:2175-2179 and S:2426-2430).
     std::optional<bool> skillSwitch(const Character &character, const std::string &canonicalSkill) const override;
     std::optional<bool> toggleSkillSwitch(Character &character, const std::string &canonicalSkill) const override;
+    // Austerity: H on the stats or skills page holds back a Spellstrike character's divisor masteries, or stops
+    // (Spellstrike.lua:580-595, MAW fc6125c9).
+    bool hasMasteryHoldBack() const override;
+    std::optional<std::string> toggleMasteryHoldBack(Character &character) const override;
     std::vector<std::string> extraHouseSkills(const std::string &houseType) const override;
     std::vector<std::pair<std::string, std::array<uint32_t, 3>>> teacherlessMasteryLadders() const override;
     // Alchemy 60, Cover 30, Mana Shield and Retaliation 50 (S:300-320).
     std::optional<uint32_t> skillLevelCap(const std::string &canonicalSkill) const override;
-    // In MAW's order (S:348-364): a mastery a respec took returns, Cover at its cap teaches Retaliation, and the four
-    // new skills climb their mastery ladders within the class's limit.
+    // In MAW's order (S:348-364): a mastery a respec took returns (Austerity: the auto-mastery instead), Cover at its
+    // cap teaches Retaliation, and the four new skills climb their mastery ladders within the class's limit.
     std::string afterSkillRaised(
         Character &character,
         const std::string &canonicalSkill,
@@ -153,6 +157,12 @@ private:
     double soloRegenerationShare(const Party &party, const Character &member) const;
     // A mastery a respec took comes back, one rank per raise, once the skill reaches that rank's requirement.
     std::string restoreRememberedMastery(
+        Character &character,
+        CharacterSkill &skill,
+        const ClassSkillTable *pClassSkillTable) const;
+    // Austerity's auto-mastery: a raise past 3, 6 or 9 at Novice, Expert or Master gives the next mastery the class
+    // allows, free, one step a raise, for every skill (zzMAW-Skills.lua:29-48). Returns a status text, or nothing.
+    std::string grantAusterityMastery(
         Character &character,
         CharacterSkill &skill,
         const ClassSkillTable *pClassSkillTable) const;

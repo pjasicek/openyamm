@@ -24,6 +24,11 @@ CharacterCombatRows mawCombatRows(
     const ItemTable &itemTable,
     const CharacterStatValues &stats);
 
+// Austerity's bare hands: with nothing in either hand, Unarmed at Novice or better and no dragon, melee damage
+// x (1 + 0.05 x trained Unarmed), the level without item bonuses; 1 otherwise (MawUnarmedBareMult,
+// zzzzzzMaw_Unarmed.lua:14-28). A Grandmaster staff with Unarmed does not count.
+double mawBareHandedMultiplier(const MawRules &rules, const Character &character);
+
 // The attack a blow or a shot rolls with and the sheet shows: the rows' attack with the character's own bonuses
 // (Bless's flat attack, the items' attack enchantments). MAW's hit chance popups and Power read pl:GetMeleeAttack()
 // and pl:GetRangedAttack(), which hold them too.

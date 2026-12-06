@@ -101,5 +101,6 @@ private:
 };
 
 inline constexpr int MawFirstLegendaryAffix = 11;
-inline constexpr int MawLegendaryAffixCount = 25;
+// Legendary affixes 11-36 (MAW added 36 in aecde600).
+inline constexpr int MawLegendaryAffixCount = 26;
 }

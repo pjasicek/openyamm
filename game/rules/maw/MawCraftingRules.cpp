@@ -778,9 +778,15 @@ CraftResult MawCraftingRules::addSpecial(
     }
     else if (context.pSpecialEnchantTable != nullptr)
     {
-        specialId = ItemEnchantRuntime::chooseSpecialEnchantId(
-            definition, *context.pSpecialEnchantTable, StrongestSpecialPool, rng)
-                        .value_or(0);
+        // One of the strongest pool's specials the slot allows, all alike, not by their chance for the slot
+        // (CraftSpecialEnchant, zzMaw-Items.lua:933-946).
+        const std::vector<std::pair<uint16_t, int>> candidates = ItemEnchantRuntime::specialEnchantCandidates(
+            definition, *context.pSpecialEnchantTable, StrongestSpecialPool);
+
+        if (!candidates.empty())
+        {
+            specialId = candidates[size_t(uniform(rng, 0, int(candidates.size()) - 1))].first;
+        }
     }
 
     if (specialId == 0)
@@ -868,6 +874,10 @@ CraftResult MawCraftingRules::refineQuality(
 
     const int step = ItemRuntime::isArtifact(definition) ? ArtifactQualityStep : qualityStep(rarityOf(item));
     quality = uint8_t(std::min(quality + step, MaxQualityPercent));
+    // Refining rewrites the item's rarity field, which clears its repair and identify failures
+    // (zzzzzzMaw_RepairIdentify.lua:23-24).
+    item.rulesetFields.failedRepairs = 0;
+    item.rulesetFields.failedIdentifies = 0;
     result.possible = true;
     result.materialConsumed = true;
     result.summary = Engine::tr("Quality {percent} %", {{"percent", int64_t(quality)}});
@@ -1172,18 +1182,13 @@ CraftResult MawCraftingRules::addFirstEnchant(
         return refuse(result, Engine::tr("Enchant Item works on items without enchantments"));
     }
 
-    // A tenth are skill enchantments; rings also roll resistances. Strength: a fifth of the power (up to 500) times
-    // the slot multiplier; skills much less.
-    int type = 0;
-
-    if (uniform(rng, 1, 10) == 1)
-    {
-        type = uniform(rng, FirstSkillEnchant, LastSkillEnchant);
-    }
-    else
-    {
-        type = uniform(rng, 1, isRing(definition) ? LastResistanceEnchant : 10);
-    }
+    // Every type alike: the ten stats (rings: and the six resistances) and the eight skills, 18 types (rings 24), so
+    // skills come 44 % of the time (rings 33 %; CraftPotionEnchantType, zzMaw-Items.lua:922-931). Strength: a fifth of
+    // the power (up to 500) times the slot multiplier; skills much less.
+    const int lastBaseType = isRing(definition) ? LastResistanceEnchant : 10;
+    const int skillTypes = LastSkillEnchant - FirstSkillEnchant + 1;
+    const int pick = uniform(rng, 1, lastBaseType + skillTypes);
+    const int type = pick <= lastBaseType ? pick : FirstSkillEnchant + pick - lastBaseType - 1;
 
     // MAW stores the fifth in the item's whole-number strength before the slot multiplier (zzMAWPotions.lua:73-86).
     double strength = std::ceil(std::min(int(material.standardEnchantPower), EnchantItemMaxPower) / 5

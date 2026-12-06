@@ -27,6 +27,8 @@ enum class RandomDomain : uint16_t
     DimensionCompletion = 19,
     DimensionBecomeBoss = 20,
     DimensionHigherTier = 21,
+    // Austerity's repair and identify rolls: each regeneration tick's, and the one try on an item outside the bags.
+    RepairIdentify = 22,
 };
 
 uint64_t randomStreamKey(uint64_t rootSeed, RandomDomain domain, uint64_t a = 0, uint64_t b = 0, uint64_t c = 0);

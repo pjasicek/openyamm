@@ -49,6 +49,8 @@ public:
         bool killed = false;
         // A party missile's or spell's damage was a critical hit.
         bool critical = false;
+        // The part of a party spell's damage its caster's weapon added (MAW's Spellstrike), for the status line.
+        double weaponDamage = 0.0;
         // A solo run's ordinary bow attack's shared credit (ProjectileState::hitCredit).
         std::shared_ptr<bool> hitCredit;
         // A monster's missile at the party: how far it stood when it loosed it (ProjectileState::firedDistance);
@@ -95,16 +97,20 @@ public:
         const CharacterAttackResult &attack,
         bool killed,
         std::optional<int> appliedDamage = std::nullopt,
-        const CombatRules *pRules = nullptr);
+        const CombatRules *pRules = nullptr,
+        const Character *pAttacker = nullptr);
 
-    // With rules, an area spell's `monstersHit` and `totalDamage` sum what its explosion did this frame.
+    // With rules, an area spell's `monstersHit`, `totalDamage` and `totalWeaponDamage` sum what its explosion did this
+    // frame (the last: the part its caster's weapon added, MAW's Spellstrike); pShooter is who sent it.
     static std::string formatPartyProjectileActorImpactStatusText(
         const std::string &sourceName,
         const std::string &targetName,
         const CombatEvent &event,
         const CombatRules *pRules = nullptr,
         int monstersHit = 1,
-        int totalDamage = 0);
+        int totalDamage = 0,
+        double totalWeaponDamage = 0.0,
+        const Character *pShooter = nullptr);
 
     static void handlePartyAttackPresentation(
         GameplayScreenRuntime *pRuntime,
@@ -170,7 +176,8 @@ public:
         bool hit,
         bool killed,
         bool critical = false,
-        std::shared_ptr<bool> hitCredit = nullptr);
+        std::shared_ptr<bool> hitCredit = nullptr,
+        double weaponDamage = 0.0);
     const std::vector<CombatEvent> &pendingCombatEvents() const;
     void clearPendingCombatEvents();
     void handleAndClearPendingCombatEvents(PendingCombatEventContext &context);
