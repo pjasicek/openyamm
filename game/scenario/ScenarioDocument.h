@@ -26,6 +26,7 @@ enum class ScenarioStepKind
     Travel,
     SetPose,
     PressAction,
+    Gamepad,
     PressInteract,
     SpeakNpc,
     SelectTopic,

@@ -17,6 +17,10 @@ add_library(openyamm_game STATIC
     render/SkyRenderer.cpp
     app/ScreenManager.cpp
     app/GameInputSystem.cpp
+    app/GamepadBindings.cpp
+    app/GamepadDevices.cpp
+    app/GamepadMapper.cpp
+    app/GamepadNavigation.cpp
     app/ProfilingControl.cpp
     arcomage/ArcomageAi.cpp
     arcomage/ArcomageLoader.cpp

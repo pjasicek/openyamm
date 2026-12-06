@@ -366,6 +366,30 @@ std::string menuSettingValue(const GameSettings &settings, std::string_view id)
     {
         return settings.invertMouseY ? "true" : "false";
     }
+    if (id == "gamepad")
+    {
+        return settings.gamepad.enabled ? "true" : "false";
+    }
+    if (id == "gamepad_look_speed")
+    {
+        return std::to_string(settings.gamepad.lookSpeed);
+    }
+    if (id == "gamepad_pointer_speed")
+    {
+        return std::to_string(settings.gamepad.pointerSpeed);
+    }
+    if (id == "gamepad_invert_look_y")
+    {
+        return settings.gamepad.invertLookY ? "true" : "false";
+    }
+    if (id == "gamepad_dead_zone")
+    {
+        return std::to_string(settings.gamepad.deadZone);
+    }
+    if (id == "gamepad_prompts")
+    {
+        return settings.gamepad.prompts;
+    }
     if (id == "smart_click")
     {
         return settings.smartClick ? "true" : "false";
@@ -1074,6 +1098,41 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
             return false;
         }
         settings.invertMouseY = value == "true";
+        return true;
+    }
+    if (id == "gamepad_prompts")
+    {
+        if (!validGamepadPromptsValue(value))
+        {
+            return false;
+        }
+        settings.gamepad.prompts = value;
+        return true;
+    }
+    if (id == "gamepad" || id == "gamepad_invert_look_y")
+    {
+        if (value != "true" && value != "false")
+        {
+            return false;
+        }
+        (id == "gamepad" ? settings.gamepad.enabled : settings.gamepad.invertLookY) = value == "true";
+        return true;
+    }
+    if (id == "gamepad_look_speed" || id == "gamepad_pointer_speed" || id == "gamepad_dead_zone")
+    {
+        const int minimum = id == "gamepad_look_speed" ? 0 : 5;
+        const int maximum = id == "gamepad_dead_zone" ? 50 : 100;
+        int number = 0;
+        const auto result = std::from_chars(value.data(), value.data() + value.size(), number);
+        if (result.ec != std::errc{} || result.ptr != value.data() + value.size() || number < minimum
+            || number > maximum)
+        {
+            return false;
+        }
+        int &target = id == "gamepad_look_speed" ? settings.gamepad.lookSpeed
+            : id == "gamepad_pointer_speed"      ? settings.gamepad.pointerSpeed
+                                                 : settings.gamepad.deadZone;
+        target = number;
         return true;
     }
     if (id == "smart_click")

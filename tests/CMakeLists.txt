@@ -99,6 +99,7 @@ add_executable(openyamm_unit_tests
     PotionUpkeepTests.cpp
     GameplayRuleRegressionTests.cpp
     GameInputSystemTests.cpp
+    GamepadTests.cpp
     GlUniformCacheTests.cpp
     HudDrawListTests.cpp
     HudReadingTests.cpp
@@ -232,6 +233,10 @@ add_executable(openyamm_unit_tests
     ../game/app/GameSettings.cpp
     ../game/app/GameInputSystem.cpp
     ../game/app/KeyboardBindings.cpp
+    ../game/app/GamepadBindings.cpp
+    ../game/app/GamepadDevices.cpp
+    ../game/app/GamepadMapper.cpp
+    ../game/app/GamepadNavigation.cpp
     ../game/app/ScreenManager.cpp
     ../engine/AudioSystem.cpp
     ../engine/UserDataPaths.cpp

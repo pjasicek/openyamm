@@ -424,7 +424,7 @@ elements:
     - id: SettingsControlsKeyboardButton
       anchor: top_left
       offset_x: 0.0
-      offset_y: 420.9775
+      offset_y: 695.9128
       width: 118.6501
       height: 20.2667
       z_index: 10
@@ -492,6 +492,23 @@ elements:
       interactive: false
       text:
         value: Inventory
+        font: fondamento
+        color: '#e0c990'
+        align_x: left
+        align_y: middle
+        scale: 0.4
+        pad_x: 0.0
+    - id: SettingsControlsGroup4
+      anchor: top_left
+      offset_x: 0.0
+      offset_y: 414.9775
+      width: 525.3333
+      height: 18.1333
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Gamepad
         font: fondamento
         color: '#e0c990'
         align_x: left
@@ -856,6 +873,331 @@ elements:
         align_y: middle
         scale: 0.71529
         pad_x: 6.9333
+    - id: SettingsControlsGamepadLabel
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 440.5775
+      width: 435.7333
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Gamepad
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsControlsGamepadDescription
+      anchor: top_left
+      offset_x: 1.6
+      offset_y: 456.786
+      width: 435.7333
+      height: 11.5168
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Play with an Xbox, PlayStation or Switch pad. Assign its buttons on the Keyboard tab.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsControlsGamepadControl
+      anchor: top_left
+      offset_x: 453.3333
+      offset_y: 438.3612
+      width: 70.4
+      height: 32.158
+      z_index: 10
+      visible: true
+      interactive: true
+      asset:
+        default: hud_x2/menus/omenu_toggle_off.png
+        selected: hud_x2/menus/omenu_toggle_on.png
+    - id: SettingsControlsGamepadPromptsLabel
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 479.5028
+      width: 383.2
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Button names
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsControlsGamepadPromptsDescription
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 495.7113
+      width: 383.2
+      height: 23.0336
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: 'Which pad''s button names the menus show: the connected pad''s, or a family of your choice.'
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsControlsGamepadPromptsControl
+      anchor: top_left
+      offset_x: 412.8
+      offset_y: 487.3905
+      width: 110.9333
+      height: 23.4667
+      z_index: 10
+      visible: true
+      interactive: true
+      asset:
+        default: hud_x2/menus/omenu_text_field.png
+      text:
+        value: '{gamepad_prompts}'
+        font: menu_lucida
+        color: '#e9dcc0'
+        align_x: left
+        align_y: middle
+        scale: 0.71529
+        pad_x: 6.9333
+    - id: SettingsControlsGamepadLookSpeedLabel
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 529.9449
+      width: 370.9333
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Look speed
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsControlsGamepadLookSpeedDescription
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 546.1534
+      width: 370.9333
+      height: 11.5168
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: How fast the right stick turns the view.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsControlsGamepadLookSpeedControl
+      anchor: top_left
+      offset_x: 400.5333
+      offset_y: 535.8076
+      width: 88.5333
+      height: 16.0
+      z_index: 10
+      visible: true
+      interactive: true
+    - id: SettingsControlsGamepadLookSpeedValue
+      anchor: top_left
+      offset_x: 497.0666
+      offset_y: 537.9409
+      width: 26.6667
+      height: 11.7333
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: '{gamepad_look_speed}%'
+        font: menu_lucida
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.67765
+        pad_x: 0.0
+    - id: SettingsControlsGamepadPointerSpeedLabel
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 568.8702
+      width: 370.9333
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Pointer speed
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsControlsGamepadPointerSpeedDescription
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 585.0787
+      width: 370.9333
+      height: 11.5168
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: How fast the right stick moves the pointer on screens.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsControlsGamepadPointerSpeedControl
+      anchor: top_left
+      offset_x: 400.5333
+      offset_y: 574.7329
+      width: 88.5333
+      height: 16.0
+      z_index: 10
+      visible: true
+      interactive: true
+    - id: SettingsControlsGamepadPointerSpeedValue
+      anchor: top_left
+      offset_x: 497.0666
+      offset_y: 576.8662
+      width: 26.6667
+      height: 11.7333
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: '{gamepad_pointer_speed}%'
+        font: menu_lucida
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.67765
+        pad_x: 0.0
+    - id: SettingsControlsGamepadInvertLookYLabel
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 607.7955
+      width: 423.7333
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Invert look
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsControlsGamepadInvertLookYDescription
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 624.004
+      width: 423.7333
+      height: 11.5168
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Push the right stick up to look down, and down to look up.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsControlsGamepadInvertLookYControl
+      anchor: top_left
+      offset_x: 453.3333
+      offset_y: 605.5792
+      width: 70.4
+      height: 32.158
+      z_index: 10
+      visible: true
+      interactive: true
+      asset:
+        default: hud_x2/menus/omenu_toggle_off.png
+        selected: hud_x2/menus/omenu_toggle_on.png
+    - id: SettingsControlsGamepadDeadZoneLabel
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 646.7208
+      width: 370.9333
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Stick dead zone
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsControlsGamepadDeadZoneDescription
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 662.9293
+      width: 370.9333
+      height: 11.5168
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: How far a stick moves before it counts. Raise it for a worn stick that drifts.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsControlsGamepadDeadZoneControl
+      anchor: top_left
+      offset_x: 400.5333
+      offset_y: 652.5835
+      width: 88.5333
+      height: 16.0
+      z_index: 10
+      visible: true
+      interactive: true
+    - id: SettingsControlsGamepadDeadZoneValue
+      anchor: top_left
+      offset_x: 497.0666
+      offset_y: 654.7168
+      width: 26.6667
+      height: 11.7333
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: '{gamepad_dead_zone}%'
+        font: menu_lucida
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.67765
+        pad_x: 0.0
   - id: SettingsControlsNavigationRule
     anchor: top_left
     offset_x: 201.6

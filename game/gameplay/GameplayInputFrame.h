@@ -1,5 +1,7 @@
 #pragma once
 
+#include "game/app/GamepadBindings.h"
+#include "game/app/GamepadNavigation.h"
 #include "game/app/KeyboardBindings.h"
 
 #include <SDL3/SDL.h>
@@ -51,6 +53,15 @@ struct GameplayInputFrame
     bool mobileTouchDragReleased = false;
     float mobileTouchDragStartX = 0.0f;
     float mobileTouchDragStartY = 0.0f;
+    // Right-stick look from a gamepad in play, in mouse pixels: the camera turns by it under either control preset.
+    float gamepadLookX = 0.0f;
+    float gamepadLookY = 0.0f;
+    // Set while a gamepad is connected: a screen adds what can be clicked, for the D-pad.
+    GamepadNavigationTargets *pGamepadTargets = nullptr;
+    bool gamepadConnected = false;
+    // A gamepad drives the pointer (pointerX, pointerY): the game draws it and hides the system's cursor.
+    bool gamepadPointerActive = false;
+    GamepadStyle gamepadStyle = GamepadStyle::Xbox;
     GameplayButtonInputState leftMouseButton = {};
     GameplayButtonInputState rightMouseButton = {};
     GameplayButtonInputState middleMouseButton = {};
@@ -86,6 +97,14 @@ struct GameplayInputFrame
         return scancode > SDL_SCANCODE_UNKNOWN && scancode < SDL_SCANCODE_COUNT
             ? keyboardPressCounts[scancode]
             : 0;
+    }
+
+    void addGamepadTarget(float x, float y, float width, float height, bool adjustable = false) const
+    {
+        if (pGamepadTargets != nullptr)
+        {
+            pGamepadTargets->add(x, y, width, height, adjustable);
+        }
     }
 
     const GameplayButtonInputState &action(KeyboardAction keyboardAction) const

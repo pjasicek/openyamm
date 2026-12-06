@@ -1,0 +1,83 @@
+# Gamepad
+
+Desktop gamepad support through SDL3's gamepad API (Xbox, PlayStation, Switch and anything SDL maps). Adapted in 3.11
+from jimmyownd-hash's pull request #87: its button layout, Back tap/hold layer and thresholds are kept; it was rebuilt
+so the pad sets actions directly, as the mobile touch controls do, instead of faking keyboard and mouse events.
+
+## Pieces
+
+| File | What it does |
+|---|---|
+| `game/app/GamepadBindings.h/.cpp` | Buttons, the default bindings, `[gamepad_input]` names, display names per pad family. |
+| `game/app/GamepadMapper.h/.cpp` | Pure: one frame's `GamepadState` to actions, walking speed, look, Escape, clicks, wheel, pointer, D-pad navigation. Unit tested (`tests/GamepadTests.cpp`). |
+| `game/app/GamepadNavigation.h/.cpp` | Pure: the targets a screen lists and `gamepadNavigationStep`, the nearest target in a direction. |
+| `game/app/GamepadDevices.h/.cpp` | SDL: opens pads, starts the gamepad subsystem only while the setting is on, merges every open pad into one state. |
+| `game/app/GameInputSystem.cpp` | Merges the mapper's output into `GameplayInputFrame` beside keyboard and mouse. |
+| `game/gameplay/GameplayGamepadTargets.h` | `addHudGamepadTargets`: HUD layout elements as D-pad targets. |
+
+## Behaviour
+
+- **In play** (no screen open, `GameInputSystem::setRightButtonInPlay`): the left stick sets the movement actions in
+  eight directions plus `movementSpeedScale` (full speed at 90 % deflection), the right stick turns the camera through
+  `gamepadLookX/Y` (applied in both cameras, either control preset), and buttons press their bound actions.
+- **Back** is the layer button: a button pressed while Back is held is its second-layer binding; Back tapped alone is
+  its own binding (the inventory) for one frame. A press keeps what it resolved to until released.
+- **Start** is Escape everywhere. It cannot be bound alone.
+- **On screens**: A is a left click, X a right click, B Escape, the D-pad moves the pointer to the nearest listed
+  target, the left stick scrolls like a wheel, the right stick moves the pointer. The game draws the pointer (an ImGui
+  foreground triangle, `GameApplication::drawGamepadPointer`) and hides the system cursor; moving or clicking the mouse
+  takes over again. Nothing warps the system cursor (Wayland-safe).
+- Left and right on a target listed as adjustable (a settings slider) are the arrow keys instead.
+- A button bound to several actions holds them all, as a key does (each screen reads the actions of its context).
+- While the buttons are captured (a binding being assigned, the console, the co-op chat line) and for the frame after,
+  presses do nothing and held buttons let go; they count again once released. So the button that ends a capture
+  does not also click, close or leave the screen.
+- A stick counts only after it has rested inside its dead zone once, and marks the pad as used only as it leaves the
+  dead zone: a stick resting off centre at connection, or drifting, neither walks the party nor takes the pointer
+  from the mouse. A screen that opens while the left stick is pushed waits for it to centre before scrolling.
+- A pad unplugged mid-press acts on nothing (no Back tap, no click on release).
+- Back held for any time and released alone is a tap, as in PR #87 (no time limit).
+
+## D-pad targets
+
+A screen lists what can be clicked each frame while a pad is connected (`GameplayInputFrame::addGamepadTarget`). The
+D-pad steps among last frame's list. Listed in 3.11:
+
+- every `MenuDesignScreen` hotspot (main menu, pause menu, settings, save/load, new game), sliders adjustable;
+- rest buttons, dialogue topics and Goodbye (and the map transition reset popup's buttons), the character page's
+  tab buttons and Exit (with an item in hand also the doll and the bag), the journal's tabs, Close and map zoom.
+
+Not yet: shop shelves, chests, the inventory grid cells, spellbook pages, MM9's talk bar. There the right stick's
+pointer works.
+Adding a screen means calling `addHudGamepadTargets` or `input.addGamepadTarget` where its input handler resolves its
+buttons.
+
+## Settings
+
+`[gamepad]` in `settings.ini` (`enabled`, `look_speed`, `pointer_speed`, `dead_zone`, `invert_look_y`,
+`prompts`) and
+`[gamepad_input]` (one line per changed action: `attack = rt`, `quick_save = back+rb`, `cast_ready = unbound`). Only
+values that differ from the defaults are written. The Controls tab has the Gamepad group (catalog rows
+`gamepad*`, desktop only); the Keyboard tab's device switch shows the pad list, where a binding is captured by
+pressing a button (Back held with it for the second layer, Start cancels). Restore on the Keyboard tab in pad mode
+restores the pad bindings only.
+
+Button names (`prompts`: `auto`, `xbox`, `playstation`, `nintendo`) chooses whose names the menus show; Connected pad
+follows the connected pad (`SDL_GetGamepadType`; a generic pad or none shows Xbox names). Buttons are read by
+position whatever the names: Xbox A, PlayStation Cross and Switch B are the same bottom button.
+
+The Keyboard tab's third view, Gamepad layout (`MainMenuScreen::drawGamepadLayout`), draws the pad from plain shapes
+with a callout per button: its actions in the current bindings, the plain buttons or the second layer with Back held
+(the switch at the top). The drawn part lights up under the pointer's callout; a callout's keycap opens the list at
+its action, where it is reassigned. PlayStation pads are drawn with the D-pad above the left stick.
+
+## Tests
+
+- `./build/tests/openyamm_unit_tests --test-case='*gamepad*'`
+- Scenarios `tests/scenarios/gamepad/*.yml` use the `gamepad` step (`ScenarioRuntimeDriver::holdGamepad`), which runs
+  the same mapper. The pause menu and quick save/load are handled by `GameApplication`, outside scenarios.
+
+## Later
+
+Kenney CC0 button glyphs in place of text names (and in the layout picture); D-pad targets for shops, chests and
+the inventory grid; rumble.

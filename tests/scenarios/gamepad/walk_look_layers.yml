@@ -1,0 +1,47 @@
+id: gamepad.walk_look_layers
+title: "Gamepad - the left stick walks at its share of full speed, the right stick turns, Back held is the second layer"
+world: mm6
+mode: faithful
+tags: [gamepad, input]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+  # The gamepad step drives the game's own mapping (game/app/GamepadMapper.cpp) with the default bindings.
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 90, pitch: 0}
+  - assert: {party_position: {x: -9728, y: -11319, radius: 1, facing: 512, facing_within: 4}}
+  # A pad's sticks count once they have rested in the middle (GamepadMapper): the pad connects at rest.
+  - gamepad: {seconds: 0.1}
+  # Full deflection forward walks at full speed, about 760 units a second here.
+  - gamepad: {left_stick: [0, -1], seconds: 1}
+  - gamepad: {seconds: 0.2}
+  - assert: {party_position: {x: -9728, y: -10557, radius: 40}}
+  # Deflected a little past half, half speed.
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 90, pitch: 0}
+  - gamepad: {left_stick: [0, -0.55], seconds: 1}
+  - gamepad: {seconds: 0.2}
+  - assert: {party_position: {x: -9728, y: -10938, radius: 40}}
+  # Inside the dead zone the party stands.
+  - set_pose: {map: oute3.odm, x: -9728, y: -11319, z: 200, yaw_degrees: 90, pitch: 0}
+  - gamepad: {left_stick: [0.1, -0.15], seconds: 0.5}
+  - assert: {party_position: {x: -9728, y: -11319, radius: 2}}
+  # The right stick turns the view: pushed right for 0.3 s at the default look speed, about 70 degrees clockwise.
+  - gamepad: {right_stick: [1, 0], seconds: 0.3}
+  - gamepad: {seconds: 0.1}
+  - assert: {party_position: {x: -9728, y: -11319, radius: 2, facing: 116, facing_within: 24}}
+  # The D-pad's left opens the scroll popup; with Back held it is Land instead, and the popup stays shut.
+  - assert: {quick_item_popup: {kind: none}}
+  - gamepad: {buttons: [back]}
+  - gamepad: {buttons: [back, dpad_left]}
+  - gamepad: {buttons: [back]}
+  - gamepad: {seconds: 0.1}
+  - assert: {quick_item_popup: {kind: none}}
+  - gamepad: {buttons: [dpad_left]}
+  - gamepad: {seconds: 0.1}
+  - assert: {quick_item_popup: {kind: scrolls, member_index: 0}}
+  - gamepad: {buttons: [dpad_left]}
+  - gamepad: {seconds: 0.1}
+  - assert: {quick_item_popup: {kind: none}}
+  # The D-pad's down opens the potion popup.
+  - gamepad: {buttons: [dpad_down]}
+  - gamepad: {seconds: 0.1}
+  - assert: {quick_item_popup: {kind: potions, member_index: 0}}

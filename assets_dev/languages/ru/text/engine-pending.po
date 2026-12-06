@@ -7671,10 +7671,6 @@ msgid "Ophira"
 msgstr "Офира"
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Options"
-msgstr "Настройки"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid ""
 "Ordinarily I sell things like this %s for %d gold. But you drive a hard bargain-- I'll sell it to you for %d."
 msgstr ""

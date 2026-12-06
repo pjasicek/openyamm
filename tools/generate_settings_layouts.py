@@ -231,7 +231,11 @@ def main():
             print(f"stale: {path.relative_to(ROOT)}", file=sys.stderr)
         return 1 if stale else 0
     for path in stale:
-        path.write_text(outputs[path])
+        # assets_dev files may share their inode with test roots in output/: a new file, never an edit in place.
+        temp = path.with_name(f".{path.name}.tmp")
+        temp.write_text(outputs[path])
+        temp.chmod(0o644)
+        temp.replace(path)
         print(f"wrote {path.relative_to(ROOT)}")
     return 0
 

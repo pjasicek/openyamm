@@ -1,4 +1,5 @@
 #include "game/gameplay/GameplayPartyOverlayInputController.h"
+#include "game/gameplay/GameplayGamepadTargets.h"
 #include "game/ui/GameplaySoloTalentsPage.h"
 #include "game/ui/GameplayWebOfWorlds.h"
 #include "engine/Localization.h"
@@ -2708,6 +2709,16 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
                 pInventoryGridLayout->width,
                 pInventoryGridLayout->height);
         };
+
+    // A gamepad's D-pad: the page buttons and Exit, and with an item in hand the doll and the bag.
+    addHudGamepadTargets(context, input,
+        {"CharacterStatsButton", "CharacterSkillsButton", "CharacterInventoryButton", "CharacterAwardsButton",
+            "CharacterExitButton"});
+
+    if (!isReadOnlyAdventurersInnView && context.heldInventoryItem().active)
+    {
+        addHudGamepadTargets(context, input, {"CharacterDollPanel", "CharacterInventoryGrid"});
+    }
 
     const auto findCharacterPointerTarget =
         [&context,

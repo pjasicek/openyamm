@@ -207,6 +207,8 @@ private:
     void updateDebugConsoleDataOptions();
     void beginDebugConsoleFrame();
     void renderDebugConsoleFrame(int width, int height);
+    // Draws a gamepad's pointer over everything while it drives one; true when it drew.
+    bool drawGamepadPointer();
     // The indoor portal debug view (console `portals`): its per-second averages, the readout and the sector labels in
     // the ImGui pass, and the `[PortalView]` log line. Returns whether it drew anything.
     bool renderIndoorPortalDebugReadout(int width, int height);
@@ -596,6 +598,8 @@ private:
     GameImGuiBgfxRenderer m_debugConsoleRenderer;
     bool m_debugConsoleRendererInitialized = false;
     bool m_debugConsoleFrameBegun = false;
+    // drawGamepadPointer hid the system cursor.
+    bool m_gamepadCursorHidden = false;
     bool m_debugConsoleCommandsRegistered = false;
     std::optional<PendingDebugMapJump> m_pendingDebugMapJump;
     // The arguments of a `testparty` that starts a new game, run at the start of the next frame.

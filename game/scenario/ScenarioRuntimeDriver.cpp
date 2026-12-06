@@ -775,6 +775,97 @@ bool ScenarioRuntimeDriver::holdGameplayAction(KeyboardAction action, float seco
     return true;
 }
 
+bool ScenarioRuntimeDriver::holdGamepad(const GamepadState &state, float seconds, std::string &failure)
+{
+    if (!std::isfinite(seconds) || seconds <= 0.0f || worldRuntime() == nullptr)
+    {
+        failure = "gamepad requires an active world and a positive finite duration";
+        return false;
+    }
+
+    GameSession &session = ScenarioGameApplicationAccess::gameSession(m_application);
+    const GamepadBindings &bindings = ScenarioGameApplicationAccess::settings(m_application).gamepad.bindings;
+    const auto buttonState = [](bool held, bool wasHeld)
+    {
+        return GameplayButtonInputState{held, held && !wasHeld, !held && wasHeld};
+    };
+    float remaining = seconds;
+
+    while (remaining > 0.0f)
+    {
+        const float deltaSeconds = std::min(RuntimeStepSeconds, remaining);
+        GameplayInputFrame input = {};
+        input.screenWidth = ScenarioViewWidth;
+        input.screenHeight = ScenarioViewHeight;
+        input.pointerX = ScenarioViewWidth * 0.5f;
+        input.pointerY = ScenarioViewHeight * 0.5f;
+        input.gamepadConnected = true;
+        GamepadMapperInput mapperInput;
+        mapperInput.pState = &state;
+        mapperInput.pBindings = &bindings;
+        mapperInput.inPlay =
+            session.gameplayScreenRuntime().currentHudScreenState() == GameplayHudScreenState::Gameplay;
+        mapperInput.screenWidth = ScenarioViewWidth;
+        mapperInput.screenHeight = ScenarioViewHeight;
+        mapperInput.mousePointerX = input.pointerX;
+        mapperInput.mousePointerY = input.pointerY;
+        mapperInput.deltaSeconds = deltaSeconds;
+        GamepadFrameOutput output = m_gamepadMapper.update(mapperInput, GamepadMapperSettings{});
+
+        // The D-pad moves among what the screen listed last frame, as GameInputSystem does.
+        for (const uint8_t direction :
+            {GamepadNavigateUp, GamepadNavigateDown, GamepadNavigateLeft, GamepadNavigateRight})
+        {
+            if (output.pointer && (output.navigation & direction) != 0)
+            {
+                if (const std::optional<std::array<float, 2>> step = gamepadNavigationStep(
+                        m_gamepadTargets.targets(), (*output.pointer)[0], (*output.pointer)[1], direction))
+                {
+                    m_gamepadMapper.setPointer((*step)[0], (*step)[1]);
+                    output.pointer = step;
+                }
+            }
+        }
+
+        m_gamepadTargets.clear();
+        input.pGamepadTargets = &m_gamepadTargets;
+
+        if (output.pointer)
+        {
+            input.pointerX = (*output.pointer)[0];
+            input.pointerY = (*output.pointer)[1];
+            input.gamepadPointerActive = true;
+        }
+
+        for (size_t index = 0; index < KeyboardActionCount; ++index)
+        {
+            input.actions[index] = buttonState(output.actionHeld[index], m_gamepadActionHeld[index]);
+            m_gamepadActionHeld[index] = output.actionHeld[index];
+        }
+
+        input.leftMouseButton = buttonState(output.leftClickHeld, m_gamepadLeftClickHeld);
+        input.rightMouseButton = buttonState(output.rightClickHeld, m_gamepadRightClickHeld);
+        m_gamepadLeftClickHeld = output.leftClickHeld;
+        m_gamepadRightClickHeld = output.rightClickHeld;
+        input.keyboardHeld[SDL_SCANCODE_ESCAPE] = output.escapeHeld;
+        input.keyboardPressCounts[SDL_SCANCODE_ESCAPE] = output.escapePressed ? 1 : 0;
+        input.mouseWheelDelta = output.wheelDelta;
+        input.movementSpeedScale = output.movementSpeedScale.value_or(1.0f);
+        input.gamepadLookX = output.lookX;
+        input.gamepadLookY = output.lookY;
+
+        if (!advanceMovementFrame(input, deltaSeconds, true, failure))
+        {
+            return false;
+        }
+
+        remaining -= deltaSeconds;
+    }
+
+
+    return true;
+}
+
 bool ScenarioRuntimeDriver::selectPartyMember(size_t memberIndex, std::string &failure)
 {
     if (party() == nullptr || memberIndex >= 5 || party()->member(memberIndex) == nullptr)

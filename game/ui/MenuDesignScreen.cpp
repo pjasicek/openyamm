@@ -99,6 +99,11 @@ bool MenuDesignScreen::keyPressed(SDL_Scancode key) const
     return inputFrame().scancodePressCount(key) != 0;
 }
 
+void MenuDesignScreen::hideDesignElement(const std::string &id)
+{
+    m_hiddenDesignElements.push_back(id);
+}
+
 void MenuDesignScreen::beginDesign(const std::string &screen)
 {
     m_revealFocus.reset();
@@ -111,6 +116,7 @@ void MenuDesignScreen::beginDesign(const std::string &screen)
         m_contentDrag.reset();
     }
     m_designScreen = screen;
+    m_hiddenDesignElements.clear();
     setDesignClip(std::nullopt);
     if (leftMouseJustPressed() || rightMouseJustPressed())
     {
@@ -272,7 +278,9 @@ void MenuDesignScreen::drawDesign()
             clipped = clipped || pAncestor->parentId.find("Viewport") != std::string::npos;
             pAncestor = m_designLayouts.findElement(pAncestor->parentId);
         }
-        if (!element.visible || element.interactive || clipped || id.ends_with("Background"))
+        if (!element.visible || element.interactive || clipped || id.ends_with("Background")
+            || std::find(m_hiddenDesignElements.begin(), m_hiddenDesignElements.end(), id)
+                != m_hiddenDesignElements.end())
         {
             continue;
         }
@@ -471,6 +479,23 @@ void MenuDesignScreen::outline(const Rect &rect, uint32_t color)
     drawSolidRect({rect.x + rect.width - w, rect.y, w, rect.height}, color);
 }
 
+void MenuDesignScreen::addGamepadTarget(const Rect &rect, bool adjustable) const
+{
+    float left = rect.x;
+    float top = rect.y;
+    float right = rect.x + rect.width;
+    float bottom = rect.y + rect.height;
+    // Only the part a scrolled list shows can be reached.
+    if (m_designClip)
+    {
+        left = std::max(left, m_designClip->x);
+        top = std::max(top, m_designClip->y);
+        right = std::min(right, m_designClip->x + m_designClip->width);
+        bottom = std::min(bottom, m_designClip->y + m_designClip->height);
+    }
+    inputFrame().addGamepadTarget(left, top, right - left, bottom - top, adjustable);
+}
+
 bool MenuDesignScreen::pointerInside(const Rect &rect) const
 {
     return hitTest(rect) && (!m_designClip || hitTest(*m_designClip));
@@ -494,10 +519,19 @@ MenuDesignScreen::Hotspot MenuDesignScreen::hotspot(const std::string &id, const
             m_focusRects[id] = rect;
         }
     }
+    if (available)
+    {
+        addGamepadTarget(rect);
+    }
     result.hovered = available && pointerInside(rect);
     if (result.hovered && leftMouseJustPressed())
     {
         m_pressed = id;
+        m_focus = id;
+    }
+    // A gamepad's pointer focuses what it rests on, so a slider under it takes the D-pad's left and right.
+    if (result.hovered && inputFrame().gamepadPointerActive)
+    {
         m_focus = id;
     }
     result.pressed = result.hovered && leftMouseDown() && m_pressed == id;

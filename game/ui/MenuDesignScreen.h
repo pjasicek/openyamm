@@ -63,7 +63,11 @@ class MenuDesignScreen : public MenuScreenBase
     void setModalChoiceFont(const std::string &font);
     void setTextEditing(bool editing);
     void setDesignClip(const std::optional<Rect> &rect);
+    // A static text of the layout that drawDesign leaves out this frame (cleared by beginDesign).
+    void hideDesignElement(const std::string &id);
     bool pointerInside(const Rect &rect) const;
+    // What a gamepad's D-pad can move to (clipped to a scrolled list); adjustable for sliders.
+    void addGamepadTarget(const Rect &rect, bool adjustable = false) const;
     bool keyPressed(SDL_Scancode key) const;
     bool focused(const std::string &id) const;
     void revealFocus(const Rect &viewport, float &scroll) const;
@@ -76,6 +80,7 @@ class MenuDesignScreen : public MenuScreenBase
     UiLayoutManager m_designLayouts;
 
   private:
+    std::vector<std::string> m_hiddenDesignElements;
     std::vector<std::string> wrapParagraph(const std::string &paragraph, const std::string &font, float scale,
                                            float width);
     std::string m_designScreen;

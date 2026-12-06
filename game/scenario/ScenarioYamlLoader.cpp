@@ -140,6 +140,8 @@ const std::vector<StepKeys> &stepKeyTable()
             "target", "method", "shortcut"}},
         {ScenarioStepKind::SetPose, concatKeys({PoseKeys, {"pose"}})},
         {ScenarioStepKind::PressAction, {"action", "member_index", "seconds", "expect_before", "expect"}},
+        {ScenarioStepKind::Gamepad,
+            {"buttons", "left_stick", "right_stick", "left_trigger", "right_trigger", "seconds"}},
         {ScenarioStepKind::PressInteract, InteractionReplayKeys},
         {ScenarioStepKind::SpeakNpc, {"source_id",
             // recorded:
@@ -415,6 +417,12 @@ bool ScenarioYamlLoader::parseStepKind(const std::string &value, ScenarioStepKin
     if (value == "press_action")
     {
         kind = ScenarioStepKind::PressAction;
+        return true;
+    }
+
+    if (value == "gamepad")
+    {
+        kind = ScenarioStepKind::Gamepad;
         return true;
     }
 

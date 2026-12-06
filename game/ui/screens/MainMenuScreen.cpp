@@ -1,5 +1,7 @@
 #include "game/ui/screens/MainMenuScreen.h"
 
+#include "game/app/GamepadDevices.h"
+
 #include "engine/Localization.h"
 #include "engine/Utf8Text.h"
 #include "game/app/GameUpdater.h"
@@ -10,6 +12,7 @@
 
 #include <yaml-cpp/yaml.h>
 #include <algorithm>
+#include <tuple>
 #include <cmath>
 #include <cstdlib>
 #include <set>
@@ -153,6 +156,17 @@ void setRulesetSettingValue(RulesetOptions &options, const std::string &id, cons
             }
         }
     }
+}
+std::string fixedGamepadControlsText(GamepadStyle style)
+{
+    const auto name = [style](GamepadButton button) { return gamepadButtonDisplayName(button, style); };
+    return Engine::tr("The left stick walks, the right stick looks around, {start} opens and closes "
+                      "the menu.\nOn screens the right stick or the D-pad moves the pointer: {a} clicks, "
+                      "{x} right-clicks, {b} closes.",
+                      {{"start", name(GamepadButton::Start)},
+                       {"a", name(GamepadButton::A)},
+                       {"x", name(GamepadButton::X)},
+                       {"b", name(GamepadButton::B)}});
 }
 } // namespace
 
@@ -844,6 +858,10 @@ size_t MainMenuScreen::dirtyCount() const
         {
             ++count;
         }
+        if (m_draft.gamepad.binding(binding.action) != m_committed.gamepad.binding(binding.action))
+        {
+            ++count;
+        }
     }
     // Restoring values that already equal their defaults still releases them from the player's file.
     if (count == 0 && m_draft.fileState.storedKeys != m_committed.fileState.storedKeys)
@@ -1028,7 +1046,12 @@ void MainMenuScreen::restoreDefaults()
                     }
                     return;
                 }
-                if (m_section == "keyboard")
+                if (m_section == "keyboard" && m_gamepadBindings)
+                {
+                    m_draft.gamepad.bindings = createDefaultGamepadBindings();
+                    restoredKeys.push_back("gamepad_input.");
+                }
+                else if (m_section == "keyboard")
                 {
                     m_draft.keyboard.restoreDefaults(m_draft.controlScheme);
                     restoredKeys.push_back("input.");
@@ -1046,7 +1069,8 @@ void MainMenuScreen::restoreDefaults()
                     if (m_section == "controls")
                     {
                         m_draft.keyboard.restoreDefaults(m_draft.controlScheme);
-                        restoredKeys.push_back("input.");
+                        // The gamepad rows' INI keys are not their menu ids: release the whole [gamepad] section.
+                        restoredKeys.insert(restoredKeys.end(), {"input.", "gamepad."});
                     }
                     if (m_section == "video")
                     {
@@ -1193,6 +1217,13 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
     const std::string prefix = "Settings" + capitalized(m_section);
     loadDesign("gameplay/settings_" + m_section);
     beginDesign(prefix);
+    if (m_section == "keyboard" && m_gamepadBindings)
+    {
+        for (const char *pColumn : {"Column0", "Column1", "Column2", "Column3"})
+        {
+            hideDesignElement(prefix + pColumn);
+        }
+    }
     drawDesign();
     if (m_lootFilterOpen)
     {
@@ -1282,6 +1313,8 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
         const Rect rect = designRect(id);
         contentHeight = std::max(contentHeight, (rect.y + rect.height - viewport.y) / designScale() + 14);
     }
+    // Configure Keyboard goes below the last row listed (Android leaves out the desktop-only rows).
+    const float keyboardButtonY = contentHeight + 7.5f;
     if (m_section == "controls")
     {
         contentHeight += 55;
@@ -1365,6 +1398,10 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
         {
             // A slider snapping to its options; a value that is none of them (Custom) shows no thumb.
             button(id, rect, "", "text_field", enabled);
+            if (enabled)
+            {
+                addGamepadTarget(rect, true);
+            }
             const int count = int(setting.options.size());
             int current = -1;
             std::string display = capitalized(value);
@@ -1414,6 +1451,10 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
         else
         {
             button(id, rect, "", "text_field", enabled);
+            if (enabled)
+            {
+                addGamepadTarget(rect, true);
+            }
             const int amount = std::stoi(value);
             const float fraction = float(amount - setting.minimum) / std::max(1, setting.maximum - setting.minimum);
             const float y = rect.y + rect.height / 2;
@@ -1443,7 +1484,7 @@ void MainMenuScreen::drawSettings(float deltaSeconds)
     if (m_section == "controls")
     {
         Rect rect = designRect(prefix + "KeyboardButton");
-        rect.y -= m_scroll * designScale();
+        rect.y = viewport.y + (keyboardButtonY - m_scroll) * designScale();
         if (button("configure-keyboard", rect, Engine::tr("Configure Keyboard"), "button_small"))
         {
             m_section = "keyboard";
@@ -1490,17 +1531,59 @@ std::optional<float> MainMenuScreen::sliderDragPosition(const std::string &id, c
 
 void MainMenuScreen::drawKeyboard(const std::string &prefix, const Rect &viewport)
 {
+    const float scale = designScale();
+    // The search field gives the right of its place to the Keyboard / Gamepad switch.
+    Rect searchRect = designRect(prefix + "Search");
+    const Rect deviceRect{searchRect.x + searchRect.width - 116 * scale, searchRect.y, 116 * scale, searchRect.height};
+    searchRect.width -= 122 * scale;
     if (m_searchEditing &&
-        (keyPressed(SDL_SCANCODE_TAB) || (leftMouseJustPressed() && !pointerInside(designRect(prefix + "Search")))))
+        (keyPressed(SDL_SCANCODE_TAB) || (leftMouseJustPressed() && !pointerInside(searchRect))))
     {
         m_searchEditing = false;
         setTextEditing(false);
     }
-    if (button("binding-search", designRect(prefix + "Search"), "", "text_field"))
+    const bool layoutView = m_gamepadBindings && m_gamepadLayout;
+    if (!layoutView && button("binding-search", searchRect, "", "text_field"))
     {
         m_searchEditing = true;
         setTextEditing(true);
     }
+    const std::string deviceLabel = layoutView          ? Engine::tr("Gamepad layout")
+                                    : m_gamepadBindings ? Engine::tr("Gamepad")
+                                                        : Engine::tr("Keyboard");
+    if (selectBox("binding-device", deviceRect, deviceLabel, true, 12.16f))
+    {
+        confirm(Engine::tr("Bindings"), "",
+                {Engine::tr("Keyboard and mouse"), Engine::tr("Gamepad"), Engine::tr("Gamepad layout")},
+                [this](int index)
+                {
+                    if (index >= 0)
+                    {
+                        m_gamepadBindings = index >= 1;
+                        m_gamepadLayout = index == 2;
+                        m_scroll = 0;
+                    }
+                }, true);
+    }
+    const GamepadStyle gamepadStyle = shownGamepadStyle();
+    if (layoutView)
+    {
+        drawGamepadLayout(viewport, gamepadStyle);
+        return;
+    }
+    if (m_gamepadBindings)
+    {
+        // The headings over the wider pad keycaps.
+        label(prefix + "Column0", Engine::tr("Action"));
+        label(prefix + "Column1", Engine::tr("Assigned button"), 0, 0, -28);
+        label(prefix + "Column2", Engine::tr("Action"));
+        label(prefix + "Column3", Engine::tr("Assigned button"), 0, 0, -28);
+    }
+    const auto bindingText = [this, gamepadStyle](KeyboardAction action)
+    {
+        return m_gamepadBindings ? gamepadBindingDisplayName(m_draft.gamepad.binding(action), gamepadStyle)
+                                 : inputBindingDisplayName(m_draft.keyboard.binding(action));
+    };
     label(prefix + "Search",
           m_search.empty() ? Engine::tr("Search actions or keys...") : m_search + (m_searchEditing ? "_" : ""));
     if (selectBox("binding-filter", designRect(prefix + "GroupFilter"), m_bindingGroup, true, 12.16f))
@@ -1526,7 +1609,14 @@ void MainMenuScreen::drawKeyboard(const std::string &prefix, const Rect &viewpor
     std::vector<const Binding *> filtered;
     for (const Binding &binding : m_bindings)
     {
-        const std::string key = inputBindingDisplayName(m_draft.keyboard.binding(binding.action));
+        // On a pad the left stick walks and turns: the four movement actions have no buttons of their own.
+        if (m_gamepadBindings
+            && (binding.action == KeyboardAction::Forward || binding.action == KeyboardAction::Backward
+                || binding.action == KeyboardAction::Left || binding.action == KeyboardAction::Right))
+        {
+            continue;
+        }
+        const std::string key = bindingText(binding.action);
         if ((m_bindingGroup == Engine::tr("All actions") || m_bindingGroup == binding.group) &&
             lower(binding.name + " " + binding.group + " " + key).find(lower(m_search)) != std::string::npos)
         {
@@ -1538,38 +1628,57 @@ void MainMenuScreen::drawKeyboard(const std::string &prefix, const Rect &viewpor
         (m_bindingGroup == Engine::tr("All actions") || m_bindingGroup == Engine::tr("System")) && m_search.empty();
     const float contentHeight = std::ceil(filtered.size() / 2.0f) * 30 + (fixed ? 85 : 0);
     scrollViewport(viewport, contentHeight, m_scroll);
-    if (m_capture && mouseWheelDelta() != 0.0f)
+    if (m_capture && !m_captureGamepad && mouseWheelDelta() != 0.0f)
     {
         acceptBinding(mouseWheelInputBinding(mouseWheelDelta()));
     }
     setDesignClip(viewport);
-    const float scale = designScale();
+    // A gamepad binding such as "Share + Triangle" needs a wider keycap.
+    const float keyWidth = m_gamepadBindings ? 92.0f : 64.0f;
     for (size_t i = 0; i < filtered.size(); ++i)
     {
         const Binding &binding = *filtered[i];
-        const float width = (viewport.width - 12 * scale) / 2;
+        // Two columns, short of the scrollbar's track.
+        const float width = (viewport.width - 26 * scale) / 2;
         const Rect rect{viewport.x + float(i % 2) * (width + 10 * scale),
                         viewport.y + (float(i / 2) * 30 - m_scroll) * scale, width, 29 * scale};
-        textInRect({rect.x + 5 * scale, rect.y, width - 76 * scale, 18 * scale}, binding.name, "menu_arrus", 12.8f);
-        textInRect({rect.x + 5 * scale, rect.y + 17 * scale, width - 76 * scale, 10 * scale}, binding.group,
+        const float nameWidth = width - (keyWidth + 12) * scale;
+        textInRect({rect.x + 5 * scale, rect.y, nameWidth, 18 * scale}, binding.name, "menu_arrus", 12.8f);
+        textInRect({rect.x + 5 * scale, rect.y + 17 * scale, nameWidth, 10 * scale}, binding.group,
                    "menu_lucida", 7.68f, 0xff99aaa0u);
-        const Rect keyRect{rect.x + width - 66 * scale, rect.y + 3 * scale, 64 * scale, 23 * scale};
+        const Rect keyRect{rect.x + width - (keyWidth + 2) * scale, rect.y + 3 * scale, keyWidth * scale, 23 * scale};
         if (button("binding-" + binding.id, keyRect, "", "keycap"))
         {
-            captureBinding(binding.action);
+            if (m_gamepadBindings)
+            {
+                captureGamepadBinding(binding.action);
+            }
+            else
+            {
+                captureBinding(binding.action);
+            }
         }
-        textInRect(keyRect, inputBindingDisplayName(m_draft.keyboard.binding(binding.action)), "menu_lucida", 10.88f,
-                   0xffc6dfeau, true);
+        textInRect(keyRect, bindingText(binding.action), "menu_lucida", 10.88f, 0xffc6dfeau, true);
     }
     if (fixed)
     {
         const float y = viewport.y + (std::ceil(filtered.size() / 2.0f) * 30 + 8 - m_scroll) * scale;
-        textInRect({viewport.x + 5 * scale, y, viewport.width, 24 * scale}, Engine::tr("Fixed shortcuts"), "fondamento",
-                   14);
-        textInRect({viewport.x + 5 * scale, y + 25 * scale, viewport.width, 50 * scale},
-                   Engine::tr("F9  Quicksave       F10  Quickload\n"
-                              "1-5  Select party member       Escape  Open / close menu"),
-                   "menu_lucida", 11);
+        if (m_gamepadBindings)
+        {
+            textInRect({viewport.x + 5 * scale, y, viewport.width, 24 * scale}, Engine::tr("Fixed controls"),
+                       "fondamento", 14);
+            textInRect({viewport.x + 5 * scale, y + 25 * scale, viewport.width, 50 * scale},
+                       fixedGamepadControlsText(gamepadStyle), "menu_lucida", 11);
+        }
+        else
+        {
+            textInRect({viewport.x + 5 * scale, y, viewport.width, 24 * scale}, Engine::tr("Fixed shortcuts"),
+                       "fondamento", 14);
+            textInRect({viewport.x + 5 * scale, y + 25 * scale, viewport.width, 50 * scale},
+                       Engine::tr("F9  Quicksave       F10  Quickload\n"
+                                  "1-5  Select party member       Escape  Open / close menu"),
+                       "menu_lucida", 11);
+        }
     }
     if (filtered.empty() && !fixed)
     {
@@ -1578,11 +1687,177 @@ void MainMenuScreen::drawKeyboard(const std::string &prefix, const Rect &viewpor
     setDesignClip(std::nullopt);
 }
 
+GamepadStyle MainMenuScreen::shownGamepadStyle() const
+{
+    return gamepadPromptStyle(m_draft.gamepad.prompts).value_or(inputFrame().gamepadStyle);
+}
+
+void MainMenuScreen::drawGamepadLayout(const Rect &viewport, GamepadStyle style)
+{
+    // Design units inside the viewport: 526 wide, short of the scrollbar's track; callouts down both sides, the pad
+    // in the middle, the fixed controls below. A callout's keycap opens the list at its action, where it is reassigned.
+    const float scale = designScale();
+    const auto at = [&](float x, float y, float width, float height)
+    {
+        return Rect{viewport.x + x * scale, viewport.y + (y - m_scroll) * scale, width * scale, height * scale};
+    };
+    // The pad's shapes are drawn 188..338 across.
+    const auto padAt = [&](float x, float y, float width, float height) { return at(x - 7, y, width, height); };
+    scrollViewport(viewport, 226, m_scroll);
+    setDesignClip(viewport);
+
+    const std::string back = gamepadButtonDisplayName(GamepadLayerButton, style);
+    if (button("pad-layout-plain", at(179, 0, 82, 18), Engine::tr("Buttons"), "tab", true,
+               !m_gamepadLayoutLayer, "menu_lucida"))
+    {
+        m_gamepadLayoutLayer = false;
+    }
+    if (button("pad-layout-layer", at(265, 0, 82, 18), Engine::tr("With {back} held", {{"back", back}}),
+               "tab", true, m_gamepadLayoutLayer, "menu_lucida"))
+    {
+        m_gamepadLayoutLayer = true;
+    }
+
+    // Where each button sits on the drawn pad. PlayStation pads have the D-pad above the left stick.
+    const bool playStation = style == GamepadStyle::PlayStation;
+    const float leftStickX = playStation ? 236 : 209;
+    const float leftStickY = playStation ? 92 : 58;
+    const float dpadX = playStation ? 221 : 251;
+    const float dpadY = playStation ? 72 : 104;
+    struct Part
+    {
+        GamepadButton button;
+        float x, y, width, height;
+    };
+    const Part parts[] = {
+        {GamepadButton::LeftTrigger, 205, 30, 34, 8},
+        {GamepadButton::RightTrigger, 301, 30, 34, 8},
+        {GamepadButton::LeftShoulder, 200, 40, 44, 8},
+        {GamepadButton::RightShoulder, 296, 40, 44, 8},
+        {GamepadButton::DpadUp, dpadX - 4.5f, dpadY - 13.5f, 9, 9},
+        {GamepadButton::DpadDown, dpadX - 4.5f, dpadY + 4.5f, 9, 9},
+        {GamepadButton::DpadLeft, dpadX - 13.5f, dpadY - 4.5f, 9, 9},
+        {GamepadButton::DpadRight, dpadX + 4.5f, dpadY - 4.5f, 9, 9},
+        {GamepadButton::LeftStick, leftStickX, leftStickY, 22, 22},
+        {GamepadButton::RightStick, 281, 92, 22, 22},
+        {GamepadButton::Back, 255, 62, 12, 7},
+        {GamepadButton::Start, 273, 62, 12, 7},
+        {GamepadButton::Y, 313.5f, 56.5f, 9, 9},
+        {GamepadButton::X, 304.5f, 65.5f, 9, 9},
+        {GamepadButton::B, 322.5f, 65.5f, 9, 9},
+        {GamepadButton::A, 313.5f, 74.5f, 9, 9},
+    };
+    // The callouts, top to bottom: left side, then right side.
+    const GamepadButton leftSide[] = {GamepadButton::LeftTrigger, GamepadButton::LeftShoulder, GamepadButton::DpadUp,
+                                      GamepadButton::DpadLeft, GamepadButton::DpadRight, GamepadButton::DpadDown,
+                                      GamepadButton::LeftStick, GamepadButton::Back};
+    const GamepadButton rightSide[] = {GamepadButton::RightTrigger, GamepadButton::RightShoulder, GamepadButton::Y,
+                                       GamepadButton::X, GamepadButton::B, GamepadButton::A,
+                                       GamepadButton::RightStick, GamepadButton::Start};
+
+    const auto actionsOn = [this](GamepadBinding binding)
+    {
+        std::string text;
+        const Binding *pFirst = nullptr;
+        for (const Binding &entry : m_bindings)
+        {
+            if (m_draft.gamepad.binding(entry.action) == binding)
+            {
+                text += (text.empty() ? "" : ", ") + entry.name;
+                pFirst = pFirst != nullptr ? pFirst : &entry;
+            }
+        }
+        return std::pair<std::string, const Binding *>{text, pFirst};
+    };
+
+    std::optional<GamepadButton> hovered;
+    const auto callout = [&](GamepadButton padButton, size_t row, bool left)
+    {
+        const float y = 26 + float(row) * 21;
+        const Rect keyRect = at(left ? 0 : 474, y, 52, 19);
+        const Rect textRect = at(left ? 56 : 350, y - 1, 120, 21);
+        const GamepadBinding binding{padButton, m_gamepadLayoutLayer};
+        std::string text;
+        const Binding *pFirst = nullptr;
+        bool fixed = false;
+        if (padButton == GamepadButton::Start && !m_gamepadLayoutLayer)
+        {
+            text = Engine::tr("Menu");
+            fixed = true;
+        }
+        else if (padButton == GamepadLayerButton && m_gamepadLayoutLayer)
+        {
+            text = Engine::tr("Held: the second layer");
+            fixed = true;
+        }
+        else
+        {
+            std::tie(text, pFirst) = actionsOn(binding);
+            if (padButton == GamepadLayerButton && !text.empty())
+            {
+                text = Engine::tr("{actions} (tap)", {{"actions", text}});
+            }
+        }
+        if (pointerInside(keyRect) || pointerInside(textRect))
+        {
+            hovered = padButton;
+        }
+        const std::string id = std::string("pad-callout-") + gamepadBindingName({padButton, false});
+        if (button(id, keyRect, "", "keycap", !fixed) && !fixed)
+        {
+            // The list, at this button's action (or the whole list for a free button), where it is reassigned.
+            m_gamepadLayout = false;
+            m_search = pFirst != nullptr ? pFirst->name : std::string();
+            m_bindingGroup = Engine::tr("All actions");
+            m_scroll = 0;
+        }
+        textInRect(keyRect, gamepadButtonDisplayName(padButton, style), "menu_lucida", 10.88f, 0xffc6dfeau, true);
+        textInRect(textRect, text.empty() ? Engine::tr("Unbound") : text, "menu_lucida", 9.6f,
+                   text.empty() ? 0xff8a9a90u : (fixed ? 0xffb6c9d4u : 0xffc6dfeau));
+    };
+    for (size_t row = 0; row < std::size(leftSide); ++row)
+    {
+        callout(leftSide[row], row, true);
+        callout(rightSide[row], row, false);
+    }
+
+    // The pad: body and grips, then its buttons; the one under the pointer's callout lights up, as Back does
+    // while its layer is shown.
+    constexpr uint32_t BodyColor = 0xff2b3a31u;
+    constexpr uint32_t EdgeColor = 0xff6f8a96u;
+    constexpr uint32_t PartColor = 0xff415848u;
+    constexpr uint32_t LitColor = 0xff7bbad8u;
+    for (const Rect &shape : {padAt(195, 50, 150, 70), padAt(195, 118, 46, 40), padAt(299, 118, 46, 40)})
+    {
+        drawSolidRect(shape, BodyColor);
+        outline(shape, EdgeColor);
+    }
+    const Rect dpadCentre = padAt(dpadX - 4.5f, dpadY - 4.5f, 9, 9);
+    drawSolidRect(dpadCentre, PartColor);
+    for (const Part &part : parts)
+    {
+        const Rect rect = padAt(part.x, part.y, part.width, part.height);
+        const bool lit = hovered == part.button || (m_gamepadLayoutLayer && part.button == GamepadLayerButton);
+        drawSolidRect(rect, lit ? LitColor : PartColor);
+        outline(rect, EdgeColor);
+        const std::string name = gamepadButtonDisplayName(part.button, style);
+        if (name.size() <= 2 && part.width >= 9)
+        {
+            textInRect(rect, name, "menu_lucida", part.width >= 20 ? 8.0f : 6.4f,
+                       lit ? 0xff1d2a22u : 0xffc6dfeau, true);
+        }
+    }
+
+    textInRect(at(5, 196, 516, 30), fixedGamepadControlsText(style), "menu_lucida", 10);
+    setDesignClip(std::nullopt);
+}
+
 void MainMenuScreen::captureBinding(KeyboardAction action)
 {
     m_searchEditing = false;
     setTextEditing(false);
     m_capture = action;
+    m_captureGamepad = false;
     m_captureModifier.reset();
     confirm(Engine::tr("Assign Key"),
             Engine::tr("{action}\nPress a key, mouse button, or scroll the wheel.",
@@ -1601,6 +1876,162 @@ void MainMenuScreen::captureBinding(KeyboardAction action)
                 }
                 m_capture.reset();
             });
+}
+
+void MainMenuScreen::captureGamepadBinding(KeyboardAction action)
+{
+    m_searchEditing = false;
+    setTextEditing(false);
+    m_capture = action;
+    m_captureGamepad = true;
+    m_captureBackHeld = false;
+    m_captureBackUsed = false;
+    m_captureLeftTriggerDown = false;
+    m_captureRightTriggerDown = false;
+    m_captureGamepadStyle = shownGamepadStyle();
+    std::string body = Engine::tr(
+        "{action}\nPress a gamepad button. Hold {back} with it for its second layer; {start} cancels.",
+        {{"action", Engine::tr(keyboardBindingDefinition(action).label)},
+         {"back", gamepadButtonDisplayName(GamepadLayerButton, m_captureGamepadStyle)},
+         {"start", gamepadButtonDisplayName(GamepadButton::Start, m_captureGamepadStyle)}});
+    if (!inputFrame().gamepadConnected)
+    {
+        body += "\n" + Engine::tr("No gamepad is connected.");
+    }
+    confirm(Engine::tr("Assign Button"), body, {Engine::tr("Cancel"), Engine::tr("Clear")},
+            [this, action](int choice)
+            {
+                if (choice == 1)
+                {
+                    m_draft.gamepad.setBinding(action, GamepadBinding{});
+                }
+                m_capture.reset();
+                m_captureGamepad = false;
+            });
+}
+
+bool MainMenuScreen::capturesGamepadButtons() const
+{
+    return m_capture.has_value() && m_captureGamepad;
+}
+
+void MainMenuScreen::cancelGamepadCapture()
+{
+    m_capture.reset();
+    m_captureGamepad = false;
+    closeConfirmation();
+}
+
+void MainMenuScreen::handleGamepadCaptureEvent(const SDL_Event &event)
+{
+    if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat && event.key.scancode == SDL_SCANCODE_ESCAPE)
+    {
+        cancelGamepadCapture();
+        m_suppressEscape = true;
+        return;
+    }
+    std::optional<GamepadButton> pressed;
+    std::optional<GamepadButton> released;
+    if (event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN)
+    {
+        pressed = gamepadButtonFromSdl(event.gbutton.button);
+    }
+    else if (event.type == SDL_EVENT_GAMEPAD_BUTTON_UP)
+    {
+        released = gamepadButtonFromSdl(event.gbutton.button);
+    }
+    else if (event.type == SDL_EVENT_GAMEPAD_AXIS_MOTION
+             && (event.gaxis.axis == SDL_GAMEPAD_AXIS_LEFT_TRIGGER
+                 || event.gaxis.axis == SDL_GAMEPAD_AXIS_RIGHT_TRIGGER))
+    {
+        const bool left = event.gaxis.axis == SDL_GAMEPAD_AXIS_LEFT_TRIGGER;
+        bool &down = left ? m_captureLeftTriggerDown : m_captureRightTriggerDown;
+        const float value = float(event.gaxis.value) / 32767.0f;
+        if (!down && value > GamepadMapper::TriggerPressThreshold)
+        {
+            down = true;
+            pressed = left ? GamepadButton::LeftTrigger : GamepadButton::RightTrigger;
+        }
+        else if (down && value < GamepadMapper::TriggerReleaseThreshold)
+        {
+            down = false;
+        }
+    }
+    if (pressed)
+    {
+        if (*pressed == GamepadLayerButton)
+        {
+            m_captureBackHeld = true;
+            m_captureBackUsed = false;
+            return;
+        }
+        // Start alone is the menu's: it cancels.
+        if (*pressed == GamepadButton::Start && !m_captureBackHeld)
+        {
+            cancelGamepadCapture();
+            return;
+        }
+        m_captureBackUsed = m_captureBackHeld;
+        acceptGamepadBinding({*pressed, m_captureBackHeld});
+        return;
+    }
+    if (released && *released == GamepadLayerButton && m_captureBackHeld)
+    {
+        m_captureBackHeld = false;
+        if (!m_captureBackUsed)
+        {
+            acceptGamepadBinding({GamepadLayerButton, false});
+        }
+    }
+}
+
+void MainMenuScreen::acceptGamepadBinding(GamepadBinding binding)
+{
+    if (!m_capture)
+    {
+        return;
+    }
+    const KeyboardAction target = *m_capture;
+    if (!gamepadBindingAllowed(binding))
+    {
+        setModalBody(Engine::tr("That button is reserved. Choose another button."));
+        return;
+    }
+    const auto targetBinding = std::find_if(m_bindings.begin(), m_bindings.end(),
+                                            [target](const Binding &candidate) { return candidate.action == target; });
+    const std::string context = targetBinding != m_bindings.end() ? targetBinding->context : "";
+    std::optional<KeyboardAction> conflict;
+    for (const Binding &candidate : m_bindings)
+    {
+        if (candidate.action != target && candidate.context == context
+            && m_draft.gamepad.binding(candidate.action) == binding)
+        {
+            conflict = candidate.action;
+        }
+    }
+    m_capture.reset();
+    m_captureGamepad = false;
+    closeConfirmation();
+    if (conflict)
+    {
+        confirm(Engine::tr("Button Already Assigned"),
+                Engine::tr("{button} is assigned to {action}. Swap the two actions?",
+                           {{"button", gamepadBindingDisplayName(binding, m_captureGamepadStyle)},
+                            {"action", Engine::tr(keyboardBindingDefinition(*conflict).label)}}),
+                {Engine::tr("Cancel"), Engine::tr("Swap")},
+                [this, target, binding, conflict](int choice)
+                {
+                    if (choice == 1)
+                    {
+                        m_draft.gamepad.setBinding(*conflict, m_draft.gamepad.binding(target));
+                        m_draft.gamepad.setBinding(target, binding);
+                    }
+                });
+    }
+    else
+    {
+        m_draft.gamepad.setBinding(target, binding);
+    }
 }
 
 void MainMenuScreen::acceptBinding(InputBinding binding)
@@ -1653,6 +2084,11 @@ void MainMenuScreen::acceptBinding(InputBinding binding)
 
 void MainMenuScreen::handleSdlEvent(const SDL_Event &event)
 {
+    if (m_capture && m_captureGamepad)
+    {
+        handleGamepadCaptureEvent(event);
+        return;
+    }
     if (m_capture)
     {
         if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat)

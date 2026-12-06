@@ -4,6 +4,8 @@
 #include "engine/AssetFileSystem.h"
 #include "engine/net/LoopbackTransport.h"
 #include "game/app/GameApplication.h"
+#include "game/app/GamepadMapper.h"
+#include "game/app/GamepadNavigation.h"
 #include "game/events/EventRuntime.h"
 #include "game/gameplay/GameplayWorldInteraction.h"
 #include "game/party/Party.h"
@@ -243,6 +245,9 @@ public:
     const MawRules *mawRules() const;
     const CombatLog &combatLog() const;
     bool holdGameplayAction(KeyboardAction action, float seconds, std::string &failure);
+    // Holds this gamepad state for `seconds`, through the game's own gamepad mapping (GamepadMapper) with the default
+    // bindings: buttons held across steps stay held until a step lets go of them.
+    bool holdGamepad(const GamepadState &state, float seconds, std::string &failure);
     bool selectPartyMember(size_t memberIndex, std::string &failure);
     bool loadMap(const std::string &mapFileName, std::string &failure);
     bool processPendingMapMove(std::string &failure);
@@ -552,6 +557,13 @@ private:
     bool advanceMovementFrame(const GameplayInputFrame &input, float deltaSeconds, bool actorAi, std::string &failure);
     std::vector<ScenarioPose> planWalkRoute(const ScenarioPose &from, const ScenarioPose &to, size_t nodeLimit,
         std::string &status);
+
+    // The gamepad step's pad: what it holds and resolved carries over from step to step.
+    GamepadMapper m_gamepadMapper;
+    GamepadNavigationTargets m_gamepadTargets;
+    std::array<bool, KeyboardActionCount> m_gamepadActionHeld = {};
+    bool m_gamepadLeftClickHeld = false;
+    bool m_gamepadRightClickHeld = false;
 
     std::filesystem::path m_basePath;
     Engine::ApplicationConfig m_config;

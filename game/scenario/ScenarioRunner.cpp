@@ -8060,6 +8060,88 @@ bool runSetPose(
     return true;
 }
 
+// Holds a gamepad state: buttons by their settings names, sticks as [x, y] with y down positive, triggers 0..1.
+bool runGamepad(
+    ScenarioExecutionContext &context,
+    const ScenarioStep &step,
+    std::vector<std::string> &failures)
+{
+    if (!step.payload.IsMap())
+    {
+        failures.push_back(stepLocation(step) + ": gamepad requires a map");
+        return false;
+    }
+
+    GamepadState state;
+
+    if (const YAML::Node buttons = step.payload["buttons"])
+    {
+        if (!buttons.IsSequence())
+        {
+            failures.push_back(stepLocation(step) + ": gamepad buttons must be a list");
+            return false;
+        }
+
+        for (const YAML::Node &name : buttons)
+        {
+            const std::optional<GamepadButton> button = parseGamepadButtonName(name.as<std::string>());
+
+            if (!button)
+            {
+                failures.push_back(stepLocation(step) + ": unknown gamepad button " + name.as<std::string>());
+                return false;
+            }
+
+            state.buttons[gamepadButtonIndex(*button)] = true;
+        }
+    }
+
+    const auto readStick = [&step, &failures](const char *pKey, float &x, float &y)
+    {
+        const YAML::Node stick = step.payload[pKey];
+
+        if (!stick)
+        {
+            return true;
+        }
+
+        if (!stick.IsSequence() || stick.size() != 2)
+        {
+            failures.push_back(stepLocation(step) + ": gamepad " + pKey + " must be [x, y]");
+            return false;
+        }
+
+        x = stick[0].as<float>();
+        y = stick[1].as<float>();
+        return true;
+    };
+
+    if (!readStick("left_stick", state.leftX, state.leftY) || !readStick("right_stick", state.rightX, state.rightY))
+    {
+        return false;
+    }
+
+    state.leftTrigger = step.payload["left_trigger"].as<float>(0.0f);
+    state.rightTrigger = step.payload["right_trigger"].as<float>(0.0f);
+    const float seconds = step.payload["seconds"].as<float>(1.0f / 30.0f);
+
+    if (!ensureRuntimeDriver(context, failures))
+    {
+        return false;
+    }
+
+    std::string failure;
+
+    if (!context.runtimeDriver->holdGamepad(state, seconds, failure))
+    {
+        failures.push_back(stepLocation(step) + ": " + failure);
+        return false;
+    }
+
+    syncContextFromRuntime(context);
+    return true;
+}
+
 bool runPressAction(
     ScenarioExecutionContext &context,
     const ScenarioStep &step,
@@ -13468,6 +13550,9 @@ ScenarioRunResult ScenarioRunner::run(
             break;
         case ScenarioStepKind::PressAction:
             stepSuccess = runPressAction(context, step, result.failures);
+            break;
+        case ScenarioStepKind::Gamepad:
+            stepSuccess = runGamepad(context, step, result.failures);
             break;
         case ScenarioStepKind::PressInteract:
             stepSuccess = runPressInteract(context, step, result.failures);

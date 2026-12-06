@@ -718,6 +718,68 @@ settings:
   - [bag, Open bag]
   desc: 'Number keys on the inventory page and in shops and chests; Shift with a number does the other. A party of one opens bags.'
   game_ruleset: maw
+# The gamepad ([gamepad] in settings.ini; devdocs/GAMEPAD.md). Its buttons are on the Keyboard tab's Gamepad list.
+- id: gamepad
+  section: controls
+  group: Gamepad
+  name: Gamepad
+  type: toggle
+  desc: Play with an Xbox, PlayStation or Switch pad. Assign its buttons on the Keyboard tab.
+  desktop_only: true
+- id: gamepad_prompts
+  section: controls
+  group: Gamepad
+  name: Button names
+  type: select
+  options:
+  - [auto, Connected pad]
+  - [xbox, Xbox]
+  - [playstation, PlayStation]
+  - [nintendo, Nintendo Switch]
+  depends: gamepad
+  desc: 'Which pad''s button names the menus show: the connected pad''s, or a family of your choice.'
+  desktop_only: true
+- id: gamepad_look_speed
+  section: controls
+  group: Gamepad
+  name: Look speed
+  type: range
+  min: 0
+  max: 100
+  unit: '%'
+  depends: gamepad
+  desc: How fast the right stick turns the view.
+  desktop_only: true
+- id: gamepad_pointer_speed
+  section: controls
+  group: Gamepad
+  name: Pointer speed
+  type: range
+  min: 5
+  max: 100
+  unit: '%'
+  depends: gamepad
+  desc: How fast the right stick moves the pointer on screens.
+  desktop_only: true
+- id: gamepad_invert_look_y
+  section: controls
+  group: Gamepad
+  name: Invert look
+  type: toggle
+  depends: gamepad
+  desc: Push the right stick up to look down, and down to look up.
+  desktop_only: true
+- id: gamepad_dead_zone
+  section: controls
+  group: Gamepad
+  name: Stick dead zone
+  type: range
+  min: 5
+  max: 50
+  unit: '%'
+  depends: gamepad
+  desc: How far a stick moves before it counts. Raise it for a worn stick that drifts.
+  desktop_only: true
 - id: ruleset_name
   section: game
   group: Ruleset

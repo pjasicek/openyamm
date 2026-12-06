@@ -1,6 +1,7 @@
 #pragma once
 
 #include "engine/AssetScaleTier.h"
+#include "game/app/GamepadBindings.h"
 #include "game/app/KeyboardBindings.h"
 #include "game/gameplay/CharacterAttackTuning.h"
 
@@ -202,6 +203,31 @@ struct GameSettings
         }
     };
 
+    // The gamepad ([gamepad] and [gamepad_input] in settings.ini; devdocs/GAMEPAD.md).
+    struct GamepadSettings
+    {
+        bool enabled = true;
+        // Right-stick turning and pointer speed, 0..100 %.
+        int lookSpeed = 50;
+        int pointerSpeed = 50;
+        bool invertLookY = false;
+        // Of the sticks' travel, 5..50 %.
+        int deadZone = 20;
+        // Whose button names the menus show: "auto" (the connected pad's), "xbox", "playstation", "nintendo".
+        std::string prompts = "auto";
+        GamepadBindings bindings = createDefaultGamepadBindings();
+
+        GamepadBinding binding(KeyboardAction action) const
+        {
+            return bindings[keyboardActionIndex(action)];
+        }
+
+        void setBinding(KeyboardAction action, GamepadBinding binding)
+        {
+            bindings[keyboardActionIndex(action)] = binding;
+        }
+    };
+
     std::string settingsProfileName;
     uint32_t settingsProfileVersion = 0;
 
@@ -332,6 +358,7 @@ struct GameSettings
     std::string combatTraceFile = "logs/combat_trace.log";
     float hitchThresholdMilliseconds = 40.0f;
     KeyboardSettings keyboard = {};
+    GamepadSettings gamepad = {};
     bool preseedParty = false;
     uint32_t partySeedRosterId = 0;
     std::string assetRoot;

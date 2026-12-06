@@ -58,7 +58,8 @@ void CutsceneVideoScreen::onExit()
 
 void CutsceneVideoScreen::handleSdlEvent(const SDL_Event &event)
 {
-    if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN || event.type == SDL_EVENT_FINGER_UP)
+    if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN || event.type == SDL_EVENT_FINGER_UP
+        || event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN)
     {
         m_shouldClose = true;
         return;

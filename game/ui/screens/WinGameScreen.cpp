@@ -96,7 +96,8 @@ void WinGameScreen::handleSdlEvent(const SDL_Event &event)
     {
         m_shouldClose = true;
     }
-    else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN || event.type == SDL_EVENT_FINGER_UP)
+    else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN || event.type == SDL_EVENT_FINGER_UP
+             || event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN)
     {
         m_shouldClose = true;
     }

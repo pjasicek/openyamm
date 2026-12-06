@@ -111,7 +111,12 @@ a queued dialogue stays queued (`mm9/found_player_bootcamp.yml`). `assert: {jour
 present}}` checks a journal map pin (`maw_bounty.yml`). `press_action: {action, seconds}` also takes any key
 binding by its settings name (`attack`, `cast_ready`, `follower_1`, ...), held for one frame by default; a move within
 the map that a step asks for while it is held (a plate's teleport) happens in that frame, as in the game, and the held
-key walks on from there (a move to another map waits for a step that follows map moves); `movement_segment` stops
+key walks on from there (a move to another map waits for a step that follows map moves); `gamepad: {buttons: [back, rb],
+left_stick: [x, y], right_stick, left_trigger, right_trigger, seconds}` holds a pad's state through the game's own
+mapping (`game/app/GamepadMapper.cpp`, the default bindings; stick y is down positive, one frame by default), the D-pad
+moving among the buttons the screen listed the frame before, so give a screen one idle `gamepad` frame first
+(`gamepad/walk_look_layers.yml`, `gamepad/dialogue_topic.yml`; the menu and quick save are the application's and stay
+outside it); `movement_segment` stops
 steering the camera toward `expect_stop`'s facing once an event has moved the party (`xeen/dd17_belt_forward_held.yml`);
 and `setup_shortcut: {kind: hire_follower, id}` hires
 an NPC as a follower (`follower_keys.yml`). `assert: {quick_item_ring: {open, member_index}}` checks the potion

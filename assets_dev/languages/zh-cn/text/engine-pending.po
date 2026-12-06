@@ -3084,10 +3084,6 @@ msgstr ""
 " 达尔塔记忆水晶，目前在黑摩尔城堡。\n"
 " 艾普斯隆记忆水晶，目前在克里格斯城堡。"
 
-# imported from packs (base v1.21)
-msgid "Menu"
-msgstr "菜单"
-
 # imported from terms.engine-pending.po
 msgid "Merc Guild"
 msgstr "佣兵行会"
@@ -4759,10 +4755,6 @@ msgstr "布拉卡达的马厩与传送门居民"
 # imported from terms.engine-pending.po
 msgid "Standard MMerge"
 msgstr "MMMerge 整合版"
-
-# imported from packs (base v1.21)
-msgid "Start"
-msgstr "开始"
 
 # imported from packs (base v1.21)
 msgid "Starting skills"

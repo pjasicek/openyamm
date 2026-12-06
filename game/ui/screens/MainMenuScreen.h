@@ -49,6 +49,7 @@ class MainMenuScreen : public MenuDesignScreen
     void prepareForFirstFrame();
     void onExit() override;
     void handleSdlEvent(const SDL_Event &event) override;
+    bool capturesGamepadButtons() const override;
 
   private:
     struct Setting
@@ -81,6 +82,9 @@ class MainMenuScreen : public MenuDesignScreen
     // release, so the pointer may leave the track and both ends are reachable.
     std::optional<float> sliderDragPosition(const std::string &id, const Rect &rect, bool enabled);
     void drawKeyboard(const std::string &prefix, const Rect &viewport);
+    void drawGamepadLayout(const Rect &viewport, GamepadStyle style);
+    // The pad family whose button names the menu shows: the Button names setting being edited, else the pad's.
+    GamepadStyle shownGamepadStyle() const;
     // The loot filter's window over Settings (MainMenuLootFilter.cpp, level_generation/ui/maw_loot_progress_20261025
     // view A): it edits the ruleset draft's filter, applied with the other settings.
     void drawLootFilter();
@@ -97,6 +101,11 @@ class MainMenuScreen : public MenuDesignScreen
     void restoreDefaults();
     void captureBinding(KeyboardAction action);
     void acceptBinding(InputBinding binding);
+    // Assigning a gamepad button: the pad's events while the dialog shows (Back held makes a second-layer binding).
+    void captureGamepadBinding(KeyboardAction action);
+    void handleGamepadCaptureEvent(const SDL_Event &event);
+    void acceptGamepadBinding(GamepadBinding binding);
+    void cancelGamepadCapture();
     void revertDisplay();
     // The main menu's update notice, question and progress (packaging/UPDATER_PLAN.md 10).
     void drawUpdates();
@@ -121,6 +130,19 @@ class MainMenuScreen : public MenuDesignScreen
     // A modifier pressed while capturing: bound when released alone, passed over when a key follows (a mouse's side
     // button that sends a combination such as Ctrl+F9 binds F9).
     std::optional<SDL_Scancode> m_captureModifier;
+    // The Keyboard tab shows and assigns the gamepad's bindings, as a list or (m_gamepadLayout) as a picture of the
+    // pad, its plain buttons or (m_gamepadLayoutLayer) the second layer with Back held.
+    bool m_gamepadBindings = false;
+    bool m_gamepadLayout = false;
+    bool m_gamepadLayoutLayer = false;
+    // The binding being captured is a gamepad button.
+    bool m_captureGamepad = false;
+    // Back is down while capturing, and whether another button went down with it.
+    bool m_captureBackHeld = false;
+    bool m_captureBackUsed = false;
+    bool m_captureLeftTriggerDown = false;
+    bool m_captureRightTriggerDown = false;
+    GamepadStyle m_captureGamepadStyle = GamepadStyle::Xbox;
     Page m_page = Page::Home;
     // Owned by the application so that reopening the menu returns to the last Settings section this session.
     std::string &m_section;

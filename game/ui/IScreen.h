@@ -28,6 +28,12 @@ public:
     {
         return false;
     }
+    // The screen reads a gamepad's buttons from SDL events itself (assigning one in the settings): they press nothing
+    // else meanwhile.
+    virtual bool capturesGamepadButtons() const
+    {
+        return false;
+    }
     virtual void renderFrame(
         int width,
         int height,

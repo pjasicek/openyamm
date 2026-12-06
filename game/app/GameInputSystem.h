@@ -1,6 +1,9 @@
 #pragma once
 
 #include "game/app/GameSettings.h"
+#include "game/app/GamepadDevices.h"
+#include "game/app/GamepadMapper.h"
+#include "game/app/GamepadNavigation.h"
 #include "game/app/MobileJumpDoubleTapGesture.h"
 #include "game/gameplay/GameplayInputFrame.h"
 #include "game/gameplay/GameplayTouchControl.h"
@@ -35,6 +38,12 @@ public:
     // Whether the next frames are of play itself (no screen over it): there a right button bound to an action is that
     // action's and the Inspect key inspects (issue #85). Screens keep the right button's right clicks.
     void setRightButtonInPlay(bool inPlay);
+    // Starts or stops gamepad support (desktop builds; the gamepad setting). Off, no gamepad subsystem runs.
+    void setGamepadEnabled(bool enabled);
+    // A screen reads the pad's buttons itself (the settings page assigning one): they press nothing meanwhile.
+    void setGamepadButtonsCaptured(bool captured);
+    // Where the pad's pointer is while it drives one on a screen, for drawing it.
+    std::optional<std::array<float, 2>> gamepadPointer() const;
     const GameplayInputFrame &frame() const;
     GameplayInputFrame &frame();
     bool consumeMobileDebugConsoleToggleRequested();
@@ -50,6 +59,14 @@ public:
     static constexpr uint64_t ClickOpenedWindowNanoseconds = 500'000'000ULL;
 
 private:
+    GamepadFrameOutput updateGamepad(
+        int screenWidth,
+        int screenHeight,
+        float mouseX,
+        float mouseY,
+        const GameSettings &settings,
+        bool blockGameplayInput);
+
     enum class MobileTouchRole
     {
         None,
@@ -84,6 +101,13 @@ private:
     };
 
     GameplayInputFrame m_frame = {};
+    GamepadDevices m_gamepadDevices;
+    GamepadMapper m_gamepadMapper;
+    // What the open screen can click, collected during the last frame for this frame's D-pad.
+    GamepadNavigationTargets m_gamepadTargets;
+    bool m_gamepadButtonsCaptured = false;
+    std::optional<std::array<float, 2>> m_gamepadPointer;
+    uint64_t m_lastGamepadFrameNanoseconds = 0;
     std::optional<std::array<float, 2>> m_mobilePointerPosition;
     std::string m_pendingTextInput;
     std::array<uint16_t, SDL_SCANCODE_COUNT> m_pendingKeyboardPressCounts = {};

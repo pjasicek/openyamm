@@ -64,17 +64,36 @@ void suppressButtonWhileHeld(bool physicalHeld, bool &logicalHeld, bool &suppres
     suppressUntilReleased = false;
 }
 
+// The gamepad settings as the mapper takes them: 50 % turns the view about 230 degrees a second and moves the pointer
+// 1.1 screen heights a second at full deflection.
+GamepadMapperSettings gamepadMapperSettings(const GameSettings::GamepadSettings &gamepad)
+{
+    GamepadMapperSettings result;
+    result.deadZone = static_cast<float>(std::clamp(gamepad.deadZone, 5, 50)) / 100.0f;
+    result.lookPixelsPerSecond = 1800.0f * static_cast<float>(std::clamp(gamepad.lookSpeed, 0, 100)) / 100.0f;
+    result.pointerHeightsPerSecond = 2.2f * static_cast<float>(std::clamp(gamepad.pointerSpeed, 5, 100)) / 100.0f;
+    result.invertLook = gamepad.invertLookY;
+    return result;
+}
 } // namespace
 
 void GameInputSystem::handleSdlEvent(const SDL_Event &event)
 {
 #if !defined(__ANDROID__) && !defined(OPENYAMM_IOS)
+    m_gamepadDevices.handleSdlEvent(event);
+
+    if (event.type == SDL_EVENT_GAMEPAD_REMOVED)
+    {
+        m_gamepadMapper.padRemoved();
+    }
+
     if ((event.type == SDL_EVENT_MOUSE_BUTTON_DOWN || event.type == SDL_EVENT_MOUSE_BUTTON_UP)
         && event.button.button >= SDL_BUTTON_LEFT && event.button.button <= SDL_BUTTON_RIGHT)
     {
         if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
         {
             m_lastMouseButtonDownNanoseconds = event.button.timestamp;
+            m_gamepadMapper.mouseUsed();
         }
 
         m_pendingMouseButtonEvents[event.button.button - SDL_BUTTON_LEFT].push_back(event.button);
@@ -85,6 +104,13 @@ void GameInputSystem::handleSdlEvent(const SDL_Event &event)
     {
         m_pendingRelativeMouseX += event.motion.xrel;
         m_pendingRelativeMouseY += event.motion.yrel;
+
+        // The mouse moved: the pointer is the mouse's again (the pad's pointer is the game's own, never warped, so
+        // every motion event is the mouse's).
+        if (event.motion.xrel != 0.0f || event.motion.yrel != 0.0f)
+        {
+            m_gamepadMapper.mouseUsed();
+        }
     }
 #endif
 
@@ -345,8 +371,30 @@ void GameInputSystem::updateFromEngineInput(
     m_frame.pointerX = pointerX;
     m_frame.pointerY = pointerY;
 
-    const bool physicalLeftMouseButtonHeld = (mouseButtons & SDL_BUTTON_LMASK) != 0;
-    const bool physicalRightMouseButtonHeld = (mouseButtons & SDL_BUTTON_RMASK) != 0;
+    GamepadFrameOutput gamepad;
+#if !defined(__ANDROID__) && !defined(OPENYAMM_IOS)
+    gamepad = updateGamepad(screenWidth, screenHeight, pointerX, pointerY, settings, blockGameplayInput);
+#endif
+
+    if (!blockGameplayInput)
+    {
+        // Start, and B on a screen, are Escape.
+        if (gamepad.escapeHeld)
+        {
+            m_frame.keyboardHeld[SDL_SCANCODE_ESCAPE] = true;
+        }
+
+        if (gamepad.escapePressed)
+        {
+            ++m_frame.keyboardPressCounts[SDL_SCANCODE_ESCAPE];
+        }
+
+        m_frame.mouseWheelDelta += gamepad.wheelDelta;
+    }
+
+    // The pad's A and X on a screen are the left and right buttons.
+    const bool physicalLeftMouseButtonHeld = (mouseButtons & SDL_BUTTON_LMASK) != 0 || gamepad.leftClickHeld;
+    const bool physicalRightMouseButtonHeld = (mouseButtons & SDL_BUTTON_RMASK) != 0 || gamepad.rightClickHeld;
     const bool physicalMiddleMouseButtonHeld = (mouseButtons & SDL_BUTTON_MMASK) != 0;
     bool leftMouseButtonHeld = !blockGameplayInput && physicalLeftMouseButtonHeld;
     bool rightMouseButtonHeld = !blockGameplayInput && physicalRightMouseButtonHeld;
@@ -438,6 +486,12 @@ void GameInputSystem::updateFromEngineInput(
         m_frame.pointerX = static_cast<float>(screenWidth) * 0.5f;
         m_frame.pointerY = static_cast<float>(screenHeight) * 0.5f;
     }
+
+    if (gamepad.pointer)
+    {
+        m_frame.pointerX = (*gamepad.pointer)[0];
+        m_frame.pointerY = (*gamepad.pointer)[1];
+    }
 #endif
 
 #if defined(__ANDROID__) || defined(OPENYAMM_IOS)
@@ -511,6 +565,25 @@ void GameInputSystem::updateFromEngineInput(
 
         actionHeld[keyboardActionIndex(definition.action)] = held;
     }
+
+    // The pad's actions add to the keyboard's. Its stick walks at its own speed unless a movement key also walks.
+    const bool keyboardWalks = actionHeld[keyboardActionIndex(KeyboardAction::Forward)]
+        || actionHeld[keyboardActionIndex(KeyboardAction::Backward)]
+        || actionHeld[keyboardActionIndex(KeyboardAction::Left)]
+        || actionHeld[keyboardActionIndex(KeyboardAction::Right)];
+
+    for (size_t actionIndex = 0; actionIndex < actionHeld.size(); ++actionIndex)
+    {
+        actionHeld[actionIndex] = actionHeld[actionIndex] || gamepad.actionHeld[actionIndex];
+    }
+
+    if (gamepad.movementSpeedScale && !keyboardWalks)
+    {
+        m_frame.movementSpeedScale = *gamepad.movementSpeedScale;
+    }
+
+    m_frame.gamepadLookX = gamepad.lookX;
+    m_frame.gamepadLookY = gamepad.lookY;
 
     // A right button bound to an action (a player who walks with the mouse, issue #85) is that action's in play: it
     // neither inspects, frees the cursor nor pauses the world there, and the Inspect key inspects instead. Screens keep
@@ -1053,6 +1126,112 @@ void GameInputSystem::updateFromEngineInput(
 void GameInputSystem::setRightButtonInPlay(bool inPlay)
 {
     m_rightButtonInPlay = inPlay;
+}
+
+void GameInputSystem::setGamepadEnabled(bool enabled)
+{
+#if !defined(__ANDROID__) && !defined(OPENYAMM_IOS)
+    m_gamepadDevices.setEnabled(enabled);
+
+    if (!m_gamepadDevices.connected())
+    {
+        m_gamepadMapper.reset();
+    }
+#else
+    static_cast<void>(enabled);
+#endif
+}
+
+void GameInputSystem::setGamepadButtonsCaptured(bool captured)
+{
+    m_gamepadButtonsCaptured = captured;
+}
+
+std::optional<std::array<float, 2>> GameInputSystem::gamepadPointer() const
+{
+    return m_gamepadPointer;
+}
+
+GamepadFrameOutput GameInputSystem::updateGamepad(
+    int screenWidth,
+    int screenHeight,
+    float mouseX,
+    float mouseY,
+    const GameSettings &settings,
+    bool blockGameplayInput)
+{
+    const uint64_t now = SDL_GetTicksNS();
+    const float deltaSeconds = m_lastGamepadFrameNanoseconds == 0 || now < m_lastGamepadFrameNanoseconds
+        ? 0.0f
+        : std::min(0.1f, static_cast<float>(static_cast<double>(now - m_lastGamepadFrameNanoseconds) * 1.0e-9));
+    m_lastGamepadFrameNanoseconds = now;
+    m_gamepadPointer.reset();
+
+    if (!m_gamepadDevices.connected())
+    {
+        m_gamepadTargets.clear();
+        return {};
+    }
+
+    const GamepadState state = m_gamepadDevices.poll();
+    GamepadMapperInput input;
+    input.pState = &state;
+    input.pBindings = &settings.gamepad.bindings;
+    input.inPlay = m_rightButtonInPlay;
+    input.buttonsCaptured = m_gamepadButtonsCaptured || blockGameplayInput;
+    input.screenWidth = screenWidth;
+    input.screenHeight = screenHeight;
+    input.mousePointerX = mouseX;
+    input.mousePointerY = mouseY;
+    input.deltaSeconds = deltaSeconds;
+    GamepadFrameOutput output = m_gamepadMapper.update(input, gamepadMapperSettings(settings.gamepad));
+
+    // The D-pad moves the pointer to the nearest button that way, among what the screen showed last frame.
+    if (output.pointer && output.navigation != 0)
+    {
+        for (const uint8_t direction :
+            {GamepadNavigateUp, GamepadNavigateDown, GamepadNavigateLeft, GamepadNavigateRight})
+        {
+            if ((output.navigation & direction) == 0)
+            {
+                continue;
+            }
+
+            // On a slider, left and right change its value: they are the arrow keys there.
+            if ((direction == GamepadNavigateLeft || direction == GamepadNavigateRight)
+                && m_gamepadTargets.adjustableAt((*output.pointer)[0], (*output.pointer)[1]))
+            {
+                if (!blockGameplayInput)
+                {
+                    ++m_frame.keyboardPressCounts[direction == GamepadNavigateLeft ? SDL_SCANCODE_LEFT
+                                                                                   : SDL_SCANCODE_RIGHT];
+                }
+
+                continue;
+            }
+
+            if (const std::optional<std::array<float, 2>> step = gamepadNavigationStep(
+                    m_gamepadTargets.targets(), (*output.pointer)[0], (*output.pointer)[1], direction))
+            {
+                m_gamepadMapper.setPointer((*step)[0], (*step)[1]);
+                output.pointer = step;
+            }
+        }
+    }
+
+    // Screens list their buttons whenever a pad is connected, so the first D-pad press already has somewhere to go.
+    m_gamepadTargets.clear();
+    m_frame.pGamepadTargets = &m_gamepadTargets;
+
+    if (output.pointer)
+    {
+        m_gamepadPointer = output.pointer;
+        m_frame.gamepadPointerActive = true;
+    }
+
+    m_frame.gamepadConnected = true;
+    m_frame.gamepadStyle = m_gamepadDevices.style();
+    return output;
 }
 
 const GameplayInputFrame &GameInputSystem::frame() const

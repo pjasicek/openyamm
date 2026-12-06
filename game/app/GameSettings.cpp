@@ -2088,6 +2088,68 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         }
     }
 
+    if (const std::optional<std::string> value = getIniValue(document, "gamepad", "enabled"))
+    {
+        bool parsed = settings.gamepad.enabled;
+
+        if (parseBoolValue(*value, parsed))
+        {
+            settings.gamepad.enabled = parsed;
+        }
+    }
+
+    const std::array<std::pair<const char *, int *>, 3> gamepadPercentages = {{
+        {"look_speed", &settings.gamepad.lookSpeed},
+        {"pointer_speed", &settings.gamepad.pointerSpeed},
+        {"dead_zone", &settings.gamepad.deadZone},
+    }};
+
+    for (const auto &[pKey, pValue] : gamepadPercentages)
+    {
+        if (const std::optional<std::string> value = getIniValue(document, "gamepad", pKey))
+        {
+            int parsed = *pValue;
+
+            if (parseIntValue(*value, parsed))
+            {
+                *pValue = std::clamp(parsed, 0, 100);
+            }
+        }
+    }
+
+    if (const std::optional<std::string> value = getIniValue(document, "gamepad", "prompts");
+        value && validGamepadPromptsValue(*value))
+    {
+        settings.gamepad.prompts = *value;
+    }
+
+    // The menu's ranges.
+    settings.gamepad.pointerSpeed = std::clamp(settings.gamepad.pointerSpeed, 5, 100);
+    settings.gamepad.deadZone = std::clamp(settings.gamepad.deadZone, 5, 50);
+
+    if (const std::optional<std::string> value = getIniValue(document, "gamepad", "invert_look_y"))
+    {
+        bool parsed = settings.gamepad.invertLookY;
+
+        if (parseBoolValue(*value, parsed))
+        {
+            settings.gamepad.invertLookY = parsed;
+        }
+    }
+
+    for (const KeyboardBindingDefinition &definition : keyboardBindingDefinitions())
+    {
+        if (const std::optional<std::string> value =
+                getIniValue(document, "gamepad_input", std::string(definition.iniKey)))
+        {
+            // An unreadable name keeps the default.
+            if (const std::optional<GamepadBinding> binding = parseGamepadBindingName(*value))
+            {
+                settings.gamepad.setBinding(definition.action, *binding);
+            }
+        }
+    }
+
     if (const std::optional<std::string> value = getIniValue(document, "debug", "preseed_party"))
     {
         bool parsed = settings.preseedParty;
@@ -2815,6 +2877,20 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     for (const KeyboardBindingDefinition &definition : keyboardBindingDefinitions())
     {
         serializer.add(definition.iniKey, inputBindingName(settings.keyboard.binding(definition.action)));
+    }
+
+    serializer.section("gamepad");
+    serializer.add("enabled", boolValue(settings.gamepad.enabled));
+    serializer.add("look_speed", std::clamp(settings.gamepad.lookSpeed, 0, 100));
+    serializer.add("pointer_speed", std::clamp(settings.gamepad.pointerSpeed, 5, 100));
+    serializer.add("invert_look_y", boolValue(settings.gamepad.invertLookY));
+    serializer.add("dead_zone", std::clamp(settings.gamepad.deadZone, 5, 50));
+    serializer.add("prompts", validGamepadPromptsValue(settings.gamepad.prompts) ? settings.gamepad.prompts : "auto");
+    serializer.section("gamepad_input");
+
+    for (const KeyboardBindingDefinition &definition : keyboardBindingDefinitions())
+    {
+        serializer.add(definition.iniKey, gamepadBindingName(settings.gamepad.binding(definition.action)));
     }
 
     serializer.section("video");

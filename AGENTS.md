@@ -179,6 +179,7 @@ Engine and gameplay
   destructibles: [Indoor destructibles](devdocs/INDOOR_DESTRUCTIBLES.md); pulsing lights:
   [Indoor pulsing lights](devdocs/INDOOR_PULSING_LIGHTS.md); ambient sounds: [Ambient sounds](devdocs/AMBIENT_SOUNDS.md)
 - Solo action mode and the first-person view model: [Solo action mode](devdocs/solo_action/README.md)
+- Gamepad input (bindings, the pad pointer, D-pad targets, the `gamepad` scenario step): [Gamepad](devdocs/GAMEPAD.md)
 - Co-op multiplayer (`game/coop/`, `engine/net/`):
   [architecture](devdocs/plans/MULTIPLAYER_LISTEN_SERVER_ARCHITECTURE.md); every known gap is a row in
   [open items](devdocs/plans/MULTIPLAYER_OPEN_ITEMS.md) (check before, update after). A players' report is first

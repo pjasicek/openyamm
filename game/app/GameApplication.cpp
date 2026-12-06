@@ -9827,7 +9827,8 @@ void GameApplication::updateDebugConsoleDataOptions()
 
 bool GameApplication::initializeDebugConsoleRenderer()
 {
-    if (!m_settings.debugConsole)
+    // The overlay also draws a gamepad's pointer (drawGamepadPointer): without the console it starts with the pointer.
+    if (!m_settings.debugConsole && !m_gameInputSystem.gamepadPointer())
     {
         return true;
     }
@@ -9897,6 +9898,12 @@ void GameApplication::shutdownDebugConsoleRenderer()
 
 void GameApplication::beginDebugConsoleFrame()
 {
+    // A gamepad pointer without the console: the overlay starts with it.
+    if (!m_debugConsoleRendererInitialized && m_gameInputSystem.gamepadPointer())
+    {
+        initializeDebugConsoleRenderer();
+    }
+
     if (!m_debugConsoleRendererInitialized || m_debugConsoleFrameBegun)
     {
         return;
@@ -9919,10 +9926,50 @@ void GameApplication::beginDebugConsoleFrame()
         SDL_ShowCursor();
     }
 
+    // With the console closed the game owns the cursor (the pad pointer hides it): ImGui must not show it.
+    ImGuiIO &io = ImGui::GetIO();
+
+    if (m_debugConsole.enabled())
+    {
+        io.ConfigFlags &= ~ImGuiConfigFlags_NoMouseCursorChange;
+    }
+    else
+    {
+        io.ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange;
+    }
+
     ImGui_ImplSDL3_NewFrame();
     m_debugConsoleRenderer.newFrame();
     ImGui::NewFrame();
     m_debugConsoleFrameBegun = true;
+}
+
+bool GameApplication::drawGamepadPointer()
+{
+    const std::optional<std::array<float, 2>> pointer = m_gameInputSystem.gamepadPointer();
+
+    if (!pointer)
+    {
+        if (m_gamepadCursorHidden)
+        {
+            SDL_ShowCursor();
+            m_gamepadCursorHidden = false;
+        }
+
+        return false;
+    }
+
+    // The pad's pointer is the game's own: the system cursor would stand still where the mouse left it.
+    SDL_HideCursor();
+    m_gamepadCursorHidden = true;
+    const float scale = std::max(1.0f, ImGui::GetIO().DisplaySize.y / 900.0f);
+    const ImVec2 tip((*pointer)[0], (*pointer)[1]);
+    const ImVec2 bottom(tip.x, tip.y + 19.0f * scale);
+    const ImVec2 side(tip.x + 13.0f * scale, tip.y + 13.0f * scale);
+    ImDrawList *pDrawList = ImGui::GetForegroundDrawList();
+    pDrawList->AddTriangleFilled(tip, bottom, side, IM_COL32(245, 236, 210, 255));
+    pDrawList->AddTriangle(tip, bottom, side, IM_COL32(20, 16, 10, 255), 1.5f * scale);
+    return true;
 }
 
 void GameApplication::renderDebugConsoleFrame(int width, int height)
@@ -9949,9 +9996,10 @@ void GameApplication::renderDebugConsoleFrame(int width, int height)
         pActiveParty != nullptr && pActiveParty->hasPartyBuff(PartyBuffId::Invisibility));
     const bool portalDebugDrawn = renderIndoorPortalDebugReadout(width, height);
     m_debugConsole.render(width, height);
+    const bool gamepadPointerDrawn = drawGamepadPointer();
     ImGui::Render();
     // A command can close the console after ImGui has already built this frame's window.
-    if (m_debugConsole.enabled() || portalDebugDrawn)
+    if (m_debugConsole.enabled() || portalDebugDrawn || gamepadPointerDrawn)
     {
         m_debugConsoleRenderer.renderDrawData(ImGui::GetDrawData());
     }
@@ -10520,7 +10568,9 @@ void GameApplication::handleSdlEvent(const SDL_Event &event)
             return;
         }
 
-        if (m_debugConsole.wantsGameplayInputBlocked())
+        // A pad plugged in or out while the console has the keyboard still reaches the game's pad list.
+        if (m_debugConsole.wantsGameplayInputBlocked() && event.type != SDL_EVENT_GAMEPAD_ADDED
+            && event.type != SDL_EVENT_GAMEPAD_REMOVED)
         {
             const ImGuiIO &io = ImGui::GetIO();
 
@@ -16894,6 +16944,9 @@ void GameApplication::renderFrame(int width, int height, float mouseWheelDelta, 
         touchControls = m_gameSession.gameplayScreenRuntime().mobileTouchControls(width, height);
     }
 #endif
+    m_gameInputSystem.setGamepadEnabled(m_settings.gamepad.enabled);
+    m_gameInputSystem.setGamepadButtonsCaptured(
+        pActiveScreenForInput != nullptr && pActiveScreenForInput->capturesGamepadButtons());
     // Play itself, no screen over it: there a right button bound to an action is that action's (issue #85).
     m_gameInputSystem.setRightButtonInPlay(
         pActiveScreenForInput == nullptr && hudScreenStateForInput == GameplayHudScreenState::Gameplay);
