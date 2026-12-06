@@ -38,3 +38,9 @@ steps:
   - party_attack: {actor_index: last, count: 1}
   - assert:
       combat_log: {dealt_min: 1, taken_min: 1, with_stages_min: 2}
+  # A hurt member drinks a Cure Wounds potion: the hit points it gave are a heal line (Discord, 2026-12-06).
+  - setup_shortcut: {kind: set_member_points, member_index: 0, health: 5}
+  - grant_item: {item_id: 222, member_index: 0, count: 1, power: 20}
+  - use_item: {member_index: 0, item_id: 222}
+  - assert:
+      combat_log: {heal_min: 1}

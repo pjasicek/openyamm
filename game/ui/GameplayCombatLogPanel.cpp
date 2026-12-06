@@ -4,6 +4,7 @@
 
 #include "game/gameplay/CombatLog.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
+#include "game/gameplay/TurnBasedCombatRuntime.h"
 #include "game/rules/maw/MawMonsterInspect.h"
 #include "game/ui/GameplayHudCommon.h"
 #include "game/ui/GameplaySoloHud.h"
@@ -286,6 +287,44 @@ std::vector<Segment> hitSegments(const CombatLogEntry &entry)
             BodyColor);
     }
 
+    // "Brom covers Ariel": the blow he takes for her follows as a hit.
+    if (entry.kind == CombatLogKind::Cover)
+    {
+        const SegmentArgument coverer{"name", entry.attacker, PartyColor};
+
+        if (entry.target.empty())
+        {
+            return templateSegments(Engine::tr("{name} covers the blow"), {coverer}, BodyColor);
+        }
+
+        return templateSegments(Engine::tr("{name} covers {covered}"),
+            {coverer, {"covered", entry.target, PartyColor}}, BodyColor);
+    }
+
+    // "Lys Heal on Brom +45", "Lys Heal +45" on herself, "Brom drinks Cure Wounds +30": the gain in green.
+    if (entry.kind == CombatLogKind::Heal)
+    {
+        const SegmentArgument healed{"target", entry.target, PartyColor};
+        const SegmentArgument source{"spell", entry.spell, SpellColor};
+        const SegmentArgument gain{"amount", "+" + std::to_string(entry.amount), UpColor};
+
+        if (entry.attacker.empty())
+        {
+            return templateSegments(Engine::tr("{target} drinks {spell} {amount}"), {healed, source, gain},
+                BodyColor);
+        }
+
+        const SegmentArgument healer{"attacker", entry.attacker, PartyColor};
+
+        if (entry.attacker == entry.target)
+        {
+            return templateSegments(Engine::tr("{attacker} {spell} {amount}"), {healer, source, gain}, BodyColor);
+        }
+
+        return templateSegments(Engine::tr("{attacker} {spell} on {target} {amount}"),
+            {healer, source, healed, gain}, BodyColor);
+    }
+
     const bool dealt = entry.kind == CombatLogKind::Dealt;
     const SegmentArgument attacker{"attacker", entry.attacker, dealt ? PartyColor : MonsterColor};
     const SegmentArgument target{"target", entry.target, dealt ? MonsterColor : PartyColor};
@@ -324,6 +363,12 @@ std::vector<Segment> hitSegments(const CombatLogEntry &entry)
     }
 
     return segments;
+}
+
+// A hit, which is a compact row and opens its damage steps; the other lines are sentences.
+bool hasDamageSteps(const CombatLogEntry &entry)
+{
+    return entry.kind == CombatLogKind::Dealt || entry.kind == CombatLogKind::Taken;
 }
 
 // The line glyphs (level_generation/ui/maw_combat_log_20261024/make_glyphs.py), white, tinted when drawn.
@@ -597,10 +642,12 @@ bool GameplayCombatLogPanel::shows(const CombatLogEntry &entry) const
         return entry.kind == CombatLogKind::Chat;
     }
 
-    // Loot lines show under All only; what was said under All and under its own chip.
+    // Loot and heal lines show under All only, a cover under Taken with the blow it took; what was said under All
+    // and under its own chip.
     return m_filter == CombatLogFilter::All
         || (m_filter == CombatLogFilter::Dealt && entry.kind == CombatLogKind::Dealt)
-        || (m_filter == CombatLogFilter::Taken && entry.kind == CombatLogKind::Taken)
+        || (m_filter == CombatLogFilter::Taken
+            && (entry.kind == CombatLogKind::Taken || entry.kind == CombatLogKind::Cover))
         || (m_filter == CombatLogFilter::Chat && entry.kind == CombatLogKind::Chat);
 }
 
@@ -651,6 +698,32 @@ void GameplayCombatLogPanel::render(GameplayScreenRuntime &context, int width, i
         else
         {
             placed.y = basebar->y - 4 * placed.scale - placed.height;
+        }
+    }
+
+    // In turn-based combat the turn plate and its Pass button stand in the same corner: the log goes above them, as
+    // the status plate does, so its newest hits stay in view (Discord, 2026-12-06).
+    if (context.turnBasedCombatRuntime().active())
+    {
+        std::optional<GameplayResolvedHudLayoutElement> turn =
+            context.resolveHudLayoutElement("ObsidianTurnDock", width, height, 0, 0);
+
+        if (const std::optional<GameplayResolvedHudLayoutElement> pass =
+                context.resolveHudLayoutElement("ObsidianTurnPassButton", width, height, 0, 0);
+            turn && pass)
+        {
+            const float right = std::max(turn->x + turn->width, pass->x + pass->width);
+            const float bottom = std::max(turn->y + turn->height, pass->y + pass->height);
+            turn->x = std::min(turn->x, pass->x);
+            turn->y = std::min(turn->y, pass->y);
+            turn->width = right - turn->x;
+            turn->height = bottom - turn->y;
+        }
+
+        if (turn && turn->x < placed.x + placed.width && turn->x + turn->width > placed.x
+            && turn->y < placed.y + placed.height && turn->y + turn->height > placed.y)
+        {
+            placed.y = std::round(turn->y - 4 * placed.scale - placed.height);
         }
     }
 
@@ -832,8 +905,8 @@ void GameplayCombatLogPanel::layOut(GameplayScreenRuntime &context, const Combat
     {
         Block block;
         block.pEntry = shown[index];
-        // A loot line and a line of chat are sentences that wrap; neither opens.
-        const bool loot = block.pEntry->kind == CombatLogKind::Loot || block.pEntry->kind == CombatLogKind::Chat;
+        // A loot, cover or heal line and a line of chat are sentences that wrap; none opens.
+        const bool loot = !hasDamageSteps(*block.pEntry);
 
         if (loot)
         {
@@ -887,7 +960,7 @@ void GameplayCombatLogPanel::layOut(GameplayScreenRuntime &context, const Combat
         const CombatLogEntry &entry = *block.pEntry;
         const GameplayResolvedHudLayoutElement row{area.x, y, area.width, block.height, scale};
 
-        if (entry.id == m_openEntry && entry.kind != CombatLogKind::Loot && entry.kind != CombatLogKind::Chat)
+        if (entry.id == m_openEntry && hasDamageSteps(entry))
         {
             m_fills.push_back({row, OpenLineColor});
         }

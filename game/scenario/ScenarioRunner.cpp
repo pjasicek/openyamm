@@ -6246,19 +6246,25 @@ bool assertCombatLog(
     size_t dealt = 0;
     size_t taken = 0;
     size_t loot = 0;
+    size_t heals = 0;
+    size_t covers = 0;
     size_t withStages = 0;
     size_t critical = 0;
     const std::deque<CombatLogEntry> &entries = context.runtimeDriver->combatLog().entries();
     for (const CombatLogEntry &entry : entries)
     {
-        (entry.kind == CombatLogKind::Dealt ? dealt : entry.kind == CombatLogKind::Taken ? taken : loot) += 1;
+        dealt += entry.kind == CombatLogKind::Dealt ? 1 : 0;
+        taken += entry.kind == CombatLogKind::Taken ? 1 : 0;
+        loot += entry.kind == CombatLogKind::Loot ? 1 : 0;
+        heals += entry.kind == CombatLogKind::Heal ? 1 : 0;
+        covers += entry.kind == CombatLogKind::Cover ? 1 : 0;
         withStages += entry.stages.empty() ? 0 : 1;
         critical += entry.kind == CombatLogKind::Dealt && entry.critical ? 1 : 0;
     }
 
-    const std::array<std::pair<const char *, size_t>, 6> counts = {{
+    const std::array<std::pair<const char *, size_t>, 8> counts = {{
         {"min_entries", entries.size()}, {"dealt_min", dealt}, {"taken_min", taken}, {"with_stages_min", withStages},
-        {"loot_min", loot}, {"critical_min", critical},
+        {"loot_min", loot}, {"critical_min", critical}, {"heal_min", heals}, {"cover_min", covers},
     }};
 
     for (const auto &[key, count] : counts)

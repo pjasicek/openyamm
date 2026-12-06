@@ -1,0 +1,49 @@
+id: rulesets.maw_combat_log_cover
+title: "Combat log - MAW's Cover is a line of its own before the blow the coverer takes"
+world: mm6
+mode: faithful
+tags: [rulesets, maw, combat_log]
+steps:
+  - new_game_flow:
+      start_map: oute3.odm
+      ruleset: {id: maw, difficulty: maw, progression: free}
+      party:
+        gold: 0
+        food: 10
+        members:
+          - name: Blade
+            class: Knight
+            level: 30
+            skills:
+              - {name: Sword, level: 10, mastery: 2}
+              - {name: Cover, level: 30, mastery: 3}
+            equipment: {}
+  # A lone Knight's cover halves the blow, at most 40 % of hits (Discord, 2026-12-06): a Skeleton Bowman's twelve
+  # arrows (MAW's Speed roll dodges some).
+  - spawn_actor: {monster_id: 172, near_party: true}
+  - fire_actor_projectile: {actor_index: last, damage: 5}
+  - advance_runtime: {seconds: 0.7}
+  - fire_actor_projectile: {actor_index: last, damage: 5}
+  - advance_runtime: {seconds: 0.7}
+  - fire_actor_projectile: {actor_index: last, damage: 5}
+  - advance_runtime: {seconds: 0.7}
+  - fire_actor_projectile: {actor_index: last, damage: 5}
+  - advance_runtime: {seconds: 0.7}
+  - fire_actor_projectile: {actor_index: last, damage: 5}
+  - advance_runtime: {seconds: 0.7}
+  - fire_actor_projectile: {actor_index: last, damage: 5}
+  - advance_runtime: {seconds: 0.7}
+  - fire_actor_projectile: {actor_index: last, damage: 5}
+  - advance_runtime: {seconds: 0.7}
+  - fire_actor_projectile: {actor_index: last, damage: 5}
+  - advance_runtime: {seconds: 0.7}
+  - fire_actor_projectile: {actor_index: last, damage: 5}
+  - advance_runtime: {seconds: 0.7}
+  - fire_actor_projectile: {actor_index: last, damage: 5}
+  - advance_runtime: {seconds: 0.7}
+  - fire_actor_projectile: {actor_index: last, damage: 5}
+  - advance_runtime: {seconds: 0.7}
+  - fire_actor_projectile: {actor_index: last, damage: 5}
+  - advance_runtime: {seconds: 0.7}
+  - assert:
+      combat_log: {cover_min: 1, taken_min: 1}

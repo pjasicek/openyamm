@@ -1,5 +1,6 @@
 #include "doctest/doctest.h"
 #include "game/gameplay/CombatLog.h"
+#include "game/party/Party.h"
 #include "game/rules/DamagePipeline.h"
 
 #include <string>
@@ -71,4 +72,51 @@ TEST_CASE("the combat log keeps nothing while off and pairs each hit with its da
     CHECK_GT(log.revision(), revision);
     log.clear();
     CHECK(log.entries().empty());
+}
+
+TEST_CASE("the combat log words heals from the hit points a spell or potion gave, and covers claim no stages")
+{
+    PartySeed seed;
+    Character lys;
+    lys.name = "Lys";
+    Character brom;
+    brom.name = "Brom";
+    seed.members = {lys, brom};
+    Party party;
+    party.seed(seed);
+    party.member(0)->health = 10;
+    party.member(1)->health = 20;
+
+    // Nothing is read while the log is not recording.
+    CombatLog log;
+    bindCombatLog(&log);
+    CHECK(combatLogHealthBefore(party).empty());
+
+    log.setRecording(true);
+    const std::vector<int> before = combatLogHealthBefore(party);
+    REQUIRE_EQ(before.size(), 2u);
+    // Lys heals Brom; her own hit points fall (a cost) and are not a heal.
+    party.member(0)->health = 8;
+    party.member(1)->health = 65;
+    logHeals(party, before, "Lys", "Heal");
+    REQUIRE_EQ(log.entries().size(), 1u);
+    CHECK(log.entries()[0].kind == CombatLogKind::Heal);
+    CHECK_EQ(log.entries()[0].attacker, "Lys");
+    CHECK_EQ(log.entries()[0].spell, "Heal");
+    CHECK_EQ(log.entries()[0].target, "Brom");
+    CHECK_EQ(log.entries()[0].amount, 45);
+
+    // A cover line and a heal of the same amount as a pending hit leave its stages to the hit.
+    log.recordStages(true, 30, {{"Armour", 50, 30}});
+    CombatLogEntry cover;
+    cover.kind = CombatLogKind::Cover;
+    cover.attacker = "Brom";
+    cover.target = "Lys";
+    cover.amount = 30;
+    log.add(cover);
+    CHECK(log.entries().back().stages.empty());
+    log.add(hit(CombatLogKind::Taken, 30));
+    CHECK_EQ(log.entries().back().stages.size(), 1u);
+
+    bindCombatLog(nullptr);
 }

@@ -8,6 +8,7 @@
 namespace OpenYAMM::Game
 {
 struct DamageStageRecord;
+class Party;
 
 // One damage stage of a logged hit, as DamagePipeline ran it.
 struct CombatLogStage
@@ -29,6 +30,12 @@ enum class CombatLogKind : uint8_t
     // A line a player of a co-op session said: `attacker` is who, `target` what. Kept whether or not the log
     // records, so that nothing said is missed.
     Chat,
+    // A member took a monster's blow for another (MAW's Cover): `attacker` covers `target`; no target when a party of
+    // one halved its own blow. The hit itself follows as a Taken line.
+    Cover,
+    // A spell or a potion gave a member hit points: `attacker` the caster (empty for a potion, which `target` drank),
+    // `spell` the spell's or potion's name, `amount` the hit points gained.
+    Heal,
 };
 
 // One logged hit, in the parts the panel words and colours (the study's "Gerrard shoots Goblin for 58 damage").
@@ -100,4 +107,13 @@ private:
 // The log the damage rules hand stages to; the gameplay screen binds its own. None while nothing is bound.
 CombatLog *boundCombatLog();
 void bindCombatLog(CombatLog *pLog);
+// The bound log while it records, else null.
+CombatLog *recordingCombatLog();
+
+// The party's hit points before a spell or a potion, for logHeals: empty while the log does not record.
+std::vector<int> combatLogHealthBefore(const Party &party);
+// A Heal line for each member whose hit points rose since `before` (combatLogHealthBefore): `healer` the caster, or
+// empty for a potion; `source` the spell's or potion's name as the player reads it.
+void logHeals(const Party &party, const std::vector<int> &before, const std::string &healer,
+    const std::string &source);
 }

@@ -61,8 +61,8 @@ The docked log (A) is built for both rulesets; the log window (B) is not yet.
 - Lines are short for the corner (user, 2026-10-24: no time, no "for ... damage"): "Thalia hits Goblin 197",
   "Kestrel shoots Goblin 928!" (orange "!" for a critical hit), "Lys Fire Bolt on Goblin 96"; a killing blow says
   "kills" in red ("Thalia kills Goblin 197", "Lys Fireball kills 3 monsters 512"). The party's names are ivory,
-  monsters coral, spells blue, amounts yellow. An area spell is one line with its total and no steps. Misses, heals
-  and conditions are not logged.
+  monsters coral, spells blue, amounts yellow. An area spell is one line with its total and no steps. Misses and
+  conditions are not logged.
 - Compact rows (user, 2026-11-10: the lines were cut off before their amount nearly every time): a hit is one row of
   who, how and whom, with the amount right-aligned at the panel's edge so it is never cut. A sword or bow glyph
   stands in for "hits" and "shoots"; a cast keeps its spell's name in blue (the spellbook's icons are a smear at line
@@ -71,6 +71,14 @@ The docked log (A) is built for both rulesets; the log window (B) is not yet.
   Warrior" -> "S. Warrior" -> "Warrior", until it fits, and only then is cut with "...". A click opens the whole
   sentence above the damage steps. The glyphs are drawn by [make_glyphs.py](make_glyphs.py)
   (`engine/icons_x2/combat_log_{melee,shoot,kill}.png`, white, tinted by the panel); loot lines are unchanged.
+- Turn-based combat (Discord, 2026-12-06: the Pass button hid the newest lines): while it runs, the panel moves up
+  to clear the turn plate and its Pass button, as the status plate does.
+- Covers and heals (same report): MAW's Cover is a sentence line before the blow the coverer takes, "Brom covers Ariel",
+  or "Brom covers the blow" for a party of one; it shows under All and Taken. A spell's or a potion's heal is a line per
+  member it healed, the gain green: "Lys Heal on Brom +45", "Lys Heal +20" when casters heal themselves, "Brom drinks
+  Cure Wounds +30" (`logHeals`, from each member's hit points before and after the cast in `GameplaySpellService` or the
+  drink in `GameplayItemService`); it shows under All. Regeneration, leech and other per-hit or per-tick heals are not
+  logged: they would bury the hits. Neither kind opens damage steps.
 - Cost: with the setting off nothing is recorded or worded. With it on the damage rules copy each hit's stage list,
   and the panel lays its text out into glyph quads only when a line arrives, the view scrolls, a line opens, the filter
   changes or the panel moves. Other frames resubmit two cached batches: the fills in palette colours (one draw) and

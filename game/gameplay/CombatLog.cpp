@@ -1,5 +1,6 @@
 #include "game/gameplay/CombatLog.h"
 
+#include "game/party/Party.h"
 #include "game/rules/DamagePipeline.h"
 
 #include <cstddef>
@@ -59,7 +60,8 @@ void CombatLog::add(CombatLogEntry entry, bool takeStages)
         return;
     }
 
-    takeStages = takeStages && entry.kind != CombatLogKind::Chat;
+    // Only a hit has damage steps: a cover, heal, loot or chat line must not claim one of the same amount.
+    takeStages = takeStages && (entry.kind == CombatLogKind::Dealt || entry.kind == CombatLogKind::Taken);
 
     entry.id = m_nextId++;
     entry.gameMinutes = m_gameMinutes;
@@ -130,5 +132,53 @@ CombatLog *boundCombatLog()
 void bindCombatLog(CombatLog *pLog)
 {
     g_pBoundCombatLog = pLog;
+}
+
+CombatLog *recordingCombatLog()
+{
+    CombatLog *pLog = boundCombatLog();
+    return pLog != nullptr && pLog->recording() ? pLog : nullptr;
+}
+
+std::vector<int> combatLogHealthBefore(const Party &party)
+{
+    std::vector<int> health;
+
+    if (recordingCombatLog() == nullptr)
+    {
+        return health;
+    }
+
+    for (size_t index = 0; index < party.combatantCount(); ++index)
+    {
+        const Character *pMember = party.combatant(index);
+        health.push_back(pMember != nullptr ? pMember->health : 0);
+    }
+
+    return health;
+}
+
+void logHeals(const Party &party, const std::vector<int> &before, const std::string &healer,
+    const std::string &source)
+{
+    CombatLog *pLog = recordingCombatLog();
+
+    for (size_t index = 0; pLog != nullptr && index < before.size() && index < party.combatantCount(); ++index)
+    {
+        const Character *pMember = party.combatant(index);
+
+        if (pMember == nullptr || pMember->health <= before[index])
+        {
+            continue;
+        }
+
+        CombatLogEntry entry;
+        entry.kind = CombatLogKind::Heal;
+        entry.attacker = healer;
+        entry.spell = source;
+        entry.target = pMember->name;
+        entry.amount = pMember->health - before[index];
+        pLog->add(std::move(entry), false);
+    }
 }
 }

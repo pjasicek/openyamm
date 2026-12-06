@@ -4,6 +4,7 @@
 #include "game/app/GameSession.h"
 #include "game/audio/GameAudioSystem.h"
 #include "game/events/EventRuntime.h"
+#include "game/gameplay/CombatLog.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/PartyHostileAlert.h"
 #include "game/items/AlchemyBenchRuntime.h"
@@ -595,6 +596,10 @@ bool GameplayItemService::tryUseHeldItemOnPartyMember(
 
     // Before the use consumes the held item.
     const ItemDefinition *heldItemDefinition = pItemTable->get(heldItem.item.objectDescriptionId);
+    // A potion's or a stim's heal goes in the combat log (a scroll's spell is logged by its cast).
+    const std::string heldItemName =
+        heldItemDefinition != nullptr ? ItemRuntime::displayName(heldItem.item, *heldItemDefinition) : std::string();
+    const std::vector<int> healthBefore = combatLogHealthBefore(*pParty);
     const InventoryItemUseResult useResult =
         InventoryItemUseRuntime::useItemOnMember(
             *pParty,
@@ -609,6 +614,13 @@ bool GameplayItemService::tryUseHeldItemOnPartyMember(
     if (!useResult.handled)
     {
         return false;
+    }
+
+    if (!healthBefore.empty() && useResult.consumed
+        && (useResult.action == InventoryItemUseAction::ConsumePotion
+            || useResult.action == InventoryItemUseAction::UseStim))
+    {
+        logHeals(*pParty, healthBefore, std::string(), heldItemName);
     }
 
     if (useResult.action == InventoryItemUseAction::CastScroll)

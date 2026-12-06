@@ -368,13 +368,6 @@ void playSpeechReaction(
     }
 }
 
-// The combat log while it records (the combat_log setting), else null: the one the damage rules feed.
-CombatLog *recordingCombatLog()
-{
-    CombatLog *pLog = boundCombatLog();
-    return pLog != nullptr && pLog->recording() ? pLog : nullptr;
-}
-
 // A spell's English name, the statistics' identity; "a spell" where no spell table is at hand.
 std::string englishSpellName(const SpellTable *pSpells, int spellId)
 {
@@ -2157,6 +2150,16 @@ void GameplayCombatController::handlePendingCombatEvents(
                                 ? Engine::tr("{name} covers the blow", {{"name", pCoverer->name}})
                                 : Engine::tr("{name} covers {covered}",
                                     {{"name", pCoverer->name}, {"covered", pCovered->name}}));
+
+                            // The log says so too, before the blow the coverer takes.
+                            if (CombatLog *pLog = recordingCombatLog())
+                            {
+                                CombatLogEntry entry;
+                                entry.kind = CombatLogKind::Cover;
+                                entry.attacker = pCoverer->name;
+                                entry.target = cover->halved ? std::string() : pCovered->name;
+                                pLog->add(std::move(entry), false);
+                            }
                         }
 
                         // As MAW shows it (zzMaw-Monsters.lua:3970-3971): the Shield spell's portrait flash on the

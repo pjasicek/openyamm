@@ -4,6 +4,7 @@
 
 #include "game/app/GameSession.h"
 #include "game/audio/GameAudioSystem.h"
+#include "game/gameplay/CombatLog.h"
 #include "game/gameplay/GameMechanics.h"
 #include "game/gameplay/GameplayHeldItemController.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
@@ -11,9 +12,11 @@
 #include "game/gameplay/PlayerCommands.h"
 #include "game/gameplay/TurnBasedCombatRuntime.h"
 #include "game/party/LloydsBeaconRuntime.h"
+#include "game/party/Party.h"
 #include "game/party/SpellIds.h"
 #include "game/rules/GameRules.h"
 #include "game/rules/SpellRules.h"
+#include "game/tables/SpellTable.h"
 
 namespace OpenYAMM::Game
 {
@@ -1001,7 +1004,19 @@ PartySpellCastResult GameplaySpellService::castSpell(
         effectiveRequest.turnBasedPendingAction = true;
     }
 
+    // What the spell heals goes in the combat log: each member's hit points before it, read again after.
+    const std::vector<int> healthBefore = combatLogHealthBefore(*pParty);
     PartySpellCastResult result = PartySpellSystem::castSpell(*pParty, *pWorldRuntime, *pSpellTable, effectiveRequest);
+
+    if (!healthBefore.empty() && result.succeeded())
+    {
+        const Character *pCaster = pParty->member(request.casterMemberIndex);
+        const SpellEntry *pSpell = pSpellTable->findById(int(request.spellId));
+        const std::string spellName = pSpell != nullptr && !pSpell->name.empty()
+            ? Engine::localize(pSpell->name, "spell")
+            : Engine::tr("a spell");
+        logHeals(*pParty, healthBefore, pCaster != nullptr ? pCaster->name : std::string(), spellName);
+    }
 
     if (turnBasedRecovery
         && (result.recoverySeconds > 0.0f || result.status == PartySpellCastStatus::NotEnoughSpellPoints))
