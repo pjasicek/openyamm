@@ -4860,7 +4860,7 @@ msgstr ""
 msgid "This is a letter to Eloise."
 msgstr "Es una carta para Eloise."
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:271 assets_dev/worlds/mm9/data_tables/readable_items.txt:50
 msgid "Memo"
 msgstr "Memorando"
@@ -5178,7 +5178,7 @@ msgstr "Es una carta para Lariee."
 msgid "This is a letter to Grenir."
 msgstr "Es una carta para Grenir."
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:315 assets_dev/worlds/mm9/data_tables/readable_items.txt:201
 msgid "Prayer"
 msgstr "Plegaria"
@@ -5799,7 +5799,7 @@ msgstr "Porra de Hueso"
 msgid "This club is just a thigh bone from a large animal."
 msgstr "Esta porra no es más que el fémur de un animal grande."
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:390 assets_dev/worlds/mm9/data_tables/readable_items.txt:506
 msgid "Note"
 msgstr "Nota"
@@ -6589,7 +6589,7 @@ msgstr "Carámbano Lanzador"
 msgid "Ice Lobber"
 msgstr "Lanzador de Hielo"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:109 assets_dev/worlds/mm9/data_tables/monster_data.txt:110 assets_dev/worlds/mm9/data_tables/monster_data.txt:111
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:112
 msgid "Town Guard"
@@ -6655,7 +6655,7 @@ msgstr "Soldado del Clan"
 msgid "Clan Corporal"
 msgstr "Cabo del Clan"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:130
 msgid "Clan Sergeant"
 msgstr "Sargento del Clan"
@@ -6915,7 +6915,7 @@ msgstr "Gigante del Bosque"
 msgid "Yanmir"
 msgstr "Yanmir"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:197
 msgid "Dragon King"
 msgstr "Rey Dragón"
@@ -23405,7 +23405,7 @@ msgstr ""
 msgid "Perhaps I can help you then."
 msgstr "Entonces quizá pueda ayudaros."
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC308.rude:5
 msgid "Maybe some other time."
 msgstr "Quizá en otra ocasión."
@@ -27436,7 +27436,7 @@ msgstr ""
 msgid "Yes!  What do you know about it?"
 msgstr "¡Sí! ¿Qué sabéis de ello?"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC40.rude:5 assets_dev/worlds/mm9/dialogue/rude/NPC53.rude:8 assets_dev/worlds/mm9/dialogue/rude/NPC68.rude:2
 msgid "Certainly"
 msgstr "Desde luego."
@@ -33225,7 +33225,7 @@ msgstr "¡Tened cuidado al salir!"
 msgid "Sorry.  Nevermind"
 msgstr "Perdonad. No importa."
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC8.rude:2
 msgid "OK."
 msgstr "De acuerdo."
@@ -37904,7 +37904,7 @@ msgstr "Hermano Ricar"
 msgid "Huckster"
 msgstr "Charlatán"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:11 assets_dev/worlds/mm9/data_tables/monster_data.txt:25 assets_dev/worlds/mm9/data_tables/monster_data.txt:32
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:39 assets_dev/worlds/mm9/data_tables/monster_data.txt:46 assets_dev/worlds/mm9/data_tables/monster_data.txt:53
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:60 assets_dev/worlds/mm9/data_tables/monster_data.txt:64 assets_dev/worlds/mm9/data_tables/monster_data.txt:68
@@ -39632,7 +39632,7 @@ msgstr ""
 "\n"
 "Cabo Smit"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/anskramkeep.lua:515 assets_dev/worlds/mm9/events/maps/chasmofthedead.lua:668
 msgid "Panel"
 msgstr "Panel"
@@ -39846,7 +39846,7 @@ msgstr "La puerta está cerrada"
 msgid "Gas valve"
 msgstr "Válvula de gas"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/bathhouse.lua:272
 msgid "Warning"
 msgstr "Advertencia"
@@ -39913,7 +39913,7 @@ msgstr ""
 msgid "Manuscript"
 msgstr "Manuscrito"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/beethoven.lua:213 assets_dev/worlds/mm9/events/maps/beethoven.lua:214 assets_dev/worlds/mm9/events/maps/beethoven.lua:215
 msgid "Stone door"
 msgstr "Puerta de piedra"
@@ -40010,7 +40010,7 @@ msgstr "Lanzador del estrado"
 msgid "The chest is locked."
 msgstr "El cofre está cerrado"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/connectingtunnels.lua:56
 msgid "Coffin"
 msgstr "Ataúd"
@@ -40031,7 +40031,7 @@ msgstr "El espejo gira ({degrees} grados)."
 msgid "Magic carpet"
 msgstr "Alfombra mágica"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/darkpassageway.lua:511 assets_dev/worlds/mm9/events/maps/darkpassageway.lua:512 assets_dev/worlds/mm9/events/maps/darkpassageway.lua:513
 #: assets_dev/worlds/mm9/events/maps/darkpassageway.lua:514
 msgid "Mirror"
@@ -40349,7 +40349,7 @@ msgstr "Puerta de la celda"
 msgid "Antoni Banito"
 msgstr "Antoni Banito"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:504
 msgid "Grate"
 msgstr "Rejilla"
@@ -41148,7 +41148,7 @@ msgstr "Markel el Grande no echará en falta uno de sus premios."
 msgid "Sickroom door"
 msgstr "Puerta de la enfermería"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/guberlandcity.lua:680 assets_dev/worlds/mm9/events/maps/traininghall.lua:398
 msgid "Bar"
 msgstr "Barra"
@@ -41901,7 +41901,7 @@ msgstr ""
 msgid "Jail door"
 msgstr "Puerta del calabozo"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:445
 msgid "Dimensional Travel"
 msgstr "Viaje Dimensional"
@@ -42497,7 +42497,7 @@ msgstr "Pincho"
 msgid "Hard rock"
 msgstr "Roca dura"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:981
 msgid "Cave wall"
 msgstr "Pared de la cueva"
@@ -42512,7 +42512,7 @@ msgstr "Estalactita"
 msgid "Torch"
 msgstr "Antorcha"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:985
 msgid "Mine cart"
 msgstr "Vagoneta"
@@ -43146,7 +43146,7 @@ msgstr ""
 msgid "The valve will not turn."
 msgstr "La válvula no gira."
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:471 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:472
 msgid "Bolt"
 msgstr "Cerrojo"

@@ -7,9 +7,10 @@ msgstr ""
 "Language: es\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/hesper/data_tables/continent_settings.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:25 assets_dev/worlds/hesper/world.yml:9
 msgid "Hesper"
-msgstr ""
+msgstr "Hesper"
 
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:10
 msgid "Black glass spire cluster"
@@ -2495,13 +2496,14 @@ msgstr ""
 msgid "The iris is sealed while the Sin-Harvester lives."
 msgstr ""
 
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/hesper/events/maps/hh_d05.lua:256 assets_dev/worlds/hesper/events/maps/hh_d05.lua:258 assets_dev/worlds/hesper/events/maps/hh_d05.lua:261
 #: assets_dev/worlds/hesper/events/maps/hh_d05.lua:263 assets_dev/worlds/hesper/events/maps/hh_d08.lua:265 assets_dev/worlds/hesper/events/maps/hh_d08.lua:267
 #: assets_dev/worlds/hesper/events/maps/hh_d08.lua:76 assets_dev/worlds/hesper/events/maps/hh_d08.lua:78 assets_dev/worlds/hesper/events/maps/hh_d08.lua:81
 #: assets_dev/worlds/hesper/events/maps/hh_d08.lua:83 assets_dev/worlds/hesper/events/maps/hh_d08.lua:86 assets_dev/worlds/hesper/events/maps/hh_d08.lua:88
 #: assets_dev/worlds/hesper/events/maps/hh_d14.lua:431 assets_dev/worlds/hesper/events/maps/hh_d14.lua:433
 msgid "Iron door"
-msgstr ""
+msgstr "Puerta de hierro"
 
 #: assets_dev/worlds/hesper/events/maps/hh_d05.lua:266 assets_dev/worlds/hesper/events/maps/hh_d05.lua:268 assets_dev/worlds/hesper/events/maps/hh_d05.lua:294
 #: assets_dev/worlds/hesper/events/maps/hh_d05.lua:296
@@ -2772,9 +2774,10 @@ msgstr ""
 msgid "A door of fused wyrm ribs. It does not move while she lives."
 msgstr ""
 
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/hesper/events/maps/hh_d09.lua:286 assets_dev/worlds/hesper/events/maps/hh_d09.lua:288
 msgid "Hide flap"
-msgstr ""
+msgstr "Solapa de piel"
 
 #: assets_dev/worlds/hesper/events/maps/hh_d09.lua:306
 msgid "Behind the crown ledge, the Matriarch's hoard lies open."
@@ -3471,10 +3474,11 @@ msgstr ""
 msgid "Brood cage"
 msgstr ""
 
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:88 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1461 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1464
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1467 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1599 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1602
 msgid "Weapon rack"
-msgstr ""
+msgstr "Armero"
 
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1470 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1473 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1476
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1479 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1677 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1680
@@ -3524,12 +3528,13 @@ msgstr ""
 msgid "Burst eggs"
 msgstr ""
 
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:93 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1716 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1719
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1722 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1725 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1728
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1731 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1734 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1737
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1740 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1743
 msgid "Rubble"
-msgstr ""
+msgstr "Escombros"
 
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:101 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1746 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1749
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1752 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1755 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1758

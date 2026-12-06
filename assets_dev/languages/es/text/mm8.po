@@ -807,7 +807,7 @@ msgstr "¡Los Invasores han sido derrotados!"
 msgid "ethesunsh"
 msgstr "doElSol"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm8/events/maps/out02_mmmerge.lua:36 assets_dev/worlds/mm8/events/maps/out02_mmmerge.lua:38
 msgid "Dimensional Travel"
 msgstr "Viaje Dimensional"

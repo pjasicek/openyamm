@@ -657,6 +657,10 @@ Done (2026-11-07 and 08):
   (PR #49, Wyvern99t, the 2002 Spanish retail release): the 1,790 files our English MM9 voices have, renamed to their
   lowercase `audio/voices/{cinema,npc,pc}/` paths; 85 files with no English counterpart (45 of them retail "sin
   nombre" leftovers) left out. Both PRs had the MM9 cutscenes in `videos/`; they belong in `videos/Cutscenes/`.
+- **Spanish World of Xeen** (2026-12-06, PR #49's later commit, Wyvern99t's `xeen.po` for 3.10): `import po`
+  without `--replace`, 7,522 texts (Xeen 41 → all 2,933 map texts and 64 others; the same words in Hesper and the
+  machine drafts of mm6–mm9 took them too; nothing kept). Three decimals keep the point, as in the Russian file.
+  Credit in `languages/es/language.yml`.
 - Committed: the engine code in `176043355`, the packs (text, fonts, templates of all seven languages) in
   `e1d261a1b`. Not in git: `languages/*/text/mm9.po` and `templates/mm9.pot` (the MM9 world is gitignored and
   they stay with it). The dubbed `audio/` and `videos/` overlays of de, es, fr, pl and ru (about 700 MB from the

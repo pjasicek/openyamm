@@ -286,7 +286,7 @@ msgstr "Salir de los Aposentos de Markham"
 msgid "Drawer"
 msgstr "Cajón"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm7/events/maps/7d19.lua:345 assets_dev/worlds/mm7/events/maps/7d19.lua:355 assets_dev/worlds/mm7/events/maps/7out02.lua:775
 #: assets_dev/worlds/mm7/events/maps/7out02.lua:781 assets_dev/worlds/mm7/events/maps/7out03.lua:730 assets_dev/worlds/mm7/events/maps/7out03.lua:738
 #: assets_dev/worlds/mm7/events/maps/7out04.lua:600 assets_dev/worlds/mm7/events/maps/7out04.lua:610 assets_dev/worlds/mm7/events/maps/7out05.lua:454
@@ -754,7 +754,7 @@ msgstr "Escotilla"
 msgid "Signal Fire Pit"
 msgstr "Señal de fuego"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm7/events/maps/7out02_mmmerge.lua:22 assets_dev/worlds/mm7/events/maps/7out02_mmmerge.lua:24
 msgid "Dimensional Travel"
 msgstr "Viaje Dimensional"

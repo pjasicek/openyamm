@@ -1511,7 +1511,7 @@ msgstr "¡Advertencia! ¡Sistema de drenaje activado!"
 msgid "Insert Memory module to activate Melian."
 msgstr "Insertar el módulo de memoria para activar Melian"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm6/events/maps/oracle.lua:278 assets_dev/worlds/mm6/events/maps/oracle.lua:28 assets_dev/worlds/mm6/events/maps/oracle.lua:308
 #: assets_dev/worlds/mm6/events/maps/oracle.lua:34
 msgid "Panel"
@@ -1588,7 +1588,7 @@ msgstr "Beber de la Fuente"
 msgid "+50 Seven Statistic temporary."
 msgstr "+50 a las Siete Estadísticas Temporal"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm6/events/maps/outa1.lua:68 assets_dev/worlds/mm6/events/maps/outa1.lua:80 assets_dev/worlds/mm6/events/maps/outb1.lua:300
 #: assets_dev/worlds/mm6/events/maps/outb1.lua:312 assets_dev/worlds/mm6/events/maps/outb3.lua:202 assets_dev/worlds/mm6/events/maps/outb3.lua:231
 #: assets_dev/worlds/mm6/events/maps/outc3.lua:720 assets_dev/worlds/mm6/events/maps/outc3.lua:749 assets_dev/worlds/mm6/events/maps/outd2.lua:732
@@ -2296,7 +2296,7 @@ msgstr ""
 msgid "New Sorpigal guard hostility fixup"
 msgstr "Corrección de hostilidad de los guardias de Nuevo Sorpigal"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:41 assets_dev/worlds/mm6/events/maps/oute3_mmmerge.lua:43
 msgid "Dimensional Travel"
 msgstr "Viaje Dimensional"

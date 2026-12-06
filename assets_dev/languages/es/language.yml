@@ -1,4 +1,5 @@
 # Spanish (devdocs/LOCALIZATION.md). Game text, sounds and cutscenes: the MMMerge Spanish localization (LocSP), imported with `tools/l10n.py import mmmerge`.
 # MM9 voices and cutscenes: the 2002 Spanish retail release (PR #49 by Wyvern99t).
+# World of Xeen (text/xeen.po): Wyvern99t's translation for 3.10 (PR #49, 2026-12-03; `tools/l10n.py import po`).
 name: Español
 english_name: Spanish
