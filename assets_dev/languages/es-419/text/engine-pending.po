@@ -219,7 +219,7 @@ msgstr "Entrar a la Base de Submarinos Pequeña"
 
 # imported from SP (MMMerge localization)
 msgid "Enter the Tularean Caves"
-msgstr "Entrar a las Cuevas de Tularean"
+msgstr "Entrar a las Cuevas de Tularea"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 msgid "Enter the Tunnel"
