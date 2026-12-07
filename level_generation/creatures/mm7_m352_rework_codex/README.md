@@ -50,3 +50,12 @@ scripts/12_finish.sh
 ```
 
 The first command reconstructs the paint, skin, animation and LODs from the retained inputs. The second verifies the texture normal convention, measures LOD switches, runs the isolated game, exercises the viewer, captures all tiers and audits the export. The [forced-LOD tour](scripts/18_game_lods.sh) compares all nine skins up close and at switch distances. The LOD check uses the leased Blender launcher for matched front, quarter and side renders at every LOD. The viewer expects the repository review server on port 8912. The [paid-job receipt](review/gates/07_receipts.json) records the source-map resolutions, charges and UV correspondence error for both jobs.
+
+## Bow-legged walk fix (2026-12-07)
+
+A player reported the Winterkill men walking bow-legged. `scripts/10_clearance.py` lowered the pelvis 37 mm and bent
+each support knee in the direction of its offset from the hip-ankle line, but the donor's support leg is straight, so
+that direction was noise and the knees went outward (up to 16 % of the leg length; the donor and the pre-rework model
+3 %). Where the donor leg is nearly straight, the bend now follows the knee hinge of the leg's deepest swing bend,
+carried in the thigh's frame; swing frames are unchanged. Fixed: 3-5 %. The gait gate re-measured the stride as 1.3776
+(was 1.3606) and every binding follows. Measurements and a front view: `review/bowleg_fix_20261207/` (local only).

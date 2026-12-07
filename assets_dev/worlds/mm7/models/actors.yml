@@ -4156,7 +4156,7 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.3606
+    stride_length: 1.3776
     run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
@@ -4181,7 +4181,7 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.3606
+    stride_length: 1.3776
     run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
@@ -4206,7 +4206,7 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.3606
+    stride_length: 1.3776
     run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
@@ -4231,7 +4231,7 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.3606
+    stride_length: 1.3776
     run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
@@ -4256,7 +4256,7 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.3606
+    stride_length: 1.3776
     run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
@@ -4281,7 +4281,7 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.3606
+    stride_length: 1.3776
     run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
@@ -4306,7 +4306,7 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.3606
+    stride_length: 1.3776
     run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
@@ -4331,7 +4331,7 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.3606
+    stride_length: 1.3776
     run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:
@@ -4356,7 +4356,7 @@ actors:
   animation:
     cast: Standing
     run: Jog
-    stride_length: 1.3606
+    stride_length: 1.3776
     run_stride_length: 2.3173
     upper_body_root: B_Spine
     look:

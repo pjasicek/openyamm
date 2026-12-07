@@ -48,6 +48,14 @@ for an in out.json['animations']:
             lateral=.029*np.cos(2*np.pi*(ts/ts[-1]-.0625))
             for si,s in enumerate('LR'):
                 hip,knee,ankle,toe=legs[s];qs=[[],[],[]]
+                # The donor's support leg is straight, so the off-line knee residual gives no bend direction and the
+                # 37 mm drop bent the knees outward (bow legs, Discord 2026-12-07). Take the knee hinge from the deepest
+                # swing bend in the thigh's frame and use it wherever the donor leg is nearly straight.
+                HK=worlds[:,knee,:3,3]-worlds[:,hip,:3,3];KA=worlds[:,ankle,:3,3]-worlds[:,knee,:3,3]
+                cosflex=np.einsum('ij,ij->i',HK,KA)/np.linalg.norm(HK,axis=1)/np.linalg.norm(KA,axis=1)
+                flex=np.degrees(np.arccos(np.clip(cosflex,-1,1)));deep=int(flex.argmax())
+                hinge=np.cross(HK[deep],KA[deep]);hinge=worlds[deep,hip,:3,:3].T@(hinge/np.linalg.norm(hinge))
+                straight=np.clip((15.-flex)/10.,0,1);straight*=straight*(3-2*straight)
                 # Plant the toe at a constant ground speed from heel strike through toe-off.
                 phase=((ts-(.06 if s=='L' else .56)+.5)%1)-.5
                 stance=np.abs(phase)<.21
@@ -64,6 +72,8 @@ for an in out.json['animations']:
                     l1=np.linalg.norm(K-H);l2=np.linalg.norm(A-K);distance=np.clip(np.linalg.norm(V),abs(l1-l2)+1e-7,l1+l2-1e-6)
                     along=(l1*l1-l2*l2+distance**2)/(2*distance)
                     bend=K-H-axis*np.dot(K-H,axis);bend/=np.linalg.norm(bend)
+                    hinged=np.cross(axis,w[hip,:3,:3]@hinge);hinged/=np.linalg.norm(hinged)
+                    bend=(1-straight[i])*bend+straight[i]*hinged;bend/=np.linalg.norm(bend)
                     newK=H+axis*along+bend*np.sqrt(max(0,l1*l1-along*along));newA=H+axis*distance
                     rh=align(K-H,newK-H)@w[hip,:3,:3];rk=align(A-K,newA-newK)@w[knee,:3,:3]
                     for q,mat in zip(qs,[w[m.parent[hip],:3,:3].T@rh,rh.T@rk,rk.T@w[ankle,:3,:3]]):
