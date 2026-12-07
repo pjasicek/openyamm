@@ -434,7 +434,7 @@ msgid "Orc"
 msgstr "Ork"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/arcomage_cards.txt:79
+#: assets_dev/engine/data_tables/arcomage_cards.txt:79 assets_dev/engine/data_tables/npc_news.txt:692
 msgid "Dwarves"
 msgstr "Zwerge"
 
@@ -520,7 +520,7 @@ msgstr "Felsstampfer"
 
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/arcomage_cards.txt:95 assets_dev/engine/data_tables/english/Global.txt:310 assets_dev/engine/data_tables/english/class.txt:36
-#: assets_dev/engine/data_tables/monster_data.txt:410 assets_dev/engine/data_tables/monster_data.txt:641
+#: assets_dev/engine/data_tables/monster_data.txt:410 assets_dev/engine/data_tables/monster_data.txt:641 assets_dev/engine/data_tables/npc_news.txt:485
 msgid "Thief"
 msgstr "Dieb"
 
@@ -1592,7 +1592,7 @@ msgid "Rent Room for %d gold"
 msgstr "Raum für %d Goldstücke mieten"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:183
+#: assets_dev/engine/data_tables/english/Global.txt:183 assets_dev/engine/data_tables/npc_news.txt:714
 msgid "Reputation"
 msgstr "Ruf"
 
@@ -1789,8 +1789,9 @@ msgid "ID Item"
 msgstr "Gegenst. identifiz."
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/english/Global.txt:299 assets_dev/engine/rulesets/maw/content/items_patch.txt:944 assets_dev/engine/rulesets/maw/content/items_patch.txt:945
-#: assets_dev/engine/rulesets/maw/data/texts.yml:309 assets_dev/engine/rulesets/maw/patches/items.txt:32 assets_dev/engine/rulesets/maw/tables/english/potion.txt:34
+#: assets_dev/engine/data_tables/english/Global.txt:299 assets_dev/engine/data_tables/npc_news.txt:804 assets_dev/engine/rulesets/maw/content/items_patch.txt:944
+#: assets_dev/engine/rulesets/maw/content/items_patch.txt:945 assets_dev/engine/rulesets/maw/data/texts.yml:309 assets_dev/engine/rulesets/maw/patches/items.txt:32
+#: assets_dev/engine/rulesets/maw/tables/english/potion.txt:34
 msgid "Meditation"
 msgstr "Meditation"
 
@@ -1805,7 +1806,7 @@ msgid "Perception"
 msgstr "Wahr nehmung"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:301
+#: assets_dev/engine/data_tables/english/Global.txt:301 assets_dev/engine/data_tables/npc_news.txt:556 assets_dev/engine/data_tables/npc_news.txt:893
 msgid "Diplomacy"
 msgstr "Diplomatie"
 
@@ -2498,7 +2499,7 @@ msgid "White Cap"
 msgstr "Weißkappe"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:556
+#: assets_dev/engine/data_tables/english/Global.txt:556 assets_dev/engine/data_tables/npc_news.txt:580 assets_dev/engine/data_tables/npc_news.txt:826
 msgid "Darkmoor"
 msgstr "Dunkelmoor"
 
@@ -3114,7 +3115,7 @@ msgid "Potion Recipes"
 msgstr "Trankrezepte"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:747 assets_dev/engine/ui/gameplay/journal.yml:824
+#: assets_dev/engine/data_tables/english/Global.txt:747 assets_dev/engine/data_tables/npc_news.txt:642 assets_dev/engine/ui/gameplay/journal.yml:824
 msgid "Obelisks"
 msgstr "Obelisken"
 
@@ -3169,7 +3170,7 @@ msgid "Are you sure?  Click again to quit"
 msgstr "Sind Sie sicher? Erneut klicken, um zu beenden"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:87
+#: assets_dev/engine/data_tables/english/Global.txt:87 assets_dev/engine/data_tables/npc_news.txt:781
 msgid "Fame"
 msgstr "Ruhm"
 
@@ -3189,7 +3190,7 @@ msgid "Armsmaster"
 msgstr "Waffen meister"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:93
+#: assets_dev/engine/data_tables/english/Global.txt:93 assets_dev/engine/data_tables/npc_news.txt:895
 msgid "Stealing"
 msgstr "Stiehlt"
 
@@ -8760,7 +8761,7 @@ msgid "Werewolf Leader"
 msgstr "Wolfsmenschen-Anführer"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/english/place_mon.txt:132
+#: assets_dev/engine/data_tables/english/place_mon.txt:132 assets_dev/engine/data_tables/npc_news.txt:554
 msgid "Agar"
 msgstr "Agar"
 
@@ -15773,7 +15774,7 @@ msgid "Prison"
 msgstr "Zirkus"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/house_animations.txt:1596 assets_dev/engine/data_tables/house_data.txt:1597
+#: assets_dev/engine/data_tables/house_animations.txt:1596 assets_dev/engine/data_tables/house_data.txt:1597 assets_dev/engine/data_tables/npc_news.txt:921
 msgid "Circus"
 msgstr "Haus"
 
@@ -16029,7 +16030,8 @@ msgid "The Best Defense"
 msgstr "Die beste Verteidigung"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/house_animations.txt:210 assets_dev/engine/data_tables/house_data.txt:211
+#: assets_dev/engine/data_tables/house_animations.txt:210 assets_dev/engine/data_tables/house_data.txt:211 assets_dev/engine/data_tables/npc_news.txt:443
+#: assets_dev/engine/data_tables/npc_news.txt:839
 msgid "High Council"
 msgstr "Hoher Rat"
 
@@ -16628,7 +16630,7 @@ msgstr "Schmugglergilde"
 
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:548 assets_dev/engine/data_tables/house_animations.txt:336 assets_dev/engine/data_tables/house_data.txt:337
-#: assets_dev/engine/data_tables/map_stats.txt:151
+#: assets_dev/engine/data_tables/map_stats.txt:151 assets_dev/engine/data_tables/npc_news.txt:718
 msgid "Castle Ironfist"
 msgstr "Burg Ironfist"
 
@@ -17051,7 +17053,9 @@ msgstr "Titanenfestung"
 
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:415 assets_dev/engine/data_tables/house_animations.txt:419 assets_dev/engine/data_tables/house_data.txt:416
-#: assets_dev/engine/data_tables/house_data.txt:420 assets_dev/engine/data_tables/map_stats.txt:175 assets_dev/engine/data_tables/npc_topic.txt:1184
+#: assets_dev/engine/data_tables/house_data.txt:420 assets_dev/engine/data_tables/map_stats.txt:175 assets_dev/engine/data_tables/npc_news.txt:409
+#: assets_dev/engine/data_tables/npc_news.txt:434 assets_dev/engine/data_tables/npc_news.txt:743 assets_dev/engine/data_tables/npc_news.txt:911
+#: assets_dev/engine/data_tables/npc_topic.txt:1184
 msgid "Temple of Baa"
 msgstr "Tempel von Baa"
 
@@ -17098,6 +17102,7 @@ msgstr "Tempel der Faust"
 
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:425 assets_dev/engine/data_tables/house_data.txt:426 assets_dev/engine/data_tables/map_stats.txt:184
+#: assets_dev/engine/data_tables/npc_news.txt:712
 msgid "Castle Darkmoor"
 msgstr "Burg Darkmoor"
 
@@ -17113,6 +17118,7 @@ msgstr "Tempel von Tsantsa"
 
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:428 assets_dev/engine/data_tables/house_data.txt:429 assets_dev/engine/data_tables/map_stats.txt:185
+#: assets_dev/engine/data_tables/npc_news.txt:464
 msgid "Castle Kriegspire"
 msgstr "Burg Kriegspire"
 
@@ -17153,7 +17159,7 @@ msgstr "Silberhelm - Vorposten"
 
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:437 assets_dev/engine/data_tables/house_data.txt:438 assets_dev/engine/data_tables/map_stats.txt:162
-#: assets_dev/engine/data_tables/npc_topic.txt:1643
+#: assets_dev/engine/data_tables/npc_news.txt:634 assets_dev/engine/data_tables/npc_topic.txt:1643
 msgid "Shadow Guild"
 msgstr "Schattengilde"
 
@@ -17575,7 +17581,7 @@ msgid "Mist"
 msgstr "Nebel"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/house_animations.txt:484 assets_dev/engine/data_tables/house_data.txt:485
+#: assets_dev/engine/data_tables/house_animations.txt:484 assets_dev/engine/data_tables/house_data.txt:485 assets_dev/engine/data_tables/npc_news.txt:521
 msgid "Wind"
 msgstr "Wind"
 
@@ -17641,7 +17647,7 @@ msgstr "Zephyr"
 
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:499 assets_dev/engine/data_tables/house_data.txt:500 assets_dev/engine/data_tables/npc.txt:22
-#: assets_dev/engine/data_tables/npc.txt:410
+#: assets_dev/engine/data_tables/npc.txt:410 assets_dev/engine/data_tables/npc_news.txt:688
 msgid "Queen Catherine"
 msgstr "Königin Catherine"
 
@@ -18965,12 +18971,13 @@ msgstr "Gasthof zum Abenteurer"
 
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:758 assets_dev/engine/data_tables/house_data.txt:759 assets_dev/engine/data_tables/npc.txt:316
-#: assets_dev/engine/data_tables/npc.txt:795
+#: assets_dev/engine/data_tables/npc.txt:795 assets_dev/engine/data_tables/npc_news.txt:456 assets_dev/engine/data_tables/npc_news.txt:627
+#: assets_dev/engine/data_tables/npc_news.txt:824
 msgid "Oracle"
 msgstr "Orakel"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/house_animations.txt:76 assets_dev/engine/data_tables/house_data.txt:77
+#: assets_dev/engine/data_tables/house_animations.txt:76 assets_dev/engine/data_tables/house_data.txt:77 assets_dev/engine/data_tables/npc_news.txt:384
 msgid "The Enchanted Hauberk"
 msgstr "Placeholder"
 
@@ -27400,7 +27407,7 @@ msgstr ""
 "Ein magisches Kraut mit ungewöhnlichen Eigenschaften. Aus Witwenbeeren können Zaubertränke gemacht werden (Um es zu benutzen, hebe das Kraut auf und mache eine Rechtsklick auf eine leere Glasflasche)."
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/items.txt:1767
+#: assets_dev/engine/data_tables/items.txt:1767 assets_dev/engine/data_tables/npc_news.txt:591
 msgid "Widoweeps Berries"
 msgstr "Witwenbeeren"
 
@@ -27443,7 +27450,8 @@ msgstr ""
 "Fügt vorübergehend 10 zur Rüstungsklasse hinzu. Um den Trank zu trinken, hebe ihn auf und mache einen Rechtsklick auf das Bild eines Charakters. Um ihn zu mixen, hebe ihn auf und mache einen Rechtsklick auf einen anderen Trank."
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/items.txt:1772 assets_dev/engine/rulesets/maw/patches/items.txt:31 assets_dev/engine/rulesets/maw/tables/english/potion.txt:33
+#: assets_dev/engine/data_tables/items.txt:1772 assets_dev/engine/data_tables/npc_news.txt:512 assets_dev/engine/rulesets/maw/patches/items.txt:31
+#: assets_dev/engine/rulesets/maw/tables/english/potion.txt:33
 msgid "Protection"
 msgstr "Schutz"
 
@@ -27784,7 +27792,8 @@ msgstr ""
 #: assets_dev/engine/data_tables/items.txt:1004 assets_dev/engine/data_tables/items.txt:1802 assets_dev/engine/data_tables/items.txt:1803
 #: assets_dev/engine/data_tables/items.txt:1804 assets_dev/engine/data_tables/items.txt:190 assets_dev/engine/data_tables/items.txt:191
 #: assets_dev/engine/data_tables/items.txt:192 assets_dev/engine/data_tables/items.txt:200 assets_dev/engine/data_tables/items.txt:201
-#: assets_dev/engine/data_tables/items.txt:202
+#: assets_dev/engine/data_tables/items.txt:202 assets_dev/engine/data_tables/npc_news.txt:414 assets_dev/engine/data_tables/npc_news.txt:480
+#: assets_dev/engine/data_tables/npc_news.txt:864
 msgid "Gold"
 msgstr "Gold"
 
@@ -28226,7 +28235,7 @@ msgstr ""
 "Diese Stiefel sind ein Relikt aus der Zeit vor der Stille, und es muß irgendeine Magie in ihnen verborgen sein, denn sie sind sehr schwer, aber leicht, wenn man sie trägt. Sie wirken sich auf die Nerven und Muskeln des Trägers aus und erhöhen seine Geschwindigkeit und seine Reflexe auf ein übermenschliches Maß, verursachen aber gleichzeitig Ungenauigkeit und Überkompensation. Die Stiefel haben über die Jahre viele Besitzer gehabt, die alle durch geschwindigkeitsverursachte Unglücke umkamen. Sie liefen zum Beispiel mit wahnsinniger Geschwindigkeit einen Berg hinauf und stürzten dann an der Klippe auf der anderen Seite ab (Spezialkraft: +100 Reaktion und -40 Geschick)."
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/items.txt:2049
+#: assets_dev/engine/data_tables/items.txt:2049 assets_dev/engine/data_tables/npc_news.txt:596
 msgid "Hermes"
 msgstr "Hermes"
 
@@ -28734,7 +28743,7 @@ msgid "Golden Pyramid"
 msgstr "Goldene Pyramide"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/items.txt:2095
+#: assets_dev/engine/data_tables/items.txt:2095 assets_dev/engine/data_tables/npc_news.txt:586
 msgid "Pyramid"
 msgstr "Pyramide"
 
@@ -29436,7 +29445,7 @@ msgstr ""
 "Gegenstand für einen Suchauftrag:  Das rubinrote Herz dieses Amuletts, gefaßt in Gold mit eingeätzten uralten Runen, glüht schwach."
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/english/scroll.txt:291 assets_dev/engine/data_tables/items.txt:2203
+#: assets_dev/engine/data_tables/english/scroll.txt:291 assets_dev/engine/data_tables/items.txt:2203 assets_dev/engine/data_tables/npc_news.txt:784
 msgid "Dark Containment"
 msgstr "Schwarze Umhüllung"
 
@@ -30821,7 +30830,7 @@ msgstr "Verzaubern"
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/spells.txt:36 assets_dev/engine/data_tables/items.txt:1136 assets_dev/engine/data_tables/items.txt:1236
 #: assets_dev/engine/data_tables/items.txt:1836 assets_dev/engine/data_tables/items.txt:1942 assets_dev/engine/data_tables/items.txt:334
-#: assets_dev/engine/data_tables/items.txt:434 assets_dev/engine/data_tables/spells.txt:35
+#: assets_dev/engine/data_tables/items.txt:434 assets_dev/engine/data_tables/npc_news.txt:499 assets_dev/engine/data_tables/spells.txt:35
 msgid "Ice Blast"
 msgstr "Eissturm"
 
@@ -30894,7 +30903,7 @@ msgstr "Tote auferwecken"
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/spells.txt:60 assets_dev/engine/data_tables/items.txt:1158 assets_dev/engine/data_tables/items.txt:1258
 #: assets_dev/engine/data_tables/items.txt:1858 assets_dev/engine/data_tables/items.txt:1968 assets_dev/engine/data_tables/items.txt:356
-#: assets_dev/engine/data_tables/items.txt:456 assets_dev/engine/data_tables/spells.txt:59
+#: assets_dev/engine/data_tables/items.txt:456 assets_dev/engine/data_tables/npc_news.txt:779 assets_dev/engine/data_tables/spells.txt:59
 msgid "Shared Life"
 msgstr "Geteiltes Leben"
 
@@ -30988,7 +30997,7 @@ msgstr "Fliegende Faust"
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/spells.txt:85 assets_dev/engine/data_tables/items.txt:1181 assets_dev/engine/data_tables/items.txt:1281
 #: assets_dev/engine/data_tables/items.txt:1881 assets_dev/engine/data_tables/items.txt:1995 assets_dev/engine/data_tables/items.txt:379
-#: assets_dev/engine/data_tables/items.txt:479 assets_dev/engine/data_tables/spells.txt:84
+#: assets_dev/engine/data_tables/items.txt:479 assets_dev/engine/data_tables/npc_news.txt:855 assets_dev/engine/data_tables/spells.txt:84
 msgid "Power Cure"
 msgstr "Kraftheilung"
 
@@ -31070,8 +31079,9 @@ msgstr "Zweihandaxt"
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/spells.txt:97 assets_dev/engine/data_tables/items.txt:1192 assets_dev/engine/data_tables/items.txt:1292
 #: assets_dev/engine/data_tables/items.txt:1892 assets_dev/engine/data_tables/items.txt:2008 assets_dev/engine/data_tables/items.txt:390
-#: assets_dev/engine/data_tables/items.txt:490 assets_dev/engine/data_tables/npc_topic.txt:1207 assets_dev/engine/data_tables/npc_topic.txt:1364
-#: assets_dev/engine/data_tables/npc_topic.txt:1365 assets_dev/engine/data_tables/npc_topic.txt:1366 assets_dev/engine/data_tables/spells.txt:96
+#: assets_dev/engine/data_tables/items.txt:490 assets_dev/engine/data_tables/npc_news.txt:625 assets_dev/engine/data_tables/npc_topic.txt:1207
+#: assets_dev/engine/data_tables/npc_topic.txt:1364 assets_dev/engine/data_tables/npc_topic.txt:1365 assets_dev/engine/data_tables/npc_topic.txt:1366
+#: assets_dev/engine/data_tables/spells.txt:96
 msgid "Divine Intervention"
 msgstr "Gottes Eingriff"
 
@@ -33231,7 +33241,7 @@ msgstr ""
 "Durch das kühlere Klima des Murmelwalds haben die Bäume eine ganz besondere Maserung. Diese aufbereiteten Planken sind aus Herzholz mit einer kleinen Maserung gefertigt."
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/items.txt:649
+#: assets_dev/engine/data_tables/items.txt:649 assets_dev/engine/data_tables/npc_news.txt:593
 msgid "Wood"
 msgstr "Holz"
 
@@ -36915,12 +36925,12 @@ msgid "The Hall of the Pit"
 msgstr "Grubenhalle"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/map_stats.txt:140
+#: assets_dev/engine/data_tables/map_stats.txt:140 assets_dev/engine/data_tables/npc_news.txt:558 assets_dev/engine/data_tables/npc_news.txt:802
 msgid "Sweet Water"
 msgstr "Süßwasser"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/map_stats.txt:141
+#: assets_dev/engine/data_tables/map_stats.txt:141 assets_dev/engine/data_tables/npc_news.txt:543
 msgid "Paradise Valley"
 msgstr "Paradiestal"
 
@@ -36930,43 +36940,47 @@ msgid "Hermit's Isle"
 msgstr "Einsiedlerinsel"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:553 assets_dev/engine/data_tables/map_stats.txt:143
+#: assets_dev/engine/data_tables/english/Global.txt:553 assets_dev/engine/data_tables/map_stats.txt:143 assets_dev/engine/data_tables/npc_news.txt:396
+#: assets_dev/engine/data_tables/npc_news.txt:411
 msgid "Kriegspire"
 msgstr "Kriegnadel"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:552 assets_dev/engine/data_tables/map_stats.txt:144 assets_dev/engine/data_tables/npc_topic.txt:1638
-#: assets_dev/engine/data_tables/town_portal_switch.txt:3
+#: assets_dev/engine/data_tables/english/Global.txt:552 assets_dev/engine/data_tables/map_stats.txt:144 assets_dev/engine/data_tables/npc_news.txt:757
+#: assets_dev/engine/data_tables/npc_news.txt:774 assets_dev/engine/data_tables/npc_topic.txt:1638 assets_dev/engine/data_tables/town_portal_switch.txt:3
 msgid "Blackshire"
 msgstr "Schwarzland"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/map_stats.txt:145
+#: assets_dev/engine/data_tables/map_stats.txt:145 assets_dev/engine/data_tables/npc_news.txt:697
 msgid "Dragonsand"
 msgstr "Drachensand"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/map_stats.txt:146 assets_dev/engine/data_tables/town_portal_switch.txt:8
+#: assets_dev/engine/data_tables/map_stats.txt:146 assets_dev/engine/data_tables/npc_news.txt:518 assets_dev/engine/data_tables/npc_news.txt:542
+#: assets_dev/engine/data_tables/town_portal_switch.txt:8
 msgid "Frozen Highlands"
 msgstr "Gefrorenes Hochland"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:550 assets_dev/engine/data_tables/map_stats.txt:147 assets_dev/engine/data_tables/town_portal_switch.txt:4
+#: assets_dev/engine/data_tables/english/Global.txt:550 assets_dev/engine/data_tables/map_stats.txt:147 assets_dev/engine/data_tables/npc_news.txt:418
+#: assets_dev/engine/data_tables/town_portal_switch.txt:4
 msgid "Free Haven"
 msgstr "Freihafen"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/map_stats.txt:148
+#: assets_dev/engine/data_tables/map_stats.txt:148 assets_dev/engine/data_tables/npc_news.txt:389 assets_dev/engine/data_tables/npc_news.txt:635
 msgid "Mire of the Damned"
 msgstr "Sumpf der Verdammten"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:555 assets_dev/engine/data_tables/map_stats.txt:149 assets_dev/engine/data_tables/town_portal_switch.txt:7
+#: assets_dev/engine/data_tables/english/Global.txt:555 assets_dev/engine/data_tables/map_stats.txt:149 assets_dev/engine/data_tables/npc_news.txt:680
+#: assets_dev/engine/data_tables/town_portal_switch.txt:7
 msgid "Silver Cove"
 msgstr "Silberbucht"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/map_stats.txt:150
+#: assets_dev/engine/data_tables/map_stats.txt:150 assets_dev/engine/data_tables/npc_news.txt:545
 msgid "Bootleg Bay"
 msgstr "Schmuggler - bucht"
 
@@ -36987,7 +37001,8 @@ msgid "New Sorpigal"
 msgstr "Neu-Sorpigal"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/map_stats.txt:16 assets_dev/engine/data_tables/town_portal_switch.txt:20
+#: assets_dev/engine/data_tables/map_stats.txt:16 assets_dev/engine/data_tables/npc_news.txt:453 assets_dev/engine/data_tables/npc_news.txt:522
+#: assets_dev/engine/data_tables/npc_news.txt:889 assets_dev/engine/data_tables/town_portal_switch.txt:20
 msgid "Regna"
 msgstr "Regna"
 
@@ -37297,7 +37312,8 @@ msgid "Dark Dwarf Compound"
 msgstr "Lager der Dunkelzwerge"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/english/Global.txt:551 assets_dev/engine/data_tables/map_stats.txt:56 assets_dev/engine/data_tables/npc_topic.txt:708
+#: assets_dev/engine/data_tables/english/Global.txt:551 assets_dev/engine/data_tables/map_stats.txt:56 assets_dev/engine/data_tables/npc_news.txt:455
+#: assets_dev/engine/data_tables/npc_topic.txt:708
 msgid "Arena"
 msgstr "Arena"
 
@@ -37928,6 +37944,7 @@ msgstr "Dunkelzwerg-Berserker"
 
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/monster_data.txt:182 assets_dev/engine/data_tables/monster_data.txt:183 assets_dev/engine/data_tables/monster_data.txt:184
+#: assets_dev/engine/data_tables/npc_news.txt:723
 msgid "Fish"
 msgstr "Fisch"
 
@@ -40843,7 +40860,7 @@ msgid "Bryant Conlan"
 msgstr "Bryant Conlan"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/npc.txt:1110
+#: assets_dev/engine/data_tables/npc.txt:1110 assets_dev/engine/data_tables/npc_news.txt:557
 msgid "Abdul"
 msgstr "Derek Fender"
 
@@ -41543,7 +41560,7 @@ msgid "Cardric Caverhill"
 msgstr "Cardric Caverhill"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/npc.txt:23
+#: assets_dev/engine/data_tables/npc.txt:23 assets_dev/engine/data_tables/npc_news.txt:487 assets_dev/engine/data_tables/npc_news.txt:588
 msgid "King Roland"
 msgstr "König Roland"
 
@@ -44212,12 +44229,13 @@ msgid "Wilbur Humphrey"
 msgstr "Wilbur Humphrey"
 
 # kept in English: a proper name, as the language's MMMerge translation keeps it
-#: assets_dev/engine/data_tables/npc.txt:792
+#: assets_dev/engine/data_tables/npc.txt:792 assets_dev/engine/data_tables/npc_news.txt:708
 msgid "Albert Newton"
 msgstr "Albert Newton"
 
 # kept in English: a proper name, as the language's MMMerge translation keeps it
-#: assets_dev/engine/data_tables/npc.txt:793
+#: assets_dev/engine/data_tables/npc.txt:793 assets_dev/engine/data_tables/npc_news.txt:582 assets_dev/engine/data_tables/npc_news.txt:643
+#: assets_dev/engine/data_tables/npc_news.txt:751 assets_dev/engine/data_tables/npc_news.txt:860
 msgid "Osric Temper"
 msgstr "Osric Temper"
 
@@ -44247,12 +44265,14 @@ msgid "Talion"
 msgstr "Boob"
 
 # kept in English: a proper name, as the language's MMMerge translation keeps it
-#: assets_dev/engine/data_tables/npc.txt:800
+#: assets_dev/engine/data_tables/npc.txt:800 assets_dev/engine/data_tables/npc_news.txt:665
 msgid "Nicolai Ironfist"
 msgstr "Nicolai Ironfist"
 
 # kept in English: a proper name, as the language's MMMerge translation keeps it
 #: assets_dev/engine/data_tables/npc.txt:1092 assets_dev/engine/data_tables/npc.txt:1093 assets_dev/engine/data_tables/npc.txt:801
+#: assets_dev/engine/data_tables/npc_news.txt:467 assets_dev/engine/data_tables/npc_news.txt:497 assets_dev/engine/data_tables/npc_news.txt:550
+#: assets_dev/engine/data_tables/npc_news.txt:641 assets_dev/engine/data_tables/npc_news.txt:873 assets_dev/engine/data_tables/npc_news.txt:876
 msgid "Loretta Fleise"
 msgstr "Loretta Fleise"
 
@@ -44267,7 +44287,8 @@ msgid "Anthony Stone"
 msgstr "Anthony Stone"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/npc.txt:804 assets_dev/engine/data_tables/npc_topic.txt:1349 assets_dev/engine/data_tables/npc_topic.txt:1350
+#: assets_dev/engine/data_tables/npc.txt:804 assets_dev/engine/data_tables/npc_news.txt:510 assets_dev/engine/data_tables/npc_topic.txt:1349
+#: assets_dev/engine/data_tables/npc_topic.txt:1350
 msgid "The Prince of Thieves"
 msgstr "Der Prinz der Diebe"
 
@@ -44397,7 +44418,7 @@ msgid "Dorf"
 msgstr "Dorv"
 
 # kept in English: a proper name, as the language's MMMerge translation keeps it
-#: assets_dev/engine/data_tables/npc.txt:828 assets_dev/engine/data_tables/npc.txt:874
+#: assets_dev/engine/data_tables/npc.txt:828 assets_dev/engine/data_tables/npc.txt:874 assets_dev/engine/data_tables/npc_news.txt:477
 msgid "Twillen"
 msgstr "Twillen"
 
@@ -49351,7 +49372,7 @@ msgid "Irina"
 msgstr "Irina"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/npc_names.txt:116
+#: assets_dev/engine/data_tables/npc_names.txt:116 assets_dev/engine/data_tables/npc_news.txt:902
 msgid "Clay"
 msgstr "Clay"
 
@@ -51536,7 +51557,7 @@ msgid "Armand"
 msgstr "Armand"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/npc_names.txt:37
+#: assets_dev/engine/data_tables/npc_names.txt:37 assets_dev/engine/data_tables/npc_news.txt:649 assets_dev/engine/data_tables/npc_news.txt:841
 msgid "Catherine"
 msgstr "Catherine"
 
@@ -51836,7 +51857,8 @@ msgid "Rodney"
 msgstr "Rodney"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/npc_names.txt:435
+#: assets_dev/engine/data_tables/npc_names.txt:435 assets_dev/engine/data_tables/npc_news.txt:607 assets_dev/engine/data_tables/npc_news.txt:609
+#: assets_dev/engine/data_tables/npc_news.txt:740
 msgid "Roland"
 msgstr "Roland"
 
@@ -59564,7 +59586,8 @@ msgid "William Davies"
 msgstr "William Smithson"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/npc_topic.txt:1136 assets_dev/engine/data_tables/npc_topic.txt:1670
+#: assets_dev/engine/data_tables/npc_news.txt:533 assets_dev/engine/data_tables/npc_news.txt:786 assets_dev/engine/data_tables/npc_topic.txt:1136
+#: assets_dev/engine/data_tables/npc_topic.txt:1670
 msgid "Archibald"
 msgstr "Archibald"
 
@@ -59679,7 +59702,8 @@ msgid "Monk Training"
 msgstr "Mönchs - Ausbildung"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:1183 assets_dev/engine/data_tables/npc_topic.txt:1188 assets_dev/engine/data_tables/npc_topic.txt:1227
+#: assets_dev/engine/data_tables/npc_news.txt:656 assets_dev/engine/data_tables/npc_topic.txt:1183 assets_dev/engine/data_tables/npc_topic.txt:1188
+#: assets_dev/engine/data_tables/npc_topic.txt:1227
 msgid "Medusas"
 msgstr "Medusen"
 
@@ -59714,7 +59738,7 @@ msgid "Haunted Mansion"
 msgstr "Geisterhaus"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:1193
+#: assets_dev/engine/data_tables/npc_news.txt:660 assets_dev/engine/data_tables/npc_topic.txt:1193
 msgid "Ghosts"
 msgstr "Geister"
 
@@ -60681,7 +60705,7 @@ msgid "Humans"
 msgstr "Menschen"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:1666
+#: assets_dev/engine/data_tables/npc_news.txt:901 assets_dev/engine/data_tables/npc_topic.txt:1666
 msgid "Advice"
 msgstr "Ratschlag"
 
@@ -61834,7 +61858,7 @@ msgid "Potion for a Hat?"
 msgstr "Trank gegen Hut?"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:782
+#: assets_dev/engine/data_tables/npc_news.txt:430 assets_dev/engine/data_tables/npc_news.txt:822 assets_dev/engine/data_tables/npc_topic.txt:782
 msgid "Brigands"
 msgstr "Räuber"
 
@@ -61854,7 +61878,7 @@ msgid "Keep Potion"
 msgstr "Trank behalten"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:786
+#: assets_dev/engine/data_tables/npc_news.txt:622 assets_dev/engine/data_tables/npc_topic.txt:786
 msgid "Boat Travel"
 msgstr "Schiffsreise"
 
@@ -61989,7 +62013,7 @@ msgid "Swap Heads"
 msgstr "Köpfe austauschen"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/npc_topic.txt:860
+#: assets_dev/engine/data_tables/npc_news.txt:690 assets_dev/engine/data_tables/npc_topic.txt:860
 msgid "Goblins"
 msgstr "Goblins"
 
@@ -79030,7 +79054,7 @@ msgstr ""
 "Solange dieser Posten besteht, bleibt Euer Auftrag bestehen. "
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:19 assets_dev/engine/events/Global.lua:136
+#: assets_dev/engine/data_tables/npc_news.txt:496 assets_dev/engine/data_tables/npc_topic.txt:19 assets_dev/engine/events/Global.lua:136
 msgid "Prophecies"
 msgstr "Prophezeiungen"
 
@@ -79787,7 +79811,7 @@ msgid ""
 msgstr "Gut gemacht! Ihr gewinnt einen Magneten!"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:100 assets_dev/engine/events/Global.lua:1421
+#: assets_dev/engine/data_tables/npc_news.txt:650 assets_dev/engine/data_tables/npc_topic.txt:100 assets_dev/engine/events/Global.lua:1421
 msgid "Necromancers"
 msgstr "Nekromanten"
 
@@ -79949,8 +79973,8 @@ msgstr ""
 "Mit Arion Hunters Booten ist es uns gelungen, Informationen zu sammeln. Ich habe eins zum Felswüstenland und ein weiteres zu den Dolchwunden-Inseln geschickt. Es wird berichtet, daß seltsame Portale in beiden Gegenden erschienen sind.  Das Tor auf den Inseln steht auf dem Hang des großen Vulkans, der aus dem Meer südöstlich der Hauptinsel aufgetaucht ist.  Das Portal des Felswüstenlandes steht in der Mitte des großen Sees.  Es heißt, daß das Wasser des Sees aus dem Portal geflossen sei."
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/npc_topic.txt:109 assets_dev/engine/data_tables/npc_topic.txt:135 assets_dev/engine/events/Global.lua:1510
-#: assets_dev/engine/events/Global.lua:1641
+#: assets_dev/engine/data_tables/npc_news.txt:514 assets_dev/engine/data_tables/npc_topic.txt:109 assets_dev/engine/data_tables/npc_topic.txt:135
+#: assets_dev/engine/events/Global.lua:1510 assets_dev/engine/events/Global.lua:1641
 msgid "Ironfists"
 msgstr "Die Ironfists"
 
@@ -82060,7 +82084,9 @@ msgid "Useless Crystal"
 msgstr "Nutzloser Kristall"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:138 assets_dev/engine/events/Global.lua:1653
+#: assets_dev/engine/data_tables/npc_news.txt:613 assets_dev/engine/data_tables/npc_news.txt:654 assets_dev/engine/data_tables/npc_news.txt:766
+#: assets_dev/engine/data_tables/npc_news.txt:866 assets_dev/engine/data_tables/npc_news.txt:894 assets_dev/engine/data_tables/npc_topic.txt:138
+#: assets_dev/engine/events/Global.lua:1653
 msgid "Devils"
 msgstr "Teufel"
 
@@ -84169,8 +84195,8 @@ msgstr ""
 "Die Haltbarkeit des Herzholzes beschert dem Besitzer des Sarges viele Jahre der Ruhe während der Tagesstunden."
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:111 assets_dev/engine/data_tables/npc_topic.txt:6 assets_dev/engine/events/Global.lua:1537
-#: assets_dev/engine/events/Global.lua:35
+#: assets_dev/engine/data_tables/npc_news.txt:468 assets_dev/engine/data_tables/npc_news.txt:567 assets_dev/engine/data_tables/npc_topic.txt:111
+#: assets_dev/engine/data_tables/npc_topic.txt:6 assets_dev/engine/events/Global.lua:1537 assets_dev/engine/events/Global.lua:35
 msgid "Pirates"
 msgstr "Piraten"
 
@@ -87091,7 +87117,8 @@ msgstr ""
 "Ich muß sagen, ich freue mich darauf, zu meinen Ländereien nach Enroth zurückzukehren. Es ist lange her, daß ich sie oder meinen Sohn, Prinz Nicolai, zuletzt gesehen habe. Er war ein kleiner Junge, als ich ihn zuletzt sah, und nun ist er nahezu erwachsen. Sir Humphrey als Regent war eine gute Wahl, aber das Land war zu lange ohne die Führung seines Königs."
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/map_stats.txt:67 assets_dev/engine/data_tables/npc_topic.txt:594 assets_dev/engine/events/Global.lua:5977
+#: assets_dev/engine/data_tables/map_stats.txt:67 assets_dev/engine/data_tables/npc_news.txt:653 assets_dev/engine/data_tables/npc_news.txt:775
+#: assets_dev/engine/data_tables/npc_news.txt:805 assets_dev/engine/data_tables/npc_topic.txt:594 assets_dev/engine/events/Global.lua:5977
 msgid "Erathia"
 msgstr "Erathia"
 
@@ -87110,7 +87137,7 @@ msgstr ""
 "Die Kreeganer? Die gibt es nicht mehr, da bin ich mir sicher. Nachdem wir Lucifer Kreegan vernichtet hatten, durchstreiften meine Armeen Eofol auf der Suche nach Hinweisen auf ihre Existenz. Wir haben keine gefunden. Nein, die Verseuchung unserer Welt durch die Kreeganer hat ein Ende gefunden."
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:596 assets_dev/engine/events/Global.lua:5985
+#: assets_dev/engine/data_tables/npc_news.txt:785 assets_dev/engine/data_tables/npc_topic.txt:596 assets_dev/engine/events/Global.lua:5985
 msgid "Elementals"
 msgstr "Elemente"
 
@@ -98155,7 +98182,7 @@ msgid "Value: {item_value}"
 msgstr "Wert: {item_value}"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/journal.yml:124 assets_dev/engine/ui/gameplay/journal.yml:289
+#: assets_dev/engine/data_tables/npc_news.txt:704 assets_dev/engine/ui/gameplay/journal.yml:124 assets_dev/engine/ui/gameplay/journal.yml:289
 msgid "Quests"
 msgstr "Aufgaben"
 
@@ -98399,7 +98426,7 @@ msgid "Weapons, spells, the interface and the world. Zero mutes."
 msgstr "Waffen, Zauber, Oberfläche und Welt. Null schaltet stumm."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_audio.yml:528 assets_dev/engine/ui/menu/settings_catalog.yml:629
+#: assets_dev/engine/data_tables/npc_news.txt:887 assets_dev/engine/ui/gameplay/settings_audio.yml:528 assets_dev/engine/ui/menu/settings_catalog.yml:629
 msgid "Music"
 msgstr "Musik"
 
@@ -99274,6 +99301,7 @@ msgid "Draw extra ground decorations where available."
 msgstr "Zusätzliche Bodendekorationen zeichnen, wo verfügbar."
 
 # machine translation (Claude), review
+#: assets_dev/engine/data_tables/npc_news.txt:441 assets_dev/engine/data_tables/npc_news.txt:610 assets_dev/engine/data_tables/npc_news.txt:742
 #: assets_dev/engine/ui/gameplay/settings_video.yml:1400 assets_dev/engine/ui/menu/settings_catalog.yml:460
 msgid "Weather"
 msgstr "Wetter"
@@ -100285,6 +100313,30 @@ msgstr "Xeen (Alpha)"
 msgid "The update was cancelled."
 msgstr "Das Update wurde abgebrochen."
 
+#: engine/update/AppUpdater.cpp:356
+msgid "Checking for updates..."
+msgstr ""
+
+#: engine/update/AppUpdater.cpp:421 engine/update/AppUpdater.cpp:461
+msgid "OpenYAMM {version} is up to date."
+msgstr ""
+
+#: engine/update/AppUpdater.cpp:471
+msgid "OpenYAMM {release} needs its game content ({size})."
+msgstr ""
+
+#: engine/update/AppUpdater.cpp:473
+msgid "OpenYAMM {release} is available ({size})."
+msgstr ""
+
+#: engine/update/AppUpdater.cpp:626
+msgid "Downloading the game content..."
+msgstr ""
+
+#: engine/update/AppUpdater.cpp:627
+msgid "Downloading OpenYAMM {release}..."
+msgstr ""
+
 # machine translation (Claude), review
 #: engine/update/AppUpdater.cpp:361
 msgid "This version of OpenYAMM cannot update itself."
@@ -100944,19 +100996,19 @@ msgid "Open Auras"
 msgstr "Auren öffnen"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/alchemy_bench.yml:402 assets_dev/engine/ui/gameplay/alchemy_bench.yml:798 assets_dev/engine/ui/gameplay/journal.yml:742
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1177 assets_dev/engine/ui/menu/settings_catalog.yml:1180 assets_dev/engine/ui/menu/settings_catalog.yml:1183
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1186 assets_dev/engine/ui/menu/settings_catalog.yml:1189 assets_dev/engine/ui/menu/settings_catalog.yml:1192
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1195 assets_dev/engine/ui/menu/settings_catalog.yml:1198 game/app/KeyboardBindings.cpp:158
-#: game/rules/LootFilter.cpp:50 game/rules/LootFilter.cpp:62 game/ui/GameplayAlchemyBenchRenderer.cpp:667
-#: game/ui/GameplayBattleOrders.cpp:111 game/ui/GameplayCraftingBenchRenderer.cpp:540 game/ui/GameplayQuickItems.cpp:1292
-#: game/ui/GameplaySoloBarSelector.cpp:97
+#: assets_dev/engine/data_tables/npc_news.txt:492 assets_dev/engine/data_tables/npc_news.txt:848 assets_dev/engine/ui/gameplay/alchemy_bench.yml:402
+#: assets_dev/engine/ui/gameplay/alchemy_bench.yml:798 assets_dev/engine/ui/gameplay/journal.yml:742 assets_dev/engine/ui/menu/settings_catalog.yml:1177
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1180 assets_dev/engine/ui/menu/settings_catalog.yml:1183 assets_dev/engine/ui/menu/settings_catalog.yml:1186
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1189 assets_dev/engine/ui/menu/settings_catalog.yml:1192 assets_dev/engine/ui/menu/settings_catalog.yml:1195
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1198 game/app/KeyboardBindings.cpp:158 game/rules/LootFilter.cpp:50
+#: game/rules/LootFilter.cpp:62 game/ui/GameplayAlchemyBenchRenderer.cpp:667 game/ui/GameplayBattleOrders.cpp:111
+#: game/ui/GameplayCraftingBenchRenderer.cpp:540 game/ui/GameplayQuickItems.cpp:1292 game/ui/GameplaySoloBarSelector.cpp:97
 msgid "Potions"
 msgstr "Tränke"
 
 # machine translation (Claude), review
-#: game/app/KeyboardBindings.cpp:160 game/rules/LootFilter.cpp:50 game/rules/LootFilter.cpp:62
-#: game/ui/GameplayQuickItems.cpp:1292 game/ui/GameplaySoloBarSelector.cpp:98
+#: assets_dev/engine/data_tables/npc_news.txt:606 game/app/KeyboardBindings.cpp:160 game/rules/LootFilter.cpp:50
+#: game/rules/LootFilter.cpp:62 game/ui/GameplayQuickItems.cpp:1292 game/ui/GameplaySoloBarSelector.cpp:98
 msgid "Scrolls"
 msgstr "Schriftrollen"
 
@@ -101355,8 +101407,8 @@ msgstr[0] "{count} Tag"
 msgstr[1] "{count} Tage"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/monster_data.txt:409 game/content/CompletionCertificates.cpp:305 game/gameplay/GameplayPartyOverlayInputController.cpp:3941
-#: game/gameplay/StoryTextFormatter.cpp:24
+#: assets_dev/engine/data_tables/monster_data.txt:409 assets_dev/engine/data_tables/npc_news.txt:589 game/content/CompletionCertificates.cpp:305
+#: game/gameplay/GameplayPartyOverlayInputController.cpp:3941 game/gameplay/StoryTextFormatter.cpp:24
 msgid "Adventurer"
 msgstr "Abenteurer"
 
@@ -102111,9 +102163,9 @@ msgid "Accuracy"
 msgstr "Genauigkeit"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:139 assets_dev/engine/ui/gameplay/character.yml:476 game/events/EventRuntime.cpp:999
-#: game/mm9/Mm9PrimaryStats.cpp:31 game/rules/maw/MawAuraReport.cpp:63 game/tables/ItemTable.cpp:185
-#: game/ui/screens/PartyCreationSheet.cpp:98
+#: assets_dev/engine/data_tables/english/Global.txt:139 assets_dev/engine/data_tables/npc_news.txt:795 assets_dev/engine/data_tables/npc_news.txt:918
+#: assets_dev/engine/ui/gameplay/character.yml:476 game/events/EventRuntime.cpp:999 game/mm9/Mm9PrimaryStats.cpp:31
+#: game/rules/maw/MawAuraReport.cpp:63 game/tables/ItemTable.cpp:185 game/ui/screens/PartyCreationSheet.cpp:98
 msgid "Luck"
 msgstr "Glück"
 
@@ -102286,7 +102338,8 @@ msgid "Dead"
 msgstr "Tot"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:234 game/gameplay/GameMechanics.cpp:1741 game/rules/maw/MawMonsterInspect.cpp:38
+#: assets_dev/engine/data_tables/english/Global.txt:234 assets_dev/engine/data_tables/npc_news.txt:392 game/gameplay/GameMechanics.cpp:1741
+#: game/rules/maw/MawMonsterInspect.cpp:38
 msgid "Unconscious"
 msgstr "Bewußtlos"
 
@@ -102732,7 +102785,7 @@ msgid "Promote our eligible characters."
 msgstr "Befördert unsere geeigneten Charaktere."
 
 # machine translation (Claude), review
-#: game/gameplay/GameplayDialogController.cpp:2178
+#: assets_dev/engine/data_tables/npc_news.txt:674 game/gameplay/GameplayDialogController.cpp:2178
 msgid "Promotion"
 msgstr "Beförderung"
 
@@ -105558,8 +105611,8 @@ msgid "{name} can cast this but once per day!"
 msgstr "{name} kann dies nur einmal am Tag zaubern!"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:141 assets_dev/engine/ui/gameplay/character.yml:1244 game/mm9/Mm9PrimaryStats.cpp:27
-#: game/ui/screens/PartyCreationSheet.cpp:110
+#: assets_dev/engine/data_tables/english/Global.txt:141 assets_dev/engine/data_tables/npc_news.txt:629 assets_dev/engine/ui/gameplay/character.yml:1244
+#: game/mm9/Mm9PrimaryStats.cpp:27 game/ui/screens/PartyCreationSheet.cpp:110
 msgid "Magic"
 msgstr "Magie"
 
@@ -105992,7 +106045,8 @@ msgstr "Minotauren-Lord"
 
 # imported from fix_de.po
 #: assets_dev/engine/data_tables/english/Global.txt:43 assets_dev/engine/data_tables/english/class.txt:34 assets_dev/engine/data_tables/monster_data.txt:606
-#: assets_dev/engine/data_tables/npc_topic.txt:835 assets_dev/engine/data_tables/npc_topic.txt:836 game/party/SkillData.cpp:272
+#: assets_dev/engine/data_tables/npc_news.txt:682 assets_dev/engine/data_tables/npc_topic.txt:835 assets_dev/engine/data_tables/npc_topic.txt:836
+#: game/party/SkillData.cpp:272
 msgid "Bounty Hunter"
 msgstr "Kopfgeldjäger"
 
@@ -106091,12 +106145,14 @@ msgid "Body Magic"
 msgstr "Körper"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:290 game/party/SkillData.cpp:293 game/ui/SpellbookUiLayout.cpp:103
+#: assets_dev/engine/data_tables/english/Global.txt:290 assets_dev/engine/data_tables/npc_news.txt:401 assets_dev/engine/data_tables/npc_news.txt:501
+#: game/party/SkillData.cpp:293 game/ui/SpellbookUiLayout.cpp:103
 msgid "Light Magic"
 msgstr "Licht"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:291 game/party/SkillData.cpp:294 game/ui/SpellbookUiLayout.cpp:105
+#: assets_dev/engine/data_tables/english/Global.txt:291 assets_dev/engine/data_tables/npc_news.txt:478 game/party/SkillData.cpp:294
+#: game/ui/SpellbookUiLayout.cpp:105
 msgid "Dark Magic"
 msgstr "Dunkel"
 
@@ -106136,7 +106192,7 @@ msgid "Identify Monster"
 msgstr "Monster identifizieren"
 
 # machine translation (Claude), review
-#: game/party/SkillData.cpp:302
+#: assets_dev/engine/data_tables/npc_news.txt:741 game/party/SkillData.cpp:302
 msgid "Disarm Traps"
 msgstr "Fallen entschärfen"
 
@@ -106277,8 +106333,8 @@ msgid "Jewellery"
 msgstr "Schmuck"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:245 assets_dev/engine/ui/gameplay/character.yml:1210 game/rules/LootFilter.cpp:35
-#: game/ui/HouseShopLedger.cpp:49 game/ui/screens/PartyCreationSheet.cpp:106
+#: assets_dev/engine/data_tables/english/Global.txt:245 assets_dev/engine/data_tables/npc_news.txt:859 assets_dev/engine/ui/gameplay/character.yml:1210
+#: game/rules/LootFilter.cpp:35 game/ui/HouseShopLedger.cpp:49 game/ui/screens/PartyCreationSheet.cpp:106
 msgid "Weapons"
 msgstr "Waffen"
 
@@ -106318,8 +106374,8 @@ msgid "Wands"
 msgstr "Zauberstäbe"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/ui/gameplay/alchemy_bench.yml:770 game/rules/LootFilter.cpp:50 game/rules/LootFilter.cpp:62
-#: game/ui/GameplayCraftingBenchRenderer.cpp:536 game/ui/screens/ArcomageScreen.cpp:93
+#: assets_dev/engine/data_tables/npc_news.txt:523 assets_dev/engine/ui/gameplay/alchemy_bench.yml:770 game/rules/LootFilter.cpp:50
+#: game/rules/LootFilter.cpp:62 game/ui/GameplayCraftingBenchRenderer.cpp:536 game/ui/screens/ArcomageScreen.cpp:93
 msgid "Gems"
 msgstr "Edelsteine"
 
@@ -106458,7 +106514,7 @@ msgstr "Umhang"
 #: assets_dev/engine/data_tables/items.txt:1716 assets_dev/engine/data_tables/items.txt:1717 assets_dev/engine/data_tables/items.txt:1718
 #: assets_dev/engine/data_tables/items.txt:1719 assets_dev/engine/data_tables/items.txt:915 assets_dev/engine/data_tables/items.txt:916
 #: assets_dev/engine/data_tables/items.txt:917 assets_dev/engine/data_tables/items.txt:918 assets_dev/engine/data_tables/items.txt:919
-#: game/rules/LootFilter.cpp:60
+#: assets_dev/engine/data_tables/npc_news.txt:513 game/rules/LootFilter.cpp:60
 msgid "Gauntlets"
 msgstr "Panzerhandschuhe"
 
@@ -106488,7 +106544,7 @@ msgstr "Amulett"
 #: assets_dev/engine/data_tables/items.txt:1721 assets_dev/engine/data_tables/items.txt:1722 assets_dev/engine/data_tables/items.txt:1723
 #: assets_dev/engine/data_tables/items.txt:1724 assets_dev/engine/data_tables/items.txt:920 assets_dev/engine/data_tables/items.txt:921
 #: assets_dev/engine/data_tables/items.txt:922 assets_dev/engine/data_tables/items.txt:923 assets_dev/engine/data_tables/items.txt:924
-#: game/rules/LootFilter.cpp:61
+#: assets_dev/engine/data_tables/npc_news.txt:744 game/rules/LootFilter.cpp:61
 msgid "Boots"
 msgstr "Stiefel"
 
@@ -106850,7 +106906,8 @@ msgid "the whole party"
 msgstr "die ganze Gruppe"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawAuraReport.cpp:311 game/rules/maw/MawMonsterInspect.cpp:39 game/ui/GameplayBuffHud.cpp:57
+#: assets_dev/engine/data_tables/npc_news.txt:546 game/rules/maw/MawAuraReport.cpp:311 game/rules/maw/MawMonsterInspect.cpp:39
+#: game/ui/GameplayBuffHud.cpp:57
 msgid "Death"
 msgstr "Tod"
 
@@ -107271,16 +107328,17 @@ msgstr "Säurestrahl"
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:13 assets_dev/engine/data_tables/english/spells.txt:35 assets_dev/engine/data_tables/items.txt:1135
 #: assets_dev/engine/data_tables/items.txt:1235 assets_dev/engine/data_tables/items.txt:1835 assets_dev/engine/data_tables/items.txt:1941
-#: assets_dev/engine/data_tables/items.txt:333 assets_dev/engine/data_tables/items.txt:433 assets_dev/engine/data_tables/spells.txt:34
-#: game/rules/maw/MawClassSpells.cpp:52 game/ui/GameplayStatisticsScreen.cpp:1101
+#: assets_dev/engine/data_tables/items.txt:333 assets_dev/engine/data_tables/items.txt:433 assets_dev/engine/data_tables/npc_news.txt:423
+#: assets_dev/engine/data_tables/npc_news.txt:576 assets_dev/engine/data_tables/spells.txt:34 game/rules/maw/MawClassSpells.cpp:52
+#: game/ui/GameplayStatisticsScreen.cpp:1101
 msgid "Town Portal"
 msgstr "Stadtportal"
 
 # imported from GR (MMMerge localization)
 #: assets_dev/engine/data_tables/english/spells.txt:37 assets_dev/engine/data_tables/items.txt:1137 assets_dev/engine/data_tables/items.txt:1237
 #: assets_dev/engine/data_tables/items.txt:1837 assets_dev/engine/data_tables/items.txt:1943 assets_dev/engine/data_tables/items.txt:335
-#: assets_dev/engine/data_tables/items.txt:435 assets_dev/engine/data_tables/spells.txt:36 game/rules/maw/MawClassSpells.cpp:53
-#: game/ui/GameplayPartyOverlayRenderer.cpp:5731 game/ui/GameplayStatisticsScreen.cpp:1119
+#: assets_dev/engine/data_tables/items.txt:435 assets_dev/engine/data_tables/npc_news.txt:731 assets_dev/engine/data_tables/spells.txt:36
+#: game/rules/maw/MawClassSpells.cpp:53 game/ui/GameplayPartyOverlayRenderer.cpp:5731 game/ui/GameplayStatisticsScreen.cpp:1119
 msgid "Lloyd's Beacon"
 msgstr "Leuchtfeuer"
 
@@ -108479,7 +108537,7 @@ msgid "Disease 3"
 msgstr "Krankheit 3"
 
 # machine translation (Claude), review
-#: game/rules/maw/MawMonsterInspect.cpp:41 game/ui/GameplayBuffHud.cpp:57
+#: assets_dev/engine/data_tables/npc_news.txt:469 game/rules/maw/MawMonsterInspect.cpp:41 game/ui/GameplayBuffHud.cpp:57
 msgid "Eradication"
 msgstr "Auslöschung"
 
@@ -109400,7 +109458,7 @@ msgid "Thursday"
 msgstr "Donnerstag"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:233 game/ui/CalendarText.cpp:15
+#: assets_dev/engine/data_tables/english/Global.txt:233 assets_dev/engine/data_tables/npc_news.txt:454 game/ui/CalendarText.cpp:15
 msgid "Tuesday"
 msgstr "Dienstag"
 
@@ -109633,9 +109691,9 @@ msgid "Workbench"
 msgstr "Werkbank"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:98 assets_dev/engine/ui/gameplay/alchemy_bench.yml:445 assets_dev/engine/ui/gameplay/character.yml:124
-#: assets_dev/engine/ui/gameplay/settings_gameplay.yml:536 assets_dev/engine/ui/menu/settings_catalog.yml:121 assets_dev/engine/ui/menu/settings_catalog.yml:127
-#: game/ui/GameplayAlchemyBenchRenderer.cpp:224
+#: assets_dev/engine/data_tables/english/Global.txt:98 assets_dev/engine/data_tables/npc_news.txt:878 assets_dev/engine/ui/gameplay/alchemy_bench.yml:445
+#: assets_dev/engine/ui/gameplay/character.yml:124 assets_dev/engine/ui/gameplay/settings_gameplay.yml:536 assets_dev/engine/ui/menu/settings_catalog.yml:121
+#: assets_dev/engine/ui/menu/settings_catalog.yml:127 game/ui/GameplayAlchemyBenchRenderer.cpp:224
 msgid "Alchemy"
 msgstr "Alchimie"
 
@@ -110870,7 +110928,7 @@ msgstr "{effect} (Trank)"
 #: assets_dev/engine/data_tables/english/Global.txt:457 assets_dev/engine/data_tables/english/spells.txt:16 assets_dev/engine/data_tables/items.txt:1117
 #: assets_dev/engine/data_tables/items.txt:1217 assets_dev/engine/data_tables/items.txt:1817 assets_dev/engine/data_tables/items.txt:1820
 #: assets_dev/engine/data_tables/items.txt:1919 assets_dev/engine/data_tables/items.txt:315 assets_dev/engine/data_tables/items.txt:415
-#: assets_dev/engine/data_tables/spells.txt:15 game/ui/GameplayBuffHud.h:128
+#: assets_dev/engine/data_tables/npc_news.txt:806 assets_dev/engine/data_tables/spells.txt:15 game/ui/GameplayBuffHud.h:128
 msgid "Feather Fall"
 msgstr "Federfall"
 
@@ -112210,7 +112268,7 @@ msgid "Scroll"
 msgstr "Schriftrolle"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:776 game/ui/GameplayJournalAuras.cpp:859
+#: assets_dev/engine/data_tables/npc_news.txt:838 assets_dev/engine/data_tables/npc_topic.txt:776 game/ui/GameplayJournalAuras.cpp:859
 msgid "Temple"
 msgstr "Tempel"
 
@@ -113326,7 +113384,8 @@ msgid "Potion Notes"
 msgstr "Tranknotizen"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:746 assets_dev/engine/ui/gameplay/journal.yml:783 game/ui/GameplayPartyOverlayRenderer.cpp:909
+#: assets_dev/engine/data_tables/english/Global.txt:746 assets_dev/engine/data_tables/npc_news.txt:570 assets_dev/engine/ui/gameplay/journal.yml:783
+#: game/ui/GameplayPartyOverlayRenderer.cpp:909
 msgid "Fountains"
 msgstr "Brunnen"
 
@@ -113912,7 +113971,7 @@ msgid "Healings"
 msgstr "Heilungen"
 
 # machine translation (Claude), review
-#: game/ui/GameplayStatisticsScreen.cpp:1094
+#: assets_dev/engine/data_tables/npc_news.txt:603 game/ui/GameplayStatisticsScreen.cpp:1094
 msgid "Donations"
 msgstr "Spenden"
 
@@ -113952,7 +114011,7 @@ msgid "Days travelled"
 msgstr "Reisetage"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:142 game/ui/GameplayStatisticsScreen.cpp:1134
+#: assets_dev/engine/data_tables/english/Global.txt:142 assets_dev/engine/data_tables/npc_news.txt:500 game/ui/GameplayStatisticsScreen.cpp:1134
 msgid "Maps"
 msgstr "Karten"
 
@@ -113962,7 +114021,7 @@ msgid "A map counts once, the first time the party enters it."
 msgstr "Eine Karte zählt einmal, beim ersten Betreten durch die Gruppe."
 
 # machine translation (Claude), review
-#: game/ui/GameplayStatisticsScreen.cpp:1140 game/ui/GameplayStatisticsScreen.cpp:1149
+#: assets_dev/engine/data_tables/npc_news.txt:870 game/ui/GameplayStatisticsScreen.cpp:1140 game/ui/GameplayStatisticsScreen.cpp:1149
 msgid "Chests"
 msgstr "Truhen"
 
@@ -113997,7 +114056,7 @@ msgid "Guilds and lessons"
 msgstr "Gilden und Unterricht"
 
 # machine translation (Claude), review
-#: game/ui/GameplayStatisticsScreen.cpp:1174
+#: assets_dev/engine/data_tables/npc_news.txt:425 assets_dev/engine/data_tables/npc_news.txt:516 game/ui/GameplayStatisticsScreen.cpp:1174
 msgid "Taverns"
 msgstr "Tavernen"
 
@@ -114112,7 +114171,8 @@ msgid "{count} days"
 msgstr "Tage: {count}"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:529 game/ui/GameplayStatisticsScreen.cpp:236 game/ui/GameplayStatisticsScreen.cpp:604
+#: assets_dev/engine/data_tables/english/Global.txt:529 assets_dev/engine/data_tables/npc_news.txt:875 game/ui/GameplayStatisticsScreen.cpp:236
+#: game/ui/GameplayStatisticsScreen.cpp:604
 msgid "Time"
 msgstr "Zeit"
 
@@ -114137,8 +114197,8 @@ msgid "Sessions"
 msgstr "Sitzungen"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:86 assets_dev/engine/ui/gameplay/character.yml:830 game/ui/GameplayStatisticsScreen.cpp:241
-#: game/ui/GameplayStatisticsScreen.cpp:497 game/ui/GameplayStatisticsScreen.cpp:606
+#: assets_dev/engine/data_tables/english/Global.txt:86 assets_dev/engine/data_tables/npc_news.txt:857 assets_dev/engine/ui/gameplay/character.yml:830
+#: game/ui/GameplayStatisticsScreen.cpp:241 game/ui/GameplayStatisticsScreen.cpp:497 game/ui/GameplayStatisticsScreen.cpp:606
 msgid "Experience"
 msgstr "Erfahrung"
 
@@ -114256,7 +114316,7 @@ msgid "Chests opened"
 msgstr "Geöffnete Truhen"
 
 # machine translation (Claude), review
-#: game/ui/GameplayStatisticsScreen.cpp:272
+#: assets_dev/engine/data_tables/npc_news.txt:449 game/ui/GameplayStatisticsScreen.cpp:272
 msgid "Wealth"
 msgstr "Vermögen"
 
@@ -114404,6 +114464,7 @@ msgid "Experience earned"
 msgstr "Erhaltene Erfahrung"
 
 # machine translation (Claude), review
+#: assets_dev/engine/data_tables/npc_news.txt:448 assets_dev/engine/data_tables/npc_news.txt:637 assets_dev/engine/data_tables/npc_news.txt:791
 #: game/ui/GameplayStatisticsScreen.cpp:862
 msgid "Monsters"
 msgstr "Monster"
@@ -114705,12 +114766,12 @@ msgid "Beacons"
 msgstr "Leuchtfeuer"
 
 # machine translation (Claude), review
-#: game/ui/HouseShopLedger.cpp:101
+#: assets_dev/engine/data_tables/npc_news.txt:590 game/ui/HouseShopLedger.cpp:101
 msgid "Belts"
 msgstr "Gürtel"
 
 # machine translation (Claude), review
-#: game/ui/HouseShopLedger.cpp:103
+#: assets_dev/engine/data_tables/npc_news.txt:436 game/ui/HouseShopLedger.cpp:103
 msgid "Cloaks"
 msgstr "Umhänge"
 
@@ -114720,7 +114781,8 @@ msgid "{skill} - {mastery}"
 msgstr "{skill} - {mastery}"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:14 assets_dev/engine/ui/gameplay/character.yml:1329 game/ui/HouseShopLedger.cpp:51
+#: assets_dev/engine/data_tables/english/Global.txt:14 assets_dev/engine/data_tables/npc_news.txt:474 assets_dev/engine/ui/gameplay/character.yml:1329
+#: game/ui/HouseShopLedger.cpp:51
 msgid "Armor"
 msgstr "Rüstung"
 
@@ -114740,7 +114802,7 @@ msgid "Potions/Misc"
 msgstr "Tränke/Sonstiges"
 
 # imported from GR (MMMerge localization)
-#: game/ui/HouseShopLedger.cpp:59
+#: assets_dev/engine/data_tables/npc_news.txt:529 game/ui/HouseShopLedger.cpp:59
 msgid "Books"
 msgstr "Bücher"
 
@@ -114750,7 +114812,7 @@ msgid "Swords"
 msgstr "Schwerter"
 
 # machine translation (Claude), review
-#: game/ui/HouseShopLedger.cpp:81
+#: assets_dev/engine/data_tables/npc_news.txt:507 game/ui/HouseShopLedger.cpp:81
 msgid "Daggers"
 msgstr "Dolche"
 
@@ -114770,12 +114832,12 @@ msgid "Maces"
 msgstr "Keulen"
 
 # machine translation (Claude), review
-#: game/ui/HouseShopLedger.cpp:89
+#: assets_dev/engine/data_tables/npc_news.txt:783 game/ui/HouseShopLedger.cpp:89
 msgid "Staves"
 msgstr "Stäbe"
 
 # machine translation (Claude), review
-#: game/ui/HouseShopLedger.cpp:91
+#: assets_dev/engine/data_tables/npc_news.txt:705 assets_dev/engine/data_tables/npc_news.txt:836 game/ui/HouseShopLedger.cpp:91
 msgid "Bows"
 msgstr "Bögen"
 
@@ -114790,7 +114852,7 @@ msgid "Body Armor"
 msgstr "Körperrüstungen"
 
 # machine translation (Claude), review
-#: game/ui/HouseShopLedger.cpp:97
+#: assets_dev/engine/data_tables/npc_news.txt:538 assets_dev/engine/data_tables/npc_news.txt:813 game/ui/HouseShopLedger.cpp:97
 msgid "Shields"
 msgstr "Schilde"
 
@@ -115872,7 +115934,7 @@ msgstr ""
 "Dadurch werden auch die Tastenbelegungen für das gewählte Schema zurückgesetzt."
 
 # machine translation (Claude), review
-#: game/ui/screens/MainMenuScreen.cpp:1138
+#: assets_dev/engine/data_tables/npc_news.txt:825 game/ui/screens/MainMenuScreen.cpp:1138
 msgid "Change"
 msgstr "Ändern"
 
@@ -116943,8 +117005,9 @@ msgid "{race}: {base}, {trend}, max {maximum}"
 msgstr "{race}: {base}, {trend}, max. {maximum}"
 
 # imported from GR (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:208 assets_dev/engine/ui/gameplay/character.yml:167 assets_dev/engine/ui/gameplay/character_creation.yml:244
-#: assets_dev/engine/ui/gameplay/quick_reference.yml:182 game/ui/screens/NewGameScreenPartySheet.cpp:859 game/ui/screens/NewGameScreenPartySheet.cpp:861
+#: assets_dev/engine/data_tables/english/Global.txt:208 assets_dev/engine/data_tables/npc_news.txt:395 assets_dev/engine/data_tables/npc_news.txt:597
+#: assets_dev/engine/ui/gameplay/character.yml:167 assets_dev/engine/ui/gameplay/character_creation.yml:244 assets_dev/engine/ui/gameplay/quick_reference.yml:182
+#: game/ui/screens/NewGameScreenPartySheet.cpp:859 game/ui/screens/NewGameScreenPartySheet.cpp:861
 msgid "Skills"
 msgstr "Fertigkeiten"
 
@@ -117056,6 +117119,1261 @@ msgstr "Abschlussurkunde"
 #: game/ui/screens/WinGameScreen.cpp:188
 msgid "Completed on {date}"
 msgstr "Abgeschlossen am {date}"
+
+#: assets_dev/engine/data_tables/npc_news.txt:385
+msgid "Magic Shops"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:386
+msgid "Treasures"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:387
+msgid "Western Wastes"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:388
+msgid "Eastern Seaboard"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:390 assets_dev/engine/data_tables/npc_news.txt:420 assets_dev/engine/data_tables/npc_news.txt:853
+msgid "Travel Seasons"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:391
+msgid "Sea Serpents"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:393 assets_dev/engine/data_tables/npc_news.txt:547 assets_dev/engine/data_tables/npc_news.txt:701
+msgid "Alchemy Basics"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:394 assets_dev/engine/data_tables/npc_news.txt:548 assets_dev/engine/data_tables/npc_news.txt:702
+msgid "Advanced Alchemy"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:397
+msgid "Battle Tactics"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:398
+msgid "Magic Weapons"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:399
+msgid "Elemental Spells"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:400
+msgid "Liches"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:402 assets_dev/engine/data_tables/npc_news.txt:615 assets_dev/engine/data_tables/npc_news.txt:815
+msgid "Merchants"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:403
+msgid "Dragoons"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:404
+msgid "Star Lake"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:405
+msgid "The Ironfist Code"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:406
+msgid "Lords"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:407
+msgid "Locks"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:408
+msgid "Magical Locks"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:410
+msgid "Positive Thinking"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:412
+msgid "Wastelands"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:413
+msgid "Accountancy"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:415
+msgid "Evil Tidings"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:416
+msgid "Roland's Last Supper"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:417
+msgid "Centaurs"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:419
+msgid "Retrograde"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:421
+msgid "Mountains"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:422
+msgid "Drowning"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:424 assets_dev/engine/data_tables/npc_news.txt:915
+msgid "Church of the Sun"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:426
+msgid "Walk on Water"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:427
+msgid "Cutlasses"
+msgstr ""
+
+# machine translation (Claude), review
+#: assets_dev/engine/data_tables/npc_news.txt:428
+msgid "Chadwick"
+msgstr "Chadwick"
+
+#: assets_dev/engine/data_tables/npc_news.txt:429
+msgid "Games of Chance"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:431
+msgid "Begging"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:432 assets_dev/engine/data_tables/npc_news.txt:435 assets_dev/engine/data_tables/npc_news.txt:495
+#: assets_dev/engine/data_tables/npc_news.txt:536 assets_dev/engine/data_tables/npc_news.txt:761 assets_dev/engine/data_tables/npc_news.txt:858
+msgid "Nicolai"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:433
+msgid "Sewers"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:437
+msgid "Work"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:438
+msgid "Cold Weather"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:439
+msgid "Heavenly Forge"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:440
+msgid "Hot Fires"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:442
+msgid "Magical Boots"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:444
+msgid "Grain Prices"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:445
+msgid "Enchanting"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:446
+msgid "Marble"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:447 assets_dev/engine/data_tables/npc_news.txt:524 assets_dev/engine/data_tables/npc_news.txt:601
+#: assets_dev/engine/data_tables/npc_news.txt:678 assets_dev/engine/data_tables/npc_news.txt:755 assets_dev/engine/data_tables/npc_news.txt:832
+#: assets_dev/engine/data_tables/npc_news.txt:909
+msgid "Joke of the Day"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:450
+msgid "Fencing"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:451 assets_dev/engine/data_tables/npc_news.txt:753
+msgid "Blackwoode"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:452
+msgid "Pushy Nobles"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:457
+msgid "Upstart Religions"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:458
+msgid "Fellow Travelers"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:459
+msgid "School"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:461
+msgid "Hiring smiths"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:462
+msgid "Lloyd's Beacon items"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:463
+msgid "Herbs"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:465 assets_dev/engine/data_tables/npc_news.txt:652
+msgid "Dragons"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:466
+msgid "Enemies"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:470
+msgid "Healing Alternatives"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:471
+msgid "Guild of the Self"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:472
+msgid "Experts and Masters"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:473 assets_dev/engine/data_tables/npc_news.txt:890
+msgid "Opponents"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:475
+msgid "Ancient Weapons"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:476
+msgid "The Wonders of Mass Distortion"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:479 assets_dev/engine/data_tables/npc_news.txt:587 assets_dev/engine/data_tables/npc_news.txt:645
+#: assets_dev/engine/data_tables/npc_news.txt:788
+msgid "Banks"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:481
+msgid "Desert Villagers"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:482 assets_dev/engine/data_tables/npc_news.txt:666
+msgid "Bandits"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:483 assets_dev/engine/data_tables/npc_news.txt:681
+msgid "Underworld"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:484
+msgid "Secret Doors"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:486
+msgid "Wise Men"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:488
+msgid "Packing your Goods"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:489
+msgid "Resting Safety"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:490
+msgid "Shady Dealings"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:491
+msgid "Expenses"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:493
+msgid "Favorite Dishes"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:494
+msgid "Swamp Travel"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:498
+msgid "Alamos"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:502
+msgid "Rats and Children"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:503
+msgid "Star Island"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:504
+msgid "Tridents"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:505
+msgid "Council's Cache"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:506
+msgid "Palm Reading"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:508
+msgid "Karigor"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:509 assets_dev/engine/data_tables/npc_news.txt:684
+msgid "Baa"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:511
+msgid "Mandate of Heaven"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:515
+msgid "Armies"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:517
+msgid "Markets"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:519
+msgid "Dragonhide"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:520
+msgid "Pirate Treasure"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:525
+msgid "Tanning"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:526
+msgid "Succession War"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:527
+msgid "Bloodsuckers"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:528
+msgid "Shrines"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:530 assets_dev/engine/data_tables/npc_news.txt:730
+msgid "Church of the Moon"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:531
+msgid "Pushing Paper"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:532
+msgid "Sleeping"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:534
+msgid "Mandate Nonsense"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:535
+msgid "Free Healing"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:539
+msgid "Broken Items"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:540
+msgid "Magic Abilities"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:541
+msgid "Volcanic Island"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:544 assets_dev/engine/data_tables/npc_news.txt:574
+msgid "The Royal Yacht"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:549
+msgid "Learning Spells"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:551
+msgid "Initiative"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:552
+msgid "Specialization"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:553
+msgid "Spells of protection"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:555
+msgid "Terrax's Crystal"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:559
+msgid "Thief Guilds"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:560 assets_dev/engine/data_tables/npc_news.txt:803
+msgid "Council Members"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:561 assets_dev/engine/data_tables/npc_news.txt:846
+msgid "Magic Armor"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:562
+msgid "Jerrad"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:563
+msgid "A Fool's services"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:564
+msgid "Temple in Free Haven"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:565
+msgid "Pack Rats"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:566 assets_dev/engine/data_tables/npc_news.txt:571 assets_dev/engine/data_tables/npc_news.txt:661
+#: assets_dev/engine/data_tables/npc_news.txt:777 assets_dev/engine/data_tables/npc_news.txt:856
+msgid "Resting"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:568
+msgid "Economy"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:569
+msgid "Evil Temples"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:572
+msgid "Temples of Baa"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:573 assets_dev/engine/data_tables/npc_news.txt:686 assets_dev/engine/data_tables/npc_news.txt:729
+msgid "Dragon Towers"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:575
+msgid "Terrax"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:577
+msgid "Guardian Angel"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:578
+msgid "False Prophets"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:579
+msgid "Savage Beasts"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:581
+msgid "Imperial Taxation"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:583
+msgid "Doom!"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:584 assets_dev/engine/data_tables/npc_news.txt:672
+msgid "Baa Cloaks"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:585
+msgid "Bribes"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:592 assets_dev/engine/data_tables/npc_news.txt:827
+msgid "The Blight"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:594
+msgid "Fossils"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:595
+msgid "Clothes"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:598
+msgid "Water Mills"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:599
+msgid "Heavenly Forges"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:600
+msgid "Jade"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:602 assets_dev/engine/data_tables/npc_news.txt:793
+msgid "Traps"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:604
+msgid "Cow Tipping"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:605
+msgid "Ivan Seling"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:608
+msgid "Rubber Stamps"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:611
+msgid "The King"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:612
+msgid "Superior Temple"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:616
+msgid "Equinoxes and Solstices"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:617
+msgid "Black and White"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:618
+msgid "Abdul's Discount Island Resort"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:619
+msgid "Druids"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:620
+msgid "Sentinels"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:621 assets_dev/engine/data_tables/npc_news.txt:651
+msgid "Islands"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:623
+msgid "Free Haven's Temple"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:624
+msgid "First Aid"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:626
+msgid "Training Centers"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:628
+msgid "Combo weapons"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:630
+msgid "Travelling Spells"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:631
+msgid "Flying Eyes"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:632
+msgid "Self Magic Guilds"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:633
+msgid "Abdul's Discounts"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:636
+msgid "Jail Sentences"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:638
+msgid "Undesirables"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:639
+msgid "Danger"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:640
+msgid "Treasure Map"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:644
+msgid "Death and Taxes"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:646
+msgid "Herbs from Regna"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:647
+msgid "Food Prices"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:648
+msgid "Island travel"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:655
+msgid "Night of Shooting Stars"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:657
+msgid "Flight Spells"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:658
+msgid "Hareck IX"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:659
+msgid "Repairing"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:662
+msgid "Fear and Love"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:663 assets_dev/engine/data_tables/npc_news.txt:738
+msgid "Organized Crime"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:664
+msgid "Thieves' Guilds"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:667
+msgid "Indigo"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:668
+msgid "Entertainment"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:669
+msgid "Rivers"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:670
+msgid "Barrels"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:671
+msgid "Paints"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:673
+msgid "Hobnail Boots"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:675
+msgid "Flour"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:676
+msgid "Cabinets"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:677
+msgid "Flagstones"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:679
+msgid "Dark Days"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:683
+msgid "Dictation"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:685 assets_dev/engine/data_tables/npc_news.txt:820 assets_dev/engine/data_tables/npc_news.txt:829
+msgid "Taxes"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:687
+msgid "Ironfist Dynasty"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:689
+msgid "Supreme Temple"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:693
+msgid "Magic Guilds"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:694
+msgid "The Island of Mist"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:695
+msgid "Swamps"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:696 assets_dev/engine/data_tables/npc_news.txt:808
+msgid "Magic Portals"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:698 assets_dev/engine/data_tables/npc_news.txt:728
+msgid "Buried Treasure"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:699 assets_dev/engine/data_tables/npc_news.txt:734
+msgid "Isle of the Hermit"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:700
+msgid "Necromancy"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:703
+msgid "Thief and Mercenary Guilds"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:706
+msgid "Generalization"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:707
+msgid "Magic resistance"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:709
+msgid "Magical Staves"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:710
+msgid "General Stores"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:711
+msgid "Stores"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:713 assets_dev/engine/data_tables/npc_news.txt:762
+msgid "City Councils"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:715
+msgid "Chimney Sweeps"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:716
+msgid "Thieves' Guild"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:717
+msgid "Bridge Deed"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:719
+msgid "Roads"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:720
+msgid "Inns"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:721
+msgid "Resurrection Bills"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:722
+msgid "Investing"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:724 assets_dev/engine/data_tables/npc_news.txt:874
+msgid "Food Supply"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:725
+msgid "Horseshoes"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:726
+msgid "Archibald Statue"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:727
+msgid "Dawn and Dusk"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:732
+msgid "Healing Potions"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:733
+msgid "Ruin of Sweet Water"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:735
+msgid "Regnan smithies"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:736
+msgid "Roland's Expedition"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:737
+msgid "Astrology"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:739
+msgid "Listening"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:745
+msgid "Graves"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:746
+msgid "Produce Prices"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:747
+msgid "Liquids"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:748
+msgid "Spinning Patterns"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:749
+msgid "Dyes"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:750
+msgid "Will of the Gods"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:752
+msgid "Mice"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:754
+msgid "Ethric's Tomb"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:756
+msgid "Fur"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:758
+msgid "Poaching"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:759 assets_dev/engine/data_tables/npc_news.txt:910
+msgid "Game"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:760
+msgid "Records"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:763
+msgid "Unrest"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:764
+msgid "Chimney Sweeper"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:765
+msgid "Sabotage of Summer"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:767
+msgid "Boats"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:769
+msgid "Dragons' Gold"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:770
+msgid "Cursed items"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:771
+msgid "High Noon"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:772
+msgid "Desert"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:773
+msgid "Icewind Pass"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:776
+msgid "Water Walking"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:778
+msgid "Healing Touch"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:780
+msgid "Teachers"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:782
+msgid "The Glory of the Mace"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:787
+msgid "Prices"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:789
+msgid "The Pyramid"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:790
+msgid "Low Character"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:792
+msgid "Highwaymen"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:794 assets_dev/engine/data_tables/npc_news.txt:819
+msgid "Shooting Stars"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:796
+msgid "Snow"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:797
+msgid "Benefit of Rest"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:798
+msgid "Fortune"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:799
+msgid "Western Areas"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:800
+msgid "Fruit Trees"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:801
+msgid "Create Food Spell"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:807
+msgid "The Crossing"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:809
+msgid "The Gods"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:810
+msgid "Fall of Roland"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:811
+msgid "Travel Times"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:812
+msgid "Arms Shipments"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:814
+msgid "Witches"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:816
+msgid "Threats"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:817
+msgid "Bridge"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:818
+msgid "Fetzil"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:821
+msgid "Cotton"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:823
+msgid "Farm Help"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:828 assets_dev/engine/data_tables/npc_news.txt:896
+msgid "Labor"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:830
+msgid "Secret Passages"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:831
+msgid "Statues at Star Lake"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:833
+msgid "Spooked Animals"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:834
+msgid "Wretch"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:835
+msgid "Notoriety"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:837
+msgid "Library at Karigor"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:840
+msgid "Patience"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:842
+msgid "Meteors"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:843
+msgid "Madness"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:844
+msgid "Fighting"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:847
+msgid "Recharging Wands"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:849
+msgid "Civilization"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:850
+msgid "Horses"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:851
+msgid "Magic Transportation"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:852
+msgid "Water Walking Spells"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:854
+msgid "Disease and Poison"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:861
+msgid "Mental Attacks"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:862
+msgid "Gharik"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:863
+msgid "Elemental Magic Guilds"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:865
+msgid "Speculation"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:867
+msgid "Law and Jail"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:868
+msgid "Negotiating"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:869
+msgid "Find a Penny"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:871
+msgid "Talking"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:872
+msgid "Eric Von Stromgard"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:877
+msgid "Cost of Food"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:879
+msgid "Price of riding"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:880
+msgid "Songs"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:881
+msgid "Music of the Spheres"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:882 assets_dev/engine/data_tables/npc_news.txt:884
+msgid "Water walking Spells"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:883
+msgid "Flying"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:885
+msgid "Retreat"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:886
+msgid "Self Improvement"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:888
+msgid "Special Locations"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:891
+msgid "Tarot Cards"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:892
+msgid "The West"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:897
+msgid "Governor"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:898
+msgid "Hats"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:899
+msgid "Time of Wonders"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:900
+msgid "Majesty of Law"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:903
+msgid "Magic Clothes"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:904
+msgid "Shoes"
+msgstr ""
+
+# machine translation (Claude), review
+#: assets_dev/engine/data_tables/npc_news.txt:905
+msgid "Intelligence"
+msgstr "Aufklärung"
+
+#: assets_dev/engine/data_tables/npc_news.txt:906
+msgid "Grindstones"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:907
+msgid "Timber Wars"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:908
+msgid "Church Design"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:912
+msgid "Cow Shortage"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:913
+msgid "Extinction"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:914
+msgid "Paper"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:916
+msgid "Holidays"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:917
+msgid "Guards"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:919
+msgid "Sundays"
+msgstr ""
+
+#: assets_dev/engine/data_tables/npc_news.txt:920
+msgid "Worship of Baa"
+msgstr ""
 
 # machine translation (Claude), review
 #~ msgid ""

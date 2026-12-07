@@ -41921,10 +41921,6 @@ msgstr ""
 #~ msgid "Plow"
 #~ msgstr "犁"
 
-# imported from packs (base v1.21)
-#~ msgid "Herbs"
-#~ msgstr "草根"
-
 # imported from zh-cn-todo-mm9.po
 #~ msgid "Hairbrush"
 #~ msgstr "发刷"

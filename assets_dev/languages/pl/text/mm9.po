@@ -43744,10 +43744,6 @@ msgstr ""
 #~ msgstr "Pług"
 
 # machine translation (Claude), review
-#~ msgid "Herbs"
-#~ msgstr "Zioła"
-
-# machine translation (Claude), review
 #~ msgid "Hairbrush"
 #~ msgstr "Szczotka do włosów"
 

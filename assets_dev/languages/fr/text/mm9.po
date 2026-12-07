@@ -44025,10 +44025,6 @@ msgstr ""
 #~ msgstr "Charrue"
 
 # machine translation (Claude), review
-#~ msgid "Herbs"
-#~ msgstr "Herbes"
-
-# machine translation (Claude), review
 #~ msgid "Hairbrush"
 #~ msgstr "Brosse à cheveux"
 

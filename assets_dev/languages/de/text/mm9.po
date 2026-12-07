@@ -44043,10 +44043,6 @@ msgstr ""
 #~ msgstr "Pflug"
 
 # machine translation (Claude), review
-#~ msgid "Herbs"
-#~ msgstr "Kräuter"
-
-# machine translation (Claude), review
 #~ msgid "Hairbrush"
 #~ msgstr "Haarbürste"
 

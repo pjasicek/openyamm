@@ -43673,10 +43673,6 @@ msgstr ""
 #~ msgstr "Плуг"
 
 # machine translation (Claude), review
-#~ msgid "Herbs"
-#~ msgstr "Травы"
-
-# machine translation (Claude), review
 #~ msgid "Hairbrush"
 #~ msgstr "Щетка для волос"
 

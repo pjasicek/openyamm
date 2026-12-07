@@ -892,10 +892,6 @@ msgid "BOW"
 msgstr "弓箭"
 
 # imported from packs (base v1.21)
-msgid "Baa"
-msgstr "咩"
-
-# imported from packs (base v1.21)
 msgid "Bag {bag} is"
 msgstr "第 {bag} 号背包"
 
@@ -918,10 +914,6 @@ msgstr "此地祝福 · 技能 7，大师，等级 40"
 # imported from packs (base v1.21)
 msgid "Block"
 msgstr "格挡"
-
-# imported from packs (base v1.21)
-msgid "Boats"
-msgstr "船只"
 
 # imported from packs (base v1.21)
 msgid "Body Guild"
@@ -1595,10 +1587,6 @@ msgid "Fame: {n#}"
 msgstr "名望：{n#}"
 
 # imported from packs (base v1.21)
-msgid "Fellow Travelers"
-msgstr "同行旅人"
-
-# imported from packs (base v1.21)
 msgid "Fill packs to {days} days for {cost} gold"
 msgstr "补给到 {days} 天，{cost} 金币"
 
@@ -1637,10 +1625,6 @@ msgstr "宗师：{list}"
 # imported from packs (base v1.21)
 msgid "GOBLIN"
 msgstr "地精"
-
-# imported from packs (base v1.21)
-msgid "Game"
-msgstr "游戏"
 
 # imported from packs (base v1.21)
 msgid "Game Saved! {rest}"
@@ -2957,10 +2941,6 @@ msgstr "蜥蜴人战士"
 # imported from packs (base v1.21)
 msgid "Lizardmen Warriors"
 msgstr "蜥蜴人战士"
-
-# imported from packs (base v1.21)
-msgid "Lords"
-msgstr "领主"
 
 # imported from packs (base v1.21)
 msgid "Lzardmen Warriors after Questbit 6"
@@ -7104,16 +7084,9 @@ msgid ""
 "Wanda Lightsworn, Grand Master of Ascension, is in the hire of Charles Quixote, and instructs all of his knights in the skills of Ascension."
 msgstr "飞升宗师汪达·来特史汪受雇于查尔斯·吉科德，向他麾下所有骑士传授飞升技艺。"
 
-msgid "Magic Portals"
-msgstr "魔法传送门"
-
 # imported from engine_zz-v2.5.po
 msgid "Finger of Death"
 msgstr "死亡之指"
-
-# imported from engine_zz-v2.5.po
-msgid "Travel Seasons"
-msgstr "旅行季节"
 
 # imported from zh_carry.tsv
 msgid ""

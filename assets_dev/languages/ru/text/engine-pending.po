@@ -6213,10 +6213,6 @@ msgstr ""
 "Путь по Джадаму начинается на Островах Кинжальной Раны. Помогите каравану, доберитесь до Воронова Берега и сохраните союз."
 
 # imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
-msgid "Jade"
-msgstr "Джейд"
-
-# imported from engine_localization_ru_strings.tsv, engine_localization_ru_game_text.tsv
 msgid "Jaerin"
 msgstr "Джерин"
 

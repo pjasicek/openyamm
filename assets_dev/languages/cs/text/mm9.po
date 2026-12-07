@@ -45197,10 +45197,6 @@ msgstr ""
 #~ msgstr "Pluh"
 
 # machine translation (Claude), review
-#~ msgid "Herbs"
-#~ msgstr "Byliny"
-
-# machine translation (Claude), review
 #~ msgid "Hairbrush"
 #~ msgstr "Kartáč na vlasy"
 

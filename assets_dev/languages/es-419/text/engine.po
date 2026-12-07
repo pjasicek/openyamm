@@ -434,7 +434,7 @@ msgid "Orc"
 msgstr "Orco"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/arcomage_cards.txt:79 assets_dev\engine\data_tables\npc_news.txt:692
+#: assets_dev/engine/data_tables/arcomage_cards.txt:79 assets_dev/engine/data_tables/npc_news.txt:692
 msgid "Dwarves"
 msgstr "Enanos"
 
@@ -520,7 +520,7 @@ msgstr "Pisarrocas"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/arcomage_cards.txt:95 assets_dev/engine/data_tables/english/Global.txt:310 assets_dev/engine/data_tables/english/class.txt:36
-#: assets_dev/engine/data_tables/monster_data.txt:410 assets_dev/engine/data_tables/monster_data.txt:641 assets_dev\engine\data_tables\npc_news.txt:485
+#: assets_dev/engine/data_tables/monster_data.txt:410 assets_dev/engine/data_tables/monster_data.txt:641 assets_dev/engine/data_tables/npc_news.txt:485
 msgid "Thief"
 msgstr "Ladrón"
 
@@ -1593,7 +1593,7 @@ msgid "Rent Room for %d gold"
 msgstr "Habitación por %d monedas"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:183 assets_dev\engine\data_tables\npc_news.txt:714
+#: assets_dev/engine/data_tables/english/Global.txt:183 assets_dev/engine/data_tables/npc_news.txt:714
 msgid "Reputation"
 msgstr "Reputación"
 
@@ -1790,9 +1790,9 @@ msgid "ID Item"
 msgstr "Identificar"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:299 assets_dev/engine/rulesets/maw/content/items_patch.txt:944 assets_dev/engine/rulesets/maw/content/items_patch.txt:945
-#: assets_dev/engine/rulesets/maw/data/texts.yml:309 assets_dev/engine/rulesets/maw/patches/items.txt:32 assets_dev/engine/rulesets/maw/tables/english/potion.txt:34
-#: assets_dev\engine\data_tables\npc_news.txt:804
+#: assets_dev/engine/data_tables/english/Global.txt:299 assets_dev/engine/data_tables/npc_news.txt:804 assets_dev/engine/rulesets/maw/content/items_patch.txt:944
+#: assets_dev/engine/rulesets/maw/content/items_patch.txt:945 assets_dev/engine/rulesets/maw/data/texts.yml:309 assets_dev/engine/rulesets/maw/patches/items.txt:32
+#: assets_dev/engine/rulesets/maw/tables/english/potion.txt:34
 msgid "Meditation"
 msgstr "Meditación"
 
@@ -1807,7 +1807,7 @@ msgid "Perception"
 msgstr "Percepción"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:301 assets_dev\engine\data_tables\npc_news.txt:556 assets_dev\engine\data_tables\npc_news.txt:893
+#: assets_dev/engine/data_tables/english/Global.txt:301 assets_dev/engine/data_tables/npc_news.txt:556 assets_dev/engine/data_tables/npc_news.txt:893
 msgid "Diplomacy"
 msgstr "Diplomacia"
 
@@ -2497,7 +2497,7 @@ msgid "White Cap"
 msgstr "Gorra Blanca"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/english/Global.txt:556 assets_dev\engine\data_tables\npc_news.txt:580 assets_dev\engine\data_tables\npc_news.txt:826
+#: assets_dev/engine/data_tables/english/Global.txt:556 assets_dev/engine/data_tables/npc_news.txt:580 assets_dev/engine/data_tables/npc_news.txt:826
 msgid "Darkmoor"
 msgstr "Darkmoor"
 
@@ -3113,7 +3113,7 @@ msgid "Potion Recipes"
 msgstr "Recetas de Pociones"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:747 assets_dev/engine/ui/gameplay/journal.yml:824 assets_dev\engine\data_tables\npc_news.txt:642
+#: assets_dev/engine/data_tables/english/Global.txt:747 assets_dev/engine/data_tables/npc_news.txt:642 assets_dev/engine/ui/gameplay/journal.yml:824
 msgid "Obelisks"
 msgstr "Obeliscos"
 
@@ -3168,7 +3168,7 @@ msgid "Are you sure?  Click again to quit"
 msgstr "¿Seguro? Clic otra vez para salir"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:87 assets_dev\engine\data_tables\npc_news.txt:781
+#: assets_dev/engine/data_tables/english/Global.txt:87 assets_dev/engine/data_tables/npc_news.txt:781
 msgid "Fame"
 msgstr "Fama"
 
@@ -3188,7 +3188,7 @@ msgid "Armsmaster"
 msgstr "Maestro Armero"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:93 assets_dev\engine\data_tables\npc_news.txt:895
+#: assets_dev/engine/data_tables/english/Global.txt:93 assets_dev/engine/data_tables/npc_news.txt:895
 msgid "Stealing"
 msgstr "Robo"
 
@@ -8765,7 +8765,7 @@ msgid "Werewolf Leader"
 msgstr "Líder Hombre Lobo"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/english/place_mon.txt:132 assets_dev\engine\data_tables\npc_news.txt:554
+#: assets_dev/engine/data_tables/english/place_mon.txt:132 assets_dev/engine/data_tables/npc_news.txt:554
 msgid "Agar"
 msgstr "Agar"
 
@@ -16015,7 +16015,7 @@ msgid "Prison"
 msgstr "Prisión"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/house_animations.txt:1596 assets_dev/engine/data_tables/house_data.txt:1597 assets_dev\engine\data_tables\npc_news.txt:921
+#: assets_dev/engine/data_tables/house_animations.txt:1596 assets_dev/engine/data_tables/house_data.txt:1597 assets_dev/engine/data_tables/npc_news.txt:921
 msgid "Circus"
 msgstr "Circo"
 
@@ -16271,8 +16271,8 @@ msgid "The Best Defense"
 msgstr "La Mejor Defensa"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/house_animations.txt:210 assets_dev/engine/data_tables/house_data.txt:211 assets_dev\engine\data_tables\npc_news.txt:443
-#: assets_dev\engine\data_tables\npc_news.txt:839
+#: assets_dev/engine/data_tables/house_animations.txt:210 assets_dev/engine/data_tables/house_data.txt:211 assets_dev/engine/data_tables/npc_news.txt:443
+#: assets_dev/engine/data_tables/npc_news.txt:839
 msgid "High Council"
 msgstr "Alto Consejo"
 
@@ -16871,7 +16871,7 @@ msgstr "Templo Baa"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:548 assets_dev/engine/data_tables/house_animations.txt:336 assets_dev/engine/data_tables/house_data.txt:337
-#: assets_dev/engine/data_tables/map_stats.txt:151 assets_dev\engine\data_tables\npc_news.txt:718
+#: assets_dev/engine/data_tables/map_stats.txt:151 assets_dev/engine/data_tables/npc_news.txt:718
 msgid "Castle Ironfist"
 msgstr "Castillo Ironfist"
 
@@ -17294,9 +17294,9 @@ msgstr "Fortaleza de los Titanes"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:415 assets_dev/engine/data_tables/house_animations.txt:419 assets_dev/engine/data_tables/house_data.txt:416
-#: assets_dev/engine/data_tables/house_data.txt:420 assets_dev/engine/data_tables/map_stats.txt:175 assets_dev/engine/data_tables/npc_topic.txt:1184
-#: assets_dev\engine\data_tables\npc_news.txt:409 assets_dev\engine\data_tables\npc_news.txt:434 assets_dev\engine\data_tables\npc_news.txt:743
-#: assets_dev\engine\data_tables\npc_news.txt:911
+#: assets_dev/engine/data_tables/house_data.txt:420 assets_dev/engine/data_tables/map_stats.txt:175 assets_dev/engine/data_tables/npc_news.txt:409
+#: assets_dev/engine/data_tables/npc_news.txt:434 assets_dev/engine/data_tables/npc_news.txt:743 assets_dev/engine/data_tables/npc_news.txt:911
+#: assets_dev/engine/data_tables/npc_topic.txt:1184
 msgid "Temple of Baa"
 msgstr "Templo de Baa"
 
@@ -17343,7 +17343,7 @@ msgstr "Templo del Puño"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:425 assets_dev/engine/data_tables/house_data.txt:426 assets_dev/engine/data_tables/map_stats.txt:184
-#: assets_dev\engine\data_tables\npc_news.txt:712
+#: assets_dev/engine/data_tables/npc_news.txt:712
 msgid "Castle Darkmoor"
 msgstr "Castillo Darkmoor"
 
@@ -17359,7 +17359,7 @@ msgstr "Templo de Tsantsa"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:428 assets_dev/engine/data_tables/house_data.txt:429 assets_dev/engine/data_tables/map_stats.txt:185
-#: assets_dev\engine\data_tables\npc_news.txt:464
+#: assets_dev/engine/data_tables/npc_news.txt:464
 msgid "Castle Kriegspire"
 msgstr "Castillo Kriegspire"
 
@@ -17400,7 +17400,7 @@ msgstr "Templo Superior de Baa"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:437 assets_dev/engine/data_tables/house_data.txt:438 assets_dev/engine/data_tables/map_stats.txt:162
-#: assets_dev/engine/data_tables/npc_topic.txt:1643 assets_dev\engine\data_tables\npc_news.txt:634
+#: assets_dev/engine/data_tables/npc_news.txt:634 assets_dev/engine/data_tables/npc_topic.txt:1643
 msgid "Shadow Guild"
 msgstr "Gremio de las Sombras"
 
@@ -17822,7 +17822,7 @@ msgid "Mist"
 msgstr "Mist"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/house_animations.txt:484 assets_dev/engine/data_tables/house_data.txt:485 assets_dev\engine\data_tables\npc_news.txt:521
+#: assets_dev/engine/data_tables/house_animations.txt:484 assets_dev/engine/data_tables/house_data.txt:485 assets_dev/engine/data_tables/npc_news.txt:521
 msgid "Wind"
 msgstr "Viento"
 
@@ -17888,7 +17888,7 @@ msgstr "Céfiro"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:499 assets_dev/engine/data_tables/house_data.txt:500 assets_dev/engine/data_tables/npc.txt:22
-#: assets_dev/engine/data_tables/npc.txt:410 assets_dev\engine\data_tables\npc_news.txt:688
+#: assets_dev/engine/data_tables/npc.txt:410 assets_dev/engine/data_tables/npc_news.txt:688
 msgid "Queen Catherine"
 msgstr "Reina Catherine"
 
@@ -19200,13 +19200,13 @@ msgstr "Posada del Aventurero"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/house_animations.txt:758 assets_dev/engine/data_tables/house_data.txt:759 assets_dev/engine/data_tables/npc.txt:316
-#: assets_dev/engine/data_tables/npc.txt:795 assets_dev\engine\data_tables\npc_news.txt:456 assets_dev\engine\data_tables\npc_news.txt:627
-#: assets_dev\engine\data_tables\npc_news.txt:824
+#: assets_dev/engine/data_tables/npc.txt:795 assets_dev/engine/data_tables/npc_news.txt:456 assets_dev/engine/data_tables/npc_news.txt:627
+#: assets_dev/engine/data_tables/npc_news.txt:824
 msgid "Oracle"
 msgstr "Oráculo"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/house_animations.txt:76 assets_dev/engine/data_tables/house_data.txt:77 assets_dev\engine\data_tables\npc_news.txt:384
+#: assets_dev/engine/data_tables/house_animations.txt:76 assets_dev/engine/data_tables/house_data.txt:77 assets_dev/engine/data_tables/npc_news.txt:384
 msgid "The Enchanted Hauberk"
 msgstr "La Loriga Encantada"
 
@@ -27605,7 +27605,7 @@ msgstr ""
 "Una hierba mágica de propiedades inusuales. Las Bayas de Viuda pueden usarse para preparar pociones. (Para usarla, se toma la hierba y se hace clic derecho sobre un frasco de poción vacío.)"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
-#: assets_dev/engine/data_tables/items.txt:1767 assets_dev\engine\data_tables\npc_news.txt:591
+#: assets_dev/engine/data_tables/items.txt:1767 assets_dev/engine/data_tables/npc_news.txt:591
 msgid "Widoweeps Berries"
 msgstr "Bayas de Viuda"
 
@@ -27648,8 +27648,8 @@ msgstr ""
 "Suma 10 a la Clase de Armadura temporalmente. Para beberla, se toma la poción y se hace clic derecho sobre el retrato de un personaje. Para mezclarla, se toma la poción y se hace clic derecho sobre otra poción."
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/items.txt:1772 assets_dev/engine/rulesets/maw/patches/items.txt:31 assets_dev/engine/rulesets/maw/tables/english/potion.txt:33
-#: assets_dev\engine\data_tables\npc_news.txt:512
+#: assets_dev/engine/data_tables/items.txt:1772 assets_dev/engine/data_tables/npc_news.txt:512 assets_dev/engine/rulesets/maw/patches/items.txt:31
+#: assets_dev/engine/rulesets/maw/tables/english/potion.txt:33
 msgid "Protection"
 msgstr "Protección"
 
@@ -27989,8 +27989,8 @@ msgstr ""
 #: assets_dev/engine/data_tables/items.txt:1004 assets_dev/engine/data_tables/items.txt:1802 assets_dev/engine/data_tables/items.txt:1803
 #: assets_dev/engine/data_tables/items.txt:1804 assets_dev/engine/data_tables/items.txt:190 assets_dev/engine/data_tables/items.txt:191
 #: assets_dev/engine/data_tables/items.txt:192 assets_dev/engine/data_tables/items.txt:200 assets_dev/engine/data_tables/items.txt:201
-#: assets_dev/engine/data_tables/items.txt:202 assets_dev\engine\data_tables\npc_news.txt:414 assets_dev\engine\data_tables\npc_news.txt:480
-#: assets_dev\engine\data_tables\npc_news.txt:864
+#: assets_dev/engine/data_tables/items.txt:202 assets_dev/engine/data_tables/npc_news.txt:414 assets_dev/engine/data_tables/npc_news.txt:480
+#: assets_dev/engine/data_tables/npc_news.txt:864
 msgid "Gold"
 msgstr "Oro"
 
@@ -28430,7 +28430,7 @@ msgstr ""
 "Estas botas, una reliquia de antes del Silencio, deben ocultar alguna magia secreta, ya que son muy pesadas, pero se vuelven ligeras una vez puestas. Actúan sobre los nervios y músculos de quien las lleva y elevan su velocidad y sus reflejos a niveles inhumanos, pero al mismo tiempo provocan imprecisión y sobrecompensación. Muchos las han poseído a lo largo de los siglos, y todos murieron en algún accidente relacionado con la velocidad, como subir corriendo una colina a una velocidad vertiginosa y luego caer por el acantilado de la cima. (Poderes especiales: +100 Velocidad y -40 Precisión)"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/items.txt:2049 assets_dev\engine\data_tables\npc_news.txt:596
+#: assets_dev/engine/data_tables/items.txt:2049 assets_dev/engine/data_tables/npc_news.txt:596
 msgid "Hermes"
 msgstr "Hermes"
 
@@ -28945,7 +28945,7 @@ msgid "Golden Pyramid"
 msgstr "Pirámide Dorada"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/items.txt:2095 assets_dev\engine\data_tables\npc_news.txt:586
+#: assets_dev/engine/data_tables/items.txt:2095 assets_dev/engine/data_tables/npc_news.txt:586
 msgid "Pyramid"
 msgstr "Pirámide"
 
@@ -29646,7 +29646,7 @@ msgstr ""
 "Objeto de misión: Engarzado en oro grabado con runas antiguas, el corazón de rubí de este amuleto brilla débilmente."
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
-#: assets_dev/engine/data_tables/english/scroll.txt:291 assets_dev/engine/data_tables/items.txt:2203 assets_dev\engine\data_tables\npc_news.txt:784
+#: assets_dev/engine/data_tables/english/scroll.txt:291 assets_dev/engine/data_tables/items.txt:2203 assets_dev/engine/data_tables/npc_news.txt:784
 msgid "Dark Containment"
 msgstr "Contención Oscura"
 
@@ -31030,7 +31030,7 @@ msgstr "Encantar Objeto"
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/spells.txt:36 assets_dev/engine/data_tables/items.txt:1136 assets_dev/engine/data_tables/items.txt:1236
 #: assets_dev/engine/data_tables/items.txt:1836 assets_dev/engine/data_tables/items.txt:1942 assets_dev/engine/data_tables/items.txt:334
-#: assets_dev/engine/data_tables/items.txt:434 assets_dev/engine/data_tables/spells.txt:35 assets_dev\engine\data_tables\npc_news.txt:499
+#: assets_dev/engine/data_tables/items.txt:434 assets_dev/engine/data_tables/npc_news.txt:499 assets_dev/engine/data_tables/spells.txt:35
 msgid "Ice Blast"
 msgstr "Golpe de Hielo"
 
@@ -31103,7 +31103,7 @@ msgstr "Alzar Muertos"
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/spells.txt:60 assets_dev/engine/data_tables/items.txt:1158 assets_dev/engine/data_tables/items.txt:1258
 #: assets_dev/engine/data_tables/items.txt:1858 assets_dev/engine/data_tables/items.txt:1968 assets_dev/engine/data_tables/items.txt:356
-#: assets_dev/engine/data_tables/items.txt:456 assets_dev/engine/data_tables/spells.txt:59 assets_dev\engine\data_tables\npc_news.txt:779
+#: assets_dev/engine/data_tables/items.txt:456 assets_dev/engine/data_tables/npc_news.txt:779 assets_dev/engine/data_tables/spells.txt:59
 msgid "Shared Life"
 msgstr "Vidas Compartidas"
 
@@ -31197,7 +31197,7 @@ msgstr "Puño Volador"
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/spells.txt:85 assets_dev/engine/data_tables/items.txt:1181 assets_dev/engine/data_tables/items.txt:1281
 #: assets_dev/engine/data_tables/items.txt:1881 assets_dev/engine/data_tables/items.txt:1995 assets_dev/engine/data_tables/items.txt:379
-#: assets_dev/engine/data_tables/items.txt:479 assets_dev/engine/data_tables/spells.txt:84 assets_dev\engine\data_tables\npc_news.txt:855
+#: assets_dev/engine/data_tables/items.txt:479 assets_dev/engine/data_tables/npc_news.txt:855 assets_dev/engine/data_tables/spells.txt:84
 msgid "Power Cure"
 msgstr "Sanación Colectiva"
 
@@ -31279,9 +31279,9 @@ msgstr "Hacha a Dos Manos"
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/spells.txt:97 assets_dev/engine/data_tables/items.txt:1192 assets_dev/engine/data_tables/items.txt:1292
 #: assets_dev/engine/data_tables/items.txt:1892 assets_dev/engine/data_tables/items.txt:2008 assets_dev/engine/data_tables/items.txt:390
-#: assets_dev/engine/data_tables/items.txt:490 assets_dev/engine/data_tables/npc_topic.txt:1207 assets_dev/engine/data_tables/npc_topic.txt:1364
-#: assets_dev/engine/data_tables/npc_topic.txt:1365 assets_dev/engine/data_tables/npc_topic.txt:1366 assets_dev/engine/data_tables/spells.txt:96
-#: assets_dev\engine\data_tables\npc_news.txt:625
+#: assets_dev/engine/data_tables/items.txt:490 assets_dev/engine/data_tables/npc_news.txt:625 assets_dev/engine/data_tables/npc_topic.txt:1207
+#: assets_dev/engine/data_tables/npc_topic.txt:1364 assets_dev/engine/data_tables/npc_topic.txt:1365 assets_dev/engine/data_tables/npc_topic.txt:1366
+#: assets_dev/engine/data_tables/spells.txt:96
 msgid "Divine Intervention"
 msgstr "Intervención Divina"
 
@@ -33439,7 +33439,7 @@ msgstr ""
 "El clima más fresco del bosque de Murmurwoods hace que sus árboles crezcan con una veta apretada. Estos tablones aserrados son de duramen de veta limpia."
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/items.txt:649 assets_dev\engine\data_tables\npc_news.txt:593
+#: assets_dev/engine/data_tables/items.txt:649 assets_dev/engine/data_tables/npc_news.txt:593
 msgid "Wood"
 msgstr "Madera"
 
@@ -37125,12 +37125,12 @@ msgid "The Hall of the Pit"
 msgstr "Salón del Averno"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/map_stats.txt:140 assets_dev\engine\data_tables\npc_news.txt:558 assets_dev\engine\data_tables\npc_news.txt:802
+#: assets_dev/engine/data_tables/map_stats.txt:140 assets_dev/engine/data_tables/npc_news.txt:558 assets_dev/engine/data_tables/npc_news.txt:802
 msgid "Sweet Water"
 msgstr "Agua Dulce"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/map_stats.txt:141 assets_dev\engine\data_tables\npc_news.txt:543
+#: assets_dev/engine/data_tables/map_stats.txt:141 assets_dev/engine/data_tables/npc_news.txt:543
 msgid "Paradise Valley"
 msgstr "Valle del Paraíso"
 
@@ -37140,47 +37140,47 @@ msgid "Hermit's Isle"
 msgstr "Isla del Ermitaño"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/english/Global.txt:553 assets_dev/engine/data_tables/map_stats.txt:143 assets_dev\engine\data_tables\npc_news.txt:396
-#: assets_dev\engine\data_tables\npc_news.txt:411
+#: assets_dev/engine/data_tables/english/Global.txt:553 assets_dev/engine/data_tables/map_stats.txt:143 assets_dev/engine/data_tables/npc_news.txt:396
+#: assets_dev/engine/data_tables/npc_news.txt:411
 msgid "Kriegspire"
 msgstr "Kriegspire"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/english/Global.txt:552 assets_dev/engine/data_tables/map_stats.txt:144 assets_dev/engine/data_tables/npc_topic.txt:1638
-#: assets_dev/engine/data_tables/town_portal_switch.txt:3 assets_dev\engine\data_tables\npc_news.txt:757 assets_dev\engine\data_tables\npc_news.txt:774
+#: assets_dev/engine/data_tables/english/Global.txt:552 assets_dev/engine/data_tables/map_stats.txt:144 assets_dev/engine/data_tables/npc_news.txt:757
+#: assets_dev/engine/data_tables/npc_news.txt:774 assets_dev/engine/data_tables/npc_topic.txt:1638 assets_dev/engine/data_tables/town_portal_switch.txt:3
 msgid "Blackshire"
 msgstr "Blackshire"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/map_stats.txt:145 assets_dev\engine\data_tables\npc_news.txt:697
+#: assets_dev/engine/data_tables/map_stats.txt:145 assets_dev/engine/data_tables/npc_news.txt:697
 msgid "Dragonsand"
 msgstr "Dragonsand"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/map_stats.txt:146 assets_dev/engine/data_tables/town_portal_switch.txt:8 assets_dev\engine\data_tables\npc_news.txt:518
-#: assets_dev\engine\data_tables\npc_news.txt:542
+#: assets_dev/engine/data_tables/map_stats.txt:146 assets_dev/engine/data_tables/npc_news.txt:518 assets_dev/engine/data_tables/npc_news.txt:542
+#: assets_dev/engine/data_tables/town_portal_switch.txt:8
 msgid "Frozen Highlands"
 msgstr "Altiplanos Helados"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/english/Global.txt:550 assets_dev/engine/data_tables/map_stats.txt:147 assets_dev/engine/data_tables/town_portal_switch.txt:4
-#: assets_dev\engine\data_tables\npc_news.txt:418
+#: assets_dev/engine/data_tables/english/Global.txt:550 assets_dev/engine/data_tables/map_stats.txt:147 assets_dev/engine/data_tables/npc_news.txt:418
+#: assets_dev/engine/data_tables/town_portal_switch.txt:4
 msgid "Free Haven"
 msgstr "Free Haven"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/map_stats.txt:148 assets_dev\engine\data_tables\npc_news.txt:389 assets_dev\engine\data_tables\npc_news.txt:635
+#: assets_dev/engine/data_tables/map_stats.txt:148 assets_dev/engine/data_tables/npc_news.txt:389 assets_dev/engine/data_tables/npc_news.txt:635
 msgid "Mire of the Damned"
 msgstr "Fango de los Malditos"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:555 assets_dev/engine/data_tables/map_stats.txt:149 assets_dev/engine/data_tables/town_portal_switch.txt:7
-#: assets_dev\engine\data_tables\npc_news.txt:680
+#: assets_dev/engine/data_tables/english/Global.txt:555 assets_dev/engine/data_tables/map_stats.txt:149 assets_dev/engine/data_tables/npc_news.txt:680
+#: assets_dev/engine/data_tables/town_portal_switch.txt:7
 msgid "Silver Cove"
 msgstr "Caleta de Plata"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/map_stats.txt:150 assets_dev\engine\data_tables\npc_news.txt:545
+#: assets_dev/engine/data_tables/map_stats.txt:150 assets_dev/engine/data_tables/npc_news.txt:545
 msgid "Bootleg Bay"
 msgstr "Bahía de los Contrabandistas"
 
@@ -37201,8 +37201,8 @@ msgid "New Sorpigal"
 msgstr "Nuevo Sorpigal"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/map_stats.txt:16 assets_dev/engine/data_tables/town_portal_switch.txt:20 assets_dev\engine\data_tables\npc_news.txt:453
-#: assets_dev\engine\data_tables\npc_news.txt:522 assets_dev\engine\data_tables\npc_news.txt:889
+#: assets_dev/engine/data_tables/map_stats.txt:16 assets_dev/engine/data_tables/npc_news.txt:453 assets_dev/engine/data_tables/npc_news.txt:522
+#: assets_dev/engine/data_tables/npc_news.txt:889 assets_dev/engine/data_tables/town_portal_switch.txt:20
 msgid "Regna"
 msgstr "Regna"
 
@@ -37512,8 +37512,8 @@ msgid "Dark Dwarf Compound"
 msgstr "Minas de los Enanos Oscuros"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/english/Global.txt:551 assets_dev/engine/data_tables/map_stats.txt:56 assets_dev/engine/data_tables/npc_topic.txt:708
-#: assets_dev\engine\data_tables\npc_news.txt:455
+#: assets_dev/engine/data_tables/english/Global.txt:551 assets_dev/engine/data_tables/map_stats.txt:56 assets_dev/engine/data_tables/npc_news.txt:455
+#: assets_dev/engine/data_tables/npc_topic.txt:708
 msgid "Arena"
 msgstr "Arena"
 
@@ -38144,7 +38144,7 @@ msgstr "Loco Furioso de los Enanos Oscuros"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/monster_data.txt:182 assets_dev/engine/data_tables/monster_data.txt:183 assets_dev/engine/data_tables/monster_data.txt:184
-#: assets_dev\engine\data_tables\npc_news.txt:723
+#: assets_dev/engine/data_tables/npc_news.txt:723
 msgid "Fish"
 msgstr "Pez"
 
@@ -41060,7 +41060,7 @@ msgid "Bryant Conlan"
 msgstr "Bryant Conlan"
 
 # kept in English: a proper name, as the language's MMMerge translation keeps it
-#: assets_dev/engine/data_tables/npc.txt:1110 assets_dev\engine\data_tables\npc_news.txt:557
+#: assets_dev/engine/data_tables/npc.txt:1110 assets_dev/engine/data_tables/npc_news.txt:557
 msgid "Abdul"
 msgstr "Abdul"
 
@@ -41760,7 +41760,7 @@ msgid "Cardric Caverhill"
 msgstr "Cardric Caverhill"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/npc.txt:23 assets_dev\engine\data_tables\npc_news.txt:487 assets_dev\engine\data_tables\npc_news.txt:588
+#: assets_dev/engine/data_tables/npc.txt:23 assets_dev/engine/data_tables/npc_news.txt:487 assets_dev/engine/data_tables/npc_news.txt:588
 msgid "King Roland"
 msgstr "Rey Roland"
 
@@ -44429,13 +44429,13 @@ msgid "Wilbur Humphrey"
 msgstr "Wilbur Humphrey"
 
 # kept in English: a proper name, as the language's MMMerge translation keeps it
-#: assets_dev/engine/data_tables/npc.txt:792 assets_dev\engine\data_tables\npc_news.txt:708
+#: assets_dev/engine/data_tables/npc.txt:792 assets_dev/engine/data_tables/npc_news.txt:708
 msgid "Albert Newton"
 msgstr "Albert Newton"
 
 # kept in English: a proper name, as the language's MMMerge translation keeps it
-#: assets_dev/engine/data_tables/npc.txt:793 assets_dev\engine\data_tables\npc_news.txt:582 assets_dev\engine\data_tables\npc_news.txt:643
-#: assets_dev\engine\data_tables\npc_news.txt:751 assets_dev\engine\data_tables\npc_news.txt:860
+#: assets_dev/engine/data_tables/npc.txt:793 assets_dev/engine/data_tables/npc_news.txt:582 assets_dev/engine/data_tables/npc_news.txt:643
+#: assets_dev/engine/data_tables/npc_news.txt:751 assets_dev/engine/data_tables/npc_news.txt:860
 msgid "Osric Temper"
 msgstr "Osric Temper"
 
@@ -44465,14 +44465,14 @@ msgid "Talion"
 msgstr "Talion"
 
 # kept in English: a proper name, as the language's MMMerge translation keeps it
-#: assets_dev/engine/data_tables/npc.txt:800 assets_dev\engine\data_tables\npc_news.txt:665
+#: assets_dev/engine/data_tables/npc.txt:800 assets_dev/engine/data_tables/npc_news.txt:665
 msgid "Nicolai Ironfist"
 msgstr "Nicolai Ironfist"
 
 # kept in English: a proper name, as the language's MMMerge translation keeps it
 #: assets_dev/engine/data_tables/npc.txt:1092 assets_dev/engine/data_tables/npc.txt:1093 assets_dev/engine/data_tables/npc.txt:801
-#: assets_dev\engine\data_tables\npc_news.txt:467 assets_dev\engine\data_tables\npc_news.txt:497 assets_dev\engine\data_tables\npc_news.txt:550
-#: assets_dev\engine\data_tables\npc_news.txt:641 assets_dev\engine\data_tables\npc_news.txt:873 assets_dev\engine\data_tables\npc_news.txt:876
+#: assets_dev/engine/data_tables/npc_news.txt:467 assets_dev/engine/data_tables/npc_news.txt:497 assets_dev/engine/data_tables/npc_news.txt:550
+#: assets_dev/engine/data_tables/npc_news.txt:641 assets_dev/engine/data_tables/npc_news.txt:873 assets_dev/engine/data_tables/npc_news.txt:876
 msgid "Loretta Fleise"
 msgstr "Loretta Fleise"
 
@@ -44487,8 +44487,8 @@ msgid "Anthony Stone"
 msgstr "Anthony Stone"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/npc.txt:804 assets_dev/engine/data_tables/npc_topic.txt:1349 assets_dev/engine/data_tables/npc_topic.txt:1350
-#: assets_dev\engine\data_tables\npc_news.txt:510
+#: assets_dev/engine/data_tables/npc.txt:804 assets_dev/engine/data_tables/npc_news.txt:510 assets_dev/engine/data_tables/npc_topic.txt:1349
+#: assets_dev/engine/data_tables/npc_topic.txt:1350
 msgid "The Prince of Thieves"
 msgstr "El Príncipe de los Ladrones"
 
@@ -44618,7 +44618,7 @@ msgid "Dorf"
 msgstr "Dorf"
 
 # kept in English: a proper name, as the language's MMMerge translation keeps it
-#: assets_dev/engine/data_tables/npc.txt:828 assets_dev/engine/data_tables/npc.txt:874 assets_dev\engine\data_tables\npc_news.txt:477
+#: assets_dev/engine/data_tables/npc.txt:828 assets_dev/engine/data_tables/npc.txt:874 assets_dev/engine/data_tables/npc_news.txt:477
 msgid "Twillen"
 msgstr "Twillen"
 
@@ -49648,7 +49648,7 @@ msgid "Irina"
 msgstr "Irina"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/npc_names.txt:116 assets_dev\engine\data_tables\npc_news.txt:902
+#: assets_dev/engine/data_tables/npc_names.txt:116 assets_dev/engine/data_tables/npc_news.txt:902
 msgid "Clay"
 msgstr "Clay"
 
@@ -51833,7 +51833,7 @@ msgid "Armand"
 msgstr "Armand"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/npc_names.txt:37 assets_dev\engine\data_tables\npc_news.txt:649 assets_dev\engine\data_tables\npc_news.txt:841
+#: assets_dev/engine/data_tables/npc_names.txt:37 assets_dev/engine/data_tables/npc_news.txt:649 assets_dev/engine/data_tables/npc_news.txt:841
 msgid "Catherine"
 msgstr "Catherine"
 
@@ -52133,8 +52133,8 @@ msgid "Rodney"
 msgstr "Rodney"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/npc_names.txt:435 assets_dev\engine\data_tables\npc_news.txt:607 assets_dev\engine\data_tables\npc_news.txt:609
-#: assets_dev\engine\data_tables\npc_news.txt:740
+#: assets_dev/engine/data_tables/npc_names.txt:435 assets_dev/engine/data_tables/npc_news.txt:607 assets_dev/engine/data_tables/npc_news.txt:609
+#: assets_dev/engine/data_tables/npc_news.txt:740
 msgid "Roland"
 msgstr "Roland"
 
@@ -59582,8 +59582,8 @@ msgid "William Davies"
 msgstr "William Davies"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/npc_topic.txt:1136 assets_dev/engine/data_tables/npc_topic.txt:1670 assets_dev\engine\data_tables\npc_news.txt:533
-#: assets_dev\engine\data_tables\npc_news.txt:786
+#: assets_dev/engine/data_tables/npc_news.txt:533 assets_dev/engine/data_tables/npc_news.txt:786 assets_dev/engine/data_tables/npc_topic.txt:1136
+#: assets_dev/engine/data_tables/npc_topic.txt:1670
 msgid "Archibald"
 msgstr "Archibald"
 
@@ -59698,8 +59698,8 @@ msgid "Monk Training"
 msgstr "Entrenamiento para Monjes"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/npc_topic.txt:1183 assets_dev/engine/data_tables/npc_topic.txt:1188 assets_dev/engine/data_tables/npc_topic.txt:1227
-#: assets_dev\engine\data_tables\npc_news.txt:656
+#: assets_dev/engine/data_tables/npc_news.txt:656 assets_dev/engine/data_tables/npc_topic.txt:1183 assets_dev/engine/data_tables/npc_topic.txt:1188
+#: assets_dev/engine/data_tables/npc_topic.txt:1227
 msgid "Medusas"
 msgstr "Medusas"
 
@@ -59734,7 +59734,7 @@ msgid "Haunted Mansion"
 msgstr "La Mansión Encantada"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:1193 assets_dev\engine\data_tables\npc_news.txt:660
+#: assets_dev/engine/data_tables/npc_news.txt:660 assets_dev/engine/data_tables/npc_topic.txt:1193
 msgid "Ghosts"
 msgstr "Fantasmas"
 
@@ -60691,7 +60691,7 @@ msgid "Humans"
 msgstr "Humanos"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:1666 assets_dev\engine\data_tables\npc_news.txt:901
+#: assets_dev/engine/data_tables/npc_news.txt:901 assets_dev/engine/data_tables/npc_topic.txt:1666
 msgid "Advice"
 msgstr "Consejo"
 
@@ -61837,7 +61837,7 @@ msgid "Potion for a Hat?"
 msgstr "¿Poción por Sombrero?"
 
 # Latin American Spanish, LocSP reviewed (Claude), review
-#: assets_dev/engine/data_tables/npc_topic.txt:782 assets_dev\engine\data_tables\npc_news.txt:430 assets_dev\engine\data_tables\npc_news.txt:822
+#: assets_dev/engine/data_tables/npc_news.txt:430 assets_dev/engine/data_tables/npc_news.txt:822 assets_dev/engine/data_tables/npc_topic.txt:782
 msgid "Brigands"
 msgstr "Bandoleros"
 
@@ -61857,7 +61857,7 @@ msgid "Keep Potion"
 msgstr "Quedarse con la Poción"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:786 assets_dev\engine\data_tables\npc_news.txt:622
+#: assets_dev/engine/data_tables/npc_news.txt:622 assets_dev/engine/data_tables/npc_topic.txt:786
 msgid "Boat Travel"
 msgstr "Viaje en Barco"
 
@@ -61994,7 +61994,7 @@ msgid "Swap Heads"
 msgstr "Cambiar Cabezas"
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/npc_topic.txt:860 assets_dev\engine\data_tables\npc_news.txt:690
+#: assets_dev/engine/data_tables/npc_news.txt:690 assets_dev/engine/data_tables/npc_topic.txt:860
 msgid "Goblins"
 msgstr "Goblins"
 
@@ -78544,7 +78544,7 @@ msgstr ""
 "¿Fracasaron en su misión? No habrán dejado escapar a los demonios, ¿verdad? Ese puesto TIENE que caer para que cualquier ataque a gran escala contra ellos tenga éxito. Mientras ese puesto exista, su misión sigue en pie."
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:19 assets_dev/engine/events/Global.lua:136 assets_dev\engine\data_tables\npc_news.txt:496
+#: assets_dev/engine/data_tables/npc_news.txt:496 assets_dev/engine/data_tables/npc_topic.txt:19 assets_dev/engine/events/Global.lua:136
 msgid "Prophecies"
 msgstr "Profecías"
 
@@ -79235,7 +79235,7 @@ msgid ""
 msgstr "¡Buen trabajo, creí que los tenía! ¡Ganaron una piedra!"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:100 assets_dev/engine/events/Global.lua:1421 assets_dev\engine\data_tables\npc_news.txt:650
+#: assets_dev/engine/data_tables/npc_news.txt:650 assets_dev/engine/data_tables/npc_topic.txt:100 assets_dev/engine/events/Global.lua:1421
 msgid "Necromancers"
 msgstr "Nigromantes"
 
@@ -79410,8 +79410,8 @@ msgstr ""
 "Gracias a los barcos de Arion Hunter, hemos conseguido reunir cierta información. Envié uno a Ronda Siniestra y otro a la Isla Herida de Daga. Nos informan de que han aparecido extraños portales en las dos regiones. La puerta de las islas está en las laderas del gran volcán que surgió del mar al sureste de la isla principal. El portal de Ronda Siniestra está en medio del gran lago. Se dice que el agua que formó el lago brotó de la puerta."
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/npc_topic.txt:109 assets_dev/engine/data_tables/npc_topic.txt:135 assets_dev/engine/events/Global.lua:1510
-#: assets_dev/engine/events/Global.lua:1641 assets_dev\engine\data_tables\npc_news.txt:514
+#: assets_dev/engine/data_tables/npc_news.txt:514 assets_dev/engine/data_tables/npc_topic.txt:109 assets_dev/engine/data_tables/npc_topic.txt:135
+#: assets_dev/engine/events/Global.lua:1510 assets_dev/engine/events/Global.lua:1641
 msgid "Ironfists"
 msgstr "Los Ironfist"
 
@@ -81366,9 +81366,9 @@ msgid "Useless Crystal"
 msgstr "Cristal Inútil"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:138 assets_dev/engine/events/Global.lua:1653 assets_dev\engine\data_tables\npc_news.txt:613
-#: assets_dev\engine\data_tables\npc_news.txt:654 assets_dev\engine\data_tables\npc_news.txt:766 assets_dev\engine\data_tables\npc_news.txt:866
-#: assets_dev\engine\data_tables\npc_news.txt:894
+#: assets_dev/engine/data_tables/npc_news.txt:613 assets_dev/engine/data_tables/npc_news.txt:654 assets_dev/engine/data_tables/npc_news.txt:766
+#: assets_dev/engine/data_tables/npc_news.txt:866 assets_dev/engine/data_tables/npc_news.txt:894 assets_dev/engine/data_tables/npc_topic.txt:138
+#: assets_dev/engine/events/Global.lua:1653
 msgid "Devils"
 msgstr "Demonios"
 
@@ -83501,8 +83501,8 @@ msgstr ""
 "Los vampiros de la región de Shadowspire utilizan la Médula de Jadame para construir sus féretros. La resistencia de la Médula le asegura al dueño del féretro muchos años de descanso diurno."
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:111 assets_dev/engine/data_tables/npc_topic.txt:6 assets_dev/engine/events/Global.lua:1537
-#: assets_dev/engine/events/Global.lua:35 assets_dev\engine\data_tables\npc_news.txt:468 assets_dev\engine\data_tables\npc_news.txt:567
+#: assets_dev/engine/data_tables/npc_news.txt:468 assets_dev/engine/data_tables/npc_news.txt:567 assets_dev/engine/data_tables/npc_topic.txt:111
+#: assets_dev/engine/data_tables/npc_topic.txt:6 assets_dev/engine/events/Global.lua:1537 assets_dev/engine/events/Global.lua:35
 msgid "Pirates"
 msgstr "Piratas"
 
@@ -86421,8 +86421,8 @@ msgstr ""
 "Debo decir que estoy deseando volver a mis tierras de Enroth. Hace muchísimo que no las veo, ni a mi hijo, el príncipe Nicolai. No era más que un niño la última vez que lo vi, y ahora es casi un hombre. Elegir al Señor Humphrey como regente fue un acierto, pero el reino lleva demasiado tiempo sin su rey."
 
 # machine translation (Claude), review
-#: assets_dev/engine/data_tables/map_stats.txt:67 assets_dev/engine/data_tables/npc_topic.txt:594 assets_dev/engine/events/Global.lua:5977
-#: assets_dev\engine\data_tables\npc_news.txt:653 assets_dev\engine\data_tables\npc_news.txt:775 assets_dev\engine\data_tables\npc_news.txt:805
+#: assets_dev/engine/data_tables/map_stats.txt:67 assets_dev/engine/data_tables/npc_news.txt:653 assets_dev/engine/data_tables/npc_news.txt:775
+#: assets_dev/engine/data_tables/npc_news.txt:805 assets_dev/engine/data_tables/npc_topic.txt:594 assets_dev/engine/events/Global.lua:5977
 msgid "Erathia"
 msgstr "Erathia"
 
@@ -86441,7 +86441,7 @@ msgstr ""
 "¿Los Kreegans? Ya no existen; estoy segura de ello. Tras derrotar a Lucifer Kreegan, mis ejércitos registraron Eofol en busca de cualquier rastro de ellos. No encontramos ninguno. No, hemos acabado con la plaga Kreegan en nuestro mundo."
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:596 assets_dev/engine/events/Global.lua:5985 assets_dev\engine\data_tables\npc_news.txt:785
+#: assets_dev/engine/data_tables/npc_news.txt:785 assets_dev/engine/data_tables/npc_topic.txt:596 assets_dev/engine/events/Global.lua:5985
 msgid "Elementals"
 msgstr "Elementales"
 
@@ -97279,7 +97279,7 @@ msgid "Value: {item_value}"
 msgstr "Valor: {item_value}"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/journal.yml:124 assets_dev/engine/ui/gameplay/journal.yml:289 assets_dev\engine\data_tables\npc_news.txt:704
+#: assets_dev/engine/data_tables/npc_news.txt:704 assets_dev/engine/ui/gameplay/journal.yml:124 assets_dev/engine/ui/gameplay/journal.yml:289
 msgid "Quests"
 msgstr "Misiones"
 
@@ -97522,7 +97522,7 @@ msgid "Weapons, spells, the interface and the world. Zero mutes."
 msgstr "Armas, hechizos, interfaz y mundo. En cero, se silencia."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_audio.yml:528 assets_dev/engine/ui/menu/settings_catalog.yml:629 assets_dev\engine\data_tables\npc_news.txt:887
+#: assets_dev/engine/data_tables/npc_news.txt:887 assets_dev/engine/ui/gameplay/settings_audio.yml:528 assets_dev/engine/ui/menu/settings_catalog.yml:629
 msgid "Music"
 msgstr "Música"
 
@@ -98399,8 +98399,8 @@ msgid "Draw extra ground decorations where available."
 msgstr "Dibuja decoraciones adicionales en el suelo donde las haya."
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/settings_video.yml:1400 assets_dev/engine/ui/menu/settings_catalog.yml:460 assets_dev\engine\data_tables\npc_news.txt:441
-#: assets_dev\engine\data_tables\npc_news.txt:610 assets_dev\engine\data_tables\npc_news.txt:742
+#: assets_dev/engine/data_tables/npc_news.txt:441 assets_dev/engine/data_tables/npc_news.txt:610 assets_dev/engine/data_tables/npc_news.txt:742
+#: assets_dev/engine/ui/gameplay/settings_video.yml:1400 assets_dev/engine/ui/menu/settings_catalog.yml:460
 msgid "Weather"
 msgstr "Clima"
 
@@ -100099,18 +100099,18 @@ msgid "Open Auras"
 msgstr "Abrir Auras"
 
 # machine translation (Claude), review
-#: assets_dev/engine/ui/gameplay/alchemy_bench.yml:402 assets_dev/engine/ui/gameplay/alchemy_bench.yml:798 assets_dev/engine/ui/gameplay/journal.yml:742
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1177 assets_dev/engine/ui/menu/settings_catalog.yml:1180 assets_dev/engine/ui/menu/settings_catalog.yml:1183
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1186 assets_dev/engine/ui/menu/settings_catalog.yml:1189 assets_dev/engine/ui/menu/settings_catalog.yml:1192
-#: assets_dev/engine/ui/menu/settings_catalog.yml:1195 assets_dev/engine/ui/menu/settings_catalog.yml:1198 assets_dev\engine\data_tables\npc_news.txt:492
-#: assets_dev\engine\data_tables\npc_news.txt:848 game/app/KeyboardBindings.cpp:158 game/rules/LootFilter.cpp:50
+#: assets_dev/engine/data_tables/npc_news.txt:492 assets_dev/engine/data_tables/npc_news.txt:848 assets_dev/engine/ui/gameplay/alchemy_bench.yml:402
+#: assets_dev/engine/ui/gameplay/alchemy_bench.yml:798 assets_dev/engine/ui/gameplay/journal.yml:742 assets_dev/engine/ui/menu/settings_catalog.yml:1177
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1180 assets_dev/engine/ui/menu/settings_catalog.yml:1183 assets_dev/engine/ui/menu/settings_catalog.yml:1186
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1189 assets_dev/engine/ui/menu/settings_catalog.yml:1192 assets_dev/engine/ui/menu/settings_catalog.yml:1195
+#: assets_dev/engine/ui/menu/settings_catalog.yml:1198 game/app/KeyboardBindings.cpp:158 game/rules/LootFilter.cpp:50
 #: game/rules/LootFilter.cpp:62 game/ui/GameplayAlchemyBenchRenderer.cpp:667 game/ui/GameplayBattleOrders.cpp:111
 #: game/ui/GameplayCraftingBenchRenderer.cpp:540 game/ui/GameplayQuickItems.cpp:1292 game/ui/GameplaySoloBarSelector.cpp:97
 msgid "Potions"
 msgstr "Pociones"
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:606 game/app/KeyboardBindings.cpp:160 game/rules/LootFilter.cpp:50
+#: assets_dev/engine/data_tables/npc_news.txt:606 game/app/KeyboardBindings.cpp:160 game/rules/LootFilter.cpp:50
 #: game/rules/LootFilter.cpp:62 game/ui/GameplayQuickItems.cpp:1292 game/ui/GameplaySoloBarSelector.cpp:98
 msgid "Scrolls"
 msgstr "Pergaminos"
@@ -100513,7 +100513,7 @@ msgstr[0] "{count} Día"
 msgstr[1] "{count} Días"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/monster_data.txt:409 assets_dev\engine\data_tables\npc_news.txt:589 game/content/CompletionCertificates.cpp:305
+#: assets_dev/engine/data_tables/monster_data.txt:409 assets_dev/engine/data_tables/npc_news.txt:589 game/content/CompletionCertificates.cpp:305
 #: game/gameplay/GameplayPartyOverlayInputController.cpp:3941 game/gameplay/StoryTextFormatter.cpp:24
 msgid "Adventurer"
 msgstr "Aventurero"
@@ -101268,8 +101268,8 @@ msgid "Accuracy"
 msgstr "Precisión"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:139 assets_dev/engine/ui/gameplay/character.yml:476 assets_dev\engine\data_tables\npc_news.txt:795
-#: assets_dev\engine\data_tables\npc_news.txt:918 game/events/EventRuntime.cpp:999 game/mm9/Mm9PrimaryStats.cpp:31
+#: assets_dev/engine/data_tables/english/Global.txt:139 assets_dev/engine/data_tables/npc_news.txt:795 assets_dev/engine/data_tables/npc_news.txt:918
+#: assets_dev/engine/ui/gameplay/character.yml:476 game/events/EventRuntime.cpp:999 game/mm9/Mm9PrimaryStats.cpp:31
 #: game/rules/maw/MawAuraReport.cpp:63 game/tables/ItemTable.cpp:185 game/ui/screens/PartyCreationSheet.cpp:98
 msgid "Luck"
 msgstr "Suerte"
@@ -101440,7 +101440,7 @@ msgid "Dead"
 msgstr "Muerto"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:234 assets_dev\engine\data_tables\npc_news.txt:392 game/gameplay/GameMechanics.cpp:1741
+#: assets_dev/engine/data_tables/english/Global.txt:234 assets_dev/engine/data_tables/npc_news.txt:392 game/gameplay/GameMechanics.cpp:1741
 #: game/rules/maw/MawMonsterInspect.cpp:38
 msgid "Unconscious"
 msgstr "Inconsciente"
@@ -101887,7 +101887,7 @@ msgid "Promote our eligible characters."
 msgstr "Queremos ascender a quienes cumplan los requisitos."
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:674 game/gameplay/GameplayDialogController.cpp:2178
+#: assets_dev/engine/data_tables/npc_news.txt:674 game/gameplay/GameplayDialogController.cpp:2178
 msgid "Promotion"
 msgstr "Ascenso"
 
@@ -104705,7 +104705,7 @@ msgid "{name} can cast this but once per day!"
 msgstr "¡{name} solo puede lanzar esto una vez al día!"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:141 assets_dev/engine/ui/gameplay/character.yml:1244 assets_dev\engine\data_tables\npc_news.txt:629
+#: assets_dev/engine/data_tables/english/Global.txt:141 assets_dev/engine/data_tables/npc_news.txt:629 assets_dev/engine/ui/gameplay/character.yml:1244
 #: game/mm9/Mm9PrimaryStats.cpp:27 game/ui/screens/PartyCreationSheet.cpp:110
 msgid "Magic"
 msgstr "Magia"
@@ -105166,7 +105166,7 @@ msgstr "Señor Minotauro"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:43 assets_dev/engine/data_tables/english/class.txt:34 assets_dev/engine/data_tables/monster_data.txt:606
-#: assets_dev/engine/data_tables/npc_topic.txt:835 assets_dev/engine/data_tables/npc_topic.txt:836 assets_dev\engine\data_tables\npc_news.txt:682
+#: assets_dev/engine/data_tables/npc_news.txt:682 assets_dev/engine/data_tables/npc_topic.txt:835 assets_dev/engine/data_tables/npc_topic.txt:836
 #: game/party/SkillData.cpp:272
 msgid "Bounty Hunter"
 msgstr "Cazarrecompensas"
@@ -105266,13 +105266,13 @@ msgid "Body Magic"
 msgstr "Magia de Cuerpo"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
-#: assets_dev/engine/data_tables/english/Global.txt:290 assets_dev\engine\data_tables\npc_news.txt:401 assets_dev\engine\data_tables\npc_news.txt:501
+#: assets_dev/engine/data_tables/english/Global.txt:290 assets_dev/engine/data_tables/npc_news.txt:401 assets_dev/engine/data_tables/npc_news.txt:501
 #: game/party/SkillData.cpp:293 game/ui/SpellbookUiLayout.cpp:103
 msgid "Light Magic"
 msgstr "Magia de Luz"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
-#: assets_dev/engine/data_tables/english/Global.txt:291 assets_dev\engine\data_tables\npc_news.txt:478 game/party/SkillData.cpp:294
+#: assets_dev/engine/data_tables/english/Global.txt:291 assets_dev/engine/data_tables/npc_news.txt:478 game/party/SkillData.cpp:294
 #: game/ui/SpellbookUiLayout.cpp:105
 msgid "Dark Magic"
 msgstr "Magia de Oscuridad"
@@ -105313,7 +105313,7 @@ msgid "Identify Monster"
 msgstr "Reconocimiento"
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:741 game/party/SkillData.cpp:302
+#: assets_dev/engine/data_tables/npc_news.txt:741 game/party/SkillData.cpp:302
 msgid "Disarm Traps"
 msgstr "Desarmar Trampas"
 
@@ -105452,7 +105452,7 @@ msgid "Jewellery"
 msgstr "Joyas"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:245 assets_dev/engine/ui/gameplay/character.yml:1210 assets_dev\engine\data_tables\npc_news.txt:859
+#: assets_dev/engine/data_tables/english/Global.txt:245 assets_dev/engine/data_tables/npc_news.txt:859 assets_dev/engine/ui/gameplay/character.yml:1210
 #: game/rules/LootFilter.cpp:35 game/ui/HouseShopLedger.cpp:49 game/ui/screens/PartyCreationSheet.cpp:106
 msgid "Weapons"
 msgstr "Armas"
@@ -105493,7 +105493,7 @@ msgid "Wands"
 msgstr "Varitas"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/ui/gameplay/alchemy_bench.yml:770 assets_dev\engine\data_tables\npc_news.txt:523 game/rules/LootFilter.cpp:50
+#: assets_dev/engine/data_tables/npc_news.txt:523 assets_dev/engine/ui/gameplay/alchemy_bench.yml:770 game/rules/LootFilter.cpp:50
 #: game/rules/LootFilter.cpp:62 game/ui/GameplayCraftingBenchRenderer.cpp:536 game/ui/screens/ArcomageScreen.cpp:93
 msgid "Gems"
 msgstr "Gemas"
@@ -105633,7 +105633,7 @@ msgstr "Capa"
 #: assets_dev/engine/data_tables/items.txt:1716 assets_dev/engine/data_tables/items.txt:1717 assets_dev/engine/data_tables/items.txt:1718
 #: assets_dev/engine/data_tables/items.txt:1719 assets_dev/engine/data_tables/items.txt:915 assets_dev/engine/data_tables/items.txt:916
 #: assets_dev/engine/data_tables/items.txt:917 assets_dev/engine/data_tables/items.txt:918 assets_dev/engine/data_tables/items.txt:919
-#: assets_dev\engine\data_tables\npc_news.txt:513 game/rules/LootFilter.cpp:60
+#: assets_dev/engine/data_tables/npc_news.txt:513 game/rules/LootFilter.cpp:60
 msgid "Gauntlets"
 msgstr "Guanteletes"
 
@@ -105663,7 +105663,7 @@ msgstr "Amuleto"
 #: assets_dev/engine/data_tables/items.txt:1721 assets_dev/engine/data_tables/items.txt:1722 assets_dev/engine/data_tables/items.txt:1723
 #: assets_dev/engine/data_tables/items.txt:1724 assets_dev/engine/data_tables/items.txt:920 assets_dev/engine/data_tables/items.txt:921
 #: assets_dev/engine/data_tables/items.txt:922 assets_dev/engine/data_tables/items.txt:923 assets_dev/engine/data_tables/items.txt:924
-#: assets_dev\engine\data_tables\npc_news.txt:744 game/rules/LootFilter.cpp:61
+#: assets_dev/engine/data_tables/npc_news.txt:744 game/rules/LootFilter.cpp:61
 msgid "Boots"
 msgstr "Botas"
 
@@ -106026,7 +106026,7 @@ msgid "the whole party"
 msgstr "todo el grupo"
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:546 game/rules/maw/MawAuraReport.cpp:311 game/rules/maw/MawMonsterInspect.cpp:39
+#: assets_dev/engine/data_tables/npc_news.txt:546 game/rules/maw/MawAuraReport.cpp:311 game/rules/maw/MawMonsterInspect.cpp:39
 #: game/ui/GameplayBuffHud.cpp:57
 msgid "Death"
 msgstr "Muerte"
@@ -106450,8 +106450,8 @@ msgstr "Chorro de Ácido"
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:13 assets_dev/engine/data_tables/english/spells.txt:35 assets_dev/engine/data_tables/items.txt:1135
 #: assets_dev/engine/data_tables/items.txt:1235 assets_dev/engine/data_tables/items.txt:1835 assets_dev/engine/data_tables/items.txt:1941
-#: assets_dev/engine/data_tables/items.txt:333 assets_dev/engine/data_tables/items.txt:433 assets_dev/engine/data_tables/spells.txt:34
-#: assets_dev\engine\data_tables\npc_news.txt:423 assets_dev\engine\data_tables\npc_news.txt:576 game/rules/maw/MawClassSpells.cpp:52
+#: assets_dev/engine/data_tables/items.txt:333 assets_dev/engine/data_tables/items.txt:433 assets_dev/engine/data_tables/npc_news.txt:423
+#: assets_dev/engine/data_tables/npc_news.txt:576 assets_dev/engine/data_tables/spells.txt:34 game/rules/maw/MawClassSpells.cpp:52
 #: game/ui/GameplayStatisticsScreen.cpp:1101
 msgid "Town Portal"
 msgstr "Portal a Ciudad"
@@ -106459,7 +106459,7 @@ msgstr "Portal a Ciudad"
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/spells.txt:37 assets_dev/engine/data_tables/items.txt:1137 assets_dev/engine/data_tables/items.txt:1237
 #: assets_dev/engine/data_tables/items.txt:1837 assets_dev/engine/data_tables/items.txt:1943 assets_dev/engine/data_tables/items.txt:335
-#: assets_dev/engine/data_tables/items.txt:435 assets_dev/engine/data_tables/spells.txt:36 assets_dev\engine\data_tables\npc_news.txt:731
+#: assets_dev/engine/data_tables/items.txt:435 assets_dev/engine/data_tables/npc_news.txt:731 assets_dev/engine/data_tables/spells.txt:36
 #: game/rules/maw/MawClassSpells.cpp:53 game/ui/GameplayPartyOverlayRenderer.cpp:5731 game/ui/GameplayStatisticsScreen.cpp:1119
 msgid "Lloyd's Beacon"
 msgstr "Baliza de Lloyd"
@@ -107655,7 +107655,7 @@ msgid "Disease 3"
 msgstr "Enfermedad 3"
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:469 game/rules/maw/MawMonsterInspect.cpp:41 game/ui/GameplayBuffHud.cpp:57
+#: assets_dev/engine/data_tables/npc_news.txt:469 game/rules/maw/MawMonsterInspect.cpp:41 game/ui/GameplayBuffHud.cpp:57
 msgid "Eradication"
 msgstr "Erradicación"
 
@@ -108574,7 +108574,7 @@ msgid "Thursday"
 msgstr "Jueves"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:233 assets_dev\engine\data_tables\npc_news.txt:454 game/ui/CalendarText.cpp:15
+#: assets_dev/engine/data_tables/english/Global.txt:233 assets_dev/engine/data_tables/npc_news.txt:454 game/ui/CalendarText.cpp:15
 msgid "Tuesday"
 msgstr "Martes"
 
@@ -108806,9 +108806,9 @@ msgid "Workbench"
 msgstr "Mesa"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:98 assets_dev/engine/ui/gameplay/alchemy_bench.yml:445 assets_dev/engine/ui/gameplay/character.yml:124
-#: assets_dev/engine/ui/gameplay/settings_gameplay.yml:536 assets_dev/engine/ui/menu/settings_catalog.yml:121 assets_dev/engine/ui/menu/settings_catalog.yml:127
-#: assets_dev\engine\data_tables\npc_news.txt:878 game/ui/GameplayAlchemyBenchRenderer.cpp:224
+#: assets_dev/engine/data_tables/english/Global.txt:98 assets_dev/engine/data_tables/npc_news.txt:878 assets_dev/engine/ui/gameplay/alchemy_bench.yml:445
+#: assets_dev/engine/ui/gameplay/character.yml:124 assets_dev/engine/ui/gameplay/settings_gameplay.yml:536 assets_dev/engine/ui/menu/settings_catalog.yml:121
+#: assets_dev/engine/ui/menu/settings_catalog.yml:127 game/ui/GameplayAlchemyBenchRenderer.cpp:224
 msgid "Alchemy"
 msgstr "Alquimia"
 
@@ -110037,7 +110037,7 @@ msgstr "{effect} (poción)"
 #: assets_dev/engine/data_tables/english/Global.txt:457 assets_dev/engine/data_tables/english/spells.txt:16 assets_dev/engine/data_tables/items.txt:1117
 #: assets_dev/engine/data_tables/items.txt:1217 assets_dev/engine/data_tables/items.txt:1817 assets_dev/engine/data_tables/items.txt:1820
 #: assets_dev/engine/data_tables/items.txt:1919 assets_dev/engine/data_tables/items.txt:315 assets_dev/engine/data_tables/items.txt:415
-#: assets_dev/engine/data_tables/spells.txt:15 assets_dev\engine\data_tables\npc_news.txt:806 game/ui/GameplayBuffHud.h:128
+#: assets_dev/engine/data_tables/npc_news.txt:806 assets_dev/engine/data_tables/spells.txt:15 game/ui/GameplayBuffHud.h:128
 msgid "Feather Fall"
 msgstr "Frenar Caída"
 
@@ -111381,7 +111381,7 @@ msgid "Scroll"
 msgstr "Pergamino"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/npc_topic.txt:776 assets_dev\engine\data_tables\npc_news.txt:838 game/ui/GameplayJournalAuras.cpp:859
+#: assets_dev/engine/data_tables/npc_news.txt:838 assets_dev/engine/data_tables/npc_topic.txt:776 game/ui/GameplayJournalAuras.cpp:859
 msgid "Temple"
 msgstr "Templo"
 
@@ -112503,7 +112503,7 @@ msgid "Potion Notes"
 msgstr "Notas de las Pociones"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:746 assets_dev/engine/ui/gameplay/journal.yml:783 assets_dev\engine\data_tables\npc_news.txt:570
+#: assets_dev/engine/data_tables/english/Global.txt:746 assets_dev/engine/data_tables/npc_news.txt:570 assets_dev/engine/ui/gameplay/journal.yml:783
 #: game/ui/GameplayPartyOverlayRenderer.cpp:909
 msgid "Fountains"
 msgstr "Fuentes"
@@ -113091,7 +113091,7 @@ msgid "Healings"
 msgstr "Curaciones"
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:603 game/ui/GameplayStatisticsScreen.cpp:1094
+#: assets_dev/engine/data_tables/npc_news.txt:603 game/ui/GameplayStatisticsScreen.cpp:1094
 msgid "Donations"
 msgstr "Donaciones"
 
@@ -113131,7 +113131,7 @@ msgid "Days travelled"
 msgstr "Días de viaje"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:142 assets_dev\engine\data_tables\npc_news.txt:500 game/ui/GameplayStatisticsScreen.cpp:1134
+#: assets_dev/engine/data_tables/english/Global.txt:142 assets_dev/engine/data_tables/npc_news.txt:500 game/ui/GameplayStatisticsScreen.cpp:1134
 msgid "Maps"
 msgstr "Mapas"
 
@@ -113141,7 +113141,7 @@ msgid "A map counts once, the first time the party enters it."
 msgstr "Un mapa cuenta una sola vez, la primera vez que el grupo entra en él."
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:870 game/ui/GameplayStatisticsScreen.cpp:1140 game/ui/GameplayStatisticsScreen.cpp:1149
+#: assets_dev/engine/data_tables/npc_news.txt:870 game/ui/GameplayStatisticsScreen.cpp:1140 game/ui/GameplayStatisticsScreen.cpp:1149
 msgid "Chests"
 msgstr "Cofres"
 
@@ -113176,7 +113176,7 @@ msgid "Guilds and lessons"
 msgstr "Gremios y lecciones"
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:425 assets_dev\engine\data_tables\npc_news.txt:516 game/ui/GameplayStatisticsScreen.cpp:1174
+#: assets_dev/engine/data_tables/npc_news.txt:425 assets_dev/engine/data_tables/npc_news.txt:516 game/ui/GameplayStatisticsScreen.cpp:1174
 msgid "Taverns"
 msgstr "Tabernas"
 
@@ -113291,7 +113291,7 @@ msgid "{count} days"
 msgstr "{count} días"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:529 assets_dev\engine\data_tables\npc_news.txt:875 game/ui/GameplayStatisticsScreen.cpp:236
+#: assets_dev/engine/data_tables/english/Global.txt:529 assets_dev/engine/data_tables/npc_news.txt:875 game/ui/GameplayStatisticsScreen.cpp:236
 #: game/ui/GameplayStatisticsScreen.cpp:604
 msgid "Time"
 msgstr "Hora"
@@ -113317,7 +113317,7 @@ msgid "Sessions"
 msgstr "Sesiones"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:86 assets_dev/engine/ui/gameplay/character.yml:830 assets_dev\engine\data_tables\npc_news.txt:857
+#: assets_dev/engine/data_tables/english/Global.txt:86 assets_dev/engine/data_tables/npc_news.txt:857 assets_dev/engine/ui/gameplay/character.yml:830
 #: game/ui/GameplayStatisticsScreen.cpp:241 game/ui/GameplayStatisticsScreen.cpp:497 game/ui/GameplayStatisticsScreen.cpp:606
 msgid "Experience"
 msgstr "Experiencia"
@@ -113436,7 +113436,7 @@ msgid "Chests opened"
 msgstr "Cofres abiertos"
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:449 game/ui/GameplayStatisticsScreen.cpp:272
+#: assets_dev/engine/data_tables/npc_news.txt:449 game/ui/GameplayStatisticsScreen.cpp:272
 msgid "Wealth"
 msgstr "Riqueza"
 
@@ -113584,7 +113584,7 @@ msgid "Experience earned"
 msgstr "Experiencia obtenida"
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:448 assets_dev\engine\data_tables\npc_news.txt:637 assets_dev\engine\data_tables\npc_news.txt:791
+#: assets_dev/engine/data_tables/npc_news.txt:448 assets_dev/engine/data_tables/npc_news.txt:637 assets_dev/engine/data_tables/npc_news.txt:791
 #: game/ui/GameplayStatisticsScreen.cpp:862
 msgid "Monsters"
 msgstr "Monstruos"
@@ -113886,12 +113886,12 @@ msgid "Beacons"
 msgstr "Balizas"
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:590 game/ui/HouseShopLedger.cpp:101
+#: assets_dev/engine/data_tables/npc_news.txt:590 game/ui/HouseShopLedger.cpp:101
 msgid "Belts"
 msgstr "Cinturones"
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:436 game/ui/HouseShopLedger.cpp:103
+#: assets_dev/engine/data_tables/npc_news.txt:436 game/ui/HouseShopLedger.cpp:103
 msgid "Cloaks"
 msgstr "Capas"
 
@@ -113901,7 +113901,7 @@ msgid "{skill} - {mastery}"
 msgstr "{skill} - {mastery}"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:14 assets_dev/engine/ui/gameplay/character.yml:1329 assets_dev\engine\data_tables\npc_news.txt:474
+#: assets_dev/engine/data_tables/english/Global.txt:14 assets_dev/engine/data_tables/npc_news.txt:474 assets_dev/engine/ui/gameplay/character.yml:1329
 #: game/ui/HouseShopLedger.cpp:51
 msgid "Armor"
 msgstr "Armadura"
@@ -113922,7 +113922,7 @@ msgid "Potions/Misc"
 msgstr "Pociones/Otros"
 
 # imported from SP (MMMerge localization)
-#: assets_dev\engine\data_tables\npc_news.txt:529 game/ui/HouseShopLedger.cpp:59
+#: assets_dev/engine/data_tables/npc_news.txt:529 game/ui/HouseShopLedger.cpp:59
 msgid "Books"
 msgstr "Libros"
 
@@ -113932,7 +113932,7 @@ msgid "Swords"
 msgstr "Espadas"
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:507 game/ui/HouseShopLedger.cpp:81
+#: assets_dev/engine/data_tables/npc_news.txt:507 game/ui/HouseShopLedger.cpp:81
 msgid "Daggers"
 msgstr "Dagas"
 
@@ -113952,12 +113952,12 @@ msgid "Maces"
 msgstr "Mazas"
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:783 game/ui/HouseShopLedger.cpp:89
+#: assets_dev/engine/data_tables/npc_news.txt:783 game/ui/HouseShopLedger.cpp:89
 msgid "Staves"
 msgstr "Bastones"
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:705 assets_dev\engine\data_tables\npc_news.txt:836 game/ui/HouseShopLedger.cpp:91
+#: assets_dev/engine/data_tables/npc_news.txt:705 assets_dev/engine/data_tables/npc_news.txt:836 game/ui/HouseShopLedger.cpp:91
 msgid "Bows"
 msgstr "Arcos"
 
@@ -113972,7 +113972,7 @@ msgid "Body Armor"
 msgstr "Armaduras"
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:538 assets_dev\engine\data_tables\npc_news.txt:813 game/ui/HouseShopLedger.cpp:97
+#: assets_dev/engine/data_tables/npc_news.txt:538 assets_dev/engine/data_tables/npc_news.txt:813 game/ui/HouseShopLedger.cpp:97
 msgid "Shields"
 msgstr "Escudos"
 
@@ -115049,7 +115049,7 @@ msgid "This also resets the keyboard bindings for the selected preset."
 msgstr "También restablece las teclas del esquema elegido."
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:825 game/ui/screens/MainMenuScreen.cpp:1138
+#: assets_dev/engine/data_tables/npc_news.txt:825 game/ui/screens/MainMenuScreen.cpp:1138
 msgid "Change"
 msgstr "Cambiar"
 
@@ -116121,8 +116121,8 @@ msgid "{race}: {base}, {trend}, max {maximum}"
 msgstr "{race}: {base}, {trend}, máx. {maximum}"
 
 # imported from SP (MMMerge localization)
-#: assets_dev/engine/data_tables/english/Global.txt:208 assets_dev/engine/ui/gameplay/character.yml:167 assets_dev/engine/ui/gameplay/character_creation.yml:244
-#: assets_dev/engine/ui/gameplay/quick_reference.yml:182 assets_dev\engine\data_tables\npc_news.txt:395 assets_dev\engine\data_tables\npc_news.txt:597
+#: assets_dev/engine/data_tables/english/Global.txt:208 assets_dev/engine/data_tables/npc_news.txt:395 assets_dev/engine/data_tables/npc_news.txt:597
+#: assets_dev/engine/ui/gameplay/character.yml:167 assets_dev/engine/ui/gameplay/character_creation.yml:244 assets_dev/engine/ui/gameplay/quick_reference.yml:182
 #: game/ui/screens/NewGameScreenPartySheet.cpp:859 game/ui/screens/NewGameScreenPartySheet.cpp:861
 msgid "Skills"
 msgstr "Habilidades"
@@ -116237,1567 +116237,1567 @@ msgid "Completed on {date}"
 msgstr "Completado el {date}"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:385
+#: assets_dev/engine/data_tables/npc_news.txt:385
 msgid "Magic Shops"
 msgstr "Tiendas de magia"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:386
+#: assets_dev/engine/data_tables/npc_news.txt:386
 msgid "Treasures"
 msgstr "Tesoros"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:387
+#: assets_dev/engine/data_tables/npc_news.txt:387
 msgid "Western Wastes"
 msgstr "Páramos del oeste"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:388
+#: assets_dev/engine/data_tables/npc_news.txt:388
 msgid "Eastern Seaboard"
 msgstr "Costa este"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:390 assets_dev\engine\data_tables\npc_news.txt:420 assets_dev\engine\data_tables\npc_news.txt:853
+#: assets_dev/engine/data_tables/npc_news.txt:390 assets_dev/engine/data_tables/npc_news.txt:420 assets_dev/engine/data_tables/npc_news.txt:853
 msgid "Travel Seasons"
 msgstr "Épocas de viaje"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:391
+#: assets_dev/engine/data_tables/npc_news.txt:391
 msgid "Sea Serpents"
 msgstr "Serpientes marinas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:393 assets_dev\engine\data_tables\npc_news.txt:547 assets_dev\engine\data_tables\npc_news.txt:701
+#: assets_dev/engine/data_tables/npc_news.txt:393 assets_dev/engine/data_tables/npc_news.txt:547 assets_dev/engine/data_tables/npc_news.txt:701
 msgid "Alchemy Basics"
 msgstr "Alquimia básica"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:394 assets_dev\engine\data_tables\npc_news.txt:548 assets_dev\engine\data_tables\npc_news.txt:702
+#: assets_dev/engine/data_tables/npc_news.txt:394 assets_dev/engine/data_tables/npc_news.txt:548 assets_dev/engine/data_tables/npc_news.txt:702
 msgid "Advanced Alchemy"
 msgstr "Alquimia avanzada"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:397
+#: assets_dev/engine/data_tables/npc_news.txt:397
 msgid "Battle Tactics"
 msgstr "Tácticas de batalla"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:398
+#: assets_dev/engine/data_tables/npc_news.txt:398
 msgid "Magic Weapons"
 msgstr "Armas mágicas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:399
+#: assets_dev/engine/data_tables/npc_news.txt:399
 msgid "Elemental Spells"
 msgstr "Hechizos elementales"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:400
+#: assets_dev/engine/data_tables/npc_news.txt:400
 msgid "Liches"
 msgstr "Liches"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:402 assets_dev\engine\data_tables\npc_news.txt:615 assets_dev\engine\data_tables\npc_news.txt:815
+#: assets_dev/engine/data_tables/npc_news.txt:402 assets_dev/engine/data_tables/npc_news.txt:615 assets_dev/engine/data_tables/npc_news.txt:815
 msgid "Merchants"
 msgstr "Comerciantes"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:403
+#: assets_dev/engine/data_tables/npc_news.txt:403
 msgid "Dragoons"
 msgstr "Los Dragones"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:404
+#: assets_dev/engine/data_tables/npc_news.txt:404
 msgid "Star Lake"
 msgstr "Lago Star"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:405
+#: assets_dev/engine/data_tables/npc_news.txt:405
 msgid "The Ironfist Code"
 msgstr "El Código Ironfist"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:406
+#: assets_dev/engine/data_tables/npc_news.txt:406
 msgid "Lords"
 msgstr "Lores"
 
 # imported from xeen-es-pr49.po
-#: assets_dev\engine\data_tables\npc_news.txt:407
+#: assets_dev/engine/data_tables/npc_news.txt:407
 msgid "Locks"
 msgstr "Cerraduras"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:408
+#: assets_dev/engine/data_tables/npc_news.txt:408
 msgid "Magical Locks"
 msgstr "Cerraduras mágicas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:410
+#: assets_dev/engine/data_tables/npc_news.txt:410
 msgid "Positive Thinking"
 msgstr "Pensamiento positivo"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:412
+#: assets_dev/engine/data_tables/npc_news.txt:412
 msgid "Wastelands"
 msgstr "Tierras yermas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:413
+#: assets_dev/engine/data_tables/npc_news.txt:413
 msgid "Accountancy"
 msgstr "Contabilidad"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:415
+#: assets_dev/engine/data_tables/npc_news.txt:415
 msgid "Evil Tidings"
 msgstr "Malas noticias"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:416
+#: assets_dev/engine/data_tables/npc_news.txt:416
 msgid "Roland's Last Supper"
 msgstr "La última cena de Roland"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:417
+#: assets_dev/engine/data_tables/npc_news.txt:417
 msgid "Centaurs"
 msgstr "Centauros"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:419
+#: assets_dev/engine/data_tables/npc_news.txt:419
 msgid "Retrograde"
 msgstr "Retrógrado"
 
 # imported from xeen-es-pr49.po
-#: assets_dev\engine\data_tables\npc_news.txt:421
+#: assets_dev/engine/data_tables/npc_news.txt:421
 msgid "Mountains"
 msgstr "Montañas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:422
+#: assets_dev/engine/data_tables/npc_news.txt:422
 msgid "Drowning"
 msgstr "Ahogarse"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:424 assets_dev\engine\data_tables\npc_news.txt:915
+#: assets_dev/engine/data_tables/npc_news.txt:424 assets_dev/engine/data_tables/npc_news.txt:915
 msgid "Church of the Sun"
 msgstr "Iglesia del Sol"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:426
+#: assets_dev/engine/data_tables/npc_news.txt:426
 msgid "Walk on Water"
 msgstr "Andar sobre el Agua"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:427
+#: assets_dev/engine/data_tables/npc_news.txt:427
 msgid "Cutlasses"
 msgstr "Alfanjes"
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:428
+#: assets_dev/engine/data_tables/npc_news.txt:428
 msgid "Chadwick"
 msgstr "Chadwick"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:429
+#: assets_dev/engine/data_tables/npc_news.txt:429
 msgid "Games of Chance"
 msgstr "Juegos de azar"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:431
+#: assets_dev/engine/data_tables/npc_news.txt:431
 msgid "Begging"
 msgstr "Rogar"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:432 assets_dev\engine\data_tables\npc_news.txt:435 assets_dev\engine\data_tables\npc_news.txt:495
-#: assets_dev\engine\data_tables\npc_news.txt:536 assets_dev\engine\data_tables\npc_news.txt:761 assets_dev\engine\data_tables\npc_news.txt:858
+#: assets_dev/engine/data_tables/npc_news.txt:432 assets_dev/engine/data_tables/npc_news.txt:435 assets_dev/engine/data_tables/npc_news.txt:495
+#: assets_dev/engine/data_tables/npc_news.txt:536 assets_dev/engine/data_tables/npc_news.txt:761 assets_dev/engine/data_tables/npc_news.txt:858
 msgid "Nicolai"
 msgstr "Nicolai"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:433
+#: assets_dev/engine/data_tables/npc_news.txt:433
 msgid "Sewers"
 msgstr "Alcantarillas"
 
 # imported from xeen-es-pr49.po
-#: assets_dev\engine\data_tables\npc_news.txt:437
+#: assets_dev/engine/data_tables/npc_news.txt:437
 msgid "Work"
 msgstr "Trabajo"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:438
+#: assets_dev/engine/data_tables/npc_news.txt:438
 msgid "Cold Weather"
 msgstr "El frío"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:439
+#: assets_dev/engine/data_tables/npc_news.txt:439
 msgid "Heavenly Forge"
 msgstr "Forja Celestial"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:440
+#: assets_dev/engine/data_tables/npc_news.txt:440
 msgid "Hot Fires"
 msgstr "Fuego fuerte"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:442
+#: assets_dev/engine/data_tables/npc_news.txt:442
 msgid "Magical Boots"
 msgstr "Botas mágicas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:444
+#: assets_dev/engine/data_tables/npc_news.txt:444
 msgid "Grain Prices"
 msgstr "Precio del grano"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:445
+#: assets_dev/engine/data_tables/npc_news.txt:445
 msgid "Enchanting"
 msgstr "Encantamientos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:446
+#: assets_dev/engine/data_tables/npc_news.txt:446
 msgid "Marble"
 msgstr "Mármol"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:447 assets_dev\engine\data_tables\npc_news.txt:524 assets_dev\engine\data_tables\npc_news.txt:601
-#: assets_dev\engine\data_tables\npc_news.txt:678 assets_dev\engine\data_tables\npc_news.txt:755 assets_dev\engine\data_tables\npc_news.txt:832
-#: assets_dev\engine\data_tables\npc_news.txt:909
+#: assets_dev/engine/data_tables/npc_news.txt:447 assets_dev/engine/data_tables/npc_news.txt:524 assets_dev/engine/data_tables/npc_news.txt:601
+#: assets_dev/engine/data_tables/npc_news.txt:678 assets_dev/engine/data_tables/npc_news.txt:755 assets_dev/engine/data_tables/npc_news.txt:832
+#: assets_dev/engine/data_tables/npc_news.txt:909
 msgid "Joke of the Day"
 msgstr "Chiste del día"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:450
+#: assets_dev/engine/data_tables/npc_news.txt:450
 msgid "Fencing"
 msgstr "Ganado ajeno"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:451 assets_dev\engine\data_tables\npc_news.txt:753
+#: assets_dev/engine/data_tables/npc_news.txt:451 assets_dev/engine/data_tables/npc_news.txt:753
 msgid "Blackwoode"
 msgstr "Blackwoode"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:452
+#: assets_dev/engine/data_tables/npc_news.txt:452
 msgid "Pushy Nobles"
 msgstr "Nobles prepotentes"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:457
+#: assets_dev/engine/data_tables/npc_news.txt:457
 msgid "Upstart Religions"
 msgstr "Religiones nuevas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:458
+#: assets_dev/engine/data_tables/npc_news.txt:458
 msgid "Fellow Travelers"
 msgstr "Correligionarios"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:459
+#: assets_dev/engine/data_tables/npc_news.txt:459
 msgid "School"
 msgstr "Escuela"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:461
+#: assets_dev/engine/data_tables/npc_news.txt:461
 msgid "Hiring smiths"
 msgstr "Contratar armeros"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:462
+#: assets_dev/engine/data_tables/npc_news.txt:462
 msgid "Lloyd's Beacon items"
 msgstr "Baliza de Lloyd en objetos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:463
+#: assets_dev/engine/data_tables/npc_news.txt:463
 msgid "Herbs"
 msgstr "Hierbas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:465 assets_dev\engine\data_tables\npc_news.txt:652
+#: assets_dev/engine/data_tables/npc_news.txt:465 assets_dev/engine/data_tables/npc_news.txt:652
 msgid "Dragons"
 msgstr "Dragones"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:466
+#: assets_dev/engine/data_tables/npc_news.txt:466
 msgid "Enemies"
 msgstr "Enemigos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:470
+#: assets_dev/engine/data_tables/npc_news.txt:470
 msgid "Healing Alternatives"
 msgstr "Otras formas de curarse"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:471
+#: assets_dev/engine/data_tables/npc_news.txt:471
 msgid "Guild of the Self"
 msgstr "Gremio del Ser"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:472
+#: assets_dev/engine/data_tables/npc_news.txt:472
 msgid "Experts and Masters"
 msgstr "Expertos y maestros"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:473 assets_dev\engine\data_tables\npc_news.txt:890
+#: assets_dev/engine/data_tables/npc_news.txt:473 assets_dev/engine/data_tables/npc_news.txt:890
 msgid "Opponents"
 msgstr "Rivales"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:475
+#: assets_dev/engine/data_tables/npc_news.txt:475
 msgid "Ancient Weapons"
 msgstr "Armas antiguas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:476
+#: assets_dev/engine/data_tables/npc_news.txt:476
 msgid "The Wonders of Mass Distortion"
 msgstr "Las maravillas de Distorsión Total"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:479 assets_dev\engine\data_tables\npc_news.txt:587 assets_dev\engine\data_tables\npc_news.txt:645
-#: assets_dev\engine\data_tables\npc_news.txt:788
+#: assets_dev/engine/data_tables/npc_news.txt:479 assets_dev/engine/data_tables/npc_news.txt:587 assets_dev/engine/data_tables/npc_news.txt:645
+#: assets_dev/engine/data_tables/npc_news.txt:788
 msgid "Banks"
 msgstr "Bancos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:481
+#: assets_dev/engine/data_tables/npc_news.txt:481
 msgid "Desert Villagers"
 msgstr "Aldeanos del desierto"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:482 assets_dev\engine\data_tables\npc_news.txt:666
+#: assets_dev/engine/data_tables/npc_news.txt:482 assets_dev/engine/data_tables/npc_news.txt:666
 msgid "Bandits"
 msgstr "Bandidos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:483 assets_dev\engine\data_tables\npc_news.txt:681
+#: assets_dev/engine/data_tables/npc_news.txt:483 assets_dev/engine/data_tables/npc_news.txt:681
 msgid "Underworld"
 msgstr "El hampa"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:484
+#: assets_dev/engine/data_tables/npc_news.txt:484
 msgid "Secret Doors"
 msgstr "Puertas secretas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:486
+#: assets_dev/engine/data_tables/npc_news.txt:486
 msgid "Wise Men"
 msgstr "Sabios"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:488
+#: assets_dev/engine/data_tables/npc_news.txt:488
 msgid "Packing your Goods"
 msgstr "Ordenar la mochila"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:489
+#: assets_dev/engine/data_tables/npc_news.txt:489
 msgid "Resting Safety"
 msgstr "Descanso seguro"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:490
+#: assets_dev/engine/data_tables/npc_news.txt:490
 msgid "Shady Dealings"
 msgstr "Tratos turbios"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:491
+#: assets_dev/engine/data_tables/npc_news.txt:491
 msgid "Expenses"
 msgstr "Gastos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:493
+#: assets_dev/engine/data_tables/npc_news.txt:493
 msgid "Favorite Dishes"
 msgstr "Platos favoritos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:494
+#: assets_dev/engine/data_tables/npc_news.txt:494
 msgid "Swamp Travel"
 msgstr "Ir al pantano"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:498
+#: assets_dev/engine/data_tables/npc_news.txt:498
 msgid "Alamos"
 msgstr "Alamos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:502
+#: assets_dev/engine/data_tables/npc_news.txt:502
 msgid "Rats and Children"
 msgstr "Ratas y niños"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:503
+#: assets_dev/engine/data_tables/npc_news.txt:503
 msgid "Star Island"
 msgstr "Isla Star"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:504
+#: assets_dev/engine/data_tables/npc_news.txt:504
 msgid "Tridents"
 msgstr "Tridentes"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:505
+#: assets_dev/engine/data_tables/npc_news.txt:505
 msgid "Council's Cache"
 msgstr "Alijo del Consejo"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:506
+#: assets_dev/engine/data_tables/npc_news.txt:506
 msgid "Palm Reading"
 msgstr "Leer la mano"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:508
+#: assets_dev/engine/data_tables/npc_news.txt:508
 msgid "Karigor"
 msgstr "Karigor"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:509 assets_dev\engine\data_tables\npc_news.txt:684
+#: assets_dev/engine/data_tables/npc_news.txt:509 assets_dev/engine/data_tables/npc_news.txt:684
 msgid "Baa"
 msgstr "Baa"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:511
+#: assets_dev/engine/data_tables/npc_news.txt:511
 msgid "Mandate of Heaven"
 msgstr "Mandato del Cielo"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:515
+#: assets_dev/engine/data_tables/npc_news.txt:515
 msgid "Armies"
 msgstr "Ejércitos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:517
+#: assets_dev/engine/data_tables/npc_news.txt:517
 msgid "Markets"
 msgstr "Mercados"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:519
+#: assets_dev/engine/data_tables/npc_news.txt:519
 msgid "Dragonhide"
 msgstr "Piel de dragón"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:520
+#: assets_dev/engine/data_tables/npc_news.txt:520
 msgid "Pirate Treasure"
 msgstr "Tesoro pirata"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:525
+#: assets_dev/engine/data_tables/npc_news.txt:525
 msgid "Tanning"
 msgstr "Curtido"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:526
+#: assets_dev/engine/data_tables/npc_news.txt:526
 msgid "Succession War"
 msgstr "Guerras de Sucesión"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:527
+#: assets_dev/engine/data_tables/npc_news.txt:527
 msgid "Bloodsuckers"
 msgstr "Chupasangres"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:528
+#: assets_dev/engine/data_tables/npc_news.txt:528
 msgid "Shrines"
 msgstr "Altares"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:530 assets_dev\engine\data_tables\npc_news.txt:730
+#: assets_dev/engine/data_tables/npc_news.txt:530 assets_dev/engine/data_tables/npc_news.txt:730
 msgid "Church of the Moon"
 msgstr "Iglesia de la Luna"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:531
+#: assets_dev/engine/data_tables/npc_news.txt:531
 msgid "Pushing Paper"
 msgstr "Papeleo"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:532
+#: assets_dev/engine/data_tables/npc_news.txt:532
 msgid "Sleeping"
 msgstr "Dormir"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:534
+#: assets_dev/engine/data_tables/npc_news.txt:534
 msgid "Mandate Nonsense"
 msgstr "Tonterías del Mandato"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:535
+#: assets_dev/engine/data_tables/npc_news.txt:535
 msgid "Free Healing"
 msgstr "Curación gratis"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:539
+#: assets_dev/engine/data_tables/npc_news.txt:539
 msgid "Broken Items"
 msgstr "Objetos rotos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:540
+#: assets_dev/engine/data_tables/npc_news.txt:540
 msgid "Magic Abilities"
 msgstr "Poderes mágicos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:541
+#: assets_dev/engine/data_tables/npc_news.txt:541
 msgid "Volcanic Island"
 msgstr "Isla volcánica"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:544 assets_dev\engine\data_tables\npc_news.txt:574
+#: assets_dev/engine/data_tables/npc_news.txt:544 assets_dev/engine/data_tables/npc_news.txt:574
 msgid "The Royal Yacht"
 msgstr "El yate real"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:549
+#: assets_dev/engine/data_tables/npc_news.txt:549
 msgid "Learning Spells"
 msgstr "Aprender hechizos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:551
+#: assets_dev/engine/data_tables/npc_news.txt:551
 msgid "Initiative"
 msgstr "Iniciativa"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:552
+#: assets_dev/engine/data_tables/npc_news.txt:552
 msgid "Specialization"
 msgstr "Especialización"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:553
+#: assets_dev/engine/data_tables/npc_news.txt:553
 msgid "Spells of protection"
 msgstr "Hechizos de protección"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:555
+#: assets_dev/engine/data_tables/npc_news.txt:555
 msgid "Terrax's Crystal"
 msgstr "Cristal de Terrax"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:559
+#: assets_dev/engine/data_tables/npc_news.txt:559
 msgid "Thief Guilds"
 msgstr "Gremios de Ladrones"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:560 assets_dev\engine\data_tables\npc_news.txt:803
+#: assets_dev/engine/data_tables/npc_news.txt:560 assets_dev/engine/data_tables/npc_news.txt:803
 msgid "Council Members"
 msgstr "Miembros del Consejo"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:561 assets_dev\engine\data_tables\npc_news.txt:846
+#: assets_dev/engine/data_tables/npc_news.txt:561 assets_dev/engine/data_tables/npc_news.txt:846
 msgid "Magic Armor"
 msgstr "Armadura mágica"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:562
+#: assets_dev/engine/data_tables/npc_news.txt:562
 msgid "Jerrad"
 msgstr "Jerrad"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:563
+#: assets_dev/engine/data_tables/npc_news.txt:563
 msgid "A Fool's services"
 msgstr "Servicios de un tonto"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:564
+#: assets_dev/engine/data_tables/npc_news.txt:564
 msgid "Temple in Free Haven"
 msgstr "Templo de Free Haven"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:565
+#: assets_dev/engine/data_tables/npc_news.txt:565
 msgid "Pack Rats"
 msgstr "Trastos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:566 assets_dev\engine\data_tables\npc_news.txt:571 assets_dev\engine\data_tables\npc_news.txt:661
-#: assets_dev\engine\data_tables\npc_news.txt:777 assets_dev\engine\data_tables\npc_news.txt:856
+#: assets_dev/engine/data_tables/npc_news.txt:566 assets_dev/engine/data_tables/npc_news.txt:571 assets_dev/engine/data_tables/npc_news.txt:661
+#: assets_dev/engine/data_tables/npc_news.txt:777 assets_dev/engine/data_tables/npc_news.txt:856
 msgid "Resting"
 msgstr "Descanso"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:568
+#: assets_dev/engine/data_tables/npc_news.txt:568
 msgid "Economy"
 msgstr "Economía"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:569
+#: assets_dev/engine/data_tables/npc_news.txt:569
 msgid "Evil Temples"
 msgstr "Templos malvados"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:572
+#: assets_dev/engine/data_tables/npc_news.txt:572
 msgid "Temples of Baa"
 msgstr "Templos de Baa"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:573 assets_dev\engine\data_tables\npc_news.txt:686 assets_dev\engine\data_tables\npc_news.txt:729
+#: assets_dev/engine/data_tables/npc_news.txt:573 assets_dev/engine/data_tables/npc_news.txt:686 assets_dev/engine/data_tables/npc_news.txt:729
 msgid "Dragon Towers"
 msgstr "Torres del Dragón"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:575
+#: assets_dev/engine/data_tables/npc_news.txt:575
 msgid "Terrax"
 msgstr "Terrax"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:577
+#: assets_dev/engine/data_tables/npc_news.txt:577
 msgid "Guardian Angel"
 msgstr "Ángel Guardián"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:578
+#: assets_dev/engine/data_tables/npc_news.txt:578
 msgid "False Prophets"
 msgstr "Falsos profetas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:579
+#: assets_dev/engine/data_tables/npc_news.txt:579
 msgid "Savage Beasts"
 msgstr "Fieras"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:581
+#: assets_dev/engine/data_tables/npc_news.txt:581
 msgid "Imperial Taxation"
 msgstr "Impuestos imperiales"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:583
+#: assets_dev/engine/data_tables/npc_news.txt:583
 msgid "Doom!"
 msgstr "¡Fatalidad!"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:584 assets_dev\engine\data_tables\npc_news.txt:672
+#: assets_dev/engine/data_tables/npc_news.txt:584 assets_dev/engine/data_tables/npc_news.txt:672
 msgid "Baa Cloaks"
 msgstr "Capas de Baa"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:585
+#: assets_dev/engine/data_tables/npc_news.txt:585
 msgid "Bribes"
 msgstr "Sobornos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:592 assets_dev\engine\data_tables\npc_news.txt:827
+#: assets_dev/engine/data_tables/npc_news.txt:592 assets_dev/engine/data_tables/npc_news.txt:827
 msgid "The Blight"
 msgstr "La plaga"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:594
+#: assets_dev/engine/data_tables/npc_news.txt:594
 msgid "Fossils"
 msgstr "Fósiles"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:595
+#: assets_dev/engine/data_tables/npc_news.txt:595
 msgid "Clothes"
 msgstr "Ropa"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:598
+#: assets_dev/engine/data_tables/npc_news.txt:598
 msgid "Water Mills"
 msgstr "Molinos de agua"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:599
+#: assets_dev/engine/data_tables/npc_news.txt:599
 msgid "Heavenly Forges"
 msgstr "Forjas Celestiales"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:600
+#: assets_dev/engine/data_tables/npc_news.txt:600
 msgid "Jade"
 msgstr "Jade"
 
 # imported from xeen-es-pr49.po
-#: assets_dev\engine\data_tables\npc_news.txt:602 assets_dev\engine\data_tables\npc_news.txt:793
+#: assets_dev/engine/data_tables/npc_news.txt:602 assets_dev/engine/data_tables/npc_news.txt:793
 msgid "Traps"
 msgstr "Trampas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:604
+#: assets_dev/engine/data_tables/npc_news.txt:604
 msgid "Cow Tipping"
 msgstr "Tumbar vacas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:605
+#: assets_dev/engine/data_tables/npc_news.txt:605
 msgid "Ivan Seling"
 msgstr "Ivan Seling"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:608
+#: assets_dev/engine/data_tables/npc_news.txt:608
 msgid "Rubber Stamps"
 msgstr "Sellos de caucho"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:611
+#: assets_dev/engine/data_tables/npc_news.txt:611
 msgid "The King"
 msgstr "El Rey"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:612
+#: assets_dev/engine/data_tables/npc_news.txt:612
 msgid "Superior Temple"
 msgstr "Templo Superior"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:616
+#: assets_dev/engine/data_tables/npc_news.txt:616
 msgid "Equinoxes and Solstices"
 msgstr "Equinoccios y solsticios"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:617
+#: assets_dev/engine/data_tables/npc_news.txt:617
 msgid "Black and White"
 msgstr "Blanco y negro"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:618
+#: assets_dev/engine/data_tables/npc_news.txt:618
 msgid "Abdul's Discount Island Resort"
 msgstr "Centro Vacacional Barato de Abdul"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:619
+#: assets_dev/engine/data_tables/npc_news.txt:619
 msgid "Druids"
 msgstr "Druidas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:620
+#: assets_dev/engine/data_tables/npc_news.txt:620
 msgid "Sentinels"
 msgstr "Los Centinelas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:621 assets_dev\engine\data_tables\npc_news.txt:651
+#: assets_dev/engine/data_tables/npc_news.txt:621 assets_dev/engine/data_tables/npc_news.txt:651
 msgid "Islands"
 msgstr "Islas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:623
+#: assets_dev/engine/data_tables/npc_news.txt:623
 msgid "Free Haven's Temple"
 msgstr "Templo de Free Haven"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:624
+#: assets_dev/engine/data_tables/npc_news.txt:624
 msgid "First Aid"
 msgstr "Sanar"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:626
+#: assets_dev/engine/data_tables/npc_news.txt:626
 msgid "Training Centers"
 msgstr "Centros de entrenamiento"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:628
+#: assets_dev/engine/data_tables/npc_news.txt:628
 msgid "Combo weapons"
 msgstr "Combinar armas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:630
+#: assets_dev/engine/data_tables/npc_news.txt:630
 msgid "Travelling Spells"
 msgstr "Hechizos de viaje"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:631
+#: assets_dev/engine/data_tables/npc_news.txt:631
 msgid "Flying Eyes"
 msgstr "Ojos Voladores"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:632
+#: assets_dev/engine/data_tables/npc_news.txt:632
 msgid "Self Magic Guilds"
 msgstr "Gremios del Ser"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:633
+#: assets_dev/engine/data_tables/npc_news.txt:633
 msgid "Abdul's Discounts"
 msgstr "Ofertas de Abdul"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:636
+#: assets_dev/engine/data_tables/npc_news.txt:636
 msgid "Jail Sentences"
 msgstr "Condenas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:638
+#: assets_dev/engine/data_tables/npc_news.txt:638
 msgid "Undesirables"
 msgstr "Indeseables"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:639
+#: assets_dev/engine/data_tables/npc_news.txt:639
 msgid "Danger"
 msgstr "Peligro"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:640
+#: assets_dev/engine/data_tables/npc_news.txt:640
 msgid "Treasure Map"
 msgstr "Mapa del tesoro"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:644
+#: assets_dev/engine/data_tables/npc_news.txt:644
 msgid "Death and Taxes"
 msgstr "Muerte e impuestos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:646
+#: assets_dev/engine/data_tables/npc_news.txt:646
 msgid "Herbs from Regna"
 msgstr "Especias de Regna"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:647
+#: assets_dev/engine/data_tables/npc_news.txt:647
 msgid "Food Prices"
 msgstr "Precio de la comida"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:648
+#: assets_dev/engine/data_tables/npc_news.txt:648
 msgid "Island travel"
 msgstr "Viajes a las islas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:655
+#: assets_dev/engine/data_tables/npc_news.txt:655
 msgid "Night of Shooting Stars"
 msgstr "Noche de las Estrellas Fugaces"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:657
+#: assets_dev/engine/data_tables/npc_news.txt:657
 msgid "Flight Spells"
 msgstr "Hechizos de vuelo"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:658
+#: assets_dev/engine/data_tables/npc_news.txt:658
 msgid "Hareck IX"
 msgstr "Hareck IX"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:659
+#: assets_dev/engine/data_tables/npc_news.txt:659
 msgid "Repairing"
 msgstr "Reparaciones"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:662
+#: assets_dev/engine/data_tables/npc_news.txt:662
 msgid "Fear and Love"
 msgstr "Miedo y amor"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:663 assets_dev\engine\data_tables\npc_news.txt:738
+#: assets_dev/engine/data_tables/npc_news.txt:663 assets_dev/engine/data_tables/npc_news.txt:738
 msgid "Organized Crime"
 msgstr "Crimen organizado"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:664
+#: assets_dev/engine/data_tables/npc_news.txt:664
 msgid "Thieves' Guilds"
 msgstr "Gremios de Ladrones"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:667
+#: assets_dev/engine/data_tables/npc_news.txt:667
 msgid "Indigo"
 msgstr "Índigo"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:668
+#: assets_dev/engine/data_tables/npc_news.txt:668
 msgid "Entertainment"
 msgstr "Entretenimiento"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:669
+#: assets_dev/engine/data_tables/npc_news.txt:669
 msgid "Rivers"
 msgstr "Ríos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:670
+#: assets_dev/engine/data_tables/npc_news.txt:670
 msgid "Barrels"
 msgstr "Toneles"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:671
+#: assets_dev/engine/data_tables/npc_news.txt:671
 msgid "Paints"
 msgstr "Pinturas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:673
+#: assets_dev/engine/data_tables/npc_news.txt:673
 msgid "Hobnail Boots"
 msgstr "Botas claveteadas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:675
+#: assets_dev/engine/data_tables/npc_news.txt:675
 msgid "Flour"
 msgstr "Harina"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:676
+#: assets_dev/engine/data_tables/npc_news.txt:676
 msgid "Cabinets"
 msgstr "Armarios"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:677
+#: assets_dev/engine/data_tables/npc_news.txt:677
 msgid "Flagstones"
 msgstr "Losas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:679
+#: assets_dev/engine/data_tables/npc_news.txt:679
 msgid "Dark Days"
 msgstr "Días oscuros"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:683
+#: assets_dev/engine/data_tables/npc_news.txt:683
 msgid "Dictation"
 msgstr "Dictado"
 
 # imported from xeen-es-pr49.po
-#: assets_dev\engine\data_tables\npc_news.txt:685 assets_dev\engine\data_tables\npc_news.txt:820 assets_dev\engine\data_tables\npc_news.txt:829
+#: assets_dev/engine/data_tables/npc_news.txt:685 assets_dev/engine/data_tables/npc_news.txt:820 assets_dev/engine/data_tables/npc_news.txt:829
 msgid "Taxes"
 msgstr "Impuestos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:687
+#: assets_dev/engine/data_tables/npc_news.txt:687
 msgid "Ironfist Dynasty"
 msgstr "Dinastía Ironfist"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:689
+#: assets_dev/engine/data_tables/npc_news.txt:689
 msgid "Supreme Temple"
 msgstr "Templo Supremo"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:693
+#: assets_dev/engine/data_tables/npc_news.txt:693
 msgid "Magic Guilds"
 msgstr "Gremios de magia"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:694
+#: assets_dev/engine/data_tables/npc_news.txt:694
 msgid "The Island of Mist"
 msgstr "La isla de Mist"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:695
+#: assets_dev/engine/data_tables/npc_news.txt:695
 msgid "Swamps"
 msgstr "Ciénagas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:696 assets_dev\engine\data_tables\npc_news.txt:808
+#: assets_dev/engine/data_tables/npc_news.txt:696 assets_dev/engine/data_tables/npc_news.txt:808
 msgid "Magic Portals"
 msgstr "Portales mágicos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:698 assets_dev\engine\data_tables\npc_news.txt:728
+#: assets_dev/engine/data_tables/npc_news.txt:698 assets_dev/engine/data_tables/npc_news.txt:728
 msgid "Buried Treasure"
 msgstr "Tesoro enterrado"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:699 assets_dev\engine\data_tables\npc_news.txt:734
+#: assets_dev/engine/data_tables/npc_news.txt:699 assets_dev/engine/data_tables/npc_news.txt:734
 msgid "Isle of the Hermit"
 msgstr "Isla del Ermitaño"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:700
+#: assets_dev/engine/data_tables/npc_news.txt:700
 msgid "Necromancy"
 msgstr "Nigromancia"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:703
+#: assets_dev/engine/data_tables/npc_news.txt:703
 msgid "Thief and Mercenary Guilds"
 msgstr "Gremios de Ladrones y Mercenarios"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:706
+#: assets_dev/engine/data_tables/npc_news.txt:706
 msgid "Generalization"
 msgstr "Generalización"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:707
+#: assets_dev/engine/data_tables/npc_news.txt:707
 msgid "Magic resistance"
 msgstr "Resistencia mágica"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:709
+#: assets_dev/engine/data_tables/npc_news.txt:709
 msgid "Magical Staves"
 msgstr "Bastones mágicos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:710
+#: assets_dev/engine/data_tables/npc_news.txt:710
 msgid "General Stores"
 msgstr "Tiendas generales"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:711
+#: assets_dev/engine/data_tables/npc_news.txt:711
 msgid "Stores"
 msgstr "Almacenes"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:713 assets_dev\engine\data_tables\npc_news.txt:762
+#: assets_dev/engine/data_tables/npc_news.txt:713 assets_dev/engine/data_tables/npc_news.txt:762
 msgid "City Councils"
 msgstr "Alcaldías"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:715
+#: assets_dev/engine/data_tables/npc_news.txt:715
 msgid "Chimney Sweeps"
 msgstr "Deshollinadores"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:716
+#: assets_dev/engine/data_tables/npc_news.txt:716
 msgid "Thieves' Guild"
 msgstr "Gremio de Ladrones"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:717
+#: assets_dev/engine/data_tables/npc_news.txt:717
 msgid "Bridge Deed"
 msgstr "Escritura del puente"
 
 # imported from xeen-es-pr49.po
-#: assets_dev\engine\data_tables\npc_news.txt:719
+#: assets_dev/engine/data_tables/npc_news.txt:719
 msgid "Roads"
 msgstr "Caminos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:720
+#: assets_dev/engine/data_tables/npc_news.txt:720
 msgid "Inns"
 msgstr "Posadas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:721
+#: assets_dev/engine/data_tables/npc_news.txt:721
 msgid "Resurrection Bills"
 msgstr "Costo de resucitar"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:722
+#: assets_dev/engine/data_tables/npc_news.txt:722
 msgid "Investing"
 msgstr "Inversiones"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:724 assets_dev\engine\data_tables\npc_news.txt:874
+#: assets_dev/engine/data_tables/npc_news.txt:724 assets_dev/engine/data_tables/npc_news.txt:874
 msgid "Food Supply"
 msgstr "Provisiones"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:725
+#: assets_dev/engine/data_tables/npc_news.txt:725
 msgid "Horseshoes"
 msgstr "Herraduras"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:726
+#: assets_dev/engine/data_tables/npc_news.txt:726
 msgid "Archibald Statue"
 msgstr "Estatua de Archibald"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:727
+#: assets_dev/engine/data_tables/npc_news.txt:727
 msgid "Dawn and Dusk"
 msgstr "Alba y ocaso"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:732
+#: assets_dev/engine/data_tables/npc_news.txt:732
 msgid "Healing Potions"
 msgstr "Pociones curativas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:733
+#: assets_dev/engine/data_tables/npc_news.txt:733
 msgid "Ruin of Sweet Water"
 msgstr "Ruina de Agua Dulce"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:735
+#: assets_dev/engine/data_tables/npc_news.txt:735
 msgid "Regnan smithies"
 msgstr "Herrerías de Regna"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:736
+#: assets_dev/engine/data_tables/npc_news.txt:736
 msgid "Roland's Expedition"
 msgstr "La expedición de Roland"
 
 # imported from xeen-es-pr49.po
-#: assets_dev\engine\data_tables\npc_news.txt:737
+#: assets_dev/engine/data_tables/npc_news.txt:737
 msgid "Astrology"
 msgstr "Astrología"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:739
+#: assets_dev/engine/data_tables/npc_news.txt:739
 msgid "Listening"
 msgstr "Escuchar"
 
 # imported from xeen-es-pr49.po
-#: assets_dev\engine\data_tables\npc_news.txt:745
+#: assets_dev/engine/data_tables/npc_news.txt:745
 msgid "Graves"
 msgstr "Tumbas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:746
+#: assets_dev/engine/data_tables/npc_news.txt:746
 msgid "Produce Prices"
 msgstr "Precios del campo"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:747
+#: assets_dev/engine/data_tables/npc_news.txt:747
 msgid "Liquids"
 msgstr "Líquidos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:748
+#: assets_dev/engine/data_tables/npc_news.txt:748
 msgid "Spinning Patterns"
 msgstr "Giros de la rueda"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:749
+#: assets_dev/engine/data_tables/npc_news.txt:749
 msgid "Dyes"
 msgstr "Tintes"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:750
+#: assets_dev/engine/data_tables/npc_news.txt:750
 msgid "Will of the Gods"
 msgstr "Voluntad divina"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:752
+#: assets_dev/engine/data_tables/npc_news.txt:752
 msgid "Mice"
 msgstr "Ratones"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:754
+#: assets_dev/engine/data_tables/npc_news.txt:754
 msgid "Ethric's Tomb"
 msgstr "Tumba de Ethric"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:756
+#: assets_dev/engine/data_tables/npc_news.txt:756
 msgid "Fur"
 msgstr "Pieles"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:758
+#: assets_dev/engine/data_tables/npc_news.txt:758
 msgid "Poaching"
 msgstr "Caza furtiva"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:759 assets_dev\engine\data_tables\npc_news.txt:910
+#: assets_dev/engine/data_tables/npc_news.txt:759 assets_dev/engine/data_tables/npc_news.txt:910
 msgid "Game"
 msgstr "Caza"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:760
+#: assets_dev/engine/data_tables/npc_news.txt:760
 msgid "Records"
 msgstr "Registros"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:763
+#: assets_dev/engine/data_tables/npc_news.txt:763
 msgid "Unrest"
 msgstr "Disturbios"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:764
+#: assets_dev/engine/data_tables/npc_news.txt:764
 msgid "Chimney Sweeper"
 msgstr "Deshollinador"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:765
+#: assets_dev/engine/data_tables/npc_news.txt:765
 msgid "Sabotage of Summer"
 msgstr "Sabotaje del verano"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:767
+#: assets_dev/engine/data_tables/npc_news.txt:767
 msgid "Boats"
 msgstr "Barcos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:769
+#: assets_dev/engine/data_tables/npc_news.txt:769
 msgid "Dragons' Gold"
 msgstr "Oro de dragón"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:770
+#: assets_dev/engine/data_tables/npc_news.txt:770
 msgid "Cursed items"
 msgstr "Objetos malditos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:771
+#: assets_dev/engine/data_tables/npc_news.txt:771
 msgid "High Noon"
 msgstr "Mediodía"
 
 # imported from xeen-es-pr49.po
-#: assets_dev\engine\data_tables\npc_news.txt:772
+#: assets_dev/engine/data_tables/npc_news.txt:772
 msgid "Desert"
 msgstr "Desierto"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:773
+#: assets_dev/engine/data_tables/npc_news.txt:773
 msgid "Icewind Pass"
 msgstr "Paso del Viento Helado"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:776
+#: assets_dev/engine/data_tables/npc_news.txt:776
 msgid "Water Walking"
 msgstr "Andar sobre el Agua"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:778
+#: assets_dev/engine/data_tables/npc_news.txt:778
 msgid "Healing Touch"
 msgstr "Toque Sanador"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:780
+#: assets_dev/engine/data_tables/npc_news.txt:780
 msgid "Teachers"
 msgstr "Entrenadores"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:782
+#: assets_dev/engine/data_tables/npc_news.txt:782
 msgid "The Glory of the Mace"
 msgstr "La gloria de la maza"
 
 # imported from xeen-es-pr49.po
-#: assets_dev\engine\data_tables\npc_news.txt:787
+#: assets_dev/engine/data_tables/npc_news.txt:787
 msgid "Prices"
 msgstr "Precios"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:789
+#: assets_dev/engine/data_tables/npc_news.txt:789
 msgid "The Pyramid"
 msgstr "La pirámide"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:790
+#: assets_dev/engine/data_tables/npc_news.txt:790
 msgid "Low Character"
 msgstr "Mala calaña"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:792
+#: assets_dev/engine/data_tables/npc_news.txt:792
 msgid "Highwaymen"
 msgstr "Salteadores"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:794 assets_dev\engine\data_tables\npc_news.txt:819
+#: assets_dev/engine/data_tables/npc_news.txt:794 assets_dev/engine/data_tables/npc_news.txt:819
 msgid "Shooting Stars"
 msgstr "Estrellas fugaces"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:796
+#: assets_dev/engine/data_tables/npc_news.txt:796
 msgid "Snow"
 msgstr "Nieve"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:797
+#: assets_dev/engine/data_tables/npc_news.txt:797
 msgid "Benefit of Rest"
 msgstr "Beneficios del descanso"
 
 # imported from xeen-es-pr49.po
-#: assets_dev\engine\data_tables\npc_news.txt:798
+#: assets_dev/engine/data_tables/npc_news.txt:798
 msgid "Fortune"
 msgstr "Fortuna"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:799
+#: assets_dev/engine/data_tables/npc_news.txt:799
 msgid "Western Areas"
 msgstr "Zonas del oeste"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:800
+#: assets_dev/engine/data_tables/npc_news.txt:800
 msgid "Fruit Trees"
 msgstr "Árboles frutales"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:801
+#: assets_dev/engine/data_tables/npc_news.txt:801
 msgid "Create Food Spell"
 msgstr "Crear comida"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:807
+#: assets_dev/engine/data_tables/npc_news.txt:807
 msgid "The Crossing"
 msgstr "La Travesía"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:809
+#: assets_dev/engine/data_tables/npc_news.txt:809
 msgid "The Gods"
 msgstr "Los dioses"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:810
+#: assets_dev/engine/data_tables/npc_news.txt:810
 msgid "Fall of Roland"
 msgstr "La caída de Roland"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:811
+#: assets_dev/engine/data_tables/npc_news.txt:811
 msgid "Travel Times"
 msgstr "Tiempos de viaje"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:812
+#: assets_dev/engine/data_tables/npc_news.txt:812
 msgid "Arms Shipments"
 msgstr "Envíos de armas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:814
+#: assets_dev/engine/data_tables/npc_news.txt:814
 msgid "Witches"
 msgstr "Brujería"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:816
+#: assets_dev/engine/data_tables/npc_news.txt:816
 msgid "Threats"
 msgstr "Amenazas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:817
+#: assets_dev/engine/data_tables/npc_news.txt:817
 msgid "Bridge"
 msgstr "El puente"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:818
+#: assets_dev/engine/data_tables/npc_news.txt:818
 msgid "Fetzil"
 msgstr "Fetzil"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:821
+#: assets_dev/engine/data_tables/npc_news.txt:821
 msgid "Cotton"
 msgstr "Algodón"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:823
+#: assets_dev/engine/data_tables/npc_news.txt:823
 msgid "Farm Help"
 msgstr "Peones"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:828 assets_dev\engine\data_tables\npc_news.txt:896
+#: assets_dev/engine/data_tables/npc_news.txt:828 assets_dev/engine/data_tables/npc_news.txt:896
 msgid "Labor"
 msgstr "Trabajo"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:830
+#: assets_dev/engine/data_tables/npc_news.txt:830
 msgid "Secret Passages"
 msgstr "Pasajes secretos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:831
+#: assets_dev/engine/data_tables/npc_news.txt:831
 msgid "Statues at Star Lake"
 msgstr "Estatuas del Lago Star"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:833
+#: assets_dev/engine/data_tables/npc_news.txt:833
 msgid "Spooked Animals"
 msgstr "Animales asustados"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:834
+#: assets_dev/engine/data_tables/npc_news.txt:834
 msgid "Wretch"
 msgstr "Desdichado"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:835
+#: assets_dev/engine/data_tables/npc_news.txt:835
 msgid "Notoriety"
 msgstr "Mala fama"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:837
+#: assets_dev/engine/data_tables/npc_news.txt:837
 msgid "Library at Karigor"
 msgstr "Biblioteca de Karigor"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:840
+#: assets_dev/engine/data_tables/npc_news.txt:840
 msgid "Patience"
 msgstr "Paciencia"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:842
+#: assets_dev/engine/data_tables/npc_news.txt:842
 msgid "Meteors"
 msgstr "Meteoros"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:843
+#: assets_dev/engine/data_tables/npc_news.txt:843
 msgid "Madness"
 msgstr "Locura"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:844
+#: assets_dev/engine/data_tables/npc_news.txt:844
 msgid "Fighting"
 msgstr "Pelea"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:847
+#: assets_dev/engine/data_tables/npc_news.txt:847
 msgid "Recharging Wands"
 msgstr "Recargar varitas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:849
+#: assets_dev/engine/data_tables/npc_news.txt:849
 msgid "Civilization"
 msgstr "Civilización"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:850
+#: assets_dev/engine/data_tables/npc_news.txt:850
 msgid "Horses"
 msgstr "Caballos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:851
+#: assets_dev/engine/data_tables/npc_news.txt:851
 msgid "Magic Transportation"
 msgstr "Transporte mágico"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:852
+#: assets_dev/engine/data_tables/npc_news.txt:852
 msgid "Water Walking Spells"
 msgstr "Andar sobre el Agua"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:854
+#: assets_dev/engine/data_tables/npc_news.txt:854
 msgid "Disease and Poison"
 msgstr "Enfermedades y venenos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:861
+#: assets_dev/engine/data_tables/npc_news.txt:861
 msgid "Mental Attacks"
 msgstr "Ataques mentales"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:862
+#: assets_dev/engine/data_tables/npc_news.txt:862
 msgid "Gharik"
 msgstr "Gharik"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:863
+#: assets_dev/engine/data_tables/npc_news.txt:863
 msgid "Elemental Magic Guilds"
 msgstr "Gremios de los Elementos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:865
+#: assets_dev/engine/data_tables/npc_news.txt:865
 msgid "Speculation"
 msgstr "Especulación"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:867
+#: assets_dev/engine/data_tables/npc_news.txt:867
 msgid "Law and Jail"
 msgstr "Ley y cárcel"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:868
+#: assets_dev/engine/data_tables/npc_news.txt:868
 msgid "Negotiating"
 msgstr "Negociar"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:869
+#: assets_dev/engine/data_tables/npc_news.txt:869
 msgid "Find a Penny"
 msgstr "Un penique"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:871
+#: assets_dev/engine/data_tables/npc_news.txt:871
 msgid "Talking"
 msgstr "Hablar"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:872
+#: assets_dev/engine/data_tables/npc_news.txt:872
 msgid "Eric Von Stromgard"
 msgstr "Eric Von Stromgard"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:877
+#: assets_dev/engine/data_tables/npc_news.txt:877
 msgid "Cost of Food"
 msgstr "Costo de la comida"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:879
+#: assets_dev/engine/data_tables/npc_news.txt:879
 msgid "Price of riding"
 msgstr "Costo de cabalgar"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:880
+#: assets_dev/engine/data_tables/npc_news.txt:880
 msgid "Songs"
 msgstr "Canciones"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:881
+#: assets_dev/engine/data_tables/npc_news.txt:881
 msgid "Music of the Spheres"
 msgstr "Música de las Esferas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:882 assets_dev\engine\data_tables\npc_news.txt:884
+#: assets_dev/engine/data_tables/npc_news.txt:882 assets_dev/engine/data_tables/npc_news.txt:884
 msgid "Water walking Spells"
 msgstr "Andar sobre el Agua"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:883
+#: assets_dev/engine/data_tables/npc_news.txt:883
 msgid "Flying"
 msgstr "Volar"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:885
+#: assets_dev/engine/data_tables/npc_news.txt:885
 msgid "Retreat"
 msgstr "Retirada"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:886
+#: assets_dev/engine/data_tables/npc_news.txt:886
 msgid "Self Improvement"
 msgstr "Superación personal"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:888
+#: assets_dev/engine/data_tables/npc_news.txt:888
 msgid "Special Locations"
 msgstr "Lugares especiales"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:891
+#: assets_dev/engine/data_tables/npc_news.txt:891
 msgid "Tarot Cards"
 msgstr "Cartas de tarot"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:892
+#: assets_dev/engine/data_tables/npc_news.txt:892
 msgid "The West"
 msgstr "El oeste"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:897
+#: assets_dev/engine/data_tables/npc_news.txt:897
 msgid "Governor"
 msgstr "Gobernador"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:898
+#: assets_dev/engine/data_tables/npc_news.txt:898
 msgid "Hats"
 msgstr "Sombreros"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:899
+#: assets_dev/engine/data_tables/npc_news.txt:899
 msgid "Time of Wonders"
 msgstr "Tiempo de las Maravillas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:900
+#: assets_dev/engine/data_tables/npc_news.txt:900
 msgid "Majesty of Law"
 msgstr "Majestad de la ley"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:903
+#: assets_dev/engine/data_tables/npc_news.txt:903
 msgid "Magic Clothes"
 msgstr "Ropa mágica"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:904
+#: assets_dev/engine/data_tables/npc_news.txt:904
 msgid "Shoes"
 msgstr "Zapatos"
 
 # machine translation (Claude), review
-#: assets_dev\engine\data_tables\npc_news.txt:905
+#: assets_dev/engine/data_tables/npc_news.txt:905
 msgid "Intelligence"
 msgstr "Inteligencia"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:906
+#: assets_dev/engine/data_tables/npc_news.txt:906
 msgid "Grindstones"
 msgstr "Ruedas de molino"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:907
+#: assets_dev/engine/data_tables/npc_news.txt:907
 msgid "Timber Wars"
 msgstr "Guerras de la Madera"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:908
+#: assets_dev/engine/data_tables/npc_news.txt:908
 msgid "Church Design"
 msgstr "Obras de iglesias"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:912
+#: assets_dev/engine/data_tables/npc_news.txt:912
 msgid "Cow Shortage"
 msgstr "Falta de vacas"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:913
+#: assets_dev/engine/data_tables/npc_news.txt:913
 msgid "Extinction"
 msgstr "Extinción"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:914
+#: assets_dev/engine/data_tables/npc_news.txt:914
 msgid "Paper"
 msgstr "Papel"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:916
+#: assets_dev/engine/data_tables/npc_news.txt:916
 msgid "Holidays"
 msgstr "Vacaciones"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:917
+#: assets_dev/engine/data_tables/npc_news.txt:917
 msgid "Guards"
 msgstr "Guardias"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:919
+#: assets_dev/engine/data_tables/npc_news.txt:919
 msgid "Sundays"
 msgstr "Domingos"
 
 # machine translation (Claude, Latin American Spanish), review
-#: assets_dev\engine\data_tables\npc_news.txt:920
+#: assets_dev/engine/data_tables/npc_news.txt:920
 msgid "Worship of Baa"
 msgstr "Culto de Baa"
 

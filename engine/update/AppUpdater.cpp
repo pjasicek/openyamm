@@ -623,8 +623,9 @@ void AppUpdater::runDownload()
     {
         std::lock_guard<std::mutex> lock(m_mutex);
         m_status.state = UpdateState::Downloading;
-        m_status.message = contentOnly ? Engine::tr("Downloading the game content...")
-                                       : Engine::tr("Downloading OpenYAMM {release}...", {{"release", manifest.release}});
+        m_status.message = contentOnly
+            ? Engine::tr("Downloading the game content...")
+            : Engine::tr("Downloading OpenYAMM {release}...", {{"release", manifest.release}});
         m_status.totalBytes = plan.downloadBytes;
         m_status.packCount = plan.packsToDownload.size();
     }

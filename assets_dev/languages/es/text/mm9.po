@@ -43835,10 +43835,6 @@ msgstr ""
 #~ msgstr "Arado"
 
 # machine translation (Claude), review
-#~ msgid "Herbs"
-#~ msgstr "Hierbas"
-
-# machine translation (Claude), review
 #~ msgid "Hairbrush"
 #~ msgstr "Cepillo"
 
