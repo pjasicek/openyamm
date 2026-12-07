@@ -2131,9 +2131,9 @@ msgid ""
 "\n"
 "Bjarni Thorvaldssen, the Jarl of Sturmford has asked you to rid Anskram Keep in Sturmford of the imps that have inhabited it.  Destroy the portals they are coming from.  Return to him when you are finished."
 msgstr ""
-"Despejen la Fortaleza de Anskram.\n"
+"Despejen el Torreón de Anskram.\n"
 "\n"
-"Bjarni Thorvaldssen, el Jarl de Sturmford, les ha pedido que libren la Fortaleza de Anskram, en Sturmford, de los diablillos que la han ocupado. Destruyan los portales por los que llegan. Vuelvan con él cuando hayan terminado."
+"Bjarni Thorvaldssen, el Jarl de Sturmford, les ha pedido que libren el Torreón de Anskram, en Sturmford, de los diablillos que la han ocupado. Destruyan los portales por los que llegan. Vuelvan con él cuando hayan terminado."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/data_tables/english/quests_overlay.txt:380
@@ -2252,7 +2252,7 @@ msgid ""
 "\n"
 "You have destroyed the imp portals.  Return to Jarl Bjarni in Sturmford City."
 msgstr ""
-"Despejen la Fortaleza de Anskram.\n"
+"Despejen el Torreón de Anskram.\n"
 "\n"
 "Han destruido los portales de los diablillos. Vuelvan con el Jarl Bjarni en la Ciudad de Sturmford."
 
@@ -2395,9 +2395,9 @@ msgid ""
 "\n"
 "Travel to Anskram Keep in Sturmford and disable it's defenses by opening the portcullis and lowering the drawbridge.  Return to Jarl Sigmund of Drangheim when you are finished."
 msgstr ""
-"Desactiven las defensas de la Fortaleza de Anskram.\n"
+"Desactiven las defensas del Torreón de Anskram.\n"
 "\n"
-"Viajen a la Fortaleza de Anskram, en Sturmford, y desactiven sus defensas abriendo el rastrillo y bajando el puente levadizo. Vuelvan con el Jarl Sigmund de Drangheim cuando hayan terminado."
+"Viajen al Torreón de Anskram, en Sturmford, y desactiven sus defensas abriendo el rastrillo y bajando el puente levadizo. Vuelvan con el Jarl Sigmund de Drangheim cuando hayan terminado."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/data_tables/english/quests_overlay.txt:56
@@ -2406,9 +2406,9 @@ msgid ""
 "\n"
 "You've disabled Anskram Keep's defenses.  Return to Jarl Sigmund of Drangheim"
 msgstr ""
-"Desactiven las defensas de la Fortaleza de Anskram.\n"
+"Desactiven las defensas del Torreón de Anskram.\n"
 "\n"
-"Han desactivado las defensas de la Fortaleza de Anskram. Vuelvan con el Jarl Sigmund de Drangheim."
+"Han desactivado las defensas del Torreón de Anskram. Vuelvan con el Jarl Sigmund de Drangheim."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/data_tables/english/quests_overlay.txt:59
@@ -2580,9 +2580,10 @@ msgstr ""
 msgid "Arrow"
 msgstr "Flecha"
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/mm9/data_tables/item_sets.txt:3
 msgid "Broderick"
-msgstr ""
+msgstr "Broderick"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:10
@@ -3454,7 +3455,7 @@ msgstr "Lazo de Almas"
 msgid ""
 "Soulband wasn't so much created as it was evolved from something else.  It started its life as a trinket worn by a small child who became possessed by a Revenant.  Since that time it has passed from owner to owner, taking a little piece of them with it when it passed to its new owner. (Effects: +10 Speed, +50 SP, +5 Light Magic, +3 Meditation, faster recovery)"
 msgstr ""
-"Más que haber sido creado, Lazo de Almas evolucionó a partir de otra cosa. Empezó su vida como una baratija que llevaba un niño pequeño que fue poseído por un Renacido. Desde entonces ha pasado de dueño en dueño, llevándose un pedacito de cada uno cuando pasaba a su nuevo propietario. (Efectos: +10 a Velocidad, +50 a PH, +5 a Magia de la Luz, +3 a Meditación, recuperación más rápida)"
+"Más que haber sido creado, Lazo de Almas evolucionó a partir de otra cosa. Empezó su vida como una baratija que llevaba un niño pequeño que fue poseído por un Renacido. Desde entonces ha pasado de dueño en dueño, llevándose un pedacito de cada uno cuando pasaba a su nuevo propietario. (Efectos: +10 a Velocidad, +50 a PH, +5 a Magia de Luz, +3 a Meditación, recuperación más rápida)"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:17
@@ -3497,7 +3498,7 @@ msgstr ""
 msgid ""
 "This amulet was a gift from The Green Man.  Very few are blessed with a visit to The Green Man, and fewer still have a gift bestowed upon them for it. (Effects: +20 SP, +3 Meditation, +5 Light Magic, +5 Spirit Magic, regenerates HP)"
 msgstr ""
-"Este amuleto fue un regalo del Hombre Verde. Muy pocos tienen la dicha de recibir una visita del Hombre Verde, y menos aún reciben de él un regalo. (Efectos: +20 a PH, +3 a Meditación, +5 a Magia de la Luz, +5 a Magia del Espíritu, regenera PV)"
+"Este amuleto fue un regalo del Hombre Verde. Muy pocos tienen la dicha de recibir una visita del Hombre Verde, y menos aún reciben de él un regalo. (Efectos: +20 a PH, +3 a Meditación, +5 a Magia de Luz, +5 a Magia de Espíritu, regenera PV)"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:173
@@ -3509,7 +3510,7 @@ msgstr "Mountbatten"
 msgid ""
 "This amulet was carried by the four mystical sages, Dirk, Stig, Nasty, and Barry.  These four men had, for a time carried a message of peace and happiness to the Chedian, before they were chased out forever.  In their hurry to go, they left this behind. (Effects: +30 Personality, +5 Dark Magic, +3 Perception, immune to weakness and drunkenness)"
 msgstr ""
-"Este amuleto lo llevaban los cuatro sabios místicos: Dirk, Stig, Nasty y Barry. Durante un tiempo, estos cuatro hombres llevaron un mensaje de paz y felicidad a Chedian, hasta que los expulsaron para siempre. Con las prisas por marcharse, se lo dejaron olvidado. (Efectos: +30 a Personalidad, +5 a Magia de la Oscuridad, +3 a Percepción, inmunidad a la debilidad y la embriaguez)"
+"Este amuleto lo llevaban los cuatro sabios místicos: Dirk, Stig, Nasty y Barry. Durante un tiempo, estos cuatro hombres llevaron un mensaje de paz y felicidad a Chedian, hasta que los expulsaron para siempre. Con las prisas por marcharse, se lo dejaron olvidado. (Efectos: +30 a Personalidad, +5 a Magia de Oscuridad, +3 a Percepción, inmunidad a la debilidad y la embriaguez)"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:174
@@ -4766,7 +4767,7 @@ msgstr ""
 msgid "This is a letter to Eloise."
 msgstr "Es una carta para Eloise."
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:271 assets_dev/worlds/mm9/data_tables/readable_items.txt:50
 msgid "Memo"
 msgstr "Memorando"
@@ -5084,7 +5085,7 @@ msgstr "Es una carta para Lariee."
 msgid "This is a letter to Grenir."
 msgstr "Es una carta para Grenir."
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:315 assets_dev/worlds/mm9/data_tables/readable_items.txt:201
 msgid "Prayer"
 msgstr "Plegaria"
@@ -5698,14 +5699,14 @@ msgstr "Diario de Ramnivar"
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:39
 msgid "Bone Club"
-msgstr "Porra de Hueso"
+msgstr "Garrote de Hueso"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:39
 msgid "This club is just a thigh bone from a large animal."
 msgstr "Esta porra no es más que el fémur de un animal grande."
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/data_tables/items.txt:390 assets_dev/worlds/mm9/data_tables/readable_items.txt:506
 msgid "Note"
 msgstr "Nota"
@@ -5759,7 +5760,7 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:42
 msgid "Dragon Club"
-msgstr "Porra de Dragón"
+msgstr "Garrote de Dragón"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/items.txt:42
@@ -6495,7 +6496,7 @@ msgstr "Carámbano Lanzador"
 msgid "Ice Lobber"
 msgstr "Lanzador de Hielo"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:109 assets_dev/worlds/mm9/data_tables/monster_data.txt:110 assets_dev/worlds/mm9/data_tables/monster_data.txt:111
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:112
 msgid "Town Guard"
@@ -6561,7 +6562,7 @@ msgstr "Soldado del Clan"
 msgid "Clan Corporal"
 msgstr "Cabo del Clan"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:130
 msgid "Clan Sergeant"
 msgstr "Sargento del Clan"
@@ -6679,7 +6680,7 @@ msgstr "Trellborg"
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:159
 msgid "Kin Trellborg"
-msgstr "Trellborg Pariente"
+msgstr "Trellborg del Clan"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:160
@@ -6821,7 +6822,7 @@ msgstr "Gigante del Bosque"
 msgid "Yanmir"
 msgstr "Yanmir"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:197
 msgid "Dragon King"
 msgstr "Rey Dragón"
@@ -7604,7 +7605,7 @@ msgid ""
 "The Arslegard Bathhouse purchase by Jokull the Ugly for the sum of 40,000 gold.\n"
 "The bathhouse was purchased \"As is\".  No guarantees are made about it's suitability for function."
 msgstr ""
-"Compra de la Casa de Baños de Arslegard por Jokull el Feo por la suma de 40.000 monedas de oro.\n"
+"Compra de la Casa de Baños de Arslegard por Jokull el Feo por la suma de 40000 monedas de oro.\n"
 "La casa de baños se compró \"tal cual\". No se ofrece garantía alguna sobre su idoneidad para el uso."
 
 # machine translation (Claude), review
@@ -7613,7 +7614,7 @@ msgid ""
 "Purchased by Fre for the sum of 5,000 gold, one Emperor Goose.\n"
 "Arslegard Pet Shop"
 msgstr ""
-"Comprado por Fre por la suma de 5.000 monedas de oro: un ganso emperador.\n"
+"Comprado por Fre por la suma de 5000 monedas de oro: un ganso emperador.\n"
 "Tienda de Mascotas de Arslegard"
 
 # machine translation (Claude), review
@@ -15346,7 +15347,7 @@ msgstr "¿Poseen la habilidad?"
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC171.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC274.rude:1
 msgid "We'd like to become Experts in Light Magic."
-msgstr "Queremos llegar a Expertos en Magia de la Luz."
+msgstr "Queremos llegar a Expertos en Magia de Luz."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC171.rude:2
@@ -15358,7 +15359,7 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC171.rude:3 assets_dev/worlds/mm9/dialogue/rude/NPC274.rude:3
 msgid "We'd like to become Masters in Light Magic."
-msgstr "Queremos llegar a Maestros en Magia de la Luz."
+msgstr "Queremos llegar a Maestros en Magia de Luz."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC171.rude:4
@@ -15382,7 +15383,7 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC171.rude:5 assets_dev/worlds/mm9/dialogue/rude/NPC274.rude:5
 msgid "Where can we become Grandmasters in Light Magic?"
-msgstr "¿Dónde podemos llegar a Grandes Maestros en Magia de la Luz?"
+msgstr "¿Dónde podemos llegar a Grandes Maestros en Magia de Luz?"
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC172.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC172.rude:3
@@ -15392,12 +15393,12 @@ msgstr "¿Y creen que tienen suficiente habilidad?"
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC172.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC275.rude:1
 msgid "We'd like to become Experts in Dark Magic."
-msgstr "Queremos llegar a Expertos en Magia de la Oscuridad."
+msgstr "Queremos llegar a Expertos en Magia de Oscuridad."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC172.rude:3 assets_dev/worlds/mm9/dialogue/rude/NPC275.rude:3
 msgid "We'd like to become Masters in Dark Magic."
-msgstr "Queremos llegar a Maestros en Magia de la Oscuridad."
+msgstr "Queremos llegar a Maestros en Magia de Oscuridad."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC172.rude:4
@@ -15414,7 +15415,7 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC172.rude:5 assets_dev/worlds/mm9/dialogue/rude/NPC275.rude:5
 msgid "Where can we become Grandmasters in Dark Magic?"
-msgstr "¿Dónde podemos llegar a Grandes Maestros en Magia de la Oscuridad?"
+msgstr "¿Dónde podemos llegar a Grandes Maestros en Magia de Oscuridad?"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC172.rude:6 assets_dev/worlds/mm9/dialogue/rude/NPC180.rude:40 assets_dev/worlds/mm9/dialogue/rude/NPC239.rude:40
@@ -15430,7 +15431,7 @@ msgstr "Muy bien. Si tienen las habilidades, los entrenaré."
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC173.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC276.rude:1
 msgid "We'd like to become Experts in Spirit Magic."
-msgstr "Queremos ser Expertos en Magia del Espíritu."
+msgstr "Queremos ser Expertos en Magia de Espíritu."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC173.rude:2
@@ -15442,7 +15443,7 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC173.rude:3
 msgid "We'd like to become Master in Spirit Magic."
-msgstr "Queremos ser Maestros en Magia del Espíritu."
+msgstr "Queremos ser Maestros en Magia de Espíritu."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC173.rude:4
@@ -15465,7 +15466,7 @@ msgstr "Busquen a Gymir Lokissen en Lindisfarne."
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC173.rude:5 assets_dev/worlds/mm9/dialogue/rude/NPC276.rude:5
 msgid "Where can we become Grandmasters in Spirit Magic?"
-msgstr "¿Dónde podemos ser Grandes Maestros en Magia del Espíritu?"
+msgstr "¿Dónde podemos ser Grandes Maestros en Magia de Espíritu?"
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC174.rude:1 assets_dev/worlds/mm9/dialogue/rude/NPC174.rude:3
@@ -15613,12 +15614,12 @@ msgstr ""
 msgid "So you're for hire?"
 msgstr "¿Así que se te puede contratar?"
 
-# Latin American Spanish (MM678 Merge Redone translation), review
+# Latin American Spanish, quality review in context (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC177.rude:4
 msgid ""
 "Yes.  As I said, I'm a merchant.  I have a keen eye for quality, and a quick tongue.  I could help you get better prices for all the things you buy and sell."
 msgstr ""
-"Sí. Como ya les he dicho, soy mercader. Tengo buen ojo para la calidad y una lengua rápida. Podría ayudarlos a conseguir mejores precios en todo lo que compren y vendan."
+"Sí. Como ya les he dicho, soy mercader. Tengo buen ojo para la calidad y mucha labia. Podría ayudarlos a conseguir mejores precios en todo lo que compren y vendan."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC177.rude:5
@@ -21597,7 +21598,7 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC276.rude:3
 msgid "We'd like to become Masters in Spirit Magic."
-msgstr "Queremos ser Maestros en Magia del Espíritu."
+msgstr "Queremos ser Maestros en Magia de Espíritu."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC276.rude:4
@@ -23309,7 +23310,7 @@ msgstr ""
 msgid "Perhaps I can help you then."
 msgstr "Entonces quizá pueda ayudarlos."
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC308.rude:5
 msgid "Maybe some other time."
 msgstr "Quizá en otra ocasión."
@@ -26079,12 +26080,12 @@ msgstr "¡Lo tuve en mis manos! ¡Yo! Ojalá me lo hubiera quedado."
 msgid "What do you know about Everstrike?"
 msgstr "¿Qué sabes de Golpe Eterno?"
 
-# Latin American Spanish (MM678 Merge Redone translation), review
+# Latin American Spanish, quality review in context (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC363.rude:1
 msgid ""
 "In life, for a time I followed the Temple of Honk.  When I got here, I actually got to meet The Great Honk.  You can too!  He's in the Hall of the Gods!"
 msgstr ""
-"En vida seguí durante un tiempo al Templo de Honk. Cuando llegué aquí, ¡llegué a conocer al Gran Honk en persona! ¡Ustedes también pueden! ¡Está en el Salón de los Dioses!"
+"En vida seguí durante un tiempo al Templo de Honk. Al llegar aquí, ¡pude conocer al Gran Honk en persona! ¡Ustedes también pueden! ¡Está en el Salón de los Dioses!"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC363.rude:3
@@ -26571,7 +26572,7 @@ msgstr ""
 msgid ""
 "You've got the Fizbin!!  You wanna sell it?  Huh, do ya?  How much?  I'll give you a lot!  I've got some saved up.  How's 40,000 sound to you?  Good?"
 msgstr ""
-"¡¡Tienen el Fizbin!! ¿Me lo venden? ¿Eh, me lo venden? ¿Cuánto? ¡Les daré mucho! Tengo algo ahorrado. ¿Qué tal suenan 40.000? ¿Bien?"
+"¡¡Tienen el Fizbin!! ¿Me lo venden? ¿Eh, me lo venden? ¿Cuánto? ¡Les daré mucho! Tengo algo ahorrado. ¿Qué tal suenan 40000? ¿Bien?"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC382.rude:4
@@ -26790,12 +26791,12 @@ msgstr "¿Dónde podemos llegar a Grandes Maestros en Armas Arrojadizas?"
 msgid "We'd like to become Masters in Thrown Weapons."
 msgstr "Queremos ser Maestros en Armas Arrojadizas."
 
-# Latin American Spanish (MM678 Merge Redone translation), review
+# Latin American Spanish, quality review in context (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC389.rude:7
 msgid ""
 "It gets lonely out there.  If I were you, I'd hire a musician to keep me company."
 msgstr ""
-"Ahí fuera uno se siente muy solo. Yo que ustedes contrataría a un músico para que me hiciera compañía."
+"Allá afuera uno se siente muy solo. Yo que ustedes contrataría a un músico para que me hiciera compañía."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC39.rude:1
@@ -27338,10 +27339,10 @@ msgstr ""
 msgid "Yes!  What do you know about it?"
 msgstr "¡Sí! ¿Qué saben de ello?"
 
-# machine translation (Claude), review
+# machine translation (Claude, Latin American Spanish), reviewed twice, review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC40.rude:5 assets_dev/worlds/mm9/dialogue/rude/NPC53.rude:8 assets_dev/worlds/mm9/dialogue/rude/NPC68.rude:2
 msgid "Certainly"
-msgstr "Desde luego."
+msgstr "Desde luego"
 
 # Latin American Spanish, by hand
 #: assets_dev/worlds/mm9/dialogue/rude/NPC40.rude:5 assets_dev/worlds/mm9/dialogue/rude/NPC42.rude:6 assets_dev/worlds/mm9/dialogue/rude/NPC51.rude:11
@@ -27536,7 +27537,7 @@ msgstr "¡Fortaleza despejada!"
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC400.rude:4
 msgid "Player cleared out Anskram Keep"
-msgstr "El jugador despejó la Fortaleza de Anskram"
+msgstr "El jugador despejó el Torreón de Anskram"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC400.rude:5
@@ -27656,7 +27657,7 @@ msgstr "Puede que pueda ayudarlos, si tienen la destreza necesaria."
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC405.rude:2
 msgid "We'd like to become Grandmasters in Light Magic"
-msgstr "Nos gustaría ser Grandes Maestros en Magia de la Luz."
+msgstr "Nos gustaría ser Grandes Maestros en Magia de Luz."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC405.rude:3
@@ -27679,12 +27680,12 @@ msgstr "Adiós"
 msgid ""
 "That promotion is for only the most skilled in Dark Magic.  Do you possess the skills?"
 msgstr ""
-"Ese ascenso es solo para los más diestros en Magia de la Oscuridad. ¿Tienen la destreza necesaria?"
+"Ese ascenso es solo para los más diestros en Magia de Oscuridad. ¿Tienen la destreza necesaria?"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC406.rude:1
 msgid "We'd like to become Grandmaster in Dark Magic."
-msgstr "Nos gustaría ser Grandes Maestros en Magia de la Oscuridad."
+msgstr "Nos gustaría ser Grandes Maestros en Magia de Oscuridad."
 
 # Latin American Spanish, machine draft reviewed in context (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC407.rude:1
@@ -27702,7 +27703,7 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC407.rude:2
 msgid "We'd like to become Grandmasters in Spirit Magic"
-msgstr "Nos gustaría ser Grandes Maestros en Magia del Espíritu."
+msgstr "Nos gustaría ser Grandes Maestros en Magia de Espíritu."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC407.rude:3
@@ -29794,7 +29795,7 @@ msgstr ""
 msgid ""
 "There is a place called Anskram Keep in southern Sturmford that we used to use for the defense of our island.  If we are to defeat these invaders, you will need to clear the imps out."
 msgstr ""
-"Hay un lugar llamado la Fortaleza de Anskram, al sur de Sturmford, que usábamos para defender nuestra isla. Si queremos derrotar a estos invasores, tendrán que expulsar de allí a los diablillos."
+"Hay un lugar llamado el Torreón de Anskram, al sur de Sturmford, que usábamos para defender nuestra isla. Si queremos derrotar a estos invasores, tendrán que expulsar de allí a los diablillos."
 
 # Latin American Spanish, by hand
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:17
@@ -30113,7 +30114,7 @@ msgstr "¿De verdad? ¡Estupendo! ¿Dónde está? ¡Tenemos mucho de qué hablar
 msgid ""
 "Why should I?  They sent one of their agents into Anskram Keep and disabled all of its defenses!  They were planning an invasion already!!"
 msgstr ""
-"¿Por qué iba a hacerlo? ¡Enviaron a uno de sus agentes a la Fortaleza de Anskram y desactivaron todas sus defensas! ¡¡Ya estaban planeando una invasión!!"
+"¿Por qué iba a hacerlo? ¡Enviaron a uno de sus agentes al Torreón de Anskram y desactivaron todas sus defensas! ¡¡Ya estaban planeando una invasión!!"
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:5
@@ -30133,7 +30134,7 @@ msgstr "¡¿De verdad?! ¿¿Qué ha dicho?? ¿Y bien? ¡¡Desembuchen!!"
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:51
 msgid "Anskram Keep is clear."
-msgstr "La Fortaleza de Anskram está despejada."
+msgstr "El Torreón de Anskram está despejada."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC45.rude:51
@@ -30670,7 +30671,7 @@ msgstr ""
 # Latin American Spanish, by hand
 #: assets_dev/worlds/mm9/dialogue/rude/NPC49.rude:16 assets_dev/worlds/mm9/dialogue/rude/NPC51.rude:21
 msgid "What do you know about Anskram Keep?"
-msgstr "¿Qué sabes de la Fortaleza de Anskram?"
+msgstr "¿Qué sabes del Torreón de Anskram?"
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC49.rude:19
@@ -31944,12 +31945,12 @@ msgid ""
 msgstr ""
 "Están dispersos por todas partes. Lo mejor que pueden hacer es aceptar una misión de alguien."
 
-# Latin American Spanish (MM678 Merge Redone translation), review
+# Latin American Spanish, quality review in context (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC57.rude:7
 msgid ""
 "If you can find yourself an artifact, they're usually worth the trouble they cause."
 msgstr ""
-"Si consiguen encontrar un artefacto, suele merecer la pena por los problemas que causa."
+"Si consiguen encontrar un artefacto, suele valer la pena, por más problemas que cause."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC57.rude:8
@@ -32613,12 +32614,12 @@ msgstr ""
 msgid "What is the University?"
 msgstr "¿Qué es la Universidad?"
 
-# Latin American Spanish (MM678 Merge Redone translation), review
+# Latin American Spanish, quality review in context (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC69.rude:1
 msgid ""
 "Mommy gave a whole piece of gold for my birthday last year!  Can you believe that?  A whole gold piece!!"
 msgstr ""
-"¡Mamá me regaló una moneda de oro entera por mi cumpleaños el año pasado! ¿Se lo pueden creer? ¡¡Una moneda de oro entera!!"
+"¡Mamá me regaló una moneda de oro entera por mi cumpleaños el año pasado! ¿Pueden creerlo? ¡¡Una moneda de oro entera!!"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC69.rude:3
@@ -32946,7 +32947,7 @@ msgstr "¿Qué más les dijo?"
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC76.rude:10
 msgid "I've heard that there is a basilisk that lives near Anskram Keep."
-msgstr "He oído que cerca de la Fortaleza de Anskram vive un basilisco."
+msgstr "He oído que cerca del Torreón de Anskram vive un basilisco."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC76.rude:2
@@ -33028,7 +33029,7 @@ msgstr "Si tienen las habilidades necesarias, puedo enseñarles."
 msgid ""
 "There are foul things in Anskram Keep.  If I were going to go in there, I'd bring some healing potions for sure!"
 msgstr ""
-"En la Fortaleza de Anskram hay cosas horribles. Si yo fuera a entrar ahí, ¡me llevaría unas cuantas pociones curativas, seguro!"
+"En el Torreón de Anskram hay cosas horribles. Si yo fuera a entrar ahí, ¡me llevaría unas cuantas pociones curativas, seguro!"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC78.rude:10 assets_dev/worlds/mm9/dialogue/rude/NPC78.rude:6 assets_dev/worlds/mm9/dialogue/rude/NPC80.rude:9
@@ -33127,7 +33128,7 @@ msgstr "¡Tengan cuidado al salir!"
 msgid "Sorry.  Nevermind"
 msgstr "Perdona. No importa."
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/dialogue/rude/NPC8.rude:2
 msgid "OK."
 msgstr "De acuerdo."
@@ -33587,7 +33588,7 @@ msgstr "Díganles que nos reuniremos en Thronheim dentro de dos semanas."
 msgid ""
 "There is a fort called Anskram Keep along our border located in Sturmford.  It is rightfully ours.  Go to this fort, and disable all of its defenses.  Take this key.  One of our agents returned with it."
 msgstr ""
-"En nuestra frontera, en Sturmford, hay un fuerte llamado Fortaleza de Anskram. Nos pertenece por derecho. Vayan a ese fuerte y desactiven todas sus defensas. Tomen esta llave. Uno de nuestros agentes la trajo."
+"En nuestra frontera, en Sturmford, hay un fuerte llamado Torreón de Anskram. Nos pertenece por derecho. Vayan a ese fuerte y desactiven todas sus defensas. Tomen esta llave. Uno de nuestros agentes la trajo."
 
 # Latin American Spanish, by hand
 #: assets_dev/worlds/mm9/dialogue/rude/NPC87.rude:16
@@ -33769,7 +33770,7 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC87.rude:38
 msgid "We've disabled Anskram Keep's defenses."
-msgstr "Hemos desactivado las defensas de la Fortaleza de Anskram."
+msgstr "Hemos desactivado las defensas del Torreón de Anskram."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC87.rude:39
@@ -33882,10 +33883,10 @@ msgstr ""
 msgid "We will get you a treaty."
 msgstr "Le conseguiremos un tratado."
 
-# Latin American Spanish (MM678 Merge Redone translation), review
+# Latin American Spanish, quality review in context (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC88.rude:11
 msgid "So you have.  Congratulations.  You are hereby promoted to Assassins."
-msgstr "Así es. Felicidades. Por la presente los asciendo a Asesinos."
+msgstr "Así es. Felicitaciones. Por la presente los asciendo a Asesinos."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC88.rude:12
@@ -34390,12 +34391,12 @@ msgstr ""
 msgid "What news?"
 msgstr "¿Qué noticias?"
 
-# Latin American Spanish (MM678 Merge Redone translation), review
+# Latin American Spanish, quality review in context (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC96.rude:7
 msgid ""
 "Me?  Certainly you don't think I..?  No, I guess you do.  Alright, but you've got to promise not to tell who told you."
 msgstr ""
-"¿Yo? No pensarán que yo...? No, ya veo que sí. Está bien, pero tienen que prometer que no dirán quién se lo contó."
+"¿Yo? ¿No pensarán que yo...? No, ya veo que sí. Está bien, pero tienen que prometer que no dirán quién se lo contó."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC96.rude:7
@@ -34858,12 +34859,12 @@ msgstr ""
 msgid ""
 "Bjarni Thorvaldssen, the Jarl of Sturmford has asked you to rid Anskram Keep in Sturmford of the imps that have inhabited it.  Destroy the portals they are coming from.  Return to him when you are finished."
 msgstr ""
-"Bjarni Thorvaldssen, el Jarl de Sturmford, les ha pedido que libren la Fortaleza de Anskram, en Sturmford, de los diablillos que la han invadido. Destruyan los portales por los que llegan. Vuelvan con él cuando hayan terminado."
+"Bjarni Thorvaldssen, el Jarl de Sturmford, les ha pedido que libren el Torreón de Anskram, en Sturmford, de los diablillos que la han invadido. Destruyan los portales por los que llegan. Vuelvan con él cuando hayan terminado."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:13 assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:14
 msgid "Clear out Anskram Keep."
-msgstr "Limpien la Fortaleza de Anskram."
+msgstr "Limpien el Torreón de Anskram."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:130
@@ -35050,21 +35051,21 @@ msgstr ""
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:18 assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:19
 msgid "Disable Anskram Keep's defenses."
-msgstr "Desactiven las defensas de la Fortaleza de Anskram."
+msgstr "Desactiven las defensas del Torreón de Anskram."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:18
 msgid ""
 "Travel to Anskram Keep in Sturmford and disable it's defenses by opening the portcullis and lowering the drawbridge.  Return to Jarl Sigmund of Drangheim when you are finished."
 msgstr ""
-"Viajen a la Fortaleza de Anskram, en Sturmford, y desactiven sus defensas abriendo el rastrillo y bajando el puente levadizo. Vuelvan con el Jarl Sigmund de Drangheim cuando hayan terminado."
+"Viajen al Torreón de Anskram, en Sturmford, y desactiven sus defensas abriendo el rastrillo y bajando el puente levadizo. Vuelvan con el Jarl Sigmund de Drangheim cuando hayan terminado."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:19
 msgid ""
 "You've disabled Anskram Keep's defenses.  Return to Jarl Sigmund of Drangheim"
 msgstr ""
-"Han desactivado las defensas de la Fortaleza de Anskram. Vuelvan con el Jarl Sigmund de Drangheim."
+"Han desactivado las defensas del Torreón de Anskram. Vuelvan con el Jarl Sigmund de Drangheim."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:2
@@ -35131,12 +35132,12 @@ msgid ""
 msgstr ""
 "Vayan a la Reunión de Guberland y reten a Ivan el Listo a un concurso de preguntas. Vuelvan con el Jarl Markel de Guberland cuando lo hayan vencido."
 
-# Latin American Spanish (MM678 Merge Redone translation), review
+# Latin American Spanish, quality review in context (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:26
 msgid ""
 "You've beaten Ivan the Smart.  Return with the Victory Certificate to Jarl Markel of Guberland."
 msgstr ""
-"Han vencido a Ivan el Listo. Vuelvan con el Certificado de Victoria ante el Jarl Markel de Guberland."
+"Han vencido a Ivan el Listo. Lleven el Certificado de Victoria al Jarl Markel de Guberland."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC997.rude:27
@@ -36110,39 +36111,38 @@ msgstr ""
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC998.rude:43
 msgid "Treshi Yatol of Guberland teaches Light Magic."
-msgstr "Treshi Yatol, de Guberland, enseña Magia de la Luz."
+msgstr "Treshi Yatol, de Guberland, enseña Magia de Luz."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC998.rude:44
 msgid "Dagny Borkdotir of Thronheim teaches Light Magic."
-msgstr "Dagny Borkdotir, de Thronheim, enseña Magia de la Luz."
+msgstr "Dagny Borkdotir, de Thronheim, enseña Magia de Luz."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC998.rude:45
 msgid "Annabel A'Tryht of Lindisfarne is the Light Grandmaster."
-msgstr ""
-"Annabel A'Tryht, de Lindisfarne, es la Gran Maestra en Magia de la Luz."
+msgstr "Annabel A'Tryht, de Lindisfarne, es la Gran Maestra en Magia de Luz."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC998.rude:46
 msgid "Bohus Kinar of Guberland teaches Dark Magic."
-msgstr "Bohus Kinar, de Guberland, enseña Magia de la Oscuridad."
+msgstr "Bohus Kinar, de Guberland, enseña Magia de Oscuridad."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC998.rude:47
 msgid "Ran Tryygvadotir of Thronheim teaches Dark Magic."
-msgstr "Ran Tryygvadotir, de Thronheim, enseña Magia de la Oscuridad."
+msgstr "Ran Tryygvadotir, de Thronheim, enseña Magia de Oscuridad."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC998.rude:48
 msgid "Alanna Etzeldotir of Lindisfarne is the Dark Grandmaster."
 msgstr ""
-"Alanna Etzeldotir, de Lindisfarne, es la Gran Maestra en Magia de la Oscuridad."
+"Alanna Etzeldotir, de Lindisfarne, es la Gran Maestra en Magia de Oscuridad."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC998.rude:49
 msgid "Rya Fremi of Guberland teaches Spirit Magic."
-msgstr "Rya Fremi, de Guberland, enseña Magia del Espíritu."
+msgstr "Rya Fremi, de Guberland, enseña Magia de Espíritu."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC998.rude:5
@@ -36152,13 +36152,13 @@ msgstr "Los barriles amarillos aumentan la Precisión."
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC998.rude:50
 msgid "Fjall Bodilssen of Thronheim teaches Spirit Magic."
-msgstr "Fjall Bodilssen, de Thronheim, enseña Magia del Espíritu."
+msgstr "Fjall Bodilssen, de Thronheim, enseña Magia de Espíritu."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC998.rude:51
 msgid "Gymir Lokissen of Lindisfarne is the Spirit Grandmaster."
 msgstr ""
-"Gymir Lokissen, de Lindisfarne, es el Gran Maestro en Magia del Espíritu."
+"Gymir Lokissen, de Lindisfarne, es el Gran Maestro en Magia de Espíritu."
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC998.rude:52
@@ -36604,7 +36604,7 @@ msgstr "Purificaron el Altar del Portal a Ciudad de Drangheim."
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC999.rude:5
 msgid "Cleared out Anskram Keep."
-msgstr "Limpiaron la Fortaleza de Anskram."
+msgstr "Limpiaron el Torreón de Anskram."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC999.rude:50
@@ -36649,7 +36649,7 @@ msgstr "El Jarl Bjarni de Sturmford se ha unido a la coalición."
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC999.rude:8
 msgid "Disabled Anskram Keep's defenses."
-msgstr "Desactivaron las defensas de la Fortaleza de Anskram."
+msgstr "Desactivaron las defensas del Torreón de Anskram."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/NPC999.rude:9
@@ -37801,7 +37801,7 @@ msgstr "Hermano Ricar"
 msgid "Huckster"
 msgstr "Charlatán"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:11 assets_dev/worlds/mm9/data_tables/monster_data.txt:25 assets_dev/worlds/mm9/data_tables/monster_data.txt:32
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:39 assets_dev/worlds/mm9/data_tables/monster_data.txt:46 assets_dev/worlds/mm9/data_tables/monster_data.txt:53
 #: assets_dev/worlds/mm9/data_tables/monster_data.txt:60 assets_dev/worlds/mm9/data_tables/monster_data.txt:64 assets_dev/worlds/mm9/data_tables/monster_data.txt:68
@@ -38125,7 +38125,7 @@ msgstr "Bienvenidos."
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/dialogue/rude/TOPBLURB.rude:139
 msgid "The magic of the spirit."
-msgstr "La magia del espíritu."
+msgstr "La magia de espíritu."
 
 # Latin American Spanish (MM678 Merge Redone translation), review
 #: assets_dev/worlds/mm9/dialogue/rude/TOPBLURB.rude:14
@@ -39528,7 +39528,7 @@ msgstr ""
 "\n"
 "Cabo Smit"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/anskramkeep.lua:515 assets_dev/worlds/mm9/events/maps/chasmofthedead.lua:668
 msgid "Panel"
 msgstr "Panel"
@@ -39557,7 +39557,7 @@ msgid ""
 msgstr ""
 "Escritura de compraventa\n"
 "\n"
-"Compra de la Casa de Baños de Arslegard por Jokull el Feo por la suma de 40.000 monedas de oro.\n"
+"Compra de la Casa de Baños de Arslegard por Jokull el Feo por la suma de 40000 monedas de oro.\n"
 "La casa de baños se compró \"tal cual\". No se ofrece garantía alguna sobre su idoneidad para el uso."
 
 # machine translation (Claude), review
@@ -39742,7 +39742,7 @@ msgstr "La puerta está cerrada"
 msgid "Gas valve"
 msgstr "Válvula de gas"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/bathhouse.lua:272
 msgid "Warning"
 msgstr "Advertencia"
@@ -39809,7 +39809,7 @@ msgstr ""
 msgid "Manuscript"
 msgstr "Manuscrito"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/beethoven.lua:213 assets_dev/worlds/mm9/events/maps/beethoven.lua:214 assets_dev/worlds/mm9/events/maps/beethoven.lua:215
 msgid "Stone door"
 msgstr "Puerta de piedra"
@@ -39906,7 +39906,7 @@ msgstr "Lanzador del estrado"
 msgid "The chest is locked."
 msgstr "El cofre está cerrado"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/connectingtunnels.lua:56
 msgid "Coffin"
 msgstr "Ataúd"
@@ -39927,7 +39927,7 @@ msgstr "El espejo gira ({degrees} grados)."
 msgid "Magic carpet"
 msgstr "Alfombra mágica"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/darkpassageway.lua:511 assets_dev/worlds/mm9/events/maps/darkpassageway.lua:512 assets_dev/worlds/mm9/events/maps/darkpassageway.lua:513
 #: assets_dev/worlds/mm9/events/maps/darkpassageway.lua:514
 msgid "Mirror"
@@ -40245,7 +40245,7 @@ msgstr "Puerta de la celda"
 msgid "Antoni Banito"
 msgstr "Antoni Banito"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/drangheimprison.lua:504
 msgid "Grate"
 msgstr "Rejilla"
@@ -41044,7 +41044,7 @@ msgstr "Markel el Grande no notará que le falta uno de sus premios."
 msgid "Sickroom door"
 msgstr "Puerta de la enfermería"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/guberlandcity.lua:680 assets_dev/worlds/mm9/events/maps/traininghall.lua:398
 msgid "Bar"
 msgstr "Barra"
@@ -41226,7 +41226,7 @@ msgid ""
 msgstr ""
 "Escritura de compraventa\n"
 "\n"
-"Comprado por Fre por la suma de 5.000 monedas de oro: un ganso emperador.\n"
+"Comprado por Fre por la suma de 5000 monedas de oro: un ganso emperador.\n"
 "Tienda de Mascotas de Arslegard"
 
 # machine translation (Claude), review
@@ -41412,7 +41412,7 @@ msgstr "La máquina ruge, pero no hay Elixir de Defidación que beber."
 msgid "The engine roars, but no one is ready for the change."
 msgstr "La máquina ruge, pero nadie está preparado para el cambio."
 
-# Latin American Spanish (MM678 Merge Redone translation), review
+# Latin American Spanish, quality review in context (Claude), review
 #: assets_dev/worlds/mm9/events/maps/lichlab.lua:249
 msgid ""
 "The Skeleton Transformer\n"
@@ -41421,7 +41421,7 @@ msgid ""
 msgstr ""
 "El transformador de esqueletos\n"
 "\n"
-"Como ya les he dicho a todos en numerosas ocasiones, ¡no usen el transformador de esqueletos para depositar sus residuos experimentales! Ya van tres veces que he creado esqueletos a los que les salen brazos de más por las cuencas de los ojos, y a uno le salía un tentáculo del dedo. Estoy seguro de que al resto les parece muy divertido, ¡pero no lo toleraré si los atrapo!"
+"Como ya les he dicho a todos en numerosas ocasiones, ¡no usen el transformador de esqueletos para depositar sus residuos experimentales! Ya van tres veces que he creado esqueletos a los que les salen brazos de más por las cuencas de los ojos, y a uno le salía un tentáculo del dedo. Estoy seguro de que al resto de ustedes les parece muy divertido, ¡pero no lo toleraré si los atrapo!"
 
 # machine translation (Claude), review
 #: assets_dev/worlds/mm9/events/maps/lichlab.lua:250
@@ -41797,7 +41797,7 @@ msgstr ""
 msgid "Jail door"
 msgstr "Puerta del calabozo"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/sturmfordcity.lua:445
 msgid "Dimensional Travel"
 msgstr "Viaje Dimensional"
@@ -42392,7 +42392,7 @@ msgstr "Pincho"
 msgid "Hard rock"
 msgstr "Roca dura"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:981
 msgid "Cave wall"
 msgstr "Pared de la cueva"
@@ -42407,7 +42407,7 @@ msgstr "Estalactita"
 msgid "Torch"
 msgstr "Antorcha"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/thjoradmine.lua:985
 msgid "Mine cart"
 msgstr "Vagoneta"
@@ -43041,7 +43041,7 @@ msgstr ""
 msgid "The valve will not turn."
 msgstr "La válvula no gira."
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:471 assets_dev/worlds/mm9/events/maps/verhoffinruins.lua:472
 msgid "Bolt"
 msgstr "Cerrojo"
@@ -43728,10 +43728,6 @@ msgstr ""
 # machine translation (Claude), review
 #~ msgid "Plow"
 #~ msgstr "Arado"
-
-# machine translation (Claude), review
-#~ msgid "Herbs"
-#~ msgstr "Hierbas"
 
 # machine translation (Claude), review
 #~ msgid "Hairbrush"

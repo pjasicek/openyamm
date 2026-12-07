@@ -106,17 +106,17 @@ msgstr "Salir del Puesto Avanzado Pirata"
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/d07.lua:531 assets_dev/worlds/mm8/events/maps/d07.lua:533
 msgid "Leave Smuggler's Cove"
-msgstr "Salir de la Cueva de los Contrabandistas"
+msgstr "Salir de la Caleta de los Contrabandistas"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/d08.lua:134 assets_dev/worlds/mm8/events/maps/out02.lua:924
 msgid "You have killed all of the Dire Wolves"
-msgstr "Han matado a todos los Lobos Horrendos"
+msgstr "Han matado a todos los Lobos Feroces"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/d08.lua:427 assets_dev/worlds/mm8/events/maps/d08.lua:429
 msgid "Leave the Dire Wolf Den"
-msgstr "Salir de la Cueva del Lobo Horrendo"
+msgstr "Salir de la Cueva del Lobo Feroz"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/d09.lua:134 assets_dev/worlds/mm8/events/maps/d09.lua:140 assets_dev/worlds/mm8/events/maps/d09.lua:503
@@ -185,7 +185,7 @@ msgstr "¡Vilebite ya descansa en paz!"
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/d14.lua:449 assets_dev/worlds/mm8/events/maps/d14.lua:451
 msgid "Leave the Cyclops Larder"
-msgstr "Salir de la Alacena Cíclope"
+msgstr "Salir de la Despensa del Cíclope"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/d15.lua:419 assets_dev/worlds/mm8/events/maps/d15.lua:421 assets_dev/worlds/mm8/events/maps/d15.lua:423
@@ -216,7 +216,7 @@ msgstr "Salir de la Cueva del Dragón"
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/d18.lua:437 assets_dev/worlds/mm8/events/maps/d18.lua:439
 msgid "Leave the Naga Vault"
-msgstr "Salir de la Cripta de Naga"
+msgstr "Salir de la Bóveda de la Naga"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/d19.lua:262
@@ -296,7 +296,7 @@ msgstr "Salir del Laboratorio de la Nigromante Loca"
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/d21.lua:412 assets_dev/worlds/mm8/events/maps/d21.lua:414
 msgid "Leave the Vampire Crypt"
-msgstr "Salir de la Cripta Vampírica"
+msgstr "Salir de la Cripta de los Vampiros"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/d22.lua:514 assets_dev/worlds/mm8/events/maps/d22.lua:516
@@ -306,7 +306,7 @@ msgstr "Salir del Templo del Sol"
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/d23.lua:443 assets_dev/worlds/mm8/events/maps/d23.lua:445
 msgid "Leave the Druid Circle"
-msgstr "Salir del Círculo Druida Abandonado"
+msgstr "Salir del Círculo de los Druidas Abandonado"
 
 # imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm8/events/maps/d24.lua:791 assets_dev/worlds/mm8/events/maps/d24.lua:799
@@ -322,14 +322,14 @@ msgstr "Sus heridas comienzan a sanar"
 #: assets_dev/worlds/mm8/events/maps/d24.lua:941 assets_dev/worlds/mm8/events/maps/d24.lua:943 assets_dev/worlds/mm8/events/maps/d24.lua:945
 #: assets_dev/worlds/mm8/events/maps/d24.lua:947
 msgid "Leave Balthazar Lair"
-msgstr "Salir de la Guarida de Baltasar"
+msgstr "Salir de la Guarida de Balthazar"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/d25.lua:451 assets_dev/worlds/mm8/events/maps/d25.lua:453 assets_dev/worlds/mm8/events/maps/d25.lua:455
 #: assets_dev/worlds/mm8/events/maps/d25.lua:457 assets_dev/worlds/mm8/events/maps/d25.lua:459 assets_dev/worlds/mm8/events/maps/d25.lua:461
 #: assets_dev/worlds/mm8/events/maps/d25.lua:463 assets_dev/worlds/mm8/events/maps/d25.lua:465
 msgid "Leave the Barbarian Fortress"
-msgstr "Salir de la Fortaleza Bárbara"
+msgstr "Salir de la Fortaleza de los Bárbaros"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/d26.lua:463 assets_dev/worlds/mm8/events/maps/d26.lua:465
@@ -453,7 +453,7 @@ msgstr "No encuentran nada interesante"
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/d40.lua:710 assets_dev/worlds/mm8/events/maps/d40.lua:712
 msgid "Leave the Uplifted Library"
-msgstr "Salir de la Biblioteca Alzada"
+msgstr "Salir de la Biblioteca Elevada"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/d41.lua:415 assets_dev/worlds/mm8/events/maps/d41.lua:417
@@ -725,7 +725,7 @@ msgstr "Entrar al Puesto Avanzado Pirata"
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out01.lua:905 assets_dev/worlds/mm8/events/maps/out01.lua:907
 msgid "Enter the Uplifted Library"
-msgstr "Entrar a la Biblioteca Alzada"
+msgstr "Entrar a la Biblioteca Elevada"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out01.lua:913 assets_dev/worlds/mm8/events/maps/out01.lua:915
@@ -757,12 +757,12 @@ msgstr "+25 Fuerza (temporal)"
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out02.lua:1303 assets_dev/worlds/mm8/events/maps/out02.lua:1305
 msgid "Enter Smuggler's Cove"
-msgstr "Entrar en la Cueva de los Contrabandistas"
+msgstr "Entrar en la Caleta de los Contrabandistas"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out02.lua:1307 assets_dev/worlds/mm8/events/maps/out02.lua:1309
 msgid "Enter the Dire Wolf Den"
-msgstr "Entrar en la Cueva del Lobo Horrendo"
+msgstr "Entrar en la Cueva del Lobo Feroz"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out02.lua:1311 assets_dev/worlds/mm8/events/maps/out02.lua:1317 assets_dev/worlds/mm8/events/maps/out02.lua:1328
@@ -806,7 +806,7 @@ msgstr "¡Derrotaron a los invasores!"
 msgid "ethesunsh"
 msgstr "doElSol"
 
-# machine translation (Claude), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/mm8/events/maps/out02_mmmerge.lua:36 assets_dev/worlds/mm8/events/maps/out02_mmmerge.lua:38
 msgid "Dimensional Travel"
 msgstr "Viaje Dimensional"
@@ -891,7 +891,7 @@ msgstr "Entrar en la Tumba del Troll"
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out04.lua:401 assets_dev/worlds/mm8/events/maps/out04.lua:403
 msgid "Enter the Cyclops Larder"
-msgstr "Entrar en la Alacena Cíclope"
+msgstr "Entrar en la Despensa del Cíclope"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out04.lua:405 assets_dev/worlds/mm8/events/maps/out04.lua:407 assets_dev/worlds/mm8/events/maps/out04.lua:413
@@ -939,7 +939,7 @@ msgstr "Entrar en la Cueva del Dragón"
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out05.lua:541 assets_dev/worlds/mm8/events/maps/out05.lua:543
 msgid "Enter the Naga Vault"
-msgstr "Entrar en la Cripta de Naga"
+msgstr "Entrar en la Bóveda de la Naga"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out05.lua:545 assets_dev/worlds/mm8/events/maps/out05.lua:547
@@ -990,7 +990,7 @@ msgstr "Entrar en el Laboratorio de la Nigromante Loca"
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out06.lua:645 assets_dev/worlds/mm8/events/maps/out06.lua:647
 msgid "Enter the Vampire Crypt"
-msgstr "Entrar en la Cripta Vampírica"
+msgstr "Entrar en la Cripta de los Vampiros"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out07.lua:334
@@ -1005,7 +1005,7 @@ msgstr "Templo del Sol"
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out07.lua:353
 msgid "A Druid Circle"
-msgstr "Círculo Druida Abandonado"
+msgstr "Círculo de los Druidas Abandonado"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out07.lua:357
@@ -1020,7 +1020,7 @@ msgstr "Entrar en el Templo del Sol"
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out07.lua:490 assets_dev/worlds/mm8/events/maps/out07.lua:492
 msgid "Enter the Druid Circle"
-msgstr "Entrar en el Círculo Druida Abandonado"
+msgstr "Entrar en el Círculo de los Druidas Abandonado"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out07.lua:494 assets_dev/worlds/mm8/events/maps/out07.lua:496
@@ -1051,14 +1051,14 @@ msgstr "Portal al Plano del Agua"
 #: assets_dev/worlds/mm8/events/maps/out08.lua:305 assets_dev/worlds/mm8/events/maps/out08.lua:307 assets_dev/worlds/mm8/events/maps/out08.lua:317
 #: assets_dev/worlds/mm8/events/maps/out08.lua:319
 msgid "Enter the Balthazar Lair"
-msgstr "Entrar en la Guarida de Baltasar"
+msgstr "Entrar en la Guarida de Balthazar"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out08.lua:309 assets_dev/worlds/mm8/events/maps/out08.lua:311 assets_dev/worlds/mm8/events/maps/out08.lua:321
 #: assets_dev/worlds/mm8/events/maps/out08.lua:323 assets_dev/worlds/mm8/events/maps/out08.lua:325 assets_dev/worlds/mm8/events/maps/out08.lua:327
 #: assets_dev/worlds/mm8/events/maps/out08.lua:329 assets_dev/worlds/mm8/events/maps/out08.lua:331
 msgid "Enter the Barbarian Fortress"
-msgstr "Entrar en la Fortaleza Bárbara"
+msgstr "Entrar en la Fortaleza de los Bárbaros"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm8/events/maps/out08.lua:313 assets_dev/worlds/mm8/events/maps/out08.lua:315

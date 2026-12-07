@@ -4,10 +4,10 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: _base_es419\n"
+"Language: es-419\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/hesper/data_tables/continent_settings.txt:3 assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:25 assets_dev/worlds/hesper/world.yml:9
 msgid "Hesper"
 msgstr "Hesper"
@@ -478,9 +478,10 @@ msgid ""
 msgstr ""
 "Arrasen Puerta de Ceniza: maten a todos los defensores del campamento de guerra y quemen sus cuatro tiendas de la prole."
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/item_sets.txt:2 assets_dev/worlds/hesper/data_tables/item_sets.txt:3
 msgid "Kreegan Chitin"
-msgstr ""
+msgstr "Quitina Kreegan"
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/items.txt:10
@@ -1759,92 +1760,116 @@ msgstr "La luz de la Linterna se atenúa. \"Los injertos se leen en Hesper.\""
 msgid "The Lantern dims. \"The Crown is read on Hesper.\""
 msgstr "La luz de la Linterna se atenúa. \"La Corona se lee en Hesper.\""
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:14
 msgid "Cloudside · Darkside"
-msgstr ""
+msgstr "Lado de las Nubes · Lado Oscuro"
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:26
 msgid "A Kreegan hive world"
-msgstr ""
+msgstr "Un mundo colmena de los Kreegan"
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:27
 msgid "A dead hive world"
-msgstr ""
+msgstr "Un mundo colmena muerto"
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:3
 msgid ""
 "Gate network online, what is left of it. One thread still holds. It leads to Hesper."
 msgstr ""
+"La red de puertas está en línea, o lo que queda de ella. Un solo hilo resiste. Lleva a Hesper."
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:38
 msgid "Regions purged"
-msgstr ""
+msgstr "Regiones purgadas"
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:40
 msgid "Dungeons cleared"
-msgstr ""
+msgstr "Mazmorras despejadas"
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:47
 msgid "Gate Mesa · Kreegfall"
-msgstr ""
+msgstr "Mesa de la Puerta · Kreegfall"
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:47
 msgid "the Gate Mesa, Kreegfall"
-msgstr ""
+msgstr "la Mesa de la Puerta, Kreegfall"
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:48
 msgid "Creep beacon · Kreegfall"
-msgstr ""
+msgstr "Baliza Reptante · Kreegfall"
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:49
 msgid "the Creep beacon, Kreegfall"
-msgstr ""
+msgstr "la Baliza Reptante, Kreegfall"
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:5
 msgid ""
 "The gate web is silent. Finish the campaign of Enroth, Antagarich or Jadame to wake it."
 msgstr ""
+"La red de puertas está en silencio. Terminen la campaña de Enroth, Antagarich o Jadame para despertarla."
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:53
 msgid "Gap mouth · Vharakesh"
-msgstr ""
+msgstr "Boca del Desfiladero · Vharakesh"
 
+# Latin American Spanish, quality review in context (Claude), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:54
 msgid "the Gap mouth, Vharakesh"
-msgstr ""
+msgstr "la Boca del Desfiladero, Vharakesh"
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:58
 msgid "The Crown · Vharakesh"
-msgstr ""
+msgstr "La Corona · Vharakesh"
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:59
 msgid "the Crown, Vharakesh"
-msgstr ""
+msgstr "la Corona, Vharakesh"
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:6
 msgid "Travel between worlds through the Ancients' gates."
-msgstr ""
+msgstr "Viajen entre mundos a través de las puertas de los Antiguos."
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:64
 msgid "Signal II"
-msgstr ""
+msgstr "Señal II"
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:65
 msgid "Signal II · a frozen moon"
-msgstr ""
+msgstr "Señal II · una luna helada"
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:69
 msgid "A faint answer on the web"
-msgstr ""
+msgstr "Una respuesta débil en la red"
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:70
 msgid ""
 "A faint answer from far out on the web, beyond any gate the Ancients built."
 msgstr ""
+"Una respuesta débil desde muy lejos en la red, más allá de cualquier puerta que hayan construido los Antiguos."
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/web_of_worlds.yml:9
 msgid "Enroth · Antagarich · Jadame"
-msgstr ""
+msgstr "Enroth · Antagarich · Jadame"
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/events/common/hesper_common.lua:1215
@@ -2100,12 +2125,12 @@ msgid "A brood heart bursts and its spire cracks and falls. {count} left."
 msgstr ""
 "Un Corazón de la Prole revienta y su aguja se parte y cae. Quedan {count}."
 
-# machine translation (Claude, Latin American Spanish), review
+# Latin American Spanish, quality review in context (Claude), review
 #: assets_dev/worlds/hesper/events/common/hesper_crown.lua:360
 msgid ""
 "The jaw gate of the Brimstone Gap is shut and fused with brimstone. The fort's garrison holds it."
 msgstr ""
-"El portón de mandíbula del Desfiladero de Azufre está cerrado y soldado con azufre. La guarnición del fuerte lo custodia."
+"El portón mandíbula del Desfiladero de Azufre está cerrado y soldado con azufre. La guarnición del fuerte lo custodia."
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/events/common/hesper_crown.lua:386
@@ -2338,12 +2363,12 @@ msgid "Ashjaw hunts the black glass forest after dark."
 msgstr ""
 "Mandíbula de Ceniza caza en el bosque de vidrio negro después del anochecer."
 
-# machine translation (Claude, Latin American Spanish), review
+# Latin American Spanish, quality review in context (Claude), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:268
 msgid ""
 "The Gap fort is broken, and the jaw gate is open. Beyond it, the Brimstone Shelf. It is worse."
 msgstr ""
-"El fuerte del Desfiladero cayó, y el portón de mandíbula está abierto. Más allá, la Meseta de Azufre. Es peor."
+"El fuerte del Desfiladero cayó, y el portón mandíbula está abierto. Más allá, la Meseta de Azufre. Es peor."
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:270
@@ -2682,12 +2707,12 @@ msgid ""
 msgstr ""
 "Este pilón fue nuestro. Todavía me reconoce. La baliza despertó: una segunda puerta en la Red."
 
-# machine translation (Claude, Latin American Spanish), review
+# Latin American Spanish, quality review in context (Claude), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:682
 msgid ""
 "The relay is awake. It found your weakest point and improved it. It did not have to look far."
 msgstr ""
-"El repetidor despertó. Encontró su punto más débil y lo mejoró. No tuvo que buscar mucho."
+"El repetidor despertó. Encontró el punto más débil de ustedes y lo mejoró. No tuvo que buscar mucho."
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:686
@@ -2696,15 +2721,19 @@ msgid ""
 msgstr ""
 "Injertos de los Antiguos. La Colmena los coleccionaba, como colecciona todo. Llévenlos mejor que ella."
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:690
 msgid ""
 "This beacon answers the gate. Touch it and it sends you home, at no cost. Coming back is your spell."
 msgstr ""
+"Esta baliza responde a la puerta. Tóquenla y los enviará a casa, sin costo. Volver es cosa de su hechizo."
 
+# machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:694
 msgid ""
 "The gate ring opens onto your own world and asks nothing for it. I keep looking for the catch."
 msgstr ""
+"El anillo de la puerta se abre al mundo de ustedes y no pide nada a cambio. Sigo buscando la trampa."
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/events/common/hesper_data.lua:701
@@ -3140,12 +3169,12 @@ msgstr "Botón de la jaula"
 msgid "The cages are open."
 msgstr "Las jaulas están abiertas."
 
-# machine translation (Claude, Latin American Spanish), review
+# Latin American Spanish, quality review in context (Claude), review
 #: assets_dev/worlds/hesper/events/maps/hh_d03.lua:21
 msgid ""
 "The Derelict: an Ancient ship the hive is eating. Its armoury is forward, past the junction."
 msgstr ""
-"El Pecio: una nave de los Antiguos que la Colmena está devorando. Su arsenal está a proa, pasando el cruce."
+"El Pecio: una nave de los Antiguos que la Colmena está devorando. Su armería está a proa, pasando el cruce."
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/data_tables/map_stats.txt:6 assets_dev/worlds/hesper/events/maps/hh_d03.lua:52 assets_dev/worlds/hesper/events/maps/hh_d03.lua:54
@@ -3215,7 +3244,7 @@ msgstr "Los lechos de huevos se parten cuando entran al patio."
 msgid "The iris is sealed while the Sin-Harvester lives."
 msgstr "El iris está sellado mientras viva el Cosechador de Pecados."
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/hesper/events/maps/hh_d05.lua:256 assets_dev/worlds/hesper/events/maps/hh_d05.lua:258 assets_dev/worlds/hesper/events/maps/hh_d05.lua:261
 #: assets_dev/worlds/hesper/events/maps/hh_d05.lua:263 assets_dev/worlds/hesper/events/maps/hh_d08.lua:265 assets_dev/worlds/hesper/events/maps/hh_d08.lua:267
 #: assets_dev/worlds/hesper/events/maps/hh_d08.lua:76 assets_dev/worlds/hesper/events/maps/hh_d08.lua:78 assets_dev/worlds/hesper/events/maps/hh_d08.lua:81
@@ -3649,11 +3678,11 @@ msgstr ""
 msgid "Above, the storm is being drawn into the spire."
 msgstr "Allá arriba, la aguja atrae la tormenta."
 
-# machine translation (Claude, Latin American Spanish), review
+# Latin American Spanish, quality review in context (Claude), review
 #: assets_dev/worlds/hesper/events/maps/hh_d10.lua:198
 msgid "The rod crackles with the Ward's current. It will not carry you yet."
 msgstr ""
-"La varilla chisporrotea con la corriente de la barrera. Todavía no los llevará."
+"El Pararrayos chisporrotea con la corriente de la barrera. Todavía no los llevará."
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/events/maps/hh_d10.lua:201
@@ -4105,12 +4134,12 @@ msgstr ""
 msgid "Bone heap"
 msgstr "Montón de huesos"
 
-# machine translation (Claude, Latin American Spanish), review
+# Latin American Spanish, quality review in context (Claude), review
 #: assets_dev/worlds/hesper/events/maps/hh_d14.lua:490
 msgid ""
 "The Hive Queen is dead. Above you, for the first time in an age, Hesper's sky is clearing."
 msgstr ""
-"La Reina de la Colmena está muerta. Sobre ustedes, por primera vez en eras, el cielo de Hesper se despeja."
+"La Reina de la Colmena está muerta. Sobre ustedes, por primera vez en siglos, el cielo de Hesper se despeja."
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/events/maps/hh_d14.lua:494 assets_dev/worlds/hesper/events/maps/hh_d14.lua:496
@@ -4455,11 +4484,11 @@ msgstr "Estandarte de guerra"
 msgid "Brood cage"
 msgstr "Jaula de la prole"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:88 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1461 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1464
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1467 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1599 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1602
 msgid "Weapon rack"
-msgstr "Soporte de armas"
+msgstr "Armero"
 
 # machine translation (Claude, Latin American Spanish), review
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1470 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1473 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1476
@@ -4516,7 +4545,7 @@ msgstr "Carro de guerra"
 msgid "Burst eggs"
 msgstr "Huevos reventados"
 
-# machine translation (Claude, Latin American Spanish), review
+# imported from xeen-es-pr49.po
 #: assets_dev/worlds/hesper/data_tables/decoration_data.txt:93 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1716 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1719
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1722 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1725 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1728
 #: assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1731 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1734 assets_dev/worlds/hesper/events/maps/hh_vharakesh.lua:1737
@@ -4877,7 +4906,3 @@ msgid ""
 "The Hive Queen is dead and the brood is broken. Hesper's fires are cooling, its storms have cleared, and the Kreegan will not rise from this world again."
 msgstr ""
 "La Reina de la Colmena está muerta y la prole, deshecha. Los fuegos de Hesper se enfrían, sus tormentas se disiparon y los Kreegan no volverán a alzarse en este mundo."
-
-# machine translation (Claude, Latin American Spanish), review
-#~ msgid "Unknown Hesper directive: {key}"
-#~ msgstr "Directiva de Hesper desconocida: {key}"
