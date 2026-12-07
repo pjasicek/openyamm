@@ -2625,8 +2625,12 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
     // The Use key on a pack item uses or equips it (below); only a keyboard key, not the classic scheme's left button.
     const InputBinding useBinding = context.settingsSnapshot().keyboard.binding(KeyboardAction::Use);
     const bool useKeyBound = !searchTyping && useBinding.kind == InputBindingKind::Keyboard;
-    const bool useKeyPressed = useKeyBound && isScancodeNewlyPressed(context, input, useBinding.scancode);
-    const bool useKeyHeld = useKeyBound && input.isScancodeHeld(useBinding.scancode);
+    // A gamepad's Use button (LT by default; on a screen it is not a click) does what the Use key does.
+    const GameplayButtonInputState &padUse = input.gamepadActions[keyboardActionIndex(KeyboardAction::Use)];
+    const bool padUsePressed = !searchTyping && padUse.pressed;
+    const bool useKeyPressed =
+        (useKeyBound && isScancodeNewlyPressed(context, input, useBinding.scancode)) || padUsePressed;
+    const bool useKeyHeld = (useKeyBound && input.isScancodeHeld(useBinding.scancode)) || (!searchTyping && padUse.held);
     // Only Escape closes the screen (a missed Use press must not). The Escape that closed the alchemy bench or
     // cleared the item search keeps the screen open until it is released.
     const bool closePressed = !searchTyping
@@ -2718,6 +2722,200 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
     if (!isReadOnlyAdventurersInnView && context.heldInventoryItem().active)
     {
         addHudGamepadTargets(context, input, {"CharacterDollPanel", "CharacterInventoryGrid"});
+    }
+
+    // The rest of what findCharacterPointerTarget below finds, where it is not a drawn button or item (those come from
+    // GameplayHudOverlaySupport::addRenderedGamepadTargets): the inn's portraits, the cells and the jewellery and
+    // implant sockets an item in hand goes to, and the skill rows with their switches.
+    if (input.pGamepadTargets != nullptr && screenWidth > 0 && screenHeight > 0)
+    {
+        const auto resolveLayout = [&context, screenWidth, screenHeight](const std::string &layoutId)
+        {
+            const UiLayoutManager::LayoutElement *pLayout = context.findHudLayoutElement(layoutId);
+            return pLayout != nullptr
+                ? context.resolveHudLayoutElement(layoutId, screenWidth, screenHeight, pLayout->width, pLayout->height)
+                : std::nullopt;
+        };
+        const auto addLayout = [&input, &resolveLayout](const std::string &layoutId)
+        {
+            if (const std::optional<GameplayResolvedHudLayoutElement> resolved = resolveLayout(layoutId))
+            {
+                input.addGamepadTarget(resolved->x, resolved->y, resolved->width, resolved->height);
+            }
+        };
+
+        if (context.isAdventurersInnScreenActive())
+        {
+            addLayout("AdventurersInnExitButton");
+
+            if (pParty != nullptr && !pParty->isFull())
+            {
+                addLayout("AdventurersInnHireButton");
+            }
+
+            addLayout("AdventurersInnScrollUpButton");
+            addLayout("AdventurersInnScrollDownButton");
+
+            if (pParty != nullptr)
+            {
+                // As findCharacterPointerTarget lays out the visible portraits.
+                constexpr size_t VisibleColumns = 2;
+                constexpr size_t VisibleCount = 4 * VisibleColumns;
+                const GameplayUiViewportRect uiViewport =
+                    GameplayHudCommon::computeUiViewportRect(screenWidth, screenHeight);
+                const float baseScale =
+                    std::min(std::min(uiViewport.width / 640.0f, uiViewport.height / 480.0f), MaxUiScale);
+                const size_t scrollOffset = std::min(context.characterScreenReadOnly().adventurersInnScrollOffset,
+                    pParty->adventurersInnMembers().size());
+                const size_t visibleCount =
+                    std::min(VisibleCount, pParty->adventurersInnMembers().size() - scrollOffset);
+
+                for (size_t visibleIndex = 0; visibleIndex < visibleCount; ++visibleIndex)
+                {
+                    const float column = float(visibleIndex % VisibleColumns);
+                    const float row = float(visibleIndex / VisibleColumns);
+                    input.addGamepadTarget(uiViewport.x + (34.0f + column * (62.0f + 3.0f)) * baseScale,
+                        uiViewport.y + (47.0f + row * (72.0f + 3.0f)) * baseScale, 62.0f * baseScale,
+                        72.0f * baseScale);
+                }
+            }
+        }
+        else
+        {
+            const auto &screen = context.characterScreenReadOnly();
+            const bool held = !isReadOnlyAdventurersInnView && context.heldInventoryItem().active;
+            const bool implantsShown = pActiveCharacter != nullptr && pActiveCharacter->showsImplantSockets();
+            const bool implantsOpen = implantsShown && screen.dollImplantsOverlayOpen;
+
+            if (implantsShown)
+            {
+                addLayout("CharacterImplantsButton");
+            }
+
+            if (implantsOpen)
+            {
+                for (size_t socket = 0; socket < ImplantSocketCount; ++socket)
+                {
+                    addLayout("CharacterDollImplant" + std::string(ImplantSocketDisplayNames[socket]) + "Slot");
+                }
+            }
+            else if (held && screen.dollJewelryOverlayOpen)
+            {
+                // The jewellery overlay's sockets take an item in hand one by one (the paperdoll's other slots take it
+                // anywhere on the doll).
+                for (const char *pSlotId : {"CharacterDollAmuletSlot", "CharacterDollGauntletsSlot",
+                         "CharacterDollRing1Slot", "CharacterDollRing2Slot", "CharacterDollRing3Slot",
+                         "CharacterDollRing4Slot", "CharacterDollRing5Slot", "CharacterDollRing6Slot"})
+                {
+                    addLayout(pSlotId);
+                }
+            }
+
+            if (held && screen.page == GameplayUiController::CharacterPage::Inventory)
+            {
+                const std::optional<GameplayResolvedHudLayoutElement> grid = resolveCharacterInventoryGrid();
+
+                if (grid && pParty != nullptr && pActiveCharacter != nullptr)
+                {
+                    if (const std::optional<ItemPouch> shownPouch =
+                            GameplayHudOverlaySupport::inventoryPouchShown(context))
+                    {
+                        GameplayHudOverlaySupport::addGamepadCellTargets(input,
+                            GameplayHudOverlaySupport::pouchSlot(context, screen.inventoryPouch, *shownPouch, *grid));
+                    }
+                    else if (GameplayHudOverlaySupport::bagOverviewActive(context))
+                    {
+                        const int firstBag = InventoryBagOverview::firstBag(*pActiveCharacter);
+
+                        for (int bag = firstBag; bag < firstBag + InventoryBagOverview::Bags; ++bag)
+                        {
+                            GameplayHudOverlaySupport::addGamepadCellTargets(
+                                input, InventoryBagOverview::slot(*grid, bag));
+                        }
+                    }
+                    else
+                    {
+                        GameplayHudOverlaySupport::addGamepadCellTargets(input, grid->x, grid->y, grid->width,
+                            grid->height, Character::InventoryWidth, Character::InventoryHeight);
+                    }
+                }
+            }
+
+            if (screen.page == GameplayUiController::CharacterPage::Skills
+                && !GameplaySoloTalentsPage::pageShown(context))
+            {
+                const std::optional<GameplayResolvedHudLayoutElement> viewport =
+                    context.resolveHudLayoutElement("CharacterSkillsViewport", screenWidth, screenHeight, 0, 0);
+                // Only what shows in the (scrolling) viewport: the left stick scrolls the rest into it.
+                const auto addInViewport = [&input, &viewport](float x, float y, float width, float height)
+                {
+                    const float top = std::max(y, viewport->y);
+                    const float bottom = std::min(y + height, viewport->y + viewport->height);
+
+                    if (bottom - top >= height * 0.5f)
+                    {
+                        input.addGamepadTarget(x, top, width, bottom - top);
+                    }
+                };
+
+                if (viewport && pActiveCharacter != nullptr
+                    && gameRulesFor(context.partyReadOnly()).spells.spellRotation(*pActiveCharacter))
+                {
+                    if (const std::optional<GameplayHudOverlaySupport::SkillRotationSwitchRect> rotationSwitch =
+                            GameplayHudOverlaySupport::skillRotationSwitchRect(context, screenWidth, screenHeight))
+                    {
+                        addInViewport(rotationSwitch->labelLeft, rotationSwitch->y,
+                            rotationSwitch->right - rotationSwitch->labelLeft, rotationSwitch->height);
+                    }
+                }
+
+                const auto addSkillRows = [&](const char *pRegionId, const char *pLevelHeaderId,
+                                              const std::vector<CharacterSkillUiRow> &rows)
+                {
+                    const std::optional<GameplayResolvedHudLayoutElement> region = resolveLayout(pRegionId);
+                    const std::optional<GameplayResolvedHudLayoutElement> levelHeader = resolveLayout(pLevelHeaderId);
+
+                    if (!viewport || !region || !levelHeader)
+                    {
+                        return;
+                    }
+
+                    const float scale = region->scale;
+                    const float rowHeightPixels = skillRowHeight * scale;
+                    const float rowRight = levelHeader->x + levelHeader->width;
+
+                    for (size_t rowIndex = 0; rowIndex < rows.size(); ++rowIndex)
+                    {
+                        const float rowY = region->y + float(rowIndex) * rowHeightPixels;
+                        float rowLeft = region->x;
+
+                        // A switch row: its gem, then the rest of the row past the strip that takes no clicks.
+                        if (rows[rowIndex].switchOn)
+                        {
+                            const float gemLeft = region->x - GameplayHudOverlaySupport::SkillSwitchReach * scale;
+                            addInViewport(gemLeft, rowY,
+                                region->x + GameplayHudOverlaySupport::SkillSwitchGemWidth * scale - gemLeft,
+                                rowHeightPixels);
+                            rowLeft = region->x + GameplayHudOverlaySupport::SkillSwitchIndent * scale;
+                        }
+
+                        if (rowRight > rowLeft)
+                        {
+                            addInViewport(rowLeft, rowY, rowRight - rowLeft, rowHeightPixels);
+                        }
+                    }
+                };
+
+                addSkillRows("CharacterSkillsWeaponsListRegion", "CharacterSkillsWeaponsLevelHeader",
+                    skillUiData.weaponRows);
+                addSkillRows(
+                    "CharacterSkillsMagicListRegion", "CharacterSkillsMagicLevelHeader", skillUiData.magicRows);
+                addSkillRows(
+                    "CharacterSkillsArmorListRegion", "CharacterSkillsArmorLevelHeader", skillUiData.armorRows);
+                addSkillRows("CharacterSkillsMiscListRegion", "CharacterSkillsMiscLevelHeader", skillUiData.miscRows);
+                addSkillRows("CharacterSkillsTechListRegion", "CharacterSkillsTechLevelHeader", skillUiData.techRows);
+            }
+        }
     }
 
     const auto findCharacterPointerTarget =
@@ -4749,6 +4947,30 @@ void GameplayPartyOverlayInputController::handleCharacterOverlayInput(
             else
             {
                 useItem();
+            }
+
+            return;
+        }
+
+        // A gamepad's Use button over a worn item takes it off into the pack (it stays in hand when the pack is full).
+        // The keyboard's Use key leaves the paperdoll as it was.
+        if (padUsePressed && hoveredCharacterTarget.type == GameplayCharacterPointerTargetType::EquipmentSlot
+            && pHoveredOwner != nullptr && pParty != nullptr && !context.heldInventoryItem().active
+            && !isReadOnlyAdventurersInnView && !isInventorySpellTargetMode)
+        {
+            if (!selectedPartyMemberCanAct)
+            {
+                context.setStatusBarEvent(Engine::tr("Can't do that"));
+                return;
+            }
+
+            activateCharacterTarget(hoveredCharacterTarget, mouseX, mouseY);
+
+            if (context.heldInventoryItem().active
+                && pParty->tryAutoPlaceItemInMemberInventory(selectedPartyMemberIndex, context.heldInventoryItem().item))
+            {
+                context.heldInventoryItem() = {};
+                pParty->clearHeldItemForQueries();
             }
 
             return;

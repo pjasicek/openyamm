@@ -202,6 +202,12 @@ public:
     std::vector<GameplayRenderedInspectableHudItem> &renderedInspectableHudItems();
     const std::vector<GameplayRenderedInspectableHudItem> &renderedInspectableHudItems() const;
     void clearRenderedInspectableHudItems();
+    // The buttons the screens drew this frame (GameplayScreenRuntime::resolveInteractiveAssetName, GameplayUiSkin's,
+    // the benches' and the Obsidian painter's buttons), for a gamepad's D-pad; cleared with the rendered items.
+    void addRenderedGamepadButton(float x, float y, float width, float height);
+    const std::vector<GameplayRenderedGamepadButton> &renderedGamepadButtons() const;
+    // While set (the gameplay HUD drawn under a screen), what is drawn is not a D-pad target.
+    void setGamepadTargetRecordingSuppressed(bool suppressed);
     GameplayHudScreenState renderedInspectableHudScreenState() const;
     void setRenderedInspectableHudScreenState(GameplayHudScreenState state);
     // Loads every continent's Town Portal map and shows `continentGroupName`'s (empty: the current map's continent).
@@ -542,6 +548,8 @@ private:
     std::unordered_map<std::string, float> m_hudLayoutRuntimeWidthOverrides;
     std::unordered_map<std::string, float> m_hudLayoutRuntimeHeightOverrides;
     std::vector<GameplayRenderedInspectableHudItem> m_renderedInspectableHudItems;
+    std::vector<GameplayRenderedGamepadButton> m_renderedGamepadButtons;
+    bool m_gamepadTargetRecordingSuppressed = false;
     GameplayHudScreenState m_renderedInspectableHudScreenState = GameplayHudScreenState::Gameplay;
     std::string m_townPortalDestinationsMapFileName;
     std::vector<GameplayTownPortalContinent> m_townPortalContinents;

@@ -1116,6 +1116,13 @@ void GameInputSystem::updateFromEngineInput(
         }
     }
 
+    for (size_t actionIndex = 0; actionIndex < gamepad.actionHeld.size(); ++actionIndex)
+    {
+        m_frame.gamepadActions[actionIndex] =
+            buildButtonState(gamepad.actionHeld[actionIndex], m_previousGamepadActionHeld[actionIndex]);
+    }
+
+    m_previousGamepadActionHeld = gamepad.actionHeld;
     m_previousKeyboardHeld = m_frame.keyboardHeld;
     m_previousActionHeld = actionHeld;
     m_previousLeftMouseButtonHeld = leftMouseButtonHeld;
@@ -1187,6 +1194,11 @@ GamepadFrameOutput GameInputSystem::updateGamepad(
     GamepadFrameOutput output = m_gamepadMapper.update(input, gamepadMapperSettings(settings.gamepad));
 
     // The D-pad moves the pointer to the nearest button that way, among what the screen showed last frame.
+    if (output.pointer)
+    {
+        m_frame.gamepadNavigation = output.navigation;
+    }
+
     if (output.pointer && output.navigation != 0)
     {
         for (const uint8_t direction :

@@ -4878,6 +4878,12 @@ const std::string *GameplayScreenRuntime::resolveInteractiveAssetName(
         pointerY,
         isLeftMousePressed);
 
+    // Only the renderers ask this, for what they draw: an interactive element drawn is a button for a pad's D-pad.
+    if (layout.interactive)
+    {
+        uiRuntime().addRenderedGamepadButton(resolved.x, resolved.y, resolved.width, resolved.height);
+    }
+
     if (pAssetName == nullptr)
     {
         return nullptr;

@@ -2,6 +2,7 @@
 
 #include "engine/Localization.h"
 #include "game/events/EventDialogContent.h"
+#include "game/gameplay/GameplayInputFrame.h"
 #include "game/gameplay/GameplayRuntimeInterfaces.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/gameplay/Mm9DialogueSpeaker.h"
@@ -786,6 +787,32 @@ std::optional<size_t> GameplayMm9TalkBar::actionAtPoint(GameplayScreenRuntime &c
     }
 
     return std::nullopt;
+}
+
+void GameplayMm9TalkBar::addGamepadTargets(
+    GameplayScreenRuntime &context, const GameplayInputFrame &input, int width, int height)
+{
+    const std::optional<Layout> bar = input.pGamepadTargets != nullptr ? layout(context, width, height) : std::nullopt;
+
+    if (!bar)
+    {
+        return;
+    }
+
+    for (const Row &row : bar->rows)
+    {
+        input.addGamepadTarget(row.box.x, row.box.y, row.box.width, row.box.height);
+    }
+
+    if (bar->scrollUpAction)
+    {
+        input.addGamepadTarget(bar->scrollUp.x, bar->scrollUp.y, bar->scrollUp.width, bar->scrollUp.height);
+    }
+
+    if (bar->scrollDownAction)
+    {
+        input.addGamepadTarget(bar->scrollDown.x, bar->scrollDown.y, bar->scrollDown.width, bar->scrollDown.height);
+    }
 }
 
 int GameplayMm9TalkBar::scrollButtonAtPoint(GameplayScreenRuntime &context, int width, int height, float x, float y)

@@ -11,6 +11,7 @@
 namespace OpenYAMM::Game
 {
 class GameplayScreenRuntime;
+struct GameplayInputFrame;
 class Party;
 struct Character;
 struct InventoryItem;
@@ -155,6 +156,17 @@ public:
         int height,
         float x,
         float y);
+    // For a gamepad's D-pad (GameplayInputFrame::addGamepadTarget): the buttons and items the screens drew last frame,
+    // not those of the gameplay HUD under them. An item's target is the opaque pixel of its picture nearest its middle
+    // that no item drawn over it covers, where a click or the X button's inspection finds it.
+    static void addRenderedGamepadTargets(const GameplayScreenRuntime &context, const GameplayInputFrame &input);
+    // Every cell of a grid as a D-pad target, for an item in hand to go to any of them.
+    static void addGamepadCellTargets(const GameplayInputFrame &input, float x, float y, float width, float height,
+        int columns, int rows);
+    static void addGamepadCellTargets(const GameplayInputFrame &input, const InventoryBagOverview::Slot &slot);
+    // The cells of the party's inventory beside a chest or in a shop, as nestedInventoryCellAt finds them.
+    static void addNestedInventoryGamepadCells(
+        const GameplayScreenRuntime &context, const GameplayInputFrame &input, int width, int height);
     // The inventory's item search while it filters (the inventory page, something typed), parsed; none otherwise.
     static std::optional<ItemSearch::Query> inventorySearchQuery(const GameplayScreenRuntime &context);
     // What the item search looks through, in lower case: the item's name, type and rarity, its enchantments and the

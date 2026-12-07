@@ -38,6 +38,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdlib>
 #include <limits>
 #include <optional>
 #include <random>
@@ -3878,6 +3879,33 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
             view.interactionState().houseBankConfirmLatch = false;
         }
 
+        // A gamepad has no digits: the left stick (the wheel on a screen) adds or takes 100, X puts in the whole sum
+        // (the party's gold to deposit, the bank's to withdraw) and A, off Goodbye, confirms.
+        const bool padAmount = input.gamepadPointerActive && view.party() != nullptr;
+
+        if (padAmount && (input.mouseWheelDelta != 0.0f || input.rightMouseButton.pressed))
+        {
+            const Party &party = *view.party();
+            const int64_t most = std::max<int64_t>(0,
+                view.houseBankState().inputMode == GameplayUiController::HouseBankInputMode::Withdraw
+                    ? party.bankGold()
+                    : party.gold());
+            const std::string &text = view.houseBankState().inputText;
+            int64_t amount = text.empty() ? 0 : std::atoll(text.c_str());
+
+            if (input.rightMouseButton.pressed)
+            {
+                amount = most;
+            }
+            else
+            {
+                amount += input.mouseWheelDelta > 0.0f ? 100 : -100;
+            }
+
+            amount = std::clamp<int64_t>(amount, 0, most);
+            view.houseBankState().inputText = amount > 0 ? std::to_string(amount) : std::string();
+        }
+
         view.refreshHouseBankInputDialog();
 
         const HudPointerState pointerState = pointerStateFromInput(input);
@@ -3908,6 +3936,15 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
 
                 return {};
             };
+
+        if (padAmount && input.leftMouseButton.pressed && !view.houseBankState().inputText.empty()
+            && findDialogueCloseTarget(input.pointerX, input.pointerY).type == GameplayDialoguePointerTargetType::None)
+        {
+            view.confirmHouseBankInput();
+            view.refreshHouseBankInputDialog();
+            view.interactionState().dialogueClickLatch = true;
+            return;
+        }
 
         handlePointerClickRelease(
             pointerState,
@@ -4458,6 +4495,11 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
 
             if (view.activeEventDialog().presentation == EventDialogPresentation::Mm9Rude)
             {
+                if (listGamepadTargets)
+                {
+                    GameplayMm9TalkBar::addGamepadTargets(view, input, screenWidth, screenHeight);
+                }
+
                 const int scroll =
                     GameplayMm9TalkBar::scrollButtonAtPoint(view, screenWidth, screenHeight, mouseX, mouseY);
 
@@ -4506,6 +4548,12 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                         pGoodbyeLayout->width,
                         pGoodbyeLayout->height)
                     : std::nullopt;
+
+                if (resolvedGoodbye && listGamepadTargets)
+                {
+                    input.addGamepadTarget(
+                        resolvedGoodbye->x, resolvedGoodbye->y, resolvedGoodbye->width, resolvedGoodbye->height);
+                }
 
                 if (resolvedGoodbye
                     && mouseX >= resolvedGoodbye->x
@@ -4571,6 +4619,11 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                         const float portraitY = std::round(
                             useTwoColumns ? contentY + static_cast<float>(row) * rowStep : contentY);
 
+                        if (listGamepadTargets)
+                        {
+                            input.addGamepadTarget(portraitX, portraitY, portraitBorderSize, portraitBorderSize);
+                        }
+
                         if (mouseX >= portraitX
                             && mouseX < portraitX + portraitBorderSize
                             && mouseY >= portraitY
@@ -4629,6 +4682,11 @@ void GameplayOverlayInputController::handleDialogueOverlayInput(
                                 pOkLayout->width,
                                 pOkLayout->height)
                             : std::nullopt;
+
+                        if (resolvedOk && !view.activeEventDialog().actions.empty() && listGamepadTargets)
+                        {
+                            input.addGamepadTarget(resolvedOk->x, resolvedOk->y, resolvedOk->width, resolvedOk->height);
+                        }
 
                         if (resolvedOk
                             && !view.activeEventDialog().actions.empty()
@@ -5012,6 +5070,22 @@ void GameplayOverlayInputController::handleLootOverlayInput(
             view.inventoryNestedOverlay().active
             && view.inventoryNestedOverlay().mode == GameplayUiController::InventoryNestedOverlayMode::ChestTransfer
             && view.party() != nullptr;
+
+        // A gamepad's D-pad: with an item in hand, every cell it can go to (the chest's, or the party's inventory
+        // shown over it). The items and buttons drawn are listed already (addRenderedGamepadTargets).
+        if (input.pGamepadTargets != nullptr && view.heldInventoryItem().active)
+        {
+            if (inventoryNestedOverlayActive)
+            {
+                GameplayHudOverlaySupport::addNestedInventoryGamepadCells(view, input, screenWidth, screenHeight);
+            }
+            else if (const std::optional<GameplayScreenRuntime::ResolvedHudLayoutElement> chestGrid =
+                         view.resolveChestGridArea(screenWidth, screenHeight))
+            {
+                GameplayHudOverlaySupport::addGamepadCellTargets(input, chestGrid->x, chestGrid->y, chestGrid->width,
+                    chestGrid->height, int(pChestView->gridWidth), int(pChestView->gridHeight));
+            }
+        }
 
         if (inventoryNestedOverlayActive && view.inventoryNestedOverlay().active)
         {

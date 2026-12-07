@@ -55,6 +55,7 @@
 #include "game/tables/NpcDialogTable.h"
 #include "game/ui/GameplayFormationBuilder.h"
 #include "game/ui/GameplayMapEntrances.h"
+#include "game/ui/GameplayQuickItems.h"
 #include "game/ui/GameplayWebOfWorlds.h"
 #include "game/ui/GameplaySoloBarSelector.h"
 #include "game/ui/screens/ArcomageScreen.h"
@@ -16947,9 +16948,12 @@ void GameApplication::renderFrame(int width, int height, float mouseWheelDelta, 
     m_gameInputSystem.setGamepadEnabled(m_settings.gamepad.enabled);
     m_gameInputSystem.setGamepadButtonsCaptured(
         pActiveScreenForInput != nullptr && pActiveScreenForInput->capturesGamepadButtons());
-    // Play itself, no screen over it: there a right button bound to an action is that action's (issue #85).
+    // Play itself, no screen over it: there a right button bound to an action is that action's (issue #85). The quick
+    // item popups (potions, scrolls) and the open ring sit over play but take the pointer: there the pad's right stick
+    // moves the pointer and A clicks, as on a screen.
     m_gameInputSystem.setRightButtonInPlay(
-        pActiveScreenForInput == nullptr && hudScreenStateForInput == GameplayHudScreenState::Gameplay);
+        pActiveScreenForInput == nullptr && hudScreenStateForInput == GameplayHudScreenState::Gameplay
+        && !GameplayQuickItems::needsCursor(m_gameSession.gameplayScreenRuntime()));
     m_gameInputSystem.updateFromEngineInput(
         width,
         height,

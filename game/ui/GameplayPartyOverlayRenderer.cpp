@@ -5981,6 +5981,9 @@ void GameplayPartyOverlayRenderer::renderSpellbookOverlay(GameplayScreenRuntime 
     for (const SpellbookSkinTab &tab : skinTabs)
     {
         const bool isActive = tab.school == spellbook.school;
+        // A skinned tab and spell are drawn by hand, not as interactive layouts: they are listed for a pad's D-pad here.
+        const GameplayScreenRuntime::ResolvedHudLayoutElement tabScreen = spellbookSkinScreenRect(*resolvedRoot, tab.rect);
+        context.gameplayUiRuntime().addRenderedGamepadButton(tabScreen.x, tabScreen.y, tabScreen.width, tabScreen.height);
 
         if (tab.pPage != nullptr)
         {
@@ -6135,9 +6138,12 @@ void GameplayPartyOverlayRenderer::renderSpellbookOverlay(GameplayScreenRuntime 
                 continue;
             }
 
+            const GameplayScreenRuntime::ResolvedHudLayoutElement spellScreen =
+                spellbookSkinScreenRect(*resolvedRoot, spell.rect);
+            context.gameplayUiRuntime().addRenderedGamepadButton(
+                spellScreen.x, spellScreen.y, spellScreen.width, spellScreen.height);
             const bool isHighlighted = spellbook.selectedSpellId == spell.spellId
-                || GameplayHudCommon::isPointerInsideResolvedElement(
-                    spellbookSkinScreenRect(*resolvedRoot, spell.rect), mouseX, mouseY);
+                || GameplayHudCommon::isPointerInsideResolvedElement(spellScreen, mouseX, mouseY);
             renderSkinAsset(isHighlighted ? spell.pHighlightedAsset : spell.pAsset, spell.rect);
         }
     }

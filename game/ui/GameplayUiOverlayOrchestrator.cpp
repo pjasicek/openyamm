@@ -18,6 +18,7 @@
 #include "game/ui/GameplayUiRenderer.h"
 #include "game/gameplay/GameplayScreenRuntime.h"
 #include "game/ui/GameplayPartyOverlayRenderer.h"
+#include "game/ui/GameplayUiRuntime.h"
 
 #include <SDL3/SDL.h>
 
@@ -190,10 +191,13 @@ void GameplayUiOverlayOrchestrator::renderStandardOverlays(
         }
         recordStage(&GameplayUiOverlayFramePerformanceDiagnostics::characterBelowNanoseconds);
 
+        // The gameplay HUD's buttons and items are not a screen's: a gamepad's D-pad does not step to them.
+        overlayContext.gameplayUiRuntime().setGamepadTargetRecordingSuppressed(true);
         GameplayUiRenderer::renderGameplayHudArt(overlayContext, width, height);
         recordStage(&GameplayUiOverlayFramePerformanceDiagnostics::hudArtNanoseconds);
         GameplayHudRenderer::renderGameplayHud(overlayContext, width, height);
         recordStage(&GameplayUiOverlayFramePerformanceDiagnostics::hudNanoseconds);
+        overlayContext.gameplayUiRuntime().setGamepadTargetRecordingSuppressed(false);
 
         if (config.renderChestAboveHud)
         {

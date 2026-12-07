@@ -388,6 +388,11 @@ public:
     void button(const Rect &box, const std::string &label, bool danger, bool enabled, bool hovered, bool pressed,
         bool arrow = false) const
     {
+        if (enabled)
+        {
+            m_context.gameplayUiRuntime().addRenderedGamepadButton(box.x, box.y, box.width, box.height);
+        }
+
         const std::string base = std::string("hud_x2/menus/omenu_button_") + (danger && enabled ? "danger_" : "small_");
         const std::string state = !enabled ? "disabled" : pressed ? "pressed" : hovered ? "hover" : "default";
         texture(base + state + ".png", box);

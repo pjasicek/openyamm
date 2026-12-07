@@ -37,20 +37,31 @@ so the pad sets actions directly, as the mobile touch controls do, instead of fa
   from the mouse. A screen that opens while the left stick is pushed waits for it to centre before scrolling.
 - A pad unplugged mid-press acts on nothing (no Back tap, no click on release).
 - Back held for any time and released alone is a tap, as in PR #87 (no time limit).
+- The potion and scroll popups and the quick item ring take the pointer although they sit over play
+  (`GameplayQuickItems::needsCursor`): there the pad works as on a screen.
+- The Use button (LT) on the character page uses or equips the pack item under the pointer, as the keyboard's Use
+  key does (`GameplayInputFrame::gamepadActions`, the pad's own actions); over a worn item it takes it off into the
+  pack. The bank's amount: the left stick adds or takes 100, X puts in the whole sum, A confirms.
 
 ## D-pad targets
 
 A screen lists what can be clicked each frame while a pad is connected (`GameplayInputFrame::addGamepadTarget`). The
-D-pad steps among last frame's list. Listed in 3.11:
+D-pad steps among last frame's list; the smallest target under the pointer is the one it is on. Listed:
 
 - every `MenuDesignScreen` hotspot (main menu, pause menu, settings, save/load, new game), sliders adjustable;
-- rest buttons, dialogue topics and Goodbye (and the map transition reset popup's buttons), the character page's
-  tab buttons and Exit (with an item in hand also the doll and the bag), the journal's tabs, Close and map zoom.
+- everything the gameplay screens drew last frame (`GameplayHudOverlaySupport::addRenderedGamepadTargets`): each
+  interactive layout element drawn (`GameplayScreenRuntime::resolveInteractiveAssetName`), each `GameplayUiSkin`,
+  bench and Obsidian button, and each rendered inspectable item (paperdoll, pack, bags and pouches, shop shelves,
+  chests, the ledger, the benches), at the opaque pixel nearest its middle that nothing drawn over it covers. The
+  gameplay HUD drawn under a screen is left out (`GameplayUiRuntime::setGamepadTargetRecordingSuppressed`);
+- rest buttons, dialogue topics, Goodbye, OK, the house's residents, the map transition reset popup's buttons and
+  MM9's talk bar;
+- the character page's skill rows and switches, the inn's portraits, the implant sockets, and with an item in hand
+  every cell it can go to (bag, bag overview, pouch, a chest and the inventory beside it) and the jewellery sockets;
+- the journal's tabs, Close and map zoom; the potion and scroll popups' rows.
 
-Not yet: shop shelves, chests, the inventory grid cells, spellbook pages, MM9's talk bar. There the right stick's
-pointer works.
-Adding a screen means calling `addHudGamepadTargets` or `input.addGamepadTarget` where its input handler resolves its
-buttons.
+Adding a screen means drawing its buttons through one of those, or calling `addHudGamepadTargets` or
+`input.addGamepadTarget` where its input handler resolves them.
 
 ## Settings
 
