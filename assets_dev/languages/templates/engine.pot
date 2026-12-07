@@ -79800,7 +79800,7 @@ msgstr ""
 msgid "Earth Resistance"
 msgstr ""
 
-#: game/events/EventRuntime.cpp:1004
+#: game/events/EventRuntime.cpp:1002
 msgid "Spirit Resistance"
 msgstr ""
 
@@ -79826,31 +79826,31 @@ msgstr ""
 msgid "Body Resistance"
 msgstr ""
 
-#: game/events/EventRuntime.cpp:1007
+#: game/events/EventRuntime.cpp:1005
 msgid "Light Resistance"
 msgstr ""
 
-#: game/events/EventRuntime.cpp:1008
+#: game/events/EventRuntime.cpp:1006
 msgid "Dark Resistance"
 msgstr ""
 
-#: game/events/EventRuntime.cpp:1009
+#: game/events/EventRuntime.cpp:1007
 msgid "Magic Resistance"
 msgstr ""
 
-#: game/events/EventRuntime.cpp:1010
+#: game/events/EventRuntime.cpp:1008
 msgid "Physical Resistance"
 msgstr ""
 
-#: game/events/EventRuntime.cpp:1029
+#: game/events/EventRuntime.cpp:1027
 msgid "{stat} +{amount} (Permanent)"
 msgstr ""
 
-#: game/events/EventRuntime.cpp:11594
+#: game/events/EventRuntime.cpp:11438
 msgid "+{experience} experience"
 msgstr ""
 
-#: game/events/EventRuntime.cpp:3802
+#: game/events/EventRuntime.cpp:3794
 msgid "You find {food} food"
 msgstr ""
 
@@ -90032,63 +90032,63 @@ msgstr ""
 msgid "Web of Worlds"
 msgstr ""
 
-#: game/ui/GameplayWebOfWorlds.cpp:1217
+#: game/ui/GameplayWebOfWorlds.cpp:876
 msgid "{signal}: unreachable"
 msgstr ""
 
-#: game/ui/GameplayWebOfWorlds.cpp:1221
+#: game/ui/GameplayWebOfWorlds.cpp:880
 msgid "Travel to {planet}: {beacon}"
 msgstr ""
 
-#: game/ui/GameplayWebOfWorlds.cpp:1227
+#: game/ui/GameplayWebOfWorlds.cpp:886
 msgid "No beacon is lit on {planet}"
 msgstr ""
 
-#: game/ui/GameplayWebOfWorlds.cpp:1233
+#: game/ui/GameplayWebOfWorlds.cpp:891
 msgid "Town Portal: {world}"
 msgstr ""
 
-#: game/ui/GameplayWebOfWorlds.cpp:1414
+#: game/ui/GameplayWebOfWorlds.cpp:1035
 msgid "The beacon does not answer"
 msgstr ""
 
-#: game/ui/GameplayWebOfWorlds.cpp:203
+#: game/ui/GameplayWebOfWorlds.cpp:572
 msgid "CLEANSED"
 msgstr ""
 
-#: game/ui/GameplayWebOfWorlds.cpp:203
+#: game/ui/GameplayWebOfWorlds.cpp:572
 msgid "INFESTED"
 msgstr ""
 
-#: game/ui/GameplayWebOfWorlds.cpp:533
+#: game/ui/GameplayWebOfWorlds.cpp:491
 msgid "Known worlds (Town Portal)"
 msgstr ""
 
-#: game/ui/GameplayWebOfWorlds.cpp:551
+#: game/ui/GameplayWebOfWorlds.cpp:492
 msgid "Infested"
 msgstr ""
 
-#: game/ui/GameplayWebOfWorlds.cpp:552
+#: game/ui/GameplayWebOfWorlds.cpp:492
 msgid "Cleansed"
 msgstr ""
 
-#: assets_dev/engine/data_tables/npc_topic.txt:508 game/ui/GameplayWebOfWorlds.cpp:567
+#: assets_dev/engine/data_tables/npc_topic.txt:508 game/ui/GameplayWebOfWorlds.cpp:493
 msgid "Signal"
 msgstr ""
 
-#: game/ui/GameplayWebOfWorlds.cpp:850
+#: game/ui/GameplayWebOfWorlds.cpp:537
 msgid "UNREACHABLE"
 msgstr ""
 
-#: game/ui/GameplayWebOfWorlds.cpp:891
+#: game/ui/GameplayWebOfWorlds.cpp:574
 msgid "THREAT"
 msgstr ""
 
-#: game/ui/GameplayWebOfWorlds.cpp:934
+#: game/ui/GameplayWebOfWorlds.cpp:594
 msgid "Purged"
 msgstr ""
 
-#: game/ui/GameplayWebOfWorlds.cpp:976
+#: game/ui/GameplayWebOfWorlds.cpp:635
 msgid "Beacons"
 msgstr ""
 
