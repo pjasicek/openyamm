@@ -353,7 +353,7 @@ void AppUpdater::runCheck()
         std::lock_guard<std::mutex> lock(m_mutex);
         m_status = UpdateStatus();
         m_status.state = UpdateState::Checking;
-        m_status.message = "Checking for updates...";
+        m_status.message = Engine::tr("Checking for updates...");
     }
 
     if (!m_pTransport)
@@ -418,7 +418,7 @@ void AppUpdater::runCheck()
             std::lock_guard<std::mutex> lock(m_mutex);
             m_status.release = manifest->release;
             m_status.state = UpdateState::UpToDate;
-            m_status.message = "OpenYAMM " + m_installedVersion + " is up to date.";
+            m_status.message = Engine::tr("OpenYAMM {version} is up to date.", {{"version", m_installedVersion}});
             return;
         }
 
@@ -458,7 +458,7 @@ void AppUpdater::runCheck()
     if (*comparison < 0)
     {
         m_status.state = UpdateState::UpToDate;
-        m_status.message = "OpenYAMM " + m_installedVersion + " is up to date.";
+        m_status.message = Engine::tr("OpenYAMM {version} is up to date.", {{"version", m_installedVersion}});
         return;
     }
 
@@ -468,8 +468,10 @@ void AppUpdater::runCheck()
     m_status.totalBytes = plan.downloadBytes;
     m_status.packCount = plan.packsToDownload.size();
     m_status.message = contentOnly
-        ? "OpenYAMM " + manifest->release + " needs its game content (" + megabytes(plan.downloadBytes) + ")."
-        : "OpenYAMM " + manifest->release + " is available (" + megabytes(plan.downloadBytes) + ").";
+        ? Engine::tr("OpenYAMM {release} needs its game content ({size}).",
+              {{"release", manifest->release}, {"size", megabytes(plan.downloadBytes)}})
+        : Engine::tr("OpenYAMM {release} is available ({size}).",
+              {{"release", manifest->release}, {"size", megabytes(plan.downloadBytes)}});
     m_manifest = std::move(manifest);
 }
 
@@ -621,8 +623,8 @@ void AppUpdater::runDownload()
     {
         std::lock_guard<std::mutex> lock(m_mutex);
         m_status.state = UpdateState::Downloading;
-        m_status.message = contentOnly ? "Downloading the game content..."
-                                       : "Downloading OpenYAMM " + manifest.release + "...";
+        m_status.message = contentOnly ? Engine::tr("Downloading the game content...")
+                                       : Engine::tr("Downloading OpenYAMM {release}...", {{"release", manifest.release}});
         m_status.totalBytes = plan.downloadBytes;
         m_status.packCount = plan.packsToDownload.size();
     }

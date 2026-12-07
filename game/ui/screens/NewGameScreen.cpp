@@ -2350,7 +2350,7 @@ void NewGameScreen::drawRulesPanel()
     std::string credits;
     for (const std::string &credit : ruleset.credits)
     {
-        credits += (credits.empty() ? "" : "; ") + credit;
+        credits += (credits.empty() ? "" : "; ") + Engine::localize(credit);
     }
     if (!credits.empty())
     {

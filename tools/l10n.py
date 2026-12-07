@@ -815,12 +815,32 @@ def extract_world_tables(template):
                             template.add(world.name, value.strip(), f"{relative(path)}:{line}")
 
 
+def extract_news_topics(template):
+    """npc_news.txt's third column is mostly a designer's note, but for the news that
+    news_topics_profession.txt names as a topic it is the label of a profession NPC's dialogue option
+    (NpcDialogTable::getNewsTopic, localized in EventDialogContent): only those rows are extracted."""
+    news_path = ENGINE / "data_tables" / "npc_news.txt"
+    topics_path = ENGINE / "data_tables" / "news_topics_profession.txt"
+    if not news_path.is_file() or not topics_path.is_file():
+        return
+    topic_ids = set()
+    for _, row in parse_table(read_text(topics_path))[1:]:
+        # "#, Profession name, Monday topic, Monday text, ...": the topic ids are the even columns from 2.
+        topic_ids.update(int(cell) for cell in row[2::2] if cell.strip().isdigit())
+    for line, row in parse_table(read_text(news_path))[1:]:
+        if len(row) > 2 and row[0].strip().isdigit() and int(row[0]) in topic_ids:
+            value = row[2].strip()
+            if is_text(value) and not value.startswith("Default change me"):
+                template.add("engine", value, f"{relative(news_path)}:{line}")
+
+
 def extract_tables(template):
     extract_world_tables(template)
     for name, (skip, columns) in TABLE_TEXT_COLUMNS.items():
         path = ENGINE / "data_tables" / name
         if path.is_file():
             extract_table(template, path, skip, columns)
+    extract_news_topics(template)
     for ruleset in sorted((ENGINE / "rulesets").iterdir()):
         if not ruleset.is_dir():
             continue
