@@ -21,12 +21,15 @@ std::optional<std::array<float, 2>> gamepadNavigationStep(
     const auto centerY = [](const GamepadNavigationTarget &target) { return target.y + target.height * 0.5f; };
     std::optional<size_t> current;
 
+    // The smallest target under the pointer is the one it is on: an item in a bag before the bag's grid.
     for (size_t index = 0; index < targets.size(); ++index)
     {
-        if (targets[index].contains(pointerX, pointerY))
+        if (targets[index].contains(pointerX, pointerY)
+            && (!current
+                || targets[index].width * targets[index].height
+                    < targets[*current].width * targets[*current].height))
         {
             current = index;
-            break;
         }
     }
 

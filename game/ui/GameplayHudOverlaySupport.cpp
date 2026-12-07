@@ -2394,6 +2394,157 @@ std::optional<GameplayHudOverlaySupport::InventoryCell> GameplayHudOverlaySuppor
         uint8_t(std::clamp(int((y - grid->y) / cellHeight), 0, Character::InventoryHeight - 1))};
 }
 
+void GameplayHudOverlaySupport::addRenderedGamepadTargets(
+    const GameplayScreenRuntime &context, const GameplayInputFrame &input)
+{
+    if (input.pGamepadTargets == nullptr || input.screenWidth <= 0 || input.screenHeight <= 0
+        || context.currentHudScreenState() != context.renderedInspectableHudScreenState())
+    {
+        return;
+    }
+
+    // A drop area as big as a panel (the paperdoll, a whole grid) is no button to step to.
+    const float largestArea = 0.15f * float(input.screenWidth) * float(input.screenHeight);
+
+    for (const GameplayRenderedGamepadButton &button : context.gameplayUiRuntime().renderedGamepadButtons())
+    {
+        if (button.width * button.height <= largestArea)
+        {
+            input.addGamepadTarget(button.x, button.y, button.width, button.height);
+        }
+    }
+
+    const std::vector<GameplayRenderedInspectableHudItem> &items = context.renderedInspectableHudItems();
+
+    for (size_t index = 0; index < items.size(); ++index)
+    {
+        const GameplayRenderedInspectableHudItem &item = items[index];
+
+        if (!item.gamepadTarget || item.width <= 0.0f || item.height <= 0.0f)
+        {
+            continue;
+        }
+
+        const auto answers = [&context, &items, &item, index](float x, float y)
+        {
+            if (!item.wholeAreaHits && !context.isOpaqueHudPixelAtPoint(item, x, y))
+            {
+                return false;
+            }
+
+            for (size_t above = index + 1; above < items.size(); ++above)
+            {
+                const GameplayRenderedInspectableHudItem &other = items[above];
+
+                if (other.gamepadTarget && x >= other.x && x < other.x + other.width && y >= other.y
+                    && y < other.y + other.height
+                    && (other.wholeAreaHits || context.isOpaqueHudPixelAtPoint(other, x, y)))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        };
+
+        const float centerX = item.x + item.width * 0.5f;
+        const float centerY = item.y + item.height * 0.5f;
+        std::optional<std::array<float, 2>> point;
+
+        if (answers(centerX, centerY))
+        {
+            point = std::array<float, 2>{centerX, centerY};
+        }
+        else
+        {
+            constexpr int Steps = 9;
+            float bestDistance = 0.0f;
+
+            for (int row = 0; row < Steps; ++row)
+            {
+                for (int column = 0; column < Steps; ++column)
+                {
+                    const float x = item.x + item.width * (float(column) + 0.5f) / float(Steps);
+                    const float y = item.y + item.height * (float(row) + 0.5f) / float(Steps);
+                    const float distance = (x - centerX) * (x - centerX) + (y - centerY) * (y - centerY);
+
+                    if ((!point || distance < bestDistance) && answers(x, y))
+                    {
+                        point = std::array<float, 2>{x, y};
+                        bestDistance = distance;
+                    }
+                }
+            }
+        }
+
+        if (point)
+        {
+            input.addGamepadTarget((*point)[0] - 1.0f, (*point)[1] - 1.0f, 2.0f, 2.0f);
+        }
+    }
+}
+
+void GameplayHudOverlaySupport::addGamepadCellTargets(
+    const GameplayInputFrame &input, float x, float y, float width, float height, int columns, int rows)
+{
+    if (input.pGamepadTargets == nullptr || columns <= 0 || rows <= 0 || width <= 0.0f || height <= 0.0f)
+    {
+        return;
+    }
+
+    const float cellWidth = width / float(columns);
+    const float cellHeight = height / float(rows);
+
+    for (int row = 0; row < rows; ++row)
+    {
+        for (int column = 0; column < columns; ++column)
+        {
+            input.addGamepadTarget(x + float(column) * cellWidth, y + float(row) * cellHeight, cellWidth, cellHeight);
+        }
+    }
+}
+
+void GameplayHudOverlaySupport::addGamepadCellTargets(
+    const GameplayInputFrame &input, const InventoryBagOverview::Slot &slot)
+{
+    addGamepadCellTargets(input, slot.x, slot.y, slot.width, slot.height, slot.columns, slot.rows);
+}
+
+void GameplayHudOverlaySupport::addNestedInventoryGamepadCells(
+    const GameplayScreenRuntime &context, const GameplayInputFrame &input, int width, int height)
+{
+    const Party *pParty = context.partyReadOnly();
+    const Character *pCharacter = pParty != nullptr ? pParty->activeMember() : nullptr;
+    const std::optional<GameplayResolvedHudLayoutElement> grid =
+        context.resolveInventoryNestedOverlayGridArea(width, height);
+
+    if (input.pGamepadTargets == nullptr || pCharacter == nullptr || !grid)
+    {
+        return;
+    }
+
+    if (const std::optional<ItemPouch> pouch = nestedPouchShown(context))
+    {
+        addGamepadCellTargets(input, pouchSlot(context, context.inventoryNestedOverlay().pouch, *pouch, *grid));
+        return;
+    }
+
+    if (shopBagOverviewActive(context))
+    {
+        const int firstBag = InventoryBagOverview::firstBag(*pCharacter);
+
+        for (int bag = firstBag; bag < firstBag + InventoryBagOverview::Bags; ++bag)
+        {
+            addGamepadCellTargets(input, InventoryBagOverview::slot(*grid, bag));
+        }
+
+        return;
+    }
+
+    addGamepadCellTargets(
+        input, grid->x, grid->y, grid->width, grid->height, Character::InventoryWidth, Character::InventoryHeight);
+}
+
 std::optional<ItemSearch::Query> GameplayHudOverlaySupport::inventorySearchQuery(const GameplayScreenRuntime &context)
 {
     const GameplayUiController::CharacterScreenState &screen = context.characterScreenReadOnly();

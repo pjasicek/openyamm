@@ -571,6 +571,26 @@ const std::vector<GameplayRenderedInspectableHudItem> &GameplayUiRuntime::render
 void GameplayUiRuntime::clearRenderedInspectableHudItems()
 {
     m_renderedInspectableHudItems.clear();
+    m_renderedGamepadButtons.clear();
+}
+
+void GameplayUiRuntime::addRenderedGamepadButton(float x, float y, float width, float height)
+{
+    if (!m_gamepadTargetRecordingSuppressed && width > 0.0f && height > 0.0f
+        && m_renderedGamepadButtons.size() < 512)
+    {
+        m_renderedGamepadButtons.push_back({x, y, width, height});
+    }
+}
+
+const std::vector<GameplayRenderedGamepadButton> &GameplayUiRuntime::renderedGamepadButtons() const
+{
+    return m_renderedGamepadButtons;
+}
+
+void GameplayUiRuntime::setGamepadTargetRecordingSuppressed(bool suppressed)
+{
+    m_gamepadTargetRecordingSuppressed = suppressed;
 }
 
 GameplayHudScreenState GameplayUiRuntime::renderedInspectableHudScreenState() const
@@ -1742,6 +1762,7 @@ GameplayHudFontLayer GameplayUiRuntime::hudFontMainLayer(const GameplayHudFontHa
 void GameplayUiRuntime::addRenderedInspectableHudItem(const GameplayRenderedInspectableHudItem &item)
 {
     m_renderedInspectableHudItems.push_back(item);
+    m_renderedInspectableHudItems.back().gamepadTarget = !m_gamepadTargetRecordingSuppressed;
 }
 
 bool GameplayUiRuntime::isOpaqueHudPixelAtPoint(const GameplayRenderedInspectableHudItem &item, float x, float y)

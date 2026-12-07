@@ -1116,6 +1116,13 @@ void GameInputSystem::updateFromEngineInput(
         }
     }
 
+    for (size_t actionIndex = 0; actionIndex < gamepad.actionHeld.size(); ++actionIndex)
+    {
+        m_frame.gamepadActions[actionIndex] =
+            buildButtonState(gamepad.actionHeld[actionIndex], m_previousGamepadActionHeld[actionIndex]);
+    }
+
+    m_previousGamepadActionHeld = gamepad.actionHeld;
     m_previousKeyboardHeld = m_frame.keyboardHeld;
     m_previousActionHeld = actionHeld;
     m_previousLeftMouseButtonHeld = leftMouseButtonHeld;

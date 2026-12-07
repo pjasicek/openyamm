@@ -156,6 +156,11 @@ public:
             return;
         }
 
+        if (enabled)
+        {
+            m_context.gameplayUiRuntime().addRenderedGamepadButton(area->x, area->y, area->width, area->height);
+        }
+
         const bool hover = enabled && hovered(*area);
         const bool down = hover && m_pInput->leftMouseButton.held;
         const std::string &asset = !enabled && !pLayout->disabledAsset.empty() ? pLayout->disabledAsset
@@ -177,6 +182,8 @@ public:
         {
             return;
         }
+
+        m_context.gameplayUiRuntime().addRenderedGamepadButton(area->x, area->y, area->width, area->height);
 
         if (active)
         {

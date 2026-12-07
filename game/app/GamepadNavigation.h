@@ -60,7 +60,8 @@ public:
         return m_targets;
     }
 
-    static constexpr size_t MaxTargets = 512;
+    // A bag overview's four grids under a held item are 504 cells by themselves.
+    static constexpr size_t MaxTargets = 1024;
 
 private:
     std::vector<GamepadNavigationTarget> m_targets;

@@ -68,6 +68,9 @@ struct GameplayInputFrame
     std::array<bool, SDL_SCANCODE_COUNT> keyboardHeld = {};
     std::array<uint16_t, SDL_SCANCODE_COUNT> keyboardPressCounts = {};
     std::array<GameplayButtonInputState, KeyboardActionCount> actions = {};
+    // The pad's own actions (GamepadMapper), apart from the keyboard's and the mouse's: where a screen reads a key by
+    // its scancode (the Use key over a pack item), the pad's button for that action counts as well.
+    std::array<GameplayButtonInputState, KeyboardActionCount> gamepadActions = {};
 
     const bool *keyboardState() const
     {

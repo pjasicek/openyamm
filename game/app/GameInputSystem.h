@@ -107,6 +107,7 @@ private:
     GamepadNavigationTargets m_gamepadTargets;
     bool m_gamepadButtonsCaptured = false;
     std::optional<std::array<float, 2>> m_gamepadPointer;
+    std::array<bool, KeyboardActionCount> m_previousGamepadActionHeld = {};
     uint64_t m_lastGamepadFrameNanoseconds = 0;
     std::optional<std::array<float, 2>> m_mobilePointerPosition;
     std::string m_pendingTextInput;

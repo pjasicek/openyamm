@@ -1059,5 +1059,17 @@ struct GameplayRenderedInspectableHudItem
     bool rotatedCounterClockwise = false;
     // The whole rectangle answers, not only the texture's opaque pixels (a list row: icon and name).
     bool wholeAreaHits = false;
+    // A gamepad's D-pad can step to it: not an item of the gameplay HUD drawn under a screen
+    // (GameplayUiRuntime::setGamepadTargetRecordingSuppressed).
+    bool gamepadTarget = true;
+};
+
+// A button a screen drew this frame, for a gamepad's D-pad (GameplayHudOverlaySupport::addRenderedGamepadTargets).
+struct GameplayRenderedGamepadButton
+{
+    float x = 0.0f;
+    float y = 0.0f;
+    float width = 0.0f;
+    float height = 0.0f;
 };
 } // namespace OpenYAMM::Game

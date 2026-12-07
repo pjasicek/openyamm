@@ -498,6 +498,18 @@ TEST_CASE("gamepad D-pad steps to the nearest target in its direction")
     CHECK((*step)[0] == doctest::Approx(110.0f));
 }
 
+TEST_CASE("gamepad D-pad starts from the smallest target under the pointer")
+{
+    // An item's point inside its bag's grid: the pointer is on the item, so right goes to the next item, not from the
+    // grid's middle.
+    const std::vector<GamepadNavigationTarget> bag =
+        {{0, 0, 400, 200}, {49, 49, 2, 2}, {149, 49, 2, 2}, {349, 149, 2, 2}};
+    const std::optional<std::array<float, 2>> step = gamepadNavigationStep(bag, 50, 50, GamepadNavigateRight);
+    REQUIRE(step.has_value());
+    CHECK((*step)[0] == doctest::Approx(150.0f));
+    CHECK((*step)[1] == doctest::Approx(50.0f));
+}
+
 TEST_CASE("gamepad sliders take the D-pad's left and right")
 {
     GamepadNavigationTargets targets;

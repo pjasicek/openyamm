@@ -8,6 +8,7 @@ namespace OpenYAMM::Game
 {
 class GameplayScreenRuntime;
 struct EventDialogContent;
+struct GameplayInputFrame;
 
 // The MM9 talk (RUDE) conversation bar (level_generation/ui/mm9_talk_dialogue_study_20261102, proposal A, user
 // 2026-11-04): a Carved Obsidian panel standing where the party basebar is (a talk hides the party, user 2026-11-06)
@@ -24,6 +25,8 @@ void render(GameplayScreenRuntime &context, int width, int height, float mouseX,
 std::optional<size_t> actionAtPoint(GameplayScreenRuntime &context, int width, int height, float x, float y);
 // The scroll button under the point: -1 up, 1 down, 0 none (or the list cannot go that way).
 int scrollButtonAtPoint(GameplayScreenRuntime &context, int width, int height, float x, float y);
+// The choices and the scroll buttons in view, as targets for a gamepad's D-pad (GameplayInputFrame::addGamepadTarget).
+void addGamepadTargets(GameplayScreenRuntime &context, const GameplayInputFrame &input, int width, int height);
 // Scrolls the list one line up (direction < 0) or down (> 0) by moving the selection, which the list follows.
 void scroll(GameplayScreenRuntime &context, int width, int height, int direction);
 

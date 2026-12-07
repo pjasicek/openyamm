@@ -993,6 +993,8 @@ GameplayUiOverlayInputResult GameplayScreenController::handleStandardUiInput(
 
     const GameplayInputFrame &input =
         config.pInputFrame != nullptr ? *config.pInputFrame : fallbackInput;
+    // A gamepad's D-pad steps over every button and item the open screen drew; the screens add what else they click.
+    GameplayHudOverlaySupport::addRenderedGamepadTargets(context, input);
     const bool *pKeyboardState = input.keyboardState();
     IGameplayWorldRuntime *pWorldRuntime = context.worldRuntime();
     const bool hasActiveLootView =

@@ -1617,6 +1617,31 @@ bool handlePopupInput(GameplayScreenRuntime &context, const GameplayInputFrame &
 
     const size_t maxScroll = popupMaxScroll(*layout, listed);
     state.quickItemPopupScroll = std::min(state.quickItemPopupScroll, maxScroll);
+
+    // D-pad targets for a pad: the listed rows in view, Close and the potion popup's Upkeep switch.
+    const auto addTarget = [&input](const Box &box)
+    {
+        if (box.width > 0 && box.height > 0)
+        {
+            input.addGamepadTarget(box.x, box.y, box.width, box.height);
+        }
+    };
+
+    for (size_t index = 0; index < listed; ++index)
+    {
+        if (const std::optional<Box> box = popupEntryBox(*layout, index, state.quickItemPopupScroll))
+        {
+            addTarget(*box);
+        }
+    }
+
+    addTarget(layout->close);
+
+    if (kind == QuickItemPopupKind::Potions)
+    {
+        addTarget(layout->upkeepTab);
+    }
+
     const float x = input.pointerX;
     const float y = input.pointerY;
     std::optional<size_t> under;
