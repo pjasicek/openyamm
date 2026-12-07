@@ -1,5 +1,7 @@
 # OpenYAMM
 
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.gg/9zh5QV9RPr)
+
 OpenYAMM is Open Yet Another Might and Magic: a modern C++ reimplementation of
 Might and Magic VI, VII, and VIII, inspired by MMMerge and built on an engine
 that started from Might and Magic VIII.
@@ -26,6 +28,8 @@ The releases also carry three further worlds on the same engine:
 The worlds share combat, spells, dialogue, quests, inventory, party state, and
 save/load systems. Development is active, with ongoing work on gameplay
 compatibility, polish, tooling, and the editor.
+
+Questions, bug reports and news: join the [OpenYAMM Discord](https://discord.gg/9zh5QV9RPr).
 
 ## Features
 
