@@ -212,6 +212,37 @@ GamepadFrameOutput GamepadMapper::update(const GamepadMapperInput &input, const 
 
     m_wasInPlay = input.inPlay;
 
+    // The D-pad held on a screen steps again and again, faster the longer it is held.
+    uint8_t heldNavigation = 0;
+
+    for (size_t index = 1; index < GamepadButtonCount; ++index)
+    {
+        if (down[index] && m_targets[index].kind == TargetKind::Navigate)
+        {
+            heldNavigation |= m_targets[index].navigation;
+        }
+    }
+
+    if (heldNavigation == 0 || heldNavigation != m_navigationHeld)
+    {
+        m_navigationHeld = heldNavigation;
+        m_navigationHeldSeconds = 0.0f;
+        m_navigationRepeatSeconds = NavigationRepeatDelaySeconds;
+    }
+    else
+    {
+        m_navigationHeldSeconds += input.deltaSeconds;
+        m_navigationRepeatSeconds -= input.deltaSeconds;
+
+        if (m_navigationRepeatSeconds <= 0.0f)
+        {
+            output.navigation |= heldNavigation;
+            m_navigationRepeatSeconds = m_navigationHeldSeconds >= NavigationFastAfterSeconds
+                ? NavigationFastRepeatSeconds
+                : NavigationRepeatSeconds;
+        }
+    }
+
     const GamepadBindings &bindings = *input.pBindings;
     const auto apply = [&output, &bindings](const Target &target)
     {

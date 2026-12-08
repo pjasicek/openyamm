@@ -14195,6 +14195,43 @@ void GameApplication::updateQuickSaveInput()
     }
 }
 
+// The pad shakes when the party loses health: harder the bigger the share of the party's health that went.
+void GameApplication::updateGamepadRumble()
+{
+#if !defined(__ANDROID__) && !defined(OPENYAMM_IOS)
+    const Party *pParty = m_settings.gamepad.rumble && m_gameInputSystem.gamepadConnected()
+        ? m_gameSession.gameplayScreenRuntime().partyReadOnly()
+        : nullptr;
+
+    if (pParty == nullptr)
+    {
+        m_rumbleLastHealth = -1;
+        m_rumbleLastMaxHealth = -1;
+        return;
+    }
+
+    int health = 0;
+    int maxHealth = 0;
+
+    for (const Character &member : pParty->members())
+    {
+        health += std::max(0, member.health);
+        maxHealth += std::max(0, member.maxHealth);
+    }
+
+    // A changed maximum (a load, a level up, a new member) is not damage.
+    if (m_rumbleLastHealth >= 0 && maxHealth == m_rumbleLastMaxHealth && health < m_rumbleLastHealth && maxHealth > 0)
+    {
+        const float share = static_cast<float>(m_rumbleLastHealth - health) / static_cast<float>(maxHealth);
+        const float strength = std::clamp(0.3f + share * 4.0f, 0.3f, 1.0f);
+        m_gameInputSystem.rumbleGamepad(strength, strength * 0.7f, 180);
+    }
+
+    m_rumbleLastHealth = health;
+    m_rumbleLastMaxHealth = maxHealth;
+#endif
+}
+
 void GameApplication::updateDoubleSpeedInput()
 {
     if (m_gameSession.gameplayScreenRuntime().currentHudScreenState() != GameplayHudScreenState::Gameplay)
@@ -17170,6 +17207,7 @@ void GameApplication::renderFrame(int width, int height, float mouseWheelDelta, 
     const uint64_t pendingStateBeginTickCount = collectFrameDiagnostics ? SDL_GetTicksNS() : 0;
     updateQuickSaveInput();
     updateDoubleSpeedInput();
+    updateGamepadRumble();
     updateCoopChat(width, height);
     updateGameplayTraceSnapshotHotkeys();
 

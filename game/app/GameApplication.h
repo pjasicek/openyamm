@@ -276,6 +276,7 @@ private:
     void restoreSavedOutdoorWorldStateForSelectedMap();
     void updateQuickSaveInput();
     void updateDoubleSpeedInput();
+    void updateGamepadRumble();
     // A co-op session's chat and pointing: the keys that open the line to type and point at the place looked at,
     // what the others said into the log, and the line being typed on the status bar.
     void updateCoopChat(int width, int height);
@@ -535,6 +536,9 @@ private:
     bool m_traceSessionHeaderLogged = false;
     GameplayTraceMovementCapture m_traceMovementCapture = {};
     bool m_pendingQuickSave = false;
+    // The party's health last frame, for the pad's rumble; -1 while there is no party to watch.
+    int m_rumbleLastHealth = -1;
+    int m_rumbleLastMaxHealth = -1;
     bool m_pendingQuickLoad = false;
     // When quick load last stopped to warn what loading costs now (MAW's pending Beyond Madness death); a second
     // press soon after loads.

@@ -117,10 +117,12 @@ GamepadBindings createDefaultGamepadBindings()
     bind(KeyboardAction::Inventory, GamepadButton::Back);
 
     // The second layer, with Back held.
-    bind(KeyboardAction::QuickRef, GamepadButton::A, true);
-    bind(KeyboardAction::History, GamepadButton::B, true);
-    bind(KeyboardAction::GatherLoot, GamepadButton::X, true);
-    bind(KeyboardAction::Yell, GamepadButton::Y, true);
+    // The four quick spells (MMMerge's extra quick spells; the keyboard's F5-F8) on the face buttons. Quick reference,
+    // History, Yell and Auto walk have no pad button by default; the Keyboard tab binds them again.
+    bind(KeyboardAction::QuickSpell1, GamepadButton::A, true);
+    bind(KeyboardAction::QuickSpell2, GamepadButton::B, true);
+    bind(KeyboardAction::QuickSpell3, GamepadButton::X, true);
+    bind(KeyboardAction::QuickSpell4, GamepadButton::Y, true);
     bind(KeyboardAction::QuickLoad, GamepadButton::LeftShoulder, true);
     bind(KeyboardAction::QuickSave, GamepadButton::RightShoulder, true);
     bind(KeyboardAction::QuestBook, GamepadButton::LeftTrigger, true);
@@ -129,7 +131,7 @@ GamepadBindings createDefaultGamepadBindings()
     bind(KeyboardAction::FlyDown, GamepadButton::DpadDown, true);
     bind(KeyboardAction::Land, GamepadButton::DpadLeft, true);
     bind(KeyboardAction::AlwaysRun, GamepadButton::DpadRight, true);
-    bind(KeyboardAction::AutoWalk, GamepadButton::LeftStick, true);
+    bind(KeyboardAction::GatherLoot, GamepadButton::LeftStick, true);
     bind(KeyboardAction::CenterView, GamepadButton::RightStick, true);
     bind(KeyboardAction::Statistics, GamepadButton::Start, true);
     return bindings;

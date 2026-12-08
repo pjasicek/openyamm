@@ -32,6 +32,8 @@ public:
     }
 
     GamepadState poll() const;
+    // Shakes every pad that can: both motors 0..1, for this many milliseconds. A pad without rumble does nothing.
+    void rumble(float lowFrequency, float highFrequency, uint32_t milliseconds) const;
     // The family of the pad connected last, for button names.
     GamepadStyle style() const;
 

@@ -1159,6 +1159,16 @@ std::optional<std::array<float, 2>> GameInputSystem::gamepadPointer() const
     return m_gamepadPointer;
 }
 
+bool GameInputSystem::gamepadConnected() const
+{
+    return m_gamepadDevices.connected();
+}
+
+void GameInputSystem::rumbleGamepad(float lowFrequency, float highFrequency, uint32_t milliseconds) const
+{
+    m_gamepadDevices.rumble(lowFrequency, highFrequency, milliseconds);
+}
+
 GamepadFrameOutput GameInputSystem::updateGamepad(
     int screenWidth,
     int screenHeight,

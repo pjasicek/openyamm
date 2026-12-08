@@ -37,6 +37,12 @@ so the pad sets actions directly, as the mobile touch controls do, instead of fa
   from the mouse. A screen that opens while the left stick is pushed waits for it to centre before scrolling.
 - A pad unplugged mid-press acts on nothing (no Back tap, no click on release).
 - Back held for any time and released alone is a tap, as in PR #87 (no time limit).
+- The four quick spells (MMMerge's F5-F8) are Back with A, B, X and Y. Quick reference, History, Yell and Auto walk have no
+  pad button by default (rebind them on the Keyboard tab); Gather loot is Back with the left stick.
+- The D-pad held on a screen steps again after 0.4 s, every 0.14 s, and every 0.06 s once held for 1.2 s
+  (`GamepadMapper::NavigationRepeat*`).
+- Rumble: the pad shakes when the party's total health drops (`GameApplication::updateGamepadRumble`), harder the bigger
+  the share lost. `[gamepad] rumble = false` in settings.ini turns it off (no menu row yet).
 - The potion and scroll popups and the quick item ring take the pointer although they sit over play
   (`GameplayQuickItems::needsCursor`): there the pad works as on a screen.
 - The Use button (LT) on the character page uses or equips the pack item under the pointer, as the keyboard's Use
@@ -94,4 +100,4 @@ its action, where it is reassigned. PlayStation pads are drawn with the D-pad ab
 ## Later
 
 Kenney CC0 button glyphs in place of text names (and in the layout picture); D-pad targets for shops, chests and
-the inventory grid; rumble.
+the inventory grid; a menu row for rumble.

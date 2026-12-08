@@ -191,6 +191,17 @@ GamepadState GamepadDevices::poll() const
     return state;
 }
 
+void GamepadDevices::rumble(float lowFrequency, float highFrequency, uint32_t milliseconds) const
+{
+    const auto motor = [](float strength)
+    { return static_cast<uint16_t>(std::clamp(strength, 0.0f, 1.0f) * 65535.0f); };
+
+    for (const OpenPad &pad : m_pads)
+    {
+        SDL_RumbleGamepad(pad.pGamepad, motor(lowFrequency), motor(highFrequency), milliseconds);
+    }
+}
+
 GamepadStyle GamepadDevices::style() const
 {
     if (m_pads.empty())

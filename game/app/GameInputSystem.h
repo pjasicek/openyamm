@@ -44,6 +44,9 @@ public:
     void setGamepadButtonsCaptured(bool captured);
     // Where the pad's pointer is while it drives one on a screen, for drawing it.
     std::optional<std::array<float, 2>> gamepadPointer() const;
+    // Whether a gamepad is connected (desktop builds), and shaking it (both motors 0..1).
+    bool gamepadConnected() const;
+    void rumbleGamepad(float lowFrequency, float highFrequency, uint32_t milliseconds) const;
     const GameplayInputFrame &frame() const;
     GameplayInputFrame &frame();
     bool consumeMobileDebugConsoleToggleRequested();
