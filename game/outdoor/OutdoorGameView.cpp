@@ -2499,7 +2499,7 @@ bool OutdoorGameView::initialize(
         &sceneRuntime.globalEventProgram());
     m_windowLights.build(*m_pOutdoorMapData,
         sceneRuntime.localEventProgram() ? &*sceneRuntime.localEventProgram() : nullptr,
-        sceneRuntime.globalEventProgram() ? &*sceneRuntime.globalEventProgram() : nullptr, data().houseTable());
+        sceneRuntime.globalEventProgram() ? &*sceneRuntime.globalEventProgram() : nullptr, data.houseTable());
     m_pOutdoorWorldRuntime->setWorldFxSystem(&m_worldFxSystem);
     m_gameSettings = settings;
     refreshViewDistanceCache();
