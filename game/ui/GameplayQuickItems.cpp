@@ -1288,10 +1288,14 @@ void renderPopup(GameplayScreenRuntime &context, const Party &party, int width, 
     paint.fill(panel, PanelFill);
     paint.frame(panel, std::max(1.0f, k), Brass);
 
-    // Header: title, the member, their HP and SP, Close.
-    paint.text("Fondamento", 30 * k, Ivory, potions ? Engine::tr("Potions") : Engine::tr("Scrolls"), panel.x + 16 * k,
-        panel.y + 15 * k);
+    // Header: title, the member, their HP and SP, Close. A translated title longer than the room before the member
+    // chip gets a smaller size instead of running under the chip.
     const Box &chip = layout->memberChip;
+    const std::string title = potions ? Engine::tr("Potions") : Engine::tr("Scrolls");
+    const float titleRoom = chip.x - panel.x - 24 * k;
+    const float titleWidth = paint.width("Fondamento", 30 * k, title);
+    const float titleSize = titleWidth > titleRoom ? 30 * k * titleRoom / titleWidth : 30 * k;
+    paint.text("Fondamento", titleSize, Ivory, title, panel.x + 16 * k, panel.y + 15 * k + (30 * k - titleSize) / 2);
     paint.fill(chip, abgr(0x0d1716));
     paint.frame(chip, std::max(1.0f, k), ChipBorder);
 
