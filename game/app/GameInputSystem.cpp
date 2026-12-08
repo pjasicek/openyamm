@@ -1173,7 +1173,16 @@ GamepadFrameOutput GameInputSystem::updateGamepad(
         return {};
     }
 
-    const GamepadState state = m_gamepadDevices.poll();
+    GamepadState state = m_gamepadDevices.poll();
+    setGamepadFaceButtonsSwapped(settings.gamepad.swapAb);
+
+    if (settings.gamepad.swapAb)
+    {
+        const bool south = state.buttons[gamepadButtonIndex(GamepadButton::A)];
+        state.buttons[gamepadButtonIndex(GamepadButton::A)] = state.buttons[gamepadButtonIndex(GamepadButton::B)];
+        state.buttons[gamepadButtonIndex(GamepadButton::B)] = south;
+    }
+
     GamepadMapperInput input;
     input.pState = &state;
     input.pBindings = &settings.gamepad.bindings;

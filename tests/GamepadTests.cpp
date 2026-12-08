@@ -106,6 +106,7 @@ TEST_CASE("gamepad settings are written only when changed and read back")
 
     settings.gamepad.lookSpeed = 70;
     settings.gamepad.invertLookY = true;
+    settings.gamepad.swapAb = true;
     settings.gamepad.prompts = "playstation";
     settings.gamepad.setBinding(KeyboardAction::Attack, {GamepadButton::RightTrigger, false});
     settings.gamepad.setBinding(KeyboardAction::CastReady, {});
@@ -132,9 +133,28 @@ TEST_CASE("gamepad settings are written only when changed and read back")
     CHECK(loaded->gamepad.lookSpeed == 70);
     CHECK(loaded->gamepad.prompts == "playstation");
     CHECK(loaded->gamepad.invertLookY);
+    CHECK(loaded->gamepad.swapAb);
     CHECK(loaded->gamepad.binding(KeyboardAction::Attack) == GamepadBinding{GamepadButton::RightTrigger, false});
     CHECK_FALSE(loaded->gamepad.binding(KeyboardAction::CastReady).bound());
     CHECK(loaded->gamepad.binding(KeyboardAction::Jump) == GamepadBinding{GamepadButton::B, false});
+}
+
+TEST_CASE("gamepad A/B swap trades the south and east buttons and the names follow")
+{
+    CHECK(swapFaceButtons(GamepadButton::A, false) == GamepadButton::A);
+    CHECK(swapFaceButtons(GamepadButton::A, true) == GamepadButton::B);
+    CHECK(swapFaceButtons(GamepadButton::B, true) == GamepadButton::A);
+    CHECK(swapFaceButtons(GamepadButton::X, true) == GamepadButton::X);
+    CHECK(swapFaceButtons(GamepadButton::LeftTrigger, true) == GamepadButton::LeftTrigger);
+
+    CHECK_FALSE(GameSettings::createDefault().gamepad.swapAb);
+    CHECK(gamepadButtonDisplayName(GamepadButton::A, GamepadStyle::Xbox) == "A");
+    setGamepadFaceButtonsSwapped(true);
+    CHECK(gamepadButtonDisplayName(GamepadButton::A, GamepadStyle::Xbox) == "B");
+    CHECK(gamepadButtonDisplayName(GamepadButton::B, GamepadStyle::Xbox) == "A");
+    CHECK(gamepadButtonDisplayName(GamepadButton::X, GamepadStyle::Xbox) == "X");
+    setGamepadFaceButtonsSwapped(false);
+    CHECK(gamepadButtonDisplayName(GamepadButton::A, GamepadStyle::Xbox) == "A");
 }
 
 TEST_CASE("gamepad Button names setting picks a pad family or follows the pad")

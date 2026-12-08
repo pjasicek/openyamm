@@ -75022,6 +75022,15 @@ msgstr ""
 msgid "Push the right stick up to look down, and down to look up."
 msgstr ""
 
+#: assets_dev/engine/ui/menu/settings_catalog.yml:775
+msgid "Swap A and B"
+msgstr ""
+
+#: assets_dev/engine/ui/menu/settings_catalog.yml:778
+msgid ""
+"Trades the A and B buttons, for a pad that prints them the other way round. The button names follow."
+msgstr ""
+
 #: assets_dev/engine/ui/gameplay/settings_controls.yml:1151 assets_dev/engine/ui/menu/settings_catalog.yml:775
 msgid "Stick dead zone"
 msgstr ""

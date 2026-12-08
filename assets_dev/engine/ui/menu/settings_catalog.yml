@@ -769,6 +769,14 @@ settings:
   depends: gamepad
   desc: Push the right stick up to look down, and down to look up.
   desktop_only: true
+- id: gamepad_swap_ab
+  section: controls
+  group: Gamepad
+  name: Swap A and B
+  type: toggle
+  depends: gamepad
+  desc: Trades the A and B buttons, for a pad that prints them the other way round. The button names follow.
+  desktop_only: true
 - id: gamepad_dead_zone
   section: controls
   group: Gamepad

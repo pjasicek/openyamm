@@ -95264,6 +95264,17 @@ msgid "Push the right stick up to look down, and down to look up."
 msgstr "右摇杆上推向下看，下推向上看。"
 
 # machine translation (Claude), review
+#: assets_dev/engine/ui/menu/settings_catalog.yml:775
+msgid "Swap A and B"
+msgstr "交换 A 和 B 键"
+
+# machine translation (Claude), review
+#: assets_dev/engine/ui/menu/settings_catalog.yml:778
+msgid ""
+"Trades the A and B buttons, for a pad that prints them the other way round. The button names follow."
+msgstr "交换手柄的 A、B 键，适用于 A、B 键位置与游戏相反的手柄。按键名称会同步更改。"
+
+# machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_controls.yml:1151 assets_dev/engine/ui/menu/settings_catalog.yml:775
 msgid "Stick dead zone"
 msgstr "摇杆死区"

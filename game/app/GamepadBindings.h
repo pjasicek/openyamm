@@ -42,6 +42,13 @@ constexpr size_t gamepadButtonIndex(GamepadButton button)
     return static_cast<size_t>(button);
 }
 
+// The A/B swap setting ([gamepad] swap_ab): the pad's south and east buttons trade places, for a pad whose A and B are
+// where the other layout has them. The input and the button names both follow it.
+GamepadButton swapFaceButtons(GamepadButton button, bool swapped);
+// Whether the names players see take the swap into account; set from the setting wherever buttons are shown.
+void setGamepadFaceButtonsSwapped(bool swapped);
+bool gamepadFaceButtonsSwapped();
+
 // The pad's family, for the names of its buttons.
 enum class GamepadStyle : uint8_t
 {

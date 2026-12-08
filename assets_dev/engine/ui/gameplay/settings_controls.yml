@@ -1198,6 +1198,52 @@ elements:
         align_y: middle
         scale: 0.67765
         pad_x: 0.0
+    - id: SettingsControlsGamepadSwapAbLabel
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 685.6416
+      width: 423.7333
+      height: 14.0752
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Swap A and B
+        font: menu_arrus
+        color: '#eadfc6'
+        align_x: left
+        align_y: middle
+        scale: 0.74105
+        pad_x: 0.0
+    - id: SettingsControlsGamepadSwapAbDescription
+      anchor: top_left
+      offset_x: 13.6
+      offset_y: 701.8501
+      width: 423.7333
+      height: 11.5168
+      z_index: 10
+      visible: true
+      interactive: false
+      text:
+        value: Trades the A and B buttons, for a pad that prints them the other way round. The button names follow.
+        font: menu_lucida
+        color: '#aeb5a5'
+        align_x: left
+        align_y: middle
+        scale: 0.60235
+        pad_x: 0.0
+    - id: SettingsControlsGamepadSwapAbControl
+      anchor: top_left
+      offset_x: 453.3333
+      offset_y: 683.4212
+      width: 70.4
+      height: 32.158
+      z_index: 10
+      visible: true
+      interactive: true
+      asset:
+        default: hud_x2/menus/omenu_toggle_off.png
+        selected: hud_x2/menus/omenu_toggle_on.png
   - id: SettingsControlsNavigationRule
     anchor: top_left
     offset_x: 201.6

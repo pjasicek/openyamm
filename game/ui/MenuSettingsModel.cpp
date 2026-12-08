@@ -382,6 +382,10 @@ std::string menuSettingValue(const GameSettings &settings, std::string_view id)
     {
         return settings.gamepad.invertLookY ? "true" : "false";
     }
+    if (id == "gamepad_swap_ab")
+    {
+        return settings.gamepad.swapAb ? "true" : "false";
+    }
     if (id == "gamepad_dead_zone")
     {
         return std::to_string(settings.gamepad.deadZone);
@@ -1109,13 +1113,15 @@ bool setMenuSettingValue(GameSettings &settings, std::string_view id, const std:
         settings.gamepad.prompts = value;
         return true;
     }
-    if (id == "gamepad" || id == "gamepad_invert_look_y")
+    if (id == "gamepad" || id == "gamepad_invert_look_y" || id == "gamepad_swap_ab")
     {
         if (value != "true" && value != "false")
         {
             return false;
         }
-        (id == "gamepad" ? settings.gamepad.enabled : settings.gamepad.invertLookY) = value == "true";
+        (id == "gamepad"                   ? settings.gamepad.enabled
+                : id == "gamepad_swap_ab" ? settings.gamepad.swapAb
+                                           : settings.gamepad.invertLookY) = value == "true";
         return true;
     }
     if (id == "gamepad_look_speed" || id == "gamepad_pointer_speed" || id == "gamepad_dead_zone")

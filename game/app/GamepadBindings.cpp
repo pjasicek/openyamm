@@ -39,6 +39,8 @@ constexpr std::array<ButtonNames, GamepadButtonCount - 1> Buttons = {{
     {GamepadButton::DpadRight, "dpad_right", "", "", ""},
 }};
 
+bool g_faceButtonsSwapped = false;
+
 const ButtonNames *buttonNames(GamepadButton button)
 {
     for (const ButtonNames &names : Buttons)
@@ -80,6 +82,26 @@ std::string lowerTrimmed(std::string_view text)
     return result;
 }
 } // namespace
+
+GamepadButton swapFaceButtons(GamepadButton button, bool swapped)
+{
+    if (!swapped)
+    {
+        return button;
+    }
+
+    return button == GamepadButton::A ? GamepadButton::B : button == GamepadButton::B ? GamepadButton::A : button;
+}
+
+void setGamepadFaceButtonsSwapped(bool swapped)
+{
+    g_faceButtonsSwapped = swapped;
+}
+
+bool gamepadFaceButtonsSwapped()
+{
+    return g_faceButtonsSwapped;
+}
 
 GamepadBindings createDefaultGamepadBindings()
 {
@@ -219,6 +241,9 @@ std::optional<GamepadButton> parseGamepadButtonName(std::string_view name)
 
 std::string gamepadButtonDisplayName(GamepadButton button, GamepadStyle style)
 {
+    // A button that sits where the other face button is printed shows that button's name.
+    button = swapFaceButtons(button, g_faceButtonsSwapped);
+
     switch (button)
     {
     case GamepadButton::DpadUp:

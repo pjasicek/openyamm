@@ -1566,9 +1566,14 @@ void MainMenuScreen::drawKeyboard(const std::string &prefix, const Rect &viewpor
                 }, true);
     }
     const GamepadStyle gamepadStyle = shownGamepadStyle();
+    // The names shown follow the draft's A/B swap, so a change is seen before it is applied.
+    setGamepadFaceButtonsSwapped(m_draft.gamepad.swapAb);
     if (layoutView)
     {
+        // The drawing is of the pad itself: each shape keeps the name printed on it, and shows what its button does.
+        setGamepadFaceButtonsSwapped(false);
         drawGamepadLayout(viewport, gamepadStyle);
+        setGamepadFaceButtonsSwapped(m_draft.gamepad.swapAb);
         return;
     }
     if (m_gamepadBindings)
@@ -1776,7 +1781,7 @@ void MainMenuScreen::drawGamepadLayout(const Rect &viewport, GamepadStyle style)
         const float y = 26 + float(row) * 21;
         const Rect keyRect = at(left ? 0 : 474, y, 52, 19);
         const Rect textRect = at(left ? 56 : 350, y - 1, 120, 21);
-        const GamepadBinding binding{padButton, m_gamepadLayoutLayer};
+        const GamepadBinding binding{swapFaceButtons(padButton, m_draft.gamepad.swapAb), m_gamepadLayoutLayer};
         std::string text;
         const Binding *pFirst = nullptr;
         bool fixed = false;
@@ -1935,10 +1940,18 @@ void MainMenuScreen::handleGamepadCaptureEvent(const SDL_Event &event)
     if (event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN)
     {
         pressed = gamepadButtonFromSdl(event.gbutton.button);
+        if (pressed)
+        {
+            pressed = swapFaceButtons(*pressed, m_draft.gamepad.swapAb);
+        }
     }
     else if (event.type == SDL_EVENT_GAMEPAD_BUTTON_UP)
     {
         released = gamepadButtonFromSdl(event.gbutton.button);
+        if (released)
+        {
+            released = swapFaceButtons(*released, m_draft.gamepad.swapAb);
+        }
     }
     else if (event.type == SDL_EVENT_GAMEPAD_AXIS_MOTION
              && (event.gaxis.axis == SDL_GAMEPAD_AXIS_LEFT_TRIGGER

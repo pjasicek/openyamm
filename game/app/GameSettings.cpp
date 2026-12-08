@@ -2064,6 +2064,16 @@ std::optional<GameSettings> parseGameSettingsDocument(const IniDocument &documen
         }
     }
 
+    if (const std::optional<std::string> value = getIniValue(document, "gamepad", "swap_ab"))
+    {
+        bool parsed = settings.gamepad.swapAb;
+
+        if (parseBoolValue(*value, parsed))
+        {
+            settings.gamepad.swapAb = parsed;
+        }
+    }
+
     for (const KeyboardBindingDefinition &definition : keyboardBindingDefinitions())
     {
         std::optional<std::string> value = getIniValue(document, "input", std::string(definition.iniKey));
@@ -2884,6 +2894,7 @@ std::vector<SettingsEntry> serializeGameSettings(const GameSettings &settings)
     serializer.add("look_speed", std::clamp(settings.gamepad.lookSpeed, 0, 100));
     serializer.add("pointer_speed", std::clamp(settings.gamepad.pointerSpeed, 5, 100));
     serializer.add("invert_look_y", boolValue(settings.gamepad.invertLookY));
+    serializer.add("swap_ab", boolValue(settings.gamepad.swapAb));
     serializer.add("dead_zone", std::clamp(settings.gamepad.deadZone, 5, 50));
     serializer.add("prompts", validGamepadPromptsValue(settings.gamepad.prompts) ? settings.gamepad.prompts : "auto");
     serializer.section("gamepad_input");
