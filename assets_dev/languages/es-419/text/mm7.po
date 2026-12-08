@@ -106,7 +106,7 @@ msgstr "Veta de mineral"
 msgid "Cave In !"
 msgstr "¡Derrumbe!"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm7/events/maps/7d08.lua:324 assets_dev/worlds/mm7/events/maps/7d08.lua:326 assets_dev/worlds/mm7/events/maps/7d08.lua:328
 #: assets_dev/worlds/mm7/events/maps/7d08.lua:330
 msgid "Exit the Tularean Caves"
@@ -323,7 +323,7 @@ msgstr "No ven nada de interés"
 msgid "Leave the Mercenary Guild"
 msgstr "Salir del Gremio de Mercenarios"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm7/events/maps/7d21.lua:198 assets_dev/worlds/mm7/events/maps/7d21.lua:200
 msgid "Leave the White Cliff Caves"
 msgstr "Salir de las Cuevas del Acantilado Blanco"
@@ -677,7 +677,7 @@ msgstr "Choza"
 msgid "Enter Castle Harmondale"
 msgstr "Entrar al Castillo Harmondale"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm7/events/maps/7out02.lua:1271 assets_dev/worlds/mm7/events/maps/7out02.lua:1273
 msgid "Enter the White Cliff Caves"
 msgstr "Entrar a las Cuevas del Acantilado Blanco"
@@ -1444,10 +1444,10 @@ msgstr "Entrar en la Colonia Zod"
 msgid "+25 Hit Points"
 msgstr "+25 Puntos de Vida restaurados"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm7/events/maps/out14.lua:374
 msgid "Titan Stronghold"
-msgstr "Fuerte del Titán"
+msgstr "Fortaleza de los Titanes"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm7/events/maps/out14.lua:648
@@ -1459,10 +1459,10 @@ msgstr "oena_jed"
 msgid "East to the Tularean Forest"
 msgstr "Al este: Bosque de Tularea"
 
-# imported from SP (MMMerge localization)
+# imported from the Latin American Spanish of the MM678 Merge Redone translation (LocSP revised)
 #: assets_dev/worlds/mm7/events/maps/out14.lua:660 assets_dev/worlds/mm7/events/maps/out14.lua:662
 msgid "Enter the The Titan Stronghold"
-msgstr "Entrar en el Fuerte del Titán"
+msgstr "Entrar en la Fortaleza de los Titanes"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/worlds/mm7/events/maps/out14.lua:664 assets_dev/worlds/mm7/events/maps/out14.lua:666
