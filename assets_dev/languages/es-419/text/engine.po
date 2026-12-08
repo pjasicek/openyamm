@@ -16494,10 +16494,10 @@ msgstr "El Ojo del Águila"
 msgid "The Bird Paradise"
 msgstr "El Paraíso de las Aves"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: assets_dev/engine/data_tables/house_animations.txt:261 assets_dev/engine/data_tables/house_data.txt:262
 msgid "A Lonely Knight"
-msgstr "Un Caballero Solitario"
+msgstr "Caballero Solitario"
 
 # machine translation (Claude), review
 #: assets_dev/engine/data_tables/house_animations.txt:262 assets_dev/engine/data_tables/house_data.txt:263
@@ -97796,17 +97796,17 @@ msgid ""
 msgstr ""
 "El Banco de trabajo solo prepara con reactivos y pociones básicas. Si una receta necesita una poción mezclada, prepara una nueva, así que se conservan las que lleva el grupo. Dos pociones puestas a mano en las ranuras se mezclan igual."
 
-# Latin American Spanish interface rewrite (Claude), review
+# Latin American Spanish, by hand
 #: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1186 assets_dev/engine/ui/menu/settings_catalog.yml:128
 msgid "Upkeep brews its potions"
-msgstr "Mantenimiento prepara pociones"
+msgstr "Mantener prepara pociones"
 
-# Latin American Spanish interface rewrite (Claude), review
+# Latin American Spanish, by hand
 #: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1203 assets_dev/engine/ui/menu/settings_catalog.yml:130
 msgid ""
 "Before it drinks, the Upkeep key brews the potions the upkeep lists keep in stock, when fewer drinks are left than they keep. It brews from what the party carries, never from the stocked potions themselves. Set the stock of each potion in Battle Orders."
 msgstr ""
-"Antes de beber, la tecla Mantenimiento prepara las pociones que las listas de mantenimiento tienen en reserva, cuando quedan menos dosis de las indicadas. Usa lo que lleva el grupo, nunca las pociones de la reserva. La reserva de cada poción se fija en Órdenes de batalla."
+"Antes de beber, la tecla Mantener prepara las pociones que las listas Mantener tienen en reserva, cuando quedan menos dosis de las indicadas. Usa lo que lleva el grupo, nunca las pociones de la reserva. La reserva de cada poción se fija en Órdenes de batalla."
 
 # machine translation (Claude), review
 #: assets_dev/engine/ui/gameplay/settings_gameplay.yml:1234 assets_dev/engine/ui/menu/settings_catalog.yml:134
@@ -99338,10 +99338,10 @@ msgstr "Lanzar hechizo rápido 4"
 msgid "Battle orders"
 msgstr "Órdenes de batalla"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: assets_dev/engine/ui/menu/settings_catalog.yml:952
 msgid "Cast upkeep spells"
-msgstr "Lanzar hechizos de mantenimiento"
+msgstr "Mantener: renovar hechizos"
 
 # Latin American Spanish interface rewrite (Claude), review
 #: assets_dev/engine/ui/menu/settings_catalog.yml:955
@@ -100170,12 +100170,12 @@ msgstr "Estadísticas"
 msgid "Battle Orders"
 msgstr "Órdenes de batalla"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: game/app/KeyboardBindings.cpp:185 game/ui/GameplayBattleOrders.cpp:113 game/ui/GameplayBattleOrders.cpp:1839
 #: game/ui/GameplayBattleOrders.cpp:3387 game/ui/GameplayQuickItems.cpp:1344 game/ui/GameplayQuickItems.cpp:1480
 #: game/ui/GameplaySoloBarSelector.cpp:172
 msgid "Upkeep"
-msgstr "Mantenimiento"
+msgstr "Mantener"
 
 # machine translation (Claude), review
 #: game/app/KeyboardBindings.cpp:187
@@ -101579,25 +101579,25 @@ msgstr "{member} espera"
 msgid "Nothing set to keep up (Battle Orders)"
 msgstr "Nada que mantener (Órdenes de batalla)"
 
-# Latin American Spanish interface rewrite (Claude), review
+# Latin American Spanish, by hand
 #: game/gameplay/GameplayActionController.cpp:2632
 msgid "Upkeep: not enough spell points for {spell}"
-msgstr "Mantenimiento: faltan puntos de hechizo para {spell}"
+msgstr "Mantener: faltan puntos de hechizo para {spell}"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: game/gameplay/GameplayActionController.cpp:2633
 msgid "Upkeep: no {potion} left"
-msgstr "Mantenimiento: no queda {potion}"
+msgstr "Mantener: no queda {potion}"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: game/gameplay/GameplayActionController.cpp:2634
 msgid "Upkeep: nobody is ready"
-msgstr "Mantenimiento: nadie está listo"
+msgstr "Mantener: nadie está listo"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: game/gameplay/GameplayActionController.cpp:2635
 msgid "Upkeep: nothing to cast"
-msgstr "Mantenimiento: nada que lanzar"
+msgstr "Mantener: nada que lanzar"
 
 # Latin American Spanish interface rewrite (Claude), review
 #: game/gameplay/GameplayActionController.cpp:2650
@@ -102521,25 +102521,25 @@ msgstr "{potion}: los ingredientes no alcanzan su potencia"
 msgid "{potion}: not enough ingredients"
 msgstr "{potion}: no hay suficientes ingredientes"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: game/gameplay/GameplayItemService.cpp:1715
 msgid "Upkeep brewed {potions}"
-msgstr "El mantenimiento preparó {potions}"
+msgstr "Mantener preparó {potions}"
 
-# Latin American Spanish interface rewrite (Claude), review
+# Latin American Spanish, by hand
 #: game/gameplay/GameplayItemService.cpp:1720
 msgid "Upkeep could not brew"
-msgstr "Mantenimiento: no se preparó nada"
+msgstr "Mantener: no se preparó nada"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: game/gameplay/GameplayItemService.cpp:1734
 msgid "No upkeep potion keeps a stock"
-msgstr "Ninguna poción de mantenimiento tiene reserva"
+msgstr "Ninguna poción de Mantener tiene reserva"
 
-# Latin American Spanish interface rewrite (Claude), review
+# Latin American Spanish, by hand
 #: game/gameplay/GameplayItemService.cpp:1735
 msgid "The upkeep potions are in stock"
-msgstr "Pociones de mantenimiento: reserva completa"
+msgstr "Pociones de Mantener: reserva completa"
 
 # imported from SP (MMMerge localization)
 #: assets_dev/engine/data_tables/english/Global.txt:449 game/gameplay/GameplayItemService.cpp:41 game/gameplay/HouseServiceRuntime.cpp:2511
@@ -109219,20 +109219,20 @@ msgstr "Interiores"
 msgid "Outdoors"
 msgstr "Exteriores"
 
-# Latin American Spanish interface rewrite (Claude), review
+# Latin American Spanish, by hand
 #: game/ui/GameplayBattleOrders.cpp:1304 game/ui/GameplayQuickItems.cpp:1706
 msgid "At most {count} upkeep entries"
-msgstr "Máximo {count} entradas de mantenimiento"
+msgstr "Máximo {count} entradas en Mantener"
 
 # Latin American Spanish interface rewrite (Claude), review
 #: game/ui/GameplayBattleOrders.cpp:1305
 msgid "At most {count} orders"
 msgstr "Máximo {count} órdenes"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: game/ui/GameplayBattleOrders.cpp:1324
 msgid "Already in the upkeep list"
-msgstr "Ya está en la lista de mantenimiento"
+msgstr "Ya está en la lista Mantener"
 
 # machine translation (Claude), review
 #: game/ui/GameplayBattleOrders.cpp:1600 game/ui/GameplayQuickItems.cpp:1073
@@ -109247,7 +109247,7 @@ msgstr "se revisan de arriba abajo; se usa la primera que se cumpla"
 # Latin American Spanish, by hand
 #: game/ui/GameplayBattleOrders.cpp:1625
 msgid "the Upkeep key (not set) casts or drinks the first that is due"
-msgstr "la tecla de Mantenimiento (sin asignar) renueva lo que haga falta"
+msgstr "la tecla Mantener (sin asignar) renueva lo que haga falta"
 
 # Latin American Spanish, by hand
 #: game/ui/GameplayBattleOrders.cpp:1626
@@ -109317,10 +109317,10 @@ msgstr "+ Agregar una orden: clic en un hechizo, arma o talento a la derecha"
 msgid "+ Add an order: click a spell or weapon on the right"
 msgstr "+ Agregar una orden: clic en un hechizo o arma a la derecha"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: game/ui/GameplayBattleOrders.cpp:1839
 msgid "No upkeep"
-msgstr "Sin mantenimiento"
+msgstr "Nada que mantener"
 
 # machine translation (Claude), review
 #: game/ui/GameplayBattleOrders.cpp:1840
@@ -109347,7 +109347,7 @@ msgstr "Seleccionar una orden para fijar cuándo se usa."
 msgid ""
 "The buffs, heals, cures and potions {member} keeps up. The Upkeep key casts or drinks the first that is due, at its usual cost. Add spells and potions on the right, or the member's buffs, healing or carried potions below."
 msgstr ""
-"Lo que {member} mantiene activo: mejoras, curaciones, remedios y pociones. La tecla de Mantenimiento lanza o bebe lo primero que haya que renovar, con su costo habitual. Se agrega desde la lista de la derecha o con los botones de abajo (mejoras, curación y pociones que lleva)."
+"Lo que {member} mantiene activo: mejoras, curaciones, remedios y pociones. La tecla Mantener lanza o bebe lo primero que haya que renovar, con su costo habitual. Se agrega desde la lista de la derecha o con los botones de abajo (mejoras, curación y pociones que lleva)."
 
 # Latin American Spanish, by hand
 #: game/ui/GameplayBattleOrders.cpp:1850
@@ -109575,20 +109575,20 @@ msgstr "ATAJOS"
 msgid "empty"
 msgstr "Vacío"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: game/ui/GameplayBattleOrders.cpp:2229
 msgid "Upkeep key cleared"
-msgstr "Tecla de Mantenimiento borrada"
+msgstr "Tecla Mantener borrada"
 
 # Latin American Spanish interface rewrite (Claude), review
 #: game/ui/GameplayBattleOrders.cpp:2241
 msgid "{key} is taken by {action}. Choose another key."
 msgstr "{key} ya está asignada a {action}. Elegir otra tecla."
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: game/ui/GameplayBattleOrders.cpp:2250
 msgid "Upkeep key: {key}"
-msgstr "Tecla de Mantenimiento: {key}"
+msgstr "Tecla Mantener: {key}"
 
 # Latin American Spanish, by hand
 #: game/ui/GameplayBattleOrders.cpp:2258
@@ -109625,7 +109625,7 @@ msgstr "repone la reserva antes de usarla"
 # Latin American Spanish, by hand
 #: game/ui/GameplayBattleOrders.cpp:2332
 msgid "Attack, upkeep and the quick keys, per member"
-msgstr "Ataque, mantenimiento y atajos de cada miembro"
+msgstr "Ataque, Mantener y atajos de cada miembro"
 
 # machine translation (Claude), review
 #: game/ui/GameplayBattleOrders.cpp:2433
@@ -109662,10 +109662,10 @@ msgstr "Hechizo de ataque asignado: {spell}"
 msgid "Nothing to add"
 msgstr "Nada que agregar"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: game/ui/GameplayBattleOrders.cpp:2871
 msgid "Copied {member}'s upkeep"
-msgstr "Mantenimiento de {member} copiado"
+msgstr "Lista Mantener de {member} copiada"
 
 # machine translation (Claude), review
 #: game/ui/GameplayBattleOrders.cpp:2872
@@ -109675,12 +109675,12 @@ msgstr "Órdenes de {member} copiadas"
 # Latin American Spanish, by hand
 #: game/ui/GameplayBattleOrders.cpp:2947
 msgid "The Upkeep key brews the stocked potions first"
-msgstr "La tecla de Mantenimiento repone primero la reserva de pociones"
+msgstr "La tecla Mantener repone primero la reserva de pociones"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: game/ui/GameplayBattleOrders.cpp:2948
 msgid "The Upkeep key brews no potions"
-msgstr "La tecla de Mantenimiento no prepara pociones"
+msgstr "La tecla Mantener no prepara pociones"
 
 # Latin American Spanish interface rewrite (Claude), review
 #: game/ui/GameplayBattleOrders.cpp:3107
@@ -109707,10 +109707,10 @@ msgstr "Poner en {key}"
 msgid "Add to {member}'s attack orders"
 msgstr "Agregar a las órdenes de ataque de {member}"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: game/ui/GameplayBattleOrders.cpp:3145
 msgid "Add to {member}'s upkeep"
-msgstr "Agregar al mantenimiento de {member}"
+msgstr "Agregar a Mantener de {member}"
 
 # machine translation (Claude), review
 #: game/ui/GameplayBattleOrders.cpp:3150
@@ -112579,23 +112579,23 @@ msgstr "quedan {time}"
 msgid "none carried"
 msgstr "ninguna encima"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: game/ui/GameplayQuickItems.cpp:1180
 msgid "No potions in {name}'s upkeep."
-msgstr "No hay pociones en el mantenimiento de {name}."
+msgstr "No hay pociones en la lista Mantener de {name}."
 
-# Latin American Spanish interface rewrite (Claude), review
+# Latin American Spanish, by hand
 #: game/ui/GameplayQuickItems.cpp:1181
 msgid ""
 "Right-click a potion in the Potions list and choose Upkeep, or add them in Battle Orders."
 msgstr ""
-"Clic derecho en una poción de la lista Pociones y elegir Mantenimiento, o agregarlas en Órdenes de batalla."
+"Clic derecho en una poción de la lista Pociones y elegir Mantener, o agregarlas en Órdenes de batalla."
 
 # Latin American Spanish, by hand
 #: game/ui/GameplayQuickItems.cpp:1206
 msgid "The Upkeep key (not set) drinks what is due, one press at a time."
 msgstr ""
-"La tecla de Mantenimiento (sin asignar) bebe lo que haga falta, una poción por vez."
+"La tecla Mantener (sin asignar) bebe lo que haga falta, una poción por vez."
 
 # Latin American Spanish, by hand
 #: game/ui/GameplayQuickItems.cpp:1207
@@ -112622,15 +112622,15 @@ msgstr "Preparar ahora"
 msgid "Auto-brew"
 msgstr "Autopreparar"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: game/ui/GameplayQuickItems.cpp:1308
 msgid "drinks"
-msgstr "bebe"
+msgstr "va a beber"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: game/ui/GameplayQuickItems.cpp:1308
 msgid "reads"
-msgstr "lee"
+msgstr "va a leer"
 
 # Latin American Spanish interface rewrite (Claude), review
 #: game/ui/GameplayQuickItems.cpp:1352
@@ -112718,15 +112718,15 @@ msgstr "Cura {condition}"
 msgid "{name} drinks it"
 msgstr "{name} se la bebe"
 
-# machine translation (Claude), review
+# Latin American Spanish, by hand
 #: game/ui/GameplayQuickItems.cpp:1701
 msgid "Taken out of {name}'s upkeep"
-msgstr "Quitada del mantenimiento de {name}"
+msgstr "Quitada de Mantener de {name}"
 
-# Latin American Spanish interface rewrite (Claude), review
+# Latin American Spanish, by hand
 #: game/ui/GameplayQuickItems.cpp:1711
 msgid "Added to {name}'s upkeep"
-msgstr "Agregada al mantenimiento de {name}"
+msgstr "Agregada a Mantener de {name}"
 
 # machine translation (Claude), review
 #: game/ui/GameplayQuickItems.cpp:400 game/ui/screens/NewGameScreenPartySheet.cpp:481
