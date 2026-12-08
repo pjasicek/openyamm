@@ -302,6 +302,7 @@ add_library(openyamm_game STATIC
     outdoor/TerrainDecorationData.cpp
     outdoor/TerrainDecorationRenderer.cpp
     outdoor/OutdoorTerrainMaterials.cpp
+    outdoor/OutdoorWindowLights.cpp
     outdoor/OutdoorRenderer.cpp
     outdoor/OutdoorMeadow.cpp
     outdoor/OutdoorMovementDriver.cpp

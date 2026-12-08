@@ -176,6 +176,7 @@ add_executable(openyamm_unit_tests
     MergedBaseTablesTests.cpp
     OutdoorLightingRuntimeTests.cpp
     OutdoorSunlightTests.cpp
+    OutdoorWindowLightsTests.cpp
     OutdoorLightingDataTests.cpp
     OutdoorPathfindingBuilderTests.cpp
     OutdoorNavigationDataTests.cpp
@@ -506,6 +507,7 @@ add_executable(openyamm_unit_tests
     ../game/ui/GameplayMm9TalkBarScroll.cpp
     ../game/outdoor/OutdoorMeadow.cpp
     ../game/outdoor/OutdoorLightingRuntime.cpp
+    ../game/outdoor/OutdoorWindowLights.cpp
     ../game/outdoor/OutdoorLightingData.cpp
     ../game/render/lighting/BakedLightingFormat.cpp
     ../game/outdoor/OutdoorNavigationData.cpp

@@ -19,6 +19,7 @@
 #include "game/outdoor/OutdoorLightingRuntime.h"
 #include "game/outdoor/OutdoorSpatialFxRuntime.h"
 #include "game/outdoor/OutdoorTerrainMaterials.h"
+#include "game/outdoor/OutdoorWindowLights.h"
 #include "game/outdoor/TerrainBushSet.h"
 #include "game/outdoor/TerrainDecorationRenderer.h"
 #include "game/outdoor/WeatherAudio.h"
@@ -290,6 +291,8 @@ private:
         float textureLayer;
         // Layer of its surface material maps in the array's material arrays; -1 when the texture has none.
         float materialLayer = -1.0f;
+        // The face's building in the window light levels (OutdoorWindowLights, its BModel index); -1: always lit.
+        float windowLightSlot = -1.0f;
         float flowUPerSecond;
         float flowVPerSecond;
         float lavaFlow;
@@ -779,6 +782,9 @@ private:
     bgfx::UniformHandle m_surfaceSunUniformHandle = BGFX_INVALID_HANDLE;
     // How lit the windows are from inside (0 by day, 1 at night), from the game clock.
     float m_surfaceNightGlow = 0.0f;
+    // Per building: open shops and homes still awake keep their windows lit (u_windowLights).
+    OutdoorWindowLights m_windowLights;
+    bgfx::UniformHandle m_windowLightsUniformHandle = BGFX_INVALID_HANDLE;
     SurfaceReflectionBinding m_surfaceReflectionBinding;
     bgfx::ProgramHandle m_outdoorBModelShadowArrayProgramHandle = BGFX_INVALID_HANDLE;
     bgfx::ProgramHandle m_outdoorTexturedFogArrayProgramHandle = BGFX_INVALID_HANDLE;

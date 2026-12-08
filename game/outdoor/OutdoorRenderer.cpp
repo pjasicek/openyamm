@@ -1529,6 +1529,8 @@ void OutdoorRenderer::applyOutdoorSurfaceUniforms(OutdoorGameView &view)
         // Windows light up from inside as the sun sets: none while it is up, all once it is well below the horizon.
         const float sunHeight = skySunDirection(std::fmod(view.m_pOutdoorWorldRuntime->gameMinutes(), 1440.0f))[2];
         view.m_surfaceNightGlow = std::clamp((0.05f - sunHeight) / 0.2f, 0.0f, 1.0f);
+        // Each building's share of it: open shops and homes still awake (bound with the surface maps).
+        view.m_windowLights.update(view.m_pOutdoorWorldRuntime->gameMinutes());
     }
     if (bgfx::isValid(view.m_bakedLightingUniformHandle))
     {
@@ -2724,6 +2726,7 @@ std::vector<OutdoorGameView::LightmappedBModelVertex> OutdoorRenderer::buildLigh
             vertex.lightmapU = sourceLighting.u;
             vertex.lightmapV = sourceLighting.v;
             vertex.staticColorAbgr = sourceLighting.staticColorAbgr;
+            vertex.windowLightSlot = bModelIndex < OutdoorWindowLights::MaxBuildings ? float(bModelIndex) : -1.0f;
             result.push_back(vertex);
         }
         OutdoorGameView::LightmappedBModelVertex *pTriangle = &result[result.size() - 3];
@@ -4391,6 +4394,11 @@ bool OutdoorRenderer::bindSurfaceMaterial(OutdoorGameView &view, int32_t arrayIn
         return false;
     }
     bindTexture(7, view.m_surfaceNormalSamplerHandle, normal, TextureFilterProfile::BModel);
+    if (bgfx::isValid(view.m_windowLightsUniformHandle))
+    {
+        bgfx::setUniform(view.m_windowLightsUniformHandle, view.m_windowLights.levels().data(),
+            uint16_t(OutdoorWindowLights::MaxBuildings / 4));
+    }
     if (glowOnly)
     {
         // Only the night factor counts for the glow.

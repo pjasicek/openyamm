@@ -161,7 +161,25 @@ Linear lighting from the bake for the flat face, as the terrain does:
 - rain: wet surfaces darken and smooth (walls less), and on level faces the recesses fill first: puddles in mortar
   joints with a flat normal and roughness 0.03;
 - night glow: 0 while the sun is above 0.05, 1 once it is 0.15 below the horizon (`OutdoorGameView::
-  m_surfaceNightGlow`, from the game clock).
+  m_surfaceNightGlow`, from the game clock), times the building's window light level (below).
+
+#### Window lights
+
+Not every house has its lamps lit all night (`game/outdoor/OutdoorWindowLights.h`). A building is a BModel. When the
+map loads, each BModel gets the first house with a service (shop, temple, bank, tavern, training hall, guild,
+transport, town hall) that an event on one of its faces enters (the map script's `contextActions` with `enter_house`
+and `houseId`, the same metadata the hover names use).
+
+- A business's windows are lit while it is open (`isHouseOpenAtGameMinute`, the house table's hours; open round the
+  clock when the open and close hours are equal).
+- Every other building (homes, houses without a service, buildings without a door event) is lit in the evening and
+  goes to sleep at its own minute between 22:00 and midnight (a hash of its BModel index, the same every night),
+  until 06:00.
+- Closed or asleep, the windows keep a faint glow (0.12), never dark.
+
+The levels (four per vector, by BModel index) go to `u_windowLights[64]` with the surface maps; each vertex carries
+its BModel index in `a_texcoord1.w` (`LightmappedBModelVertex::windowLightSlot`), and BModels past index 255 stay fully
+lit. Every map with glowing windows does this; nothing is set per town.
 
 ### 4.3 Indoor
 
