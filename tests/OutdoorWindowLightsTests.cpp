@@ -3,6 +3,9 @@
 #include "game/outdoor/OutdoorWindowLights.h"
 #include "game/tables/HouseTable.h"
 
+#include <cmath>
+#include <cstdlib>
+
 using namespace OpenYAMM::Game;
 
 namespace
@@ -13,16 +16,35 @@ float gameMinutesAt(int day, int hour, int minute)
 }
 }
 
-TEST_CASE("window lights: homes go to sleep between 22:00 and midnight and wake at 06:00")
+TEST_CASE("window lights: homes go to sleep around 23:00, normally distributed")
 {
-    for (size_t bModelIndex = 0; bModelIndex < OutdoorWindowLights::MaxBuildings; ++bModelIndex)
+    double sum = 0.0;
+    double sumSquares = 0.0;
+    int withinOneSpread = 0;
+    constexpr size_t Count = 4096;
+    for (size_t bModelIndex = 0; bModelIndex < Count; ++bModelIndex)
     {
         const int bedtime = windowLightBedtimeMinute(bModelIndex);
-        CHECK(bedtime >= 22 * 60);
-        CHECK(bedtime < 24 * 60);
+        CHECK(bedtime >= 21 * 60 + 30);
+        CHECK(bedtime <= 24 * 60 + 30);
+        CHECK(bedtime == windowLightBedtimeMinute(bModelIndex));
+        const double offset = bedtime - 23 * 60;
+        sum += offset;
+        sumSquares += offset * offset;
+        withinOneSpread += std::abs(offset) <= 30.0 ? 1 : 0;
     }
-    CHECK(windowLightBedtimeMinute(0) != windowLightBedtimeMinute(1));
+    const double mean = sum / Count;
+    const double spread = std::sqrt(sumSquares / Count - mean * mean);
+    CHECK(std::abs(mean) < 3.0);
+    CHECK(spread > 27.0);
+    CHECK(spread < 33.0);
+    // About 68 % within one standard deviation.
+    CHECK(double(withinOneSpread) / Count > 0.64);
+    CHECK(double(withinOneSpread) / Count < 0.72);
+}
 
+TEST_CASE("window lights: homes sleep from their bedtime, past midnight too, until 06:00")
+{
     const int bedtime = 22 * 60 + 30;
     CHECK(windowLightLevel(nullptr, bedtime, gameMinutesAt(3, 21, 0)) == OutdoorWindowLights::AwakeLevel);
     CHECK(windowLightLevel(nullptr, bedtime, gameMinutesAt(3, 22, 29)) == OutdoorWindowLights::AwakeLevel);
@@ -31,6 +53,14 @@ TEST_CASE("window lights: homes go to sleep between 22:00 and midnight and wake 
     CHECK(windowLightLevel(nullptr, bedtime, gameMinutesAt(4, 6, 0)) == OutdoorWindowLights::AwakeLevel);
     // Asleep is dim, never dark.
     CHECK(OutdoorWindowLights::AsleepLevel > 0.0f);
+
+    // A bedtime after midnight: still awake at 23:59 and at 00:10, asleep from 00:20 until morning.
+    const int lateBedtime = 24 * 60 + 20;
+    CHECK(windowLightLevel(nullptr, lateBedtime, gameMinutesAt(3, 23, 59)) == OutdoorWindowLights::AwakeLevel);
+    CHECK(windowLightLevel(nullptr, lateBedtime, gameMinutesAt(4, 0, 10)) == OutdoorWindowLights::AwakeLevel);
+    CHECK(windowLightLevel(nullptr, lateBedtime, gameMinutesAt(4, 0, 20)) == OutdoorWindowLights::AsleepLevel);
+    CHECK(windowLightLevel(nullptr, lateBedtime, gameMinutesAt(4, 5, 59)) == OutdoorWindowLights::AsleepLevel);
+    CHECK(windowLightLevel(nullptr, lateBedtime, gameMinutesAt(4, 6, 0)) == OutdoorWindowLights::AwakeLevel);
 }
 
 TEST_CASE("window lights: a business is lit while it is open")
@@ -51,6 +81,23 @@ TEST_CASE("window lights: a business is lit while it is open")
     nightShop.closeHour = 4;
     CHECK(windowLightLevel(&nightShop, 22 * 60, gameMinutesAt(2, 23, 30)) == OutdoorWindowLights::AwakeLevel);
     CHECK(windowLightLevel(&nightShop, 22 * 60, gameMinutesAt(2, 12, 0)) == OutdoorWindowLights::AsleepLevel);
+}
+
+TEST_CASE("window lights: a part without a door keeps the hours of the business it stands in")
+{
+    // New Sorpigal's tavern: the front with the door and the back wing (BModels 80 and 79).
+    WindowLightFootprint tavernFront = {-9024, -8320, -9234, -8146, true, true};
+    WindowLightFootprint tavernBack = {-8736, -7136, -9234, -8146, false, false};
+    // A home in a row next to the back wing: touching, not overlapping.
+    WindowLightFootprint rowHome = {-7136, -6400, -9234, -8146, false, false};
+    // A home with a door of its own inside the tavern's plan keeps its own hours.
+    WindowLightFootprint homeWithDoor = {-8900, -8500, -9200, -8800, true, false};
+
+    const std::vector<int> hosts = windowLightHostBusinesses({tavernFront, tavernBack, rowHome, homeWithDoor});
+    CHECK(hosts[0] == -1);
+    CHECK(hosts[1] == 0);
+    CHECK(hosts[2] == -1);
+    CHECK(hosts[3] == -1);
 }
 
 TEST_CASE("window lights: buildings without a level stay fully lit")

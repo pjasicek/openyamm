@@ -15,10 +15,27 @@ namespace OpenYAMM::Game
 namespace
 {
 constexpr int MinutesPerDay = 24 * 60;
-constexpr int EarliestBedtimeMinute = 22 * 60;
 constexpr int WakeMinute = 6 * 60;
 
-const HouseEntry *businessOfEvent(uint16_t eventId, const ScriptedEventProgram *pLocalProgram,
+// A well-mixed 32-bit hash (lowbias32), so neighbouring BModel indices give unrelated values.
+uint32_t mixHash(uint32_t value)
+{
+    value ^= value >> 16;
+    value *= 0x7feb352du;
+    value ^= value >> 15;
+    value *= 0x846ca68bu;
+    value ^= value >> 16;
+    return value;
+}
+
+// A uniform value in (0, 1] from a hash.
+float unitInterval(uint32_t hash)
+{
+    return (float(hash >> 8) + 1.0f) / 16777216.0f;
+}
+
+// The house an event enters, or nullptr.
+const HouseEntry *houseOfEvent(uint16_t eventId, const ScriptedEventProgram *pLocalProgram,
     const ScriptedEventProgram *pGlobalProgram, const HouseTable &houseTable)
 {
     for (const ScriptedEventProgram *pProgram : {pLocalProgram, pGlobalProgram})
@@ -29,22 +46,78 @@ const HouseEntry *businessOfEvent(uint16_t eventId, const ScriptedEventProgram *
         }
         const std::optional<ScriptedEventProgram::ContextActionMetadata> metadata =
             pProgram->getContextActionMetadata(eventId);
-        if (!metadata || metadata->kind != "enter_house" || !metadata->houseId)
+        if (metadata && metadata->kind == "enter_house" && metadata->houseId)
         {
-            continue;
+            return houseTable.get(*metadata->houseId);
         }
-        const HouseEntry *pHouse = houseTable.get(*metadata->houseId);
-        return pHouse != nullptr && resolveHouseServiceType(*pHouse) != HouseServiceType::None ? pHouse : nullptr;
     }
     return nullptr;
 }
+
+WindowLightFootprint footprintOf(const OutdoorBModel &bmodel)
+{
+    WindowLightFootprint footprint = {};
+    if (bmodel.vertices.empty())
+    {
+        return footprint;
+    }
+    footprint.minX = footprint.maxX = bmodel.vertices.front().x;
+    footprint.minY = footprint.maxY = bmodel.vertices.front().y;
+    for (const OutdoorBModelVertex &vertex : bmodel.vertices)
+    {
+        footprint.minX = std::min(footprint.minX, vertex.x);
+        footprint.maxX = std::max(footprint.maxX, vertex.x);
+        footprint.minY = std::min(footprint.minY, vertex.y);
+        footprint.maxY = std::max(footprint.maxY, vertex.y);
+    }
+    return footprint;
+}
+}
+
+std::vector<int> windowLightHostBusinesses(const std::vector<WindowLightFootprint> &footprints)
+{
+    std::vector<int> hosts(footprints.size(), -1);
+    for (size_t index = 0; index < footprints.size(); ++index)
+    {
+        const WindowLightFootprint &part = footprints[index];
+        if (part.hasDoor)
+        {
+            continue;
+        }
+        int64_t bestOverlap = 0;
+        for (size_t other = 0; other < footprints.size(); ++other)
+        {
+            const WindowLightFootprint &business = footprints[other];
+            if (other == index || !business.isBusiness)
+            {
+                continue;
+            }
+            const int overlapX = std::min(part.maxX, business.maxX) - std::max(part.minX, business.minX);
+            const int overlapY = std::min(part.maxY, business.maxY) - std::max(part.minY, business.minY);
+            if (overlapX < WindowLightFootprint::MinOverlap || overlapY < WindowLightFootprint::MinOverlap)
+            {
+                continue;
+            }
+            const int64_t overlap = int64_t(overlapX) * overlapY;
+            if (overlap > bestOverlap)
+            {
+                bestOverlap = overlap;
+                hosts[index] = int(other);
+            }
+        }
+    }
+    return hosts;
 }
 
 int windowLightBedtimeMinute(size_t bModelIndex)
 {
-    // A multiplicative hash, so neighbouring buildings do not go dark in index order.
-    const uint32_t hash = (uint32_t(bModelIndex) + 1u) * 2654435761u;
-    return EarliestBedtimeMinute + int((hash >> 16) % uint32_t(MinutesPerDay - EarliestBedtimeMinute));
+    // A normal deviate from two uniforms of the index (Box-Muller), the same every night.
+    const uint32_t seed = uint32_t(bModelIndex) * 2u;
+    const float radius = std::sqrt(-2.0f * std::log(unitInterval(mixHash(seed + 1u))));
+    const float angle = 6.2831853f * unitInterval(mixHash(seed + 2u));
+    const float deviation = std::clamp(radius * std::cos(angle) * WindowLightBedtimeSpreadMinutes,
+        -WindowLightBedtimeLimitMinutes, WindowLightBedtimeLimitMinutes);
+    return WindowLightMeanBedtimeMinute + int(std::lround(deviation));
 }
 
 float windowLightLevel(const HouseEntry *pBusiness, int bedtimeMinute, float gameMinutes)
@@ -54,9 +127,13 @@ float windowLightLevel(const HouseEntry *pBusiness, int bedtimeMinute, float gam
         return isHouseOpenAtGameMinute(*pBusiness, gameMinutes) ? OutdoorWindowLights::AwakeLevel
                                                                  : OutdoorWindowLights::AsleepLevel;
     }
-    const int minuteOfDay = int(std::fmod(std::max(gameMinutes, 0.0f), float(MinutesPerDay)));
-    const bool asleep = minuteOfDay >= bedtimeMinute || minuteOfDay < WakeMinute;
-    return asleep ? OutdoorWindowLights::AsleepLevel : OutdoorWindowLights::AwakeLevel;
+    // The night runs from the morning's wake-up past midnight, so a bedtime after midnight (past 1440) compares.
+    int minuteOfNight = int(std::fmod(std::max(gameMinutes, 0.0f), float(MinutesPerDay)));
+    if (minuteOfNight < WakeMinute)
+    {
+        minuteOfNight += MinutesPerDay;
+    }
+    return minuteOfNight >= bedtimeMinute ? OutdoorWindowLights::AsleepLevel : OutdoorWindowLights::AwakeLevel;
 }
 
 void OutdoorWindowLights::build(const OutdoorMapData &mapData, const ScriptedEventProgram *pLocalProgram,
@@ -64,21 +141,38 @@ void OutdoorWindowLights::build(const OutdoorMapData &mapData, const ScriptedEve
 {
     m_levels = filledLevels();
     m_buildings.assign(std::min(mapData.bmodels.size(), MaxBuildings), Building {});
+    std::vector<WindowLightFootprint> footprints(m_buildings.size());
     for (size_t bModelIndex = 0; bModelIndex < m_buildings.size(); ++bModelIndex)
     {
         Building &building = m_buildings[bModelIndex];
+        WindowLightFootprint &footprint = footprints[bModelIndex];
+        footprint = footprintOf(mapData.bmodels[bModelIndex]);
         building.bedtimeMinute = windowLightBedtimeMinute(bModelIndex);
         for (const OutdoorBModelFace &face : mapData.bmodels[bModelIndex].faces)
         {
-            if (face.cogTriggeredNumber != 0)
+            const HouseEntry *pHouse = face.cogTriggeredNumber != 0
+                ? houseOfEvent(face.cogTriggeredNumber, pLocalProgram, pGlobalProgram, houseTable) : nullptr;
+            if (pHouse == nullptr)
             {
-                building.pBusiness = businessOfEvent(face.cogTriggeredNumber, pLocalProgram, pGlobalProgram,
-                    houseTable);
-                if (building.pBusiness != nullptr)
-                {
-                    break;
-                }
+                continue;
             }
+            footprint.hasDoor = true;
+            if (resolveHouseServiceType(*pHouse) != HouseServiceType::None)
+            {
+                building.pBusiness = pHouse;
+                footprint.isBusiness = true;
+                break;
+            }
+        }
+    }
+    // A part of a building without a door of its own (a tavern's back wing) keeps the hours of the business it
+    // stands in.
+    const std::vector<int> hosts = windowLightHostBusinesses(footprints);
+    for (size_t bModelIndex = 0; bModelIndex < m_buildings.size(); ++bModelIndex)
+    {
+        if (hosts[bModelIndex] >= 0)
+        {
+            m_buildings[bModelIndex].pBusiness = m_buildings[size_t(hosts[bModelIndex])].pBusiness;
         }
     }
 }

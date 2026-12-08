@@ -14,9 +14,10 @@ struct OutdoorMapData;
 
 // How lit the windows of each outdoor building are at night (devdocs/SURFACE_MATERIALS_PLAN.md "Window lights").
 // A building is a BModel; its business is the first house with a service (shop, temple, guild, tavern...) that one of
-// its faces' events enters. A business's windows are lit while it is open; every other building (homes, buildings
-// without a door event) is lit in the evening and goes to sleep at its own time between 22:00 and midnight until
-// 06:00. Asleep or closed, the windows keep a faint glow. The shader multiplies the night factor by this level.
+// its faces' events enters. A BModel without a door of its own that overlaps a business's ground plan (a tavern's
+// back wing) is part of that business. A business's windows are lit while it is open; every other building (homes,
+// buildings without a door event) is lit in the evening and goes to sleep at its own time around 23:00 until 06:00.
+// Asleep or closed, the windows keep a faint glow. The shader multiplies the night factor by this level.
 class OutdoorWindowLights
 {
 public:
@@ -49,7 +50,33 @@ private:
     static Levels filledLevels();
 };
 
-// The minute of the day (22:00 to 23:59) a home's lights go down: spread by its BModel index, the same every night.
+// A BModel's ground plan (world units) and whether one of its faces is a door: an event that enters a house, and
+// whether that house is a business.
+struct WindowLightFootprint
+{
+    // Parts of one building overlap by more than this on both axes; neighbours in a row only touch.
+    static constexpr int MinOverlap = 64;
+
+    int minX = 0;
+    int maxX = 0;
+    int minY = 0;
+    int maxY = 0;
+    bool hasDoor = false;
+    bool isBusiness = false;
+};
+
+// For each part without a door: the business whose ground plan overlaps it most, or -1. Parts with a door of their
+// own (a business or a home) keep their own hours.
+std::vector<int> windowLightHostBusinesses(const std::vector<WindowLightFootprint> &footprints);
+
+// Homes go to sleep around 23:00: normally distributed with this spread (one standard deviation), cut off at the
+// limit on either side (21:30 to 00:30).
+constexpr int WindowLightMeanBedtimeMinute = 23 * 60;
+constexpr float WindowLightBedtimeSpreadMinutes = 30.0f;
+constexpr float WindowLightBedtimeLimitMinutes = 90.0f;
+
+// The minute a home's lights go down, counted from the start of its evening (past 1440 after midnight): drawn from
+// its BModel index, the same every night.
 int windowLightBedtimeMinute(size_t bModelIndex);
 // A building's window light at a game time: pBusiness (or nullptr for a home) and its bedtime.
 float windowLightLevel(const HouseEntry *pBusiness, int bedtimeMinute, float gameMinutes);

@@ -168,13 +168,16 @@ Linear lighting from the bake for the flat face, as the terrain does:
 Not every house has its lamps lit all night (`game/outdoor/OutdoorWindowLights.h`). A building is a BModel. When the
 map loads, each BModel gets the first house with a service (shop, temple, bank, tavern, training hall, guild,
 transport, town hall) that an event on one of its faces enters (the map script's `contextActions` with `enter_house`
-and `houseId`, the same metadata the hover names use).
+and `houseId`, the same metadata the hover names use). A BModel without a door of its own (no `enter_house` event)
+whose ground plan overlaps a business's by more than 64 units on both axes is part of that business: New Sorpigal's
+tavern is a front with the door and a back wing whose stained-glass side windows went dark with the homes. Neighbours
+in a row only touch and stay apart.
 
 - A business's windows are lit while it is open (`isHouseOpenAtGameMinute`, the house table's hours; open round the
   clock when the open and close hours are equal).
 - Every other building (homes, houses without a service, buildings without a door event) is lit in the evening and
-  goes to sleep at its own minute between 22:00 and midnight (a hash of its BModel index, the same every night),
-  until 06:00.
+  goes to sleep at its own minute, normally distributed around 23:00 with a spread of 30 minutes and cut off at
+  21:30 and 00:30 (two uniforms hashed from its BModel index through Box-Muller, the same every night), until 06:00.
 - Closed or asleep, the windows keep a faint glow (0.12), never dark.
 
 The levels (four per vector, by BModel index) go to `u_windowLights[64]` with the surface maps; each vertex carries
