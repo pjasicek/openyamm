@@ -834,6 +834,20 @@ def extract_news_topics(template):
                 template.add("engine", value, f"{relative(news_path)}:{line}")
 
 
+def extract_voice_names(template):
+    """character_voices.txt's "Name" row names the voice sets the portrait picker shows under each face (MM9's
+    personalities: Angry, Arrogant...), localized with the "voice" context (NewGameScreen::voiceLabel)."""
+    path = ENGINE / "data_tables" / "character_voices.txt"
+    if not path.is_file():
+        return
+    for line, row in parse_table(read_text(path)):
+        if row and row[0].strip() == "Name":
+            for cell in row[1:]:
+                value = cell.strip()
+                if is_text(value):
+                    template.add("engine", value, f"{relative(path)}:{line}", context="voice")
+
+
 def extract_tables(template):
     extract_world_tables(template)
     for name, (skip, columns) in TABLE_TEXT_COLUMNS.items():
@@ -841,6 +855,7 @@ def extract_tables(template):
         if path.is_file():
             extract_table(template, path, skip, columns)
     extract_news_topics(template)
+    extract_voice_names(template)
     for ruleset in sorted((ENGINE / "rulesets").iterdir()):
         if not ruleset.is_dir():
             continue
