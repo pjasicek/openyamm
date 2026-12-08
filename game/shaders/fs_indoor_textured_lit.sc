@@ -238,7 +238,7 @@ vec3 surfaceIndoorColor(vec3 displayColor, SurfacePoint material, vec3 faceNorma
         reflection);
     color += roomRadiance * surfaceEnvironmentResponse(f0, material.roughness, nv)
         * (specularOcclusion * reflection * u_surfaceMaterial.w);
-    color += surfaceGlowColor(albedo) * (material.glow * SURFACE_GLOW_SCALE);
+    color += surfaceGlowLight(albedo, material.glow, 0.0);
     return pow(max(color, vec3_splat(0.0)), vec3_splat(1.0 / 2.2));
 }
 #endif
@@ -381,7 +381,7 @@ void main()
     vec3 color = textureColor.rgb * faceLighting;
 #if SURFACE_GLOW_ONLY
     // Glass is lit from outside at any hour (u_surfaceMaterial.y is 1 indoors).
-    color = surfaceGlowOnlyColor(color, textureColor.rgb, surfaceGlowStrength(glowSample, u_surfaceMaterial.y));
+    color = surfaceGlowOnlyColor(color, textureColor.rgb, surfaceGlowStrengths(glowSample, u_surfaceMaterial.y), 0.0);
 #endif
 #if INDOOR_FOG
     vec3 fogLight = faceLighting;

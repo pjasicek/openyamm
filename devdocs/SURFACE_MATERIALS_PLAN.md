@@ -98,8 +98,8 @@ The lists of every mounted world are read (`MapCompanionLoadOptions::surfaceGlow
 `surfaceGlowListWorlds`), so a texture borrowed from another world (MM7's `hkm3elw` on a Xeen map) finds its own; the
 map is still taken only from the folder beside the texture's own. The renderers then load the glow variants of the
 ordinary programs (`fs_outdoor_bmodel_baked{,_array}{,_shadow}_glow`, `fs_indoor_textured_{lit,baked}_glow{,_fog}`,
-`SURFACE_GLOW_ONLY`) into the material program slots: the ordinary shading plus `surfaceGlowColor(albedo) × glow ×
-SURFACE_GLOW_SCALE` (outdoors with the night factor), added in linear light; a texel without glow draws exactly as
+`SURFACE_GLOW_ONLY`) into the material program slots: the ordinary shading plus `surfaceGlowLight` (section 4.1;
+outdoors with the night factor), added in linear light; a texel without glow draws exactly as
 without the variant. Relief, roughness, metal, parallax and reflections stay behind the setting. A world without the
 field reads no list and loads nothing with the setting off. Android ships no surface maps, so there the glow stays off.
 
@@ -138,10 +138,14 @@ faces meet (a dark seam on every wall). The CPU computes each triangle's world-s
   looks, and a fully specular metal goes black without a detailed environment.
 - Only smooth and metal surfaces reflect the sky or room; the painted colours already hold rough surfaces' faint
   sheen (full reflection on brick greyed whole facades in the first capture).
-- Glow: `surfaceGlowColor(albedo)` × strength × 0.8, added to the light: the texel's hue with the darkness of its
-  paint compressed (`0.35 + 0.65 √peak`), as backlit stained glass shows its colours even where they are dark.
-  Glowing at the paint's own brightness left dark cells black, which read as holes in the windows. The glow mask is
-  the class alone; night glow follows `u_surfaceMaterial.y`.
+- Glow (`surfaceGlowLight`): colour × strength × 0.8, added to the light, with the darkness of the paint compressed
+  (`0.35 + 0.65 √peak`). Glowing at the paint's own brightness left dark cells black, which read as holes in the
+  windows. The glow mask is the class alone; night glow follows `u_surfaceMaterial.y`.
+  - Always-glowing texels (fire, lava, runes) glow in their own hue (`surfaceGlowColor`).
+  - Night-glowing texels (window glass) outdoors glow in firelight (`surfaceFirelitWindowColor`, about 2000 K): plain
+    glass is painted with the sky's grey-blue, and glowing in that hue lit New Sorpigal's windows blue at night, so
+    the warm light shows through it with a quarter of its hue; saturated stained glass keeps its colours, warmed.
+    Indoors the same glass is lit by the day outside and keeps its own hue.
 
 ### 4.2 Outdoor
 

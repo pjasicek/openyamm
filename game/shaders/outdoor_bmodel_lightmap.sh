@@ -212,7 +212,7 @@ vec3 surfaceBakedColor(vec3 displayColor, SurfacePoint material, vec3 faceNormal
         roughness), worldPosition, reflected, faceNormal, roughness, reflection);
     specular += environment * surfaceEnvironmentResponse(f0, roughness, nv)
         * (specularOcclusion * reflection * u_surfaceMaterial.w);
-    return color + specular + surfaceGlowColor(albedo) * (material.glow * SURFACE_GLOW_SCALE);
+    return color + specular + surfaceGlowLight(albedo, material.glow, 1.0);
 }
 #endif
 
@@ -291,7 +291,7 @@ void main()
         litTextureColor.rgb = applyWetness(litTextureColor.rgb, v_worldPosition);
 #if SURFACE_GLOW_ONLY
         litTextureColor.rgb = surfaceGlowOnlyColor(litTextureColor.rgb, textureColor.rgb,
-            hasGlow ? surfaceGlowStrength(glowSample, u_surfaceMaterial.y) : 0.0);
+            hasGlow ? surfaceGlowStrengths(glowSample, u_surfaceMaterial.y) : vec2_splat(0.0), 1.0);
 #endif
     }
 #else
