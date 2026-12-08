@@ -152,36 +152,40 @@ vec3 surfaceGlowColor(vec3 albedo)
 
 // Lamp and hearth light inside a house (linear, about 2000 K), as its lit windows show it at night outdoors.
 #define SURFACE_FIRELIGHT vec3(1.0, 0.5, 0.17)
+// A banked hearth's embers (linear, deeper red): the light of a house that has gone to sleep or a closed shop.
+#define SURFACE_EMBERLIGHT vec3(1.0, 0.24, 0.05)
 
 // The light of a window lit from inside by firelight. Plain glass is painted with the sky's grey-blue in it; the warm
 // light shows through it with only a trace of that hue. Saturated stained glass keeps its own colours, warmed. The
-// paint's darkness is compressed as in surfaceGlowColor, so leading and frames stay visible.
-vec3 surfaceFirelitWindowColor(vec3 albedo)
+// paint's darkness is compressed as in surfaceGlowColor, so leading and frames stay visible. embers (0 to 1) turns
+// the firelight into the deeper red of a banked hearth.
+vec3 surfaceFirelitWindowColor(vec3 albedo, float embers)
 {
+    vec3 fire = mix(SURFACE_FIRELIGHT, SURFACE_EMBERLIGHT, embers);
     float peak = max(max(albedo.r, albedo.g), albedo.b);
     float low = min(min(albedo.r, albedo.g), albedo.b);
     vec3 hue = albedo / max(peak, 0.002);
     float stained = smoothstep(0.5, 0.9, (peak - low) / max(peak, 0.002));
-    vec3 plain = SURFACE_FIRELIGHT * mix(vec3_splat(1.0), hue, 0.25);
-    vec3 coloured = hue * mix(vec3_splat(1.0), SURFACE_FIRELIGHT, 0.3);
+    vec3 plain = fire * mix(vec3_splat(1.0), hue, 0.25);
+    vec3 coloured = hue * mix(vec3_splat(1.0), fire, 0.3);
     vec3 light = mix(plain, coloured, stained);
     return light / max(max(max(light.r, light.g), light.b), 0.002) * (0.35 + 0.65 * sqrt(peak));
 }
 
 // The light glowing texels add (linear): always-glowing ones in their own hue; night-glowing ones (window glass) in
 // firelight where firelit is 1 (outdoors: houses lit from inside), in their own hue where it is 0 (indoors: glass lit
-// by the day outside).
-vec3 surfaceGlowLight(vec3 albedo, vec2 glow, float firelit)
+// by the day outside). embers: see surfaceFirelitWindowColor.
+vec3 surfaceGlowLight(vec3 albedo, vec2 glow, float firelit, float embers)
 {
     vec3 own = surfaceGlowColor(albedo);
-    vec3 window = firelit > 0.0 ? mix(own, surfaceFirelitWindowColor(albedo), firelit) : own;
+    vec3 window = firelit > 0.0 ? mix(own, surfaceFirelitWindowColor(albedo, embers), firelit) : own;
     return (own * glow.x + window * glow.y) * SURFACE_GLOW_SCALE;
 }
 
 // SURFACE_GLOW_ONLY (D-55): a world whose glow is content (world.yml surfaceGlowContent) with Surface materials off
 // draws its glowing textures with the ordinary shading and only their normal maps: the glow is added to the ordinary
 // display-space colour as the material shading adds it. A texel without glow keeps its colour exactly.
-vec3 surfaceGlowOnlyColor(vec3 litDisplayColor, vec3 textureDisplayColor, vec2 glow, float firelit)
+vec3 surfaceGlowOnlyColor(vec3 litDisplayColor, vec3 textureDisplayColor, vec2 glow, float firelit, float embers)
 {
     if (glow.x + glow.y <= 0.0)
     {
@@ -189,7 +193,7 @@ vec3 surfaceGlowOnlyColor(vec3 litDisplayColor, vec3 textureDisplayColor, vec2 g
     }
     vec3 albedo = pow(max(textureDisplayColor, vec3_splat(0.0)), vec3_splat(2.2));
     vec3 lit = pow(max(litDisplayColor, vec3_splat(0.0)), vec3_splat(2.2));
-    return pow(lit + surfaceGlowLight(albedo, glow, firelit), vec3_splat(1.0 / 2.2));
+    return pow(lit + surfaceGlowLight(albedo, glow, firelit, embers), vec3_splat(1.0 / 2.2));
 }
 
 // The history texel a world point (relative to the history camera) falls on; xy: texture coordinate, z: whether it

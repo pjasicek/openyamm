@@ -176,9 +176,11 @@ in a row only touch and stay apart.
 - A business's windows are lit while it is open (`isHouseOpenAtGameMinute`, the house table's hours; open round the
   clock when the open and close hours are equal).
 - Every other building (homes, houses without a service, buildings without a door event) is lit in the evening and
-  goes to sleep at its own minute, normally distributed around 23:00 with a spread of 30 minutes and cut off at
-  21:30 and 00:30 (two uniforms hashed from its BModel index through Box-Muller, the same every night), until 06:00.
-- Closed or asleep, the windows keep a faint glow (0.12), never dark.
+  goes to sleep at its own minute until 06:00: normally distributed around midnight with a spread of an hour and
+  held between 23:00 (a home drawn earlier sleeps then) and 02:30, when nearly every tavern of MM6–MM8 has closed
+  (two uniforms hashed from its BModel index through Box-Muller, the same every night).
+- Closed or asleep, the windows keep a faint glow (0.09), never dark, in the deeper red of banked embers
+  (`SURFACE_EMBERLIGHT`; the shader moves from firelight to embers as the level drops).
 - A building the scene names in `rendering.window_lights_all_night` (BModel names) stays fully lit all night, whatever
   the quest state: MM6's six Dragon Towers (`AntiFly*`) are manned. Add a manned tower or watch post there, never in
   code.

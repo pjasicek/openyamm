@@ -16,16 +16,18 @@ struct OutdoorMapData;
 // A building is a BModel; its business is the first house with a service (shop, temple, guild, tavern...) that one of
 // its faces' events enters. A BModel without a door of its own that overlaps a business's ground plan (a tavern's
 // back wing) is part of that business. A business's windows are lit while it is open; every other building (homes,
-// buildings without a door event) is lit in the evening and goes to sleep at its own time around 23:00 until 06:00.
+// buildings without a door event) is lit in the evening and goes to sleep at its own time between 23:00 and 02:30,
+// around midnight, until 06:00.
 // A building the scene names in rendering.window_lights_all_night (a manned guard tower) stays lit all night.
-// Asleep or closed, the windows keep a faint glow. The shader multiplies the night factor by this level.
+// Asleep or closed, the windows keep a faint glow in the red of embers. The shader multiplies the night factor by this
+// level and turns the firelight toward embers as it drops.
 class OutdoorWindowLights
 {
 public:
     // Buildings past this BModel index keep fully lit windows (the shader's u_windowLights holds four per vector).
     static constexpr size_t MaxBuildings = 256;
     static constexpr float AwakeLevel = 1.0f;
-    static constexpr float AsleepLevel = 0.12f;
+    static constexpr float AsleepLevel = 0.09f;
 
     using Levels = std::array<std::array<float, 4>, MaxBuildings / 4>;
 
@@ -71,11 +73,14 @@ struct WindowLightFootprint
 // own (a business or a home) keep their own hours.
 std::vector<int> windowLightHostBusinesses(const std::vector<WindowLightFootprint> &footprints);
 
-// Homes go to sleep around 23:00: normally distributed with this spread (one standard deviation), cut off at the
-// limit on either side (21:30 to 00:30).
-constexpr int WindowLightMeanBedtimeMinute = 23 * 60;
-constexpr float WindowLightBedtimeSpreadMinutes = 30.0f;
-constexpr float WindowLightBedtimeLimitMinutes = 90.0f;
+// Homes go to sleep around midnight (counted from the start of the evening, past 1440 after midnight): normally
+// distributed with this spread (one standard deviation) and held between the earliest and the latest bedtime, so
+// every home is lit until 23:00 (a home drawn earlier goes to sleep then) and the last goes dark at 02:30, when
+// nearly every tavern has closed.
+constexpr int WindowLightMeanBedtimeMinute = 24 * 60;
+constexpr float WindowLightBedtimeSpreadMinutes = 60.0f;
+constexpr int WindowLightEarliestBedtimeMinute = 23 * 60;
+constexpr int WindowLightLatestBedtimeMinute = 26 * 60 + 30;
 
 // The minute a home's lights go down, counted from the start of its evening (past 1440 after midnight): drawn from
 // its BModel index, the same every night.

@@ -115,9 +115,9 @@ int windowLightBedtimeMinute(size_t bModelIndex)
     const uint32_t seed = uint32_t(bModelIndex) * 2u;
     const float radius = std::sqrt(-2.0f * std::log(unitInterval(mixHash(seed + 1u))));
     const float angle = 6.2831853f * unitInterval(mixHash(seed + 2u));
-    const float deviation = std::clamp(radius * std::cos(angle) * WindowLightBedtimeSpreadMinutes,
-        -WindowLightBedtimeLimitMinutes, WindowLightBedtimeLimitMinutes);
-    return WindowLightMeanBedtimeMinute + int(std::lround(deviation));
+    const int bedtime =
+        WindowLightMeanBedtimeMinute + int(std::lround(radius * std::cos(angle) * WindowLightBedtimeSpreadMinutes));
+    return std::clamp(bedtime, WindowLightEarliestBedtimeMinute, WindowLightLatestBedtimeMinute);
 }
 
 float windowLightLevel(const HouseEntry *pBusiness, int bedtimeMinute, float gameMinutes)
@@ -147,7 +147,6 @@ void OutdoorWindowLights::build(const OutdoorMapData &mapData, const ScriptedEve
         Building &building = m_buildings[bModelIndex];
         WindowLightFootprint &footprint = footprints[bModelIndex];
         footprint = footprintOf(mapData.bmodels[bModelIndex]);
-        building.bedtimeMinute = windowLightBedtimeMinute(bModelIndex);
         building.allNight = std::find(mapData.windowLightsAllNight.begin(), mapData.windowLightsAllNight.end(),
             mapData.bmodels[bModelIndex].name) != mapData.windowLightsAllNight.end();
         for (const OutdoorBModelFace &face : mapData.bmodels[bModelIndex].faces)
@@ -172,6 +171,7 @@ void OutdoorWindowLights::build(const OutdoorMapData &mapData, const ScriptedEve
     const std::vector<int> hosts = windowLightHostBusinesses(footprints);
     for (size_t bModelIndex = 0; bModelIndex < m_buildings.size(); ++bModelIndex)
     {
+        m_buildings[bModelIndex].bedtimeMinute = windowLightBedtimeMinute(bModelIndex);
         if (hosts[bModelIndex] >= 0)
         {
             m_buildings[bModelIndex].pBusiness = m_buildings[size_t(hosts[bModelIndex])].pBusiness;

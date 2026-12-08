@@ -4,8 +4,6 @@
 #include "game/outdoor/OutdoorWindowLights.h"
 #include "game/tables/HouseTable.h"
 
-#include <cmath>
-#include <cstdlib>
 
 using namespace OpenYAMM::Game;
 
@@ -17,31 +15,31 @@ float gameMinutesAt(int day, int hour, int minute)
 }
 }
 
-TEST_CASE("window lights: homes go to sleep around 23:00, normally distributed")
+TEST_CASE("window lights: homes go to sleep around midnight, between 23:00 and 02:30")
 {
-    double sum = 0.0;
-    double sumSquares = 0.0;
-    int withinOneSpread = 0;
+    // Normally distributed around 00:00 with a spread of an hour; a home drawn before 23:00 sleeps at 23:00, the
+    // last at 02:30.
+    int atEarliest = 0;
+    int beforeMidnight = 0;
+    int afterOne = 0;
     constexpr size_t Count = 4096;
     for (size_t bModelIndex = 0; bModelIndex < Count; ++bModelIndex)
     {
         const int bedtime = windowLightBedtimeMinute(bModelIndex);
-        CHECK(bedtime >= 21 * 60 + 30);
-        CHECK(bedtime <= 24 * 60 + 30);
+        CHECK(bedtime >= 23 * 60);
+        CHECK(bedtime <= 26 * 60 + 30);
         CHECK(bedtime == windowLightBedtimeMinute(bModelIndex));
-        const double offset = bedtime - 23 * 60;
-        sum += offset;
-        sumSquares += offset * offset;
-        withinOneSpread += std::abs(offset) <= 30.0 ? 1 : 0;
+        atEarliest += bedtime == 23 * 60 ? 1 : 0;
+        beforeMidnight += bedtime < 24 * 60 ? 1 : 0;
+        afterOne += bedtime > 25 * 60 ? 1 : 0;
     }
-    const double mean = sum / Count;
-    const double spread = std::sqrt(sumSquares / Count - mean * mean);
-    CHECK(std::abs(mean) < 3.0);
-    CHECK(spread > 27.0);
-    CHECK(spread < 33.0);
-    // About 68 % within one standard deviation.
-    CHECK(double(withinOneSpread) / Count > 0.64);
-    CHECK(double(withinOneSpread) / Count < 0.72);
+    // About 16 % below one spread (held at 23:00), half before midnight, 16 % past one spread (01:00).
+    CHECK(double(atEarliest) / Count > 0.13);
+    CHECK(double(atEarliest) / Count < 0.19);
+    CHECK(double(beforeMidnight) / Count > 0.46);
+    CHECK(double(beforeMidnight) / Count < 0.54);
+    CHECK(double(afterOne) / Count > 0.13);
+    CHECK(double(afterOne) / Count < 0.19);
 }
 
 TEST_CASE("window lights: homes sleep from their bedtime, past midnight too, until 06:00")
@@ -124,6 +122,6 @@ TEST_CASE("window lights: a building the scene keeps lit all night never goes to
         lights.update(gameMinutesAt(hour < 12 ? 4 : 3, hour, 59));
         CHECK(lights.level(0) == OutdoorWindowLights::AwakeLevel);
     }
-    lights.update(gameMinutesAt(4, 2, 0));
+    lights.update(gameMinutesAt(4, 4, 0));
     CHECK(lights.level(1) == OutdoorWindowLights::AsleepLevel);
 }
