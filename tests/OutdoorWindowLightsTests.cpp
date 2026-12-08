@@ -1,5 +1,6 @@
 #include "doctest/doctest.h"
 
+#include "game/outdoor/OutdoorMapData.h"
 #include "game/outdoor/OutdoorWindowLights.h"
 #include "game/tables/HouseTable.h"
 
@@ -106,4 +107,23 @@ TEST_CASE("window lights: buildings without a level stay fully lit")
     lights.update(gameMinutesAt(1, 23, 59));
     CHECK(lights.level(0) == OutdoorWindowLights::AwakeLevel);
     CHECK(lights.level(OutdoorWindowLights::MaxBuildings) == OutdoorWindowLights::AwakeLevel);
+}
+
+TEST_CASE("window lights: a building the scene keeps lit all night never goes to sleep")
+{
+    // New Sorpigal's Dragon Tower is manned all night; a home next to it sleeps.
+    OutdoorMapData mapData;
+    mapData.bmodels.resize(2);
+    mapData.bmodels[0].name = "AntiFlyE3W";
+    mapData.bmodels[1].name = "SmallHouse";
+    mapData.windowLightsAllNight = {"AntiFlyE3W"};
+    OutdoorWindowLights lights;
+    lights.build(mapData, nullptr, nullptr, HouseTable {});
+    for (int hour : {21, 23, 2, 5})
+    {
+        lights.update(gameMinutesAt(hour < 12 ? 4 : 3, hour, 59));
+        CHECK(lights.level(0) == OutdoorWindowLights::AwakeLevel);
+    }
+    lights.update(gameMinutesAt(4, 2, 0));
+    CHECK(lights.level(1) == OutdoorWindowLights::AsleepLevel);
 }

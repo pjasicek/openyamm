@@ -75,6 +75,9 @@ struct OutdoorSceneLighting
 struct OutdoorSceneRendering
 {
     std::optional<float> viewDistanceScale;
+    // `rendering.window_lights_all_night`: BModel names whose windows stay fully lit all night (a manned guard
+    // tower; devdocs/SURFACE_MATERIALS_PLAN.md "Window lights").
+    std::vector<std::string> windowLightsAllNight;
 };
 
 struct OutdoorSceneMovement

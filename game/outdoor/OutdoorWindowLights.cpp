@@ -148,6 +148,8 @@ void OutdoorWindowLights::build(const OutdoorMapData &mapData, const ScriptedEve
         WindowLightFootprint &footprint = footprints[bModelIndex];
         footprint = footprintOf(mapData.bmodels[bModelIndex]);
         building.bedtimeMinute = windowLightBedtimeMinute(bModelIndex);
+        building.allNight = std::find(mapData.windowLightsAllNight.begin(), mapData.windowLightsAllNight.end(),
+            mapData.bmodels[bModelIndex].name) != mapData.windowLightsAllNight.end();
         for (const OutdoorBModelFace &face : mapData.bmodels[bModelIndex].faces)
         {
             const HouseEntry *pHouse = face.cogTriggeredNumber != 0
@@ -187,8 +189,10 @@ void OutdoorWindowLights::update(float gameMinutes)
 {
     for (size_t index = 0; index < m_buildings.size(); ++index)
     {
-        m_levels[index / 4][index % 4] =
-            windowLightLevel(m_buildings[index].pBusiness, m_buildings[index].bedtimeMinute, gameMinutes);
+        const Building &building = m_buildings[index];
+        m_levels[index / 4][index % 4] = building.allNight
+            ? AwakeLevel
+            : windowLightLevel(building.pBusiness, building.bedtimeMinute, gameMinutes);
     }
 }
 

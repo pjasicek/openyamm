@@ -179,10 +179,13 @@ in a row only touch and stay apart.
   goes to sleep at its own minute, normally distributed around 23:00 with a spread of 30 minutes and cut off at
   21:30 and 00:30 (two uniforms hashed from its BModel index through Box-Muller, the same every night), until 06:00.
 - Closed or asleep, the windows keep a faint glow (0.12), never dark.
+- A building the scene names in `rendering.window_lights_all_night` (BModel names) stays fully lit all night, whatever
+  the quest state: MM6's six Dragon Towers (`AntiFly*`) are manned. Add a manned tower or watch post there, never in
+  code.
 
 The levels (four per vector, by BModel index) go to `u_windowLights[64]` with the surface maps; each vertex carries
 its BModel index in `a_texcoord1.w` (`LightmappedBModelVertex::windowLightSlot`), and BModels past index 255 stay fully
-lit. Every map with glowing windows does this; nothing is set per town.
+lit. Every map with glowing windows does this; besides the all-night list nothing is set per town.
 
 ### 4.3 Indoor
 

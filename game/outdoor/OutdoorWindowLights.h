@@ -17,6 +17,7 @@ struct OutdoorMapData;
 // its faces' events enters. A BModel without a door of its own that overlaps a business's ground plan (a tavern's
 // back wing) is part of that business. A business's windows are lit while it is open; every other building (homes,
 // buildings without a door event) is lit in the evening and goes to sleep at its own time around 23:00 until 06:00.
+// A building the scene names in rendering.window_lights_all_night (a manned guard tower) stays lit all night.
 // Asleep or closed, the windows keep a faint glow. The shader multiplies the night factor by this level.
 class OutdoorWindowLights
 {
@@ -42,6 +43,7 @@ private:
     {
         const HouseEntry *pBusiness = nullptr;
         int bedtimeMinute = 0;
+        bool allNight = false;
     };
 
     std::vector<Building> m_buildings;
