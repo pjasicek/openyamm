@@ -574,6 +574,11 @@ target_link_libraries(openyamm_unit_tests
 
 add_dependencies(openyamm_unit_tests openyamm_ffmpeg_build)
 
+if (WIN32)
+    # FFmpeg's random seed (bcrypt) and the updater's HttpTransport (winhttp), as the game links them.
+    target_link_libraries(openyamm_unit_tests PRIVATE bcrypt winhttp)
+endif()
+
 if (UNIX AND NOT APPLE)
     target_link_options(openyamm_unit_tests
         PRIVATE
