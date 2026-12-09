@@ -1558,10 +1558,12 @@ void ArcomageScreen::playDeltaSounds(const ArcomageState &previousState, const A
         (currentPlayer.gems - previousPlayer.gems) + (currentEnemy.gems - previousEnemy.gems);
     const int recruitsDelta =
         (currentPlayer.recruits - previousPlayer.recruits) + (currentEnemy.recruits - previousEnemy.recruits);
-    const int wallDelta =
-        (currentPlayer.wall - previousPlayer.wall) + (currentEnemy.wall - previousEnemy.wall);
-    const int towerDelta =
-        (currentPlayer.tower - previousPlayer.tower) + (currentEnemy.tower - previousEnemy.tower);
+    // Walls and towers are judged side by side: a card that raises your tower and hits theirs (Solar Flare) nets to zero
+    // and would play nothing.
+    const bool wallUp = currentPlayer.wall > previousPlayer.wall || currentEnemy.wall > previousEnemy.wall;
+    const bool wallDown = currentPlayer.wall < previousPlayer.wall || currentEnemy.wall < previousEnemy.wall;
+    const bool towerUp = currentPlayer.tower > previousPlayer.tower || currentEnemy.tower > previousEnemy.tower;
+    const bool towerDown = currentPlayer.tower < previousPlayer.tower || currentEnemy.tower < previousEnemy.tower;
 
     if (quarryDelta > 0)
     {
@@ -1611,19 +1613,19 @@ void ArcomageScreen::playDeltaSounds(const ArcomageState &previousState, const A
     {
         playArcomageSound(SoundId::ArcomageBricksDown);
     }
-    if (wallDelta > 0)
+    if (wallUp)
     {
         playArcomageSound(SoundId::ArcomageWallUp);
     }
-    if (wallDelta < 0)
+    if (wallDown)
     {
         playArcomageSound(SoundId::ArcomageDamage);
     }
-    if (towerDelta > 0)
+    if (towerUp)
     {
         playArcomageSound(SoundId::ArcomageTowerUp);
     }
-    if (towerDelta < 0)
+    if (towerDown)
     {
         playArcomageSound(SoundId::ArcomageDamage);
     }
