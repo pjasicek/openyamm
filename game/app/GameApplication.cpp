@@ -14205,32 +14205,29 @@ void GameApplication::updateGamepadRumble()
 
     if (pParty == nullptr)
     {
-        m_rumbleLastHealth = -1;
-        m_rumbleLastMaxHealth = -1;
+        m_rumbleLastFelt = -1;
         return;
     }
 
-    int health = 0;
-    int maxHealth = 0;
+    // The damage the party felt as blows (Party::feltDamageTotal): not the health's fall, which a worn item's reserved
+    // health, a poison tick or a regeneration below zero also cause. A load starts the count again.
+    const int64_t felt = int64_t(pParty->feltDamageTotal());
 
-    for (const Character &member : pParty->members())
+    if (m_rumbleLastFelt >= 0 && felt > m_rumbleLastFelt)
     {
-        health += std::max(0, member.health);
-        maxHealth += std::max(0, member.maxHealth);
-    }
+        int maxHealth = 0;
 
-    // A changed maximum (a load, a level up, a new member) is not damage. Neither is a small loss: poison, disease and
-    // hunger take a point or two at a time, a blow takes more (under 3 % of the party's health does not shake the pad).
-    if (m_rumbleLastHealth >= 0 && maxHealth == m_rumbleLastMaxHealth && health < m_rumbleLastHealth && maxHealth > 0
-        && (m_rumbleLastHealth - health) * 100 >= maxHealth * 3)
-    {
-        const float share = static_cast<float>(m_rumbleLastHealth - health) / static_cast<float>(maxHealth);
+        for (const Character &member : pParty->members())
+        {
+            maxHealth += std::max(0, member.maxHealth);
+        }
+
+        const float share = maxHealth > 0 ? static_cast<float>(felt - m_rumbleLastFelt) / static_cast<float>(maxHealth) : 0.0f;
         const float strength = std::clamp(0.3f + share * 4.0f, 0.3f, 1.0f);
         m_gameInputSystem.rumbleGamepad(strength, strength * 0.7f, 180);
     }
 
-    m_rumbleLastHealth = health;
-    m_rumbleLastMaxHealth = maxHealth;
+    m_rumbleLastFelt = felt;
 #endif
 }
 

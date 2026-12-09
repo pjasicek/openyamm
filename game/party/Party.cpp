@@ -3750,6 +3750,12 @@ bool Party::applyDamageToMember(
         const bool wasUnconscious = member.conditions.test(static_cast<size_t>(CharacterCondition::Unconscious));
         member.health -= damage;
         pushSelfTextEvent({SelfTextEvent::Kind::Damage, memberIndex, damage});
+
+        if (incomingSource || !status.empty() || damage * 10 >= std::max(1, currentMaximumHealth(member)))
+        {
+            m_feltDamageTotal += uint64_t(damage);
+        }
+
         const bool preservationActive =
             m_characterBuffs[memberIndex][static_cast<size_t>(CharacterBuffId::Preservation)].active();
         updateMemberIncapacitatedCondition(member, preservationActive, m_gameMinutes);

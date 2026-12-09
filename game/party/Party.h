@@ -662,6 +662,13 @@ public:
     StatMemberRef statsMember(size_t memberIndex) const;
     // What the next applyDamageToMember is from: the combat controller names a monster's hit before it lands.
     void setIncomingDamageSource(StatDamageTakenKind kind, const std::string &cause);
+    // Damage the party felt as blows (a monster, a missile, a spell, a trap, a fall, a big burst), summed since the game
+    // began: the pad shakes when it grows. Slow drains (poison, hunger, regeneration below zero) and the auras' clamp of the
+    // health do not count.
+    uint64_t feltDamageTotal() const
+    {
+        return m_feltDamageTotal;
+    }
     const ClassSkillTable *classSkillTable() const;
     // Every skill teacher (the journal's trainer finder, the Ledger of Teachers, the trainer hints).
     void setTrainerDirectory(const TrainerDirectory *pTrainerDirectory);
@@ -1386,6 +1393,7 @@ private:
     uint32_t m_arcomageWinCount = 0;
     uint32_t m_arcomageLossCount = 0;
     bool m_debugDamageImmune = false;
+    uint64_t m_feltDamageTotal = 0;
     std::vector<SelfTextEvent> m_selfTextEvents;
     float m_rulesMovementMultiplier = 1.0f;
     float m_spellMovementMultiplier = 1.0f;

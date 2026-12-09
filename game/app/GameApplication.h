@@ -537,8 +537,7 @@ private:
     GameplayTraceMovementCapture m_traceMovementCapture = {};
     bool m_pendingQuickSave = false;
     // The party's health last frame, for the pad's rumble; -1 while there is no party to watch.
-    int m_rumbleLastHealth = -1;
-    int m_rumbleLastMaxHealth = -1;
+    int64_t m_rumbleLastFelt = -1;
     bool m_pendingQuickLoad = false;
     // When quick load last stopped to warn what loading costs now (MAW's pending Beyond Madness death); a second
     // press soon after loads.
