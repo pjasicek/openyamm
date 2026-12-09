@@ -14219,8 +14219,10 @@ void GameApplication::updateGamepadRumble()
         maxHealth += std::max(0, member.maxHealth);
     }
 
-    // A changed maximum (a load, a level up, a new member) is not damage.
-    if (m_rumbleLastHealth >= 0 && maxHealth == m_rumbleLastMaxHealth && health < m_rumbleLastHealth && maxHealth > 0)
+    // A changed maximum (a load, a level up, a new member) is not damage. Neither is a small loss: poison, disease and
+    // hunger take a point or two at a time, a blow takes more (under 3 % of the party's health does not shake the pad).
+    if (m_rumbleLastHealth >= 0 && maxHealth == m_rumbleLastMaxHealth && health < m_rumbleLastHealth && maxHealth > 0
+        && (m_rumbleLastHealth - health) * 100 >= maxHealth * 3)
     {
         const float share = static_cast<float>(m_rumbleLastHealth - health) / static_cast<float>(maxHealth);
         const float strength = std::clamp(0.3f + share * 4.0f, 0.3f, 1.0f);

@@ -44,8 +44,8 @@ so the pad sets actions directly, as the mobile touch controls do, instead of fa
   row on the Keyboard tab yet: change it with `inspect = ` under `[gamepad_input]` in settings.ini.
 - The D-pad held on a screen steps again after 0.4 s, every 0.14 s, and every 0.06 s once held for 1.2 s
   (`GamepadMapper::NavigationRepeat*`).
-- Rumble: the pad shakes when the party's total health drops (`GameApplication::updateGamepadRumble`), harder the bigger
-  the share lost. `[gamepad] rumble = false` in settings.ini turns it off (no menu row yet).
+- Rumble: the pad shakes when the party's total health drops by 3 % of its maximum or more in one frame
+  (`GameApplication::updateGamepadRumble`; poison, disease and hunger ticks are smaller), harder the bigger the share lost. `[gamepad] rumble = false` in settings.ini turns it off (no menu row yet).
 - The potion and scroll popups and the quick item ring take the pointer although they sit over play
   (`GameplayQuickItems::needsCursor`): there the pad works as on a screen.
 - The Use button (LT) on the character page uses or equips the pack item under the pointer, as the keyboard's Use
